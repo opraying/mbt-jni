@@ -1,0 +1,12 @@
+import {
+  "jni/JniRuntime",
+  "moonbitlang/core/async",
+  "moonbitlang/core/ref",
+}
+
+supported_targets = "native"
+
+options(
+  "allow-experimental-packages": true,
+  "native-stub": [ "harness.c" ],
+)

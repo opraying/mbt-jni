@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# MOON_CC wrapper. moon resolves `ar` beside this script.
+# JNI_TARGET=android (set by the android scripts) selects the NDK clang.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck disable=SC1091
+. "${SCRIPT_DIR}/../env.sh"
+
+if [[ "${1:-}" == "-dumpmachine" || "${1:-}" == "--version" || "${1:-}" == "-v" ]]; then
+  exec "${ANDROID_CC}" "$@"
+fi
+
+
+args=()
+is_compile=0
+is_shared=0
+out=""
+prev=""
+for arg in "$@"; do
+  if [[ "${arg}" == "-c" || "${arg}" == "-E" || "${arg}" == "-M" || "${arg}" == "-MM" ]]; then
+    is_compile=1
+  fi
+  if [[ "${arg}" == "-shared" ]]; then
+    is_shared=1
+  fi
+  if [[ "${prev}" == "-o" ]]; then
+    out="${arg}"
+  fi
+  # Darwin libtool leftovers moon sometimes forwards.
+  if [[ "${arg}" == "-arch" ]]; then
+    prev="skip-arch"
+    continue
+  fi
+  if [[ "${prev}" == "skip-arch" ]]; then
+    prev=""
+    continue
+  fi
+  args+=("${arg}")
+  prev="${arg}"
+done
+
+pic=(-fPIC)
+# Only our JNI counter. Defining this for the MoonBit runtime pulls in libbacktrace.
+if [[ "${JNI_COUNT:-}" == "1" ]]; then
+  for arg in "$@"; do
+    if [[ "${arg}" == *JniRuntime/runtime.c ]]; then
+      pic+=(-DMOONBIT_ALLOW_STACKTRACE)
+    fi
+  done
+fi
+if [[ "${is_compile}" -eq 0 && "${is_shared}" -eq 1 ]]; then
+  pic+=(-Wl,-z,max-page-size=16384)
+fi
+
+exec "${ANDROID_CC}" "${pic[@]}" "${args[@]}"

@@ -1,0 +1,752 @@
+///|
+/// Parameter names from Android framework sources, keyed by
+/// `binary + name + descriptor`. Missing sources fall back to `argN`.
+pub struct ParamIndex {
+  by_key : @hashmap.HashMap[String, Array[String]]
+  nulls : @hashmap.HashMap[String, Array[Int]]
+}
+
+///|
+priv struct SrcMethod {
+  owner : String
+  name : String
+  descriptor : String
+  params : Array[String]
+  ret_null : Int
+  param_null : Array[Int]
+}
+
+///|
+pub fn ParamIndex::empty() -> ParamIndex {
+  { by_key: @hashmap.HashMap::HashMap([]), nulls: @hashmap.HashMap::HashMap([]) }
+}
+
+///|
+pub fn ParamIndex::insert(self : ParamIndex, key : String, names : Array[String]) -> Unit {
+  self.by_key.set(key, names)
+}
+
+///|
+pub fn ParamIndex::insert_null(self : ParamIndex, key : String, kinds : Array[Int]) -> Unit {
+  self.nulls.set(key, kinds)
+}
+
+///|
+pub fn ParamIndex::null_rows(self : ParamIndex) -> Array[(String, Array[Int])] {
+  self.nulls.to_array()
+}
+
+///|
+pub fn ParamIndex::source_null(
+  self : ParamIndex,
+  owner : String,
+  name : String,
+  descriptor : String,
+) -> Array[Int]? {
+  self.nulls.get(owner + "\n" + name + "\n" + arg_descriptor(descriptor))
+}
+
+///|
+pub fn ParamIndex::rows(self : ParamIndex) -> Array[(String, Array[String])] {
+  self.by_key.to_array()
+}
+
+///|
+pub fn ParamIndex::lookup(
+  self : ParamIndex,
+  owner : String,
+  name : String,
+  descriptor : String,
+) -> Array[String]? {
+  self.by_key.get(owner + "\n" + name + "\n" + arg_descriptor(descriptor))
+}
+
+///|
+fn arg_descriptor(descriptor : String) -> String {
+  let chars = descriptor.to_array()
+  let buf = StringBuilder()
+  let mut i = 0
+  while i < chars.length() {
+    buf.write_char(chars[i])
+    if chars[i] == ')' {
+      break
+    }
+    i = i + 1
+  }
+  buf.to_string()
+}
+
+///|
+pub fn ParamIndex::add_source(self : ParamIndex, binary : String, text : String) -> Unit {
+  let found = scan_java(binary, text)
+  let mut i = 0
+  while i < found.length() {
+    let item = found[i]
+    let key = item.owner + "\n" + item.name + "\n" + item.descriptor
+    self.by_key.set(key, item.params)
+    let kinds : Array[Int] = [item.ret_null]
+    let mut j = 0
+    while j < item.param_null.length() {
+      kinds.push(item.param_null[j])
+      j = j + 1
+    }
+    self.nulls.set(key, kinds)
+    i = i + 1
+  }
+}
+
+///|
+fn scan_java(binary : String, text : String) -> Array[SrcMethod] {
+  let clean = strip_java_comments(text)
+  let chars = clean.to_array()
+  let pkg = read_package(clean)
+  let imports = read_imports(clean)
+  let out : Array[SrcMethod] = []
+  let mut i = 0
+  let mut brace = 0
+  let class_brace : Array[Int] = []
+  let class_names : Array[String] = []
+  let mut owner = binary
+  let mut pending = 0
+  while i < chars.length() {
+    let c = chars[i]
+    if c == '{' || c == ';' {
+      pending = 0
+      if c == '{' {
+        brace = brace + 1
+      }
+      i = i + 1
+    } else if c == '}' {
+      brace = brace - 1
+      while class_brace.length() > 0 && brace <= class_brace[class_brace.length() - 1] {
+        ignore(class_brace.pop())
+        ignore(class_names.pop())
+      }
+      owner = current_owner(binary, class_names)
+      i = i + 1
+    } else if c == '"' || c == '\'' {
+      i = skip_java_string(chars, i)
+    } else if c == '@' {
+      let ann = read_null_ann(chars, i)
+      if ann.0 != 0 {
+        pending = prefer_src_null(pending, ann.0)
+      }
+      i = ann.1
+    } else if is_ident_start(c) {
+      let ident = read_ident_at(chars, i)
+      let word = ident.0
+      i = ident.1
+      if word == "class" || word == "interface" || word == "enum" {
+        let next = skip_space(chars, i)
+        if next < chars.length() && is_ident_start(chars[next]) {
+          let id = read_ident_at(chars, next)
+          class_names.push(id.0)
+          class_brace.push(brace)
+          i = id.1
+          owner = current_owner(binary, class_names)
+        }
+      } else if class_brace.length() > 0 && brace == class_brace[class_brace.length() - 1] + 1 && !is_stmt_word(word) {
+        let next = skip_space(chars, i)
+        if next < chars.length() && chars[next] == '(' {
+          let parsed = parse_params(chars, next + 1, pkg, imports, binary, class_names)
+          if parsed.0 {
+            let stored = if class_names.length() > 0 && word == class_names[class_names.length() - 1] {
+              "<init>"
+            } else {
+              word
+            }
+            out.push({
+              owner,
+              name: stored,
+              descriptor: parsed.1,
+              params: parsed.2,
+              ret_null: pending,
+              param_null: parsed.4,
+            })
+            pending = 0
+          }
+          i = parsed.3
+        }
+      }
+    } else {
+      i = i + 1
+    }
+  }
+  out
+}
+
+///|
+fn current_owner(binary : String, names : Array[String]) -> String {
+  if names.length() == 0 {
+    return binary
+  }
+  let top = names[names.length() - 1]
+  if ends_with(binary, "/" + top) || ends_with(binary, "$" + top) || binary == top {
+    return binary
+  }
+  if names.length() == 1 {
+    binary + "$" + top
+  } else {
+    let buf = StringBuilder()
+    buf.write_string(binary)
+    let mut i = 1
+    while i < names.length() {
+      buf.write_char('$')
+      buf.write_string(names[i])
+      i = i + 1
+    }
+    buf.to_string()
+  }
+}
+
+///|
+fn is_stmt_word(word : String) -> Bool {
+  word == "if" ||
+  word == "for" ||
+  word == "while" ||
+  word == "switch" ||
+  word == "catch" ||
+  word == "synchronized" ||
+  word == "return" ||
+  word == "throw" ||
+  word == "new" ||
+  word == "else"
+}
+
+///|
+fn parse_params(
+  chars : Array[Char],
+  start : Int,
+  pkg : String,
+  imports : Array[String],
+  binary : String,
+  class_names : Array[String],
+) -> (Bool, String, Array[String], Int, Array[Int]) {
+  let names : Array[String] = []
+  let types : Array[String] = []
+  let nulls : Array[Int] = []
+  let mut i = start
+  let mut depth = 1
+  let mut angle = 0
+  let mut buf = StringBuilder()
+  while i < chars.length() && depth > 0 {
+    let c = chars[i]
+    if c == '(' {
+      depth = depth + 1
+      buf.write_char(c)
+      i = i + 1
+    } else if c == ')' && angle == 0 {
+      depth = depth - 1
+      if depth == 0 {
+        push_param(buf.to_string(), pkg, imports, binary, class_names, types, names, nulls)
+        i = i + 1
+        break
+      }
+      buf.write_char(c)
+      i = i + 1
+    } else if c == '<' {
+      angle = angle + 1
+      buf.write_char(c)
+      i = i + 1
+    } else if c == '>' && angle > 0 {
+      angle = angle - 1
+      buf.write_char(c)
+      i = i + 1
+    } else if c == ',' && depth == 1 && angle == 0 {
+      push_param(buf.to_string(), pkg, imports, binary, class_names, types, names, nulls)
+      buf = StringBuilder()
+      i = i + 1
+    } else {
+      buf.write_char(c)
+      i = i + 1
+    }
+  }
+  if names.length() != types.length() {
+    return (false, "", [], i, [])
+  }
+  let desc = StringBuilder()
+  desc.write_char('(')
+  let mut n = 0
+  while n < types.length() {
+    desc.write_string(types[n])
+    n = n + 1
+  }
+  desc.write_string(")")
+  (true, desc.to_string(), names, i, nulls)
+}
+
+///|
+fn push_param(
+  raw : String,
+  pkg : String,
+  imports : Array[String],
+  binary : String,
+  class_names : Array[String],
+  types : Array[String],
+  names : Array[String],
+  nulls : Array[Int],
+) -> Unit {
+  let text = trim(raw)
+  if text.length() == 0 {
+    return
+  }
+  let parts = split_param(text)
+  if parts.length() < 2 {
+    return
+  }
+  let pname = safe_ident(parts[parts.length() - 1])
+  let ty = join_type(parts, parts.length() - 1)
+  types.push(erase_type(ty, pkg, imports, binary, class_names))
+  names.push(pname)
+  nulls.push(param_null_kind(text))
+}
+
+///|
+fn join_type(parts : Array[String], end : Int) -> String {
+  let buf = StringBuilder()
+  let mut i = 0
+  while i < end {
+    if buf.length() > 0 {
+      buf.write_char(' ')
+    }
+    buf.write_string(parts[i])
+    i = i + 1
+  }
+  buf.to_string()
+}
+
+///|
+fn split_param(text : String) -> Array[String] {
+  let chars = text.to_array()
+  let out : Array[String] = []
+  let mut i = 0
+  while i < chars.length() {
+    if chars[i] == '@' {
+      i = skip_annotation(chars, i)
+    } else if is_ident_start(chars[i]) {
+      let id = read_ident_at(chars, i)
+      out.push(id.0)
+      i = id.1
+    } else if chars[i] == '[' || chars[i] == ']' || chars[i] == '.' {
+      let buf = StringBuilder()
+      while i < chars.length() && (chars[i] == '[' || chars[i] == ']' || chars[i] == '.') {
+        buf.write_char(chars[i])
+        i = i + 1
+      }
+      out.push(buf.to_string())
+    } else {
+      i = i + 1
+    }
+  }
+  out
+}
+
+///|
+fn erase_type(
+  raw : String,
+  pkg : String,
+  imports : Array[String],
+  binary : String,
+  class_names : Array[String],
+) -> String {
+  let chars = raw.to_array()
+  let mut dims = 0
+  let mut varargs = false
+  let buf = StringBuilder()
+  let mut i = 0
+  let mut angle = 0
+  while i < chars.length() {
+    if chars[i] == '<' {
+      angle = angle + 1
+    } else if chars[i] == '>' && angle > 0 {
+      angle = angle - 1
+    } else if angle == 0 && chars[i] == '[' {
+      dims = dims + 1
+    } else if angle == 0 && chars[i] == '.' && i + 2 < chars.length() && chars[i + 1] == '.' && chars[i + 2] == '.' {
+      varargs = true
+      i = i + 2
+    } else if angle == 0 {
+      buf.write_char(chars[i])
+    }
+    i = i + 1
+  }
+  if varargs {
+    dims = dims + 1
+  }
+  let base = trim(buf.to_string())
+  let erased = erase_base(base, pkg, imports, binary, class_names)
+  let out = StringBuilder()
+  let mut d = 0
+  while d < dims {
+    out.write_char('[')
+    d = d + 1
+  }
+  out.write_string(erased)
+  out.to_string()
+}
+
+///|
+fn erase_base(
+  base : String,
+  pkg : String,
+  imports : Array[String],
+  binary : String,
+  class_names : Array[String],
+) -> String {
+  if base == "boolean" || base == "byte" || base == "char" || base == "short" || base == "int" || base == "long" || base == "float" || base == "double" || base == "void" {
+    if base == "boolean" {
+      "Z"
+    } else if base == "byte" {
+      "B"
+    } else if base == "char" {
+      "C"
+    } else if base == "short" {
+      "S"
+    } else if base == "int" {
+      "I"
+    } else if base == "long" {
+      "J"
+    } else if base == "float" {
+      "F"
+    } else if base == "double" {
+      "D"
+    } else {
+      "V"
+    }
+  } else {
+    "L" + java_binary_name(base, pkg, imports, binary, class_names) + ";"
+  }
+}
+
+///|
+fn java_binary_name(
+  name : String,
+  pkg : String,
+  imports : Array[String],
+  binary : String,
+  class_names : Array[String],
+) -> String {
+  if name.contains(".") {
+    return dots_to_slashes(name)
+  }
+  let mut i = 0
+  while i < imports.length() {
+    let item = imports[i]
+    if ends_with(item, "." + name) {
+      return dots_to_slashes(item)
+    }
+    i = i + 1
+  }
+  if class_names.length() > 0 && name == class_names[class_names.length() - 1] {
+    return current_owner(binary, class_names)
+  }
+  let mut inner = false
+  i = 0
+  while i < class_names.length() {
+    if class_names[i] == name {
+      inner = true
+    }
+    i = i + 1
+  }
+  if inner || name == "BufferType" {
+    return binary + "$" + name
+  }
+  if pkg != "" && name != "String" && name != "Object" && name != "CharSequence" && name != "Class" {
+    return dots_to_slashes(pkg) + "/" + name
+  }
+  "java/lang/" + name
+}
+
+///|
+fn read_package(text : String) -> String {
+  let chars = text.to_array()
+  let mut i = 0
+  while i < chars.length() {
+    if is_ident_start(chars[i]) {
+      let id = read_ident_at(chars, i)
+      if id.0 == "package" {
+        let rest = skip_space(chars, id.1)
+        let buf = StringBuilder()
+        let mut j = rest
+        while j < chars.length() && chars[j] != ';' {
+          buf.write_char(chars[j])
+          j = j + 1
+        }
+        return trim(buf.to_string())
+      }
+      i = id.1
+    } else {
+      i = i + 1
+    }
+  }
+  ""
+}
+
+///|
+fn read_imports(text : String) -> Array[String] {
+  let chars = text.to_array()
+  let out : Array[String] = []
+  let mut i = 0
+  while i < chars.length() {
+    if is_ident_start(chars[i]) {
+      let id = read_ident_at(chars, i)
+      if id.0 == "import" {
+        let rest = skip_space(chars, id.1)
+        let buf = StringBuilder()
+        let mut j = rest
+        while j < chars.length() && chars[j] != ';' {
+          if chars[j] != ' ' {
+            buf.write_char(chars[j])
+          }
+          j = j + 1
+        }
+        let line = buf.to_string()
+        if !ends_with(line, ".*") && !starts_with(line, "static ") {
+          out.push(line)
+        }
+      }
+      i = id.1
+    } else {
+      i = i + 1
+    }
+  }
+  out
+}
+
+///|
+fn strip_java_comments(text : String) -> String {
+  let chars = text.to_array()
+  let buf = StringBuilder()
+  let mut i = 0
+  while i < chars.length() {
+    if chars[i] == '/' && i + 1 < chars.length() && chars[i + 1] == '/' {
+      while i < chars.length() && chars[i] != '\n' {
+        i = i + 1
+      }
+    } else if chars[i] == '/' && i + 1 < chars.length() && chars[i + 1] == '*' {
+      i = i + 2
+      while i + 1 < chars.length() && !(chars[i] == '*' && chars[i + 1] == '/') {
+        i = i + 1
+      }
+      i = i + 2
+    } else if chars[i] == '"' || chars[i] == '\'' {
+      let end = skip_java_string(chars, i)
+      while i < end && i < chars.length() {
+        buf.write_char(chars[i])
+        i = i + 1
+      }
+    } else {
+      buf.write_char(chars[i])
+      i = i + 1
+    }
+  }
+  buf.to_string()
+}
+
+///|
+fn skip_java_string(chars : Array[Char], start : Int) -> Int {
+  let quote = chars[start]
+  let mut i = start + 1
+  while i < chars.length() {
+    if chars[i] == '\\' {
+      i = i + 2
+    } else if chars[i] == quote {
+      return i + 1
+    } else {
+      i = i + 1
+    }
+  }
+  i
+}
+
+///|
+fn prefer_src_null(have : Int, next : Int) -> Int {
+  if next == 2 || have == 0 {
+    next
+  } else {
+    have
+  }
+}
+
+///|
+fn ann_kind(name : String) -> Int {
+  if name == "NonNull" || name == "RecentlyNonNull" {
+    1
+  } else if name == "Nullable" || name == "RecentlyNullable" {
+    2
+  } else {
+    0
+  }
+}
+
+///|
+fn read_null_ann(chars : Array[Char], start : Int) -> (Int, Int) {
+  let mut i = start + 1
+  let buf = StringBuilder()
+  while i < chars.length() && (is_ident_char(chars[i]) || chars[i] == '.') {
+    buf.write_char(chars[i])
+    i = i + 1
+  }
+  let full = buf.to_string()
+  let leaf = type_leaf(full)
+  let next = skip_space(chars, i)
+  if next < chars.length() && chars[next] == '(' {
+    i = skip_annotation(chars, start)
+  }
+  (ann_kind(leaf), i)
+}
+
+///|
+fn param_null_kind(text : String) -> Int {
+  let chars = text.to_array()
+  let mut kind = 0
+  let mut i = 0
+  while i < chars.length() {
+    if chars[i] == '@' {
+      let ann = read_null_ann(chars, i)
+      if ann.0 != 0 {
+        kind = prefer_src_null(kind, ann.0)
+      }
+      i = ann.1
+    } else {
+      i = i + 1
+    }
+  }
+  kind
+}
+
+///|
+fn skip_annotation(chars : Array[Char], start : Int) -> Int {
+  let mut i = start + 1
+  while i < chars.length() && (is_ident_char(chars[i]) || chars[i] == '.') {
+    i = i + 1
+  }
+  let next = skip_space(chars, i)
+  if next < chars.length() && chars[next] == '(' {
+    let mut depth = 0
+    i = next
+    while i < chars.length() {
+      if chars[i] == '(' {
+        depth = depth + 1
+      } else if chars[i] == ')' {
+        depth = depth - 1
+        if depth == 0 {
+          return i + 1
+        }
+      }
+      i = i + 1
+    }
+  }
+  i
+}
+
+///|
+fn skip_space(chars : Array[Char], start : Int) -> Int {
+  let mut i = start
+  while i < chars.length() {
+    let c = chars[i]
+    if c == ' ' || c == '\t' || c == '\n' || c == '\r' {
+      i = i + 1
+    } else {
+      break
+    }
+  }
+  i
+}
+
+///|
+fn read_ident_at(chars : Array[Char], start : Int) -> (String, Int) {
+  let buf = StringBuilder()
+  let mut i = start
+  while i < chars.length() && is_ident_char(chars[i]) {
+    buf.write_char(chars[i])
+    i = i + 1
+  }
+  (buf.to_string(), i)
+}
+
+///|
+fn is_ident_start(c : Char) -> Bool {
+  (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c == '_' || c == '$'
+}
+
+///|
+fn is_ident_char(c : Char) -> Bool {
+  is_ident_start(c) || (c >= '0' && c <= '9')
+}
+
+///|
+pub fn safe_ident(name : String) -> String {
+  let bare = snake(name)
+  if is_moon_keyword(bare) {
+    bare + "_"
+  } else {
+    bare
+  }
+}
+
+///|
+fn is_moon_keyword(name : String) -> Bool {
+  name == "type" ||
+  name == "self" ||
+  name == "match" ||
+  name == "if" ||
+  name == "else" ||
+  name == "while" ||
+  name == "for" ||
+  name == "loop" ||
+  name == "break" ||
+  name == "continue" ||
+  name == "return" ||
+  name == "fn" ||
+  name == "let" ||
+  name == "mut" ||
+  name == "pub" ||
+  name == "priv" ||
+  name == "struct" ||
+  name == "enum" ||
+  name == "trait" ||
+  name == "impl" ||
+  name == "raise" ||
+  name == "try" ||
+  name == "catch" ||
+  name == "test" ||
+  name == "async" ||
+  name == "await" ||
+  name == "true" ||
+  name == "false" ||
+  name == "as" ||
+  name == "is" ||
+  name == "and" ||
+  name == "or" ||
+  name == "not" ||
+  name == "where" ||
+  name == "local" ||
+  name == "include" ||
+  name == "use" ||
+  name == "in" ||
+  name == "super" ||
+  name == "package" ||
+  name == "import" ||
+  name == "extern" ||
+  name == "const" ||
+  name == "default" ||
+  name == "args" ||
+  name == "to_string" ||
+  name == "output" ||
+  name == "equal" ||
+  name == "hash" ||
+  name == "hash_combine" ||
+  name == "not_equal" ||
+  name == "resume" ||
+  name == "yield" ||
+  name == "extend" ||
+  name == "namespace" ||
+  name == "method" ||
+  name == "opaque"
+}
+
+///|
+fn StringBuilder::length(self : StringBuilder) -> Int {
+  self.to_string().length()
+}

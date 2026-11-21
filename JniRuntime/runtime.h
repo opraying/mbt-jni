@@ -1,0 +1,48 @@
+#ifndef JNI_RUNTIME_H
+#define JNI_RUNTIME_H
+
+#include <jni.h>
+#include <stdint.h>
+
+/* Remember the VM. Call once from the Java entry, before promote/init. */
+void jni_bind_vm(JNIEnv *env);
+
+/* Bind JNIEnv for this thread. MoonBit calls use it; they do not take env. */
+void jni_env_enter(JNIEnv *env);
+void jni_env_leave(void);
+
+/* Capture the app ClassLoader from an Activity or Application. */
+void jni_bind_app(JNIEnv *env, jobject context);
+
+/* Rethrow a stashed unchecked exception into Java, then clear the thread env. */
+void jni_entry_exit(JNIEnv *env);
+
+/* Local ref -> MoonBit JObject (global ref + external object). */
+void *jni_promote(JNIEnv *env, jobject local);
+
+/* MoonBit's RC is single-threaded. Entries hold the lock; Java calls release it. */
+void jni_gil_enter(void);
+void jni_gil_exit(void);
+int32_t jni_gil_release(void);
+void jni_gil_restore(int32_t token);
+void jni_gil_restore_ptr(int32_t *token);
+int32_t jni_gil_hold(void);
+void jni_gil_unhold(int32_t acquired);
+void jni_gil_unhold_ptr(int32_t *acquired);
+
+#define JNI_GIL_RELEASE_SCOPE                                                  \
+  int32_t jni_gil_tok_ __attribute__((cleanup(jni_gil_restore_ptr), unused)) = \
+      jni_gil_release()
+#define JNI_GIL_HOLD_SCOPE                                                     \
+  int32_t jni_gil_acq_ __attribute__((cleanup(jni_gil_unhold_ptr), unused)) =  \
+      jni_gil_hold()
+
+void jni_leave_native(void);
+void jni_capture_exception(void *env);
+void *jni_current_env(void);
+int32_t jni_in_native(void);
+void *jni_app_loader(void);
+int32_t jni_live_globals(void);
+void jni_register_natives(JavaVM *vm);
+
+#endif

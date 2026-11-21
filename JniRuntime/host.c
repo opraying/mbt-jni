@@ -1,0 +1,523 @@
+#include <stdint.h>
+#include <stdlib.h>
+
+#include "moonbit.h"
+
+typedef void (*host_fn)(void *closure);
+
+static host_fn g_life_invoke;
+static void *g_life_closure;
+static int32_t g_life_kind;
+static void *g_life_self;
+static int32_t g_host_handles;
+static int g_runtime_ready;
+
+#define ADAPTER_CAP 32
+
+typedef struct {
+  host_fn invoke;
+  void *closure;
+} adapter_slot_t;
+
+static adapter_slot_t g_adapters[ADAPTER_CAP];
+static int32_t g_adapter_op;
+static int32_t g_adapter_index;
+static void *g_adapter_args[2];
+static int32_t g_adapter_i32;
+static int64_t g_adapter_i64;
+static void *g_adapter_obj;
+
+void jni_mark_runtime_ready(void) { g_runtime_ready = 1; }
+
+int32_t jni_host_handles(void) { return g_host_handles; }
+
+int32_t jni_life_kind(void) { return g_life_kind; }
+
+void *jni_life_self(void) { return g_life_self; }
+
+void jni_set_life(host_fn invoke, void *closure) {
+  if (g_life_closure != NULL) {
+    moonbit_decref(g_life_closure);
+    g_host_handles -= 1;
+  }
+  if (closure != NULL) {
+    moonbit_incref(closure);
+    g_host_handles += 1;
+  }
+  g_life_invoke = invoke;
+  g_life_closure = closure;
+}
+
+int32_t jni_adapter_op(void) { return g_adapter_op; }
+
+int32_t jni_adapter_index(void) { return g_adapter_index; }
+
+void *jni_adapter_arg(int32_t index) {
+  if (index < 0 || index > 1) {
+    return NULL;
+  }
+  return g_adapter_args[index];
+}
+
+void jni_adapter_set_i32(int32_t value) { g_adapter_i32 = value; }
+
+void jni_adapter_set_i64(int64_t value) { g_adapter_i64 = value; }
+
+static void host_keep_return(void *value);
+
+void jni_adapter_set_obj(void *value) { host_keep_return(value); }
+
+static adapter_slot_t *adapter_at(int64_t handle) {
+  void *closure = (void *)(intptr_t)handle;
+  int i;
+  if (closure == NULL) {
+    return NULL;
+  }
+  for (i = 0; i < ADAPTER_CAP; i++) {
+    if (g_adapters[i].closure == closure) {
+      return &g_adapters[i];
+    }
+  }
+  return NULL;
+}
+
+static void release_adapter_handle(int64_t handle) {
+  adapter_slot_t *slot = adapter_at(handle);
+  if (slot == NULL) {
+    return;
+  }
+  if (slot->closure != NULL) {
+    moonbit_decref(slot->closure);
+    g_host_handles -= 1;
+  }
+  slot->closure = NULL;
+  slot->invoke = NULL;
+}
+
+int64_t jni_pin_adapter(host_fn invoke, void *closure) {
+  int i;
+  if (closure == NULL) {
+    return 0;
+  }
+  for (i = 0; i < ADAPTER_CAP; i++) {
+    if (g_adapters[i].closure == NULL) {
+      moonbit_incref(closure);
+      g_host_handles += 1;
+      g_adapters[i].invoke = invoke;
+      g_adapters[i].closure = closure;
+      return (int64_t)(intptr_t)closure;
+    }
+  }
+  return 0;
+}
+
+#ifdef __ANDROID__
+
+#include "runtime.h"
+
+extern uint64_t jni_object_peer(void *external);
+extern void moonbit_init(void);
+
+static jobject peer(void *external) {
+  return (jobject)(uintptr_t)jni_object_peer(external);
+}
+
+static void ensure_moonbit(void) {
+  if (g_runtime_ready) {
+    return;
+  }
+  moonbit_init();
+  g_runtime_ready = 1;
+}
+
+static void call_life(JNIEnv *env, int32_t kind, jobject activity) {
+  int nested = jni_in_native();
+  if (!nested) {
+    jni_env_enter(env);
+  }
+  ensure_moonbit();
+  {
+    JNI_GIL_HOLD_SCOPE;
+    g_life_kind = kind;
+    if (activity == NULL) {
+      g_life_self = NULL;
+    } else {
+      jobject copy = (*env)->NewLocalRef(env, activity);
+      g_life_self = jni_promote(env, copy);
+    }
+    if (g_life_invoke != NULL) {
+      g_life_invoke(g_life_closure);
+    }
+    g_life_self = NULL;
+  }
+  // The life closure is process-scoped. A configuration change destroys this
+  // Activity and creates another one; dropping the closure here leaves the
+  // new onCreate with nothing to call.
+  if (!nested) {
+    jni_entry_exit(env);
+  }
+}
+
+static jfieldID handle_field(JNIEnv *env, jobject obj) {
+  jclass cls = (*env)->GetObjectClass(env, obj);
+  jfieldID fid = (*env)->GetFieldID(env, cls, "handle", "J");
+  (*env)->DeleteLocalRef(env, cls);
+  return fid;
+}
+
+static jlong load_handle(JNIEnv *env, jobject obj) {
+  jfieldID fid = handle_field(env, obj);
+  jlong handle = 0;
+  if (fid != NULL) {
+    handle = (*env)->GetLongField(env, obj, fid);
+  }
+  if (handle == 0 && g_life_closure != NULL) {
+    handle = (jlong)(intptr_t)g_life_closure;
+    if (fid != NULL) {
+      (*env)->SetLongField(env, obj, fid, handle);
+    }
+  }
+  return handle;
+}
+
+static void Java_nCreate(JNIEnv *env, jclass cls, jlong handle, jobject self,
+                          jobject bundle) {
+  (void)cls;
+  (void)handle;
+  (void)bundle;
+  load_handle(env, self);
+  call_life(env, 0, self);
+}
+
+static void Java_nStart(JNIEnv *env, jclass cls, jlong handle, jobject self) {
+  (void)cls;
+  (void)handle;
+  load_handle(env, self);
+  call_life(env, 1, self);
+}
+
+static void Java_nResume(JNIEnv *env, jclass cls, jlong handle, jobject self) {
+  (void)cls;
+  (void)handle;
+  load_handle(env, self);
+  call_life(env, 2, self);
+}
+
+static void Java_nPause(JNIEnv *env, jclass cls, jlong handle, jobject self) {
+  (void)cls;
+  (void)handle;
+  load_handle(env, self);
+  call_life(env, 3, self);
+}
+
+static void Java_nStop(JNIEnv *env, jclass cls, jlong handle, jobject self) {
+  (void)cls;
+  (void)handle;
+  load_handle(env, self);
+  call_life(env, 4, self);
+}
+
+static void Java_nDestroy(JNIEnv *env, jclass cls, jlong handle, jobject self) {
+  jfieldID fid;
+  (void)cls;
+  (void)handle;
+  call_life(env, 5, self);
+  fid = handle_field(env, self);
+  if (fid != NULL) {
+    (*env)->SetLongField(env, self, fid, 0);
+  }
+}
+
+static void Java_nConfig(JNIEnv *env, jclass cls, jlong handle, jobject self,
+                          jobject config) {
+  (void)cls;
+  (void)handle;
+  (void)config;
+  load_handle(env, self);
+  call_life(env, 6, self);
+}
+
+static void Java_nBack(JNIEnv *env, jclass cls, jlong handle, jobject self) {
+  (void)cls;
+  (void)handle;
+  load_handle(env, self);
+  call_life(env, 7, self);
+}
+
+static void call_adapter(int64_t handle, int32_t op, int32_t index, jobject a, jobject b) {
+  adapter_slot_t *slot = adapter_at(handle);
+  g_adapter_op = op;
+  g_adapter_index = index;
+  g_adapter_args[0] = a;
+  g_adapter_args[1] = b;
+  g_adapter_i32 = 0;
+  g_adapter_i64 = 0;
+  g_adapter_obj = NULL;
+  if (slot != NULL && slot->invoke != NULL) {
+    JNI_GIL_HOLD_SCOPE;
+    slot->invoke(slot->closure);
+  }
+}
+
+static jint Java_nCount(JNIEnv *env, jclass cls, jlong handle) {
+  int nested;
+  (void)cls;
+  nested = jni_in_native();
+  if (!nested) {
+    jni_env_enter(env);
+  }
+  call_adapter(handle, 0, 0, NULL, NULL);
+  if (!nested) {
+    jni_entry_exit(env);
+  }
+  return g_adapter_i32;
+}
+
+static jobject g_return_global;
+
+static void host_keep_return(void *value) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  if (env != NULL && g_return_global != NULL) {
+    (*env)->DeleteGlobalRef(env, g_return_global);
+    g_return_global = NULL;
+  }
+  if (env == NULL || value == NULL) {
+    return;
+  }
+  {
+    jobject global = peer(value);
+    if (global != NULL) {
+      g_return_global = (*env)->NewGlobalRef(env, global);
+    }
+  }
+}
+
+static jobject take_obj(JNIEnv *env) {
+  jobject local = NULL;
+  if (g_return_global != NULL) {
+    local = (*env)->NewLocalRef(env, g_return_global);
+    (*env)->DeleteGlobalRef(env, g_return_global);
+    g_return_global = NULL;
+  }
+  return local;
+}
+
+static jobject Java_nItem(JNIEnv *env, jclass cls, jlong handle, jint index) {
+  int nested;
+  jobject local;
+  (void)cls;
+  nested = jni_in_native();
+  if (!nested) {
+    jni_env_enter(env);
+  }
+  call_adapter(handle, 1, index, NULL, NULL);
+  local = take_obj(env);
+  if (!nested) {
+    jni_entry_exit(env);
+  }
+  return local;
+}
+
+static jlong Java_nItemId(JNIEnv *env, jclass cls, jlong handle, jint index) {
+  int nested;
+  (void)cls;
+  nested = jni_in_native();
+  if (!nested) {
+    jni_env_enter(env);
+  }
+  call_adapter(handle, 2, index, NULL, NULL);
+  if (!nested) {
+    jni_entry_exit(env);
+  }
+  return g_adapter_i64;
+}
+
+static jobject Java_nView(JNIEnv *env, jclass cls, jlong handle, jint index,
+                           jobject convert, jobject parent) {
+  int nested;
+  jobject local;
+  void *a;
+  void *b;
+  (void)cls;
+  nested = jni_in_native();
+  if (!nested) {
+    jni_env_enter(env);
+  }
+  a = NULL;
+  b = NULL;
+  if (convert != NULL) {
+    a = jni_promote(env, (*env)->NewLocalRef(env, convert));
+  }
+  if (parent != NULL) {
+    b = jni_promote(env, (*env)->NewLocalRef(env, parent));
+  }
+  call_adapter(handle, 3, index, a, b);
+  local = take_obj(env);
+  if (!nested) {
+    jni_entry_exit(env);
+  }
+  return local;
+}
+
+static jint Java_plain(JNIEnv *env, jclass cls) {
+  (void)env;
+  (void)cls;
+  return 7;
+}
+
+static jint Java_fast(JNIEnv *env, jclass cls) {
+  (void)env;
+  (void)cls;
+  return 7;
+}
+
+static int add_natives(JNIEnv *env, const char *slash, const char *dotted,
+                        JNINativeMethod *methods, int n) {
+  jclass cls;
+  jobject loader;
+  (void)dotted;
+  cls = (*env)->FindClass(env, slash);
+  if (cls == NULL) {
+    if ((*env)->ExceptionCheck(env)) {
+      (*env)->ExceptionClear(env);
+    }
+    loader = (jobject)jni_app_loader();
+    if (loader == NULL) {
+      return 0;
+    }
+    {
+      jclass loader_cls = (*env)->GetObjectClass(env, loader);
+      jmethodID mid = (*env)->GetMethodID(
+          env, loader_cls, "loadClass", "(Ljava/lang/String;)Ljava/lang/Class;");
+      jstring name = (*env)->NewStringUTF(env, dotted);
+      cls = (jclass)(*env)->CallObjectMethod(env, loader, mid, name);
+      (*env)->DeleteLocalRef(env, name);
+      (*env)->DeleteLocalRef(env, loader_cls);
+      if ((*env)->ExceptionCheck(env)) {
+        (*env)->ExceptionClear(env);
+        return 0;
+      }
+    }
+  }
+  if (cls == NULL) {
+    return 0;
+  }
+  if ((*env)->RegisterNatives(env, cls, methods, n) != 0) {
+    (*env)->ExceptionClear(env);
+    (*env)->DeleteLocalRef(env, cls);
+    return 0;
+  }
+  (*env)->DeleteLocalRef(env, cls);
+  return 1;
+}
+
+void jni_register_host(JNIEnv *env) {
+  JNINativeMethod life[8];
+  JNINativeMethod adapt[4];
+  JNINativeMethod bench[2];
+  life[0].name = "nCreate";
+  life[0].signature = "(JLmbt/runtime/MbtActivity;Landroid/os/Bundle;)V";
+  life[0].fnPtr = (void *)Java_nCreate;
+  life[1].name = "nStart";
+  life[1].signature = "(JLmbt/runtime/MbtActivity;)V";
+  life[1].fnPtr = (void *)Java_nStart;
+  life[2].name = "nResume";
+  life[2].signature = "(JLmbt/runtime/MbtActivity;)V";
+  life[2].fnPtr = (void *)Java_nResume;
+  life[3].name = "nPause";
+  life[3].signature = "(JLmbt/runtime/MbtActivity;)V";
+  life[3].fnPtr = (void *)Java_nPause;
+  life[4].name = "nStop";
+  life[4].signature = "(JLmbt/runtime/MbtActivity;)V";
+  life[4].fnPtr = (void *)Java_nStop;
+  life[5].name = "nDestroy";
+  life[5].signature = "(JLmbt/runtime/MbtActivity;)V";
+  life[5].fnPtr = (void *)Java_nDestroy;
+  life[6].name = "nConfig";
+  life[6].signature =
+      "(JLmbt/runtime/MbtActivity;Landroid/content/res/Configuration;)V";
+  life[6].fnPtr = (void *)Java_nConfig;
+  life[7].name = "nBack";
+  life[7].signature = "(JLmbt/runtime/MbtActivity;)V";
+  life[7].fnPtr = (void *)Java_nBack;
+  add_natives(env, "mbt/runtime/MbtActivity", "mbt.runtime.MbtActivity", life, 8);
+  adapt[0].name = "nCount";
+  adapt[0].signature = "(J)I";
+  adapt[0].fnPtr = (void *)Java_nCount;
+  adapt[1].name = "nItem";
+  adapt[1].signature = "(JI)Ljava/lang/Object;";
+  adapt[1].fnPtr = (void *)Java_nItem;
+  adapt[2].name = "nItemId";
+  adapt[2].signature = "(JI)J";
+  adapt[2].fnPtr = (void *)Java_nItemId;
+  adapt[3].name = "nView";
+  adapt[3].signature =
+      "(JILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;";
+  adapt[3].fnPtr = (void *)Java_nView;
+  add_natives(env, "mbt/runtime/MbtAdapter", "mbt.runtime.MbtAdapter", adapt, 4);
+  bench[0].name = "plain";
+  bench[0].signature = "()I";
+  bench[0].fnPtr = (void *)Java_plain;
+  bench[1].name = "fast";
+  bench[1].signature = "()I";
+  bench[1].fnPtr = (void *)Java_fast;
+  add_natives(env, "mbt/runtime/MbtBench", "mbt.runtime.MbtBench", bench, 2);
+}
+
+void *jni_new_adapter(int64_t handle) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jclass cls;
+  jmethodID init;
+  jobject obj;
+  if (env == NULL) {
+    return NULL;
+  }
+  cls = (*env)->FindClass(env, "mbt/runtime/MbtAdapter");
+  if (cls == NULL) {
+    if ((*env)->ExceptionCheck(env)) {
+      (*env)->ExceptionClear(env);
+    }
+    return NULL;
+  }
+  init = (*env)->GetMethodID(env, cls, "<init>", "(J)V");
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    obj = (*env)->NewObject(env, cls, init, (jlong)handle);
+    if ((*env)->ExceptionCheck(env)) {
+      jni_capture_exception(env);
+      (*env)->DeleteLocalRef(env, cls);
+      return NULL;
+    }
+  }
+  (*env)->DeleteLocalRef(env, cls);
+  return jni_promote(env, obj);
+}
+
+void jni_release_adapter(void *adapter) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jfieldID fid;
+  jlong handle = 0;
+  if (env != NULL && adapter != NULL) {
+    fid = handle_field(env, peer(adapter));
+    if (fid != NULL) {
+      handle = (*env)->GetLongField(env, peer(adapter), fid);
+      (*env)->SetLongField(env, peer(adapter), fid, 0);
+    }
+  }
+  release_adapter_handle(handle);
+}
+
+#else
+
+void jni_register_host(void *env) { (void)env; }
+
+void *jni_new_adapter(int64_t handle) {
+  (void)handle;
+  return NULL;
+}
+
+void jni_release_adapter(void *adapter) { (void)adapter; }
+
+static void host_keep_return(void *value) { (void)value; }
+
+#endif

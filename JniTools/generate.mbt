@@ -1,0 +1,1589 @@
+///|
+let emit_schema : String = "6c-1"
+
+///|
+#borrow(path)
+extern "C" fn jni_read_file(path : String) -> Bytes = "jni_read_file"
+
+///|
+#borrow(path, text)
+extern "C" fn jni_write_text(path : String, text : String) -> Unit = "jni_write_text"
+
+///|
+#borrow(path)
+extern "C" fn jni_mkdir(path : String) -> Int = "jni_mkdir"
+
+///|
+#borrow(target, linkpath)
+extern "C" fn jni_symlink(target : String, linkpath : String) -> Int = "jni_symlink"
+
+///|
+#borrow(path)
+extern "C" fn jni_file_fp(path : String) -> String = "jni_file_fp"
+
+///|
+extern "C" fn jni_now_ms() -> Int64 = "jni_now_ms"
+
+///|
+#borrow(root)
+extern "C" fn jni_sources_fp(root : String) -> String = "jni_sources_fp"
+
+///|
+#borrow(key)
+extern "C" fn jni_getenv(key : String) -> String = "jni_getenv"
+
+///|
+priv struct GenRequest {
+  packages : Array[String]
+  with_deps : Bool
+  jobs : Int
+  merge_scc : Bool
+  jar_path : String
+  null_report : Bool
+}
+
+///|
+pub fn run_generate(argv : Array[String]) -> Int {
+  let mut ai = 0
+  while ai < argv.length() {
+    if argv[ai] == "--readmes" {
+      println("readmes " + write_sdk_readmes().to_string())
+      return 0
+    }
+    ai = ai + 1
+  }
+  let started = jni_now_ms()
+  let req = parse_gen_args(argv)
+  if req.packages.length() == 0 {
+    println("usage: moon run JniTools -- generate [Pkg...] [--with-deps] [-j N]")
+    return 1
+  }
+  let jar = if req.jar_path == "" {
+    android_jar_path()
+  } else {
+    req.jar_path
+  }
+  let fp = jni_file_fp(jar)
+  if fp == "" {
+    println("generate: cannot read " + jar)
+    return 1
+  }
+  let config = load_repo_config()
+  let stamp = fp + "\n" + emit_schema + "\n" + config_key(config) + "\n" + join_args(req)
+  let stamp_path = "generated/.run-stamp"
+  let previous = text_of(jni_read_file(stamp_path))
+  if previous == stamp {
+    let elapsed = jni_now_ms() - started
+    println("generate hot " + elapsed.to_string() + " ms (stamp hit, " + req.packages.length().to_string() + " packages)")
+    return 0
+  }
+  match open_index(req.jar_path) {
+    None => {
+      println("generate: cannot open " + jar)
+      return 1
+    }
+    Some(index) => {
+      let t_open = jni_now_ms()
+      let api = ApiDb::parse(text_of(jni_read_file(sdk_api_xml())))
+      let t_api = jni_now_ms()
+      let full = req.packages
+      let sources = sources_root()
+      if req.with_deps {
+        expand_deps(index, api, config, full)
+      }
+      if req.merge_scc {
+        apply_merge(config)
+      }
+      apply_auto_layers(index, config, full)
+      let t_deps = jni_now_ms()
+      let groups = group_outputs(full, config)
+      println(
+        "profile open=" +
+        (t_open - started).to_string() +
+        " api=" +
+        (t_api - t_open).to_string() +
+        " deps=" +
+        (t_deps - t_api).to_string() +
+        " groups=" +
+        groups.length().to_string(),
+      )
+      set_resolve_stamp(emit_schema + "\n" + config_key(config))
+      let t_params = jni_now_ms()
+      let params = cached_params(index, sources, full, req.jobs)
+      println("profile params " + (jni_now_ms() - t_params).to_string())
+      if req.null_report {
+        report_nulls(index, api, config, params)
+        return 0
+      }
+      let failed = emit_groups(index, api, config, params, groups, req.jobs)
+      if failed {
+        println("generate: a worker failed")
+        return 1
+      }
+      let refs = read_worker_refs(groups, config)
+      let t_shell = jni_now_ms()
+      emit_shells(index, config, full, refs)
+      println("profile shells " + (jni_now_ms() - t_shell).to_string())
+      mkdir_p("generated")
+      write_text(stamp_path, stamp)
+      let elapsed = jni_now_ms() - started
+      println("generate cold " + elapsed.to_string() + " ms packages=" + full.length().to_string() + " shells=" + refs.length().to_string() + " jobs=" + req.jobs.to_string())
+      return 0
+    }
+  }
+}
+
+///|
+fn parse_gen_args(argv : Array[String]) -> GenRequest {
+  let packages : Array[String] = []
+  let mut with_deps = false
+  let mut jobs = 0
+  let mut merge_scc = false
+  let mut jar_path = ""
+  let mut null_report = false
+  let mut i = 0
+  let mut seen = false
+  while i < argv.length() {
+    let arg = argv[i]
+    if arg == "generate" {
+      seen = true
+    } else if seen && arg == "--with-deps" {
+      with_deps = true
+    } else if seen && arg == "--merge-scc" {
+      merge_scc = true
+    } else if seen && arg == "--null-report" {
+      null_report = true
+    } else if seen && arg == "--jar" && i + 1 < argv.length() {
+      jar_path = argv[i + 1]
+      i = i + 1
+    } else if seen && arg == "-j" && i + 1 < argv.length() {
+      jobs = parse_toml_int(argv[i + 1], 1)
+      i = i + 1
+    } else if seen && !starts_with(arg, "-") {
+      packages.push(pkg_alias(arg))
+    }
+    i = i + 1
+  }
+  if jobs < 1 {
+    jobs = jni_cpu_count()
+  }
+  { packages, with_deps, jobs, merge_scc, jar_path, null_report }
+}
+
+///|
+extern "C" fn jni_cpu_count() -> Int = "jni_cpu_count"
+
+///|
+extern "C" fn jni_fork() -> Int = "jni_fork"
+
+///|
+extern "C" fn jni_waitpid(pid : Int) -> Int = "jni_waitpid"
+
+///|
+extern "C" fn jni_exit_now(code : Int) -> Unit = "jni_exit_now"
+
+///|
+fn open_index(jar_path : String) -> ClassIndex? {
+  if jar_path == "" {
+    return ClassIndex::open(android_jar_path())
+  }
+  match open_codegen_jar(jar_path) {
+    None => None
+    Some(primary) =>
+      match ClassIndex::open(android_jar_path()) {
+        None => Some(primary)
+        Some(extra) => Some(primary.with_fallback(extra))
+      }
+  }
+}
+
+///|
+fn open_codegen_jar(path : String) -> ClassIndex? {
+  if ends_with(path, ".aar") {
+    match Jar::open_path(path) {
+      None => None
+      Some(aar) =>
+        match aar.nested("classes.jar") {
+          None => None
+          Some(inner) => Some(ClassIndex::from_jar(inner))
+        }
+    }
+  } else {
+    ClassIndex::open(path)
+  }
+}
+
+///|
+fn pkg_alias(name : String) -> String {
+  if starts_with(name, "jni/") {
+    slice_between(name, 4, name.length())
+  } else {
+    name
+  }
+}
+
+///|
+fn tier_pkg(pkg_name : String) -> String? {
+  if pkg_name == "JavaLang" {
+    Some("java/lang")
+  } else if pkg_name == "AndroidOs" {
+    Some("android/os")
+  } else if pkg_name == "AndroidContent" {
+    Some("android/content")
+  } else if pkg_name == "AndroidView" {
+    Some("android/view")
+  } else if pkg_name == "AndroidWidget" {
+    Some("android/widget")
+  } else if pkg_name == "AndroidApp" {
+    Some("android/app")
+  } else if pkg_name == "AndroidGraphics" {
+    Some("android/graphics")
+  } else if pkg_name == "AndroidUtil" {
+    Some("android/util")
+  } else if pkg_name == "JavaUtil" {
+    Some("java/util")
+  } else if pkg_name == "AndroidText" {
+    Some("android/text")
+  } else if pkg_name == "AndroidGraphicsDrawable" {
+    Some("android/graphics/drawable")
+  } else if pkg_name == "AndroidContentRes" {
+    Some("android/content/res")
+  } else if pkg_name == "AndroidNet" {
+    Some("android/net")
+  } else if pkg_name == "AndroidWebkit" {
+    Some("android/webkit")
+  } else if pkg_name == "AndroidMedia" {
+    Some("android/media")
+  } else if pkg_name == "AndroidProvider" {
+    Some("android/provider")
+  } else if pkg_name == "ComAndroidBillingclientApi" {
+    Some("com/android/billingclient/api")
+  } else {
+    None
+  }
+}
+
+///|
+fn apply_auto_layers(index : ClassIndex, config : TransConfig, aliases : Array[String]) -> Unit {
+  let pkgs : Array[String] = []
+  let mut i = 0
+  while i < aliases.length() {
+    match tier_pkg(aliases[i]) {
+      Some(pkg) =>
+        if !list_has(pkgs, pkg) {
+          pkgs.push(pkg)
+        }
+      None => ()
+    }
+    i = i + 1
+  }
+  let cache_key = "v1 " + join_pkgs(pkgs)
+  let cached = text_of(jni_read_file("generated/.layer-cache"))
+  let cached_lines = split_lines(cached)
+  if cached_lines.length() >= 3 && cached_lines[0] == cache_key {
+    config.layers = split_spaces(cached_lines[1])
+    println(cached_lines[2])
+    return
+  }
+  let weights = @hashmap.HashMap::HashMap([])
+  let mut slots = 0
+  i = 0
+  while i < pkgs.length() {
+    let names = classes_in(index, pkgs[i])
+    let mut j = 0
+    while j < names.length() {
+      match index.load(names[j]) {
+        None => ()
+        Some(file) => {
+          if (file.access & 0x0001) != 0 {
+            note_type_edge(weights, pkgs, pkgs[i], file.super_class)
+            let mut k = 0
+            while k < file.interfaces.length() {
+              note_type_edge(weights, pkgs, pkgs[i], file.interfaces[k])
+              k = k + 1
+            }
+            k = 0
+            while k < file.methods.length() {
+              if method_visible(file.methods[k].access) && file.methods[k].name != "<clinit>" {
+                slots = slots + count_desc_edges(weights, pkgs, pkgs[i], file.methods[k].descriptor)
+              }
+              k = k + 1
+            }
+            k = 0
+            while k < file.fields.length() {
+              if (file.fields[k].access & 0x0001) != 0 || (file.fields[k].access & 0x0004) != 0 {
+                slots = slots + count_desc_edges(weights, pkgs, pkgs[i], file.fields[k].descriptor)
+              }
+              k = k + 1
+            }
+          }
+        }
+      }
+      j = j + 1
+    }
+    i = i + 1
+  }
+  let order = least_back_order(pkgs, weights)
+  config.layers = order
+  let trunc = back_total(order, weights)
+  let line = "layer trunc " + trunc.to_string() + "/" + slots.to_string() + " order " + join_pkgs(order)
+  println(line)
+  mkdir_p("generated")
+  write_text("generated/.layer-cache", cache_key + "\n" + join_pkgs(order) + "\n" + line + "\n")
+}
+
+///|
+fn split_spaces(text : String) -> Array[String] {
+  let chars = text.to_array()
+  let out : Array[String] = []
+  let mut buf = StringBuilder()
+  let mut i = 0
+  while i < chars.length() {
+    if chars[i] == ' ' {
+      if buf.length() > 0 {
+        out.push(buf.to_string())
+        buf = StringBuilder()
+      }
+    } else {
+      buf.write_char(chars[i])
+    }
+    i = i + 1
+  }
+  if buf.length() > 0 {
+    out.push(buf.to_string())
+  }
+  out
+}
+
+///|
+fn note_type_edge(
+  weights : @hashmap.HashMap[String, Int],
+  pkgs : Array[String],
+  src : String,
+  binary : String,
+) -> Unit {
+  if binary == "" {
+    return
+  }
+  let dst = binary_package(binary)
+  if dst != src && list_has(pkgs, dst) {
+    add_weight(weights, src, dst)
+  }
+}
+
+///|
+fn count_desc_edges(
+  weights : @hashmap.HashMap[String, Int],
+  pkgs : Array[String],
+  src : String,
+  desc : String,
+) -> Int {
+  let chars = desc.to_array()
+  let mut n = 0
+  let mut i = 0
+  while i < chars.length() {
+    if chars[i] == 'L' {
+      let buf = StringBuilder()
+      i = i + 1
+      while i < chars.length() && chars[i] != ';' {
+        buf.write_char(chars[i])
+        i = i + 1
+      }
+      let binary = buf.to_string()
+      if binary != "java/lang/String" {
+        n = n + 1
+        note_type_edge(weights, pkgs, src, binary)
+      }
+    }
+    i = i + 1
+  }
+  n
+}
+
+///|
+fn add_weight(weights : @hashmap.HashMap[String, Int], src : String, dst : String) -> Unit {
+  let key = src + "\n" + dst
+  let n = match weights.get(key) {
+    Some(have) => have
+    None => 0
+  }
+  weights.set(key, n + 1)
+}
+
+///|
+fn edge_weight(weights : @hashmap.HashMap[String, Int], src : String, dst : String) -> Int {
+  match weights.get(src + "\n" + dst) {
+    Some(n) => n
+    None => 0
+  }
+}
+
+///|
+fn least_back_order(
+  pkgs : Array[String],
+  weights : @hashmap.HashMap[String, Int],
+) -> Array[String] {
+  let mut remaining : Array[String] = []
+  let mut i = 0
+  while i < pkgs.length() {
+    remaining.push(pkgs[i])
+    i = i + 1
+  }
+  let order : Array[String] = []
+  while remaining.length() > 0 {
+    let mut best = 0
+    let mut best_score = 1000000000
+    i = 0
+    while i < remaining.length() {
+      let mut score = 0
+      let mut j = 0
+      while j < remaining.length() {
+        if j != i {
+          score = score + edge_weight(weights, remaining[i], remaining[j])
+        }
+        j = j + 1
+      }
+      if score < best_score ||
+        (score == best_score && str_cmp(remaining[i], remaining[best]) < 0) {
+        best = i
+        best_score = score
+      }
+      i = i + 1
+    }
+    order.push(remaining[best])
+    let next : Array[String] = []
+    i = 0
+    while i < remaining.length() {
+      if i != best {
+        next.push(remaining[i])
+      }
+      i = i + 1
+    }
+    remaining = next
+  }
+  let mut improved = true
+  let mut round = 0
+  while improved && round < 4 {
+    improved = false
+    round = round + 1
+    let mut a = 0
+    while a < order.length() {
+      let mut b = a + 1
+      while b < order.length() {
+        let before = back_total(order, weights)
+        let tmp = order[a]
+        order[a] = order[b]
+        order[b] = tmp
+        if back_total(order, weights) >= before {
+          order[b] = order[a]
+          order[a] = tmp
+        } else {
+          improved = true
+        }
+        b = b + 1
+      }
+      a = a + 1
+    }
+  }
+  order
+}
+
+///|
+fn back_total(order : Array[String], weights : @hashmap.HashMap[String, Int]) -> Int {
+  let mut n = 0
+  let mut i = 0
+  while i < order.length() {
+    let mut j = i + 1
+    while j < order.length() {
+      n = n + edge_weight(weights, order[i], order[j])
+      j = j + 1
+    }
+    i = i + 1
+  }
+  n
+}
+
+///|
+fn join_pkgs(order : Array[String]) -> String {
+  let buf = StringBuilder()
+  let mut i = 0
+  while i < order.length() {
+    if i > 0 {
+      buf.write_char(' ')
+    }
+    buf.write_string(order[i])
+    i = i + 1
+  }
+  buf.to_string()
+}
+
+///|
+fn alias_of_pkg(pkg : String) -> String {
+  if pkg == "java/lang" {
+    "JavaLang"
+  } else if pkg == "android/os" {
+    "AndroidOs"
+  } else if pkg == "android/content" {
+    "AndroidContent"
+  } else if pkg == "android/view" {
+    "AndroidView"
+  } else if pkg == "android/widget" {
+    "AndroidWidget"
+  } else if pkg == "android/app" {
+    "AndroidApp"
+  } else if pkg == "android/graphics" {
+    "AndroidGraphics"
+  } else if pkg == "android/util" {
+    "AndroidUtil"
+  } else {
+    default_package(pkg)
+  }
+}
+
+///|
+fn expand_deps(index : ClassIndex, api : ApiDb, config : TransConfig, full : Array[String]) -> Unit {
+  let mut rounds = 0
+  while rounds < 4 {
+    let refs : Array[String] = []
+    let mut i = 0
+    while i < full.length() {
+      collect_pkg_refs(index, api, config, full[i], refs)
+      i = i + 1
+    }
+    let mut added = false
+    i = 0
+    while i < refs.length() {
+      let pkg_name = alias_of_pkg(binary_package(refs[i]))
+      if tier_pkg(pkg_name) is Some(_) && !list_has(full, pkg_name) {
+        full.push(pkg_name)
+        added = true
+      }
+      i = i + 1
+    }
+    if !added {
+      break
+    }
+    rounds = rounds + 1
+  }
+}
+
+///|
+fn output_alias(cli : String, config : TransConfig) -> String {
+  match tier_pkg(cli) {
+    None => cli
+    Some(pkg) => config.package_name(pkg)
+  }
+}
+
+///|
+fn group_outputs(full : Array[String], config : TransConfig) -> Array[Array[String]] {
+  let order : Array[String] = []
+  let mut i = 0
+  while i < full.length() {
+    let out_name = output_alias(full[i], config)
+    if !list_has(order, out_name) {
+      order.push(out_name)
+    }
+    i = i + 1
+  }
+  let groups : Array[Array[String]] = []
+  i = 0
+  while i < order.length() {
+    let members : Array[String] = []
+    let mut j = 0
+    while j < full.length() {
+      if output_alias(full[j], config) == order[i] {
+        members.push(full[j])
+      }
+      j = j + 1
+    }
+    groups.push(members)
+    i = i + 1
+  }
+  groups
+}
+
+///|
+fn apply_merge(config : TransConfig) -> Unit {
+  let core = [
+    "android/os", "android/util", "android/graphics", "android/content", "android/view",
+  ]
+  let ui = ["android/widget", "android/app"]
+  let mut i = 0
+  while i < core.length() {
+    config.packages.set(core[i], "AndroidCore")
+    i = i + 1
+  }
+  i = 0
+  while i < ui.length() {
+    config.packages.set(ui[i], "AndroidUi")
+    i = i + 1
+  }
+}
+
+///|
+fn write_ref_list(path : String, refs : Array[String]) -> Unit {
+  let buf = StringBuilder()
+  let mut i = 0
+  while i < refs.length() {
+    buf.write_string(refs[i] + "\n")
+    i = i + 1
+  }
+  write_text(path, buf.to_string())
+}
+
+///|
+fn read_worker_refs(groups : Array[Array[String]], config : TransConfig) -> Array[String] {
+  let refs : Array[String] = []
+  let mut i = 0
+  while i < groups.length() {
+    if groups[i].length() > 0 {
+      let alias_name = output_alias(groups[i][0], config)
+      let mut text = text_of(jni_read_file("generated/.refs-" + alias_name))
+      text = text + text_of(jni_read_file("generated/.refs-" + alias_name + "-0"))
+      text = text + text_of(jni_read_file("generated/.refs-" + alias_name + "-1"))
+      let lines = split_lines(text)
+      let mut j = 0
+      while j < lines.length() {
+        push_type(lines[j], refs)
+        j = j + 1
+      }
+    }
+    i = i + 1
+  }
+  refs
+}
+
+///|
+fn emit_one_group(
+  index : ClassIndex,
+  api : ApiDb,
+  config : TransConfig,
+  params : ParamIndex,
+  members : Array[String],
+  shard : Int,
+  shards : Int,
+) -> Unit {
+  let t0 = jni_now_ms()
+  let imports : Array[String] = ["JniRuntime"]
+  let refs : Array[String] = []
+  let mut i = 0
+  while i < members.length() {
+    emit_package(index, api, config, params, members[i], refs, imports, shard, shards)
+    i = i + 1
+  }
+  if members.length() > 0 {
+    let alias_name = output_alias(members[0], config)
+    if shards <= 1 {
+      write_moon_pkg(alias_name, imports)
+      write_ref_list("generated/.refs-" + alias_name, refs)
+    } else {
+      write_ref_list("generated/.refs-" + alias_name + "-" + shard.to_string(), refs)
+      write_import_list("generated/.imports-" + alias_name + "-" + shard.to_string(), imports)
+    }
+  }
+  let label = if members.length() == 0 {
+    "?"
+  } else {
+    output_alias(members[0], config)
+  }
+  println("profile worker " + label + " emit=" + (jni_now_ms() - t0).to_string())
+}
+
+///|
+fn class_count(index : ClassIndex, members : Array[String]) -> Int {
+  let mut n = 0
+  let mut i = 0
+  while i < members.length() {
+    match tier_pkg(members[i]) {
+      None => ()
+      Some(pkg) => n = n + classes_in(index, pkg).length()
+    }
+    i = i + 1
+  }
+  n
+}
+
+///|
+fn emit_groups(
+  index : ClassIndex,
+  api : ApiDb,
+  config : TransConfig,
+  params : ParamIndex,
+  groups : Array[Array[String]],
+  jobs : Int,
+) -> Bool {
+  let work_group : Array[Int] = []
+  let work_shard : Array[Int] = []
+  let work_shards : Array[Int] = []
+  let mut g = 0
+  while g < groups.length() {
+    let shards = if class_count(index, groups[g]) >= 120 { 2 } else { 1 }
+    let mut s = 0
+    while s < shards {
+      work_group.push(g)
+      work_shard.push(s)
+      work_shards.push(shards)
+      s = s + 1
+    }
+    g = g + 1
+  }
+  if jobs <= 1 || work_group.length() <= 1 {
+    let mut i = 0
+    while i < work_group.length() {
+      emit_one_group(
+        index,
+        api,
+        config,
+        params,
+        groups[work_group[i]],
+        work_shard[i],
+        work_shards[i],
+      )
+      i = i + 1
+    }
+    finish_sharded_pkgs(groups, config, work_group, work_shards)
+    return false
+  }
+  let mut next = 0
+  let mut live : Array[Int] = []
+  let mut failed = false
+  while (!failed && next < work_group.length()) || live.length() > 0 {
+    while next < work_group.length() && live.length() < jobs && !failed {
+      let pid = jni_fork()
+      if pid == 0 {
+        emit_one_group(
+          index,
+          api,
+          config,
+          params,
+          groups[work_group[next]],
+          work_shard[next],
+          work_shards[next],
+        )
+        jni_exit_now(0)
+      } else if pid > 0 {
+        live.push(pid)
+        next = next + 1
+      } else {
+        println("generate: fork failed, running inline")
+        emit_one_group(
+          index,
+          api,
+          config,
+          params,
+          groups[work_group[next]],
+          work_shard[next],
+          work_shards[next],
+        )
+        next = next + 1
+      }
+    }
+    if live.length() > 0 {
+      let st = jni_waitpid(live[0])
+      if st != 0 {
+        failed = true
+      }
+      let rest : Array[Int] = []
+      let mut k = 1
+      while k < live.length() {
+        rest.push(live[k])
+        k = k + 1
+      }
+      live = rest
+    }
+  }
+  finish_sharded_pkgs(groups, config, work_group, work_shards)
+  failed
+}
+
+///|
+fn finish_sharded_pkgs(
+  groups : Array[Array[String]],
+  config : TransConfig,
+  work_group : Array[Int],
+  work_shards : Array[Int],
+) -> Unit {
+  let mut i = 0
+  while i < work_group.length() {
+    if work_shards[i] > 1 && groups[work_group[i]].length() > 0 {
+      let alias_name = output_alias(groups[work_group[i]][0], config)
+      let imports : Array[String] = ["JniRuntime"]
+      let mut s = 0
+      while s < work_shards[i] {
+        let text = text_of(jni_read_file("generated/.imports-" + alias_name + "-" + s.to_string()))
+        let lines = split_lines(text)
+        let mut j = 0
+        while j < lines.length() {
+          if lines[j] != "" && !list_has(imports, lines[j]) {
+            imports.push(lines[j])
+          }
+          j = j + 1
+        }
+        s = s + 1
+      }
+      write_moon_pkg(alias_name, imports)
+    }
+    i = i + 1
+  }
+}
+
+///|
+fn write_import_list(path : String, imports : Array[String]) -> Unit {
+  let buf = StringBuilder()
+  let mut i = 0
+  while i < imports.length() {
+    buf.write_string(imports[i] + "\n")
+    i = i + 1
+  }
+  write_text(path, buf.to_string())
+}
+
+///|
+fn emit_package(
+  index : ClassIndex,
+  api : ApiDb,
+  config : TransConfig,
+  params : ParamIndex,
+  cli_name : String,
+  refs : Array[String],
+  imports : Array[String],
+  shard : Int,
+  shards : Int,
+) -> Unit {
+  match tier_pkg(cli_name) {
+    None => println("generate: unknown package " + cli_name)
+    Some(pkg) => {
+      let names = classes_in(index, pkg)
+      let pkg_name = config.package_name(pkg)
+      write_package_readme(pkg_name, slashes_to_dots(pkg))
+      let dir = "generated/" + pkg_name
+      mkdir_p("generated")
+      mkdir_p(dir)
+      mkdir_p(pkg_name)
+      let mut i = 0
+      while i < names.length() {
+        if shards > 1 && (i % shards) != shard {
+          i = i + 1
+          continue
+        }
+        match index.load(names[i]) {
+          None => ()
+          Some(file) =>
+            if (file.access & 0x0001) != 0 {
+              push_type(file.super_class, refs)
+              let mut j = 0
+              while j < file.interfaces.length() {
+                push_type(file.interfaces[j], refs)
+                j = j + 1
+              }
+              j = 0
+              while j < file.methods.length() {
+                scan_desc(file.methods[j].descriptor, refs)
+                j = j + 1
+              }
+              j = 0
+              while j < file.fields.length() {
+                scan_desc(file.fields[j].descriptor, refs)
+                j = j + 1
+              }
+              let src = emit_declared(index, api, names[i], config, params)
+              if src != "" {
+                let file_name = config.type_name(names[i]) + ".generated.mbt"
+                write_text(dir + "/" + file_name, src)
+                ignore(jni_symlink("../" + dir + "/" + file_name, pkg_name + "/" + file_name))
+                note_imports(src, imports, pkg_name)
+              }
+            }
+        }
+        i = i + 1
+      }
+      println("generate " + pkg_name + " classes=" + names.length().to_string())
+    }
+  }
+}
+
+///|
+fn emit_shells(
+  index : ClassIndex,
+  config : TransConfig,
+  full : Array[String],
+  refs : Array[String],
+) -> Unit {
+  let seen = @hashmap.HashMap::HashMap([])
+  let imports_of = @hashmap.HashMap::HashMap([])
+  let java_of = @hashmap.HashMap::HashMap([])
+  let shell_skip = @hashmap.HashMap::HashMap([])
+  let mut i = 0
+  while i < refs.length() {
+    let binary = refs[i]
+    let pkg_name = alias_of_pkg(binary_package(binary))
+    if !list_has(full, pkg_name) && shell_skip.get(pkg_name) is None &&
+      tier_pkg(pkg_name) is Some(_) {
+      shell_skip.set(pkg_name, 1)
+    }
+    if !list_has(full, pkg_name) && shell_skip.get(pkg_name) is None && !seen.contains(binary) {
+      seen.set(binary, 1)
+      match index.load(binary) {
+        None => ()
+        Some(file) => {
+          let ancestors = collect_ancestors(index, binary)
+          let mut k = 0
+          while k < ancestors.length() {
+            if binary_package(ancestors[k]) == binary_package(binary) {
+              push_type(ancestors[k], refs)
+            }
+            k = k + 1
+          }
+          let src = emit_name_shell(index, file, config)
+          let dir = "generated/" + pkg_name
+          mkdir_p("generated")
+          mkdir_p(dir)
+          mkdir_p(pkg_name)
+          let file_name = config.type_name(binary) + ".generated.mbt"
+          write_text(dir + "/" + file_name, src)
+          ignore(jni_symlink("../" + dir + "/" + file_name, pkg_name + "/" + file_name))
+          java_of.set(pkg_name, slashes_to_dots(binary_package(binary)))
+          match imports_of.get(pkg_name) {
+            None => {
+              let imports : Array[String] = ["JniRuntime"]
+              note_imports(src, imports, pkg_name)
+              imports_of.set(pkg_name, imports)
+            }
+            Some(imports) => note_imports(src, imports, pkg_name)
+          }
+        }
+      }
+    }
+    i = i + 1
+  }
+  let rows = imports_of.to_array()
+  i = 0
+  while i < rows.length() {
+    write_moon_pkg(rows[i].0, rows[i].1)
+    match java_of.get(rows[i].0) {
+      Some(java) => write_package_readme(rows[i].0, java)
+      None => ()
+    }
+    i = i + 1
+  }
+}
+
+///|
+let class_names_cache : @ref.Ref[Array[String]] = @ref.Ref([])
+
+///|
+fn cached_class_names(index : ClassIndex) -> Array[String] {
+  if class_names_cache.val.length() == 0 {
+    class_names_cache.val = index.binaries_unsorted()
+  }
+  class_names_cache.val
+}
+
+///|
+fn report_nulls(
+  index : ClassIndex,
+  api : ApiDb,
+  config : TransConfig,
+  params : ParamIndex,
+) -> Unit {
+  let tier1 = [
+    "JavaLang", "AndroidOs", "AndroidUtil", "AndroidGraphics", "AndroidContent", "AndroidView",
+    "AndroidWidget", "AndroidApp",
+  ]
+  let mut total = 0
+  let mut jar_unknown = 0
+  let mut unknown = 0
+  let counts = @hashmap.HashMap::HashMap([])
+  let mut p = 0
+  while p < tier1.length() {
+    match tier_pkg(tier1[p]) {
+      None => ()
+      Some(pkg) => {
+        let names = classes_in(index, pkg)
+        let mut c = 0
+        while c < names.length() {
+          match resolve_class(index, api, names[c], config) {
+            None => ()
+            Some(ir) => {
+              let mut m = 0
+              while m < ir.methods.length() {
+                let meth = ir.methods[m]
+                if meth.declared == ir.binary && !meth.is_ctor && returns_ref(meth.descriptor) {
+                  total = total + 1
+                  if meth.ret_null is Unknown {
+                    jar_unknown = jar_unknown + 1
+                  }
+                  if ret_kind(meth, config, params) is Unknown {
+                    unknown = unknown + 1
+                    let key = meth.declared + " " + meth.name + " " + meth.descriptor
+                    let n = match counts.get(key) {
+                      Some(have) => have + 1
+                      None => 1
+                    }
+                    counts.set(key, n)
+                  }
+                }
+                m = m + 1
+              }
+            }
+          }
+          c = c + 1
+        }
+      }
+    }
+    p = p + 1
+  }
+  println(
+    "null tier1 object-returns jar-unknown " +
+    jar_unknown.to_string() +
+    "/" +
+    total.to_string() +
+    " after " +
+    unknown.to_string() +
+    "/" +
+    total.to_string(),
+  )
+  let rows = counts.to_array()
+  let mut n = 0
+  while n < 30 && n < rows.length() {
+    let mut best = n
+    let mut j = n + 1
+    while j < rows.length() {
+      if rows[j].1 > rows[best].1 {
+        best = j
+      }
+      j = j + 1
+    }
+    let swap = rows[n]
+    rows[n] = rows[best]
+    rows[best] = swap
+    println("null-top " + rows[n].1.to_string() + " " + rows[n].0)
+    n = n + 1
+  }
+}
+
+///|
+fn returns_ref(desc : String) -> Bool {
+  let chars = desc.to_array()
+  let mut i = 0
+  while i < chars.length() {
+    if chars[i] == ')' {
+      if i + 1 < chars.length() {
+        let c = chars[i + 1]
+        return c == 'L' || c == '['
+      }
+      return false
+    }
+    i = i + 1
+  }
+  false
+}
+
+///|
+fn classes_in(index : ClassIndex, pkg : String) -> Array[String] {
+  let all = cached_class_names(index)
+  let out : Array[String] = []
+  let prefix = pkg + "/"
+  let mut i = 0
+  while i < all.length() {
+    let name = all[i]
+    if starts_with(name, prefix) && !contains_slash(slice_between(name, prefix.length(), name.length())) {
+      out.push(name)
+    }
+    i = i + 1
+  }
+  out
+}
+
+///|
+fn contains_slash(text : String) -> Bool {
+  let chars = text.to_array()
+  let mut i = 0
+  while i < chars.length() {
+    if chars[i] == '/' {
+      return true
+    }
+    i = i + 1
+  }
+  false
+}
+
+///|
+fn collect_pkg_refs(
+  index : ClassIndex,
+  api : ApiDb,
+  config : TransConfig,
+  pkg_name : String,
+  refs : Array[String],
+) -> Unit {
+  match tier_pkg(pkg_name) {
+    None => ()
+    Some(pkg) => {
+      let names = classes_in(index, pkg)
+      let mut i = 0
+      while i < names.length() {
+        match index.load(names[i]) {
+          None => ()
+          Some(file) => {
+            push_type(file.super_class, refs)
+            let mut j = 0
+            while j < file.interfaces.length() {
+              push_type(file.interfaces[j], refs)
+              j = j + 1
+            }
+            j = 0
+            while j < file.methods.length() {
+              scan_desc(file.methods[j].descriptor, refs)
+              j = j + 1
+            }
+            j = 0
+            while j < file.fields.length() {
+              scan_desc(file.fields[j].descriptor, refs)
+              j = j + 1
+            }
+          }
+        }
+        i = i + 1
+      }
+      ignore(api)
+      ignore(config)
+    }
+  }
+}
+
+///|
+fn scan_desc(desc : String, refs : Array[String]) -> Unit {
+  let chars = desc.to_array()
+  let mut i = 0
+  while i < chars.length() {
+    if chars[i] == 'L' {
+      let buf = StringBuilder()
+      i = i + 1
+      while i < chars.length() && chars[i] != ';' {
+        buf.write_char(chars[i])
+        i = i + 1
+      }
+      push_type(buf.to_string(), refs)
+    }
+    i = i + 1
+  }
+}
+
+///|
+fn push_type(binary : String, refs : Array[String]) -> Unit {
+  if binary == "" || binary == "java/lang/Object" {
+    return
+  }
+  if !list_has(refs, binary) {
+    refs.push(binary)
+  }
+}
+
+///|
+fn note_imports(src : String, imports : Array[String], self_alias : String) -> Unit {
+  let chars = src.to_array()
+  let mut i = 0
+  while i < chars.length() {
+    if chars[i] == '@' {
+      let buf = StringBuilder()
+      i = i + 1
+      while i < chars.length() && is_ident_char(chars[i]) {
+        buf.write_char(chars[i])
+        i = i + 1
+      }
+      let name = buf.to_string()
+      if name != "" && name != self_alias && name != "JniRuntime" && !list_has(imports, name) {
+        imports.push(name)
+      }
+    } else {
+      i = i + 1
+    }
+  }
+}
+
+///|
+fn write_moon_pkg(pkg_name : String, imports : Array[String]) -> Unit {
+  let buf = StringBuilder()
+  buf.write_string("import {\n")
+  let mut i = 0
+  while i < imports.length() {
+    buf.write_string("  \"jni/" + imports[i] + "\",\n")
+    i = i + 1
+  }
+  buf.write_string("}\n\n")
+  if jni_read_file(pkg_name + "/smoke_device_test.mbt").length() > 0 {
+    buf.write_string("import {\n  \"jni/JniHarness\",\n} for \"test\"\n\n")
+  }
+  buf.write_string("supported_targets = \"native\"\n")
+  write_text(pkg_name + "/moon.pkg", buf.to_string())
+}
+
+///|
+fn cached_params(
+  index : ClassIndex,
+  root : String,
+  aliases : Array[String],
+  jobs : Int,
+) -> ParamIndex {
+  let fp = jni_sources_fp(root)
+  let path = "generated/.param-cache"
+  match load_param_cache(path, fp) {
+    Some(cached) => {
+      println("profile params cache hit")
+      cached
+    }
+    None => {
+      let t0 = jni_now_ms()
+      let scanned = if jobs > 1 && aliases.length() > 1 {
+        scan_params_parallel(index, root, aliases, jobs, fp)
+      } else {
+        params_for(index, root, aliases)
+      }
+      save_param_cache(path, fp, scanned)
+      println("profile params scan " + (jni_now_ms() - t0).to_string())
+      println("profile params cache miss")
+      scanned
+    }
+  }
+}
+
+///|
+fn scan_params_parallel(
+  index : ClassIndex,
+  root : String,
+  aliases : Array[String],
+  jobs : Int,
+  fp : String,
+) -> ParamIndex {
+  let mut next = 0
+  let mut live : Array[Int] = []
+  let mut failed = false
+  while (!failed && next < aliases.length()) || live.length() > 0 {
+    while next < aliases.length() && live.length() < jobs && !failed {
+      let pid = jni_fork()
+      if pid == 0 {
+        let one : Array[String] = [aliases[next]]
+        let part = params_for(index, root, one)
+        save_param_cache("generated/.param-part-" + aliases[next], fp, part)
+        jni_exit_now(0)
+      } else if pid > 0 {
+        live.push(pid)
+        next = next + 1
+      } else {
+        let one : Array[String] = [aliases[next]]
+        let part = params_for(index, root, one)
+        save_param_cache("generated/.param-part-" + aliases[next], fp, part)
+        next = next + 1
+      }
+    }
+    if live.length() > 0 {
+      if jni_waitpid(live[0]) != 0 {
+        failed = true
+      }
+      let rest : Array[Int] = []
+      let mut k = 1
+      while k < live.length() {
+        rest.push(live[k])
+        k = k + 1
+      }
+      live = rest
+    }
+  }
+  let merged = ParamIndex::empty()
+  let mut i = 0
+  while i < aliases.length() {
+    match load_param_cache("generated/.param-part-" + aliases[i], fp) {
+      None => ()
+      Some(part) => merge_params(merged, part)
+    }
+    i = i + 1
+  }
+  merged
+}
+
+///|
+fn merge_params(into : ParamIndex, part : ParamIndex) -> Unit {
+  let rows = part.rows()
+  let mut i = 0
+  while i < rows.length() {
+    into.insert(rows[i].0, rows[i].1)
+    i = i + 1
+  }
+  let nulls = part.null_rows()
+  i = 0
+  while i < nulls.length() {
+    into.insert_null(nulls[i].0, nulls[i].1)
+    i = i + 1
+  }
+}
+
+///|
+fn save_param_cache(path : String, fp : String, params : ParamIndex) -> Unit {
+  let buf = StringBuilder()
+  buf.write_string(fp + "\tv3\n")
+  let rows = params.rows()
+  let mut i = 0
+  while i < rows.length() {
+    let key = rows[i].0
+    let names = rows[i].1
+    buf.write_string(tabs_of(key))
+    let mut j = 0
+    while j < names.length() {
+      buf.write_string("\t" + names[j])
+      j = j + 1
+    }
+    buf.write_string("\n")
+    i = i + 1
+  }
+  buf.write_string("---\n")
+  let null_rows = params.null_rows()
+  i = 0
+  while i < null_rows.length() {
+    buf.write_string(tabs_of(null_rows[i].0))
+    let mut j = 0
+    while j < null_rows[i].1.length() {
+      buf.write_string("\t" + null_rows[i].1[j].to_string())
+      j = j + 1
+    }
+    buf.write_string("\n")
+    i = i + 1
+  }
+  mkdir_p("generated")
+  write_text(path, buf.to_string())
+}
+
+///|
+fn load_param_cache(path : String, fp : String) -> ParamIndex? {
+  let text = text_of(jni_read_file(path))
+  if text.length() == 0 {
+    return None
+  }
+  let lines = split_lines(text)
+  if lines.length() == 0 || lines[0] != fp + "\tv3" {
+    return None
+  }
+  let params = ParamIndex::empty()
+  let mut i = 1
+  let mut nulls = false
+  while i < lines.length() {
+    if lines[i] == "---" {
+      nulls = true
+    } else if lines[i].length() > 0 {
+      let fields = split_tabs(lines[i])
+      if fields.length() >= 3 {
+        let key = fields[0] + "\n" + fields[1] + "\n" + fields[2]
+        if nulls {
+          let kinds : Array[Int] = []
+          let mut j = 3
+          while j < fields.length() {
+            kinds.push(parse_toml_int(fields[j], 0))
+            j = j + 1
+          }
+          params.insert_null(key, kinds)
+        } else {
+          let names : Array[String] = []
+          let mut j = 3
+          while j < fields.length() {
+            names.push(fields[j])
+            j = j + 1
+          }
+          params.insert(key, names)
+        }
+      }
+    }
+    i = i + 1
+  }
+  Some(params)
+}
+
+///|
+fn tabs_of(key : String) -> String {
+  let chars = key.to_array()
+  let buf = StringBuilder()
+  let mut i = 0
+  while i < chars.length() {
+    if chars[i] == '\n' {
+      buf.write_char('\t')
+    } else {
+      buf.write_char(chars[i])
+    }
+    i = i + 1
+  }
+  buf.to_string()
+}
+
+///|
+fn split_tabs(line : String) -> Array[String] {
+  let chars = line.to_array()
+  let out : Array[String] = []
+  let mut buf = StringBuilder()
+  let mut i = 0
+  while i < chars.length() {
+    if chars[i] == '\t' {
+      out.push(buf.to_string())
+      buf = StringBuilder()
+    } else {
+      buf.write_char(chars[i])
+    }
+    i = i + 1
+  }
+  out.push(buf.to_string())
+  out
+}
+
+///|
+fn params_for(index : ClassIndex, root : String, aliases : Array[String]) -> ParamIndex {
+  let params = ParamIndex::empty()
+  let seen = @hashmap.HashMap::HashMap([])
+  let mut i = 0
+  while i < aliases.length() {
+    match tier_pkg(aliases[i]) {
+      None => ()
+      Some(pkg) => {
+        let names = classes_in(index, pkg)
+        let mut j = 0
+        while j < names.length() {
+          let outer = cut_dollar(names[j])
+          if !seen.contains(outer) {
+            seen.set(outer, 1)
+            let path = root + "/" + outer + ".java"
+            let bytes = jni_read_file(path)
+            if bytes.length() > 0 {
+              params.add_source(outer, text_of(bytes))
+            }
+          }
+          j = j + 1
+        }
+      }
+    }
+    i = i + 1
+  }
+  params
+}
+
+///|
+fn cut_dollar(binary : String) -> String {
+  let chars = binary.to_array()
+  let buf = StringBuilder()
+  let mut i = 0
+  while i < chars.length() && chars[i] != '$' {
+    buf.write_char(chars[i])
+    i = i + 1
+  }
+  buf.to_string()
+}
+
+///|
+fn mkdir_p(path : String) -> Unit {
+  let chars = path.to_array()
+  let buf = StringBuilder()
+  let mut n = 0
+  let mut i = 0
+  while i < chars.length() {
+    if chars[i] == '/' && n > 0 {
+      ignore(jni_mkdir(buf.to_string()))
+    }
+    buf.write_char(chars[i])
+    n = n + 1
+    i = i + 1
+  }
+  ignore(jni_mkdir(path))
+}
+
+///|
+fn write_text(path : String, text : String) -> Unit {
+  jni_write_text(path, text)
+}
+
+///|
+fn text_of(bytes : Bytes) -> String {
+  let buf = StringBuilder()
+  let mut i = 0
+  while i < bytes.length() {
+    let n = bytes[i].to_int()
+    if n < 128 {
+      match n.to_char() {
+        Some(c) => buf.write_char(c)
+        None => ()
+      }
+    }
+    i = i + 1
+  }
+  buf.to_string()
+}
+
+///|
+fn join_args(req : GenRequest) -> String {
+  let buf = StringBuilder()
+  buf.write_string(if req.with_deps { "deps" } else { "nodeps" })
+  buf.write_string(if req.merge_scc { " merge" } else { " split" })
+  buf.write_string(" j=" + req.jobs.to_string())
+  if req.jar_path != "" {
+    buf.write_string(" jar=" + req.jar_path)
+  }
+  let mut i = 0
+  while i < req.packages.length() {
+    buf.write_string(" " + req.packages[i])
+    i = i + 1
+  }
+  buf.to_string()
+}
+
+///|
+fn config_key(config : TransConfig) -> String {
+  let buf = StringBuilder()
+  buf.write_string(config.min_sdk.to_string())
+  let mut i = 0
+  while i < config.layers.length() {
+    buf.write_string(" " + config.layers[i])
+    i = i + 1
+  }
+  buf.to_string()
+}
+
+///|
+fn load_repo_config() -> TransConfig {
+  let bytes = jni_read_file("JniTools/translation-config.toml")
+  if bytes.length() == 0 {
+    TransConfig::empty()
+  } else {
+    TransConfig::parse(text_of(bytes))
+  }
+}
+
+///|
+fn android_jar_path() -> String {
+  let direct = jni_getenv("ANDROID_JAR")
+  if direct != "" {
+    return direct
+  }
+  let home = jni_getenv("ANDROID_HOME")
+  if home != "" {
+    home + "/platforms/android-35/android.jar"
+  } else {
+    "/opt/homebrew/share/android-commandlinetools/platforms/android-35/android.jar"
+  }
+}
+
+///|
+fn sdk_api_xml() -> String {
+  let home = jni_getenv("ANDROID_HOME")
+  if home != "" {
+    home + "/platforms/android-35/data/api-versions.xml"
+  } else {
+    "/opt/homebrew/share/android-commandlinetools/platforms/android-35/data/api-versions.xml"
+  }
+}
+
+///|
+fn sources_root() -> String {
+  let home = jni_getenv("ANDROID_HOME")
+  if home != "" {
+    home + "/sources/android-35"
+  } else {
+    "/opt/homebrew/share/android-commandlinetools/sources/android-35"
+  }
+}
+
+///|

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# moon looks up `ar` next to MOON_CC. Host libtool drops non-Mach-O members.
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck disable=SC1091
+. "${SCRIPT_DIR}/../env.sh"
+exec "${ANDROID_AR}" "$@"

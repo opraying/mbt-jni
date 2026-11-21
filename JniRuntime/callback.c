@@ -1,0 +1,566 @@
+#include <fcntl.h>
+#include <poll.h>
+#include <pthread.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include <unistd.h>
+
+#include "moonbit.h"
+
+typedef void *(*jni_invoke_fn)(void *closure, uint16_t *name, int64_t *packed);
+typedef void (*jni_fire_fn)(void *closure);
+
+typedef struct {
+  jni_invoke_fn invoke;
+  void *closure;
+} jni_handler_t;
+
+static int32_t g_handler_count;
+static _Thread_local int g_raised;
+static _Thread_local char g_raise_msg[240];
+
+int32_t jni_handler_count(void) {
+  return __atomic_load_n(&g_handler_count, __ATOMIC_RELAXED);
+}
+
+void jni_note_raise(uint16_t *text) {
+  int32_t n;
+  int32_t i;
+  int k = 0;
+  g_raised = 1;
+  if (text == NULL) {
+    g_raise_msg[0] = 0;
+    return;
+  }
+  n = Moonbit_array_length(text);
+  for (i = 0; i < n && k < (int)sizeof(g_raise_msg) - 1; i++) {
+    uint16_t ch = text[i];
+    g_raise_msg[k++] = ch < 128 ? (char)ch : '?';
+  }
+  g_raise_msg[k] = 0;
+}
+
+int64_t jni_pin_handler(jni_invoke_fn invoke, void *closure) {
+  jni_handler_t *handler = (jni_handler_t *)malloc(sizeof(jni_handler_t));
+  if (closure != NULL) {
+    moonbit_incref(closure);
+  }
+  handler->invoke = invoke;
+  handler->closure = closure;
+  __atomic_fetch_add(&g_handler_count, 1, __ATOMIC_RELAXED);
+  return (int64_t)(intptr_t)handler;
+}
+
+static void release_handler(int64_t bits) {
+  jni_handler_t *handler = (jni_handler_t *)(intptr_t)bits;
+  void *closure;
+  if (handler == NULL) {
+    return;
+  }
+  closure = handler->closure;
+  handler->closure = NULL;
+  handler->invoke = NULL;
+  free(handler);
+  if (closure != NULL) {
+    moonbit_decref(closure);
+  }
+  __atomic_fetch_sub(&g_handler_count, 1, __ATOMIC_RELAXED);
+}
+
+static int32_t g_async_claimed;
+static jni_fire_fn g_async_body;
+static void *g_async_body_cl;
+
+int32_t jni_async_claim(void) {
+  return __sync_bool_compare_and_swap(&g_async_claimed, 0, 1) ? 1 : 0;
+}
+
+static void *async_spawn_thread(void *ignored);
+
+void jni_async_spawn(jni_fire_fn invoke, void *closure) {
+  pthread_t thread;
+  if (closure != NULL) {
+    moonbit_incref(closure);
+  }
+  g_async_body = invoke;
+  g_async_body_cl = closure;
+  if (pthread_create(&thread, NULL, async_spawn_thread, NULL) == 0) {
+    pthread_detach(thread);
+  }
+}
+
+static int g_wake_pipe[2];
+static int g_wake_ready;
+
+void jni_async_loop_init(void) {
+  if (g_wake_ready) {
+    return;
+  }
+  if (pipe(g_wake_pipe) != 0) {
+    return;
+  }
+  fcntl(g_wake_pipe[0], F_SETFL, O_NONBLOCK);
+  fcntl(g_wake_pipe[1], F_SETFL, O_NONBLOCK);
+  g_wake_ready = 1;
+}
+
+static void drain_wake(void) {
+  char buf[64];
+  if (!g_wake_ready) {
+    return;
+  }
+  while (read(g_wake_pipe[0], buf, sizeof(buf)) > 0) {
+  }
+}
+
+static void wait_wake(int32_t timeout_ms) {
+  struct pollfd pfd;
+  if (!g_wake_ready) {
+    return;
+  }
+  pfd.fd = g_wake_pipe[0];
+  pfd.events = POLLIN;
+  (void)poll(&pfd, 1, timeout_ms);
+  drain_wake();
+}
+
+void jni_async_wake(void) {
+  char byte = 1;
+  if (!g_wake_ready) {
+    return;
+  }
+  (void)write(g_wake_pipe[1], &byte, 1);
+}
+
+void jni_async_stop(void) {}
+
+int64_t jni_object_bits(void *obj) {
+  if (obj == NULL) {
+    return 0;
+  }
+  return (int64_t)(intptr_t)(*(void **)obj);
+}
+
+void *jni_bits_object(int64_t bits) {
+  void *obj = (void *)(intptr_t)bits;
+  /* C decrefs the packed slot after the callback. The MoonBit value needs its own ref. */
+  if (obj != NULL) {
+    moonbit_incref(obj);
+  }
+  return obj;
+}
+
+void *jni_as_nullable(void *obj) { return obj; }
+
+void *jni_nullable_null(void) { return NULL; }
+
+#ifdef __ANDROID__
+
+#include <android/log.h>
+#include <android/looper.h>
+#include <jni.h>
+
+#include "runtime.h"
+
+static jclass g_handler_class;
+static int g_natives_registered;
+
+static jobject unwrap_obj(void *p) {
+  if (p == NULL) {
+    return NULL;
+  }
+  return *(jobject *)p;
+}
+
+static jobject class_loader(void) { return (jobject)jni_app_loader(); }
+
+static jclass load_class(JNIEnv *env, const char *slash, const char *dotted) {
+  jclass cls = NULL;
+  jobject loader = class_loader();
+  if (loader != NULL) {
+    jclass loader_cls = (*env)->GetObjectClass(env, loader);
+    jmethodID mid = (*env)->GetMethodID(
+        env, loader_cls, "loadClass", "(Ljava/lang/String;)Ljava/lang/Class;");
+    jstring name = (*env)->NewStringUTF(env, dotted);
+    cls = (jclass)(*env)->CallObjectMethod(env, loader, mid, name);
+    (*env)->DeleteLocalRef(env, name);
+    (*env)->DeleteLocalRef(env, loader_cls);
+    if ((*env)->ExceptionCheck(env)) {
+      (*env)->ExceptionClear(env);
+      cls = NULL;
+    }
+  }
+  if (cls == NULL) {
+    cls = (*env)->FindClass(env, slash);
+    if ((*env)->ExceptionCheck(env)) {
+      (*env)->ExceptionClear(env);
+      return NULL;
+    }
+  }
+  return cls;
+}
+
+static jobject native_invoke(JNIEnv *env, jclass cls, jlong handle, jstring name,
+                             jobjectArray args);
+static void native_release(JNIEnv *env, jclass cls, jlong handle);
+
+static int register_handler(JNIEnv *env) {
+  JNINativeMethod methods[2];
+  jclass local;
+  if (g_natives_registered) {
+    return 1;
+  }
+  local = load_class(env, "mbt/runtime/MbtHandler", "mbt.runtime.MbtHandler");
+  if (local == NULL) {
+    return 0;
+  }
+  methods[0].name = "nativeInvoke";
+  methods[0].signature =
+      "(JLjava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;";
+  methods[0].fnPtr = (void *)native_invoke;
+  methods[1].name = "release";
+  methods[1].signature = "(J)V";
+  methods[1].fnPtr = (void *)native_release;
+  if ((*env)->RegisterNatives(env, local, methods, 2) != 0) {
+    (*env)->ExceptionClear(env);
+    (*env)->DeleteLocalRef(env, local);
+    return 0;
+  }
+  g_handler_class = (jclass)(*env)->NewGlobalRef(env, local);
+  (*env)->DeleteLocalRef(env, local);
+  g_natives_registered = g_handler_class != NULL;
+  return g_natives_registered;
+}
+
+void jni_register_host(JNIEnv *env);
+
+void jni_register_natives(JavaVM *vm) {
+  JNIEnv *env = NULL;
+  if ((*vm)->GetEnv(vm, (void **)&env, JNI_VERSION_1_6) != JNI_OK) {
+    return;
+  }
+  (void)register_handler(env);
+  jni_register_host(env);
+}
+
+void jni_release_handler(int64_t bits) {
+  JNI_GIL_HOLD_SCOPE;
+  release_handler(bits);
+}
+
+static uint16_t *moon_string(JNIEnv *env, jstring text) {
+  jsize n;
+  uint16_t *out;
+  if (text == NULL) {
+    return moonbit_make_string(0, 0);
+  }
+  n = (*env)->GetStringLength(env, text);
+  out = moonbit_make_string(n, 0);
+  if (n > 0) {
+    (*env)->GetStringRegion(env, text, 0, n, out);
+  }
+  return out;
+}
+
+static void *call_handler(JNIEnv *env, jlong handle, jstring name, jobjectArray args) {
+  jni_handler_t *handler = (jni_handler_t *)(intptr_t)handle;
+  jsize n = 0;
+  jsize i;
+  int64_t *packed;
+  uint16_t *text;
+  void *result;
+  if (handler == NULL || handler->invoke == NULL) {
+    return NULL;
+  }
+  if (args != NULL) {
+    n = (*env)->GetArrayLength(env, args);
+  }
+  packed = moonbit_make_int64_array(n, 0);
+  for (i = 0; i < n; i++) {
+    jobject local = (*env)->GetObjectArrayElement(env, args, i);
+    void *wrapped = NULL;
+    if (local != NULL) {
+      wrapped = jni_promote(env, local);
+    }
+    packed[i] = (int64_t)(intptr_t)wrapped;
+  }
+  text = moon_string(env, name);
+  g_raised = 0;
+  g_raise_msg[0] = 0;
+  if (handler->closure != NULL) {
+    moonbit_incref(handler->closure);
+  }
+  result = handler->invoke(handler->closure, text, packed);
+  if (handler->closure != NULL) {
+    moonbit_decref(handler->closure);
+  }
+  moonbit_decref(text);
+  // The handler may return one of the argument objects. Keep that object
+  // alive across the argument decrefs; native_invoke drops it afterwards.
+  if (result != NULL) {
+    moonbit_incref(result);
+  }
+  for (i = 0; i < n; i++) {
+    if (packed[i] != 0) {
+      moonbit_decref((void *)(intptr_t)packed[i]);
+    }
+  }
+  moonbit_decref(packed);
+  if (g_raised && result != NULL) {
+    moonbit_decref(result);
+    return NULL;
+  }
+  return result;
+}
+
+static jobject native_invoke(JNIEnv *env, jclass cls, jlong handle, jstring name,
+                             jobjectArray args) {
+  int nested = jni_in_native();
+  void *result;
+  jobject local = NULL;
+  (void)cls;
+  if (!nested) {
+    jni_env_enter(env);
+  }
+  {
+    JNI_GIL_HOLD_SCOPE;
+    result = call_handler(env, handle, name, args);
+  }
+  if (result != NULL) {
+    jobject global = unwrap_obj(result);
+    if (global != NULL) {
+      local = (*env)->NewLocalRef(env, global);
+    }
+    moonbit_decref(result);
+  }
+  if (g_raised) {
+    jclass runtime;
+    if (!nested) {
+      jni_leave_native();
+    }
+    runtime = (*env)->FindClass(env, "java/lang/RuntimeException");
+    if (runtime != NULL) {
+      (*env)->ThrowNew(env, runtime, g_raise_msg[0] ? g_raise_msg : "jni");
+      (*env)->DeleteLocalRef(env, runtime);
+    }
+  } else if (!nested) {
+    jni_entry_exit(env);
+  }
+  return local;
+}
+
+static void native_release(JNIEnv *env, jclass cls, jlong handle) {
+  (void)cls;
+  jni_env_enter(env);
+  jni_release_handler(handle);
+  jni_entry_exit(env);
+}
+
+void *jni_new_proxy(int64_t handle, void **classes, int32_t n) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jclass class_cls;
+  jobjectArray ifaces;
+  jmethodID proxy;
+  jobject result;
+  jobject loader;
+  int32_t i;
+  void *wrapped;
+  if (env == NULL || !register_handler(env) || n <= 0 || classes == NULL) {
+    return NULL;
+  }
+  class_cls = (*env)->FindClass(env, "java/lang/Class");
+  ifaces = (*env)->NewObjectArray(env, n, class_cls, NULL);
+  for (i = 0; i < n; i++) {
+    void *external = classes[i] == NULL ? NULL : *(void **)classes[i];
+    (*env)->SetObjectArrayElement(env, ifaces, i, unwrap_obj(external));
+  }
+  proxy = (*env)->GetStaticMethodID(
+      env, g_handler_class, "proxy",
+      "(Ljava/lang/ClassLoader;[Ljava/lang/Class;J)Ljava/lang/Object;");
+  loader = class_loader();
+  if (loader == NULL) {
+    loader = (*env)->CallObjectMethod(
+        env, g_handler_class,
+        (*env)->GetMethodID(env, (*env)->GetObjectClass(env, g_handler_class),
+                            "getClassLoader", "()Ljava/lang/ClassLoader;"));
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    result = (*env)->CallStaticObjectMethod(env, g_handler_class, proxy, loader,
+                                             ifaces, (jlong)handle);
+  }
+  (*env)->DeleteLocalRef(env, ifaces);
+  (*env)->DeleteLocalRef(env, class_cls);
+  if ((*env)->ExceptionCheck(env) || result == NULL) {
+    jni_capture_exception(env);
+    return NULL;
+  }
+  wrapped = jni_promote(env, result);
+  return wrapped;
+}
+
+void jni_post_main(void *task) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jclass looper_cls;
+  jclass handler_cls;
+  jmethodID get_main;
+  jmethodID init;
+  jmethodID post;
+  jobject main_looper;
+  jobject handler;
+  if (env == NULL) {
+    return;
+  }
+  looper_cls = (*env)->FindClass(env, "android/os/Looper");
+  handler_cls = (*env)->FindClass(env, "android/os/Handler");
+  get_main = (*env)->GetStaticMethodID(env, looper_cls, "getMainLooper",
+                                       "()Landroid/os/Looper;");
+  init = (*env)->GetMethodID(env, handler_cls, "<init>", "(Landroid/os/Looper;)V");
+  post = (*env)->GetMethodID(env, handler_cls, "post", "(Ljava/lang/Runnable;)Z");
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    main_looper = (*env)->CallStaticObjectMethod(env, looper_cls, get_main);
+    handler = (*env)->NewObject(env, handler_cls, init, main_looper);
+    (*env)->CallBooleanMethod(env, handler, post, unwrap_obj(task));
+  }
+  if (main_looper != NULL) {
+    (*env)->DeleteLocalRef(env, main_looper);
+  }
+  if (handler != NULL) {
+    (*env)->DeleteLocalRef(env, handler);
+  }
+  (*env)->DeleteLocalRef(env, looper_cls);
+  (*env)->DeleteLocalRef(env, handler_cls);
+  jni_capture_exception(env);
+}
+
+typedef struct {
+  jweak ref;
+} jni_weak_t;
+
+static void weak_finalize(void *p) {
+  jni_weak_t *weak = (jni_weak_t *)p;
+  JNIEnv *env;
+  if (weak->ref == NULL) {
+    return;
+  }
+  env = (JNIEnv *)jni_current_env();
+  if (env != NULL) {
+    (*env)->DeleteWeakGlobalRef(env, weak->ref);
+  }
+  weak->ref = NULL;
+}
+
+void *jni_weak_new(void *obj) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jweak ref;
+  jni_weak_t *weak;
+  if (env == NULL || obj == NULL) {
+    return NULL;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    ref = (*env)->NewWeakGlobalRef(env, unwrap_obj(obj));
+  }
+  if (ref == NULL) {
+    return NULL;
+  }
+  weak = (jni_weak_t *)moonbit_make_external_object(weak_finalize, sizeof(jweak));
+  weak->ref = ref;
+  return weak;
+}
+
+int32_t jni_weak_cleared(void *weak_obj) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jni_weak_t *weak = (jni_weak_t *)weak_obj;
+  jobject local;
+  int cleared;
+  if (env == NULL || weak == NULL || weak->ref == NULL) {
+    return 1;
+  }
+  local = (*env)->NewLocalRef(env, weak->ref);
+  cleared = local == NULL;
+  if (local != NULL) {
+    (*env)->DeleteLocalRef(env, local);
+  }
+  return cleared ? 1 : 0;
+}
+
+void *jni_weak_upgrade(void *weak_obj) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jni_weak_t *weak = (jni_weak_t *)weak_obj;
+  jobject local;
+  if (env == NULL || weak == NULL || weak->ref == NULL) {
+    return NULL;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    local = (*env)->NewLocalRef(env, weak->ref);
+  }
+  if (local == NULL) {
+    return NULL;
+  }
+  return jni_promote(env, local);
+}
+
+static void *async_spawn_thread(void *ignored) {
+  (void)ignored;
+  {
+    JNI_GIL_HOLD_SCOPE;
+    if (g_async_body != NULL) {
+      g_async_body(g_async_body_cl);
+    }
+  }
+  return NULL;
+}
+
+void jni_async_poll(int32_t timeout_ms) {
+  int32_t token = jni_gil_release();
+  wait_wake(timeout_ms);
+  jni_gil_restore(token);
+}
+
+extern void jni_call_box_complete(void *box);
+
+#else
+
+void jni_release_handler(int64_t bits) { release_handler(bits); }
+
+void *jni_new_proxy(int64_t handle, void **classes, int32_t n) {
+  (void)handle;
+  (void)classes;
+  (void)n;
+  return NULL;
+}
+
+void jni_post_main(void *task) { (void)task; }
+
+void *jni_weak_new(void *obj) {
+  (void)obj;
+  return NULL;
+}
+
+void *jni_weak_upgrade(void *weak) {
+  (void)weak;
+  return NULL;
+}
+
+int32_t jni_weak_cleared(void *weak) {
+  (void)weak;
+  return 1;
+}
+
+static void *async_spawn_thread(void *ignored) {
+  (void)ignored;
+  if (g_async_body != NULL) {
+    g_async_body(g_async_body_cl);
+  }
+  return NULL;
+}
+
+void jni_async_poll(int32_t timeout_ms) { wait_wake(timeout_ms); }
+
+#endif

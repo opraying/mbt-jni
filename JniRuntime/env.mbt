@@ -1,0 +1,276 @@
+///|
+/// Fixed-signature JNI calls. Add a trampoline here before teaching
+/// JniTools a new descriptor shape. Do not call JNIEnv from MoonBit.
+///|
+#borrow(env, name)
+extern "C" fn jni_find_class(env : JniEnv, name : Bytes) -> NullableObject = "jni_find_class"
+
+///|
+#borrow(env, obj)
+extern "C" fn jni_get_object_class(env : JniEnv, obj : JObject) -> NullableObject = "jni_get_object_class"
+
+///|
+#borrow(env, cls, name, sig)
+extern "C" fn jni_get_method(
+  env : JniEnv,
+  cls : JObject,
+  name : Bytes,
+  sig : Bytes,
+) -> JMethod = "jni_get_method"
+
+///|
+#borrow(mid)
+extern "C" fn jni_method_is_null(mid : JMethod) -> Int32 = "jni_method_is_null"
+
+///|
+#borrow(obj)
+extern "C" fn jni_handle(obj : JObject) -> JHandle = "jni_handle"
+
+///|
+#borrow(env, bytes)
+extern "C" fn jni_new_string_utf(env : JniEnv, bytes : Bytes) -> NullableObject = "jni_new_string_utf"
+
+///|
+#borrow(env, cls, name, sig)
+extern "C" fn jni_get_static_method(
+  env : JniEnv,
+  cls : JObject,
+  name : Bytes,
+  sig : Bytes,
+) -> JMethod = "jni_get_static_method"
+
+///|
+#borrow(recv, mid, args)
+extern "C" fn jni_invoke_void(
+  recv : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Unit = "jni_invoke_void"
+
+///|
+#borrow(recv, mid, args)
+extern "C" fn jni_invoke_obj(
+  recv : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> NullableObject = "jni_invoke_obj"
+
+///|
+#borrow(recv, mid, args)
+extern "C" fn jni_invoke_i32(
+  recv : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int = "jni_invoke_i32"
+
+///|
+#borrow(recv, mid, args)
+extern "C" fn jni_invoke_i64(
+  recv : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int64 = "jni_invoke_i64"
+
+///|
+#borrow(recv, mid, args)
+extern "C" fn jni_invoke_f32(
+  recv : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Float = "jni_invoke_f32"
+
+///|
+#borrow(recv, mid, args)
+extern "C" fn jni_invoke_f64(
+  recv : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Double = "jni_invoke_f64"
+
+///|
+#borrow(cls, mid, args)
+extern "C" fn jni_invoke_static_void(
+  cls : JHandle,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Unit = "jni_invoke_static_void"
+
+///|
+#borrow(cls, mid, args)
+extern "C" fn jni_invoke_static_obj(
+  cls : JHandle,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> NullableObject = "jni_invoke_static_obj"
+
+///|
+#borrow(cls, mid, args)
+extern "C" fn jni_invoke_static_i32(
+  cls : JHandle,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int = "jni_invoke_static_i32"
+
+///|
+#borrow(cls, mid, args)
+extern "C" fn jni_invoke_static_i64(
+  cls : JHandle,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int64 = "jni_invoke_static_i64"
+
+///|
+#borrow(cls, mid, args)
+extern "C" fn jni_invoke_static_f32(
+  cls : JHandle,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Float = "jni_invoke_static_f32"
+
+///|
+#borrow(cls, mid, args)
+extern "C" fn jni_invoke_static_f64(
+  cls : JHandle,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Double = "jni_invoke_static_f64"
+
+///|
+#borrow(cls, mid, args)
+extern "C" fn jni_invoke_new(
+  cls : JHandle,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> NullableObject = "jni_invoke_new"
+
+///|
+extern "C" fn jni_env_current() -> JniEnv = "jni_env_current"
+
+///|
+extern "C" fn jni_null_method() -> JMethod = "jni_null_method"
+
+///|
+/// Java's return value is not an error type. A pending exception stays
+/// in the JNI slot; call `check_jni` only when the caller wants it.
+fn bound_env() -> JniEnv {
+  jni_env_current()
+}
+
+///|
+fn adopt_if_ok(raw : NullableObject) -> JObject? {
+  if jni_failed() != 0 {
+    None
+  } else {
+    adopt_object(raw)
+  }
+}
+
+///|
+pub fn find_class(name : Bytes) -> JObject? {
+  adopt_if_ok(jni_find_class(bound_env(), name))
+}
+
+///|
+pub fn get_object_class(obj : JObject) -> JObject? {
+  adopt_if_ok(jni_get_object_class(bound_env(), obj))
+}
+
+///|
+pub fn get_method(cls : JObject, name : Bytes, sig : Bytes) -> JMethod {
+  jni_get_method(bound_env(), cls, name, sig)
+}
+
+///|
+pub fn new_string(bytes : Bytes) -> JObject? {
+  adopt_if_ok(jni_new_string_utf(bound_env(), bytes))
+}
+
+///|
+pub fn get_static_method(cls : JObject, name : Bytes, sig : Bytes) -> JMethod {
+  jni_get_static_method(bound_env(), cls, name, sig)
+}
+
+///|
+fn arg_count(args : Args) -> Int {
+  args.length()
+}
+
+///|
+pub fn call_void(recv : JObject, mid : JMethod, args : Args) -> Unit {
+  jni_invoke_void(recv, mid, arg_count(args), args.slots())
+}
+
+///|
+pub fn call_obj(recv : JObject, mid : JMethod, args : Args) -> JObject? {
+  adopt_if_ok(jni_invoke_obj(recv, mid, arg_count(args), args.slots()))
+}
+
+///|
+pub fn call_i32(recv : JObject, mid : JMethod, args : Args) -> Int {
+  jni_invoke_i32(recv, mid, arg_count(args), args.slots())
+}
+
+///|
+pub fn call_i64(recv : JObject, mid : JMethod, args : Args) -> Int64 {
+  jni_invoke_i64(recv, mid, arg_count(args), args.slots())
+}
+
+///|
+pub fn call_f32(recv : JObject, mid : JMethod, args : Args) -> Float {
+  jni_invoke_f32(recv, mid, arg_count(args), args.slots())
+}
+
+///|
+pub fn call_f64(recv : JObject, mid : JMethod, args : Args) -> Double {
+  jni_invoke_f64(recv, mid, arg_count(args), args.slots())
+}
+
+///|
+pub fn call_static_void(cls : JObject, mid : JMethod, args : Args) -> Unit {
+  jni_invoke_static_void(jni_handle(cls), mid, arg_count(args), args.slots())
+}
+
+///|
+pub fn call_static_obj(cls : JObject, mid : JMethod, args : Args) -> JObject? {
+  adopt_if_ok(
+    jni_invoke_static_obj(jni_handle(cls), mid, arg_count(args), args.slots()),
+  )
+}
+
+///|
+pub fn call_static_i32(cls : JObject, mid : JMethod, args : Args) -> Int {
+  jni_invoke_static_i32(jni_handle(cls), mid, arg_count(args), args.slots())
+}
+
+///|
+pub fn call_static_i64(cls : JObject, mid : JMethod, args : Args) -> Int64 {
+  jni_invoke_static_i64(jni_handle(cls), mid, arg_count(args), args.slots())
+}
+
+///|
+pub fn call_static_f32(cls : JObject, mid : JMethod, args : Args) -> Float {
+  jni_invoke_static_f32(jni_handle(cls), mid, arg_count(args), args.slots())
+}
+
+///|
+pub fn call_static_f64(cls : JObject, mid : JMethod, args : Args) -> Double {
+  jni_invoke_static_f64(jni_handle(cls), mid, arg_count(args), args.slots())
+}
+
+///|
+pub fn new_object(cls : JObject, mid : JMethod, args : Args) -> JObject? {
+  adopt_if_ok(jni_invoke_new(jni_handle(cls), mid, arg_count(args), args.slots()))
+}

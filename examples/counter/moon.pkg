@@ -1,0 +1,13 @@
+import {
+  "jni/JniRuntime",
+  "jni/JniUi",
+  "jni/AndroidApp",
+  "moonbitlang/core/ref",
+}
+
+pkgtype(kind: "foreign_library")
+supported_targets = "native"
+
+options(
+  "native-stub": [ "entry.c" ],
+)

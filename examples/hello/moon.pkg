@@ -1,0 +1,14 @@
+import {
+  "jni/JniRuntime",
+  "jni/JavaLang",
+  "jni/AndroidApp",
+  "jni/AndroidView",
+  "jni/AndroidWidget",
+}
+
+pkgtype(kind: "foreign_library")
+supported_targets = "native"
+
+options(
+  "native-stub": [ "entry.c" ],
+)

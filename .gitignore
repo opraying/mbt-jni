@@ -1,0 +1,39 @@
+.direnv/
+.DS_Store
+target/
+_build/
+.mooncakes/
+**/.moon/
+*.o
+*.a
+*.dSYM/
+.build/
+**/pkg.generated.mbti
+scratchpad/**
+!scratchpad/.gitkeep
+scripts/logs/
+
+# Translator emit. Local: `moon run Objc2Tools`. Git does not track stubs.
+# `moon package` uses `.moonignore`, which replaces this file and includes them.
+# Leading slash: only the repo-root tree, not `<Pkg>/src/generated`.
+/generated/*
+!/generated/README.md
+
+# libclang IR / emit-stamp cache (Objc2Tools). Local only; see BUILD.md.
+/_cache/
+
+# Consumer SDK staging (scripts/pack-sdk.sh).
+/_release/
+
+
+**/src/**/*.rs
+**/tests/**/*.rs
+**/src/generated
+
+**/*.generated.c
+**/*.generated.m
+**/*.generated.mbt
+
+*.keystore
+
+out/

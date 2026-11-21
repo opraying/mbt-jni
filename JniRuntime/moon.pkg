@@ -1,0 +1,31 @@
+// Hand-written JNI trampolines. MoonBit never calls through JNIEnv.
+//
+// runtime.c is always a native-stub. __ANDROID__ selects the JNI
+// implementation; the host branch aborts so `moon test` still links (F6).
+// -llog is not here: link flags belong in scripts/prebuild.py (F7).
+
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/pipe",
+  "moonbitlang/core/async/external_loop_integration",
+  "moonbitlang/core/ref",
+}
+
+import {
+  "jni/JniHarness",
+} for "test"
+
+supported_targets = "native"
+
+options(
+  "allow-experimental-packages": true,
+  "native-stub": [
+    "args.c",
+    "array.c",
+    "callbox.c",
+    "callback.c",
+    "field.c",
+    "host.c",
+    "runtime.c",
+  ],
+)

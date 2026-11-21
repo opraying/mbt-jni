@@ -1,0 +1,218 @@
+///|
+/// JNIEnv*. Valid only on the thread that received it, for that native call.
+#external
+pub type JniEnv
+
+///|
+/// Java object MoonBit owns. Payload is a JNI global ref.
+/// Finalizer calls DeleteGlobalRef (attaching the VM if it has to).
+pub type JObject
+
+///|
+/// C stand-in for `JObject?`. Option of a GC type has no C ABI.
+#external
+pub type NullableObject
+
+///|
+/// jmethodID. Immortal for a loaded framework class. Not a Java object.
+#external
+pub type JMethod
+
+///|
+/// jfieldID. Immortal for a loaded framework class. Not a Java object.
+#external
+pub type JField
+
+///|
+/// A JNI local ref. Valid only inside the `with_local_frame` that produced it,
+/// unless `promote` consumes it and returns a `JObject`. Not a global ref.
+#external
+pub type JLocal
+
+///|
+/// Same bits as a `JObject`, without reference counting.
+/// Only the resident class cache uses this, so a hot call does not incref
+/// the class. Not for ordinary objects: those stay `JObject` and keep
+/// their global ref alive through the MoonBit value.
+#external
+type JHandle
+
+///|
+/// JNI failure, raised like `CocoaError`. `Exception` is a global-ref
+/// throwable. `Missing` is a null result with no pending exception.
+pub(all) suberror JniError {
+  Exception(JObject)
+  Missing
+}
+
+///|
+pub impl Show for JniError with output(self, logger) {
+  match self {
+    Exception(_) => logger.write_string("JniError.Exception")
+    Missing => logger.write_string("JniError.Missing")
+  }
+}
+
+///|
+pub extend JniError with Show::{output, to_string}
+
+///|
+#borrow(p)
+extern "C" fn jni_is_null(p : NullableObject) -> Int32 = "jni_is_null"
+
+///|
+#borrow(p)
+extern "C" fn jni_assume_object(p : NullableObject) -> JObject = "jni_assume_object"
+
+///|
+///|
+/// Open trait for `JObject` and every generated Java class wrapper.
+pub(open) trait JavaObject {
+  as_jobject(Self) -> JObject
+  from_jobject(JObject) -> Self
+  static_class_name() -> Bytes?
+}
+
+///|
+pub impl JavaObject for JObject with as_jobject(self) {
+  self
+}
+
+///|
+pub impl JavaObject for JObject with from_jobject(obj) {
+  obj
+}
+
+///|
+pub impl JavaObject for JObject with static_class_name() {
+  None
+}
+
+///|
+pub extend JObject with JavaObject::{as_jobject, from_jobject, static_class_name}
+
+///|
+/// `IsInstanceOf` against `T::static_class_name()`. `None` when the class
+/// name is unknown or the object is not an instance of it.
+pub fn[T : JavaObject] cast(obj : JObject) -> T? {
+  match T::static_class_name() {
+    None => None
+    Some(name) =>
+      if jni_is_instance(obj, name) != 0 {
+        Some(T::from_jobject(obj))
+      } else {
+        None
+      }
+  }
+}
+
+///|
+#borrow(obj, name)
+extern "C" fn jni_is_instance(obj : JObject, name : Bytes) -> Int = "jni_is_instance"
+
+///|
+#borrow(a, b)
+extern "C" fn jni_same_object(a : JObject, b : JObject) -> Int = "jni_same_object"
+
+///|
+#borrow(obj)
+extern "C" fn jni_identity_hash(obj : JObject) -> Int = "jni_identity_hash"
+
+///|
+pub impl Eq for JObject with equal(self, other) {
+  jni_same_object(self, other) != 0
+}
+
+///|
+pub extend JObject with Eq::{equal, not_equal}
+
+///|
+pub impl Hash for JObject with hash_combine(self, hasher) {
+  hasher.combine_int(jni_identity_hash(self))
+}
+
+///|
+pub extend JObject with Hash::{hash_combine, hash}
+
+///|
+#borrow(obj)
+extern "C" fn jni_object_to_string(obj : JObject) -> NullableObject = "jni_object_to_string"
+
+///|
+pub impl Show for JObject with output(self, logger) {
+  match adopt_object(jni_object_to_string(self)) {
+    Some(value) => logger.write_string(value.as_string())
+    None => logger.write_string("")
+  }
+}
+
+///|
+pub extend JObject with Show::{output, to_string}
+
+///|
+extern "C" fn jni_push_local_frame(capacity : Int) -> Int = "jni_push_local_frame"
+
+///|
+extern "C" fn jni_pop_local_frame() -> Unit = "jni_pop_local_frame"
+
+///|
+extern "C" fn jni_promote_local(made : JLocal) -> NullableObject = "jni_promote_local"
+
+///|
+/// `PushLocalFrame` / `PopLocalFrame` around `body`. Locals created inside
+/// die when this returns. `promote` is the way to keep one.
+pub fn[T] with_local_frame(capacity : Int, body : () -> T) -> T raise JniError {
+  if jni_push_local_frame(capacity) == 0 {
+    raise Missing
+  }
+  defer jni_pop_local_frame()
+  body()
+}
+
+///|
+/// Consumes the local ref and returns a global `JObject`.
+pub fn JLocal::promote(self : JLocal) -> JObject? {
+  adopt_object(jni_promote_local(self))
+}
+
+///|
+pub fn null_object() -> JObject {
+  jni_null_object()
+}
+
+///|
+pub fn adopt_object(p : NullableObject) -> JObject? {
+  if jni_is_null(p) != 0 {
+    None
+  } else {
+    Some(jni_assume_object(p))
+  }
+}
+
+///|
+extern "C" fn jni_failed() -> Int32 = "jni_failed"
+
+///|
+extern "C" fn jni_take_exception() -> NullableObject = "jni_take_exception"
+
+///|
+/// Raise if the last trampoline left a pending exception or failed.
+///|
+/// `NewObject` or a non-null return was null. Does not return.
+pub fn abort_null() -> Unit {
+  jni_abort_null()
+}
+
+///|
+extern "C" fn jni_abort_null() -> Unit = "jni_abort_null"
+
+///|
+pub fn check_jni() -> Unit raise JniError {
+  if jni_failed() == 0 {
+    return
+  }
+  match adopt_object(jni_take_exception()) {
+    Some(ex) => raise Exception(ex)
+    None => raise Missing
+  }
+}

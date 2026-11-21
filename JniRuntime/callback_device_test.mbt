@@ -1,0 +1,235 @@
+///|
+fn discard(obj : @JniRuntime.JObject) -> Unit {
+  ignore(obj)
+}
+
+///|
+fn weak_of(obj : @JniRuntime.JObject) -> @JniRuntime.JWeak raise {
+  let weak = @JniRuntime.JWeak::new(obj)
+  assert_true(weak.upgrade() is Some(_))
+  weak
+}
+
+///|
+fn probe_string(name : Bytes, sig : Bytes, runnable : @JniRuntime.JObject) -> String {
+  let cell = @JniRuntime.MemberCell::make(
+    b"research/mbt/testharness/Probe",
+    name,
+    sig,
+    true,
+  )
+  let args = cell.borrow_args(1)
+  args.set_obj(0, runnable)
+  let text = match cell.invoke_static_obj(args) {
+    Some(obj) => obj.as_string()
+    None => ""
+  }
+  cell.release_args()
+  text
+}
+
+///|
+fn probe_int(name : Bytes, sig : Bytes, runnable : @JniRuntime.JObject) -> Int {
+  let cell = @JniRuntime.MemberCell::make(
+    b"research/mbt/testharness/Probe",
+    name,
+    sig,
+    true,
+  )
+  let args = cell.borrow_args(1)
+  args.set_obj(0, runnable)
+  let value = cell.invoke_static_i32(args)
+  cell.release_args()
+  value
+}
+
+///|
+test "java calls moonbit runnable" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let hits = @ref.Ref(0)
+  let task = @JniRuntime.runnable(fn() { hits.val = hits.val + 1 })
+  let text = probe_string(
+    b"callRunnable",
+    b"(Ljava/lang/Runnable;)Ljava/lang/String;",
+    task,
+  )
+  assert_eq(text, "")
+  assert_eq(hits.val, 1)
+}
+
+///|
+test "java thread runs moonbit code" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let hits = @ref.Ref(0)
+  let task = @JniRuntime.runnable(fn() { hits.val = 7 })
+  let code = probe_int(
+    b"callOnThread",
+    b"(Ljava/lang/Runnable;)I",
+    task,
+  )
+  assert_eq(code, 1)
+  assert_eq(hits.val, 7)
+}
+
+///|
+test "callback reenters the same member cell" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let cell = @JniRuntime.MemberCell::make(
+    b"research/mbt/testharness/Probe",
+    b"callRunnable",
+    b"(Ljava/lang/Runnable;)Ljava/lang/String;",
+    true,
+  )
+  let inner_ran = @ref.Ref(false)
+  let inner = @JniRuntime.runnable(fn() { inner_ran.val = true })
+  let outer = @JniRuntime.runnable(fn() {
+    let nested = cell.borrow_args(1)
+    nested.set_obj(0, inner)
+    let _again = cell.invoke_static_obj(nested)
+    cell.release_args()
+    let _hold = inner
+    ignore(_hold)
+  })
+  let args = cell.borrow_args(1)
+  args.set_obj(0, outer)
+  let marker = args.slots()[0]
+  let _text = cell.invoke_static_obj(args)
+  let _hold = outer
+  ignore(_hold)
+  assert_eq(args.slots()[0], marker)
+  cell.release_args()
+  assert_true(inner_ran.val)
+}
+
+///|
+test "callback raise becomes runtime exception" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let task = @JniRuntime.implement(
+    [b"java/lang/Runnable"],
+    (_name, _args) => {
+      raise @JniRuntime.Missing
+      None
+    },
+  )
+  let text = probe_string(
+    b"callRunnable",
+    b"(Ljava/lang/Runnable;)Ljava/lang/String;",
+    task,
+  )
+  assert_eq(text, "java.lang.RuntimeException")
+}
+
+///|
+test "pthread posts onto the main looper" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let ran = @ref.Ref(0)
+  let on_main = @ref.Ref(0)
+  @JniHarness.arm_on_main(fn() {
+    ran.val = 1
+    if @JniHarness.is_main_looper() {
+      on_main.val = 1
+    }
+  })
+  let cell = @JniRuntime.MemberCell::make(
+    b"research/mbt/testharness/Probe",
+    b"postFromThread",
+    b"()I",
+    true,
+  )
+  assert_eq(cell.invoke_static_i32(@JniRuntime.Args::make(0)), 1)
+  let mut spins = 0
+  while ran.val == 0 && spins < 50 {
+    @JniHarness.sleep_ms(20)
+    spins = spins + 1
+  }
+  assert_eq(ran.val, 1)
+  assert_eq(on_main.val, 1)
+}
+
+///|
+test "main callback runs during callbox wait" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let box = @JniRuntime.CallBox::new()
+  let task = @JniRuntime.runnable(fn() { @JniHarness.ui_flag_set() })
+  @JniRuntime.start_async(() => {
+    @JniHarness.mark_waiting()
+    box.wait()
+  })
+  let ok = @JniHarness.probe_ui_while_waiting(box, task)
+  assert_eq(ok, 1)
+}
+
+///|
+test "callbox wait leaves the main looper running" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let box = @JniRuntime.CallBox::new()
+  let ticks = @JniHarness.drive_wait(box)
+  assert_true(@JniHarness.wait_finished())
+  assert_true(ticks > 0)
+}
+
+///|
+test "discarded runnables release handlers and globals" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  discard(@JniRuntime.runnable(fn() {}))
+  @JniHarness.java_gc()
+  @JniHarness.sleep_ms(200)
+  let base_handlers = @JniRuntime.handler_count()
+  let base_globals = @JniRuntime.live_globals()
+  let mut i = 0
+  while i < 10000 {
+    discard(@JniRuntime.runnable(fn() {}))
+    i = i + 1
+  }
+  let mut spins = 0
+  while spins < 30 {
+    @JniHarness.java_gc()
+    if @JniRuntime.handler_count() <= base_handlers + 2 &&
+      @JniRuntime.live_globals() <= base_globals + 2 {
+      break
+    }
+    @JniHarness.sleep_ms(100)
+    spins = spins + 1
+  }
+  assert_eq(
+    @JniRuntime.handler_count() * 100000 + @JniRuntime.live_globals(),
+    base_handlers * 100000 + base_globals,
+  )
+}
+
+///|
+test "weak upgrade fails after the object is collected" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let weak = match @JniRuntime.jstring("x") {
+    Some(obj) => weak_of(obj)
+    None => return
+  }
+  let mut spins = 0
+  while spins < 20 {
+    @JniHarness.java_gc()
+    @JniHarness.sleep_ms(50)
+    if @JniRuntime.weak_cleared(weak) {
+      break
+    }
+    spins = spins + 1
+  }
+  assert_true(@JniRuntime.weak_cleared(weak))
+}

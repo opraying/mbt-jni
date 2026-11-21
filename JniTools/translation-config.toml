@@ -1,0 +1,53 @@
+# Package scale emit. Keys are Java packages (dots or slashes).
+min_sdk = 21
+
+# Total order that breaks import cycles. A type in another package at an
+# equal or higher layer is emitted as JObject. Back-edges on this order are
+# under 1% of public object slots, so the packages stay split.
+[layer]
+order = ["java/lang", "android/util", "android/os", "android/graphics", "android/content", "android/view", "android/widget", "android/app"]
+
+[package]
+"android.widget" = "AndroidWidget"
+"android.view" = "AndroidView"
+"android.content" = "AndroidContent"
+"android.os" = "AndroidOs"
+"android.util" = "AndroidUtil"
+"android.text" = "AndroidText"
+"android.graphics" = "AndroidGraphics"
+"android.graphics.drawable" = "AndroidGraphicsDrawable"
+"android.text.style" = "AndroidTextStyle"
+"android.view.inputmethod" = "AndroidViewInputmethod"
+"java.lang" = "JavaLang"
+"java.io" = "JavaIo"
+"java.util" = "JavaUtil"
+
+[skip]
+class = []
+
+[rename]
+"java/lang/String" = "JString"
+"java/lang/Byte" = "JByte"
+"java/lang/Short" = "JShort"
+"java/lang/Float" = "JFloat"
+"java/lang/Double" = "JDouble"
+"java/lang/Error" = "JError"
+
+# Object returns with no nullability annotation stay `T?`. These overrides
+# mark a return non-null (`T`, abort if Java hands back null). Key is
+# `owner name descriptor`.
+[nonnull]
+"android/view/View getContext ()Landroid/content/Context;" = true
+"android/view/View getResources ()Landroid/content/res/Resources;" = true
+"android/content/Context getResources ()Landroid/content/res/Resources;" = true
+"android/content/Context getApplicationContext ()Landroid/content/Context;" = true
+"android/content/Context getPackageManager ()Landroid/content/pm/PackageManager;" = true
+"android/content/Context getContentResolver ()Landroid/content/ContentResolver;" = true
+"android/content/Context getAssets ()Landroid/content/res/AssetManager;" = true
+"android/content/Context getMainLooper ()Landroid/os/Looper;" = true
+"android/content/Context getClassLoader ()Ljava/lang/ClassLoader;" = true
+"android/app/Activity getWindow ()Landroid/view/Window;" = true
+"android/app/Activity getWindowManager ()Landroid/view/WindowManager;" = true
+"android/view/Window getDecorView ()Landroid/view/View;" = true
+
+[overload]

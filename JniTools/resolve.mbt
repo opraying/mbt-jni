@@ -1,0 +1,537 @@
+///|
+/// One meth after hierarchy merge, nullability, `since`, and overload naming.
+pub struct RichMethod {
+  mut owner : String
+  declared : String
+  name : String
+  descriptor : String
+  access : Int
+  is_ctor : Bool
+  is_static : Bool
+  checked_throws : Array[String]
+  signature : String
+  param_null : Array[NullKind]
+  ret_null : NullKind
+  since : Int
+  removed : Int
+  mut moon_name : String
+  mut pinned : Bool
+}
+
+///|
+pub struct RichField {
+  name : String
+  descriptor : String
+  access : Int
+  is_static : Bool
+  is_final : Bool
+  constant : FieldValue?
+  signature : String
+  null_kind : NullKind
+  since : Int
+  removed : Int
+}
+
+///|
+pub struct ClassIr {
+  binary : String
+  access : Int
+  super_name : String
+  interfaces : Array[String]
+  signature : String
+  moon_name : String
+  methods : Array[RichMethod]
+  fields : Array[RichField]
+  since : Int
+  removed : Int
+  ancestors : Array[String]
+}
+
+///|
+/// Lazy class-file cache over one jar. Names are binary (`android/widget/TextView`).
+pub struct ClassIndex {
+  jar : Jar
+  slots : @hashmap.HashMap[String, Int]
+  cache : @hashmap.HashMap[String, ClassFile]
+  extra_jar : Jar
+  extra_slots : @hashmap.HashMap[String, Int]
+}
+
+///|
+pub fn ClassIndex::open(path : String) -> ClassIndex? {
+  match Jar::open_path(path) {
+    None => None
+    Some(jar) => Some(index_of(jar))
+  }
+}
+
+///|
+pub fn ClassIndex::from_jar(jar : Jar) -> ClassIndex {
+  index_of(jar)
+}
+
+///|
+fn index_of(jar : Jar) -> ClassIndex {
+  let slots = @hashmap.HashMap::HashMap([])
+  let mut i = 0
+  let n = jar.count()
+  while i < n {
+    let name = jar.name_at(i)
+    if ends_with(name, ".class") {
+      let binary = strip_suffix(name, ".class")
+      slots.set(binary, i)
+    }
+    i = i + 1
+  }
+  {
+    jar,
+    slots,
+    cache: @hashmap.HashMap::HashMap([]),
+    extra_jar: jar,
+    extra_slots: @hashmap.HashMap::HashMap([]),
+  }
+}
+
+///|
+pub fn ClassIndex::with_fallback(self : ClassIndex, extra : ClassIndex) -> ClassIndex {
+  {
+    jar: self.jar,
+    slots: self.slots,
+    cache: self.cache,
+    extra_jar: extra.jar,
+    extra_slots: extra.slots,
+  }
+}
+
+///|
+pub fn ClassIndex::binaries(self : ClassIndex) -> Array[String] {
+  let out = self.binaries_unsorted()
+  sort_strings(out)
+  out
+}
+
+///|
+pub fn ClassIndex::binaries_unsorted(self : ClassIndex) -> Array[String] {
+  let pairs = self.slots.to_array()
+  let out : Array[String] = []
+  let mut i = 0
+  while i < pairs.length() {
+    out.push(pairs[i].0)
+    i = i + 1
+  }
+  out
+}
+
+///|
+pub fn ClassIndex::load(self : ClassIndex, binary : String) -> ClassFile? {
+  match self.cache.get(binary) {
+    Some(file) => Some(file)
+    None =>
+      match self.slot_bytes(binary) {
+        None => None
+        Some(bytes) =>
+          match ClassFile::parse(bytes) {
+            Err(_) => None
+            Ok(file) => {
+              self.cache.set(binary, file)
+              Some(file)
+            }
+          }
+      }
+  }
+}
+
+///|
+fn ClassIndex::slot_bytes(self : ClassIndex, binary : String) -> Bytes? {
+  match self.slots.get(binary) {
+    Some(slot) => Some(self.jar.bytes_at(slot))
+    None =>
+      match self.extra_slots.get(binary) {
+        Some(slot) => Some(self.extra_jar.bytes_at(slot))
+        None => None
+      }
+  }
+}
+
+///|
+pub fn ClassIndex::parse_all(self : ClassIndex) -> (Int, Int) {
+  let mut i = 0
+  let n = self.jar.count()
+  let mut ok = 0
+  let mut bad = 0
+  while i < n {
+    let name = self.jar.name_at(i)
+    if ends_with(name, ".class") {
+      let bytes = self.jar.bytes_at(i)
+      match ClassFile::parse(bytes) {
+        Ok(_) => ok = ok + 1
+        Err(_) => bad = bad + 1
+      }
+    }
+    i = i + 1
+  }
+  (ok, bad)
+}
+
+///|
+fn strip_suffix(text : String, suffix : String) -> String {
+  let chars = text.to_array()
+  let n = suffix.length()
+  let buf = StringBuilder()
+  let mut i = 0
+  while i < chars.length() - n {
+    buf.write_char(chars[i])
+    i = i + 1
+  }
+  buf.to_string()
+}
+
+///|
+fn collect_ancestors(index : ClassIndex, binary : String) -> Array[String] {
+  let out : Array[String] = []
+  let seen = @hashmap.HashMap::HashMap([])
+  let work : Array[String] = []
+  match index.load(binary) {
+    None => ()
+    Some(file) => {
+      if file.super_class != "" {
+        work.push(file.super_class)
+      }
+      let mut i = 0
+      while i < file.interfaces.length() {
+        work.push(file.interfaces[i])
+        i = i + 1
+      }
+    }
+  }
+  let mut n = 0
+  while n < work.length() {
+    let name = work[n]
+    n = n + 1
+    if name == "" || seen.contains(name) {
+      continue
+    }
+    seen.set(name, 1)
+    match index.load(name) {
+      None => ()
+      Some(file) => {
+        if name != binary {
+          out.push(name)
+        }
+        if file.super_class != "" {
+          work.push(file.super_class)
+        }
+        let mut i = 0
+        while i < file.interfaces.length() {
+          work.push(file.interfaces[i])
+          i = i + 1
+        }
+      }
+    }
+  }
+  sort_strings(out)
+  out
+}
+
+///|
+let resolve_stamp : @ref.Ref[String] = @ref.Ref("")
+
+///|
+let resolve_memo : @ref.Ref[@hashmap.HashMap[String, ClassIr]] = @ref.Ref(
+  @hashmap.HashMap::HashMap([]),
+)
+
+///|
+let moon_name_memo : @ref.Ref[@hashmap.HashMap[String, String]] = @ref.Ref(
+  @hashmap.HashMap::HashMap([]),
+)
+
+///|
+pub fn set_resolve_stamp(stamp : String) -> Unit {
+  if resolve_stamp.val != stamp {
+    resolve_stamp.val = stamp
+    resolve_memo.val = @hashmap.HashMap::HashMap([])
+    moon_name_memo.val = @hashmap.HashMap::HashMap([])
+  }
+}
+
+///|
+pub fn cached_moon_name(
+  index : ClassIndex,
+  api : ApiDb,
+  config : TransConfig,
+  declared : String,
+  name : String,
+  descriptor : String,
+) -> String {
+  let key = declared + "\n" + name + "\n" + descriptor
+  match moon_name_memo.val.get(key) {
+    Some(found) => found
+    None => {
+      fill_moon_names(index, api, config, declared)
+      match moon_name_memo.val.get(key) {
+        Some(found) => found
+        None => ""
+      }
+    }
+  }
+}
+
+///|
+fn fill_moon_names(
+  index : ClassIndex,
+  api : ApiDb,
+  config : TransConfig,
+  declared : String,
+) -> Unit {
+  match resolve_class(index, api, declared, config) {
+    None => ()
+    Some(parent) => {
+      let mut i = 0
+      while i < parent.methods.length() {
+        let item = parent.methods[i]
+        if item.declared == declared {
+          let key = declared + "\n" + item.name + "\n" + item.descriptor
+          moon_name_memo.val.set(key, item.moon_name)
+        }
+        i = i + 1
+      }
+    }
+  }
+}
+
+///|
+pub fn resolve_class(index : ClassIndex, api : ApiDb, binary : String, config : TransConfig) -> ClassIr? {
+  if resolve_stamp.val != "" {
+    let key = resolve_stamp.val + "\n" + binary
+    match resolve_memo.val.get(key) {
+      Some(hit) => return Some(hit)
+      None =>
+        match resolve_class_uncached(index, api, binary, config) {
+          None => None
+          Some(ir) => {
+            resolve_memo.val.set(key, ir)
+            Some(ir)
+          }
+        }
+    }
+  } else {
+    resolve_class_uncached(index, api, binary, config)
+  }
+}
+
+///|
+fn resolve_class_uncached(index : ClassIndex, api : ApiDb, binary : String, config : TransConfig) -> ClassIr? {
+  if config.skips(binary) {
+    return None
+  }
+  match index.load(binary) {
+    None => None
+    Some(file) => {
+      let merged = merged_methods(index, api, file)
+      retarget_owner(merged, file.this_class)
+      let methods = name_overloads(merged, config)
+      let fields = own_fields(api, file)
+      let fact = match api.class_fact(binary) {
+        None => { since: 0, removed: 0 }
+        Some(have) => have
+      }
+      Some({
+        binary,
+        access: file.access,
+        super_name: file.super_class,
+        interfaces: file.interfaces,
+        signature: file.signature,
+        moon_name: config.type_name(binary),
+        methods,
+        fields,
+        since: fact.since,
+        removed: fact.removed,
+        ancestors: collect_ancestors(index, binary),
+      })
+    }
+  }
+}
+
+///|
+fn retarget_owner(methods : Array[RichMethod], binary : String) -> Unit {
+  let mut i = 0
+  while i < methods.length() {
+    if !methods[i].is_static && !methods[i].is_ctor {
+      methods[i].owner = binary
+    }
+    i = i + 1
+  }
+}
+
+///|
+fn own_fields(api : ApiDb, file : ClassFile) -> Array[RichField] {
+  let out : Array[RichField] = []
+  let mut i = 0
+  while i < file.fields.length() {
+    let field = file.fields[i]
+    if field_visible(field.access) {
+      let fact = match api.field_fact(file.this_class, field.name) {
+        Some(have) => have
+        None =>
+          match api.class_fact(file.this_class) {
+            Some(have) => { since: have.since, removed: 0 }
+            None => { since: 0, removed: 0 }
+          }
+      }
+      out.push({
+        name: field.name,
+        descriptor: field.descriptor,
+        access: field.access,
+        is_static: field.is_static,
+        is_final: field.is_final,
+        constant: field.constant,
+        signature: field.signature,
+        null_kind: field.null_kind,
+        since: fact.since,
+        removed: fact.removed,
+      })
+    }
+    i = i + 1
+  }
+  out
+}
+
+///|
+fn field_visible(access : Int) -> Bool {
+  let is_public = (access & 0x0001) != 0
+  let is_protected = (access & 0x0004) != 0
+  let synthetic = (access & 0x1000) != 0
+  (is_public || is_protected) && !synthetic
+}
+
+///|
+fn method_visible(access : Int) -> Bool {
+  let is_public = (access & 0x0001) != 0
+  let is_protected = (access & 0x0004) != 0
+  let bridge = (access & 0x0040) != 0
+  let synthetic = (access & 0x1000) != 0
+  (is_public || is_protected) && !bridge && !synthetic
+}
+
+///|
+fn merged_methods(index : ClassIndex, api : ApiDb, file : ClassFile) -> Array[RichMethod] {
+  let out : Array[RichMethod] = []
+  let seen = @hashmap.HashMap::HashMap([])
+  add_declared(index, api, file, true, out, seen)
+  let mut cur = file.super_class
+  let mut steps = 0
+  while cur != "" && cur != "java/lang/Object" && steps < 64 {
+    match index.load(cur) {
+      None => cur = ""
+      Some(parent) => {
+        add_declared(index, api, parent, false, out, seen)
+        walk_interfaces(index, api, parent.interfaces, out, seen)
+        cur = parent.super_class
+        steps = steps + 1
+      }
+    }
+  }
+  walk_interfaces(index, api, file.interfaces, out, seen)
+  out
+}
+
+///|
+fn walk_interfaces(
+  index : ClassIndex,
+  api : ApiDb,
+  names : Array[String],
+  out : Array[RichMethod],
+  seen : @hashmap.HashMap[String, Int],
+) -> Unit {
+  let mut i = 0
+  while i < names.length() {
+    match index.load(names[i]) {
+      None => ()
+      Some(file) => {
+        add_declared(index, api, file, false, out, seen)
+        walk_interfaces(index, api, file.interfaces, out, seen)
+      }
+    }
+    i = i + 1
+  }
+}
+
+///|
+fn add_declared(
+  index : ClassIndex,
+  api : ApiDb,
+  file : ClassFile,
+  own : Bool,
+  out : Array[RichMethod],
+  seen : @hashmap.HashMap[String, Int],
+) -> Unit {
+  let mut i = 0
+  while i < file.methods.length() {
+    let meth = file.methods[i]
+    let ctor = meth.name == "<init>"
+    let skip_static = !own && (meth.is_static || ctor)
+    let clinit = meth.name == "<clinit>"
+    if !clinit && !skip_static {
+      let key = meth.name + " " + meth.descriptor
+      if (meth.access & 0x0040) != 0 {
+        seen.set(key, 1)
+      } else if method_visible(meth.access) && !seen.contains(key) {
+        seen.set(key, 1)
+        out.push(to_rich(index, api, file.this_class, meth))
+      }
+    }
+    i = i + 1
+  }
+}
+
+///|
+fn to_rich(index : ClassIndex, api : ApiDb, declared : String, meth : ClassMethod) -> RichMethod {
+  let pairs : Array[(String, Array[String])] = []
+  let mut i = 0
+  while i < meth.throws.length() {
+    pairs.push((meth.throws[i], exception_parents(index, meth.throws[i])))
+    i = i + 1
+  }
+  let fact = match api.method_fact(declared, meth.name, meth.descriptor) {
+    Some(have) => have
+    None =>
+      match api.class_fact(declared) {
+        Some(have) => { since: have.since, removed: 0 }
+        None => { since: 0, removed: 0 }
+      }
+  }
+  {
+    owner: declared,
+    declared,
+    name: meth.name,
+    descriptor: meth.descriptor,
+    access: meth.access,
+    is_ctor: meth.name == "<init>",
+    is_static: meth.is_static,
+    checked_throws: checked_throws(pairs),
+    signature: meth.signature,
+    param_null: meth.param_null,
+    ret_null: meth.ret_null,
+    since: fact.since,
+    removed: fact.removed,
+    moon_name: "",
+    pinned: false,
+  }
+}
+
+///|
+fn exception_parents(index : ClassIndex, name : String) -> Array[String] {
+  let out : Array[String] = []
+  let mut cur = name
+  let mut steps = 0
+  while cur != "" && steps < 64 {
+    out.push(cur)
+    steps = steps + 1
+    match index.load(cur) {
+      None => cur = ""
+      Some(file) => cur = file.super_class
+    }
+  }
+  out
+}

@@ -1,0 +1,16 @@
+// IR + emit. Maps a method descriptor onto a JniRuntime trampoline.
+// Unknown shapes return None (long-tail C later), same rule as Objc2Tools.
+
+import {
+  "jni/JniEncode",
+  "moonbitlang/core/hashmap",
+  "moonbitlang/core/ref",
+}
+
+supported_targets = "native"
+
+options(
+  "native-stub": [
+    "jar.c",
+  ],
+)
