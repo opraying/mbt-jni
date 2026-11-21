@@ -1,0 +1,134 @@
+///|
+fn harness_activity() -> @AndroidApp.Activity? {
+  let target = @JniRuntime.lookup_member(
+    b"research/mbt/testharness/Probe",
+    b"activity",
+    b"()Landroid/app/Activity;",
+    true,
+  )
+  match target.invoke_static_obj(@JniRuntime.Args::make(0)) {
+    None => None
+    Some(obj) => Some(@AndroidApp.Activity::from_jobject(obj))
+  }
+}
+
+///|
+/// The AppCompat host: the manifest names the generated stub
+/// `mbt.sub.androidx.appcompat.app.AppCompatActivity`; its lifecycle hooks
+/// are implemented here in MoonBit.
+priv struct AxHost {
+  resumed : Ref[Bool]
+}
+
+///|
+impl @AndroidxAppcompatApp.AppCompatActivityImpl for AxHost with on_resume(
+  self,
+  host,
+) {
+  ax_current.val = Some(@JniRuntime.JWeak::new(host.as_jobject()))
+  self.resumed.val = true
+}
+
+///|
+let ax_current : Ref[@JniRuntime.JWeak?] = { val: None }
+
+///|
+let ax_resumed : Ref[Bool] = { val: false }
+
+///|
+let ax_started : Ref[Bool] = { val: false }
+
+///|
+/// Start the host on first use and wait (off the main thread) until resumed.
+fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
+  if !ax_started.val {
+    ax_started.val = true
+    @AndroidxAppcompatApp.AppCompatActivity::register_impl_factory(_ => (
+      AxHost::{ resumed: ax_resumed } : &@AndroidxAppcompatApp.AppCompatActivityImpl))
+    let from = match harness_activity() {
+      None => return None
+      Some(a) => a
+    }
+    let class_ = match
+      from
+      .get_class_loader()
+      .load_class(@AndroidxAppcompatApp.AppCompatActivity::impl_class_name()) {
+      None => return None
+      Some(c) => c
+    }
+    from.start_activity(@AndroidContent.Intent::new_context_class(from, class_))
+  }
+  let mut spins = 0
+  while !ax_resumed.val && spins < 1000 {
+    @JniHarness.sleep_ms(20)
+    spins = spins + 1
+  }
+  match ax_current.val {
+    None => None
+    Some(weak) =>
+      match weak.upgrade() {
+        None => None
+        Some(obj) => Some(@AndroidxAppcompatApp.AppCompatActivity::from_jobject(obj))
+      }
+  }
+}
+
+///|
+/// Run `body` on the main looper and wait for it (views and lifecycle
+/// state are main-thread only). A raise in `body` fails the test.
+fn on_main(body : () -> Unit raise) -> Bool raise {
+  let done : Ref[Bool] = { val: false }
+  let failed : Ref[String] = { val: "" }
+  @JniRuntime.run_on_main(fn() {
+    body() catch {
+      e => failed.val = e.to_string()
+    }
+    done.val = true
+  })
+  let mut spins = 0
+  while !done.val && spins < 500 {
+    @JniHarness.sleep_ms(20)
+    spins = spins + 1
+  }
+  assert_eq(failed.val, "")
+  done.val
+}
+
+///|
+/// port-status: smoke
+test "MaterialButton toggles and keeps its shape" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let activity = match ax_host() {
+    None => {
+      assert_true(false)
+      return
+    }
+    Some(a) => a
+  }
+  let text : Ref[String] = { val: "" }
+  let radius : Ref[Int] = { val: -1 }
+  let states : Array[Bool] = []
+  let ok = on_main(fn() {
+    let button = @ComGoogleAndroidMaterialButton.MaterialButton::new(activity)
+    button.set_text("Go")
+    text.val = match button.get_text() {
+      Some(t) => t.to_string_()
+      None => ""
+    }
+    button.set_corner_radius(24)
+    radius.val = button.get_corner_radius()
+    button.set_checkable(true)
+    states.push(button.is_checked())
+    // performClick toggles a checkable MaterialButton.
+    ignore(button.as_view().perform_click())
+    states.push(button.is_checked())
+    button.toggle()
+    states.push(button.is_checked())
+  })
+  assert_true(ok)
+  assert_eq(text.val, "Go")
+  assert_eq(radius.val, 24)
+  assert_eq(states, [false, true, false])
+}

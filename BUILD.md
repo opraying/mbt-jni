@@ -74,7 +74,7 @@ factory.
 1. `scripts/androidx_bundle.py` (cached in `out/androidx-bundle`, rebuilt when an artifact changes): merges every class jar (aar `classes.jar` + `libs/*.jar`) first-wins into one jar (the transitive set carries older duplicates of some KMP modules: 199 shadowed classes), dexes it once with `d8 --release --min-api 26` (2 dex files, about 30 s cold), compiles each aar's `res/` with `aapt2 compile`, collects the aar manifest packages, their permissions and `<application>` components (the androidx.startup provider with its merged initializer `meta-data`, WorkManager's services and receivers, ...), and `META-INF/services` entries.
 2. Per APK: `scripts/androidx_manifest.py` merges those components into the app manifest (`${applicationId}` substituted); `aapt2 link` takes the compiled resources as overlays (direct dependencies win) with `--extra-packages` for every aar package and `--java`, so each library gets its `R` class; the app's Java + `R` classes are compiled against the merged jar and dexed, and the cached dex files follow them (`classes2.dex`...).
 
-The device-test harness adds `examples/device-test/androidx`: an `AxActivity extends AppCompatActivity` with `Theme.MaterialComponents.Light.NoActionBar`, `ProbeViewModel` and `ProbeWorker`. An androidx device-test run takes about 20 s once the bundle is cached.
+The device-test harness adds `examples/device-test/androidx/AndroidManifest.xml`, which declares the `AppCompatActivity` subclass stub (`mbt.sub.androidx.appcompat.app.AppCompatActivity`) with `Theme.MaterialComponents.Light.NoActionBar`; the activity, the `ViewModel`, the `Worker` and the listeners the tests use are MoonBit implementations (`[subclass]`), with no Java source.
 
 ## Caching (`generated/`, gitignored)
 
