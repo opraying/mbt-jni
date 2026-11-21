@@ -41,25 +41,71 @@ LIB_NAME=${LIB_NAME#lib}
 
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/jni-apk.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT
-mkdir -p "$WORK/classes"
+mkdir -p "$WORK/classes" "$WORK/gen"
 
-RUNTIME_JAVA="$JNI_ROOT/JniRuntime/java/mbt/runtime/MbtHandler.java"
+CLASSPATH_JARS="$ANDROID_JAR"
+LINK_ARGS=""
+R_JAVA=""
+if [ "${JNI_PACK_ANDROIDX:-0}" = 1 ]; then
+  # androidx: classes (dexed once, cached in out/androidx-bundle), aar
+  # resources, and the libraries' manifest entries. See BUILD.md.
+  # shellcheck disable=SC1091
+  . "$SCRIPT_DIR/androidx-env.sh"
+  AX_LIST="$JNI_ROOT/out/androidx-jars.txt"
+  AX_OUT="$JNI_ROOT/out/androidx-bundle"
+  androidx_jar_list > "$AX_LIST"
+  python3 "$SCRIPT_DIR/androidx_bundle.py" "$AX_LIST" "$AX_OUT" \
+    "$ANDROID_BUILD_TOOLS/aapt2" "$ANDROID_BUILD_TOOLS/d8" "$ANDROID_JAR"
+  python3 "$SCRIPT_DIR/androidx_manifest.py" "$MANIFEST" "$AX_OUT/manifest.xml" \
+    "$WORK/AndroidManifest.xml"
+  MANIFEST="$WORK/AndroidManifest.xml"
+  CLASSPATH_JARS="$ANDROID_JAR:$AX_OUT/classes.jar"
+  # Later -R overlays win: pass the list in reverse so direct deps win.
+  for z in $(ls "$AX_OUT"/res/*.zip | sort -r); do
+    LINK_ARGS="$LINK_ARGS -R $z"
+  done
+  LINK_ARGS="$LINK_ARGS --auto-add-overlay --java $WORK/gen"
+  LINK_ARGS="$LINK_ARGS --extra-packages $(paste -sd: "$AX_OUT/packages.txt")"
+fi
+
 # shellcheck disable=SC2086
-"$JAVA_HOME/bin/javac" --release 17 -classpath "$ANDROID_JAR" \
-  -d "$WORK/classes" "$RUNTIME_JAVA" "$@"
-cp "$HOST_DIR"/*.class "$WORK/classes/"
-
-# shellcheck disable=SC2046
-"$ANDROID_BUILD_TOOLS/d8" --lib "$ANDROID_JAR" --min-api 26 \
-  --output "$WORK" $(find "$WORK/classes" -name '*.class')
-
 "$ANDROID_BUILD_TOOLS/aapt2" link -o "$WORK/unsigned.apk" \
   --manifest "$MANIFEST" \
   -I "$ANDROID_JAR" \
-  --min-sdk-version 26 --target-sdk-version "$ANDROID_API"
+  --min-sdk-version 26 --target-sdk-version "$ANDROID_API" $LINK_ARGS
+R_JAVA=$(find "$WORK/gen" -name '*.java')
+
+RUNTIME_JAVA="$JNI_ROOT/JniRuntime/java/mbt/runtime/MbtHandler.java"
+# shellcheck disable=SC2086
+"$JAVA_HOME/bin/javac" --release 17 -classpath "$CLASSPATH_JARS" -nowarn \
+  -d "$WORK/classes" "$RUNTIME_JAVA" "$@" $R_JAVA
+cp "$HOST_DIR"/*.class "$WORK/classes/"
+
+if [ "${JNI_PACK_ANDROIDX:-0}" = 1 ]; then
+  # The app's own classes (the R classes are large) may need several dex
+  # files; the cached androidx dex files follow them.
+  mkdir -p "$WORK/appdex"
+  # shellcheck disable=SC2046
+  "$ANDROID_BUILD_TOOLS/d8" --lib "$ANDROID_JAR" --classpath "$AX_OUT/classes.jar" \
+    --min-api 26 --output "$WORK/appdex" $(find "$WORK/classes" -name '*.class')
+  n=1
+  for dex in $(ls "$WORK"/appdex/classes*.dex | sort -V) $(ls "$AX_OUT"/dex/classes*.dex | sort -V); do
+    if [ "$n" -eq 1 ]; then
+      cp "$dex" "$WORK/classes.dex"
+    else
+      cp "$dex" "$WORK/classes$n.dex"
+    fi
+    n=$((n + 1))
+  done
+  (cd "$AX_OUT/javares" && zip -q -r "$WORK/unsigned.apk" META-INF)
+else
+  # shellcheck disable=SC2046
+  "$ANDROID_BUILD_TOOLS/d8" --lib "$ANDROID_JAR" --min-api 26 \
+    --output "$WORK" $(find "$WORK/classes" -name '*.class')
+fi
 (
   cd "$WORK"
-  zip -q -j unsigned.apk classes.dex
+  zip -q -j unsigned.apk classes*.dex
   if [ -n "${JNI_PACK_LIBS:-}" ]; then
     for item in $JNI_PACK_LIBS; do
       abi=${item%%:*}

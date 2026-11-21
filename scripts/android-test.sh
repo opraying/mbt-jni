@@ -1,6 +1,8 @@
 #!/bin/sh
 # Run MoonBit *_device_test.mbt files inside an app process on the emulator.
-#   android-test.sh [-p package] [file.mbt ...]
+#   android-test.sh [-p package] [--androidx] [file.mbt ...]
+# --androidx (automatic for Androidx* / ComGoogleAndroidMaterial* packages)
+# packs the androidx artifacts from JNI_ANDROIDX_DIRS into the APK.
 # Default package is opraying/jni/JniRuntime. With no files, every *_device_test.mbt
 # in that package is run, each as its own native entry. Zero tests is a failure.
 # CheckJNI must be on (debuggable APK + debug.checkjni).
@@ -18,9 +20,14 @@ ABI="${ANDROID_ABI:-arm64-v8a}"
 PKG="opraying/jni/JniRuntime"
 FILES=""
 RELEASE=1
+ANDROIDX=""
 
 while [ "$#" -gt 0 ]; do
   case "$1" in
+    --androidx)
+      ANDROIDX=1
+      shift
+      ;;
     -p)
       PKG="$2"
       shift 2
@@ -132,13 +139,31 @@ if ! "$ANDROID_NDK_PREBUILT/bin/llvm-nm" -D "$SO" | grep -q ' JNI_OnLoad$'; then
   exit 1
 fi
 
+# androidx / Material packages need the libraries' classes and resources in
+# the APK (and an AppCompat host activity): see examples/device-test/androidx.
+if [ -z "$ANDROIDX" ]; then
+  case "$REL" in
+    Androidx*|ComGoogleAndroidMaterial*) ANDROIDX=1 ;;
+    *) ANDROIDX=0 ;;
+  esac
+fi
 APK="$JNI_ROOT/out/jni-device-test.apk"
-"$SCRIPT_DIR/pack-apk.sh" \
-  "$JNI_ROOT/examples/device-test/AndroidManifest.xml" \
-  "$SO" \
-  libmbt_device.so \
-  "$APK" \
-  "$JNI_ROOT/examples/device-test/MainActivity.java"
+if [ "$ANDROIDX" = 1 ]; then
+  JNI_PACK_ANDROIDX=1 "$SCRIPT_DIR/pack-apk.sh" \
+    "$JNI_ROOT/examples/device-test/androidx/AndroidManifest.xml" \
+    "$SO" \
+    libmbt_device.so \
+    "$APK" \
+    "$JNI_ROOT/examples/device-test/MainActivity.java" \
+    "$JNI_ROOT"/examples/device-test/androidx/*.java
+else
+  "$SCRIPT_DIR/pack-apk.sh" \
+    "$JNI_ROOT/examples/device-test/AndroidManifest.xml" \
+    "$SO" \
+    libmbt_device.so \
+    "$APK" \
+    "$JNI_ROOT/examples/device-test/MainActivity.java"
+fi
 
 adb -s "$DEVICE" shell setprop debug.checkjni 1
 adb -s "$DEVICE" install -r -t "$APK" >/dev/null

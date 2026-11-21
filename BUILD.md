@@ -57,6 +57,15 @@ The androidx bindings are generated from local Maven artifacts, not vendored:
 
 The default set: `androidx.core.{app,content,view,graphics,widget,os}`, `androidx.appcompat.{app,widget}`, `androidx.activity` (+ `result`, `result.contract`), `androidx.fragment.app`, `androidx.lifecycle`, `androidx.recyclerview.widget`, `androidx.constraintlayout.widget`, `androidx.viewpager2.{widget,adapter}`, `androidx.webkit`, `androidx.work`, and Material `button`, `snackbar`, `textfield`, `floatingactionbutton`, `appbar`, `card`, `bottomnavigation`, `tabs`. Everything else they mention (`kotlin.*`, `kotlinx.coroutines.*`, other androidx packages) becomes a name-only shell package. Kotlin handling is described in [JniTools/TRANSLATOR.md](JniTools/TRANSLATOR.md#kotlin-compiled-classes-androidx).
 
+### APKs with androidx
+
+`JNI_PACK_ANDROIDX=1 scripts/pack-apk.sh ...` (and `scripts/android-test.sh` for `Androidx*` / `ComGoogleAndroidMaterial*` packages, or with `--androidx`) packs the same artifacts:
+
+1. `scripts/androidx_bundle.py` (cached in `out/androidx-bundle`, rebuilt when an artifact changes): merges every class jar (aar `classes.jar` + `libs/*.jar`) first-wins into one jar (the transitive set carries older duplicates of some KMP modules: 199 shadowed classes), dexes it once with `d8 --release --min-api 26` (2 dex files, about 30 s cold), compiles each aar's `res/` with `aapt2 compile`, collects the aar manifest packages, their permissions and `<application>` components (the androidx.startup provider with its merged initializer `meta-data`, WorkManager's services and receivers, ...), and `META-INF/services` entries.
+2. Per APK: `scripts/androidx_manifest.py` merges those components into the app manifest (`${applicationId}` substituted); `aapt2 link` takes the compiled resources as overlays (direct dependencies win) with `--extra-packages` for every aar package and `--java`, so each library gets its `R` class; the app's Java + `R` classes are compiled against the merged jar and dexed, and the cached dex files follow them (`classes2.dex`...).
+
+The device-test harness adds `examples/device-test/androidx`: an `AxActivity extends AppCompatActivity` with `Theme.MaterialComponents.Light.NoActionBar`, `ProbeViewModel` and `ProbeWorker`. An androidx device-test run takes about 20 s once the bundle is cached.
+
 ## Caching (`generated/`, gitignored)
 
 `JniTools` avoids redundant jar parsing and source scanning via two caches under `generated/`:
