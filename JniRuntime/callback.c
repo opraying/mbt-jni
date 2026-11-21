@@ -546,3 +546,39 @@ static void *async_spawn_thread(void *ignored) {
 void jni_async_poll(int32_t timeout_ms) { wait_wake(timeout_ms); }
 
 #endif
+
+/* Blocking wait for a CallBox (JNI lock released): 1 once complete. */
+extern int32_t jni_call_box_arm(void *p, int32_t fd);
+extern void jni_call_box_disarm(void *p);
+extern int32_t jni_call_box_is_ready(void *p);
+
+int32_t jni_call_box_wait_ms(void *box, int32_t timeout_ms) {
+  int fds[2];
+  int32_t ready;
+  struct pollfd pfd;
+#ifdef __ANDROID__
+  int32_t token;
+#endif
+  if (jni_call_box_is_ready(box)) {
+    return 1;
+  }
+  if (pipe(fds) != 0) {
+    return jni_call_box_is_ready(box);
+  }
+#ifdef __ANDROID__
+  token = jni_gil_release();
+#endif
+  if (jni_call_box_arm(box, fds[1]) == 0) {
+    pfd.fd = fds[0];
+    pfd.events = POLLIN;
+    (void)poll(&pfd, 1, timeout_ms);
+  }
+  jni_call_box_disarm(box);
+#ifdef __ANDROID__
+  jni_gil_restore(token);
+#endif
+  close(fds[0]);
+  close(fds[1]);
+  ready = jni_call_box_is_ready(box);
+  return ready;
+}

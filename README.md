@@ -30,7 +30,7 @@ Each generated Java/Android package links to its page in the [Android reference]
 
 | Package | Role | Reference |
 | --- | --- | --- |
-| [`JniRuntime`](JniRuntime/) | Hand-written C trampolines over `JNIEnv`, global-ref `JObject`, GIL, `CallBox`, `JWeak`, `with_local_frame` | — |
+| [`JniRuntime`](JniRuntime/) | Hand-written C trampolines over `JNIEnv`, global-ref `JObject`, GIL, `CallBox`, `JWeak`, `with_local_frame`, subclass-stub dispatch, `ListenableFuture` / Kotlin `suspend` bridges | — |
 | [`JniUi`](JniUi/) | Declarative widget tree diffed onto generated Android views (`column`, `row`, `text`, `button`, `edit`, `list`) | — |
 | [`JavaLang`](JavaLang/README.md) | `java.lang.*` (`Object`, `CharSequence`, `StringBuilder`, …) | [java.lang](https://developer.android.com/reference/java/lang/package-summary) |
 | [`AndroidApp`](AndroidApp/README.md) | `android.app.*` (`Activity`, `Application`, lifecycle helpers) | [android.app](https://developer.android.com/reference/android/app/package-summary) |

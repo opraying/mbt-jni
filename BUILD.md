@@ -76,6 +76,17 @@ factory.
 
 The device-test harness adds `examples/device-test/androidx/AndroidManifest.xml`, which declares the `AppCompatActivity` subclass stub (`mbt.sub.androidx.appcompat.app.AppCompatActivity`) with `Theme.MaterialComponents.Light.NoActionBar`; the activity, the `ViewModel`, the `Worker` and the listeners the tests use are MoonBit implementations (`[subclass]`), with no Java source.
 
+### Futures and Kotlin suspend functions
+
+`JniRuntime/future.mbt` (usable once androidx is packed):
+
+- `future_on_done(future, f)`: Guava `ListenableFuture.addListener` with a direct executor; `f` runs on the completing thread (at once if the future is done).
+- `future_get(future, timeout_ms)`: `Future.get(timeout, MILLISECONDS)` with the JNI lock released; `TimeoutException`, `ExecutionException` and `CancellationException` raise `JniError::Exception`. `future_done` is `isDone()`.
+- `future_await(future)`: the same from an `@async` task (suspends the task, not the thread).
+- `call_suspend(call, timeout_ms)` / `await_suspend(call)`: call a Kotlin `suspend` function through its JVM form (the last parameter is a `Continuation`). `call` gets the continuation (a proxy with `EmptyCoroutineContext`) and returns what the JVM call returned; `COROUTINE_SUSPENDED` waits for `resumeWith`, `Result.Failure` and synchronous throws raise `JniError::Exception`, a timeout raises `Missing`. Do not block the main thread on work that needs it.
+
+There is no generated `suspend` binding: the call goes through `lookup_member` with the JVM descriptor (see `AndroidxWork/future_device_test.mbt`).
+
 ## Caching (`generated/`, gitignored)
 
 `JniTools` avoids redundant jar parsing and source scanning via two caches under `generated/`:
