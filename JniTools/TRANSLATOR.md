@@ -21,7 +21,7 @@
 
 1. **`android.jar` or `.aar`**: parsed directly in MoonBit + C zlib (`-lz`). No `javac` or JDK is required at generate time. For `.aar` archives, `JniTools` reads the nested `classes.jar`.
 2. **`api-versions.xml`**: read from `$ANDROID_HOME/platforms/android-*/data/api-versions.xml` to attach `since` / `removed` metadata and emit `*_available()` probes for methods newer than `min_sdk` or removed.
-3. **Android SDK sources** (optional): scanned to replace positional `arg0`, `arg1`, … parameter names with real Java parameter names.
+3. **Android SDK sources** (optional): scanned to replace positional `arg0`, `arg1`, … parameter names with real Java parameter names (and Javadoc summaries / source nullability). Lookup order: exact `owner + name + descriptor`; then the single source method on that owner with the same name and arity whose arguments agree on array depth and primitive kind, with references agreeing on simple class name or one side being an erased type variable (`LayoutParams` meaning `ViewGroup.LayoutParams`, `Params...`); then, for non-constructors, the names every other source declaration of that name and descriptor agrees on (`RecordingCanvas.drawArc` → `Canvas.drawArc`). Compiler-generated `Enum.valueOf(String)` is `name`. On Android 35 + billing this leaves 133 `arg0` signatures (from 5,905), mostly the obfuscated billing aar (no sources) and inner-class constructors with the synthetic outer parameter.
 4. **`JniTools/translation-config.toml`**: controls `min_sdk`, `[layer].order`, `[package]` aliases, `[skip]`, `[rename]`, `[nonnull]` return overrides, and `[overload]` name overrides.
 
 ## Can / Cannot / Not yet
@@ -134,4 +134,4 @@ Therefore, generated code calls `@JniRuntime.keepalive(held)` — a `#borrow` C 
 ## Caching
 
 - `generated/.run-stamp`: records `android.jar` fingerprint, `emit_schema`, `translation-config.toml` key, and request arguments. A matching stamp short-circuits `run_generate` in milliseconds.
-- `generated/.param-cache`: caches parameter names scanned from Android SDK sources, keyed by `jni_sources_fp(root)` and a format tag (`v5`: array, generic, varargs, nested-type and type-variable parameters match their descriptors).
+- `generated/.param-cache`: caches parameter names scanned from Android SDK sources, keyed by `jni_sources_fp(root)` and a format tag (`v7`: array, generic, varargs, nested-type and type-variable parameters match their descriptors; `<`/`>` count as generics only at the parameter level so annotation arguments like `(1 << 30) - 1` do not swallow the rest of the file; C-style `char dst[]` arrays).

@@ -1963,6 +1963,12 @@ fn type_clause(
 
 ///|
 fn slot_name(pnames : ParamIndex, meth : RichMethod, index : Int) -> String {
+  // The compiler-generated `Enum.valueOf(String name)` has no source.
+  if meth.is_static &&
+    meth.name == "valueOf" &&
+    meth.descriptor == "(Ljava/lang/String;)L" + meth.declared + ";" {
+    return "name"
+  }
   let raw = match pnames.lookup(meth.declared, meth.name, meth.descriptor) {
     Some(names) =>
       if index >= 0 && index < names.length() && names[index] != "" {

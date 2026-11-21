@@ -6,6 +6,10 @@ pub struct ParamIndex {
   nulls : @hashmap.HashMap[String, Array[Int]]
   docs : @hashmap.HashMap[String, String]
   class_docs : @hashmap.HashMap[String, String]
+  /// `owner\nname\narity` -> source descriptors, built on the first miss.
+  priv by_arity : @hashmap.HashMap[String, Array[String]]
+  /// `name\ndescriptor` -> names when every source owner agrees.
+  priv by_sig : @hashmap.HashMap[String, Array[String]]
 }
 
 ///|
@@ -26,6 +30,8 @@ pub fn ParamIndex::empty() -> ParamIndex {
     nulls: @hashmap.HashMap::HashMap([]),
     docs: @hashmap.HashMap::HashMap([]),
     class_docs: @hashmap.HashMap::HashMap([]),
+    by_arity: @hashmap.HashMap::HashMap([]),
+    by_sig: @hashmap.HashMap::HashMap([]),
   }
 }
 
@@ -77,7 +83,11 @@ pub fn ParamIndex::doc(
 ) -> String {
   match self.docs.get(owner + "\n" + name + "\n" + arg_descriptor(descriptor)) {
     Some(d) => d
-    None => ""
+    None =>
+      match self.near_key(owner, name, descriptor) {
+        Some(k) => self.docs.get(k).unwrap_or("")
+        None => ""
+      }
   }
 }
 
@@ -111,7 +121,160 @@ pub fn ParamIndex::lookup(
   name : String,
   descriptor : String,
 ) -> Array[String]? {
-  self.by_key.get(owner + "\n" + name + "\n" + arg_descriptor(descriptor))
+  let key = owner + "\n" + name + "\n" + arg_descriptor(descriptor)
+  match self.by_key.get(key) {
+    Some(hit) => Some(hit)
+    None =>
+      match self.near_key(owner, name, descriptor) {
+        Some(k) => self.by_key.get(k)
+        None => self.same_signature(name, descriptor)
+      }
+  }
+}
+
+///|
+/// Names for a method no source declares on `owner` (hidden
+/// `BaseRecordingCanvas`, package-private `AbstractStringBuilder`): the
+/// names every other source declaration of the same name and descriptor
+/// uses (`Canvas.drawArc`, `CharSequence.charAt`). Not for constructors,
+/// and only when all of them agree.
+fn ParamIndex::same_signature(
+  self : ParamIndex,
+  name : String,
+  descriptor : String,
+) -> Array[String]? {
+  if name == "<init>" {
+    return None
+  }
+  if self.by_sig.length() == 0 && self.by_key.length() > 0 {
+    let conflict : @hashmap.HashMap[String, Bool] = @hashmap.HashMap::HashMap([])
+    self.by_key.each(fn(key, names) {
+      let parts : Array[String] = key.split("\n").map(v => v.to_owned()).collect()
+      if parts.length() == 3 && parts[1] != "<init>" {
+        let skey = parts[1] + "\n" + parts[2]
+        match self.by_sig.get(skey) {
+          None => if conflict.get(skey) is None { self.by_sig.set(skey, names) }
+          Some(have) =>
+            if have != names {
+              self.by_sig.remove(skey)
+              conflict.set(skey, true)
+            }
+        }
+      }
+    })
+  }
+  self.by_sig.get(name + "\n" + arg_descriptor(descriptor))
+}
+
+///|
+/// The source key whose descriptor was mis-resolved from source text but
+/// still matches `descriptor`: same owner, name and arity, and every
+/// argument agrees on array depth and primitive kind, with references
+/// agreeing on their simple class name (`LayoutParams` resolved in the
+/// wrong package, `Alignment` nested in another class) or the source side
+/// being an erased type variable. Used only when exactly one source
+/// method matches.
+fn ParamIndex::near_key(
+  self : ParamIndex,
+  owner : String,
+  name : String,
+  descriptor : String,
+) -> String? {
+  if self.by_arity.length() == 0 && self.by_key.length() > 0 {
+    self.by_key.each(fn(key, _) {
+      let parts : Array[String] = key.split("\n").map(v => v.to_owned()).collect()
+      if parts.length() == 3 {
+        let akey = parts[0] + "\n" + parts[1] + "\n" + desc_args(parts[2]).length().to_string()
+        match self.by_arity.get(akey) {
+          Some(list) => list.push(parts[2])
+          None => self.by_arity.set(akey, [parts[2]])
+        }
+      }
+    })
+  }
+  let want = desc_args(arg_descriptor(descriptor))
+  match self.by_arity.get(owner + "\n" + name + "\n" + want.length().to_string()) {
+    None => None
+    Some(cands) => {
+      let hits = cands.filter(src => {
+        let have = desc_args(src)
+        if have.length() != want.length() {
+          return false
+        }
+        for i in 0..<have.length() {
+          if !arg_agrees(have[i], want[i]) {
+            return false
+          }
+        }
+        true
+      })
+      if hits.length() == 1 {
+        Some(owner + "\n" + name + "\n" + hits[0])
+      } else {
+        None
+      }
+    }
+  }
+}
+
+///|
+/// Field descriptors of a `(..)` argument list.
+fn desc_args(descriptor : String) -> Array[String] {
+  let chars = descriptor.to_array()
+  let out : Array[String] = []
+  let mut i = 1
+  while i < chars.length() && chars[i] != ')' {
+    let start = i
+    while i < chars.length() && chars[i] == '[' {
+      i = i + 1
+    }
+    if i < chars.length() && chars[i] == 'L' {
+      while i < chars.length() && chars[i] != ';' {
+        i = i + 1
+      }
+    }
+    i = i + 1
+    let stop = if i < chars.length() { i } else { chars.length() }
+    out.push(chars_between(chars, start, stop))
+  }
+  out
+}
+
+///|
+fn arg_agrees(src : String, real : String) -> Bool {
+  if src == real {
+    return true
+  }
+  let a = src.to_array()
+  let b = real.to_array()
+  let mut i = 0
+  while i < a.length() && i < b.length() && a[i] == '[' && b[i] == '[' {
+    i = i + 1
+  }
+  if i >= a.length() || i >= b.length() || a[i] != 'L' || b[i] != 'L' {
+    return false
+  }
+  let sa = chars_between(a, i + 1, a.length() - 1)
+  let sb = chars_between(b, i + 1, b.length() - 1)
+  if sa == "java/lang/Object" || sb == "java/lang/Object" {
+    // An erased type variable (`E`, `T`, `Params`) matches any reference.
+    return true
+  }
+  simple_of(sa) == simple_of(sb)
+}
+
+///|
+fn simple_of(binary : String) -> String {
+  let chars = binary.to_array()
+  let mut start = 0
+  let mut k = 0
+  while k < chars.length() {
+    if chars[k] == '/' || chars[k] == '$' {
+      start = k + 1
+    }
+    k = k + 1
+  }
+  chars_between(chars, start, chars.length())
 }
 
 ///|
@@ -440,14 +603,23 @@ fn parse_params(
       }
       buf.write_char(c)
       i = i + 1
-    } else if c == '<' {
+    } else if c == '<' && depth == 1 {
+      // Generic brackets only at the parameter level: annotation arguments
+      // (`@IntRange(to = (1 << SHIFT) - 1)`) hold shift operators.
       angle = angle + 1
       buf.write_char(c)
       i = i + 1
-    } else if c == '>' && angle > 0 {
+    } else if c == '>' && angle > 0 && depth == 1 {
       angle = angle - 1
       buf.write_char(c)
       i = i + 1
+    } else if (c == '"' || c == '\'') && depth > 1 {
+      // A string in an annotation argument may hold parentheses.
+      let end = skip_java_string(chars, i)
+      for k in i..<end {
+        buf.write_char(chars[k])
+      }
+      i = end
     } else if c == ',' && depth == 1 && angle == 0 {
       push_param(buf.to_string(), pkg, imports, binary, class_names, types, names, nulls)
       buf = StringBuilder()
@@ -501,7 +673,9 @@ fn push_param(
     return
   }
   let pname = safe_ident(chars_between(chars, start, end))
-  let ty = trim(chars_between(chars, 0, start))
+  // C-style `char value[]`: brackets after the name belong to the type.
+  let tail = chars_between(chars, end, chars.length())
+  let ty = trim(chars_between(chars, 0, start)) + tail
   if ty.length() == 0 {
     return
   }

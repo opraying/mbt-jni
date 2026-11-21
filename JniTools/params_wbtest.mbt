@@ -64,3 +64,52 @@ test "source parameter names survive arrays, generics, varargs and nesting" {
     Some(["listener"]),
   )
 }
+///|
+test "shift operators, C-style arrays, nested types and shared signatures" {
+  let idx = ParamIndex::empty()
+  idx.add_source(
+    "android/view/View",
+    (
+      #|package android.view;
+      #|public class View {
+      #|  public static class MeasureSpec {
+      #|    public static int makeMeasureSpec(@IntRange(from = 0, to = (1 << 30) - 1) int size, int mode) { return 0; }
+      #|  }
+      #|  public void addView(View child, LayoutParams params) { }
+      #|  public void getChars(int srcBegin, char dst[], int dstBegin) { }
+      #|  public ViewPropertyAnimator animate() { return null; }
+      #|  public void setTooltipText(@Nullable CharSequence tooltipText) { }
+      #|  protected Result doInBackground(Params... params) { return null; }
+      #|}
+    ),
+  )
+  idx.add_source(
+    "android/graphics/Canvas",
+    (
+      #|package android.graphics;
+      #|public class Canvas {
+      #|  public void drawColor(int color) { }
+      #|  public void drawArc(RectF oval, float startAngle, float sweepAngle, boolean useCenter, Paint paint) { }
+      #|}
+    ),
+  )
+  // `<<` inside an annotation argument no longer swallows the rest of the file.
+  assert_eq(idx.lookup("android/view/View", "setTooltipText", "(Ljava/lang/CharSequence;)V"), Some(["tooltip_text"]))
+  assert_eq(idx.lookup("android/view/View$MeasureSpec", "makeMeasureSpec", "(II)I"), Some(["size", "mode"]))
+  // `char dst[]` is an array.
+  assert_eq(idx.lookup("android/view/View", "getChars", "(I[CI)V"), Some(["src_begin", "dst", "dst_begin"]))
+  // `LayoutParams` is `ViewGroup.LayoutParams`, resolved by simple name.
+  assert_eq(
+    idx.lookup("android/view/View", "addView", "(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V"),
+    Some(["child", "params"]),
+  )
+  // A long type-variable name (`Params`) erases to Object in the descriptor.
+  assert_eq(
+    idx.lookup("android/view/View", "doInBackground", "([Ljava/lang/Object;)Ljava/lang/Object;"),
+    Some(["params"]),
+  )
+  // No source on the owner: names shared by every other declaration.
+  assert_eq(idx.lookup("android/graphics/RecordingCanvas", "drawColor", "(I)V"), Some(["color"]))
+  // Simple-name agreement still needs the same primitive kinds.
+  assert_eq(idx.lookup("android/view/View", "getChars", "(I[II)V"), None)
+}

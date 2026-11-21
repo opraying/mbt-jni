@@ -1,5 +1,5 @@
 ///|
-let emit_schema : String = "6c-5"
+let emit_schema : String = "6c-9"
 
 ///|
 #borrow(path)
@@ -1381,7 +1381,7 @@ fn merge_params(into : ParamIndex, part : ParamIndex) -> Unit {
 ///|
 fn save_param_cache(path : String, fp : String, params : ParamIndex) -> Unit {
   let buf = StringBuilder()
-  buf.write_string(fp + "\tv5\n")
+  buf.write_string(fp + "\tv7\n")
   let rows = params.rows()
   let mut i = 0
   while i < rows.length() {
@@ -1451,7 +1451,7 @@ fn load_param_cache(path : String, fp : String) -> ParamIndex? {
     return None
   }
   let lines = split_lines(text)
-  if lines.length() == 0 || lines[0] != fp + "\tv5" {
+  if lines.length() == 0 || lines[0] != fp + "\tv7" {
     return None
   }
   let params = ParamIndex::empty()

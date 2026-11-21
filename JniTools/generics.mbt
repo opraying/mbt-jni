@@ -261,6 +261,20 @@ fn moon_tvar(java : String) -> String {
     return java
   }
   let buf = StringBuilder()
+  if chars.contains('_') {
+    // `T_CONS` -> `TCons`, `T_SPLITR` -> `TSplitr`.
+    let mut start_piece = true
+    for c in chars {
+      if c == '_' {
+        start_piece = true
+      } else if (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') {
+        buf.write_char(if start_piece { c.to_ascii_uppercase() } else { c.to_ascii_lowercase() })
+        start_piece = false
+      }
+    }
+    let text = buf.to_string()
+    return if text.has_prefix("T") { text } else { "T" + text }
+  }
   buf.write_char('T')
   for c in chars {
     if (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') {

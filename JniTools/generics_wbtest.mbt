@@ -34,7 +34,9 @@ test "signature parser reads class and method generics" {
   assert_eq(moon_tvar("E"), "E")
   assert_eq(moon_tvar("T1"), "T1")
   assert_eq(moon_tvar("Item"), "TItem")
-  assert_eq(moon_tvar("RESULT_T"), "TRESULTT")
+  assert_eq(moon_tvar("RESULT_T"), "TResultT")
+  assert_eq(moon_tvar("T_CONS"), "TCons")
+  assert_eq(moon_tvar("Params"), "TParams")
 }
 
 ///|
