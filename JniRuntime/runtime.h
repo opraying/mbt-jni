@@ -20,10 +20,15 @@ void jni_entry_exit(JNIEnv *env);
 /* Local ref -> MoonBit JObject (global ref + external object). */
 void *jni_promote(JNIEnv *env, jobject local);
 
-/* MoonBit's RC is single-threaded. Entries hold the lock; Java calls release it. */
+/* MoonBit's RC is single-threaded. Entries hold the lock when foreign sources
+ * exist (Scoped GIL); Java calls release it. Pure leaf JNI ops skip release
+ * unless another thread is waiting. */
 void jni_gil_enter(void);
 void jni_gil_exit(void);
+void jni_gil_source_inc(void);
+void jni_gil_source_dec(void);
 int32_t jni_gil_release(void);
+int32_t jni_gil_leaf_release(void);
 void jni_gil_restore(int32_t token);
 void jni_gil_restore_ptr(int32_t *token);
 int32_t jni_gil_hold(void);
@@ -33,6 +38,9 @@ void jni_gil_unhold_ptr(int32_t *acquired);
 #define JNI_GIL_RELEASE_SCOPE                                                  \
   int32_t jni_gil_tok_ __attribute__((cleanup(jni_gil_restore_ptr), unused)) = \
       jni_gil_release()
+#define JNI_GIL_LEAF_SCOPE                                                     \
+  int32_t jni_gil_tok_ __attribute__((cleanup(jni_gil_restore_ptr), unused)) = \
+      jni_gil_leaf_release()
 #define JNI_GIL_HOLD_SCOPE                                                     \
   int32_t jni_gil_acq_ __attribute__((cleanup(jni_gil_unhold_ptr), unused)) =  \
       jni_gil_hold()

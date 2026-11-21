@@ -216,12 +216,12 @@ pub struct MemberCell {
   name : Bytes
   sig : Bytes
   is_static : Bool
-  ready : @ref.Ref[Bool]
-  cls_obj : @ref.Ref[JObject]
-  cls : @ref.Ref[JHandle]
-  mid : @ref.Ref[JMethod]
-  depth : @ref.Ref[Int]
-  buf : @ref.Ref[Args?]
+  mut ready : Bool
+  mut cls_obj : JObject
+  mut cls : JHandle
+  mut mid : JMethod
+  mut depth : Int
+  mut buf : Args?
 }
 
 ///|
@@ -236,12 +236,12 @@ pub fn MemberCell::make(
     name,
     sig,
     is_static,
-    ready: @ref.Ref(false),
-    cls_obj: @ref.Ref(jni_null_object()),
-    cls: @ref.Ref(jni_handle(jni_null_object())),
-    mid: @ref.Ref(jni_null_method()),
-    depth: @ref.Ref(0),
-    buf: @ref.Ref(None),
+    ready: false,
+    cls_obj: jni_null_object(),
+    cls: jni_handle(jni_null_object()),
+    mid: jni_null_method(),
+    depth: 0,
+    buf: None,
   }
 }
 
@@ -252,23 +252,23 @@ pub fn MemberCell::borrow_args(self : MemberCell, n : Int) -> Args {
   if n == 0 {
     return Args::make(0)
   }
-  let depth = self.depth.val
-  self.depth.val = depth + 1
+  let depth = self.depth
+  self.depth = depth + 1
   if depth != 0 {
     return Args::make(n)
   }
-  match self.buf.val {
+  match self.buf {
     Some(args) =>
       if args.length() == n {
         args
       } else {
         let fresh = Args::make(n)
-        self.buf.val = Some(fresh)
+        self.buf = Some(fresh)
         fresh
       }
     None => {
       let fresh = Args::make(n)
-      self.buf.val = Some(fresh)
+      self.buf = Some(fresh)
       fresh
     }
   }
@@ -276,22 +276,22 @@ pub fn MemberCell::borrow_args(self : MemberCell, n : Int) -> Args {
 
 ///|
 pub fn MemberCell::release_args(self : MemberCell) -> Unit {
-  if self.depth.val > 0 {
-    self.depth.val = self.depth.val - 1
+  if self.depth > 0 {
+    self.depth = self.depth - 1
   }
 }
 
 ///|
 fn MemberCell::ensure(self : MemberCell) -> Unit {
-  if self.ready.val {
+  if self.ready {
     return
   }
   match lookup_member(self.owner, self.name, self.sig, self.is_static) {
     { cls: Some(cls), mid, live: true } => {
-      self.cls_obj.val = cls
-      self.cls.val = jni_handle(cls)
-      self.mid.val = mid
-      self.ready.val = true
+      self.cls_obj = cls
+      self.cls = jni_handle(cls)
+      self.mid = mid
+      self.ready = true
     }
     _ => ()
   }
@@ -302,76 +302,76 @@ extern "C" fn jni_null_object() -> JObject = "jni_null_object"
 
 ///|
 pub fn MemberCell::invoke_void(self : MemberCell, recv : JObject, args : Args) -> Unit {
-  if !self.ready.val {
+  if !self.ready {
     self.ensure()
   }
-  jni_invoke_void(recv, self.mid.val, args.n, args.slots)
+  jni_invoke_void(recv, self.mid, args.n, args.slots)
 }
 
 ///|
 pub fn MemberCell::invoke_obj(self : MemberCell, recv : JObject, args : Args) -> JObject? {
-  if !self.ready.val {
+  if !self.ready {
     self.ensure()
   }
-  adopt_if_ok(jni_invoke_obj(recv, self.mid.val, args.n, args.slots))
+  adopt_if_ok(jni_invoke_obj(recv, self.mid, args.n, args.slots))
 }
 
 ///|
 pub fn MemberCell::invoke_i32(self : MemberCell, recv : JObject, args : Args) -> Int {
-  if !self.ready.val {
+  if !self.ready {
     self.ensure()
   }
-  jni_invoke_i32(recv, self.mid.val, args.n, args.slots)
+  jni_invoke_i32(recv, self.mid, args.n, args.slots)
 }
 
 ///|
 pub fn MemberCell::invoke_i64(self : MemberCell, recv : JObject, args : Args) -> Int64 {
-  if !self.ready.val {
+  if !self.ready {
     self.ensure()
   }
-  jni_invoke_i64(recv, self.mid.val, args.n, args.slots)
+  jni_invoke_i64(recv, self.mid, args.n, args.slots)
 }
 
 ///|
 pub fn MemberCell::invoke_f32(self : MemberCell, recv : JObject, args : Args) -> Float {
-  if !self.ready.val {
+  if !self.ready {
     self.ensure()
   }
-  jni_invoke_f32(recv, self.mid.val, args.n, args.slots)
+  jni_invoke_f32(recv, self.mid, args.n, args.slots)
 }
 
 ///|
 pub fn MemberCell::invoke_f64(self : MemberCell, recv : JObject, args : Args) -> Double {
-  if !self.ready.val {
+  if !self.ready {
     self.ensure()
   }
-  jni_invoke_f64(recv, self.mid.val, args.n, args.slots)
+  jni_invoke_f64(recv, self.mid, args.n, args.slots)
 }
 
 ///|
 pub fn MemberCell::invoke_static_void(self : MemberCell, args : Args) -> Unit {
-  if !self.ready.val {
+  if !self.ready {
     self.ensure()
   }
-  jni_invoke_static_void(self.cls.val, self.mid.val, args.n, args.slots)
+  jni_invoke_static_void(self.cls, self.mid, args.n, args.slots)
 }
 
 ///|
 pub fn MemberCell::invoke_static_obj(self : MemberCell, args : Args) -> JObject? {
-  if !self.ready.val {
+  if !self.ready {
     self.ensure()
   }
-  adopt_if_ok(jni_invoke_static_obj(self.cls.val, self.mid.val, args.n, args.slots))
+  adopt_if_ok(jni_invoke_static_obj(self.cls, self.mid, args.n, args.slots))
 }
 
 ///|
 /// The return is a local ref. Call this only inside `with_local_frame`.
 /// It does not call `NewGlobalRef`.
 pub fn MemberCell::invoke_static_local(self : MemberCell, args : Args) -> JLocal {
-  if !self.ready.val {
+  if !self.ready {
     self.ensure()
   }
-  jni_invoke_static_local(self.cls.val, self.mid.val, args.n, args.slots)
+  jni_invoke_static_local(self.cls, self.mid, args.n, args.slots)
 }
 
 ///|
@@ -385,40 +385,40 @@ extern "C" fn jni_invoke_static_local(
 
 ///|
 pub fn MemberCell::invoke_static_i32(self : MemberCell, args : Args) -> Int {
-  if !self.ready.val {
+  if !self.ready {
     self.ensure()
   }
-  jni_invoke_static_i32(self.cls.val, self.mid.val, args.n, args.slots)
+  jni_invoke_static_i32(self.cls, self.mid, args.n, args.slots)
 }
 
 ///|
 pub fn MemberCell::invoke_static_f32(self : MemberCell, args : Args) -> Float {
-  if !self.ready.val {
+  if !self.ready {
     self.ensure()
   }
-  jni_invoke_static_f32(self.cls.val, self.mid.val, args.n, args.slots)
+  jni_invoke_static_f32(self.cls, self.mid, args.n, args.slots)
 }
 
 ///|
 pub fn MemberCell::invoke_static_f64(self : MemberCell, args : Args) -> Double {
-  if !self.ready.val {
+  if !self.ready {
     self.ensure()
   }
-  jni_invoke_static_f64(self.cls.val, self.mid.val, args.n, args.slots)
+  jni_invoke_static_f64(self.cls, self.mid, args.n, args.slots)
 }
 
 ///|
 pub fn MemberCell::invoke_static_i64(self : MemberCell, args : Args) -> Int64 {
-  if !self.ready.val {
+  if !self.ready {
     self.ensure()
   }
-  jni_invoke_static_i64(self.cls.val, self.mid.val, args.n, args.slots)
+  jni_invoke_static_i64(self.cls, self.mid, args.n, args.slots)
 }
 
 ///|
 pub fn MemberCell::invoke_new(self : MemberCell, args : Args) -> JObject? {
-  if !self.ready.val {
+  if !self.ready {
     self.ensure()
   }
-  adopt_if_ok(jni_invoke_new(self.cls.val, self.mid.val, args.n, args.slots))
+  adopt_if_ok(jni_invoke_new(self.cls, self.mid, args.n, args.slots))
 }

@@ -43,6 +43,9 @@ void jni_note_raise(uint16_t *text) {
   g_raise_msg[k] = 0;
 }
 
+extern void jni_gil_source_inc(void);
+extern void jni_gil_source_dec(void);
+
 int64_t jni_pin_handler(jni_invoke_fn invoke, void *closure) {
   jni_handler_t *handler = (jni_handler_t *)malloc(sizeof(jni_handler_t));
   if (closure != NULL) {
@@ -51,6 +54,7 @@ int64_t jni_pin_handler(jni_invoke_fn invoke, void *closure) {
   handler->invoke = invoke;
   handler->closure = closure;
   __atomic_fetch_add(&g_handler_count, 1, __ATOMIC_RELAXED);
+  jni_gil_source_inc();
   return (int64_t)(intptr_t)handler;
 }
 
@@ -68,6 +72,7 @@ static void release_handler(int64_t bits) {
     moonbit_decref(closure);
   }
   __atomic_fetch_sub(&g_handler_count, 1, __ATOMIC_RELAXED);
+  jni_gil_source_dec();
 }
 
 static int32_t g_async_claimed;
@@ -87,8 +92,11 @@ void jni_async_spawn(jni_fire_fn invoke, void *closure) {
   }
   g_async_body = invoke;
   g_async_body_cl = closure;
+  jni_gil_source_inc();
   if (pthread_create(&thread, NULL, async_spawn_thread, NULL) == 0) {
     pthread_detach(thread);
+  } else {
+    jni_gil_source_dec();
   }
 }
 
@@ -462,7 +470,7 @@ void *jni_weak_new(void *obj) {
     return NULL;
   }
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     ref = (*env)->NewWeakGlobalRef(env, unwrap_obj(obj));
   }
   if (ref == NULL) {
@@ -497,7 +505,7 @@ void *jni_weak_upgrade(void *weak_obj) {
     return NULL;
   }
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     local = (*env)->NewLocalRef(env, weak->ref);
   }
   if (local == NULL) {

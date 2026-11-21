@@ -42,6 +42,7 @@ typedef struct {
 typedef struct {
   JNIEnv *env;
   int gil_held;
+  int moonbit_depth;
   int failed;
   int is_short;
   int lookup_miss;
@@ -52,6 +53,7 @@ typedef struct {
 static JavaVM *g_vm;
 static pthread_mutex_t g_gil = PTHREAD_MUTEX_INITIALIZER;
 static _Atomic int g_gil_waiters;
+static _Atomic int g_gil_sources;
 static _Thread_local int g_gil_critical;
 #define GIL_WAIT_CAP 512
 static int64_t g_gil_waits[GIL_WAIT_CAP];
@@ -137,18 +139,48 @@ void jni_gil_safepoint(void) {
   gil_lock();
 }
 
+static inline int gil_needed(void) {
+  return atomic_load_explicit(&g_gil_sources, memory_order_acquire) > 0 ||
+         g_gil_wait_arm != 0;
+}
+
+static inline void gil_maybe_drop_t(jni_thread_t *t) {
+  if (t->gil_held && !gil_needed() &&
+      atomic_load_explicit(&g_gil_waiters, memory_order_relaxed) == 0) {
+    t->gil_held = 0;
+    pthread_mutex_unlock(&g_gil);
+  }
+}
+
+void jni_gil_source_inc(void) {
+  jni_thread_t *t = jni_this();
+  atomic_fetch_add_explicit(&g_gil_sources, 1, memory_order_acq_rel);
+  if (t->moonbit_depth > 0 && !t->gil_held) {
+    gil_lock();
+  }
+}
+
+void jni_gil_source_dec(void) {
+  atomic_fetch_sub_explicit(&g_gil_sources, 1, memory_order_acq_rel);
+}
+
 void jni_gil_enter(void) {
+  jni_tls.moonbit_depth += 1;
   if (jni_tls.gil_held) {
     return;
   }
-  gil_lock();
+  if (gil_needed()) {
+    gil_lock();
+  }
 }
 
 void jni_gil_exit(void) {
-  if (!jni_tls.gil_held) {
-    return;
+  if (jni_tls.moonbit_depth > 0) {
+    jni_tls.moonbit_depth -= 1;
   }
-  gil_unlock();
+  if (jni_tls.moonbit_depth == 0 && jni_tls.gil_held) {
+    gil_unlock();
+  }
 }
 
 int32_t jni_gil_release(void) {
@@ -159,17 +191,36 @@ int32_t jni_gil_release(void) {
   return 1;
 }
 
+int32_t jni_gil_leaf_release(void) {
+  if (!jni_tls.gil_held) {
+    return 0;
+  }
+  if (atomic_load_explicit(&g_gil_waiters, memory_order_relaxed) == 0 &&
+      !g_gil_wait_arm) {
+    return 0;
+  }
+  gil_unlock();
+  return 1;
+}
+
 void jni_gil_restore(int32_t token) {
   if (!token || jni_tls.gil_held) {
     return;
   }
+  /* Always acquire the mutex before checking gil_maybe_drop_t so a foreign
+   * thread dropping g_gil_sources to 0 cannot race with this restore. */
   gil_lock();
+  gil_maybe_drop_t(jni_this());
 }
 
 void jni_gil_restore_ptr(int32_t *token) { jni_gil_restore(*token); }
 
 int32_t jni_gil_hold(void) {
+  jni_tls.moonbit_depth += 1;
   if (jni_tls.gil_held) {
+    return 0;
+  }
+  if (!gil_needed()) {
     return 0;
   }
   gil_lock();
@@ -177,7 +228,10 @@ int32_t jni_gil_hold(void) {
 }
 
 void jni_gil_unhold(int32_t acquired) {
-  if (acquired && jni_tls.gil_held) {
+  if (jni_tls.moonbit_depth > 0) {
+    jni_tls.moonbit_depth -= 1;
+  }
+  if ((acquired || jni_tls.moonbit_depth == 0) && jni_tls.gil_held) {
     gil_unlock();
   }
 }
@@ -197,7 +251,12 @@ int32_t jni_gil_touch(int32_t x) {
 
 void jni_gil_wait_reset(void) { g_gil_wait_n = 0; }
 
-void jni_gil_wait_arm(int32_t on) { g_gil_wait_arm = on ? 1 : 0; }
+void jni_gil_wait_arm(int32_t on) {
+  g_gil_wait_arm = on ? 1 : 0;
+  if (g_gil_wait_arm && jni_tls.moonbit_depth > 0 && !jni_tls.gil_held) {
+    gil_lock();
+  }
+}
 
 int32_t jni_gil_wait_count(void) { return g_gil_wait_n; }
 
@@ -463,6 +522,19 @@ static int32_t gil_release_t(jni_thread_t *t) {
   return 1;
 }
 
+static int32_t gil_leaf_release_t(jni_thread_t *t) {
+  if (!t->gil_held) {
+    return 0;
+  }
+  if (atomic_load_explicit(&g_gil_waiters, memory_order_relaxed) == 0 &&
+      !g_gil_wait_arm) {
+    return 0;
+  }
+  t->gil_held = 0;
+  pthread_mutex_unlock(&g_gil);
+  return 1;
+}
+
 static void gil_restore_t(jni_thread_t *t, int32_t token) {
   if (!token || t->gil_held) {
     return;
@@ -478,6 +550,7 @@ static void gil_restore_t(jni_thread_t *t, int32_t token) {
   }
   pthread_mutex_lock(&g_gil);
   t->gil_held = 1;
+  gil_maybe_drop_t(t);
 }
 
 typedef struct {
@@ -492,7 +565,11 @@ static void jni_gil_frame_end(jni_gil_frame *frame) {
 #undef JNI_GIL_RELEASE_SCOPE
 #define JNI_GIL_RELEASE_SCOPE                                                  \
   jni_gil_frame jni_gil_frame_ __attribute__((cleanup(jni_gil_frame_end))) = { \
-      t, gil_release_t(t)} 
+      t, gil_release_t(t)}
+#undef JNI_GIL_LEAF_SCOPE
+#define JNI_GIL_LEAF_SCOPE                                                     \
+  jni_gil_frame jni_gil_frame_ __attribute__((cleanup(jni_gil_frame_end))) = { \
+      t, gil_leaf_release_t(t)}
 
 static int stash(jni_thread_t *t, JNIEnv *env) {
   jthrowable ex;
@@ -529,10 +606,16 @@ void *jni_take_exception(void) {
 
 MOONBIT_FFI_EXPORT
 int32_t jni_test_nested_gil(void) {
-  int before = jni_tls.gil_held;
-  int32_t token = jni_gil_hold();
+  int before;
+  int32_t token;
+  int ok;
+  jni_gil_source_inc();
+  before = jni_tls.gil_held;
+  token = jni_gil_hold();
   jni_gil_unhold(token);
-  return (before && jni_tls.gil_held) ? 1 : 0;
+  ok = (before && jni_tls.gil_held) ? 1 : 0;
+  jni_gil_source_dec();
+  return ok;
 }
 
 static jclass load_with_loader(JNIEnv *env, const char *slash) {
@@ -764,7 +847,7 @@ void *jni_get_object_class(void *env_ptr, void *obj) {
     return NULL;
   }
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     cls = (*env)->GetObjectClass(env, unwrap(obj));
     if (stash(t, env) || cls == NULL) {
       if (cls != NULL) {
@@ -786,7 +869,7 @@ void *jni_get_method(void *env_ptr, void *cls, moonbit_bytes_t name,
     return NULL;
   }
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     mid = (*env)->GetMethodID(env, (jclass)unwrap(cls), (const char *)name,
                                (const char *)sig);
     if ((*env)->ExceptionCheck(env) || mid == NULL) {
@@ -810,7 +893,7 @@ void *jni_new_string_utf(void *env_ptr, moonbit_bytes_t bytes) {
     return NULL;
   }
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     s = (*env)->NewStringUTF(env, (const char *)bytes);
     if (stash(t, env) || s == NULL) {
       if (s != NULL) {
@@ -833,7 +916,7 @@ void *jni_string_from_utf16(moonbit_string_t chars) {
   }
   n = (jsize)Moonbit_array_length(chars);
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     created = (*env)->NewString(env, chars, n);
     if (stash(t, env) || created == NULL) {
       if (created != NULL) {
@@ -857,7 +940,7 @@ moonbit_string_t jni_string_to_utf16(void *obj) {
   }
   text = (jstring)unwrap(obj);
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     n = (*env)->GetStringLength(env, text);
     if (stash(t, env)) {
       return moonbit_make_string(0, 0);
@@ -865,7 +948,7 @@ moonbit_string_t jni_string_to_utf16(void *obj) {
   }
   out = moonbit_make_string_raw(n);
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     (*env)->GetStringRegion(env, text, 0, n, out);
     if (stash(t, env)) {
       return moonbit_make_string(0, 0);
@@ -995,7 +1078,7 @@ void *jni_get_static_method(void *env_ptr, void *cls, moonbit_bytes_t name,
     return NULL;
   }
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     mid = (*env)->GetStaticMethodID(env, (jclass)unwrap(cls), (const char *)name,
                                      (const char *)sig);
     if ((*env)->ExceptionCheck(env) || mid == NULL) {
@@ -1426,14 +1509,17 @@ int32_t jni_test_find_app_class(moonbit_bytes_t name) {
   int32_t token;
   result.name = name;
   result.ok = 0;
+  jni_gil_source_inc();
   token = jni_gil_release();
   if (pthread_create(&thread, NULL, find_on_thread, &result) != 0) {
     jni_gil_restore(token);
+    jni_gil_source_dec();
     fprintf(stderr, "jni: pthread_create failed\n");
     abort();
   }
   pthread_join(thread, NULL);
   jni_gil_restore(token);
+  jni_gil_source_dec();
   return result.ok ? 1 : 0;
 }
 
@@ -1479,6 +1565,9 @@ int32_t jni_call_count(void) { return -1; }
 void jni_call_reset(void) {}
 
 void jni_gil_enter(void) { jni_host_only("jni_gil_enter"); }
+void jni_gil_source_inc(void) {}
+void jni_gil_source_dec(void) {}
+int32_t jni_gil_leaf_release(void) { return 0; }
 void jni_gil_ping(void) {}
 int32_t jni_gil_touch(int32_t x) { return x; }
 void jni_gil_wait_reset(void) {}

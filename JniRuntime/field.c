@@ -120,7 +120,7 @@ void *jni_get_field_id(void *cls, moonbit_bytes_t name, moonbit_bytes_t sig,
     return NULL;
   }
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     if (is_static) {
       fid = (*env)->GetStaticFieldID(env, (jclass)peer(cls), (const char *)name,
                                      (const char *)sig);
@@ -275,7 +275,7 @@ int64_t jni_field_get(void *recv, void *fid, int32_t kind, int32_t is_static) {
     return 0;
   }
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     bits = read_prim(env, peer(recv), (jfieldID)fid, kind, is_static);
     if ((*env)->ExceptionCheck(env)) {
       jni_capture_exception(env);
@@ -292,7 +292,7 @@ void jni_field_set(void *recv, void *fid, int32_t kind, int32_t is_static,
     return;
   }
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     write_prim(env, peer(recv), (jfieldID)fid, kind, is_static, bits);
     if ((*env)->ExceptionCheck(env)) {
       jni_capture_exception(env);
@@ -307,7 +307,7 @@ void *jni_field_get_obj(void *recv, void *fid, int32_t is_static) {
     return NULL;
   }
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     if (is_static) {
       obj = (*env)->GetStaticObjectField(env, (jclass)peer(recv), (jfieldID)fid);
     } else {
@@ -333,7 +333,7 @@ void jni_field_set_obj(void *recv, void *fid, int32_t is_static, void *value) {
     return;
   }
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     if (is_static) {
       (*env)->SetStaticObjectField(env, (jclass)peer(recv), (jfieldID)fid,
                                    peer(value));

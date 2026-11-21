@@ -1,5 +1,5 @@
 ///|
-let emit_schema : String = "6c-2"
+let emit_schema : String = "6c-3"
 
 ///|
 #borrow(path)
@@ -1187,7 +1187,11 @@ fn note_imports(src : String, imports : Array[String], self_alias : String) -> U
   let chars = src.to_array()
   let mut i = 0
   while i < chars.length() {
-    if chars[i] == '@' {
+    if chars[i] == '/' && i + 1 < chars.length() && chars[i + 1] == '/' {
+      while i < chars.length() && chars[i] != '\n' {
+        i = i + 1
+      }
+    } else if chars[i] == '@' {
       let buf = StringBuilder()
       i = i + 1
       while i < chars.length() && is_ident_char(chars[i]) {
@@ -1318,12 +1322,24 @@ fn merge_params(into : ParamIndex, part : ParamIndex) -> Unit {
     into.insert_null(nulls[i].0, nulls[i].1)
     i = i + 1
   }
+  let docs = part.doc_rows()
+  i = 0
+  while i < docs.length() {
+    into.insert_doc(docs[i].0, docs[i].1)
+    i = i + 1
+  }
+  let cdocs = part.class_doc_rows()
+  i = 0
+  while i < cdocs.length() {
+    into.insert_class_doc(cdocs[i].0, cdocs[i].1)
+    i = i + 1
+  }
 }
 
 ///|
 fn save_param_cache(path : String, fp : String, params : ParamIndex) -> Unit {
   let buf = StringBuilder()
-  buf.write_string(fp + "\tv3\n")
+  buf.write_string(fp + "\tv4\n")
   let rows = params.rows()
   let mut i = 0
   while i < rows.length() {
@@ -1351,8 +1367,39 @@ fn save_param_cache(path : String, fp : String, params : ParamIndex) -> Unit {
     buf.write_string("\n")
     i = i + 1
   }
+  buf.write_string("---docs---\n")
+  let doc_rows = params.doc_rows()
+  i = 0
+  while i < doc_rows.length() {
+    buf.write_string(tabs_of(doc_rows[i].0) + "\t" + sanitize_cache_val(doc_rows[i].1) + "\n")
+    i = i + 1
+  }
+  buf.write_string("---cdocs---\n")
+  let cdoc_rows = params.class_doc_rows()
+  i = 0
+  while i < cdoc_rows.length() {
+    buf.write_string(cdoc_rows[i].0 + "\t" + sanitize_cache_val(cdoc_rows[i].1) + "\n")
+    i = i + 1
+  }
   mkdir_p("generated")
   write_text(path, buf.to_string())
+}
+
+///|
+fn sanitize_cache_val(text : String) -> String {
+  let chars = text.to_array()
+  let buf = StringBuilder()
+  let mut i = 0
+  while i < chars.length() {
+    let c = chars[i]
+    if c == '\t' || c == '\n' || c == '\r' {
+      buf.write_char(' ')
+    } else {
+      buf.write_char(c)
+    }
+    i = i + 1
+  }
+  buf.to_string()
 }
 
 ///|
@@ -1362,20 +1409,28 @@ fn load_param_cache(path : String, fp : String) -> ParamIndex? {
     return None
   }
   let lines = split_lines(text)
-  if lines.length() == 0 || lines[0] != fp + "\tv3" {
+  if lines.length() == 0 || lines[0] != fp + "\tv4" {
     return None
   }
   let params = ParamIndex::empty()
   let mut i = 1
-  let mut nulls = false
+  let mut section = 0
   while i < lines.length() {
     if lines[i] == "---" {
-      nulls = true
+      section = 1
+    } else if lines[i] == "---docs---" {
+      section = 2
+    } else if lines[i] == "---cdocs---" {
+      section = 3
     } else if lines[i].length() > 0 {
       let fields = split_tabs(lines[i])
-      if fields.length() >= 3 {
+      if section == 3 {
+        if fields.length() >= 2 {
+          params.insert_class_doc(fields[0], fields[1])
+        }
+      } else if fields.length() >= 3 {
         let key = fields[0] + "\n" + fields[1] + "\n" + fields[2]
-        if nulls {
+        if section == 1 {
           let kinds : Array[Int] = []
           let mut j = 3
           while j < fields.length() {
@@ -1383,6 +1438,10 @@ fn load_param_cache(path : String, fp : String) -> ParamIndex? {
             j = j + 1
           }
           params.insert_null(key, kinds)
+        } else if section == 2 {
+          if fields.length() >= 4 {
+            params.insert_doc(key, fields[3])
+          }
         } else {
           let names : Array[String] = []
           let mut j = 3

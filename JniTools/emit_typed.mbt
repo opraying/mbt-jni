@@ -318,6 +318,8 @@ fn emit_forward(
       let raises = meth.checked_throws.length() > 0
       let raise_txt = if raises { " raise @JniRuntime.JniError" } else { "" }
       let buf = StringBuilder()
+      write_javadoc(buf, pnames.doc(meth.declared, meth.name, meth.descriptor))
+      write_member_docs(buf, meth.since, meth.removed, meth.signature)
       buf.write_string(
         "pub fn" +
         type_clause(desc, config, pkg) +
@@ -418,6 +420,7 @@ fn emit_ir(
   let ty = ir.moon_name
   let pkg = binary_package(ir.binary)
   if !only_named {
+    write_javadoc(buf, pnames.class_doc(ir.binary))
     write_member_docs(buf, ir.since, ir.removed, ir.signature)
     buf.write_string("/// java: " + slashes_to_dots(ir.binary) + "\n")
     buf.write_string("pub struct " + ty + " {\n  obj : @JniRuntime.JObject\n}\n\n")
@@ -653,7 +656,6 @@ fn emit_rich_field(
     None => ()
   }
   let buf = StringBuilder()
-  write_member_docs(buf, field.since, field.removed, field.signature)
   let cell = "f_" + snake(ty) + "_" + snake(field.name)
   let static_flag = if field.is_static { "true" } else { "false" }
   buf.write_string(
@@ -688,6 +690,7 @@ fn emit_rich_field(
   let self_args = if field.is_static { "()" } else { "(self : " + ty + ")" }
   let recv = if field.is_static { "()" } else { "(self.obj)" }
   let getter_raise = ""
+  write_member_docs(buf, field.since, field.removed, field.signature)
   buf.write_string(
     "pub fn " + ty + "::" + get_name + self_args + " -> " + ret + getter_raise + " {\n",
   )
@@ -781,7 +784,6 @@ fn emit_rich_body(
   pnames : ParamIndex,
 ) -> String {
   let buf = StringBuilder()
-  write_member_docs(buf, meth.since, meth.removed, meth.signature)
   let cell = "m_" + snake(ty) + "_" + meth.moon_name
   let static_flag = if meth.is_static { "true" } else { "false" }
   let jname = if meth.is_ctor { "<init>" } else { meth.name }
@@ -801,6 +803,8 @@ fn emit_rich_body(
   let ret = method_ret(ty, meth, desc, config, pkg, pnames)
   let raises = meth.checked_throws.length() > 0 || ret_needs_raise(meth, desc)
   let raise_txt = if raises { " raise @JniRuntime.JniError" } else { "" }
+  write_javadoc(buf, pnames.doc(meth.declared, meth.name, meth.descriptor))
+  write_member_docs(buf, meth.since, meth.removed, meth.signature)
   buf.write_string(
     "pub fn" +
     type_clause(desc, config, pkg) +
@@ -1332,6 +1336,13 @@ fn ignore_holds(
       buf.write_string("  @JniRuntime.keepalive(held" + i.to_string() + ")\n")
     }
     i = i + 1
+  }
+}
+
+///|
+fn write_javadoc(buf : StringBuilder, doc : String) -> Unit {
+  if doc != "" {
+    buf.write_string("/// " + doc + "\n")
   }
 }
 

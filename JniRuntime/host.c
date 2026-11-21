@@ -126,6 +126,9 @@ static adapter_slot_t *adapter_at(int64_t handle) {
   return NULL;
 }
 
+extern void jni_gil_source_inc(void);
+extern void jni_gil_source_dec(void);
+
 static void release_adapter_handle(int64_t handle) {
   adapter_slot_t *slot = adapter_at(handle);
   if (slot == NULL) {
@@ -134,6 +137,7 @@ static void release_adapter_handle(int64_t handle) {
   if (slot->closure != NULL) {
     moonbit_decref(slot->closure);
     g_host_handles -= 1;
+    jni_gil_source_dec();
   }
   slot->closure = NULL;
   slot->invoke = NULL;
@@ -150,6 +154,7 @@ int64_t jni_pin_adapter(host_fn invoke, void *closure) {
       g_host_handles += 1;
       g_adapters[i].invoke = invoke;
       g_adapters[i].closure = closure;
+      jni_gil_source_inc();
       return (int64_t)(intptr_t)closure;
     }
   }

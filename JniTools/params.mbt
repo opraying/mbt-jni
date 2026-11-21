@@ -4,6 +4,8 @@
 pub struct ParamIndex {
   by_key : @hashmap.HashMap[String, Array[String]]
   nulls : @hashmap.HashMap[String, Array[Int]]
+  docs : @hashmap.HashMap[String, String]
+  class_docs : @hashmap.HashMap[String, String]
 }
 
 ///|
@@ -14,11 +16,17 @@ priv struct SrcMethod {
   params : Array[String]
   ret_null : Int
   param_null : Array[Int]
+  doc : String
 }
 
 ///|
 pub fn ParamIndex::empty() -> ParamIndex {
-  { by_key: @hashmap.HashMap::HashMap([]), nulls: @hashmap.HashMap::HashMap([]) }
+  {
+    by_key: @hashmap.HashMap::HashMap([]),
+    nulls: @hashmap.HashMap::HashMap([]),
+    docs: @hashmap.HashMap::HashMap([]),
+    class_docs: @hashmap.HashMap::HashMap([]),
+  }
 }
 
 ///|
@@ -32,8 +40,53 @@ pub fn ParamIndex::insert_null(self : ParamIndex, key : String, kinds : Array[In
 }
 
 ///|
+pub fn ParamIndex::insert_doc(self : ParamIndex, key : String, doc : String) -> Unit {
+  if doc != "" {
+    self.docs.set(key, doc)
+  }
+}
+
+///|
+pub fn ParamIndex::insert_class_doc(self : ParamIndex, owner : String, doc : String) -> Unit {
+  if doc != "" {
+    self.class_docs.set(owner, doc)
+  }
+}
+
+///|
 pub fn ParamIndex::null_rows(self : ParamIndex) -> Array[(String, Array[Int])] {
   self.nulls.to_array()
+}
+
+///|
+pub fn ParamIndex::doc_rows(self : ParamIndex) -> Array[(String, String)] {
+  self.docs.to_array()
+}
+
+///|
+pub fn ParamIndex::class_doc_rows(self : ParamIndex) -> Array[(String, String)] {
+  self.class_docs.to_array()
+}
+
+///|
+pub fn ParamIndex::doc(
+  self : ParamIndex,
+  owner : String,
+  name : String,
+  descriptor : String,
+) -> String {
+  match self.docs.get(owner + "\n" + name + "\n" + arg_descriptor(descriptor)) {
+    Some(d) => d
+    None => ""
+  }
+}
+
+///|
+pub fn ParamIndex::class_doc(self : ParamIndex, owner : String) -> String {
+  match self.class_docs.get(owner) {
+    Some(d) => d
+    None => ""
+  }
 }
 
 ///|
@@ -78,8 +131,13 @@ fn arg_descriptor(descriptor : String) -> String {
 
 ///|
 pub fn ParamIndex::add_source(self : ParamIndex, binary : String, text : String) -> Unit {
-  let found = scan_java(binary, text)
+  let (found, cdocs) = scan_java(binary, text)
   let mut i = 0
+  while i < cdocs.length() {
+    self.insert_class_doc(cdocs[i].0, cdocs[i].1)
+    i = i + 1
+  }
+  i = 0
   while i < found.length() {
     let item = found[i]
     let key = item.owner + "\n" + item.name + "\n" + item.descriptor
@@ -91,32 +149,59 @@ pub fn ParamIndex::add_source(self : ParamIndex, binary : String, text : String)
       j = j + 1
     }
     self.nulls.set(key, kinds)
+    if item.doc != "" {
+      self.docs.set(key, item.doc)
+    }
     i = i + 1
   }
 }
 
 ///|
-fn scan_java(binary : String, text : String) -> Array[SrcMethod] {
+fn scan_java(binary : String, text : String) -> (Array[SrcMethod], Array[(String, String)]) {
   let clean = strip_java_comments(text)
-  let chars = clean.to_array()
   let pkg = read_package(clean)
   let imports = read_imports(clean)
+  let chars = text.to_array()
   let out : Array[SrcMethod] = []
+  let cdocs : Array[(String, String)] = []
   let mut i = 0
   let mut brace = 0
   let class_brace : Array[Int] = []
   let class_names : Array[String] = []
   let mut owner = binary
   let mut pending = 0
+  let mut pending_doc = ""
   while i < chars.length() {
     let c = chars[i]
-    if c == '{' || c == ';' {
+    if c == '/' && i + 1 < chars.length() && chars[i + 1] == '/' {
+      while i < chars.length() && chars[i] != '\n' {
+        i = i + 1
+      }
+    } else if c == '/' && i + 1 < chars.length() && chars[i + 1] == '*' {
+      let is_javadoc = i + 2 < chars.length() && chars[i + 2] == '*' &&
+        !(i + 3 < chars.length() && chars[i + 3] == '/')
+      let doc_start = if is_javadoc { i + 3 } else { i + 2 }
+      i = i + 2
+      while i + 1 < chars.length() && !(chars[i] == '*' && chars[i + 1] == '/') {
+        i = i + 1
+      }
+      if is_javadoc && i > doc_start {
+        let cleaned = clean_javadoc(chars, doc_start, i)
+        if cleaned != "" {
+          pending_doc = cleaned
+        }
+      }
+      i = i + 2
+    } else if c == '{' || c == ';' {
       pending = 0
+      pending_doc = ""
       if c == '{' {
         brace = brace + 1
       }
       i = i + 1
     } else if c == '}' {
+      pending = 0
+      pending_doc = ""
       brace = brace - 1
       while class_brace.length() > 0 && brace <= class_brace[class_brace.length() - 1] {
         ignore(class_brace.pop())
@@ -144,6 +229,10 @@ fn scan_java(binary : String, text : String) -> Array[SrcMethod] {
           class_brace.push(brace)
           i = id.1
           owner = current_owner(binary, class_names)
+          if pending_doc != "" {
+            cdocs.push((owner, pending_doc))
+            pending_doc = ""
+          }
         }
       } else if class_brace.length() > 0 && brace == class_brace[class_brace.length() - 1] + 1 && !is_stmt_word(word) {
         let next = skip_space(chars, i)
@@ -162,8 +251,10 @@ fn scan_java(binary : String, text : String) -> Array[SrcMethod] {
               params: parsed.2,
               ret_null: pending,
               param_null: parsed.4,
+              doc: pending_doc,
             })
             pending = 0
+            pending_doc = ""
           }
           i = parsed.3
         }
@@ -172,7 +263,112 @@ fn scan_java(binary : String, text : String) -> Array[SrcMethod] {
       i = i + 1
     }
   }
-  out
+  (out, cdocs)
+}
+
+///|
+fn clean_javadoc(chars : Array[Char], start : Int, end : Int) -> String {
+  let out = StringBuilder()
+  let mut i = start
+  let mut line_start = true
+  let mut last_space = true
+  let mut out_len = 0
+  while i < end {
+    let c = chars[i]
+    if c == '\r' {
+      i = i + 1
+      continue
+    }
+    if c == '\n' {
+      line_start = true
+      if !last_space && out_len > 0 {
+        out.write_char(' ')
+        out_len = out_len + 1
+        last_space = true
+      }
+      i = i + 1
+      continue
+    }
+    if line_start {
+      if c == ' ' || c == '\t' || c == '*' {
+        i = i + 1
+        continue
+      }
+      if c == '@' {
+        // Block tag (@param, @return, @hide, @deprecated, etc.) ends summary.
+        break
+      }
+      line_start = false
+    }
+    if c == '{' && i + 1 < end && chars[i + 1] == '@' {
+      // Inline tag: {@code X}, {@link Foo#bar}, {@literal X}
+      let mut j = i + 2
+      while j < end && chars[j] != ' ' && chars[j] != '\t' && chars[j] != '}' && chars[j] != '\n' {
+        j = j + 1
+      }
+      while j < end && (chars[j] == ' ' || chars[j] == '\t') {
+        j = j + 1
+      }
+      let mut k = j
+      while k < end && chars[k] != '}' && chars[k] != '\n' {
+        k = k + 1
+      }
+      if k > j {
+        out.write_char('`')
+        out_len = out_len + 1
+        let mut m = j
+        while m < k && out_len < 220 {
+          out.write_char(chars[m])
+          out_len = out_len + 1
+          m = m + 1
+        }
+        out.write_char('`')
+        out_len = out_len + 1
+        last_space = false
+      }
+      i = if k < end && chars[k] == '}' { k + 1 } else { k }
+      continue
+    }
+    if c == '<' {
+      // Strip simple HTML tags (<p>, <code>, <a>, etc.); break paragraph on <p>.
+      let mut j = i + 1
+      while j < end && chars[j] != '>' && chars[j] != '\n' {
+        j = j + 1
+      }
+      if j < end && chars[j] == '>' {
+        if i + 2 == j && (chars[i + 1] == 'p' || chars[i + 1] == 'P') && out_len > 0 {
+          break
+        }
+        i = j + 1
+        continue
+      }
+    }
+    if c == ' ' || c == '\t' {
+      if out_len >= 180 {
+        break
+      }
+      if !last_space && out_len > 0 {
+        out.write_char(' ')
+        out_len = out_len + 1
+        last_space = true
+      }
+    } else {
+      out.write_char(c)
+      out_len = out_len + 1
+      last_space = false
+      if c == '.' && out_len >= 20 &&
+        (i + 1 >= end || chars[i + 1] == ' ' || chars[i + 1] == '\n' || chars[i + 1] == '\r' || chars[i + 1] == '\t') {
+        break
+      }
+    }
+    i = i + 1
+  }
+  let res = trim(out.to_string())
+  if starts_with(res, "@hide") {
+    ""
+  } else {
+    res
+  }
 }
 
 ///|

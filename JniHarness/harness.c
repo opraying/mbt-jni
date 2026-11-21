@@ -16,7 +16,12 @@ static int32_t g_wait_done;
 static int32_t g_ui_ran;
 static int32_t g_waiting;
 
+extern void jni_gil_source_inc(void);
+
 void jni_set_fire(jni_fn invoke, void *closure) {
+  if (g_fire_closure == NULL && closure != NULL) {
+    jni_gil_source_inc();
+  }
   if (closure != NULL) {
     moonbit_incref(closure);
   }
@@ -25,6 +30,9 @@ void jni_set_fire(jni_fn invoke, void *closure) {
 }
 
 void jni_set_drive(jni_fn invoke, void *closure) {
+  if (g_drive_closure == NULL && closure != NULL) {
+    jni_gil_source_inc();
+  }
   if (closure != NULL) {
     moonbit_incref(closure);
   }

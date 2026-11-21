@@ -80,7 +80,7 @@ void *jni_new_prim_array(int32_t kind, int32_t len) {
     return NULL;
   }
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     switch (kind) {
     case 0:
       arr = (*env)->NewBooleanArray(env, len);
@@ -211,7 +211,7 @@ int32_t jni_array_region(void *array_obj, int32_t kind, int32_t start,
     return 0;
   }
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     if (store) {
       region_set(env, arr, kind, start, buf, len);
     } else {
@@ -232,7 +232,7 @@ void *jni_new_object_array(void *cls, int32_t len, void *init_obj) {
     return NULL;
   }
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     arr = (*env)->NewObjectArray(env, len, (jclass)peer(cls), peer(init_obj));
     if ((*env)->ExceptionCheck(env)) {
       jni_capture_exception(env);
@@ -252,7 +252,7 @@ void *jni_object_array_get(void *array_obj, int32_t index) {
     return NULL;
   }
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     elem = (*env)->GetObjectArrayElement(env, (jobjectArray)peer(array_obj), index);
     if ((*env)->ExceptionCheck(env)) {
       jni_capture_exception(env);
@@ -274,7 +274,7 @@ void jni_object_array_set(void *array_obj, int32_t index, void *value) {
     return;
   }
   {
-    JNI_GIL_RELEASE_SCOPE;
+    JNI_GIL_LEAF_SCOPE;
     (*env)->SetObjectArrayElement(env, (jobjectArray)peer(array_obj), index,
                                   peer(value));
     if ((*env)->ExceptionCheck(env)) {
