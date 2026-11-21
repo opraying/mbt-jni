@@ -13,10 +13,18 @@ fn harness_context() -> @AndroidContent.Context? {
 }
 
 ///|
-fn static_int(class_name : Bytes, name : Bytes) -> Int {
-  @JniRuntime.lookup_member(class_name, name, b"()I", true).invoke_static_i32(
-    @JniRuntime.Args::make(0),
-  )
+/// A MoonBit `Worker` (generated stub `mbt.sub.androidx.work.Worker`);
+/// WorkManager's default factory creates it by reflection.
+priv struct Echo {
+  runs : Ref[Int]
+  last : Ref[String]
+}
+
+///|
+impl @AndroidxWork.WorkerImpl for Echo with do_work(self, host) {
+  self.last.val = host.get_input_data().get_string("msg").unwrap_or("")
+  self.runs.val = self.runs.val + 1
+  @AndroidxWork.ListenableWorker_Result::success()
 }
 
 ///|
@@ -32,7 +40,12 @@ test "WorkManager runs a one-time request with input data" {
     }
     Some(c) => c
   }
-  let class_ = match context.get_class_loader().load_class("research.mbt.testharness.ProbeWorker") {
+  let runs : Ref[Int] = { val: 0 }
+  let last : Ref[String] = { val: "" }
+  @AndroidxWork.Worker::register_impl_factory(_ => (
+    Echo::{ runs, last } : &@AndroidxWork.WorkerImpl))
+  let class_ = match
+    context.get_class_loader().load_class(@AndroidxWork.Worker::impl_class_name()) {
     None => {
       assert_true(false)
       return
@@ -48,14 +61,12 @@ test "WorkManager runs a one-time request with input data" {
     .set_input_data(input)
     .build()
   assert_eq(request.get_string_id().length(), 36)
-  let before = static_int(b"research/mbt/testharness/ProbeWorker", b"runCount")
   ignore(manager.enqueue(request))
   let mut spins = 0
-  while static_int(b"research/mbt/testharness/ProbeWorker", b"runCount") == before && spins < 500 {
+  while runs.val == 0 && spins < 500 {
     @JniHarness.sleep_ms(20)
     spins = spins + 1
   }
-  assert_eq(static_int(b"research/mbt/testharness/ProbeWorker", b"runCount"), before + 1)
-  // "hi".hashCode()
-  assert_eq(static_int(b"research/mbt/testharness/ProbeWorker", b"inputHash"), 3329)
+  assert_eq(runs.val, 1)
+  assert_eq(last.val, "hi")
 }

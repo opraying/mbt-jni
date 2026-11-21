@@ -1,5 +1,5 @@
 ///|
-let emit_schema : String = "7a-2"
+let emit_schema : String = "8a-1"
 
 ///|
 #borrow(path)
@@ -1186,6 +1186,16 @@ fn emit_package(
                 ignore(jni_symlink("../" + dir + "/" + file_name, pkg_name + "/" + file_name))
                 note_imports(src, imports, pkg_name)
               }
+              match subclass_spec_for(index, api, names[i], config) {
+                None => ()
+                Some(spec) => {
+                  mkdir_p("generated/stubs")
+                  write_text(
+                    "generated/stubs/" + pkg_name + "__" + config.type_name(names[i]) + ".stub",
+                    spec.to_text(),
+                  )
+                }
+              }
             }
         }
         i = i + 1
@@ -1563,6 +1573,33 @@ fn merge_imports(pkg_name : String, imports : Array[String]) -> Array[String] {
 }
 
 ///|
+/// The `import { ... } for "test"` entries of `pkg_name/moon.pkg`.
+fn old_test_imports(pkg_name : String) -> Array[String] {
+  let old = text_of(jni_read_file(pkg_name + "/moon.pkg"))
+  let out : Array[String] = []
+  let end = match old.find("} for \"test\"") {
+    Some(cut) => cut
+    None => return out
+  }
+  let head = slice_between(old, 0, end)
+  let start = match head.rev_find("import {") {
+    Some(at) => at
+    None => return out
+  }
+  for line in split_lines(slice_between(head, start, end)) {
+    let t = trim(line)
+    if t.has_prefix("\"") {
+      let inner = slice_between(t, 1, t.length())
+      match inner.find("\"") {
+        Some(q) => out.push(slice_between(inner, 0, q))
+        None => ()
+      }
+    }
+  }
+  out
+}
+
+///|
 fn write_moon_pkg(pkg_name : String, imports : Array[String]) -> Unit {
   let buf = StringBuilder()
   buf.write_string("import {\n")
@@ -1580,8 +1617,19 @@ fn write_moon_pkg(pkg_name : String, imports : Array[String]) -> Unit {
   // `@debug.Debug` on every wrapper (a Java class may itself be named `Debug`).
   buf.write_string("  \"moonbitlang/core/debug\",\n")
   buf.write_string("}\n\n")
-  if jni_read_file(pkg_name + "/smoke_device_test.mbt").length() > 0 {
-    buf.write_string("import {\n  \"opraying/jni/JniHarness\",\n} for \"test\"\n\n")
+  // Test imports: JniHarness for the device tests, plus whatever the shell's
+  // moon.pkg already lists (a test that drives a package above this one).
+  let tests = old_test_imports(pkg_name)
+  if jni_read_file(pkg_name + "/smoke_device_test.mbt").length() > 0 &&
+    !tests.contains("opraying/jni/JniHarness") {
+    tests.insert(0, "opraying/jni/JniHarness")
+  }
+  if tests.length() > 0 {
+    buf.write_string("import {\n")
+    for t in tests {
+      buf.write_string("  \"" + t + "\",\n")
+    }
+    buf.write_string("} for \"test\"\n\n")
   }
   buf.write_string("supported_targets = \"native\"\n\n")
   // Generic wrappers carry their Java type parameters as phantoms.
@@ -1966,6 +2014,14 @@ fn config_key(config : TransConfig) -> String {
   while i < config.layers.length() {
     buf.write_string(" " + config.layers[i])
     i = i + 1
+  }
+  let subclassed : Array[String] = []
+  for name, extra in config.subclass {
+    subclassed.push(name + "=" + extra.join(","))
+  }
+  subclassed.sort()
+  for entry in subclassed {
+    buf.write_string(" " + entry)
   }
   buf.to_string()
 }

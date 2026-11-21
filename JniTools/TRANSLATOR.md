@@ -30,9 +30,9 @@
 
 | Bucket | Status | Details |
 | --- | --- | --- |
-| **Can** | Emitted today | Classes, interfaces, inner classes (`$ → _`), constructors (`new`), instance & static methods, inherited method forwards, `pub(open) trait Is<Class>` + transitive `as_<ancestor>()` upcasts, `JavaObject` impl, instance & static fields (`FieldCell`), `static final` `ConstantValue` constants, typed primitive arrays (`JBooleanArray` … `JDoubleArray`) & `JObjectArray[T]`, `java/lang/String` ↔ `String`, `CharSequence` params via `[T : ToCharSequence]`, nullability annotations, hierarchy-resolved checked `raise JniError`, every JVM return type (`Z`/`B`/`C`/`S` included), Javadoc summary + `since`/`removed` + `Docs: <developer.android.com>` links + `*_available()` probes, deterministic overload disambiguation with `[overload]` pins, generic classes as MoonBit type parameters from the `Signature` attribute (see Generics), typed `iter()` on `Iterable`/`Iterator`/`Enumeration` types and `iter2()` on `Map` types, `Eq`/`Hash`/`Show`/`Debug` on every wrapper (handle field `priv`), `keepalive` RC roots, `MbtActivity` / `MbtAdapter` host bytecode emission. |
+| **Can** | Emitted today | Classes, interfaces, inner classes (`$ → _`), constructors (`new`), instance & static methods, inherited method forwards, `pub(open) trait Is<Class>` + transitive `as_<ancestor>()` upcasts, `JavaObject` impl, instance & static fields (`FieldCell`), `static final` `ConstantValue` constants, typed primitive arrays (`JBooleanArray` … `JDoubleArray`) & `JObjectArray[T]`, `java/lang/String` ↔ `String`, `CharSequence` params via `[T : ToCharSequence]`, nullability annotations, hierarchy-resolved checked `raise JniError`, every JVM return type (`Z`/`B`/`C`/`S` included), Javadoc summary + `since`/`removed` + `Docs: <developer.android.com>` links + `*_available()` probes, deterministic overload disambiguation with `[overload]` pins, generic classes as MoonBit type parameters from the `Signature` attribute (see Generics), typed `iter()` on `Iterable`/`Iterator`/`Enumeration` types and `iter2()` on `Map` types, `Eq`/`Hash`/`Show`/`Debug` on every wrapper (handle field `priv`), `keepalive` RC roots, `MbtActivity` / `MbtAdapter` host bytecode emission, MoonBit implementations of configured abstract classes / interfaces (`[subclass]`: `trait CImpl`, `from_impl`, `register_impl_factory`, stub bytecode). |
 | **Cannot** | Permanently skipped / hand-written | Bridge and synthetic methods (recorded for override dedup only, never emitted). Direct `JNIEnv` function-pointer calls from MoonBit. Unchecked downcasts (use `JavaObject::cast` / `IsInstanceOf` instead). Cyclic package imports across equal/higher layers (degraded to `@JniRuntime.JObject`). |
-| **Not yet** | Future translator extensions | Typed generic fields and typed bounded witnesses (`<T extends View>` params stay erased witnesses). Non-aborting field availability probes (`*_available()` currently applies to methods only). Arbitrary user-defined Java subclass generation beyond `MbtActivity` / `MbtAdapter` / `MbtBench`. |
+| **Not yet** | Future translator extensions | Typed generic fields and typed bounded witnesses (`<T extends View>` params stay erased witnesses). Non-aborting field availability probes (`*_available()` currently applies to methods only). Subclass stubs: calling a non-void `super` method from MoonBit, more than one MoonBit factory per stub class, stubs declared outside `translation-config.toml`. |
 
 ## Type & descriptor rules
 
@@ -143,6 +143,59 @@ Therefore, generated code calls `@JniRuntime.keepalive(held)` — a `#borrow` C 
 - `mbt.runtime.MbtActivity` — generic `android.app.Activity` subclass that loads the app's native `.so` and forwards lifecycle callbacks (`onCreate`, `onStart`, `onResume`, `onPause`, `onStop`, `onDestroy`, `onSaveInstanceState`, etc.) to MoonBit.
 - `mbt.runtime.MbtAdapter` — `android.widget.BaseAdapter` subclass carrying a per-list native closure handle for `getCount` / `getItem` / `getItemId` / `getView`.
 - `mbt.runtime.MbtBench` — native bridge helper used by `examples/bench`.
+
+## Generated Java subclasses (`[subclass]`)
+
+MoonBit code implements abstract classes and interfaces through generated stub
+classes. `translation-config.toml` lists them:
+
+```toml
+[subclass]
+"androidx/recyclerview/widget/RecyclerView$Adapter" = []   # abstract methods only
+"androidx/lifecycle/ViewModel" = ["onCleared"]              # plus these names
+```
+
+For each entry `C`, `generate` emits into C's own `.generated.mbt`:
+
+- `pub(open) trait CImpl` — one method per overridden Java method, typed from the
+  erased descriptor (nullability as for returns), with the Java object (`host : C`)
+  after `Self`. Every method may `raise`; a raise becomes a `RuntimeException`
+  thrown from the Java method. A void method that is not abstract is marked `= _`:
+  the stub calls `super` first and the MoonBit default does nothing.
+- `C::from_impl(target, ctor args...)` — a new `mbt.sub.C` backed by `target`
+  (the super constructor with the fewest parameters). Abstract classes with no
+  abstract methods (`RecyclerView.ViewHolder`) get `C::new_subclass(...)` instead.
+- `C::register_impl_factory(make)` — for instances Java creates itself
+  (WorkManager's `WorkerFactory`, `ViewModelProvider.NewInstanceFactory`,
+  `FragmentManager` restore, a manifest `<activity>`): each instance calls `make(host)`.
+  One factory per stub class; a later call replaces it.
+- `C::impl_class_name()` — `"mbt.sub.C"` for `Class` arguments and manifests.
+
+and writes `generated/stubs/<Pkg>__<Type>.stub`, a line-based `StubSpec`
+(`JniTools/subclass_stub.mbt`). At pack time `JniHostGen` turns each spec into a
+version-49 `.class` (`out/host-classes/stubs`, androidx specs only for androidx
+APKs). The stub `mbt/sub/<binary>`:
+
+- extends `C` (or `Object implements C`) and has `private long handle`;
+- per accessible super constructor `(A)V` has `(JA)V` (handle from MoonBit) and
+  `(A)V` (handle from `MbtHandler.adopt`, i.e. the registered factory);
+- each override boxes `[this, args...]` into `Object[]`, calls
+  `MbtHandler.call(handle, key, args)` (`key` = the MoonBit method name, so
+  overloads stay distinct), and unboxes the result (`MbtHandler.toInt` etc.;
+  `null` unboxes to 0/false).
+
+Lifetime: `JniRuntime.pin_override` pins the dispatch closure (and the MoonBit
+value behind it) as one handler; the stub constructor registers a
+`java.lang.ref.Cleaner` (`MbtHandler.track`) that releases it after the Java
+object is collected. A MoonBit value that keeps a strong `JObject` of its own host
+makes a cycle through a JNI global ref and is never collected: keep a `JWeak`, or
+use the `host` argument each method receives. Device tests check that 5000
+dropped stubs return `handler_count` / `live_globals` to the baseline.
+
+Cost: a stub call and a `java.lang.reflect.Proxy` call (`@JniRuntime.implement`)
+cost the same on the emulator (about 10 µs per Java→MoonBit call with CheckJNI,
+`AndroidView/subclass_device_test.mbt`); stubs exist for abstract classes and
+framework-created instances, not for speed.
 
 ## Caching
 

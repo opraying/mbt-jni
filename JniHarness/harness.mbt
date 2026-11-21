@@ -45,6 +45,15 @@ pub fn sleep_ms(ms : Int) -> Unit {
 }
 
 ///|
+extern "C" fn jni_now_ns() -> Int64 = "jni_now_ns"
+
+///|
+/// `CLOCK_MONOTONIC` in nanoseconds, for logged micro-benchmarks.
+pub fn now_ns() -> Int64 {
+  jni_now_ns()
+}
+
+///|
 pub fn is_main_looper() -> Bool {
   jni_is_main_looper() != 0
 }

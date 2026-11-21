@@ -12,11 +12,13 @@
         android:hasCode="true"
         android:debuggable="true">
         <!-- androidx smoke tests (scripts/android-test.sh, androidx mode): an
-             AppCompat host with a Material theme. The androidx libraries'
-             own components (startup provider, WorkManager services, ...)
-             are merged in by scripts/androidx_manifest.py. -->
+             AppCompat host with a Material theme. It is a generated MoonBit
+             subclass ([subclass] in JniTools/translation-config.toml); the
+             tests register its MoonBit side. The androidx libraries' own
+             components (startup provider, WorkManager services, ...) are
+             merged in by scripts/androidx_manifest.py. -->
         <activity
-            android:name=".AxActivity"
+            android:name="mbt.sub.androidx.appcompat.app.AppCompatActivity"
             android:exported="false"
             android:theme="@style/Theme.MaterialComponents.Light.NoActionBar" />
         <activity android:name=".MainActivity" android:exported="true">

@@ -257,6 +257,12 @@ pub fn ClassBuilder::method_ref(
 }
 
 ///|
+/// `CONSTANT_Class` for `checkcast` / `anewarray` (`[I` for an array type).
+pub fn ClassBuilder::class_ref(self : ClassBuilder, name : String) -> Int {
+  self.pool.class_of(name)
+}
+
+///|
 pub fn ClassBuilder::field_ref(
   self : ClassBuilder,
   owner : String,

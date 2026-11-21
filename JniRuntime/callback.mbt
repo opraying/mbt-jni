@@ -1,11 +1,7 @@
 ///|
-/// Interfaces only. `handler` sees the method name and its arguments.
-/// A `raise` becomes a Java `RuntimeException` from `InvocationHandler.invoke`.
-/// The closure stays alive until the proxy is collected.
-pub fn implement(
-  interfaces : Array[Bytes],
-  handler : (String, Array[JObject?]) -> JObject? raise JniError,
-) -> JObject raise JniError {
+/// Pins `handler` behind one native handle (`MbtHandler.nativeInvoke`).
+/// A `raise` from `handler` becomes a Java `RuntimeException`.
+fn pin_named(handler : (String, Array[JObject?]) -> JObject? raise) -> Int64 {
   let adapted = fn(name : String, packed : FixedArray[Int64]) -> NullableObject {
     let args : Array[JObject?] = []
     let mut i = 0
@@ -30,10 +26,18 @@ pub fn implement(
       }
     }
   }
-  let handle = jni_pin_handler(
-    fn(call, name, packed) { call(name, packed) },
-    adapted,
-  )
+  jni_pin_handler(fn(call, name, packed) { call(name, packed) }, adapted)
+}
+
+///|
+/// Interfaces only. `handler` sees the method name and its arguments.
+/// A `raise` becomes a Java `RuntimeException` from `InvocationHandler.invoke`.
+/// The closure stays alive until the proxy is collected.
+pub fn implement(
+  interfaces : Array[Bytes],
+  handler : (String, Array[JObject?]) -> JObject? raise JniError,
+) -> JObject raise JniError {
+  let handle = pin_named((name, args) => handler(name, args))
   if interfaces.length() == 0 {
     jni_release_handler(handle)
     raise Missing
@@ -163,7 +167,9 @@ pub fn start_async(main : async () -> Unit) -> Unit {
 extern "C" fn jni_bits_object(bits : Int64) -> JObject = "jni_bits_object"
 
 ///|
-#borrow(obj)
+/// Owned, not borrowed: the handler's return value moves into C, which
+/// keeps it alive until `native_invoke` has made the local reference.
+#owned(obj)
 extern "C" fn jni_as_nullable(obj : JObject) -> NullableObject = "jni_as_nullable"
 
 ///|

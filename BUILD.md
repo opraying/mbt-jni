@@ -57,6 +57,16 @@ The androidx bindings are generated from local Maven artifacts, not vendored:
 
 The default set: `androidx.core.{app,content,view,graphics,widget,os}`, `androidx.appcompat.{app,widget}`, `androidx.activity` (+ `result`, `result.contract`), `androidx.fragment.app`, `androidx.lifecycle`, `androidx.recyclerview.widget`, `androidx.constraintlayout.widget`, `androidx.viewpager2.{widget,adapter}`, `androidx.webkit`, `androidx.work`, and Material `button`, `snackbar`, `textfield`, `floatingactionbutton`, `appbar`, `card`, `bottomnavigation`, `tabs`. Everything else they mention (`kotlin.*`, `kotlinx.coroutines.*`, other androidx packages) becomes a name-only shell package. Kotlin handling is described in [JniTools/TRANSLATOR.md](JniTools/TRANSLATOR.md#kotlin-compiled-classes-androidx).
 
+### Subclass stubs
+
+`[subclass]` entries in `JniTools/translation-config.toml` generate Java stubs
+(`mbt.sub.<class>`) that forward to MoonBit traits (see `JniTools/TRANSLATOR.md`).
+`generate` writes their specs to `generated/stubs/*.stub`; `pack-apk.sh` passes
+them to `JniHostGen` (`JNI_STUBS`) and dexes the classes. Add an entry and
+regenerate to subclass another class; a manifest can name a stub
+(`mbt.sub.androidx.appcompat.app.AppCompatActivity`) once MoonBit registers its
+factory.
+
 ### APKs with androidx
 
 `JNI_PACK_ANDROIDX=1 scripts/pack-apk.sh ...` (and `scripts/android-test.sh` for `Androidx*` / `ComGoogleAndroidMaterial*` packages, or with `--androidx`) packs the same artifacts:

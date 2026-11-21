@@ -140,7 +140,8 @@ if ! "$ANDROID_NDK_PREBUILT/bin/llvm-nm" -D "$SO" | grep -q ' JNI_OnLoad$'; then
 fi
 
 # androidx / Material packages need the libraries' classes and resources in
-# the APK (and an AppCompat host activity): see examples/device-test/androidx.
+# the APK, and the manifest names the AppCompat host (a generated MoonBit
+# subclass, mbt.sub.androidx.appcompat.app.AppCompatActivity).
 if [ -z "$ANDROIDX" ]; then
   case "$REL" in
     Androidx*|ComGoogleAndroidMaterial*) ANDROIDX=1 ;;
@@ -154,8 +155,7 @@ if [ "$ANDROIDX" = 1 ]; then
     "$SO" \
     libmbt_device.so \
     "$APK" \
-    "$JNI_ROOT/examples/device-test/MainActivity.java" \
-    "$JNI_ROOT"/examples/device-test/androidx/*.java
+    "$JNI_ROOT/examples/device-test/MainActivity.java"
 else
   "$SCRIPT_DIR/pack-apk.sh" \
     "$JNI_ROOT/examples/device-test/AndroidManifest.xml" \

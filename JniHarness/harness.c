@@ -285,3 +285,9 @@ int32_t jni_probe_ui_while_waiting(void *box, void *task) {
 }
 
 #endif
+
+int64_t jni_now_ns(void) {
+  struct timespec ts;
+  clock_gettime(CLOCK_MONOTONIC, &ts);
+  return (int64_t)ts.tv_sec * 1000000000LL + ts.tv_nsec;
+}

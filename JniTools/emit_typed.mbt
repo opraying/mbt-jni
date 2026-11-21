@@ -66,8 +66,26 @@ pub fn emit_declared(
       emit_ir(filtered, config, pnames, false, []) +
       emit_forwards(index, api, ir, config, pnames) +
       emit_iteration(ir, config) +
-      emit_sam(ir, config, pnames)
+      emit_sam(ir, config, pnames) +
+      emit_subclass(ir, config)
     }
+  }
+}
+
+///|
+/// The `[subclass]` stub of `binary`, if configured.
+pub fn subclass_spec_for(
+  index : ClassIndex,
+  api : ApiDb,
+  binary : String,
+  config : TransConfig,
+) -> StubSpec? {
+  if !config.subclass.contains(binary) {
+    return None
+  }
+  match resolve_class(index, api, binary, config) {
+    None => None
+    Some(ir) => subclass_spec(ir, config)
   }
 }
 

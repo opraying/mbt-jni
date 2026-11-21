@@ -52,3 +52,40 @@ void jni_write_bytes(moonbit_string_t path, moonbit_bytes_t data) {
   fwrite(data, 1, (size_t)Moonbit_array_length(data), out);
   fclose(out);
 }
+moonbit_string_t jni_stub_list(void) { return from_env("JNI_STUBS", ""); }
+
+/* ASCII text of one file ("" when unreadable). */
+moonbit_string_t jni_read_text(moonbit_string_t path) {
+  char narrow[512];
+  int32_t n;
+  int32_t i;
+  FILE *in;
+  long size;
+  char *raw;
+  moonbit_string_t out;
+  n = Moonbit_array_length(path);
+  if (n <= 0 || n >= (int32_t)sizeof(narrow)) {
+    return moonbit_make_string(0, 0);
+  }
+  for (i = 0; i < n; i++) {
+    narrow[i] = (char)path[i];
+  }
+  narrow[n] = '\0';
+  in = fopen(narrow, "rb");
+  if (in == NULL) {
+    perror(narrow);
+    return moonbit_make_string(0, 0);
+  }
+  fseek(in, 0, SEEK_END);
+  size = ftell(in);
+  fseek(in, 0, SEEK_SET);
+  raw = (char *)malloc(size > 0 ? (size_t)size : 1);
+  size = (long)fread(raw, 1, size > 0 ? (size_t)size : 0, in);
+  fclose(in);
+  out = moonbit_make_string((int32_t)size, 0);
+  for (i = 0; i < (int32_t)size; i++) {
+    out[i] = (uint16_t)(uint8_t)raw[i];
+  }
+  free(raw);
+  return out;
+}

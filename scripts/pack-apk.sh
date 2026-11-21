@@ -31,11 +31,25 @@ HOST_DIR="$JNI_ROOT/out/host-classes"
 mkdir -p "$HOST_DIR"
 LIB_NAME=$(basename "$LIB_BASE" .so)
 LIB_NAME=${LIB_NAME#lib}
+# Subclass stubs ([subclass] in JniTools/translation-config.toml): one spec per
+# class in generated/stubs, written as .class files by JniHostGen. androidx
+# stubs only go into androidx APKs.
+STUB_DIR="$HOST_DIR/stubs"
+rm -rf "$STUB_DIR"
+mkdir -p "$STUB_DIR"
+STUBS=""
+for spec in "$JNI_ROOT"/generated/stubs/*.stub; do
+  [ -f "$spec" ] || continue
+  case $(basename "$spec") in
+    Androidx* | ComGoogle*) [ "${JNI_PACK_ANDROIDX:-0}" = 1 ] || continue ;;
+  esac
+  STUBS="$STUBS $spec"
+done
 # Host tools must not inherit the Android cross compiler.
 (
   cd "$JNI_ROOT"
   env -u MOON_CC -u MOON_AR -u JNI_TARGET \
-    JNI_HOST_DIR="$HOST_DIR" JNI_LIB_NAME="$LIB_NAME" \
+    JNI_HOST_DIR="$HOST_DIR" JNI_LIB_NAME="$LIB_NAME" JNI_STUBS="$STUBS" \
     moon run --target native JniHostGen
 )
 
@@ -80,6 +94,9 @@ RUNTIME_JAVA="$JNI_ROOT/JniRuntime/java/mbt/runtime/MbtHandler.java"
 "$JAVA_HOME/bin/javac" --release 17 -classpath "$CLASSPATH_JARS" -nowarn \
   -d "$WORK/classes" "$RUNTIME_JAVA" "$@" $R_JAVA
 cp "$HOST_DIR"/*.class "$WORK/classes/"
+if [ -n "$STUBS" ]; then
+  cp "$STUB_DIR"/*.class "$WORK/classes/"
+fi
 
 if [ "${JNI_PACK_ANDROIDX:-0}" = 1 ]; then
   # The app's own classes (the R classes are large) may need several dex

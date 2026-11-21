@@ -8,6 +8,9 @@ pub struct TransConfig {
   rename : @hashmap.HashMap[String, String]
   overload : @hashmap.HashMap[String, String]
   nonnull : @hashmap.HashMap[String, Int]
+  /// `[subclass]`: class binary name to the extra method names its
+  /// generated Java subclass overrides (abstract methods always are).
+  subclass : @hashmap.HashMap[String, Array[String]]
   mut min_sdk : Int
   mut layers : Array[String]
 }
@@ -20,6 +23,7 @@ pub fn TransConfig::empty() -> TransConfig {
     rename: @hashmap.HashMap::HashMap([]),
     overload: @hashmap.HashMap::HashMap([]),
     nonnull: @hashmap.HashMap::HashMap([]),
+    subclass: @hashmap.HashMap::HashMap([]),
     min_sdk: 1,
     layers: [
       "java/lang",
@@ -114,6 +118,8 @@ pub fn TransConfig::parse(text : String) -> TransConfig {
           config.overload.set(key, unquote(raw))
         } else if table == "nonnull" {
           config.nonnull.set(key, 1)
+        } else if table == "subclass" {
+          config.subclass.set(key, parse_string_array(raw))
         } else if table == "skip" && key == "class" {
           let names = parse_string_array(raw)
           let mut j = 0

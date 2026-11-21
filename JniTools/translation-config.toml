@@ -78,3 +78,18 @@ class = []
 "android/widget/TextView setTextColor (I)V" = "set_text_color"
 "android/view/LayoutInflater inflate (ILandroid/view/ViewGroup;)Landroid/view/View;" = "inflate"
 "android/content/ContentValues put (Ljava/lang/String;Ljava/lang/String;)V" = "put"
+
+# Generated Java subclasses (JniTools/subclass.mbt, TRANSLATOR.md). Key: the
+# class or interface; value: extra methods to override besides the abstract
+# ones. Each entry gets a stub `mbt.sub.<class>` dexed into the APK and, in
+# the class's package, `trait <Type>Impl` + `<Type>::from_impl` /
+# `register_impl_factory`. A void method that is not abstract calls super first.
+[subclass]
+"android/text/TextWatcher" = []
+"android/view/View$OnClickListener" = []
+"androidx/recyclerview/widget/RecyclerView$Adapter" = []
+"androidx/recyclerview/widget/RecyclerView$ViewHolder" = []
+"androidx/work/Worker" = []
+"androidx/lifecycle/ViewModel" = ["onCleared"]
+"androidx/fragment/app/Fragment" = ["onCreateView", "onViewCreated", "onDestroyView"]
+"androidx/appcompat/app/AppCompatActivity" = ["onCreate", "onResume", "onPause", "onDestroy"]
