@@ -27,6 +27,14 @@ pub fn nested_gil_keeps_outer() -> Bool {
 
 ///|
 /// Device-test helpers. Not part of the runtime.
+pub fn rss_kb() -> Int64 {
+  jni_rss_kb()
+}
+
+///|
+extern "C" fn jni_rss_kb() -> Int64 = "jni_rss_kb"
+
+///|
 pub fn java_gc() -> Unit {
   jni_java_gc()
 }

@@ -1,5 +1,7 @@
 #include <pthread.h>
 #include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <time.h>
 #include <unistd.h>
@@ -38,6 +40,27 @@ void jni_set_drive(jni_fn invoke, void *closure) {
   }
   g_drive_invoke = invoke;
   g_drive_closure = closure;
+}
+
+int64_t jni_rss_kb(void) {
+#ifdef __ANDROID__
+  FILE *f = fopen("/proc/self/status", "r");
+  char line[256];
+  int64_t kb = 0;
+  if (f == NULL) {
+    return 0;
+  }
+  while (fgets(line, sizeof(line), f) != NULL) {
+    if (strncmp(line, "VmRSS:", 6) == 0) {
+      kb = strtoll(line + 6, NULL, 10);
+      break;
+    }
+  }
+  fclose(f);
+  return kb;
+#else
+  return 0;
+#endif
 }
 
 void jni_wait_mark_done(void) { __atomic_store_n(&g_wait_done, 1, __ATOMIC_RELEASE); }

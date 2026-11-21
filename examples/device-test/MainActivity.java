@@ -6,7 +6,11 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import java.io.IOException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /** Java, not Kotlin: the harness must not pull in kotlin-stdlib. */
 class Probe {
@@ -149,6 +153,82 @@ class Probe {
             return -2;
         }
         return box[0];
+    }
+
+    static int runConcurrentWithMain(
+            final Runnable bgTask,
+            final Runnable mainTask,
+            final int threads,
+            final int iters,
+            final int mainPosts) {
+        ExecutorService pool = Executors.newFixedThreadPool(threads);
+        final AtomicInteger ok = new AtomicInteger(0);
+        final AtomicInteger errs = new AtomicInteger(0);
+        final CountDownLatch mainLatch = new CountDownLatch(mainPosts);
+        Handler mainHandler = new Handler(Looper.getMainLooper());
+        for (int m = 0; m < mainPosts; m++) {
+            mainHandler.post(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        mainTask.run();
+                        ok.incrementAndGet();
+                    } catch (Throwable t) {
+                        errs.incrementAndGet();
+                    } finally {
+                        mainLatch.countDown();
+                    }
+                }
+            });
+        }
+        for (int t = 0; t < threads; t++) {
+            pool.execute(new Runnable() {
+                @Override
+                public void run() {
+                    for (int i = 0; i < iters; i++) {
+                        try {
+                            bgTask.run();
+                            ok.incrementAndGet();
+                        } catch (Throwable ex) {
+                            errs.incrementAndGet();
+                        }
+                    }
+                }
+            });
+        }
+        pool.shutdown();
+        try {
+            if (!pool.awaitTermination(30, TimeUnit.SECONDS)) {
+                pool.shutdownNow();
+                return -2;
+            }
+            if (!mainLatch.await(15, TimeUnit.SECONDS)) {
+                return -3;
+            }
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            return -4;
+        }
+        if (errs.get() != 0) {
+            return -1000 - errs.get();
+        }
+        return ok.get();
+    }
+
+    static void completeBoxFast(final long box, final int delayMs) {
+        Executors.newSingleThreadExecutor().execute(new Runnable() {
+            @Override
+            public void run() {
+                if (delayMs > 0) {
+                    try {
+                        Thread.sleep(delayMs);
+                    } catch (InterruptedException interrupted) {
+                        Thread.currentThread().interrupt();
+                    }
+                }
+                nativeComplete(box);
+            }
+        });
     }
 }
 
