@@ -104,5 +104,6 @@ fn destroy(_activity : @AndroidApp.Activity) -> Unit {
 
 ///|
 fn init {
+  @JniUi.saved_string("draft", draft)
   @JniRuntime.app(@AndroidApp.life(on_create=build, on_destroy=destroy))
 }

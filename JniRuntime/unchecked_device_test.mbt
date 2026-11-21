@@ -15,8 +15,7 @@ test "unchecked exception reaches java" {
       let args = @JniRuntime.Args::make(1)
       args.set_obj(0, name)
       expect.invoke_static_void(args)
-      let _keep = name
-      let _ = _keep
+      @JniRuntime.keepalive(name)
     }
   }
   let boom = @JniRuntime.lookup_member(

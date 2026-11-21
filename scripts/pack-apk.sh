@@ -60,9 +60,19 @@ cp "$HOST_DIR"/*.class "$WORK/classes/"
 (
   cd "$WORK"
   zip -q -j unsigned.apk classes.dex
-  mkdir -p "lib/arm64-v8a"
-  cp "$SO_FILE" "lib/arm64-v8a/$LIB_BASE"
-  zip -q -0 unsigned.apk "lib/arm64-v8a/$LIB_BASE"
+  if [ -n "${JNI_PACK_LIBS:-}" ]; then
+    for item in $JNI_PACK_LIBS; do
+      abi=${item%%:*}
+      so=${item#*:}
+      mkdir -p "lib/$abi"
+      cp "$so" "lib/$abi/$LIB_BASE"
+      zip -q -0 unsigned.apk "lib/$abi/$LIB_BASE"
+    done
+  else
+    mkdir -p "lib/arm64-v8a"
+    cp "$SO_FILE" "lib/arm64-v8a/$LIB_BASE"
+    zip -q -0 unsigned.apk "lib/arm64-v8a/$LIB_BASE"
+  fi
 )
 "$ANDROID_BUILD_TOOLS/zipalign" -f -P 16 4 "$WORK/unsigned.apk" "$WORK/aligned.apk"
 KS="$JNI_ROOT/debug.keystore"

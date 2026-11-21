@@ -24,6 +24,7 @@ fn probe_string(name : Bytes, sig : Bytes, runnable : @JniRuntime.JObject) -> St
     Some(obj) => obj.as_string()
     None => ""
   }
+  @JniRuntime.keepalive(runnable)
   cell.release_args()
   text
 }
@@ -39,6 +40,7 @@ fn probe_int(name : Bytes, sig : Bytes, runnable : @JniRuntime.JObject) -> Int {
   let args = cell.borrow_args(1)
   args.set_obj(0, runnable)
   let value = cell.invoke_static_i32(args)
+  @JniRuntime.keepalive(runnable)
   cell.release_args()
   value
 }
@@ -92,16 +94,14 @@ test "callback reenters the same member cell" {
     let nested = cell.borrow_args(1)
     nested.set_obj(0, inner)
     let _again = cell.invoke_static_obj(nested)
+    @JniRuntime.keepalive(inner)
     cell.release_args()
-    let _hold = inner
-    ignore(_hold)
   })
   let args = cell.borrow_args(1)
   args.set_obj(0, outer)
   let marker = args.slots()[0]
   let _text = cell.invoke_static_obj(args)
-  let _hold = outer
-  ignore(_hold)
+  @JniRuntime.keepalive(outer)
   assert_eq(args.slots()[0], marker)
   cell.release_args()
   assert_true(inner_ran.val)

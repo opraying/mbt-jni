@@ -1,0 +1,11 @@
+import {
+  "opraying/jni/JniRuntime",
+  "opraying/jni/AndroidApp",
+}
+
+pkgtype(kind: "foreign_library")
+supported_targets = "native"
+
+options(
+  "native-stub": [ "entry.c" ],
+)

@@ -6,7 +6,13 @@
 #include "runtime.h"
 
 #include <pthread.h>
+#include <sched.h>
+#include <signal.h>
 #include <stdint.h>
+#include <stdatomic.h>
+#include <android/log.h>
+#include <dlfcn.h>
+#include <unwind.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -45,6 +51,13 @@ typedef struct {
 
 static JavaVM *g_vm;
 static pthread_mutex_t g_gil = PTHREAD_MUTEX_INITIALIZER;
+static _Atomic int g_gil_waiters;
+static _Thread_local int g_gil_critical;
+#define GIL_WAIT_CAP 512
+static int64_t g_gil_waits[GIL_WAIT_CAP];
+static int g_gil_wait_n;
+static int g_gil_wait_arm;
+#define GIL_PREEMPT_SIG SIGRTMIN
 static pthread_key_t g_detach_key;
 static int g_detach_ready;
 static jobject g_loader;
@@ -69,28 +82,80 @@ static void ensure_detach_key(void) {
   g_detach_ready = 1;
 }
 
-void jni_gil_enter(void) {
-  if (jni_tls.gil_held) {
+static int64_t gil_now(void) {
+  struct timespec ts;
+  clock_gettime(CLOCK_MONOTONIC, &ts);
+  return (int64_t)ts.tv_sec * 1000000000LL + (int64_t)ts.tv_nsec;
+}
+
+static void gil_note(int64_t waited) {
+  int slot;
+  if (!g_gil_wait_arm || waited < 0) {
+    return;
+  }
+  slot = g_gil_wait_n;
+  if (slot < GIL_WAIT_CAP) {
+    g_gil_waits[slot] = waited;
+    g_gil_wait_n = slot + 1;
+  }
+}
+
+static void gil_install_preempt(void) {}
+
+static void gil_lock(void) {
+  if (__builtin_expect(g_gil_wait_arm != 0, 0)) {
+    int64_t t0 = gil_now();
+    atomic_fetch_add_explicit(&g_gil_waiters, 1, memory_order_relaxed);
+    pthread_mutex_lock(&g_gil);
+    atomic_fetch_sub_explicit(&g_gil_waiters, 1, memory_order_relaxed);
+    jni_tls.gil_held = 1;
+    gil_note(gil_now() - t0);
     return;
   }
   pthread_mutex_lock(&g_gil);
   jni_tls.gil_held = 1;
 }
 
+static void gil_unlock(void) {
+  jni_tls.gil_held = 0;
+  pthread_mutex_unlock(&g_gil);
+}
+
+/* Called from FFI that a long compute actually reaches. A pure unboxed loop
+ * never returns to C, and this toolchain inserts no safepoint, so a signal
+ * steal was tried and rejected: it aborted the process. Yielding here is the
+ * handoff a callback can rely on. */
+void jni_gil_safepoint(void) {
+  if (!jni_tls.gil_held) {
+    return;
+  }
+  if (atomic_load_explicit(&g_gil_waiters, memory_order_relaxed) == 0) {
+    return;
+  }
+  gil_unlock();
+  sched_yield();
+  gil_lock();
+}
+
+void jni_gil_enter(void) {
+  if (jni_tls.gil_held) {
+    return;
+  }
+  gil_lock();
+}
+
 void jni_gil_exit(void) {
   if (!jni_tls.gil_held) {
     return;
   }
-  jni_tls.gil_held = 0;
-  pthread_mutex_unlock(&g_gil);
+  gil_unlock();
 }
 
 int32_t jni_gil_release(void) {
   if (!jni_tls.gil_held) {
     return 0;
   }
-  jni_tls.gil_held = 0;
-  pthread_mutex_unlock(&g_gil);
+  gil_unlock();
   return 1;
 }
 
@@ -98,8 +163,7 @@ void jni_gil_restore(int32_t token) {
   if (!token || jni_tls.gil_held) {
     return;
   }
-  pthread_mutex_lock(&g_gil);
-  jni_tls.gil_held = 1;
+  gil_lock();
 }
 
 void jni_gil_restore_ptr(int32_t *token) { jni_gil_restore(*token); }
@@ -108,16 +172,59 @@ int32_t jni_gil_hold(void) {
   if (jni_tls.gil_held) {
     return 0;
   }
-  pthread_mutex_lock(&g_gil);
-  jni_tls.gil_held = 1;
+  gil_lock();
   return 1;
 }
 
 void jni_gil_unhold(int32_t acquired) {
   if (acquired && jni_tls.gil_held) {
-    jni_tls.gil_held = 0;
-    pthread_mutex_unlock(&g_gil);
+    gil_unlock();
   }
+}
+
+void jni_gil_ping(void) {
+  int32_t token = jni_gil_release();
+  gil_lock();
+  if (!token) {
+    gil_unlock();
+  }
+}
+
+int32_t jni_gil_touch(int32_t x) {
+  jni_gil_safepoint();
+  return x + 1;
+}
+
+void jni_gil_wait_reset(void) { g_gil_wait_n = 0; }
+
+void jni_gil_wait_arm(int32_t on) { g_gil_wait_arm = on ? 1 : 0; }
+
+int32_t jni_gil_wait_count(void) { return g_gil_wait_n; }
+
+static int gil_wait_cmp(const void *a, const void *b) {
+  int64_t x = *(const int64_t *)a;
+  int64_t y = *(const int64_t *)b;
+  return (x > y) - (x < y);
+}
+
+int64_t jni_gil_wait_pct(int32_t pct) {
+  int n = g_gil_wait_n;
+  int index;
+  if (n > GIL_WAIT_CAP) {
+    n = GIL_WAIT_CAP;
+  }
+  if (n <= 0) {
+    return -1;
+  }
+  qsort(g_gil_waits, (size_t)n, sizeof(int64_t), gil_wait_cmp);
+  if (pct < 0) {
+    pct = 0;
+  }
+  if (pct > 100) {
+    pct = 100;
+  }
+  index = (pct * (n - 1)) / 100;
+  return g_gil_waits[index];
 }
 
 void jni_gil_unhold_ptr(int32_t *acquired) { jni_gil_unhold(*acquired); }
@@ -126,6 +233,7 @@ JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved) {
   (void)reserved;
   g_vm = vm;
   ensure_detach_key();
+  gil_install_preempt();
   jni_register_natives(vm);
   return JNI_VERSION_1_6;
 }
@@ -359,6 +467,15 @@ static void gil_restore_t(jni_thread_t *t, int32_t token) {
   if (!token || t->gil_held) {
     return;
   }
+  if (__builtin_expect(g_gil_wait_arm != 0, 0)) {
+    int64_t t0 = gil_now();
+    atomic_fetch_add_explicit(&g_gil_waiters, 1, memory_order_relaxed);
+    pthread_mutex_lock(&g_gil);
+    atomic_fetch_sub_explicit(&g_gil_waiters, 1, memory_order_relaxed);
+    t->gil_held = 1;
+    gil_note(gil_now() - t0);
+    return;
+  }
   pthread_mutex_lock(&g_gil);
   t->gil_held = 1;
 }
@@ -492,17 +609,110 @@ void jni_bind_app(JNIEnv *env, jobject context) {
   }
 }
 
+static _Unwind_Reason_Code jni_unwind_frame(struct _Unwind_Context *ctx, void *arg) {
+  uintptr_t pc;
+  Dl_info info;
+  int *left = (int *)arg;
+  (void)arg;
+  if (*left <= 0) {
+    return _URC_END_OF_STACK;
+  }
+  *left -= 1;
+  pc = _Unwind_GetIP(ctx);
+  if (pc == 0) {
+    return _URC_END_OF_STACK;
+  }
+  if (dladdr((void *)(pc - 1), &info) && info.dli_sname != NULL) {
+    __android_log_print(ANDROID_LOG_ERROR, "jni-mbt", "moonbit at %s",
+                        info.dli_sname);
+  } else {
+    __android_log_print(ANDROID_LOG_ERROR, "jni-mbt", "moonbit at %p",
+                        (void *)pc);
+  }
+  return _URC_NO_REASON;
+}
+
+static void jni_log_java_stack(void) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jclass thread_cls;
+  jclass element_cls;
+  jmethodID current;
+  jmethodID traces;
+  jmethodID text;
+  jobject thread;
+  jobjectArray frames;
+  jsize n;
+  jsize i;
+  if (env == NULL) {
+    __android_log_print(ANDROID_LOG_ERROR, "jni-mbt", "java stack: no env");
+    return;
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    (*env)->ExceptionDescribe(env);
+  }
+  thread_cls = (*env)->FindClass(env, "java/lang/Thread");
+  if (thread_cls == NULL) {
+    (*env)->ExceptionClear(env);
+    return;
+  }
+  current = (*env)->GetStaticMethodID(env, thread_cls, "currentThread",
+                                       "()Ljava/lang/Thread;");
+  traces = (*env)->GetMethodID(env, thread_cls, "getStackTrace",
+                                "()[Ljava/lang/StackTraceElement;");
+  thread = (*env)->CallStaticObjectMethod(env, thread_cls, current);
+  frames = (jobjectArray)(*env)->CallObjectMethod(env, thread, traces);
+  if (frames == NULL) {
+    (*env)->ExceptionClear(env);
+    return;
+  }
+  element_cls = (*env)->FindClass(env, "java/lang/Object");
+  text = (*env)->GetMethodID(env, element_cls, "toString", "()Ljava/lang/String;");
+  n = (*env)->GetArrayLength(env, frames);
+  if (n > 16) {
+    n = 16;
+  }
+  for (i = 0; i < n; i++) {
+    jobject frame = (*env)->GetObjectArrayElement(env, frames, i);
+    jstring line = (jstring)(*env)->CallObjectMethod(env, frame, text);
+    const char *utf = line == NULL ? NULL : (*env)->GetStringUTFChars(env, line, NULL);
+    __android_log_print(ANDROID_LOG_ERROR, "jni-mbt", "java at %s",
+                        utf == NULL ? "?" : utf);
+    if (utf != NULL) {
+      (*env)->ReleaseStringUTFChars(env, line, utf);
+    }
+    if (line != NULL) {
+      (*env)->DeleteLocalRef(env, line);
+    }
+    (*env)->DeleteLocalRef(env, frame);
+  }
+  (*env)->ExceptionClear(env);
+}
+
+static void jni_log_abort(const char *why) {
+  int left = 24;
+  __android_log_print(ANDROID_LOG_ERROR, "jni-mbt", "abort: %s", why);
+  _Unwind_Backtrace(jni_unwind_frame, &left);
+  jni_log_java_stack();
+}
+
+void __wrap_moonbit_panic(void) {
+  jni_log_abort("moonbit panic");
+  abort();
+}
+
 MOONBIT_FFI_EXPORT
 void jni_abort_member(moonbit_bytes_t kind, moonbit_bytes_t owner,
                       moonbit_bytes_t name, moonbit_bytes_t sig) {
-  fprintf(stderr, "jni: %s not found: %s %s %s\n", (const char *)kind,
-          (const char *)owner, (const char *)name, (const char *)sig);
+  char buf[256];
+  snprintf(buf, sizeof(buf), "%s not found: %s %s %s", (const char *)kind,
+           (const char *)owner, (const char *)name, (const char *)sig);
+  jni_log_abort(buf);
   abort();
 }
 
 MOONBIT_FFI_EXPORT
 void jni_abort_null(void) {
-  fprintf(stderr, "jni: null where the binding promised a value\n");
+  jni_log_abort("null where the binding promised a value");
   abort();
 }
 
@@ -1268,6 +1478,15 @@ int32_t jni_call_count(void) { return -1; }
 void jni_call_reset(void) {}
 
 void jni_gil_enter(void) { jni_host_only("jni_gil_enter"); }
+void jni_gil_ping(void) {}
+int32_t jni_gil_touch(int32_t x) { return x; }
+void jni_gil_wait_reset(void) {}
+void jni_gil_wait_arm(int32_t on) { (void)on; }
+int32_t jni_gil_wait_count(void) { return 0; }
+int64_t jni_gil_wait_pct(int32_t pct) {
+  (void)pct;
+  return -1;
+}
 void jni_gil_exit(void) { jni_host_only("jni_gil_exit"); }
 void jni_bind_vm(void *env) { (void)env; jni_host_only("jni_bind_vm"); }
 void jni_env_enter(void *env) { (void)env; jni_host_only("jni_env_enter"); }

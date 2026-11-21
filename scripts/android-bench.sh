@@ -10,8 +10,15 @@ export MOON_AR="$JNI_ROOT/scripts/android-cc/ar"
 DEVICE="${ANDROID_SERIAL:-emulator-5554}"
 cd "$JNI_ROOT"
 echo "== moon build bench =="
-moon build --target native --release --target-dir _build/android-arm64 examples/bench
-ARCHIVE=$(find "$JNI_ROOT/_build/android-arm64" -path '*examples/bench/bench.a' | head -n 1)
+export ANDROID_ABI="${ANDROID_ABI:-arm64-v8a}"
+case "$ANDROID_ABI" in
+  arm64-v8a) BENCH_DIR="$JNI_ROOT/_build/android-arm64" ;;
+  x86_64) BENCH_DIR="$JNI_ROOT/_build/android-x86_64" ;;
+  armeabi-v7a) BENCH_DIR="$JNI_ROOT/_build/android-armv7" ;;
+  *) echo "android-bench: unknown ABI $ANDROID_ABI" >&2; exit 1 ;;
+esac
+moon build --target native --release --target-dir "$BENCH_DIR" examples/bench
+ARCHIVE=$(find "$BENCH_DIR" -path '*examples/bench/bench.a' | head -n 1)
 if [ -z "$ARCHIVE" ]; then
   echo "android-bench: bench.a missing" >&2
   exit 1

@@ -7,6 +7,24 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC1091
 . "${SCRIPT_DIR}/../env.sh"
 
+abi="${ANDROID_ABI:-arm64-v8a}"
+api="${ANDROID_API:-35}"
+page=16384
+case "${abi}" in
+  arm64-v8a) triple="aarch64-linux-android${api}" ;;
+  x86_64) triple="x86_64-linux-android${api}" ;;
+  armeabi-v7a) triple="armv7a-linux-androideabi${api}"; page=4096 ;;
+  *)
+    echo "android-cc: unknown ANDROID_ABI ${abi}" >&2
+    exit 1
+    ;;
+esac
+ANDROID_CC="${ANDROID_NDK_PREBUILT}/bin/${triple}-clang"
+if [[ ! -x "${ANDROID_CC}" ]]; then
+  echo "android-cc: missing ${ANDROID_CC}" >&2
+  exit 1
+fi
+
 if [[ "${1:-}" == "-dumpmachine" || "${1:-}" == "--version" || "${1:-}" == "-v" ]]; then
   exec "${ANDROID_CC}" "$@"
 fi
@@ -40,6 +58,21 @@ for arg in "$@"; do
   prev="${arg}"
 done
 
+# moon hashes the cc argv, not ANDROID_ABI. Two ABIs must not share a
+# --target-dir or a later link mixes ELF classes. Refuse that here.
+if [[ -n "${out}" ]]; then
+  case "${out}" in
+    *android-arm64*) expect=arm64-v8a ;;
+    *android-x86_64*) expect=x86_64 ;;
+    *android-armv7*) expect=armeabi-v7a ;;
+    *) expect="" ;;
+  esac
+  if [[ -n "${expect}" && "${abi}" != "${expect}" ]]; then
+    echo "android-cc: ANDROID_ABI=${abi} but output is ${out} (expected ${expect})" >&2
+    exit 1
+  fi
+fi
+
 pic=(-fPIC)
 # Only our JNI counter. Defining this for the MoonBit runtime pulls in libbacktrace.
 if [[ "${JNI_COUNT:-}" == "1" ]]; then
@@ -50,7 +83,20 @@ if [[ "${JNI_COUNT:-}" == "1" ]]; then
   done
 fi
 if [[ "${is_compile}" -eq 0 && "${is_shared}" -eq 1 ]]; then
-  pic+=(-Wl,-z,max-page-size=16384)
+  pic+=(-Wl,-z,max-page-size="${page}")
+fi
+# Release size flags. Appended last so -Os wins over moon's -O2.
+# JNI_LTO=1 adds -flto on top; measured separately because it rebuilds everything.
+if [[ "${JNI_OPT:-}" == "1" ]]; then
+  if [[ "${is_compile}" -eq 1 ]]; then
+    args+=(-Os -ffunction-sections -fdata-sections)
+  fi
+  if [[ "${is_shared}" -eq 1 ]]; then
+    args+=(-Os -Wl,--gc-sections -Wl,--icf=safe)
+  fi
+fi
+if [[ "${JNI_LTO:-}" == "1" ]]; then
+  args+=(-flto)
 fi
 
 exec "${ANDROID_CC}" "${pic[@]}" "${args[@]}"

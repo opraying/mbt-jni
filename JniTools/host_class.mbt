@@ -158,6 +158,15 @@ pub fn mbt_activity_class(lib_name : String) -> Bytes {
     "(JLmbt/runtime/MbtActivity;)V",
     1,
   )
+  life_method(
+    builder,
+    "onSaveInstanceState",
+    "(Landroid/os/Bundle;)V",
+    "(Landroid/os/Bundle;)V",
+    "nSave",
+    "(JLmbt/runtime/MbtActivity;Landroid/os/Bundle;)V",
+    2,
+  )
   builder.add_native(
     ACC_PRIVATE | ACC_STATIC | ACC_NATIVE,
     "nCreate",
@@ -176,6 +185,12 @@ pub fn mbt_activity_class(lib_name : String) -> Bytes {
     false,
   )
   builder.add_native(ACC_PRIVATE | ACC_STATIC | ACC_NATIVE, "nBack", "(JLmbt/runtime/MbtActivity;)V", false)
+  builder.add_native(
+    ACC_PRIVATE | ACC_STATIC | ACC_NATIVE,
+    "nSave",
+    "(JLmbt/runtime/MbtActivity;Landroid/os/Bundle;)V",
+    false,
+  )
   builder.emit()
 }
 

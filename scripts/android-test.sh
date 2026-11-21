@@ -1,7 +1,7 @@
 #!/bin/sh
 # Run MoonBit *_device_test.mbt files inside an app process on the emulator.
 #   android-test.sh [-p package] [file.mbt ...]
-# Default package is jni/JniRuntime. With no files, every *_device_test.mbt
+# Default package is opraying/jni/JniRuntime. With no files, every *_device_test.mbt
 # in that package is run, each as its own native entry. Zero tests is a failure.
 # CheckJNI must be on (debuggable APK + debug.checkjni).
 set -eu
@@ -14,8 +14,8 @@ export JNI_TARGET=android
 export MOON_CC="$JNI_ROOT/scripts/android-cc/cc"
 export MOON_AR="$JNI_ROOT/scripts/android-cc/ar"
 DEVICE="${ANDROID_SERIAL:-emulator-5554}"
-TARGET_DIR="$JNI_ROOT/_build/android-arm64"
-PKG="jni/JniRuntime"
+ABI="${ANDROID_ABI:-arm64-v8a}"
+PKG="opraying/jni/JniRuntime"
 FILES=""
 RELEASE=1
 
@@ -23,6 +23,10 @@ while [ "$#" -gt 0 ]; do
   case "$1" in
     -p)
       PKG="$2"
+      shift 2
+      ;;
+    --abi)
+      ABI="$2"
       shift 2
       ;;
     --debug)
@@ -36,6 +40,14 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
+case "$ABI" in
+  arm64-v8a) TARGET_DIR="$JNI_ROOT/_build/android-arm64" ;;
+  x86_64) TARGET_DIR="$JNI_ROOT/_build/android-x86_64" ;;
+  armeabi-v7a) TARGET_DIR="$JNI_ROOT/_build/android-armv7" ;;
+  *) echo "android-test: unknown ABI $ABI" >&2; exit 1 ;;
+esac
+export ANDROID_ABI="$ABI"
+
 if [ "$RELEASE" -eq 1 ]; then
   MOON_REL="--release"
   unset JNI_COUNT
@@ -47,7 +59,8 @@ else
   rm -f "$TARGET_DIR/native/debug/test/JniRuntime/runtime.o"
 fi
 
-REL="${PKG#jni/}"
+REL="${PKG#opraying/jni/}"
+REL="${REL#jni/}"
 PKG_DIR="$JNI_ROOT/$REL"
 if [ ! -d "$PKG_DIR" ]; then
   echo "android-test: no directory for $PKG" >&2
@@ -70,7 +83,7 @@ fi
 cd "$JNI_ROOT"
 mkdir -p "$TARGET_DIR"
 echo "== moon test $MOON_REL --build-only $PKG =="
-moon test $MOON_REL --build-only -p "$PKG" --target native --target-dir _build/android-arm64
+moon test $MOON_REL --build-only -p "$PKG" --target native --target-dir "$TARGET_DIR"
 
 DRIVER=$(find "$TARGET_DIR" -name '__generated_driver_for_blackbox_test.mbt' -path "*${REL}*" | head -n 1)
 EXE=$(find "$TARGET_DIR" -name "$(basename "$REL").blackbox_test.exe" | head -n 1)
@@ -84,7 +97,7 @@ ENTRY_O="$TARGET_DIR/android-test-entry.o"
   -I "$JNI_ROOT/JniRuntime" -I "$MOON_TOOLCHAIN_ROOT/include" \
   -o "$ENTRY_O"
 
-LINK_LINE=$(moon test $MOON_REL --build-only --dry-run -p "$PKG" --target native --target-dir _build/android-arm64 2>&1 | grep "$(basename "$REL").blackbox_test.exe" | head -n 1)
+LINK_LINE=$(moon test $MOON_REL --build-only --dry-run -p "$PKG" --target native --target-dir "$TARGET_DIR" 2>&1 | grep "$(basename "$REL").blackbox_test.exe" | head -n 1)
 if [ -z "$LINK_LINE" ]; then
   echo "android-test: dry-run did not print the blackbox link line" >&2
   exit 1
@@ -109,6 +122,7 @@ for p in parts:
     out.append(p)
 cmd = [sys.argv[4], "-shared", "-o", sys.argv[2],
        "-Wl,-z,max-page-size=16384", "-Wl,-u,JNI_OnLoad",
+       "-Wl,--wrap=moonbit_panic", "-Wl,--export-dynamic", "-ldl",
        sys.argv[3]] + out
 raise SystemExit(subprocess.call(cmd))
 PY

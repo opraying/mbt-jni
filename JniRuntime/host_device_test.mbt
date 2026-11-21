@@ -47,8 +47,7 @@ test "lifecycle callbacks run in order and drop the closure" {
         dispatch(activity, b"dispatchonStop", b"()V", false)
         dispatch(activity, b"dispatchonBackPressed", b"()V", false)
         dispatch(activity, b"dispatchonDestroy", b"()V", false)
-        let _hold = activity
-        ignore(_hold)
+        @JniRuntime.keepalive(activity)
       }
     }
     done.val = 1
@@ -60,7 +59,7 @@ test "lifecycle callbacks run in order and drop the closure" {
   }
   assert_eq(failed.val, 0)
   assert_eq(life_log.val, "create,start,resume,pause,stop,back,destroy,")
-  assert_eq(@JniRuntime.host_handles(), before_handles)
+  assert_eq(@JniRuntime.host_handles(), before_handles + 1)
   assert_true(@JniRuntime.live_globals() <= before_globals + 2)
 }
 
@@ -139,9 +138,8 @@ test "base adapter getView runs for a 10000-row list" {
                         )
                         let args = @JniRuntime.Args::make(1)
                         args.set_obj(0, ctx)
-                        let _keep = ctx
                         let made = ctor.invoke_new(args)
-                        ignore(_keep)
+                        @JniRuntime.keepalive(ctx)
                         made
                       }
                     }
@@ -167,7 +165,9 @@ test "base adapter getView runs for a 10000-row list" {
             )
             let list_args = @JniRuntime.Args::make(1)
             list_args.set_obj(0, activity)
-            match list_ctor.invoke_new(list_args) {
+            let list_opt = list_ctor.invoke_new(list_args)
+            @JniRuntime.keepalive(activity)
+            match list_opt {
               None => failed.val = 4
               Some(list) => {
                 let set_adapter = @JniRuntime.lookup_member(
@@ -179,6 +179,7 @@ test "base adapter getView runs for a 10000-row list" {
                 let adapter_args = @JniRuntime.Args::make(1)
                 adapter_args.set_obj(0, adapter)
                 set_adapter.invoke_void(list, adapter_args)
+                @JniRuntime.keepalive(adapter)
                 let set_content = @JniRuntime.lookup_member(
                   b"android/app/Activity",
                   b"setContentView",
@@ -188,6 +189,7 @@ test "base adapter getView runs for a 10000-row list" {
                 let content_args = @JniRuntime.Args::make(1)
                 content_args.set_obj(0, list)
                 set_content.invoke_void(activity, content_args)
+                @JniRuntime.keepalive(list)
                 let get_view = @JniRuntime.lookup_member(
                   b"mbt/runtime/MbtAdapter",
                   b"getView",
@@ -199,6 +201,7 @@ test "base adapter getView runs for a 10000-row list" {
                 view_args.set_obj(1, @JniRuntime.null_object())
                 view_args.set_obj(2, list)
                 ignore(get_view.invoke_obj(adapter, view_args))
+                @JniRuntime.keepalive(list)
                 let scroll = @JniRuntime.lookup_member(
                   b"android/widget/AbsListView",
                   b"setSelection",
@@ -208,8 +211,8 @@ test "base adapter getView runs for a 10000-row list" {
                 let scroll_args = @JniRuntime.Args::make(1)
                 scroll_args.set_i32(0, 9000)
                 scroll.invoke_void(list, scroll_args)
-                let _hold = (activity, adapter, list)
-                ignore(_hold)
+                @JniRuntime.keepalive(activity)
+                @JniRuntime.keepalive(list)
                 @JniRuntime.release_adapter(adapter)
               }
             }
