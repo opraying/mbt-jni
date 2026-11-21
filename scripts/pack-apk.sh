@@ -87,26 +87,46 @@ fi
   --manifest "$MANIFEST" \
   -I "$ANDROID_JAR" \
   --min-sdk-version 26 --target-sdk-version "$ANDROID_API" $LINK_ARGS
-R_JAVA=$(find "$WORK/gen" -name '*.java')
+R_JAVA=$(find "$WORK/gen" -name '*.java' | sort)
 
 RUNTIME_JAVA="$JNI_ROOT/JniRuntime/java/mbt/runtime/MbtHandler.java"
+# androidx: the R classes are compiled and dexed apart (cached below).
+APP_R=$R_JAVA
+if [ "${JNI_PACK_ANDROIDX:-0}" = 1 ]; then
+  APP_R=""
+fi
 # shellcheck disable=SC2086
 "$JAVA_HOME/bin/javac" --release 17 -classpath "$CLASSPATH_JARS" -nowarn \
-  -d "$WORK/classes" "$RUNTIME_JAVA" "$@" $R_JAVA
+  -d "$WORK/classes" "$RUNTIME_JAVA" "$@" $APP_R
 cp "$HOST_DIR"/*.class "$WORK/classes/"
 if [ -n "$STUBS" ]; then
   cp "$STUB_DIR"/*.class "$WORK/classes/"
 fi
 
 if [ "${JNI_PACK_ANDROIDX:-0}" = 1 ]; then
-  # The app's own classes (the R classes are large) may need several dex
-  # files; the cached androidx dex files follow them.
+  # R classes: one per androidx package (~10 MB of class files). They depend
+  # only on the resources and the manifest package, so they are compiled and
+  # dexed once per distinct set of R sources (out/androidx-bundle/rdex/KEY).
+  R_KEY=$(cat $R_JAVA | shasum | cut -c1-16)
+  R_DEX="$AX_OUT/rdex/$R_KEY"
+  if [ ! -f "$R_DEX/stamp" ]; then
+    rm -rf "$AX_OUT/rdex" "$WORK/rclasses"
+    mkdir -p "$R_DEX" "$WORK/rclasses"
+    # shellcheck disable=SC2086
+    "$JAVA_HOME/bin/javac" --release 17 -nowarn -d "$WORK/rclasses" $R_JAVA
+    # shellcheck disable=SC2046
+    "$ANDROID_BUILD_TOOLS/d8" --release --lib "$ANDROID_JAR" --min-api 26 \
+      --output "$R_DEX" $(find "$WORK/rclasses" -name '*.class')
+    touch "$R_DEX/stamp"
+  fi
+  # The app's own classes, then the R dex files, then the androidx dex files.
   mkdir -p "$WORK/appdex"
   # shellcheck disable=SC2046
   "$ANDROID_BUILD_TOOLS/d8" --lib "$ANDROID_JAR" --classpath "$AX_OUT/classes.jar" \
     --min-api 26 --output "$WORK/appdex" $(find "$WORK/classes" -name '*.class')
   n=1
-  for dex in $(ls "$WORK"/appdex/classes*.dex | sort -V) $(ls "$AX_OUT"/dex/classes*.dex | sort -V); do
+  for dex in $(ls "$WORK"/appdex/classes*.dex | sort -V) $(ls "$R_DEX"/classes*.dex | sort -V) \
+    $(ls "$AX_OUT"/dex/classes*.dex | sort -V); do
     if [ "$n" -eq 1 ]; then
       cp "$dex" "$WORK/classes.dex"
     else
