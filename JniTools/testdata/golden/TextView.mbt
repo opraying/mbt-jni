@@ -62,6 +62,7 @@ pub fn[T : @AndroidContent.IsContext] TextView::new(arg0 : T) -> TextView {
   args.set_obj(0, held0)
   let made = m_text_view_new.invoke_new(args)
   m_text_view_new.release_args()
+  @JniRuntime.keepalive(held0)
   match made {
     Some(obj) => TextView::from_jobject(obj)
     None => {
@@ -84,6 +85,8 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] TextVie
   args.set_obj(1, held1)
   let made = m_text_view_new_attribute_set.invoke_new(args)
   m_text_view_new_attribute_set.release_args()
+  @JniRuntime.keepalive(held0)
+  @JniRuntime.keepalive(held1)
   match made {
     Some(obj) => TextView::from_jobject(obj)
     None => {
@@ -107,6 +110,8 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] TextVie
   args.set_i32(2, arg2)
   let made = m_text_view_new_attribute_set_int.invoke_new(args)
   m_text_view_new_attribute_set_int.release_args()
+  @JniRuntime.keepalive(held0)
+  @JniRuntime.keepalive(held1)
   match made {
     Some(obj) => TextView::from_jobject(obj)
     None => {
@@ -131,6 +136,8 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] TextVie
   args.set_i32(3, arg3)
   let made = m_text_view_new_attribute_set_int_int.invoke_new(args)
   m_text_view_new_attribute_set_int_int.release_args()
+  @JniRuntime.keepalive(held0)
+  @JniRuntime.keepalive(held1)
   match made {
     Some(obj) => TextView::from_jobject(obj)
     None => {
@@ -160,6 +167,7 @@ pub fn[T : @AndroidContent.IsContext] TextView::set_text_appearance(self : TextV
   args.set_i32(1, arg1)
   m_text_view_set_text_appearance.invoke_void(self.obj, args)
   m_text_view_set_text_appearance.release_args()
+  @JniRuntime.keepalive(held0)
 }
 
 /// since: 23
@@ -178,11 +186,13 @@ pub fn TextView::set_text_appearance_int_available() -> Bool {
 let m_text_view_set_text_array_char_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"setText", b"([CII)V", false)
 pub fn TextView::set_text_array_char_int_int(self : TextView, arg0 : @JniRuntime.JCharArray, arg1 : Int, arg2 : Int) -> Unit {
   let args = m_text_view_set_text_array_char_int_int.borrow_args(3)
-  args.set_obj(0, arg0.as_jobject())
+  let held0 = arg0.as_jobject()
+  args.set_obj(0, held0)
   args.set_i32(1, arg1)
   args.set_i32(2, arg2)
   m_text_view_set_text_array_char_int_int.invoke_void(self.obj, args)
   m_text_view_set_text_array_char_int_int.release_args()
+  @JniRuntime.keepalive(held0)
 }
 
 /// since: 1
@@ -196,6 +206,7 @@ pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextView_BufferType] TextView::set_
   m_text_view_set_text_buffer_type.invoke_void(self.obj, args)
   m_text_view_set_text_buffer_type.release_args()
   @JniRuntime.keepalive(held0)
+  @JniRuntime.keepalive(held1)
 }
 
 /// since: 1
@@ -206,6 +217,7 @@ pub fn[T : @AndroidContentRes.IsColorStateList] TextView::set_text_color(self : 
   args.set_obj(0, held0)
   m_text_view_set_text_color.invoke_void(self.obj, args)
   m_text_view_set_text_color.release_args()
+  @JniRuntime.keepalive(held0)
 }
 
 /// since: 1
@@ -235,6 +247,7 @@ pub fn[T : IsTextView_BufferType] TextView::set_text_int_buffer_type(self : Text
   args.set_obj(1, held1)
   m_text_view_set_text_int_buffer_type.invoke_void(self.obj, args)
   m_text_view_set_text_int_buffer_type.release_args()
+  @JniRuntime.keepalive(held1)
 }
 
 /// since: 1

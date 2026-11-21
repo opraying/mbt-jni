@@ -244,7 +244,7 @@ int32_t jni_probe_ui_while_waiting(void *box, void *task) {
     }
     clock_gettime(CLOCK_MONOTONIC, &ts);
     now = (int64_t)ts.tv_sec * 1000000000LL + ts.tv_nsec;
-    if (now - start_ns >= 100000000LL) {
+    if (now - start_ns >= 500000000LL) {
       break;
     }
     usleep(2 * 1000);

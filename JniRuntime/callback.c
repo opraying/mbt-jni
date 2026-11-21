@@ -328,13 +328,13 @@ static jobject native_invoke(JNIEnv *env, jclass cls, jlong handle, jstring name
   {
     JNI_GIL_HOLD_SCOPE;
     result = call_handler(env, handle, name, args);
-  }
-  if (result != NULL) {
-    jobject global = unwrap_obj(result);
-    if (global != NULL) {
-      local = (*env)->NewLocalRef(env, global);
+    if (result != NULL) {
+      jobject global = unwrap_obj(result);
+      if (global != NULL) {
+        local = (*env)->NewLocalRef(env, global);
+      }
+      moonbit_decref(result);
     }
-    moonbit_decref(result);
   }
   if (g_raised) {
     jclass runtime;

@@ -21,6 +21,61 @@ void *jni_null_field(void) { return NULL; }
 
 int32_t jni_field_is_null(void *fid) { return fid == NULL ? 1 : 0; }
 
+static jclass find_or_load_class(JNIEnv *env, const char *slash) {
+  jclass cls;
+  jobject loader;
+  char dotted[512];
+  size_t n;
+  size_t i;
+  jclass loader_cls;
+  jmethodID mid;
+  jstring jname;
+  cls = (*env)->FindClass(env, slash);
+  if (cls != NULL && !(*env)->ExceptionCheck(env)) {
+    return cls;
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    (*env)->ExceptionClear(env);
+  }
+  if (cls != NULL) {
+    (*env)->DeleteLocalRef(env, cls);
+    cls = NULL;
+  }
+  loader = (jobject)jni_app_loader();
+  if (loader == NULL || slash == NULL) {
+    return NULL;
+  }
+  n = strlen(slash);
+  if (n == 0 || n >= sizeof(dotted)) {
+    return NULL;
+  }
+  for (i = 0; i < n; i++) {
+    dotted[i] = slash[i] == '/' ? '.' : slash[i];
+  }
+  dotted[n] = '\0';
+  jname = (*env)->NewStringUTF(env, dotted);
+  loader_cls = (*env)->GetObjectClass(env, loader);
+  mid = (*env)->GetMethodID(env, loader_cls, "loadClass",
+                            "(Ljava/lang/String;)Ljava/lang/Class;");
+  if (mid != NULL && jname != NULL && !(*env)->ExceptionCheck(env)) {
+    cls = (jclass)(*env)->CallObjectMethod(env, loader, mid, jname);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    (*env)->ExceptionClear(env);
+    if (cls != NULL) {
+      (*env)->DeleteLocalRef(env, cls);
+      cls = NULL;
+    }
+  }
+  if (jname != NULL) {
+    (*env)->DeleteLocalRef(env, jname);
+  }
+  if (loader_cls != NULL) {
+    (*env)->DeleteLocalRef(env, loader_cls);
+  }
+  return cls;
+}
+
 int32_t jni_field_available(moonbit_bytes_t owner, moonbit_bytes_t name,
                             moonbit_bytes_t sig, int32_t is_static) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
@@ -31,11 +86,8 @@ int32_t jni_field_available(moonbit_bytes_t owner, moonbit_bytes_t name,
   }
   {
     JNI_GIL_RELEASE_SCOPE;
-    cls = (*env)->FindClass(env, (const char *)owner);
-    if ((*env)->ExceptionCheck(env) || cls == NULL) {
-      if ((*env)->ExceptionCheck(env)) {
-        (*env)->ExceptionClear(env);
-      }
+    cls = find_or_load_class(env, (const char *)owner);
+    if (cls == NULL) {
       return 0;
     }
     if (is_static) {
@@ -320,11 +372,8 @@ static jclass jni_cached_class(JNIEnv *env, const char *name) {
       return g_cast_slots[i].cls;
     }
   }
-  local = (*env)->FindClass(env, name);
-  if (local == NULL || (*env)->ExceptionCheck(env)) {
-    if ((*env)->ExceptionCheck(env)) {
-      (*env)->ExceptionClear(env);
-    }
+  local = find_or_load_class(env, name);
+  if (local == NULL) {
     return NULL;
   }
   global = (*env)->NewGlobalRef(env, local);
@@ -371,11 +420,12 @@ void *jni_object_to_string(void *obj) {
     return NULL;
   }
   if (mid == NULL) {
-    object_cls = (*env)->FindClass(env, "java/lang/Object");
-    if (object_cls == NULL) {
+    jclass local = (*env)->FindClass(env, "java/lang/Object");
+    if (local == NULL) {
       return NULL;
     }
-    object_cls = (jclass)(*env)->NewGlobalRef(env, object_cls);
+    object_cls = (jclass)(*env)->NewGlobalRef(env, local);
+    (*env)->DeleteLocalRef(env, local);
     mid = (*env)->GetMethodID(env, object_cls, "toString", "()Ljava/lang/String;");
   }
   {
@@ -404,11 +454,12 @@ int32_t jni_identity_hash(void *obj) {
     return 0;
   }
   if (mid == NULL) {
-    system_cls = (*env)->FindClass(env, "java/lang/System");
-    if (system_cls == NULL) {
+    jclass local = (*env)->FindClass(env, "java/lang/System");
+    if (local == NULL) {
       return 0;
     }
-    system_cls = (jclass)(*env)->NewGlobalRef(env, system_cls);
+    system_cls = (jclass)(*env)->NewGlobalRef(env, local);
+    (*env)->DeleteLocalRef(env, local);
     mid = (*env)->GetStaticMethodID(env, system_cls, "identityHashCode",
                                     "(Ljava/lang/Object;)I");
   }

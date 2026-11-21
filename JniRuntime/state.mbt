@@ -33,6 +33,7 @@ pub fn set_state_hooks(
 }
 
 ///|
+#borrow(save_closure, restore_closure)
 extern "C" fn jni_set_state_hooks(
   save_invoke : FuncRef[(() -> Unit) -> Unit],
   save_closure : () -> Unit,

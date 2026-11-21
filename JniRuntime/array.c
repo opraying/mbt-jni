@@ -322,3 +322,38 @@ void jni_object_array_set(void *array_obj, int32_t index, void *value) {
 }
 
 #endif
+
+int32_t jni_array_region_bytes(void *array_obj, int32_t kind, int32_t start,
+                               uint8_t *buf, int32_t len, int32_t store) {
+  return jni_array_region(array_obj, kind, start, buf, len, store);
+}
+
+int32_t jni_array_region_i32(void *array_obj, int32_t kind, int32_t start,
+                             int32_t *buf, int32_t len, int32_t store) {
+  return jni_array_region(array_obj, kind, start, buf, len, store);
+}
+
+int32_t jni_array_region_i64(void *array_obj, int32_t kind, int32_t start,
+                             int64_t *buf, int32_t len, int32_t store) {
+  return jni_array_region(array_obj, kind, start, buf, len, store);
+}
+
+int32_t jni_array_region_f32(void *array_obj, int32_t kind, int32_t start,
+                             float *buf, int32_t len, int32_t store) {
+  return jni_array_region(array_obj, kind, start, buf, len, store);
+}
+
+int32_t jni_array_region_f64(void *array_obj, int32_t kind, int32_t start,
+                             double *buf, int32_t len, int32_t store) {
+  return jni_array_region(array_obj, kind, start, buf, len, store);
+}
+
+int32_t jni_array_region_u16(void *array_obj, int32_t kind, int32_t start,
+                             uint16_t *buf, int32_t len, int32_t store) {
+  return jni_array_region(array_obj, kind, start, buf, len, store);
+}
+
+int32_t jni_array_region_i16(void *array_obj, int32_t kind, int32_t start,
+                             int16_t *buf, int32_t len, int32_t store) {
+  return jni_array_region(array_obj, kind, start, buf, len, store);
+}

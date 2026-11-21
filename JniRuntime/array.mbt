@@ -21,7 +21,7 @@ extern "C" fn jni_array_region(
   buf : Bytes,
   len : Int,
   store : Int,
-) -> Int = "jni_array_region"
+) -> Int = "jni_array_region_bytes"
 
 ///|
 #borrow(array_obj, buf)
@@ -32,7 +32,7 @@ extern "C" fn jni_array_region_i32(
   buf : FixedArray[Int],
   len : Int,
   store : Int,
-) -> Int = "jni_array_region"
+) -> Int = "jni_array_region_i32"
 
 ///|
 #borrow(array_obj, buf)
@@ -43,7 +43,7 @@ extern "C" fn jni_array_region_i64(
   buf : FixedArray[Int64],
   len : Int,
   store : Int,
-) -> Int = "jni_array_region"
+) -> Int = "jni_array_region_i64"
 
 ///|
 #borrow(array_obj, buf)
@@ -54,7 +54,7 @@ extern "C" fn jni_array_region_f32(
   buf : FixedArray[Float],
   len : Int,
   store : Int,
-) -> Int = "jni_array_region"
+) -> Int = "jni_array_region_f32"
 
 ///|
 #borrow(array_obj, buf)
@@ -65,7 +65,7 @@ extern "C" fn jni_array_region_f64(
   buf : FixedArray[Double],
   len : Int,
   store : Int,
-) -> Int = "jni_array_region"
+) -> Int = "jni_array_region_f64"
 
 ///|
 #borrow(array_obj, buf)
@@ -76,7 +76,7 @@ extern "C" fn jni_array_region_u16(
   buf : FixedArray[UInt16],
   len : Int,
   store : Int,
-) -> Int = "jni_array_region"
+) -> Int = "jni_array_region_u16"
 
 ///|
 #borrow(array_obj, buf)
@@ -87,7 +87,7 @@ extern "C" fn jni_array_region_i16(
   buf : FixedArray[Int16],
   len : Int,
   store : Int,
-) -> Int = "jni_array_region"
+) -> Int = "jni_array_region_i16"
 
 ///|
 #borrow(cls, init_obj)

@@ -103,6 +103,7 @@ extern "C" fn jni_life_kind() -> Int = "jni_life_kind"
 extern "C" fn jni_life_self() -> NullableObject = "jni_life_self"
 
 ///|
+#borrow(closure)
 extern "C" fn jni_set_life(
   invoke : FuncRef[(() -> Unit) -> Unit],
   closure : () -> Unit,
@@ -189,6 +190,7 @@ fn set_adapter_obj(value : JObject?) -> Unit {
 }
 
 ///|
+#borrow(closure)
 extern "C" fn jni_pin_adapter(
   invoke : FuncRef[(() -> Unit) -> Unit],
   closure : () -> Unit,

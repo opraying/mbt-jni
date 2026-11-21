@@ -1066,7 +1066,9 @@ fn write_arg(
         )
         buf.write_string("  args.set_obj(" + index.to_string() + ", " + held + ")\n")
       } else {
-        buf.write_string("  args.set_obj(" + index.to_string() + ", " + arg + ".as_jobject())\n")
+        let held = "held" + index.to_string()
+        buf.write_string("  let " + held + " = " + arg + ".as_jobject()\n")
+        buf.write_string("  args.set_obj(" + index.to_string() + ", " + held + ")\n")
       }
     Array(_) =>
       if kind is Nullable {
@@ -1080,9 +1082,9 @@ fn write_arg(
         )
         buf.write_string("  args.set_obj(" + index.to_string() + ", " + held + ")\n")
       } else {
-        buf.write_string(
-          "  args.set_obj(" + index.to_string() + ", " + arg + ".as_jobject())\n",
-        )
+        let held = "held" + index.to_string()
+        buf.write_string("  let " + held + " = " + arg + ".as_jobject()\n")
+        buf.write_string("  args.set_obj(" + index.to_string() + ", " + held + ")\n")
       }
     _ =>
       match setter_name(ty) {
@@ -1146,10 +1148,10 @@ fn write_call(
     if obj_ret {
       buf.write_string("  let value = " + cell + "." + invoke + recv + "\n")
       buf.write_string(release)
+      ignore_holds(buf, desc, meth, pnames)
       if meth.checked_throws.length() > 0 {
         buf.write_string("  @JniRuntime.check_jni()\n")
       }
-      ignore_holds(buf, desc, meth, pnames)
       buf.write_string("  match value {\n")
       buf.write_string(
         object_match(meth.descriptor_ret(desc), ret_kind(meth, config, pnames), config, pkg, "    "),
@@ -1318,11 +1320,12 @@ fn ignore_holds(
   meth : RichMethod,
   pnames : ParamIndex,
 ) -> Unit {
+  ignore(meth)
+  ignore(pnames)
   let mut i = 0
   while i < desc.args.length() {
     let hold = match desc.args[i] {
-      Object(name) => name == "java/lang/String" || name == "java/lang/CharSequence"
-      Array(_) => effective_param_kind(meth, i, pnames) is Nullable
+      Object(_) | Array(_) => true
       _ => false
     }
     if hold {

@@ -649,6 +649,7 @@ static void jni_log_java_stack(void) {
   }
   if ((*env)->ExceptionCheck(env)) {
     (*env)->ExceptionDescribe(env);
+    (*env)->ExceptionClear(env);
   }
   thread_cls = (*env)->FindClass(env, "java/lang/Thread");
   if (thread_cls == NULL) {

@@ -57,7 +57,12 @@ void jni_set_state_hooks(host_fn save_invoke, void *save_closure,
   g_restore_closure = restore_closure;
 }
 
-void *jni_state_bundle(void) { return g_state_bundle; }
+void *jni_state_bundle(void) {
+  if (g_state_bundle != NULL) {
+    moonbit_incref(g_state_bundle);
+  }
+  return g_state_bundle;
+}
 
 void jni_mark_runtime_ready(void) { g_runtime_ready = 1; }
 
@@ -65,7 +70,12 @@ int32_t jni_host_handles(void) { return g_host_handles; }
 
 int32_t jni_life_kind(void) { return g_life_kind; }
 
-void *jni_life_self(void) { return g_life_self; }
+void *jni_life_self(void) {
+  if (g_life_self != NULL) {
+    moonbit_incref(g_life_self);
+  }
+  return g_life_self;
+}
 
 void jni_set_life(host_fn invoke, void *closure) {
   if (g_life_closure != NULL) {
@@ -87,6 +97,9 @@ int32_t jni_adapter_index(void) { return g_adapter_index; }
 void *jni_adapter_arg(int32_t index) {
   if (index < 0 || index > 1) {
     return NULL;
+  }
+  if (g_adapter_args[index] != NULL) {
+    moonbit_incref(g_adapter_args[index]);
   }
   return g_adapter_args[index];
 }
@@ -174,20 +187,26 @@ static void call_life(JNIEnv *env, int32_t kind, jobject activity) {
   ensure_moonbit();
   {
     JNI_GIL_HOLD_SCOPE;
+    int32_t prev_kind = g_life_kind;
+    void *prev_self = g_life_self;
+    void *promoted = NULL;
     g_life_kind = kind;
-    if (activity == NULL) {
-      g_life_self = NULL;
-    } else {
+    if (activity != NULL) {
       jobject copy = (*env)->NewLocalRef(env, activity);
-      g_life_self = jni_promote(env, copy);
+      promoted = jni_promote(env, copy);
     }
+    g_life_self = promoted;
     if (kind == 0 && g_create_bundle != NULL) {
       run_state(env, g_restore_invoke, g_restore_closure, g_create_bundle);
     }
     if (g_life_invoke != NULL) {
       g_life_invoke(g_life_closure);
     }
-    g_life_self = NULL;
+    g_life_self = prev_self;
+    g_life_kind = prev_kind;
+    if (promoted != NULL) {
+      moonbit_decref(promoted);
+    }
   }
   // The life closure is process-scoped. A configuration change destroys this
   // Activity and creates another one; dropping the closure here leaves the
@@ -223,12 +242,17 @@ static void run_state(JNIEnv *env, host_fn invoke, void *closure, jobject bundle
   if (invoke == NULL || bundle == NULL) {
     return;
   }
-  g_state_bundle = jni_promote(env, (*env)->NewLocalRef(env, bundle));
   {
     JNI_GIL_HOLD_SCOPE;
+    void *prev = g_state_bundle;
+    void *promoted = jni_promote(env, (*env)->NewLocalRef(env, bundle));
+    g_state_bundle = promoted;
     invoke(closure);
+    g_state_bundle = prev;
+    if (promoted != NULL) {
+      moonbit_decref(promoted);
+    }
   }
-  g_state_bundle = NULL;
 }
 
 static void Java_nCreate(JNIEnv *env, jclass cls, jlong handle, jobject self,
@@ -313,18 +337,43 @@ static void Java_nBack(JNIEnv *env, jclass cls, jlong handle, jobject self) {
   call_life(env, 7, self);
 }
 
-static void call_adapter(int64_t handle, int32_t op, int32_t index, jobject a, jobject b) {
+static void call_adapter(JNIEnv *env, int64_t handle, int32_t op, int32_t index,
+                         jobject convert, jobject parent) {
   adapter_slot_t *slot = adapter_at(handle);
-  g_adapter_op = op;
-  g_adapter_index = index;
-  g_adapter_args[0] = a;
-  g_adapter_args[1] = b;
-  g_adapter_i32 = 0;
-  g_adapter_i64 = 0;
-  g_adapter_obj = NULL;
-  if (slot != NULL && slot->invoke != NULL) {
+  if (slot == NULL || slot->invoke == NULL) {
+    g_adapter_i32 = 0;
+    g_adapter_i64 = 0;
+    g_adapter_obj = NULL;
+    return;
+  }
+  {
     JNI_GIL_HOLD_SCOPE;
+    void *a = NULL;
+    void *b = NULL;
+    void *prev_a = g_adapter_args[0];
+    void *prev_b = g_adapter_args[1];
+    if (convert != NULL) {
+      a = jni_promote(env, (*env)->NewLocalRef(env, convert));
+    }
+    if (parent != NULL) {
+      b = jni_promote(env, (*env)->NewLocalRef(env, parent));
+    }
+    g_adapter_op = op;
+    g_adapter_index = index;
+    g_adapter_args[0] = a;
+    g_adapter_args[1] = b;
+    g_adapter_i32 = 0;
+    g_adapter_i64 = 0;
+    g_adapter_obj = NULL;
     slot->invoke(slot->closure);
+    g_adapter_args[0] = prev_a;
+    g_adapter_args[1] = prev_b;
+    if (a != NULL) {
+      moonbit_decref(a);
+    }
+    if (b != NULL) {
+      moonbit_decref(b);
+    }
   }
 }
 
@@ -335,7 +384,7 @@ static jint Java_nCount(JNIEnv *env, jclass cls, jlong handle) {
   if (!nested) {
     jni_env_enter(env);
   }
-  call_adapter(handle, 0, 0, NULL, NULL);
+  call_adapter(env, handle, 0, 0, NULL, NULL);
   if (!nested) {
     jni_entry_exit(env);
   }
@@ -379,7 +428,7 @@ static jobject Java_nItem(JNIEnv *env, jclass cls, jlong handle, jint index) {
   if (!nested) {
     jni_env_enter(env);
   }
-  call_adapter(handle, 1, index, NULL, NULL);
+  call_adapter(env, handle, 1, index, NULL, NULL);
   local = take_obj(env);
   if (!nested) {
     jni_entry_exit(env);
@@ -394,7 +443,7 @@ static jlong Java_nItemId(JNIEnv *env, jclass cls, jlong handle, jint index) {
   if (!nested) {
     jni_env_enter(env);
   }
-  call_adapter(handle, 2, index, NULL, NULL);
+  call_adapter(env, handle, 2, index, NULL, NULL);
   if (!nested) {
     jni_entry_exit(env);
   }
@@ -405,22 +454,12 @@ static jobject Java_nView(JNIEnv *env, jclass cls, jlong handle, jint index,
                            jobject convert, jobject parent) {
   int nested;
   jobject local;
-  void *a;
-  void *b;
   (void)cls;
   nested = jni_in_native();
   if (!nested) {
     jni_env_enter(env);
   }
-  a = NULL;
-  b = NULL;
-  if (convert != NULL) {
-    a = jni_promote(env, (*env)->NewLocalRef(env, convert));
-  }
-  if (parent != NULL) {
-    b = jni_promote(env, (*env)->NewLocalRef(env, parent));
-  }
-  call_adapter(handle, 3, index, a, b);
+  call_adapter(env, handle, 3, index, convert, parent);
   local = take_obj(env);
   if (!nested) {
     jni_entry_exit(env);
@@ -480,16 +519,46 @@ static int add_natives(JNIEnv *env, const char *slash, const char *dotted,
   return 1;
 }
 
-static jmethodID bundle_method(JNIEnv *env, jobject bundle, const char *name,
-                              const char *sig) {
-  jclass cls = (*env)->GetObjectClass(env, bundle);
-  jmethodID mid = (*env)->GetMethodID(env, cls, name, sig);
-  (*env)->DeleteLocalRef(env, cls);
+static jclass g_bundle_cls;
+static jmethodID g_bundle_put_string;
+static jmethodID g_bundle_has;
+static jmethodID g_bundle_get_string;
+static jmethodID g_bundle_put_int;
+static jmethodID g_bundle_get_int;
+static jmethodID g_bundle_put_bool;
+static jmethodID g_bundle_get_bool;
+static jmethodID g_bundle_put_double;
+static jmethodID g_bundle_get_double;
+
+static int bundle_ensure(JNIEnv *env, jobject bundle) {
+  jclass cls;
+  if (g_bundle_cls != NULL) {
+    return 1;
+  }
+  cls = (*env)->GetObjectClass(env, bundle);
+  if (cls == NULL) {
+    if ((*env)->ExceptionCheck(env)) {
+      (*env)->ExceptionClear(env);
+    }
+    return 0;
+  }
+  g_bundle_put_string = (*env)->GetMethodID(env, cls, "putString",
+                                            "(Ljava/lang/String;Ljava/lang/String;)V");
+  g_bundle_has = (*env)->GetMethodID(env, cls, "containsKey", "(Ljava/lang/String;)Z");
+  g_bundle_get_string = (*env)->GetMethodID(env, cls, "getString",
+                                            "(Ljava/lang/String;)Ljava/lang/String;");
+  g_bundle_put_int = (*env)->GetMethodID(env, cls, "putInt", "(Ljava/lang/String;I)V");
+  g_bundle_get_int = (*env)->GetMethodID(env, cls, "getInt", "(Ljava/lang/String;)I");
+  g_bundle_put_bool = (*env)->GetMethodID(env, cls, "putBoolean", "(Ljava/lang/String;Z)V");
+  g_bundle_get_bool = (*env)->GetMethodID(env, cls, "getBoolean", "(Ljava/lang/String;)Z");
+  g_bundle_put_double = (*env)->GetMethodID(env, cls, "putDouble", "(Ljava/lang/String;D)V");
+  g_bundle_get_double = (*env)->GetMethodID(env, cls, "getDouble", "(Ljava/lang/String;)D");
   if ((*env)->ExceptionCheck(env)) {
     (*env)->ExceptionClear(env);
-    return NULL;
   }
-  return mid;
+  g_bundle_cls = (jclass)(*env)->NewGlobalRef(env, cls);
+  (*env)->DeleteLocalRef(env, cls);
+  return g_bundle_cls != NULL;
 }
 
 static jstring bundle_key(JNIEnv *env, moonbit_string_t key) {
@@ -499,18 +568,15 @@ static jstring bundle_key(JNIEnv *env, moonbit_string_t key) {
 
 void jni_bundle_put_string(void *bundle, moonbit_string_t key, moonbit_string_t value) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
-  jmethodID mid;
   jstring k;
   jstring v;
-  if (env == NULL || bundle == NULL) {
+  if (env == NULL || bundle == NULL || !bundle_ensure(env, peer(bundle))) {
     return;
   }
-  mid = bundle_method(env, peer(bundle), "putString",
-                      "(Ljava/lang/String;Ljava/lang/String;)V");
   k = bundle_key(env, key);
   v = bundle_key(env, value);
-  if (mid != NULL) {
-    (*env)->CallVoidMethod(env, peer(bundle), mid, k, v);
+  if (g_bundle_put_string != NULL && k != NULL) {
+    (*env)->CallVoidMethod(env, peer(bundle), g_bundle_put_string, k, v);
   }
   if (k != NULL) {
     (*env)->DeleteLocalRef(env, k);
@@ -525,16 +591,14 @@ void jni_bundle_put_string(void *bundle, moonbit_string_t key, moonbit_string_t 
 
 int32_t jni_bundle_has(void *bundle, moonbit_string_t key) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
-  jmethodID mid;
   jstring k;
   jboolean has = JNI_FALSE;
-  if (env == NULL || bundle == NULL) {
+  if (env == NULL || bundle == NULL || !bundle_ensure(env, peer(bundle))) {
     return 0;
   }
-  mid = bundle_method(env, peer(bundle), "containsKey", "(Ljava/lang/String;)Z");
   k = bundle_key(env, key);
-  if (mid != NULL && k != NULL) {
-    has = (*env)->CallBooleanMethod(env, peer(bundle), mid, k);
+  if (g_bundle_has != NULL && k != NULL) {
+    has = (*env)->CallBooleanMethod(env, peer(bundle), g_bundle_has, k);
   }
   if (k != NULL) {
     (*env)->DeleteLocalRef(env, k);
@@ -548,22 +612,27 @@ int32_t jni_bundle_has(void *bundle, moonbit_string_t key) {
 
 moonbit_string_t jni_bundle_get_string(void *bundle, moonbit_string_t key) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
-  jmethodID mid;
   jstring k;
   jstring value;
   moonbit_string_t out;
   jsize n;
-  if (env == NULL || bundle == NULL) {
+  if (env == NULL || bundle == NULL || !bundle_ensure(env, peer(bundle))) {
     return moonbit_make_string(0, 0);
   }
-  mid = bundle_method(env, peer(bundle), "getString", "(Ljava/lang/String;)Ljava/lang/String;");
   k = bundle_key(env, key);
   value = NULL;
-  if (mid != NULL && k != NULL) {
-    value = (jstring)(*env)->CallObjectMethod(env, peer(bundle), mid, k);
+  if (g_bundle_get_string != NULL && k != NULL) {
+    value = (jstring)(*env)->CallObjectMethod(env, peer(bundle), g_bundle_get_string, k);
   }
   if (k != NULL) {
     (*env)->DeleteLocalRef(env, k);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    (*env)->ExceptionClear(env);
+    if (value != NULL) {
+      (*env)->DeleteLocalRef(env, value);
+    }
+    return moonbit_make_string(0, 0);
   }
   if (value == NULL) {
     return moonbit_make_string(0, 0);
@@ -579,108 +648,118 @@ moonbit_string_t jni_bundle_get_string(void *bundle, moonbit_string_t key) {
 
 void jni_bundle_put_int(void *bundle, moonbit_string_t key, int32_t value) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
-  jmethodID mid;
   jstring k;
-  if (env == NULL || bundle == NULL) {
+  if (env == NULL || bundle == NULL || !bundle_ensure(env, peer(bundle))) {
     return;
   }
-  mid = bundle_method(env, peer(bundle), "putInt", "(Ljava/lang/String;I)V");
   k = bundle_key(env, key);
-  if (mid != NULL) {
-    (*env)->CallVoidMethod(env, peer(bundle), mid, k, value);
+  if (g_bundle_put_int != NULL && k != NULL) {
+    (*env)->CallVoidMethod(env, peer(bundle), g_bundle_put_int, k, value);
   }
   if (k != NULL) {
     (*env)->DeleteLocalRef(env, k);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    (*env)->ExceptionClear(env);
   }
 }
 
 int32_t jni_bundle_get_int(void *bundle, moonbit_string_t key) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
-  jmethodID mid;
   jstring k;
   jint value = 0;
-  if (env == NULL || bundle == NULL) {
+  if (env == NULL || bundle == NULL || !bundle_ensure(env, peer(bundle))) {
     return 0;
   }
-  mid = bundle_method(env, peer(bundle), "getInt", "(Ljava/lang/String;)I");
   k = bundle_key(env, key);
-  if (mid != NULL && k != NULL) {
-    value = (*env)->CallIntMethod(env, peer(bundle), mid, k);
+  if (g_bundle_get_int != NULL && k != NULL) {
+    value = (*env)->CallIntMethod(env, peer(bundle), g_bundle_get_int, k);
   }
   if (k != NULL) {
     (*env)->DeleteLocalRef(env, k);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    (*env)->ExceptionClear(env);
+    return 0;
   }
   return value;
 }
 
 void jni_bundle_put_bool(void *bundle, moonbit_string_t key, int32_t value) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
-  jmethodID mid;
   jstring k;
-  if (env == NULL || bundle == NULL) {
+  if (env == NULL || bundle == NULL || !bundle_ensure(env, peer(bundle))) {
     return;
   }
-  mid = bundle_method(env, peer(bundle), "putBoolean", "(Ljava/lang/String;Z)V");
   k = bundle_key(env, key);
-  if (mid != NULL) {
-    (*env)->CallVoidMethod(env, peer(bundle), mid, k, value ? JNI_TRUE : JNI_FALSE);
+  if (g_bundle_put_bool != NULL && k != NULL) {
+    (*env)->CallVoidMethod(env, peer(bundle), g_bundle_put_bool, k,
+                           value ? JNI_TRUE : JNI_FALSE);
   }
   if (k != NULL) {
     (*env)->DeleteLocalRef(env, k);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    (*env)->ExceptionClear(env);
   }
 }
 
 int32_t jni_bundle_get_bool(void *bundle, moonbit_string_t key) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
-  jmethodID mid;
   jstring k;
   jboolean value = JNI_FALSE;
-  if (env == NULL || bundle == NULL) {
+  if (env == NULL || bundle == NULL || !bundle_ensure(env, peer(bundle))) {
     return 0;
   }
-  mid = bundle_method(env, peer(bundle), "getBoolean", "(Ljava/lang/String;)Z");
   k = bundle_key(env, key);
-  if (mid != NULL && k != NULL) {
-    value = (*env)->CallBooleanMethod(env, peer(bundle), mid, k);
+  if (g_bundle_get_bool != NULL && k != NULL) {
+    value = (*env)->CallBooleanMethod(env, peer(bundle), g_bundle_get_bool, k);
   }
   if (k != NULL) {
     (*env)->DeleteLocalRef(env, k);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    (*env)->ExceptionClear(env);
+    return 0;
   }
   return value ? 1 : 0;
 }
 
 void jni_bundle_put_double(void *bundle, moonbit_string_t key, double value) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
-  jmethodID mid;
   jstring k;
-  if (env == NULL || bundle == NULL) {
+  if (env == NULL || bundle == NULL || !bundle_ensure(env, peer(bundle))) {
     return;
   }
-  mid = bundle_method(env, peer(bundle), "putDouble", "(Ljava/lang/String;D)V");
   k = bundle_key(env, key);
-  if (mid != NULL) {
-    (*env)->CallVoidMethod(env, peer(bundle), mid, k, value);
+  if (g_bundle_put_double != NULL && k != NULL) {
+    (*env)->CallVoidMethod(env, peer(bundle), g_bundle_put_double, k, value);
   }
   if (k != NULL) {
     (*env)->DeleteLocalRef(env, k);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    (*env)->ExceptionClear(env);
   }
 }
 
 double jni_bundle_get_double(void *bundle, moonbit_string_t key) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
-  jmethodID mid;
   jstring k;
   jdouble value = 0;
-  if (env == NULL || bundle == NULL) {
+  if (env == NULL || bundle == NULL || !bundle_ensure(env, peer(bundle))) {
     return 0;
   }
-  mid = bundle_method(env, peer(bundle), "getDouble", "(Ljava/lang/String;)D");
   k = bundle_key(env, key);
-  if (mid != NULL && k != NULL) {
-    value = (*env)->CallDoubleMethod(env, peer(bundle), mid, k);
+  if (g_bundle_get_double != NULL && k != NULL) {
+    value = (*env)->CallDoubleMethod(env, peer(bundle), g_bundle_get_double, k);
   }
   if (k != NULL) {
     (*env)->DeleteLocalRef(env, k);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    (*env)->ExceptionClear(env);
+    return 0;
   }
   return value;
 }

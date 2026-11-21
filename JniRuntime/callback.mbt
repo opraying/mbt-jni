@@ -206,6 +206,7 @@ extern "C" fn jni_handler_count() -> Int = "jni_handler_count"
 extern "C" fn jni_async_claim() -> Int = "jni_async_claim"
 
 ///|
+#borrow(closure)
 extern "C" fn jni_async_spawn(
   invoke : FuncRef[(() -> Unit) -> Unit],
   closure : () -> Unit,
