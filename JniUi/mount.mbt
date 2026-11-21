@@ -171,7 +171,7 @@ fn build(activity : @AndroidApp.Activity, node : Node, index : Int, inset : Bool
   } else if node.tag == 3 {
     let view = @AndroidWidget.TextView::new(activity)
     view.set_text(node.text)
-    view.set_text_color_int(0xFF000000)
+    view.set_text_color(0xFF000000)
     host_of(key, 3, view.as_view(), node.text, [], None, edit_cb, click_cb, Some(view), None, None)
   } else if node.tag == 4 {
     let view = @AndroidWidget.Button::new(activity)
@@ -192,7 +192,7 @@ fn build(activity : @AndroidApp.Activity, node : Node, index : Int, inset : Bool
     let view = @AndroidWidget.EditText::new(activity)
     view.set_text(node.text)
     view.set_hint("note")
-    view.set_text_color_int(0xFF000000)
+    view.set_text_color(0xFF000000)
     view.set_minimum_height(px(activity, 48))
     view.set_background_color(0xFFE8E8E8)
     try {
@@ -252,7 +252,7 @@ fn build(activity : @AndroidApp.Activity, node : Node, index : Int, inset : Bool
 fn fresh_row(activity : @AndroidApp.Activity, label : String) -> @AndroidView.View {
   let row = @AndroidWidget.TextView::new(activity)
   row.set_text(label)
-  row.set_text_color_int(0xFF000000)
+  row.set_text_color(0xFF000000)
   row.as_view()
 }
 

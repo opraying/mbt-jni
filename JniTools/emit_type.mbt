@@ -26,7 +26,7 @@ pub fn emit_wrapper(
   let ty = simple_type_name(owner)
   let buf = StringBuilder()
   buf.write_string(
-    "pub struct " + ty + " {\n  obj : @JniRuntime.JObject\n}\n\n",
+    "pub struct " + ty + " {\n  priv obj : @JniRuntime.JObject\n}\n\n",
   )
   buf.write_string(emit_java_object(ty, owner))
   if super_name != "" {
@@ -86,7 +86,15 @@ fn emit_java_object(ty : String, owner : String) -> String {
   " with Hash::{hash_combine, hash}\n\n" +
   "pub extend " +
   ty +
-  " with Show::{output, to_string}\n\n"
+  " with Show::{output, to_string}\n\n" +
+  "pub impl @debug.Debug for " +
+  ty +
+  " with to_repr(self) {\n  @debug.Repr::opaque_(\"" +
+  ty +
+  "\", @debug.Repr::literal(self.obj.to_string()))\n}\n\n" +
+  "pub extend " +
+  ty +
+  " with @debug.Debug::{to_repr}\n\n"
 }
 
 ///|

@@ -52,7 +52,7 @@ fn build(activity : @AndroidApp.Activity) -> Unit {
   let title = @AndroidWidget.TextView::new(activity)
   title.set_text("written in moonbit")
   title.set_text_size(28.0)
-  title.set_text_color_int(0xFF000000)
+  title.set_text_color(0xFF000000)
   let list = @AndroidWidget.ListView::new(activity)
   let adapter = @AndroidWidget.base_adapter(row_count, row_item, row_id, row_view)
   list.set_adapter(adapter)

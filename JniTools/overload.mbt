@@ -15,7 +15,18 @@ pub fn name_overloads(methods : Array[RichMethod], config : TransConfig) -> Arra
   i = 0
   while i < named.length() {
     let meth = named[i]
-    match config.overload_name(meth.owner, meth.name, meth.descriptor) {
+    // Pins are keyed by the declaring class, so a subclass that inherits the
+    // method (Button from TextView) binds the same name as the declarer.
+    let pin = match config.overload_name(meth.owner, meth.name, meth.descriptor) {
+      Some(moon) => Some(moon)
+      None =>
+        if meth.declared != meth.owner {
+          config.overload_name(meth.declared, meth.name, meth.descriptor)
+        } else {
+          None
+        }
+    }
+    match pin {
       Some(moon) => {
         named[i].moon_name = sanitize_moon(moon)
         named[i].pinned = true

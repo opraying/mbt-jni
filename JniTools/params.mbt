@@ -486,55 +486,63 @@ fn push_param(
   if text.length() == 0 {
     return
   }
-  let parts = split_param(text)
-  if parts.length() < 2 {
+  // The name is the last identifier; everything before it (generics,
+  // arrays, varargs included) is the type. Annotations and `final` go first.
+  let chars = strip_param_noise(text).to_array()
+  let mut end = chars.length()
+  while end > 0 && !is_ident_char(chars[end - 1]) {
+    end = end - 1
+  }
+  let mut start = end
+  while start > 0 && is_ident_char(chars[start - 1]) {
+    start = start - 1
+  }
+  if start == end || start == 0 {
     return
   }
-  let pname = safe_ident(parts[parts.length() - 1])
-  let ty = join_type(parts, parts.length() - 1)
+  let pname = safe_ident(chars_between(chars, start, end))
+  let ty = trim(chars_between(chars, 0, start))
+  if ty.length() == 0 {
+    return
+  }
   types.push(erase_type(ty, pkg, imports, binary, class_names))
   names.push(pname)
   nulls.push(param_null_kind(text))
 }
 
 ///|
-fn join_type(parts : Array[String], end : Int) -> String {
+fn chars_between(chars : Array[Char], start : Int, end : Int) -> String {
   let buf = StringBuilder()
-  let mut i = 0
+  let mut i = start
   while i < end {
-    if buf.length() > 0 {
-      buf.write_char(' ')
-    }
-    buf.write_string(parts[i])
+    buf.write_char(chars[i])
     i = i + 1
   }
   buf.to_string()
 }
 
 ///|
-fn split_param(text : String) -> Array[String] {
+/// Drop annotations (`@NonNull`, `@IntRange(from = 0)`) and the `final`
+/// modifier from one parameter declaration.
+fn strip_param_noise(text : String) -> String {
   let chars = text.to_array()
-  let out : Array[String] = []
+  let buf = StringBuilder()
   let mut i = 0
   while i < chars.length() {
     if chars[i] == '@' {
       i = skip_annotation(chars, i)
     } else if is_ident_start(chars[i]) {
       let id = read_ident_at(chars, i)
-      out.push(id.0)
-      i = id.1
-    } else if chars[i] == '[' || chars[i] == ']' || chars[i] == '.' {
-      let buf = StringBuilder()
-      while i < chars.length() && (chars[i] == '[' || chars[i] == ']' || chars[i] == '.') {
-        buf.write_char(chars[i])
-        i = i + 1
+      if id.0 != "final" {
+        buf.write_string(id.0)
       }
-      out.push(buf.to_string())
+      i = id.1
     } else {
+      buf.write_char(chars[i])
       i = i + 1
     }
   }
-  out
+  buf.to_string()
 }
 
 ///|
@@ -561,7 +569,7 @@ fn erase_type(
     } else if angle == 0 && chars[i] == '.' && i + 2 < chars.length() && chars[i + 1] == '.' && chars[i + 2] == '.' {
       varargs = true
       i = i + 2
-    } else if angle == 0 {
+    } else if angle == 0 && chars[i] != ']' && chars[i] != ' ' && chars[i] != '\t' && chars[i] != '\n' {
       buf.write_char(chars[i])
     }
     i = i + 1
@@ -623,15 +631,32 @@ fn java_binary_name(
   class_names : Array[String],
 ) -> String {
   if name.contains(".") {
-    return dots_to_slashes(name)
+    let segs = split_dots(name)
+    if segs.length() > 0 && is_upper_start(segs[0]) {
+      // `Map.Entry`: resolve the outer simple name, nest the rest.
+      let outer = java_binary_name(segs[0], pkg, imports, binary, class_names)
+      let buf = StringBuilder()
+      buf.write_string(outer)
+      let mut k = 1
+      while k < segs.length() {
+        buf.write_char('$')
+        buf.write_string(segs[k])
+        k = k + 1
+      }
+      return buf.to_string()
+    }
+    return dotted_to_binary(name)
   }
   let mut i = 0
   while i < imports.length() {
     let item = imports[i]
     if ends_with(item, "." + name) {
-      return dots_to_slashes(item)
+      return dotted_to_binary(item)
     }
     i = i + 1
+  }
+  if is_type_var(name) && !list_has(class_names, name) {
+    return "java/lang/Object"
   }
   if class_names.length() > 0 && name == class_names[class_names.length() - 1] {
     return current_owner(binary, class_names)
@@ -651,6 +676,59 @@ fn java_binary_name(
     return dots_to_slashes(pkg) + "/" + name
   }
   "java/lang/" + name
+}
+
+///|
+fn split_dots(name : String) -> Array[String] {
+  let out : Array[String] = []
+  let buf = StringBuilder()
+  for c in name {
+    if c == '.' {
+      out.push(buf.to_string())
+      buf.reset()
+    } else {
+      buf.write_char(c)
+    }
+  }
+  out.push(buf.to_string())
+  out
+}
+
+///|
+fn is_upper_start(seg : String) -> Bool {
+  seg.length() > 0 && seg[0] >= 'A' && seg[0] <= 'Z'
+}
+
+///|
+/// `android.view.View.OnClickListener` -> `android/view/View$OnClickListener`:
+/// lower-case segments are the package, the first upper-case one the outer
+/// class, later ones nested classes.
+fn dotted_to_binary(name : String) -> String {
+  let segs = split_dots(name)
+  let buf = StringBuilder()
+  let mut in_class = false
+  let mut k = 0
+  while k < segs.length() {
+    if k > 0 {
+      buf.write_char(if in_class { '$' } else { '/' })
+    }
+    buf.write_string(segs[k])
+    if is_upper_start(segs[k]) {
+      in_class = true
+    }
+    k = k + 1
+  }
+  buf.to_string()
+}
+
+///|
+/// Generic type variables (`E`, `T`, `K`, `V`, `T1`) erase to `Object`.
+/// Bounded ones (`<T extends View>`) are not seen here and keep the miss.
+fn is_type_var(name : String) -> Bool {
+  if name.length() == 0 || name.length() > 2 || !is_upper_start(name) {
+    return false
+  }
+  name.length() == 1 || (name[1] >= '0' && name[1] <= '9') || (name[1] >= 'A' && name[1] <= 'Z')
 }
 
 ///|

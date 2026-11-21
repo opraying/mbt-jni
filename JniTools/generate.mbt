@@ -1,5 +1,5 @@
 ///|
-let emit_schema : String = "6c-3"
+let emit_schema : String = "6c-4"
 
 ///|
 #borrow(path)
@@ -1199,7 +1199,13 @@ fn note_imports(src : String, imports : Array[String], self_alias : String) -> U
         i = i + 1
       }
       let name = buf.to_string()
-      if name != "" && name != self_alias && name != "JniRuntime" && !list_has(imports, name) {
+      // Generated packages are PascalCase; `@debug` (core) is added by write_moon_pkg.
+      if name != "" &&
+        name[0] >= 'A' &&
+        name[0] <= 'Z' &&
+        name != self_alias &&
+        name != "JniRuntime" &&
+        !list_has(imports, name) {
         imports.push(name)
       }
     } else {
@@ -1212,11 +1218,19 @@ fn note_imports(src : String, imports : Array[String], self_alias : String) -> U
 fn write_moon_pkg(pkg_name : String, imports : Array[String]) -> Unit {
   let buf = StringBuilder()
   buf.write_string("import {\n")
+  // JniRuntime first, the rest sorted: discovery order varies with sharding.
+  let sorted = imports.filter(name => name != "JniRuntime")
+  sorted.sort_by((a, b) => str_cmp(a, b))
+  if imports.contains("JniRuntime") {
+    sorted.insert(0, "JniRuntime")
+  }
   let mut i = 0
-  while i < imports.length() {
-    buf.write_string("  \"opraying/jni/" + imports[i] + "\",\n")
+  while i < sorted.length() {
+    buf.write_string("  \"opraying/jni/" + sorted[i] + "\",\n")
     i = i + 1
   }
+  // `@debug.Debug` on every wrapper (a Java class may itself be named `Debug`).
+  buf.write_string("  \"moonbitlang/core/debug\",\n")
   buf.write_string("}\n\n")
   if jni_read_file(pkg_name + "/smoke_device_test.mbt").length() > 0 {
     buf.write_string("import {\n  \"opraying/jni/JniHarness\",\n} for \"test\"\n\n")
@@ -1339,7 +1353,7 @@ fn merge_params(into : ParamIndex, part : ParamIndex) -> Unit {
 ///|
 fn save_param_cache(path : String, fp : String, params : ParamIndex) -> Unit {
   let buf = StringBuilder()
-  buf.write_string(fp + "\tv4\n")
+  buf.write_string(fp + "\tv5\n")
   let rows = params.rows()
   let mut i = 0
   while i < rows.length() {
@@ -1409,7 +1423,7 @@ fn load_param_cache(path : String, fp : String) -> ParamIndex? {
     return None
   }
   let lines = split_lines(text)
-  if lines.length() == 0 || lines[0] != fp + "\tv4" {
+  if lines.length() == 0 || lines[0] != fp + "\tv5" {
     return None
   }
   let params = ParamIndex::empty()

@@ -64,6 +64,7 @@ pub fn emit_declared(
       }
       emit_ir(filtered, config, pnames, false, []) +
       emit_forwards(index, api, ir, config, pnames) +
+      emit_iteration(ir) +
       emit_sam(ir, config, pnames)
     }
   }
@@ -140,6 +141,59 @@ fn emit_forwards(
       }
     }
     i = i + 1
+  }
+  buf.to_string()
+}
+
+///|
+/// `iter()` for every `java.lang.Iterable` / `java.util.Iterator` /
+/// `java.util.Enumeration` type and `iter2()` for every `java.util.Map`,
+/// so `for x in list.iter()` / `for k, v in map` work. One JNI call per
+/// step through `JniRuntime` interface cells. Skipped when the class already
+/// has a Java method mapped to that name.
+fn emit_iteration(ir : ClassIr) -> String {
+  let is_a = fn(binary : String) { ir.binary == binary || list_has(ir.ancestors, binary) }
+  let taken = fn(name : String) {
+    for meth in ir.methods {
+      if meth.moon_name == name {
+        return true
+      }
+    }
+    false
+  }
+  let ty = ir.moon_name
+  let buf = StringBuilder()
+  let one = if is_a("java/lang/Iterable") {
+    Some(("java.lang.Iterable", "java_iterable_iter", "Calls `iterator()` once, then"))
+  } else if is_a("java/util/Iterator") {
+    Some(("java.util.Iterator", "java_iterator_iter", "Consumes this iterator:"))
+  } else if is_a("java/util/Enumeration") {
+    Some(("java.util.Enumeration", "java_enumeration_iter", "Consumes this enumeration:"))
+  } else {
+    None
+  }
+  match one {
+    Some((java, helper, lead)) if !taken("iter") => {
+      buf.write_string("/// Iterate this `" + java + "` with MoonBit `Iter`.\n")
+      buf.write_string(
+        "/// " + lead + " one JNI call per `hasNext`/`next`. Elements are\n",
+      )
+      buf.write_string(
+        "/// `JObject?` (`None` for Java `null`); wrap with `T::from_jobject` or\n/// `@JniRuntime.cast`.\n",
+      )
+      buf.write_string(
+        "pub fn " + ty + "::iter(self : " + ty + ") -> Iter[@JniRuntime.JObject?] {\n  @JniRuntime." +
+        helper + "(self.obj)\n}\n\n",
+      )
+    }
+    _ => ()
+  }
+  if is_a("java/util/Map") && !taken("iter2") {
+    buf.write_string("/// Iterate this `java.util.Map` as key/value pairs (`for k, v in map`),\n")
+    buf.write_string("/// through `entrySet()`. Keys and values are `JObject?`.\n")
+    buf.write_string(
+      "pub fn " + ty + "::iter2(self : " + ty + ") -> Iter2[@JniRuntime.JObject?, @JniRuntime.JObject?] {\n  @JniRuntime.java_map_iter2(self.obj)\n}\n\n",
+    )
   }
   buf.to_string()
 }
@@ -320,6 +374,7 @@ fn emit_forward(
       let buf = StringBuilder()
       write_javadoc(buf, pnames.doc(meth.declared, meth.name, meth.descriptor))
       write_member_docs(buf, meth.since, meth.removed, meth.signature)
+      write_docs_link(buf, meth.declared, docs_method_anchor(meth.declared, meth.name, desc))
       buf.write_string(
         "pub fn" +
         type_clause(desc, config, pkg) +
@@ -372,7 +427,7 @@ pub fn emit_name_shell(index : ClassIndex, file : ClassFile, config : TransConfi
   let buf = StringBuilder()
   buf.write_string("/// java: " + slashes_to_dots(file.this_class) + "\n")
   buf.write_string("/// shell: name only\n")
-  buf.write_string("pub struct " + ty + " {\n  obj : @JniRuntime.JObject\n}\n\n")
+  buf.write_string("pub struct " + ty + " {\n  priv obj : @JniRuntime.JObject\n}\n\n")
   buf.write_string(emit_java_object(ty, file.this_class))
   buf.write_string(emit_is_trait(ty))
   let ancestors = collect_ancestors(index, file.this_class)
@@ -422,8 +477,9 @@ fn emit_ir(
   if !only_named {
     write_javadoc(buf, pnames.class_doc(ir.binary))
     write_member_docs(buf, ir.since, ir.removed, ir.signature)
+    write_docs_link(buf, ir.binary, "")
     buf.write_string("/// java: " + slashes_to_dots(ir.binary) + "\n")
-    buf.write_string("pub struct " + ty + " {\n  obj : @JniRuntime.JObject\n}\n\n")
+    buf.write_string("pub struct " + ty + " {\n  priv obj : @JniRuntime.JObject\n}\n\n")
     buf.write_string(emit_java_object(ty, ir.binary))
     buf.write_string(emit_is_trait(ty))
     let used : Array[String] = [as_name(ty)]
@@ -649,6 +705,7 @@ fn emit_rich_field(
         if src != "" {
           let buf = StringBuilder()
           write_member_docs(buf, field.since, field.removed, field.signature)
+          write_docs_link(buf, owner, field.name)
           buf.write_string(src)
           return buf.to_string()
         }
@@ -691,6 +748,7 @@ fn emit_rich_field(
   let recv = if field.is_static { "()" } else { "(self.obj)" }
   let getter_raise = ""
   write_member_docs(buf, field.since, field.removed, field.signature)
+  write_docs_link(buf, owner, field.name)
   buf.write_string(
     "pub fn " + ty + "::" + get_name + self_args + " -> " + ret + getter_raise + " {\n",
   )
@@ -805,6 +863,7 @@ fn emit_rich_body(
   let raise_txt = if raises { " raise @JniRuntime.JniError" } else { "" }
   write_javadoc(buf, pnames.doc(meth.declared, meth.name, meth.descriptor))
   write_member_docs(buf, meth.since, meth.removed, meth.signature)
+  write_docs_link(buf, meth.declared, docs_method_anchor(meth.declared, meth.name, desc))
   buf.write_string(
     "pub fn" +
     type_clause(desc, config, pkg) +
@@ -1343,6 +1402,74 @@ fn ignore_holds(
 fn write_javadoc(buf : StringBuilder, doc : String) -> Unit {
   if doc != "" {
     buf.write_string("/// " + doc + "\n")
+  }
+}
+
+///|
+/// `/// Docs: <https://developer.android.com/reference/...>` for a class, or a
+/// member when `anchor` is not empty. The same page hosts the Android SDK,
+/// `java.*`, and Play Billing references.
+fn write_docs_link(buf : StringBuilder, binary : String, anchor : String) -> Unit {
+  buf.write_string("/// Docs: <https://developer.android.com/reference/")
+  for c in binary {
+    buf.write_char(if c == '$' { '.' } else { c })
+  }
+  if anchor != "" {
+    buf.write_char('#')
+    buf.write_string(anchor)
+  }
+  buf.write_string(">\n")
+}
+
+///|
+/// Javadoc anchor of a method or constructor: `putExtra(java.lang.String,%20int)`.
+fn docs_method_anchor(binary : String, name : String, desc : @JniEncode.MethodDesc) -> String {
+  let buf = StringBuilder()
+  if name == "<init>" {
+    let mut start = 0
+    let chars = binary.to_array()
+    for i, c in chars {
+      if c == '/' || c == '$' {
+        start = i + 1
+      }
+    }
+    for i in start..<chars.length() {
+      buf.write_char(chars[i])
+    }
+  } else {
+    buf.write_string(name)
+  }
+  buf.write_char('(')
+  for i, arg in desc.args {
+    if i > 0 {
+      buf.write_string(",%20")
+    }
+    write_java_source_type(buf, arg)
+  }
+  buf.write_char(')')
+  buf.to_string()
+}
+
+///|
+fn write_java_source_type(buf : StringBuilder, ty : @JniEncode.JType) -> Unit {
+  match ty {
+    Boolean => buf.write_string("boolean")
+    Byte => buf.write_string("byte")
+    Char => buf.write_string("char")
+    Short => buf.write_string("short")
+    Int => buf.write_string("int")
+    Long => buf.write_string("long")
+    Float => buf.write_string("float")
+    Double => buf.write_string("double")
+    Void => buf.write_string("void")
+    Object(name) =>
+      for c in name {
+        buf.write_char(if c == '/' || c == '$' { '.' } else { c })
+      }
+    Array(inner) => {
+      write_java_source_type(buf, inner)
+      buf.write_string("[]")
+    }
   }
 }
 

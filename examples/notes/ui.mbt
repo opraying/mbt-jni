@@ -61,7 +61,7 @@ fn share_note() -> Unit {
       let body = joined()
       let send = @AndroidContent.Intent::new_string(@AndroidContent.Intent_ACTION_SEND)
       ignore(send.set_type(Some("text/plain")))
-      ignore(send.put_extra_string(@AndroidContent.Intent_EXTRA_TEXT, Some(body)))
+      ignore(send.put_extra(@AndroidContent.Intent_EXTRA_TEXT, Some(body)))
       match @AndroidContent.Intent::create_chooser(send, "notes") {
         Some(chooser) => activity.start_activity(chooser)
         None => ()

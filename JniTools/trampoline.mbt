@@ -16,6 +16,10 @@ pub fn invoke_name(
   let base = match slot_of(desc.ret) {
     Some("void") => "void"
     Some("obj") => "obj"
+    Some("bool") => "bool"
+    Some("byte") => "byte"
+    Some("char") => "char"
+    Some("short") => "i16"
     Some("i32") => "i32"
     Some("i64") => "i64"
     Some("f32") => "f32"

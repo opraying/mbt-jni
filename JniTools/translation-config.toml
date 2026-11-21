@@ -50,4 +50,11 @@ class = []
 "android/app/Activity getWindowManager ()Landroid/view/WindowManager;" = true
 "android/view/Window getDecorView ()Landroid/view/View;" = true
 
+
+# Pin the bare method name to the most common overload instead of the
+# since/arity/lexicographic tie-break. Key is `declaring-owner name descriptor`;
+# subclasses that inherit the method use the same name. Other overloads keep
+# suffixes derived from this pinned signature.
 [overload]
+"android/content/Intent putExtra (Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;" = "put_extra"
+"android/widget/TextView setTextColor (I)V" = "set_text_color"
