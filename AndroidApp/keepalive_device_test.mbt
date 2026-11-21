@@ -25,14 +25,11 @@ test "fresh string arguments stay live" {
       let mut i = 0
       while i < 2000 {
         let name = "k" + i.to_string()
-        match activity.get_shared_preferences(name, 0) {
+        // Non-null: the `Context` pin holds for the `ContextWrapper` override.
+        let prefs = activity.get_shared_preferences(name, 0)
+        match prefs.get_string("missing", Some("d")) {
           None => assert_true(false)
-          Some(prefs) => {
-            match prefs.get_string("missing", Some("d")) {
-              None => assert_true(false)
-              Some(text) => assert_eq(text, "d")
-            }
-          }
+          Some(text) => assert_eq(text, "d")
         }
         i = i + 1
       }

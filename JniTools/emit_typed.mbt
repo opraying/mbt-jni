@@ -1134,13 +1134,14 @@ fn kind_of_src(n : Int) -> NullKind {
 ///|
 fn ret_kind(meth : RichMethod, config : TransConfig, pnames : ParamIndex) -> NullKind {
   if config.forces_nonnull(meth.declared, meth.name, meth.descriptor) ||
-    config.forces_nonnull(meth.owner, meth.name, meth.descriptor) {
+    config.forces_nonnull(meth.owner, meth.name, meth.descriptor) ||
+    overrides_nonnull(meth, config) {
     return NonNull
   }
   if !(meth.ret_null is Unknown) {
     return meth.ret_null
   }
-  match pnames.source_null(meth.declared, meth.name, meth.descriptor) {
+  let from_source = match pnames.source_null(meth.declared, meth.name, meth.descriptor) {
     Some(kinds) =>
       if kinds.length() > 0 {
         kind_of_src(kinds[0])
@@ -1149,6 +1150,63 @@ fn ret_kind(meth : RichMethod, config : TransConfig, pnames : ParamIndex) -> Nul
       }
     None => Unknown
   }
+  if from_source is Unknown && is_fluent_builder(meth) {
+    NonNull
+  } else {
+    from_source
+  }
+}
+
+///|
+let ancestors_memo : Map[String, Array[String]] = Map([])
+
+///|
+/// A `[nonnull]` pin also holds for overrides with the same descriptor
+/// (`Context.getResources` pinned, `ContextWrapper.getResources` reached
+/// from `Activity`): an override keeps the Java contract.
+fn overrides_nonnull(meth : RichMethod, config : TransConfig) -> Bool {
+  if meth.is_static || meth.is_ctor || config.nonnull.length() == 0 {
+    return false
+  }
+  let ancestors = match ancestors_memo.get(meth.declared) {
+    Some(hit) => hit
+    None => {
+      let found = match gen_index.val {
+        Some(index) => collect_ancestors(index, meth.declared)
+        None => []
+      }
+      ancestors_memo.set(meth.declared, found)
+      found
+    }
+  }
+  ancestors.iter().any(a => config.forces_nonnull(a, meth.name, meth.descriptor))
+}
+
+///|
+/// An unannotated instance method of a `…Builder` / `…Editor` class that
+/// returns that same class is a fluent setter (`return this`), so chains
+/// do not need an `Option` at every step.
+fn is_fluent_builder(meth : RichMethod) -> Bool {
+  if meth.is_static || meth.is_ctor {
+    return false
+  }
+  let simple = simple_class_name(meth.declared)
+  (simple.has_suffix("Builder") || simple.has_suffix("Editor")) &&
+  meth.descriptor.has_suffix(")L" + meth.declared + ";")
+}
+
+///|
+fn simple_class_name(binary : String) -> String {
+  let chars = binary.to_array()
+  let mut start = 0
+  let mut k = 0
+  while k < chars.length() {
+    if chars[k] == '/' || chars[k] == '$' {
+      start = k + 1
+    }
+    k = k + 1
+  }
+  String::from_array(chars[start:])
 }
 
 ///|

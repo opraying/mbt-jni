@@ -49,6 +49,19 @@ class = []
 "android/app/Activity getWindow ()Landroid/view/Window;" = true
 "android/app/Activity getWindowManager ()Landroid/view/WindowManager;" = true
 "android/view/Window getDecorView ()Landroid/view/View;" = true
+# Documented never-null factories and accessors used in everyday code.
+"android/content/Context getSharedPreferences (Ljava/lang/String;I)Landroid/content/SharedPreferences;" = true
+"android/content/Context getPackageName ()Ljava/lang/String;" = true
+"android/content/Context getFilesDir ()Ljava/io/File;" = true
+"android/content/Context getCacheDir ()Ljava/io/File;" = true
+"android/content/Context getTheme ()Landroid/content/res/Resources$Theme;" = true
+"android/content/SharedPreferences edit ()Landroid/content/SharedPreferences$Editor;" = true
+"android/app/AlertDialog$Builder create ()Landroid/app/AlertDialog;" = true
+"android/view/LayoutInflater from (Landroid/content/Context;)Landroid/view/LayoutInflater;" = true
+"android/net/Uri parse (Ljava/lang/String;)Landroid/net/Uri;" = true
+"android/net/Uri fromParts (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri;" = true
+"android/widget/Toast makeText (Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;" = true
+"android/widget/Toast makeText (Landroid/content/Context;II)Landroid/widget/Toast;" = true
 
 
 # Pin the bare method name to the most common overload instead of the
@@ -58,3 +71,5 @@ class = []
 [overload]
 "android/content/Intent putExtra (Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;" = "put_extra"
 "android/widget/TextView setTextColor (I)V" = "set_text_color"
+"android/view/LayoutInflater inflate (ILandroid/view/ViewGroup;)Landroid/view/View;" = "inflate"
+"android/content/ContentValues put (Ljava/lang/String;Ljava/lang/String;)V" = "put"

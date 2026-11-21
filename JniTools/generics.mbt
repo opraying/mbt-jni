@@ -682,9 +682,10 @@ fn method_typing(
   // A method variable that only the return names is unconstrained once the
   // parameters are erased (`<U> Optional<U> flatMap(Function<..>)`): the
   // caller could pick any `U` and get a wrongly typed wrapper, so it
-  // degrades to its erasure. Static methods without parameters
-  // (`Optional.empty()`, `Collections.emptyList()`) stay generic.
-  if !(meth.is_static && n_args == 0) {
+  // degrades to its erasure. Static factories without reference parameters
+  // (`Optional.empty()`, `HashMap.newHashMap(int)`) stay generic.
+  let only_prims = gen.args.iter().all(a => a is GPrim)
+  if !(meth.is_static && only_prims) {
     let typed_text = args.filter(a => a is Some(_)).map(a => a.unwrap_or(""))
     for i, v in gen.tparams {
       let name = method_moon[i]

@@ -86,3 +86,21 @@ test "generic collections emit typed type parameters" {
     }
   }
 }
+///|
+test "fluent builders and inherited non-null pins" {
+  match ClassIndex::open(android_jar()) {
+    None => assert_true(false)
+    Some(index) => {
+      let api = ApiDb::empty()
+      let config = load_config()
+      let builder = emit_declared(index, api, "android/app/AlertDialog$Builder", config, ParamIndex::empty())
+      assert_true(builder.contains("AlertDialog_Builder::set_cancelable(self : AlertDialog_Builder, arg0 : Bool) -> AlertDialog_Builder {"))
+      assert_true(builder.contains("AlertDialog_Builder::create(self : AlertDialog_Builder) -> AlertDialog {"))
+      // `[nonnull]` on `Context.getResources` reaches `ContextWrapper`'s override.
+      let activity = emit_declared(index, api, "android/app/Activity", config, ParamIndex::empty())
+      assert_true(activity.contains("Activity::get_resources(self : Activity) -> @AndroidContentRes.Resources {"))
+      let inflater = emit_declared(index, api, "android/view/LayoutInflater", config, ParamIndex::empty())
+      assert_true(inflater.contains("LayoutInflater::inflate(self : LayoutInflater, arg0 : Int, arg1 : T?) -> View?"))
+    }
+  }
+}
