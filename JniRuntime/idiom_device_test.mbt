@@ -150,6 +150,15 @@ test "checked exception prints its Throwable.toString()" {
   assert_eq(msg, "java.io.IOException: checked-boom")
   let missing : @JniRuntime.JniError = @JniRuntime.Missing
   assert_eq(missing.to_string(), "JniError.Missing")
+  fail.invoke_static_void(@JniRuntime.Args::make(0))
+  let err = try {
+    @JniRuntime.check_jni()
+    missing
+  } catch {
+    e => e
+  }
+  assert_eq(err, err)
+  assert_true(err != missing)
 }
 
 ///|

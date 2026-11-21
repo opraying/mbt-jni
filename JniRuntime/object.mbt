@@ -64,6 +64,20 @@ pub impl Show for JniError with output(self, logger) {
 pub extend JniError with Show::{output, to_string}
 
 ///|
+/// `Exception`s are equal when they hold the same Java throwable
+/// (`IsSameObject`); `Missing` equals `Missing`.
+pub impl Eq for JniError with equal(self, other) {
+  match (self, other) {
+    (Exception(a), Exception(b)) => a == b
+    (Missing, Missing) => true
+    _ => false
+  }
+}
+
+///|
+pub extend JniError with Eq::{equal, not_equal}
+
+///|
 pub impl Debug for JniError with to_repr(self) {
   match self {
     Exception(ex) => Repr::opaque_("JniError.Exception", Repr::literal(ex.to_string()))
