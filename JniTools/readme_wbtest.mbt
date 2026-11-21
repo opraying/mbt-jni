@@ -1,3 +1,4 @@
+///|
 test "package readme links to the Android reference when the page exists" {
   assert_eq(java_package_of("/// java: android.widget.TextView\n"), "android.widget")
   assert_eq(

@@ -13,6 +13,7 @@ pub fn jstring(value : String) -> JObject? {
 }
 
 ///|
+/// The UTF-16 contents of a `java.lang.String` (`GetStringRegion`).
 pub fn JObject::as_string(self : JObject) -> String {
   jni_string_to_utf16(self)
 }

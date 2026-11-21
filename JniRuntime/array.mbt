@@ -120,71 +120,90 @@ extern "C" fn jni_object_array_set(
 ) -> Unit = "jni_object_array_set"
 
 ///|
+/// `CLOCK_MONOTONIC` in nanoseconds. For benchmarks.
 pub fn mono_ns() -> Int64 {
   jni_mono_ns()
 }
 
 ///|
+/// `NewBooleanArray(len)`. `None` when the JVM cannot allocate it.
 pub fn new_boolean_array(len : Int) -> JObject? {
   adopt_object(jni_new_prim_array(0, len))
 }
 
 ///|
+/// `NewByteArray(len)`. `None` when the JVM cannot allocate it.
 pub fn new_byte_array(len : Int) -> JObject? {
   adopt_object(jni_new_prim_array(1, len))
 }
 
 ///|
+/// `NewCharArray(len)`. `None` when the JVM cannot allocate it.
 pub fn new_char_array(len : Int) -> JObject? {
   adopt_object(jni_new_prim_array(2, len))
 }
 
 ///|
+/// `NewShortArray(len)`. `None` when the JVM cannot allocate it.
 pub fn new_short_array(len : Int) -> JObject? {
   adopt_object(jni_new_prim_array(3, len))
 }
 
 ///|
+/// `NewIntArray(len)`. `None` when the JVM cannot allocate it.
 pub fn new_int_array(len : Int) -> JObject? {
   adopt_object(jni_new_prim_array(4, len))
 }
 
 ///|
+/// `NewLongArray(len)`. `None` when the JVM cannot allocate it.
 pub fn new_long_array(len : Int) -> JObject? {
   adopt_object(jni_new_prim_array(5, len))
 }
 
 ///|
+/// `NewFloatArray(len)`. `None` when the JVM cannot allocate it.
 pub fn new_float_array(len : Int) -> JObject? {
   adopt_object(jni_new_prim_array(6, len))
 }
 
 ///|
+/// `NewDoubleArray(len)`. `None` when the JVM cannot allocate it.
 pub fn new_double_array(len : Int) -> JObject? {
   adopt_object(jni_new_prim_array(7, len))
 }
 
 ///|
+/// Copies the Java array, from index `start`, into all of `buf`
+/// (`GetBooleanArrayRegion`; a critical section for large in-bounds copies).
 pub fn boolean_array_get(array_obj : JObject, start : Int, buf : Bytes) -> Unit {
   ignore(jni_array_region(array_obj, 0, start, buf, buf.length(), 0))
 }
 
 ///|
+/// Copies all of `buf` into the Java array from index `start`
+/// (`SetBooleanArrayRegion`; a critical section for large in-bounds copies).
 pub fn boolean_array_set(array_obj : JObject, start : Int, buf : Bytes) -> Unit {
   ignore(jni_array_region(array_obj, 0, start, buf, buf.length(), 1))
 }
 
 ///|
+/// Copies the Java array, from index `start`, into all of `buf`
+/// (`GetByteArrayRegion`; a critical section for large in-bounds copies).
 pub fn byte_array_get(array_obj : JObject, start : Int, buf : Bytes) -> Unit {
   ignore(jni_array_region(array_obj, 1, start, buf, buf.length(), 0))
 }
 
 ///|
+/// Copies all of `buf` into the Java array from index `start`
+/// (`SetByteArrayRegion`; a critical section for large in-bounds copies).
 pub fn byte_array_set(array_obj : JObject, start : Int, buf : Bytes) -> Unit {
   ignore(jni_array_region(array_obj, 1, start, buf, buf.length(), 1))
 }
 
 ///|
+/// Copies the Java array, from index `start`, into all of `buf`
+/// (`GetCharArrayRegion`; a critical section for large in-bounds copies).
 pub fn char_array_get(
   array_obj : JObject,
   start : Int,
@@ -194,6 +213,8 @@ pub fn char_array_get(
 }
 
 ///|
+/// Copies all of `buf` into the Java array from index `start`
+/// (`SetCharArrayRegion`; a critical section for large in-bounds copies).
 pub fn char_array_set(
   array_obj : JObject,
   start : Int,
@@ -203,6 +224,8 @@ pub fn char_array_set(
 }
 
 ///|
+/// Copies the Java array, from index `start`, into all of `buf`
+/// (`GetShortArrayRegion`; a critical section for large in-bounds copies).
 pub fn short_array_get(
   array_obj : JObject,
   start : Int,
@@ -212,6 +235,8 @@ pub fn short_array_get(
 }
 
 ///|
+/// Copies all of `buf` into the Java array from index `start`
+/// (`SetShortArrayRegion`; a critical section for large in-bounds copies).
 pub fn short_array_set(
   array_obj : JObject,
   start : Int,
@@ -221,16 +246,22 @@ pub fn short_array_set(
 }
 
 ///|
+/// Copies the Java array, from index `start`, into all of `buf`
+/// (`GetIntArrayRegion`; a critical section for large in-bounds copies).
 pub fn int_array_get(array_obj : JObject, start : Int, buf : FixedArray[Int]) -> Unit {
   ignore(jni_array_region_i32(array_obj, 4, start, buf, buf.length(), 0))
 }
 
 ///|
+/// Copies all of `buf` into the Java array from index `start`
+/// (`SetIntArrayRegion`; a critical section for large in-bounds copies).
 pub fn int_array_set(array_obj : JObject, start : Int, buf : FixedArray[Int]) -> Unit {
   ignore(jni_array_region_i32(array_obj, 4, start, buf, buf.length(), 1))
 }
 
 ///|
+/// Copies the Java array, from index `start`, into all of `buf`
+/// (`GetLongArrayRegion`; a critical section for large in-bounds copies).
 pub fn long_array_get(
   array_obj : JObject,
   start : Int,
@@ -240,6 +271,8 @@ pub fn long_array_get(
 }
 
 ///|
+/// Copies all of `buf` into the Java array from index `start`
+/// (`SetLongArrayRegion`; a critical section for large in-bounds copies).
 pub fn long_array_set(
   array_obj : JObject,
   start : Int,
@@ -249,6 +282,8 @@ pub fn long_array_set(
 }
 
 ///|
+/// Copies the Java array, from index `start`, into all of `buf`
+/// (`GetFloatArrayRegion`; a critical section for large in-bounds copies).
 pub fn float_array_get(
   array_obj : JObject,
   start : Int,
@@ -258,6 +293,8 @@ pub fn float_array_get(
 }
 
 ///|
+/// Copies all of `buf` into the Java array from index `start`
+/// (`SetFloatArrayRegion`; a critical section for large in-bounds copies).
 pub fn float_array_set(
   array_obj : JObject,
   start : Int,
@@ -267,6 +304,8 @@ pub fn float_array_set(
 }
 
 ///|
+/// Copies the Java array, from index `start`, into all of `buf`
+/// (`GetDoubleArrayRegion`; a critical section for large in-bounds copies).
 pub fn double_array_get(
   array_obj : JObject,
   start : Int,
@@ -276,6 +315,8 @@ pub fn double_array_get(
 }
 
 ///|
+/// Copies all of `buf` into the Java array from index `start`
+/// (`SetDoubleArrayRegion`; a critical section for large in-bounds copies).
 pub fn double_array_set(
   array_obj : JObject,
   start : Int,
@@ -285,6 +326,7 @@ pub fn double_array_set(
 }
 
 ///|
+/// `NewObjectArray(len, cls, init)`. Prefer `JObjectArray::make`.
 pub fn new_object_array(cls : JObject, len : Int, init : JObject?) -> JObject? {
   let init_obj = match init {
     Some(obj) => obj
@@ -297,11 +339,13 @@ pub fn new_object_array(cls : JObject, len : Int, init : JObject?) -> JObject? {
 }
 
 ///|
+/// `GetObjectArrayElement(array_obj, index)`. Prefer `JObjectArray` indexing.
 pub fn object_array_get(array_obj : JObject, index : Int) -> JObject? {
   adopt_object(jni_object_array_get(array_obj, index))
 }
 
 ///|
+/// `SetObjectArrayElement(array_obj, index, value)`. Prefer `JObjectArray` indexing.
 pub fn object_array_set(array_obj : JObject, index : Int, value : JObject?) -> Unit {
   match value {
     Some(obj) => {

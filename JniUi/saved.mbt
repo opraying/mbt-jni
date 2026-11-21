@@ -10,21 +10,29 @@ priv enum Slot {
 let saved_slots : @ref.Ref[Array[Slot]] = @ref.Ref([])
 
 ///|
+/// Saves `slot` under `key` in `onSaveInstanceState` and restores it before
+/// the activity `on_create` callback. Call it once per slot, at init time.
 pub fn saved_string(key : String, slot : @ref.Ref[String]) -> Unit {
   saved_slots.val.push(Str(key, slot))
 }
 
 ///|
+/// Saves `slot` under `key` in `onSaveInstanceState` and restores it before
+/// the activity `on_create` callback. Call it once per slot, at init time.
 pub fn saved_int(key : String, slot : @ref.Ref[Int]) -> Unit {
   saved_slots.val.push(Int(key, slot))
 }
 
 ///|
+/// Saves `slot` under `key` in `onSaveInstanceState` and restores it before
+/// the activity `on_create` callback. Call it once per slot, at init time.
 pub fn saved_bool(key : String, slot : @ref.Ref[Bool]) -> Unit {
   saved_slots.val.push(Bool(key, slot))
 }
 
 ///|
+/// Saves `slot` under `key` in `onSaveInstanceState` and restores it before
+/// the activity `on_create` callback. Call it once per slot, at init time.
 pub fn saved_double(key : String, slot : @ref.Ref[Double]) -> Unit {
   saved_slots.val.push(Double(key, slot))
 }

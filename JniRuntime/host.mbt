@@ -6,6 +6,7 @@
 /// There is no Java source for it.
 
 ///|
+/// Activity lifecycle callbacks for `app`. `@AndroidApp.life` builds one with labelled defaults.
 pub struct Life {
   on_create : (JObject) -> Unit
   on_start : (JObject) -> Unit
@@ -18,11 +19,13 @@ pub struct Life {
 }
 
 ///|
+/// A lifecycle callback that does nothing.
 pub fn noop_activity(_activity : JObject) -> Unit {
   ()
 }
 
 ///|
+/// A `Life` from positional callbacks. `@AndroidApp.life` has labelled defaults.
 pub fn life(
   on_create : (JObject) -> Unit,
   on_start : (JObject) -> Unit,
@@ -91,6 +94,7 @@ fn fire_life() -> Unit {
 }
 
 ///|
+/// Installs `life` as the process-wide `MbtActivity` callbacks.
 pub fn app(life : Life) -> Unit {
   life_box.val = Some({ life, })
   jni_set_life(fn(call) { call() }, fire_life)
@@ -113,6 +117,7 @@ extern "C" fn jni_set_life(
 extern "C" fn jni_host_handles() -> Int = "jni_host_handles"
 
 ///|
+/// Pinned host closures (lifecycle, adapters). For leak tests.
 pub fn host_handles() -> Int {
   jni_host_handles()
 }
@@ -147,6 +152,8 @@ fn fire_adapter(box : AdapterBox) -> Unit {
 }
 
 ///|
+/// A `mbt.runtime.MbtAdapter` (an `android.widget.BaseAdapter`) that calls these closures.
+/// Free it with `release_adapter`.
 pub fn base_adapter(
   get_count : () -> Int,
   get_item : (Int) -> JObject?,
@@ -200,6 +207,7 @@ extern "C" fn jni_pin_adapter(
 extern "C" fn jni_new_adapter(handle : Int64) -> NullableObject = "jni_new_adapter"
 
 ///|
+/// Unpins the closures of an adapter from `base_adapter`.
 pub fn release_adapter(adapter : JObject) -> Unit {
   jni_release_adapter(adapter)
 }

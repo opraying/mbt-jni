@@ -251,26 +251,33 @@ fn adopt_if_ok(raw : NullableObject) -> JObject? {
 }
 
 ///|
+/// The class with NUL-terminated, slash-separated binary name `name`
+/// (`b"java/lang/String\x00"`). `FindClass` first, then the app class loader.
+/// Aborts when the class is absent.
 pub fn find_class(name : Bytes) -> JObject? {
   adopt_if_ok(jni_find_class(bound_env(), name))
 }
 
 ///|
+/// `GetObjectClass(obj)`.
 pub fn get_object_class(obj : JObject) -> JObject? {
   adopt_if_ok(jni_get_object_class(bound_env(), obj))
 }
 
 ///|
+/// `GetMethodID(cls, name, sig)`. Prefer `MemberCell`, which caches the id.
 pub fn get_method(cls : JObject, name : Bytes, sig : Bytes) -> JMethod {
   jni_get_method(bound_env(), cls, name, sig)
 }
 
 ///|
+/// `NewStringUTF` from Modified UTF-8 bytes. Use `jstring` for a MoonBit `String`.
 pub fn new_string(bytes : Bytes) -> JObject? {
   adopt_if_ok(jni_new_string_utf(bound_env(), bytes))
 }
 
 ///|
+/// `GetStaticMethodID(cls, name, sig)`. Prefer `MemberCell`, which caches the id.
 pub fn get_static_method(cls : JObject, name : Bytes, sig : Bytes) -> JMethod {
   jni_get_static_method(bound_env(), cls, name, sig)
 }
@@ -281,61 +288,73 @@ fn arg_count(args : Args) -> Int {
 }
 
 ///|
+/// `CallVoidMethodA` on `recv`. Prefer a generated binding or `MemberCell`.
 pub fn call_void(recv : JObject, mid : JMethod, args : Args) -> Unit {
   jni_invoke_void(recv, mid, arg_count(args), args.slots())
 }
 
 ///|
+/// `CallObjectMethodA` on `recv`. Prefer a generated binding or `MemberCell`.
 pub fn call_obj(recv : JObject, mid : JMethod, args : Args) -> JObject? {
   adopt_if_ok(jni_invoke_obj(recv, mid, arg_count(args), args.slots()))
 }
 
 ///|
+/// `CallBooleanMethodA` on `recv`. Prefer a generated binding or `MemberCell`.
 pub fn call_bool(recv : JObject, mid : JMethod, args : Args) -> Bool {
   jni_invoke_bool(recv, mid, arg_count(args), args.slots()) != 0
 }
 
 ///|
+/// `CallByteMethodA` on `recv`. Prefer a generated binding or `MemberCell`.
 pub fn call_byte(recv : JObject, mid : JMethod, args : Args) -> Byte {
   jni_invoke_byte(recv, mid, arg_count(args), args.slots()).to_byte()
 }
 
 ///|
+/// `CallCharMethodA` on `recv`. Prefer a generated binding or `MemberCell`.
 pub fn call_char(recv : JObject, mid : JMethod, args : Args) -> UInt16 {
   jni_invoke_char(recv, mid, arg_count(args), args.slots()).to_uint16()
 }
 
 ///|
+/// `CallShortMethodA` on `recv`. Prefer a generated binding or `MemberCell`.
 pub fn call_i16(recv : JObject, mid : JMethod, args : Args) -> Int16 {
   Int16::from_int(jni_invoke_i16(recv, mid, arg_count(args), args.slots()))
 }
 
 ///|
+/// `CallIntMethodA` on `recv`. Prefer a generated binding or `MemberCell`.
 pub fn call_i32(recv : JObject, mid : JMethod, args : Args) -> Int {
   jni_invoke_i32(recv, mid, arg_count(args), args.slots())
 }
 
 ///|
+/// `CallLongMethodA` on `recv`. Prefer a generated binding or `MemberCell`.
 pub fn call_i64(recv : JObject, mid : JMethod, args : Args) -> Int64 {
   jni_invoke_i64(recv, mid, arg_count(args), args.slots())
 }
 
 ///|
+/// `CallFloatMethodA` on `recv`. Prefer a generated binding or `MemberCell`.
 pub fn call_f32(recv : JObject, mid : JMethod, args : Args) -> Float {
   jni_invoke_f32(recv, mid, arg_count(args), args.slots())
 }
 
 ///|
+/// `CallDoubleMethodA` on `recv`. Prefer a generated binding or `MemberCell`.
 pub fn call_f64(recv : JObject, mid : JMethod, args : Args) -> Double {
   jni_invoke_f64(recv, mid, arg_count(args), args.slots())
 }
 
 ///|
+/// `CallStaticVoidMethodA` on class `cls`. Prefer a generated binding or `MemberCell`.
 pub fn call_static_void(cls : JObject, mid : JMethod, args : Args) -> Unit {
   jni_invoke_static_void(jni_handle(cls), mid, arg_count(args), args.slots())
 }
 
 ///|
+/// `CallStaticObjectMethodA` on class `cls`. Prefer a generated binding or `MemberCell`.
 pub fn call_static_obj(cls : JObject, mid : JMethod, args : Args) -> JObject? {
   adopt_if_ok(
     jni_invoke_static_obj(jni_handle(cls), mid, arg_count(args), args.slots()),
@@ -343,21 +362,25 @@ pub fn call_static_obj(cls : JObject, mid : JMethod, args : Args) -> JObject? {
 }
 
 ///|
+/// `CallStaticBooleanMethodA` on class `cls`. Prefer a generated binding or `MemberCell`.
 pub fn call_static_bool(cls : JObject, mid : JMethod, args : Args) -> Bool {
   jni_invoke_static_bool(jni_handle(cls), mid, arg_count(args), args.slots()) != 0
 }
 
 ///|
+/// `CallStaticByteMethodA` on class `cls`. Prefer a generated binding or `MemberCell`.
 pub fn call_static_byte(cls : JObject, mid : JMethod, args : Args) -> Byte {
   jni_invoke_static_byte(jni_handle(cls), mid, arg_count(args), args.slots()).to_byte()
 }
 
 ///|
+/// `CallStaticCharMethodA` on class `cls`. Prefer a generated binding or `MemberCell`.
 pub fn call_static_char(cls : JObject, mid : JMethod, args : Args) -> UInt16 {
   jni_invoke_static_char(jni_handle(cls), mid, arg_count(args), args.slots()).to_uint16()
 }
 
 ///|
+/// `CallStaticShortMethodA` on class `cls`. Prefer a generated binding or `MemberCell`.
 pub fn call_static_i16(cls : JObject, mid : JMethod, args : Args) -> Int16 {
   Int16::from_int(
     jni_invoke_static_i16(jni_handle(cls), mid, arg_count(args), args.slots()),
@@ -365,26 +388,31 @@ pub fn call_static_i16(cls : JObject, mid : JMethod, args : Args) -> Int16 {
 }
 
 ///|
+/// `CallStaticIntMethodA` on class `cls`. Prefer a generated binding or `MemberCell`.
 pub fn call_static_i32(cls : JObject, mid : JMethod, args : Args) -> Int {
   jni_invoke_static_i32(jni_handle(cls), mid, arg_count(args), args.slots())
 }
 
 ///|
+/// `CallStaticLongMethodA` on class `cls`. Prefer a generated binding or `MemberCell`.
 pub fn call_static_i64(cls : JObject, mid : JMethod, args : Args) -> Int64 {
   jni_invoke_static_i64(jni_handle(cls), mid, arg_count(args), args.slots())
 }
 
 ///|
+/// `CallStaticFloatMethodA` on class `cls`. Prefer a generated binding or `MemberCell`.
 pub fn call_static_f32(cls : JObject, mid : JMethod, args : Args) -> Float {
   jni_invoke_static_f32(jni_handle(cls), mid, arg_count(args), args.slots())
 }
 
 ///|
+/// `CallStaticDoubleMethodA` on class `cls`. Prefer a generated binding or `MemberCell`.
 pub fn call_static_f64(cls : JObject, mid : JMethod, args : Args) -> Double {
   jni_invoke_static_f64(jni_handle(cls), mid, arg_count(args), args.slots())
 }
 
 ///|
+/// `NewObjectA(cls, mid, args)`.
 pub fn new_object(cls : JObject, mid : JMethod, args : Args) -> JObject? {
   adopt_if_ok(jni_invoke_new(jni_handle(cls), mid, arg_count(args), args.slots()))
 }

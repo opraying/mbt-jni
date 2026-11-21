@@ -1,9 +1,11 @@
+///|
 /// A mounted tree. `rerender` diffs `next` against the tree from the last call.
 pub struct Mount {
   activity : @AndroidApp.Activity
   current : @ref.Ref[Host?]
 }
 
+///|
 priv struct ListBox {
   count : @ref.Ref[Int]
   key_fn : @ref.Ref[(Int) -> String]
@@ -11,6 +13,7 @@ priv struct ListBox {
   adapter : @AndroidWidget.BaseAdapter
 }
 
+///|
 struct Host {
   key : String
   tag : Int
@@ -35,6 +38,7 @@ fn[T] frame(body : () -> T) -> T {
 }
 
 ///|
+/// Builds `tree` and makes it the content view of `activity`.
 pub fn mount(activity : @AndroidApp.Activity, tree : Node) -> Mount {
   let built = frame(fn() { build(activity, tree, 0, true) })
   activity.set_content_view(built.view)
@@ -42,6 +46,7 @@ pub fn mount(activity : @AndroidApp.Activity, tree : Node) -> Mount {
 }
 
 ///|
+/// Diffs `tree` against the last tree and updates the views in place.
 pub fn Mount::rerender(self : Mount, tree : Node) -> Unit {
   match self.current.val {
     None => {
@@ -495,6 +500,7 @@ fn release_host(host : Host) -> Unit {
 }
 
 ///|
+/// Item count of the list at root child `index`, or `-1` if it is not a list.
 pub fn Mount::list_count_at(self : Mount, index : Int) -> Int {
   match self.current.val {
     None => -1
@@ -515,6 +521,7 @@ pub fn Mount::list_count_at(self : Mount, index : Int) -> Int {
 }
 
 ///|
+/// Scrolls the list at root child `index` to `position`.
 pub fn Mount::scroll_list(self : Mount, index : Int, position : Int) -> Unit {
   match self.current.val {
     None => ()
@@ -529,6 +536,7 @@ pub fn Mount::scroll_list(self : Mount, index : Int, position : Int) -> Unit {
 }
 
 ///|
+/// Releases every view, adapter and callback of the tree.
 pub fn Mount::unmount(self : Mount) -> Unit {
   match self.current.val {
     None => ()

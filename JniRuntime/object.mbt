@@ -202,11 +202,13 @@ pub fn JLocal::promote(self : JLocal) -> JObject? {
 }
 
 ///|
+/// The null `jobject`, for passing `null` to C. Never call a method on it.
 pub fn null_object() -> JObject {
   jni_null_object()
 }
 
 ///|
+/// `None` for a null pointer, else the object.
 pub fn adopt_object(p : NullableObject) -> JObject? {
   if jni_is_null(p) != 0 {
     None

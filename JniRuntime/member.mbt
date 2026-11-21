@@ -92,6 +92,7 @@ pub fn member_available(
 }
 
 ///|
+/// Calls the method on `recv`. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_void(self : Member, recv : JObject, args : Args) -> Unit {
   if !self.live {
     return
@@ -100,6 +101,7 @@ pub fn Member::invoke_void(self : Member, recv : JObject, args : Args) -> Unit {
 }
 
 ///|
+/// Calls the method on `recv`. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_obj(self : Member, recv : JObject, args : Args) -> JObject? {
   if !self.live {
     return None
@@ -108,6 +110,7 @@ pub fn Member::invoke_obj(self : Member, recv : JObject, args : Args) -> JObject
 }
 
 ///|
+/// Calls the method on `recv`. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_bool(self : Member, recv : JObject, args : Args) -> Bool {
   if !self.live {
     return false
@@ -116,6 +119,7 @@ pub fn Member::invoke_bool(self : Member, recv : JObject, args : Args) -> Bool {
 }
 
 ///|
+/// Calls the method on `recv`. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_byte(self : Member, recv : JObject, args : Args) -> Byte {
   if !self.live {
     return b'\x00'
@@ -124,6 +128,7 @@ pub fn Member::invoke_byte(self : Member, recv : JObject, args : Args) -> Byte {
 }
 
 ///|
+/// Calls the method on `recv`. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_char(self : Member, recv : JObject, args : Args) -> UInt16 {
   if !self.live {
     return (0 : UInt16)
@@ -132,6 +137,7 @@ pub fn Member::invoke_char(self : Member, recv : JObject, args : Args) -> UInt16
 }
 
 ///|
+/// Calls the method on `recv`. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_i16(self : Member, recv : JObject, args : Args) -> Int16 {
   if !self.live {
     return Int16::from_int(0)
@@ -140,6 +146,7 @@ pub fn Member::invoke_i16(self : Member, recv : JObject, args : Args) -> Int16 {
 }
 
 ///|
+/// Calls the method on `recv`. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_i32(self : Member, recv : JObject, args : Args) -> Int {
   if !self.live {
     return 0
@@ -148,6 +155,7 @@ pub fn Member::invoke_i32(self : Member, recv : JObject, args : Args) -> Int {
 }
 
 ///|
+/// Calls the method on `recv`. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_i64(self : Member, recv : JObject, args : Args) -> Int64 {
   if !self.live {
     return 0L
@@ -156,6 +164,7 @@ pub fn Member::invoke_i64(self : Member, recv : JObject, args : Args) -> Int64 {
 }
 
 ///|
+/// Calls the method on `recv`. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_f32(self : Member, recv : JObject, args : Args) -> Float {
   if !self.live {
     return 0.0
@@ -164,6 +173,7 @@ pub fn Member::invoke_f32(self : Member, recv : JObject, args : Args) -> Float {
 }
 
 ///|
+/// Calls the method on `recv`. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_f64(self : Member, recv : JObject, args : Args) -> Double {
   if !self.live {
     return 0.0
@@ -181,6 +191,7 @@ fn Member::static_class(self : Member) -> JObject? {
 }
 
 ///|
+/// Calls the static method. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_static_void(self : Member, args : Args) -> Unit {
   match self.static_class() {
     None => ()
@@ -189,6 +200,7 @@ pub fn Member::invoke_static_void(self : Member, args : Args) -> Unit {
 }
 
 ///|
+/// Calls the static method. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_static_obj(self : Member, args : Args) -> JObject? {
   match self.static_class() {
     None => None
@@ -197,6 +209,7 @@ pub fn Member::invoke_static_obj(self : Member, args : Args) -> JObject? {
 }
 
 ///|
+/// Calls the static method. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_static_bool(self : Member, args : Args) -> Bool {
   match self.static_class() {
     None => false
@@ -205,6 +218,7 @@ pub fn Member::invoke_static_bool(self : Member, args : Args) -> Bool {
 }
 
 ///|
+/// Calls the static method. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_static_byte(self : Member, args : Args) -> Byte {
   match self.static_class() {
     None => b'\x00'
@@ -213,6 +227,7 @@ pub fn Member::invoke_static_byte(self : Member, args : Args) -> Byte {
 }
 
 ///|
+/// Calls the static method. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_static_char(self : Member, args : Args) -> UInt16 {
   match self.static_class() {
     None => (0 : UInt16)
@@ -221,6 +236,7 @@ pub fn Member::invoke_static_char(self : Member, args : Args) -> UInt16 {
 }
 
 ///|
+/// Calls the static method. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_static_i16(self : Member, args : Args) -> Int16 {
   match self.static_class() {
     None => Int16::from_int(0)
@@ -229,6 +245,7 @@ pub fn Member::invoke_static_i16(self : Member, args : Args) -> Int16 {
 }
 
 ///|
+/// Calls the static method. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_static_i32(self : Member, args : Args) -> Int {
   match self.static_class() {
     None => 0
@@ -237,6 +254,7 @@ pub fn Member::invoke_static_i32(self : Member, args : Args) -> Int {
 }
 
 ///|
+/// Calls the static method. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_static_i64(self : Member, args : Args) -> Int64 {
   match self.static_class() {
     None => 0L
@@ -245,6 +263,7 @@ pub fn Member::invoke_static_i64(self : Member, args : Args) -> Int64 {
 }
 
 ///|
+/// Calls the static method. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_static_f32(self : Member, args : Args) -> Float {
   match self.static_class() {
     None => 0.0
@@ -253,6 +272,7 @@ pub fn Member::invoke_static_f32(self : Member, args : Args) -> Float {
 }
 
 ///|
+/// Calls the static method. Returns the zero value (or `None`) when the member is absent.
 pub fn Member::invoke_static_f64(self : Member, args : Args) -> Double {
   match self.static_class() {
     None => 0.0
@@ -261,6 +281,7 @@ pub fn Member::invoke_static_f64(self : Member, args : Args) -> Double {
 }
 
 ///|
+/// Calls the constructor. `None` when the member is absent.
 pub fn Member::invoke_new(self : Member, args : Args) -> JObject? {
   match self.static_class() {
     None => None
@@ -286,6 +307,7 @@ pub struct MemberCell {
 }
 
 ///|
+/// A method cell that resolves on first use. A missing method aborts with its owner, name and signature.
 pub fn MemberCell::make(
   owner : Bytes,
   name : Bytes,
@@ -336,6 +358,7 @@ pub fn MemberCell::borrow_args(self : MemberCell, n : Int) -> Args {
 }
 
 ///|
+/// Ends the scope opened by `borrow_args`.
 pub fn MemberCell::release_args(self : MemberCell) -> Unit {
   if self.depth > 0 {
     self.depth = self.depth - 1
@@ -362,6 +385,7 @@ fn MemberCell::ensure(self : MemberCell) -> Unit {
 extern "C" fn jni_null_object() -> JObject = "jni_null_object"
 
 ///|
+/// Resolves the method id on first use, then `CallVoidMethodA` on `recv`.
 pub fn MemberCell::invoke_void(self : MemberCell, recv : JObject, args : Args) -> Unit {
   if !self.ready {
     self.ensure()
@@ -370,6 +394,7 @@ pub fn MemberCell::invoke_void(self : MemberCell, recv : JObject, args : Args) -
 }
 
 ///|
+/// Resolves the method id on first use, then `CallObjectMethodA` on `recv`.
 pub fn MemberCell::invoke_obj(self : MemberCell, recv : JObject, args : Args) -> JObject? {
   if !self.ready {
     self.ensure()
@@ -378,6 +403,7 @@ pub fn MemberCell::invoke_obj(self : MemberCell, recv : JObject, args : Args) ->
 }
 
 ///|
+/// Resolves the method id on first use, then `CallBooleanMethodA` on `recv`.
 pub fn MemberCell::invoke_bool(self : MemberCell, recv : JObject, args : Args) -> Bool {
   if !self.ready {
     self.ensure()
@@ -386,6 +412,7 @@ pub fn MemberCell::invoke_bool(self : MemberCell, recv : JObject, args : Args) -
 }
 
 ///|
+/// Resolves the method id on first use, then `CallByteMethodA` on `recv`.
 pub fn MemberCell::invoke_byte(self : MemberCell, recv : JObject, args : Args) -> Byte {
   if !self.ready {
     self.ensure()
@@ -394,6 +421,7 @@ pub fn MemberCell::invoke_byte(self : MemberCell, recv : JObject, args : Args) -
 }
 
 ///|
+/// Resolves the method id on first use, then `CallCharMethodA` on `recv`.
 pub fn MemberCell::invoke_char(self : MemberCell, recv : JObject, args : Args) -> UInt16 {
   if !self.ready {
     self.ensure()
@@ -402,6 +430,7 @@ pub fn MemberCell::invoke_char(self : MemberCell, recv : JObject, args : Args) -
 }
 
 ///|
+/// Resolves the method id on first use, then `CallShortMethodA` on `recv`.
 pub fn MemberCell::invoke_i16(self : MemberCell, recv : JObject, args : Args) -> Int16 {
   if !self.ready {
     self.ensure()
@@ -410,6 +439,7 @@ pub fn MemberCell::invoke_i16(self : MemberCell, recv : JObject, args : Args) ->
 }
 
 ///|
+/// Resolves the method id on first use, then `CallIntMethodA` on `recv`.
 pub fn MemberCell::invoke_i32(self : MemberCell, recv : JObject, args : Args) -> Int {
   if !self.ready {
     self.ensure()
@@ -418,6 +448,7 @@ pub fn MemberCell::invoke_i32(self : MemberCell, recv : JObject, args : Args) ->
 }
 
 ///|
+/// Resolves the method id on first use, then `CallLongMethodA` on `recv`.
 pub fn MemberCell::invoke_i64(self : MemberCell, recv : JObject, args : Args) -> Int64 {
   if !self.ready {
     self.ensure()
@@ -426,6 +457,7 @@ pub fn MemberCell::invoke_i64(self : MemberCell, recv : JObject, args : Args) ->
 }
 
 ///|
+/// Resolves the method id on first use, then `CallFloatMethodA` on `recv`.
 pub fn MemberCell::invoke_f32(self : MemberCell, recv : JObject, args : Args) -> Float {
   if !self.ready {
     self.ensure()
@@ -434,6 +466,7 @@ pub fn MemberCell::invoke_f32(self : MemberCell, recv : JObject, args : Args) ->
 }
 
 ///|
+/// Resolves the method id on first use, then `CallDoubleMethodA` on `recv`.
 pub fn MemberCell::invoke_f64(self : MemberCell, recv : JObject, args : Args) -> Double {
   if !self.ready {
     self.ensure()
@@ -442,6 +475,7 @@ pub fn MemberCell::invoke_f64(self : MemberCell, recv : JObject, args : Args) ->
 }
 
 ///|
+/// Resolves the class and method id on first use, then `CallStaticVoidMethodA`.
 pub fn MemberCell::invoke_static_void(self : MemberCell, args : Args) -> Unit {
   if !self.ready {
     self.ensure()
@@ -450,6 +484,7 @@ pub fn MemberCell::invoke_static_void(self : MemberCell, args : Args) -> Unit {
 }
 
 ///|
+/// Resolves the class and method id on first use, then `CallStaticObjectMethodA`.
 pub fn MemberCell::invoke_static_obj(self : MemberCell, args : Args) -> JObject? {
   if !self.ready {
     self.ensure()
@@ -477,6 +512,7 @@ extern "C" fn jni_invoke_static_local(
 ) -> JLocal = "jni_invoke_static_local"
 
 ///|
+/// Resolves the class and method id on first use, then `CallStaticBooleanMethodA`.
 pub fn MemberCell::invoke_static_bool(self : MemberCell, args : Args) -> Bool {
   if !self.ready {
     self.ensure()
@@ -485,6 +521,7 @@ pub fn MemberCell::invoke_static_bool(self : MemberCell, args : Args) -> Bool {
 }
 
 ///|
+/// Resolves the class and method id on first use, then `CallStaticByteMethodA`.
 pub fn MemberCell::invoke_static_byte(self : MemberCell, args : Args) -> Byte {
   if !self.ready {
     self.ensure()
@@ -493,6 +530,7 @@ pub fn MemberCell::invoke_static_byte(self : MemberCell, args : Args) -> Byte {
 }
 
 ///|
+/// Resolves the class and method id on first use, then `CallStaticCharMethodA`.
 pub fn MemberCell::invoke_static_char(self : MemberCell, args : Args) -> UInt16 {
   if !self.ready {
     self.ensure()
@@ -501,6 +539,7 @@ pub fn MemberCell::invoke_static_char(self : MemberCell, args : Args) -> UInt16 
 }
 
 ///|
+/// Resolves the class and method id on first use, then `CallStaticShortMethodA`.
 pub fn MemberCell::invoke_static_i16(self : MemberCell, args : Args) -> Int16 {
   if !self.ready {
     self.ensure()
@@ -509,6 +548,7 @@ pub fn MemberCell::invoke_static_i16(self : MemberCell, args : Args) -> Int16 {
 }
 
 ///|
+/// Resolves the class and method id on first use, then `CallStaticIntMethodA`.
 pub fn MemberCell::invoke_static_i32(self : MemberCell, args : Args) -> Int {
   if !self.ready {
     self.ensure()
@@ -517,6 +557,7 @@ pub fn MemberCell::invoke_static_i32(self : MemberCell, args : Args) -> Int {
 }
 
 ///|
+/// Resolves the class and method id on first use, then `CallStaticFloatMethodA`.
 pub fn MemberCell::invoke_static_f32(self : MemberCell, args : Args) -> Float {
   if !self.ready {
     self.ensure()
@@ -525,6 +566,7 @@ pub fn MemberCell::invoke_static_f32(self : MemberCell, args : Args) -> Float {
 }
 
 ///|
+/// Resolves the class and method id on first use, then `CallStaticDoubleMethodA`.
 pub fn MemberCell::invoke_static_f64(self : MemberCell, args : Args) -> Double {
   if !self.ready {
     self.ensure()
@@ -533,6 +575,7 @@ pub fn MemberCell::invoke_static_f64(self : MemberCell, args : Args) -> Double {
 }
 
 ///|
+/// Resolves the class and method id on first use, then `CallStaticLongMethodA`.
 pub fn MemberCell::invoke_static_i64(self : MemberCell, args : Args) -> Int64 {
   if !self.ready {
     self.ensure()
@@ -541,6 +584,7 @@ pub fn MemberCell::invoke_static_i64(self : MemberCell, args : Args) -> Int64 {
 }
 
 ///|
+/// Resolves the class and constructor id on first use, then `NewObjectA`.
 pub fn MemberCell::invoke_new(self : MemberCell, args : Args) -> JObject? {
   if !self.ready {
     self.ensure()

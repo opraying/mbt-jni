@@ -30,11 +30,13 @@ extern "C" fn jni_call_box_disarm(box : CallBox) -> Unit = "jni_call_box_disarm"
 pub extern "C" fn CallBox::complete(box : CallBox) -> Unit = "jni_call_box_complete"
 
 ///|
+/// A box that is not complete yet.
 pub fn CallBox::new() -> CallBox {
   jni_call_box_new()
 }
 
 ///|
+/// True once `complete` has run.
 pub fn CallBox::is_ready(self : CallBox) -> Bool {
   jni_call_box_is_ready(self) != 0
 }

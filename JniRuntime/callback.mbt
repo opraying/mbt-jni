@@ -237,11 +237,13 @@ extern "C" fn jni_weak_new(obj : JObject) -> JWeak = "jni_weak_new"
 extern "C" fn jni_weak_upgrade(weak : JWeak) -> NullableObject = "jni_weak_upgrade"
 
 ///|
+/// `NewWeakGlobalRef(obj)`.
 pub fn JWeak::new(obj : JObject) -> JWeak {
   jni_weak_new(obj)
 }
 
 ///|
+/// A strong reference, or `None` once the referent is collected.
 pub fn JWeak::upgrade(self : JWeak) -> JObject? {
   adopt_object(jni_weak_upgrade(self))
 }
@@ -251,6 +253,7 @@ pub fn JWeak::upgrade(self : JWeak) -> JObject? {
 extern "C" fn jni_weak_cleared(weak : JWeak) -> Int = "jni_weak_cleared"
 
 ///|
+/// True once the referent of `weak` is collected.
 pub fn weak_cleared(weak : JWeak) -> Bool {
   jni_weak_cleared(weak) != 0
 }
@@ -259,11 +262,13 @@ pub fn weak_cleared(weak : JWeak) -> Bool {
 extern "C" fn jni_live_globals() -> Int = "jni_live_globals"
 
 ///|
+/// Live callback handlers. For leak tests.
 pub fn handler_count() -> Int {
   jni_handler_count()
 }
 
 ///|
+/// Global refs this runtime holds. For leak tests.
 pub fn live_globals() -> Int {
   jni_live_globals()
 }

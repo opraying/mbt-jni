@@ -11,6 +11,7 @@ pub fn call_count() -> Int {
 }
 
 ///|
+/// Zeroes the JNI call counter read by `call_count`.
 pub fn call_reset() -> Unit {
   jni_call_reset()
 }
