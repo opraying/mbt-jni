@@ -38,6 +38,7 @@ pub fn emit_declared(
   config : TransConfig,
   pnames : ParamIndex,
 ) -> String {
+  set_gen_index(index)
   match resolve_class(index, api, binary, config) {
     None => ""
     Some(ir) => {
@@ -64,7 +65,7 @@ pub fn emit_declared(
       }
       emit_ir(filtered, config, pnames, false, []) +
       emit_forwards(index, api, ir, config, pnames) +
-      emit_iteration(ir) +
+      emit_iteration(ir, config) +
       emit_sam(ir, config, pnames)
     }
   }
@@ -112,11 +113,15 @@ fn emit_forwards(
     f = f + 1
   }
   if !has_cast {
+    let own_vars = class_vars(ir.binary)
+    let (_, full) = gen_parts(ir.binary, ir.moon_name)
+    let w = if own_vars.contains("T") { "W" } else { "T" }
+    let extra = if own_vars.length() == 0 { "" } else { ", " + own_vars.join(", ") }
     buf.write_string(
-      "pub fn[T : @JniRuntime.JavaObject] " +
+      "pub fn[" + w + " : @JniRuntime.JavaObject" + extra + "] " +
       ir.moon_name +
-      "::cast(obj : T) -> " +
-      ir.moon_name +
+      "::cast(obj : " + w + ") -> " +
+      full +
       "? {\n  @JniRuntime.cast(obj.as_jobject())\n}\n\n",
     )
     used.push("cast")
@@ -136,7 +141,7 @@ fn emit_forwards(
       qual_trait(meth.declared, config, pkg) != "" {
       let call_name = parent_moon_name(index, api, config, meth)
       if call_name != "" && !list_has(used, call_name) && forward_visible(meth, config, pkg, pnames) {
-        buf.write_string(emit_forward(ir.moon_name, call_name, meth, config, pkg, pnames))
+        buf.write_string(emit_forward(ir.moon_name, ir.binary, call_name, meth, config, pkg, pnames))
         used.push(call_name)
       }
     }
@@ -151,7 +156,7 @@ fn emit_forwards(
 /// so `for x in list.iter()` / `for k, v in map` work. One JNI call per
 /// step through `JniRuntime` interface cells. Skipped when the class already
 /// has a Java method mapped to that name.
-fn emit_iteration(ir : ClassIr) -> String {
+fn emit_iteration(ir : ClassIr, config : TransConfig) -> String {
   let is_a = fn(binary : String) { ir.binary == binary || list_has(ir.ancestors, binary) }
   let taken = fn(name : String) {
     for meth in ir.methods {
@@ -162,37 +167,81 @@ fn emit_iteration(ir : ClassIr) -> String {
     false
   }
   let ty = ir.moon_name
+  let pkg = binary_package(ir.binary)
+  let (clause_vars, full) = gen_parts(ir.binary, ty)
+  ignore(clause_vars)
+  let own_moon = class_vars(ir.binary)
+  // Element type of a generic supertype variable, seen from this class.
+  let elem = fn(sup : String, var_index : Int) -> Bound {
+    let vars = class_gen(sup).tparams
+    if var_index >= vars.length() {
+      return bound_erased()
+    }
+    let env = inherited_env(ir.binary, sup, config, pkg)
+    match env.get(vars[var_index]) {
+      Some(b) => b
+      None => bound_erased()
+    }
+  }
+  let clause_for = fn(bounds : Array[Bound]) -> String {
+    if own_moon.length() == 0 {
+      return ""
+    }
+    let parts = own_moon.map(v => if bounds.iter().any(b => b.moon_var == Some(v)) {
+      v + " : @JniRuntime.JavaObject"
+    } else {
+      v
+    })
+    "[" + parts.join(", ") + "]"
+  }
+  let conv = fn(b : Bound) -> String {
+    if b.path == "@JniRuntime.JObject" {
+      ""
+    } else {
+      ".map(fn(o) {\n    match o {\n      None => None\n      Some(x) => Some(" + b.path +
+      "::from_jobject(x))\n    }\n  })"
+    }
+  }
   let buf = StringBuilder()
   let one = if is_a("java/lang/Iterable") {
-    Some(("java.lang.Iterable", "java_iterable_iter", "Calls `iterator()` once, then"))
+    Some(("java/lang/Iterable", "java.lang.Iterable", "java_iterable_iter", "Calls `iterator()` once, then"))
   } else if is_a("java/util/Iterator") {
-    Some(("java.util.Iterator", "java_iterator_iter", "Consumes this iterator:"))
+    Some(("java/util/Iterator", "java.util.Iterator", "java_iterator_iter", "Consumes this iterator:"))
   } else if is_a("java/util/Enumeration") {
-    Some(("java.util.Enumeration", "java_enumeration_iter", "Consumes this enumeration:"))
+    Some(("java/util/Enumeration", "java.util.Enumeration", "java_enumeration_iter", "Consumes this enumeration:"))
   } else {
     None
   }
   match one {
-    Some((java, helper, lead)) if !taken("iter") => {
+    Some((sup, java, helper, lead)) if !taken("iter") => {
+      let b = elem(sup, 0)
       buf.write_string("/// Iterate this `" + java + "` with MoonBit `Iter`.\n")
       buf.write_string(
         "/// " + lead + " one JNI call per `hasNext`/`next`. Elements are\n",
       )
+      buf.write_string("/// `" + b.ty + "?` (`None` for Java `null`).\n")
       buf.write_string(
-        "/// `JObject?` (`None` for Java `null`); wrap with `T::from_jobject` or\n/// `@JniRuntime.cast`.\n",
-      )
-      buf.write_string(
-        "pub fn " + ty + "::iter(self : " + ty + ") -> Iter[@JniRuntime.JObject?] {\n  @JniRuntime." +
-        helper + "(self.obj)\n}\n\n",
+        "pub fn" + clause_for([b]) + " " + ty + "::iter(self : " + full + ") -> Iter[" + b.ty +
+        "?] {\n  @JniRuntime." + helper + "(self.obj)" + conv(b) + "\n}\n\n",
       )
     }
     _ => ()
   }
   if is_a("java/util/Map") && !taken("iter2") {
+    let k = elem("java/util/Map", 0)
+    let v = elem("java/util/Map", 1)
+    let body = if k.path == "@JniRuntime.JObject" && v.path == "@JniRuntime.JObject" {
+      "@JniRuntime.java_map_iter2(self.obj)"
+    } else {
+      let kc = if k.path == "@JniRuntime.JObject" { "p.0" } else { "p.0.map(" + k.path + "::from_jobject)" }
+      let vc = if v.path == "@JniRuntime.JObject" { "p.1" } else { "p.1.map(" + v.path + "::from_jobject)" }
+      "Iter2(\n    @JniRuntime.java_map_iter2(self.obj).iter().map(fn(p) { (" + kc + ", " + vc + ") }),\n  )"
+    }
     buf.write_string("/// Iterate this `java.util.Map` as key/value pairs (`for k, v in map`),\n")
-    buf.write_string("/// through `entrySet()`. Keys and values are `JObject?`.\n")
+    buf.write_string("/// through `entrySet()`.\n")
     buf.write_string(
-      "pub fn " + ty + "::iter2(self : " + ty + ") -> Iter2[@JniRuntime.JObject?, @JniRuntime.JObject?] {\n  @JniRuntime.java_map_iter2(self.obj)\n}\n\n",
+      "pub fn" + clause_for([k, v]) + " " + ty + "::iter2(self : " + full + ") -> Iter2[" + k.ty + "?, " + v.ty +
+      "?] {\n  " + body + "\n}\n\n",
     )
   }
   buf.to_string()
@@ -236,14 +285,55 @@ fn emit_sam_void(
   pkg : String,
   pnames : ParamIndex,
 ) -> String {
+  let env = own_env(ir.binary)
+  let gen_args = match parse_method_sig(meth.signature) {
+    Some(g) if g.tparams.length() == 0 && g.args.length() == desc.args.length() => g.args
+    _ => []
+  }
   let arg_types : Array[String] = []
+  let arg_paths : Array[String] = []
+  let bounded : Array[String] = []
   let mut i = 0
   while i < desc.args.length() {
-    match sam_concrete(desc.args[i], config, pkg) {
-      None => return ""
-      Some(ty) => arg_types.push(ty)
+    let var_bound = if i < gen_args.length() {
+      match gen_args[i] {
+        GVar(v) => env.get(v)
+        _ => None
+      }
+    } else {
+      None
+    }
+    match var_bound {
+      Some(b) => {
+        arg_types.push(b.ty)
+        arg_paths.push(b.path)
+        bounded.push(b.ty)
+      }
+      None =>
+        match sam_concrete(desc.args[i], config, pkg) {
+          None => return ""
+          Some(path) => {
+            let full_ty = match desc.args[i] {
+              Object(name) => qual_full(name, config, pkg)
+              _ => path
+            }
+            arg_types.push(full_ty)
+            arg_paths.push(path)
+          }
+        }
     }
     i = i + 1
+  }
+  let own_moon = class_vars(ir.binary)
+  let (_, full) = gen_parts(ir.binary, ir.moon_name)
+  let clause = if own_moon.length() == 0 {
+    ""
+  } else {
+    "[" +
+    own_moon
+    .map(v => if bounded.contains(v) { v + " : @JniRuntime.JavaObject" } else { v })
+    .join(", ") +
+    "]"
   }
   let fname = if meth.moon_name == "implement" {
     "implement_" + meth.moon_name
@@ -251,7 +341,7 @@ fn emit_sam_void(
     "implement"
   }
   let buf = StringBuilder()
-  buf.write_string("pub fn " + ir.moon_name + "::" + fname + "(")
+  buf.write_string("pub fn" + clause + " " + ir.moon_name + "::" + fname + "(")
   buf.write_string(meth.moon_name + " : (")
   i = 0
   while i < arg_types.length() {
@@ -261,7 +351,7 @@ fn emit_sam_void(
     buf.write_string(arg_types[i])
     i = i + 1
   }
-  buf.write_string(") -> Unit) -> " + ir.moon_name + " raise @JniRuntime.JniError {\n")
+  buf.write_string(") -> Unit) -> " + full + " raise @JniRuntime.JniError {\n")
   let arg_name = if arg_types.length() == 0 { "_args" } else { "args" }
   buf.write_string(
     "  let proxy = @JniRuntime.implement([b\"" + ir.binary + "\"], fn(name, " + arg_name + ") {\n",
@@ -275,7 +365,7 @@ fn emit_sam_void(
   } else {
     buf.write_string(" && args.length() >= 1 {\n")
     buf.write_string("      match args[0] {\n")
-    buf.write_string("        Some(obj) => " + meth.moon_name + "(" + arg_types[0] + "::from_jobject(obj))\n")
+    buf.write_string("        Some(obj) => " + meth.moon_name + "(" + arg_paths[0] + "::from_jobject(obj))\n")
     buf.write_string("        None => ()\n")
     buf.write_string("      }\n    }\n")
   }
@@ -341,6 +431,15 @@ fn forward_visible(
         type_binaries(desc.args[i], bins)
         i = i + 1
       }
+      match parse_method_sig(meth.signature) {
+        Some(gen) => {
+          gtype_binaries(gen.ret, bins)
+          for a in gen.args {
+            gtype_binaries(a, bins)
+          }
+        }
+        None => ()
+      }
       i = 0
       while i < bins.length() {
         if object_truncated(bins[i], config, pkg) != object_truncated(bins[i], config, parent_pkg) {
@@ -356,6 +455,7 @@ fn forward_visible(
 ///|
 fn emit_forward(
   ty : String,
+  binary : String,
   call_name : String,
   meth : RichMethod,
   config : TransConfig,
@@ -368,34 +468,60 @@ fn emit_forward(
       match invoke_for(desc, false, false) {
         None => ""
         Some(_) => {
-      let ret = method_ret(ty, meth, desc, config, pkg, pnames)
-      let raises = meth.checked_throws.length() > 0
-      let raise_txt = if raises { " raise @JniRuntime.JniError" } else { "" }
-      let buf = StringBuilder()
-      write_javadoc(buf, pnames.doc(meth.declared, meth.name, meth.descriptor))
-      write_member_docs(buf, meth.since, meth.removed, meth.signature)
-      write_docs_link(buf, meth.declared, docs_method_anchor(meth.declared, meth.name, desc))
-      buf.write_string(
-        "pub fn" +
-        type_clause(desc, config, pkg) +
-        " " +
-        ty +
-        "::" +
-        call_name +
-        "(" +
-        render_slots(ty, meth, desc, config, pkg, pnames) +
-        ") -> " +
-        ret +
-        raise_txt +
-        " {\n  self." +
-        as_name(config.type_name(meth.declared)) +
-        "()." +
-        call_name +
-        "(" +
-        forward_args(desc, meth, pnames) +
-        ")\n}\n\n",
-      )
-      buf.to_string()
+          let env = inherited_env(binary, meth.declared, config, pkg)
+          let typing = method_typing(
+            meth,
+            desc.args.length(),
+            env,
+            class_vars(binary),
+            config,
+            pkg,
+          )
+          let (_, full) = gen_parts(binary, ty)
+          let anchor = docs_method_anchor(meth.declared, meth.name, desc)
+          let desc = view_desc(meth.descriptor, desc, typing)
+          let ret = method_ret(full, meth, desc, config, pkg, pnames, typing)
+          let raises = meth.checked_throws.length() > 0
+          let raise_txt = if raises { " raise @JniRuntime.JniError" } else { "" }
+          let parent_vars = class_gen(meth.declared).tparams
+          let call = if parent_vars.length() == 0 {
+            "self." + as_name(config.type_name(meth.declared)) + "()"
+          } else {
+            "parent"
+          }
+          let buf = StringBuilder()
+          write_javadoc(buf, pnames.doc(meth.declared, meth.name, meth.descriptor))
+          write_member_docs(buf, meth.since, meth.removed, meth.signature)
+          write_docs_link(buf, meth.declared, anchor)
+          buf.write_string(
+            "pub fn" +
+            type_clause(desc, config, pkg, typing) +
+            " " +
+            ty +
+            "::" +
+            call_name +
+            "(" +
+            render_slots(full, meth, desc, config, pkg, pnames, typing) +
+            ") -> " +
+            ret +
+            raise_txt +
+            " {\n",
+          )
+          if parent_vars.length() > 0 {
+            let q = qual_type(meth.declared, config, pkg)
+            let parts = parent_vars.map(v => match env.get(v) {
+              Some(b) => b.ty
+              None => "@JniRuntime.JObject"
+            })
+            buf.write_string(
+              "  let parent : " + q + "[" + parts.join(", ") + "] = " + q +
+              "::from_jobject(self.obj)\n",
+            )
+          }
+          buf.write_string(
+            "  " + call + "." + call_name + "(" + forward_args(desc, meth, pnames, typing, config) + ")\n}\n\n",
+          )
+          buf.to_string()
         }
       }
   }
@@ -406,6 +532,8 @@ fn forward_args(
   desc : @JniEncode.MethodDesc,
   meth : RichMethod,
   pnames : ParamIndex,
+  typing : Typing,
+  config : TransConfig,
 ) -> String {
   let buf = StringBuilder()
   let mut i = 0
@@ -413,7 +541,21 @@ fn forward_args(
     if i > 0 {
       buf.write_string(", ")
     }
-    buf.write_string(slot_name(pnames, meth, i))
+    let name = slot_name(pnames, meth, i)
+    // A witness slot standing for a concrete type argument narrows to the
+    // exact class the generic parent expects.
+    let view = if i < typing.views.length() { typing.views[i] } else { None }
+    match view {
+      Some(binary) => {
+        let call = as_name(config.type_name(binary))
+        if effective_param_kind(meth, i, pnames) is Nullable {
+          buf.write_string(name + ".map(x => x." + call + "())")
+        } else {
+          buf.write_string(name + "." + call + "()")
+        }
+      }
+      None => buf.write_string(name)
+    }
     i = i + 1
   }
   buf.to_string()
@@ -422,14 +564,16 @@ fn forward_args(
 ///|
 /// Name-only shell: struct, `JavaObject`, upcasts. No methods.
 pub fn emit_name_shell(index : ClassIndex, file : ClassFile, config : TransConfig) -> String {
+  set_gen_index(index)
   let ty = config.type_name(file.this_class)
   let pkg = binary_package(file.this_class)
   let buf = StringBuilder()
   buf.write_string("/// java: " + slashes_to_dots(file.this_class) + "\n")
   buf.write_string("/// shell: name only\n")
-  buf.write_string("pub struct " + ty + " {\n  priv obj : @JniRuntime.JObject\n}\n\n")
+  let (clause, _) = gen_parts(file.this_class, ty)
+  buf.write_string("pub struct " + ty + clause + " {\n  priv obj : @JniRuntime.JObject\n}\n\n")
   buf.write_string(emit_java_object(ty, file.this_class))
-  buf.write_string(emit_is_trait(ty))
+  buf.write_string(emit_is_trait(ty, file.this_class))
   let ancestors = collect_ancestors(index, file.this_class)
   let used : Array[String] = [as_name(ty)]
   let mut i = 0
@@ -440,7 +584,7 @@ pub fn emit_name_shell(index : ClassIndex, file : ClassFile, config : TransConfi
       if bring {
         used.push(witness)
       }
-      buf.write_string(emit_ancestor(ty, ancestors[i], config, pkg, bring))
+      buf.write_string(emit_ancestor(ty, file.this_class, ancestors[i], config, pkg, bring))
     }
     i = i + 1
   }
@@ -457,6 +601,7 @@ fn emit_resolved(
   only_named : Bool,
   java_names : Array[String],
 ) -> String {
+  set_gen_index(index)
   match resolve_class(index, api, binary, config) {
     None => ""
     Some(ir) => emit_ir(ir, config, pnames, only_named, java_names)
@@ -479,9 +624,10 @@ fn emit_ir(
     write_member_docs(buf, ir.since, ir.removed, ir.signature)
     write_docs_link(buf, ir.binary, "")
     buf.write_string("/// java: " + slashes_to_dots(ir.binary) + "\n")
-    buf.write_string("pub struct " + ty + " {\n  priv obj : @JniRuntime.JObject\n}\n\n")
+    let (clause, _) = gen_parts(ir.binary, ty)
+    buf.write_string("pub struct " + ty + clause + " {\n  priv obj : @JniRuntime.JObject\n}\n\n")
     buf.write_string(emit_java_object(ty, ir.binary))
-    buf.write_string(emit_is_trait(ty))
+    buf.write_string(emit_is_trait(ty, ir.binary))
     let used : Array[String] = [as_name(ty)]
     let mut k = 0
     while k < ir.methods.length() {
@@ -495,7 +641,7 @@ fn emit_ir(
       if bring {
         used.push(witness)
       }
-      buf.write_string(emit_ancestor(ty, ir.ancestors[i], config, pkg, bring))
+      buf.write_string(emit_ancestor(ty, ir.binary, ir.ancestors[i], config, pkg, bring))
       i = i + 1
     }
     let moons : Array[String] = []
@@ -515,7 +661,7 @@ fn emit_ir(
   let mut i = 0
   while i < methods.length() {
     if !only_named || list_has(java_names, methods[i].name) {
-      buf.write_string(emit_rich_method(ty, methods[i], config, pkg, pnames))
+      buf.write_string(emit_rich_method(ty, ir.binary, methods[i], config, pkg, pnames))
     }
     i = i + 1
   }
@@ -600,23 +746,30 @@ fn qual_trait(binary : String, config : TransConfig, current_pkg : String) -> St
 }
 
 ///|
-fn emit_is_trait(ty : String) -> String {
+fn emit_is_trait(ty : String, owner : String) -> String {
   let witness = as_name(ty)
   let bound_name = "Is" + ty
+  let (clause, full) = gen_parts(owner, ty)
+  let body = if clause == "" { "self" } else { ty + "::from_jobject(self.obj)" }
   "pub(open) trait " +
   bound_name +
   " {\n  " +
   witness +
   "(Self) -> " +
   ty +
+  erased_args(owner) +
   "\n}\n\n" +
-  "pub impl " +
+  "pub impl" +
+  clause +
+  " " +
   bound_name +
   " for " +
-  ty +
+  full +
   " with " +
   witness +
-  "(self) {\n  self\n}\n\n" +
+  "(self) {\n  " +
+  body +
+  "\n}\n\n" +
   "pub extend " +
   ty +
   " with " +
@@ -629,6 +782,7 @@ fn emit_is_trait(ty : String) -> String {
 ///|
 fn emit_ancestor(
   ty : String,
+  owner : String,
   parent : String,
   config : TransConfig,
   pkg : String,
@@ -638,22 +792,27 @@ fn emit_ancestor(
   let witness = as_name(simple)
   let trait_ref = qual_trait(parent, config, pkg)
   let parent_ty = qual_type(parent, config, pkg)
+  let (clause, full) = gen_parts(owner, ty)
   if trait_ref == "" {
     if !bring {
       return ""
     }
-    "pub fn " +
+    "pub fn" +
+    clause +
+    " " +
     ty +
     "::" +
     witness +
     "(self : " +
-    ty +
+    full +
     ") -> @JniRuntime.JObject {\n  self.obj\n}\n\n"
   } else {
-    let impl_txt = "pub impl " +
+    let impl_txt = "pub impl" +
+    clause +
+    " " +
     trait_ref +
     " for " +
-    ty +
+    full +
     " with " +
     witness +
     "(self) {\n  " +
@@ -744,13 +903,15 @@ fn emit_rich_field(
   } else {
     access.set
   }
-  let self_args = if field.is_static { "()" } else { "(self : " + ty + ")" }
+  let (gclause, gfull) = gen_parts(owner, ty)
+  let fclause = if field.is_static { "" } else { gclause }
+  let self_args = if field.is_static { "()" } else { "(self : " + gfull + ")" }
   let recv = if field.is_static { "()" } else { "(self.obj)" }
   let getter_raise = ""
   write_member_docs(buf, field.since, field.removed, field.signature)
   write_docs_link(buf, owner, field.name)
   buf.write_string(
-    "pub fn " + ty + "::" + get_name + self_args + " -> " + ret + getter_raise + " {\n",
+    "pub fn" + fclause + " " + ty + "::" + get_name + self_args + " -> " + ret + getter_raise + " {\n",
   )
   if is_object_desc(field.descriptor) {
     buf.write_string("  match " + cell + "." + get + recv + " {\n")
@@ -780,9 +941,9 @@ fn emit_rich_field(
   let set_self = if field.is_static {
     "(value : " + value_ty + ")"
   } else {
-    "(self : " + ty + ", value : " + value_ty + ")"
+    "(self : " + gfull + ", value : " + value_ty + ")"
   }
-  buf.write_string("pub fn " + ty + "::" + set_name + set_self + " -> Unit {\n")
+  buf.write_string("pub fn" + fclause + " " + ty + "::" + set_name + set_self + " -> Unit {\n")
   if is_object_desc(field.descriptor) && is_string_desc(field.descriptor, true) {
     buf.write_string("  let held = " + string_hold("value", field.null_kind is Nullable) + "\n")
     let call_recv = if field.is_static { "(Some(held))" } else { "(self.obj, Some(held))" }
@@ -807,6 +968,7 @@ fn emit_rich_field(
 ///|
 fn emit_rich_method(
   ty : String,
+  binary : String,
   meth : RichMethod,
   config : TransConfig,
   pkg : String,
@@ -817,7 +979,27 @@ fn emit_rich_method(
     Ok(desc) =>
       match invoke_for(desc, meth.is_ctor, meth.is_static) {
         None => ""
-        Some(invoke) => emit_rich_body(ty, meth, desc, invoke, config, pkg, pnames)
+        Some(invoke) => {
+          let typing = method_typing(
+            meth,
+            desc.args.length(),
+            inherited_env(binary, meth.declared, config, pkg),
+            class_vars(binary),
+            config,
+            pkg,
+          )
+          emit_rich_body(
+            ty,
+            binary,
+            meth,
+            view_desc(meth.descriptor, desc, typing),
+            invoke,
+            config,
+            pkg,
+            pnames,
+            typing,
+          )
+        }
       }
   }
 }
@@ -834,13 +1016,16 @@ fn invoke_for(desc : @JniEncode.MethodDesc, is_ctor : Bool, is_static : Bool) ->
 ///|
 fn emit_rich_body(
   ty : String,
+  binary : String,
   meth : RichMethod,
   desc : @JniEncode.MethodDesc,
   invoke : String,
   config : TransConfig,
   pkg : String,
   pnames : ParamIndex,
+  typing : Typing,
 ) -> String {
+  let (_, full) = gen_parts(binary, ty)
   let buf = StringBuilder()
   let cell = "m_" + snake(ty) + "_" + meth.moon_name
   let static_flag = if meth.is_static { "true" } else { "false" }
@@ -858,21 +1043,25 @@ fn emit_rich_body(
     static_flag +
     ")\n",
   )
-  let ret = method_ret(ty, meth, desc, config, pkg, pnames)
+  let ret = method_ret(full, meth, desc, config, pkg, pnames, typing)
   let raises = meth.checked_throws.length() > 0 || ret_needs_raise(meth, desc)
   let raise_txt = if raises { " raise @JniRuntime.JniError" } else { "" }
   write_javadoc(buf, pnames.doc(meth.declared, meth.name, meth.descriptor))
   write_member_docs(buf, meth.since, meth.removed, meth.signature)
-  write_docs_link(buf, meth.declared, docs_method_anchor(meth.declared, meth.name, desc))
+  let real_desc = match @JniEncode.MethodDesc::parse(meth.descriptor) {
+    Ok(d) => d
+    Err(_) => desc
+  }
+  write_docs_link(buf, meth.declared, docs_method_anchor(meth.declared, meth.name, real_desc))
   buf.write_string(
     "pub fn" +
-    type_clause(desc, config, pkg) +
+    type_clause(desc, config, pkg, typing) +
     " " +
     ty +
     "::" +
     meth.moon_name +
     "(" +
-    render_slots(ty, meth, desc, config, pkg, pnames) +
+    render_slots(full, meth, desc, config, pkg, pnames, typing) +
     ") -> " +
     ret +
     raise_txt +
@@ -894,11 +1083,16 @@ fn emit_rich_body(
       slot_name(pnames, meth, i),
       config,
       pkg,
+      typing.args[i] is Some(_),
     )
     i = i + 1
   }
   let release = if n == 0 { "" } else { "  " + cell + ".release_args()\n" }
-  write_call(buf, cell, meth, desc, invoke, ty, config, pkg, pnames, release, raises)
+  let ret_path = match typing.ret {
+    Some(b) => Some(b.path)
+    None => None
+  }
+  write_call(buf, cell, meth, desc, invoke, ty, config, pkg, pnames, release, raises, ret_path)
   buf.write_string("}\n")
   if needs_probe(meth.since, meth.removed, config.min_sdk) {
     buf.write_string(
@@ -983,33 +1177,38 @@ fn ret_needs_raise(meth : RichMethod, desc : @JniEncode.MethodDesc) -> Bool {
 
 ///|
 fn method_ret(
-  ty : String,
+  full : String,
   meth : RichMethod,
   desc : @JniEncode.MethodDesc,
   config : TransConfig,
   pkg : String,
   pnames : ParamIndex,
+  typing : Typing,
 ) -> String {
   if meth.is_ctor {
-    ty
-  } else {
-    typed_of(desc.ret, ret_kind(meth, config, pnames), config, pkg, false)
+    return full
+  }
+  let kind = ret_kind(meth, config, pnames)
+  match typing.ret_ty {
+    Some(t) => if kind is NonNull { t } else { t + "?" }
+    None => typed_of(desc.ret, kind, config, pkg, false)
   }
 }
 
 ///|
 fn render_slots(
-  ty : String,
+  full : String,
   meth : RichMethod,
   desc : @JniEncode.MethodDesc,
   config : TransConfig,
   pkg : String,
   pnames : ParamIndex,
+  typing : Typing,
 ) -> String {
   let buf = StringBuilder()
   let mut comma = false
   if !(meth.is_ctor || meth.is_static) {
-    buf.write_string("self : " + ty)
+    buf.write_string("self : " + full)
     comma = true
   }
   let mut i = 0
@@ -1018,7 +1217,11 @@ fn render_slots(
       buf.write_string(", ")
     }
     let label = slot_name(pnames, meth, i)
-    let slot = param_slot(desc, i, effective_param_kind(meth, i, pnames), config, pkg)
+    let kind = effective_param_kind(meth, i, pnames)
+    let slot = match typing.args[i] {
+      Some(t) => if kind is Nullable { t + "?" } else { t }
+      None => param_slot(desc, i, kind, config, pkg, typing)
+    }
     buf.write_string(label + " : " + slot)
     comma = true
     i = i + 1
@@ -1060,7 +1263,7 @@ fn typed_of(
       } else if is_param && name == "java/lang/CharSequence" {
         "String"
       } else {
-        qual_type(name, config, pkg)
+        qual_full(name, config, pkg)
       }
   }
   let optional = match ty {
@@ -1088,10 +1291,25 @@ fn write_arg(
   arg : String,
   config : TransConfig,
   pkg : String,
+  typed : Bool,
 ) -> Unit {
   match ty {
     Object(name) =>
-      if name == "java/lang/CharSequence" {
+      if typed {
+        let held = "held" + index.to_string()
+        if kind is Nullable {
+          buf.write_string(
+            "  let " +
+            held +
+            " = match " +
+            arg +
+            " {\n    None => @JniRuntime.null_object()\n    Some(obj) => obj.as_jobject()\n  }\n",
+          )
+        } else {
+          buf.write_string("  let " + held + " = " + arg + ".as_jobject()\n")
+        }
+        buf.write_string("  args.set_obj(" + index.to_string() + ", " + held + ")\n")
+      } else if name == "java/lang/CharSequence" {
         let held = "held" + index.to_string()
         buf.write_string("  let " + held + " = " + arg + ".to_char_sequence()\n")
         buf.write_string("  args.set_obj(" + index.to_string() + ", " + held + ")\n")
@@ -1184,6 +1402,7 @@ fn write_call(
   pnames : ParamIndex,
   release : String,
   raises : Bool,
+  ret_path : String?,
 ) -> Unit {
   if meth.is_ctor {
     buf.write_string("  let made = " + cell + ".invoke_new(args)\n")
@@ -1216,9 +1435,12 @@ fn write_call(
         buf.write_string("  @JniRuntime.check_jni()\n")
       }
       buf.write_string("  match value {\n")
-      buf.write_string(
-        object_match(meth.descriptor_ret(desc), ret_kind(meth, config, pnames), config, pkg, "    "),
-      )
+      let arms = match ret_path {
+        Some(path) => object_match_as(path, ret_kind(meth, config, pnames), "    ")
+        None =>
+          object_match(meth.descriptor_ret(desc), ret_kind(meth, config, pnames), config, pkg, "    ")
+      }
+      buf.write_string(arms)
       buf.write_string("  }\n")
     } else {
       let is_void = match desc.ret {
@@ -1328,6 +1550,30 @@ fn object_match(
     } else {
       indent + "None => None\n" + indent + "Some(obj) => Some(" + moon + "::from_jobject(obj))\n"
     }
+  }
+}
+
+///|
+/// Match arms converting a `JObject?` with `path::from_jobject` (a type
+/// variable or a concrete wrapper path).
+fn object_match_as(path : String, kind : NullKind, indent : String) -> String {
+  if kind is NonNull {
+    indent +
+    "None => {\n" +
+    indent +
+    "  @JniRuntime.abort_null()\n" +
+    indent +
+    "  " +
+    path +
+    "::from_jobject(@JniRuntime.null_object())\n" +
+    indent +
+    "}\n" +
+    indent +
+    "Some(obj) => " +
+    path +
+    "::from_jobject(obj)\n"
+  } else {
+    indent + "None => None\n" + indent + "Some(obj) => Some(" + path + "::from_jobject(obj))\n"
   }
 }
 
@@ -1573,7 +1819,7 @@ fn array_type_of(inner : @JniEncode.JType, config : TransConfig, pkg : String) -
     Long => "@JniRuntime.JLongArray"
     Float => "@JniRuntime.JFloatArray"
     Double => "@JniRuntime.JDoubleArray"
-    Object(name) => "@JniRuntime.JObjectArray[" + qual_type(name, config, pkg) + "]"
+    Object(name) => "@JniRuntime.JObjectArray[" + qual_full(name, config, pkg) + "]"
     Array(nested) => "@JniRuntime.JObjectArray[" + array_type_of(nested, config, pkg) + "]"
     Void => "@JniRuntime.JObject"
   }
@@ -1602,11 +1848,28 @@ fn slot_is_generic(ty : @JniEncode.JType, config : TransConfig, pkg : String) ->
 }
 
 ///|
-fn generic_total(desc : @JniEncode.MethodDesc, config : TransConfig, pkg : String) -> Int {
+fn witness_slot(
+  desc : @JniEncode.MethodDesc,
+  index : Int,
+  config : TransConfig,
+  pkg : String,
+  typing : Typing,
+) -> Bool {
+  let typed = index < typing.args.length() && typing.args[index] is Some(_)
+  !typed && slot_is_generic(desc.args[index], config, pkg)
+}
+
+///|
+fn generic_total(
+  desc : @JniEncode.MethodDesc,
+  config : TransConfig,
+  pkg : String,
+  typing : Typing,
+) -> Int {
   let mut n = 0
   let mut i = 0
   while i < desc.args.length() {
-    if slot_is_generic(desc.args[i], config, pkg) {
+    if witness_slot(desc, i, config, pkg, typing) {
       n = n + 1
     }
     i = i + 1
@@ -1615,16 +1878,38 @@ fn generic_total(desc : @JniEncode.MethodDesc, config : TransConfig, pkg : Strin
 }
 
 ///|
+/// Witness variables are `T`/`T0`…; when a Java type variable already uses
+/// one of those names they become `W`/`W0`….
+fn witness_base(desc : @JniEncode.MethodDesc, config : TransConfig, pkg : String, typing : Typing) -> String {
+  let total = generic_total(desc, config, pkg, typing)
+  for base in ["T", "W", "TW"] {
+    let mut clash = false
+    for i in 0..<desc.args.length() {
+      let name = if total <= 1 { base } else { base + i.to_string() }
+      if typing.taken.contains(name) {
+        clash = true
+      }
+    }
+    if !clash {
+      return base
+    }
+  }
+  "TW_"
+}
+
+///|
 fn generic_var(
   desc : @JniEncode.MethodDesc,
   config : TransConfig,
   pkg : String,
   index : Int,
+  typing : Typing,
 ) -> String {
-  if generic_total(desc, config, pkg) <= 1 {
-    "T"
+  let base = witness_base(desc, config, pkg, typing)
+  if generic_total(desc, config, pkg, typing) <= 1 {
+    base
   } else {
-    "T" + index.to_string()
+    base + index.to_string()
   }
 }
 
@@ -1635,12 +1920,13 @@ fn param_slot(
   kind : NullKind,
   config : TransConfig,
   pkg : String,
+  typing : Typing,
 ) -> String {
   let ty = desc.args[index]
-  if !slot_is_generic(ty, config, pkg) {
+  if !witness_slot(desc, index, config, pkg, typing) {
     return typed_of(ty, kind, config, pkg, true)
   }
-  let name = generic_var(desc, config, pkg, index)
+  let name = generic_var(desc, config, pkg, index, typing)
   if is_seq_type(ty) || !(kind is Nullable) {
     name
   } else {
@@ -1649,31 +1935,30 @@ fn param_slot(
 }
 
 ///|
-fn type_clause(desc : @JniEncode.MethodDesc, config : TransConfig, pkg : String) -> String {
-  if generic_total(desc, config, pkg) == 0 {
-    return ""
-  }
-  let buf = StringBuilder()
-  buf.write_char('[')
+fn type_clause(
+  desc : @JniEncode.MethodDesc,
+  config : TransConfig,
+  pkg : String,
+  typing : Typing,
+) -> String {
+  let parts : Array[String] = typing.vars.copy()
   let mut i = 0
-  let mut seen = 0
   while i < desc.args.length() {
-    if slot_is_generic(desc.args[i], config, pkg) {
-      if seen > 0 {
-        buf.write_string(", ")
-      }
+    if witness_slot(desc, i, config, pkg, typing) {
       let bound = if is_seq_type(desc.args[i]) {
         seq_bound(pkg)
       } else {
         class_trait_name(desc.args[i], config, pkg)
       }
-      buf.write_string(generic_var(desc, config, pkg, i) + " : " + bound)
-      seen = seen + 1
+      parts.push(generic_var(desc, config, pkg, i, typing) + " : " + bound)
     }
     i = i + 1
   }
-  buf.write_char(']')
-  buf.to_string()
+  if parts.length() == 0 {
+    ""
+  } else {
+    "[" + parts.join(", ") + "]"
+  }
 }
 
 ///|

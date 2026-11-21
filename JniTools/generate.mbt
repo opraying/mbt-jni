@@ -1,5 +1,5 @@
 ///|
-let emit_schema : String = "6c-4"
+let emit_schema : String = "6c-5"
 
 ///|
 #borrow(path)
@@ -882,7 +882,33 @@ fn emit_package(
               j = 0
               while j < file.methods.length() {
                 scan_desc(file.methods[j].descriptor, refs)
+                // Type arguments (`List[@JavaLang.JString]`) name classes too.
+                match parse_method_sig(file.methods[j].signature) {
+                  Some(gen) => {
+                    let bins : Array[String] = []
+                    gtype_binaries(gen.ret, bins)
+                    for a in gen.args {
+                      gtype_binaries(a, bins)
+                    }
+                    for b in bins {
+                      push_type(b, refs)
+                    }
+                  }
+                  None => ()
+                }
                 j = j + 1
+              }
+              match parse_class_sig(file.signature) {
+                Some(gen) => {
+                  let bins : Array[String] = []
+                  for s in gen.supers {
+                    gtype_binaries(s, bins)
+                  }
+                  for b in bins {
+                    push_type(b, refs)
+                  }
+                }
+                None => ()
               }
               j = 0
               while j < file.fields.length() {
@@ -1235,7 +1261,9 @@ fn write_moon_pkg(pkg_name : String, imports : Array[String]) -> Unit {
   if jni_read_file(pkg_name + "/smoke_device_test.mbt").length() > 0 {
     buf.write_string("import {\n  \"opraying/jni/JniHarness\",\n} for \"test\"\n\n")
   }
-  buf.write_string("supported_targets = \"native\"\n")
+  buf.write_string("supported_targets = \"native\"\n\n")
+  // Generic wrappers carry their Java type parameters as phantoms.
+  buf.write_string("warnings = \"-unused_type_variable\"\n")
   write_text(pkg_name + "/moon.pkg", buf.to_string())
 }
 

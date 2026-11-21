@@ -28,9 +28,9 @@
 
 | Bucket | Status | Details |
 | --- | --- | --- |
-| **Can** | Emitted today | Classes, interfaces, inner classes (`$ → _`), constructors (`new`), instance & static methods, inherited method forwards, `pub(open) trait Is<Class>` + transitive `as_<ancestor>()` upcasts, `JavaObject` impl, instance & static fields (`FieldCell`), `static final` `ConstantValue` constants, typed primitive arrays (`JBooleanArray` … `JDoubleArray`) & `JObjectArray[T]`, `java/lang/String` ↔ `String`, `CharSequence` params via `[T : ToCharSequence]`, nullability annotations, hierarchy-resolved checked `raise JniError`, every JVM return type (`Z`/`B`/`C`/`S` included), Javadoc summary + `since`/`removed` + `Docs: <developer.android.com>` links + `*_available()` probes, deterministic overload disambiguation with `[overload]` pins, `iter()` on `Iterable`/`Iterator`/`Enumeration` types and `iter2()` on `Map` types, `Eq`/`Hash`/`Show`/`Debug` on every wrapper (handle field `priv`), `keepalive` RC roots, `MbtActivity` / `MbtAdapter` host bytecode emission. |
+| **Can** | Emitted today | Classes, interfaces, inner classes (`$ → _`), constructors (`new`), instance & static methods, inherited method forwards, `pub(open) trait Is<Class>` + transitive `as_<ancestor>()` upcasts, `JavaObject` impl, instance & static fields (`FieldCell`), `static final` `ConstantValue` constants, typed primitive arrays (`JBooleanArray` … `JDoubleArray`) & `JObjectArray[T]`, `java/lang/String` ↔ `String`, `CharSequence` params via `[T : ToCharSequence]`, nullability annotations, hierarchy-resolved checked `raise JniError`, every JVM return type (`Z`/`B`/`C`/`S` included), Javadoc summary + `since`/`removed` + `Docs: <developer.android.com>` links + `*_available()` probes, deterministic overload disambiguation with `[overload]` pins, generic classes as MoonBit type parameters from the `Signature` attribute (see Generics), typed `iter()` on `Iterable`/`Iterator`/`Enumeration` types and `iter2()` on `Map` types, `Eq`/`Hash`/`Show`/`Debug` on every wrapper (handle field `priv`), `keepalive` RC roots, `MbtActivity` / `MbtAdapter` host bytecode emission. |
 | **Cannot** | Permanently skipped / hand-written | Bridge and synthetic methods (recorded for override dedup only, never emitted). Direct `JNIEnv` function-pointer calls from MoonBit. Unchecked downcasts (use `JavaObject::cast` / `IsInstanceOf` instead). Cyclic package imports across equal/higher layers (degraded to `@JniRuntime.JObject`). |
-| **Not yet** | Future translator extensions | Full JVM generic `Signature` type-argument projection (attributes are parsed into IR; runtime erasure currently uses raw/upper-bound types). Non-aborting field availability probes (`*_available()` currently applies to methods only). Arbitrary user-defined Java subclass generation beyond `MbtActivity` / `MbtAdapter` / `MbtBench`. |
+| **Not yet** | Future translator extensions | Typed generic fields and typed bounded witnesses (`<T extends View>` params stay erased witnesses). Non-aborting field availability probes (`*_available()` currently applies to methods only). Arbitrary user-defined Java subclass generation beyond `MbtActivity` / `MbtAdapter` / `MbtBench`. |
 
 ## Type & descriptor rules
 
@@ -70,8 +70,52 @@ Inner classes map `$` to `_` in MoonBit (`LinearLayout$LayoutParams` → `Linear
 
 - Every wrapper is `pub struct T { priv obj : @JniRuntime.JObject }`; `as_jobject()` / `T::from_jobject` are the escape hatches.
 - `Eq` / `Hash` are Java identity (`IsSameObject`, `identityHashCode`); `Show` is `toString()`; `@debug.Debug` prints `<T: toString()>` so `assert_eq` and `debug_inspect` work. Every generated `moon.pkg` imports `moonbitlang/core/debug` (a Java class can itself be named `Debug`).
-- A class that is (or extends) `java.lang.Iterable`, `java.util.Iterator` or `java.util.Enumeration` gets `iter() -> Iter[@JniRuntime.JObject?]`; a `java.util.Map` gets `iter2()`, so `for x in list.iter()` and `for k, v in map` work. Both go through `JniRuntime` interface cells, one JNI call per step. Skipped when a Java method already maps to that name.
+- A class that is (or extends) `java.lang.Iterable`, `java.util.Iterator` or `java.util.Enumeration` gets `iter() -> Iter[E?]` (the element type substituted through the supertypes; `@JniRuntime.JObject` when erased); a `java.util.Map` gets `iter2() -> Iter2[K?, V?]`, so `for x in list.iter()` and `for k, v in map` work. Both go through `JniRuntime` interface cells, one JNI call per step. Skipped when a Java method already maps to that name.
 - Doc comments: Javadoc summary, `since:`/`removed:`/`signature:`, then `Docs: <https://developer.android.com/reference/...#member(params)>` on classes, methods, constructors and fields.
+
+## Generics
+
+Type parameters come from the class and method `Signature` attributes. The
+rules only ever add precision over the erased form; anything without a sound
+MoonBit spelling degrades to what the descriptor alone would give.
+
+- **Classes**: `ArrayList<E>` becomes `pub struct ArrayList[E] { priv obj }`
+  (a phantom parameter; generated `moon.pkg` files set
+  `warnings = "-unused_type_variable"`). All impls are `impl[E] … for ArrayList[E]`.
+  Java names of one or two upper-case letters/digits are kept (`E`, `K`, `V`, `T1`),
+  others get a `T` prefix (`Item` → `TItem`).
+- **Escape hatch**: `IsArrayList::as_array_list(self) -> ArrayList[@JniRuntime.JObject]`
+  is erased, and every wrapper still has `as_jobject()` / `T::from_jobject`.
+  `T::cast(obj) -> T[..]?` picks the arguments the caller annotates (unchecked, like a Java cast).
+- **Constructors and empty factories** are generic in the result:
+  `let xs : ArrayList[@JavaLang.JString] = ArrayList::new()`. A MoonBit binding without an
+  annotation defaults the parameter to `Unit` and the compiler warns, so annotate it.
+- **Type arguments**: class variables in scope render as MoonBit variables; `String` →
+  `@JavaLang.JString`; `? extends X` → `X` (reads are sound; writes are no less checked than the
+  erased form); `?` and `? super X` → `@JniRuntime.JObject`; raw types, primitive arrays,
+  unknown variables and classes in an equal/higher layer → `@JniRuntime.JObject`.
+- **Returns**: a type variable returns the variable (`List[E]::get -> E?`, converted with
+  `E::from_jobject`, so `E : @JniRuntime.JavaObject` is added to the clause); a generic class
+  return keeps its arguments (`Map::entry_set -> Set[Map_Entry[K, V]]`); `T[]` of a variable →
+  `JObjectArray[T]`. A method variable that only the return names (`<U> Optional<U> map(Function<…>)`)
+  degrades to its erasure because the erased parameters cannot constrain it; static methods without
+  parameters (`Optional.empty()`, `Map.of()`) stay generic.
+- **Parameters**: a parameter of exactly a class variable is typed (`add(self : List[E], e : E)`); a
+  generic class with exact arguments that name a method variable also named by the return is typed
+  so the variable is inferred (`<T> T getSystemService(Class<T>)` → `(Class[T]) -> T?`). Every
+  other reference parameter keeps the erased `[T : IsX]` witness. Witness names move to `W`/`W0`…
+  when a Java variable already uses `T`.
+- **Inheritance**: forwards substitute through the supertypes' signatures, so
+  `HashMap[K, V]::put(K, V) -> V?` and `Spinner::set_adapter[T : IsSpinnerAdapter]` (from
+  `AdapterView<SpinnerAdapter>`). A variable bound to a concrete non-generic class stays a witness
+  so subclasses are accepted; the forward narrows it with `as_x()` before calling the typed parent
+  (`let parent : Enum[Thread_State] = Enum::from_jobject(self.obj)`).
+- **Not typed**: fields (descriptor type with erased arguments), bounded variables (`<T extends View>`
+  keeps the `View` erasure), SAM `implement` callbacks for methods with their own variables, and
+  anything whose `Signature` fails to parse (falls back to the descriptor).
+- Cost on the 17 generated packages: 50.37 MB → 50.54 MB of generated source (+0.34%, 2316 → 2322
+  files from classes now named by type arguments); cold `moon check --deny-warn` median 11.6 s → 11.8 s
+  (n=5/6 alternating, within noise).
 
 ## `keepalive` RC safety
 

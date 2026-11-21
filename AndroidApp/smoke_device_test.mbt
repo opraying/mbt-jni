@@ -18,14 +18,28 @@ test "activity title round trip" {
   if !@JniHarness.on_device() {
     return
   }
-  match app_activity() {
-    None => assert_true(false)
-    Some(activity) => {
-      activity.set_title("mbt")
-      match activity.get_title() {
-        None => assert_true(false)
-        Some(title) => assert_eq(title.to_string_(), "mbt")
+  // `setTitle` updates the window decor, so it must run on the main thread
+  // (from the test thread it intermittently threw CalledFromWrongThreadException).
+  let title : Ref[String] = { val: "" }
+  let done : Ref[Bool] = { val: false }
+  @JniRuntime.run_on_main(fn() {
+    match app_activity() {
+      None => ()
+      Some(activity) => {
+        activity.set_title("mbt")
+        match activity.get_title() {
+          None => ()
+          Some(t) => title.val = t.to_string_()
+        }
       }
     }
+    done.val = true
+  })
+  let mut spins = 0
+  while !done.val && spins < 250 {
+    @JniHarness.sleep_ms(20)
+    spins = spins + 1
   }
+  assert_true(done.val)
+  assert_eq(title.val, "mbt")
 }

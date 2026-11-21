@@ -55,25 +55,33 @@ pub fn emit_wrapper(
 
 ///|
 fn emit_java_object(ty : String, owner : String) -> String {
-  "pub impl @JniRuntime.JavaObject for " +
-  ty +
+  let (clause, full) = gen_parts(owner, ty)
+  let head = "pub impl" + clause + " "
+  head +
+  "@JniRuntime.JavaObject for " +
+  full +
   " with as_jobject(self) {\n  self.obj\n}\n\n" +
-  "pub impl @JniRuntime.JavaObject for " +
-  ty +
+  head +
+  "@JniRuntime.JavaObject for " +
+  full +
   " with from_jobject(obj) {\n  { obj, }\n}\n\n" +
-  "pub impl @JniRuntime.JavaObject for " +
-  ty +
+  head +
+  "@JniRuntime.JavaObject for " +
+  full +
   " with static_class_name() {\n  Some(b\"" +
   owner +
   "\")\n}\n\n" +
-  "pub impl Eq for " +
-  ty +
+  head +
+  "Eq for " +
+  full +
   " with equal(self, other) {\n  self.obj == other.obj\n}\n\n" +
-  "pub impl Hash for " +
-  ty +
+  head +
+  "Hash for " +
+  full +
   " with hash_combine(self, hasher) {\n  hasher.combine_int(self.obj.hash())\n}\n\n" +
-  "pub impl Show for " +
-  ty +
+  head +
+  "Show for " +
+  full +
   " with output(self, logger) {\n  logger.write_string(self.obj.to_string())\n}\n\n" +
   "pub extend " +
   ty +
@@ -87,14 +95,27 @@ fn emit_java_object(ty : String, owner : String) -> String {
   "pub extend " +
   ty +
   " with Show::{output, to_string}\n\n" +
-  "pub impl @debug.Debug for " +
-  ty +
+  head +
+  "@debug.Debug for " +
+  full +
   " with to_repr(self) {\n  @debug.Repr::opaque_(\"" +
   ty +
   "\", @debug.Repr::literal(self.obj.to_string()))\n}\n\n" +
   "pub extend " +
   ty +
   " with @debug.Debug::{to_repr}\n\n"
+}
+
+///|
+/// `("[K, V]", "Map[K, V]")` for a generic class, `("", ty)` otherwise.
+fn gen_parts(owner : String, ty : String) -> (String, String) {
+  let vars = class_vars(owner)
+  if vars.length() == 0 {
+    ("", ty)
+  } else {
+    let clause = "[" + vars.join(", ") + "]"
+    (clause, ty + clause)
+  }
 }
 
 ///|

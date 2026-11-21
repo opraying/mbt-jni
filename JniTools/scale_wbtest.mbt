@@ -595,7 +595,10 @@ test "list view bridge drops the erased adapter overload" {
       assert_true(text.contains("pub fn[T : IsListAdapter] ListView::set_adapter("))
       assert_true(!(text.contains("set_adapter_list_adapter")))
       let parent = emit_declared(index, api, "android/widget/AdapterView", config, ParamIndex::empty())
-      assert_true(parent.contains("pub fn[T : IsAdapter] AdapterView::set_adapter("))
+      // `AdapterView<T extends Adapter>`: the class variable types the slot.
+      assert_true(parent.contains("AdapterView::set_adapter(self : AdapterView[T], arg0 : T) -> Unit"))
+      let spinner = emit_declared(index, api, "android/widget/Spinner", config, ParamIndex::empty())
+      assert_true(spinner.contains("pub fn[T : IsSpinnerAdapter] Spinner::set_adapter("))
     }
   }
 }
