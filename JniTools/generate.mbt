@@ -215,7 +215,9 @@ fn open_codegen_jar(path : String) -> ClassIndex? {
 
 ///|
 fn pkg_alias(name : String) -> String {
-  if starts_with(name, "jni/") {
+  if starts_with(name, "opraying/jni/") {
+    slice_between(name, 13, name.length())
+  } else if starts_with(name, "jni/") {
     slice_between(name, 4, name.length())
   } else {
     name
@@ -1208,12 +1210,12 @@ fn write_moon_pkg(pkg_name : String, imports : Array[String]) -> Unit {
   buf.write_string("import {\n")
   let mut i = 0
   while i < imports.length() {
-    buf.write_string("  \"jni/" + imports[i] + "\",\n")
+    buf.write_string("  \"opraying/jni/" + imports[i] + "\",\n")
     i = i + 1
   }
   buf.write_string("}\n\n")
   if jni_read_file(pkg_name + "/smoke_device_test.mbt").length() > 0 {
-    buf.write_string("import {\n  \"jni/JniHarness\",\n} for \"test\"\n\n")
+    buf.write_string("import {\n  \"opraying/jni/JniHarness\",\n} for \"test\"\n\n")
   }
   buf.write_string("supported_targets = \"native\"\n")
   write_text(pkg_name + "/moon.pkg", buf.to_string())

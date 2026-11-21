@@ -42,9 +42,9 @@ EOF
 
 cat > "$DEST/moon.pkg" <<EOF
 import {
-  "jni/JniRuntime",
-  "jni/JniUi",
-  "jni/AndroidApp",
+  "opraying/jni/JniRuntime",
+  "opraying/jni/JniUi",
+  "opraying/jni/AndroidApp",
   "moonbitlang/core/ref",
 }
 

@@ -13,27 +13,17 @@ scratchpad/**
 !scratchpad/.gitkeep
 scripts/logs/
 
-# Translator emit. Local: `moon run Objc2Tools`. Git does not track stubs.
-# `moon package` uses `.moonignore`, which replaces this file and includes them.
-# Leading slash: only the repo-root tree, not `<Pkg>/src/generated`.
+# Translator emit. Local: `./scripts/jni-build.sh generate` / `moon run JniGen`.
+# Git does not track generated stubs; `moon package` uses `.moonignore`, which
+# replaces this file and includes them.
 /generated/*
 !/generated/README.md
-
-# libclang IR / emit-stamp cache (Objc2Tools). Local only; see BUILD.md.
-/_cache/
-
-# Consumer SDK staging (scripts/pack-sdk.sh).
-/_release/
-
-
-**/src/**/*.rs
-**/tests/**/*.rs
-**/src/generated
-
-**/*.generated.c
-**/*.generated.m
 **/*.generated.mbt
 
-*.keystore
+# Local caches and consumer SDK staging (scripts/pack-sdk.sh).
+/_cache/
+/_release/
 
+# APK / dex / host-class build outputs and debug signing keys.
+*.keystore
 out/

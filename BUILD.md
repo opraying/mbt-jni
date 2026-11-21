@@ -1,0 +1,102 @@
+# Build & generate
+
+How to regenerate Android/Java bindings, build multi-ABI APKs, run CheckJNI tests, and package the consumer SDK.
+Translator internals: [JniTools/TRANSLATOR.md](JniTools/TRANSLATOR.md).
+
+## Two different jobs
+
+| Job | Command surface | What it does | Where it runs |
+| --- | --- | --- | --- |
+| **Generate** | `./scripts/jni-build.sh generate …` / `moon run JniGen` | `android.jar` (or `.aar`) + `api-versions.xml` + SDK sources → `generated/<Pkg>/*.generated.mbt` + symlinks | macOS / Linux host (no `javac`) |
+| **Compile / APK / Test** | `./scripts/jni-build.sh check\|test\|apk\|device-test` | Build **one** target's import closure, link Android `.so`, dex host classes, pack APK | Host (`check`/`test`) or Android NDK + emulator (`apk`/`device-test`) |
+
+`moon test -p opraying/jni/JniRuntime --target native` compiles only `JniRuntime` and its test closure.
+Link flags (`-lz` for `JniTools` on host; `-llog -landroid` for `JniRuntime` when `JNI_TARGET=android`) come from `scripts/prebuild.py` (`--moonbit-unstable-prebuild`), never from `moon.pkg`.
+
+## Unified CLI (`scripts/jni-build.sh`)
+
+```bash
+# Regenerate one or more packages (plus transitive dependencies)
+./scripts/jni-build.sh generate AndroidWidget AndroidApp --with-deps -j 8
+
+# Regenerate package READMEs only
+./scripts/jni-build.sh generate --readmes
+
+# Host unit tests (JniEncode, JniTools, JniRuntime)
+./scripts/jni-build.sh test
+
+# 0-warning type check across the repo (or specific packages)
+./scripts/jni-build.sh check
+./scripts/jni-build.sh check AndroidApp examples/notes
+
+# Build multi-ABI APK (requires `source scripts/env.sh`)
+./scripts/jni-build.sh apk notes
+
+# Run emulator CheckJNI device tests (requires `source scripts/env.sh`)
+./scripts/jni-build.sh device-test
+./scripts/jni-build.sh device-test -p opraying/jni/AndroidApp
+
+# Run release microbenchmark on emulator (CheckJNI off)
+./scripts/jni-build.sh bench
+
+# Pack consumer source SDK tarball
+./scripts/jni-build.sh pack
+```
+
+## Caching (`generated/`, gitignored)
+
+`JniTools` avoids redundant jar parsing and source scanning via two caches under `generated/`:
+
+| Cache | Key | Bust when |
+| --- | --- | --- |
+| `generated/.run-stamp` | `android.jar` fingerprint + `emit_schema` + `translation-config.toml` key + CLI args | Jar upgrade, config edit, or `emit_schema` bump in `JniTools/generate.mbt` |
+| `generated/.param-cache` | SDK sources directory fingerprint (`jni_sources_fp`) | Android SDK sources upgrade or deletion |
+
+When `generated/.run-stamp` matches, `generate` exits in milliseconds without re-opening `android.jar`. Delete `generated/.run-stamp` (or `generated/.param-cache`) to force a cold run.
+
+## Host tests vs Android emulator CheckJNI tests
+
+- **Host tests** (`./scripts/jni-build.sh test` / `./scripts/ci.sh`) run pure MoonBit tests in `opraying/jni/JniEncode`, `opraying/jni/JniTools`, and `opraying/jni/JniRuntime`. On host, Android-only C trampolines compile via `#ifdef __ANDROID__` stubs so `moon check` and `moon test` link without the NDK.
+- **Device tests** (`./scripts/android-test.sh` / `./scripts/jni-build.sh device-test`) build `*_device_test.mbt` in `--release` (matching `android-apk.sh`), link `libmbt_device.so`, pack a debuggable test APK with `debug.checkjni=1`, and run each test file on `ANDROID_SERIAL` (default `emulator-5554`). Pass `--debug` to enable JNI call counting (`JNI_COUNT=1`).
+
+## Multi-ABI `--target-dir` isolation
+
+`scripts/android-cc/cc` selects the NDK clang triple from `ANDROID_ABI`. Because `moon` hashes argv rather than environment variables, sharing a single `_build` directory across ABIs would silently link objects of the wrong ELF architecture.
+
+Each ABI therefore uses a dedicated `--target-dir`:
+
+| `ANDROID_ABI` | `--target-dir` | Notes |
+| --- | --- | --- |
+| `arm64-v8a` | `_build/android-arm64` | Primary 64-bit ARM slice |
+| `x86_64` | `_build/android-x86_64` | 64-bit x86 emulator slice |
+| `armeabi-v7a` | `_build/android-armv7` | 32-bit ARM (best-effort; skipped if LP64 backend fails) |
+
+`scripts/android-cc/cc` refuses to compile if the output path disagrees with `ANDROID_ABI`. `scripts/android-apk.sh` builds all slices in `ANDROID_ABIS` (default `arm64-v8a x86_64 armeabi-v7a`), strips each `.so`, and packs them into `lib/<abi>/` inside the APK.
+
+## Consumer SDK packaging
+
+External MoonBit projects consume `opraying/jni` as a pre-generated source SDK without needing `JniTools` or `android.jar`:
+
+```bash
+# Pack _release/jni-<version>.tar.gz (keeps package symlinks into generated/)
+./scripts/pack-sdk.sh
+
+# Pack with dereferenced symlinks (for environments without symlink support)
+./scripts/pack-sdk.sh --dereference
+
+# Verify end-to-end in an isolated temp workspace (no JniTools, no android.jar)
+./scripts/test-sdk-consumer.sh
+```
+
+`.moonignore` mirrors this layout for `moon package` / `moon publish`: it excludes `_cache/`, `_build/`, `_release/`, `out/`, `*.keystore`, `JniTools/`, `JniGen/`, `JniHostGen/`, and `examples/`, while explicitly re-including `!/generated/`, `!/generated/**`, and `!**/*.generated.mbt`.
+
+## API snapshots & CI gate
+
+```bash
+# Full local CI gate (host tests + symlink/import check + 0-warning check)
+./scripts/ci.sh
+
+# Save / diff public interfaces across */pkg.generated.mbti
+./scripts/api-snapshot.sh save
+./scripts/api-snapshot.sh diff
+```

@@ -1,0 +1,86 @@
+# Translator contract (`JniTools`)
+
+`JniTools` is the single binding generator for `opraying/jni`. Packages never invent private emitters or hand-edit `generated/`. If an Android or Java API needs a shape listed under **Not yet**, extend `JniTools` with a whitebox test (`*_wbtest.mbt`) and regenerate.
+
+## Source of truth
+
+| Concern | File |
+| --- | --- |
+| Zip/jar/aar reader + file/source fingerprints | `JniTools/jar.c`, `JniTools/jar.mbt` |
+| JVM classfile parser + attributes + annotations | `JniTools/classfile.mbt`, `JniTools/class_attr.mbt`, `JniTools/ir.mbt` |
+| `api-versions.xml` (`since` / `removed`) | `JniTools/api_versions.mbt` |
+| SDK source parameter-name scanner | `JniTools/params.mbt` |
+| Config loader (`translation-config.toml`) | `JniTools/config.mbt`, `JniTools/translation-config.toml` |
+| Hierarchy resolution & checked throws | `JniTools/resolve.mbt` |
+| Deterministic overload naming | `JniTools/overload.mbt` |
+| Typed emitter & descriptor mapping | `JniTools/emit_type.mbt`, `JniTools/emit_typed.mbt`, `JniTools/emit.mbt` |
+| Driver, layer ordering, caching, `moon.pkg` emit | `JniTools/generate.mbt`, `JniTools/readme.mbt` |
+| JVM `.class` bytecode writer (`MbtActivity`, `MbtAdapter`) | `JniTools/class_writer.mbt`, `JniTools/host_class.mbt` |
+
+## Input sources
+
+1. **`android.jar` or `.aar`**: parsed directly in MoonBit + C zlib (`-lz`). No `javac` or JDK is required at generate time. For `.aar` archives, `JniTools` reads the nested `classes.jar`.
+2. **`api-versions.xml`**: read from `$ANDROID_HOME/platforms/android-*/data/api-versions.xml` to attach `since` / `removed` metadata and emit `*_available()` probes for methods newer than `min_sdk` or removed.
+3. **Android SDK sources** (optional): scanned to replace positional `arg0`, `arg1`, … parameter names with real Java parameter names.
+4. **`JniTools/translation-config.toml`**: controls `min_sdk`, `[layer].order`, `[package]` aliases, `[skip]`, `[rename]`, `[nonnull]` return overrides, and `[overload]` name overrides.
+
+## Can / Cannot / Not yet
+
+| Bucket | Status | Details |
+| --- | --- | --- |
+| **Can** | Emitted today | Classes, interfaces, inner classes (`$ → _`), constructors (`new`), instance & static methods, inherited method forwards, `pub(open) trait Is<Class>` + transitive `as_<ancestor>()` upcasts, `JavaObject` impl, instance & static fields (`FieldCell`), `static final` `ConstantValue` constants, typed primitive arrays (`JBooleanArray` … `JDoubleArray`) & `JObjectArray[T]`, `java/lang/String` ↔ `String`, `CharSequence` params via `[T : ToCharSequence]`, nullability annotations, hierarchy-resolved checked `raise JniError`, `since`/`removed` docs + `*_available()` probes, deterministic overload disambiguation, `keepalive` RC roots, `MbtActivity` / `MbtAdapter` host bytecode emission. |
+| **Cannot** | Permanently skipped / hand-written | Bridge and synthetic methods (recorded for override dedup only, never emitted). Direct `JNIEnv` function-pointer calls from MoonBit. Unchecked downcasts (use `JavaObject::cast` / `IsInstanceOf` instead). Cyclic package imports across equal/higher layers (degraded to `@JniRuntime.JObject`). |
+| **Not yet** | Future translator extensions | Full JVM generic `Signature` type-argument projection (attributes are parsed into IR; runtime erasure currently uses raw/upper-bound types). Non-aborting field availability probes (`*_available()` currently applies to methods only). Arbitrary user-defined Java subclass generation beyond `MbtActivity` / `MbtAdapter` / `MbtBench`. |
+
+## Type & descriptor rules
+
+| JVM descriptor | MoonBit type | Notes |
+| --- | --- | --- |
+| `Z` | `Bool` | |
+| `B` | `Byte` | Signed byte reinterpret on JNI boundary |
+| `C` | `UInt16` | UTF-16 code unit |
+| `S` | `Int16` | |
+| `I` | `Int` | |
+| `J` | `Int64` | |
+| `F` | `Float` | Never widened to `Double` |
+| `D` | `Double` | |
+| `Ljava/lang/String;` | `String` | Direct UTF-16 bridge (`NewString` / `GetStringRegion`) |
+| `Ljava/lang/CharSequence;` (param) | `[T : @JavaLang.ToCharSequence]` | Accepts both `String` and `CharSequence` |
+| `Ljava/lang/CharSequence;` (return) | `@JavaLang.CharSequence` / `?` | Concrete wrapper type |
+| `L<pkg>/<Cls>;` (param) | `[T : @Pkg.Is<Cls>]` | Zero-allocation upcast witness (`as_<cls>`) |
+| `L<pkg>/<Cls>;` (return / field) | `@Pkg.<Cls>` / `?` | Degrades to `@JniRuntime.JObject` across equal/higher layers |
+| `[Z` … `[D` | `@JniRuntime.JBooleanArray` … `JDoubleArray` | Region/critical array bridges |
+| `[L<T>;` | `@JniRuntime.JObjectArray[T]` | Typed object array |
+
+Inner classes map `$` to `_` in MoonBit (`LinearLayout$LayoutParams` → `LinearLayout_LayoutParams`) while keeping `$` in the JNI binary name. `[rename]` in `translation-config.toml` resolves collisions with MoonBit builtins (`java/lang/String` → `JString`, `java/lang/Error` → `JError`, etc.).
+
+## Nullability, exceptions, overloads, and layer ordering
+
+- **Nullability**: extracted from `RuntimeInvisibleAnnotations` / `RuntimeInvisibleParameterAnnotations` (`NonNull`, `Nullable`, `RecentlyNonNull`, `RecentlyNullable`). `Nullable` wins if both appear. Unannotated returns default to `T?`; unannotated parameters default to `T`. Constructors always return `T`. `[nonnull]` entries in `translation-config.toml` force specific returns to `T` (aborting if Java returns `null`).
+- **Exceptions**: if any exception in a method's `Exceptions` attribute is a checked exception (not a subclass of `RuntimeException` or `Error`, resolved via the jar class hierarchy), the emitted MoonBit function has `raise @JniRuntime.JniError`. Unchecked exceptions on non-raising methods are stashed and rethrown into Java on native entry exit (`jni_entry_exit`).
+- **Overloads**: deterministic and stable across SDK upgrades (never depends on classfile order):
+  1. Group by Java name on the emitted class after override and bridge-method deduplication (`<init>` → `new`).
+  2. `[overload]` entries (`"<owner> <name> <descriptor>"`) override everything.
+  3. Bare name (`snake_case` or `new`) goes to the overload with the smallest `since` (`api-versions.xml`; missing `since` sorts last), breaking ties by fewer parameters, more reference parameters, then lexicographically smaller descriptor.
+  4. Other overloads get `bare + "_" + arg_tokens` (dropping parameter prefixes shared with the bare overload; inner classes use only the segment after `$`). Remaining clashes append return token, then `_2`, `_3`, … in descriptor order.
+- **Layer ordering**: `[layer].order` in `translation-config.toml` defines a total order over core packages (`java/lang` → `android/util` → `android/os` → `android/graphics` → `android/content` → `android/view` → `android/widget` → `android/app`), extended automatically for other packages. Any cross-package reference to an equal or higher layer degrades to `@JniRuntime.JObject`, keeping the module DAG acyclic with <1% back-edges on Android 35.
+- **Sorted emit**: declarations are emitted sorted by MoonBit name then descriptor for deterministic diffs.
+
+## `keepalive` RC safety
+
+Generated calls pack object arguments into `@JniRuntime.Args` (`FixedArray[Int64]`) as raw `jobject` pointer bits. A raw pointer inside `FixedArray[Int64]` is not a GC root, and `ignore(x)` inlines away under `--release`, which would let Perceus drop a temporary `JObject` (calling `DeleteGlobalRef`) before `Call*MethodA` executes.
+
+Therefore, generated code calls `@JniRuntime.keepalive(held)` — a `#borrow` C extern the optimizer cannot eliminate — immediately **after** every JNI invoke that passes object arguments via `Args`.
+
+## Host class bytecode emission
+
+`JniTools/class_writer.mbt` and `JniTools/host_class.mbt` (invoked via `JniHostGen` at APK pack time) emit JVM major-version-49 `.class` files directly, which `d8` compiles into `classes.dex` alongside `MbtHandler.java`:
+
+- `mbt.runtime.MbtActivity` — generic `android.app.Activity` subclass that loads the app's native `.so` and forwards lifecycle callbacks (`onCreate`, `onStart`, `onResume`, `onPause`, `onStop`, `onDestroy`, `onSaveInstanceState`, etc.) to MoonBit.
+- `mbt.runtime.MbtAdapter` — `android.widget.BaseAdapter` subclass carrying a per-list native closure handle for `getCount` / `getItem` / `getItemId` / `getView`.
+- `mbt.runtime.MbtBench` — native bridge helper used by `examples/bench`.
+
+## Caching
+
+- `generated/.run-stamp`: records `android.jar` fingerprint, `emit_schema`, `translation-config.toml` key, and request arguments. A matching stamp short-circuits `run_generate` in milliseconds.
+- `generated/.param-cache`: caches parameter names scanned from Android SDK sources, keyed by `jni_sources_fp(root)`.

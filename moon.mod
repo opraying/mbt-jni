@@ -4,11 +4,17 @@
 // Kotlin/Java stays a process shell (Activity entry). Widget trees and
 // business logic are MoonBit.
 
-name = "jni"
+name = "opraying/jni"
 
 version = "0.1.0"
 
+readme = "README.md"
+
+repository = "https://github.com/opraying/mbt-jni"
+
 license = "Apache-2.0"
+
+keywords = [ "jni", "android", "moonbit" ]
 
 preferred_target = "native"
 

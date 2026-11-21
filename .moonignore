@@ -1,0 +1,27 @@
+# Filter for `moon package` / `moon publish`.
+#
+# In this directory `.moonignore` replaces `.gitignore` (they are not merged).
+# Git ignores generated bindings; this file explicitly re-includes them so a
+# packaged module ships complete generated Android/Java packages without
+# requiring consumers to run JniTools or have android.jar.
+
+# Build products, caches, and packaging outputs
+/_cache/
+/_build/
+/_release/
+/out/
+*.keystore
+*.o
+*.a
+**/pkg.generated.mbti
+
+# Codegen tools and in-repo examples (not part of the consumer SDK)
+/JniTools/
+/JniGen/
+/JniHostGen/
+/examples/
+
+# Generated bindings ship. Negatives ensure no earlier/later exclude drops them.
+!/generated/
+!/generated/**
+!**/*.generated.mbt
