@@ -487,7 +487,8 @@ fn emit_forward(
           let call = if parent_vars.length() == 0 {
             "self." + as_name(config.type_name(meth.declared)) + "()"
           } else {
-            "parent"
+            // `super_` cannot clash with a parameter: Java forbids `super`.
+            "super_"
           }
           let buf = StringBuilder()
           write_javadoc(buf, pnames.doc(meth.declared, meth.name, meth.descriptor))
@@ -514,7 +515,7 @@ fn emit_forward(
               None => "@JniRuntime.JObject"
             })
             buf.write_string(
-              "  let parent : " + q + "[" + parts.join(", ") + "] = " + q +
+              "  let super_ : " + q + "[" + parts.join(", ") + "] = " + q +
               "::from_jobject(self.obj)\n",
             )
           }
@@ -2027,14 +2028,35 @@ fn slot_name(pnames : ParamIndex, meth : RichMethod, index : Int) -> String {
     meth.descriptor == "(Ljava/lang/String;)L" + meth.declared + ";" {
     return "name"
   }
-  let raw = match pnames.lookup(meth.declared, meth.name, meth.descriptor) {
-    Some(names) =>
-      if index >= 0 && index < names.length() && names[index] != "" {
-        names[index]
-      } else {
-        "arg" + index.to_string()
+  let pick = fn(names : Array[String]) -> String? {
+    if index >= 0 && index < names.length() && names[index] != "" {
+      Some(names[index])
+    } else {
+      None
+    }
+  }
+  // Exact source match, then the class file's own LocalVariableTable (jars
+  // and aars keep it; Kotlin classes have no Java source), then the looser
+  // source matches.
+  let from_lvt = match pick(meth.param_names) {
+    Some(n) => Some(safe_ident(n))
+    None => None
+  }
+  let found = match pnames.lookup_exact(meth.declared, meth.name, meth.descriptor) {
+    Some(names) => pick(names)
+    None => None
+  }
+  let raw = match found {
+    Some(n) => n
+    None =>
+      match from_lvt {
+        Some(n) => n
+        None =>
+          match pnames.lookup(meth.declared, meth.name, meth.descriptor) {
+            Some(names) => pick(names).unwrap_or("arg" + index.to_string())
+            None => "arg" + index.to_string()
+          }
       }
-    None => "arg" + index.to_string()
   }
   if is_moon_keyword(raw) { raw + "_" } else { raw }
 }

@@ -652,8 +652,9 @@ fn method_typing(
                 note(b)
                 args[i] = Some(b.ty)
               } else if b.path == "@JniRuntime.JObject" {
-                // Erased: the descriptor's own erasure is more precise.
-                ()
+                // Erased (raw or wildcard supertype): `JObject`, matching
+                // the typed parent a forward calls.
+                args[i] = Some(b.ty)
               } else if b.ty == b.path &&
                 b.binary != "java/lang/String" &&
                 b.binary != "java/lang/CharSequence" &&
@@ -701,12 +702,11 @@ fn method_typing(
     match gen.ret {
       GVar(v) =>
         match env.get(v) {
-          Some(b) =>
-            if b.path != "@JniRuntime.JObject" {
-              note(b)
-              ret = Some(b)
-              ret_ty = Some(b.ty)
-            }
+          Some(b) => {
+            note(b)
+            ret = Some(b)
+            ret_ty = Some(b.ty)
+          }
           None => ()
         }
       GClass(name, args) =>

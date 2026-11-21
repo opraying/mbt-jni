@@ -167,6 +167,17 @@ fn ParamIndex::same_signature(
 }
 
 ///|
+/// Exact `owner + name + descriptor` source names only.
+pub fn ParamIndex::lookup_exact(
+  self : ParamIndex,
+  owner : String,
+  name : String,
+  descriptor : String,
+) -> Array[String]? {
+  self.by_key.get(owner + "\n" + name + "\n" + arg_descriptor(descriptor))
+}
+
+///|
 /// The source key whose descriptor was mis-resolved from source text but
 /// still matches `descriptor`: same owner, name and arity, and every
 /// argument agrees on array depth and primitive kind, with references
@@ -1136,6 +1147,7 @@ pub fn safe_ident(name : String) -> String {
 ///|
 fn is_moon_keyword(name : String) -> Bool {
   name == "type" ||
+  name == "constructor" ||
   name == "self" ||
   name == "match" ||
   name == "if" ||

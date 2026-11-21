@@ -64,8 +64,8 @@ test "generic collections emit typed type parameters" {
       assert_true(list.contains("pub struct ArrayList[E] {"))
       assert_true(list.contains("pub impl[E] @JniRuntime.JavaObject for ArrayList[E] with as_jobject(self)"))
       assert_true(list.contains("pub fn[E] ArrayList::new() -> ArrayList[E] {"))
-      assert_true(list.contains("ArrayList::get(self : ArrayList[E], arg0 : Int) -> E?"))
-      assert_true(list.contains("ArrayList::add(self : ArrayList[E], arg0 : E) -> Bool"))
+      assert_true(list.contains("ArrayList::get(self : ArrayList[E], index : Int) -> E?"))
+      assert_true(list.contains("ArrayList::add(self : ArrayList[E], e : E) -> Bool"))
       assert_true(list.contains("ArrayList::iter(self : ArrayList[E]) -> Iter[E?]"))
       // Erased escape hatch.
       assert_true(list.contains("as_array_list(Self) -> ArrayList[@JniRuntime.JObject]"))
@@ -73,13 +73,13 @@ test "generic collections emit typed type parameters" {
       let map = emit_declared(index, api, "java/util/HashMap", config, ParamIndex::empty())
       assert_true(map.contains("pub struct HashMap[K, V] {"))
       assert_true(map.contains("HashMap::iter2(self : HashMap[K, V]) -> Iter2[K?, V?]"))
-      assert_true(map.contains("HashMap::put(self : HashMap[K, V], arg0 : K, arg1 : V) -> V?"))
+      assert_true(map.contains("HashMap::put(self : HashMap[K, V], key : K, value : V) -> V?"))
       let opt = emit_declared(index, api, "java/util/Optional", config, ParamIndex::empty())
       assert_true(opt.contains("pub fn[T] Optional::empty() -> Optional[T]"))
       // A return-only method variable has no MoonBit witness: it degrades.
-      assert_true(opt.contains("Optional::map(self : Optional[T], arg0 : W) -> Optional[@JniRuntime.JObject]"))
+      assert_true(opt.contains("Optional::map(self : Optional[T], mapper : W) -> Optional[@JniRuntime.JObject]"))
       let ctx = emit_declared(index, api, "android/content/Context", config, ParamIndex::empty())
-      assert_true(ctx.contains("(self : Context, arg0 : @JavaLang.Class[T]) -> T?"))
+      assert_true(ctx.contains("(self : Context, service_class : @JavaLang.Class[T]) -> T?"))
       // Raw and non-generic classes are unchanged.
       let view = emit_declared(index, api, "android/view/View", config, ParamIndex::empty())
       assert_true(view.contains("pub struct View {"))
@@ -94,13 +94,13 @@ test "fluent builders and inherited non-null pins" {
       let api = ApiDb::empty()
       let config = load_config()
       let builder = emit_declared(index, api, "android/app/AlertDialog$Builder", config, ParamIndex::empty())
-      assert_true(builder.contains("AlertDialog_Builder::set_cancelable(self : AlertDialog_Builder, arg0 : Bool) -> AlertDialog_Builder {"))
+      assert_true(builder.contains("AlertDialog_Builder::set_cancelable(self : AlertDialog_Builder, cancelable : Bool) -> AlertDialog_Builder {"))
       assert_true(builder.contains("AlertDialog_Builder::create(self : AlertDialog_Builder) -> AlertDialog {"))
       // `[nonnull]` on `Context.getResources` reaches `ContextWrapper`'s override.
       let activity = emit_declared(index, api, "android/app/Activity", config, ParamIndex::empty())
       assert_true(activity.contains("Activity::get_resources(self : Activity) -> @AndroidContentRes.Resources {"))
       let inflater = emit_declared(index, api, "android/view/LayoutInflater", config, ParamIndex::empty())
-      assert_true(inflater.contains("LayoutInflater::inflate(self : LayoutInflater, arg0 : Int, arg1 : T?) -> View?"))
+      assert_true(inflater.contains("LayoutInflater::inflate(self : LayoutInflater, resource : Int, root : T?) -> View?"))
     }
   }
 }

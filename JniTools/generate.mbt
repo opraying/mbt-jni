@@ -1,5 +1,5 @@
 ///|
-let emit_schema : String = "6c-11"
+let emit_schema : String = "7a-1"
 
 ///|
 #borrow(path)
@@ -40,6 +40,10 @@ priv struct GenRequest {
   merge_scc : Bool
   jar_path : String
   null_report : Bool
+  /// `--jar-list FILE`: one class jar/aar per line (`-sources.jar` lines
+  /// feed parameter names and Javadoc), all listed as generatable, with
+  /// android.jar as the fallback. See scripts/gen-androidx.sh.
+  jar_list : String
 }
 
 ///|
@@ -63,7 +67,9 @@ pub fn run_generate(argv : Array[String]) -> Int {
   } else {
     req.jar_path
   }
-  let fp = jni_file_fp(jar)
+  let list = list_jars(req.jar_list)
+  let fp = jni_file_fp(jar) + list.fp
+  register_packages(req.packages)
   if fp == "" {
     println("generate: cannot read " + jar)
     return 1
@@ -77,7 +83,12 @@ pub fn run_generate(argv : Array[String]) -> Int {
     println("generate hot " + elapsed.to_string() + " ms (stamp hit, " + req.packages.length().to_string() + " packages)")
     return 0
   }
-  match open_index(req.jar_path) {
+  let opened = if list.classes.length() > 0 {
+    open_listed(list.classes)
+  } else {
+    open_index(req.jar_path)
+  }
+  match opened {
     None => {
       println("generate: cannot open " + jar)
       return 1
@@ -109,7 +120,11 @@ pub fn run_generate(argv : Array[String]) -> Int {
       )
       set_resolve_stamp(emit_schema + "\n" + config_key(config))
       let t_params = jni_now_ms()
-      let params = cached_params(index, sources, full, req.jobs)
+      let params = if list.sources.length() > 0 {
+        params_from_jars(index, list.sources, full)
+      } else {
+        cached_params(index, sources, full, req.jobs)
+      }
       println("profile params " + (jni_now_ms() - t_params).to_string())
       if req.null_report {
         report_nulls(index, api, config, params)
@@ -141,6 +156,7 @@ fn parse_gen_args(argv : Array[String]) -> GenRequest {
   let mut merge_scc = false
   let mut jar_path = ""
   let mut null_report = false
+  let mut jar_list = ""
   let mut i = 0
   let mut seen = false
   while i < argv.length() {
@@ -156,6 +172,9 @@ fn parse_gen_args(argv : Array[String]) -> GenRequest {
     } else if seen && arg == "--jar" && i + 1 < argv.length() {
       jar_path = argv[i + 1]
       i = i + 1
+    } else if seen && arg == "--jar-list" && i + 1 < argv.length() {
+      jar_list = argv[i + 1]
+      i = i + 1
     } else if seen && arg == "-j" && i + 1 < argv.length() {
       jobs = parse_toml_int(argv[i + 1], 1)
       i = i + 1
@@ -167,7 +186,7 @@ fn parse_gen_args(argv : Array[String]) -> GenRequest {
   if jobs < 1 {
     jobs = jni_cpu_count()
   }
-  { packages, with_deps, jobs, merge_scc, jar_path, null_report }
+  { packages, with_deps, jobs, merge_scc, jar_path, null_report, jar_list }
 }
 
 ///|
@@ -261,8 +280,135 @@ fn tier_pkg(pkg_name : String) -> String? {
   } else if pkg_name == "ComAndroidBillingclientApi" {
     Some("com/android/billingclient/api")
   } else {
-    None
+    requested_pkgs.get(pkg_name)
   }
+}
+
+///|
+/// Packages named on the command line that are not platform tiers
+/// (`AndroidxRecyclerviewWidget` → `androidx/recyclerview/widget`).
+let requested_pkgs : Map[String, String] = Map([])
+
+///|
+fn register_packages(aliases : Array[String]) -> Unit {
+  for name in aliases {
+    if tier_pkg(name) is None {
+      requested_pkgs.set(name, pkg_of_alias(name))
+    }
+  }
+}
+
+///|
+/// Inverse of `default_package` for all-lower-case package segments:
+/// split before each upper-case letter (`AndroidxViewpager2Widget` →
+/// `androidx/viewpager2/widget`).
+fn pkg_of_alias(name : String) -> String {
+  let buf = StringBuilder()
+  for i, c in name.to_array() {
+    if c >= 'A' && c <= 'Z' {
+      if i > 0 {
+        buf.write_char('/')
+      }
+      buf.write_char(c.to_ascii_lowercase())
+    } else {
+      buf.write_char(c)
+    }
+  }
+  buf.to_string()
+}
+
+///|
+priv struct JarList {
+  classes : Array[String]
+  sources : Array[String]
+  fp : String
+}
+
+///|
+fn list_jars(path : String) -> JarList {
+  if path == "" {
+    return { classes: [], sources: [], fp: "" }
+  }
+  let classes : Array[String] = []
+  let sources : Array[String] = []
+  let fp = StringBuilder()
+  for line in split_lines(text_of(jni_read_file(path))) {
+    let item = trim(line)
+    if item == "" || item.has_prefix("#") {
+      continue
+    }
+    fp.write_string(" " + jni_file_fp(item))
+    if item.has_suffix("-sources.jar") {
+      sources.push(item)
+    } else if item.has_suffix(".jar") || item.has_suffix(".aar") {
+      classes.push(item)
+    }
+  }
+  { classes, sources, fp: fp.to_string() }
+}
+
+///|
+/// All listed jars/aars as one generatable index (first jar naming a class
+/// wins, so list newer artifacts first), android.jar as the fallback.
+fn open_listed(paths : Array[String]) -> ClassIndex? {
+  let mut index : ClassIndex? = None
+  for path in paths {
+    match open_codegen_jar(path) {
+      None => println("generate: skipping unreadable " + path)
+      Some(one) =>
+        index = match index {
+          None => Some(one)
+          Some(have) => Some(have.with_listed(one))
+        }
+    }
+  }
+  match (index, ClassIndex::open(android_jar_path())) {
+    (Some(have), Some(platform)) => Some(have.with_fallback(platform))
+    (have, _) => have
+  }
+}
+
+///|
+/// Parameter names and Javadoc from `-sources.jar` files (Java sources;
+/// Kotlin sources are skipped and fall back to the class files'
+/// `LocalVariableTable`).
+fn params_from_jars(index : ClassIndex, jars : Array[String], aliases : Array[String]) -> ParamIndex {
+  let params = ParamIndex::empty()
+  let opened : Array[Jar] = []
+  let where_ : Map[String, (Int, Int)] = Map([])
+  for path in jars {
+    match Jar::open_path(path) {
+      None => ()
+      Some(jar) => {
+        let k = opened.length()
+        opened.push(jar)
+        for e in 0..<jar.count() {
+          let name = jar.name_at(e)
+          if name.has_suffix(".java") && where_.get(name) is None {
+            where_.set(name, (k, e))
+          }
+        }
+      }
+    }
+  }
+  let seen : Map[String, Bool] = Map([])
+  for each in aliases {
+    match tier_pkg(each) {
+      None => ()
+      Some(pkg) =>
+        for name in classes_in(index, pkg) {
+          let outer = cut_dollar(name)
+          if seen.get(outer) is None {
+            seen.set(outer, true)
+            match where_.get(outer + ".java") {
+              Some((k, e)) => params.add_source(outer, text_of(opened[k].bytes_at(e)))
+              None => ()
+            }
+          }
+        }
+    }
+  }
+  params
 }
 
 ///|
@@ -879,6 +1025,13 @@ fn emit_package(
                 push_type(file.interfaces[j], refs)
                 j = j + 1
               }
+              // Every ancestor gets an `IsX` impl, so each needs a type
+              // (a shell when its package is not generated).
+              for a in collect_ancestors(index, names[i]) {
+                if is_public_class(index, a) {
+                  push_type(a, refs)
+                }
+              }
               j = 0
               while j < file.methods.length() {
                 scan_desc(file.methods[j].descriptor, refs)
@@ -988,7 +1141,9 @@ fn emit_shells(
   let rows = imports_of.to_array()
   i = 0
   while i < rows.length() {
-    write_moon_pkg(rows[i].0, rows[i].1)
+    // Shell packages are shared by several runs (platform, billing,
+    // androidx): keep the imports earlier runs' shells still need.
+    write_moon_pkg(rows[i].0, merge_imports(rows[i].0, rows[i].1))
     match java_of.get(rows[i].0) {
       Some(java) => write_package_readme(rows[i].0, java)
       None => ()
@@ -1116,12 +1271,40 @@ fn classes_in(index : ClassIndex, pkg : String) -> Array[String] {
   let mut i = 0
   while i < all.length() {
     let name = all[i]
-    if starts_with(name, prefix) && !contains_slash(slice_between(name, prefix.length(), name.length())) {
+    if starts_with(name, prefix) &&
+      !contains_slash(slice_between(name, prefix.length(), name.length())) &&
+      !compiler_class(name) {
       out.push(name)
     }
     i = i + 1
   }
   out
+}
+
+///|
+/// Anonymous, local and lambda classes (`Foo$1`, Kotlin's
+/// `Transformations$switchMap$2`) and Kotlin's `$DefaultImpls` /
+/// `$WhenMappings` helpers: not API, whatever their access flags say.
+fn compiler_class(binary : String) -> Bool {
+  let simple = match binary.rev_find("/") {
+    Some(cut) => slice_between(binary, cut + 1, binary.length())
+    None => binary
+  }
+  let parts = simple.split("$").collect()
+  for k, part in parts {
+    if k == 0 {
+      continue
+    }
+    let seg = part.to_owned()
+    if seg == "" || seg == "DefaultImpls" || seg == "WhenMappings" {
+      return true
+    }
+    let c = seg[0]
+    if (c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') {
+      return true
+    }
+  }
+  false
 }
 
 ///|
@@ -1238,6 +1421,30 @@ fn note_imports(src : String, imports : Array[String], self_alias : String) -> U
       i = i + 1
     }
   }
+}
+
+///|
+fn merge_imports(pkg_name : String, imports : Array[String]) -> Array[String] {
+  let out = imports.copy()
+  let old = text_of(jni_read_file(pkg_name + "/moon.pkg"))
+  let main = match old.find("} for") {
+    Some(cut) => slice_between(old, 0, cut)
+    None => old
+  }
+  for line in split_lines(main) {
+    let t = trim(line)
+    if t.has_prefix("\"opraying/jni/") {
+      let name = slice_between(t, 14, t.length())
+      let bare = match name.find("\"") {
+        Some(q) => slice_between(name, 0, q)
+        None => name
+      }
+      if bare != pkg_name && !out.contains(bare) {
+        out.push(bare)
+      }
+    }
+  }
+  out
 }
 
 ///|
@@ -1624,6 +1831,9 @@ fn join_args(req : GenRequest) -> String {
   buf.write_string(" j=" + req.jobs.to_string())
   if req.jar_path != "" {
     buf.write_string(" jar=" + req.jar_path)
+  }
+  if req.jar_list != "" {
+    buf.write_string(" jar-list=" + req.jar_list)
   }
   let mut i = 0
   while i < req.packages.length() {

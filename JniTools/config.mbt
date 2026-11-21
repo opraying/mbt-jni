@@ -71,9 +71,20 @@ pub fn TransConfig::package_name(self : TransConfig, pkg : String) -> String {
 pub fn TransConfig::type_name(self : TransConfig, binary : String) -> String {
   match self.rename.get(binary) {
     Some(name) => name
-    None => moon_simple_name(binary)
+    None => {
+      let simple = moon_simple_name(binary)
+      // MoonBit's reserved builtin type names (`kotlin.Unit`,
+      // `kotlin.Result`, `kotlin.Array`): prefix with `J` like `JString`.
+      if reserved_type_names.contains(simple) { "J" + simple } else { simple }
+    }
   }
 }
+
+///|
+let reserved_type_names : Array[String] = [
+  "Unit", "Bool", "Byte", "Char", "Int", "Int16", "Int64", "UInt", "UInt16", "UInt64",
+  "Float", "Double", "String", "Bytes", "FixedArray", "Option", "Result", "Error", "Self",
+]
 
 ///|
 pub fn TransConfig::parse(text : String) -> TransConfig {

@@ -337,6 +337,7 @@ fn rich_at(owner : String, name : String, descriptor : String, since : Int) -> R
     removed: 0,
     moon_name: "",
     pinned: false,
+    param_names: [],
   }
 }
 
@@ -558,16 +559,16 @@ test "typed emit of TextView, View, Intent, and String" {
         config,
         ["<init>", "setText", "getText", "setTextSize", "setTextAppearance", "setTextColor", "append", "measure", "getAutoSizeMaxTextSize"],
       )
-      assert_true(text.contains("pub fn[T : @JavaLang.ToCharSequence] TextView::set_text(self : TextView, arg0 : T) -> Unit"))
+      assert_true(text.contains("pub fn[T : @JavaLang.ToCharSequence] TextView::set_text(self : TextView, text : T) -> Unit"))
       assert_true(text.contains("pub fn TextView::get_text(self : TextView) -> @JavaLang.CharSequence?"))
-      assert_true(text.contains("pub fn TextView::measure(self : TextView, arg0 : Int, arg1 : Int) -> Unit"))
+      assert_true(text.contains("pub fn TextView::measure(self : TextView, width_measure_spec : Int, height_measure_spec : Int) -> Unit"))
       assert_true(text.contains("/// since: 26"))
       assert_true(text.contains("get_auto_size_max_text_size_available"))
       assert_true(text.contains("as_jobject()"))
       let string_text = emit_typed_named(index, api, "java/lang/String", config, ["length", "substring", "charAt"])
       assert_true(string_text.contains("pub fn JString::length(self : JString) -> Int"))
       let view_text = emit_typed_named(index, api, "android/view/View", config, ["measure"])
-      assert_true(view_text.contains("pub fn View::measure(self : View, arg0 : Int, arg1 : Int) -> Unit"))
+      assert_true(view_text.contains("pub fn View::measure(self : View, width_measure_spec : Int, height_measure_spec : Int) -> Unit"))
       assert_true(!(view_text.contains("measure_available")))
       let golden_path = "JniTools/testdata/golden/TextView.mbt"
       let have = repo_bytes(golden_path)
@@ -596,6 +597,7 @@ test "list view bridge drops the erased adapter overload" {
       assert_true(!(text.contains("set_adapter_list_adapter")))
       let parent = emit_declared(index, api, "android/widget/AdapterView", config, ParamIndex::empty())
       // `AdapterView<T extends Adapter>`: the class variable types the slot.
+      // (Abstract: no LocalVariableTable, so no name without sources.)
       assert_true(parent.contains("AdapterView::set_adapter(self : AdapterView[T], arg0 : T) -> Unit"))
       let spinner = emit_declared(index, api, "android/widget/Spinner", config, ParamIndex::empty())
       assert_true(spinner.contains("pub fn[T : IsSpinnerAdapter] Spinner::set_adapter("))

@@ -43,6 +43,20 @@ Link flags (`-lz` for `JniTools` on host; `-llog -landroid` for `JniRuntime` whe
 ./scripts/jni-build.sh pack
 ```
 
+## androidx / Material
+
+The androidx bindings are generated from local Maven artifacts, not vendored:
+
+```bash
+# JNI_ANDROIDX_DIRS: colon-separated artifact directories (.aar/.jar + -sources.jar),
+# direct dependencies first. Default: ../../mbt-platforms/deps/androidx and
+# ../../mbt-platforms/deps/androidx-transitive relative to the repo root.
+./scripts/gen-androidx.sh            # the default package set (after the platform run)
+./scripts/gen-androidx.sh AndroidxWork AndroidxLifecycle
+```
+
+The default set: `androidx.core.{app,content,view,graphics,widget,os}`, `androidx.appcompat.{app,widget}`, `androidx.activity` (+ `result`, `result.contract`), `androidx.fragment.app`, `androidx.lifecycle`, `androidx.recyclerview.widget`, `androidx.constraintlayout.widget`, `androidx.viewpager2.{widget,adapter}`, `androidx.webkit`, `androidx.work`, and Material `button`, `snackbar`, `textfield`, `floatingactionbutton`, `appbar`, `card`, `bottomnavigation`, `tabs`. Everything else they mention (`kotlin.*`, `kotlinx.coroutines.*`, other androidx packages) becomes a name-only shell package. Kotlin handling is described in [JniTools/TRANSLATOR.md](JniTools/TRANSLATOR.md#kotlin-compiled-classes-androidx).
+
 ## Caching (`generated/`, gitignored)
 
 `JniTools` avoids redundant jar parsing and source scanning via two caches under `generated/`:

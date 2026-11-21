@@ -7,6 +7,8 @@ priv struct MemberAttrs {
   ret_null : NullKind
   param_null : Array[NullKind]
   inners : Array[InnerClass]
+  /// `Code` → `LocalVariableTable` entries live from pc 0: (slot, name).
+  locals : Array[(Int, String)]
 }
 
 ///|
@@ -18,6 +20,7 @@ fn empty_attrs() -> MemberAttrs {
     ret_null: Unknown,
     param_null: [],
     inners: [],
+    locals: [],
   }
 }
 
@@ -36,11 +39,13 @@ fn prefer_null(have : NullKind, next : NullKind) -> NullKind {
 fn null_from_desc(desc : String) -> NullKind {
   if desc == "Landroid/annotation/NonNull;" ||
     desc == "Landroidx/annotation/NonNull;" ||
-    desc == "Landroidx/annotation/RecentlyNonNull;" {
+    desc == "Landroidx/annotation/RecentlyNonNull;" ||
+    desc == "Lorg/jetbrains/annotations/NotNull;" {
     NonNull
   } else if desc == "Landroid/annotation/Nullable;" ||
     desc == "Landroidx/annotation/Nullable;" ||
-    desc == "Landroidx/annotation/RecentlyNullable;" {
+    desc == "Landroidx/annotation/RecentlyNullable;" ||
+    desc == "Lorg/jetbrains/annotations/Nullable;" {
     Nullable
   } else {
     Unknown
@@ -138,6 +143,7 @@ fn fill_attr(
           ret_null: attrs.ret_null,
           param_null: attrs.param_null,
           inners: attrs.inners,
+          locals: attrs.locals,
         })
     }
   } else if name == "Signature" {
@@ -154,6 +160,7 @@ fn fill_attr(
               ret_null: attrs.ret_null,
               param_null: attrs.param_null,
               inners: attrs.inners,
+              locals: attrs.locals,
             })
         }
     }
@@ -171,6 +178,7 @@ fn fill_attr(
               ret_null: attrs.ret_null,
               param_null: attrs.param_null,
               inners: attrs.inners,
+              locals: attrs.locals,
             })
         }
     }
@@ -185,6 +193,7 @@ fn fill_attr(
           ret_null: prefer_null(attrs.ret_null, kind),
           param_null: attrs.param_null,
           inners: attrs.inners,
+          locals: attrs.locals,
         })
     }
   } else if name == "RuntimeInvisibleParameterAnnotations" {
@@ -198,6 +207,7 @@ fn fill_attr(
           ret_null: attrs.ret_null,
           param_null: params,
           inners: attrs.inners,
+          locals: attrs.locals,
         })
     }
   } else if name == "InnerClasses" {
@@ -211,13 +221,83 @@ fn fill_attr(
           ret_null: attrs.ret_null,
           param_null: attrs.param_null,
           inners,
+          locals: attrs.locals,
         })
+    }
+  } else if name == "Code" {
+    match read_code_locals(bytes, pos, pool, end) {
+      Err(err) => Err(err)
+      Ok(locals) => Ok({ ..attrs, locals, })
     }
   } else {
     match skip_bytes(bytes, pos, end - pos[0]) {
       Err(err) => Err(err)
       Ok(_) => Ok(attrs)
     }
+  }
+}
+
+///|
+/// Parameter names from a method body's `LocalVariableTable` (kept in
+/// library jars/aars, Java and Kotlin alike): the entries starting at pc 0.
+/// Reads to `end` of the `Code` attribute; anything unexpected yields none.
+fn read_code_locals(
+  bytes : Bytes,
+  pos : Array[Int],
+  pool : Array[CpInfo],
+  end : Int,
+) -> Result[Array[(Int, String)], String] {
+  let out : Array[(Int, String)] = []
+  let u2 = fn(at : Int) -> Int {
+    if at + 1 < end { (bytes[at].to_int() << 8) | bytes[at + 1].to_int() } else { -1 }
+  }
+  let u4 = fn(at : Int) -> Int {
+    if at + 3 < end {
+      (bytes[at].to_int() << 24) | (bytes[at + 1].to_int() << 16) | (bytes[at + 2].to_int() << 8) | bytes[at + 3].to_int()
+    } else {
+      -1
+    }
+  }
+  let mut at = pos[0] + 4 // max_stack, max_locals
+  let code_len = u4(at)
+  if code_len >= 0 {
+    at = at + 4 + code_len
+    let exc = u2(at)
+    if exc >= 0 {
+      at = at + 2 + exc * 8
+      let n_attr = u2(at)
+      at = at + 2
+      let mut k = 0
+      while n_attr > 0 && k < n_attr && at + 6 <= end {
+        let name_idx = u2(at)
+        let len = u4(at + 2)
+        if len < 0 {
+          break
+        }
+        let body = at + 6
+        match utf8_at(pool, name_idx) {
+          Ok("LocalVariableTable") => {
+            let count = u2(body)
+            for e in 0..<count {
+              let base = body + 2 + e * 10
+              if base + 10 <= end && u2(base) == 0 {
+                match utf8_at(pool, u2(base + 4)) {
+                  Ok(lname) => out.push((u2(base + 8), lname))
+                  Err(_) => ()
+                }
+              }
+            }
+          }
+          _ => ()
+        }
+        at = body + len
+        k = k + 1
+      }
+    }
+  }
+  match skip_bytes(bytes, pos, end - pos[0]) {
+    Err(err) => Err(err)
+    Ok(_) => Ok(out)
   }
 }
 

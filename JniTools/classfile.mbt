@@ -12,6 +12,8 @@ pub struct ClassMethod {
   signature : String
   ret_null : NullKind
   param_null : Array[NullKind]
+  /// From the `LocalVariableTable`; `""` where unknown (abstract methods).
+  param_names : Array[String]
 }
 
 ///|
@@ -732,6 +734,11 @@ fn read_methods(
                                   signature: attrs.signature,
                                   ret_null: attrs.ret_null,
                                   param_null: attrs.param_null,
+                                  param_names: names_from_locals(
+                                    desc,
+                                    (flags & 0x0008) != 0,
+                                    attrs.locals,
+                                  ),
                                 })
                                 i = i + 1
                               }
@@ -749,4 +756,61 @@ fn read_methods(
       }
     }
   }
+}
+///|
+/// Map `LocalVariableTable` slots onto descriptor arguments (`this` in
+/// slot 0 for instance methods, `long`/`double` take two slots). Kotlin
+/// receivers (`$this$foo`) become `receiver`; other `$` names are dropped.
+fn is_plain_ident(name : String) -> Bool {
+  if name == "" {
+    return false
+  }
+  for i, c in name.to_array() {
+    let ok = (c >= 'a' && c <= 'z') ||
+      (c >= 'A' && c <= 'Z') ||
+      c == '_' ||
+      (i > 0 && c >= '0' && c <= '9')
+    if !ok {
+      return false
+    }
+  }
+  true
+}
+
+///|
+fn names_from_locals(descriptor : String, is_static : Bool, locals : Array[(Int, String)]) -> Array[String] {
+  if locals.length() == 0 {
+    return []
+  }
+  let chars = descriptor.to_array()
+  let out : Array[String] = []
+  let mut slot = if is_static { 0 } else { 1 }
+  let mut i = 1
+  while i < chars.length() && chars[i] != ')' {
+    let wide = chars[i] == 'J' || chars[i] == 'D'
+    while i < chars.length() && chars[i] == '[' {
+      i = i + 1
+    }
+    if i < chars.length() && chars[i] == 'L' {
+      while i < chars.length() && chars[i] != ';' {
+        i = i + 1
+      }
+    }
+    i = i + 1
+    let mut name = ""
+    for l in locals {
+      if l.0 == slot {
+        name = l.1
+      }
+    }
+    if name.has_prefix("$this") {
+      name = "receiver"
+    } else if !is_plain_ident(name) || name == "this" {
+      // Kotlin's `<set-?>`, `$i$a$...` and other compiler names.
+      name = ""
+    }
+    out.push(name)
+    slot = slot + (if wide { 2 } else { 1 })
+  }
+  out
 }

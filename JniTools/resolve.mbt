@@ -2,7 +2,7 @@
 /// One meth after hierarchy merge, nullability, `since`, and overload naming.
 pub struct RichMethod {
   mut owner : String
-  declared : String
+  mut declared : String
   name : String
   descriptor : String
   access : Int
@@ -16,6 +16,8 @@ pub struct RichMethod {
   removed : Int
   mut moon_name : String
   mut pinned : Bool
+  /// From the class file's `LocalVariableTable` (`""` where unknown).
+  param_names : Array[String]
 }
 
 ///|
@@ -48,13 +50,23 @@ pub struct ClassIr {
 }
 
 ///|
-/// Lazy class-file cache over one jar. Names are binary (`android/widget/TextView`).
+/// Lazy class-file cache over one or more jars. Names are binary
+/// (`android/widget/TextView`). `jar`/`slots` is the first jar; `extra`
+/// holds later ones in lookup order (the first jar naming a class wins).
+/// Classes of `listed` extras count as this index's own
+/// (`binaries_unsorted`); the others are fallbacks (`android.jar`).
 pub struct ClassIndex {
   jar : Jar
   slots : @hashmap.HashMap[String, Int]
   cache : @hashmap.HashMap[String, ClassFile]
-  extra_jar : Jar
-  extra_slots : @hashmap.HashMap[String, Int]
+  extra : Array[ExtraJar]
+}
+
+///|
+struct ExtraJar {
+  jar : Jar
+  slots : @hashmap.HashMap[String, Int]
+  listed : Bool
 }
 
 ///|
@@ -72,6 +84,11 @@ pub fn ClassIndex::from_jar(jar : Jar) -> ClassIndex {
 
 ///|
 fn index_of(jar : Jar) -> ClassIndex {
+  { jar, slots: slots_of(jar), cache: @hashmap.HashMap::HashMap([]), extra: [] }
+}
+
+///|
+fn slots_of(jar : Jar) -> @hashmap.HashMap[String, Int] {
   let slots = @hashmap.HashMap::HashMap([])
   let mut i = 0
   let n = jar.count()
@@ -83,24 +100,31 @@ fn index_of(jar : Jar) -> ClassIndex {
     }
     i = i + 1
   }
-  {
-    jar,
-    slots,
-    cache: @hashmap.HashMap::HashMap([]),
-    extra_jar: jar,
-    extra_slots: @hashmap.HashMap::HashMap([]),
-  }
+  slots
 }
 
 ///|
+/// `self` first, then `extra` (and its own extras) as fallbacks whose
+/// classes are not listed as this index's own.
 pub fn ClassIndex::with_fallback(self : ClassIndex, extra : ClassIndex) -> ClassIndex {
-  {
-    jar: self.jar,
-    slots: self.slots,
-    cache: self.cache,
-    extra_jar: extra.jar,
-    extra_slots: extra.slots,
+  self.chain(extra, false)
+}
+
+///|
+/// `self` first, then `more`, whose classes are listed as this index's own
+/// (several androidx jars generated as one set).
+pub fn ClassIndex::with_listed(self : ClassIndex, more : ClassIndex) -> ClassIndex {
+  self.chain(more, true)
+}
+
+///|
+fn ClassIndex::chain(self : ClassIndex, other : ClassIndex, listed : Bool) -> ClassIndex {
+  let extra = self.extra.copy()
+  extra.push({ jar: other.jar, slots: other.slots, listed })
+  for e in other.extra {
+    extra.push({ jar: e.jar, slots: e.slots, listed: listed && e.listed })
   }
+  { jar: self.jar, slots: self.slots, cache: self.cache, extra }
 }
 
 ///|
@@ -112,12 +136,21 @@ pub fn ClassIndex::binaries(self : ClassIndex) -> Array[String] {
 
 ///|
 pub fn ClassIndex::binaries_unsorted(self : ClassIndex) -> Array[String] {
-  let pairs = self.slots.to_array()
   let out : Array[String] = []
-  let mut i = 0
-  while i < pairs.length() {
-    out.push(pairs[i].0)
-    i = i + 1
+  let seen : @hashmap.HashMap[String, Bool] = @hashmap.HashMap::HashMap([])
+  self.slots.each(fn(name, _) {
+    out.push(name)
+    seen.set(name, true)
+  })
+  for e in self.extra {
+    if e.listed {
+      e.slots.each(fn(name, _) {
+        if seen.get(name) is None {
+          out.push(name)
+          seen.set(name, true)
+        }
+      })
+    }
   }
   out
 }
@@ -145,11 +178,15 @@ pub fn ClassIndex::load(self : ClassIndex, binary : String) -> ClassFile? {
 fn ClassIndex::slot_bytes(self : ClassIndex, binary : String) -> Bytes? {
   match self.slots.get(binary) {
     Some(slot) => Some(self.jar.bytes_at(slot))
-    None =>
-      match self.extra_slots.get(binary) {
-        Some(slot) => Some(self.extra_jar.bytes_at(slot))
-        None => None
+    None => {
+      for e in self.extra {
+        match e.slots.get(binary) {
+          Some(slot) => return Some(e.jar.bytes_at(slot))
+          None => ()
+        }
       }
+      None
+    }
   }
 }
 
@@ -330,8 +367,9 @@ fn resolve_class_uncached(index : ClassIndex, api : ApiDb, binary : String, conf
     Some(file) => {
       let merged = merged_methods(index, api, file)
       retarget_owner(merged, file.this_class)
+      adopt_hidden(index, merged, file.this_class)
       let methods = name_overloads(merged, config)
-      let fields = own_fields(api, file)
+      let fields = own_fields(index, api, file)
       let fact = match api.class_fact(binary) {
         None => { since: 0, removed: 0 }
         Some(have) => have
@@ -347,9 +385,48 @@ fn resolve_class_uncached(index : ClassIndex, api : ApiDb, binary : String, conf
         fields,
         since: fact.since,
         removed: fact.removed,
-        ancestors: collect_ancestors(index, binary),
+        ancestors: collect_ancestors(index, binary).filter(a => is_public_class(index, a)),
       })
     }
+  }
+}
+
+///|
+/// A descriptor naming a non-public class (package-private helpers in
+/// androidx, e.g. `NestedAdapterWrapper`): no wrapper exists for it and
+/// callers cannot obtain one, so the member is left out.
+fn mentions_hidden(index : ClassIndex, desc : String) -> Bool {
+  let mut start = -1
+  for i, c in desc.to_array() {
+    if start < 0 && c == 'L' {
+      start = i + 1
+    } else if start >= 0 && c == ';' {
+      if !is_public_class(index, slice_between(desc, start, i)) {
+        return true
+      }
+      start = -1
+    }
+  }
+  false
+}
+
+///|
+/// Members inherited from a non-public class (`TypefaceCompatBaseImpl`,
+/// package-private in androidx) have no wrapper to forward to: they become
+/// the emitting class's own members (JNI resolves them through it).
+fn adopt_hidden(index : ClassIndex, methods : Array[RichMethod], binary : String) -> Unit {
+  for meth in methods {
+    if meth.declared != binary && !is_public_class(index, meth.declared) {
+      meth.declared = binary
+    }
+  }
+}
+
+///|
+fn is_public_class(index : ClassIndex, binary : String) -> Bool {
+  match index.load(binary) {
+    Some(file) => (file.access & 0x0001) != 0
+    None => true
   }
 }
 
@@ -365,12 +442,14 @@ fn retarget_owner(methods : Array[RichMethod], binary : String) -> Unit {
 }
 
 ///|
-fn own_fields(api : ApiDb, file : ClassFile) -> Array[RichField] {
+fn own_fields(index : ClassIndex, api : ApiDb, file : ClassFile) -> Array[RichField] {
   let out : Array[RichField] = []
   let mut i = 0
   while i < file.fields.length() {
     let field = file.fields[i]
-    if field_visible(field.access) {
+    if field_visible(field.access) &&
+      !field.name.contains("$") &&
+      !mentions_hidden(index, field.descriptor) {
       let fact = match api.field_fact(file.this_class, field.name) {
         Some(have) => have
         None =>
@@ -412,6 +491,16 @@ fn method_visible(access : Int) -> Bool {
   let bridge = (access & 0x0040) != 0
   let synthetic = (access & 0x1000) != 0
   (is_public || is_protected) && !bridge && !synthetic
+}
+
+///|
+/// Kotlin-compiled members with no sound Java-level wrapper: names with
+/// `$` (`internal` members mangled as `foo$module_release`, `access$…`,
+/// `…$default` default-argument stubs) and `suspend` functions, whose
+/// trailing `Continuation` parameter cannot be supplied from MoonBit.
+fn kotlin_hidden(meth : ClassMethod) -> Bool {
+  meth.name.contains("$") ||
+  meth.descriptor.contains("Lkotlin/coroutines/Continuation;)")
 }
 
 ///|
@@ -476,7 +565,10 @@ fn add_declared(
       let key = meth.name + " " + meth.descriptor
       if (meth.access & 0x0040) != 0 {
         seen.set(key, 1)
-      } else if method_visible(meth.access) && !seen.contains(key) {
+      } else if method_visible(meth.access) &&
+        !kotlin_hidden(meth) &&
+        !seen.contains(key) &&
+        !mentions_hidden(index, meth.descriptor) {
         seen.set(key, 1)
         out.push(to_rich(index, api, file.this_class, meth))
       }
@@ -517,6 +609,7 @@ fn to_rich(index : ClassIndex, api : ApiDb, declared : String, meth : ClassMetho
     removed: fact.removed,
     moon_name: "",
     pinned: false,
+    param_names: meth.param_names,
   }
 }
 
