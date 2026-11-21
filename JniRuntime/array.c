@@ -73,6 +73,19 @@ static int elem_size(int32_t kind) {
   }
 }
 
+int32_t jni_array_length(void *array_obj) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jarray arr;
+  if (env == NULL || array_obj == NULL) {
+    return 0;
+  }
+  arr = (jarray)peer(array_obj);
+  if (arr == NULL) {
+    return 0;
+  }
+  return (int32_t)(*env)->GetArrayLength(env, arr);
+}
+
 void *jni_new_prim_array(int32_t kind, int32_t len) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
   jarray arr = NULL;
@@ -191,7 +204,11 @@ int32_t jni_array_region(void *array_obj, int32_t kind, int32_t start,
     return -1;
   }
   bytes = (int64_t)len * (int64_t)elem_size(kind);
-  if (bytes >= 65536) {
+  /* The critical path memcpys without JNI's bounds check. An out-of-range
+   * region takes the Get/Set<Type>ArrayRegion path below, which throws
+   * ArrayIndexOutOfBoundsException instead of corrupting memory. */
+  if (bytes >= 65536 &&
+      (int64_t)start + (int64_t)len <= (int64_t)(*env)->GetArrayLength(env, arr)) {
     void *pinned;
     /* Critical: no JNI, no GIL release, until Release. */
     pinned = (*env)->GetPrimitiveArrayCritical(env, arr, NULL);
@@ -284,6 +301,11 @@ void jni_object_array_set(void *array_obj, int32_t index, void *value) {
 }
 
 #else
+
+int32_t jni_array_length(void *array_obj) {
+  (void)array_obj;
+  return 0;
+}
 
 void *jni_new_prim_array(int32_t kind, int32_t len) {
   (void)kind;

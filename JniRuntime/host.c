@@ -484,34 +484,10 @@ static jint Java_fast(JNIEnv *env, jclass cls) {
   return 7;
 }
 
-static int add_natives(JNIEnv *env, const char *slash, const char *dotted,
-                        JNINativeMethod *methods, int n) {
+static int add_natives(JNIEnv *env, const char *slash, JNINativeMethod *methods,
+                       int n) {
   jclass cls;
-  jobject loader;
-  (void)dotted;
-  cls = (*env)->FindClass(env, slash);
-  if (cls == NULL) {
-    if ((*env)->ExceptionCheck(env)) {
-      (*env)->ExceptionClear(env);
-    }
-    loader = (jobject)jni_app_loader();
-    if (loader == NULL) {
-      return 0;
-    }
-    {
-      jclass loader_cls = (*env)->GetObjectClass(env, loader);
-      jmethodID mid = (*env)->GetMethodID(
-          env, loader_cls, "loadClass", "(Ljava/lang/String;)Ljava/lang/Class;");
-      jstring name = (*env)->NewStringUTF(env, dotted);
-      cls = (jclass)(*env)->CallObjectMethod(env, loader, mid, name);
-      (*env)->DeleteLocalRef(env, name);
-      (*env)->DeleteLocalRef(env, loader_cls);
-      if ((*env)->ExceptionCheck(env)) {
-        (*env)->ExceptionClear(env);
-        return 0;
-      }
-    }
-  }
+  cls = jni_find_class_any(env, slash);
   if (cls == NULL) {
     return 0;
   }
@@ -801,7 +777,7 @@ void jni_register_host(JNIEnv *env) {
   life[8].name = "nSave";
   life[8].signature = "(JLmbt/runtime/MbtActivity;Landroid/os/Bundle;)V";
   life[8].fnPtr = (void *)Java_nSave;
-  add_natives(env, "mbt/runtime/MbtActivity", "mbt.runtime.MbtActivity", life, 9);
+  add_natives(env, "mbt/runtime/MbtActivity", life, 9);
   adapt[0].name = "nCount";
   adapt[0].signature = "(J)I";
   adapt[0].fnPtr = (void *)Java_nCount;
@@ -815,14 +791,14 @@ void jni_register_host(JNIEnv *env) {
   adapt[3].signature =
       "(JILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;";
   adapt[3].fnPtr = (void *)Java_nView;
-  add_natives(env, "mbt/runtime/MbtAdapter", "mbt.runtime.MbtAdapter", adapt, 4);
+  add_natives(env, "mbt/runtime/MbtAdapter", adapt, 4);
   bench[0].name = "plain";
   bench[0].signature = "()I";
   bench[0].fnPtr = (void *)Java_plain;
   bench[1].name = "fast";
   bench[1].signature = "()I";
   bench[1].fnPtr = (void *)Java_fast;
-  add_natives(env, "mbt/runtime/MbtBench", "mbt.runtime.MbtBench", bench, 2);
+  add_natives(env, "mbt/runtime/MbtBench", bench, 2);
 }
 
 void *jni_new_adapter(int64_t handle) {

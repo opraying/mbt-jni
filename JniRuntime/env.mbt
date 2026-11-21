@@ -59,6 +59,42 @@ extern "C" fn jni_invoke_obj(
 
 ///|
 #borrow(recv, mid, args)
+extern "C" fn jni_invoke_bool(
+  recv : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int = "jni_invoke_bool"
+
+///|
+#borrow(recv, mid, args)
+extern "C" fn jni_invoke_byte(
+  recv : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int = "jni_invoke_byte"
+
+///|
+#borrow(recv, mid, args)
+extern "C" fn jni_invoke_char(
+  recv : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int = "jni_invoke_char"
+
+///|
+#borrow(recv, mid, args)
+extern "C" fn jni_invoke_i16(
+  recv : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int = "jni_invoke_i16"
+
+///|
+#borrow(recv, mid, args)
 extern "C" fn jni_invoke_i32(
   recv : JObject,
   mid : JMethod,
@@ -110,6 +146,42 @@ extern "C" fn jni_invoke_static_obj(
   n : Int,
   args : FixedArray[Int64],
 ) -> NullableObject = "jni_invoke_static_obj"
+
+///|
+#borrow(cls, mid, args)
+extern "C" fn jni_invoke_static_bool(
+  cls : JHandle,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int = "jni_invoke_static_bool"
+
+///|
+#borrow(cls, mid, args)
+extern "C" fn jni_invoke_static_byte(
+  cls : JHandle,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int = "jni_invoke_static_byte"
+
+///|
+#borrow(cls, mid, args)
+extern "C" fn jni_invoke_static_char(
+  cls : JHandle,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int = "jni_invoke_static_char"
+
+///|
+#borrow(cls, mid, args)
+extern "C" fn jni_invoke_static_i16(
+  cls : JHandle,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int = "jni_invoke_static_i16"
 
 ///|
 #borrow(cls, mid, args)
@@ -219,6 +291,26 @@ pub fn call_obj(recv : JObject, mid : JMethod, args : Args) -> JObject? {
 }
 
 ///|
+pub fn call_bool(recv : JObject, mid : JMethod, args : Args) -> Bool {
+  jni_invoke_bool(recv, mid, arg_count(args), args.slots()) != 0
+}
+
+///|
+pub fn call_byte(recv : JObject, mid : JMethod, args : Args) -> Byte {
+  jni_invoke_byte(recv, mid, arg_count(args), args.slots()).to_byte()
+}
+
+///|
+pub fn call_char(recv : JObject, mid : JMethod, args : Args) -> UInt16 {
+  jni_invoke_char(recv, mid, arg_count(args), args.slots()).to_uint16()
+}
+
+///|
+pub fn call_i16(recv : JObject, mid : JMethod, args : Args) -> Int16 {
+  Int16::from_int(jni_invoke_i16(recv, mid, arg_count(args), args.slots()))
+}
+
+///|
 pub fn call_i32(recv : JObject, mid : JMethod, args : Args) -> Int {
   jni_invoke_i32(recv, mid, arg_count(args), args.slots())
 }
@@ -247,6 +339,28 @@ pub fn call_static_void(cls : JObject, mid : JMethod, args : Args) -> Unit {
 pub fn call_static_obj(cls : JObject, mid : JMethod, args : Args) -> JObject? {
   adopt_if_ok(
     jni_invoke_static_obj(jni_handle(cls), mid, arg_count(args), args.slots()),
+  )
+}
+
+///|
+pub fn call_static_bool(cls : JObject, mid : JMethod, args : Args) -> Bool {
+  jni_invoke_static_bool(jni_handle(cls), mid, arg_count(args), args.slots()) != 0
+}
+
+///|
+pub fn call_static_byte(cls : JObject, mid : JMethod, args : Args) -> Byte {
+  jni_invoke_static_byte(jni_handle(cls), mid, arg_count(args), args.slots()).to_byte()
+}
+
+///|
+pub fn call_static_char(cls : JObject, mid : JMethod, args : Args) -> UInt16 {
+  jni_invoke_static_char(jni_handle(cls), mid, arg_count(args), args.slots()).to_uint16()
+}
+
+///|
+pub fn call_static_i16(cls : JObject, mid : JMethod, args : Args) -> Int16 {
+  Int16::from_int(
+    jni_invoke_static_i16(jni_handle(cls), mid, arg_count(args), args.slots()),
   )
 }
 

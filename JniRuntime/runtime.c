@@ -618,14 +618,16 @@ int32_t jni_test_nested_gil(void) {
   return ok;
 }
 
+/* `ClassLoader.loadClass(String)`; resolved once against
+ * `java/lang/ClassLoader`, so it dispatches to whatever loader `g_loader` is. */
+static jmethodID g_load_class_mid;
+
 static jclass load_with_loader(JNIEnv *env, const char *slash) {
   jni_thread_t *t = jni_this();
   char dotted[512];
   size_t n;
   size_t i;
   jstring jname;
-  jclass loader_cls;
-  jmethodID mid;
   jclass cls;
   if (g_loader == NULL || slash == NULL) {
     return NULL;
@@ -640,12 +642,26 @@ static jclass load_with_loader(JNIEnv *env, const char *slash) {
   dotted[n] = '\0';
   {
     JNI_GIL_RELEASE_SCOPE;
+    jmethodID mid = __atomic_load_n(&g_load_class_mid, __ATOMIC_ACQUIRE);
+    if (mid == NULL) {
+      jclass loader_cls = (*env)->FindClass(env, "java/lang/ClassLoader");
+      if (loader_cls != NULL) {
+        mid = (*env)->GetMethodID(env, loader_cls, "loadClass",
+                                  "(Ljava/lang/String;)Ljava/lang/Class;");
+        (*env)->DeleteLocalRef(env, loader_cls);
+      }
+      if ((*env)->ExceptionCheck(env)) {
+        (*env)->ExceptionClear(env);
+        mid = NULL;
+      }
+      if (mid == NULL) {
+        return NULL;
+      }
+      __atomic_store_n(&g_load_class_mid, mid, __ATOMIC_RELEASE);
+    }
     jname = (*env)->NewStringUTF(env, dotted);
-    loader_cls = (*env)->GetObjectClass(env, g_loader);
-    mid = (*env)->GetMethodID(env, loader_cls, "loadClass",
-                               "(Ljava/lang/String;)Ljava/lang/Class;");
     cls = NULL;
-    if (mid != NULL && jname != NULL && !(*env)->ExceptionCheck(env)) {
+    if (jname != NULL && !(*env)->ExceptionCheck(env)) {
       jni_count_tick();
       cls = (jclass)(*env)->CallObjectMethod(env, g_loader, mid, jname);
     }
@@ -659,11 +675,55 @@ static jclass load_with_loader(JNIEnv *env, const char *slash) {
     if (jname != NULL) {
       (*env)->DeleteLocalRef(env, jname);
     }
-    if (loader_cls != NULL) {
-      (*env)->DeleteLocalRef(env, loader_cls);
-    }
   }
   return cls;
+}
+
+static jclass find_class_plain(JNIEnv *env, const char *slash) {
+  jclass cls = (*env)->FindClass(env, slash);
+  if ((*env)->ExceptionCheck(env)) {
+    (*env)->ExceptionClear(env);
+    if (cls != NULL) {
+      (*env)->DeleteLocalRef(env, cls);
+    }
+    return NULL;
+  }
+  return cls;
+}
+
+/* The class lookup every C file uses (declared in runtime.h). Both orders
+ * end with the other source, clear the pending exception of a failed
+ * lookup, and return a local ref or NULL.
+ *
+ * jni_find_class_any: `FindClass` first. Framework/boot classes resolve
+ * without a Java call; app classes fall back to the app `ClassLoader`
+ * captured by `jni_bind_app`. Used for SDK classes (MemberCell, fields). */
+jclass jni_find_class_any(JNIEnv *env, const char *slash) {
+  jclass cls;
+  if (env == NULL || slash == NULL) {
+    return NULL;
+  }
+  cls = find_class_plain(env, slash);
+  if (cls != NULL) {
+    return cls;
+  }
+  return load_with_loader(env, slash);
+}
+
+/* jni_find_app_class: app `ClassLoader` first. For classes shipped in the
+ * app dex (`mbt/runtime/MbtHandler`, test probes). On a thread attached by
+ * native code, `FindClass` would consult the system loader, which in some
+ * hosts (test runners) resolves a different copy of the class. */
+jclass jni_find_app_class(JNIEnv *env, const char *slash) {
+  jclass cls;
+  if (env == NULL || slash == NULL) {
+    return NULL;
+  }
+  cls = load_with_loader(env, slash);
+  if (cls != NULL) {
+    return cls;
+  }
+  return find_class_plain(env, slash);
 }
 
 void jni_bind_app(JNIEnv *env, jobject context) {
@@ -822,14 +882,7 @@ void *jni_find_class(void *env_ptr, moonbit_bytes_t name) {
   }
   {
     JNI_GIL_RELEASE_SCOPE;
-    cls = (*env)->FindClass(env, (const char *)name);
-    if ((*env)->ExceptionCheck(env) || cls == NULL) {
-      (*env)->ExceptionClear(env);
-      if (cls != NULL) {
-        (*env)->DeleteLocalRef(env, cls);
-      }
-      cls = load_with_loader(env, (const char *)name);
-    }
+    cls = jni_find_class_any(env, (const char *)name);
   }
   if (cls == NULL) {
     fprintf(stderr, "jni: class not found: %s\n", (const char *)name);
@@ -1134,6 +1187,94 @@ void *jni_invoke_obj(void *recv, void *method, int32_t n,
 }
 
 MOONBIT_FFI_EXPORT
+int32_t jni_invoke_bool(void *recv, void *method, int32_t n,
+                        int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jboolean v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallBooleanMethodA(env, unwrap(recv), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return v ? 1 : 0;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t jni_invoke_byte(void *recv, void *method, int32_t n,
+                        int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jbyte v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallByteMethodA(env, unwrap(recv), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return (int32_t)v;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t jni_invoke_char(void *recv, void *method, int32_t n,
+                        int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jchar v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallCharMethodA(env, unwrap(recv), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return (int32_t)(uint16_t)v;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t jni_invoke_i16(void *recv, void *method, int32_t n,
+                       int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jshort v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallShortMethodA(env, unwrap(recv), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return (int32_t)v;
+}
+
+MOONBIT_FFI_EXPORT
 int32_t jni_invoke_i32(void *recv, void *method, int32_t n,
                        int64_t *slots) {
   JNIEnv *env;
@@ -1326,6 +1467,98 @@ void *jni_promote_local(void *local) {
 }
 
 MOONBIT_FFI_EXPORT
+int32_t jni_invoke_static_bool(void *cls, void *method,
+                               int32_t n, int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jboolean v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallStaticBooleanMethodA(env, (jclass)unwrap(cls),
+                                         (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return v ? 1 : 0;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t jni_invoke_static_byte(void *cls, void *method,
+                               int32_t n, int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jbyte v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallStaticByteMethodA(env, (jclass)unwrap(cls),
+                                      (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return (int32_t)v;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t jni_invoke_static_char(void *cls, void *method,
+                               int32_t n, int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jchar v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallStaticCharMethodA(env, (jclass)unwrap(cls),
+                                      (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return (int32_t)(uint16_t)v;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t jni_invoke_static_i16(void *cls, void *method,
+                              int32_t n, int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jshort v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallStaticShortMethodA(env, (jclass)unwrap(cls),
+                                       (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return (int32_t)v;
+}
+
+MOONBIT_FFI_EXPORT
 int32_t jni_invoke_static_i32(void *cls, void *method,
                               int32_t n, int64_t *slots) {
   JNIEnv *env;
@@ -1470,14 +1703,7 @@ int32_t jni_member_available(moonbit_bytes_t owner, moonbit_bytes_t name,
   env = env_require();
   {
     JNI_GIL_RELEASE_SCOPE;
-    cls = (*env)->FindClass(env, (const char *)owner);
-    if ((*env)->ExceptionCheck(env) || cls == NULL) {
-      (*env)->ExceptionClear(env);
-      if (cls != NULL) {
-        (*env)->DeleteLocalRef(env, cls);
-      }
-      cls = load_with_loader(env, (const char *)owner);
-    }
+    cls = jni_find_class_any(env, (const char *)owner);
     ok = 0;
     if (cls != NULL) {
       ok = probe_method(env, cls, (const char *)name, (const char *)sig,
@@ -1618,6 +1844,22 @@ void *jni_invoke_obj(void *recv, void *method, int32_t n, void *buf) {
   (void)recv; (void)method; (void)n; (void)buf;
   jni_host_only("jni_invoke_obj"); return 0;
 }
+int32_t jni_invoke_bool(void *recv, void *method, int32_t n, void *buf) {
+  (void)recv; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_bool"); return 0;
+}
+int32_t jni_invoke_byte(void *recv, void *method, int32_t n, void *buf) {
+  (void)recv; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_byte"); return 0;
+}
+int32_t jni_invoke_char(void *recv, void *method, int32_t n, void *buf) {
+  (void)recv; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_char"); return 0;
+}
+int32_t jni_invoke_i16(void *recv, void *method, int32_t n, void *buf) {
+  (void)recv; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_i16"); return 0;
+}
 int32_t jni_invoke_i32(void *recv, void *method, int32_t n, void *buf) {
   (void)recv; (void)method; (void)n; (void)buf;
   jni_host_only("jni_invoke_i32"); return 0;
@@ -1656,6 +1898,22 @@ void *jni_promote_local(void *local) {
   (void)local;
   jni_host_only("jni_promote_local");
   return 0;
+}
+int32_t jni_invoke_static_bool(void *cls, void *method, int32_t n, void *buf) {
+  (void)cls; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_static_bool"); return 0;
+}
+int32_t jni_invoke_static_byte(void *cls, void *method, int32_t n, void *buf) {
+  (void)cls; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_static_byte"); return 0;
+}
+int32_t jni_invoke_static_char(void *cls, void *method, int32_t n, void *buf) {
+  (void)cls; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_static_char"); return 0;
+}
+int32_t jni_invoke_static_i16(void *cls, void *method, int32_t n, void *buf) {
+  (void)cls; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_static_i16"); return 0;
 }
 int32_t jni_invoke_static_i32(void *cls, void *method, int32_t n, void *buf) {
   (void)cls; (void)method; (void)n; (void)buf;

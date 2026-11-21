@@ -46,15 +46,33 @@ pub(all) suberror JniError {
 }
 
 ///|
+/// `Exception` prints the throwable's `Throwable.toString()`, for example
+/// `java.io.IOException: disk full`. `Missing` prints `JniError.Missing`.
+/// Printing calls into the JVM, so it needs a JNI-attached thread; when
+/// `toString()` is unavailable it falls back to `JniError.Exception`.
 pub impl Show for JniError with output(self, logger) {
   match self {
-    Exception(_) => logger.write_string("JniError.Exception")
+    Exception(ex) => {
+      let msg = ex.to_string()
+      logger.write_string(if msg == "" { "JniError.Exception" } else { msg })
+    }
     Missing => logger.write_string("JniError.Missing")
   }
 }
 
 ///|
 pub extend JniError with Show::{output, to_string}
+
+///|
+pub impl Debug for JniError with to_repr(self) {
+  match self {
+    Exception(ex) => Repr::opaque_("JniError.Exception", Repr::literal(ex.to_string()))
+    Missing => Repr::literal("JniError.Missing")
+  }
+}
+
+///|
+pub extend JniError with Debug::{to_repr}
 
 ///|
 #borrow(p)
@@ -64,7 +82,6 @@ extern "C" fn jni_is_null(p : NullableObject) -> Int32 = "jni_is_null"
 #borrow(p)
 extern "C" fn jni_assume_object(p : NullableObject) -> JObject = "jni_assume_object"
 
-///|
 ///|
 /// Open trait for `JObject` and every generated Java class wrapper.
 pub(open) trait JavaObject {
@@ -150,6 +167,15 @@ pub impl Show for JObject with output(self, logger) {
 pub extend JObject with Show::{output, to_string}
 
 ///|
+/// `<JObject: toString()>`, so `assert_eq` and `debug_inspect` work on handles.
+pub impl Debug for JObject with to_repr(self) {
+  Repr::opaque_("JObject", Repr::literal(self.to_string()))
+}
+
+///|
+pub extend JObject with Debug::{to_repr}
+
+///|
 extern "C" fn jni_push_local_frame(capacity : Int) -> Int = "jni_push_local_frame"
 
 ///|
@@ -196,8 +222,6 @@ extern "C" fn jni_failed() -> Int32 = "jni_failed"
 extern "C" fn jni_take_exception() -> NullableObject = "jni_take_exception"
 
 ///|
-/// Raise if the last trampoline left a pending exception or failed.
-///|
 /// `NewObject` or a non-null return was null. Does not return.
 pub fn abort_null() -> Unit {
   jni_abort_null()
@@ -207,6 +231,7 @@ pub fn abort_null() -> Unit {
 extern "C" fn jni_abort_null() -> Unit = "jni_abort_null"
 
 ///|
+/// Raise if the last trampoline left a pending exception or failed.
 pub fn check_jni() -> Unit raise JniError {
   if jni_failed() == 0 {
     return

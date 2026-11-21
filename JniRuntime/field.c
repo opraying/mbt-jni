@@ -21,61 +21,6 @@ void *jni_null_field(void) { return NULL; }
 
 int32_t jni_field_is_null(void *fid) { return fid == NULL ? 1 : 0; }
 
-static jclass find_or_load_class(JNIEnv *env, const char *slash) {
-  jclass cls;
-  jobject loader;
-  char dotted[512];
-  size_t n;
-  size_t i;
-  jclass loader_cls;
-  jmethodID mid;
-  jstring jname;
-  cls = (*env)->FindClass(env, slash);
-  if (cls != NULL && !(*env)->ExceptionCheck(env)) {
-    return cls;
-  }
-  if ((*env)->ExceptionCheck(env)) {
-    (*env)->ExceptionClear(env);
-  }
-  if (cls != NULL) {
-    (*env)->DeleteLocalRef(env, cls);
-    cls = NULL;
-  }
-  loader = (jobject)jni_app_loader();
-  if (loader == NULL || slash == NULL) {
-    return NULL;
-  }
-  n = strlen(slash);
-  if (n == 0 || n >= sizeof(dotted)) {
-    return NULL;
-  }
-  for (i = 0; i < n; i++) {
-    dotted[i] = slash[i] == '/' ? '.' : slash[i];
-  }
-  dotted[n] = '\0';
-  jname = (*env)->NewStringUTF(env, dotted);
-  loader_cls = (*env)->GetObjectClass(env, loader);
-  mid = (*env)->GetMethodID(env, loader_cls, "loadClass",
-                            "(Ljava/lang/String;)Ljava/lang/Class;");
-  if (mid != NULL && jname != NULL && !(*env)->ExceptionCheck(env)) {
-    cls = (jclass)(*env)->CallObjectMethod(env, loader, mid, jname);
-  }
-  if ((*env)->ExceptionCheck(env)) {
-    (*env)->ExceptionClear(env);
-    if (cls != NULL) {
-      (*env)->DeleteLocalRef(env, cls);
-      cls = NULL;
-    }
-  }
-  if (jname != NULL) {
-    (*env)->DeleteLocalRef(env, jname);
-  }
-  if (loader_cls != NULL) {
-    (*env)->DeleteLocalRef(env, loader_cls);
-  }
-  return cls;
-}
-
 int32_t jni_field_available(moonbit_bytes_t owner, moonbit_bytes_t name,
                             moonbit_bytes_t sig, int32_t is_static) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
@@ -86,7 +31,7 @@ int32_t jni_field_available(moonbit_bytes_t owner, moonbit_bytes_t name,
   }
   {
     JNI_GIL_RELEASE_SCOPE;
-    cls = find_or_load_class(env, (const char *)owner);
+    cls = jni_find_class_any(env, (const char *)owner);
     if (cls == NULL) {
       return 0;
     }
@@ -372,7 +317,7 @@ static jclass jni_cached_class(JNIEnv *env, const char *name) {
       return g_cast_slots[i].cls;
     }
   }
-  local = find_or_load_class(env, name);
+  local = jni_find_class_any(env, name);
   if (local == NULL) {
     return NULL;
   }

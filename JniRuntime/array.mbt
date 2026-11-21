@@ -10,6 +10,16 @@
 extern "C" fn jni_mono_ns() -> Int64 = "jni_mono_ns"
 
 ///|
+#borrow(array_obj)
+extern "C" fn jni_array_length(array_obj : JObject) -> Int = "jni_array_length"
+
+///|
+/// Length of any Java primitive or object array (`GetArrayLength`).
+pub fn array_length(array_obj : JObject) -> Int {
+  jni_array_length(array_obj)
+}
+
+///|
 extern "C" fn jni_new_prim_array(kind : Int, len : Int) -> NullableObject = "jni_new_prim_array"
 
 ///|

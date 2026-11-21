@@ -185,32 +185,6 @@ static jobject unwrap_obj(void *p) {
 
 static jobject class_loader(void) { return (jobject)jni_app_loader(); }
 
-static jclass load_class(JNIEnv *env, const char *slash, const char *dotted) {
-  jclass cls = NULL;
-  jobject loader = class_loader();
-  if (loader != NULL) {
-    jclass loader_cls = (*env)->GetObjectClass(env, loader);
-    jmethodID mid = (*env)->GetMethodID(
-        env, loader_cls, "loadClass", "(Ljava/lang/String;)Ljava/lang/Class;");
-    jstring name = (*env)->NewStringUTF(env, dotted);
-    cls = (jclass)(*env)->CallObjectMethod(env, loader, mid, name);
-    (*env)->DeleteLocalRef(env, name);
-    (*env)->DeleteLocalRef(env, loader_cls);
-    if ((*env)->ExceptionCheck(env)) {
-      (*env)->ExceptionClear(env);
-      cls = NULL;
-    }
-  }
-  if (cls == NULL) {
-    cls = (*env)->FindClass(env, slash);
-    if ((*env)->ExceptionCheck(env)) {
-      (*env)->ExceptionClear(env);
-      return NULL;
-    }
-  }
-  return cls;
-}
-
 static jobject native_invoke(JNIEnv *env, jclass cls, jlong handle, jstring name,
                              jobjectArray args);
 static void native_release(JNIEnv *env, jclass cls, jlong handle);
@@ -221,7 +195,7 @@ static int register_handler(JNIEnv *env) {
   if (g_natives_registered) {
     return 1;
   }
-  local = load_class(env, "mbt/runtime/MbtHandler", "mbt.runtime.MbtHandler");
+  local = jni_find_app_class(env, "mbt/runtime/MbtHandler");
   if (local == NULL) {
     return 0;
   }

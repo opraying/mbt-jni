@@ -1,145 +1,1130 @@
 ///|
-/// Typed views of Java arrays. The value is still one global ref.
-/// Region copies stay on the untyped functions in `array.mbt`.
+/// Typed views of Java arrays. Each value is one JNI global ref; equality and
+/// hashing are by identity (`IsSameObject`), like `JObject`.
+///
+/// Element access copies through JNI regions: `arr[i]` / `arr[i] = v` copy
+/// one element, `to_array()` / `to_bytes()` / `iter()` copy the whole array
+/// once. Prefer the bulk forms in loops. The untyped region functions in
+/// `array.mbt` copy sub-ranges.
+
+///|
+fn check_index(index : Int, length : Int) -> Unit {
+  if index < 0 || index >= length {
+    abort(
+      "Java array index out of bounds: index " +
+      index.to_string() +
+      ", length " +
+      length.to_string(),
+    )
+  }
+}
+
+///|
+/// Java `boolean[]`.
 pub struct JBooleanArray {
-  obj : JObject
+  priv obj : JObject
 }
 
 ///|
-pub struct JByteArray {
-  obj : JObject
-}
-
-///|
-pub struct JCharArray {
-  obj : JObject
-}
-
-///|
-pub struct JShortArray {
-  obj : JObject
-}
-
-///|
-pub struct JIntArray {
-  obj : JObject
-}
-
-///|
-pub struct JLongArray {
-  obj : JObject
-}
-
-///|
-pub struct JFloatArray {
-  obj : JObject
-}
-
-///|
-pub struct JDoubleArray {
-  obj : JObject
-}
-
-///|
-/// `T` is the element wrapper (`TextView`, `JIntArray`, …).
-/// Getting an element calls `T::from_jobject`; no extra array is allocated.
-pub struct JObjectArray[T] {
-  obj : JObject
-  tag : T?
-}
-
-///|
+/// Wrap a Java `boolean[]` ref. Does not check the runtime type.
 pub fn JBooleanArray::from_jobject(obj : JObject) -> JBooleanArray {
   { obj, }
 }
 
 ///|
+/// The underlying array ref.
 pub fn JBooleanArray::as_jobject(self : JBooleanArray) -> JObject {
   self.obj
 }
 
 ///|
+/// Allocate a zero-filled Java `boolean[length]`. `None` if allocation failed.
+pub fn JBooleanArray::make(length : Int) -> JBooleanArray? {
+  match new_boolean_array(length) {
+    None => None
+    Some(obj) => Some({ obj, })
+  }
+}
+
+///|
+/// Number of elements (`GetArrayLength`).
+pub fn JBooleanArray::length(self : JBooleanArray) -> Int {
+  array_length(self.obj)
+}
+
+///|
+/// `true` when the array has no elements.
+pub fn JBooleanArray::is_empty(self : JBooleanArray) -> Bool {
+  self.length() == 0
+}
+
+///|
+/// Element `index`. Aborts when `index` is out of bounds.
+#alias("_[_]")
+pub fn JBooleanArray::get(self : JBooleanArray, index : Int) -> Bool {
+  check_index(index, self.length())
+  let one = Bytes::make(1, b'\x00')
+  boolean_array_get(self.obj, index, one)
+  one[0] != b'\x00'
+}
+
+///|
+/// Store `value` at `index`. Aborts when `index` is out of bounds.
+#alias("_[_]=_")
+pub fn JBooleanArray::set(self : JBooleanArray, index : Int, value : Bool) -> Unit {
+  check_index(index, self.length())
+  let one = Bytes::make(1, if value { b'\x01' } else { b'\x00' })
+  boolean_array_set(self.obj, index, one)
+}
+
+///|
+/// Copy this Java `boolean[]` into a MoonBit `FixedArray[Bool]`.
+pub fn JBooleanArray::to_array(self : JBooleanArray) -> FixedArray[Bool] {
+  let n = self.length()
+  let raw = Bytes::make(n, b'\x00')
+  if n > 0 {
+    boolean_array_get(self.obj, 0, raw)
+  }
+  FixedArray::makei(n, i => raw[i] != b'\x00')
+}
+
+///|
+/// Allocate a Java `boolean[]` holding `values`. `None` if allocation failed.
+pub fn JBooleanArray::from_array(values : FixedArray[Bool]) -> JBooleanArray? {
+  match new_boolean_array(values.length()) {
+    None => None
+    Some(obj) => {
+      if values.length() > 0 {
+        let raw = Bytes::makei(values.length(), i => if values[i] { b'\x01' } else { b'\x00' })
+        boolean_array_set(obj, 0, raw)
+      }
+      Some({ obj, })
+    }
+  }
+}
+
+///|
+/// Iterate over a snapshot of the elements, taken with one region copy.
+pub fn JBooleanArray::iter(self : JBooleanArray) -> Iter[Bool] {
+  self.to_array().iter()
+}
+
+///|
+pub impl Eq for JBooleanArray with equal(self, other) {
+  self.obj == other.obj
+}
+
+///|
+pub extend JBooleanArray with Eq::{equal, not_equal}
+
+///|
+pub impl Hash for JBooleanArray with hash_combine(self, hasher) {
+  self.obj.hash_combine(hasher)
+}
+
+///|
+pub extend JBooleanArray with Hash::{hash_combine, hash}
+
+///|
+/// Prints the elements, for example `[1, 2, 3]`.
+pub impl Show for JBooleanArray with output(self, logger) {
+  logger.write_string("[")
+  for i, v in self.to_array() {
+    if i > 0 {
+      logger.write_string(", ")
+    }
+    logger.write_string(v.to_string())
+  }
+  logger.write_string("]")
+}
+
+///|
+pub extend JBooleanArray with Show::{output, to_string}
+
+///|
+/// `<JBooleanArray: [...]>`, so `assert_eq` and `debug_inspect` show the elements.
+pub impl Debug for JBooleanArray with to_repr(self) {
+  Repr::opaque_("JBooleanArray", Repr(self.to_array()))
+}
+
+///|
+pub extend JBooleanArray with Debug::{to_repr}
+
+///|
+/// Java `byte[]`.
+pub struct JByteArray {
+  priv obj : JObject
+}
+
+///|
+/// Wrap a Java `byte[]` ref. Does not check the runtime type.
 pub fn JByteArray::from_jobject(obj : JObject) -> JByteArray {
   { obj, }
 }
 
 ///|
+/// The underlying array ref.
 pub fn JByteArray::as_jobject(self : JByteArray) -> JObject {
   self.obj
 }
 
 ///|
+/// Allocate a zero-filled Java `byte[length]`. `None` if allocation failed.
+pub fn JByteArray::make(length : Int) -> JByteArray? {
+  match new_byte_array(length) {
+    None => None
+    Some(obj) => Some({ obj, })
+  }
+}
+
+///|
+/// Number of elements (`GetArrayLength`).
+pub fn JByteArray::length(self : JByteArray) -> Int {
+  array_length(self.obj)
+}
+
+///|
+/// `true` when the array has no elements.
+pub fn JByteArray::is_empty(self : JByteArray) -> Bool {
+  self.length() == 0
+}
+
+///|
+/// Element `index`. Aborts when `index` is out of bounds.
+#alias("_[_]")
+pub fn JByteArray::get(self : JByteArray, index : Int) -> Byte {
+  check_index(index, self.length())
+  let one = Bytes::make(1, b'\x00')
+  byte_array_get(self.obj, index, one)
+  one[0]
+}
+
+///|
+/// Store `value` at `index`. Aborts when `index` is out of bounds.
+#alias("_[_]=_")
+pub fn JByteArray::set(self : JByteArray, index : Int, value : Byte) -> Unit {
+  check_index(index, self.length())
+  byte_array_set(self.obj, index, Bytes::make(1, value))
+}
+
+///|
+/// Copy this Java `byte[]` into MoonBit `Bytes` (one region copy).
+pub fn JByteArray::to_bytes(self : JByteArray) -> Bytes {
+  let n = self.length()
+  let out = Bytes::make(n, b'\x00')
+  if n > 0 {
+    byte_array_get(self.obj, 0, out)
+  }
+  out
+}
+
+///|
+/// Allocate a Java `byte[]` holding `bytes`. `None` if allocation failed.
+pub fn JByteArray::from_bytes(bytes : Bytes) -> JByteArray? {
+  match new_byte_array(bytes.length()) {
+    None => None
+    Some(obj) => {
+      if bytes.length() > 0 {
+        byte_array_set(obj, 0, bytes)
+      }
+      Some({ obj, })
+    }
+  }
+}
+
+///|
+/// Copy this Java `byte[]` into a MoonBit `FixedArray[Byte]`.
+pub fn JByteArray::to_array(self : JByteArray) -> FixedArray[Byte] {
+  let raw = self.to_bytes()
+  FixedArray::makei(raw.length(), i => raw[i])
+}
+
+///|
+/// Allocate a Java `byte[]` holding `values`. `None` if allocation failed.
+pub fn JByteArray::from_array(values : FixedArray[Byte]) -> JByteArray? {
+  JByteArray::from_bytes(Bytes::makei(values.length(), i => values[i]))
+}
+
+///|
+/// Iterate over a snapshot of the elements, taken with one region copy.
+pub fn JByteArray::iter(self : JByteArray) -> Iter[Byte] {
+  let raw = self.to_bytes()
+  raw.iter()
+}
+
+///|
+pub impl Eq for JByteArray with equal(self, other) {
+  self.obj == other.obj
+}
+
+///|
+pub extend JByteArray with Eq::{equal, not_equal}
+
+///|
+pub impl Hash for JByteArray with hash_combine(self, hasher) {
+  self.obj.hash_combine(hasher)
+}
+
+///|
+pub extend JByteArray with Hash::{hash_combine, hash}
+
+///|
+/// Prints the elements as unsigned values, for example `[1, 2, 255]`.
+pub impl Show for JByteArray with output(self, logger) {
+  logger.write_string("[")
+  for i, v in self.to_array() {
+    if i > 0 {
+      logger.write_string(", ")
+    }
+    logger.write_string(v.to_int().to_string())
+  }
+  logger.write_string("]")
+}
+
+///|
+pub extend JByteArray with Show::{output, to_string}
+
+///|
+/// `<JByteArray: [...]>`, so `assert_eq` and `debug_inspect` show the elements.
+pub impl Debug for JByteArray with to_repr(self) {
+  Repr::opaque_("JByteArray", Repr(self.to_array()))
+}
+
+///|
+pub extend JByteArray with Debug::{to_repr}
+
+///|
+/// Java `char[]`.
+pub struct JCharArray {
+  priv obj : JObject
+}
+
+///|
+/// Wrap a Java `char[]` ref. Does not check the runtime type.
 pub fn JCharArray::from_jobject(obj : JObject) -> JCharArray {
   { obj, }
 }
 
 ///|
+/// The underlying array ref.
 pub fn JCharArray::as_jobject(self : JCharArray) -> JObject {
   self.obj
 }
 
 ///|
+/// Allocate a zero-filled Java `char[length]`. `None` if allocation failed.
+pub fn JCharArray::make(length : Int) -> JCharArray? {
+  match new_char_array(length) {
+    None => None
+    Some(obj) => Some({ obj, })
+  }
+}
+
+///|
+/// Number of elements (`GetArrayLength`).
+pub fn JCharArray::length(self : JCharArray) -> Int {
+  array_length(self.obj)
+}
+
+///|
+/// `true` when the array has no elements.
+pub fn JCharArray::is_empty(self : JCharArray) -> Bool {
+  self.length() == 0
+}
+
+///|
+/// Element `index`. Aborts when `index` is out of bounds.
+#alias("_[_]")
+pub fn JCharArray::get(self : JCharArray, index : Int) -> UInt16 {
+  check_index(index, self.length())
+  let one : FixedArray[UInt16] = FixedArray::make(1, 0)
+  char_array_get(self.obj, index, one)
+  one[0]
+}
+
+///|
+/// Store `value` at `index`. Aborts when `index` is out of bounds.
+#alias("_[_]=_")
+pub fn JCharArray::set(self : JCharArray, index : Int, value : UInt16) -> Unit {
+  check_index(index, self.length())
+  char_array_set(self.obj, index, FixedArray::make(1, value))
+}
+
+///|
+/// Copy this Java `char[]` into a MoonBit `FixedArray[UInt16]` (one region copy).
+pub fn JCharArray::to_array(self : JCharArray) -> FixedArray[UInt16] {
+  let n = self.length()
+  let out : FixedArray[UInt16] = FixedArray::make(n, 0)
+  if n > 0 {
+    char_array_get(self.obj, 0, out)
+  }
+  out
+}
+
+///|
+/// Allocate a Java `char[]` holding `values`. `None` if allocation failed.
+pub fn JCharArray::from_array(values : FixedArray[UInt16]) -> JCharArray? {
+  match new_char_array(values.length()) {
+    None => None
+    Some(obj) => {
+      if values.length() > 0 {
+        char_array_set(obj, 0, values)
+      }
+      Some({ obj, })
+    }
+  }
+}
+
+///|
+/// Iterate over a snapshot of the elements, taken with one region copy.
+pub fn JCharArray::iter(self : JCharArray) -> Iter[UInt16] {
+  self.to_array().iter()
+}
+
+///|
+pub impl Eq for JCharArray with equal(self, other) {
+  self.obj == other.obj
+}
+
+///|
+pub extend JCharArray with Eq::{equal, not_equal}
+
+///|
+pub impl Hash for JCharArray with hash_combine(self, hasher) {
+  self.obj.hash_combine(hasher)
+}
+
+///|
+pub extend JCharArray with Hash::{hash_combine, hash}
+
+///|
+/// Prints the elements, for example `[1, 2, 3]`.
+pub impl Show for JCharArray with output(self, logger) {
+  logger.write_string("[")
+  for i, v in self.to_array() {
+    if i > 0 {
+      logger.write_string(", ")
+    }
+    logger.write_string(v.to_string())
+  }
+  logger.write_string("]")
+}
+
+///|
+pub extend JCharArray with Show::{output, to_string}
+
+///|
+/// `<JCharArray: [...]>`, so `assert_eq` and `debug_inspect` show the elements.
+pub impl Debug for JCharArray with to_repr(self) {
+  Repr::opaque_("JCharArray", Repr(self.to_array()))
+}
+
+///|
+pub extend JCharArray with Debug::{to_repr}
+
+///|
+/// Java `short[]`.
+pub struct JShortArray {
+  priv obj : JObject
+}
+
+///|
+/// Wrap a Java `short[]` ref. Does not check the runtime type.
 pub fn JShortArray::from_jobject(obj : JObject) -> JShortArray {
   { obj, }
 }
 
 ///|
+/// The underlying array ref.
 pub fn JShortArray::as_jobject(self : JShortArray) -> JObject {
   self.obj
 }
 
 ///|
+/// Allocate a zero-filled Java `short[length]`. `None` if allocation failed.
+pub fn JShortArray::make(length : Int) -> JShortArray? {
+  match new_short_array(length) {
+    None => None
+    Some(obj) => Some({ obj, })
+  }
+}
+
+///|
+/// Number of elements (`GetArrayLength`).
+pub fn JShortArray::length(self : JShortArray) -> Int {
+  array_length(self.obj)
+}
+
+///|
+/// `true` when the array has no elements.
+pub fn JShortArray::is_empty(self : JShortArray) -> Bool {
+  self.length() == 0
+}
+
+///|
+/// Element `index`. Aborts when `index` is out of bounds.
+#alias("_[_]")
+pub fn JShortArray::get(self : JShortArray, index : Int) -> Int16 {
+  check_index(index, self.length())
+  let one : FixedArray[Int16] = FixedArray::make(1, 0)
+  short_array_get(self.obj, index, one)
+  one[0]
+}
+
+///|
+/// Store `value` at `index`. Aborts when `index` is out of bounds.
+#alias("_[_]=_")
+pub fn JShortArray::set(self : JShortArray, index : Int, value : Int16) -> Unit {
+  check_index(index, self.length())
+  short_array_set(self.obj, index, FixedArray::make(1, value))
+}
+
+///|
+/// Copy this Java `short[]` into a MoonBit `FixedArray[Int16]` (one region copy).
+pub fn JShortArray::to_array(self : JShortArray) -> FixedArray[Int16] {
+  let n = self.length()
+  let out : FixedArray[Int16] = FixedArray::make(n, 0)
+  if n > 0 {
+    short_array_get(self.obj, 0, out)
+  }
+  out
+}
+
+///|
+/// Allocate a Java `short[]` holding `values`. `None` if allocation failed.
+pub fn JShortArray::from_array(values : FixedArray[Int16]) -> JShortArray? {
+  match new_short_array(values.length()) {
+    None => None
+    Some(obj) => {
+      if values.length() > 0 {
+        short_array_set(obj, 0, values)
+      }
+      Some({ obj, })
+    }
+  }
+}
+
+///|
+/// Iterate over a snapshot of the elements, taken with one region copy.
+pub fn JShortArray::iter(self : JShortArray) -> Iter[Int16] {
+  self.to_array().iter()
+}
+
+///|
+pub impl Eq for JShortArray with equal(self, other) {
+  self.obj == other.obj
+}
+
+///|
+pub extend JShortArray with Eq::{equal, not_equal}
+
+///|
+pub impl Hash for JShortArray with hash_combine(self, hasher) {
+  self.obj.hash_combine(hasher)
+}
+
+///|
+pub extend JShortArray with Hash::{hash_combine, hash}
+
+///|
+/// Prints the elements, for example `[1, 2, 3]`.
+pub impl Show for JShortArray with output(self, logger) {
+  logger.write_string("[")
+  for i, v in self.to_array() {
+    if i > 0 {
+      logger.write_string(", ")
+    }
+    logger.write_string(v.to_string())
+  }
+  logger.write_string("]")
+}
+
+///|
+pub extend JShortArray with Show::{output, to_string}
+
+///|
+/// `<JShortArray: [...]>`, so `assert_eq` and `debug_inspect` show the elements.
+pub impl Debug for JShortArray with to_repr(self) {
+  Repr::opaque_("JShortArray", Repr(self.to_array()))
+}
+
+///|
+pub extend JShortArray with Debug::{to_repr}
+
+///|
+/// Java `int[]`.
+pub struct JIntArray {
+  priv obj : JObject
+}
+
+///|
+/// Wrap a Java `int[]` ref. Does not check the runtime type.
 pub fn JIntArray::from_jobject(obj : JObject) -> JIntArray {
   { obj, }
 }
 
 ///|
+/// The underlying array ref.
 pub fn JIntArray::as_jobject(self : JIntArray) -> JObject {
   self.obj
 }
 
 ///|
+/// Allocate a zero-filled Java `int[length]`. `None` if allocation failed.
+pub fn JIntArray::make(length : Int) -> JIntArray? {
+  match new_int_array(length) {
+    None => None
+    Some(obj) => Some({ obj, })
+  }
+}
+
+///|
+/// Number of elements (`GetArrayLength`).
+pub fn JIntArray::length(self : JIntArray) -> Int {
+  array_length(self.obj)
+}
+
+///|
+/// `true` when the array has no elements.
+pub fn JIntArray::is_empty(self : JIntArray) -> Bool {
+  self.length() == 0
+}
+
+///|
+/// Element `index`. Aborts when `index` is out of bounds.
+#alias("_[_]")
+pub fn JIntArray::get(self : JIntArray, index : Int) -> Int {
+  check_index(index, self.length())
+  let one : FixedArray[Int] = FixedArray::make(1, 0)
+  int_array_get(self.obj, index, one)
+  one[0]
+}
+
+///|
+/// Store `value` at `index`. Aborts when `index` is out of bounds.
+#alias("_[_]=_")
+pub fn JIntArray::set(self : JIntArray, index : Int, value : Int) -> Unit {
+  check_index(index, self.length())
+  int_array_set(self.obj, index, FixedArray::make(1, value))
+}
+
+///|
+/// Copy this Java `int[]` into a MoonBit `FixedArray[Int]` (one region copy).
+pub fn JIntArray::to_array(self : JIntArray) -> FixedArray[Int] {
+  let n = self.length()
+  let out : FixedArray[Int] = FixedArray::make(n, 0)
+  if n > 0 {
+    int_array_get(self.obj, 0, out)
+  }
+  out
+}
+
+///|
+/// Allocate a Java `int[]` holding `values`. `None` if allocation failed.
+pub fn JIntArray::from_array(values : FixedArray[Int]) -> JIntArray? {
+  match new_int_array(values.length()) {
+    None => None
+    Some(obj) => {
+      if values.length() > 0 {
+        int_array_set(obj, 0, values)
+      }
+      Some({ obj, })
+    }
+  }
+}
+
+///|
+/// Iterate over a snapshot of the elements, taken with one region copy.
+pub fn JIntArray::iter(self : JIntArray) -> Iter[Int] {
+  self.to_array().iter()
+}
+
+///|
+pub impl Eq for JIntArray with equal(self, other) {
+  self.obj == other.obj
+}
+
+///|
+pub extend JIntArray with Eq::{equal, not_equal}
+
+///|
+pub impl Hash for JIntArray with hash_combine(self, hasher) {
+  self.obj.hash_combine(hasher)
+}
+
+///|
+pub extend JIntArray with Hash::{hash_combine, hash}
+
+///|
+/// Prints the elements, for example `[1, 2, 3]`.
+pub impl Show for JIntArray with output(self, logger) {
+  logger.write_string("[")
+  for i, v in self.to_array() {
+    if i > 0 {
+      logger.write_string(", ")
+    }
+    logger.write_string(v.to_string())
+  }
+  logger.write_string("]")
+}
+
+///|
+pub extend JIntArray with Show::{output, to_string}
+
+///|
+/// `<JIntArray: [...]>`, so `assert_eq` and `debug_inspect` show the elements.
+pub impl Debug for JIntArray with to_repr(self) {
+  Repr::opaque_("JIntArray", Repr(self.to_array()))
+}
+
+///|
+pub extend JIntArray with Debug::{to_repr}
+
+///|
+/// Java `long[]`.
+pub struct JLongArray {
+  priv obj : JObject
+}
+
+///|
+/// Wrap a Java `long[]` ref. Does not check the runtime type.
 pub fn JLongArray::from_jobject(obj : JObject) -> JLongArray {
   { obj, }
 }
 
 ///|
+/// The underlying array ref.
 pub fn JLongArray::as_jobject(self : JLongArray) -> JObject {
   self.obj
 }
 
 ///|
+/// Allocate a zero-filled Java `long[length]`. `None` if allocation failed.
+pub fn JLongArray::make(length : Int) -> JLongArray? {
+  match new_long_array(length) {
+    None => None
+    Some(obj) => Some({ obj, })
+  }
+}
+
+///|
+/// Number of elements (`GetArrayLength`).
+pub fn JLongArray::length(self : JLongArray) -> Int {
+  array_length(self.obj)
+}
+
+///|
+/// `true` when the array has no elements.
+pub fn JLongArray::is_empty(self : JLongArray) -> Bool {
+  self.length() == 0
+}
+
+///|
+/// Element `index`. Aborts when `index` is out of bounds.
+#alias("_[_]")
+pub fn JLongArray::get(self : JLongArray, index : Int) -> Int64 {
+  check_index(index, self.length())
+  let one : FixedArray[Int64] = FixedArray::make(1, 0)
+  long_array_get(self.obj, index, one)
+  one[0]
+}
+
+///|
+/// Store `value` at `index`. Aborts when `index` is out of bounds.
+#alias("_[_]=_")
+pub fn JLongArray::set(self : JLongArray, index : Int, value : Int64) -> Unit {
+  check_index(index, self.length())
+  long_array_set(self.obj, index, FixedArray::make(1, value))
+}
+
+///|
+/// Copy this Java `long[]` into a MoonBit `FixedArray[Int64]` (one region copy).
+pub fn JLongArray::to_array(self : JLongArray) -> FixedArray[Int64] {
+  let n = self.length()
+  let out : FixedArray[Int64] = FixedArray::make(n, 0)
+  if n > 0 {
+    long_array_get(self.obj, 0, out)
+  }
+  out
+}
+
+///|
+/// Allocate a Java `long[]` holding `values`. `None` if allocation failed.
+pub fn JLongArray::from_array(values : FixedArray[Int64]) -> JLongArray? {
+  match new_long_array(values.length()) {
+    None => None
+    Some(obj) => {
+      if values.length() > 0 {
+        long_array_set(obj, 0, values)
+      }
+      Some({ obj, })
+    }
+  }
+}
+
+///|
+/// Iterate over a snapshot of the elements, taken with one region copy.
+pub fn JLongArray::iter(self : JLongArray) -> Iter[Int64] {
+  self.to_array().iter()
+}
+
+///|
+pub impl Eq for JLongArray with equal(self, other) {
+  self.obj == other.obj
+}
+
+///|
+pub extend JLongArray with Eq::{equal, not_equal}
+
+///|
+pub impl Hash for JLongArray with hash_combine(self, hasher) {
+  self.obj.hash_combine(hasher)
+}
+
+///|
+pub extend JLongArray with Hash::{hash_combine, hash}
+
+///|
+/// Prints the elements, for example `[1, 2, 3]`.
+pub impl Show for JLongArray with output(self, logger) {
+  logger.write_string("[")
+  for i, v in self.to_array() {
+    if i > 0 {
+      logger.write_string(", ")
+    }
+    logger.write_string(v.to_string())
+  }
+  logger.write_string("]")
+}
+
+///|
+pub extend JLongArray with Show::{output, to_string}
+
+///|
+/// `<JLongArray: [...]>`, so `assert_eq` and `debug_inspect` show the elements.
+pub impl Debug for JLongArray with to_repr(self) {
+  Repr::opaque_("JLongArray", Repr(self.to_array()))
+}
+
+///|
+pub extend JLongArray with Debug::{to_repr}
+
+///|
+/// Java `float[]`.
+pub struct JFloatArray {
+  priv obj : JObject
+}
+
+///|
+/// Wrap a Java `float[]` ref. Does not check the runtime type.
 pub fn JFloatArray::from_jobject(obj : JObject) -> JFloatArray {
   { obj, }
 }
 
 ///|
+/// The underlying array ref.
 pub fn JFloatArray::as_jobject(self : JFloatArray) -> JObject {
   self.obj
 }
 
 ///|
+/// Allocate a zero-filled Java `float[length]`. `None` if allocation failed.
+pub fn JFloatArray::make(length : Int) -> JFloatArray? {
+  match new_float_array(length) {
+    None => None
+    Some(obj) => Some({ obj, })
+  }
+}
+
+///|
+/// Number of elements (`GetArrayLength`).
+pub fn JFloatArray::length(self : JFloatArray) -> Int {
+  array_length(self.obj)
+}
+
+///|
+/// `true` when the array has no elements.
+pub fn JFloatArray::is_empty(self : JFloatArray) -> Bool {
+  self.length() == 0
+}
+
+///|
+/// Element `index`. Aborts when `index` is out of bounds.
+#alias("_[_]")
+pub fn JFloatArray::get(self : JFloatArray, index : Int) -> Float {
+  check_index(index, self.length())
+  let one : FixedArray[Float] = FixedArray::make(1, 0)
+  float_array_get(self.obj, index, one)
+  one[0]
+}
+
+///|
+/// Store `value` at `index`. Aborts when `index` is out of bounds.
+#alias("_[_]=_")
+pub fn JFloatArray::set(self : JFloatArray, index : Int, value : Float) -> Unit {
+  check_index(index, self.length())
+  float_array_set(self.obj, index, FixedArray::make(1, value))
+}
+
+///|
+/// Copy this Java `float[]` into a MoonBit `FixedArray[Float]` (one region copy).
+pub fn JFloatArray::to_array(self : JFloatArray) -> FixedArray[Float] {
+  let n = self.length()
+  let out : FixedArray[Float] = FixedArray::make(n, 0)
+  if n > 0 {
+    float_array_get(self.obj, 0, out)
+  }
+  out
+}
+
+///|
+/// Allocate a Java `float[]` holding `values`. `None` if allocation failed.
+pub fn JFloatArray::from_array(values : FixedArray[Float]) -> JFloatArray? {
+  match new_float_array(values.length()) {
+    None => None
+    Some(obj) => {
+      if values.length() > 0 {
+        float_array_set(obj, 0, values)
+      }
+      Some({ obj, })
+    }
+  }
+}
+
+///|
+/// Iterate over a snapshot of the elements, taken with one region copy.
+pub fn JFloatArray::iter(self : JFloatArray) -> Iter[Float] {
+  self.to_array().iter()
+}
+
+///|
+pub impl Eq for JFloatArray with equal(self, other) {
+  self.obj == other.obj
+}
+
+///|
+pub extend JFloatArray with Eq::{equal, not_equal}
+
+///|
+pub impl Hash for JFloatArray with hash_combine(self, hasher) {
+  self.obj.hash_combine(hasher)
+}
+
+///|
+pub extend JFloatArray with Hash::{hash_combine, hash}
+
+///|
+/// Prints the elements, for example `[1, 2, 3]`.
+pub impl Show for JFloatArray with output(self, logger) {
+  logger.write_string("[")
+  for i, v in self.to_array() {
+    if i > 0 {
+      logger.write_string(", ")
+    }
+    logger.write_string(v.to_string())
+  }
+  logger.write_string("]")
+}
+
+///|
+pub extend JFloatArray with Show::{output, to_string}
+
+///|
+/// `<JFloatArray: [...]>`, so `assert_eq` and `debug_inspect` show the elements.
+pub impl Debug for JFloatArray with to_repr(self) {
+  Repr::opaque_("JFloatArray", Repr(self.to_array()))
+}
+
+///|
+pub extend JFloatArray with Debug::{to_repr}
+
+///|
+/// Java `double[]`.
+pub struct JDoubleArray {
+  priv obj : JObject
+}
+
+///|
+/// Wrap a Java `double[]` ref. Does not check the runtime type.
 pub fn JDoubleArray::from_jobject(obj : JObject) -> JDoubleArray {
   { obj, }
 }
 
 ///|
+/// The underlying array ref.
 pub fn JDoubleArray::as_jobject(self : JDoubleArray) -> JObject {
   self.obj
 }
 
 ///|
+/// Allocate a zero-filled Java `double[length]`. `None` if allocation failed.
+pub fn JDoubleArray::make(length : Int) -> JDoubleArray? {
+  match new_double_array(length) {
+    None => None
+    Some(obj) => Some({ obj, })
+  }
+}
+
+///|
+/// Number of elements (`GetArrayLength`).
+pub fn JDoubleArray::length(self : JDoubleArray) -> Int {
+  array_length(self.obj)
+}
+
+///|
+/// `true` when the array has no elements.
+pub fn JDoubleArray::is_empty(self : JDoubleArray) -> Bool {
+  self.length() == 0
+}
+
+///|
+/// Element `index`. Aborts when `index` is out of bounds.
+#alias("_[_]")
+pub fn JDoubleArray::get(self : JDoubleArray, index : Int) -> Double {
+  check_index(index, self.length())
+  let one : FixedArray[Double] = FixedArray::make(1, 0)
+  double_array_get(self.obj, index, one)
+  one[0]
+}
+
+///|
+/// Store `value` at `index`. Aborts when `index` is out of bounds.
+#alias("_[_]=_")
+pub fn JDoubleArray::set(self : JDoubleArray, index : Int, value : Double) -> Unit {
+  check_index(index, self.length())
+  double_array_set(self.obj, index, FixedArray::make(1, value))
+}
+
+///|
+/// Copy this Java `double[]` into a MoonBit `FixedArray[Double]` (one region copy).
+pub fn JDoubleArray::to_array(self : JDoubleArray) -> FixedArray[Double] {
+  let n = self.length()
+  let out : FixedArray[Double] = FixedArray::make(n, 0)
+  if n > 0 {
+    double_array_get(self.obj, 0, out)
+  }
+  out
+}
+
+///|
+/// Allocate a Java `double[]` holding `values`. `None` if allocation failed.
+pub fn JDoubleArray::from_array(values : FixedArray[Double]) -> JDoubleArray? {
+  match new_double_array(values.length()) {
+    None => None
+    Some(obj) => {
+      if values.length() > 0 {
+        double_array_set(obj, 0, values)
+      }
+      Some({ obj, })
+    }
+  }
+}
+
+///|
+/// Iterate over a snapshot of the elements, taken with one region copy.
+pub fn JDoubleArray::iter(self : JDoubleArray) -> Iter[Double] {
+  self.to_array().iter()
+}
+
+///|
+pub impl Eq for JDoubleArray with equal(self, other) {
+  self.obj == other.obj
+}
+
+///|
+pub extend JDoubleArray with Eq::{equal, not_equal}
+
+///|
+pub impl Hash for JDoubleArray with hash_combine(self, hasher) {
+  self.obj.hash_combine(hasher)
+}
+
+///|
+pub extend JDoubleArray with Hash::{hash_combine, hash}
+
+///|
+/// Prints the elements, for example `[1, 2, 3]`.
+pub impl Show for JDoubleArray with output(self, logger) {
+  logger.write_string("[")
+  for i, v in self.to_array() {
+    if i > 0 {
+      logger.write_string(", ")
+    }
+    logger.write_string(v.to_string())
+  }
+  logger.write_string("]")
+}
+
+///|
+pub extend JDoubleArray with Show::{output, to_string}
+
+///|
+/// `<JDoubleArray: [...]>`, so `assert_eq` and `debug_inspect` show the elements.
+pub impl Debug for JDoubleArray with to_repr(self) {
+  Repr::opaque_("JDoubleArray", Repr(self.to_array()))
+}
+
+///|
+pub extend JDoubleArray with Debug::{to_repr}
+
+///|
+/// Java `T[]`. `T` is the element wrapper (`TextView`, `JIntArray`, …);
+/// reading an element calls `T::from_jobject`, no extra array is allocated.
+pub struct JObjectArray[T] {
+  priv obj : JObject
+  /// Phantom slot that carries `T`; always `None`.
+  priv tag : T?
+}
+
+///|
+/// Wrap a Java object array ref. Does not check the runtime type.
 pub fn[T] JObjectArray::from_jobject(obj : JObject) -> JObjectArray[T] {
   { obj, tag: None }
 }
 
 ///|
+/// The underlying array ref.
 pub fn[T] JObjectArray::as_jobject(self : JObjectArray[T]) -> JObject {
-  self.obj
+  let { obj, tag: _ } = self
+  obj
 }
 
 ///|
+/// Allocate a Java `T[length]` of nulls. `T::static_class_name()` names the
+/// element class; `None` if it is unknown, not found, or allocation failed.
+pub fn[T : JavaObject] JObjectArray::make(length : Int) -> JObjectArray[T]? {
+  match T::static_class_name() {
+    None => None
+    Some(name) =>
+      match find_class(name) {
+        None => None
+        Some(cls) =>
+          match new_object_array(cls, length, None) {
+            None => None
+            Some(obj) => Some({ obj, tag: None })
+          }
+      }
+  }
+}
+
+///|
+/// Number of elements (`GetArrayLength`).
+pub fn[T] JObjectArray::length(self : JObjectArray[T]) -> Int {
+  array_length(self.obj)
+}
+
+///|
+/// `true` when the array has no elements.
+pub fn[T] JObjectArray::is_empty(self : JObjectArray[T]) -> Bool {
+  self.length() == 0
+}
+
+///|
+/// Element `index`; `None` for a Java `null` element. Aborts when `index`
+/// is out of bounds.
+#alias("_[_]")
 pub fn[T : JavaObject] JObjectArray::get(self : JObjectArray[T], index : Int) -> T? {
+  check_index(index, self.length())
   match object_array_get(self.obj, index) {
     None => None
     Some(obj) => Some(T::from_jobject(obj))
@@ -147,13 +1132,95 @@ pub fn[T : JavaObject] JObjectArray::get(self : JObjectArray[T], index : Int) ->
 }
 
 ///|
+/// Store `value` (`None` stores `null`) at `index`. Aborts when `index` is
+/// out of bounds; an element of the wrong runtime type leaves an
+/// `ArrayStoreException` for the next `check_jni()`.
+#alias("_[_]=_")
 pub fn[T : JavaObject] JObjectArray::set(
   self : JObjectArray[T],
   index : Int,
   value : T?,
 ) -> Unit {
+  check_index(index, self.length())
   match value {
     None => object_array_set(self.obj, index, None)
     Some(elem) => object_array_set(self.obj, index, Some(elem.as_jobject()))
   }
 }
+
+///|
+/// Iterate over the elements in index order (`None` for `null`). The length
+/// is read once, when iteration starts.
+pub fn[T : JavaObject] JObjectArray::iter(self : JObjectArray[T]) -> Iter[T?] {
+  let n = self.length()
+  let mut i = 0
+  Iter::new(fn() {
+    if i < n {
+      let elem = match object_array_get(self.obj, i) {
+        None => None
+        Some(obj) => Some(T::from_jobject(obj))
+      }
+      i = i + 1
+      Some(elem)
+    } else {
+      None
+    }
+  })
+}
+
+///|
+/// Copy the elements into a MoonBit `Array` (`None` for `null`).
+pub fn[T : JavaObject] JObjectArray::to_array(self : JObjectArray[T]) -> Array[T?] {
+  self.iter().collect()
+}
+
+///|
+/// Allocate a Java `T[]` holding `values`. See `JObjectArray::make`.
+pub fn[T : JavaObject] JObjectArray::from_array(values : Array[T?]) -> JObjectArray[T]? {
+  match JObjectArray::make(values.length()) {
+    None => None
+    Some(arr) => {
+      for i, value in values {
+        arr.set(i, value)
+      }
+      Some(arr)
+    }
+  }
+}
+
+///|
+pub impl[T] Eq for JObjectArray[T] with equal(self, other) {
+  self.obj == other.obj
+}
+
+///|
+pub extend JObjectArray with Eq::{equal, not_equal}
+
+///|
+pub impl[T] Hash for JObjectArray[T] with hash_combine(self, hasher) {
+  self.obj.hash_combine(hasher)
+}
+
+///|
+pub extend JObjectArray with Hash::{hash_combine, hash}
+
+///|
+/// Prints each element's `toString()`, `null` for null, for example
+/// `[a, null, b]`.
+pub impl[T] Show for JObjectArray[T] with output(self, logger) {
+  let n = self.length()
+  logger.write_string("[")
+  for i in 0..<n {
+    if i > 0 {
+      logger.write_string(", ")
+    }
+    match object_array_get(self.obj, i) {
+      None => logger.write_string("null")
+      Some(obj) => logger.write_string(obj.to_string())
+    }
+  }
+  logger.write_string("]")
+}
+
+///|
+pub extend JObjectArray with Show::{output, to_string}

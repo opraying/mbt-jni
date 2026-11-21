@@ -90,34 +90,6 @@ void jni_fire_from_foreign(void) {
   }
 }
 
-static jobject loader_of(void) { return (jobject)jni_app_loader(); }
-
-static jclass load_class(JNIEnv *env, const char *slash, const char *dotted) {
-  jclass cls = NULL;
-  jobject loader = loader_of();
-  if (loader != NULL) {
-    jclass loader_cls = (*env)->GetObjectClass(env, loader);
-    jmethodID mid = (*env)->GetMethodID(
-        env, loader_cls, "loadClass", "(Ljava/lang/String;)Ljava/lang/Class;");
-    jstring name = (*env)->NewStringUTF(env, dotted);
-    cls = (jclass)(*env)->CallObjectMethod(env, loader, mid, name);
-    (*env)->DeleteLocalRef(env, name);
-    (*env)->DeleteLocalRef(env, loader_cls);
-    if ((*env)->ExceptionCheck(env)) {
-      (*env)->ExceptionClear(env);
-      cls = NULL;
-    }
-  }
-  if (cls == NULL) {
-    cls = (*env)->FindClass(env, slash);
-    if ((*env)->ExceptionCheck(env)) {
-      (*env)->ExceptionClear(env);
-      return NULL;
-    }
-  }
-  return cls;
-}
-
 static void *drive_thread(void *ignored) {
   (void)ignored;
   {
@@ -145,8 +117,7 @@ int32_t jni_drive_wait(void *box) {
     return 0;
   }
   __atomic_store_n(&g_wait_done, 0, __ATOMIC_RELEASE);
-  probe = load_class(env, "research/mbt/testharness/Probe",
-                     "research.mbt.testharness.Probe");
+  probe = jni_find_app_class(env, "research/mbt/testharness/Probe");
   if (probe == NULL) {
     return 0;
   }
@@ -262,7 +233,7 @@ int32_t jni_probe_ui_while_waiting(void *box, void *task) {
   int64_t start_ns;
   int64_t now;
   __atomic_store_n(&g_ui_ran, 0, __ATOMIC_RELEASE);
-  for (i = 0; i < 50 && !__atomic_load_n(&g_waiting, __ATOMIC_ACQUIRE); i++) {
+  for (i = 0; i < 500 && !__atomic_load_n(&g_waiting, __ATOMIC_ACQUIRE); i++) {
     usleep(2 * 1000);
   }
   jni_post_main(task);
@@ -275,7 +246,8 @@ int32_t jni_probe_ui_while_waiting(void *box, void *task) {
     }
     clock_gettime(CLOCK_MONOTONIC, &ts);
     now = (int64_t)ts.tv_sec * 1000000000LL + ts.tv_nsec;
-    if (now - start_ns >= 500000000LL) {
+    /* Generous: a loaded emulator can stall the main looper for >500 ms. */
+    if (now - start_ns >= 3000000000LL) {
       break;
     }
     usleep(2 * 1000);

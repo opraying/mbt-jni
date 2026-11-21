@@ -8,27 +8,24 @@ pub struct Member {
   live : Bool
 }
 
-priv struct ClassEntry {
-  owner : Bytes
-  cls : JObject
-}
-
-let class_cache : @ref.Ref[Array[ClassEntry]] = @ref.Ref([])
+///|
+/// One global class ref per owner (JNI internal name). Hashed, so resolving a
+/// `MemberCell` costs O(1) however many classes are already cached.
+let class_cache : Map[Bytes, JObject] = Map([])
 
 ///|
-/// One global class ref per owner. Scanned only when a `MemberCell` resolves.
+/// Cached `find_class`. Only reached on a `MemberCell`/`Member` miss.
 fn class_of(owner : Bytes) -> JObject? {
-  for entry in class_cache.val {
-    if entry.owner == owner {
-      return Some(entry.cls)
-    }
-  }
-  match find_class(owner) {
-    None => None
-    Some(cls) => {
-      class_cache.val.push({ owner, cls })
-      Some(cls)
-    }
+  match class_cache.get(owner) {
+    Some(cls) => Some(cls)
+    None =>
+      match find_class(owner) {
+        None => None
+        Some(cls) => {
+          class_cache.set(owner, cls)
+          Some(cls)
+        }
+      }
   }
 }
 
@@ -111,6 +108,38 @@ pub fn Member::invoke_obj(self : Member, recv : JObject, args : Args) -> JObject
 }
 
 ///|
+pub fn Member::invoke_bool(self : Member, recv : JObject, args : Args) -> Bool {
+  if !self.live {
+    return false
+  }
+  call_bool(recv, self.mid, args)
+}
+
+///|
+pub fn Member::invoke_byte(self : Member, recv : JObject, args : Args) -> Byte {
+  if !self.live {
+    return b'\x00'
+  }
+  call_byte(recv, self.mid, args)
+}
+
+///|
+pub fn Member::invoke_char(self : Member, recv : JObject, args : Args) -> UInt16 {
+  if !self.live {
+    return (0 : UInt16)
+  }
+  call_char(recv, self.mid, args)
+}
+
+///|
+pub fn Member::invoke_i16(self : Member, recv : JObject, args : Args) -> Int16 {
+  if !self.live {
+    return Int16::from_int(0)
+  }
+  call_i16(recv, self.mid, args)
+}
+
+///|
 pub fn Member::invoke_i32(self : Member, recv : JObject, args : Args) -> Int {
   if !self.live {
     return 0
@@ -164,6 +193,38 @@ pub fn Member::invoke_static_obj(self : Member, args : Args) -> JObject? {
   match self.static_class() {
     None => None
     Some(cls) => call_static_obj(cls, self.mid, args)
+  }
+}
+
+///|
+pub fn Member::invoke_static_bool(self : Member, args : Args) -> Bool {
+  match self.static_class() {
+    None => false
+    Some(cls) => call_static_bool(cls, self.mid, args)
+  }
+}
+
+///|
+pub fn Member::invoke_static_byte(self : Member, args : Args) -> Byte {
+  match self.static_class() {
+    None => b'\x00'
+    Some(cls) => call_static_byte(cls, self.mid, args)
+  }
+}
+
+///|
+pub fn Member::invoke_static_char(self : Member, args : Args) -> UInt16 {
+  match self.static_class() {
+    None => (0 : UInt16)
+    Some(cls) => call_static_char(cls, self.mid, args)
+  }
+}
+
+///|
+pub fn Member::invoke_static_i16(self : Member, args : Args) -> Int16 {
+  match self.static_class() {
+    None => Int16::from_int(0)
+    Some(cls) => call_static_i16(cls, self.mid, args)
   }
 }
 
@@ -317,6 +378,38 @@ pub fn MemberCell::invoke_obj(self : MemberCell, recv : JObject, args : Args) ->
 }
 
 ///|
+pub fn MemberCell::invoke_bool(self : MemberCell, recv : JObject, args : Args) -> Bool {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_bool(recv, self.mid, args.n, args.slots) != 0
+}
+
+///|
+pub fn MemberCell::invoke_byte(self : MemberCell, recv : JObject, args : Args) -> Byte {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_byte(recv, self.mid, args.n, args.slots).to_byte()
+}
+
+///|
+pub fn MemberCell::invoke_char(self : MemberCell, recv : JObject, args : Args) -> UInt16 {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_char(recv, self.mid, args.n, args.slots).to_uint16()
+}
+
+///|
+pub fn MemberCell::invoke_i16(self : MemberCell, recv : JObject, args : Args) -> Int16 {
+  if !self.ready {
+    self.ensure()
+  }
+  Int16::from_int(jni_invoke_i16(recv, self.mid, args.n, args.slots))
+}
+
+///|
 pub fn MemberCell::invoke_i32(self : MemberCell, recv : JObject, args : Args) -> Int {
   if !self.ready {
     self.ensure()
@@ -382,6 +475,38 @@ extern "C" fn jni_invoke_static_local(
   n : Int,
   slots : FixedArray[Int64],
 ) -> JLocal = "jni_invoke_static_local"
+
+///|
+pub fn MemberCell::invoke_static_bool(self : MemberCell, args : Args) -> Bool {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_static_bool(self.cls, self.mid, args.n, args.slots) != 0
+}
+
+///|
+pub fn MemberCell::invoke_static_byte(self : MemberCell, args : Args) -> Byte {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_static_byte(self.cls, self.mid, args.n, args.slots).to_byte()
+}
+
+///|
+pub fn MemberCell::invoke_static_char(self : MemberCell, args : Args) -> UInt16 {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_static_char(self.cls, self.mid, args.n, args.slots).to_uint16()
+}
+
+///|
+pub fn MemberCell::invoke_static_i16(self : MemberCell, args : Args) -> Int16 {
+  if !self.ready {
+    self.ensure()
+  }
+  Int16::from_int(jni_invoke_static_i16(self.cls, self.mid, args.n, args.slots))
+}
 
 ///|
 pub fn MemberCell::invoke_static_i32(self : MemberCell, args : Args) -> Int {

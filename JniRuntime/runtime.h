@@ -50,6 +50,9 @@ void jni_capture_exception(void *env);
 void *jni_current_env(void);
 int32_t jni_in_native(void);
 void *jni_app_loader(void);
+/* One class lookup for every C file; see runtime.c. Local ref or NULL. */
+jclass jni_find_class_any(JNIEnv *env, const char *slash);
+jclass jni_find_app_class(JNIEnv *env, const char *slash);
 int32_t jni_live_globals(void);
 void jni_register_natives(JavaVM *vm);
 
