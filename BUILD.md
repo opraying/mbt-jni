@@ -103,6 +103,8 @@ When `generated/.run-stamp` matches, `generate` exits in milliseconds without re
 - **Host tests** (`./scripts/jni-build.sh test` / `./scripts/ci.sh`) run pure MoonBit tests in `opraying/jni/JniEncode`, `opraying/jni/JniTools`, and `opraying/jni/JniRuntime`. On host, Android-only C trampolines compile via `#ifdef __ANDROID__` stubs so `moon check` and `moon test` link without the NDK.
 - **Device tests** (`./scripts/android-test.sh` / `./scripts/jni-build.sh device-test`) build `*_device_test.mbt` in `--release` (matching `android-apk.sh`), link `libmbt_device.so`, pack a debuggable test APK with `debug.checkjni=1`, and run each test file on `ANDROID_SERIAL` (default `emulator-5554`). Pass `--debug` to enable JNI call counting (`JNI_COUNT=1`).
 
+`scripts/android-test.sh -p <pkg> --repeat N [file.mbt ...]` reruns the files N times (a fresh app process each round) after one build and install; use it for flake soaks.
+
 ## Multi-ABI `--target-dir` isolation
 
 `scripts/android-cc/cc` selects the NDK clang triple from `ANDROID_ABI`. Because `moon` hashes argv rather than environment variables, sharing a single `_build` directory across ABIs would silently link objects of the wrong ELF architecture.

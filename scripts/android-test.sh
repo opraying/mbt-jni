@@ -1,11 +1,12 @@
 #!/bin/sh
 # Run MoonBit *_device_test.mbt files inside an app process on the emulator.
-#   android-test.sh [-p package] [--androidx] [file.mbt ...]
+#   android-test.sh [-p package] [--androidx] [--repeat N] [file.mbt ...]
 # --androidx (automatic for Androidx* / ComGoogleAndroidMaterial* packages)
 # packs the androidx artifacts from JNI_ANDROIDX_DIRS into the APK.
 # Default package is opraying/jni/JniRuntime. With no files, every *_device_test.mbt
 # in that package is run, each as its own native entry. Zero tests is a failure.
-# CheckJNI must be on (debuggable APK + debug.checkjni).
+# CheckJNI must be on (debuggable APK + debug.checkjni). --repeat N runs the
+# files N times (a fresh process each time) after one build and install.
 set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
@@ -21,6 +22,7 @@ PKG="opraying/jni/JniRuntime"
 FILES=""
 RELEASE=1
 ANDROIDX=""
+REPEAT=1
 
 while [ "$#" -gt 0 ]; do
   case "$1" in
@@ -39,6 +41,10 @@ while [ "$#" -gt 0 ]; do
     --debug)
       RELEASE=0
       shift
+      ;;
+    --repeat)
+      REPEAT="$2"
+      shift 2
       ;;
     *)
       FILES="$FILES $1"
@@ -172,6 +178,11 @@ SUMMARY=$(mktemp)
 : > "$SUMMARY"
 FAIL=0
 RAN=0
+ROUND=1
+while [ "$ROUND" -le "$REPEAT" ]; do
+if [ "$REPEAT" -gt 1 ]; then
+  echo "== round $ROUND/$REPEAT =="
+fi
 for file in $FILES; do
   file=$(basename "$file")
   SPEC=$(python3 - "$DRIVER" "$file" <<'PY'
@@ -260,6 +271,8 @@ PY
     echo "android-test: full log in out/device-test-logs/$file.log"
   fi
   rm -f "$LOG"
+done
+ROUND=$((ROUND + 1))
 done
 
 echo "== checkjni =="
