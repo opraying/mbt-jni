@@ -35,6 +35,8 @@ class = []
 # androidx.activity.ComponentActivity extends this one: two `IsComponentActivity`
 # traits with the same `as_component_activity` method on one class.
 "androidx/core/app/ComponentActivity" = "CoreComponentActivity"
+# Extends android.app.AppComponentFactory: same simple name, same `as_x`.
+"androidx/core/app/AppComponentFactory" = "CoreAppComponentFactory"
 
 # Object returns with no nullability annotation stay `T?`. These overrides
 # mark a return non-null (`T`, abort if Java hands back null). Key is

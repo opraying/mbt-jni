@@ -127,8 +127,18 @@ fn emit_forwards(
     used.push("cast")
   }
   i = 0
+  // An ancestor with this class's simple name (`androidx.core.app.AppComponentFactory`
+  // extends `android.app.AppComponentFactory`) shares its `as_x` witness: a
+  // forward through it would call itself. `[rename]` one of the two.
+  let own_as = as_name(ir.moon_name)
+  let clashing : Array[String] = []
   while i < ir.ancestors.length() {
-    used.push(as_name(config.type_name(ir.ancestors[i])))
+    let witness = as_name(config.type_name(ir.ancestors[i]))
+    if witness == own_as {
+      clashing.push(ir.ancestors[i])
+      println("warn same-name ancestor " + ir.binary + " " + ir.ancestors[i] + " (add a [rename])")
+    }
+    used.push(witness)
     i = i + 1
   }
   i = 0
@@ -137,6 +147,7 @@ fn emit_forwards(
     if meth.declared != ir.binary &&
       !meth.is_static &&
       !meth.is_ctor &&
+      !clashing.contains(meth.declared) &&
       tier_rank(binary_package(meth.declared), config) >= 0 &&
       qual_trait(meth.declared, config, pkg) != "" {
       let call_name = parent_moon_name(index, api, config, meth)
@@ -937,6 +948,11 @@ fn emit_rich_field(
       static_flag +
       ")\n}\n\n",
     )
+  }
+  if field.is_final {
+    // No setter: JNI writes to a final field are undefined (CheckJNI rejects
+    // them), and enum constants / singletons are not assignable in Java.
+    return buf.to_string()
   }
   let value_ty = field_moon_ty(field.descriptor, field.null_kind, config, pkg, true)
   let set_self = if field.is_static {

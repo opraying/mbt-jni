@@ -466,7 +466,11 @@ fn own_fields(index : ClassIndex, api : ApiDb, file : ClassFile) -> Array[RichFi
         is_final: field.is_final,
         constant: field.constant,
         signature: field.signature,
-        null_kind: field.null_kind,
+        null_kind: if never_null_field(file.this_class, field) {
+          NonNull
+        } else {
+          field.null_kind
+        },
         since: fact.since,
         removed: fact.removed,
       })
@@ -474,6 +478,20 @@ fn own_fields(index : ClassIndex, api : ApiDb, file : ClassFile) -> Array[RichFi
     i = i + 1
   }
   out
+}
+
+///|
+/// Enum constants and Kotlin's `Companion` / `INSTANCE` singletons are
+/// initialized by `<clinit>` and never null.
+fn never_null_field(owner : String, field : ClassField) -> Bool {
+  if !field.is_static || !field.is_final {
+    return false
+  }
+  if (field.access & 0x4000) != 0 {
+    return true
+  }
+  (field.name == "Companion" && field.descriptor == "L" + owner + "$Companion;") ||
+  (field.name == "INSTANCE" && field.descriptor == "L" + owner + ";")
 }
 
 ///|

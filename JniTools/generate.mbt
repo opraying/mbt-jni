@@ -1,5 +1,5 @@
 ///|
-let emit_schema : String = "7a-1"
+let emit_schema : String = "7a-2"
 
 ///|
 #borrow(path)
@@ -373,7 +373,12 @@ fn open_listed(paths : Array[String]) -> ClassIndex? {
 /// Kotlin sources are skipped and fall back to the class files'
 /// `LocalVariableTable`).
 fn params_from_jars(index : ClassIndex, jars : Array[String], aliases : Array[String]) -> ParamIndex {
-  let params = ParamIndex::empty()
+  // Start from the platform run's SDK-source names (forwards to platform
+  // ancestors such as `View` reuse them); empty when it has not run.
+  let params = match load_param_cache("generated/.param-cache", jni_sources_fp(sources_root())) {
+    Some(platform) => platform
+    None => ParamIndex::empty()
+  }
   let opened : Array[Jar] = []
   let where_ : Map[String, (Int, Int)] = Map([])
   for path in jars {
@@ -408,7 +413,61 @@ fn params_from_jars(index : ClassIndex, jars : Array[String], aliases : Array[St
         }
     }
   }
+  borrow_override_names(index, params, aliases)
   params
+}
+
+///|
+/// Abstract and interface methods carry no `LocalVariableTable`, and Kotlin
+/// sources are not scanned: take the names every concrete method with the
+/// same name and descriptor in the artifacts agrees on
+/// (`Lifecycle.addObserver` gets `LifecycleRegistry.addObserver`'s
+/// `observer`).
+fn borrow_override_names(index : ClassIndex, params : ParamIndex, aliases : Array[String]) -> Unit {
+  let agreed : Map[String, Array[String]] = Map([])
+  let clash : Map[String, Bool] = Map([])
+  for name in cached_class_names(index) {
+    match index.load(name) {
+      None => ()
+      Some(file) =>
+        for m in file.methods {
+          if m.param_names.length() > 0 && m.param_names.iter().all(n => n != "") {
+            let key = m.name + "\n" + m.descriptor
+            match agreed.get(key) {
+              None => if clash.get(key) is None { agreed.set(key, m.param_names) }
+              Some(have) =>
+                if have != m.param_names {
+                  agreed.remove(key)
+                  clash.set(key, true)
+                }
+            }
+          }
+        }
+    }
+  }
+  for each in aliases {
+    match tier_pkg(each) {
+      None => ()
+      Some(pkg) =>
+        for name in classes_in(index, pkg) {
+          match index.load(name) {
+            None => ()
+            Some(file) =>
+              for m in file.methods {
+                if m.param_names.length() == 0 && !m.descriptor.has_prefix("()") {
+                  match agreed.get(m.name + "\n" + m.descriptor) {
+                    Some(names) =>
+                      if params.lookup_exact(name, m.name, m.descriptor) is None {
+                        params.by_key.set(name + "\n" + m.name + "\n" + arg_descriptor(m.descriptor), names)
+                      }
+                    None => ()
+                  }
+                }
+              }
+          }
+        }
+    }
+  }
 }
 
 ///|
@@ -425,7 +484,22 @@ fn apply_auto_layers(index : ClassIndex, config : TransConfig, aliases : Array[S
     }
     i = i + 1
   }
-  let cache_key = "v1 " + join_pkgs(pkgs)
+  // Packages outside the built-in tiers (androidx, Material) sit above the
+  // platform: their run gets the platform's own order first, so platform
+  // ancestors are lower layers (typed references, forwards) exactly as in
+  // the platform run.
+  let base : Array[String] = []
+  if aliases.iter().any(a => requested_pkgs.get(a) is Some(_)) {
+    let platform = platform_aliases.filter_map(tier_pkg).filter(p => !pkgs.contains(p))
+    match ClassIndex::open(android_jar_path()) {
+      Some(jar) => {
+        let (order, _) = layer_order(jar, jar.binaries_unsorted(), platform, 1)
+        base.append(order)
+      }
+      None => ()
+    }
+  }
+  let cache_key = "v2 " + join_pkgs(base) + " | " + join_pkgs(pkgs)
   let cached = text_of(jni_read_file("generated/.layer-cache"))
   let cached_lines = split_lines(cached)
   if cached_lines.length() >= 3 && cached_lines[0] == cache_key {
@@ -433,21 +507,61 @@ fn apply_auto_layers(index : ClassIndex, config : TransConfig, aliases : Array[S
     println(cached_lines[2])
     return
   }
+  // The platform order predates inheritance weighting; keep it stable.
+  let weight = if base.length() > 0 { inherit_weight } else { 1 }
+  let (order, line) = layer_order(index, cached_class_names(index), pkgs, weight)
+  let layers = base.copy()
+  layers.append(order)
+  config.layers = layers
+  println(line)
+  mkdir_p("generated")
+  write_text("generated/.layer-cache", cache_key + "\n" + join_pkgs(layers) + "\n" + line + "\n")
+}
+
+///|
+/// Weight of a supertype edge when ordering androidx layers: a truncated
+/// supertype costs the `IsX` impl and every inherited forward.
+let inherit_weight : Int = 25
+
+///|
+/// The built-in platform tiers (`ComAndroidBillingclientApi` is generated
+/// in its own run and is not a layer).
+let platform_aliases : Array[String] = [
+  "JavaLang", "AndroidOs", "AndroidContent", "AndroidView", "AndroidWidget", "AndroidApp",
+  "AndroidGraphics", "AndroidUtil", "JavaUtil", "AndroidText", "AndroidGraphicsDrawable",
+  "AndroidContentRes", "AndroidNet", "AndroidWebkit", "AndroidMedia", "AndroidProvider",
+]
+
+///|
+/// Least-back-edge order of `pkgs` from their public signatures, plus the
+/// `layer trunc` profile line.
+fn layer_order(
+  index : ClassIndex,
+  all : Array[String],
+  pkgs : Array[String],
+  super_weight : Int,
+) -> (Array[String], String) {
   let weights = @hashmap.HashMap::HashMap([])
   let mut slots = 0
-  i = 0
+  let mut i = 0
   while i < pkgs.length() {
-    let names = classes_in(index, pkgs[i])
+    let names = filter_package(all, pkgs[i])
     let mut j = 0
     while j < names.length() {
       match index.load(names[j]) {
         None => ()
         Some(file) => {
           if (file.access & 0x0001) != 0 {
-            note_type_edge(weights, pkgs, pkgs[i], file.super_class)
+            // A truncated supertype loses the `IsX` impl and every inherited
+            // forward, not one slot: weigh it like many signature mentions.
+            for _ in 0..<super_weight {
+              note_type_edge(weights, pkgs, pkgs[i], file.super_class)
+            }
             let mut k = 0
             while k < file.interfaces.length() {
-              note_type_edge(weights, pkgs, pkgs[i], file.interfaces[k])
+              for _ in 0..<super_weight {
+                note_type_edge(weights, pkgs, pkgs[i], file.interfaces[k])
+              }
               k = k + 1
             }
             k = 0
@@ -472,12 +586,9 @@ fn apply_auto_layers(index : ClassIndex, config : TransConfig, aliases : Array[S
     i = i + 1
   }
   let order = least_back_order(pkgs, weights)
-  config.layers = order
   let trunc = back_total(order, weights)
   let line = "layer trunc " + trunc.to_string() + "/" + slots.to_string() + " order " + join_pkgs(order)
-  println(line)
-  mkdir_p("generated")
-  write_text("generated/.layer-cache", cache_key + "\n" + join_pkgs(order) + "\n" + line + "\n")
+  (order, line)
 }
 
 ///|
@@ -1265,7 +1376,11 @@ fn returns_ref(desc : String) -> Bool {
 
 ///|
 fn classes_in(index : ClassIndex, pkg : String) -> Array[String] {
-  let all = cached_class_names(index)
+  filter_package(cached_class_names(index), pkg)
+}
+
+///|
+fn filter_package(all : Array[String], pkg : String) -> Array[String] {
   let out : Array[String] = []
   let prefix = pkg + "/"
   let mut i = 0

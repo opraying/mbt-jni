@@ -34,3 +34,19 @@ test "reserved MoonBit type names get a J prefix" {
   assert_eq(config.type_name("kotlin/Result"), "JResult")
   assert_eq(config.type_name("androidx/work/Data"), "Data")
 }
+///|
+test "final fields have no setter and enum constants are non-null" {
+  match ClassIndex::open(android_jar()) {
+    None => assert_true(false)
+    Some(index) => {
+      let api = ApiDb::empty()
+      let config = load_config()
+      let text = emit_declared(index, api, "android/graphics/Bitmap$Config", config, ParamIndex::empty())
+      assert_true(text.contains("pub fn Bitmap_Config::get_argb_8888() -> Bitmap_Config {"))
+      assert_true(!text.contains("set_argb_8888"))
+      let boolean = emit_declared(index, api, "java/lang/Boolean", config, ParamIndex::empty())
+      assert_true(boolean.contains("Boolean::get_true()"))
+      assert_true(!boolean.contains("Boolean::set_true("))
+    }
+  }
+}
