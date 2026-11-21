@@ -165,8 +165,10 @@ print("%s:0-%d" % (name, max(idxs) + 1))
 PY
 )
   echo "== $SPEC =="
-  adb -s "$DEVICE" logcat -c
+  # Stop the previous process before clearing: a late line from it (its
+  # main-looper activity-exit) must not land in this run's log.
   adb -s "$DEVICE" shell am force-stop research.mbt.testharness
+  adb -s "$DEVICE" logcat -c
   adb -s "$DEVICE" shell am start -n research.mbt.testharness/.MainActivity \
     --es spec "$SPEC" >/dev/null
   LOG=$(mktemp)
@@ -174,7 +176,10 @@ PY
   while [ "$i" -lt 90 ]; do
     sleep 0.5
     adb -s "$DEVICE" logcat -d -s jni-test:I AndroidRuntime:E libc:F DEBUG:F > "$LOG" || true
-    if grep -q "activity-exit=" "$LOG"; then
+    # test-exit is logged by the test thread right after the tests return.
+    # activity-exit comes later through the main looper, which a slow frame
+    # can hold up, so it is not a completion signal.
+    if grep -q "test-exit=" "$LOG"; then
       break
     fi
     if grep -q "Fatal signal\|FATAL EXCEPTION" "$LOG"; then
@@ -183,7 +188,8 @@ PY
     i=$((i + 1))
   done
   cat "$LOG"
-  python3 - "$LOG" "$DRIVER" "$file" "$SUMMARY" <<'PY'
+  PARSE=0
+  python3 - "$LOG" "$DRIVER" "$file" "$SUMMARY" <<'PY' || PARSE=$?
 import json, re, sys
 log, driver, filename, summary = sys.argv[1:]
 text = open(log, encoding="utf-8", errors="replace").read()
@@ -197,7 +203,7 @@ results = re.findall(
     r'\{"type":"result","file":"((?:\\.|[^"\\])*)","index":(\d+),"message":"((?:\\.|[^"\\])*)"\}',
     text,
 )
-exit_m = re.search(r"activity-exit=(-?\d+)", text)
+exit_m = re.search(r"test-exit=(-?\d+)", text) or re.search(r"activity-exit=(-?\d+)", text)
 code = int(exit_m.group(1)) if exit_m else 1
 crashed = "Fatal signal" in text or "FATAL EXCEPTION" in text
 lines = []
@@ -220,7 +226,14 @@ else:
 with open(summary, "a", encoding="utf-8") as out:
     for line in lines:
         out.write(line + "\n")
+raise SystemExit(3 if any(l.startswith("FAIL") for l in lines) else 0)
 PY
+  if [ "$PARSE" -ne 0 ]; then
+    # Keep the whole device log of a failing file for diagnosis.
+    mkdir -p "$JNI_ROOT/out/device-test-logs"
+    adb -s "$DEVICE" logcat -d > "$JNI_ROOT/out/device-test-logs/$file.log" 2>/dev/null || true
+    echo "android-test: full log in out/device-test-logs/$file.log"
+  fi
   rm -f "$LOG"
 done
 

@@ -157,6 +157,23 @@ test "pthread posts onto the main looper" {
 }
 
 ///|
+/// Regression: tests used to start from onCreate, before the first frame, so a
+/// main-looper callback raced window setup and the first draw (up to ~1 s on the
+/// emulator) and "main callback runs during callbox wait" failed about 1 in 3.
+test "harness starts tests after the first frame" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let drawn = @JniRuntime.lookup_member(
+    b"research/mbt/testharness/Probe",
+    b"firstFrameDrawn",
+    b"()Z",
+    true,
+  )
+  assert_true(drawn.invoke_static_bool(@JniRuntime.Args::make(0)))
+}
+
+///|
 test "main callback runs during callbox wait" {
   if !@JniHarness.on_device() {
     return
@@ -207,9 +224,14 @@ test "discarded runnables release handlers and globals" {
     @JniHarness.sleep_ms(100)
     spins = spins + 1
   }
-  assert_eq(
-    @JniRuntime.handler_count() * 100000 + @JniRuntime.live_globals(),
-    base_handlers * 100000 + base_globals,
+  // At most the baseline: the runnable discarded before the baseline may be
+  // collected during the loop, so equality would flake. A leak of the 10000
+  // proxies stays far above it.
+  let handlers = @JniRuntime.handler_count()
+  let globals = @JniRuntime.live_globals()
+  assert_true(
+    handlers <= base_handlers && globals <= base_globals,
+    msg="handlers \{handlers} (base \{base_handlers}), globals \{globals} (base \{base_globals})",
   )
 }
 

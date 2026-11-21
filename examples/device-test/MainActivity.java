@@ -5,6 +5,8 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
+import android.view.View;
+import android.view.ViewTreeObserver;
 import java.io.IOException;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
@@ -18,9 +20,15 @@ class Probe {
     static String expect;
     public static final int CONST = 7;
     static Activity current;
+    /** Set on the main thread when the window's first frame has drawn. */
+    static volatile boolean firstFrameDrawn;
 
     static Activity activity() {
         return current;
+    }
+
+    static boolean firstFrameDrawn() {
+        return firstFrameDrawn;
     }
     public static int shared = 3;
     public int slot = 4;
@@ -251,6 +259,49 @@ public class MainActivity extends Activity {
             spec = "";
         }
         Probe.startTicks();
+        // Start after the first frame. Before it, the main looper is busy with
+        // window setup and the first traversal (up to ~1 s on an emulator), so a
+        // test that posts to the main looper would race app startup instead of
+        // measuring the runtime. The delayed post is a fallback so a window that
+        // never draws cannot hang the run; Probe.firstFrameDrawn() reports it.
+        final Handler main = new Handler(Looper.getMainLooper());
+        final View decor = getWindow().getDecorView();
+        final Runnable start = new Runnable() {
+            private boolean started;
+
+            @Override
+            public void run() {
+                if (started) {
+                    return;
+                }
+                started = true;
+                startTests(spec);
+            }
+        };
+        final ViewTreeObserver.OnDrawListener[] onDraw = new ViewTreeObserver.OnDrawListener[1];
+        onDraw[0] = new ViewTreeObserver.OnDrawListener() {
+            @Override
+            public void onDraw() {
+                if (Probe.firstFrameDrawn) {
+                    return;
+                }
+                Probe.firstFrameDrawn = true;
+                // Runs after this traversal returns; listeners cannot be
+                // removed from inside onDraw.
+                main.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        decor.getViewTreeObserver().removeOnDrawListener(onDraw[0]);
+                        start.run();
+                    }
+                });
+            }
+        };
+        decor.getViewTreeObserver().addOnDrawListener(onDraw[0]);
+        main.postDelayed(start, 5000);
+    }
+
+    private void startTests(final String spec) {
         // Tests run off the main thread so Looper.loop keeps dispatching.
         new Thread(new Runnable() {
             @Override
@@ -270,6 +321,9 @@ public class MainActivity extends Activity {
                     }
                 }
                 final int done = code;
+                // Logged from this thread: the result must not wait on the
+                // main looper, which may be busy drawing.
+                Log.i("jni-test", "test-exit=" + done);
                 new Handler(Looper.getMainLooper()).post(new Runnable() {
                     @Override
                     public void run() {

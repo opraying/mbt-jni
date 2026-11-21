@@ -233,7 +233,7 @@ int32_t jni_probe_ui_while_waiting(void *box, void *task) {
   int64_t start_ns;
   int64_t now;
   __atomic_store_n(&g_ui_ran, 0, __ATOMIC_RELEASE);
-  for (i = 0; i < 500 && !__atomic_load_n(&g_waiting, __ATOMIC_ACQUIRE); i++) {
+  for (i = 0; i < 50 && !__atomic_load_n(&g_waiting, __ATOMIC_ACQUIRE); i++) {
     usleep(2 * 1000);
   }
   jni_post_main(task);
@@ -246,8 +246,7 @@ int32_t jni_probe_ui_while_waiting(void *box, void *task) {
     }
     clock_gettime(CLOCK_MONOTONIC, &ts);
     now = (int64_t)ts.tv_sec * 1000000000LL + ts.tv_nsec;
-    /* Generous: a loaded emulator can stall the main looper for >500 ms. */
-    if (now - start_ns >= 3000000000LL) {
+    if (now - start_ns >= 500000000LL) {
       break;
     }
     usleep(2 * 1000);
