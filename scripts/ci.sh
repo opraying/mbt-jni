@@ -26,28 +26,14 @@ done
 
 fail=0
 
-echo "==> 1. host unit tests (JniEncode, JniTools, JniRuntime)"
-for p in JniEncode JniTools JniRuntime; do
-  out="$(moon test -p "opraying/jni/${p}" --target native 2>&1 || true)"
-  line="$(echo "${out}" | grep -E 'Total tests' | tail -1 || true)"
-  echo "test ${p}: ${line:-ERROR}"
-  if [[ -z "${line}" || "${line}" != *"failed: 0."* ]]; then
-    echo "${out}" | tail -40
-    fail=1
-  fi
-done
-
-echo "==> 2. tree integrity check"
+echo "==> 1. tree integrity check"
 ./scripts/check-tree.sh || fail=1
 
-echo "==> 3. moon check --deny-warn --target native (core + generated + examples)"
-if ! out="$(moon check --deny-warn --target native 2>&1)"; then
-  echo "CHECK FAIL:"
-  echo "${out}" | tail -40
-  fail=1
-else
-  echo "moon check ok (0 warnings)"
-fi
+echo "==> 2. host unit tests (JniEncode, JniTools, JniRuntime)"
+./scripts/jni-build.sh test || fail=1
+
+echo "==> 3. whole-module moon check --deny-warn --target native"
+./scripts/jni-build.sh check || fail=1
 
 if [[ "${RUN_DEVICE}" -eq 1 ]]; then
   echo "==> 4. emulator CheckJNI device tests"

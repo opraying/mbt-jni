@@ -602,9 +602,41 @@ void jni_exit_now(int code) {
   _exit(code);
 }
 
+static void jni_write_bytes_if_changed(const char *name, const unsigned char *buf, size_t n) {
+  struct stat st;
+  FILE *out;
+  if (stat(name, &st) == 0 && S_ISREG(st.st_mode) && (size_t)st.st_size == n) {
+    if (n == 0) {
+      return;
+    }
+    FILE *in = fopen(name, "rb");
+    if (in != NULL) {
+      unsigned char *cur = (unsigned char *)malloc(n);
+      if (cur != NULL) {
+        size_t got = fread(cur, 1, n, in);
+        fclose(in);
+        int same = (got == n && memcmp(cur, buf, n) == 0);
+        free(cur);
+        if (same) {
+          return;
+        }
+      } else {
+        fclose(in);
+      }
+    }
+  }
+  out = fopen(name, "wb");
+  if (out == NULL) {
+    return;
+  }
+  if (n > 0) {
+    fwrite(buf, 1, n, out);
+  }
+  fclose(out);
+}
+
 void jni_write_file(moonbit_string_t path, moonbit_bytes_t data) {
   char *name;
-  FILE *out;
   int32_t n;
   if (path == NULL || data == NULL) {
     return;
@@ -613,24 +645,18 @@ void jni_write_file(moonbit_string_t path, moonbit_bytes_t data) {
   if (name == NULL) {
     return;
   }
-  out = fopen(name, "wb");
-  free(name);
-  if (out == NULL) {
-    return;
-  }
   n = Moonbit_array_length(data);
-  if (n > 0) {
-    fwrite(data, 1, (size_t)n, out);
-  }
-  fclose(out);
+  jni_write_bytes_if_changed(name, (const unsigned char *)data, n > 0 ? (size_t)n : 0);
+  free(name);
 }
 
 void jni_write_text(moonbit_string_t path, moonbit_string_t text) {
   char *name;
-  FILE *out;
   int32_t n;
   int32_t i;
   uint32_t cp;
+  unsigned char *buf;
+  size_t len = 0;
   if (path == NULL || text == NULL) {
     return;
   }
@@ -638,12 +664,12 @@ void jni_write_text(moonbit_string_t path, moonbit_string_t text) {
   if (name == NULL) {
     return;
   }
-  out = fopen(name, "wb");
-  free(name);
-  if (out == NULL) {
+  n = Moonbit_array_length(text);
+  buf = (unsigned char *)malloc((size_t)(n > 0 ? n : 1) * 4);
+  if (buf == NULL) {
+    free(name);
     return;
   }
-  n = Moonbit_array_length(text);
   for (i = 0; i < n; i++) {
     cp = text[i];
     if (cp >= 0xD800 && cp <= 0xDBFF && i + 1 < n) {
@@ -654,22 +680,24 @@ void jni_write_text(moonbit_string_t path, moonbit_string_t text) {
       }
     }
     if (cp < 0x80) {
-      fputc((int)cp, out);
+      buf[len++] = (unsigned char)cp;
     } else if (cp < 0x800) {
-      fputc((int)(0xC0 | (cp >> 6)), out);
-      fputc((int)(0x80 | (cp & 0x3F)), out);
+      buf[len++] = (unsigned char)(0xC0 | (cp >> 6));
+      buf[len++] = (unsigned char)(0x80 | (cp & 0x3F));
     } else if (cp < 0x10000) {
-      fputc((int)(0xE0 | (cp >> 12)), out);
-      fputc((int)(0x80 | ((cp >> 6) & 0x3F)), out);
-      fputc((int)(0x80 | (cp & 0x3F)), out);
+      buf[len++] = (unsigned char)(0xE0 | (cp >> 12));
+      buf[len++] = (unsigned char)(0x80 | ((cp >> 6) & 0x3F));
+      buf[len++] = (unsigned char)(0x80 | (cp & 0x3F));
     } else {
-      fputc((int)(0xF0 | (cp >> 18)), out);
-      fputc((int)(0x80 | ((cp >> 12) & 0x3F)), out);
-      fputc((int)(0x80 | ((cp >> 6) & 0x3F)), out);
-      fputc((int)(0x80 | (cp & 0x3F)), out);
+      buf[len++] = (unsigned char)(0xF0 | (cp >> 18));
+      buf[len++] = (unsigned char)(0x80 | ((cp >> 12) & 0x3F));
+      buf[len++] = (unsigned char)(0x80 | ((cp >> 6) & 0x3F));
+      buf[len++] = (unsigned char)(0x80 | (cp & 0x3F));
     }
   }
-  fclose(out);
+  jni_write_bytes_if_changed(name, buf, len);
+  free(buf);
+  free(name);
 }
 
 int32_t jni_mkdir(moonbit_string_t path) {
@@ -689,11 +717,22 @@ int32_t jni_mkdir(moonbit_string_t path) {
 int32_t jni_symlink(moonbit_string_t target, moonbit_string_t linkpath) {
   char *to = narrow(target);
   char *from = narrow(linkpath);
+  char buf[4096];
+  ssize_t got;
   int rc;
   if (to == NULL || from == NULL) {
     free(to);
     free(from);
     return -1;
+  }
+  got = readlink(from, buf, sizeof(buf) - 1);
+  if (got >= 0) {
+    buf[got] = '\0';
+    if (strcmp(buf, to) == 0) {
+      free(to);
+      free(from);
+      return 0;
+    }
   }
   unlink(from);
   rc = symlink(to, from);

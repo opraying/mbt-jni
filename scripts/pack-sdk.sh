@@ -7,16 +7,26 @@
 #
 # Usage:
 #   ./scripts/pack-sdk.sh                 # pack current tree (requires generated/)
+#   ./scripts/pack-sdk.sh --generate      # run jni-build.sh generate first
+#   ./scripts/pack-sdk.sh --check         # verify tree + 0-warning check before pack
 #   ./scripts/pack-sdk.sh --dereference   # dereference symlinks
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
+DO_GENERATE=0
+DO_CHECK=0
 DEREFERENCE=0
+JOBS=8
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --generate) DO_GENERATE=1; shift ;;
+    --check) DO_CHECK=1; shift ;;
+    -j|--jobs) JOBS="$2"; shift 2 ;;
+    -j*) JOBS="${1#-j}"; shift ;;
+    --jobs=*) JOBS="${1#--jobs=}"; shift ;;
     --dereference|-L) DEREFERENCE=1; shift ;;
     -h|--help)
-      sed -n '2,10p' "$0"
+      sed -n '2,12p' "$0"
       exit 0
       ;;
     *)
@@ -25,6 +35,17 @@ while [[ $# -gt 0 ]]; do
       ;;
   esac
 done
+
+if [[ "${DO_GENERATE}" -eq 1 ]]; then
+  echo "==> generate -j ${JOBS}"
+  ./scripts/jni-build.sh generate -j "${JOBS}"
+fi
+
+if [[ "${DO_CHECK}" -eq 1 ]]; then
+  echo "==> check-tree + jni-build.sh check"
+  ./scripts/check-tree.sh
+  ./scripts/jni-build.sh check
+fi
 
 VERSION="$(python3 - <<'PY'
 import re
@@ -36,7 +57,8 @@ PY
 NAME="jni-${VERSION}"
 OUT_ROOT="_release"
 TARBALL="${OUT_ROOT}/${NAME}.tar.gz"
-TMP="$(mktemp -d "${TMPDIR:-/tmp}/jni-pack.XXXXXX")"
+mkdir -p "${OUT_ROOT}"
+TMP="$(mktemp -d "${OUT_ROOT}/.pack.XXXXXX")"
 STAGE="${TMP}/${NAME}"
 trap 'rm -rf "${TMP}"' EXIT
 
@@ -48,22 +70,21 @@ fi
 echo "==> staging ${STAGE}"
 mkdir -p "${STAGE}"
 
+COPY_LIST=()
 for top_file in moon.mod .moonignore LICENSE README.md AGENTS.md BUILD.md; do
   if [[ -e "${top_file}" ]]; then
-    cp -a "${top_file}" "${STAGE}/"
+    COPY_LIST+=("${top_file}")
   fi
 done
-
-cp -a scripts JniRuntime JniEncode JniUi generated "${STAGE}/"
-
-# Copy every generated Java/Android package directory (preserving symlinks into ../generated/<Pkg>/)
+COPY_LIST+=(scripts JniRuntime JniEncode JniUi generated)
 for pkg_file in */moon.pkg; do
   pkg="${pkg_file%%/*}"
   case "${pkg}" in
     JniTools|JniGen|JniHostGen|JniHarness|JniRuntime|JniEncode|JniUi|examples) continue ;;
   esac
-  cp -a "${pkg}" "${STAGE}/"
+  COPY_LIST+=("${pkg}")
 done
+cp -a "${COPY_LIST[@]}" "${STAGE}/"
 
 # Strip in-repo JniHarness device test references from staged packages so external
 # consumers resolve without JniHarness.
@@ -82,11 +103,18 @@ for pkgfile in glob.glob(os.path.join(stage, "*", "moon.pkg")):
             f.write(dst)
 PY
 
-mkdir -p "${OUT_ROOT}"
 if [[ "${DEREFERENCE}" -eq 1 ]]; then
-  tar -chzf "${TARBALL}" -C "${TMP}" "${NAME}"
+  if command -v pigz >/dev/null 2>&1; then
+    tar -chf - -C "${TMP}" "${NAME}" | pigz -1 > "${TARBALL}"
+  else
+    GZIP=-1 tar -chzf "${TARBALL}" -C "${TMP}" "${NAME}"
+  fi
 else
-  tar -czf "${TARBALL}" -C "${TMP}" "${NAME}"
+  if command -v pigz >/dev/null 2>&1; then
+    tar -cf - -C "${TMP}" "${NAME}" | pigz -1 > "${TARBALL}"
+  else
+    GZIP=-1 tar -czf "${TARBALL}" -C "${TMP}" "${NAME}"
+  fi
 fi
 SIZE="$(du -h "${TARBALL}" | awk '{print $1}')"
 echo "==> packed ${TARBALL} (${SIZE})"
