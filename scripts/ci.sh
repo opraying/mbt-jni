@@ -4,6 +4,8 @@
 #   1. Host unit tests (JniEncode, JniTools, JniRuntime)
 #   2. Tree integrity check (./scripts/check-tree.sh)
 #   3. 0-warning `moon check --deny-warn --target native` across core + generated + examples
+#   4. minSdk API check of the runtime Java and stub classes (./scripts/check-min-sdk.sh;
+#      bytecode against api-versions.xml when JNI_ANDROID_ENV is set, else a source denylist)
 # Optional:
 #   --device   also run emulator CheckJNI device tests (./scripts/android-test.sh)
 set -euo pipefail
@@ -14,7 +16,7 @@ for arg in "$@"; do
   case "${arg}" in
     --device) RUN_DEVICE=1 ;;
     -h|--help)
-      sed -n '2,9p' "$0"
+      sed -n '2,11p' "$0"
       exit 0
       ;;
     *)
@@ -35,8 +37,11 @@ echo "==> 2. host unit tests (JniEncode, JniTools, JniRuntime)"
 echo "==> 3. whole-module moon check --deny-warn --target native"
 ./scripts/jni-build.sh check || fail=1
 
+echo "==> 4. minSdk API check (runtime Java + subclass stubs)"
+./scripts/check-min-sdk.sh || fail=1
+
 if [[ "${RUN_DEVICE}" -eq 1 ]]; then
-  echo "==> 4. emulator CheckJNI device tests"
+  echo "==> 5. emulator CheckJNI device tests"
   ./scripts/android-test.sh || fail=1
 fi
 
