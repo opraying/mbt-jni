@@ -3,8 +3,10 @@
 /// translation-config.toml, see JniTools/TRANSLATOR.md). A stub such as
 /// `mbt.sub.androidx.work.Worker` keeps one handle from `pin_override`.
 /// Each overridden method calls `MbtHandler.call(handle, key, [this, args...])`.
-/// A `java.lang.ref.Cleaner` on the stub releases the handle (and the MoonBit
-/// value behind it) after the Java object is collected.
+/// `MbtHandler.track` releases the handle (and the MoonBit value behind it)
+/// after the Java object is collected: a `PhantomReference` drained by one
+/// daemon thread (`mbt-release`), since `Cleaner` needs API 33 and the
+/// minimum is 26.
 
 ///|
 /// Pins `dispatch` for one subclass instance and returns the handle the Java
@@ -22,7 +24,7 @@ pub fn pin_override(
 
 ///|
 /// Releases a handle from `pin_override` that no Java object took over
-/// (the stub constructor failed). The stub's Cleaner releases the others.
+/// (the stub constructor failed). `MbtHandler.track` releases the others.
 pub fn drop_override(handle : Int64) -> Unit {
   jni_release_handler(handle)
 }
@@ -36,11 +38,43 @@ let m_register_factory : MemberCell = MemberCell::make(
 )
 
 ///|
+let m_replace_factory : MemberCell = MemberCell::make(
+  b"mbt/runtime/MbtHandler",
+  b"replaceFactory",
+  b"(Ljava/lang/String;J)V",
+  true,
+)
+
+///|
 /// Java code that creates `stub` itself (WorkManager, FragmentManager, the
 /// manifest) uses the stub constructors without a handle; each such instance
 /// calls `make` with the new object for its handle (`pin_override`).
-/// `stub` is the JNI class name. A later call replaces the factory.
+/// `stub` is the JNI class name.
+///
+/// One factory per stub class: when `stub` already has one this raises
+/// `JniError::Exception` (`IllegalStateException`) and keeps the old one.
+/// Use `replace_override_factory` to swap it.
 pub fn register_override_factory(
+  stub : String,
+  make : (JObject) -> Int64 raise,
+) -> Unit raise JniError {
+  install_factory(m_register_factory, stub, make)
+}
+
+///|
+/// Installs `make` as the factory of `stub`, replacing an earlier one (or
+/// registering the first). Thread-safe: a Java constructor already running
+/// the old factory finishes with it, and the old factory is released after.
+pub fn replace_override_factory(
+  stub : String,
+  make : (JObject) -> Int64 raise,
+) -> Unit raise JniError {
+  install_factory(m_replace_factory, stub, make)
+}
+
+///|
+fn install_factory(
+  cell : MemberCell,
   stub : String,
   make : (JObject) -> Int64 raise,
 ) -> Unit raise JniError {
@@ -56,12 +90,14 @@ pub fn register_override_factory(
       raise Missing
     }
   }
-  let args = m_register_factory.borrow_args(2)
+  let args = cell.borrow_args(2)
   args.set_obj(0, name)
   args.set_i64(1, handle)
-  m_register_factory.invoke_static_void(args)
-  m_register_factory.release_args()
+  cell.invoke_static_void(args)
+  cell.release_args()
   keepalive(name)
+  // Java keeps `handle` only when the call returned normally.
+  errdefer jni_release_handler(handle)
   check_jni()
 }
 

@@ -113,3 +113,118 @@ test "collected MoonBit TextWatchers release their handlers" {
     msg="handlers \{handlers} (base \{base_handlers}), globals \{globals} (base \{base_globals})",
   )
 }
+///|
+/// `new mbt.sub.android.text.TextWatcher()`: the constructor Java code uses,
+/// which takes its MoonBit side from the registered factory.
+let m_watcher_java_new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"mbt/sub/android/text/TextWatcher",
+  b"<init>",
+  b"()V",
+  false,
+)
+
+///|
+fn java_made_watcher() -> @AndroidText.TextWatcher raise {
+  let obj = m_watcher_java_new.invoke_new(@JniRuntime.Args::make(0))
+  @JniRuntime.check_jni()
+  match obj {
+    Some(o) => @AndroidText.TextWatcher::from_jobject(o)
+    None => raise @JniRuntime.JniError::Missing
+  }
+}
+
+///|
+/// Creates one watcher through the factory and drops it.
+fn poke_java_made(text : String) -> Unit raise {
+  java_made_watcher().on_text_changed(text, 0, 0, 0)
+}
+
+///|
+fn settle_handlers(limit : Int) -> Int {
+  let mut spins = 0
+  while spins < 40 {
+    @JniHarness.java_gc()
+    if @JniRuntime.handler_count() <= limit {
+      break
+    }
+    @JniHarness.sleep_ms(100)
+    spins = spins + 1
+  }
+  @JniRuntime.handler_count()
+}
+
+///|
+/// port-status: subclass
+test "one MoonBit factory per stub: a second register raises, replace swaps" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let made : Array[String] = []
+  let rec = Recorder::{ calls: [] }
+  @JniHarness.java_gc()
+  let base = settle_handlers(@JniRuntime.handler_count())
+  @AndroidText.TextWatcher::register_impl_factory(_ => {
+    made.push("first")
+    (rec : &@AndroidText.TextWatcherImpl)
+  })
+  assert_eq(@JniRuntime.handler_count(), base + 1)
+  let text = try
+    @AndroidText.TextWatcher::register_impl_factory(_ => {
+      made.push("second")
+      (rec : &@AndroidText.TextWatcherImpl)
+    })
+  catch {
+    e => e.to_string()
+  } noraise {
+    _ => "no error"
+  }
+  assert_true(
+    text.contains("IllegalStateException") && text.contains("already registered"),
+    msg=text,
+  )
+  // The rejected factory's handle is released; the first one stays.
+  assert_eq(@JniRuntime.handler_count(), base + 1)
+  poke_java_made("a")
+  @AndroidText.TextWatcher::replace_impl_factory(_ => {
+    made.push("third")
+    (rec : &@AndroidText.TextWatcherImpl)
+  })
+  poke_java_made("b")
+  assert_eq(made, ["first", "third"])
+  assert_eq(rec.calls, ["on a 0 0 0", "on b 0 0 0"])
+  // Instances are collected; the factory (one handle) stays registered.
+  let left = settle_handlers(base + 1)
+  assert_eq(left, base + 1)
+}
+
+///|
+/// port-status: subclass
+test "replacing a factory from inside it defers the release to the running call" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let made : Array[String] = []
+  let rec = Recorder::{ calls: [] }
+  // The previous test (same process) may have left a factory registered.
+  @AndroidText.TextWatcher::replace_impl_factory(_ => (rec : &@AndroidText.TextWatcherImpl))
+  let base = settle_handlers(@JniRuntime.handler_count())
+  @AndroidText.TextWatcher::replace_impl_factory(_ => {
+    made.push("outer")
+    // Retires this very factory while MbtHandler.adopt runs it.
+    @AndroidText.TextWatcher::replace_impl_factory(_ => {
+      made.push("inner")
+      (rec : &@AndroidText.TextWatcherImpl)
+    })
+    made.push("outer-after-replace")
+    (rec : &@AndroidText.TextWatcherImpl)
+  })
+  for i in 0..<200 {
+    poke_java_made("x\{i % 2}")
+  }
+  // The first instance ran the outer factory; the other 199 the inner one.
+  assert_eq(made.length(), 201)
+  assert_eq([made[0], made[1], made[2]], ["outer", "outer-after-replace", "inner"])
+  assert_eq(rec.calls.length(), 200)
+  let left = settle_handlers(base)
+  assert_eq(left, base)
+}

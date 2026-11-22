@@ -1,18 +1,27 @@
 package mbt.runtime;
 
-import java.lang.ref.Cleaner;
+import java.lang.ref.PhantomReference;
+import java.lang.ref.ReferenceQueue;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * One native invocation handler for every interface proxy, and the entry
  * points of the generated subclass stubs (mbt.sub.*, see JniTools/TRANSLATOR.md).
+ *
+ * <p>Runs on minSdk 26, so no {@code Cleaner} (API 33). A proxy or stub
+ * owner is tracked by a {@link PhantomReference} on one queue; one daemon
+ * thread ("mbt-release") releases the MoonBit handle once the owner is
+ * collected (scripts/check-min-sdk.sh keeps newer APIs out of this file).
  */
 public final class MbtHandler implements InvocationHandler {
-    private static final Cleaner CLEANER = Cleaner.create();
-    private static final ConcurrentHashMap<String, Long> FACTORIES = new ConcurrentHashMap<>();
+    /** Guarded by itself. One factory per stub class. */
+    private static final HashMap<String, Factory> FACTORIES = new HashMap<>();
     private final long handle;
 
     private MbtHandler(long handle) {
@@ -22,7 +31,7 @@ public final class MbtHandler implements InvocationHandler {
     public static Object proxy(ClassLoader loader, Class<?>[] ifaces, long handle) {
         MbtHandler handler = new MbtHandler(handle);
         Object proxy = Proxy.newProxyInstance(loader, ifaces, handler);
-        CLEANER.register(proxy, new Releaser(handle));
+        Reaper.track(proxy, handle);
         return proxy;
     }
 
@@ -51,24 +60,66 @@ public final class MbtHandler implements InvocationHandler {
 
     /** A stub constructor: release `handle` once `owner` is collected. */
     public static void track(Object owner, long handle) {
-        CLEANER.register(owner, new Releaser(handle));
+        Reaper.track(owner, handle);
     }
 
-    /** MoonBit `register_override_factory`. Replaces (and releases) an earlier factory. */
+    /**
+     * MoonBit `register_override_factory`. One factory per stub class: a
+     * second registration throws IllegalStateException (the caller releases
+     * `handle`); use {@link #replaceFactory}.
+     */
     public static void registerFactory(String stub, long handle) {
-        Long old = FACTORIES.put(stub, handle);
+        synchronized (FACTORIES) {
+            if (FACTORIES.containsKey(stub)) {
+                throw new IllegalStateException(
+                        "a MoonBit factory is already registered for " + stub
+                                + " (one per stub class; use replace_impl_factory)");
+            }
+            FACTORIES.put(stub, new Factory(handle));
+        }
+    }
+
+    /**
+     * MoonBit `replace_override_factory`: installs `handle` and retires the
+     * earlier factory, if any. A retired factory is released once the
+     * `adopt` calls already running on it return.
+     */
+    public static void replaceFactory(String stub, long handle) {
+        Factory old;
+        synchronized (FACTORIES) {
+            old = FACTORIES.put(stub, new Factory(handle));
+            if (old != null && !old.retire()) {
+                old = null;
+            }
+        }
         if (old != null) {
-            release(old);
+            release(old.handle);
         }
     }
 
     /** A stub constructor called by Java code: the factory pins the MoonBit side. */
     public static long adopt(String stub, Object self) {
-        Long factory = FACTORIES.get(stub);
-        if (factory == null) {
-            throw new IllegalStateException("no MoonBit factory registered for " + stub);
+        Factory factory;
+        synchronized (FACTORIES) {
+            factory = FACTORIES.get(stub);
+            if (factory == null) {
+                throw new IllegalStateException("no MoonBit factory registered for " + stub);
+            }
+            factory.users++;
         }
-        Object made = nativeInvoke(factory, stub, new Object[] {self});
+        Object made;
+        try {
+            made = nativeInvoke(factory.handle, stub, new Object[] {self});
+        } finally {
+            boolean free;
+            synchronized (FACTORIES) {
+                factory.users--;
+                free = factory.retired && factory.users == 0;
+            }
+            if (free) {
+                release(factory.handle);
+            }
+        }
         if (!(made instanceof Long)) {
             throw new IllegalStateException("MoonBit factory returned no handle for " + stub);
         }
@@ -111,16 +162,69 @@ public final class MbtHandler implements InvocationHandler {
 
     private static native void release(long handle);
 
-    private static final class Releaser implements Runnable {
-        private final long handle;
+    /** A registered factory handle; `users`/`retired` are guarded by FACTORIES. */
+    private static final class Factory {
+        final long handle;
+        int users;
+        boolean retired;
 
-        Releaser(long handle) {
+        Factory(long handle) {
             this.handle = handle;
+        }
+
+        /** Marks it replaced; true when no `adopt` is using it (release now). */
+        boolean retire() {
+            retired = true;
+            return users == 0;
+        }
+    }
+
+    /** Releases `handle` after the referent is collected (one per tracked owner). */
+    private static final class Releaser extends PhantomReference<Object> {
+        final long handle;
+
+        Releaser(Object owner, long handle, ReferenceQueue<Object> queue) {
+            super(owner, queue);
+            this.handle = handle;
+        }
+    }
+
+    /**
+     * The release thread, started on the first `track`. LIVE keeps each
+     * Releaser reachable until its referent is collected and it is dequeued.
+     */
+    private static final class Reaper implements Runnable {
+        private static final ReferenceQueue<Object> QUEUE = new ReferenceQueue<>();
+        private static final Set<Releaser> LIVE =
+                Collections.newSetFromMap(new ConcurrentHashMap<Releaser, Boolean>());
+
+        static {
+            Thread thread = new Thread(new Reaper(), "mbt-release");
+            thread.setDaemon(true);
+            thread.start();
+        }
+
+        static void track(Object owner, long handle) {
+            LIVE.add(new Releaser(owner, handle, QUEUE));
         }
 
         @Override
         public void run() {
-            release(handle);
+            while (true) {
+                Releaser ref;
+                try {
+                    ref = (Releaser) QUEUE.remove();
+                } catch (InterruptedException e) {
+                    continue;
+                }
+                if (LIVE.remove(ref)) {
+                    try {
+                        release(ref.handle);
+                    } catch (Throwable t) {
+                        // Keep the thread alive; the handle is lost (a leak).
+                    }
+                }
+            }
         }
     }
 }

@@ -8,7 +8,8 @@
 /// - `C::from_impl(target)` (when C has a no-arg constructor): a new
 ///   `mbt.sub.C` backed by `target`;
 /// - `C::register_impl_factory(make)`: for instances Java code creates
-///   (WorkManager, FragmentManager, the manifest);
+///   (WorkManager, FragmentManager, the manifest); one per class, a second
+///   call raises. `C::replace_impl_factory(make)` swaps it;
 /// - `C::impl_class_name()`: the stub's Java name.
 ///
 /// The bytecode side is `subclass_stub.mbt`.
@@ -397,7 +398,7 @@ pub fn emit_subclass(ir : ClassIr, config : TransConfig) -> String {
   if has_trait {
     buf.write_string(
       "/// A new `" + java_name + "` whose overridden methods call `target`.\n" +
-      "/// The Java object owns `target`: a Cleaner releases it after the object is\n" +
+      "/// The Java object owns `target`: it is released after the object is\n" +
       "/// collected. Keep a `JWeak`, not the object itself, inside `target`.\n",
     )
     buf.write_string(
@@ -423,20 +424,42 @@ pub fn emit_subclass(ir : ClassIr, config : TransConfig) -> String {
   if has_trait {
     buf.write_string(
       "/// Java code that creates `" + java_name + "` itself (WorkManager, FragmentManager,\n" +
-      "/// a manifest entry) gets its MoonBit side from `make`. Replaces an earlier factory.\n",
+      "/// a manifest entry) gets its MoonBit side from `make`. One factory per class:\n" +
+      "/// raises `JniError` (`IllegalStateException`) when one is registered already;\n" +
+      "/// use `" + moon + "::replace_impl_factory` to swap it.\n",
     )
+    write_factory_fn(buf, moon, host, trait_name, dispatch, spec.name, "register")
     buf.write_string(
-      "pub fn " + moon + "::register_impl_factory(make : (" + host + ") -> &" + trait_name +
-      " raise) -> Unit raise @JniRuntime.JniError {\n",
+      "/// Installs `make` as the factory of `" + java_name + "`, replacing an earlier one\n" +
+      "/// (or registering the first). A Java constructor already running the old\n" +
+      "/// factory finishes with it; the old factory is released after.\n",
     )
-    buf.write_string("  @JniRuntime.register_override_factory(\"" + spec.name + "\", obj => {\n")
-    buf.write_string("    let target = make(" + moon + "::from_jobject(obj))\n")
-    buf.write_string(
-      "    @JniRuntime.pin_override((stub, key, args) => " + dispatch + "(target, stub, key, args))\n",
-    )
-    buf.write_string("  })\n}\n\n")
+    write_factory_fn(buf, moon, host, trait_name, dispatch, spec.name, "replace")
   }
   buf.write_string("/// `" + java_name + "`, for `Class` arguments and manifests.\n")
   buf.write_string("pub fn " + moon + "::impl_class_name() -> String {\n  \"" + java_name + "\"\n}\n\n")
   buf.to_string()
+}
+
+///|
+/// `C::register_impl_factory` / `C::replace_impl_factory` (`verb`).
+fn write_factory_fn(
+  buf : StringBuilder,
+  moon : String,
+  host : String,
+  trait_name : String,
+  dispatch : String,
+  stub : String,
+  verb : String,
+) -> Unit {
+  buf.write_string(
+    "pub fn " + moon + "::" + verb + "_impl_factory(make : (" + host + ") -> &" + trait_name +
+    " raise) -> Unit raise @JniRuntime.JniError {\n",
+  )
+  buf.write_string("  @JniRuntime." + verb + "_override_factory(\"" + stub + "\", obj => {\n")
+  buf.write_string("    let target = make(" + moon + "::from_jobject(obj))\n")
+  buf.write_string(
+    "    @JniRuntime.pin_override((stub, key, args) => " + dispatch + "(target, stub, key, args))\n",
+  )
+  buf.write_string("  })\n}\n\n")
 }

@@ -168,7 +168,12 @@ For each entry `C`, `generate` emits into C's own `.generated.mbt`:
 - `C::register_impl_factory(make)` — for instances Java creates itself
   (WorkManager's `WorkerFactory`, `ViewModelProvider.NewInstanceFactory`,
   `FragmentManager` restore, a manifest `<activity>`): each instance calls `make(host)`.
-  One factory per stub class; a later call replaces it.
+  One factory per stub class: a second `register_impl_factory` raises
+  `JniError::Exception` (`IllegalStateException`) and keeps the first.
+- `C::replace_impl_factory(make)` — installs `make` (or registers the first).
+  Registration, replacement and `MbtHandler.adopt` are synchronized: a Java
+  constructor already running the old factory finishes with it, and the old
+  factory's handle is released when the last such call returns.
 - `C::impl_class_name()` — `"mbt.sub.C"` for `Class` arguments and manifests.
 
 and writes `generated/stubs/<Pkg>__<Type>.stub`, a line-based `StubSpec`
@@ -185,9 +190,13 @@ APKs). The stub `mbt/sub/<binary>`:
   `null` unboxes to 0/false).
 
 Lifetime: `JniRuntime.pin_override` pins the dispatch closure (and the MoonBit
-value behind it) as one handler; the stub constructor registers a
-`java.lang.ref.Cleaner` (`MbtHandler.track`) that releases it after the Java
-object is collected. A MoonBit value that keeps a strong `JObject` of its own host
+value behind it) as one handler; the stub constructor calls `MbtHandler.track`,
+which registers a `PhantomReference` on one `ReferenceQueue`. One daemon thread
+(`mbt-release`, started on the first `track`) drains the queue and releases the
+handle after the Java object is collected; interface proxies use the same path.
+`java.lang.ref.Cleaner` is not used: it needs API 33 and the APK's minSdk is 26
+(`scripts/check-min-sdk.sh` rejects APIs above minSdk in the runtime Java and
+the generated stub classes). A MoonBit value that keeps a strong `JObject` of its own host
 makes a cycle through a JNI global ref and is never collected: keep a `JWeak`, or
 use the `host` argument each method receives. Device tests check that 5000
 dropped stubs return `handler_count` / `live_globals` to the baseline.
