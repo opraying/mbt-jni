@@ -59,3 +59,30 @@ test "boolean getters and pinned overloads on widgets" {
     }
   }
 }
+
+///|
+/// port-status: smoke
+test "PopupMenu add_item and listener helpers" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  match widget_context() {
+    None => assert_true(false)
+    Some(ctx) => {
+      let anchor = @AndroidView.View::new(ctx)
+      let pm = @AndroidWidget.PopupMenu::new(ctx, anchor)
+      match pm.add_item("First", id=101, order=1) {
+        None => assert_true(false)
+        Some(item) => assert_eq(item.item_id(), 101)
+      }
+      let click_sub = pm.on_item_click(fn(item) { item.item_id() == 101 })
+      assert_true(click_sub.is_active())
+      click_sub.cancel()
+      assert_true(!click_sub.is_active())
+      let dismiss_sub = pm.on_dismiss(fn(_menu) { () })
+      assert_true(dismiss_sub.is_active())
+      dismiss_sub.cancel()
+      assert_true(!dismiss_sub.is_active())
+    }
+  }
+}

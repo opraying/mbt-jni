@@ -150,3 +150,14 @@ pub fn View::on_focus_change(
     _ => @JniRuntime.Subscription::empty()
   }
 }
+
+///|
+/// Triggers a standard keyboard-tap haptic pulse on `self`
+/// (`performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)`).
+/// Returns `false` safely on non-Android hosts without a JVM.
+pub fn View::perform_haptic_tap(self : View) -> Bool {
+  if !@JniRuntime.is_android() {
+    return false
+  }
+  self.perform_haptic_feedback(HapticFeedbackConstants_KEYBOARD_TAP)
+}

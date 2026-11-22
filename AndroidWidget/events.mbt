@@ -226,3 +226,94 @@ pub fn ToggleButton::on_checked_change(
 ) -> @JniRuntime.Subscription {
   self.as_compound_button().on_checked_change(handler)
 }
+
+///|
+/// Adds a menu item to `self`'s underlying `Menu` and returns the created
+/// `MenuItem` (or `None` when the menu is unavailable or running on host).
+pub fn PopupMenu::add_item(
+  self : PopupMenu,
+  title : String,
+  id? : Int = 0,
+  group_id? : Int = 0,
+  order? : Int = 0,
+) -> @AndroidView.MenuItem? {
+  if !@JniRuntime.is_android() {
+    return None
+  }
+  match self.menu() {
+    Some(menu) => menu.add_int_int_int_char_sequence(group_id, id, order, title)
+    None => None
+  }
+}
+
+///|
+/// Registers a menu item click handler on `self` and returns a `Subscription`
+/// whose `cancel()` clears the listener (`set_on_menu_item_click_listener(null)`).
+/// Returns an inactive `Subscription::empty()` safely on host.
+pub fn PopupMenu::on_item_click(
+  self : PopupMenu,
+  handler : (@AndroidView.MenuItem) -> Bool,
+) -> @JniRuntime.Subscription {
+  if !@JniRuntime.is_android() {
+    return @JniRuntime.Subscription::empty()
+  }
+  let weak = @JniRuntime.WeakRef::new(self)
+  try {
+    let listener = PopupMenu_OnMenuItemClickListener::implement(fn(item) {
+      match item {
+        Some(mi) => handler(mi)
+        None => false
+      }
+    })
+    self.set_on_menu_item_click_listener(listener)
+    @JniRuntime.Subscription::new(fn() {
+      match weak.get() {
+        Some(pm) =>
+          pm.set_on_menu_item_click_listener(
+            PopupMenu_OnMenuItemClickListener::from_jobject(
+              @JniRuntime.null_object(),
+            ),
+          )
+        None => ()
+      }
+    })
+  } catch {
+    _ => @JniRuntime.Subscription::empty()
+  }
+}
+
+///|
+/// Registers a dismiss handler on `self` and returns a `Subscription` whose
+/// `cancel()` clears the listener (`set_on_dismiss_listener(null)`).
+/// Returns an inactive `Subscription::empty()` safely on host.
+pub fn PopupMenu::on_dismiss(
+  self : PopupMenu,
+  handler : (PopupMenu) -> Unit,
+) -> @JniRuntime.Subscription {
+  if !@JniRuntime.is_android() {
+    return @JniRuntime.Subscription::empty()
+  }
+  let weak = @JniRuntime.WeakRef::new(self)
+  try {
+    let listener = PopupMenu_OnDismissListener::implement(fn(menu) {
+      match menu {
+        Some(pm) => handler(pm)
+        None => ()
+      }
+    })
+    self.set_on_dismiss_listener(listener)
+    @JniRuntime.Subscription::new(fn() {
+      match weak.get() {
+        Some(pm) =>
+          pm.set_on_dismiss_listener(
+            PopupMenu_OnDismissListener::from_jobject(
+              @JniRuntime.null_object(),
+            ),
+          )
+        None => ()
+      }
+    })
+  } catch {
+    _ => @JniRuntime.Subscription::empty()
+  }
+}
