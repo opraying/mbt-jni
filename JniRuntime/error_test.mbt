@@ -281,3 +281,52 @@ async test "with_async_scope, AsyncScope, AsyncTask, AsyncQueue" {
   assert_eq(uq.get(), "hello")
   uq.close(clear=true)
 }
+
+///|
+async test "all_async and any_async respect max_concurrent" {
+  let active = @ref.Ref(0)
+  let max_seen = @ref.Ref(0)
+  let tasks : Array[async () -> Int] = Array::makei(8, fn(i) {
+    async fn() {
+      active.val = active.val + 1
+      if active.val > max_seen.val {
+        max_seen.val = active.val
+      }
+      defer {
+        active.val = active.val - 1
+      }
+      @JniRuntime.sleep_ms(5)
+      i * 3
+    }
+  })
+  let all_res = @JniRuntime.all_async(tasks[:], max_concurrent=2)
+  assert_eq(all_res, [0, 3, 6, 9, 12, 15, 18, 21])
+  assert_true(max_seen.val >= 1 && max_seen.val <= 2)
+
+  active.val = 0
+  max_seen.val = 0
+  let any_tasks : Array[async () -> String] = Array::makei(6, fn(i) {
+    async fn() {
+      active.val = active.val + 1
+      if active.val > max_seen.val {
+        max_seen.val = active.val
+      }
+      defer {
+        active.val = active.val - 1
+      }
+      if i < 2 {
+        @JniRuntime.sleep_ms(5)
+        fail("skip")
+      }
+      @JniRuntime.sleep_ms(if i == 3 { 1 } else { 30 })
+      "ok-\{i}"
+    }
+  })
+  let first = @JniRuntime.any_async(
+    any_tasks[:],
+    max_concurrent=2,
+    allow_failure=true,
+  )
+  assert_eq(first, "ok-3")
+  assert_true(max_seen.val >= 1 && max_seen.val <= 2)
+}

@@ -118,11 +118,36 @@ pub async fn[X] all_async(
   tasks : ArrayView[async () -> X],
   max_concurrent? : Int,
 ) -> Array[X] {
-  let wrapped : Array[async () -> X] = Array::makei(tasks.length(), fn(i) {
-    let f = tasks[i]
-    async fn() { propagate_cancel(f) }
-  })
-  @async.all(wrapped[:], max_concurrent?)
+  match max_concurrent {
+    None => {
+      let wrapped : Array[async () -> X] = Array::makei(tasks.length(), fn(i) {
+        let f = tasks[i]
+        async fn() { propagate_cancel(f) }
+      })
+      @async.all(wrapped[:])
+    }
+    Some(limit) => {
+      let eff = if limit < 1 { 1 } else { limit }
+      let sem = @async.Semaphore(eff)
+      let results : Array[X?] = Array::make(tasks.length(), None)
+      @async.with_task_group(fn(tg) {
+        for i in 0..<tasks.length() {
+          let f = tasks[i]
+          tg.spawn_bg(async fn() {
+            sem.acquire()
+            defer sem.release()
+            results[i] = Some(propagate_cancel(f))
+          })
+        }
+      })
+      results.map(fn(r) {
+        match r {
+          Some(v) => v
+          None => abort("all_async: incomplete task result")
+        }
+      })
+    }
+  }
 }
 
 ///|
@@ -133,11 +158,23 @@ pub async fn[X] any_async(
   max_concurrent? : Int,
   allow_failure~ : Bool = false,
 ) -> X {
+  let sem : @async.Semaphore? = match max_concurrent {
+    None => None
+    Some(limit) => Some(@async.Semaphore(if limit < 1 { 1 } else { limit }))
+  }
   let wrapped : Array[async () -> X] = Array::makei(tasks.length(), fn(i) {
     let f = tasks[i]
-    async fn() { propagate_cancel(f) }
+    match sem {
+      None => async fn() { propagate_cancel(f) }
+      Some(s) =>
+        async fn() {
+          s.acquire()
+          defer s.release()
+          propagate_cancel(f)
+        }
+    }
   })
-  @async.any(wrapped[:], max_concurrent?, allow_failure~)
+  @async.any(wrapped[:], allow_failure~)
 }
 
 ///|
