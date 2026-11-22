@@ -1203,7 +1203,22 @@ fn is_moon_keyword(name : String) -> Bool {
   name == "extend" ||
   name == "namespace" ||
   name == "method" ||
-  name == "opaque"
+  name == "opaque" ||
+  name == "ref" ||
+  name == "with" ||
+  name == "move" ||
+  name == "alias" ||
+  name == "defer" ||
+  name == "derive" ||
+  name == "suberror" ||
+  name == "using" ||
+  name == "readonly" ||
+  name == "noraise" ||
+  name == "enum" ||
+  name == "declare" ||
+  name == "module" ||
+  name == "guard" ||
+  name == "throw"
 }
 
 ///|

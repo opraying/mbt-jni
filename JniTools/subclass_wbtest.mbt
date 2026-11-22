@@ -11,18 +11,21 @@ fn stub_fixture() -> StubSpec {
         descriptor: "()I",
         key: "get_item_count",
         call_super: false,
+        annotations: [],
       },
       {
         name: "onDetach",
         descriptor: "(Landroid/view/View;D)V",
         key: "on_detach",
         call_super: true,
+        annotations: [],
       },
       {
         name: "make",
         descriptor: "(I)[Ljava/lang/String;",
         key: "make",
         call_super: false,
+        annotations: ["Landroid/webkit/JavascriptInterface;"],
       },
     ],
   }
@@ -42,12 +45,19 @@ test "stub spec text round-trips" {
   assert_eq(back.methods[1].key, "on_detach")
   assert_true(back.methods[1].call_super)
   assert_true(!back.methods[0].call_super)
+  assert_eq(back.methods[2].annotations, ["Landroid/webkit/JavascriptInterface;"])
+  // Backward compatibility with legacy 5-token lines:
+  let legacy = StubSpec::parse("class a\nsuper b\nctor ()V\nmethod m ()V m own\n").unwrap()
+  assert_eq(legacy.methods[0].annotations, [])
   assert_true(StubSpec::parse("super x\n") is None)
 }
 
 ///|
 test "stub class has a handle, two constructors per super constructor, overrides" {
-  let parsed = match ClassFile::parse(stub_class(stub_fixture())) {
+  let bytes = stub_class(stub_fixture())
+  assert_true(bytes.find(b"RuntimeVisibleAnnotations") is Some(_))
+  assert_true(bytes.find(b"Landroid/webkit/JavascriptInterface;") is Some(_))
+  let parsed = match ClassFile::parse(bytes) {
     Ok(c) => c
     Err(e) => abort(e)
   }
@@ -74,6 +84,7 @@ test "interface stub extends Object" {
         descriptor: "(Landroid/text/Editable;)V",
         key: "after_text_changed",
         call_super: false,
+        annotations: [],
       },
     ],
   }
@@ -89,8 +100,148 @@ test "interface stub extends Object" {
 ///|
 test "subclass config table parses" {
   let config = TransConfig::parse(
-    "[subclass]\n\"androidx/work/Worker\" = []\n\"androidx/lifecycle/ViewModel\" = [\"onCleared\"]\n",
+    "[subclass]\n\"androidx/work/Worker\" = []\n\"androidx/lifecycle/ViewModel\" = [\"onCleared\"]\n" +
+    "[subclass_manual]\n\"android/view/View\" = [\"onDraw\"]\n" +
+    "[subclass_interfaces]\n\"java/lang/Object\" = [\"java.lang.Runnable\"]\n" +
+    "[subclass_methods]\n\"java/lang/Object\" = [\"@android.webkit.JavascriptInterface public void postMessage(String)\"]\n",
   )
   assert_eq(config.subclass.get("androidx/work/Worker"), Some([]))
   assert_eq(config.subclass.get("androidx/lifecycle/ViewModel"), Some(["onCleared"]))
+  assert_eq(config.subclass_manual.get("android/view/View"), Some(["onDraw"]))
+  assert_eq(config.subclass_interfaces.get("java/lang/Object"), Some(["java.lang.Runnable"]))
+  assert_eq(
+    config.subclass_methods.get("java/lang/Object"),
+    Some(["@android.webkit.JavascriptInterface public void postMessage(String)"]),
+  )
+}
+
+///|
+test "emit_subclass generates super bridges, manual super, multi-ctor, interfaces, synthetic methods" {
+  let cfg = TransConfig::parse(
+    "[subclass]\n\"demo/Widget\" = [\"onDraw\", \"onTouch\", \"onPing\"]\n" +
+    "[subclass_manual]\n\"demo/Widget\" = [\"onDraw\"]\n" +
+    "[subclass_interfaces]\n\"demo/Widget\" = [\"java.lang.Runnable\"]\n" +
+    "[subclass_methods]\n\"demo/Widget\" = [\"@android.webkit.JavascriptInterface public void postMessage(String)\"]\n",
+  )
+  let ir : ClassIr = {
+    binary: "demo/Widget",
+    access: 0x0021,
+    super_name: "java/lang/Object",
+    interfaces: [],
+    signature: "",
+    moon_name: "Widget",
+    methods: [
+      {
+        owner: "demo/Widget",
+        declared: "demo/Widget",
+        name: "<init>",
+        descriptor: "(Landroid/content/Context;)V",
+        access: 0x0001,
+        is_ctor: true,
+        is_static: false,
+        checked_throws: [],
+        signature: "",
+        param_null: [NonNull],
+        ret_null: Unknown,
+        since: 1,
+        removed: 0,
+        moon_name: "new",
+        pinned: false,
+        param_names: ["context"],
+      },
+      {
+        owner: "demo/Widget",
+        declared: "demo/Widget",
+        name: "<init>",
+        descriptor: "(Landroid/content/Context;I)V",
+        access: 0x0001,
+        is_ctor: true,
+        is_static: false,
+        checked_throws: [],
+        signature: "",
+        param_null: [NonNull, Unknown],
+        ret_null: Unknown,
+        since: 1,
+        removed: 0,
+        moon_name: "new_int",
+        pinned: false,
+        param_names: ["context", "flags"],
+      },
+      {
+        owner: "demo/Widget",
+        declared: "demo/Widget",
+        name: "onDraw",
+        descriptor: "(Landroid/graphics/Canvas;)V",
+        access: 0x0001,
+        is_ctor: false,
+        is_static: false,
+        checked_throws: [],
+        signature: "",
+        param_null: [Unknown],
+        ret_null: Unknown,
+        since: 1,
+        removed: 0,
+        moon_name: "on_draw",
+        pinned: false,
+        param_names: [],
+      },
+      {
+        owner: "demo/Widget",
+        declared: "demo/Widget",
+        name: "onTouch",
+        descriptor: "(I)Z",
+        access: 0x0001,
+        is_ctor: false,
+        is_static: false,
+        checked_throws: [],
+        signature: "",
+        param_null: [],
+        ret_null: Unknown,
+        since: 1,
+        removed: 0,
+        moon_name: "on_touch",
+        pinned: false,
+        param_names: [],
+      },
+      {
+        owner: "demo/Widget",
+        declared: "demo/Widget",
+        name: "onPing",
+        descriptor: "()V",
+        access: 0x0001,
+        is_ctor: false,
+        is_static: false,
+        checked_throws: [],
+        signature: "",
+        param_null: [],
+        ret_null: Unknown,
+        since: 1,
+        removed: 0,
+        moon_name: "on_ping",
+        pinned: false,
+        param_names: [],
+      },
+    ],
+    fields: [],
+    since: 1,
+    removed: 0,
+    ancestors: [],
+  }
+  let spec = subclass_spec(ir, cfg).unwrap()
+  assert_eq(spec.interfaces, ["java/lang/Runnable"])
+  assert_eq(spec.ctors, ["(Landroid/content/Context;)V", "(Landroid/content/Context;I)V"])
+  // onDraw is manual-super (own), onTouch is non-void (own), onPing is void (super), postMessage synthetic (own)
+  assert_eq(spec.methods.map(m => m.call_super), [false, false, true, false])
+  assert_eq(spec.methods[3].annotations, ["Landroid/webkit/JavascriptInterface;"])
+  let src = emit_subclass(ir, cfg)
+  assert_true(src.contains("pub fn Widget::super_on_draw("))
+  assert_true(src.contains("pub fn Widget::super_on_touch("))
+  assert_true(src.contains("pub fn Widget::super_on_ping("))
+  assert_true(!src.contains("Widget::super_post_message"))
+  assert_true(src.contains("impl WidgetImpl with on_draw(_self, host, a0) {\n  Widget::super_on_draw(host, a0)\n}"))
+  assert_true(src.contains("impl WidgetImpl with on_touch(_self, host, a0) {\n  Widget::super_on_touch(host, a0)\n}"))
+  assert_true(src.contains("impl WidgetImpl with on_ping(_self, _host) {\n  ()\n}"))
+  assert_true(src.contains("post_message(Self, Widget, String?) -> Unit raise\n"))
+  assert_true(src.contains("pub fn Widget::from_impl("))
+  assert_true(src.contains("pub fn Widget::from_impl_context_int("))
 }

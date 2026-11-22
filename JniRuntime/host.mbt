@@ -16,6 +16,20 @@ pub struct Life {
   on_destroy : (JObject) -> Unit
   on_configuration_changed : (JObject) -> Unit
   on_back_pressed : (JObject) -> Unit
+  on_back_pressed_handled : (JObject) -> Bool
+  on_configuration_changed_with : (JObject, JObject) -> Unit
+  on_save_instance_state : (JObject, JObject) -> Unit
+  on_restore_instance_state : (JObject, JObject) -> Unit
+  on_activity_result : (JObject, Int, Int, JObject?) -> Unit
+  on_request_permissions_result : (JObject, Int, JObject, JObject) -> Unit
+  on_new_intent : (JObject, JObject?) -> Unit
+  on_window_focus_changed : (JObject, Bool) -> Unit
+  on_trim_memory : (JObject, Int) -> Unit
+  on_key_down : (JObject, Int, JObject) -> Bool
+  on_key_up : (JObject, Int, JObject) -> Bool
+  dispatch_key_event : (JObject, JObject) -> Bool
+  on_low_memory : (JObject) -> Unit
+  on_restart : (JObject) -> Unit
 }
 
 ///|
@@ -25,7 +39,63 @@ pub fn noop_activity(_activity : JObject) -> Unit {
 }
 
 ///|
-/// A `Life` from positional callbacks. `@AndroidApp.life` has labelled defaults.
+fn noop_activity_bool(_activity : JObject) -> Bool {
+  false
+}
+
+///|
+fn noop_activity_obj(_activity : JObject, _obj : JObject) -> Unit {
+  ()
+}
+
+///|
+fn noop_activity_opt(_activity : JObject, _obj : JObject?) -> Unit {
+  ()
+}
+
+///|
+fn noop_activity_result(
+  _activity : JObject,
+  _req : Int,
+  _res : Int,
+  _data : JObject?,
+) -> Unit {
+  ()
+}
+
+///|
+fn noop_activity_perms(
+  _activity : JObject,
+  _req : Int,
+  _perms : JObject,
+  _grants : JObject,
+) -> Unit {
+  ()
+}
+
+///|
+fn noop_activity_bool_arg(_activity : JObject, _flag : Bool) -> Unit {
+  ()
+}
+
+///|
+fn noop_activity_int_arg(_activity : JObject, _val : Int) -> Unit {
+  ()
+}
+
+///|
+fn noop_activity_key(_activity : JObject, _code : Int, _event : JObject) -> Bool {
+  false
+}
+
+///|
+fn noop_activity_key_event(_activity : JObject, _event : JObject) -> Bool {
+  false
+}
+
+///|
+/// A `Life` from positional callbacks (compatible with earlier 8-arg callers) plus optional handlers.
+/// `@AndroidApp.life` has typed labelled defaults for all handlers.
 pub fn life(
   on_create : (JObject) -> Unit,
   on_start : (JObject) -> Unit,
@@ -35,6 +105,20 @@ pub fn life(
   on_destroy : (JObject) -> Unit,
   on_configuration_changed : (JObject) -> Unit,
   on_back_pressed : (JObject) -> Unit,
+  on_back_pressed_handled? : (JObject) -> Bool = noop_activity_bool,
+  on_configuration_changed_with? : (JObject, JObject) -> Unit = noop_activity_obj,
+  on_save_instance_state? : (JObject, JObject) -> Unit = noop_activity_obj,
+  on_restore_instance_state? : (JObject, JObject) -> Unit = noop_activity_obj,
+  on_activity_result? : (JObject, Int, Int, JObject?) -> Unit = noop_activity_result,
+  on_request_permissions_result? : (JObject, Int, JObject, JObject) -> Unit = noop_activity_perms,
+  on_new_intent? : (JObject, JObject?) -> Unit = noop_activity_opt,
+  on_window_focus_changed? : (JObject, Bool) -> Unit = noop_activity_bool_arg,
+  on_trim_memory? : (JObject, Int) -> Unit = noop_activity_int_arg,
+  on_key_down? : (JObject, Int, JObject) -> Bool = noop_activity_key,
+  on_key_up? : (JObject, Int, JObject) -> Bool = noop_activity_key,
+  dispatch_key_event? : (JObject, JObject) -> Bool = noop_activity_key_event,
+  on_low_memory? : (JObject) -> Unit = noop_activity,
+  on_restart? : (JObject) -> Unit = noop_activity,
 ) -> Life {
   {
     on_create,
@@ -45,6 +129,20 @@ pub fn life(
     on_destroy,
     on_configuration_changed,
     on_back_pressed,
+    on_back_pressed_handled,
+    on_configuration_changed_with,
+    on_save_instance_state,
+    on_restore_instance_state,
+    on_activity_result,
+    on_request_permissions_result,
+    on_new_intent,
+    on_window_focus_changed,
+    on_trim_memory,
+    on_key_down,
+    on_key_up,
+    dispatch_key_event,
+    on_low_memory,
+    on_restart,
   }
 }
 
@@ -85,8 +183,77 @@ fn fire_life() -> Unit {
             run_life(life.on_destroy, activity)
           } else if kind == 6 {
             run_life(life.on_configuration_changed, activity)
+            match adopt_object(jni_life_obj(0)) {
+              Some(cfg) => (life.on_configuration_changed_with)(activity, cfg)
+              None => ()
+            }
           } else if kind == 7 {
             run_life(life.on_back_pressed, activity)
+            if (life.on_back_pressed_handled)(activity) {
+              jni_life_set_handled(1)
+            }
+          } else if kind == 8 {
+            match adopt_object(jni_life_obj(0)) {
+              Some(bundle) => (life.on_save_instance_state)(activity, bundle)
+              None => ()
+            }
+          } else if kind == 9 {
+            match adopt_object(jni_life_obj(0)) {
+              Some(bundle) => (life.on_restore_instance_state)(activity, bundle)
+              None => ()
+            }
+          } else if kind == 10 {
+            (life.on_activity_result)(
+              activity,
+              jni_life_i32(0),
+              jni_life_i32(1),
+              adopt_object(jni_life_obj(0)),
+            )
+          } else if kind == 11 {
+            match (adopt_object(jni_life_obj(0)), adopt_object(jni_life_obj(1))) {
+              (Some(perms), Some(grants)) =>
+                (life.on_request_permissions_result)(
+                  activity,
+                  jni_life_i32(0),
+                  perms,
+                  grants,
+                )
+              _ => ()
+            }
+          } else if kind == 12 {
+            (life.on_new_intent)(activity, adopt_object(jni_life_obj(0)))
+          } else if kind == 13 {
+            (life.on_window_focus_changed)(activity, jni_life_i32(0) != 0)
+          } else if kind == 14 {
+            (life.on_trim_memory)(activity, jni_life_i32(0))
+          } else if kind == 15 {
+            match adopt_object(jni_life_obj(0)) {
+              Some(ev) =>
+                if (life.on_key_down)(activity, jni_life_i32(0), ev) {
+                  jni_life_set_handled(1)
+                }
+              None => ()
+            }
+          } else if kind == 16 {
+            match adopt_object(jni_life_obj(0)) {
+              Some(ev) =>
+                if (life.on_key_up)(activity, jni_life_i32(0), ev) {
+                  jni_life_set_handled(1)
+                }
+              None => ()
+            }
+          } else if kind == 17 {
+            match adopt_object(jni_life_obj(0)) {
+              Some(ev) =>
+                if (life.dispatch_key_event)(activity, ev) {
+                  jni_life_set_handled(1)
+                }
+              None => ()
+            }
+          } else if kind == 18 {
+            run_life(life.on_low_memory, activity)
+          } else if kind == 19 {
+            run_life(life.on_restart, activity)
           }
         }
       }
@@ -105,6 +272,15 @@ extern "C" fn jni_life_kind() -> Int = "jni_life_kind"
 
 ///|
 extern "C" fn jni_life_self() -> NullableObject = "jni_life_self"
+
+///|
+extern "C" fn jni_life_i32(index : Int) -> Int = "jni_life_i32"
+
+///|
+extern "C" fn jni_life_obj(index : Int) -> NullableObject = "jni_life_obj"
+
+///|
+extern "C" fn jni_life_set_handled(handled : Int) -> Unit = "jni_life_set_handled"
 
 ///|
 #borrow(closure)

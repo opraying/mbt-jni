@@ -33,8 +33,11 @@ fn iload(code : ClassBytes, slot : Int) -> Unit {
     code.op(0x1B)
   } else if slot == 2 {
     code.op(0x1C)
-  } else {
+  } else if slot == 3 {
     code.op(0x1D)
+  } else {
+    code.op(0x15)
+    code.op(slot)
   }
 }
 
@@ -63,6 +66,19 @@ fn load_handle(code : ClassBytes, handle : Int) -> Unit {
 }
 
 ///|
+fn load_param_list(code : ClassBytes, kinds : Array[Char], first_slot : Int) -> Unit {
+  let mut slot = first_slot
+  for k in kinds {
+    if k == 'I' || k == 'Z' {
+      iload(code, slot)
+    } else {
+      aload(code, slot)
+    }
+    slot = slot + 1
+  }
+}
+
+///|
 fn life_method(
   builder : ClassBuilder,
   name : String,
@@ -70,34 +86,100 @@ fn life_method(
   super_desc : String,
   native_name : String,
   native_desc : String,
-  locals : Int,
+  param_kinds : Array[Char],
 ) -> Unit {
   let super_m = builder.method_ref("android/app/Activity", name, super_desc)
   let native_m = builder.method_ref(ACTIVITY, native_name, native_desc)
   let handle = builder.field_ref(ACTIVITY, "handle", "J")
+  let locals = 1 + param_kinds.length()
+  let stack = if locals + 4 > 8 { locals + 4 } else { 8 }
   let code = ClassBytes::new()
   aload(code, 0)
-  if locals > 1 {
-    aload(code, 1)
-  }
+  load_param_list(code, param_kinds, 1)
   invokespecial(code, super_m)
   load_handle(code, handle)
   aload(code, 0)
-  if locals > 1 {
-    aload(code, 1)
-  }
+  load_param_list(code, param_kinds, 1)
   invokestatic(code, native_m)
   code.op(0xB1)
-  builder.add_code(ACC_PUBLIC, name, descriptor, code, 4, locals)
+  builder.add_code(ACC_PUBLIC, name, descriptor, code, stack, locals)
   let dispatch = ClassBytes::new()
   load_handle(dispatch, handle)
   aload(dispatch, 0)
-  if locals > 1 {
-    aload(dispatch, 1)
-  }
+  load_param_list(dispatch, param_kinds, 1)
   invokestatic(dispatch, native_m)
   dispatch.op(0xB1)
-  builder.add_code(ACC_PUBLIC, "dispatch" + name, descriptor, dispatch, 4, locals)
+  builder.add_code(ACC_PUBLIC, "dispatch" + name, descriptor, dispatch, stack, locals)
+  builder.add_native(ACC_PRIVATE | ACC_STATIC | ACC_NATIVE, native_name, native_desc, false)
+}
+
+///|
+fn bool_first_life_method(
+  builder : ClassBuilder,
+  name : String,
+  descriptor : String,
+  native_name : String,
+  native_desc : String,
+  param_kinds : Array[Char],
+) -> Unit {
+  let super_m = builder.method_ref("android/app/Activity", name, descriptor)
+  let native_m = builder.method_ref(ACTIVITY, native_name, native_desc)
+  let handle = builder.field_ref(ACTIVITY, "handle", "J")
+  let locals = 1 + param_kinds.length()
+  let stack = if locals + 4 > 8 { locals + 4 } else { 8 }
+  let code = ClassBytes::new()
+  load_handle(code, handle)
+  aload(code, 0)
+  load_param_list(code, param_kinds, 1)
+  invokestatic(code, native_m)
+  code.op(0x99) // ifeq -> super branch
+  code.u16(5)
+  code.op(0x04) // iconst_1
+  code.op(0xAC) // ireturn
+  aload(code, 0)
+  load_param_list(code, param_kinds, 1)
+  invokespecial(code, super_m)
+  code.op(0xAC) // ireturn
+  builder.add_code(ACC_PUBLIC, name, descriptor, code, stack, locals)
+  let dispatch = ClassBytes::new()
+  load_handle(dispatch, handle)
+  aload(dispatch, 0)
+  load_param_list(dispatch, param_kinds, 1)
+  invokestatic(dispatch, native_m)
+  dispatch.op(0xAC)
+  builder.add_code(ACC_PUBLIC, "dispatch" + name, descriptor, dispatch, stack, locals)
+  builder.add_native(ACC_PRIVATE | ACC_STATIC | ACC_NATIVE, native_name, native_desc, false)
+}
+
+///|
+fn back_pressed_method(builder : ClassBuilder) -> Unit {
+  let super_m = builder.method_ref("android/app/Activity", "onBackPressed", "()V")
+  let native_m = builder.method_ref(ACTIVITY, "nBack", "(JLmbt/runtime/MbtActivity;)Z")
+  let handle = builder.field_ref(ACTIVITY, "handle", "J")
+  // Call nBack first; only invoke super.onBackPressed() if MoonBit returned false.
+  let code = ClassBytes::new()
+  load_handle(code, handle)
+  aload(code, 0)
+  invokestatic(code, native_m)
+  code.op(0x9A) // ifne -> skip super
+  code.u16(7)
+  aload(code, 0)
+  invokespecial(code, super_m)
+  code.op(0xB1)
+  builder.add_code(ACC_PUBLIC, "onBackPressed", "()V", code, 4, 1)
+  let dispatch = ClassBytes::new()
+  load_handle(dispatch, handle)
+  aload(dispatch, 0)
+  invokestatic(dispatch, native_m)
+  dispatch.op(0x57) // pop
+  dispatch.op(0xB1)
+  builder.add_code(ACC_PUBLIC, "dispatchonBackPressed", "()V", dispatch, 4, 1)
+  builder.add_native(
+    ACC_PRIVATE | ACC_STATIC | ACC_NATIVE,
+    "nBack",
+    "(JLmbt/runtime/MbtActivity;)Z",
+    false,
+  )
 }
 
 ///|
@@ -125,21 +207,13 @@ pub fn mbt_activity_class(lib_name : String) -> Bytes {
     "(Landroid/os/Bundle;)V",
     "nCreate",
     "(JLmbt/runtime/MbtActivity;Landroid/os/Bundle;)V",
-    2,
+    ['L'],
   )
-  life_method(builder, "onStart", "()V", "()V", "nStart", "(JLmbt/runtime/MbtActivity;)V", 1)
-  life_method(builder, "onResume", "()V", "()V", "nResume", "(JLmbt/runtime/MbtActivity;)V", 1)
-  life_method(builder, "onPause", "()V", "()V", "nPause", "(JLmbt/runtime/MbtActivity;)V", 1)
-  life_method(builder, "onStop", "()V", "()V", "nStop", "(JLmbt/runtime/MbtActivity;)V", 1)
-  life_method(
-    builder,
-    "onDestroy",
-    "()V",
-    "()V",
-    "nDestroy",
-    "(JLmbt/runtime/MbtActivity;)V",
-    1,
-  )
+  life_method(builder, "onStart", "()V", "()V", "nStart", "(JLmbt/runtime/MbtActivity;)V", [])
+  life_method(builder, "onResume", "()V", "()V", "nResume", "(JLmbt/runtime/MbtActivity;)V", [])
+  life_method(builder, "onPause", "()V", "()V", "nPause", "(JLmbt/runtime/MbtActivity;)V", [])
+  life_method(builder, "onStop", "()V", "()V", "nStop", "(JLmbt/runtime/MbtActivity;)V", [])
+  life_method(builder, "onDestroy", "()V", "()V", "nDestroy", "(JLmbt/runtime/MbtActivity;)V", [])
   life_method(
     builder,
     "onConfigurationChanged",
@@ -147,17 +221,9 @@ pub fn mbt_activity_class(lib_name : String) -> Bytes {
     "(Landroid/content/res/Configuration;)V",
     "nConfig",
     "(JLmbt/runtime/MbtActivity;Landroid/content/res/Configuration;)V",
-    2,
+    ['L'],
   )
-  life_method(
-    builder,
-    "onBackPressed",
-    "()V",
-    "()V",
-    "nBack",
-    "(JLmbt/runtime/MbtActivity;)V",
-    1,
-  )
+  back_pressed_method(builder)
   life_method(
     builder,
     "onSaveInstanceState",
@@ -165,31 +231,103 @@ pub fn mbt_activity_class(lib_name : String) -> Bytes {
     "(Landroid/os/Bundle;)V",
     "nSave",
     "(JLmbt/runtime/MbtActivity;Landroid/os/Bundle;)V",
-    2,
+    ['L'],
   )
-  builder.add_native(
-    ACC_PRIVATE | ACC_STATIC | ACC_NATIVE,
-    "nCreate",
+  life_method(
+    builder,
+    "onRestoreInstanceState",
+    "(Landroid/os/Bundle;)V",
+    "(Landroid/os/Bundle;)V",
+    "nRestore",
     "(JLmbt/runtime/MbtActivity;Landroid/os/Bundle;)V",
-    false,
+    ['L'],
   )
-  builder.add_native(ACC_PRIVATE | ACC_STATIC | ACC_NATIVE, "nStart", "(JLmbt/runtime/MbtActivity;)V", false)
-  builder.add_native(ACC_PRIVATE | ACC_STATIC | ACC_NATIVE, "nResume", "(JLmbt/runtime/MbtActivity;)V", false)
-  builder.add_native(ACC_PRIVATE | ACC_STATIC | ACC_NATIVE, "nPause", "(JLmbt/runtime/MbtActivity;)V", false)
-  builder.add_native(ACC_PRIVATE | ACC_STATIC | ACC_NATIVE, "nStop", "(JLmbt/runtime/MbtActivity;)V", false)
-  builder.add_native(ACC_PRIVATE | ACC_STATIC | ACC_NATIVE, "nDestroy", "(JLmbt/runtime/MbtActivity;)V", false)
-  builder.add_native(
-    ACC_PRIVATE | ACC_STATIC | ACC_NATIVE,
-    "nConfig",
-    "(JLmbt/runtime/MbtActivity;Landroid/content/res/Configuration;)V",
-    false,
+  life_method(
+    builder,
+    "onActivityResult",
+    "(IILandroid/content/Intent;)V",
+    "(IILandroid/content/Intent;)V",
+    "nActivityResult",
+    "(JLmbt/runtime/MbtActivity;IILandroid/content/Intent;)V",
+    ['I', 'I', 'L'],
   )
-  builder.add_native(ACC_PRIVATE | ACC_STATIC | ACC_NATIVE, "nBack", "(JLmbt/runtime/MbtActivity;)V", false)
-  builder.add_native(
-    ACC_PRIVATE | ACC_STATIC | ACC_NATIVE,
-    "nSave",
-    "(JLmbt/runtime/MbtActivity;Landroid/os/Bundle;)V",
-    false,
+  life_method(
+    builder,
+    "onRequestPermissionsResult",
+    "(I[Ljava/lang/String;[I)V",
+    "(I[Ljava/lang/String;[I)V",
+    "nPermissionsResult",
+    "(JLmbt/runtime/MbtActivity;I[Ljava/lang/String;[I)V",
+    ['I', 'L', 'L'],
+  )
+  life_method(
+    builder,
+    "onNewIntent",
+    "(Landroid/content/Intent;)V",
+    "(Landroid/content/Intent;)V",
+    "nNewIntent",
+    "(JLmbt/runtime/MbtActivity;Landroid/content/Intent;)V",
+    ['L'],
+  )
+  life_method(
+    builder,
+    "onWindowFocusChanged",
+    "(Z)V",
+    "(Z)V",
+    "nWindowFocus",
+    "(JLmbt/runtime/MbtActivity;Z)V",
+    ['Z'],
+  )
+  life_method(
+    builder,
+    "onTrimMemory",
+    "(I)V",
+    "(I)V",
+    "nTrimMemory",
+    "(JLmbt/runtime/MbtActivity;I)V",
+    ['I'],
+  )
+  bool_first_life_method(
+    builder,
+    "onKeyDown",
+    "(ILandroid/view/KeyEvent;)Z",
+    "nKeyDown",
+    "(JLmbt/runtime/MbtActivity;ILandroid/view/KeyEvent;)Z",
+    ['I', 'L'],
+  )
+  bool_first_life_method(
+    builder,
+    "onKeyUp",
+    "(ILandroid/view/KeyEvent;)Z",
+    "nKeyUp",
+    "(JLmbt/runtime/MbtActivity;ILandroid/view/KeyEvent;)Z",
+    ['I', 'L'],
+  )
+  bool_first_life_method(
+    builder,
+    "dispatchKeyEvent",
+    "(Landroid/view/KeyEvent;)Z",
+    "nDispatchKeyEvent",
+    "(JLmbt/runtime/MbtActivity;Landroid/view/KeyEvent;)Z",
+    ['L'],
+  )
+  life_method(
+    builder,
+    "onLowMemory",
+    "()V",
+    "()V",
+    "nLowMemory",
+    "(JLmbt/runtime/MbtActivity;)V",
+    [],
+  )
+  life_method(
+    builder,
+    "onRestart",
+    "()V",
+    "()V",
+    "nRestart",
+    "(JLmbt/runtime/MbtActivity;)V",
+    [],
   )
   builder.emit()
 }

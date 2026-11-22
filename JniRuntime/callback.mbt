@@ -30,12 +30,10 @@ fn pin_named(handler : (String, Array[JObject?]) -> JObject? raise) -> Int64 {
 }
 
 ///|
-/// Interfaces only. `handler` sees the method name and its arguments.
-/// A `raise` becomes a Java `RuntimeException` from `InvocationHandler.invoke`.
-/// The closure stays alive until the proxy is collected.
-pub fn implement(
+fn implement_with(
   interfaces : Array[Bytes],
-  handler : (String, Array[JObject?]) -> JObject? raise JniError,
+  handler : (String, Array[JObject?]) -> JObject? raise?,
+  with_sig : Bool,
 ) -> JObject raise JniError {
   let handle = pin_named((name, args) => handler(name, args))
   if interfaces.length() == 0 {
@@ -54,7 +52,12 @@ pub fn implement(
     }
     i = i + 1
   }
-  match adopt_object(jni_new_proxy(handle, held, held.length())) {
+  let raw = if with_sig {
+    jni_new_proxy_sig(handle, held, held.length())
+  } else {
+    jni_new_proxy(handle, held, held.length())
+  }
+  match adopt_object(raw) {
     Some(proxy) => proxy
     None => {
       jni_release_handler(handle)
@@ -62,6 +65,29 @@ pub fn implement(
       raise Missing
     }
   }
+}
+
+///|
+/// Interfaces only. `handler` sees the method name and its arguments.
+/// A `raise` becomes a Java `RuntimeException` from `InvocationHandler.invoke`.
+/// The closure stays alive until the proxy is collected.
+pub fn implement(
+  interfaces : Array[Bytes],
+  handler : (String, Array[JObject?]) -> JObject? raise?,
+) -> JObject raise JniError {
+  implement_with(interfaces, handler, false)
+}
+
+///|
+/// Interfaces only. Like `implement`, except `handler` sees `"name(params)ret"`
+/// (`Method` name plus JVM descriptor) to disambiguate overloaded interface methods,
+/// and `java.lang.Object` methods (`equals`, `hashCode`, `toString`) are always
+/// handled in Java even when re-declared abstract in an interface.
+pub fn implement_sig(
+  interfaces : Array[Bytes],
+  handler : (String, Array[JObject?]) -> JObject? raise?,
+) -> JObject raise JniError {
+  implement_with(interfaces, handler, true)
 }
 
 ///|
@@ -200,6 +226,14 @@ extern "C" fn jni_new_proxy(
   classes : Array[JObject],
   n : Int,
 ) -> NullableObject = "jni_new_proxy"
+
+///|
+#borrow(classes)
+extern "C" fn jni_new_proxy_sig(
+  handle : Int64,
+  classes : Array[JObject],
+  n : Int,
+) -> NullableObject = "jni_new_proxy_sig"
 
 ///|
 #borrow(task)

@@ -111,3 +111,122 @@ test "stub and proxy listener call cost" {
   assert_eq(clicks.count.val, n + 1000)
   assert_eq(hits.val, n + 1000)
 }
+
+///|
+priv struct CustomView {
+  measured : Ref[Bool]
+  super_measured_w : Ref[Int]
+  touched : Ref[Bool]
+  super_touched : Ref[Bool]
+}
+
+///|
+impl @AndroidView.ViewImpl for CustomView with on_measure(
+  self,
+  host,
+  width_spec,
+  height_spec,
+) {
+  self.measured.val = true
+  host.super_on_measure(width_spec, height_spec)
+  self.super_measured_w.val = host.get_measured_width()
+  host.set_measured_dimension(123, 77)
+}
+
+///|
+impl @AndroidView.ViewImpl for CustomView with on_touch_event(
+  self,
+  host,
+  event,
+) {
+  self.touched.val = true
+  self.super_touched.val = host.super_on_touch_event(event)
+  true
+}
+
+///|
+test "B2 subclass View manual super, non-void super, and second ctor" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let context = match view_context() {
+    None => {
+      assert_true(false)
+      return
+    }
+    Some(c) => c
+  }
+  let cv = CustomView::{
+    measured: { val: false },
+    super_measured_w: { val: -1 },
+    touched: { val: false },
+    super_touched: { val: true },
+  }
+  let got_w : Ref[Int] = { val: 0 }
+  let got_h : Ref[Int] = { val: 0 }
+  let dispatched_touch : Ref[Bool] = { val: false }
+  view_on_main(fn() raise {
+    // Use the second constructor (Context, AttributeSet?) via from_impl_context_attribute_set.
+    let custom = @AndroidView.View::from_impl_context_attribute_set(cv, context, None)
+    let w_spec = @AndroidView.View_MeasureSpec::make_measure_spec(
+      50,
+      @AndroidView.View_MeasureSpec_EXACTLY,
+    )
+    let h_spec = @AndroidView.View_MeasureSpec::make_measure_spec(
+      40,
+      @AndroidView.View_MeasureSpec_EXACTLY,
+    )
+    custom.measure(w_spec, h_spec)
+    got_w.val = custom.get_measured_width()
+    got_h.val = custom.get_measured_height()
+    let ev = @AndroidView.MotionEvent::obtain_long_long_int_float_float_int(
+      0L, 0L, 0, 10.0F, 20.0F, 0,
+    ).unwrap()
+    dispatched_touch.val = custom.dispatch_touch_event(ev)
+    ev.recycle()
+  })
+  assert_true(cv.measured.val)
+  assert_eq(cv.super_measured_w.val, 50)
+  assert_eq(got_w.val, 123)
+  assert_eq(got_h.val, 77)
+  assert_true(cv.touched.val)
+  assert_true(!cv.super_touched.val)
+  assert_true(dispatched_touch.val)
+}
+
+///|
+test "B1 generalized SAM View_OnTouchListener multi-arg non-void return" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let context = match view_context() {
+    None => {
+      assert_true(false)
+      return
+    }
+    Some(c) => c
+  }
+  let seen_view : Ref[Bool] = { val: false }
+  let seen_action : Ref[Int] = { val: -1 }
+  let dispatched : Ref[Bool] = { val: false }
+  view_on_main(fn() raise {
+    let view = @AndroidView.View::new(context)
+    let listener = @AndroidView.View_OnTouchListener::implement(fn(v, ev) {
+      seen_view.val = v is Some(_)
+      match ev {
+        Some(m) => seen_action.val = m.get_action()
+        None => ()
+      }
+      true
+    })
+    view.set_on_touch_listener(listener)
+    let ev = @AndroidView.MotionEvent::obtain_long_long_int_float_float_int(
+      0L, 0L, 0, 5.0F, 6.0F, 0,
+    ).unwrap()
+    dispatched.val = view.dispatch_touch_event(ev)
+    ev.recycle()
+  })
+  assert_true(seen_view.val)
+  assert_eq(seen_action.val, 0)
+  assert_true(dispatched.val)
+}

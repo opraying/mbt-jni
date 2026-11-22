@@ -356,3 +356,209 @@ pub fn object_array_set(array_obj : JObject, index : Int, value : JObject?) -> U
     None => jni_object_array_set(array_obj, index, jni_null_object())
   }
 }
+
+///|
+extern "C" fn jni_new_direct_byte_buffer(
+  addr : UInt64,
+  capacity : Int64,
+) -> NullableObject = "jni_new_direct_byte_buffer"
+
+///|
+extern "C" fn jni_alloc_direct_buffer(capacity : Int64) -> NullableObject = "jni_alloc_direct_buffer"
+
+///|
+#borrow(buf_obj)
+extern "C" fn jni_direct_buffer_address(buf_obj : JObject) -> UInt64 = "jni_direct_buffer_address"
+
+///|
+#borrow(buf_obj)
+extern "C" fn jni_direct_buffer_capacity(buf_obj : JObject) -> Int64 = "jni_direct_buffer_capacity"
+
+///|
+#borrow(buf_obj, bytes)
+extern "C" fn jni_direct_buffer_copy_bytes(
+  buf_obj : JObject,
+  offset : Int64,
+  bytes : Bytes,
+  bytes_start : Int,
+  len : Int,
+  store : Int,
+) -> Int = "jni_direct_buffer_copy_bytes"
+
+///|
+/// Wraps caller-owned native memory (`NewDirectByteBuffer`). The caller
+/// guarantees the memory outlives the returned Java `ByteBuffer` and all slices.
+pub fn new_direct_byte_buffer(addr : UInt64, capacity : Int64) -> JObject? {
+  adopt_object(jni_new_direct_byte_buffer(addr, capacity))
+}
+
+///|
+/// `GetDirectBufferAddress`. Returns `0UL` when `buf` is not a direct buffer.
+pub fn direct_buffer_address(buf : JObject) -> UInt64 {
+  jni_direct_buffer_address(buf)
+}
+
+///|
+/// `GetDirectBufferCapacity`. Returns `-1L` when `buf` is not a direct buffer.
+pub fn direct_buffer_capacity(buf : JObject) -> Int64 {
+  jni_direct_buffer_capacity(buf)
+}
+
+///|
+/// Copies `len` bytes from `src[src_start..]` into a direct `ByteBuffer` at `offset` (`memcpy`).
+pub fn direct_buffer_copy_from_bytes(
+  buf : JObject,
+  offset : Int64,
+  src : Bytes,
+  src_start? : Int = 0,
+  len? : Int,
+) -> Bool {
+  let n = match len {
+    Some(v) => v
+    None => src.length() - src_start
+  }
+  jni_direct_buffer_copy_bytes(buf, offset, src, src_start, n, 1) == 0
+}
+
+///|
+/// Copies `len` bytes from a direct `ByteBuffer` at `offset` into `dst[dst_start..]` (`memcpy`).
+pub fn direct_buffer_copy_to_bytes(
+  buf : JObject,
+  offset : Int64,
+  dst : Bytes,
+  dst_start? : Int = 0,
+  len? : Int,
+) -> Bool {
+  let n = match len {
+    Some(v) => v
+    None => dst.length() - dst_start
+  }
+  jni_direct_buffer_copy_bytes(buf, offset, dst, dst_start, n, 0) == 0
+}
+
+///|
+/// Safe owned native-backed direct `java.nio.ByteBuffer`.
+/// Backing `malloc`/`calloc` storage is freed on `MbtHandler`'s `PhantomReference`
+/// reaper only after both this handle and all Java references to the `ByteBuffer`
+/// have been collected.
+pub struct DirectBuffer {
+  obj : JObject
+  addr : UInt64
+  cap : Int
+}
+
+///|
+/// Allocates a zeroed native buffer of `capacity` bytes and wraps it in a direct `ByteBuffer`.
+pub fn DirectBuffer::alloc(capacity : Int) -> DirectBuffer? {
+  if capacity < 0 {
+    return None
+  }
+  match adopt_object(jni_alloc_direct_buffer(capacity.to_int64())) {
+    None => None
+    Some(obj) => {
+      let addr = jni_direct_buffer_address(obj)
+      if addr == 0UL {
+        None
+      } else {
+        Some({ obj, addr, cap: capacity })
+      }
+    }
+  }
+}
+
+///|
+/// Allocates a `DirectBuffer` initialized with the contents of `src`.
+pub fn DirectBuffer::from_bytes(src : Bytes) -> DirectBuffer? {
+  match DirectBuffer::alloc(src.length()) {
+    None => None
+    Some(buf) =>
+      if buf.write_bytes(0, src) {
+        Some(buf)
+      } else {
+        None
+      }
+  }
+}
+
+///|
+pub fn DirectBuffer::as_jobject(self : DirectBuffer) -> JObject {
+  self.obj
+}
+
+///|
+pub fn DirectBuffer::address(self : DirectBuffer) -> UInt64 {
+  self.addr
+}
+
+///|
+pub fn DirectBuffer::capacity(self : DirectBuffer) -> Int {
+  self.cap
+}
+
+///|
+/// Copies `len` bytes (default `src.length() - start`) from `src` into `self` at `offset`.
+pub fn DirectBuffer::write_bytes(
+  self : DirectBuffer,
+  offset : Int,
+  src : Bytes,
+  start? : Int = 0,
+  len? : Int,
+) -> Bool {
+  let n = match len {
+    Some(v) => v
+    None => src.length() - start
+  }
+  if offset < 0 ||
+    start < 0 ||
+    n < 0 ||
+    n > src.length() - start ||
+    n > self.cap - offset {
+    return false
+  }
+  jni_direct_buffer_copy_bytes(self.obj, offset.to_int64(), src, start, n, 1) == 0
+}
+
+///|
+/// Copies `len` bytes (default `dst.length() - start`) from `self` at `offset` into `dst`.
+pub fn DirectBuffer::read_bytes(
+  self : DirectBuffer,
+  offset : Int,
+  dst : Bytes,
+  start? : Int = 0,
+  len? : Int,
+) -> Bool {
+  let n = match len {
+    Some(v) => v
+    None => dst.length() - start
+  }
+  if offset < 0 ||
+    start < 0 ||
+    n < 0 ||
+    n > dst.length() - start ||
+    n > self.cap - offset {
+    return false
+  }
+  jni_direct_buffer_copy_bytes(self.obj, offset.to_int64(), dst, start, n, 0) == 0
+}
+
+///|
+/// Copies `len` bytes (default remaining from `offset`) into a fresh `Bytes`.
+pub fn DirectBuffer::to_bytes(
+  self : DirectBuffer,
+  offset? : Int = 0,
+  len? : Int,
+) -> Bytes? {
+  let n = match len {
+    Some(v) => v
+    None => self.cap - offset
+  }
+  if offset < 0 || n < 0 || n > self.cap - offset {
+    return None
+  }
+  let out = Bytes::make(n, b'\x00')
+  if jni_direct_buffer_copy_bytes(self.obj, offset.to_int64(), out, 0, n, 0) == 0 {
+    Some(out)
+  } else {
+    None
+  }
+}

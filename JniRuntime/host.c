@@ -1,3 +1,4 @@
+#include <pthread.h>
 #include <stdint.h>
 #include <stdlib.h>
 
@@ -9,17 +10,20 @@ static host_fn g_life_invoke;
 static void *g_life_closure;
 static int32_t g_life_kind;
 static void *g_life_self;
+static int32_t g_life_i32[2];
+static int32_t g_life_bool_ret;
+static void *g_life_objs[2];
 static int32_t g_host_handles;
 static int g_runtime_ready;
-
-#define ADAPTER_CAP 32
 
 typedef struct {
   host_fn invoke;
   void *closure;
 } adapter_slot_t;
 
-static adapter_slot_t g_adapters[ADAPTER_CAP];
+static pthread_mutex_t g_adapters_lock = PTHREAD_MUTEX_INITIALIZER;
+static adapter_slot_t **g_adapters;
+static int32_t g_adapters_cap;
 static int32_t g_adapter_op;
 static int32_t g_adapter_index;
 static void *g_adapter_args[2];
@@ -77,6 +81,27 @@ void *jni_life_self(void) {
   return g_life_self;
 }
 
+int32_t jni_life_i32(int32_t index) {
+  if (index < 0 || index > 1) {
+    return 0;
+  }
+  return g_life_i32[index];
+}
+
+void *jni_life_obj(int32_t index) {
+  if (index < 0 || index > 1) {
+    return NULL;
+  }
+  if (g_life_objs[index] != NULL) {
+    moonbit_incref(g_life_objs[index]);
+  }
+  return g_life_objs[index];
+}
+
+void jni_life_set_handled(int32_t handled) {
+  g_life_bool_ret = handled ? 1 : 0;
+}
+
 void jni_set_life(host_fn invoke, void *closure) {
   if (g_life_closure != NULL) {
     moonbit_decref(g_life_closure);
@@ -112,15 +137,23 @@ static void host_keep_return(void *value);
 
 void jni_adapter_set_obj(void *value) { host_keep_return(value); }
 
-static adapter_slot_t *adapter_at(int64_t handle) {
+static adapter_slot_t *adapter_take_locked(int64_t handle, host_fn *out_inv,
+                                           void **out_closure) {
   void *closure = (void *)(intptr_t)handle;
-  int i;
+  int32_t i;
   if (closure == NULL) {
     return NULL;
   }
-  for (i = 0; i < ADAPTER_CAP; i++) {
-    if (g_adapters[i].closure == closure) {
-      return &g_adapters[i];
+  for (i = 0; i < g_adapters_cap; i++) {
+    adapter_slot_t *slot = g_adapters[i];
+    if (slot != NULL && slot->closure == closure) {
+      if (out_inv != NULL) {
+        *out_inv = slot->invoke;
+      }
+      if (out_closure != NULL) {
+        *out_closure = slot->closure;
+      }
+      return slot;
     }
   }
   return NULL;
@@ -130,35 +163,75 @@ extern void jni_gil_source_inc(void);
 extern void jni_gil_source_dec(void);
 
 static void release_adapter_handle(int64_t handle) {
-  adapter_slot_t *slot = adapter_at(handle);
-  if (slot == NULL) {
+  void *closure = (void *)(intptr_t)handle;
+  adapter_slot_t *removed = NULL;
+  int32_t i;
+  if (closure == NULL) {
     return;
   }
-  if (slot->closure != NULL) {
-    moonbit_decref(slot->closure);
-    g_host_handles -= 1;
-    jni_gil_source_dec();
+  pthread_mutex_lock(&g_adapters_lock);
+  for (i = 0; i < g_adapters_cap; i++) {
+    adapter_slot_t *slot = g_adapters[i];
+    if (slot != NULL && slot->closure == closure) {
+      removed = slot;
+      g_adapters[i] = NULL;
+      break;
+    }
   }
-  slot->closure = NULL;
-  slot->invoke = NULL;
+  pthread_mutex_unlock(&g_adapters_lock);
+  if (removed != NULL) {
+    void *cl = removed->closure;
+    free(removed);
+    if (cl != NULL) {
+      moonbit_decref(cl);
+      g_host_handles -= 1;
+      jni_gil_source_dec();
+    }
+  }
 }
 
 int64_t jni_pin_adapter(host_fn invoke, void *closure) {
-  int i;
+  adapter_slot_t *node;
+  int32_t i;
+  int32_t empty = -1;
   if (closure == NULL) {
     return 0;
   }
-  for (i = 0; i < ADAPTER_CAP; i++) {
-    if (g_adapters[i].closure == NULL) {
-      moonbit_incref(closure);
-      g_host_handles += 1;
-      g_adapters[i].invoke = invoke;
-      g_adapters[i].closure = closure;
-      jni_gil_source_inc();
-      return (int64_t)(intptr_t)closure;
+  node = (adapter_slot_t *)malloc(sizeof(adapter_slot_t));
+  if (node == NULL) {
+    return 0;
+  }
+  node->invoke = invoke;
+  node->closure = closure;
+  pthread_mutex_lock(&g_adapters_lock);
+  for (i = 0; i < g_adapters_cap; i++) {
+    if (g_adapters[i] == NULL) {
+      empty = i;
+      break;
     }
   }
-  return 0;
+  if (empty < 0) {
+    int32_t new_cap = g_adapters_cap == 0 ? 32 : g_adapters_cap * 2;
+    adapter_slot_t **next = (adapter_slot_t **)realloc(
+        g_adapters, (size_t)new_cap * sizeof(adapter_slot_t *));
+    if (next == NULL) {
+      pthread_mutex_unlock(&g_adapters_lock);
+      free(node);
+      return 0;
+    }
+    for (i = g_adapters_cap; i < new_cap; i++) {
+      next[i] = NULL;
+    }
+    empty = g_adapters_cap;
+    g_adapters = next;
+    g_adapters_cap = new_cap;
+  }
+  g_adapters[empty] = node;
+  pthread_mutex_unlock(&g_adapters_lock);
+  moonbit_incref(closure);
+  g_host_handles += 1;
+  jni_gil_source_inc();
+  return (int64_t)(intptr_t)closure;
 }
 
 #ifdef __ANDROID__
@@ -184,8 +257,10 @@ static void ensure_moonbit(void) {
 static jobject g_create_bundle;
 static void run_state(JNIEnv *env, host_fn invoke, void *closure, jobject bundle);
 
-static void call_life(JNIEnv *env, int32_t kind, jobject activity) {
+static jboolean call_life_ex(JNIEnv *env, int32_t kind, jobject activity,
+                              int32_t i0, int32_t i1, jobject o0, jobject o1) {
   int nested = jni_in_native();
+  jboolean handled = JNI_FALSE;
   if (!nested) {
     jni_env_enter(env);
   }
@@ -194,21 +269,53 @@ static void call_life(JNIEnv *env, int32_t kind, jobject activity) {
     JNI_GIL_HOLD_SCOPE;
     int32_t prev_kind = g_life_kind;
     void *prev_self = g_life_self;
+    int32_t prev_i0 = g_life_i32[0];
+    int32_t prev_i1 = g_life_i32[1];
+    int32_t prev_ret = g_life_bool_ret;
+    void *prev_o0 = g_life_objs[0];
+    void *prev_o1 = g_life_objs[1];
     void *promoted = NULL;
+    void *po0 = NULL;
+    void *po1 = NULL;
     g_life_kind = kind;
+    g_life_i32[0] = i0;
+    g_life_i32[1] = i1;
+    g_life_bool_ret = 0;
     if (activity != NULL) {
       jobject copy = (*env)->NewLocalRef(env, activity);
       promoted = jni_promote(env, copy);
     }
+    if (o0 != NULL) {
+      jobject copy = (*env)->NewLocalRef(env, o0);
+      po0 = jni_promote(env, copy);
+    }
+    if (o1 != NULL) {
+      jobject copy = (*env)->NewLocalRef(env, o1);
+      po1 = jni_promote(env, copy);
+    }
     g_life_self = promoted;
+    g_life_objs[0] = po0;
+    g_life_objs[1] = po1;
     if (kind == 0 && g_create_bundle != NULL) {
       run_state(env, g_restore_invoke, g_restore_closure, g_create_bundle);
     }
     if (g_life_invoke != NULL) {
       g_life_invoke(g_life_closure);
     }
+    handled = g_life_bool_ret ? JNI_TRUE : JNI_FALSE;
     g_life_self = prev_self;
     g_life_kind = prev_kind;
+    g_life_i32[0] = prev_i0;
+    g_life_i32[1] = prev_i1;
+    g_life_bool_ret = prev_ret;
+    g_life_objs[0] = prev_o0;
+    g_life_objs[1] = prev_o1;
+    if (po1 != NULL) {
+      moonbit_decref(po1);
+    }
+    if (po0 != NULL) {
+      moonbit_decref(po0);
+    }
     if (promoted != NULL) {
       moonbit_decref(promoted);
     }
@@ -219,6 +326,7 @@ static void call_life(JNIEnv *env, int32_t kind, jobject activity) {
   if (!nested) {
     jni_entry_exit(env);
   }
+  return handled;
 }
 
 static jfieldID handle_field(JNIEnv *env, jobject obj) {
@@ -266,7 +374,7 @@ static void Java_nCreate(JNIEnv *env, jclass cls, jlong handle, jobject self,
   (void)handle;
   load_handle(env, self);
   g_create_bundle = bundle;
-  call_life(env, 0, self);
+  (void)call_life_ex(env, 0, self, 0, 0, NULL, NULL);
   g_create_bundle = NULL;
 }
 
@@ -275,13 +383,13 @@ static void Java_nSave(JNIEnv *env, jclass cls, jlong handle, jobject self,
   int nested;
   (void)cls;
   (void)handle;
-  (void)self;
   nested = jni_in_native();
   if (!nested) {
     jni_env_enter(env);
   }
   ensure_moonbit();
   run_state(env, g_save_invoke, g_save_closure, bundle);
+  (void)call_life_ex(env, 8, self, 0, 0, bundle, NULL);
   if (!nested) {
     jni_entry_exit(env);
   }
@@ -291,35 +399,35 @@ static void Java_nStart(JNIEnv *env, jclass cls, jlong handle, jobject self) {
   (void)cls;
   (void)handle;
   load_handle(env, self);
-  call_life(env, 1, self);
+  (void)call_life_ex(env, 1, self, 0, 0, NULL, NULL);
 }
 
 static void Java_nResume(JNIEnv *env, jclass cls, jlong handle, jobject self) {
   (void)cls;
   (void)handle;
   load_handle(env, self);
-  call_life(env, 2, self);
+  (void)call_life_ex(env, 2, self, 0, 0, NULL, NULL);
 }
 
 static void Java_nPause(JNIEnv *env, jclass cls, jlong handle, jobject self) {
   (void)cls;
   (void)handle;
   load_handle(env, self);
-  call_life(env, 3, self);
+  (void)call_life_ex(env, 3, self, 0, 0, NULL, NULL);
 }
 
 static void Java_nStop(JNIEnv *env, jclass cls, jlong handle, jobject self) {
   (void)cls;
   (void)handle;
   load_handle(env, self);
-  call_life(env, 4, self);
+  (void)call_life_ex(env, 4, self, 0, 0, NULL, NULL);
 }
 
 static void Java_nDestroy(JNIEnv *env, jclass cls, jlong handle, jobject self) {
   jfieldID fid;
   (void)cls;
   (void)handle;
-  call_life(env, 5, self);
+  (void)call_life_ex(env, 5, self, 0, 0, NULL, NULL);
   fid = handle_field(env, self);
   if (fid != NULL) {
     (*env)->SetLongField(env, self, fid, 0);
@@ -330,22 +438,114 @@ static void Java_nConfig(JNIEnv *env, jclass cls, jlong handle, jobject self,
                           jobject config) {
   (void)cls;
   (void)handle;
-  (void)config;
   load_handle(env, self);
-  call_life(env, 6, self);
+  (void)call_life_ex(env, 6, self, 0, 0, config, NULL);
 }
 
-static void Java_nBack(JNIEnv *env, jclass cls, jlong handle, jobject self) {
+static jboolean Java_nBack(JNIEnv *env, jclass cls, jlong handle, jobject self) {
   (void)cls;
   (void)handle;
   load_handle(env, self);
-  call_life(env, 7, self);
+  return call_life_ex(env, 7, self, 0, 0, NULL, NULL);
+}
+
+static void Java_nRestore(JNIEnv *env, jclass cls, jlong handle, jobject self,
+                          jobject bundle) {
+  (void)cls;
+  (void)handle;
+  load_handle(env, self);
+  (void)call_life_ex(env, 9, self, 0, 0, bundle, NULL);
+}
+
+static void Java_nActivityResult(JNIEnv *env, jclass cls, jlong handle,
+                                 jobject self, jint req, jint res,
+                                 jobject data) {
+  (void)cls;
+  (void)handle;
+  load_handle(env, self);
+  (void)call_life_ex(env, 10, self, (int32_t)req, (int32_t)res, data, NULL);
+}
+
+static void Java_nPermissionsResult(JNIEnv *env, jclass cls, jlong handle,
+                                    jobject self, jint req, jobjectArray perms,
+                                    jintArray grants) {
+  (void)cls;
+  (void)handle;
+  load_handle(env, self);
+  (void)call_life_ex(env, 11, self, (int32_t)req, 0, perms, grants);
+}
+
+static void Java_nNewIntent(JNIEnv *env, jclass cls, jlong handle, jobject self,
+                            jobject intent) {
+  (void)cls;
+  (void)handle;
+  load_handle(env, self);
+  (void)call_life_ex(env, 12, self, 0, 0, intent, NULL);
+}
+
+static void Java_nWindowFocus(JNIEnv *env, jclass cls, jlong handle,
+                               jobject self, jboolean has_focus) {
+  (void)cls;
+  (void)handle;
+  load_handle(env, self);
+  (void)call_life_ex(env, 13, self, has_focus ? 1 : 0, 0, NULL, NULL);
+}
+
+static void Java_nTrimMemory(JNIEnv *env, jclass cls, jlong handle,
+                             jobject self, jint level) {
+  (void)cls;
+  (void)handle;
+  load_handle(env, self);
+  (void)call_life_ex(env, 14, self, (int32_t)level, 0, NULL, NULL);
+}
+
+static jboolean Java_nKeyDown(JNIEnv *env, jclass cls, jlong handle,
+                              jobject self, jint key_code, jobject event) {
+  (void)cls;
+  (void)handle;
+  load_handle(env, self);
+  return call_life_ex(env, 15, self, (int32_t)key_code, 0, event, NULL);
+}
+
+static jboolean Java_nKeyUp(JNIEnv *env, jclass cls, jlong handle, jobject self,
+                            jint key_code, jobject event) {
+  (void)cls;
+  (void)handle;
+  load_handle(env, self);
+  return call_life_ex(env, 16, self, (int32_t)key_code, 0, event, NULL);
+}
+
+static jboolean Java_nDispatchKeyEvent(JNIEnv *env, jclass cls, jlong handle,
+                                       jobject self, jobject event) {
+  (void)cls;
+  (void)handle;
+  load_handle(env, self);
+  return call_life_ex(env, 17, self, 0, 0, event, NULL);
+}
+
+static void Java_nLowMemory(JNIEnv *env, jclass cls, jlong handle,
+                            jobject self) {
+  (void)cls;
+  (void)handle;
+  load_handle(env, self);
+  (void)call_life_ex(env, 18, self, 0, 0, NULL, NULL);
+}
+
+static void Java_nRestart(JNIEnv *env, jclass cls, jlong handle, jobject self) {
+  (void)cls;
+  (void)handle;
+  load_handle(env, self);
+  (void)call_life_ex(env, 19, self, 0, 0, NULL, NULL);
 }
 
 static void call_adapter(JNIEnv *env, int64_t handle, int32_t op, int32_t index,
                          jobject convert, jobject parent) {
-  adapter_slot_t *slot = adapter_at(handle);
-  if (slot == NULL || slot->invoke == NULL) {
+  host_fn inv = NULL;
+  void *cl = NULL;
+  pthread_mutex_lock(&g_adapters_lock);
+  (void)adapter_take_locked(handle, &inv, &cl);
+  pthread_mutex_unlock(&g_adapters_lock);
+  if (inv == NULL || cl == NULL) {
     g_adapter_i32 = 0;
     g_adapter_i64 = 0;
     g_adapter_obj = NULL;
@@ -357,6 +557,7 @@ static void call_adapter(JNIEnv *env, int64_t handle, int32_t op, int32_t index,
     void *b = NULL;
     void *prev_a = g_adapter_args[0];
     void *prev_b = g_adapter_args[1];
+    moonbit_incref(cl);
     if (convert != NULL) {
       a = jni_promote(env, (*env)->NewLocalRef(env, convert));
     }
@@ -370,7 +571,7 @@ static void call_adapter(JNIEnv *env, int64_t handle, int32_t op, int32_t index,
     g_adapter_i32 = 0;
     g_adapter_i64 = 0;
     g_adapter_obj = NULL;
-    slot->invoke(slot->closure);
+    inv(cl);
     g_adapter_args[0] = prev_a;
     g_adapter_args[1] = prev_b;
     if (a != NULL) {
@@ -379,6 +580,7 @@ static void call_adapter(JNIEnv *env, int64_t handle, int32_t op, int32_t index,
     if (b != NULL) {
       moonbit_decref(b);
     }
+    moonbit_decref(cl);
   }
 }
 
@@ -746,7 +948,7 @@ double jni_bundle_get_double(void *bundle, moonbit_string_t key) {
 }
 
 void jni_register_host(JNIEnv *env) {
-  JNINativeMethod life[9];
+  JNINativeMethod life[20];
   JNINativeMethod adapt[4];
   JNINativeMethod bench[2];
   life[0].name = "nCreate";
@@ -772,12 +974,45 @@ void jni_register_host(JNIEnv *env) {
       "(JLmbt/runtime/MbtActivity;Landroid/content/res/Configuration;)V";
   life[6].fnPtr = (void *)Java_nConfig;
   life[7].name = "nBack";
-  life[7].signature = "(JLmbt/runtime/MbtActivity;)V";
+  life[7].signature = "(JLmbt/runtime/MbtActivity;)Z";
   life[7].fnPtr = (void *)Java_nBack;
   life[8].name = "nSave";
   life[8].signature = "(JLmbt/runtime/MbtActivity;Landroid/os/Bundle;)V";
   life[8].fnPtr = (void *)Java_nSave;
-  add_natives(env, "mbt/runtime/MbtActivity", life, 9);
+  life[9].name = "nRestore";
+  life[9].signature = "(JLmbt/runtime/MbtActivity;Landroid/os/Bundle;)V";
+  life[9].fnPtr = (void *)Java_nRestore;
+  life[10].name = "nActivityResult";
+  life[10].signature = "(JLmbt/runtime/MbtActivity;IILandroid/content/Intent;)V";
+  life[10].fnPtr = (void *)Java_nActivityResult;
+  life[11].name = "nPermissionsResult";
+  life[11].signature = "(JLmbt/runtime/MbtActivity;I[Ljava/lang/String;[I)V";
+  life[11].fnPtr = (void *)Java_nPermissionsResult;
+  life[12].name = "nNewIntent";
+  life[12].signature = "(JLmbt/runtime/MbtActivity;Landroid/content/Intent;)V";
+  life[12].fnPtr = (void *)Java_nNewIntent;
+  life[13].name = "nWindowFocus";
+  life[13].signature = "(JLmbt/runtime/MbtActivity;Z)V";
+  life[13].fnPtr = (void *)Java_nWindowFocus;
+  life[14].name = "nTrimMemory";
+  life[14].signature = "(JLmbt/runtime/MbtActivity;I)V";
+  life[14].fnPtr = (void *)Java_nTrimMemory;
+  life[15].name = "nKeyDown";
+  life[15].signature = "(JLmbt/runtime/MbtActivity;ILandroid/view/KeyEvent;)Z";
+  life[15].fnPtr = (void *)Java_nKeyDown;
+  life[16].name = "nKeyUp";
+  life[16].signature = "(JLmbt/runtime/MbtActivity;ILandroid/view/KeyEvent;)Z";
+  life[16].fnPtr = (void *)Java_nKeyUp;
+  life[17].name = "nDispatchKeyEvent";
+  life[17].signature = "(JLmbt/runtime/MbtActivity;Landroid/view/KeyEvent;)Z";
+  life[17].fnPtr = (void *)Java_nDispatchKeyEvent;
+  life[18].name = "nLowMemory";
+  life[18].signature = "(JLmbt/runtime/MbtActivity;)V";
+  life[18].fnPtr = (void *)Java_nLowMemory;
+  life[19].name = "nRestart";
+  life[19].signature = "(JLmbt/runtime/MbtActivity;)V";
+  life[19].fnPtr = (void *)Java_nRestart;
+  add_natives(env, "mbt/runtime/MbtActivity", life, 20);
   adapt[0].name = "nCount";
   adapt[0].signature = "(J)I";
   adapt[0].fnPtr = (void *)Java_nCount;

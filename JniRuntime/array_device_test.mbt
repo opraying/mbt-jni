@@ -181,3 +181,82 @@ test "object array get and set" {
     }
   }
 }
+
+///|
+test "DirectBuffer round trip and Java ByteBuffer interop" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let buf = match @JniRuntime.DirectBuffer::alloc(16) {
+    Some(b) => b
+    None => {
+      assert_true(false)
+      return
+    }
+  }
+  assert_eq(buf.capacity(), 16)
+  assert_true(buf.address() != 0UL)
+  assert_eq(@JniRuntime.direct_buffer_address(buf.as_jobject()), buf.address())
+  assert_eq(@JniRuntime.direct_buffer_capacity(buf.as_jobject()), 16L)
+  let is_direct = @JniRuntime.MemberCell::make(
+    b"java/nio/ByteBuffer",
+    b"isDirect",
+    b"()Z",
+    false,
+  )
+  assert_true(is_direct.invoke_bool(buf.as_jobject(), @JniRuntime.Args::make(0)))
+  let src : Bytes = b"HelloNIO"
+  assert_true(buf.write_bytes(4, src))
+  assert_true(!buf.write_bytes(12, src))
+  let get_at = @JniRuntime.MemberCell::make(
+    b"java/nio/ByteBuffer",
+    b"get",
+    b"(I)B",
+    false,
+  )
+  let ga = get_at.borrow_args(1)
+  ga.set_i32(0, 4)
+  assert_eq(get_at.invoke_byte(buf.as_jobject(), ga), b'H')
+  ga.set_i32(0, 11)
+  assert_eq(get_at.invoke_byte(buf.as_jobject(), ga), b'O')
+  get_at.release_args()
+  let put_at = @JniRuntime.MemberCell::make(
+    b"java/nio/ByteBuffer",
+    b"put",
+    b"(IB)Ljava/nio/ByteBuffer;",
+    false,
+  )
+  let pa = put_at.borrow_args(2)
+  pa.set_i32(0, 0)
+  pa.set_byte(1, b'\x7F')
+  ignore(put_at.invoke_obj(buf.as_jobject(), pa))
+  put_at.release_args()
+  let dst = Bytes::make(8, b'\x00')
+  assert_true(buf.read_bytes(4, dst))
+  assert_eq(dst, b"HelloNIO")
+  match buf.to_bytes(offset=0, len=1) {
+    Some(single) => assert_eq(single[0], b'\x7F')
+    None => assert_true(false)
+  }
+  match @JniRuntime.DirectBuffer::from_bytes(b"ABCD") {
+    Some(fb) => {
+      assert_eq(fb.to_bytes(), Some(b"ABCD"))
+      let raw = @JniRuntime.new_direct_byte_buffer(fb.address(), 4L)
+      match raw {
+        Some(alias_buf) => {
+          assert_true(
+            @JniRuntime.direct_buffer_copy_from_bytes(alias_buf, 1L, b"xy"),
+          )
+          assert_eq(fb.to_bytes(), Some(b"AxyD"))
+        }
+        None => assert_true(false)
+      }
+    }
+    None => assert_true(false)
+  }
+  assert_true(@JniRuntime.DirectBuffer::alloc(-1) is None)
+  match @JniRuntime.DirectBuffer::alloc(0) {
+    Some(empty_buf) => assert_eq(empty_buf.capacity(), 0)
+    None => assert_true(false)
+  }
+}

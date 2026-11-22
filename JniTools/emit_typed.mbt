@@ -80,7 +80,7 @@ pub fn subclass_spec_for(
   binary : String,
   config : TransConfig,
 ) -> StubSpec? {
-  if !config.subclass.contains(binary) {
+  if !config.has_subclass(binary) {
     return None
   }
   match resolve_class(index, api, binary, config) {
@@ -277,36 +277,77 @@ fn emit_iteration(ir : ClassIr, config : TransConfig) -> String {
 }
 
 ///|
-fn emit_sam(ir : ClassIr, config : TransConfig, pnames : ParamIndex) -> String {
+/// The single abstract method of `ir` if `ir` is an interface with a unique
+/// non-static, non-constructor, non-`Object` abstract method across its hierarchy
+/// (ignoring Java 8 `default` methods and deduping by `name + descriptor`).
+pub fn sam_abstract_method(ir : ClassIr) -> RichMethod? {
   if (ir.access & 0x0200) == 0 {
-    return ""
+    return None
   }
-  let own : Array[RichMethod] = []
-  let mut i = 0
-  while i < ir.methods.length() {
-    let meth = ir.methods[i]
-    if meth.declared == ir.binary && !meth.is_static && !meth.is_ctor {
-      own.push(meth)
+  let concrete : @hashmap.HashMap[String, Bool] = @hashmap.HashMap::HashMap([])
+  for meth in ir.methods {
+    if !meth.is_static && !meth.is_ctor && (meth.access & 0x0400) == 0 {
+      concrete.set(meth.name + meth.descriptor, true)
     }
-    i = i + 1
   }
-  if own.length() != 1 {
-    return ""
-  }
-  let meth = own[0]
-  let pkg = binary_package(ir.binary)
-  match @JniEncode.MethodDesc::parse(meth.descriptor) {
-    Err(_) => ""
-    Ok(desc) =>
-      match desc.ret {
-        Void => emit_sam_void(ir, meth, desc, config, pkg, pnames)
-        _ => ""
+  let abstracts : Array[RichMethod] = []
+  let seen : @hashmap.HashMap[String, Int] = @hashmap.HashMap::HashMap([])
+  for meth in ir.methods {
+    if meth.is_static || meth.is_ctor || (meth.access & 0x0400) == 0 {
+      continue
+    }
+    if object_method(meth) {
+      continue
+    }
+    let sig = meth.name + meth.descriptor
+    if concrete.contains(sig) {
+      continue
+    }
+    match seen.get(sig) {
+      None => {
+        seen.set(sig, abstracts.length())
+        abstracts.push(meth)
       }
+      Some(idx) =>
+        if meth.declared == ir.binary {
+          abstracts[idx] = meth
+        }
+    }
+  }
+  if abstracts.length() == 1 {
+    Some(abstracts[0])
+  } else {
+    None
   }
 }
 
 ///|
-fn emit_sam_void(
+fn emit_sam(ir : ClassIr, config : TransConfig, pnames : ParamIndex) -> String {
+  let meth = match sam_abstract_method(ir) {
+    None => return ""
+    Some(m) => m
+  }
+  let pkg = binary_package(ir.binary)
+  match @JniEncode.MethodDesc::parse(meth.descriptor) {
+    Err(_) => ""
+    Ok(desc) => emit_sam_method(ir, meth, desc, config, pkg, pnames)
+  }
+}
+
+///|
+fn sam_bound(gty : GType, env : Map[String, Bound]) -> Bound? {
+  match gty {
+    GVar(v) =>
+      match env.get(v) {
+        Some(b) if b.path != "@JniRuntime.JObject" => Some(b)
+        _ => None
+      }
+    _ => None
+  }
+}
+
+///|
+fn emit_sam_method(
   ir : ClassIr,
   meth : RichMethod,
   desc : @JniEncode.MethodDesc,
@@ -314,44 +355,135 @@ fn emit_sam_void(
   pkg : String,
   pnames : ParamIndex,
 ) -> String {
-  let env = own_env(ir.binary)
-  let gen_args = match parse_method_sig(meth.signature) {
-    Some(g) if g.tparams.length() == 0 && g.args.length() == desc.args.length() => g.args
-    _ => []
+  let env = inherited_env(ir.binary, meth.declared, config, pkg)
+  let gen_sig = match parse_method_sig(meth.signature) {
+    Some(g) if g.tparams.length() == 0 && g.args.length() == desc.args.length() => Some(g)
+    _ => None
   }
   let arg_types : Array[String] = []
-  let arg_paths : Array[String] = []
   let bounded : Array[String] = []
-  let mut i = 0
-  while i < desc.args.length() {
-    let var_bound = if i < gen_args.length() {
-      match gen_args[i] {
-        GVar(v) => env.get(v)
-        _ => None
-      }
-    } else {
-      None
+  let extracts = StringBuilder()
+  let call_args : Array[String] = []
+  for i, arg in desc.args {
+    let kind = effective_param_kind(meth, i, pnames)
+    let vb = match gen_sig {
+      Some(g) => sam_bound(g.args[i], env)
+      None => None
     }
-    match var_bound {
+    let idx = i.to_string()
+    let avar = "__a" + idx
+    call_args.push(avar)
+    match vb {
       Some(b) => {
-        arg_types.push(b.ty)
-        arg_paths.push(b.path)
-        bounded.push(b.ty)
+        let opt = !(kind is NonNull)
+        let aty = if opt { b.ty + "?" } else { b.ty }
+        match b.moon_var {
+          Some(mv) => bounded.push(mv)
+          None => ()
+        }
+        arg_types.push(aty)
+        extracts.write_string(
+          "      let " +
+          avar +
+          " : " +
+          aty +
+          " = match __args[" +
+          idx +
+          "] {\n" +
+          object_match_as(b.path, kind, "        ") +
+          "      }\n",
+        )
       }
       None =>
-        match sam_concrete(desc.args[i], config, pkg) {
-          None => return ""
-          Some(path) => {
-            let full_ty = match desc.args[i] {
-              Object(name) => qual_full(name, config, pkg)
-              _ => path
+        match arg {
+          Void => return ""
+          Object(_) | Array(_) => {
+            let arg_desc = jtype_desc(arg)
+            let aty = field_moon_ty(arg_desc, kind, config, pkg, false)
+            arg_types.push(aty)
+            extracts.write_string(
+              "      let " +
+              avar +
+              " : " +
+              aty +
+              " = match __args[" +
+              idx +
+              "] {\n" +
+              object_match(arg_desc, kind, config, pkg, "        ") +
+              "      }\n",
+            )
+          }
+          prim => {
+            let uname = unbox_name(prim)
+            if uname == "" {
+              return ""
             }
-            arg_types.push(full_ty)
-            arg_paths.push(path)
+            let aty = typed_of(prim, Unknown, config, pkg, false)
+            arg_types.push(aty)
+            extracts.write_string(
+              "      let " + avar + " = @JniRuntime.unbox_" + uname + "(__args[" + idx + "])\n",
+            )
           }
         }
     }
-    i = i + 1
+  }
+  let call_expr = meth.moon_name + "(" + call_args.join(", ") + ")"
+  let rk = ret_kind(meth, config, pnames)
+  let ret_vb = match gen_sig {
+    Some(g) => sam_bound(g.ret, env)
+    None => None
+  }
+  let (ret_ty, call_lines) = match desc.ret {
+    Void => ("Unit", "      " + call_expr + "\n      None\n")
+    _ if ret_vb is Some(b) => {
+      let opt = !(rk is NonNull)
+      let rty = if opt { b.ty + "?" } else { b.ty }
+      match b.moon_var {
+        Some(mv) => bounded.push(mv)
+        None => ()
+      }
+      let body = if opt {
+        "      match " +
+        call_expr +
+        " {\n        None => None\n        Some(__v) => Some(__v.as_jobject())\n      }\n"
+      } else {
+        "      Some(" + call_expr + ".as_jobject())\n"
+      }
+      (rty, body)
+    }
+    Object(name) if name == "java/lang/String" => {
+      let opt = !(rk is NonNull)
+      let rty = if opt { "String?" } else { "String" }
+      let body = if opt {
+        "      match " +
+        call_expr +
+        " {\n        None => None\n        Some(__s) => @JniRuntime.jstring(__s)\n      }\n"
+      } else {
+        "      @JniRuntime.jstring(" + call_expr + ")\n"
+      }
+      (rty, body)
+    }
+    Object(_) | Array(_) => {
+      let opt = !(rk is NonNull)
+      let ret_desc = jtype_desc(desc.ret)
+      let rty = field_moon_ty(ret_desc, rk, config, pkg, false)
+      let body = if opt {
+        "      match " +
+        call_expr +
+        " {\n        None => None\n        Some(__v) => Some(__v.as_jobject())\n      }\n"
+      } else {
+        "      Some(" + call_expr + ".as_jobject())\n"
+      }
+      (rty, body)
+    }
+    prim => {
+      let uname = unbox_name(prim)
+      if uname == "" {
+        return ""
+      }
+      let rty = typed_of(prim, Unknown, config, pkg, false)
+      (rty, "      Some(@JniRuntime.box_" + uname + "(" + call_expr + "))\n")
+    }
   }
   let own_moon = class_vars(ir.binary)
   let (_, full) = gen_parts(ir.binary, ir.moon_name)
@@ -366,59 +498,43 @@ fn emit_sam_void(
   }
   let fname = if meth.moon_name == "implement" {
     "implement_" + meth.moon_name
+  } else if ir.methods.iter().any(m => m.moon_name == "implement") {
+    "implement_sam"
   } else {
     "implement"
   }
   let buf = StringBuilder()
+  buf.write_string(
+    "///|\n/// Proxy implementing `" + dotted(ir.binary) + "." + meth.name + "`.\n",
+  )
   buf.write_string("pub fn" + clause + " " + ir.moon_name + "::" + fname + "(")
   buf.write_string(meth.moon_name + " : (")
-  i = 0
-  while i < arg_types.length() {
-    if i > 0 {
-      buf.write_string(", ")
-    }
-    buf.write_string(arg_types[i])
-    i = i + 1
-  }
-  buf.write_string(") -> Unit) -> " + full + " raise @JniRuntime.JniError {\n")
-  let arg_name = if arg_types.length() == 0 { "_args" } else { "args" }
+  buf.write_string(arg_types.join(", "))
+  buf.write_string(") -> " + ret_ty + " raise?) -> " + full + " raise @JniRuntime.JniError {\n")
+  let arg_name = if arg_types.length() == 0 { "_args" } else { "__args" }
   buf.write_string(
-    "  let proxy = @JniRuntime.implement([b\"" + ir.binary + "\"], fn(name, " + arg_name + ") {\n",
+    "  let __proxy = @JniRuntime.implement_sig([b\"" +
+    ir.binary +
+    "\"], (__sig, " +
+    arg_name +
+    ") => {\n",
   )
-  buf.write_string("    if name == \"" + meth.name + "\"")
-  if arg_types.length() > 1 {
-    return ""
-  }
-  if arg_types.length() == 0 {
-    buf.write_string(" {\n      " + meth.moon_name + "()\n    }\n")
+  let cond = if arg_types.length() == 0 {
+    "    if __sig == \"" + meth.name + meth.descriptor + "\" {\n"
   } else {
-    buf.write_string(" && args.length() >= 1 {\n")
-    buf.write_string("      match args[0] {\n")
-    buf.write_string("        Some(obj) => " + meth.moon_name + "(" + arg_paths[0] + "::from_jobject(obj))\n")
-    buf.write_string("        None => ()\n")
-    buf.write_string("      }\n    }\n")
+    "    if __sig == \"" +
+    meth.name +
+    meth.descriptor +
+    "\" && __args.length() >= " +
+    arg_types.length().to_string() +
+    " {\n"
   }
-  buf.write_string("    None\n  })\n  " + ir.moon_name + "::from_jobject(proxy)\n}\n\n")
-  ignore(pnames)
+  buf.write_string(cond)
+  buf.write_string(extracts.to_string())
+  buf.write_string(call_lines)
+  buf.write_string("    } else {\n      None\n    }\n  })\n")
+  buf.write_string("  " + ir.moon_name + "::from_jobject(__proxy)\n}\n\n")
   buf.to_string()
-}
-
-///|
-fn sam_concrete(ty : @JniEncode.JType, config : TransConfig, pkg : String) -> String? {
-  match ty {
-    Object(name) =>
-      if name == "java/lang/String" || name == "java/lang/CharSequence" {
-        None
-      } else {
-        let q = qual_type(name, config, pkg)
-        if q == "@JniRuntime.JObject" {
-          None
-        } else {
-          Some(q)
-        }
-      }
-    _ => None
-  }
 }
 
 ///|

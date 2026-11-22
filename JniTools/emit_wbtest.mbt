@@ -72,3 +72,13 @@ test "checked IOException is the only raise" {
     ),
   )
 }
+
+///|
+test "compiler_class preserves android.R and android.Manifest nested classes" {
+  assert_true(!compiler_class("android/R$id"))
+  assert_true(!compiler_class("android/R$style"))
+  assert_true(!compiler_class("android/Manifest$permission"))
+  assert_true(compiler_class("android/view/View$1"))
+  assert_true(compiler_class("androidx/foo/Bar$Companion$lambda$0"))
+  assert_true(compiler_class("demo/Iface$DefaultImpls"))
+}

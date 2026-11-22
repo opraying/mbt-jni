@@ -30,6 +30,13 @@ fn class_of(owner : Bytes) -> JObject? {
 }
 
 ///|
+/// Cached `FindClass` for `owner` (slash-separated JNI internal name).
+/// Used for `CallNonvirtual*MethodA` super dispatch and manual reflection.
+pub fn cached_class(owner : Bytes) -> JObject? {
+  class_of(owner)
+}
+
+///|
 extern "C" fn jni_lookup_miss() -> Int32 = "jni_lookup_miss"
 
 ///|
@@ -642,4 +649,257 @@ pub fn MemberCell::invoke_new(self : MemberCell, args : Args) -> JObject? {
     self.ensure()
   }
   adopt_if_ok(jni_invoke_new(self.cls, self.mid, args.n, args.slots))
+}
+
+///|
+#borrow(recv, cls, mid, slots)
+extern "C" fn jni_invoke_nonvirtual_obj_bits(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  n : Int,
+  slots : FixedArray[Int64],
+) -> UInt64 = "jni_invoke_nonvirtual_obj_bits"
+
+///|
+/// Resolves the method id on first use, then `CallNonvirtualVoidMethodA`.
+pub fn MemberCell::invoke_nonvirtual_void(
+  self : MemberCell,
+  recv : JObject,
+  super_cls : JObject,
+  args : Args,
+) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_nonvirtual_void(recv, super_cls, self.mid, args.n, args.slots)
+  keepalive(super_cls)
+}
+
+///|
+/// Resolves the method id on first use, then `CallNonvirtualObjectMethodA`.
+pub fn MemberCell::invoke_nonvirtual_obj(
+  self : MemberCell,
+  recv : JObject,
+  super_cls : JObject,
+  args : Args,
+) -> JObject? {
+  if !self.ready {
+    self.ensure()
+  }
+  let out = adopt_if_ok(
+    jni_invoke_nonvirtual_obj(recv, super_cls, self.mid, args.n, args.slots),
+  )
+  keepalive(super_cls)
+  out
+}
+
+///|
+/// Resolves the method id on first use, then `CallNonvirtualBooleanMethodA`.
+pub fn MemberCell::invoke_nonvirtual_bool(
+  self : MemberCell,
+  recv : JObject,
+  super_cls : JObject,
+  args : Args,
+) -> Bool {
+  if !self.ready {
+    self.ensure()
+  }
+  let out = jni_invoke_nonvirtual_bool(
+      recv,
+      super_cls,
+      self.mid,
+      args.n,
+      args.slots,
+    ) !=
+    0
+  keepalive(super_cls)
+  out
+}
+
+///|
+/// Resolves the method id on first use, then `CallNonvirtualByteMethodA`.
+pub fn MemberCell::invoke_nonvirtual_byte(
+  self : MemberCell,
+  recv : JObject,
+  super_cls : JObject,
+  args : Args,
+) -> Byte {
+  if !self.ready {
+    self.ensure()
+  }
+  let out = jni_invoke_nonvirtual_byte(
+    recv,
+    super_cls,
+    self.mid,
+    args.n,
+    args.slots,
+  ).to_byte()
+  keepalive(super_cls)
+  out
+}
+
+///|
+/// Resolves the method id on first use, then `CallNonvirtualCharMethodA`.
+pub fn MemberCell::invoke_nonvirtual_char(
+  self : MemberCell,
+  recv : JObject,
+  super_cls : JObject,
+  args : Args,
+) -> UInt16 {
+  if !self.ready {
+    self.ensure()
+  }
+  let out = jni_invoke_nonvirtual_char(
+    recv,
+    super_cls,
+    self.mid,
+    args.n,
+    args.slots,
+  ).to_uint16()
+  keepalive(super_cls)
+  out
+}
+
+///|
+/// Resolves the method id on first use, then `CallNonvirtualShortMethodA`.
+pub fn MemberCell::invoke_nonvirtual_i16(
+  self : MemberCell,
+  recv : JObject,
+  super_cls : JObject,
+  args : Args,
+) -> Int16 {
+  if !self.ready {
+    self.ensure()
+  }
+  let out = Int16::from_int(
+    jni_invoke_nonvirtual_i16(recv, super_cls, self.mid, args.n, args.slots),
+  )
+  keepalive(super_cls)
+  out
+}
+
+///|
+/// Alias for `invoke_nonvirtual_i16`.
+pub fn MemberCell::invoke_nonvirtual_short(
+  self : MemberCell,
+  recv : JObject,
+  super_cls : JObject,
+  args : Args,
+) -> Int16 {
+  self.invoke_nonvirtual_i16(recv, super_cls, args)
+}
+
+///|
+/// Resolves the method id on first use, then `CallNonvirtualIntMethodA`.
+pub fn MemberCell::invoke_nonvirtual_i32(
+  self : MemberCell,
+  recv : JObject,
+  super_cls : JObject,
+  args : Args,
+) -> Int {
+  if !self.ready {
+    self.ensure()
+  }
+  let out = jni_invoke_nonvirtual_i32(
+    recv,
+    super_cls,
+    self.mid,
+    args.n,
+    args.slots,
+  )
+  keepalive(super_cls)
+  out
+}
+
+///|
+/// Resolves the method id on first use, then `CallNonvirtualLongMethodA`.
+pub fn MemberCell::invoke_nonvirtual_i64(
+  self : MemberCell,
+  recv : JObject,
+  super_cls : JObject,
+  args : Args,
+) -> Int64 {
+  if !self.ready {
+    self.ensure()
+  }
+  let out = jni_invoke_nonvirtual_i64(
+    recv,
+    super_cls,
+    self.mid,
+    args.n,
+    args.slots,
+  )
+  keepalive(super_cls)
+  out
+}
+
+///|
+/// Resolves the method id on first use, then `CallNonvirtualFloatMethodA`.
+pub fn MemberCell::invoke_nonvirtual_f32(
+  self : MemberCell,
+  recv : JObject,
+  super_cls : JObject,
+  args : Args,
+) -> Float {
+  if !self.ready {
+    self.ensure()
+  }
+  let out = jni_invoke_nonvirtual_f32(
+    recv,
+    super_cls,
+    self.mid,
+    args.n,
+    args.slots,
+  )
+  keepalive(super_cls)
+  out
+}
+
+///|
+/// Resolves the method id on first use, then `CallNonvirtualDoubleMethodA`.
+pub fn MemberCell::invoke_nonvirtual_f64(
+  self : MemberCell,
+  recv : JObject,
+  super_cls : JObject,
+  args : Args,
+) -> Double {
+  if !self.ready {
+    self.ensure()
+  }
+  let out = jni_invoke_nonvirtual_f64(
+    recv,
+    super_cls,
+    self.mid,
+    args.n,
+    args.slots,
+  )
+  keepalive(super_cls)
+  out
+}
+
+///|
+/// `CallNonvirtualObjectMethodA` returning a local `java.lang.String`.
+pub fn MemberCell::invoke_nonvirtual_string(
+  self : MemberCell,
+  recv : JObject,
+  super_cls : JObject,
+  args : Args,
+) -> String? {
+  if !self.ready {
+    self.ensure()
+  }
+  let bits = jni_invoke_nonvirtual_obj_bits(
+    recv,
+    super_cls,
+    self.mid,
+    args.n,
+    args.slots,
+  )
+  keepalive(super_cls)
+  if bits == 0UL {
+    None
+  } else {
+    Some(jni_local_take_string(bits))
+  }
 }

@@ -161,7 +161,7 @@ struct HostMethod {
   code : ClassBytes?
   max_stack : Int
   max_locals : Int
-  fast_native : Bool
+  annotations : Array[String]
 }
 
 ///|
@@ -208,7 +208,15 @@ pub fn ClassBuilder::add_native(
   name : String,
   descriptor : String,
   fast_native : Bool,
+  annotations? : Array[String] = [],
 ) -> Unit {
+  let anns = annotations.copy()
+  if fast_native {
+    let fast = "Ldalvik/annotation/optimization/FastNative;"
+    if !anns.contains(fast) {
+      anns.push(fast)
+    }
+  }
   self.methods.push({
     flags,
     name,
@@ -216,7 +224,7 @@ pub fn ClassBuilder::add_native(
     code: None,
     max_stack: 0,
     max_locals: 0,
-    fast_native,
+    annotations: anns,
   })
 }
 
@@ -229,6 +237,7 @@ pub fn ClassBuilder::add_code(
   code : ClassBytes,
   max_stack : Int,
   max_locals : Int,
+  annotations? : Array[String] = [],
 ) -> Unit {
   self.methods.push({
     flags,
@@ -237,7 +246,7 @@ pub fn ClassBuilder::add_code(
     code: Some(code),
     max_stack,
     max_locals,
-    fast_native: false,
+    annotations: annotations.copy(),
   })
 }
 
@@ -288,14 +297,20 @@ fn ClassBuilder::prepare(self : ClassBuilder) -> Unit {
     i = i + 1
   }
   i = 0
+  let mut has_annotations = false
   while i < self.methods.length() {
     ignore(self.pool.utf8(self.methods[i].name))
     ignore(self.pool.utf8(self.methods[i].descriptor))
+    for ann in self.methods[i].annotations {
+      has_annotations = true
+      ignore(self.pool.utf8(ann))
+    }
     i = i + 1
   }
   ignore(self.pool.utf8("Code"))
-  ignore(self.pool.utf8("RuntimeVisibleAnnotations"))
-  ignore(self.pool.utf8("Ldalvik/annotation/optimization/FastNative;"))
+  if has_annotations {
+    ignore(self.pool.utf8("RuntimeVisibleAnnotations"))
+  }
 }
 
 ///|
@@ -310,8 +325,11 @@ pub fn ClassBuilder::emit(self : ClassBuilder) -> Bytes {
     i = i + 1
   }
   let code_utf = self.pool.utf8("Code")
-  let anno_utf = self.pool.utf8("RuntimeVisibleAnnotations")
-  let fast_utf = self.pool.utf8("Ldalvik/annotation/optimization/FastNative;")
+  let anno_utf = if self.methods.iter().any(m => m.annotations.length() > 0) {
+    self.pool.utf8("RuntimeVisibleAnnotations")
+  } else {
+    0
+  }
   let buf : Array[Int] = []
   push_u4(buf, 0xCAFEBABE)
   push_u2(buf, 0)
@@ -346,7 +364,7 @@ pub fn ClassBuilder::emit(self : ClassBuilder) -> Bytes {
   push_u2(buf, self.methods.length())
   i = 0
   while i < self.methods.length() {
-    write_method(buf, self.pool, self.methods[i], code_utf, anno_utf, fast_utf)
+    write_method(buf, self.pool, self.methods[i], code_utf, anno_utf)
     i = i + 1
   }
   push_u2(buf, 0)
@@ -399,7 +417,6 @@ fn write_method(
   item : HostMethod,
   code_utf : Int,
   anno_utf : Int,
-  fast_utf : Int,
 ) -> Unit {
   push_u2(buf, item.flags)
   push_u2(buf, pool.utf8(item.name))
@@ -408,7 +425,7 @@ fn write_method(
   if item.code is Some(_) {
     attrs = attrs + 1
   }
-  if item.fast_native {
+  if item.annotations.length() > 0 {
     attrs = attrs + 1
   }
   push_u2(buf, attrs)
@@ -431,12 +448,14 @@ fn write_method(
       push_u2(buf, 0)
     }
   }
-  if item.fast_native {
+  if item.annotations.length() > 0 {
     push_u2(buf, anno_utf)
-    push_u4(buf, 6)
-    push_u2(buf, 1)
-    push_u2(buf, fast_utf)
-    push_u2(buf, 0)
+    push_u4(buf, 2 + 4 * item.annotations.length())
+    push_u2(buf, item.annotations.length())
+    for ann in item.annotations {
+      push_u2(buf, pool.utf8(ann))
+      push_u2(buf, 0)
+    }
   }
 }
 

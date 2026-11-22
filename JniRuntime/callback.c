@@ -188,9 +188,10 @@ static jobject class_loader(void) { return (jobject)jni_app_loader(); }
 static jobject native_invoke(JNIEnv *env, jclass cls, jlong handle, jstring name,
                              jobjectArray args);
 static void native_release(JNIEnv *env, jclass cls, jlong handle);
+static void native_free(JNIEnv *env, jclass cls, jlong ptr);
 
 static int register_handler(JNIEnv *env) {
-  JNINativeMethod methods[2];
+  JNINativeMethod methods[3];
   jclass local;
   if (g_natives_registered) {
     return 1;
@@ -206,7 +207,10 @@ static int register_handler(JNIEnv *env) {
   methods[1].name = "release";
   methods[1].signature = "(J)V";
   methods[1].fnPtr = (void *)native_release;
-  if ((*env)->RegisterNatives(env, local, methods, 2) != 0) {
+  methods[2].name = "nativeFree";
+  methods[2].signature = "(J)V";
+  methods[2].fnPtr = (void *)native_free;
+  if ((*env)->RegisterNatives(env, local, methods, 3) != 0) {
     (*env)->ExceptionClear(env);
     (*env)->DeleteLocalRef(env, local);
     return 0;
@@ -341,7 +345,39 @@ static void native_release(JNIEnv *env, jclass cls, jlong handle) {
   jni_entry_exit(env);
 }
 
-void *jni_new_proxy(int64_t handle, void **classes, int32_t n) {
+static void native_free(JNIEnv *env, jclass cls, jlong ptr) {
+  (void)env;
+  (void)cls;
+  if (ptr != 0) {
+    free((void *)(uintptr_t)ptr);
+  }
+}
+
+int32_t jni_track_native(JNIEnv *env, jobject owner, void *ptr) {
+  jmethodID track_mid;
+  if (env == NULL || owner == NULL || ptr == NULL || !register_handler(env)) {
+    return 0;
+  }
+  track_mid = (*env)->GetStaticMethodID(env, g_handler_class, "trackNative",
+                                        "(Ljava/lang/Object;J)V");
+  if ((*env)->ExceptionCheck(env) || track_mid == NULL) {
+    jni_capture_exception(env);
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    (*env)->CallStaticVoidMethod(env, g_handler_class, track_mid, owner,
+                                 (jlong)(uintptr_t)ptr);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    jni_capture_exception(env);
+    return 0;
+  }
+  return 1;
+}
+
+static void *new_proxy_impl(int64_t handle, void **classes, int32_t n,
+                            const char *factory_name) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
   jclass class_cls;
   jobjectArray ifaces;
@@ -360,7 +396,7 @@ void *jni_new_proxy(int64_t handle, void **classes, int32_t n) {
     (*env)->SetObjectArrayElement(env, ifaces, i, unwrap_obj(external));
   }
   proxy = (*env)->GetStaticMethodID(
-      env, g_handler_class, "proxy",
+      env, g_handler_class, factory_name,
       "(Ljava/lang/ClassLoader;[Ljava/lang/Class;J)Ljava/lang/Object;");
   loader = class_loader();
   if (loader == NULL) {
@@ -382,6 +418,14 @@ void *jni_new_proxy(int64_t handle, void **classes, int32_t n) {
   }
   wrapped = jni_promote(env, result);
   return wrapped;
+}
+
+void *jni_new_proxy(int64_t handle, void **classes, int32_t n) {
+  return new_proxy_impl(handle, classes, n, "proxy");
+}
+
+void *jni_new_proxy_sig(int64_t handle, void **classes, int32_t n) {
+  return new_proxy_impl(handle, classes, n, "proxySig");
 }
 
 void jni_post_main(void *task) {
@@ -511,7 +555,21 @@ extern void jni_call_box_complete(void *box);
 
 void jni_release_handler(int64_t bits) { release_handler(bits); }
 
+int32_t jni_track_native(void *env, void *owner, void *ptr) {
+  (void)env;
+  (void)owner;
+  (void)ptr;
+  return 0;
+}
+
 void *jni_new_proxy(int64_t handle, void **classes, int32_t n) {
+  (void)handle;
+  (void)classes;
+  (void)n;
+  return NULL;
+}
+
+void *jni_new_proxy_sig(int64_t handle, void **classes, int32_t n) {
   (void)handle;
   (void)classes;
   (void)n;

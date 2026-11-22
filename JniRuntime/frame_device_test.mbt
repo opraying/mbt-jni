@@ -69,3 +69,44 @@ test "local frame does not grow the global table" {
   }
   assert_true(@JniRuntime.live_globals() == before)
 }
+
+///|
+suberror FrameTestErr {
+  Boom
+}
+
+///|
+test "with_local_frame accepts non-raising variable and raising body" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let non_raising : () -> Int = fn() { 42 }
+  let res = try {
+    @JniRuntime.with_local_frame(8, non_raising)
+  } catch {
+    _ => -1
+  }
+  assert_eq(res, 42)
+  let before = @JniRuntime.live_globals()
+  let mut caught = false
+  try {
+    @JniRuntime.with_local_frame(8, () => {
+      let cell = @JniRuntime.MemberCell::make(
+        b"java/lang/String",
+        b"valueOf",
+        b"(I)Ljava/lang/String;",
+        true,
+      )
+      let args = cell.borrow_args(1)
+      args.set_i32(0, 99)
+      ignore(cell.invoke_static_local(args))
+      cell.release_args()
+      raise FrameTestErr::Boom
+    })
+  } catch {
+    FrameTestErr::Boom => caught = true
+    _ => ()
+  }
+  assert_true(caught)
+  assert_eq(@JniRuntime.live_globals(), before)
+}

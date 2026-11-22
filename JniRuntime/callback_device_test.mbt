@@ -255,3 +255,59 @@ test "weak upgrade fails after the object is collected" {
   }
   assert_true(@JniRuntime.weak_cleared(weak))
 }
+
+///|
+test "implement_sig dispatches by descriptor and handles Object methods" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let seen = @ref.Ref("")
+  let cmp = @JniRuntime.implement_sig(
+    [b"java/util/Comparator"],
+    fn(sig, args) {
+      seen.val = sig
+      if sig == "compare(Ljava/lang/Object;Ljava/lang/Object;)I" &&
+        args.length() >= 2 {
+        let a = match args[0] {
+          Some(o) => o.to_string()
+          None => ""
+        }
+        let b = match args[1] {
+          Some(o) => o.to_string()
+          None => ""
+        }
+        let r = if a < b { -1 } else if a > b { 1 } else { 0 }
+        return Some(@JniRuntime.box_int(r))
+      }
+      None
+    },
+  )
+  let eq_cell = @JniRuntime.MemberCell::make(
+    b"java/util/Comparator",
+    b"equals",
+    b"(Ljava/lang/Object;)Z",
+    false,
+  )
+  let eargs = eq_cell.borrow_args(1)
+  eargs.set_obj(0, cmp)
+  assert_true(eq_cell.invoke_bool(cmp, eargs))
+  eq_cell.release_args()
+  assert_eq(seen.val, "")
+  let cmp_cell = @JniRuntime.MemberCell::make(
+    b"java/util/Comparator",
+    b"compare",
+    b"(Ljava/lang/Object;Ljava/lang/Object;)I",
+    false,
+  )
+  let s1 = @JniRuntime.jstring("apple").unwrap()
+  let s2 = @JniRuntime.jstring("banana").unwrap()
+  let cargs = cmp_cell.borrow_args(2)
+  cargs.set_obj(0, s1)
+  cargs.set_obj(1, s2)
+  let res = cmp_cell.invoke_i32(cmp, cargs)
+  @JniRuntime.keepalive(s1)
+  @JniRuntime.keepalive(s2)
+  cmp_cell.release_args()
+  assert_eq(res, -1)
+  assert_eq(seen.val, "compare(Ljava/lang/Object;Ljava/lang/Object;)I")
+}

@@ -1,5 +1,5 @@
 ///|
-let emit_schema : String = "8a-6"
+let emit_schema : String = "8a-7"
 
 ///|
 #borrow(path)
@@ -247,24 +247,58 @@ fn pkg_alias(name : String) -> String {
 fn tier_pkg(pkg_name : String) -> String? {
   if pkg_name == "JavaLang" {
     Some("java/lang")
+  } else if pkg_name == "Android" {
+    Some("android")
   } else if pkg_name == "AndroidOs" {
     Some("android/os")
   } else if pkg_name == "AndroidContent" {
     Some("android/content")
+  } else if pkg_name == "AndroidContentPm" {
+    Some("android/content/pm")
   } else if pkg_name == "AndroidView" {
     Some("android/view")
+  } else if pkg_name == "AndroidViewAccessibility" {
+    Some("android/view/accessibility")
+  } else if pkg_name == "AndroidViewAnimation" {
+    Some("android/view/animation")
+  } else if pkg_name == "AndroidViewInputmethod" {
+    Some("android/view/inputmethod")
+  } else if pkg_name == "AndroidWindow" {
+    Some("android/window")
   } else if pkg_name == "AndroidWidget" {
     Some("android/widget")
   } else if pkg_name == "AndroidApp" {
     Some("android/app")
+  } else if pkg_name == "AndroidAnimation" {
+    Some("android/animation")
   } else if pkg_name == "AndroidGraphics" {
     Some("android/graphics")
+  } else if pkg_name == "AndroidGraphicsFonts" {
+    Some("android/graphics/fonts")
   } else if pkg_name == "AndroidUtil" {
     Some("android/util")
   } else if pkg_name == "JavaUtil" {
     Some("java/util")
+  } else if pkg_name == "JavaIo" {
+    Some("java/io")
+  } else if pkg_name == "JavaNet" {
+    Some("java/net")
+  } else if pkg_name == "JavaNio" {
+    Some("java/nio")
+  } else if pkg_name == "JavaNioCharset" {
+    Some("java/nio/charset")
+  } else if pkg_name == "JavaNioFile" {
+    Some("java/nio/file")
+  } else if pkg_name == "JavaxNetSsl" {
+    Some("javax/net/ssl")
+  } else if pkg_name == "OrgJson" {
+    Some("org/json")
   } else if pkg_name == "AndroidText" {
     Some("android/text")
+  } else if pkg_name == "AndroidTextStyle" {
+    Some("android/text/style")
+  } else if pkg_name == "AndroidTextMethod" {
+    Some("android/text/method")
   } else if pkg_name == "AndroidGraphicsDrawable" {
     Some("android/graphics/drawable")
   } else if pkg_name == "AndroidContentRes" {
@@ -277,6 +311,10 @@ fn tier_pkg(pkg_name : String) -> String? {
     Some("android/media")
   } else if pkg_name == "AndroidProvider" {
     Some("android/provider")
+  } else if pkg_name == "AndroidDatabase" {
+    Some("android/database")
+  } else if pkg_name == "AndroidDatabaseSqlite" {
+    Some("android/database/sqlite")
   } else if pkg_name == "ComAndroidBillingclientApi" {
     Some("com/android/billingclient/api")
   } else {
@@ -527,9 +565,14 @@ let inherit_weight : Int = 25
 /// The built-in platform tiers (`ComAndroidBillingclientApi` is generated
 /// in its own run and is not a layer).
 let platform_aliases : Array[String] = [
-  "JavaLang", "AndroidOs", "AndroidContent", "AndroidView", "AndroidWidget", "AndroidApp",
-  "AndroidGraphics", "AndroidUtil", "JavaUtil", "AndroidText", "AndroidGraphicsDrawable",
-  "AndroidContentRes", "AndroidNet", "AndroidWebkit", "AndroidMedia", "AndroidProvider",
+  "JavaLang", "Android", "AndroidOs", "AndroidContent", "AndroidContentPm", "AndroidView",
+  "AndroidViewAccessibility", "AndroidViewAnimation", "AndroidViewInputmethod",
+  "AndroidWindow", "AndroidWidget", "AndroidApp", "AndroidAnimation", "AndroidGraphics",
+  "AndroidGraphicsFonts", "AndroidUtil", "JavaUtil", "JavaIo", "JavaNet", "JavaNio",
+  "JavaNioCharset", "JavaNioFile", "JavaxNetSsl", "OrgJson", "AndroidText",
+  "AndroidTextStyle", "AndroidTextMethod", "AndroidGraphicsDrawable", "AndroidContentRes",
+  "AndroidNet", "AndroidWebkit", "AndroidMedia", "AndroidProvider", "AndroidDatabase",
+  "AndroidDatabaseSqlite",
 ]
 
 ///|
@@ -1411,6 +1454,8 @@ fn filter_package(all : Array[String], pkg : String) -> Array[String] {
 /// `Transformations$switchMap$2`) and Kotlin's `$DefaultImpls` /
 /// `$WhenMappings` helpers: not API, whatever their access flags say.
 fn compiler_class(binary : String) -> Bool {
+  let keep_lower = starts_with(binary, "android/R$") ||
+    starts_with(binary, "android/Manifest$")
   let simple = match binary.rev_find("/") {
     Some(cut) => slice_between(binary, cut + 1, binary.length())
     None => binary
@@ -1425,7 +1470,7 @@ fn compiler_class(binary : String) -> Bool {
       return true
     }
     let c = seg[0]
-    if (c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') {
+    if (c >= '0' && c <= '9') || (!keep_lower && c >= 'a' && c <= 'z') {
       return true
     }
   }
@@ -2015,14 +2060,20 @@ fn config_key(config : TransConfig) -> String {
     buf.write_string(" " + config.layers[i])
     i = i + 1
   }
-  let subclassed : Array[String] = []
-  for name, extra in config.subclass {
-    subclassed.push(name + "=" + extra.join(","))
+  let append_map = fn(tag : String, tbl : @hashmap.HashMap[String, Array[String]]) {
+    let entries : Array[String] = []
+    for name, extra in tbl {
+      entries.push(tag + ":" + name + "=" + extra.join(","))
+    }
+    entries.sort()
+    for entry in entries {
+      buf.write_string(" " + entry)
+    }
   }
-  subclassed.sort()
-  for entry in subclassed {
-    buf.write_string(" " + entry)
-  }
+  append_map("sub", config.subclass)
+  append_map("man", config.subclass_manual)
+  append_map("iface", config.subclass_interfaces)
+  append_map("meth", config.subclass_methods)
   buf.to_string()
 }
 

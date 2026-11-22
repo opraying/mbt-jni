@@ -268,3 +268,229 @@ test "fast native transition versus a plain native" {
     (fast_ns / 100000L).to_string(),
   )
 }
+
+///|
+test "MbtActivity back interception, config, new callbacks, and >32 adapters" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let events = @ref.Ref("")
+  let cfg_ok = @ref.Ref(false)
+  let trim_got = @ref.Ref(0)
+  let focus_got = @ref.Ref(false)
+  let key_consumed = @ref.Ref(false)
+  @JniRuntime.app(
+    @JniRuntime.life(
+      fn(_) {},
+      fn(_) {},
+      fn(_) {},
+      fn(_) {},
+      fn(_) {},
+      fn(_) {},
+      fn(_) { events.val = events.val + "cfg_legacy," },
+      fn(_) { events.val = events.val + "back_legacy," },
+      on_back_pressed_handled=fn(_) {
+        events.val = events.val + "back_handled,"
+        true
+      },
+      on_configuration_changed_with=fn(_act, cfg) {
+        ignore(cfg)
+        cfg_ok.val = true
+        events.val = events.val + "cfg_with,"
+      },
+      on_trim_memory=fn(_act, level) {
+        trim_got.val = level
+        events.val = events.val + "trim,"
+      },
+      on_window_focus_changed=fn(_act, has_focus) {
+        focus_got.val = has_focus
+        events.val = events.val + "focus,"
+      },
+      on_low_memory=fn(_) { events.val = events.val + "low_mem," },
+      on_restart=fn(_) { events.val = events.val + "restart," },
+      on_key_down=fn(_act, code, _ev) {
+        if code == 42 {
+          key_consumed.val = true
+          true
+        } else {
+          false
+        }
+      },
+      dispatch_key_event=fn(_act, _ev) {
+        events.val = events.val + "dispatch_key,"
+        true
+      },
+    ),
+  )
+  let done = @ref.Ref(0)
+  let failed = @ref.Ref(0)
+  @JniRuntime.run_on_main(fn() {
+    let ctor = @JniRuntime.MemberCell::make(
+      b"mbt/runtime/MbtActivity",
+      b"<init>",
+      b"()V",
+      false,
+    )
+    match ctor.invoke_new(@JniRuntime.Args::make(0)) {
+      None => failed.val = 1
+      Some(activity) => {
+        // Calling onBackPressed() directly MUST return cleanly because
+        // on_back_pressed_handled returned true and skipped super.onBackPressed().
+        let back_m = @JniRuntime.MemberCell::make(
+          b"mbt/runtime/MbtActivity",
+          b"onBackPressed",
+          b"()V",
+          false,
+        )
+        back_m.invoke_void(activity, @JniRuntime.Args::make(0))
+        // Configuration change passes Configuration
+        let cfg_ctor = @JniRuntime.MemberCell::make(
+          b"android/content/res/Configuration",
+          b"<init>",
+          b"()V",
+          false,
+        )
+        let cfg_obj = cfg_ctor.invoke_new(@JniRuntime.Args::make(0)).unwrap()
+        let cfg_m = @JniRuntime.MemberCell::make(
+          b"mbt/runtime/MbtActivity",
+          b"dispatchonConfigurationChanged",
+          b"(Landroid/content/res/Configuration;)V",
+          false,
+        )
+        let ca = cfg_m.borrow_args(1)
+        ca.set_obj(0, cfg_obj)
+        cfg_m.invoke_void(activity, ca)
+        @JniRuntime.keepalive(cfg_obj)
+        cfg_m.release_args()
+        // onTrimMemory / onWindowFocusChanged / onLowMemory / onRestart
+        let trim_m = @JniRuntime.MemberCell::make(
+          b"mbt/runtime/MbtActivity",
+          b"dispatchonTrimMemory",
+          b"(I)V",
+          false,
+        )
+        let ta = trim_m.borrow_args(1)
+        ta.set_i32(0, 80)
+        trim_m.invoke_void(activity, ta)
+        trim_m.release_args()
+        let foc_m = @JniRuntime.MemberCell::make(
+          b"mbt/runtime/MbtActivity",
+          b"dispatchonWindowFocusChanged",
+          b"(Z)V",
+          false,
+        )
+        let fa = foc_m.borrow_args(1)
+        fa.set_bool(0, true)
+        foc_m.invoke_void(activity, fa)
+        foc_m.release_args()
+        dispatch(activity, b"dispatchonLowMemory", b"()V", false)
+        dispatch(activity, b"dispatchonRestart", b"()V", false)
+        // onKeyDown / dispatchKeyEvent with real KeyEvent
+        let ke_ctor = @JniRuntime.MemberCell::make(
+          b"android/view/KeyEvent",
+          b"<init>",
+          b"(II)V",
+          false,
+        )
+        let kea = ke_ctor.borrow_args(2)
+        kea.set_i32(0, 0)
+        kea.set_i32(1, 42)
+        let ke = ke_ctor.invoke_new(kea).unwrap()
+        ke_ctor.release_args()
+        let kd_m = @JniRuntime.MemberCell::make(
+          b"mbt/runtime/MbtActivity",
+          b"onKeyDown",
+          b"(ILandroid/view/KeyEvent;)Z",
+          false,
+        )
+        let kda = kd_m.borrow_args(2)
+        kda.set_i32(0, 42)
+        kda.set_obj(1, ke)
+        if !kd_m.invoke_bool(activity, kda) {
+          failed.val = 10
+        }
+        @JniRuntime.keepalive(ke)
+        kd_m.release_args()
+        let dke_m = @JniRuntime.MemberCell::make(
+          b"mbt/runtime/MbtActivity",
+          b"dispatchKeyEvent",
+          b"(Landroid/view/KeyEvent;)Z",
+          false,
+        )
+        let dka = dke_m.borrow_args(1)
+        dka.set_obj(0, ke)
+        if !dke_m.invoke_bool(activity, dka) {
+          failed.val = 11
+        }
+        @JniRuntime.keepalive(ke)
+        dke_m.release_args()
+        @JniRuntime.keepalive(activity)
+      }
+    }
+    // Growable adapter table: >32 adapters alive simultaneously + nested creation inside callback.
+    let before_h = @JniRuntime.host_handles()
+    let adapters : Array[@JniRuntime.JObject] = []
+    let count_m = @JniRuntime.lookup_member(
+      b"mbt/runtime/MbtAdapter",
+      b"getCount",
+      b"()I",
+      false,
+    )
+    for i in 0..<45 {
+      let n = i + 100
+      match @JniRuntime.base_adapter(
+        fn() {
+          if n == 100 {
+            match @JniRuntime.base_adapter(
+              fn() { 999 },
+              fn(_) { None },
+              fn(_) { 0L },
+              fn(_, _, _) { None },
+            ) {
+              Some(nested_ad) => {
+                if count_m.invoke_i32(nested_ad, @JniRuntime.Args::make(0)) != 999 {
+                  failed.val = 4
+                }
+                @JniRuntime.release_adapter(nested_ad)
+              }
+              None => failed.val = 2
+            }
+          }
+          n
+        },
+        fn(_) { None },
+        fn(_) { 0L },
+        fn(_, _, _) { None },
+      ) {
+        Some(ad) => adapters.push(ad)
+        None => failed.val = 3
+      }
+    }
+    if adapters.length() != 45 ||
+      count_m.invoke_i32(adapters[0], @JniRuntime.Args::make(0)) != 100 ||
+      count_m.invoke_i32(adapters[44], @JniRuntime.Args::make(0)) != 144 {
+      failed.val = 5
+    }
+    for ad in adapters {
+      @JniRuntime.release_adapter(ad)
+    }
+    if @JniRuntime.host_handles() != before_h {
+      failed.val = 6
+    }
+    done.val = 1
+  })
+  let mut spins = 0
+  while done.val == 0 && spins < 100 {
+    @JniHarness.sleep_ms(20)
+    spins = spins + 1
+  }
+  assert_eq(failed.val, 0)
+  assert_true(cfg_ok.val)
+  assert_eq(trim_got.val, 80)
+  assert_true(focus_got.val)
+  assert_true(key_consumed.val)
+  assert_eq(
+    events.val,
+    "back_legacy,back_handled,cfg_legacy,cfg_with,trim,focus,low_mem,restart,dispatch_key,",
+  )
+}

@@ -1811,6 +1811,272 @@ void *jni_invoke_new(void *cls, void *method, int32_t n,
   return wrap_local(env, obj);
 }
 
+MOONBIT_FFI_EXPORT
+void jni_invoke_nonvirtual_void(void *recv, void *cls, void *method,
+                                int32_t n, int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jclass super_c = (jclass)unwrap(cls);
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env) || super_c == NULL || method == NULL) {
+    return;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    (*env)->CallNonvirtualVoidMethodA(env, unwrap(recv), super_c,
+                                      (jmethodID)method, args);
+    stash(t, env);
+  }
+}
+
+MOONBIT_FFI_EXPORT
+void *jni_invoke_nonvirtual_obj(void *recv, void *cls, void *method,
+                                int32_t n, int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jclass super_c = (jclass)unwrap(cls);
+  jobject obj;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env) || super_c == NULL || method == NULL) {
+    return NULL;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    obj = (*env)->CallNonvirtualObjectMethodA(env, unwrap(recv), super_c,
+                                                (jmethodID)method, args);
+    if (stash(t, env)) {
+      if (obj != NULL) {
+        (*env)->DeleteLocalRef(env, obj);
+      }
+      return NULL;
+    }
+  }
+  return wrap_local(env, obj);
+}
+
+MOONBIT_FFI_EXPORT
+uint64_t jni_invoke_nonvirtual_obj_bits(void *recv, void *cls, void *method,
+                                        int32_t n, int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jclass super_c = (jclass)unwrap(cls);
+  jobject obj;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env) || super_c == NULL || method == NULL) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    obj = (*env)->CallNonvirtualObjectMethodA(env, unwrap(recv), super_c,
+                                                (jmethodID)method, args);
+    if (stash(t, env)) {
+      if (obj != NULL) {
+        (*env)->DeleteLocalRef(env, obj);
+      }
+      return 0;
+    }
+  }
+  return (uint64_t)(uintptr_t)obj;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t jni_invoke_nonvirtual_bool(void *recv, void *cls, void *method,
+                                   int32_t n, int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jclass super_c = (jclass)unwrap(cls);
+  jboolean v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env) || super_c == NULL || method == NULL) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallNonvirtualBooleanMethodA(env, unwrap(recv), super_c,
+                                             (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return v ? 1 : 0;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t jni_invoke_nonvirtual_byte(void *recv, void *cls, void *method,
+                                   int32_t n, int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jclass super_c = (jclass)unwrap(cls);
+  jbyte v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env) || super_c == NULL || method == NULL) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallNonvirtualByteMethodA(env, unwrap(recv), super_c,
+                                          (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return (int32_t)v;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t jni_invoke_nonvirtual_char(void *recv, void *cls, void *method,
+                                   int32_t n, int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jclass super_c = (jclass)unwrap(cls);
+  jchar v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env) || super_c == NULL || method == NULL) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallNonvirtualCharMethodA(env, unwrap(recv), super_c,
+                                          (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return (int32_t)(uint16_t)v;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t jni_invoke_nonvirtual_i16(void *recv, void *cls, void *method,
+                                  int32_t n, int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jclass super_c = (jclass)unwrap(cls);
+  jshort v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env) || super_c == NULL || method == NULL) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallNonvirtualShortMethodA(env, unwrap(recv), super_c,
+                                           (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return (int32_t)v;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t jni_invoke_nonvirtual_i32(void *recv, void *cls, void *method,
+                                  int32_t n, int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jclass super_c = (jclass)unwrap(cls);
+  jint v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env) || super_c == NULL || method == NULL) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallNonvirtualIntMethodA(env, unwrap(recv), super_c,
+                                         (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return v;
+}
+
+MOONBIT_FFI_EXPORT
+int64_t jni_invoke_nonvirtual_i64(void *recv, void *cls, void *method,
+                                  int32_t n, int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jclass super_c = (jclass)unwrap(cls);
+  jlong v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env) || super_c == NULL || method == NULL) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallNonvirtualLongMethodA(env, unwrap(recv), super_c,
+                                          (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return v;
+}
+
+MOONBIT_FFI_EXPORT
+float jni_invoke_nonvirtual_f32(void *recv, void *cls, void *method,
+                                int32_t n, int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jclass super_c = (jclass)unwrap(cls);
+  jfloat v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env) || super_c == NULL || method == NULL) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallNonvirtualFloatMethodA(env, unwrap(recv), super_c,
+                                           (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return v;
+}
+
+MOONBIT_FFI_EXPORT
+double jni_invoke_nonvirtual_f64(void *recv, void *cls, void *method,
+                                 int32_t n, int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jclass super_c = (jclass)unwrap(cls);
+  jdouble v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env) || super_c == NULL || method == NULL) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallNonvirtualDoubleMethodA(env, unwrap(recv), super_c,
+                                            (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return v;
+}
+
 static int probe_method(JNIEnv *env, jclass cls, const char *name,
                         const char *sig, int is_static) {
   jmethodID mid;
@@ -2085,6 +2351,50 @@ double jni_invoke_static_f64(void *cls, void *method, int32_t n, void *buf) {
 void *jni_invoke_new(void *cls, void *method, int32_t n, void *buf) {
   (void)cls; (void)method; (void)n; (void)buf;
   jni_host_only("jni_invoke_new"); return 0;
+}
+void jni_invoke_nonvirtual_void(void *recv, void *cls, void *method, int32_t n, void *buf) {
+  (void)recv; (void)cls; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_nonvirtual_void");
+}
+void *jni_invoke_nonvirtual_obj(void *recv, void *cls, void *method, int32_t n, void *buf) {
+  (void)recv; (void)cls; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_nonvirtual_obj"); return 0;
+}
+uint64_t jni_invoke_nonvirtual_obj_bits(void *recv, void *cls, void *method, int32_t n, void *buf) {
+  (void)recv; (void)cls; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_nonvirtual_obj_bits"); return 0;
+}
+int32_t jni_invoke_nonvirtual_bool(void *recv, void *cls, void *method, int32_t n, void *buf) {
+  (void)recv; (void)cls; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_nonvirtual_bool"); return 0;
+}
+int32_t jni_invoke_nonvirtual_byte(void *recv, void *cls, void *method, int32_t n, void *buf) {
+  (void)recv; (void)cls; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_nonvirtual_byte"); return 0;
+}
+int32_t jni_invoke_nonvirtual_char(void *recv, void *cls, void *method, int32_t n, void *buf) {
+  (void)recv; (void)cls; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_nonvirtual_char"); return 0;
+}
+int32_t jni_invoke_nonvirtual_i16(void *recv, void *cls, void *method, int32_t n, void *buf) {
+  (void)recv; (void)cls; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_nonvirtual_i16"); return 0;
+}
+int32_t jni_invoke_nonvirtual_i32(void *recv, void *cls, void *method, int32_t n, void *buf) {
+  (void)recv; (void)cls; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_nonvirtual_i32"); return 0;
+}
+int64_t jni_invoke_nonvirtual_i64(void *recv, void *cls, void *method, int32_t n, void *buf) {
+  (void)recv; (void)cls; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_nonvirtual_i64"); return 0;
+}
+float jni_invoke_nonvirtual_f32(void *recv, void *cls, void *method, int32_t n, void *buf) {
+  (void)recv; (void)cls; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_nonvirtual_f32"); return 0;
+}
+double jni_invoke_nonvirtual_f64(void *recv, void *cls, void *method, int32_t n, void *buf) {
+  (void)recv; (void)cls; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_nonvirtual_f64"); return 0;
 }
 void jni_abort_member(void *kind, void *owner, void *name, void *sig) {
   (void)kind; (void)owner; (void)name; (void)sig;

@@ -89,6 +89,157 @@ pub impl Debug for JniError with to_repr(self) {
 pub extend JniError with Debug::{to_repr}
 
 ///|
+let err_get_message_cell : MemberCell = MemberCell::make(
+  b"java/lang/Throwable",
+  b"getMessage",
+  b"()Ljava/lang/String;",
+  false,
+)
+
+///|
+let err_object_get_class_cell : MemberCell = MemberCell::make(
+  b"java/lang/Object",
+  b"getClass",
+  b"()Ljava/lang/Class;",
+  false,
+)
+
+///|
+let err_class_get_name_cell : MemberCell = MemberCell::make(
+  b"java/lang/Class",
+  b"getName",
+  b"()Ljava/lang/String;",
+  false,
+)
+
+///|
+let err_print_stack_trace_cell : MemberCell = MemberCell::make(
+  b"java/lang/Throwable",
+  b"printStackTrace",
+  b"(Ljava/io/PrintWriter;)V",
+  false,
+)
+
+///|
+let err_string_writer_init_cell : MemberCell = MemberCell::make(
+  b"java/io/StringWriter",
+  b"<init>",
+  b"()V",
+  false,
+)
+
+///|
+let err_string_writer_to_string_cell : MemberCell = MemberCell::make(
+  b"java/io/StringWriter",
+  b"toString",
+  b"()Ljava/lang/String;",
+  false,
+)
+
+///|
+let err_print_writer_init_cell : MemberCell = MemberCell::make(
+  b"java/io/PrintWriter",
+  b"<init>",
+  b"(Ljava/io/Writer;)V",
+  false,
+)
+
+///|
+let err_print_writer_flush_cell : MemberCell = MemberCell::make(
+  b"java/io/PrintWriter",
+  b"flush",
+  b"()V",
+  false,
+)
+
+///|
+/// The underlying Java `Throwable`, or `None` for `Missing`.
+pub fn JniError::throwable(self : JniError) -> JObject? {
+  match self {
+    Exception(ex) => Some(ex)
+    Missing => None
+  }
+}
+
+///|
+/// `Throwable.getMessage()`, or `""` for `Missing` / `null`.
+pub fn JniError::message(self : JniError) -> String {
+  match self {
+    Exception(ex) =>
+      match err_get_message_cell.invoke_string(ex, Args::make(0)) {
+        Some(s) => s
+        None => ""
+      }
+    Missing => ""
+  }
+}
+
+///|
+/// `Throwable.getClass().getName()`, or `""` for `Missing`.
+pub fn JniError::class_name(self : JniError) -> String {
+  match self {
+    Exception(ex) =>
+      match err_object_get_class_cell.invoke_obj(ex, Args::make(0)) {
+        Some(cls) =>
+          match err_class_get_name_cell.invoke_string(cls, Args::make(0)) {
+            Some(name) => name
+            None => ""
+          }
+        None => ""
+      }
+    Missing => ""
+  }
+}
+
+///|
+/// Full Java stack trace via `StringWriter` + `PrintWriter`, or `""` for `Missing`.
+pub fn JniError::stack_trace(self : JniError) -> String {
+  match self {
+    Exception(ex) =>
+      match err_string_writer_init_cell.invoke_new(Args::make(0)) {
+        None => ""
+        Some(sw) => {
+          let pw_args = err_print_writer_init_cell.borrow_args(1)
+          pw_args.set_obj(0, sw)
+          let pw = err_print_writer_init_cell.invoke_new(pw_args)
+          keepalive(sw)
+          err_print_writer_init_cell.release_args()
+          match pw {
+            None => ""
+            Some(writer) => {
+              let st_args = err_print_stack_trace_cell.borrow_args(1)
+              st_args.set_obj(0, writer)
+              err_print_stack_trace_cell.invoke_void(ex, st_args)
+              keepalive(writer)
+              err_print_stack_trace_cell.release_args()
+              err_print_writer_flush_cell.invoke_void(writer, Args::make(0))
+              match
+                err_string_writer_to_string_cell.invoke_string(
+                  sw,
+                  Args::make(0),
+                ) {
+                Some(s) => s
+                None => ""
+              }
+            }
+          }
+        }
+      }
+    Missing => ""
+  }
+}
+
+///|
+/// True when `self` is `Exception(ex)` and `ex` is an instance of `class_name`
+/// (JNI internal name such as `b"java/lang/IllegalArgumentException"`).
+pub fn JniError::is_instance(self : JniError, class_name : Bytes) -> Bool {
+  match self {
+    Exception(ex) => jni_is_instance(ex, class_name) != 0
+    Missing => false
+  }
+}
+
+///|
 #borrow(p)
 extern "C" fn jni_is_null(p : NullableObject) -> Int32 = "jni_is_null"
 
@@ -201,7 +352,10 @@ extern "C" fn jni_promote_local(made : JLocal) -> NullableObject = "jni_promote_
 ///|
 /// `PushLocalFrame` / `PopLocalFrame` around `body`. Locals created inside
 /// die when this returns. `promote` is the way to keep one.
-pub fn[T] with_local_frame(capacity : Int, body : () -> T) -> T raise JniError {
+pub fn[T] with_local_frame(
+  capacity : Int,
+  body : () -> T raise?,
+) -> T raise {
   if jni_push_local_frame(capacity) == 0 {
     raise Missing
   }

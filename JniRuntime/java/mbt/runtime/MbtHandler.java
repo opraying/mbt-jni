@@ -25,23 +25,87 @@ public final class MbtHandler implements InvocationHandler {
     /** Guarded by itself. One factory per stub class. */
     private static final HashMap<String, Factory> FACTORIES = new HashMap<>();
     private final long handle;
+    private final boolean withSig;
 
-    private MbtHandler(long handle) {
+    private MbtHandler(long handle, boolean withSig) {
         this.handle = handle;
+        this.withSig = withSig;
     }
 
     public static Object proxy(ClassLoader loader, Class<?>[] ifaces, long handle) {
-        MbtHandler handler = new MbtHandler(handle);
+        MbtHandler handler = new MbtHandler(handle, false);
         Object proxy = Proxy.newProxyInstance(loader, ifaces, handler);
         Reaper.track(proxy, handle);
         return proxy;
+    }
+
+    public static Object proxySig(ClassLoader loader, Class<?>[] ifaces, long handle) {
+        MbtHandler handler = new MbtHandler(handle, true);
+        Object proxy = Proxy.newProxyInstance(loader, ifaces, handler);
+        Reaper.track(proxy, handle);
+        return proxy;
+    }
+
+    private static void appendDescriptor(StringBuilder sb, Class<?> cls) {
+        if (cls == boolean.class) {
+            sb.append('Z');
+        } else if (cls == byte.class) {
+            sb.append('B');
+        } else if (cls == char.class) {
+            sb.append('C');
+        } else if (cls == short.class) {
+            sb.append('S');
+        } else if (cls == int.class) {
+            sb.append('I');
+        } else if (cls == long.class) {
+            sb.append('J');
+        } else if (cls == float.class) {
+            sb.append('F');
+        } else if (cls == double.class) {
+            sb.append('D');
+        } else if (cls == void.class) {
+            sb.append('V');
+        } else if (cls.isArray()) {
+            sb.append(cls.getName().replace('.', '/'));
+        } else {
+            sb.append('L').append(cls.getName().replace('.', '/')).append(';');
+        }
+    }
+
+    private static String methodDescriptor(Method method) {
+        StringBuilder sb = new StringBuilder();
+        sb.append('(');
+        Class<?>[] params = method.getParameterTypes();
+        for (int i = 0; i < params.length; i++) {
+            appendDescriptor(sb, params[i]);
+        }
+        sb.append(')');
+        appendDescriptor(sb, method.getReturnType());
+        return sb.toString();
+    }
+
+    private static boolean isObjectMethod(Method method) {
+        String name = method.getName();
+        Class<?>[] params = method.getParameterTypes();
+        if (name.equals("hashCode") && params.length == 0 && method.getReturnType() == int.class) {
+            return true;
+        }
+        if (name.equals("equals")
+                && params.length == 1
+                && params[0] == Object.class
+                && method.getReturnType() == boolean.class) {
+            return true;
+        }
+        return name.equals("toString")
+                && params.length == 0
+                && method.getReturnType() == String.class;
     }
 
     @Override
     public Object invoke(Object proxy, Method method, Object[] args) {
         Class<?> owner = method.getDeclaringClass();
         String name = method.getName();
-        if (owner == Object.class) {
+        if (owner == Object.class || (withSig && isObjectMethod(method))) {
             if (name.equals("hashCode")) {
                 return System.identityHashCode(proxy);
             }
@@ -52,7 +116,8 @@ public final class MbtHandler implements InvocationHandler {
                 return "MbtHandler@" + Integer.toHexString(System.identityHashCode(proxy));
             }
         }
-        return nativeInvoke(handle, name, args);
+        String key = withSig ? name + methodDescriptor(method) : name;
+        return nativeInvoke(handle, key, args);
     }
 
     /** A stub method: `args[0]` is the stub, then its arguments (boxed). */
@@ -63,6 +128,11 @@ public final class MbtHandler implements InvocationHandler {
     /** A stub constructor: release `handle` once `owner` is collected. */
     public static void track(Object owner, long handle) {
         Reaper.track(owner, handle);
+    }
+
+    /** A direct buffer backing allocation: `free(ptr)` once `owner` is collected. */
+    public static void trackNative(Object owner, long ptr) {
+        Reaper.trackNative(owner, ptr);
     }
 
     /**
@@ -164,6 +234,8 @@ public final class MbtHandler implements InvocationHandler {
 
     private static native void release(long handle);
 
+    private static native void nativeFree(long ptr);
+
     /** A registered factory handle; `users`/`retired` are guarded by FACTORIES. */
     private static final class Factory {
         final long handle;
@@ -181,13 +253,15 @@ public final class MbtHandler implements InvocationHandler {
         }
     }
 
-    /** Releases `handle` after the referent is collected (one per tracked owner). */
+    /** Releases `handle` (or frees native `ptr`) after the referent is collected. */
     private static final class Releaser extends PhantomReference<Object> {
         final long handle;
+        final boolean isNative;
 
-        Releaser(Object owner, long handle, ReferenceQueue<Object> queue) {
+        Releaser(Object owner, long handle, boolean isNative, ReferenceQueue<Object> queue) {
             super(owner, queue);
             this.handle = handle;
+            this.isNative = isNative;
         }
     }
 
@@ -207,7 +281,11 @@ public final class MbtHandler implements InvocationHandler {
         }
 
         static void track(Object owner, long handle) {
-            LIVE.add(new Releaser(owner, handle, QUEUE));
+            LIVE.add(new Releaser(owner, handle, false, QUEUE));
+        }
+
+        static void trackNative(Object owner, long ptr) {
+            LIVE.add(new Releaser(owner, ptr, true, QUEUE));
         }
 
         @Override
@@ -221,7 +299,11 @@ public final class MbtHandler implements InvocationHandler {
                 }
                 if (LIVE.remove(ref)) {
                     try {
-                        release(ref.handle);
+                        if (ref.isNative) {
+                            nativeFree(ref.handle);
+                        } else {
+                            release(ref.handle);
+                        }
                     } catch (Throwable t) {
                         // Keep the thread alive; the handle is lost (a leak).
                     }

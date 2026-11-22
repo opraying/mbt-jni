@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 #include <time.h>
 
@@ -300,6 +301,134 @@ void jni_object_array_set(void *array_obj, int32_t index, void *value) {
   }
 }
 
+extern int32_t jni_track_native(JNIEnv *env, jobject owner, void *ptr);
+
+void *jni_new_direct_byte_buffer(uint64_t addr, int64_t capacity) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jobject buf;
+  if (env == NULL || addr == 0 || capacity < 0) {
+    return NULL;
+  }
+  {
+    JNI_GIL_LEAF_SCOPE;
+    buf = (*env)->NewDirectByteBuffer(env, (void *)(uintptr_t)addr,
+                                      (jlong)capacity);
+    if ((*env)->ExceptionCheck(env) || buf == NULL) {
+      jni_capture_exception(env);
+      if (buf != NULL) {
+        (*env)->DeleteLocalRef(env, buf);
+      }
+      return NULL;
+    }
+  }
+  return jni_promote(env, buf);
+}
+
+void *jni_alloc_direct_buffer(int64_t capacity) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  void *ptr;
+  jobject buf;
+  if (env == NULL || capacity < 0) {
+    return NULL;
+  }
+  ptr = calloc(capacity > 0 ? (size_t)capacity : 1, 1);
+  if (ptr == NULL) {
+    return NULL;
+  }
+  {
+    JNI_GIL_LEAF_SCOPE;
+    buf = (*env)->NewDirectByteBuffer(env, ptr, (jlong)capacity);
+    if ((*env)->ExceptionCheck(env) || buf == NULL) {
+      jni_capture_exception(env);
+      if (buf != NULL) {
+        (*env)->DeleteLocalRef(env, buf);
+      }
+      free(ptr);
+      return NULL;
+    }
+  }
+  if (!jni_track_native(env, buf, ptr)) {
+    (*env)->DeleteLocalRef(env, buf);
+    free(ptr);
+    return NULL;
+  }
+  return jni_promote(env, buf);
+}
+
+uint64_t jni_direct_buffer_address(void *buf_obj) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  void *addr;
+  if (env == NULL || buf_obj == NULL) {
+    return 0;
+  }
+  {
+    JNI_GIL_LEAF_SCOPE;
+    addr = (*env)->GetDirectBufferAddress(env, peer(buf_obj));
+    if ((*env)->ExceptionCheck(env)) {
+      jni_capture_exception(env);
+      return 0;
+    }
+  }
+  return (uint64_t)(uintptr_t)addr;
+}
+
+int64_t jni_direct_buffer_capacity(void *buf_obj) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jlong cap;
+  if (env == NULL || buf_obj == NULL) {
+    return -1;
+  }
+  {
+    JNI_GIL_LEAF_SCOPE;
+    cap = (*env)->GetDirectBufferCapacity(env, peer(buf_obj));
+    if ((*env)->ExceptionCheck(env)) {
+      jni_capture_exception(env);
+      return -1;
+    }
+  }
+  return (int64_t)cap;
+}
+
+int32_t jni_direct_buffer_copy_bytes(void *buf_obj, int64_t offset,
+                                     uint8_t *bytes, int32_t bytes_start,
+                                     int32_t len, int32_t store) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  uint8_t *addr;
+  jlong cap;
+  int32_t blen;
+  if (env == NULL || buf_obj == NULL || bytes == NULL || offset < 0 ||
+      bytes_start < 0 || len < 0) {
+    return -1;
+  }
+  blen = (int32_t)Moonbit_array_length(bytes);
+  if (bytes_start > blen || len > blen - bytes_start) {
+    return -1;
+  }
+  {
+    JNI_GIL_LEAF_SCOPE;
+    addr = (uint8_t *)(*env)->GetDirectBufferAddress(env, peer(buf_obj));
+    cap = addr == NULL
+              ? -1
+              : (*env)->GetDirectBufferCapacity(env, peer(buf_obj));
+    if ((*env)->ExceptionCheck(env)) {
+      jni_capture_exception(env);
+      return -1;
+    }
+  }
+  if (addr == NULL || cap < 0 || offset > (int64_t)cap ||
+      (int64_t)len > (int64_t)cap - offset) {
+    return -1;
+  }
+  if (len > 0) {
+    if (store) {
+      memcpy(addr + offset, bytes + bytes_start, (size_t)len);
+    } else {
+      memcpy(bytes + bytes_start, addr + offset, (size_t)len);
+    }
+  }
+  return 0;
+}
+
 #else
 
 int32_t jni_array_length(void *array_obj) {
@@ -341,6 +470,39 @@ void jni_object_array_set(void *array_obj, int32_t index, void *value) {
   (void)array_obj;
   (void)index;
   (void)value;
+}
+
+void *jni_new_direct_byte_buffer(uint64_t addr, int64_t capacity) {
+  (void)addr;
+  (void)capacity;
+  return NULL;
+}
+
+void *jni_alloc_direct_buffer(int64_t capacity) {
+  (void)capacity;
+  return NULL;
+}
+
+uint64_t jni_direct_buffer_address(void *buf_obj) {
+  (void)buf_obj;
+  return 0;
+}
+
+int64_t jni_direct_buffer_capacity(void *buf_obj) {
+  (void)buf_obj;
+  return -1;
+}
+
+int32_t jni_direct_buffer_copy_bytes(void *buf_obj, int64_t offset,
+                                     uint8_t *bytes, int32_t bytes_start,
+                                     int32_t len, int32_t store) {
+  (void)buf_obj;
+  (void)offset;
+  (void)bytes;
+  (void)bytes_start;
+  (void)len;
+  (void)store;
+  return -1;
 }
 
 #endif

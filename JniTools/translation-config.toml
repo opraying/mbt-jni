@@ -85,8 +85,13 @@ class = []
 # the class's package, `trait <Type>Impl` + `<Type>::from_impl` /
 # `register_impl_factory`. A void method that is not abstract calls super first.
 [subclass]
+"java/lang/Object" = []
 "android/text/TextWatcher" = []
+"android/view/View" = ["onMeasure", "onLayout", "onDraw", "onSizeChanged", "onAttachedToWindow", "onDetachedFromWindow", "onTouchEvent", "onKeyDown", "onKeyUp", "dispatchKeyEvent", "onFocusChanged", "onWindowFocusChanged", "onVisibilityChanged"]
+"android/view/ViewGroup" = ["onMeasure", "onDraw", "dispatchDraw", "onSizeChanged", "onAttachedToWindow", "onDetachedFromWindow", "onInterceptTouchEvent", "onTouchEvent"]
+"android/view/View$AccessibilityDelegate" = ["onInitializeAccessibilityNodeInfo", "onInitializeAccessibilityEvent", "performAccessibilityAction", "sendAccessibilityEvent"]
 "android/view/View$OnClickListener" = []
+"android/webkit/WebViewClient" = ["shouldOverrideUrlLoading", "onPageStarted", "onPageFinished", "onReceivedError", "shouldInterceptRequest"]
 "androidx/recyclerview/widget/RecyclerView$Adapter" = []
 "androidx/recyclerview/widget/RecyclerView$ViewHolder" = []
 "androidx/work/Worker" = []
@@ -95,3 +100,16 @@ class = []
 "androidx/appcompat/app/AppCompatActivity" = ["onCreate", "onResume", "onPause", "onDestroy"]
 "com/google/android/material/tabs/TabLayout$OnTabSelectedListener" = []
 "com/google/android/material/navigation/NavigationBarView$OnItemSelectedListener" = []
+
+# Void overrides in `[subclass]` that should NOT auto-call `super` before
+# MoonBit; default impl calls `super_<method>`, letting MoonBit control order.
+[subclass_manual]
+"android/view/View" = ["onMeasure", "onLayout", "onDraw", "onSizeChanged"]
+"android/view/ViewGroup" = ["onMeasure", "onDraw", "dispatchDraw", "onSizeChanged"]
+
+# Extra Java interfaces for `[subclass]` stubs.
+[subclass_interfaces]
+
+# Synthetic Java stub methods with optional `@Annotation` markers.
+[subclass_methods]
+"java/lang/Object" = ["@android.webkit.JavascriptInterface public void postMessage(String)"]

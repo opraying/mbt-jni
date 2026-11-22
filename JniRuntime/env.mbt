@@ -229,6 +229,106 @@ extern "C" fn jni_invoke_new(
 ) -> NullableObject = "jni_invoke_new"
 
 ///|
+#borrow(recv, cls, mid, args)
+extern "C" fn jni_invoke_nonvirtual_void(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Unit = "jni_invoke_nonvirtual_void"
+
+///|
+#borrow(recv, cls, mid, args)
+extern "C" fn jni_invoke_nonvirtual_obj(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> NullableObject = "jni_invoke_nonvirtual_obj"
+
+///|
+#borrow(recv, cls, mid, args)
+extern "C" fn jni_invoke_nonvirtual_bool(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int = "jni_invoke_nonvirtual_bool"
+
+///|
+#borrow(recv, cls, mid, args)
+extern "C" fn jni_invoke_nonvirtual_byte(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int = "jni_invoke_nonvirtual_byte"
+
+///|
+#borrow(recv, cls, mid, args)
+extern "C" fn jni_invoke_nonvirtual_char(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int = "jni_invoke_nonvirtual_char"
+
+///|
+#borrow(recv, cls, mid, args)
+extern "C" fn jni_invoke_nonvirtual_i16(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int = "jni_invoke_nonvirtual_i16"
+
+///|
+#borrow(recv, cls, mid, args)
+extern "C" fn jni_invoke_nonvirtual_i32(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int = "jni_invoke_nonvirtual_i32"
+
+///|
+#borrow(recv, cls, mid, args)
+extern "C" fn jni_invoke_nonvirtual_i64(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Int64 = "jni_invoke_nonvirtual_i64"
+
+///|
+#borrow(recv, cls, mid, args)
+extern "C" fn jni_invoke_nonvirtual_f32(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Float = "jni_invoke_nonvirtual_f32"
+
+///|
+#borrow(recv, cls, mid, args)
+extern "C" fn jni_invoke_nonvirtual_f64(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  n : Int,
+  args : FixedArray[Int64],
+) -> Double = "jni_invoke_nonvirtual_f64"
+
+///|
 extern "C" fn jni_env_current() -> JniEnv = "jni_env_current"
 
 ///|
@@ -415,4 +515,180 @@ pub fn call_static_f64(cls : JObject, mid : JMethod, args : Args) -> Double {
 /// `NewObjectA(cls, mid, args)`.
 pub fn new_object(cls : JObject, mid : JMethod, args : Args) -> JObject? {
   adopt_if_ok(jni_invoke_new(jni_handle(cls), mid, arg_count(args), args.slots()))
+}
+
+///|
+/// `CallNonvirtualVoidMethodA` on `recv` resolved against `cls`.
+pub fn call_nonvirtual_void(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  args : Args,
+) -> Unit {
+  jni_invoke_nonvirtual_void(recv, cls, mid, arg_count(args), args.slots())
+  keepalive(cls)
+}
+
+///|
+/// `CallNonvirtualObjectMethodA` on `recv` resolved against `cls`.
+pub fn call_nonvirtual_obj(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  args : Args,
+) -> JObject? {
+  let out = adopt_if_ok(
+    jni_invoke_nonvirtual_obj(recv, cls, mid, arg_count(args), args.slots()),
+  )
+  keepalive(cls)
+  out
+}
+
+///|
+/// `CallNonvirtualBooleanMethodA` on `recv` resolved against `cls`.
+pub fn call_nonvirtual_bool(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  args : Args,
+) -> Bool {
+  let out = jni_invoke_nonvirtual_bool(
+      recv,
+      cls,
+      mid,
+      arg_count(args),
+      args.slots(),
+    ) !=
+    0
+  keepalive(cls)
+  out
+}
+
+///|
+/// `CallNonvirtualByteMethodA` on `recv` resolved against `cls`.
+pub fn call_nonvirtual_byte(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  args : Args,
+) -> Byte {
+  let out = jni_invoke_nonvirtual_byte(
+    recv,
+    cls,
+    mid,
+    arg_count(args),
+    args.slots(),
+  ).to_byte()
+  keepalive(cls)
+  out
+}
+
+///|
+/// `CallNonvirtualCharMethodA` on `recv` resolved against `cls`.
+pub fn call_nonvirtual_char(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  args : Args,
+) -> UInt16 {
+  let out = jni_invoke_nonvirtual_char(
+    recv,
+    cls,
+    mid,
+    arg_count(args),
+    args.slots(),
+  ).to_uint16()
+  keepalive(cls)
+  out
+}
+
+///|
+/// `CallNonvirtualShortMethodA` on `recv` resolved against `cls`.
+pub fn call_nonvirtual_i16(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  args : Args,
+) -> Int16 {
+  let out = Int16::from_int(
+    jni_invoke_nonvirtual_i16(recv, cls, mid, arg_count(args), args.slots()),
+  )
+  keepalive(cls)
+  out
+}
+
+///|
+/// `CallNonvirtualIntMethodA` on `recv` resolved against `cls`.
+pub fn call_nonvirtual_i32(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  args : Args,
+) -> Int {
+  let out = jni_invoke_nonvirtual_i32(
+    recv,
+    cls,
+    mid,
+    arg_count(args),
+    args.slots(),
+  )
+  keepalive(cls)
+  out
+}
+
+///|
+/// `CallNonvirtualLongMethodA` on `recv` resolved against `cls`.
+pub fn call_nonvirtual_i64(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  args : Args,
+) -> Int64 {
+  let out = jni_invoke_nonvirtual_i64(
+    recv,
+    cls,
+    mid,
+    arg_count(args),
+    args.slots(),
+  )
+  keepalive(cls)
+  out
+}
+
+///|
+/// `CallNonvirtualFloatMethodA` on `recv` resolved against `cls`.
+pub fn call_nonvirtual_f32(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  args : Args,
+) -> Float {
+  let out = jni_invoke_nonvirtual_f32(
+    recv,
+    cls,
+    mid,
+    arg_count(args),
+    args.slots(),
+  )
+  keepalive(cls)
+  out
+}
+
+///|
+/// `CallNonvirtualDoubleMethodA` on `recv` resolved against `cls`.
+pub fn call_nonvirtual_f64(
+  recv : JObject,
+  cls : JObject,
+  mid : JMethod,
+  args : Args,
+) -> Double {
+  let out = jni_invoke_nonvirtual_f64(
+    recv,
+    cls,
+    mid,
+    arg_count(args),
+    args.slots(),
+  )
+  keepalive(cls)
+  out
 }

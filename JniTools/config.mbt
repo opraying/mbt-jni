@@ -11,6 +11,14 @@ pub struct TransConfig {
   /// `[subclass]`: class binary name to the extra method names its
   /// generated Java subclass overrides (abstract methods always are).
   subclass : @hashmap.HashMap[String, Array[String]]
+  /// `[subclass_manual]`: concrete void methods opted out of auto-calling
+  /// `super` before MoonBit (`call_super: false`, default calls `super_<key>`).
+  subclass_manual : @hashmap.HashMap[String, Array[String]]
+  /// `[subclass_interfaces]`: extra Java interfaces implemented by the stub.
+  subclass_interfaces : @hashmap.HashMap[String, Array[String]]
+  /// `[subclass_methods]`: custom synthetic Java stub methods (with optional
+  /// `@Annotation` entries) added to the stub class and `TraitImpl`.
+  subclass_methods : @hashmap.HashMap[String, Array[String]]
   mut min_sdk : Int
   mut layers : Array[String]
 }
@@ -24,6 +32,9 @@ pub fn TransConfig::empty() -> TransConfig {
     overload: @hashmap.HashMap::HashMap([]),
     nonnull: @hashmap.HashMap::HashMap([]),
     subclass: @hashmap.HashMap::HashMap([]),
+    subclass_manual: @hashmap.HashMap::HashMap([]),
+    subclass_interfaces: @hashmap.HashMap::HashMap([]),
+    subclass_methods: @hashmap.HashMap::HashMap([]),
     min_sdk: 1,
     layers: [
       "java/lang",
@@ -36,6 +47,14 @@ pub fn TransConfig::empty() -> TransConfig {
       "android/app",
     ],
   }
+}
+
+///|
+pub fn TransConfig::has_subclass(self : TransConfig, binary : String) -> Bool {
+  self.subclass.contains(binary) ||
+  self.subclass_manual.contains(binary) ||
+  self.subclass_interfaces.contains(binary) ||
+  self.subclass_methods.contains(binary)
 }
 
 ///|
@@ -120,6 +139,12 @@ pub fn TransConfig::parse(text : String) -> TransConfig {
           config.nonnull.set(key, 1)
         } else if table == "subclass" {
           config.subclass.set(key, parse_string_array(raw))
+        } else if table == "subclass_manual" {
+          config.subclass_manual.set(key, parse_string_array(raw))
+        } else if table == "subclass_interfaces" {
+          config.subclass_interfaces.set(key, parse_string_array(raw))
+        } else if table == "subclass_methods" {
+          config.subclass_methods.set(key, parse_string_array(raw))
         } else if table == "skip" && key == "class" {
           let names = parse_string_array(raw)
           let mut j = 0

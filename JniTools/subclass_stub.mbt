@@ -22,6 +22,8 @@ pub struct StubMethod {
   key : String
   /// Call `super` before MoonBit (a void method that is not abstract).
   call_super : Bool
+  /// JVM descriptors for `RuntimeVisibleAnnotations`.
+  annotations : Array[String]
 }
 
 ///|
@@ -48,7 +50,7 @@ pub fn stub_name(binary : String) -> String {
 
 ///|
 /// Line format: `class`, `super`, `iface`, `ctor DESC`,
-/// `method NAME DESC KEY super|own`.
+/// `method NAME DESC KEY super|own [ANN...]`.
 pub fn StubSpec::to_text(self : StubSpec) -> String {
   let buf = StringBuilder()
   buf.write_string("class " + self.name + "\n")
@@ -62,9 +64,12 @@ pub fn StubSpec::to_text(self : StubSpec) -> String {
   for m in self.methods {
     buf.write_string(
       "method " + m.name + " " + m.descriptor + " " + m.key + " " +
-      (if m.call_super { "super" } else { "own" }) +
-      "\n",
+      (if m.call_super { "super" } else { "own" }),
     )
+    for ann in m.annotations {
+      buf.write_string(" " + ann)
+    }
+    buf.write_string("\n")
   }
   buf.to_string()
 }
@@ -86,12 +91,21 @@ pub fn StubSpec::parse(text : String) -> StubSpec? {
       interfaces.push(parts[1])
     } else if parts.length() == 2 && parts[0] == "ctor" {
       ctors.push(parts[1])
-    } else if parts.length() == 5 && parts[0] == "method" {
+    } else if parts.length() >= 5 && parts[0] == "method" {
+      let annotations : Array[String] = []
+      let mut i = 5
+      while i < parts.length() {
+        if parts[i] != "" {
+          annotations.push(parts[i])
+        }
+        i = i + 1
+      }
       methods.push({
         name: parts[1],
         descriptor: parts[2],
         key: parts[3],
         call_super: parts[4] == "super",
+        annotations,
       })
     }
   }
@@ -326,7 +340,15 @@ fn stub_method(builder : ClassBuilder, spec : StubSpec, m : StubMethod) -> Unit 
   }
   // handle (2) + key + array + array + index + value (2), or super's args.
   let stack = if used + 1 > 8 { used + 1 } else { 8 }
-  builder.add_code(ACC_PUBLIC, m.name, m.descriptor, code, stack, used + 1)
+  builder.add_code(
+    ACC_PUBLIC,
+    m.name,
+    m.descriptor,
+    code,
+    stack,
+    used + 1,
+    annotations=m.annotations,
+  )
 }
 
 ///|
