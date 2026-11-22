@@ -1138,12 +1138,14 @@ fn emit_rich_body(
     )
     i = i + 1
   }
-  let release = if n == 0 { "" } else { "  " + cell + ".release_args()\n" }
+  let strings = string_slots(desc, typing)
+  let drop = if strings.contains(true) { "  args.drop_locals()\n" } else { "" }
+  let release = if n == 0 { "" } else { drop + "  " + cell + ".release_args()\n" }
   let ret_path = match typing.ret {
     Some(b) => Some(b.path)
     None => None
   }
-  write_call(buf, cell, meth, desc, invoke, ty, config, pkg, pnames, release, raises, ret_path)
+  write_call(buf, cell, meth, desc, invoke, ty, config, pkg, pnames, release, raises, ret_path, strings)
   buf.write_string("}\n")
   if needs_probe(meth.since, meth.removed, config.min_sdk) {
     buf.write_string(
@@ -1445,9 +1447,9 @@ fn write_arg(
         buf.write_string("  let " + held + " = " + arg + ".to_char_sequence()\n")
         buf.write_string("  args.set_obj(" + index.to_string() + ", " + held + ")\n")
       } else if name == "java/lang/String" {
-        let held = "held" + index.to_string()
-        buf.write_string("  let " + held + " = " + string_hold(arg, kind is Nullable) + "\n")
-        buf.write_string("  args.set_obj(" + index.to_string() + ", " + held + ")\n")
+        // A local ref for the call only; write_call emits `args.drop_locals()`.
+        let setter = if kind is Nullable { "set_string_opt" } else { "set_string" }
+        buf.write_string("  args." + setter + "(" + index.to_string() + ", " + arg + ")\n")
       } else if class_trait_name(ty, config, pkg) != "" {
         let call = as_name(config.type_name(name))
         let held = "held" + index.to_string()
@@ -1508,6 +1510,17 @@ fn write_arg(
 }
 
 ///|
+/// Parameters passed as `Args::set_string` locals: `java.lang.String` that is
+/// not a type parameter (those go through `as_jobject`).
+fn string_slots(desc : @JniEncode.MethodDesc, typing : Typing) -> Array[Bool] {
+  let out = []
+  for i, arg in desc.args {
+    out.push(arg is Object("java/lang/String") && typing.args[i] is None)
+  }
+  out
+}
+
+///|
 fn string_hold(expr : String, nullable : Bool) -> String {
   if nullable {
     "match " +
@@ -1534,11 +1547,12 @@ fn write_call(
   release : String,
   raises : Bool,
   ret_path : String?,
+  strings : Array[Bool],
 ) -> Unit {
   if meth.is_ctor {
     buf.write_string("  let made = " + cell + ".invoke_new(args)\n")
     buf.write_string(release)
-    ignore_holds(buf, desc, meth, pnames)
+    ignore_holds(buf, desc, meth, pnames, strings)
     if meth.checked_throws.length() > 0 {
       buf.write_string("  match made {\n")
       buf.write_string("    Some(obj) => " + ty + "::from_jobject(obj)\n")
@@ -1558,10 +1572,30 @@ fn write_call(
       Object(_) | Array(_) => true
       _ => false
     }
-    if obj_ret {
+    let ret_desc = meth.descriptor_ret(desc)
+    let string_ret = ret_path is None &&
+      is_string_desc(ret_desc, false) &&
+      !is_char_seq(ret_desc)
+    if obj_ret && string_ret {
+      // Copied out of a local ref: no global ref or JObject for the result.
+      let call = if meth.is_static { "invoke_static_string" } else { "invoke_string" }
+      buf.write_string("  let value = " + cell + "." + call + recv + "\n")
+      buf.write_string(release)
+      ignore_holds(buf, desc, meth, pnames, strings)
+      if meth.checked_throws.length() > 0 {
+        buf.write_string("  @JniRuntime.check_jni()\n")
+      }
+      if ret_kind(meth, config, pnames) is NonNull {
+        buf.write_string(
+          "  match value {\n    None => {\n      @JniRuntime.abort_null()\n      \"\"\n    }\n    Some(text) => text\n  }\n",
+        )
+      } else {
+        buf.write_string("  value\n")
+      }
+    } else if obj_ret {
       buf.write_string("  let value = " + cell + "." + invoke + recv + "\n")
       buf.write_string(release)
-      ignore_holds(buf, desc, meth, pnames)
+      ignore_holds(buf, desc, meth, pnames, strings)
       if meth.checked_throws.length() > 0 {
         buf.write_string("  @JniRuntime.check_jni()\n")
       }
@@ -1581,14 +1615,14 @@ fn write_call(
       if is_void {
         buf.write_string("  " + cell + "." + invoke + recv + "\n")
         buf.write_string(release)
-        ignore_holds(buf, desc, meth, pnames)
+        ignore_holds(buf, desc, meth, pnames, strings)
         if raises {
           buf.write_string("  @JniRuntime.check_jni()\n")
         }
       } else {
         buf.write_string("  let value = " + cell + "." + invoke + recv + "\n")
         buf.write_string(release)
-        ignore_holds(buf, desc, meth, pnames)
+        ignore_holds(buf, desc, meth, pnames, strings)
         if raises {
           buf.write_string("  @JniRuntime.check_jni()\n")
         }
@@ -1759,13 +1793,14 @@ fn ignore_holds(
   desc : @JniEncode.MethodDesc,
   meth : RichMethod,
   pnames : ParamIndex,
+  strings : Array[Bool],
 ) -> Unit {
   ignore(meth)
   ignore(pnames)
   let mut i = 0
   while i < desc.args.length() {
     let hold = match desc.args[i] {
-      Object(_) | Array(_) => true
+      Object(_) | Array(_) => !strings[i]
       _ => false
     }
     if hold {

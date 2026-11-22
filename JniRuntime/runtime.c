@@ -1000,6 +1000,43 @@ void *jni_string_from_utf16(moonbit_string_t chars) {
   return wrap_local(env, created);
 }
 
+/* A local java.lang.String for one call's argument slot (Args::set_string).
+ * No global ref and no external object: the caller deletes it with
+ * jni_delete_local right after the call. 0 when an exception is pending. */
+MOONBIT_FFI_EXPORT
+uint64_t jni_string_local(moonbit_string_t chars) {
+  JNIEnv *env;
+  jstring created;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_LEAF_SCOPE;
+    created = (*env)->NewString(env, chars, (jsize)Moonbit_array_length(chars));
+    if (stash(t, env)) {
+      if (created != NULL) {
+        (*env)->DeleteLocalRef(env, created);
+      }
+      return 0;
+    }
+  }
+  return (uint64_t)(uintptr_t)created;
+}
+
+/* DeleteLocalRef is safe with an exception pending. */
+MOONBIT_FFI_EXPORT
+void jni_delete_local(uint64_t bits) {
+  JNIEnv *env;
+  if (bits == 0) {
+    return;
+  }
+  env = ensure_env(jni_this());
+  if (env != NULL) {
+    (*env)->DeleteLocalRef(env, (jobject)(uintptr_t)bits);
+  }
+}
+
 MOONBIT_FFI_EXPORT
 moonbit_string_t jni_string_to_utf16(void *obj) {
   JNIEnv *env;
@@ -1398,6 +1435,79 @@ void jni_invoke_static_void(void *cls, void *method, int32_t n,
                                   args);
     stash(t, env);
   }
+}
+
+/* String returns (MemberCell::invoke_string): the result stays a local ref,
+ * converted and deleted by jni_local_take_string, so no global ref or
+ * external object is made. 0 for null or a stashed exception. */
+MOONBIT_FFI_EXPORT
+uint64_t jni_invoke_obj_bits(void *recv, void *method, int32_t n,
+                             int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jobject obj;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    obj = (*env)->CallObjectMethodA(env, unwrap(recv), (jmethodID)method, args);
+    if (stash(t, env)) {
+      if (obj != NULL) {
+        (*env)->DeleteLocalRef(env, obj);
+      }
+      return 0;
+    }
+  }
+  return (uint64_t)(uintptr_t)obj;
+}
+
+MOONBIT_FFI_EXPORT
+uint64_t jni_invoke_static_obj_bits(void *cls, void *method, int32_t n,
+                                    int64_t *slots) {
+  JNIEnv *env;
+  const jvalue *args;
+  jobject obj;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  args = jni_prep(slots, n);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    obj = (*env)->CallStaticObjectMethodA(env, (jclass)unwrap(cls),
+                                           (jmethodID)method, args);
+    if (stash(t, env)) {
+      if (obj != NULL) {
+        (*env)->DeleteLocalRef(env, obj);
+      }
+      return 0;
+    }
+  }
+  return (uint64_t)(uintptr_t)obj;
+}
+
+/* The UTF-16 contents of local jstring `bits` (non-zero), which is deleted. */
+MOONBIT_FFI_EXPORT
+moonbit_string_t jni_local_take_string(uint64_t bits) {
+  JNIEnv *env = ensure_env(jni_this());
+  jstring text = (jstring)(uintptr_t)bits;
+  jsize n;
+  moonbit_string_t out;
+  if (env == NULL) {
+    return moonbit_make_string(0, 0);
+  }
+  n = (*env)->GetStringLength(env, text);
+  out = moonbit_make_string(n, 0);
+  if (n > 0) {
+    (*env)->GetStringRegion(env, text, 0, n, out);
+  }
+  (*env)->DeleteLocalRef(env, text);
+  return out;
 }
 
 MOONBIT_FFI_EXPORT
@@ -1913,6 +2023,18 @@ void *jni_invoke_static_obj(void *cls, void *method, int32_t n, void *buf) {
   (void)cls; (void)method; (void)n; (void)buf;
   jni_host_only("jni_invoke_static_obj"); return 0;
 }
+uint64_t jni_invoke_obj_bits(void *recv, void *method, int32_t n, void *buf) {
+  (void)recv; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_obj_bits"); return 0;
+}
+uint64_t jni_invoke_static_obj_bits(void *cls, void *method, int32_t n, void *buf) {
+  (void)cls; (void)method; (void)n; (void)buf;
+  jni_host_only("jni_invoke_static_obj_bits"); return 0;
+}
+void *jni_local_take_string(uint64_t bits) {
+  (void)bits;
+  jni_host_only("jni_local_take_string"); return 0;
+}
 void *jni_invoke_static_local(void *cls, void *method, int32_t n, void *buf) {
   (void)cls; (void)method; (void)n; (void)buf;
   jni_host_only("jni_invoke_static_local"); return 0;
@@ -1987,6 +2109,12 @@ void *jni_string_from_utf16(void *chars) {
   jni_host_only("jni_string_from_utf16");
   return 0;
 }
+uint64_t jni_string_local(void *chars) {
+  (void)chars;
+  jni_host_only("jni_string_local");
+  return 0;
+}
+void jni_delete_local(uint64_t bits) { (void)bits; }
 void *jni_string_to_utf16(void *obj) {
   (void)obj;
   jni_host_only("jni_string_to_utf16");

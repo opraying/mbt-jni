@@ -493,6 +493,58 @@ pub fn MemberCell::invoke_static_obj(self : MemberCell, args : Args) -> JObject?
 }
 
 ///|
+#borrow(recv, mid, slots)
+extern "C" fn jni_invoke_obj_bits(
+  recv : JObject,
+  mid : JMethod,
+  n : Int,
+  slots : FixedArray[Int64],
+) -> UInt64 = "jni_invoke_obj_bits"
+
+///|
+#borrow(cls, mid, slots)
+extern "C" fn jni_invoke_static_obj_bits(
+  cls : JHandle,
+  mid : JMethod,
+  n : Int,
+  slots : FixedArray[Int64],
+) -> UInt64 = "jni_invoke_static_obj_bits"
+
+///|
+extern "C" fn jni_local_take_string(bits : UInt64) -> String = "jni_local_take_string"
+
+///|
+/// `CallObjectMethodA` for a method that returns `java.lang.String`: the
+/// result is copied out of a local ref, with no global ref or `JObject`.
+/// `None` for a Java null or a stashed exception. Generated bindings use it
+/// for every `String` return (BUILD.md "Runtime overhead").
+pub fn MemberCell::invoke_string(self : MemberCell, recv : JObject, args : Args) -> String? {
+  if !self.ready {
+    self.ensure()
+  }
+  let bits = jni_invoke_obj_bits(recv, self.mid, args.n, args.slots)
+  if bits == 0UL {
+    None
+  } else {
+    Some(jni_local_take_string(bits))
+  }
+}
+
+///|
+/// `invoke_string` for a static method.
+pub fn MemberCell::invoke_static_string(self : MemberCell, args : Args) -> String? {
+  if !self.ready {
+    self.ensure()
+  }
+  let bits = jni_invoke_static_obj_bits(self.cls, self.mid, args.n, args.slots)
+  if bits == 0UL {
+    None
+  } else {
+    Some(jni_local_take_string(bits))
+  }
+}
+
+///|
 /// The return is a local ref. Call this only inside `with_local_frame`.
 /// It does not call `NewGlobalRef`.
 pub fn MemberCell::invoke_static_local(self : MemberCell, args : Args) -> JLocal {

@@ -3,9 +3,13 @@ package research.mbt.bench;
 import android.app.Activity;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
+import android.widget.Adapter;
+import java.util.function.IntSupplier;
 
-class Probe {
+class Probe implements IntSupplier {
     static int sink;
+    static final Probe SHARED = new Probe();
 
     static int value() {
         return 7;
@@ -13,6 +17,35 @@ class Probe {
 
     static Probe box() {
         return new Probe();
+    }
+
+    static Probe sub() {
+        return new ProbeSub();
+    }
+
+    static Probe self() {
+        return SHARED;
+    }
+
+    static String text16() {
+        return "0123456789abcdef";
+    }
+
+    static int prims(int a, long b, double c, float d) {
+        return a + (int) b + (int) c + (int) d;
+    }
+
+    final int fin() {
+        return 2;
+    }
+
+    int virt() {
+        return 1;
+    }
+
+    @Override
+    public int getAsInt() {
+        return 3;
     }
 
     void set(int value) {
@@ -27,14 +60,44 @@ class Probe {
         sink = value == null ? 0 : 1;
     }
 
-    static long javaBaseline() {
+    static Runnable javaRunnable() {
+        return new Runnable() {
+            @Override
+            public void run() {
+                sink++;
+            }
+        };
+    }
+
+    static long loopRunnable(Runnable r, int n) {
         long start = System.nanoTime();
-        int sum = 0;
-        for (int i = 0; i < 1000000; i++) {
-            sum += value();
+        for (int i = 0; i < n; i++) {
+            r.run();
         }
-        sink = sum;
         return System.nanoTime() - start;
+    }
+
+    static long loopClick(View.OnClickListener l, int n) {
+        long start = System.nanoTime();
+        for (int i = 0; i < n; i++) {
+            l.onClick(null);
+        }
+        return System.nanoTime() - start;
+    }
+
+    static long loopAdapter(Adapter a, int n) {
+        long start = System.nanoTime();
+        for (int i = 0; i < n; i++) {
+            sink += a.getCount();
+        }
+        return System.nanoTime() - start;
+    }
+}
+
+class ProbeSub extends Probe {
+    @Override
+    int virt() {
+        return 2;
     }
 }
 
@@ -43,12 +106,14 @@ public class MainActivity extends Activity {
         System.loadLibrary("mbt_bench");
     }
 
-    private native String run();
+    private native void run(int iters);
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Log.i("jni-bench", run());
+        int iters = getIntent().getIntExtra("iters", 1000000);
+        run(iters);
+        Log.i("jni-bench", "bench-done");
         finish();
     }
 }

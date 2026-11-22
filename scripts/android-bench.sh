@@ -1,5 +1,7 @@
 #!/bin/sh
-# Release bench on the emulator with CheckJNI off.
+# Release runtime-overhead bench on the emulator with CheckJNI off.
+#   android-bench.sh [iters]     (default 1000000; BENCH_ITERS also works)
+# Prints "<label> <ns per op>" lines (see BUILD.md "Runtime overhead").
 set -eu
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 # shellcheck disable=SC1091
@@ -8,6 +10,7 @@ export JNI_TARGET=android
 export MOON_CC="$JNI_ROOT/scripts/android-cc/cc"
 export MOON_AR="$JNI_ROOT/scripts/android-cc/ar"
 DEVICE="${ANDROID_SERIAL:-emulator-5554}"
+ITERS="${1:-${BENCH_ITERS:-1000000}}"
 cd "$JNI_ROOT"
 echo "== moon build bench =="
 export ANDROID_ABI="${ANDROID_ABI:-arm64-v8a}"
@@ -41,15 +44,20 @@ adb -s "$DEVICE" shell setprop debug.checkjni 0
 adb -s "$DEVICE" install -r "$APK" >/dev/null
 adb -s "$DEVICE" logcat -c
 adb -s "$DEVICE" shell am force-stop research.mbt.bench
-adb -s "$DEVICE" shell am start -n research.mbt.bench/.MainActivity >/dev/null
+adb -s "$DEVICE" shell am start -n research.mbt.bench/.MainActivity --ei iters "$ITERS" >/dev/null
 i=0
-while [ "$i" -lt 80 ]; do
+while [ "$i" -lt 600 ]; do
   sleep 0.5
-  if adb -s "$DEVICE" logcat -d -s jni-bench:I | grep -q "d (String)V reuse"; then
+  if adb -s "$DEVICE" logcat -d -s jni-bench:I | grep -q "bench-done"; then
     break
   fi
   i=$((i + 1))
 done
-echo "== bench =="
-adb -s "$DEVICE" logcat -d -s jni-bench:I AndroidRuntime:E
+echo "== bench (ns per op, $(adb -s "$DEVICE" shell getprop ro.build.version.sdk | tr -d '\r') $ANDROID_ABI) =="
+adb -s "$DEVICE" logcat -d -v raw -s jni-bench:I AndroidRuntime:E | grep -v '^-----'
+if ! adb -s "$DEVICE" logcat -d -s jni-bench:I | grep -q "bench-done"; then
+  echo "android-bench: no bench-done line" >&2
+  adb -s "$DEVICE" shell setprop debug.checkjni 1
+  exit 1
+fi
 adb -s "$DEVICE" shell setprop debug.checkjni 1
