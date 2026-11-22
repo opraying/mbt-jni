@@ -71,6 +71,9 @@ test "ten thousand rows mount without building every row" {
   assert_eq(failed.val, 0)
   assert_true(done.val == 1)
   // 160 µs / 50 ms was one cold sample. The median of seven is the number that matters.
+  // Emulators (arm64 google_apis, swiftshader, CheckJNI): API 33 mount 7.9 ms /
+  // rerender 22 µs, API 35 8.5 ms / 23 µs. An API 26 image (below minSdk 33)
+  // once missed the 30 ms mount budget; the budget is for supported devices.
   assert_true(median(mounts) < 30000000L)
   assert_true(median(renders) < 90000L)
 }

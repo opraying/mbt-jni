@@ -605,11 +605,16 @@ fn to_rich(index : ClassIndex, api : ApiDb, declared : String, meth : ClassMetho
   }
   let fact = match api.method_fact(declared, meth.name, meth.descriptor) {
     Some(have) => have
-    None =>
-      match api.class_fact(declared) {
-        Some(have) => { since: have.since, removed: 0 }
-        None => { since: 0, removed: 0 }
+    None => {
+      let class_since = match api.class_fact(declared) {
+        Some(have) => have.since
+        None => 0
       }
+      match api.inherited_method_fact(declared, meth.name, meth.descriptor) {
+        Some(up) if up.since > class_since => { since: up.since, removed: 0 }
+        _ => { since: class_since, removed: 0 }
+      }
+    }
   }
   {
     owner: declared,

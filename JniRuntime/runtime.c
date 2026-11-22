@@ -31,58 +31,24 @@ void jni_call_reset(void) {}
 
 #include "moonbit.h"
 
-#if __ANDROID_API__ < 28
-#include <errno.h>
-#include <fcntl.h>
-#include <sys/syscall.h>
-#include <unistd.h>
+#include <android/api-level.h>
 
-/* MoonBit's runtime seeds its RNG with getentropy (bionic: API 28+). Built
- * for an older minSdk (ANDROID_MIN_API, scripts/android-cc/compat.h declares
- * it), the .so carries this hidden copy: getrandom(2), else /dev/urandom. */
-__attribute__((visibility("hidden"))) int getentropy(void *buffer, size_t length) {
-  unsigned char *out = (unsigned char *)buffer;
-  size_t done = 0;
-  int fd;
-  if (length > 256) {
-    errno = EIO;
-    return -1;
-  }
-  while (done < length) {
-    long n = syscall(__NR_getrandom, out + done, length - done, 0);
-    if (n > 0) {
-      done += (size_t)n;
-    } else if (n < 0 && errno == EINTR) {
-      continue;
-    } else {
-      break;
+/* Build.VERSION.SDK_INT, cached: require_api runs in front of every binding
+ * newer than min_sdk, so it must be a load and a compare. */
+static int32_t g_device_api;
+
+MOONBIT_FFI_EXPORT
+int32_t jni_device_api(void) {
+  int32_t level = __atomic_load_n(&g_device_api, __ATOMIC_RELAXED);
+  if (level == 0) {
+    level = android_get_device_api_level();
+    if (level <= 0) {
+      level = 1;
     }
+    __atomic_store_n(&g_device_api, level, __ATOMIC_RELAXED);
   }
-  if (done == length) {
-    return 0;
-  }
-  fd = open("/dev/urandom", O_RDONLY | O_CLOEXEC);
-  if (fd < 0) {
-    return -1;
-  }
-  while (done < length) {
-    ssize_t n = read(fd, out + done, length - done);
-    if (n > 0) {
-      done += (size_t)n;
-    } else if (n < 0 && errno == EINTR) {
-      continue;
-    } else {
-      break;
-    }
-  }
-  close(fd);
-  if (done != length) {
-    errno = EIO;
-    return -1;
-  }
-  return 0;
+  return level;
 }
-#endif
 
 /* Every jobject MoonBit stores is a global ref inside this payload.
  * The finalizer DeleteGlobalRef's it. Local refs never escape C:
@@ -1495,9 +1461,9 @@ int32_t jni_push_local_frame(int32_t capacity) {
   if (capacity < 1) {
     capacity = 1;
   }
-  /* The capacity is a hint. Android 8.x caps all of a thread's local refs
-   * at 512, so a large request throws OutOfMemoryError there: clear it and
-   * ask for less (the frame still holds every local the table allows). */
+  /* The capacity is a hint: when ART cannot reserve it, PushLocalFrame
+   * throws OutOfMemoryError. Clear it and ask for less (the frame still
+   * holds every local the table allows); costs nothing on success. */
   while ((*env)->PushLocalFrame(env, capacity) != 0) {
     (*env)->ExceptionClear(env);
     if (capacity <= 16) {
@@ -1846,6 +1812,9 @@ static void jni_host_only(const char *fn) {
 }
 
 int32_t jni_device_test_enabled(void) { return 0; }
+
+/* No device on the host: every require_api passes. */
+int32_t jni_device_api(void) { return 10000; }
 
 int32_t jni_call_count(void) { return -1; }
 void jni_call_reset(void) {}

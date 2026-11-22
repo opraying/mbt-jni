@@ -557,13 +557,21 @@ test "typed emit of TextView, View, Intent, and String" {
         api,
         "android/widget/TextView",
         config,
-        ["<init>", "setText", "getText", "setTextSize", "setTextAppearance", "setTextColor", "append", "measure", "getAutoSizeMaxTextSize"],
+        ["<init>", "setText", "getText", "setTextSize", "setTextAppearance", "setTextColor", "append", "measure", "getAutoSizeMaxTextSize", "getUseBoundsForWidth"],
       )
       assert_true(text.contains("pub fn[T : @JavaLang.ToCharSequence] TextView::set_text(self : TextView, text : T) -> Unit"))
       assert_true(text.contains("pub fn TextView::get_text(self : TextView) -> @JavaLang.CharSequence?"))
       assert_true(text.contains("pub fn TextView::measure(self : TextView, width_measure_spec : Int, height_measure_spec : Int) -> Unit"))
       assert_true(text.contains("/// since: 26"))
-      assert_true(text.contains("get_auto_size_max_text_size_available"))
+      // API 26 is below min_sdk 33: no probe, no guard.
+      assert_true(!(text.contains("get_auto_size_max_text_size_available")))
+      // API 35 is above it: doc line, raise, and the require_api guard.
+      assert_true(text.contains("/// Since API 35 (minSdk 33): raises `JniError` on older devices."))
+      assert_true(
+        text.contains(
+          "pub fn TextView::get_use_bounds_for_width(self : TextView) -> Bool raise @JniRuntime.JniError {\n  @JniRuntime.require_api(35)\n",
+        ),
+      )
       assert_true(text.contains("as_jobject()"))
       let string_text = emit_typed_named(index, api, "java/lang/String", config, ["length", "substring", "charAt"])
       assert_true(string_text.contains("pub fn JString::length(self : JString) -> Int"))
@@ -629,4 +637,47 @@ test "android.jar class parse time" {
       assert_eq(bad, 0)
     }
   }
+}
+
+///|
+test "api-versions: an override with no entry takes its supertype's level" {
+  // android.jar 35: ArrayList declares addLast, api-versions.xml lists it only
+  // on SequencedCollection, which List implements since 35.
+  let xml =
+    "<api version=\"3\">\n" +
+    "<class name=\"java/util/ArrayList\" since=\"1\">\n" +
+    "<extends name=\"java/util/AbstractList\"/>\n" +
+    "<method name=\"trimToSize()V\"/>\n" +
+    "</class>\n" +
+    "<class name=\"java/util/AbstractList\" since=\"1\">\n" +
+    "<implements name=\"java/util/List\"/>\n" +
+    "</class>\n" +
+    "<class name=\"java/util/List\" since=\"1\">\n" +
+    "<implements name=\"java/util/SequencedCollection\" since=\"35\"/>\n" +
+    "<method name=\"add(Ljava/lang/Object;)Z\"/>\n" +
+    "</class>\n" +
+    "<class name=\"java/util/SequencedCollection\" since=\"35\">\n" +
+    "<method name=\"addLast(Ljava/lang/Object;)V\"/>\n" +
+    "</class>\n</api>\n"
+  let db = ApiDb::parse(xml)
+  assert_true(db.method_fact("java/util/ArrayList", "addLast", "(Ljava/lang/Object;)V") is None)
+  match db.inherited_method_fact("java/util/ArrayList", "addLast", "(Ljava/lang/Object;)V") {
+    None => assert_true(false)
+    Some(fact) => assert_eq(fact.since, 35)
+  }
+  match db.inherited_method_fact("java/util/ArrayList", "add", "(Ljava/lang/Object;)Z") {
+    None => assert_true(false)
+    Some(fact) => assert_eq(fact.since, 1)
+  }
+  assert_true(db.inherited_method_fact("java/util/ArrayList", "nope", "()V") is None)
+}
+
+///|
+test "members above min_sdk get a Since API line and a require_api guard" {
+  assert_eq(api_guard(35, 0, 33), "  @JniRuntime.require_api(35)\n")
+  assert_eq(api_guard(33, 0, 33), "")
+  assert_eq(api_guard(35, 36, 33), "")
+  let buf = StringBuilder()
+  write_since_api(buf, 34, 0, 33)
+  assert_eq(buf.to_string(), "/// Since API 34 (minSdk 33): raises `JniError` on older devices.\n")
 }

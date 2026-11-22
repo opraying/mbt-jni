@@ -9,6 +9,9 @@ pub struct ApiDb {
   classes : @hashmap.HashMap[String, ApiFact]
   methods : @hashmap.HashMap[String, ApiFact]
   fields : @hashmap.HashMap[String, ApiFact]
+  /// `extends` / `implements` edges with the API level each was added at
+  /// (`List implements SequencedCollection since="35"`).
+  supers : @hashmap.HashMap[String, Array[(String, Int)]]
 }
 
 ///|
@@ -17,6 +20,7 @@ pub fn ApiDb::empty() -> ApiDb {
     classes: @hashmap.HashMap::HashMap([]),
     methods: @hashmap.HashMap::HashMap([]),
     fields: @hashmap.HashMap::HashMap([]),
+    supers: @hashmap.HashMap::HashMap([]),
   }
 }
 
@@ -28,6 +32,61 @@ pub fn ApiDb::class_fact(self : ApiDb, binary : String) -> ApiFact? {
 ///|
 pub fn ApiDb::method_fact(self : ApiDb, binary : String, name : String, descriptor : String) -> ApiFact? {
   self.methods.get(binary + "\n" + name + descriptor)
+}
+
+///|
+/// A method the class file declares but `api-versions.xml` lists only on a
+/// supertype: `ArrayList.addLast` overrides `SequencedCollection.addLast`
+/// (API 35) and has no entry of its own, so the class level (1) would be
+/// wrong. The earliest level over the inheritance paths, where a path is
+/// as new as its newest edge.
+pub fn ApiDb::inherited_method_fact(
+  self : ApiDb,
+  binary : String,
+  name : String,
+  descriptor : String,
+) -> ApiFact? {
+  self.inherited_from(binary, name + descriptor, [binary])
+}
+
+///|
+fn ApiDb::inherited_from(
+  self : ApiDb,
+  binary : String,
+  symbol : String,
+  path : Array[String],
+) -> ApiFact? {
+  let edges = match self.supers.get(binary) {
+    Some(e) => e
+    None => return None
+  }
+  let mut best : ApiFact? = None
+  for edge in edges {
+    let (sup, edge_since) = edge
+    if path.contains(sup) {
+      continue
+    }
+    let found = match self.methods.get(sup + "\n" + symbol) {
+      Some(fact) => Some(fact)
+      None => {
+        path.push(sup)
+        let deeper = self.inherited_from(sup, symbol, path)
+        ignore(path.pop())
+        deeper
+      }
+    }
+    match found {
+      None => ()
+      Some(fact) => {
+        let since = if edge_since > fact.since { edge_since } else { fact.since }
+        match best {
+          Some(have) if have.since <= since => ()
+          _ => best = Some({ since, removed: fact.removed })
+        }
+      }
+    }
+  }
+  best
 }
 
 ///|
@@ -68,6 +127,17 @@ pub fn ApiDb::parse(text : String) -> ApiDb {
             current = binary
             class_since = attr_int(attrs.0, "since", 1)
             db.classes.set(binary, { since: class_since, removed: attr_int(attrs.0, "removed", 0) })
+          }
+        }
+      } else if (tag == "extends" || tag == "implements") && current != "" {
+        match attr_lookup(attrs.0, "name") {
+          None => ()
+          Some(sup) => {
+            let edge = (sup, attr_int(attrs.0, "since", class_since))
+            match db.supers.get(current) {
+              Some(list) => list.push(edge)
+              None => db.supers.set(current, [edge])
+            }
           }
         }
       } else if tag == "method" && current != "" {

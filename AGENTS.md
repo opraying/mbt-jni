@@ -32,14 +32,14 @@ MoonBit never calls through the `JNIEnv` function table. A checked Java exceptio
 | R7 | Consumer SDK tarball | `./scripts/jni-build.sh pack --check` | packing without `--check` when preparing a release |
 | R8 | Android APK | `./scripts/jni-build.sh apk <example>` after `source scripts/env.sh` | generating androidx by crawling Maven |
 | R9 | Android CheckJNI | `./scripts/jni-build.sh device-test` or `./scripts/ci.sh --device` | treating host `moon test JniRuntime` as device acceptance |
-| R11 | After editing `JniRuntime/java`, `JniHostGen` or the stub emitter (`JniTools/subclass_stub.mbt`) | `./scripts/check-min-sdk.sh` | assuming `d8 --min-api 26` rejects newer APIs (it does not) |
+| R11 | After editing `JniRuntime/java`, `JniHostGen` or the stub emitter (`JniTools/subclass_stub.mbt`) | `./scripts/check-min-sdk.sh` | assuming `d8 --min-api` rejects newer APIs (it does not) |
 | R10 | androidx bindings | `./scripts/gen-androidx.sh -j 8` with `JNI_ANDROIDX_DIRS` already populated | `curl` Google Maven / Aliyun POM-by-POM from REPL |
 | R14 | Ignore generate stamp | `./scripts/jni-build.sh generate … --force` | deleting `generated/` as the first move |
 | R15 | README-only refresh | `moon run JniGen --target native -- --readmes` | a full generate |
 
 Platform extras: `./scripts/jni-build.sh bench`, `./scripts/api-snapshot.sh save|diff`, `./scripts/test-sdk-consumer.sh`.
 
-For Android builds and device tests, set `JNI_ANDROID_ENV` to the script that exports the Android SDK, NDK, and JDK 17, then `source scripts/env.sh`. Native code targets `ANDROID_MIN_API` (default 26, the APK minSdk), not `ANDROID_API` (35, the compile SDK); see BUILD.md "minSdk 26". Android compiles use `MOON_CC=scripts/android-cc/cc` with per-ABI `--target-dir` directories (`_build/android-arm64`, `_build/android-x86_64`, `_build/android-armv7`). `scripts/android-test.sh` runs `*_device_test.mbt` on `ANDROID_SERIAL` (default `emulator-5554`) in `--release` with CheckJNI enabled.
+For Android builds and device tests, set `JNI_ANDROID_ENV` to the script that exports the Android SDK, NDK, and JDK 17, then `source scripts/env.sh`. minSdk is 33: `ANDROID_MIN_API` (default 33) drives the manifests, `aapt2`/`d8` and the native clang triple, and must match `min_sdk` in `JniTools/translation-config.toml`; `ANDROID_API` (35) is the compile/target SDK. See BUILD.md "minSdk 33". Android compiles use `MOON_CC=scripts/android-cc/cc` with per-ABI `--target-dir` directories (`_build/android-arm64`, `_build/android-x86_64`, `_build/android-armv7`). `scripts/android-test.sh` runs `*_device_test.mbt` on `ANDROID_SERIAL` (default `emulator-5554`) in `--release` with CheckJNI enabled.
 
 The Activity entry returns the UI thread. Blocking platform calls suspend on `CallBox` inside `@async` on a dedicated async thread (`start_async`), while UI mutations marshal back via `run_on_main`.
 
@@ -52,7 +52,7 @@ The Activity entry returns the UI thread. Blocking platform calls suspend on `Ca
 - Call `JNIEnv` function pointers from `.mbt`.
 - Hand-edit `generated/` or a package `README.md`.
 - Put `-llog` / `-landroid` link flags in `moon.pkg` (they belong in `scripts/prebuild.py`).
-- Use a Java API above minSdk 26 in `JniRuntime/java` or emitted bytecode (`java.lang.ref.Cleaner` is API 33); `./scripts/check-min-sdk.sh` enforces it.
+- Use a Java API above minSdk 33 in `JniRuntime/java` or emitted bytecode; `./scripts/check-min-sdk.sh` enforces it. Bindings above minSdk are guarded by `@JniRuntime.require_api`; do not call `MemberCell`s for them without that guard.
 - Treat a host-only debug test as acceptance for runtime changes. Device tests run under CheckJNI in `--release`.
 - Loop `for p in …; moon check "$p"` or `for p in …; generate "$p"`. `jni-build.sh check` is ONE `moon check` process.
 - Crawl Maven POMs from an agent REPL; use the local `JNI_ANDROIDX_DIRS` lockfile directories (`fetch-androidx.sh`).

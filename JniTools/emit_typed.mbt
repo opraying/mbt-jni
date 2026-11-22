@@ -511,7 +511,12 @@ fn emit_forward(
           let desc = view_desc(meth.descriptor, desc, typing)
           let ret = method_ret(full, meth, desc, config, pkg, pnames, typing)
           let raises = meth.checked_throws.length() > 0
-          let raise_txt = if raises { " raise @JniRuntime.JniError" } else { "" }
+          let api_check = api_guard(meth.since, meth.removed, config.min_sdk)
+          let raise_txt = if raises || api_check != "" {
+            " raise @JniRuntime.JniError"
+          } else {
+            ""
+          }
           let parent_vars = class_gen(meth.declared).tparams
           let call = if parent_vars.length() == 0 {
             "self." + as_name(config.type_name(meth.declared)) + "()"
@@ -522,6 +527,7 @@ fn emit_forward(
           let buf = StringBuilder()
           write_javadoc(buf, pnames.doc(meth.declared, meth.name, meth.descriptor))
           write_member_docs(buf, meth.since, meth.removed, meth.signature)
+          write_since_api(buf, meth.since, meth.removed, config.min_sdk)
           write_docs_link(buf, meth.declared, anchor)
           buf.write_string(
             "pub fn" +
@@ -937,12 +943,15 @@ fn emit_rich_field(
   let fclause = if field.is_static { "" } else { gclause }
   let self_args = if field.is_static { "()" } else { "(self : " + gfull + ")" }
   let recv = if field.is_static { "()" } else { "(self.obj)" }
-  let getter_raise = ""
+  let api_check = api_guard(field.since, field.removed, config.min_sdk)
+  let getter_raise = if api_check != "" { " raise @JniRuntime.JniError" } else { "" }
   write_member_docs(buf, field.since, field.removed, field.signature)
+  write_since_api(buf, field.since, field.removed, config.min_sdk)
   write_docs_link(buf, owner, field.name)
   buf.write_string(
     "pub fn" + fclause + " " + ty + "::" + get_name + self_args + " -> " + ret + getter_raise + " {\n",
   )
+  buf.write_string(api_check)
   if is_object_desc(field.descriptor) {
     buf.write_string("  match " + cell + "." + get + recv + " {\n")
     buf.write_string(object_match(field.descriptor, field.null_kind, config, pkg, "    "))
@@ -978,7 +987,11 @@ fn emit_rich_field(
   } else {
     "(self : " + gfull + ", value : " + value_ty + ")"
   }
-  buf.write_string("pub fn" + fclause + " " + ty + "::" + set_name + set_self + " -> Unit {\n")
+  write_since_api(buf, field.since, field.removed, config.min_sdk)
+  buf.write_string(
+    "pub fn" + fclause + " " + ty + "::" + set_name + set_self + " -> Unit" + getter_raise + " {\n",
+  )
+  buf.write_string(api_check)
   if is_object_desc(field.descriptor) && is_string_desc(field.descriptor, true) {
     buf.write_string("  let held = " + string_hold("value", field.null_kind is Nullable) + "\n")
     let call_recv = if field.is_static { "(Some(held))" } else { "(self.obj, Some(held))" }
@@ -1080,9 +1093,11 @@ fn emit_rich_body(
   )
   let ret = method_ret(full, meth, desc, config, pkg, pnames, typing)
   let raises = meth.checked_throws.length() > 0 || ret_needs_raise(meth, desc)
-  let raise_txt = if raises { " raise @JniRuntime.JniError" } else { "" }
+  let api_check = api_guard(meth.since, meth.removed, config.min_sdk)
+  let raise_txt = if raises || api_check != "" { " raise @JniRuntime.JniError" } else { "" }
   write_javadoc(buf, pnames.doc(meth.declared, meth.name, meth.descriptor))
   write_member_docs(buf, meth.since, meth.removed, meth.signature)
+  write_since_api(buf, meth.since, meth.removed, config.min_sdk)
   let real_desc = match @JniEncode.MethodDesc::parse(meth.descriptor) {
     Ok(d) => d
     Err(_) => desc
@@ -1102,6 +1117,7 @@ fn emit_rich_body(
     raise_txt +
     " {\n",
   )
+  buf.write_string(api_check)
   let n = desc.args.length()
   if n == 0 {
     buf.write_string("  let args = @JniRuntime.Args::make(0)\n")
@@ -1153,6 +1169,28 @@ fn emit_rich_body(
 ///|
 fn needs_probe(since : Int, removed : Int, min_sdk : Int) -> Bool {
   removed != 0 || since > min_sdk
+}
+
+///|
+/// A member added after `min_sdk` (and not removed since) starts with
+/// `@JniRuntime.require_api(since)`: an older device raises `JniError`
+/// instead of aborting on a method or field it does not have.
+fn api_guard(since : Int, removed : Int, min_sdk : Int) -> String {
+  if removed == 0 && since > min_sdk {
+    "  @JniRuntime.require_api(" + since.to_string() + ")\n"
+  } else {
+    ""
+  }
+}
+
+///|
+fn write_since_api(buf : StringBuilder, since : Int, removed : Int, min_sdk : Int) -> Unit {
+  if removed == 0 && since > min_sdk {
+    buf.write_string(
+      "/// Since API " + since.to_string() + " (minSdk " + min_sdk.to_string() +
+      "): raises `JniError` on older devices.\n",
+    )
+  }
 }
 
 ///|

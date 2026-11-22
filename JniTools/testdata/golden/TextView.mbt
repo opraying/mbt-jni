@@ -32,9 +32,6 @@ pub fn TextView::get_auto_size_max_text_size(self : TextView) -> Int {
   let value = m_text_view_get_auto_size_max_text_size.invoke_i32(self.obj, args)
   value
 }
-pub fn TextView::get_auto_size_max_text_size_available() -> Bool {
-  @JniRuntime.member_available(b"android/widget/TextView", b"getAutoSizeMaxTextSize", b"()I", false)
-}
 
 let m_text_view_get_text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"getText", b"()Ljava/lang/CharSequence;", false)
 /// since: 1
@@ -46,6 +43,20 @@ pub fn TextView::get_text(self : TextView) -> @JavaLang.CharSequence? {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
   }
+}
+
+let m_text_view_get_use_bounds_for_width : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"getUseBoundsForWidth", b"()Z", false)
+/// since: 35
+/// Since API 35 (minSdk 33): raises `JniError` on older devices.
+/// Docs: <https://developer.android.com/reference/android/widget/TextView#getUseBoundsForWidth()>
+pub fn TextView::get_use_bounds_for_width(self : TextView) -> Bool raise @JniRuntime.JniError {
+  @JniRuntime.require_api(35)
+  let args = @JniRuntime.Args::make(0)
+  let value = m_text_view_get_use_bounds_for_width.invoke_bool(self.obj, args)
+  value
+}
+pub fn TextView::get_use_bounds_for_width_available() -> Bool {
+  @JniRuntime.member_available(b"android/widget/TextView", b"getUseBoundsForWidth", b"()Z", false)
 }
 
 let m_text_view_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"measure", b"(II)V", false)
@@ -189,9 +200,6 @@ pub fn TextView::set_text_appearance_int(self : TextView, res_id : Int) -> Unit 
   args.set_i32(0, res_id)
   m_text_view_set_text_appearance_int.invoke_void(self.obj, args)
   m_text_view_set_text_appearance_int.release_args()
-}
-pub fn TextView::set_text_appearance_int_available() -> Bool {
-  @JniRuntime.member_available(b"android/widget/TextView", b"setTextAppearance", b"(I)V", false)
 }
 
 let m_text_view_set_text_array_char_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"setText", b"([CII)V", false)

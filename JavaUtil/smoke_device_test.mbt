@@ -8,11 +8,17 @@ test "array list stores an object" {
   match @JavaLang.Object::from_string("m") {
     None => assert_true(false)
     Some(item) => {
-      list.add_last(item)
+      // `ArrayList.addLast` is API 35 (SequencedCollection); minSdk is 33.
+      if @JniRuntime.device_api() >= 35 {
+        list.add_last(item)
+      } else {
+        assert_true(list.add(item))
+      }
       assert_eq(list.size(), 1)
     }
   }
 }
+
 ///|
 /// port-status: smoke
 test "java collections: boolean returns and MoonBit iteration" {
