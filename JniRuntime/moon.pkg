@@ -29,4 +29,9 @@ options(
     "ndk.c",
     "runtime.c",
   ],
+  link: {
+    "native": {
+      "stub-cc-flags": "-O2 -DNDEBUG -ffunction-sections -fdata-sections",
+    },
+  },
 )

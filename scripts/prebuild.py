@@ -4,7 +4,7 @@
 Link flags must not live in moon.pkg (F7: that links a library as an
 executable). This script emits them for packages in this module only.
 
-JNI_TARGET=android adds -llog -landroid to <mod>/JniRuntime, which moon then
+JNI_TARGET=android adds -Wl,--gc-sections -llog -landroid to <mod>/JniRuntime, which moon then
 propagates to every executable and test that imports it. The host default emits
 only -lz for <mod>/JniTools, so `moon test` does not look for liblog.
 """
@@ -52,7 +52,10 @@ def main():
         configs.append({"package": f"{mod}/JniTools", "link_flags": "-lz"})
     if target == "android":
         configs.append(
-            {"package": f"{mod}/JniRuntime", "link_flags": "-llog -landroid"}
+            {
+                "package": f"{mod}/JniRuntime",
+                "link_flags": "-Wl,--gc-sections -llog -landroid",
+            }
         )
     emit({"vars": {"JNI_TARGET": target}, "link_configs": configs})
 
