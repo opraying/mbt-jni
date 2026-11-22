@@ -94,17 +94,20 @@ if [[ "${JNI_COUNT:-}" == "1" ]]; then
     fi
   done
 fi
-if [[ "${is_compile}" -eq 0 && "${is_shared}" -eq 1 ]]; then
-  pic+=(-Wl,-z,max-page-size="${page}")
+# Always emit per-function/per-data sections so --gc-sections works across all
+# downstream MoonBit packages and C stubs (not only JniRuntime).
+if [[ "${is_compile}" -eq 1 ]]; then
+  pic+=(-ffunction-sections -fdata-sections)
+else
+  pic+=(-Wl,-z,max-page-size="${page}" -Wl,--gc-sections)
 fi
 # Release size flags. Appended last so -Os wins over moon's -O2.
 # JNI_LTO=1 adds -flto on top; measured separately because it rebuilds everything.
 if [[ "${JNI_OPT:-}" == "1" ]]; then
   if [[ "${is_compile}" -eq 1 ]]; then
-    args+=(-Os -ffunction-sections -fdata-sections)
-  fi
-  if [[ "${is_shared}" -eq 1 ]]; then
-    args+=(-Os -Wl,--gc-sections -Wl,--icf=safe)
+    args+=(-Os)
+  else
+    args+=(-Os -Wl,--icf=safe)
   fi
 fi
 if [[ "${JNI_LTO:-}" == "1" ]]; then
