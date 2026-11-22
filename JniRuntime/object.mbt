@@ -55,8 +55,13 @@ let timeout_marker : JObject = jni_marker_object()
 let cancelled_marker : JObject = jni_marker_object()
 
 ///|
+let unavailable_marker : JObject = jni_marker_object()
+
+///|
 fn is_host_marker(obj : JObject) -> Bool {
-  physical_equal(obj, timeout_marker) || physical_equal(obj, cancelled_marker)
+  physical_equal(obj, timeout_marker) ||
+  physical_equal(obj, cancelled_marker) ||
+  physical_equal(obj, unavailable_marker)
 }
 
 ///|
@@ -72,6 +77,12 @@ pub fn JniError::cancelled() -> JniError {
 }
 
 ///|
+/// A `JniError` indicating an operation is unavailable on this platform/API level (`is_unavailable()`).
+pub fn JniError::unavailable() -> JniError {
+  Exception(unavailable_marker)
+}
+
+///|
 /// `Exception` prints the throwable's `Throwable.toString()`, for example
 /// `java.io.IOException: disk full`. `Missing` prints `JniError.Missing`.
 /// Printing calls into the JVM, so it needs a JNI-attached thread; when
@@ -83,6 +94,8 @@ pub impl Show for JniError with output(self, logger) {
         logger.write_string("JniError: timed out")
       } else if physical_equal(ex, cancelled_marker) {
         logger.write_string("JniError: cancelled")
+      } else if physical_equal(ex, unavailable_marker) {
+        logger.write_string("JniError: unavailable")
       } else {
         let msg = ex.to_string()
         logger.write_string(if msg == "" { "JniError.Exception" } else { msg })
@@ -121,6 +134,8 @@ pub impl Debug for JniError with to_repr(self) {
         Repr::opaque_("JniError.Exception", Repr::literal("timed out"))
       } else if physical_equal(ex, cancelled_marker) {
         Repr::opaque_("JniError.Exception", Repr::literal("cancelled"))
+      } else if physical_equal(ex, unavailable_marker) {
+        Repr::opaque_("JniError.Exception", Repr::literal("unavailable"))
       } else {
         Repr::opaque_("JniError.Exception", Repr::literal(ex.to_string()))
       }
@@ -213,6 +228,8 @@ pub fn JniError::message(self : JniError) -> String {
         "timed out"
       } else if physical_equal(ex, cancelled_marker) {
         "cancelled"
+      } else if physical_equal(ex, unavailable_marker) {
+        "unavailable"
       } else {
         match err_get_message_cell.invoke_string(ex, Args::make(0)) {
           Some(s) => s
@@ -273,7 +290,9 @@ pub fn JniError::code(self : JniError) -> Int {
 pub fn JniError::is_unavailable(self : JniError) -> Bool {
   match self {
     Exception(ex) =>
-      if is_host_marker(ex) {
+      if physical_equal(ex, unavailable_marker) {
+        true
+      } else if is_host_marker(ex) {
         false
       } else if is_tagged_unavailable(ex) {
         true

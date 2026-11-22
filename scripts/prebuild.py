@@ -32,7 +32,14 @@ def module_name(mod_path):
 
 
 def main():
-    target = os.environ.get("JNI_TARGET", "host").strip().lower() or "host"
+    mbt_target = os.environ.get("MBT_TARGET", "").strip().lower()
+    if mbt_target:
+        if not mbt_target.startswith("android"):
+            emit({"vars": {"JNI_TARGET": "inactive"}, "link_configs": []})
+            return
+        target = "android"
+    else:
+        target = os.environ.get("JNI_TARGET", "host").strip().lower() or "host"
     if os.environ.get("MOON_BACKEND", "native") not in ("native", "llvm"):
         emit({"vars": {"JNI_TARGET": target}})
         return
@@ -41,7 +48,7 @@ def main():
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     mod = module_name(os.path.join(root, "moon.mod"))
     configs = []
-    if os.path.isdir(os.path.join(root, "JniTools")):
+    if not mbt_target and os.path.isdir(os.path.join(root, "JniTools")):
         configs.append({"package": f"{mod}/JniTools", "link_flags": "-lz"})
     if target == "android":
         configs.append(
