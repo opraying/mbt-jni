@@ -1,5 +1,5 @@
 ///|
-let emit_schema : String = "9a-4"
+let emit_schema : String = "9a-5"
 
 ///|
 #borrow(path)
@@ -297,6 +297,8 @@ fn tier_pkg(pkg_name : String) -> String? {
     Some("javax/crypto")
   } else if pkg_name == "JavaxCryptoSpec" {
     Some("javax/crypto/spec")
+  } else if pkg_name == "AndroidSecurityKeystore" {
+    Some("android/security/keystore")
   } else if pkg_name == "AndroidIcuText" {
     Some("android/icu/text")
   } else if pkg_name == "AndroidIcuNumber" {
@@ -580,7 +582,7 @@ let platform_aliases : Array[String] = [
   "AndroidWindow", "AndroidWidget", "AndroidApp", "AndroidAnimation", "AndroidGraphics",
   "AndroidGraphicsFonts", "AndroidUtil", "JavaUtil", "JavaIo", "JavaNet", "JavaNio",
   "JavaNioCharset", "JavaNioFile", "JavaxNetSsl", "JavaSecurity", "JavaxCrypto",
-  "JavaxCryptoSpec", "AndroidIcuText", "AndroidIcuNumber", "OrgJson", "AndroidText",
+  "JavaxCryptoSpec", "AndroidSecurityKeystore", "AndroidIcuText", "AndroidIcuNumber", "OrgJson", "AndroidText",
   "AndroidTextStyle", "AndroidTextMethod", "AndroidGraphicsDrawable", "AndroidContentRes",
   "AndroidNet", "AndroidWebkit", "AndroidMedia", "AndroidProvider", "AndroidDatabase",
   "AndroidDatabaseSqlite",
@@ -1724,6 +1726,15 @@ fn write_moon_pkg(pkg_name : String, imports : Array[String]) -> Unit {
     jni_read_file("JavaxCrypto/hmac.mbt").length() > 0 &&
     !sorted.contains("JavaxCryptoSpec") {
     sorted.push("JavaxCryptoSpec")
+  }
+  if pkg_name == "AndroidSecurityKeystore" &&
+    jni_read_file("AndroidSecurityKeystore/keystore_ext.mbt").length() > 0 {
+    if !sorted.contains("JavaSecurity") {
+      sorted.push("JavaSecurity")
+    }
+    if !sorted.contains("JavaxCrypto") {
+      sorted.push("JavaxCrypto")
+    }
   }
   sorted.sort_by((a, b) => str_cmp(a, b))
   if imports.contains("JniRuntime") {

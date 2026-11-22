@@ -61,7 +61,7 @@ strip_pkg_prefix() {
   echo "${p}"
 }
 
-DEFAULT_GEN_PKGS=(JavaLang Android AndroidOs AndroidContent AndroidContentPm AndroidView AndroidViewAccessibility AndroidViewAnimation AndroidViewInputmethod AndroidWindow AndroidWidget AndroidApp AndroidAnimation AndroidGraphics AndroidGraphicsFonts AndroidUtil JavaUtil JavaIo JavaNet JavaNio JavaNioCharset JavaNioFile JavaxNetSsl JavaSecurity JavaxCrypto JavaxCryptoSpec AndroidIcuText AndroidIcuNumber OrgJson AndroidText AndroidTextStyle AndroidTextMethod AndroidGraphicsDrawable AndroidContentRes AndroidNet AndroidWebkit AndroidMedia AndroidProvider AndroidDatabase AndroidDatabaseSqlite)
+DEFAULT_GEN_PKGS=(JavaLang Android AndroidOs AndroidContent AndroidContentPm AndroidView AndroidViewAccessibility AndroidViewAnimation AndroidViewInputmethod AndroidWindow AndroidWidget AndroidApp AndroidAnimation AndroidGraphics AndroidGraphicsFonts AndroidUtil JavaUtil JavaIo JavaNet JavaNio JavaNioCharset JavaNioFile JavaxNetSsl JavaSecurity JavaxCrypto JavaxCryptoSpec AndroidSecurityKeystore AndroidIcuText AndroidIcuNumber OrgJson AndroidText AndroidTextStyle AndroidTextMethod AndroidGraphicsDrawable AndroidContentRes AndroidNet AndroidWebkit AndroidMedia AndroidProvider AndroidDatabase AndroidDatabaseSqlite)
 
 case "${CMD}" in
   generate)
