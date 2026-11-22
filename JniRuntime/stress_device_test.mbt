@@ -224,7 +224,7 @@ test "stress concurrent CallBox async and run_on_main" {
   let t0 = @JniRuntime.mono_ns()
   let mut i = 0
   while i < 50 {
-    @JniRuntime.run_on_main(fn() { main_ran.val = main_ran.val + 1 })
+    @JniRuntime.dispatch_main(fn() { main_ran.val = main_ran.val + 1 })
     i = i + 1
   }
   let mut spins = 0

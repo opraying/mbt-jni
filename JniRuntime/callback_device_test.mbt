@@ -180,7 +180,7 @@ test "main callback runs during callbox wait" {
   }
   let box = @JniRuntime.CallBox::new()
   let task = @JniRuntime.runnable(fn() { @JniHarness.ui_flag_set() })
-  @JniRuntime.start_async(() => {
+  @JniRuntime.run_async(() => {
     @JniHarness.mark_waiting()
     box.wait()
   })

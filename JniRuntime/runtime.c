@@ -427,6 +427,8 @@ void *jni_env_current(void) { return (void *)env_require(); }
 
 void *jni_current_env(void) { return ensure_env(jni_this()); }
 
+void *jni_ensure_env(void) { return (void *)ensure_env(jni_this()); }
+
 int32_t jni_in_native(void) { return jni_tls.env != NULL ? 1 : 0; }
 
 static int stash(jni_thread_t *t, JNIEnv *env);
@@ -2174,13 +2176,51 @@ int32_t jni_bench_static_i(void *cls, void *method) {
   return value;
 }
 
+static void jni_marker_finalize(void *p) { (void)p; }
+
+void *jni_marker_object(void) {
+  void **p = (void **)moonbit_make_external_object(jni_marker_finalize,
+                                                   sizeof(void *));
+  *p = NULL;
+  return p;
+}
+
 int32_t jni_device_test_enabled(void) { return 1; }
 
 #else
 
+#include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
+
+#include "moonbit.h"
+
+static pthread_mutex_t g_host_gil = PTHREAD_MUTEX_INITIALIZER;
+
+static void jni_marker_finalize(void *p) { (void)p; }
+
+void *jni_marker_object(void) {
+  void **p = (void **)moonbit_make_external_object(jni_marker_finalize,
+                                                   sizeof(void *));
+  *p = NULL;
+  return p;
+}
+
+void *jni_ensure_env(void) { return NULL; }
+
+int32_t jni_gil_hold(void) {
+  pthread_mutex_lock(&g_host_gil);
+  return 1;
+}
+
+void jni_gil_unhold(int32_t acquired) {
+  if (acquired) {
+    pthread_mutex_unlock(&g_host_gil);
+  }
+}
+
+void jni_gil_unhold_ptr(int32_t *acquired) { jni_gil_unhold(*acquired); }
 
 static void jni_host_only(const char *fn) {
   fprintf(stderr, "jni: %s is Android-only\n", fn);

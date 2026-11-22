@@ -105,7 +105,118 @@ pub fn runnable(f : () -> Unit) -> JObject raise JniError {
 }
 
 ///|
+/// Handle to an active event listener or callback subscription.
+/// Call `cancel()` to detach the listener (idempotent).
+pub struct Subscription {
+  priv mut cancel_fn : (() -> Unit)?
+}
+
+///|
+/// Create a `Subscription` backed by `on_cancel`.
+pub fn Subscription::new(on_cancel : () -> Unit) -> Subscription {
+  { cancel_fn: Some(on_cancel) }
+}
+
+///|
+/// Detach the underlying listener. Safe to call more than once.
+pub fn Subscription::cancel(self : Subscription) -> Unit {
+  match self.cancel_fn {
+    Some(f) => {
+      self.cancel_fn = None
+      f()
+    }
+    None => ()
+  }
+}
+
+///|
+/// True until `cancel()` has run.
+pub fn Subscription::is_active(self : Subscription) -> Bool {
+  self.cancel_fn is Some(_)
+}
+
+///|
+extern "C" fn jni_is_main_thread() -> Int = "jni_is_main_thread"
+
+///|
+/// True when running on Android's main Looper thread (or the host main thread).
+pub fn is_main_thread() -> Bool {
+  jni_is_main_thread() != 0
+}
+
+///|
+/// Zero-sized token witnessing execution on the main / UI thread.
+pub struct MainThreadMarker {
+  priv _unit : Unit
+}
+
+///|
+/// Obtain `Some(MainThreadMarker)` if and only if called on the main thread.
+pub fn MainThreadMarker::obtain() -> MainThreadMarker? {
+  if is_main_thread() {
+    Some({ _unit: () })
+  } else {
+    None
+  }
+}
+
+///|
+/// Obtain `MainThreadMarker` on the main thread or abort if called off it.
+pub fn MainThreadMarker::assert_main() -> MainThreadMarker {
+  match MainThreadMarker::obtain() {
+    Some(m) => m
+    None => abort("MainThreadMarker::assert_main called off the main thread")
+  }
+}
+
+///|
+/// Execute synchronous `f` on the main thread with a verified `MainThreadMarker`.
+pub fn[X] MainThreadMarker::run_on_main(
+  f : (MainThreadMarker) -> X raise?,
+) -> X raise? {
+  f(MainThreadMarker::assert_main())
+}
+
+///|
+/// Execute `f` on the main thread with a `MainThreadMarker` and await its result.
+/// When already on the main thread, runs synchronously; otherwise dispatches
+/// onto Android's main Looper via `dispatch_main` and suspends on `CallBox`.
+pub async fn[X] MainThreadMarker::run_on_main_async(
+  f : (MainThreadMarker) -> X raise,
+) -> X {
+  if is_main_thread() {
+    return f({ _unit: () })
+  }
+  let box = CallBox::new()
+  let slot : @ref.Ref[Result[X, Error]?] = @ref.Ref(None)
+  dispatch_main(fn() {
+    let res : Result[X, Error] = try Ok(f({ _unit: () })) catch {
+      e => Err(e)
+    }
+    slot.val = Some(res)
+    box.complete()
+    jni_async_wake()
+  })
+  box.wait()
+  match slot.val {
+    Some(Ok(v)) => v
+    Some(Err(e)) => raise e
+    None => raise Missing
+  }
+}
+
+///|
+/// Schedule `f` to run on `Handler(Looper.getMainLooper()).post(...)`.
+/// Safe from any thread; non-blocking.
+pub fn dispatch_main(f : () -> Unit) -> Unit {
+  let task = runnable(f) catch { _ => return }
+  jni_post_main(task)
+  check_jni() catch { _ => () }
+}
+
+///|
 /// `Handler(Looper.getMainLooper()).post(runnable(f))`.
+#deprecated("Use dispatch_main instead")
 pub fn run_on_main(f : () -> Unit) -> Unit raise JniError {
   let task = runnable(f)
   jni_post_main(task)
@@ -179,14 +290,21 @@ fn async_thread_main() -> Unit {
 }
 
 ///|
-/// Runs `main` on the process async thread. The thread is started once;
+/// Run `main` on the process async thread. The thread is started once;
 /// a later call is ignored, and `main` from that call does not run.
-pub fn start_async(main : async () -> Unit) -> Unit {
+pub fn run_async(main : async () -> Unit) -> Unit {
   if jni_async_claim() == 0 {
     return
   }
   parked_main.val = Some(main)
   jni_async_spawn(fn(call) { call() }, async_thread_main)
+}
+
+///|
+/// Runs `main` on the process async thread.
+#deprecated("Use run_async instead")
+pub fn start_async(main : async () -> Unit) -> Unit {
+  run_async(main)
 }
 
 ///|
@@ -251,6 +369,14 @@ extern "C" fn jni_async_spawn(
   invoke : FuncRef[(() -> Unit) -> Unit],
   closure : () -> Unit,
 ) -> Unit = "jni_async_spawn"
+
+///|
+#borrow(closure, box)
+extern "C" fn jni_async_spawn_box(
+  invoke : FuncRef[(() -> Unit) -> Unit],
+  closure : () -> Unit,
+  box : CallBox,
+) -> Unit = "jni_async_spawn_box"
 
 ///|
 extern "C" fn jni_async_loop_init() -> Unit = "jni_async_loop_init"

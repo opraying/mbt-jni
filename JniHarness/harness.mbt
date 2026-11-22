@@ -73,13 +73,9 @@ pub fn arm_on_main(f : () -> Unit) -> Unit {
 
 ///|
 fn fire_armed() -> Unit {
-  try {
-    match armed.val {
-      Some(f) => @JniRuntime.run_on_main(f)
-      None => ()
-    }
-  } catch {
-    _ => ()
+  match armed.val {
+    Some(f) => @JniRuntime.dispatch_main(f)
+    None => ()
   }
 }
 

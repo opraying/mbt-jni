@@ -58,3 +58,120 @@ pub async fn CallBox::wait(self : CallBox) -> Unit raise {
     ignore(r.read_exactly(1))
   }
 }
+
+///|
+/// Suspend the current coroutine for `ms` milliseconds.
+pub async fn sleep_ms(ms : Int) -> Unit noraise {
+  @async.sleep(ms)
+}
+
+///|
+/// Yield execution of the current coroutine to other ready tasks.
+pub async fn yield_now() -> Unit noraise {
+  @async.pause()
+}
+
+///|
+async fn[X] propagate_cancel(f : async () -> X) -> X {
+  let r : Result[X, Error] = try Ok(f()) catch { e => Err(e) }
+  if @async.is_being_cancelled() {
+    @async.pause()
+  }
+  match r {
+    Ok(v) => v
+    Err(e) => raise e
+  }
+}
+
+///|
+/// Run `f` with a timeout of `ms` milliseconds, returning `None` if cancelled by timeout.
+pub async fn[X] with_timeout_ms(ms : Int, f : async () -> X) -> X? {
+  @async.with_timeout_opt(ms, async fn() { propagate_cancel(f) })
+}
+
+///|
+/// Run `f` with a timeout of `ms` milliseconds, raising `JniError` (`is_timeout()`)
+/// if the deadline expires. Other `JniError`s propagate unchanged.
+pub async fn[X] with_timeout(ms : Int, f : async () -> X) -> X raise JniError {
+  let r = @async.with_timeout_opt(ms, async fn() { propagate_cancel(f) }) catch {
+    e => {
+      if @async.is_being_cancelled() {
+        @async.pause()
+      }
+      match e {
+        Exception(ex) => raise Exception(ex)
+        Missing => raise Missing
+        _ => raise Missing
+      }
+    }
+  }
+  match r {
+    Some(x) => x
+    None => raise JniError::timeout()
+  }
+}
+
+///|
+/// Run all async tasks concurrently (optionally bounded by `max_concurrent`)
+/// and collect results in order.
+pub async fn[X] all_async(
+  tasks : ArrayView[async () -> X],
+  max_concurrent? : Int,
+) -> Array[X] {
+  let wrapped : Array[async () -> X] = Array::makei(tasks.length(), fn(i) {
+    let f = tasks[i]
+    async fn() { propagate_cancel(f) }
+  })
+  @async.all(wrapped[:], max_concurrent?)
+}
+
+///|
+/// Run async tasks concurrently and return the first successful result,
+/// cancelling remaining tasks.
+pub async fn[X] any_async(
+  tasks : ArrayView[async () -> X],
+  max_concurrent? : Int,
+  allow_failure~ : Bool = false,
+) -> X {
+  let wrapped : Array[async () -> X] = Array::makei(tasks.length(), fn(i) {
+    let f = tasks[i]
+    async fn() { propagate_cancel(f) }
+  })
+  @async.any(wrapped[:], max_concurrent?, allow_failure~)
+}
+
+///|
+/// Run blocking `f` on a worker thread (JVM attaches automatically and releases
+/// the GIL per JNI call), suspending the current `@async` task via `CallBox`.
+pub async fn[T] run_blocking(
+  f : () -> T raise JniError,
+) -> T raise JniError {
+  let box = CallBox::new()
+  let slot : @ref.Ref[Result[T, JniError]?] = @ref.Ref(None)
+  jni_async_spawn_box(
+    fn(call) { call() },
+    fn() {
+      let res : Result[T, JniError] = try Ok(f()) catch { e => Err(e) }
+      slot.val = Some(res)
+    },
+    box,
+  )
+  box.wait() catch {
+    e => {
+      if @async.is_being_cancelled() {
+        @async.pause()
+        raise JniError::cancelled()
+      }
+      match e {
+        Exception(ex) => raise Exception(ex)
+        Missing => raise Missing
+        _ => raise Missing
+      }
+    }
+  }
+  match slot.val {
+    Some(Ok(v)) => v
+    Some(Err(e)) => raise e
+    None => raise Missing
+  }
+}

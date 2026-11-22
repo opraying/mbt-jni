@@ -18,7 +18,7 @@ test "ui callbacks wait on the gil while async computes" {
   let sink = @ref.Ref(0)
   @JniRuntime.gil_wait_reset()
   @JniRuntime.gil_wait_arm(true)
-  @JniRuntime.start_async(fn() {
+  @JniRuntime.run_async(fn() {
     let mut round = 0
     let mut acc = 0
     while round < 4 {
@@ -33,7 +33,7 @@ test "ui callbacks wait on the gil while async computes" {
   while posted < 40 && done.val == 0 {
     @JniRuntime.gil_ping()
     if posted % 8 == 0 {
-      @JniRuntime.run_on_main(fn() { () })
+      @JniRuntime.dispatch_main(fn() { () })
     }
     posted = posted + 1
   }

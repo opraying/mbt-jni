@@ -45,6 +45,10 @@ void jni_note_raise(uint16_t *text) {
 
 extern void jni_gil_source_inc(void);
 extern void jni_gil_source_dec(void);
+extern int32_t jni_gil_hold(void);
+extern void jni_gil_unhold(int32_t acquired);
+extern void *jni_call_box_retain_state(void *p);
+extern void jni_call_box_complete_state(void *raw_st);
 
 int64_t jni_pin_handler(jni_invoke_fn invoke, void *closure) {
   jni_handler_t *handler = (jni_handler_t *)malloc(sizeof(jni_handler_t));
@@ -76,28 +80,57 @@ static void release_handler(int64_t bits) {
 }
 
 static int32_t g_async_claimed;
-static jni_fire_fn g_async_body;
-static void *g_async_body_cl;
+
+typedef struct {
+  jni_fire_fn invoke;
+  void *closure;
+  void *box_state;
+} jni_spawn_ctx_t;
 
 int32_t jni_async_claim(void) {
   return __sync_bool_compare_and_swap(&g_async_claimed, 0, 1) ? 1 : 0;
 }
 
-static void *async_spawn_thread(void *ignored);
+static void *async_spawn_thread(void *arg);
+void jni_async_wake(void);
 
-void jni_async_spawn(jni_fire_fn invoke, void *closure) {
+static void spawn_with_state(jni_fire_fn invoke, void *closure, void *box_state) {
   pthread_t thread;
+  jni_spawn_ctx_t *ctx = (jni_spawn_ctx_t *)malloc(sizeof(jni_spawn_ctx_t));
+  if (ctx == NULL) {
+    if (box_state != NULL) {
+      jni_call_box_complete_state(box_state);
+    }
+    return;
+  }
   if (closure != NULL) {
     moonbit_incref(closure);
   }
-  g_async_body = invoke;
-  g_async_body_cl = closure;
+  ctx->invoke = invoke;
+  ctx->closure = closure;
+  ctx->box_state = box_state;
   jni_gil_source_inc();
-  if (pthread_create(&thread, NULL, async_spawn_thread, NULL) == 0) {
+  if (pthread_create(&thread, NULL, async_spawn_thread, ctx) == 0) {
     pthread_detach(thread);
   } else {
+    if (closure != NULL) {
+      moonbit_decref(closure);
+    }
+    free(ctx);
     jni_gil_source_dec();
+    if (box_state != NULL) {
+      jni_call_box_complete_state(box_state);
+    }
   }
+}
+
+void jni_async_spawn(jni_fire_fn invoke, void *closure) {
+  spawn_with_state(invoke, closure, NULL);
+}
+
+void jni_async_spawn_box(jni_fire_fn invoke, void *closure, void *box) {
+  void *st = jni_call_box_retain_state(box);
+  spawn_with_state(invoke, closure, st);
 }
 
 static int g_wake_pipe[2];
@@ -474,6 +507,9 @@ static void weak_finalize(void *p) {
     return;
   }
   env = (JNIEnv *)jni_current_env();
+  if (env == NULL) {
+    env = (JNIEnv *)jni_ensure_env();
+  }
   if (env != NULL) {
     (*env)->DeleteWeakGlobalRef(env, weak->ref);
   }
@@ -494,7 +530,7 @@ void *jni_weak_new(void *obj) {
   if (ref == NULL) {
     return NULL;
   }
-  weak = (jni_weak_t *)moonbit_make_external_object(weak_finalize, sizeof(jweak));
+  weak = (jni_weak_t *)moonbit_make_external_object(weak_finalize, sizeof(jni_weak_t));
   weak->ref = ref;
   return weak;
 }
@@ -532,14 +568,78 @@ void *jni_weak_upgrade(void *weak_obj) {
   return jni_promote(env, local);
 }
 
-static void *async_spawn_thread(void *ignored) {
-  (void)ignored;
+int32_t jni_is_main_thread(void) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jclass looper_cls;
+  jmethodID my_looper;
+  jmethodID main_looper;
+  jobject cur;
+  jobject main_obj;
+  int same = 0;
+  if (env == NULL) {
+    return 0;
+  }
+  looper_cls = (*env)->FindClass(env, "android/os/Looper");
+  if (looper_cls == NULL) {
+    if ((*env)->ExceptionCheck(env)) {
+      (*env)->ExceptionClear(env);
+    }
+    return 0;
+  }
+  my_looper = (*env)->GetStaticMethodID(env, looper_cls, "myLooper",
+                                        "()Landroid/os/Looper;");
+  main_looper = (*env)->GetStaticMethodID(env, looper_cls, "getMainLooper",
+                                          "()Landroid/os/Looper;");
+  if (my_looper != NULL && main_looper != NULL) {
+    cur = (*env)->CallStaticObjectMethod(env, looper_cls, my_looper);
+    main_obj = (*env)->CallStaticObjectMethod(env, looper_cls, main_looper);
+    if ((*env)->ExceptionCheck(env)) {
+      (*env)->ExceptionClear(env);
+    } else {
+      same = (cur != NULL && main_obj != NULL &&
+              (*env)->IsSameObject(env, cur, main_obj))
+                 ? 1
+                 : 0;
+    }
+    if (cur != NULL) {
+      (*env)->DeleteLocalRef(env, cur);
+    }
+    if (main_obj != NULL) {
+      (*env)->DeleteLocalRef(env, main_obj);
+    }
+  } else if ((*env)->ExceptionCheck(env)) {
+    (*env)->ExceptionClear(env);
+  }
+  (*env)->DeleteLocalRef(env, looper_cls);
+  return same;
+}
+
+static void *async_spawn_thread(void *arg) {
+  jni_spawn_ctx_t *ctx = (jni_spawn_ctx_t *)arg;
+  jni_fire_fn invoke;
+  void *closure;
+  void *box_state;
+  if (ctx == NULL) {
+    return NULL;
+  }
+  invoke = ctx->invoke;
+  closure = ctx->closure;
+  box_state = ctx->box_state;
+  free(ctx);
   {
     JNI_GIL_HOLD_SCOPE;
-    if (g_async_body != NULL) {
-      g_async_body(g_async_body_cl);
+    if (invoke != NULL) {
+      invoke(closure);
+    }
+    if (closure != NULL) {
+      moonbit_decref(closure);
     }
   }
+  if (box_state != NULL) {
+    jni_call_box_complete_state(box_state);
+    jni_async_wake();
+  }
+  jni_gil_source_dec();
   return NULL;
 }
 
@@ -593,11 +693,44 @@ int32_t jni_weak_cleared(void *weak) {
   return 1;
 }
 
-static void *async_spawn_thread(void *ignored) {
-  (void)ignored;
-  if (g_async_body != NULL) {
-    g_async_body(g_async_body_cl);
+#if defined(__APPLE__)
+int32_t jni_is_main_thread(void) { return pthread_main_np() != 0 ? 1 : 0; }
+#else
+static pthread_t g_host_main_thread;
+__attribute__((constructor)) static void jni_capture_host_main(void) {
+  g_host_main_thread = pthread_self();
+}
+int32_t jni_is_main_thread(void) {
+  return pthread_equal(pthread_self(), g_host_main_thread) ? 1 : 0;
+}
+#endif
+
+static void *async_spawn_thread(void *arg) {
+  jni_spawn_ctx_t *ctx = (jni_spawn_ctx_t *)arg;
+  jni_fire_fn invoke;
+  void *closure;
+  void *box_state;
+  int32_t gil_acq;
+  if (ctx == NULL) {
+    return NULL;
   }
+  invoke = ctx->invoke;
+  closure = ctx->closure;
+  box_state = ctx->box_state;
+  free(ctx);
+  gil_acq = jni_gil_hold();
+  if (invoke != NULL) {
+    invoke(closure);
+  }
+  if (closure != NULL) {
+    moonbit_decref(closure);
+  }
+  jni_gil_unhold(gil_acq);
+  if (box_state != NULL) {
+    jni_call_box_complete_state(box_state);
+    jni_async_wake();
+  }
+  jni_gil_source_dec();
   return NULL;
 }
 

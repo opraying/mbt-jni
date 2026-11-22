@@ -46,16 +46,47 @@ pub(all) suberror JniError {
 }
 
 ///|
+extern "C" fn jni_marker_object() -> JObject = "jni_marker_object"
+
+///|
+let timeout_marker : JObject = jni_marker_object()
+
+///|
+let cancelled_marker : JObject = jni_marker_object()
+
+///|
+fn is_host_marker(obj : JObject) -> Bool {
+  physical_equal(obj, timeout_marker) || physical_equal(obj, cancelled_marker)
+}
+
+///|
+/// A `JniError` indicating an operation timed out (`is_timeout()`).
+pub fn JniError::timeout() -> JniError {
+  Exception(timeout_marker)
+}
+
+///|
+/// A `JniError` indicating an async task was cancelled (`is_cancelled()`).
+pub fn JniError::cancelled() -> JniError {
+  Exception(cancelled_marker)
+}
+
+///|
 /// `Exception` prints the throwable's `Throwable.toString()`, for example
 /// `java.io.IOException: disk full`. `Missing` prints `JniError.Missing`.
 /// Printing calls into the JVM, so it needs a JNI-attached thread; when
 /// `toString()` is unavailable it falls back to `JniError.Exception`.
 pub impl Show for JniError with output(self, logger) {
   match self {
-    Exception(ex) => {
-      let msg = ex.to_string()
-      logger.write_string(if msg == "" { "JniError.Exception" } else { msg })
-    }
+    Exception(ex) =>
+      if physical_equal(ex, timeout_marker) {
+        logger.write_string("JniError: timed out")
+      } else if physical_equal(ex, cancelled_marker) {
+        logger.write_string("JniError: cancelled")
+      } else {
+        let msg = ex.to_string()
+        logger.write_string(if msg == "" { "JniError.Exception" } else { msg })
+      }
     Missing => logger.write_string("JniError.Missing")
   }
 }
@@ -68,7 +99,12 @@ pub extend JniError with Show::{output, to_string}
 /// (`IsSameObject`); `Missing` equals `Missing`.
 pub impl Eq for JniError with equal(self, other) {
   match (self, other) {
-    (Exception(a), Exception(b)) => a == b
+    (Exception(a), Exception(b)) =>
+      if is_host_marker(a) || is_host_marker(b) {
+        physical_equal(a, b)
+      } else {
+        a == b
+      }
     (Missing, Missing) => true
     _ => false
   }
@@ -80,7 +116,14 @@ pub extend JniError with Eq::{equal, not_equal}
 ///|
 pub impl Debug for JniError with to_repr(self) {
   match self {
-    Exception(ex) => Repr::opaque_("JniError.Exception", Repr::literal(ex.to_string()))
+    Exception(ex) =>
+      if physical_equal(ex, timeout_marker) {
+        Repr::opaque_("JniError.Exception", Repr::literal("timed out"))
+      } else if physical_equal(ex, cancelled_marker) {
+        Repr::opaque_("JniError.Exception", Repr::literal("cancelled"))
+      } else {
+        Repr::opaque_("JniError.Exception", Repr::literal(ex.to_string()))
+      }
     Missing => Repr::literal("JniError.Missing")
   }
 }
@@ -153,10 +196,10 @@ let err_print_writer_flush_cell : MemberCell = MemberCell::make(
 )
 
 ///|
-/// The underlying Java `Throwable`, or `None` for `Missing`.
+/// The underlying Java `Throwable`, or `None` for `Missing` / host markers.
 pub fn JniError::throwable(self : JniError) -> JObject? {
   match self {
-    Exception(ex) => Some(ex)
+    Exception(ex) => if is_host_marker(ex) { None } else { Some(ex) }
     Missing => None
   }
 }
@@ -166,28 +209,107 @@ pub fn JniError::throwable(self : JniError) -> JObject? {
 pub fn JniError::message(self : JniError) -> String {
   match self {
     Exception(ex) =>
-      match err_get_message_cell.invoke_string(ex, Args::make(0)) {
-        Some(s) => s
-        None => ""
+      if physical_equal(ex, timeout_marker) {
+        "timed out"
+      } else if physical_equal(ex, cancelled_marker) {
+        "cancelled"
+      } else {
+        match err_get_message_cell.invoke_string(ex, Args::make(0)) {
+          Some(s) => s
+          None => ""
+        }
       }
     Missing => ""
   }
 }
 
 ///|
-/// `Throwable.getClass().getName()`, or `""` for `Missing`.
+/// `Throwable.getClass().getName()`, or `""` for `Missing` / host markers.
 pub fn JniError::class_name(self : JniError) -> String {
   match self {
     Exception(ex) =>
-      match err_object_get_class_cell.invoke_obj(ex, Args::make(0)) {
-        Some(cls) =>
-          match err_class_get_name_cell.invoke_string(cls, Args::make(0)) {
-            Some(name) => name
-            None => ""
-          }
-        None => ""
+      if is_host_marker(ex) {
+        ""
+      } else {
+        match err_object_get_class_cell.invoke_obj(ex, Args::make(0)) {
+          Some(cls) =>
+            match err_class_get_name_cell.invoke_string(cls, Args::make(0)) {
+              Some(name) => name
+              None => ""
+            }
+          None => ""
+        }
       }
     Missing => ""
+  }
+}
+
+///|
+/// Error domain: Java exception class name for `Exception`, or `"jni"` for
+/// `Missing` and host errors.
+pub fn JniError::domain(self : JniError) -> String {
+  match self {
+    Exception(ex) =>
+      if is_host_marker(ex) {
+        "jni"
+      } else {
+        let cls = self.class_name()
+        if cls == "" { "jni" } else { cls }
+      }
+    Missing => "jni"
+  }
+}
+
+///|
+/// Numeric error code (`0` for JNI exceptions and runtime errors).
+pub fn JniError::code(self : JniError) -> Int {
+  ignore(self)
+  0
+}
+
+///|
+/// True when `self` came from a `@JniRuntime.require_api` guard failure
+/// (`UnsupportedOperationException` tagged by `require_api`).
+pub fn JniError::is_unavailable(self : JniError) -> Bool {
+  match self {
+    Exception(ex) =>
+      if is_host_marker(ex) {
+        false
+      } else if is_tagged_unavailable(ex) {
+        true
+      } else {
+        self.is_instance(b"java/lang/UnsupportedOperationException") &&
+        self.message().has_prefix("requires API ")
+      }
+    Missing => false
+  }
+}
+
+///|
+/// True for `TimeoutException`, `SocketTimeoutException`, or a `with_timeout` error.
+pub fn JniError::is_timeout(self : JniError) -> Bool {
+  match self {
+    Exception(ex) =>
+      physical_equal(ex, timeout_marker) ||
+      (
+        !is_host_marker(ex) &&
+        (
+          self.is_instance(b"java/util/concurrent/TimeoutException") ||
+          self.is_instance(b"java/net/SocketTimeoutException")
+        )
+      )
+    Missing => false
+  }
+}
+
+///|
+/// True for `CancellationException` or a cancelled MoonBit async task error.
+pub fn JniError::is_cancelled(self : JniError) -> Bool {
+  match self {
+    Exception(ex) =>
+      physical_equal(ex, cancelled_marker) ||
+      (!is_host_marker(ex) && self.is_instance(b"java/util/concurrent/CancellationException"))
+    Missing => false
   }
 }
 
@@ -196,7 +318,10 @@ pub fn JniError::class_name(self : JniError) -> String {
 pub fn JniError::stack_trace(self : JniError) -> String {
   match self {
     Exception(ex) =>
-      match err_string_writer_init_cell.invoke_new(Args::make(0)) {
+      if is_host_marker(ex) {
+        ""
+      } else {
+        match err_string_writer_init_cell.invoke_new(Args::make(0)) {
         None => ""
         Some(sw) => {
           let pw_args = err_print_writer_init_cell.borrow_args(1)
@@ -225,6 +350,7 @@ pub fn JniError::stack_trace(self : JniError) -> String {
           }
         }
       }
+      }
     Missing => ""
   }
 }
@@ -234,7 +360,7 @@ pub fn JniError::stack_trace(self : JniError) -> String {
 /// (JNI internal name such as `b"java/lang/IllegalArgumentException"`).
 pub fn JniError::is_instance(self : JniError, class_name : Bytes) -> Bool {
   match self {
-    Exception(ex) => jni_is_instance(ex, class_name) != 0
+    Exception(ex) => !is_host_marker(ex) && jni_is_instance(ex, class_name) != 0
     Missing => false
   }
 }
@@ -399,6 +525,40 @@ pub fn abort_null() -> Unit {
 
 ///|
 extern "C" fn jni_abort_null() -> Unit = "jni_abort_null"
+
+///|
+/// Typed weak reference over a `JavaObject` (`JWeak`).
+pub struct WeakRef[T] {
+  priv weak : JWeak
+  /// Phantom slot carrying `T`; always `None`.
+  priv tag : T?
+}
+
+///|
+/// Create a typed weak reference to `obj`.
+pub fn[T : JavaObject] WeakRef::new(obj : T) -> WeakRef[T] {
+  { weak: JWeak::new(obj.as_jobject()), tag: None }
+}
+
+///|
+/// Upgrade to a strong `T`, or `None` once collected (or on host without a JVM).
+pub fn[T : JavaObject] WeakRef::get(self : WeakRef[T]) -> T? {
+  let { weak, tag: _ } = self
+  if weak_cleared(weak) {
+    return None
+  }
+  match weak.upgrade() {
+    Some(obj) => Some(T::from_jobject(obj))
+    None => None
+  }
+}
+
+///|
+/// True once the referent has been collected (or on host without a JVM).
+pub fn[T] WeakRef::is_cleared(self : WeakRef[T]) -> Bool {
+  let { weak, tag: _ } = self
+  weak_cleared(weak)
+}
 
 ///|
 /// Raise if the last trampoline left a pending exception or failed.

@@ -30,7 +30,7 @@ test "lifecycle callbacks run in order and drop the closure" {
   )
   let done = @ref.Ref(0)
   let failed = @ref.Ref(0)
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     let ctor = @JniRuntime.MemberCell::make(
       b"mbt/runtime/MbtActivity",
       b"<init>",
@@ -98,7 +98,7 @@ test "base adapter getView runs for a 10000-row list" {
   let done = @ref.Ref(0)
   let failed = @ref.Ref(0)
   let rows = @ref.Ref(0)
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     let activity_m = @JniRuntime.lookup_member(
       b"research/mbt/testharness/Probe",
       b"activity",
@@ -324,7 +324,7 @@ test "MbtActivity back interception, config, new callbacks, and >32 adapters" {
   )
   let done = @ref.Ref(0)
   let failed = @ref.Ref(0)
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     let ctor = @JniRuntime.MemberCell::make(
       b"mbt/runtime/MbtActivity",
       b"<init>",

@@ -40,6 +40,38 @@ let m_unsupported_new : MemberCell = MemberCell::make(
 )
 
 ///|
+let unavailable_refs : Array[JWeak] = []
+
+///|
+fn tag_unavailable(ex : JObject) -> Unit {
+  let mut i = unavailable_refs.length() - 1
+  while i >= 0 {
+    if weak_cleared(unavailable_refs[i]) {
+      ignore(unavailable_refs.remove(i))
+    }
+    i = i - 1
+  }
+  unavailable_refs.push(JWeak::new(ex))
+}
+
+///|
+fn is_tagged_unavailable(ex : JObject) -> Bool {
+  let mut found = false
+  let mut i = unavailable_refs.length() - 1
+  while i >= 0 {
+    match unavailable_refs[i].upgrade() {
+      Some(obj) =>
+        if obj == ex {
+          found = true
+        }
+      None => ignore(unavailable_refs.remove(i))
+    }
+    i = i - 1
+  }
+  found
+}
+
+///|
 fn api_error(level : Int, have : Int) -> JniError {
   let text = "requires API \{level}, device is \{have}"
   match jstring(text) {
@@ -51,7 +83,10 @@ fn api_error(level : Int, have : Int) -> JniError {
       m_unsupported_new.release_args()
       keepalive(msg)
       match made {
-        Some(ex) => Exception(ex)
+        Some(ex) => {
+          tag_unavailable(ex)
+          Exception(ex)
+        }
         None => Missing
       }
     }

@@ -39,6 +39,14 @@ let m_future_done : MemberCell = MemberCell::make(
 )
 
 ///|
+let m_future_cancel : MemberCell = MemberCell::make(
+  b"java/util/concurrent/Future",
+  b"cancel",
+  b"(Z)Z",
+  false,
+)
+
+///|
 let m_time_unit : MemberCell = MemberCell::make(
   b"java/util/concurrent/TimeUnit",
   b"valueOf",
@@ -129,9 +137,19 @@ pub fn future_get(future : JObject, timeout_ms : Int64) -> JObject? raise JniErr
 
 ///|
 /// Suspend this `@async` task until `future` completes, then `future_get` it.
+/// Cancelling the MoonBit task cancels the underlying Java `Future(true)`.
 pub async fn future_await(future : JObject) -> JObject? raise {
   let box = CallBox::new()
   future_on_done(future, () => box.complete())
+  defer {
+    if !box.is_ready() && @async.is_being_cancelled() {
+      let args = m_future_cancel.borrow_args(1)
+      args.set_bool(0, true)
+      ignore(m_future_cancel.invoke_bool(future, args))
+      m_future_cancel.release_args()
+      check_jni() catch { _ => () }
+    }
+  }
   box.wait()
   future_get(future, 0L)
 }

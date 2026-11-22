@@ -48,6 +48,7 @@ void jni_gil_unhold_ptr(int32_t *acquired);
 void jni_leave_native(void);
 void jni_capture_exception(void *env);
 void *jni_current_env(void);
+void *jni_ensure_env(void);
 int32_t jni_in_native(void);
 void *jni_app_loader(void);
 /* One class lookup for every C file; see runtime.c. Local ref or NULL. */
