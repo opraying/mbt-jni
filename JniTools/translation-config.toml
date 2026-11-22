@@ -67,6 +67,16 @@ class = []
 "android/net/Uri fromParts (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri;" = true
 "android/widget/Toast makeText (Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;" = true
 "android/widget/Toast makeText (Landroid/content/Context;II)Landroid/widget/Toast;" = true
+"java/net/URL openConnection ()Ljava/net/URLConnection;" = true
+"java/net/URL openStream ()Ljava/io/InputStream;" = true
+"java/net/URLConnection getInputStream ()Ljava/io/InputStream;" = true
+"java/net/URLConnection getOutputStream ()Ljava/io/OutputStream;" = true
+"java/io/InputStream readAllBytes ()[B" = true
+"java/nio/file/Files readAllBytes (Ljava/nio/file/Path;)[B" = true
+"java/nio/file/Path of (Ljava/net/URI;)Ljava/nio/file/Path;" = true
+"java/nio/file/Path of (Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;" = true
+"java/nio/file/Paths get (Ljava/net/URI;)Ljava/nio/file/Path;" = true
+"java/nio/file/Paths get (Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;" = true
 
 
 # Pin the bare method name to the most common overload instead of the
@@ -76,6 +86,17 @@ class = []
 [overload]
 "android/content/Intent putExtra (Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;" = "put_extra"
 "android/widget/TextView setTextColor (I)V" = "set_text_color"
+"android/widget/TextView setTextAppearance (I)V" = "set_text_appearance"
+"android/widget/TextView onTextChanged (Ljava/lang/CharSequence;III)V" = "on_text_changed_hook"
+"android/widget/LinearLayout$LayoutParams <init> (II)V" = "new"
+"android/widget/LinearLayout$LayoutParams <init> (Landroid/view/ViewGroup$LayoutParams;)V" = "new_view_group_params"
+"android/widget/FrameLayout$LayoutParams <init> (II)V" = "new"
+"android/widget/FrameLayout$LayoutParams <init> (Landroid/view/ViewGroup$LayoutParams;)V" = "new_view_group_params"
+"android/view/ViewGroup$LayoutParams <init> (II)V" = "new"
+"android/view/ViewGroup$MarginLayoutParams <init> (II)V" = "new"
+"android/view/ViewGroup$MarginLayoutParams <init> (Landroid/view/ViewGroup$LayoutParams;)V" = "new_view_group_params"
+"android/widget/RelativeLayout$LayoutParams <init> (II)V" = "new"
+"android/widget/RelativeLayout$LayoutParams <init> (Landroid/view/ViewGroup$LayoutParams;)V" = "new_view_group_params"
 "android/view/LayoutInflater inflate (ILandroid/view/ViewGroup;)Landroid/view/View;" = "inflate"
 "android/content/ContentValues put (Ljava/lang/String;Ljava/lang/String;)V" = "put"
 

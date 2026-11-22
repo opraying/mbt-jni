@@ -560,25 +560,25 @@ test "typed emit of TextView, View, Intent, and String" {
         ["<init>", "setText", "getText", "setTextSize", "setTextAppearance", "setTextColor", "append", "measure", "getAutoSizeMaxTextSize", "getUseBoundsForWidth"],
       )
       assert_true(text.contains("pub fn[T : @JavaLang.ToCharSequence] TextView::set_text(self : TextView, text : T) -> Unit"))
-      assert_true(text.contains("pub fn TextView::get_text(self : TextView) -> @JavaLang.CharSequence?"))
+      assert_true(text.contains("pub fn TextView::text(self : TextView) -> @JavaLang.CharSequence?"))
       assert_true(text.contains("pub fn TextView::measure(self : TextView, width_measure_spec : Int, height_measure_spec : Int) -> Unit"))
-      assert_true(text.contains("/// since: 26"))
+      assert_true(!(text.contains("/// since: 26")))
       // API 26 is below min_sdk 33: no probe, no guard.
-      assert_true(!(text.contains("get_auto_size_max_text_size_available")))
+      assert_true(!(text.contains("auto_size_max_text_size_available")))
       // API 35 is above it: doc line, raise, and the require_api guard.
       assert_true(
         text.contains(
-          "/// Since API 35 (minSdk 33): raises `JniError` on older devices; `@JniRuntime.api_available(35)` (or the `_available()` companion) checks first.",
+          "/// Since: Android 15 (API 35) (floor API 33); older devices raise JniError (is_unavailable()).",
         ),
       )
       assert_true(
         text.contains(
-          "pub fn TextView::get_use_bounds_for_width_available() -> Bool {\n  @JniRuntime.api_available(35)\n}",
+          "pub fn TextView::use_bounds_for_width_available() -> Bool {\n  @JniRuntime.api_available(35)\n}",
         ),
       )
       assert_true(
         text.contains(
-          "pub fn TextView::get_use_bounds_for_width(self : TextView) -> Bool raise @JniRuntime.JniError {\n  @JniRuntime.require_api(35)\n",
+          "pub fn TextView::use_bounds_for_width(self : TextView) -> Bool raise @JniRuntime.JniError {\n  @JniRuntime.require_api(35)\n",
         ),
       )
       assert_true(text.contains("as_jobject()"))
@@ -690,8 +690,35 @@ test "members above min_sdk get a Since API line and a require_api guard" {
   write_since_api(buf, 34, 0, 33)
   assert_eq(
     buf.to_string(),
-    "/// Since API 34 (minSdk 33): raises `JniError` on older devices; `@JniRuntime.api_available(34)` (or the `_available()` companion) checks first.\n",
+    "/// Since: Android 14 (API 34) (floor API 33); older devices raise JniError (is_unavailable()).\n",
   )
   assert_eq(probe_expr(35, 0, 33, "reflect"), "@JniRuntime.api_available(35)")
   assert_eq(probe_expr(21, 30, 33, "reflect"), "reflect")
+}
+
+///|
+test "J4 and J8: zero-arg getters drop get_ safely and acronyms collapse" {
+  assert_eq(ident_token("JSONObject"), "json_object")
+  assert_eq(ident_token("URL"), "url")
+  assert_eq(ident_token("IOException"), "io_exception")
+  assert_eq(ident_token("SQLiteDatabase"), "sq_lite_database")
+  assert_eq(ident_token("Build$VERSION"), "build_version")
+
+  let methods = [
+    rich_at("demo/Box", "getText", "()Ljava/lang/String;", 1),
+    rich_at("demo/Box", "getText", "(I)Ljava/lang/String;", 1),
+    rich_at("demo/Box", "getType", "()I", 1),
+    rich_at("demo/Box", "getCast", "()I", 1),
+    rich_at("demo/Box", "getIsReady", "()Z", 1),
+    rich_at("demo/Box", "getFoo", "()I", 1),
+    rich_at("demo/Box", "foo", "(I)V", 1),
+  ]
+  let named = name_overloads(methods, TransConfig::empty())
+  assert_eq(named[0].moon_name, "text")
+  assert_eq(named[1].moon_name, "get_text")
+  assert_eq(named[2].moon_name, "get_type")
+  assert_eq(named[3].moon_name, "get_cast")
+  assert_eq(named[4].moon_name, "get_is_ready")
+  assert_eq(named[5].moon_name, "get_foo")
+  assert_eq(named[6].moon_name, "foo")
 }

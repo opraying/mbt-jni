@@ -41,8 +41,85 @@ pub fn name_overloads(methods : Array[RichMethod], config : TransConfig) -> Arra
     assign_group(named, buckets[g].1)
     g = g + 1
   }
+  drop_get_prefixes(named, buckets)
   disambiguate(named)
   named
+}
+
+///|
+fn can_strip_getter(meth : RichMethod) -> String? {
+  if meth.is_ctor || meth.pinned || arg_count(meth.descriptor) != 0 {
+    return None
+  }
+  let bare = snake(meth.name)
+  if !starts_with(bare, "get_") || bare.length() <= 4 {
+    return None
+  }
+  let stripped = slice_between(bare, 4, bare.length())
+  if is_moon_keyword(stripped) ||
+    stripped == "cast" ||
+    stripped == "new" ||
+    stripped == "from_jobject" ||
+    stripped == "static_class_name" ||
+    stripped == "to_repr" ||
+    starts_with(stripped, "as_") ||
+    starts_with(stripped, "set_") ||
+    starts_with(stripped, "is_") ||
+    starts_with(stripped, "has_") ||
+    starts_with(stripped, "can_") {
+    return None
+  }
+  let chars = stripped.to_array()
+  if chars.length() == 0 || (chars[0] >= '0' && chars[0] <= '9') {
+    return None
+  }
+  Some(stripped)
+}
+
+///|
+fn drop_get_prefixes(
+  methods : Array[RichMethod],
+  buckets : Array[(String, Array[Int])],
+) -> Unit {
+  let cands : Array[String?] = Array::make(methods.length(), None)
+  let cand_counts = @hashmap.HashMap::HashMap([])
+  let taken = @hashmap.HashMap::HashMap([])
+  let mut i = 0
+  while i < methods.length() {
+    match can_strip_getter(methods[i]) {
+      Some(stripped) => {
+        cands[i] = Some(stripped)
+        cand_counts.set(stripped, cand_counts.get(stripped).unwrap_or(0) + 1)
+      }
+      None => taken.set(methods[i].moon_name, 1)
+    }
+    i = i + 1
+  }
+  let mut g = 0
+  while g < buckets.length() {
+    let idxs = buckets[g].1
+    let mut stripped_any = false
+    let mut j = 0
+    while j < idxs.length() {
+      let at = idxs[j]
+      match cands[at] {
+        Some(stripped) =>
+          if taken.get(stripped) is None &&
+            cand_counts.get(stripped).unwrap_or(0) == 1 {
+            methods[at].moon_name = sanitize_moon(stripped)
+            methods[at].pinned = true
+            taken.set(stripped, 1)
+            stripped_any = true
+          }
+        None => ()
+      }
+      j = j + 1
+    }
+    if stripped_any && idxs.length() > 1 {
+      assign_group(methods, idxs)
+    }
+    g = g + 1
+  }
 }
 
 ///|
@@ -332,7 +409,10 @@ fn ident_token(name : String) -> String {
         prev_break = true
       }
     } else if c >= 'A' && c <= 'Z' {
-      if !prev_break {
+      let prev_lower = i > 0 && chars[i - 1] >= 'a' && chars[i - 1] <= 'z'
+      let next_lower = i + 1 < chars.length() && chars[i + 1] >= 'a' && chars[i + 1] <= 'z'
+      let prev_upper = i > 0 && chars[i - 1] >= 'A' && chars[i - 1] <= 'Z'
+      if !prev_break && (prev_lower || (prev_upper && next_lower)) {
         buf.write_char('_')
       }
       match (c.to_int() + 32).to_char() {

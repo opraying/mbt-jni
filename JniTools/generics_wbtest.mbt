@@ -98,7 +98,7 @@ test "fluent builders and inherited non-null pins" {
       assert_true(builder.contains("AlertDialog_Builder::create(self : AlertDialog_Builder) -> AlertDialog {"))
       // `[nonnull]` on `Context.getResources` reaches `ContextWrapper`'s override.
       let activity = emit_declared(index, api, "android/app/Activity", config, ParamIndex::empty())
-      assert_true(activity.contains("Activity::get_resources(self : Activity) -> @AndroidContentRes.Resources {"))
+      assert_true(activity.contains("Activity::resources(self : Activity) -> @AndroidContentRes.Resources {"))
       let inflater = emit_declared(index, api, "android/view/LayoutInflater", config, ParamIndex::empty())
       assert_true(inflater.contains("LayoutInflater::inflate(self : LayoutInflater, resource : Int, root : T?) -> View?"))
     }

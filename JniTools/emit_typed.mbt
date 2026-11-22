@@ -642,7 +642,7 @@ fn emit_forward(
           }
           let buf = StringBuilder()
           write_javadoc(buf, pnames.doc(meth.declared, meth.name, meth.descriptor))
-          write_member_docs(buf, meth.since, meth.removed, meth.signature)
+          write_member_docs(buf, meth.since, meth.removed, meth.signature, config.min_sdk)
           write_since_api(buf, meth.since, meth.removed, config.min_sdk)
           write_docs_link(buf, meth.declared, anchor)
           buf.write_string(
@@ -773,7 +773,8 @@ fn emit_ir(
   let pkg = binary_package(ir.binary)
   if !only_named {
     write_javadoc(buf, pnames.class_doc(ir.binary))
-    write_member_docs(buf, ir.since, ir.removed, ir.signature)
+    write_member_docs(buf, ir.since, ir.removed, ir.signature, config.min_sdk)
+    write_since_api(buf, ir.since, ir.removed, config.min_sdk)
     write_docs_link(buf, ir.binary, "")
     buf.write_string("/// java: " + slashes_to_dots(ir.binary) + "\n")
     let (clause, _) = gen_parts(ir.binary, ty)
@@ -1015,7 +1016,7 @@ fn emit_rich_field(
         let src = emit_constant(ty + "_" + field.name, field.descriptor, value)
         if src != "" {
           let buf = StringBuilder()
-          write_member_docs(buf, field.since, field.removed, field.signature)
+          write_member_docs(buf, field.since, field.removed, field.signature, config.min_sdk)
           write_docs_link(buf, owner, field.name)
           buf.write_string(src)
           return buf.to_string()
@@ -1024,7 +1025,7 @@ fn emit_rich_field(
     None => ()
   }
   let buf = StringBuilder()
-  let cell = "f_" + snake(ty) + "_" + snake(field.name)
+  let cell = "f_" + snake(ty) + "__" + snake(field.name)
   let static_flag = if field.is_static { "true" } else { "false" }
   buf.write_string(
     "let " +
@@ -1061,7 +1062,7 @@ fn emit_rich_field(
   let recv = if field.is_static { "()" } else { "(self.obj)" }
   let api_check = api_guard(field.since, field.removed, config.min_sdk)
   let getter_raise = if api_check != "" { " raise @JniRuntime.JniError" } else { "" }
-  write_member_docs(buf, field.since, field.removed, field.signature)
+  write_member_docs(buf, field.since, field.removed, field.signature, config.min_sdk)
   write_since_api(buf, field.since, field.removed, config.min_sdk)
   write_docs_link(buf, owner, field.name)
   buf.write_string(
@@ -1194,7 +1195,7 @@ fn emit_rich_body(
 ) -> String {
   let (_, full) = gen_parts(binary, ty)
   let buf = StringBuilder()
-  let cell = "m_" + snake(ty) + "_" + meth.moon_name
+  let cell = "m_" + snake(ty) + "__" + meth.moon_name
   let static_flag = if meth.is_static { "true" } else { "false" }
   let jname = if meth.is_ctor { "<init>" } else { meth.name }
   buf.write_string(
@@ -1215,7 +1216,7 @@ fn emit_rich_body(
   let api_check = api_guard(meth.since, meth.removed, config.min_sdk)
   let raise_txt = if raises || api_check != "" { " raise @JniRuntime.JniError" } else { "" }
   write_javadoc(buf, pnames.doc(meth.declared, meth.name, meth.descriptor))
-  write_member_docs(buf, meth.since, meth.removed, meth.signature)
+  write_member_docs(buf, meth.since, meth.removed, meth.signature, config.min_sdk)
   write_since_api(buf, meth.since, meth.removed, config.min_sdk)
   let real_desc = match @JniEncode.MethodDesc::parse(meth.descriptor) {
     Ok(d) => d
@@ -1321,12 +1322,27 @@ fn api_guard(since : Int, removed : Int, min_sdk : Int) -> String {
 }
 
 ///|
+fn android_version_name(api : Int) -> String {
+  if api == 34 {
+    "14"
+  } else if api == 35 {
+    "15"
+  } else if api == 36 {
+    "16"
+  } else if api > 33 {
+    (api - 20).to_string()
+  } else {
+    api.to_string()
+  }
+}
+
+///|
 fn write_since_api(buf : StringBuilder, since : Int, removed : Int, min_sdk : Int) -> Unit {
   if removed == 0 && since > min_sdk {
     buf.write_string(
-      "/// Since API " + since.to_string() + " (minSdk " + min_sdk.to_string() +
-      "): raises `JniError` on older devices; `@JniRuntime.api_available(" +
-      since.to_string() + ")` (or the `_available()` companion) checks first.\n",
+      "/// Since: Android " + android_version_name(since) + " (API " +
+      since.to_string() + ") (floor API " + min_sdk.to_string() +
+      "); older devices raise JniError (is_unavailable()).\n",
     )
   }
 }
@@ -2022,8 +2038,8 @@ fn write_java_source_type(buf : StringBuilder, ty : @JniEncode.JType) -> Unit {
 }
 
 ///|
-fn write_member_docs(buf : StringBuilder, since : Int, removed : Int, signature : String) -> Unit {
-  if since > 0 {
+fn write_member_docs(buf : StringBuilder, since : Int, removed : Int, signature : String, min_sdk : Int) -> Unit {
+  if removed > 0 && since > min_sdk {
     buf.write_string("/// since: " + since.to_string() + "\n")
   }
   if removed > 0 {
