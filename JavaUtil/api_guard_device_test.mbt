@@ -13,6 +13,11 @@ test "a binding newer than the device raises JniError instead of aborting" {
   } noraise {
     _ => "ok"
   }
+  // The companion answers from the same API level as the guard, so
+  // `if X::m_available() { x.m() }` never takes the raise path.
+  assert_eq(@JavaUtil.ArrayList::add_last_available(), level >= 35)
+  assert_eq(@JniRuntime.api_available(level), true)
+  assert_eq(@JniRuntime.api_available(level + 1), false)
   if level >= 35 {
     assert_eq(outcome, "ok")
     assert_eq(list.size(), 1)

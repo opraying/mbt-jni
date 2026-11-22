@@ -47,7 +47,7 @@ pub fn TextView::get_text(self : TextView) -> @JavaLang.CharSequence? {
 
 let m_text_view_get_use_bounds_for_width : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"getUseBoundsForWidth", b"()Z", false)
 /// since: 35
-/// Since API 35 (minSdk 33): raises `JniError` on older devices.
+/// Since API 35 (minSdk 33): raises `JniError` on older devices; `@JniRuntime.api_available(35)` (or the `_available()` companion) checks first.
 /// Docs: <https://developer.android.com/reference/android/widget/TextView#getUseBoundsForWidth()>
 pub fn TextView::get_use_bounds_for_width(self : TextView) -> Bool raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
@@ -56,7 +56,7 @@ pub fn TextView::get_use_bounds_for_width(self : TextView) -> Bool raise @JniRun
   value
 }
 pub fn TextView::get_use_bounds_for_width_available() -> Bool {
-  @JniRuntime.member_available(b"android/widget/TextView", b"getUseBoundsForWidth", b"()Z", false)
+  @JniRuntime.api_available(35)
 }
 
 let m_text_view_measure : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"measure", b"(II)V", false)

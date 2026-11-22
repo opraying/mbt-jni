@@ -10,6 +10,14 @@ pub fn device_api() -> Int {
 extern "C" fn jni_device_api() -> Int = "jni_device_api"
 
 ///|
+/// True when the device is at API `level` or newer: exactly when
+/// `require_api(level)` does not raise. Generated `<member>_available()`
+/// companions of members above minSdk call this (one cached int compare).
+pub fn api_available(level : Int) -> Bool {
+  jni_device_api() >= level
+}
+
+///|
 /// The guard generated bindings put in front of a member newer than
 /// `min_sdk` (`JniTools/translation-config.toml`): one C call that loads a
 /// cached int and compares. Below `level` it raises

@@ -566,7 +566,16 @@ test "typed emit of TextView, View, Intent, and String" {
       // API 26 is below min_sdk 33: no probe, no guard.
       assert_true(!(text.contains("get_auto_size_max_text_size_available")))
       // API 35 is above it: doc line, raise, and the require_api guard.
-      assert_true(text.contains("/// Since API 35 (minSdk 33): raises `JniError` on older devices."))
+      assert_true(
+        text.contains(
+          "/// Since API 35 (minSdk 33): raises `JniError` on older devices; `@JniRuntime.api_available(35)` (or the `_available()` companion) checks first.",
+        ),
+      )
+      assert_true(
+        text.contains(
+          "pub fn TextView::get_use_bounds_for_width_available() -> Bool {\n  @JniRuntime.api_available(35)\n}",
+        ),
+      )
       assert_true(
         text.contains(
           "pub fn TextView::get_use_bounds_for_width(self : TextView) -> Bool raise @JniRuntime.JniError {\n  @JniRuntime.require_api(35)\n",
@@ -679,5 +688,10 @@ test "members above min_sdk get a Since API line and a require_api guard" {
   assert_eq(api_guard(35, 36, 33), "")
   let buf = StringBuilder()
   write_since_api(buf, 34, 0, 33)
-  assert_eq(buf.to_string(), "/// Since API 34 (minSdk 33): raises `JniError` on older devices.\n")
+  assert_eq(
+    buf.to_string(),
+    "/// Since API 34 (minSdk 33): raises `JniError` on older devices; `@JniRuntime.api_available(34)` (or the `_available()` companion) checks first.\n",
+  )
+  assert_eq(probe_expr(35, 0, 33, "reflect"), "@JniRuntime.api_available(35)")
+  assert_eq(probe_expr(21, 30, 33, "reflect"), "reflect")
 }

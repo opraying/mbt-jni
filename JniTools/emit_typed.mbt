@@ -960,12 +960,7 @@ fn emit_rich_field(
     buf.write_string("  " + cell + "." + get + recv + "\n}\n\n")
   }
   if needs_probe(field.since, field.removed, config.min_sdk) {
-    buf.write_string(
-      "pub fn " +
-      ty +
-      "::" +
-      snake(field.name) +
-      "_available() -> Bool {\n  @JniRuntime.field_available(b\"" +
+    let reflect = "@JniRuntime.field_available(b\"" +
       owner +
       "\", b\"" +
       field.name +
@@ -973,7 +968,15 @@ fn emit_rich_field(
       field.descriptor +
       "\", " +
       static_flag +
-      ")\n}\n\n",
+      ")"
+    buf.write_string(
+      "pub fn " +
+      ty +
+      "::" +
+      snake(field.name) +
+      "_available() -> Bool {\n  " +
+      probe_expr(field.since, field.removed, config.min_sdk, reflect) +
+      "\n}\n\n",
     )
   }
   if field.is_final {
@@ -1148,12 +1151,7 @@ fn emit_rich_body(
   write_call(buf, cell, meth, desc, invoke, ty, config, pkg, pnames, release, raises, ret_path, strings)
   buf.write_string("}\n")
   if needs_probe(meth.since, meth.removed, config.min_sdk) {
-    buf.write_string(
-      "pub fn " +
-      ty +
-      "::" +
-      meth.moon_name +
-      "_available() -> Bool {\n  @JniRuntime.member_available(b\"" +
+    let reflect = "@JniRuntime.member_available(b\"" +
       meth.owner +
       "\", b\"" +
       jname +
@@ -1161,7 +1159,15 @@ fn emit_rich_body(
       meth.descriptor +
       "\", " +
       static_flag +
-      ")\n}\n",
+      ")"
+    buf.write_string(
+      "pub fn " +
+      ty +
+      "::" +
+      meth.moon_name +
+      "_available() -> Bool {\n  " +
+      probe_expr(meth.since, meth.removed, config.min_sdk, reflect) +
+      "\n}\n",
     )
   }
   buf.write_string("\n")
@@ -1171,6 +1177,19 @@ fn emit_rich_body(
 ///|
 fn needs_probe(since : Int, removed : Int, min_sdk : Int) -> Bool {
   removed != 0 || since > min_sdk
+}
+
+///|
+/// The body of a `<member>_available()` companion. A member guarded by
+/// `require_api` answers from the same cached API level (true exactly when
+/// the call will not raise for the level, about 3 ns); a removed member keeps
+/// the reflection probe `reflect` (`GetMethodID` / `GetFieldID`).
+fn probe_expr(since : Int, removed : Int, min_sdk : Int, reflect : String) -> String {
+  if removed == 0 && since > min_sdk {
+    "@JniRuntime.api_available(" + since.to_string() + ")"
+  } else {
+    reflect
+  }
 }
 
 ///|
@@ -1190,7 +1209,8 @@ fn write_since_api(buf : StringBuilder, since : Int, removed : Int, min_sdk : In
   if removed == 0 && since > min_sdk {
     buf.write_string(
       "/// Since API " + since.to_string() + " (minSdk " + min_sdk.to_string() +
-      "): raises `JniError` on older devices.\n",
+      "): raises `JniError` on older devices; `@JniRuntime.api_available(" +
+      since.to_string() + ")` (or the `_available()` companion) checks first.\n",
     )
   }
 }
