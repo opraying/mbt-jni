@@ -22,7 +22,7 @@ fn row_view(
   convert : @AndroidView.View?,
   parent : @AndroidView.ViewGroup,
 ) -> @AndroidView.View? {
-  let ctx = parent.get_context()
+  let ctx = parent.context()
   let view = match convert {
     Some(old) =>
       match @AndroidWidget.TextView::cast(old) {
@@ -42,7 +42,7 @@ fn[T : @AndroidView.IsView] add_row(
   width : Int,
   height : Int,
 ) -> Unit {
-  let params = @AndroidWidget.LinearLayout_LayoutParams::new_int_int(width, height)
+  let params = @AndroidWidget.LinearLayout_LayoutParams::new(width, height)
   layout.add_view_layout_params(child, params)
 }
 

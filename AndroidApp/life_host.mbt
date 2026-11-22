@@ -177,3 +177,26 @@ pub fn life(
     on_restart=fn(obj) { on_restart(Activity::from_jobject(obj)) },
   )
 }
+
+///|
+/// Register an Android activity lifecycle handler and enter the runtime dispatch loop.
+/// Wraps `@JniRuntime.app(@AndroidApp.life(...))`.
+pub fn run_app(
+  on_create~ : (Activity) -> Unit = noop_life,
+  on_start~ : (Activity) -> Unit = noop_life,
+  on_resume~ : (Activity) -> Unit = noop_life,
+  on_pause~ : (Activity) -> Unit = noop_life,
+  on_stop~ : (Activity) -> Unit = noop_life,
+  on_destroy~ : (Activity) -> Unit = noop_life,
+) -> Unit {
+  @JniRuntime.app(
+    life(
+      on_create~,
+      on_start~,
+      on_resume~,
+      on_pause~,
+      on_stop~,
+      on_destroy~,
+    ),
+  )
+}

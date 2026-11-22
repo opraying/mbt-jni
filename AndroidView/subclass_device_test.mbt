@@ -17,7 +17,7 @@ fn view_context() -> @AndroidContent.Context? {
 fn view_on_main(body : () -> Unit raise) -> Unit raise {
   let done : Ref[Bool] = { val: false }
   let failed : Ref[String] = { val: "" }
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     body() catch {
       e => failed.val = e.to_string()
     }
@@ -129,7 +129,7 @@ impl @AndroidView.ViewImpl for CustomView with on_measure(
 ) {
   self.measured.val = true
   host.super_on_measure(width_spec, height_spec)
-  self.super_measured_w.val = host.get_measured_width()
+  self.super_measured_w.val = host.measured_width()
   host.set_measured_dimension(123, 77)
 }
 
@@ -177,8 +177,8 @@ test "B2 subclass View manual super, non-void super, and second ctor" {
       @AndroidView.View_MeasureSpec_EXACTLY,
     )
     custom.measure(w_spec, h_spec)
-    got_w.val = custom.get_measured_width()
-    got_h.val = custom.get_measured_height()
+    got_w.val = custom.measured_width()
+    got_h.val = custom.measured_height()
     let ev = @AndroidView.MotionEvent::obtain_long_long_int_float_float_int(
       0L, 0L, 0, 10.0F, 20.0F, 0,
     ).unwrap()
@@ -214,7 +214,7 @@ test "B1 generalized SAM View_OnTouchListener multi-arg non-void return" {
     let listener = @AndroidView.View_OnTouchListener::implement(fn(v, ev) {
       seen_view.val = v is Some(_)
       match ev {
-        Some(m) => seen_action.val = m.get_action()
+        Some(m) => seen_action.val = m.action()
         None => ()
       }
       true

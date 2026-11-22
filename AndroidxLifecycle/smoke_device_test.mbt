@@ -65,7 +65,7 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
     }
     let class_ = match
       from
-      .get_class_loader()
+      .class_loader()
       .load_class(@AndroidxAppcompatApp.AppCompatActivity::impl_class_name()) {
       None => return None
       Some(c) => c
@@ -93,7 +93,7 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
 fn on_main(body : () -> Unit raise) -> Bool raise {
   let done : Ref[Bool] = { val: false }
   let failed : Ref[String] = { val: "" }
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     body() catch {
       e => failed.val = e.to_string()
     }
@@ -137,7 +137,7 @@ test "ViewModelProvider caches per store and clears" {
   @AndroidxLifecycle.ViewModel::register_impl_factory(_ => (
     Counted::{ cleared, } : &@AndroidxLifecycle.ViewModelImpl))
   let class_ = match
-    context.get_class_loader().load_class(@AndroidxLifecycle.ViewModel::impl_class_name()) {
+    context.class_loader().load_class(@AndroidxLifecycle.ViewModel::impl_class_name()) {
     None => {
       assert_true(false)
       return
@@ -176,11 +176,11 @@ test "LiveData and the host lifecycle on the main thread" {
   let ok = on_main(fn() {
     let data : @AndroidxLifecycle.MutableLiveData[@JavaLang.JString] = @AndroidxLifecycle.MutableLiveData::new()
     data.set_value(@JavaLang.JString::new_string("live"))
-    value.val = match data.get_value() {
+    value.val = match data.value() {
       Some(s) => s.to_string_()
       None => ""
     }
-    let state = owner.get_lifecycle().get_current_state()
+    let state = owner.lifecycle().current_state()
     resumed.val = state.is_at_least(@AndroidxLifecycle.Lifecycle_State::get_resumed())
   })
   assert_true(ok)

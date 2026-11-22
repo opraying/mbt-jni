@@ -1,0 +1,16 @@
+import {
+  "opraying/jni/JniRuntime",
+  "opraying/jni/AndroidApp",
+  "opraying/jni/AndroidView",
+  "opraying/jni/AndroidWidget",
+  "opraying/jni/JavaNet",
+  "opraying/jni/JavaNioFile",
+  "moonbitlang/core/ref",
+}
+
+pkgtype(kind: "foreign_library")
+supported_targets = "native"
+
+options(
+  "native-stub": [ "entry.c" ],
+)

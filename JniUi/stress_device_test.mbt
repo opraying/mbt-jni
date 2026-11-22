@@ -26,7 +26,7 @@ test "stress rapid mount rerender unmount cycles" {
   )
   let done = @ref.Ref(0)
   let failed = @ref.Ref(0)
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     match probe.invoke_static_obj(@JniRuntime.Args::make(0)) {
       None => failed.val = 1
       Some(act_obj) => {

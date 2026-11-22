@@ -5,5 +5,5 @@ test "color drawable stores a color" {
     return
   }
   let drawable = @AndroidGraphicsDrawable.ColorDrawable::new_int(0xFF000000)
-  assert_eq(drawable.get_color(), 0xFF000000)
+  assert_eq(drawable.color(), 0xFF000000)
 }

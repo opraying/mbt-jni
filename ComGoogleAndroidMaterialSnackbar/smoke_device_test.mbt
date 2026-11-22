@@ -51,7 +51,7 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
     }
     let class_ = match
       from
-      .get_class_loader()
+      .class_loader()
       .load_class(@AndroidxAppcompatApp.AppCompatActivity::impl_class_name()) {
       None => return None
       Some(c) => c
@@ -79,7 +79,7 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
 fn on_main(body : () -> Unit raise) -> Bool raise {
   let done : Ref[Bool] = { val: false }
   let failed : Ref[String] = { val: "" }
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     body() catch {
       e => failed.val = e.to_string()
     }
@@ -150,9 +150,9 @@ test "Snackbar shows over the host and runs a MoonBit action" {
   // the snackbar dismisses itself.
   let ok2 = on_main(fn() raise {
     let id = activity
-      .get_resources()
-      .get_identifier("snackbar_action", "id", activity.get_package_name())
-    match snack.get_view().find_view_by_id(id) {
+      .resources()
+      .get_identifier("snackbar_action", "id", activity.package_name())
+    match snack.view().find_view_by_id(id) {
       Some(action) => ignore(action.perform_click())
       None => raise @JniRuntime.JniError::Missing
     }

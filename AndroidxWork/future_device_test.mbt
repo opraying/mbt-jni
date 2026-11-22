@@ -165,10 +165,10 @@ test "WorkManager Operation result future completes" {
     }
     Some(c) => c
   }
-  let manager = @AndroidxWork.WorkManager::get_instance_context(context)
+  let manager = @AndroidxWork.WorkManager::get_instance(context)
   // Cancelling an unknown tag is a no-op operation that still completes.
   let op = manager.cancel_all_work_by_tag("mbt-future-probe")
-  let result = op.get_result().as_jobject()
+  let result = op.result().as_jobject()
   let value = @JniRuntime.future_get(result, 5000L)
   assert_true(@JniRuntime.future_done(result))
   assert_true(str_of(value).contains("SUCCESS"))

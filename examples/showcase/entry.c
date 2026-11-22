@@ -1,0 +1,1 @@
+/* showcase has no handwritten JNI entry. MbtActivity.onCreate reaches MoonBit. */

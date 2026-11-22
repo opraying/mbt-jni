@@ -51,7 +51,7 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
     }
     let class_ = match
       from
-      .get_class_loader()
+      .class_loader()
       .load_class(@AndroidxAppcompatApp.AppCompatActivity::impl_class_name()) {
       None => return None
       Some(c) => c
@@ -79,7 +79,7 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
 fn on_main(body : () -> Unit raise) -> Bool raise {
   let done : Ref[Bool] = { val: false }
   let failed : Ref[String] = { val: "" }
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     body() catch {
       e => failed.val = e.to_string()
     }
@@ -104,8 +104,8 @@ priv struct TabLog {
 fn tab_label(tab : @ComGoogleAndroidMaterialTabs.TabLayout_Tab?) -> String {
   match tab {
     Some(t) =>
-      match t.get_text() {
-        Some(text) => text.to_string_() + "@" + t.get_position().to_string()
+      match t.text() {
+        Some(text) => text.to_string_() + "@" + t.position().to_string()
         None => "?"
       }
     None => "null"
@@ -163,7 +163,7 @@ test "TabLayout reports selection to a MoonBit listener" {
     tabs.add_on_tab_selected_listener(
       Some(@ComGoogleAndroidMaterialTabs.TabLayout_OnTabSelectedListener::from_impl(log)),
     )
-    count.val = tabs.get_tab_count()
+    count.val = tabs.tab_count()
     match tabs.get_tab_at(2) {
       Some(tab) => {
         tab.select()
@@ -171,7 +171,7 @@ test "TabLayout reports selection to a MoonBit listener" {
       }
       None => raise @JniRuntime.JniError::Missing
     }
-    position.val = tabs.get_selected_tab_position()
+    position.val = tabs.selected_tab_position()
   })
   assert_true(ok)
   assert_eq(count.val, 3)

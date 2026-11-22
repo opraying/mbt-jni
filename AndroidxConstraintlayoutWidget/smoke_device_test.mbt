@@ -15,9 +15,9 @@ fn harness_context() -> @AndroidContent.Context? {
 ///|
 /// Run `body` on the main looper and wait for it (views and lifecycle
 /// state are main-thread only).
-fn on_main(body : () -> Unit) -> Bool raise {
+fn on_main(body : () -> Unit) -> Bool {
   let done : Ref[Bool] = { val: false }
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     body()
     done.val = true
   })
@@ -66,7 +66,7 @@ test "ConstraintSet sizes and pins a child" {
       @AndroidView.View_MeasureSpec_EXACTLY,
     )
     layout.measure(spec, spec)
-    width.val = child.get_measured_width()
+    width.val = child.measured_width()
     found.val = layout.get_view_by_id(id) is Some(_)
   })
   assert_true(ok)

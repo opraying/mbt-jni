@@ -34,7 +34,7 @@ test "two lists keep their own adapters" {
   let left2 = @ref.Ref(-1)
   let right2 = @ref.Ref(-1)
   let done = @ref.Ref(0)
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     match lists_activity() {
       None => failed.val = 1
       Some(activity) => {
@@ -95,7 +95,7 @@ test "unmount releases adapter closures" {
   let series = @ref.Ref("")
   let first = @ref.Ref(-1)
   let done = @ref.Ref(0)
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     match lists_activity() {
       None => ()
       Some(activity) => {

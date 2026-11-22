@@ -17,7 +17,7 @@ test "async: future_await and await_suspend suspend the task" {
   let later = deferred(None, false)
   let log : Array[String] = []
   let finished : Ref[Bool] = { val: false }
-  @JniRuntime.start_async(() => {
+  @JniRuntime.run_async(() => {
     log.push(describe(try Ok(@JniRuntime.future_await(future)) catch { e => Err(e) }))
     log.push(describe(try Ok(@JniRuntime.await_suspend(c => await_deferred(later, c))) catch { e => Err(e) }))
     let ready = deferred(Some(jstr("now")), true) catch { _ => later }

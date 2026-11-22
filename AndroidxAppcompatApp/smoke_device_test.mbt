@@ -51,7 +51,7 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
     }
     let class_ = match
       from
-      .get_class_loader()
+      .class_loader()
       .load_class(@AndroidxAppcompatApp.AppCompatActivity::impl_class_name()) {
       None => return None
       Some(c) => c
@@ -79,7 +79,7 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
 fn on_main(body : () -> Unit raise) -> Bool raise {
   let done : Ref[Bool] = { val: false }
   let failed : Ref[String] = { val: "" }
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     body() catch {
       e => failed.val = e.to_string()
     }
@@ -113,17 +113,17 @@ test "AppCompatActivity hosts a Material theme and a fragment manager" {
   let fragments : Ref[Int] = { val: -1 }
   let ok = on_main(fn() {
     // Theme.MaterialComponents.Light.NoActionBar: no support action bar.
-    bar.val = activity.get_support_action_bar() is Some(_)
+    bar.val = activity.support_action_bar() is Some(_)
     activity.set_title("ax")
-    title.val = match activity.get_title() {
+    title.val = match activity.title() {
       Some(t) => t.to_string_()
       None => ""
     }
-    let state = activity.get_lifecycle().get_current_state()
+    let state = activity.lifecycle().current_state()
     resumed.val = state.is_at_least(@AndroidxLifecycle.Lifecycle_State::get_resumed())
-    let manager = activity.get_support_fragment_manager()
-    fragments.val = if manager.is_destroyed() { -2 } else { manager.get_fragments().size() }
-    ignore(activity.get_delegate())
+    let manager = activity.support_fragment_manager()
+    fragments.val = if manager.is_destroyed() { -2 } else { manager.fragments().size() }
+    ignore(activity.delegate())
   })
   assert_true(ok)
   assert_true(!bar.val)
@@ -189,11 +189,11 @@ test "a MoonBit Fragment attaches to the AppCompat host and detaches" {
   let has_view : Ref[Bool] = { val: false }
   let ok = on_main(fn() raise {
     let fragment = @AndroidxFragmentApp.Fragment::from_impl(panel)
-    let manager = activity.get_support_fragment_manager()
+    let manager = activity.support_fragment_manager()
     // android.R.id.content
     manager.begin_transaction().add_int_fragment(0x01020002, fragment).commit_now()
     added.val = fragment.is_added()
-    has_view.val = fragment.get_view() is Some(_)
+    has_view.val = fragment.view() is Some(_)
     manager.begin_transaction().remove(fragment).commit_now()
   })
   assert_true(ok)

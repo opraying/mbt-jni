@@ -22,7 +22,7 @@ priv struct Echo {
 
 ///|
 impl @AndroidxWork.WorkerImpl for Echo with do_work(self, host) {
-  self.last.val = host.get_input_data().get_string("msg").unwrap_or("")
+  self.last.val = host.input_data().get_string("msg").unwrap_or("")
   self.runs.val = self.runs.val + 1
   @AndroidxWork.ListenableWorker_Result::success()
 }
@@ -45,7 +45,7 @@ test "WorkManager runs a one-time request with input data" {
   @AndroidxWork.Worker::register_impl_factory(_ => (
     Echo::{ runs, last } : &@AndroidxWork.WorkerImpl))
   let class_ = match
-    context.get_class_loader().load_class(@AndroidxWork.Worker::impl_class_name()) {
+    context.class_loader().load_class(@AndroidxWork.Worker::impl_class_name()) {
     None => {
       assert_true(false)
       return
@@ -54,13 +54,13 @@ test "WorkManager runs a one-time request with input data" {
   }
   // Initialized by androidx.startup's provider (merged manifest).
   assert_true(@AndroidxWork.WorkManager::is_initialized())
-  let manager = @AndroidxWork.WorkManager::get_instance_context(context)
+  let manager = @AndroidxWork.WorkManager::get_instance(context)
   let input = @AndroidxWork.Data_Builder::new().put_string("msg", Some("hi")).build()
   assert_eq(input.get_string("msg"), Some("hi"))
   let request = @AndroidxWork.OneTimeWorkRequest_Builder::new(class_)
     .set_input_data(input)
     .build()
-  assert_eq(request.get_string_id().length(), 36)
+  assert_eq(request.string_id().length(), 36)
   ignore(manager.enqueue(request))
   let mut spins = 0
   while runs.val == 0 && spins < 500 {

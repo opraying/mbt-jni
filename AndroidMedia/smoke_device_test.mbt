@@ -5,6 +5,6 @@ test "media player starts with no video" {
     return
   }
   let player = @AndroidMedia.MediaPlayer::new()
-  assert_eq(player.get_video_width(), 0)
-  assert_eq(player.get_video_height(), 0)
+  assert_eq(player.video_width(), 0)
+  assert_eq(player.video_height(), 0)
 }

@@ -4,7 +4,7 @@ test "cookie manager accepts cookies" {
   if !@JniHarness.on_device() {
     return
   }
-  match @AndroidWebkit.CookieManager::get_instance() {
+  match @AndroidWebkit.CookieManager::instance() {
     None => assert_true(false)
     Some(manager) => {
       manager.set_accept_cookie(true)

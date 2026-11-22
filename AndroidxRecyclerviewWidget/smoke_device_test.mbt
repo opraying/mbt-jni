@@ -15,9 +15,9 @@ fn harness_context() -> @AndroidContent.Context? {
 ///|
 /// Run `body` on the main looper and wait for it (views and lifecycle
 /// state are main-thread only).
-fn on_main(body : () -> Unit) -> Bool raise {
+fn on_main(body : () -> Unit) -> Bool {
   let done : Ref[Bool] = { val: false }
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     body()
     done.val = true
   })
@@ -49,8 +49,8 @@ test "RecyclerView takes a LinearLayoutManager" {
     let list = @AndroidxRecyclerviewWidget.RecyclerView::new(context)
     let layout = @AndroidxRecyclerviewWidget.LinearLayoutManager::new(context)
     list.set_layout_manager(Some(layout))
-    attached.val = list.get_layout_manager() is Some(_)
-    orientation.val = layout.get_orientation()
+    attached.val = list.layout_manager() is Some(_)
+    orientation.val = layout.orientation()
     list.set_has_fixed_size(true)
     fixed.val = list.has_fixed_size()
   })

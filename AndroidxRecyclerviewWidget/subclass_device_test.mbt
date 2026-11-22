@@ -8,7 +8,7 @@ priv struct Rows {
 }
 
 ///|
-impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for Rows with get_item_count(
+impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for Rows with item_count(
   self,
   _host,
 ) {
@@ -24,7 +24,7 @@ impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for Rows with on_creat
 ) {
   self.created.val = self.created.val + 1
   @AndroidxRecyclerviewWidget.RecyclerView_ViewHolder::new_subclass(
-    @AndroidView.View::new(parent.get_context()),
+    @AndroidView.View::new(parent.context()),
   )
 }
 
@@ -57,7 +57,7 @@ test "Java calls a MoonBit RecyclerView.Adapter" {
   let ok = on_main(fn() {
     try {
       let adapter = @AndroidxRecyclerviewWidget.RecyclerView_Adapter::from_impl(rows)
-      count.val = adapter.get_item_count()
+      count.val = adapter.item_count()
       let list = @AndroidxRecyclerviewWidget.RecyclerView::new(context)
       // createViewHolder / bindViewHolder are final Java methods that call
       // the abstract onCreateViewHolder / onBindViewHolder.
@@ -101,7 +101,7 @@ test "RecyclerView lays out rows from a MoonBit adapter" {
       let spec = 0x40000000 | 1000
       list.measure(spec, spec)
       list.layout(0, 0, 1000, 1000)
-      children.val = list.get_child_count()
+      children.val = list.child_count()
     } catch {
       e => failed.val = e.to_string()
     }

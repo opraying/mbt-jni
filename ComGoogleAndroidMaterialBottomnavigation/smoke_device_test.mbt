@@ -51,7 +51,7 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
     }
     let class_ = match
       from
-      .get_class_loader()
+      .class_loader()
       .load_class(@AndroidxAppcompatApp.AppCompatActivity::impl_class_name()) {
       None => return None
       Some(c) => c
@@ -79,7 +79,7 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
 fn on_main(body : () -> Unit raise) -> Bool raise {
   let done : Ref[Bool] = { val: false }
   let failed : Ref[String] = { val: "" }
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     body() catch {
       e => failed.val = e.to_string()
     }
@@ -106,8 +106,8 @@ impl @ComGoogleAndroidMaterialNavigation.NavigationBarView_OnItemSelectedListene
   _host,
   item,
 ) {
-  self.ids.push(item.get_item_id())
-  item.get_item_id() != 103
+  self.ids.push(item.item_id())
+  item.item_id() != 103
 }
 
 ///|
@@ -128,20 +128,20 @@ test "BottomNavigationView selects items through a MoonBit listener" {
   let max : Ref[Int] = { val: 0 }
   let ok = on_main(fn() raise {
     let nav = @ComGoogleAndroidMaterialBottomnavigation.BottomNavigationView::new(activity)
-    let menu = nav.get_menu()
+    let menu = nav.menu()
     ignore(menu.add_int_int_int_char_sequence(0, 101, 0, "Home"))
     ignore(menu.add_int_int_int_char_sequence(0, 102, 1, "Search"))
     ignore(menu.add_int_int_int_char_sequence(0, 103, 2, "Locked"))
     nav.set_on_item_selected_listener(
       Some(@ComGoogleAndroidMaterialNavigation.NavigationBarView_OnItemSelectedListener::from_impl(picks)),
     )
-    max.val = nav.get_max_item_count()
-    selected.push(nav.get_selected_item_id())
+    max.val = nav.max_item_count()
+    selected.push(nav.selected_item_id())
     nav.set_selected_item_id(102)
-    selected.push(nav.get_selected_item_id())
+    selected.push(nav.selected_item_id())
     // The listener returns false: the selection stays on 102.
     nav.set_selected_item_id(103)
-    selected.push(nav.get_selected_item_id())
+    selected.push(nav.selected_item_id())
   })
   assert_true(ok)
   assert_true(max.val >= 5)

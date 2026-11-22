@@ -145,11 +145,11 @@ fn place(
   horizontal : Bool,
 ) -> Unit {
   let params = if fill {
-    @AndroidWidget.LinearLayout_LayoutParams::new_int_int_float(-1, 0, 1.0)
+    @AndroidWidget.LinearLayout_LayoutParams::new_float(-1, 0, 1.0)
   } else if horizontal {
-    @AndroidWidget.LinearLayout_LayoutParams::new_int_int_float(0, -2, 1.0)
+    @AndroidWidget.LinearLayout_LayoutParams::new_float(0, -2, 1.0)
   } else {
-    @AndroidWidget.LinearLayout_LayoutParams::new_int_int(-1, -2)
+    @AndroidWidget.LinearLayout_LayoutParams::new(-1, -2)
   }
   layout.add_view_layout_params(child, params)
 }
@@ -350,7 +350,7 @@ fn reconcile(
     match parent {
       None => activity.set_content_view(built.view)
       Some(layout) =>
-        place(layout, built.view, built.tag == 6, layout.get_orientation() == 0)
+        place(layout, built.view, built.tag == 6, layout.orientation() == 0)
     }
     built
   } else {
@@ -497,13 +497,13 @@ fn order_kept(indexes : Array[Int]) -> Bool {
 
 ///|
 fn place_at(layout : @AndroidWidget.LinearLayout, host : Host, index : Int) -> Unit {
-  let horizontal = layout.get_orientation() == 0
+  let horizontal = layout.orientation() == 0
   let params = if host.tag == 6 {
-    @AndroidWidget.LinearLayout_LayoutParams::new_int_int_float(-1, 0, 1.0)
+    @AndroidWidget.LinearLayout_LayoutParams::new_float(-1, 0, 1.0)
   } else if horizontal {
-    @AndroidWidget.LinearLayout_LayoutParams::new_int_int_float(0, -2, 1.0)
+    @AndroidWidget.LinearLayout_LayoutParams::new_float(0, -2, 1.0)
   } else {
-    @AndroidWidget.LinearLayout_LayoutParams::new_int_int(-1, -2)
+    @AndroidWidget.LinearLayout_LayoutParams::new(-1, -2)
   }
   layout.add_view_int_layout_params(host.view, index, params)
 }
@@ -535,9 +535,9 @@ pub fn Mount::list_count_at(self : Mount, index : Int) -> Int {
         match @AndroidWidget.ListView::cast(root.kids[index].view) {
           None => -1
           Some(list) =>
-            match list.get_adapter() {
+            match list.adapter() {
               None => -1
-              Some(adapter) => adapter.get_count()
+              Some(adapter) => adapter.count()
             }
         }
       }

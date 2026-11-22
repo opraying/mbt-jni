@@ -76,16 +76,16 @@ test "typed Optional, Class and inherited generic members" {
   assert_true(empty.unwrap().is_empty())
   // `Class<T>.cast` returns `T`.
   let cls : @JavaLang.Class[@JavaLang.JString] = @JavaLang.Class::from_jobject(
-    x.as_object().get_class().as_jobject(),
+    x.as_object().class().as_jobject(),
   )
-  assert_eq(cls.get_name(), "java.lang.String")
+  assert_eq(cls.name(), "java.lang.String")
   assert_eq(cls.cast(Some(x)).map(v => v.to_string_()), Some("x"))
   // `LinkedList<E>` inherits `getFirst`/`peek` typed through its supertypes.
   let deque : @JavaUtil.LinkedList[@JavaLang.JString] = @JavaUtil.LinkedList::new()
   deque.add_last(@JavaLang.JString::new_string("a"))
   deque.add_last(@JavaLang.JString::new_string("b"))
   assert_eq(deque.peek().map(v => v.to_string_()), Some("a"))
-  assert_eq(deque.get_last().map(v => v.to_string_()), Some("b"))
+  assert_eq(deque.last().map(v => v.to_string_()), Some("b"))
   let hm : @JavaUtil.HashMap[@JavaLang.JString, @JavaLang.Integer] = @JavaUtil.HashMap::new()
   ignore(hm.put(x, @JavaLang.Integer::value_of_int(7)))
   let mut total = 0

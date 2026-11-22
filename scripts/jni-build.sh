@@ -14,6 +14,7 @@ Usage:
   ./scripts/jni-build.sh build    <path>
   ./scripts/jni-build.sh run      <path>
   ./scripts/jni-build.sh pack     [--generate] [--check] [-j N]
+  ./scripts/jni-build.sh publish-check
   ./scripts/jni-build.sh apk      [example]
   ./scripts/jni-build.sh apk-smoke [-s SERIAL]... [--no-build] [example ...]
   ./scripts/jni-build.sh check-abi [ABI ...]
@@ -29,6 +30,8 @@ Subcommands:
   test         Run host unit tests (default: JniEncode, JniTools, JniRuntime).
   build|run    Run `moon build|run <path> --target native`.
   pack         Build consumer source SDK tarball via scripts/pack-sdk.sh.
+  publish-check
+               Run check-tree, 0-warning check, stub presence, and .moonignore dry run.
   apk          Build multi-ABI Android APK via scripts/android-apk.sh.
   apk-smoke    Build, install and drive every example on each online emulator
                (CheckJNI on, bounded timeouts) via scripts/apk-smoke.sh.
@@ -233,6 +236,36 @@ case "${CMD}" in
     ;;
   pack)
     exec ./scripts/pack-sdk.sh "$@"
+    ;;
+  publish-check)
+    if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+      usage
+      exit 0
+    fi
+    echo "==> 1. tree integrity check"
+    ./scripts/check-tree.sh
+    echo "==> 2. 0-warning check"
+    ./scripts/jni-build.sh check
+    echo "==> 3. verify generated stubs & .moonignore dry run"
+    test -d generated/JavaLang
+    test -d generated/stubs
+    rm -rf _build/publish-check
+    mkdir -p _build/publish-check
+    moon package --list --target-dir _build/publish-check 2>&1 | python3 -c '
+import sys
+files = [
+    l.strip()
+    for l in sys.stdin
+    if l.strip()
+    and not l.startswith(("Running ", "Finished.", "Check passed", "Package to "))
+]
+assert files, "publish-check: moon package --list returned empty"
+leaks = [f for f in files if f.startswith(("JniTools/", "JniGen/", "JniHostGen/", "examples/"))]
+assert not leaks, f"publish-check: excluded paths leaked into package: {leaks[:10]}"
+assert any(f.startswith("generated/") for f in files), "publish-check: generated/ missing from moon package --list"
+print(f"publish-check: ok ({len(files)} files in moon package --list)")
+'
+    rm -rf _build/publish-check
     ;;
   -h|--help|help)
     usage

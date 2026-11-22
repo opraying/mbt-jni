@@ -38,7 +38,7 @@ test "ten thousand rows mount without building every row" {
   let done = @ref.Ref(0)
   let mounts : Array[Int64] = []
   let renders : Array[Int64] = []
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     match perf_activity() {
       None => failed.val = 1
       Some(activity) => {

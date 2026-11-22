@@ -41,10 +41,10 @@ fn keyed_column(n : Int, insert : Int, drop : Int, flip : Bool) -> @JniUi.Node {
 }
 
 ///|
-fn run_keyed(kind : Int) -> Int raise {
+fn run_keyed(kind : Int) -> Int {
   let calls = @ref.Ref(-1)
   let done = @ref.Ref(0)
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     match keyed_activity() {
       None => ()
       Some(activity) => {

@@ -51,7 +51,7 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
     }
     let class_ = match
       from
-      .get_class_loader()
+      .class_loader()
       .load_class(@AndroidxAppcompatApp.AppCompatActivity::impl_class_name()) {
       None => return None
       Some(c) => c
@@ -79,7 +79,7 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
 fn on_main(body : () -> Unit raise) -> Bool raise {
   let done : Ref[Bool] = { val: false }
   let failed : Ref[String] = { val: "" }
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     body() catch {
       e => failed.val = e.to_string()
     }
@@ -121,19 +121,19 @@ test "TextInputLayout wraps a TextInputEditText with hint and error" {
         None => "null"
       }
     }
-    seen.push(chars(layout.get_hint()))
+    seen.push(chars(layout.hint()))
     seen.push(
-      match layout.get_edit_text() {
-        Some(e) => chars(e.get_text().map(t => t.as_char_sequence()))
+      match layout.edit_text() {
+        Some(e) => chars(e.text().map(t => t.as_char_sequence()))
         None => "no edit text"
       },
     )
     layout.set_error_enabled(true)
     layout.set_error("Required")
     error_on.val = layout.is_error_enabled()
-    seen.push(chars(layout.get_error()))
+    seen.push(chars(layout.error()))
     layout.set_helper_text("As on your passport")
-    seen.push(chars(layout.get_helper_text()))
+    seen.push(chars(layout.helper_text()))
   })
   assert_true(ok)
   assert_eq(seen, ["Name", "Ada", "Required", "As on your passport"])

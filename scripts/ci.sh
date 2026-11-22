@@ -47,6 +47,12 @@ echo "==> 3. whole-module moon check --deny-warn --target native"
 echo "==> 4. minSdk API check (runtime Java + subclass stubs)"
 ./scripts/check-min-sdk.sh || fail=1
 
+BASELINE_DIR="${API_BASELINE_DIR:-/Users/kee/Workspace/mbt-platforms/api-baselines/jni/0.1.0}"
+if [[ -d "${BASELINE_DIR}" ]]; then
+  echo "==> 4b. API snapshot diff against ${BASELINE_DIR}"
+  ./scripts/api-snapshot.sh diff "${BASELINE_DIR}" || fail=1
+fi
+
 if [[ "${RUN_ABI}" -eq 1 ]]; then
   echo "==> 5. multi-ABI strict link + FFI prototypes"
   ./scripts/check-abi.sh || fail=1

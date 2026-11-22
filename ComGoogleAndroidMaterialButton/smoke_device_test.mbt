@@ -51,7 +51,7 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
     }
     let class_ = match
       from
-      .get_class_loader()
+      .class_loader()
       .load_class(@AndroidxAppcompatApp.AppCompatActivity::impl_class_name()) {
       None => return None
       Some(c) => c
@@ -79,7 +79,7 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
 fn on_main(body : () -> Unit raise) -> Bool raise {
   let done : Ref[Bool] = { val: false }
   let failed : Ref[String] = { val: "" }
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     body() catch {
       e => failed.val = e.to_string()
     }
@@ -113,12 +113,12 @@ test "MaterialButton toggles and keeps its shape" {
   let ok = on_main(fn() {
     let button = @ComGoogleAndroidMaterialButton.MaterialButton::new(activity)
     button.set_text("Go")
-    text.val = match button.get_text() {
+    text.val = match button.text() {
       Some(t) => t.to_string_()
       None => ""
     }
     button.set_corner_radius(24)
-    radius.val = button.get_corner_radius()
+    radius.val = button.corner_radius()
     button.set_checkable(true)
     states.push(button.is_checked())
     // performClick toggles a checkable MaterialButton.

@@ -93,10 +93,10 @@ test "Object stub carries @JavascriptInterface annotation and WebView interop wo
   let client = TestWebClient::{ super_override: { val: true } }
   let done : Ref[Bool] = { val: false }
   let failed : Ref[String] = { val: "" }
-  @JniRuntime.run_on_main(fn() {
+  @JniRuntime.dispatch_main(fn() {
     let run = fn() raise {
       let wv = @AndroidWebkit.WebView::new(ctx)
-      wv.get_settings().set_java_script_enabled(true)
+      wv.settings().set_java_script_enabled(true)
       wv.add_javascript_interface(host_obj, "mbtBridge")
       let wc = @AndroidWebkit.WebViewClient::from_impl(client)
       wv.set_web_view_client(wc)

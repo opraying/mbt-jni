@@ -5,5 +5,5 @@ test "intent stores an action" {
     return
   }
   let intent = @AndroidContent.Intent::new_string("android.intent.action.VIEW")
-  assert_eq(intent.get_action(), Some("android.intent.action.VIEW"))
+  assert_eq(intent.action(), Some("android.intent.action.VIEW"))
 }
