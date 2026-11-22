@@ -56,6 +56,79 @@ test "Subscription cancel is idempotent and tracks active state" {
   sub.cancel()
   assert_true(!sub.is_active())
   assert_eq(count.val, 1)
+
+  let empty = @JniRuntime.Subscription::empty()
+  assert_true(!empty.is_active())
+  empty.cancel()
+  assert_true(!empty.is_active())
+
+  let flag = @ref.Ref(true)
+  let with_probe = @JniRuntime.Subscription::with_active(
+    fn() { flag.val = false },
+    fn() { flag.val },
+  )
+  assert_true(with_probe.is_active())
+  flag.val = false
+  assert_true(!with_probe.is_active())
+  with_probe.cancel()
+  assert_true(!with_probe.is_active())
+
+  let c1 = @ref.Ref(0)
+  let c2 = @ref.Ref(0)
+  let s1 = @JniRuntime.Subscription::new(fn() { c1.val = c1.val + 1 })
+  let s2 = @JniRuntime.Subscription::new(fn() { c2.val = c2.val + 1 })
+  let combined = @JniRuntime.Subscription::combine([s1, s2])
+  assert_true(combined.is_active())
+  s1.cancel()
+  assert_true(combined.is_active())
+  combined.cancel()
+  assert_true(!combined.is_active())
+  assert_eq(c1.val, 1)
+  assert_eq(c2.val, 1)
+
+  let t1 = @JniRuntime.on_timeout(10, fn() { () })
+  assert_true(t1.is_active())
+  t1.cancel()
+  assert_true(!t1.is_active())
+  t1.cancel()
+
+  let t2 = @JniRuntime.on_timeout(-5, fn() { () }, once=false)
+  assert_true(t2.is_active())
+  t2.cancel()
+  assert_true(!t2.is_active())
+}
+
+///|
+test "MainLoopWaker coalesces wakes, tracks active, and closes via Subscription" {
+  let wakes = @ref.Ref(0)
+  let waker = @JniRuntime.MainLoopWaker::new(fn() { wakes.val = wakes.val + 1 })
+  assert_true(waker.is_active())
+
+  let mut i = 0
+  while i < 100 {
+    waker.wake()
+    i = i + 1
+  }
+  assert_eq(@JniRuntime.drain_wakers(), 1)
+  assert_eq(wakes.val, 1)
+  assert_eq(@JniRuntime.drain_wakers(), 0)
+  assert_eq(wakes.val, 1)
+
+  waker.wake()
+  assert_eq(@JniRuntime.drain_wakers(), 1)
+  assert_eq(wakes.val, 2)
+
+  let sub = waker.to_subscription()
+  assert_true(sub.is_active())
+  sub.cancel()
+  assert_true(!sub.is_active())
+  assert_true(!waker.is_active())
+  sub.cancel()
+  waker.close()
+
+  waker.wake()
+  assert_eq(@JniRuntime.drain_wakers(), 0)
+  assert_eq(wakes.val, 2)
 }
 
 ///|
@@ -166,4 +239,45 @@ async test "async kit: sleep_ms, yield_now, with_timeout*, all_async, any_async,
 
   let mtm_val = @JniRuntime.MainThreadMarker::run_on_main_async(fn(_mtm) { 123 })
   assert_eq(mtm_val, 123)
+}
+
+///|
+async test "with_async_scope, AsyncScope, AsyncTask, AsyncQueue" {
+  let q : @JniRuntime.AsyncQueue[Int] = @JniRuntime.AsyncQueue::bounded(2)
+  assert_true(q.try_put(1))
+  assert_true(q.try_put(2))
+  assert_true(!q.try_put(3))
+  assert_eq(q.try_get(), Some(1))
+  assert_eq(q.get(), 2)
+  assert_eq(q.try_get(), None)
+
+  let bg_done = @ref.Ref(false)
+  let deferred = @ref.Ref(false)
+  @JniRuntime.with_async_scope(async fn(scope) {
+    scope.add_defer(fn() { deferred.val = true })
+    let t1 = scope.spawn(async fn() {
+      @JniRuntime.sleep_ms(5)
+      21
+    })
+    let t2 = scope.spawn(async fn() {
+      @JniRuntime.sleep_ms(50)
+      99
+    })
+    scope.spawn_bg(async fn() {
+      q.put(42)
+      bg_done.val = true
+    })
+    assert_eq(t1.wait(), 21)
+    assert_eq(t1.try_wait(), Some(21))
+    t2.cancel()
+  })
+  assert_true(bg_done.val)
+  assert_true(deferred.val)
+  assert_eq(q.try_get(), Some(42))
+  q.close()
+
+  let uq : @JniRuntime.AsyncQueue[String] = @JniRuntime.AsyncQueue::unbounded()
+  uq.put("hello")
+  assert_eq(uq.get(), "hello")
+  uq.close(clear=true)
 }

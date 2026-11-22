@@ -60,3 +60,93 @@ pub fn View::on_long_click(
     }
   }
 }
+
+///|
+/// Registers a touch handler on `self` and returns a `Subscription` whose
+/// `cancel()` clears the listener (`set_on_touch_listener(null)`).
+pub fn View::on_touch(
+  self : View,
+  handler : (View, MotionEvent) -> Bool,
+) -> @JniRuntime.Subscription {
+  let weak = @JniRuntime.WeakRef::new(self)
+  try {
+    let listener = View_OnTouchListener::implement(fn(v, ev) {
+      match (v, ev) {
+        (Some(view), Some(event)) => handler(view, event)
+        _ => false
+      }
+    })
+    self.set_on_touch_listener(listener)
+    @JniRuntime.Subscription::new(fn() {
+      match weak.get() {
+        Some(view) =>
+          view.set_on_touch_listener(
+            View_OnTouchListener::from_jobject(@JniRuntime.null_object()),
+          )
+        None => ()
+      }
+    })
+  } catch {
+    _ => @JniRuntime.Subscription::empty()
+  }
+}
+
+///|
+/// Registers a hardware key handler on `self` and returns a `Subscription` whose
+/// `cancel()` clears the listener (`set_on_key_listener(null)`).
+pub fn View::on_key(
+  self : View,
+  handler : (View, Int, KeyEvent) -> Bool,
+) -> @JniRuntime.Subscription {
+  let weak = @JniRuntime.WeakRef::new(self)
+  try {
+    let listener = View_OnKeyListener::implement(fn(v, key_code, ev) {
+      match (v, ev) {
+        (Some(view), Some(event)) => handler(view, key_code, event)
+        _ => false
+      }
+    })
+    self.set_on_key_listener(listener)
+    @JniRuntime.Subscription::new(fn() {
+      match weak.get() {
+        Some(view) =>
+          view.set_on_key_listener(
+            View_OnKeyListener::from_jobject(@JniRuntime.null_object()),
+          )
+        None => ()
+      }
+    })
+  } catch {
+    _ => @JniRuntime.Subscription::empty()
+  }
+}
+
+///|
+/// Registers a focus-change handler on `self` and returns a `Subscription` whose
+/// `cancel()` clears the listener (`set_on_focus_change_listener(null)`).
+pub fn View::on_focus_change(
+  self : View,
+  handler : (View, Bool) -> Unit,
+) -> @JniRuntime.Subscription {
+  let weak = @JniRuntime.WeakRef::new(self)
+  try {
+    let listener = View_OnFocusChangeListener::implement(fn(v, has_focus) {
+      match v {
+        Some(view) => handler(view, has_focus)
+        None => ()
+      }
+    })
+    self.set_on_focus_change_listener(listener)
+    @JniRuntime.Subscription::new(fn() {
+      match weak.get() {
+        Some(view) =>
+          view.set_on_focus_change_listener(
+            View_OnFocusChangeListener::from_jobject(@JniRuntime.null_object()),
+          )
+        None => ()
+      }
+    })
+  } catch {
+    _ => @JniRuntime.Subscription::empty()
+  }
+}

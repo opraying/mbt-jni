@@ -1218,7 +1218,8 @@ fn is_moon_keyword(name : String) -> Bool {
   name == "declare" ||
   name == "module" ||
   name == "guard" ||
-  name == "throw"
+  name == "throw" ||
+  name == "override"
 }
 
 ///|

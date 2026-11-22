@@ -1086,12 +1086,18 @@ fn emit_rich_field(
       "\", " +
       static_flag +
       ")"
+    let base = snake(field.name)
+    let probe_name = if list_has(moons, base) {
+      base + "_field_available"
+    } else {
+      base + "_available"
+    }
     buf.write_string(
       "pub fn " +
       ty +
       "::" +
-      snake(field.name) +
-      "_available() -> Bool {\n  " +
+      probe_name +
+      "() -> Bool {\n  " +
       probe_expr(field.since, field.removed, config.min_sdk, reflect) +
       "\n}\n\n",
     )

@@ -109,12 +109,42 @@ pub fn runnable(f : () -> Unit) -> JObject raise JniError {
 /// Call `cancel()` to detach the listener (idempotent).
 pub struct Subscription {
   priv mut cancel_fn : (() -> Unit)?
+  priv active_fn : () -> Bool
 }
 
 ///|
 /// Create a `Subscription` backed by `on_cancel`.
 pub fn Subscription::new(on_cancel : () -> Unit) -> Subscription {
-  { cancel_fn: Some(on_cancel) }
+  { cancel_fn: Some(on_cancel), active_fn: fn() { true } }
+}
+
+///|
+/// Create a `Subscription` backed by `on_cancel` and an external `is_active` probe.
+pub fn Subscription::with_active(
+  on_cancel : () -> Unit,
+  is_active : () -> Bool,
+) -> Subscription {
+  { cancel_fn: Some(on_cancel), active_fn: is_active }
+}
+
+///|
+/// Return an already-cancelled, no-op `Subscription`.
+pub fn Subscription::empty() -> Subscription {
+  { cancel_fn: None, active_fn: fn() { false } }
+}
+
+///|
+/// Combine multiple `Subscription`s so cancelling the composite cancels every child.
+pub fn Subscription::combine(subs : Array[Subscription]) -> Subscription {
+  let copy = subs.copy()
+  Subscription::with_active(
+    fn() {
+      for sub in copy {
+        sub.cancel()
+      }
+    },
+    fn() { copy.iter().any(fn(sub) { sub.is_active() }) },
+  )
 }
 
 ///|
@@ -130,9 +160,76 @@ pub fn Subscription::cancel(self : Subscription) -> Unit {
 }
 
 ///|
-/// True until `cancel()` has run.
+/// True until `cancel()` has run and `is_active()` still holds.
 pub fn Subscription::is_active(self : Subscription) -> Bool {
-  self.cancel_fn is Some(_)
+  self.cancel_fn is Some(_) && (self.active_fn)()
+}
+
+///|
+/// Lock-free main-loop waker safe to signal from any foreign/worker thread.
+/// On Android, uses an `eventfd` attached to the main `ALooper`; `wake()`
+/// never acquires the `JniRuntime` GIL, calls JNI, or allocates on MoonBit heap.
+pub type MainLoopWaker
+
+///|
+priv struct WakerBox {
+  handler : () -> Unit
+}
+
+///|
+#borrow(box)
+extern "C" fn jni_waker_new(
+  invoke : FuncRef[(WakerBox) -> Unit],
+  box : WakerBox,
+) -> MainLoopWaker = "jni_waker_new"
+
+///|
+/// Signal the main loop to invoke `on_wake`. Safe from any thread without
+/// acquiring the `JniRuntime` GIL, calling JNI, or allocating on MoonBit heap.
+#borrow(waker)
+pub extern "C" fn MainLoopWaker::wake(waker : MainLoopWaker) -> Unit = "jni_waker_wake"
+
+///|
+#borrow(waker)
+extern "C" fn jni_waker_is_active(waker : MainLoopWaker) -> Int = "jni_waker_is_active"
+
+///|
+#borrow(waker)
+extern "C" fn jni_waker_close(waker : MainLoopWaker) -> Unit = "jni_waker_close"
+
+///|
+extern "C" fn jni_waker_drain_host() -> Int = "jni_waker_drain_host"
+
+///|
+/// Create a lock-free `MainLoopWaker` that invokes `on_wake` on the main thread.
+pub fn MainLoopWaker::new(on_wake : () -> Unit) -> MainLoopWaker {
+  let box : WakerBox = { handler: on_wake }
+  jni_waker_new(fn(b) { (b.handler)() }, box)
+}
+
+///|
+/// True until `close()` has run.
+pub fn MainLoopWaker::is_active(self : MainLoopWaker) -> Bool {
+  jni_waker_is_active(self) != 0
+}
+
+///|
+/// Detach from the main looper and release the callback (idempotent).
+pub fn MainLoopWaker::close(self : MainLoopWaker) -> Unit {
+  jni_waker_close(self)
+}
+
+///|
+/// Return a `Subscription` whose `cancel()` calls `self.close()`.
+pub fn MainLoopWaker::to_subscription(self : MainLoopWaker) -> Subscription {
+  Subscription::with_active(fn() { self.close() }, fn() { self.is_active() })
+}
+
+///|
+/// Host-only test helper: invoke callbacks for all pending host wakers and
+/// return the number of callbacks fired. Returns `0` on Android.
+pub fn drain_wakers() -> Int {
+  jni_waker_drain_host()
 }
 
 ///|
@@ -212,6 +309,90 @@ pub fn dispatch_main(f : () -> Unit) -> Unit {
   let task = runnable(f) catch { _ => return }
   jni_post_main(task)
   check_jni() catch { _ => () }
+}
+
+///|
+/// True when running on Android (NDK/JNI runtime active), false on host.
+pub fn is_android() -> Bool {
+  jni_ndk_supported() != 0
+}
+
+///|
+/// Schedule `f` on Android's main Looper after `ms` milliseconds.
+/// When `once` is `false`, repeats every `ms` milliseconds until `cancel()`.
+/// On non-Android hosts without a JVM, returns a safe cancellable `Subscription`.
+pub fn on_timeout(
+  ms : Int,
+  f : () -> Unit,
+  once? : Bool = true,
+) -> Subscription {
+  let delay_ms : Int64 = if ms < 0 { 0L } else { ms.to_int64() }
+  let active = @ref.Ref(true)
+  if !is_android() {
+    return Subscription::with_active(
+      fn() { active.val = false },
+      fn() { active.val },
+    )
+  }
+  match adopt_object(jni_main_handler_new()) {
+    None =>
+      Subscription::with_active(
+        fn() { active.val = false },
+        fn() { active.val },
+      )
+    Some(handler) => {
+      let task_slot : @ref.Ref[JObject?] = @ref.Ref(None)
+      let task = runnable(fn() {
+        if !active.val {
+          return
+        }
+        f()
+        if once {
+          active.val = false
+          task_slot.val = None
+        } else if active.val {
+          match task_slot.val {
+            Some(t) => {
+              if jni_handler_post_delayed(handler, t, delay_ms) == 0 {
+                active.val = false
+                task_slot.val = None
+              }
+              check_jni() catch { _ => () }
+            }
+            None => ()
+          }
+        }
+      }) catch {
+        _ => {
+          active.val = false
+          return Subscription::empty()
+        }
+      }
+      task_slot.val = Some(task)
+      if jni_handler_post_delayed(handler, task, delay_ms) == 0 {
+        check_jni() catch { _ => () }
+        active.val = false
+        task_slot.val = None
+        return Subscription::empty()
+      }
+      Subscription::with_active(
+        fn() {
+          if active.val {
+            active.val = false
+            match task_slot.val {
+              Some(t) => {
+                jni_handler_remove_callbacks(handler, t)
+                check_jni() catch { _ => () }
+                task_slot.val = None
+              }
+              None => ()
+            }
+          }
+        },
+        fn() { active.val },
+      )
+    }
+  }
 }
 
 ///|
@@ -356,6 +537,24 @@ extern "C" fn jni_new_proxy_sig(
 ///|
 #borrow(task)
 extern "C" fn jni_post_main(task : JObject) -> Unit = "jni_post_main"
+
+///|
+extern "C" fn jni_main_handler_new() -> NullableObject = "jni_main_handler_new"
+
+///|
+#borrow(handler, task)
+extern "C" fn jni_handler_post_delayed(
+  handler : JObject,
+  task : JObject,
+  delay_ms : Int64,
+) -> Int = "jni_handler_post_delayed"
+
+///|
+#borrow(handler, task)
+extern "C" fn jni_handler_remove_callbacks(
+  handler : JObject,
+  task : JObject,
+) -> Unit = "jni_handler_remove_callbacks"
 
 ///|
 extern "C" fn jni_handler_count() -> Int = "jni_handler_count"

@@ -1,5 +1,5 @@
 ///|
-let emit_schema : String = "9a-3"
+let emit_schema : String = "9a-4"
 
 ///|
 #borrow(path)
@@ -291,6 +291,16 @@ fn tier_pkg(pkg_name : String) -> String? {
     Some("java/nio/file")
   } else if pkg_name == "JavaxNetSsl" {
     Some("javax/net/ssl")
+  } else if pkg_name == "JavaSecurity" {
+    Some("java/security")
+  } else if pkg_name == "JavaxCrypto" {
+    Some("javax/crypto")
+  } else if pkg_name == "JavaxCryptoSpec" {
+    Some("javax/crypto/spec")
+  } else if pkg_name == "AndroidIcuText" {
+    Some("android/icu/text")
+  } else if pkg_name == "AndroidIcuNumber" {
+    Some("android/icu/number")
   } else if pkg_name == "OrgJson" {
     Some("org/json")
   } else if pkg_name == "AndroidText" {
@@ -537,7 +547,7 @@ fn apply_auto_layers(index : ClassIndex, config : TransConfig, aliases : Array[S
       None => ()
     }
   }
-  let cache_key = "v2 " + join_pkgs(base) + " | " + join_pkgs(pkgs)
+  let cache_key = "v3 " + join_pkgs(base) + " | " + join_pkgs(pkgs)
   let cached = text_of(jni_read_file("generated/.layer-cache"))
   let cached_lines = split_lines(cached)
   if cached_lines.length() >= 3 && cached_lines[0] == cache_key {
@@ -569,7 +579,8 @@ let platform_aliases : Array[String] = [
   "AndroidViewAccessibility", "AndroidViewAnimation", "AndroidViewInputmethod",
   "AndroidWindow", "AndroidWidget", "AndroidApp", "AndroidAnimation", "AndroidGraphics",
   "AndroidGraphicsFonts", "AndroidUtil", "JavaUtil", "JavaIo", "JavaNet", "JavaNio",
-  "JavaNioCharset", "JavaNioFile", "JavaxNetSsl", "OrgJson", "AndroidText",
+  "JavaNioCharset", "JavaNioFile", "JavaxNetSsl", "JavaSecurity", "JavaxCrypto",
+  "JavaxCryptoSpec", "AndroidIcuText", "AndroidIcuNumber", "OrgJson", "AndroidText",
   "AndroidTextStyle", "AndroidTextMethod", "AndroidGraphicsDrawable", "AndroidContentRes",
   "AndroidNet", "AndroidWebkit", "AndroidMedia", "AndroidProvider", "AndroidDatabase",
   "AndroidDatabaseSqlite",
@@ -629,9 +640,68 @@ fn layer_order(
     i = i + 1
   }
   let order = least_back_order(pkgs, weights)
+  preserve_frozen_order(order)
+  // `JavaLang`, `JavaIo`, `JavaNet`, `JavaUtil`, `JavaxNetSsl`, etc. already
+  // expose `@JavaSecurity.*` types in their frozen baselines; keeping
+  // `java/security` below `java/lang` avoids import cycles and breaking diffs.
+  pin_layer_before(order, "java/security", "java/lang")
+  // Let `JavaxCrypto` import `JavaxCryptoSpec` (`SecretKeySpec`, `GCMParameterSpec`, `PBEKeySpec`).
+  pin_layer_before(order, "javax/crypto/spec", "javax/crypto")
   let trunc = back_total(order, weights)
   let line = "layer trunc " + trunc.to_string() + "/" + slots.to_string() + " order " + join_pkgs(order)
   (order, line)
+}
+
+///|
+let frozen_platform_order : Array[String] = [
+  "java/lang", "java/nio", "android", "org/json", "java/nio/charset",
+  "java/io", "java/util", "java/net", "android/util", "android/os",
+  "android/net", "android/content/res", "android/graphics",
+  "android/graphics/drawable", "android/content", "android/database",
+  "android/window", "android/view", "android/text", "android/graphics/fonts",
+  "android/content/pm", "android/animation", "android/view/accessibility",
+  "android/database/sqlite", "javax/net/ssl", "java/nio/file",
+  "android/text/style", "android/view/inputmethod", "android/webkit",
+  "android/provider", "android/view/animation", "android/media",
+  "android/widget", "android/app", "android/text/method",
+]
+
+///|
+fn preserve_frozen_order(order : Array[String]) -> Unit {
+  let present : Array[String] = []
+  for p in frozen_platform_order {
+    if list_has(order, p) {
+      present.push(p)
+    }
+  }
+  let mut k = 0
+  for i in 0..<order.length() {
+    if list_has(present, order[i]) {
+      order[i] = present[k]
+      k = k + 1
+    }
+  }
+}
+
+///|
+fn pin_layer_before(
+  order : Array[String],
+  early : String,
+  anchor : String,
+) -> Unit {
+  let mut early_idx = -1
+  let mut anchor_idx = -1
+  for i, pkg in order {
+    if pkg == early {
+      early_idx = i
+    } else if pkg == anchor {
+      anchor_idx = i
+    }
+  }
+  if early_idx >= 0 && anchor_idx >= 0 && early_idx > anchor_idx {
+    ignore(order.remove(early_idx))
+    order.insert(anchor_idx, early)
+  }
 }
 
 ///|
@@ -1650,6 +1720,11 @@ fn write_moon_pkg(pkg_name : String, imports : Array[String]) -> Unit {
   buf.write_string("import {\n")
   // JniRuntime first, the rest sorted: discovery order varies with sharding.
   let sorted = imports.filter(name => name != "JniRuntime")
+  if pkg_name == "JavaxCrypto" &&
+    jni_read_file("JavaxCrypto/hmac.mbt").length() > 0 &&
+    !sorted.contains("JavaxCryptoSpec") {
+    sorted.push("JavaxCryptoSpec")
+  }
   sorted.sort_by((a, b) => str_cmp(a, b))
   if imports.contains("JniRuntime") {
     sorted.insert(0, "JniRuntime")

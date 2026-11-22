@@ -1,6 +1,7 @@
 #include <fcntl.h>
 #include <poll.h>
 #include <pthread.h>
+#include <stdatomic.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -203,6 +204,7 @@ void *jni_nullable_null(void) { return NULL; }
 #include <android/log.h>
 #include <android/looper.h>
 #include <jni.h>
+#include <sys/eventfd.h>
 
 #include "runtime.h"
 
@@ -496,6 +498,108 @@ void jni_post_main(void *task) {
   jni_capture_exception(env);
 }
 
+void *jni_main_handler_new(void) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jclass looper_cls;
+  jclass handler_cls;
+  jmethodID get_main;
+  jmethodID init;
+  jobject main_looper = NULL;
+  jobject handler = NULL;
+  if (env == NULL) {
+    return NULL;
+  }
+  looper_cls = (*env)->FindClass(env, "android/os/Looper");
+  handler_cls = (*env)->FindClass(env, "android/os/Handler");
+  if (looper_cls == NULL || handler_cls == NULL) {
+    if (looper_cls != NULL) {
+      (*env)->DeleteLocalRef(env, looper_cls);
+    }
+    if (handler_cls != NULL) {
+      (*env)->DeleteLocalRef(env, handler_cls);
+    }
+    jni_capture_exception(env);
+    return NULL;
+  }
+  get_main = (*env)->GetStaticMethodID(env, looper_cls, "getMainLooper",
+                                       "()Landroid/os/Looper;");
+  init = (*env)->GetMethodID(env, handler_cls, "<init>", "(Landroid/os/Looper;)V");
+  if (get_main != NULL && init != NULL) {
+    JNI_GIL_RELEASE_SCOPE;
+    main_looper = (*env)->CallStaticObjectMethod(env, looper_cls, get_main);
+    if (main_looper != NULL && !(*env)->ExceptionCheck(env)) {
+      handler = (*env)->NewObject(env, handler_cls, init, main_looper);
+    }
+  }
+  if (main_looper != NULL) {
+    (*env)->DeleteLocalRef(env, main_looper);
+  }
+  (*env)->DeleteLocalRef(env, looper_cls);
+  (*env)->DeleteLocalRef(env, handler_cls);
+  if ((*env)->ExceptionCheck(env) || handler == NULL) {
+    if (handler != NULL) {
+      (*env)->DeleteLocalRef(env, handler);
+    }
+    jni_capture_exception(env);
+    return NULL;
+  }
+  return jni_promote(env, handler);
+}
+
+int32_t jni_handler_post_delayed(void *handler_obj, void *task,
+                                 int64_t delay_ms) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jclass handler_cls;
+  jmethodID post_delayed;
+  jboolean ok = JNI_FALSE;
+  if (env == NULL || handler_obj == NULL || task == NULL) {
+    return 0;
+  }
+  handler_cls = (*env)->FindClass(env, "android/os/Handler");
+  if (handler_cls == NULL) {
+    jni_capture_exception(env);
+    return 0;
+  }
+  post_delayed = (*env)->GetMethodID(env, handler_cls, "postDelayed",
+                                     "(Ljava/lang/Runnable;J)Z");
+  if (post_delayed != NULL) {
+    JNI_GIL_RELEASE_SCOPE;
+    ok = (*env)->CallBooleanMethod(env, unwrap_obj(handler_obj), post_delayed,
+                                   unwrap_obj(task), (jlong)delay_ms);
+  }
+  (*env)->DeleteLocalRef(env, handler_cls);
+  if ((*env)->ExceptionCheck(env)) {
+    jni_capture_exception(env);
+    return 0;
+  }
+  return ok ? 1 : 0;
+}
+
+void jni_handler_remove_callbacks(void *handler_obj, void *task) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jclass handler_cls;
+  jmethodID remove_cb;
+  if (env == NULL || handler_obj == NULL || task == NULL) {
+    return;
+  }
+  handler_cls = (*env)->FindClass(env, "android/os/Handler");
+  if (handler_cls == NULL) {
+    jni_capture_exception(env);
+    return;
+  }
+  remove_cb = (*env)->GetMethodID(env, handler_cls, "removeCallbacks",
+                                  "(Ljava/lang/Runnable;)V");
+  if (remove_cb != NULL) {
+    JNI_GIL_RELEASE_SCOPE;
+    (*env)->CallVoidMethod(env, unwrap_obj(handler_obj), remove_cb,
+                           unwrap_obj(task));
+  }
+  (*env)->DeleteLocalRef(env, handler_cls);
+  if ((*env)->ExceptionCheck(env)) {
+    jni_capture_exception(env);
+  }
+}
+
 typedef struct {
   jweak ref;
 } jni_weak_t;
@@ -649,6 +753,34 @@ void jni_async_poll(int32_t timeout_ms) {
   jni_gil_restore(token);
 }
 
+static pthread_mutex_t g_main_looper_mu = PTHREAD_MUTEX_INITIALIZER;
+static ALooper *g_main_looper = NULL;
+
+void jni_capture_main_looper(void) {
+  ALooper *l;
+  pthread_mutex_lock(&g_main_looper_mu);
+  if (g_main_looper == NULL && jni_is_main_thread()) {
+    l = ALooper_forThread();
+    if (l != NULL) {
+      ALooper_acquire(l);
+      g_main_looper = l;
+    }
+  }
+  pthread_mutex_unlock(&g_main_looper_mu);
+}
+
+static ALooper *acquire_main_looper(void) {
+  ALooper *l;
+  jni_capture_main_looper();
+  pthread_mutex_lock(&g_main_looper_mu);
+  l = g_main_looper;
+  if (l != NULL) {
+    ALooper_acquire(l);
+  }
+  pthread_mutex_unlock(&g_main_looper_mu);
+  return l;
+}
+
 extern void jni_call_box_complete(void *box);
 
 #else
@@ -677,6 +809,21 @@ void *jni_new_proxy_sig(int64_t handle, void **classes, int32_t n) {
 }
 
 void jni_post_main(void *task) { (void)task; }
+
+void *jni_main_handler_new(void) { return NULL; }
+
+int32_t jni_handler_post_delayed(void *handler_obj, void *task,
+                                 int64_t delay_ms) {
+  (void)handler_obj;
+  (void)task;
+  (void)delay_ms;
+  return 0;
+}
+
+void jni_handler_remove_callbacks(void *handler_obj, void *task) {
+  (void)handler_obj;
+  (void)task;
+}
 
 void *jni_weak_new(void *obj) {
   (void)obj;
@@ -772,4 +919,303 @@ int32_t jni_call_box_wait_ms(void *box, int32_t timeout_ms) {
   close(fds[1]);
   ready = jni_call_box_is_ready(box);
   return ready;
+}
+
+/* Lock-free main-loop waker for cross-thread foreign callbacks. */
+typedef void (*jni_waker_fn)(void *box);
+
+typedef struct jni_waker_state {
+  _Atomic int32_t refs;
+  _Atomic int32_t active;
+  _Atomic int32_t pending;
+  _Atomic int32_t efd;
+  int32_t gil_held;
+  jni_waker_fn invoke;
+  void *box;
+#ifdef __ANDROID__
+  ALooper *looper;
+#else
+  struct jni_waker_state *next;
+#endif
+} jni_waker_state_t;
+
+typedef struct {
+  jni_waker_state_t *st;
+} jni_waker_obj_t;
+
+static void waker_state_retain(jni_waker_state_t *st) {
+  atomic_fetch_add_explicit(&st->refs, 1, memory_order_relaxed);
+}
+
+static void waker_state_release(jni_waker_state_t *st) {
+  if (atomic_fetch_sub_explicit(&st->refs, 1, memory_order_acq_rel) == 1) {
+    free(st);
+  }
+}
+
+#ifndef __ANDROID__
+static pthread_mutex_t g_host_wakers_mu = PTHREAD_MUTEX_INITIALIZER;
+static jni_waker_state_t *g_host_wakers = NULL;
+
+static void host_waker_unlink(jni_waker_state_t *st) {
+  jni_waker_state_t **cur;
+  pthread_mutex_lock(&g_host_wakers_mu);
+  cur = &g_host_wakers;
+  while (*cur != NULL) {
+    if (*cur == st) {
+      *cur = st->next;
+      st->next = NULL;
+      break;
+    }
+    cur = &(*cur)->next;
+  }
+  pthread_mutex_unlock(&g_host_wakers_mu);
+}
+#endif
+
+static void waker_close_state(jni_waker_state_t *st) {
+  int release_reg = 0;
+  if (st == NULL) {
+    return;
+  }
+  if (atomic_exchange_explicit(&st->active, 0, memory_order_acq_rel) == 0) {
+    return;
+  }
+#ifdef __ANDROID__
+  {
+    int fd = atomic_exchange_explicit(&st->efd, -1, memory_order_acq_rel);
+    if (st->looper != NULL) {
+      if (fd >= 0) {
+        ALooper_removeFd(st->looper, fd);
+      }
+      ALooper_release(st->looper);
+      st->looper = NULL;
+      release_reg = 1;
+    }
+    if (fd >= 0) {
+      close(fd);
+    }
+  }
+#else
+  host_waker_unlink(st);
+  release_reg = 1;
+#endif
+  if (st->box != NULL) {
+    void *box = st->box;
+    st->box = NULL;
+    moonbit_decref(box);
+  }
+  if (st->gil_held) {
+    st->gil_held = 0;
+    jni_gil_source_dec();
+  }
+  if (release_reg) {
+    waker_state_release(st);
+  }
+}
+
+static void waker_finalize(void *p) {
+  jni_waker_obj_t *obj = (jni_waker_obj_t *)p;
+  if (obj != NULL && obj->st != NULL) {
+    jni_waker_state_t *st = obj->st;
+    obj->st = NULL;
+    waker_close_state(st);
+    waker_state_release(st);
+  }
+}
+
+#ifdef __ANDROID__
+static int waker_looper_cb(int fd, int events, void *data) {
+  jni_waker_state_t *st = (jni_waker_state_t *)data;
+  uint64_t val;
+  int keep;
+  (void)events;
+  if (st == NULL) {
+    return 0;
+  }
+  waker_state_retain(st);
+  if (atomic_load_explicit(&st->active, memory_order_acquire) == 0) {
+    waker_state_release(st);
+    return 0;
+  }
+  while (read(fd, &val, sizeof(val)) > 0) {
+  }
+  atomic_store_explicit(&st->pending, 0, memory_order_release);
+  {
+    JNI_GIL_HOLD_SCOPE;
+    if (atomic_load_explicit(&st->active, memory_order_acquire) != 0 &&
+        st->invoke != NULL && st->box != NULL) {
+      void *box = st->box;
+      jni_waker_fn invoke = st->invoke;
+      moonbit_incref(box);
+      invoke(box);
+      moonbit_decref(box);
+    }
+  }
+  keep = atomic_load_explicit(&st->active, memory_order_acquire) != 0 ? 1 : 0;
+  waker_state_release(st);
+  return keep;
+}
+#endif
+
+MOONBIT_FFI_EXPORT
+void *jni_waker_new(jni_waker_fn invoke, void *box) {
+  jni_waker_obj_t *obj = (jni_waker_obj_t *)moonbit_make_external_object(
+      waker_finalize, sizeof(jni_waker_obj_t));
+  jni_waker_state_t *st = (jni_waker_state_t *)calloc(1, sizeof(jni_waker_state_t));
+  obj->st = NULL;
+  if (st == NULL) {
+    return obj;
+  }
+  atomic_init(&st->refs, 1);
+  atomic_init(&st->active, 0);
+  atomic_init(&st->pending, 0);
+  atomic_init(&st->efd, -1);
+  st->gil_held = 0;
+  st->invoke = invoke;
+  st->box = NULL;
+#ifdef __ANDROID__
+  {
+    ALooper *looper = acquire_main_looper();
+    int efd = -1;
+    if (looper != NULL) {
+      efd = eventfd(0, EFD_NONBLOCK | EFD_CLOEXEC);
+    }
+    if (looper != NULL && efd >= 0 && box != NULL) {
+      moonbit_incref(box);
+      st->box = box;
+      jni_gil_source_inc();
+      st->gil_held = 1;
+      atomic_store_explicit(&st->efd, efd, memory_order_release);
+      atomic_store_explicit(&st->active, 1, memory_order_release);
+      waker_state_retain(st);
+      st->looper = looper;
+      if (ALooper_addFd(looper, efd, ALOOPER_POLL_CALLBACK, ALOOPER_EVENT_INPUT,
+                        waker_looper_cb, st) == -1) {
+        st->looper = NULL;
+        waker_state_release(st);
+        atomic_store_explicit(&st->active, 0, memory_order_release);
+        atomic_store_explicit(&st->efd, -1, memory_order_release);
+        close(efd);
+        ALooper_release(looper);
+        st->gil_held = 0;
+        jni_gil_source_dec();
+        st->box = NULL;
+        moonbit_decref(box);
+      }
+    } else {
+      if (efd >= 0) {
+        close(efd);
+      }
+      if (looper != NULL) {
+        ALooper_release(looper);
+      }
+    }
+  }
+#else
+  if (box != NULL) {
+    moonbit_incref(box);
+    st->box = box;
+    atomic_store_explicit(&st->active, 1, memory_order_release);
+    waker_state_retain(st);
+    pthread_mutex_lock(&g_host_wakers_mu);
+    st->next = g_host_wakers;
+    g_host_wakers = st;
+    pthread_mutex_unlock(&g_host_wakers_mu);
+  }
+#endif
+  obj->st = st;
+  return obj;
+}
+
+/* Pure lock-free wake: NO JNI, NO JniRuntime GIL, NO MoonBit heap allocation. */
+MOONBIT_FFI_EXPORT
+void jni_waker_wake(void *p) {
+  jni_waker_obj_t *obj = (jni_waker_obj_t *)p;
+  jni_waker_state_t *st;
+  int32_t expected = 0;
+  if (obj == NULL || obj->st == NULL) {
+    return;
+  }
+  st = obj->st;
+  if (atomic_load_explicit(&st->active, memory_order_acquire) == 0) {
+    return;
+  }
+  if (atomic_compare_exchange_strong_explicit(
+          &st->pending, &expected, 1,
+          memory_order_acq_rel, memory_order_acquire)) {
+#ifdef __ANDROID__
+    if (atomic_load_explicit(&st->active, memory_order_acquire) != 0) {
+      int fd = atomic_load_explicit(&st->efd, memory_order_acquire);
+      if (fd >= 0) {
+        uint64_t one = 1;
+        (void)write(fd, &one, sizeof(one));
+      }
+    }
+#endif
+  }
+}
+
+MOONBIT_FFI_EXPORT
+int32_t jni_waker_is_active(void *p) {
+  jni_waker_obj_t *obj = (jni_waker_obj_t *)p;
+  if (obj == NULL || obj->st == NULL) {
+    return 0;
+  }
+  return atomic_load_explicit(&obj->st->active, memory_order_acquire) != 0 ? 1 : 0;
+}
+
+MOONBIT_FFI_EXPORT
+void jni_waker_close(void *p) {
+  jni_waker_obj_t *obj = (jni_waker_obj_t *)p;
+  if (obj != NULL && obj->st != NULL) {
+    waker_close_state(obj->st);
+  }
+}
+
+MOONBIT_FFI_EXPORT
+int32_t jni_waker_drain_host(void) {
+#ifdef __ANDROID__
+  return 0;
+#else
+  jni_waker_state_t **snap = NULL;
+  size_t count = 0;
+  size_t cap = 0;
+  jni_waker_state_t *cur;
+  int32_t fired = 0;
+  size_t i;
+  pthread_mutex_lock(&g_host_wakers_mu);
+  for (cur = g_host_wakers; cur != NULL; cur = cur->next) {
+    if (count == cap) {
+      size_t next_cap = cap == 0 ? 8 : cap * 2;
+      jni_waker_state_t **grown = (jni_waker_state_t **)realloc(
+          snap, next_cap * sizeof(jni_waker_state_t *));
+      if (grown == NULL) {
+        break;
+      }
+      snap = grown;
+      cap = next_cap;
+    }
+    waker_state_retain(cur);
+    snap[count++] = cur;
+  }
+  pthread_mutex_unlock(&g_host_wakers_mu);
+  for (i = 0; i < count; i++) {
+    jni_waker_state_t *st = snap[i];
+    if (atomic_load_explicit(&st->active, memory_order_acquire) != 0 &&
+        atomic_exchange_explicit(&st->pending, 0, memory_order_acq_rel) != 0) {
+      if (st->invoke != NULL && st->box != NULL) {
+        void *box = st->box;
+        jni_waker_fn invoke = st->invoke;
+        moonbit_incref(box);
+        invoke(box);
+        moonbit_decref(box);
+        fired += 1;
+      }
+    }
+    waker_state_release(st);
+  }
+  free(snap);
+  return fired;
+#endif
 }

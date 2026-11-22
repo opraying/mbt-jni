@@ -747,11 +747,14 @@ jclass jni_find_app_class(JNIEnv *env, const char *slash) {
   return find_class_plain(env, slash);
 }
 
+extern void jni_capture_main_looper(void);
+
 void jni_bind_app(JNIEnv *env, jobject context) {
   jni_thread_t *t = jni_this();
   jclass cls;
   jmethodID mid;
   jobject loader;
+  jni_capture_main_looper();
   if (context == NULL || g_loader != NULL) {
     return;
   }
