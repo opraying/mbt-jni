@@ -1,19 +1,19 @@
 #!/bin/sh
 # Fail when the Java that goes into every APK uses an API above minSdk.
-#   check-min-sdk.sh [--min N]          (default 26, the APK minSdkVersion)
+#   check-min-sdk.sh [--min N]   (default $ANDROID_MIN_API, else 33: the APK minSdkVersion)
 # Scans the bytecode of JniRuntime/java (MbtHandler), the JniHostGen classes
 # (MbtActivity, MbtAdapter, MbtBench) and every [subclass] stub
 # (generated/stubs/*.stub) against the platform's data/api-versions.xml, the
 # table Android lint's NewApi check uses. A class or member added after
-# minSdk (java.lang.ref.Cleaner is API 33) is an error: d8 --min-api does not
-# reject it, and the APK fails with NoClassDefFoundError on older devices.
-# Needs JNI_ANDROID_ENV (JDK, android.jar); without it only a source
-# denylist over JniRuntime/java runs.
+# minSdk (SequencedCollection.addLast is API 35) is an error: d8 --min-api
+# does not reject it, and the APK fails with NoClassDefFoundError /
+# NoSuchMethodError on older devices. Needs JNI_ANDROID_ENV (JDK,
+# android.jar); without it only a source denylist over JniRuntime/java runs.
 set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
-MIN=26
+MIN="${ANDROID_MIN_API:-33}"
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --min) MIN="$2"; shift 2 ;;
@@ -23,13 +23,27 @@ while [ "$#" -gt 0 ]; do
 done
 cd "$ROOT"
 
-# 1. Source denylist (no SDK needed). Comment lines are ignored.
-BAD=$(find JniRuntime/java -name '*.java' -exec grep -nHE \
-  'java\.lang\.ref\.Cleaner|Cleaner\.create|java\.lang\.invoke\.VarHandle|(List|Set|Map)\.of(Entries)?\(' {} + \
-  | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(\*|//)' || true)
+# 1. Source denylist (no SDK needed): "API regex" pairs, applied when API > MIN.
+# Comment lines are ignored.
+BAD=""
+while read -r api pattern; do
+  [ -n "$api" ] || continue
+  [ "$api" -gt "$MIN" ] || continue
+  hits=$(find JniRuntime/java -name '*.java' -exec grep -nHE "$pattern" {} + \
+    | grep -vE '^[^:]+:[0-9]+:[[:space:]]*(\*|//)' || true)
+  if [ -n "$hits" ]; then
+    BAD="$BAD$hits (API $api)
+"
+  fi
+done <<'DENY'
+30 (List|Set|Map)\.(of|copyOf|ofEntries)\(
+33 java\.lang\.ref\.Cleaner|Cleaner\.create|java\.lang\.invoke\.VarHandle
+34 \.toList\(\)|Character\.toString\([a-z]+\)
+35 SequencedCollection|SequencedMap|\.(addFirst|addLast|getFirst|getLast|removeFirst|removeLast|reversed)\(
+DENY
 if [ -n "$BAD" ]; then
   echo "check-min-sdk: API above minSdk $MIN in runtime Java sources:" >&2
-  echo "$BAD" >&2
+  printf '%s' "$BAD" >&2
   exit 1
 fi
 

@@ -51,10 +51,11 @@ export ANDROID_NDK_HOME
 
 ANDROID_API="${ANDROID_API:-35}"
 export ANDROID_API
-# The NDK API level native code is compiled for (the clang triple). It must
-# match the APK minSdkVersion: a .so built for API 35 references libc symbols
-# (getentropy, posix_spawn, ...) that Android 8 does not have and fails dlopen.
-ANDROID_MIN_API="${ANDROID_MIN_API:-26}"
+# The APK minSdkVersion: manifests, aapt2 --min-sdk-version, d8 --min-api,
+# and the NDK API level native code is compiled for (the clang triple). A .so
+# built for a newer level than the device's can fail dlopen on missing libc
+# symbols, so native code must not target ANDROID_API (the compile SDK).
+ANDROID_MIN_API="${ANDROID_MIN_API:-33}"
 export ANDROID_MIN_API
 
 _prebuilt=$(ls -d "$ANDROID_NDK_HOME"/toolchains/llvm/prebuilt/* 2>/dev/null | head -n 1)

@@ -5,8 +5,7 @@
 /// Each overridden method calls `MbtHandler.call(handle, key, [this, args...])`.
 /// `MbtHandler.track` releases the handle (and the MoonBit value behind it)
 /// after the Java object is collected: a `PhantomReference` drained by one
-/// daemon thread (`mbt-release`), since `Cleaner` needs API 33 and the
-/// minimum is 26.
+/// daemon thread (`mbt-release`).
 
 ///|
 /// Pins `dispatch` for one subclass instance and returns the handle the Java

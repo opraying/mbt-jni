@@ -14,10 +14,12 @@ import java.util.concurrent.ConcurrentHashMap;
  * One native invocation handler for every interface proxy, and the entry
  * points of the generated subclass stubs (mbt.sub.*, see JniTools/TRANSLATOR.md).
  *
- * <p>Runs on minSdk 26, so no {@code Cleaner} (API 33). A proxy or stub
- * owner is tracked by a {@link PhantomReference} on one queue; one daemon
- * thread ("mbt-release") releases the MoonBit handle once the owner is
- * collected (scripts/check-min-sdk.sh keeps newer APIs out of this file).
+ * <p>A proxy or stub owner is tracked by a {@link PhantomReference} on one
+ * queue; one daemon thread ("mbt-release") releases the MoonBit handle once
+ * the owner is collected. This is what {@code java.lang.ref.Cleaner} does
+ * internally, without its per-registration Cleanable object and with the
+ * leak tests and soak runs it was validated by.
+ * scripts/check-min-sdk.sh keeps APIs above minSdk out of this file.
  */
 public final class MbtHandler implements InvocationHandler {
     /** Guarded by itself. One factory per stub class. */

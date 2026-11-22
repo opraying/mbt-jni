@@ -9,8 +9,7 @@
 /// - per super constructor `(A)V`: `(JA)V` stores a MoonBit handle, and
 ///   `(A)V` (for Java code that creates the class itself) asks the factory
 ///   from `MbtHandler.registerFactory` for one; both call `MbtHandler.track`
-///   (a `PhantomReference` released by the runtime's `mbt-release` thread;
-///   no `java.lang.ref.Cleaner`, which needs API 33 > minSdk 26);
+///   (a `PhantomReference` released by the runtime's `mbt-release` thread);
 /// - per overridden method: boxes `[this, args...]`, calls
 ///   `MbtHandler.call(handle, key, args)`, and unboxes the result. A void
 ///   method that is not abstract calls `super` first.

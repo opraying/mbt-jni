@@ -8,7 +8,7 @@ dependencies first; -sources.jar lines are ignored). Writes into OUT_DIR:
 
   classes.jar          every class, first artifact wins (duplicate KMP
                        coordinates in the transitive set ship older copies)
-  dex/classes*.dex     classes.jar dexed once (d8 --release --min-api 26)
+  dex/classes*.dex     classes.jar dexed once (d8 --release --min-api MIN_API)
   res/NN-name.zip      each aar's res/ compiled by aapt2 (NN = list order)
   packages.txt         the aars' manifest packages (for --extra-packages)
   manifest.xml         permissions + <application> children of every aar
@@ -103,8 +103,9 @@ def strip_tools(elem):
 
 def main():
     list_path, out_dir, aapt2, d8, android_jar = sys.argv[1:6]
+    min_api = sys.argv[6] if len(sys.argv) > 6 else "33"
     paths = artifacts(list_path)
-    stamp = stamp_of(paths)
+    stamp = stamp_of(paths) + "\nmin-api " + min_api
     stamp_path = os.path.join(out_dir, "stamp")
     if os.path.exists(stamp_path) and open(stamp_path, encoding="utf-8").read() == stamp:
         print("androidx-bundle: up to date (%s)" % out_dir)
@@ -171,7 +172,7 @@ def main():
     # d8 notes missing optional classes and newer Kotlin metadata: keep them
     # in d8.log, not on the terminal.
     with open(os.path.join(out_dir, "d8.log"), "w", encoding="utf-8") as log:
-        rc = subprocess.call([d8, "--release", "--min-api", "26", "--lib", android_jar,
+        rc = subprocess.call([d8, "--release", "--min-api", min_api, "--lib", android_jar,
                               "--output", os.path.join(out_dir, "dex"),
                               os.path.join(out_dir, "classes.jar")], stdout=log, stderr=log)
     if rc != 0:

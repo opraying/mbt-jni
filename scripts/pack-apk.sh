@@ -69,7 +69,7 @@ if [ "${JNI_PACK_ANDROIDX:-0}" = 1 ]; then
   AX_OUT="$JNI_ROOT/out/androidx-bundle"
   androidx_jar_list > "$AX_LIST"
   python3 "$SCRIPT_DIR/androidx_bundle.py" "$AX_LIST" "$AX_OUT" \
-    "$ANDROID_BUILD_TOOLS/aapt2" "$ANDROID_BUILD_TOOLS/d8" "$ANDROID_JAR"
+    "$ANDROID_BUILD_TOOLS/aapt2" "$ANDROID_BUILD_TOOLS/d8" "$ANDROID_JAR" "$ANDROID_MIN_API"
   python3 "$SCRIPT_DIR/androidx_manifest.py" "$MANIFEST" "$AX_OUT/manifest.xml" \
     "$WORK/AndroidManifest.xml"
   MANIFEST="$WORK/AndroidManifest.xml"
@@ -86,7 +86,7 @@ fi
 "$ANDROID_BUILD_TOOLS/aapt2" link -o "$WORK/unsigned.apk" \
   --manifest "$MANIFEST" \
   -I "$ANDROID_JAR" \
-  --min-sdk-version 26 --target-sdk-version "$ANDROID_API" $LINK_ARGS
+  --min-sdk-version "$ANDROID_MIN_API" --target-sdk-version "$ANDROID_API" $LINK_ARGS
 R_JAVA=$(find "$WORK/gen" -name '*.java' | sort)
 
 RUNTIME_JAVA="$JNI_ROOT/JniRuntime/java/mbt/runtime/MbtHandler.java"
@@ -115,7 +115,7 @@ if [ "${JNI_PACK_ANDROIDX:-0}" = 1 ]; then
     # shellcheck disable=SC2086
     "$JAVA_HOME/bin/javac" --release 17 -nowarn -d "$WORK/rclasses" $R_JAVA
     # shellcheck disable=SC2046
-    "$ANDROID_BUILD_TOOLS/d8" --release --lib "$ANDROID_JAR" --min-api 26 \
+    "$ANDROID_BUILD_TOOLS/d8" --release --lib "$ANDROID_JAR" --min-api "$ANDROID_MIN_API" \
       --output "$R_DEX" $(find "$WORK/rclasses" -name '*.class')
     touch "$R_DEX/stamp"
   fi
@@ -123,7 +123,7 @@ if [ "${JNI_PACK_ANDROIDX:-0}" = 1 ]; then
   mkdir -p "$WORK/appdex"
   # shellcheck disable=SC2046
   "$ANDROID_BUILD_TOOLS/d8" --lib "$ANDROID_JAR" --classpath "$AX_OUT/classes.jar" \
-    --min-api 26 --output "$WORK/appdex" $(find "$WORK/classes" -name '*.class')
+    --min-api "$ANDROID_MIN_API" --output "$WORK/appdex" $(find "$WORK/classes" -name '*.class')
   n=1
   for dex in $(ls "$WORK"/appdex/classes*.dex | sort -V) $(ls "$R_DEX"/classes*.dex | sort -V) \
     $(ls "$AX_OUT"/dex/classes*.dex | sort -V); do
@@ -137,7 +137,7 @@ if [ "${JNI_PACK_ANDROIDX:-0}" = 1 ]; then
   (cd "$AX_OUT/javares" && zip -q -r "$WORK/unsigned.apk" META-INF)
 else
   # shellcheck disable=SC2046
-  "$ANDROID_BUILD_TOOLS/d8" --lib "$ANDROID_JAR" --min-api 26 \
+  "$ANDROID_BUILD_TOOLS/d8" --lib "$ANDROID_JAR" --min-api "$ANDROID_MIN_API" \
     --output "$WORK" $(find "$WORK/classes" -name '*.class')
 fi
 (

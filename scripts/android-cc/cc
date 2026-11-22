@@ -9,7 +9,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 abi="${ANDROID_ABI:-arm64-v8a}"
 # The APK minSdkVersion, not the compile SDK (see env.sh).
-api="${ANDROID_MIN_API:-26}"
+api="${ANDROID_MIN_API:-33}"
 page=16384
 case "${abi}" in
   arm64-v8a) triple="aarch64-linux-android${api}" ;;
@@ -82,11 +82,6 @@ if [[ "${JNI_COUNT:-}" == "1" ]]; then
       pic+=(-DMOONBIT_ALLOW_STACKTRACE)
     fi
   done
-fi
-# Below API 28 bionic has no getentropy (MoonBit's runtime env.c calls it);
-# compat.h declares it and JniRuntime/runtime.c defines it.
-if [[ "${is_compile}" -eq 1 && "${api}" -lt 28 ]]; then
-  pic+=(-include "${SCRIPT_DIR}/compat.h")
 fi
 if [[ "${is_compile}" -eq 0 && "${is_shared}" -eq 1 ]]; then
   pic+=(-Wl,-z,max-page-size="${page}")
