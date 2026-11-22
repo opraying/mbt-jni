@@ -64,9 +64,13 @@ if [ -z "$PACK" ]; then
   exit 1
 fi
 
+# An example with its own Java entry (bench) ships it; the others use the
+# generated mbt.runtime.MbtActivity.
+# shellcheck disable=SC2046
 JNI_PACK_LIBS="$PACK" "$SCRIPT_DIR/pack-apk.sh" \
   "$JNI_ROOT/examples/$EXAMPLE/AndroidManifest.xml" \
   "$OUT/libmbt_$EXAMPLE.so" \
   "libmbt_$EXAMPLE.so" \
-  "$OUT/jni-$EXAMPLE.apk"
+  "$OUT/jni-$EXAMPLE.apk" \
+  $(find "$JNI_ROOT/examples/$EXAMPLE" -maxdepth 1 -name '*.java' | sort)
 echo "apk bytes: $(wc -c < "$OUT/jni-$EXAMPLE.apk" | tr -d ' ')" 

@@ -6,17 +6,24 @@
 #   3. 0-warning `moon check --deny-warn --target native` across core + generated + examples
 #   4. minSdk API check of the runtime Java and stub classes (./scripts/check-min-sdk.sh;
 #      bytecode against api-versions.xml when JNI_ANDROID_ENV is set, else a source denylist)
-# Optional:
+# Optional (need JNI_ANDROID_ENV):
+#   --abi      multi-ABI strict link + FFI prototype check (./scripts/check-abi.sh)
 #   --device   also run emulator CheckJNI device tests (./scripts/android-test.sh)
+#   --smoke    build, install and drive the example apps on every online
+#              emulator (./scripts/apk-smoke.sh)
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 RUN_DEVICE=0
+RUN_ABI=0
+RUN_SMOKE=0
 for arg in "$@"; do
   case "${arg}" in
     --device) RUN_DEVICE=1 ;;
+    --abi) RUN_ABI=1 ;;
+    --smoke) RUN_SMOKE=1 ;;
     -h|--help)
-      sed -n '2,11p' "$0"
+      sed -n '2,15p' "$0"
       exit 0
       ;;
     *)
@@ -40,9 +47,19 @@ echo "==> 3. whole-module moon check --deny-warn --target native"
 echo "==> 4. minSdk API check (runtime Java + subclass stubs)"
 ./scripts/check-min-sdk.sh || fail=1
 
+if [[ "${RUN_ABI}" -eq 1 ]]; then
+  echo "==> 5. multi-ABI strict link + FFI prototypes"
+  ./scripts/check-abi.sh || fail=1
+fi
+
 if [[ "${RUN_DEVICE}" -eq 1 ]]; then
-  echo "==> 5. emulator CheckJNI device tests"
+  echo "==> 6. emulator CheckJNI device tests"
   ./scripts/android-test.sh || fail=1
+fi
+
+if [[ "${RUN_SMOKE}" -eq 1 ]]; then
+  echo "==> 7. example apps end to end on every online emulator"
+  ./scripts/apk-smoke.sh || fail=1
 fi
 
 exit "${fail}"

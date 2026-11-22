@@ -1,12 +1,14 @@
 #!/bin/sh
 # Run MoonBit *_device_test.mbt files inside an app process on the emulator.
-#   android-test.sh [-p package] [--androidx] [--repeat N] [file.mbt ...]
+#   android-test.sh [-p package] [--abi ABI] [--androidx] [--repeat N] [--build-only] [file.mbt ...]
 # --androidx (automatic for Androidx* / ComGoogleAndroidMaterial* packages)
 # packs the androidx artifacts from JNI_ANDROIDX_DIRS into the APK.
 # Default package is opraying/jni/JniRuntime. With no files, every *_device_test.mbt
 # in that package is run, each as its own native entry. Zero tests is a failure.
 # CheckJNI must be on (debuggable APK + debug.checkjni). --repeat N runs the
 # files N times (a fresh process each time) after one build and install.
+# --build-only stops after linking out/abi/libmbt_device.<abi>.so with
+# -Wl,--no-undefined (no device needed; scripts/check-abi.sh uses it).
 set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
@@ -23,6 +25,7 @@ FILES=""
 RELEASE=1
 ANDROIDX=""
 REPEAT=1
+BUILD_ONLY=0
 
 while [ "$#" -gt 0 ]; do
   case "$1" in
@@ -45,6 +48,10 @@ while [ "$#" -gt 0 ]; do
     --repeat)
       REPEAT="$2"
       shift 2
+      ;;
+    --build-only)
+      BUILD_ONLY=1
+      shift
       ;;
     *)
       FILES="$FILES $1"
@@ -88,7 +95,7 @@ if [ -z "$FILES" ]; then
   exit 1
 fi
 
-if ! adb -s "$DEVICE" get-state >/dev/null 2>&1; then
+if [ "$BUILD_ONLY" -eq 0 ] && ! adb -s "$DEVICE" get-state >/dev/null 2>&1; then
   echo "android-test: $DEVICE is not online." >&2
   echo "android-test: start a google_apis AVD with snapshot load (notes/14). LabPlay35 is Play-only." >&2
   exit 1
@@ -118,8 +125,14 @@ if [ -z "$LINK_LINE" ]; then
 fi
 
 SO="$JNI_ROOT/out/libmbt_device.so"
-mkdir -p "$JNI_ROOT/out"
-python3 - "$LINK_LINE" "$SO" "$ENTRY_O" "$MOON_CC" <<'PY'
+STRICT=""
+if [ "$BUILD_ONLY" -eq 1 ]; then
+  SO="$JNI_ROOT/out/abi/libmbt_device.$ABI.so"
+  # Every symbol must resolve against the NDK libraries at link time.
+  STRICT="-Wl,--no-undefined"
+fi
+mkdir -p "$(dirname "$SO")"
+python3 - "$LINK_LINE" "$SO" "$ENTRY_O" "$MOON_CC" "$STRICT" <<'PY'
 import shlex, subprocess, sys
 parts = shlex.split(sys.argv[1])
 if parts and (parts[0].endswith("/cc") or parts[0].endswith("clang")):
@@ -138,12 +151,18 @@ cmd = [sys.argv[4], "-shared", "-o", sys.argv[2],
        "-Wl,-z,max-page-size=16384", "-Wl,-u,JNI_OnLoad",
        "-Wl,--wrap=moonbit_panic", "-Wl,--export-dynamic", "-ldl",
        sys.argv[3]] + out
+if sys.argv[5]:
+    cmd += [sys.argv[5], "-llog", "-landroid", "-lm", "-ldl"]
 raise SystemExit(subprocess.call(cmd))
 PY
 
 if ! "$ANDROID_NDK_PREBUILT/bin/llvm-nm" -D "$SO" | grep -q ' JNI_OnLoad$'; then
   echo "android-test: JNI_OnLoad is not exported from $SO" >&2
   exit 1
+fi
+if [ "$BUILD_ONLY" -eq 1 ]; then
+  echo "android-test: built $SO"
+  exit 0
 fi
 
 # androidx / Material packages need the libraries' classes and resources in

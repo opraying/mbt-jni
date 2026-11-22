@@ -26,6 +26,9 @@ struct Host {
   text_view : @AndroidWidget.TextView?
   edit_view : @AndroidWidget.EditText?
   button : @AndroidWidget.Button?
+  /// What an `EditText` shows now, kept by its watcher (the user's typing
+  /// included). A `Ref`, not the host: the watcher must not hold the view.
+  edit_shown : @ref.Ref[String]
 }
 
 ///|
@@ -200,13 +203,18 @@ fn build(activity : @AndroidApp.Activity, node : Node, index : Int, inset : Bool
     view.set_text_color(0xFF000000)
     view.set_minimum_height(px(activity, 48))
     view.set_background_color(0xFFE8E8E8)
+    // edit_shown follows what the user typed, so a rerender back to the
+    // last rendered value (a cleared draft) still patches the view. The
+    // watcher captures only the Ref: capturing the host would hold the
+    // EditText from its own listener through a global ref (a leak).
+    let shown = @ref.Ref(node.text)
     try {
-      let watcher = watch_edit(edit_cb)
+      let watcher = watch_edit(edit_cb, fn(text) { shown.val = text })
       view.add_text_changed_listener(watcher)
     } catch {
       _ => ()
     }
-    host_of(key, 5, view.as_view(), node.text, [], None, edit_cb, click_cb, None, Some(view), None)
+    host_of(key, 5, view.as_view(), node.text, [], None, edit_cb, click_cb, None, Some(view), None, shown~)
   } else if node.tag == 6 {
     let count = @ref.Ref(node.count)
     let key_fn = @ref.Ref(match node.key_fn {
@@ -269,6 +277,7 @@ fn node_label(node : Node) -> String {
 ///|
 fn watch_edit(
   cb : @ref.Ref[((String) -> Unit)?],
+  shown : (String) -> Unit,
 ) -> @AndroidText.TextWatcher raise @JniRuntime.JniError {
   let proxy = @JniRuntime.implement(
     [b"android/text/TextWatcher"],
@@ -278,6 +287,7 @@ fn watch_edit(
           None => ()
           Some(obj) => {
             let text = @AndroidText.Editable::from_jobject(obj).to_string_()
+            shown(text)
             match cb.val {
               Some(f) => f(text)
               None => ()
@@ -304,8 +314,22 @@ fn host_of(
   text_view : @AndroidWidget.TextView?,
   edit_view : @AndroidWidget.EditText?,
   button : @AndroidWidget.Button?,
+  shown? : @ref.Ref[String] = @ref.Ref(""),
 ) -> Host {
-  { key, tag, view, text, kids, list, edit_cb, click_cb, text_view, edit_view, button }
+  {
+    key,
+    tag,
+    view,
+    text,
+    kids,
+    list,
+    edit_cb,
+    click_cb,
+    text_view,
+    edit_view,
+    button,
+    edit_shown: shown,
+  }
 }
 
 ///|
@@ -345,12 +369,12 @@ fn reconcile(
 fn patch(host : Host, node : Node) -> Unit {
   host.click_cb.val = node.on_click
   host.edit_cb.val = node.on_change
+  match host.edit_view {
+    Some(view) => if host.edit_shown.val != node.text { view.set_text(node.text) }
+    None => ()
+  }
   if host.text != node.text {
     match host.text_view {
-      Some(view) => view.set_text(node.text)
-      None => ()
-    }
-    match host.edit_view {
       Some(view) => view.set_text(node.text)
       None => ()
     }

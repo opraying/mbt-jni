@@ -15,7 +15,10 @@ Usage:
   ./scripts/jni-build.sh run      <path>
   ./scripts/jni-build.sh pack     [--generate] [--check] [-j N]
   ./scripts/jni-build.sh apk      [example]
+  ./scripts/jni-build.sh apk-smoke [-s SERIAL]... [--no-build] [example ...]
+  ./scripts/jni-build.sh check-abi [ABI ...]
   ./scripts/jni-build.sh device-test [android-test.sh args...]
+  ./scripts/jni-build.sh device-test --all [android-test.sh args...]
   ./scripts/jni-build.sh bench
 
 Subcommands:
@@ -27,7 +30,13 @@ Subcommands:
   build|run    Run `moon build|run <path> --target native`.
   pack         Build consumer source SDK tarball via scripts/pack-sdk.sh.
   apk          Build multi-ABI Android APK via scripts/android-apk.sh.
+  apk-smoke    Build, install and drive every example on each online emulator
+               (CheckJNI on, bounded timeouts) via scripts/apk-smoke.sh.
+  check-abi    Build + strict-link the runtime for arm64-v8a, x86_64 and
+               armeabi-v7a and check the FFI prototypes per ABI (scripts/check-abi.sh).
   device-test  Run emulator CheckJNI tests via scripts/android-test.sh.
+               --all: every package with *_device_test.mbt, one summary
+               (each package bounded by JNI_DEVICE_TIMEOUT seconds, default 900).
   bench        Run emulator release microbenchmark via scripts/android-bench.sh.
 
 See BUILD.md for details and caching.
@@ -177,8 +186,47 @@ case "${CMD}" in
   apk)
     exec ./scripts/android-apk.sh "$@"
     ;;
+  apk-smoke)
+    exec ./scripts/apk-smoke.sh "$@"
+    ;;
+  check-abi)
+    exec ./scripts/check-abi.sh "$@"
+    ;;
   device-test)
-    exec ./scripts/android-test.sh "$@"
+    if [[ "${1:-}" != "--all" ]]; then
+      exec ./scripts/android-test.sh "$@"
+    fi
+    shift
+    mkdir -p out/device-test-logs
+    total=0
+    failed=0
+    bad=()
+    for pkg in $(ls ./*/*_device_test.mbt | cut -d/ -f2 | sort -u); do
+      log="out/device-test-logs/all-${pkg}.log"
+      echo "== device-test ${pkg} =="
+      # perl alarm: macOS has no timeout(1).
+      if perl -e 'alarm shift; exec @ARGV or die' "${JNI_DEVICE_TIMEOUT:-900}" \
+        ./scripts/android-test.sh -p "opraying/jni/${pkg}" "$@" > "${log}" 2>&1; then
+        rc=0
+      else
+        rc=1
+      fi
+      line=$(grep -E '^[0-9]+ ran, [0-9]+ failed$' "${log}" | tail -n 1 || true)
+      if [[ -z "${line}" ]]; then
+        line="0 ran, 1 failed"
+        rc=1
+      fi
+      echo "${pkg}: ${line}"
+      total=$((total + ${line%% ran*}))
+      n_bad=${line#*, }
+      failed=$((failed + ${n_bad%% failed}))
+      if [[ ${rc} -ne 0 ]]; then
+        bad+=("${pkg}")
+        grep '^FAIL ' "${log}" || tail -n 5 "${log}"
+      fi
+    done
+    echo "device-test --all: ${total} ran, ${failed} failed${bad[*]:+ (${bad[*]})}"
+    [[ ${#bad[@]} -eq 0 ]]
     ;;
   bench)
     exec ./scripts/android-bench.sh "$@"
