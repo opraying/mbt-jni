@@ -36,6 +36,9 @@ MoonBit never calls through the `JNIEnv` function table. A checked Java exceptio
 | R10 | androidx bindings | `./scripts/gen-androidx.sh -j 8` with `JNI_ANDROIDX_DIRS` already populated | `curl` Google Maven / Aliyun POM-by-POM from REPL |
 | R14 | Ignore generate stamp | `./scripts/jni-build.sh generate … --force` | deleting `generated/` as the first move |
 | R15 | README-only refresh | `moon run JniGen --target native -- --readmes` | a full generate |
+| R16 | Example apps end to end | `./scripts/jni-build.sh apk-smoke` (every online emulator; `ci.sh --smoke`) | hand-launching apps and eyeballing logcat |
+| R17 | 32-bit / x86_64 ABI changes | `./scripts/jni-build.sh check-abi` (`ci.sh --abi`) | assuming an arm64 pass covers ILP32 |
+| R18 | Whole device suite | `./scripts/jni-build.sh device-test --all` | `for p in …; android-test.sh -p $p` |
 
 Platform extras: `./scripts/jni-build.sh bench`, `./scripts/api-snapshot.sh save|diff`, `./scripts/test-sdk-consumer.sh`.
 
@@ -63,4 +66,4 @@ The Activity entry returns the UI thread. Blocking platform calls suspend on `Ca
 - **Write-if-changed & symlink preservation**: `JniTools` must only write `generated/<Pkg>/*`, `moon.pkg`, or `<Pkg>/README.md` when content differs, and must check `readlink` before touching `<Pkg>/*.generated.*` symlinks so warm `moon check` stays incremental.
 - **`--release` Tools & stamps**: `scripts/jni-build.sh generate` runs `JniGen` with `moon run --target native --release` (default `-j 8`); keep `generated/.run-stamp` and `generated/.param-cache` intact.
 - **Regression check**: After editing `scripts/{jni-build,ci,pack-sdk}.sh` or `JniTools/` emitters/caches, run `../../mbt-platforms/verify-script-ux.sh` and `../../mbt-platforms/bench-platforms.py --only jni --compare ../../mbt-platforms/.bench/after-opt.json`.
-- **Integration sessions**: Follow R1–R15 strictly; keep machine-local paths/credentials out of this repo.
+- **Integration sessions**: Follow R1–R18 strictly; keep machine-local paths/credentials out of this repo.
