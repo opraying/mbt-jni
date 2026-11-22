@@ -28,6 +28,7 @@ for ABI in $ABIS; do
     *) echo "android-apk: unknown ABI $ABI" >&2; exit 1 ;;
   esac
   echo "== moon build android $EXAMPLE $ABI =="
+  jni_android_target_dir "_build/$DIR"
   if ! env ANDROID_ABI="$ABI" JNI_OPT="${JNI_OPT:-1}" JNI_LTO="${JNI_LTO:-}" \
     moon build --target native --release --target-dir "_build/$DIR" "examples/$EXAMPLE"; then
     if [ "$ABI" = "armeabi-v7a" ]; then

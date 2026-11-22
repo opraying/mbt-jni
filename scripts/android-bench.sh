@@ -17,6 +17,7 @@ case "$ANDROID_ABI" in
   armeabi-v7a) BENCH_DIR="$JNI_ROOT/_build/android-armv7" ;;
   *) echo "android-bench: unknown ABI $ANDROID_ABI" >&2; exit 1 ;;
 esac
+jni_android_target_dir "$BENCH_DIR"
 moon build --target native --release --target-dir "$BENCH_DIR" examples/bench
 ARCHIVE=$(find "$BENCH_DIR" -path '*examples/bench/bench.a' | head -n 1)
 if [ -z "$ARCHIVE" ]; then

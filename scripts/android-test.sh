@@ -60,6 +60,7 @@ case "$ABI" in
   *) echo "android-test: unknown ABI $ABI" >&2; exit 1 ;;
 esac
 export ANDROID_ABI="$ABI"
+jni_android_target_dir "$TARGET_DIR"
 
 if [ "$RELEASE" -eq 1 ]; then
   MOON_REL="--release"
@@ -204,7 +205,10 @@ PY
   # Stop the previous process before clearing: a late line from it (its
   # main-looper activity-exit) must not land in this run's log.
   adb -s "$DEVICE" shell am force-stop research.mbt.testharness
-  adb -s "$DEVICE" logcat -c
+  # Android 8-9 logd sometimes answers "failed to clear the 'main' log"
+  # right after a process dies; retry before giving up.
+  adb -s "$DEVICE" logcat -c 2>/dev/null || { sleep 1; adb -s "$DEVICE" logcat -c 2>/dev/null; } \
+    || { sleep 2; adb -s "$DEVICE" logcat -c; }
   adb -s "$DEVICE" shell am start -n research.mbt.testharness/.MainActivity \
     --es spec "$SPEC" >/dev/null
   LOG=$(mktemp)

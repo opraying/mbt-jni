@@ -51,6 +51,11 @@ export ANDROID_NDK_HOME
 
 ANDROID_API="${ANDROID_API:-35}"
 export ANDROID_API
+# The NDK API level native code is compiled for (the clang triple). It must
+# match the APK minSdkVersion: a .so built for API 35 references libc symbols
+# (getentropy, posix_spawn, ...) that Android 8 does not have and fails dlopen.
+ANDROID_MIN_API="${ANDROID_MIN_API:-26}"
+export ANDROID_MIN_API
 
 _prebuilt=$(ls -d "$ANDROID_NDK_HOME"/toolchains/llvm/prebuilt/* 2>/dev/null | head -n 1)
 if [ -z "$_prebuilt" ]; then
@@ -58,7 +63,7 @@ if [ -z "$_prebuilt" ]; then
   return 1 2>/dev/null || exit 1
 fi
 export ANDROID_NDK_PREBUILT="$_prebuilt"
-export ANDROID_CC="$ANDROID_NDK_PREBUILT/bin/aarch64-linux-android${ANDROID_API}-clang"
+export ANDROID_CC="$ANDROID_NDK_PREBUILT/bin/aarch64-linux-android${ANDROID_MIN_API}-clang"
 export ANDROID_AR="$ANDROID_NDK_PREBUILT/bin/llvm-ar"
 if [ ! -x "$ANDROID_CC" ] || [ ! -x "$ANDROID_AR" ]; then
   echo "jni-env: missing $ANDROID_CC or $ANDROID_AR" >&2
@@ -93,4 +98,15 @@ ANDROID_JAR="${ANDROID_JAR:-$ANDROID_HOME/platforms/android-${ANDROID_API}/andro
 export ANDROID_JAR
 
 export MOONBIT_NEW_NATIVE="${MOONBIT_NEW_NATIVE:-0}"
+
+# moon hashes the compiler argv, not the triple the cc wrapper picks from
+# ANDROID_MIN_API: start an Android --target-dir over when it was built for
+# another API level, so no object compiled for a newer libc is linked.
+jni_android_target_dir() {
+  if [ "$(cat "$1/.ndk-api" 2>/dev/null)" != "$ANDROID_MIN_API" ]; then
+    rm -rf "$1"
+    mkdir -p "$1"
+    echo "$ANDROID_MIN_API" > "$1/.ndk-api"
+  fi
+}
 unset _JNI_ENV_DIR _moon_bin _prebuilt

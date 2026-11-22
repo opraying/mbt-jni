@@ -31,6 +31,59 @@ void jni_call_reset(void) {}
 
 #include "moonbit.h"
 
+#if __ANDROID_API__ < 28
+#include <errno.h>
+#include <fcntl.h>
+#include <sys/syscall.h>
+#include <unistd.h>
+
+/* MoonBit's runtime seeds its RNG with getentropy (bionic: API 28+). Built
+ * for an older minSdk (ANDROID_MIN_API, scripts/android-cc/compat.h declares
+ * it), the .so carries this hidden copy: getrandom(2), else /dev/urandom. */
+__attribute__((visibility("hidden"))) int getentropy(void *buffer, size_t length) {
+  unsigned char *out = (unsigned char *)buffer;
+  size_t done = 0;
+  int fd;
+  if (length > 256) {
+    errno = EIO;
+    return -1;
+  }
+  while (done < length) {
+    long n = syscall(__NR_getrandom, out + done, length - done, 0);
+    if (n > 0) {
+      done += (size_t)n;
+    } else if (n < 0 && errno == EINTR) {
+      continue;
+    } else {
+      break;
+    }
+  }
+  if (done == length) {
+    return 0;
+  }
+  fd = open("/dev/urandom", O_RDONLY | O_CLOEXEC);
+  if (fd < 0) {
+    return -1;
+  }
+  while (done < length) {
+    ssize_t n = read(fd, out + done, length - done);
+    if (n > 0) {
+      done += (size_t)n;
+    } else if (n < 0 && errno == EINTR) {
+      continue;
+    } else {
+      break;
+    }
+  }
+  close(fd);
+  if (done != length) {
+    errno = EIO;
+    return -1;
+  }
+  return 0;
+}
+#endif
+
 /* Every jobject MoonBit stores is a global ref inside this payload.
  * The finalizer DeleteGlobalRef's it. Local refs never escape C:
  * JNI local frames die when the native method returns, so a GC
@@ -1442,8 +1495,15 @@ int32_t jni_push_local_frame(int32_t capacity) {
   if (capacity < 1) {
     capacity = 1;
   }
-  if ((*env)->PushLocalFrame(env, capacity) != 0) {
-    return 0;
+  /* The capacity is a hint. Android 8.x caps all of a thread's local refs
+   * at 512, so a large request throws OutOfMemoryError there: clear it and
+   * ask for less (the frame still holds every local the table allows). */
+  while ((*env)->PushLocalFrame(env, capacity) != 0) {
+    (*env)->ExceptionClear(env);
+    if (capacity <= 16) {
+      return 0;
+    }
+    capacity /= 2;
   }
   return 1;
 }
