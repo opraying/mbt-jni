@@ -56,3 +56,99 @@ test "Bitmap encoded bytes decode round trip" {
     }
   }
 }
+
+///|
+/// port-status: smoke
+test "Canvas execute_batch renders commands in single JNI call" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let bmp = @AndroidGraphics.Bitmap::create_bitmap_int_int_config(
+    8,
+    8,
+    @AndroidGraphics.Bitmap_Config::get_argb_8888(),
+  )
+  defer bmp.recycle()
+  let canvas = @AndroidGraphics.Canvas::new_bitmap(bmp)
+  let batch = @AndroidGraphics.DrawBatch::new()
+  batch.save()
+  batch.clip_rect(0.0, 0.0, 8.0, 8.0)
+  // Fill entire 8x8 with opaque blue (0xFF0000FF), then top-left 2x2 with opaque red (0xFFFF0000)
+  batch.fill_rect(0.0, 0.0, 8.0, 8.0, 0xFF0000FF)
+  batch.fill_rect(0.0, 0.0, 2.0, 2.0, 0xFFFF0000)
+  // Also exercise round rect, line, circle, clip_round_rect, text, and RGBA bitmap blit
+  batch.stroke_rect(2.0, 2.0, 6.0, 6.0, 1.0, 0xFF00FF00)
+  batch.fill_round_rect(3.0, 3.0, 7.0, 7.0, 1.0, 1.0, 0xFF00FF00)
+  batch.draw_line(0.0, 7.0, 7.0, 7.0, 1.0, 0xFFFFFFFF)
+  batch.draw_circle(6.0, 2.0, 1.0, 0xFFFFFF00)
+  batch.clip_round_rect(0.0, 0.0, 8.0, 8.0, 1.0, 1.0)
+  batch.draw_text("A", 1.0, 6.0, 6.0, 0xFFFFFFFF)
+  assert_true(
+    batch.draw_bitmap_rgba(
+      b"\x11\x22\x33\xff",
+      1,
+      1,
+      7.0,
+      0.0,
+      8.0,
+      1.0,
+    ),
+  )
+  batch.restore()
+
+  let executed = canvas.execute_batch(batch)
+  assert_eq(executed, batch.op_count())
+
+  let pixels = bmp.to_rgba_bytes()
+  assert_eq(pixels.length(), 8 * 8 * 4)
+  // Pixel (0, 0) was filled red (R=0xFF, G=0x00, B=0x00, A=0xFF)
+  assert_eq(pixels[0], b'\xff')
+  assert_eq(pixels[1], b'\x00')
+  assert_eq(pixels[2], b'\x00')
+  assert_eq(pixels[3], b'\xff')
+  // Pixel (7, 0) was blitted with RGBA (0x11, 0x22, 0x33, 0xFF)
+  let p70 = 7 * 4
+  assert_eq(pixels[p70], b'\x11')
+  assert_eq(pixels[p70 + 1], b'\x22')
+  assert_eq(pixels[p70 + 2], b'\x33')
+  assert_eq(pixels[p70 + 3], b'\xff')
+
+  // Also test direct buffer path directly
+  let direct = match @JniRuntime.DirectBuffer::from_bytes(batch.to_bytes()) {
+    Some(d) => d
+    None => {
+      assert_true(false)
+      return
+    }
+  }
+  assert_eq(canvas.execute_batch_buffer(direct, length=batch.byte_length()), batch.op_count())
+}
+
+///|
+/// port-status: smoke
+test "measure_text_batch computes single-line and wrapped metrics in one JNI call" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let metrics = @AndroidGraphics.measure_text_batch([
+    @AndroidGraphics.TextMeasureRequest::new("", 16.0),
+    @AndroidGraphics.TextMeasureRequest::new("Hello World", 20.0, bold=true),
+    @AndroidGraphics.TextMeasureRequest::new(
+      "One two three four five six seven eight",
+      18.0,
+      max_width=60.0,
+      family=@AndroidGraphics.FONT_FAMILY_MONO,
+    ),
+  ])
+  assert_eq(metrics.length(), 3)
+  assert_eq(metrics[0].width, 0.0)
+  assert_eq(metrics[0].line_count, 1)
+  assert_true(metrics[1].width > 0.0)
+  assert_true(metrics[1].height > 0.0)
+  assert_true(metrics[1].ascent < 0.0)
+  assert_true(metrics[1].descent > 0.0)
+  assert_true(metrics[1].baseline > 0.0)
+  assert_eq(metrics[1].line_count, 1)
+  assert_true(metrics[2].line_count >= 2)
+  assert_true(metrics[2].height > metrics[1].height)
+}

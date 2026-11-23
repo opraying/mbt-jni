@@ -55,6 +55,102 @@ pub fn View::new_render_node_host(
 }
 
 ///|
+priv struct BatchDrawHostImpl {
+  on_draw_fn : (View, @AndroidGraphics.DrawBatch, Int, Int) -> Unit
+  on_size_changed_fn : ((View, Int, Int, Int, Int) -> Unit)?
+  batch : @AndroidGraphics.DrawBatch
+  mut direct_buf : @JniRuntime.DirectBuffer?
+  mut width : Int
+  mut height : Int
+}
+
+///|
+fn ensure_host_direct_buf(
+  impl_ : BatchDrawHostImpl,
+  needed : Int,
+) -> @JniRuntime.DirectBuffer? {
+  let min_need = if needed > 0 { needed } else { 1 }
+  match impl_.direct_buf {
+    Some(existing) if existing.capacity() >= min_need => Some(existing)
+    _ => {
+      let mut cap = 4096
+      while cap < min_need && cap < 0x4000_0000 {
+        cap = cap * 2
+      }
+      if cap < min_need {
+        cap = min_need
+      }
+      let fresh = @JniRuntime.DirectBuffer::alloc(cap)
+      if fresh is Some(_) {
+        impl_.direct_buf = fresh
+      }
+      fresh
+    }
+  }
+}
+
+///|
+impl ViewImpl for BatchDrawHostImpl with on_draw(self, host, canvas) {
+  host.super_on_draw(canvas)
+  self.batch.clear()
+  (self.on_draw_fn)(host, self.batch, self.width, self.height)
+  let n = self.batch.byte_length()
+  if n <= 0 {
+    return
+  }
+  match ensure_host_direct_buf(self, n) {
+    Some(buf) =>
+      if self.batch.write_to_direct_buffer(buf) == n {
+        ignore(canvas.execute_batch_buffer(buf, length=n))
+      }
+    None => ignore(canvas.execute_batch(self.batch))
+  }
+}
+
+///|
+impl ViewImpl for BatchDrawHostImpl with on_size_changed(
+  self,
+  host,
+  w,
+  h,
+  oldw,
+  oldh,
+) {
+  host.super_on_size_changed(w, h, oldw, oldh)
+  self.width = w
+  self.height = h
+  match self.on_size_changed_fn {
+    Some(f) => f(host, w, h, oldw, oldh)
+    None => ()
+  }
+}
+
+///|
+/// Creates a `View` backed by `mbt.sub.android.view.View` that encodes frame
+/// draw commands into a reusable `DrawBatch` + `DirectBuffer` and submits them
+/// to `Canvas` via `MbtCanvasBridge.executeBuffer` in **1 JNI call per frame**.
+pub fn View::new_batch_draw_host(
+  context : &@AndroidContent.IsContext,
+  on_draw~ : (View, @AndroidGraphics.DrawBatch, Int, Int) -> Unit,
+  on_size_changed? : (View, Int, Int, Int, Int) -> Unit,
+) -> View raise @JniRuntime.JniError {
+  if !@JniRuntime.is_android() {
+    raise @JniRuntime.JniError::unavailable()
+  }
+  View::from_impl(
+    BatchDrawHostImpl::{
+      on_draw_fn: on_draw,
+      on_size_changed_fn: on_size_changed,
+      batch: @AndroidGraphics.DrawBatch::new(),
+      direct_buf: None,
+      width: 0,
+      height: 0,
+    },
+    context.as_context(),
+  )
+}
+
+///|
 /// Registers a `Choreographer.FrameCallback` on the current Looper's `Choreographer`
 /// and returns a `Subscription` whose `cancel()` removes it idempotently.
 pub fn on_vsync_frame(

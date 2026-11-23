@@ -89,7 +89,7 @@ fi
   --min-sdk-version "$ANDROID_MIN_API" --target-sdk-version "$ANDROID_API" $LINK_ARGS
 R_JAVA=$(find "$WORK/gen" -name '*.java' | sort)
 
-RUNTIME_JAVA="$JNI_ROOT/JniRuntime/java/mbt/runtime/MbtHandler.java"
+RUNTIME_JAVA=$(find "$JNI_ROOT/JniRuntime/java" -name '*.java' | sort)
 # androidx: the R classes are compiled and dexed apart (cached below).
 APP_R=$R_JAVA
 if [ "${JNI_PACK_ANDROIDX:-0}" = 1 ]; then
@@ -97,7 +97,7 @@ if [ "${JNI_PACK_ANDROIDX:-0}" = 1 ]; then
 fi
 # shellcheck disable=SC2086
 "$JAVA_HOME/bin/javac" --release 17 -classpath "$CLASSPATH_JARS" -nowarn \
-  -d "$WORK/classes" "$RUNTIME_JAVA" "$@" $APP_R
+  -d "$WORK/classes" $RUNTIME_JAVA "$@" $APP_R
 cp "$HOST_DIR"/*.class "$WORK/classes/"
 if [ -n "$STUBS" ]; then
   cp "$STUB_DIR"/*.class "$WORK/classes/"

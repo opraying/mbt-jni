@@ -20,3 +20,27 @@ test "window chrome helpers are safe on host" {
   assert_true(!pad_sub.is_active())
   pad_sub.cancel()
 }
+
+///|
+test "View::new_batch_draw_host compiles and raises unavailable cleanly on host" {
+  if @JniRuntime.is_android() {
+    return
+  }
+  let ctx = @AndroidContent.Context::from_jobject(@JniRuntime.null_object())
+  let mut unavail = false
+  try {
+    ignore(
+      @AndroidView.View::new_batch_draw_host(ctx, on_draw=fn(
+        _v,
+        batch,
+        _w,
+        _h,
+      ) {
+        batch.fill_rect(0.0, 0.0, 10.0, 10.0, 0xFFFFFFFF)
+      }),
+    )
+  } catch {
+    e => unavail = e.is_unavailable()
+  }
+  assert_true(unavail)
+}
