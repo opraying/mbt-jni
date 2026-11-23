@@ -86,3 +86,35 @@ test "PopupMenu add_item and listener helpers" {
     }
   }
 }
+
+///|
+/// port-status: smoke
+test "EditText on_submit and selection_range" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  match widget_context() {
+    None => assert_true(false)
+    Some(ctx) => {
+      let et = @AndroidWidget.EditText::new(ctx)
+      let (s0, e0) = et.selection_range()
+      assert_true(s0 >= 0 && e0 >= s0)
+      et.set_text("hello world")
+      et.set_selection_int(2, 7)
+      assert_eq(et.selection_range(), (2, 7))
+      let mut got_action = -1
+      let mut got_text = ""
+      let sub = et.on_submit(fn(action_id, text) {
+        got_action = action_id
+        got_text = text
+        true
+      })
+      assert_true(sub.is_active())
+      et.on_editor_action(@AndroidViewInputmethod.EditorInfo_IME_ACTION_DONE)
+      assert_eq(got_action, @AndroidViewInputmethod.EditorInfo_IME_ACTION_DONE)
+      assert_eq(got_text, "hello world")
+      sub.cancel()
+      assert_true(!sub.is_active())
+    }
+  }
+}

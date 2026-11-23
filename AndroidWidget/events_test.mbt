@@ -12,3 +12,15 @@ test "PopupMenu helpers are safe on host" {
   assert_true(!dismiss_sub.is_active())
   dismiss_sub.cancel()
 }
+
+///|
+test "EditText on_submit and selection_range are safe on host" {
+  if @JniRuntime.is_android() {
+    return
+  }
+  let et = @AndroidWidget.EditText::from_jobject(@JniRuntime.null_object())
+  let sub = et.on_submit(fn(_action_id, _text) { true })
+  assert_true(!sub.is_active())
+  sub.cancel()
+  assert_eq(et.selection_range(), (0, 0))
+}

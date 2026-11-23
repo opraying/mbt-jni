@@ -151,6 +151,79 @@ pub fn EditText::on_text_changed(
 }
 
 ///|
+/// Registers an editor-action submit handler on `self` via
+/// `TextView_OnEditorActionListener`, invoking `handler(action_id, current_text)`.
+/// Returns a `Subscription` whose `cancel()` clears the listener (`null`).
+/// Returns an inactive `Subscription::empty()` safely on host.
+pub fn EditText::on_submit(
+  self : EditText,
+  handler : (Int, String) -> Bool,
+) -> @JniRuntime.Subscription {
+  if !@JniRuntime.is_android() {
+    return @JniRuntime.Subscription::empty()
+  }
+  let weak = @JniRuntime.WeakRef::new(self)
+  try {
+    let listener = TextView_OnEditorActionListener::implement(fn(
+      tv,
+      action_id,
+      _event,
+    ) {
+      let current_text = match tv {
+        Some(view) =>
+          match view.text() {
+            Some(cs) => cs.to_string_()
+            None => ""
+          }
+        None =>
+          match weak.get() {
+            Some(et) =>
+              match et.text() {
+                Some(ed) => ed.to_string_()
+                None => ""
+              }
+            None => ""
+          }
+      }
+      handler(action_id, current_text)
+    })
+    self.set_on_editor_action_listener(listener)
+    @JniRuntime.Subscription::new(fn() {
+      match weak.get() {
+        Some(et) =>
+          et.set_on_editor_action_listener(
+            TextView_OnEditorActionListener::from_jobject(
+              @JniRuntime.null_object(),
+            ),
+          )
+        None => ()
+      }
+    })
+  } catch {
+    _ => @JniRuntime.Subscription::empty()
+  }
+}
+
+///|
+/// Returns the current selection range `(start, end)` normalized so both bounds
+/// are non-negative and `start <= end`. Returns `(0, 0)` safely on host.
+pub fn EditText::selection_range(self : EditText) -> (Int, Int) {
+  if !@JniRuntime.is_android() {
+    return (0, 0)
+  }
+  let tv = self.as_text_view()
+  let raw_start = tv.selection_start()
+  let raw_end = tv.selection_end()
+  let start = if raw_start < 0 { 0 } else { raw_start }
+  let end = if raw_end < 0 { 0 } else { raw_end }
+  if start <= end {
+    (start, end)
+  } else {
+    (end, start)
+  }
+}
+
+///|
 /// Registers a checked-state change handler on `self` and returns a
 /// `Subscription` whose `cancel()` clears the listener (`None`).
 pub fn CompoundButton::on_checked_change(
