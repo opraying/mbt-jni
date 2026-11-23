@@ -23,4 +23,7 @@ test "EditText on_submit and selection_range are safe on host" {
   assert_true(!sub.is_active())
   sub.cancel()
   assert_eq(et.selection_range(), (0, 0))
+  et.set_selection_range(2, 7)
+  et.set_selection_range(-1, -5)
+  assert_eq(et.selection_range(), (0, 0))
 }

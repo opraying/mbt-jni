@@ -97,3 +97,30 @@ pub fn Bitmap::to_rgba_bytes(self : Bitmap) -> Bytes raise @JniRuntime.JniError 
   @JniRuntime.check_jni()
   arr.to_bytes()
 }
+
+///|
+/// Decode compressed image bytes (PNG, JPEG, WebP, etc.) into an immutable
+/// `Bitmap` via `BitmapFactory.decodeByteArray`. Returns `None` if `bytes` is
+/// empty or cannot be decoded.
+///
+/// Raises `@JniRuntime.JniError::unavailable()` on non-Android hosts without a JVM.
+pub fn Bitmap::from_encoded_bytes(
+  bytes : Bytes,
+) -> Bitmap? raise @JniRuntime.JniError {
+  if !@JniRuntime.is_android() {
+    raise @JniRuntime.JniError::unavailable()
+  }
+  if bytes.length() == 0 {
+    return None
+  }
+  let arr = match @JniRuntime.JByteArray::from_bytes(bytes) {
+    Some(a) => a
+    None => {
+      @JniRuntime.check_jni()
+      raise @JniRuntime.Missing
+    }
+  }
+  let bmp = BitmapFactory::decode_byte_array(arr, 0, bytes.length())
+  @JniRuntime.check_jni()
+  bmp
+}

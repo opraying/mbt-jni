@@ -102,6 +102,8 @@ test "EditText on_submit and selection_range" {
       et.set_text("hello world")
       et.set_selection_int(2, 7)
       assert_eq(et.selection_range(), (2, 7))
+      et.set_selection_range(1, 5)
+      assert_eq(et.selection_range(), (1, 5))
       let mut got_action = -1
       let mut got_text = ""
       let sub = et.on_submit(fn(action_id, text) {

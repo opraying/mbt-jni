@@ -224,6 +224,22 @@ pub fn EditText::selection_range(self : EditText) -> (Int, Int) {
 }
 
 ///|
+/// Sets the selection range `[start, stop)` on `self` (clamping negative bounds
+/// to `0`). Safe no-op on host without a JVM.
+pub fn EditText::set_selection_range(
+  self : EditText,
+  start : Int,
+  stop : Int,
+) -> Unit {
+  if !@JniRuntime.is_android() {
+    return
+  }
+  let s = if start < 0 { 0 } else { start }
+  let e = if stop < 0 { 0 } else { stop }
+  self.set_selection_int(s, e)
+}
+
+///|
 /// Registers a checked-state change handler on `self` and returns a
 /// `Subscription` whose `cancel()` clears the listener (`None`).
 pub fn CompoundButton::on_checked_change(
