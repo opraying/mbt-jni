@@ -82,3 +82,20 @@ test "compiler_class preserves android.R and android.Manifest nested classes" {
   assert_true(compiler_class("androidx/foo/Bar$Companion$lambda$0"))
   assert_true(compiler_class("demo/Iface$DefaultImpls"))
 }
+
+///|
+test "note_hand_imports preserves hand-written @Pkg. refs and ignores strings/comments" {
+  let imports : Array[String] = ["JavaLang"]
+  let src =
+    #|// @IgnoredPkg.Foo
+    #|let a = "@QuotedPkg.Bar"
+    #|let b = '@CharPkg.Baz'
+    #|let c = @AnnotationOnly
+    #|let d = @debug.Repr
+    #|let e = @JniRuntime.null_object()
+    #|let f = @AndroidSecurityKeystore.KeyGenParameterSpec_Builder::new
+    #|let g = @JavaxCryptoSpec.GCMParameterSpec::new
+    #|let h = @JavaxCrypto.Cipher::get_instance
+  note_hand_imports(src, imports, "AndroidSecurityKeystore")
+  assert_eq(imports, ["JavaLang", "JavaxCryptoSpec", "JavaxCrypto"])
+}

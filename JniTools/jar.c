@@ -859,3 +859,102 @@ moonbit_string_t jni_list_generated_mbt(void) {
   free(buf);
   return out;
 }
+
+static int is_hand_mbt(const char *name) {
+  size_t n = strlen(name);
+  if (n <= 4 || strcmp(name + n - 4, ".mbt") != 0) {
+    return 0;
+  }
+  if (is_generated_mbt(name)) {
+    return 0;
+  }
+  if (n >= 9 && strcmp(name + n - 9, "_test.mbt") == 0) {
+    return 0;
+  }
+  if (n >= 11 && strcmp(name + n - 11, "_wbtest.mbt") == 0) {
+    return 0;
+  }
+  return 1;
+}
+
+/* Sorted newline-separated list of hand-written *.mbt filenames inside dir. */
+moonbit_string_t jni_list_hand_mbt(moonbit_string_t dir) {
+  char *dpath = narrow(dir);
+  DIR *pkg;
+  char **names = NULL;
+  int n = 0;
+  int cap = 0;
+  struct dirent *ent;
+  size_t total = 0;
+  char *buf;
+  size_t o = 0;
+  moonbit_string_t out;
+  int i;
+  if (dpath == NULL) {
+    return moonbit_make_string(0, 0);
+  }
+  pkg = opendir(dpath);
+  free(dpath);
+  if (pkg == NULL) {
+    return moonbit_make_string(0, 0);
+  }
+  while ((ent = readdir(pkg)) != NULL) {
+    if (!is_hand_mbt(ent->d_name)) {
+      continue;
+    }
+    if (n == cap) {
+      int next_cap = cap == 0 ? 16 : cap * 2;
+      char **next = (char **)realloc(names, (size_t)next_cap * sizeof(char *));
+      if (next == NULL) {
+        for (i = 0; i < n; i++) {
+          free(names[i]);
+        }
+        free(names);
+        closedir(pkg);
+        return moonbit_make_string(0, 0);
+      }
+      names = next;
+      cap = next_cap;
+    }
+    names[n] = strdup(ent->d_name);
+    if (names[n] == NULL) {
+      for (i = 0; i < n; i++) {
+        free(names[i]);
+      }
+      free(names);
+      closedir(pkg);
+      return moonbit_make_string(0, 0);
+    }
+    total += strlen(names[n]) + 1;
+    n++;
+  }
+  closedir(pkg);
+  if (n == 0) {
+    free(names);
+    return moonbit_make_string(0, 0);
+  }
+  qsort(names, (size_t)n, sizeof(char *), fp_cmp);
+  buf = (char *)malloc(total + 1);
+  if (buf == NULL) {
+    for (i = 0; i < n; i++) {
+      free(names[i]);
+    }
+    free(names);
+    return moonbit_make_string(0, 0);
+  }
+  for (i = 0; i < n; i++) {
+    size_t len = strlen(names[i]);
+    memcpy(buf + o, names[i], len);
+    o += len;
+    buf[o++] = '\n';
+    free(names[i]);
+  }
+  free(names);
+  buf[o] = '\0';
+  out = moonbit_make_string((int32_t)o, 0);
+  for (i = 0; i < (int)o; i++) {
+    out[i] = (uint16_t)(unsigned char)buf[i];
+  }
+  free(buf);
+  return out;
+}

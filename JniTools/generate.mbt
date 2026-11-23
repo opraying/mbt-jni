@@ -33,6 +33,10 @@ extern "C" fn jni_sources_fp(root : String) -> String = "jni_sources_fp"
 extern "C" fn jni_getenv(key : String) -> String = "jni_getenv"
 
 ///|
+#borrow(dir)
+extern "C" fn jni_list_hand_mbt(dir : String) -> String = "jni_list_hand_mbt"
+
+///|
 priv struct GenRequest {
   packages : Array[String]
   with_deps : Bool
@@ -1666,10 +1670,73 @@ fn note_imports(src : String, imports : Array[String], self_alias : String) -> U
 }
 
 ///|
+fn note_hand_imports(
+  src : String,
+  imports : Array[String],
+  self_alias : String,
+) -> Unit {
+  let chars = src.to_array()
+  let mut i = 0
+  while i < chars.length() {
+    let ch = chars[i]
+    if ch == '/' && i + 1 < chars.length() && chars[i + 1] == '/' {
+      i = i + 2
+      while i < chars.length() && chars[i] != '\n' {
+        i = i + 1
+      }
+    } else if ch == '"' {
+      i = i + 1
+      while i < chars.length() && chars[i] != '"' {
+        if chars[i] == '\\' && i + 1 < chars.length() {
+          i = i + 2
+        } else {
+          i = i + 1
+        }
+      }
+      if i < chars.length() {
+        i = i + 1
+      }
+    } else if ch == '\'' {
+      i = i + 1
+      while i < chars.length() && chars[i] != '\'' {
+        if chars[i] == '\\' && i + 1 < chars.length() {
+          i = i + 2
+        } else {
+          i = i + 1
+        }
+      }
+      if i < chars.length() {
+        i = i + 1
+      }
+    } else if ch == '@' {
+      let buf = StringBuilder()
+      i = i + 1
+      while i < chars.length() && is_ident_char(chars[i]) {
+        buf.write_char(chars[i])
+        i = i + 1
+      }
+      let name = buf.to_string()
+      if i < chars.length() &&
+        chars[i] == '.' &&
+        name != "" &&
+        name[0] >= 'A' &&
+        name[0] <= 'Z' &&
+        name != self_alias &&
+        name != "JniRuntime" &&
+        !list_has(imports, name) {
+        imports.push(name)
+      }
+    } else {
+      i = i + 1
+    }
+  }
+}
+
+///|
 fn merge_imports(pkg_name : String, imports : Array[String]) -> Array[String] {
   let out = imports.copy()
   let old = text_of(jni_read_file(pkg_name + "/moon.pkg"))
-  let main = match old.find("} for") {
+  let main = match old.find("}") {
     Some(cut) => slice_between(old, 0, cut)
     None => old
   }
@@ -1722,18 +1789,13 @@ fn write_moon_pkg(pkg_name : String, imports : Array[String]) -> Unit {
   buf.write_string("import {\n")
   // JniRuntime first, the rest sorted: discovery order varies with sharding.
   let sorted = imports.filter(name => name != "JniRuntime")
-  if pkg_name == "JavaxCrypto" &&
-    jni_read_file("JavaxCrypto/hmac.mbt").length() > 0 &&
-    !sorted.contains("JavaxCryptoSpec") {
-    sorted.push("JavaxCryptoSpec")
-  }
-  if pkg_name == "AndroidSecurityKeystore" &&
-    jni_read_file("AndroidSecurityKeystore/keystore_ext.mbt").length() > 0 {
-    if !sorted.contains("JavaSecurity") {
-      sorted.push("JavaSecurity")
-    }
-    if !sorted.contains("JavaxCrypto") {
-      sorted.push("JavaxCrypto")
+  for fname in split_lines(jni_list_hand_mbt(pkg_name)) {
+    let trimmed = trim(fname)
+    if trimmed != "" {
+      let bytes = jni_read_file(pkg_name + "/" + trimmed)
+      if bytes.length() > 0 {
+        note_hand_imports(text_of(bytes), sorted, pkg_name)
+      }
     }
   }
   sorted.sort_by((a, b) => str_cmp(a, b))
