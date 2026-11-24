@@ -43,9 +43,11 @@ def main():
     if os.environ.get("MOON_BACKEND", "native") not in ("native", "llvm"):
         emit({"vars": {"JNI_TARGET": target}})
         return
-    root = os.path.dirname(os.path.abspath(os.environ.get("MOON_MOD", "moon.mod")))
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     if not os.path.isfile(os.path.join(root, "moon.mod")):
-        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        moon_mod = os.environ.get("MOON_MOD")
+        if moon_mod:
+            root = os.path.dirname(os.path.abspath(moon_mod))
     mod = module_name(os.path.join(root, "moon.mod"))
     configs = []
     if not mbt_target and os.path.isdir(os.path.join(root, "JniTools")):

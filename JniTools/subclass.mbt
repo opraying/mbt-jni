@@ -647,6 +647,28 @@ fn emit_super_bridge(
 }
 
 ///|
+fn fast_signature_kind(desc : @JniEncode.MethodDesc) -> String? {
+  match desc.ret {
+    Void =>
+      match desc.args {
+        [] => Some("V")
+        [Int] => Some("IV")
+        [Int, Int] => Some("IIV")
+        [Int, Int, Int, Int] => Some("IIIIV")
+        [Boolean, Int, Int, Int, Int] => Some("ZIIIIV")
+        [Object(_)] => Some("LV")
+        _ => None
+      }
+    Boolean =>
+      match desc.args {
+        [Object(_)] => Some("LZ")
+        _ => None
+      }
+    _ => None
+  }
+}
+
+///|
 /// The MoonBit code for `ir`'s stub (empty when `subclass_spec` is `None`).
 pub fn emit_subclass(ir : ClassIr, config : TransConfig) -> String {
   let spec = match subclass_spec(ir, config) {
@@ -658,9 +680,11 @@ pub fn emit_subclass(ir : ClassIr, config : TransConfig) -> String {
   let host = moon + erased_args(ir.binary)
   let trait_name = moon + "Impl"
   let dispatch = "dispatch_" + snake(moon) + "_impl"
+  let fast_dispatch = dispatch + "_fast"
   let java_name = dotted(spec.name)
   let iface = is_interface_ir(ir)
   let has_trait = spec.methods.length() > 0
+  let mut has_fast = false
   let by_key : @hashmap.HashMap[String, RichMethod] = @hashmap.HashMap::HashMap([])
   let super_keys : @hashmap.HashMap[String, Bool] = @hashmap.HashMap::HashMap([])
   for meth in ir.methods {
@@ -703,6 +727,7 @@ pub fn emit_subclass(ir : ClassIr, config : TransConfig) -> String {
     let supers = StringBuilder()
     let defaults = StringBuilder()
     let bodies = StringBuilder()
+    let fast_bodies = StringBuilder()
     for m in spec.methods {
       let meth = match by_key.get(m.key) {
         Some(x) => x
@@ -789,6 +814,51 @@ pub fn emit_subclass(ir : ClassIr, config : TransConfig) -> String {
           bodies.write_string("      Some(@JniRuntime.box_" + unbox_name(prim) + "(" + call + "))\n")
       }
       bodies.write_string("    }\n")
+      match fast_signature_kind(desc) {
+        Some(fk) => {
+          has_fast = true
+          fast_bodies.write_string("    \"" + m.key + "\" => {\n")
+          match fk {
+            "V" =>
+              fast_bodies.write_string("      target." + m.key + "(host)\n      0\n")
+            "IV" =>
+              fast_bodies.write_string("      target." + m.key + "(host, a0)\n      0\n")
+            "IIV" =>
+              fast_bodies.write_string("      target." + m.key + "(host, a0, a1)\n      0\n")
+            "IIIIV" =>
+              fast_bodies.write_string(
+                "      target." + m.key + "(host, a0, a1, a2, a3)\n      0\n",
+              )
+            "ZIIIIV" =>
+              fast_bodies.write_string(
+                "      target." + m.key + "(host, a0 != 0, a1, a2, a3, a4)\n      0\n",
+              )
+            "LV" | "LZ" => {
+              let kind0 = if meth.param_null.length() > 0 {
+                meth.param_null[0]
+              } else {
+                Unknown
+              }
+              let arg0_desc = jtype_desc(desc.args[0])
+              fast_bodies.write_string("      let arg0 = match obj0 {\n")
+              fast_bodies.write_string(
+                object_match(arg0_desc, kind0, config, pkg, "        "),
+              )
+              fast_bodies.write_string("      }\n")
+              if fk == "LZ" {
+                fast_bodies.write_string(
+                  "      if target." + m.key + "(host, arg0) { 1 } else { 0 }\n",
+                )
+              } else {
+                fast_bodies.write_string("      target." + m.key + "(host, arg0)\n      0\n")
+              }
+            }
+            _ => fast_bodies.write_string("      0\n")
+          }
+          fast_bodies.write_string("    }\n")
+        }
+        None => ()
+      }
     }
     buf.write_string(
       "/// MoonBit side of `" + java_name + "`, a generated Java " +
@@ -809,6 +879,17 @@ pub fn emit_subclass(ir : ClassIr, config : TransConfig) -> String {
     buf.write_string("  match key {\n")
     buf.write_string(bodies.to_string())
     buf.write_string("    _ => None\n  }\n}\n\n")
+    if has_fast {
+      buf.write_string(
+        "///|\nfn " + fast_dispatch + "(\n  target : &" + trait_name +
+        ",\n  obj : @JniRuntime.JObject,\n  key : String,\n  obj0 : @JniRuntime.JObject?,\n  a0 : Int,\n  a1 : Int,\n  a2 : Int,\n  a3 : Int,\n  a4 : Int,\n) -> Int raise {\n",
+      )
+      buf.write_string("  ignore(obj0)\n  ignore(a0)\n  ignore(a1)\n  ignore(a2)\n  ignore(a3)\n  ignore(a4)\n")
+      buf.write_string("  let host : " + host + " = " + moon + "::from_jobject(obj)\n")
+      buf.write_string("  match key {\n")
+      buf.write_string(fast_bodies.to_string())
+      buf.write_string("    _ => 0\n  }\n}\n\n")
+    }
   }
   let used_ctors : @hashmap.HashMap[String, Bool] = @hashmap.HashMap::HashMap([])
   for idx, ctor_desc in spec.ctors {
@@ -844,10 +925,18 @@ pub fn emit_subclass(ir : ClassIr, config : TransConfig) -> String {
         (["target : &" + trait_name] + plist).join(", ") +
         ") -> " + host + " raise @JniRuntime.JniError {\n",
       )
-      buf.write_string(
-        "  let handle = @JniRuntime.pin_override((obj, key, args) => " + dispatch +
-        "(target, obj, key, args))\n",
-      )
+      if has_fast {
+        buf.write_string(
+          "  let handle = @JniRuntime.pin_override_fast(\n    (obj, key, args) => " + dispatch +
+          "(target, obj, key, args),\n    (obj, key, obj0, a0, a1, a2, a3, a4) => " + fast_dispatch +
+          "(target, obj, key, obj0, a0, a1, a2, a3, a4),\n  )\n",
+        )
+      } else {
+        buf.write_string(
+          "  let handle = @JniRuntime.pin_override((obj, key, args) => " + dispatch +
+          "(target, obj, key, args))\n",
+        )
+      }
       write_stub_new(buf, moon, cell, params, true)
     } else {
       buf.write_string(
@@ -868,13 +957,13 @@ pub fn emit_subclass(ir : ClassIr, config : TransConfig) -> String {
       "/// raises `JniError` (`IllegalStateException`) when one is registered already;\n" +
       "/// use `" + moon + "::replace_impl_factory` to swap it.\n",
     )
-    write_factory_fn(buf, moon, host, trait_name, dispatch, spec.name, "register")
+    write_factory_fn(buf, moon, host, trait_name, dispatch, fast_dispatch, has_fast, spec.name, "register")
     buf.write_string(
       "/// Installs `make` as the factory of `" + java_name + "`, replacing an earlier one\n" +
       "/// (or registering the first). A Java constructor already running the old\n" +
       "/// factory finishes with it; the old factory is released after.\n",
     )
-    write_factory_fn(buf, moon, host, trait_name, dispatch, spec.name, "replace")
+    write_factory_fn(buf, moon, host, trait_name, dispatch, fast_dispatch, has_fast, spec.name, "replace")
   }
   buf.write_string("/// `" + java_name + "`, for `Class` arguments and manifests.\n")
   buf.write_string("pub fn " + moon + "::impl_class_name() -> String {\n  \"" + java_name + "\"\n}\n\n")
@@ -889,6 +978,8 @@ fn write_factory_fn(
   host : String,
   trait_name : String,
   dispatch : String,
+  fast_dispatch : String,
+  has_fast : Bool,
   stub : String,
   verb : String,
 ) -> Unit {
@@ -898,8 +989,14 @@ fn write_factory_fn(
   )
   buf.write_string("  @JniRuntime." + verb + "_override_factory(\"" + stub + "\", obj => {\n")
   buf.write_string("    let target = make(" + moon + "::from_jobject(obj))\n")
-  buf.write_string(
-    "    @JniRuntime.pin_override((stub, key, args) => " + dispatch + "(target, stub, key, args))\n",
-  )
+  if has_fast {
+    buf.write_string(
+      "    @JniRuntime.pin_override_fast(\n      (stub, key, args) => " + dispatch + "(target, stub, key, args),\n      (stub, key, obj0, a0, a1, a2, a3, a4) => " + fast_dispatch + "(target, stub, key, obj0, a0, a1, a2, a3, a4),\n    )\n",
+    )
+  } else {
+    buf.write_string(
+      "    @JniRuntime.pin_override((stub, key, args) => " + dispatch + "(target, stub, key, args))\n",
+    )
+  }
   buf.write_string("  })\n}\n\n")
 }

@@ -244,4 +244,37 @@ test "emit_subclass generates super bridges, manual super, multi-ctor, interface
   assert_true(src.contains("post_message(Self, Widget, String?) -> Unit raise\n"))
   assert_true(src.contains("pub fn Widget::from_impl("))
   assert_true(src.contains("pub fn Widget::from_impl_context_int("))
+  assert_true(src.contains("pub fn dispatch_widget_impl_fast(") || src.contains("fn dispatch_widget_impl_fast("))
+  assert_true(src.contains("@JniRuntime.pin_override_fast("))
+}
+
+///|
+test "stub_class emits unboxed MbtHandler fast calls without Object[] or primitive boxing for hot signatures" {
+  let spec : StubSpec = {
+    name: stub_name("demo/HotView"),
+    super_name: "java/lang/Object",
+    interfaces: [],
+    ctors: ["()V"],
+    methods: [
+      { name: "onPulse", descriptor: "()V", key: "on_pulse", call_super: false, annotations: [] },
+      { name: "onStep", descriptor: "(I)V", key: "on_step", call_super: false, annotations: [] },
+      { name: "onResize", descriptor: "(II)V", key: "on_resize", call_super: false, annotations: [] },
+      { name: "onRect", descriptor: "(IIII)V", key: "on_rect", call_super: false, annotations: [] },
+      { name: "onLayout", descriptor: "(ZIIII)V", key: "on_layout", call_super: false, annotations: [] },
+      { name: "onClick", descriptor: "(Landroid/view/View;)V", key: "on_click", call_super: false, annotations: [] },
+      { name: "onTouch", descriptor: "(Landroid/view/MotionEvent;)Z", key: "on_touch", call_super: false, annotations: [] },
+    ],
+  }
+  let bytes = stub_class(spec)
+  assert_true(bytes.find(b"callV") is Some(_))
+  assert_true(bytes.find(b"callIV") is Some(_))
+  assert_true(bytes.find(b"callIIV") is Some(_))
+  assert_true(bytes.find(b"callIIIIV") is Some(_))
+  assert_true(bytes.find(b"callZIIIIV") is Some(_))
+  assert_true(bytes.find(b"callLV") is Some(_))
+  assert_true(bytes.find(b"callLZ") is Some(_))
+  assert_true(bytes.find(b"java/lang/Integer") is None)
+  assert_true(bytes.find(b"java/lang/Boolean") is None)
+  let parsed = ClassFile::parse(bytes)
+  assert_true(parsed is Ok(_))
 }

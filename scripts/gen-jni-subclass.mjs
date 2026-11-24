@@ -550,6 +550,37 @@ function emitMoonBitForStructs(pkgPrefix, items) {
     out.push("");
 
     // Dispatcher
+    const fastKind = (parsed) => {
+      const a = parsed.args;
+      if (parsed.ret === "V") {
+        if (a.length === 0) return "V";
+        if (a.length === 1 && a[0] === "I") return "IV";
+        if (a.length === 2 && a[0] === "I" && a[1] === "I") return "IIV";
+        if (a.length === 4 && a[0] === "I" && a[1] === "I" && a[2] === "I" && a[3] === "I") {
+          return "IIIIV";
+        }
+        if (
+          a.length === 5 &&
+          a[0] === "Z" &&
+          a[1] === "I" &&
+          a[2] === "I" &&
+          a[3] === "I" &&
+          a[4] === "I"
+        ) {
+          return "ZIIIIV";
+        }
+        if (a.length === 1 && a[0].startsWith("L")) return "LV";
+      } else if (parsed.ret === "Z") {
+        if (a.length === 1 && a[0].startsWith("L")) return "LZ";
+      }
+      return null;
+    };
+    const fastMethods = methods
+      .map((m) => ({ m, parsed: parseDescriptor(m.descriptor), fk: fastKind(parseDescriptor(m.descriptor)) }))
+      .filter((x) => x.fk !== null);
+    const hasFast = fastMethods.length > 0;
+    const fastDispatchFn = `${dispatchFn}_fast`;
+
     out.push(`///|`);
     out.push(`fn ${dispatchFn}(`);
     out.push(`  target : &${traitName},`);
@@ -614,6 +645,77 @@ function emitMoonBitForStructs(pkgPrefix, items) {
     out.push(`}`);
     out.push("");
 
+    if (hasFast) {
+      out.push(`///|`);
+      out.push(`fn ${fastDispatchFn}(`);
+      out.push(`  target : &${traitName},`);
+      out.push(`  obj : @JniRuntime.JObject,`);
+      out.push(`  key : String,`);
+      out.push(`  obj0 : @JniRuntime.JObject?,`);
+      out.push(`  a0 : Int,`);
+      out.push(`  a1 : Int,`);
+      out.push(`  a2 : Int,`);
+      out.push(`  a3 : Int,`);
+      out.push(`  a4 : Int,`);
+      out.push(`) -> Int raise {`);
+      out.push(`  ignore(obj0)`);
+      out.push(`  ignore(a0)`);
+      out.push(`  ignore(a1)`);
+      out.push(`  ignore(a2)`);
+      out.push(`  ignore(a3)`);
+      out.push(`  ignore(a4)`);
+      out.push(`  let host : ${hostType} = ${hostType}::from_jobject(obj)`);
+      out.push(`  match key {`);
+      for (const { m, parsed, fk } of fastMethods) {
+        out.push(`    "${m.key}" => {`);
+        if (fk === "V") {
+          out.push(`      target.${m.key}(host)`);
+          out.push(`      0`);
+        } else if (fk === "IV") {
+          out.push(`      target.${m.key}(host, a0)`);
+          out.push(`      0`);
+        } else if (fk === "IIV") {
+          out.push(`      target.${m.key}(host, a0, a1)`);
+          out.push(`      0`);
+        } else if (fk === "IIIIV") {
+          out.push(`      target.${m.key}(host, a0, a1, a2, a3)`);
+          out.push(`      0`);
+        } else if (fk === "ZIIIIV") {
+          out.push(`      target.${m.key}(host, a0 != 0, a1, a2, a3, a4)`);
+          out.push(`      0`);
+        } else if (fk === "LV" || fk === "LZ") {
+          const ad = parsed.args[0];
+          const nullableArg = m.nullableParams[0] === true;
+          if (ad === "Ljava/lang/String;") {
+            if (nullableArg) {
+              out.push(`      let arg0 : String? = match obj0 {`);
+              out.push(`        Some(v) => Some(v.as_string())`);
+              out.push(`        None => None`);
+              out.push(`      }`);
+            } else {
+              out.push(`      let arg0 : String = match obj0 {`);
+              out.push(`        Some(v) => v.as_string()`);
+              out.push(`        None => ""`);
+              out.push(`      }`);
+            }
+          } else {
+            out.push(`      let arg0 : @JniRuntime.JObject? = obj0`);
+          }
+          if (fk === "LZ") {
+            out.push(`      if target.${m.key}(host, arg0) { 1 } else { 0 }`);
+          } else {
+            out.push(`      target.${m.key}(host, arg0)`);
+            out.push(`      0`);
+          }
+        }
+        out.push(`    }`);
+      }
+      out.push(`    _ => 0`);
+      out.push(`  }`);
+      out.push(`}`);
+      out.push("");
+    }
+
     // Constructor cells & spawn methods
     const usedSuffixes = new Set();
     for (let idx = 0; idx < ctors.length; idx++) {
@@ -641,9 +743,20 @@ function emitMoonBitForStructs(pkgPrefix, items) {
       out.push(
         `pub fn ${name}::spawn${suf}(${["target : &" + traitName, ...paramDecls].join(", ")}) -> ${hostType} raise @JniRuntime.JniError {`,
       );
-      out.push(
-        `  let handle = @JniRuntime.pin_override((obj, key, args) => ${dispatchFn}(target, obj, key, args))`,
-      );
+      if (hasFast) {
+        out.push(
+          `  let handle = @JniRuntime.pin_override_fast(`,
+        );
+        out.push(`    (obj, key, args) => ${dispatchFn}(target, obj, key, args),`);
+        out.push(
+          `    (obj, key, obj0, a0, a1, a2, a3, a4) => ${fastDispatchFn}(target, obj, key, obj0, a0, a1, a2, a3, a4),`,
+        );
+        out.push(`  )`);
+      } else {
+        out.push(
+          `  let handle = @JniRuntime.pin_override((obj, key, args) => ${dispatchFn}(target, obj, key, args))`,
+        );
+      }
       out.push(`  let args = @JniRuntime.Args::make(${parsedCtor.args.length + 1})`);
       out.push(`  args.set_i64(0, handle)`);
       const heldVars = [];
@@ -694,7 +807,16 @@ function emitMoonBitForStructs(pkgPrefix, items) {
       );
       out.push(`  @JniRuntime.${verb}_override_factory("${stubInternal}", obj => {`);
       out.push(`    let target = make(${hostType}::from_jobject(obj))`);
-      out.push(`    @JniRuntime.pin_override((stub, key, args) => ${dispatchFn}(target, stub, key, args))`);
+      if (hasFast) {
+        out.push(`    @JniRuntime.pin_override_fast(`);
+        out.push(`      (stub, key, args) => ${dispatchFn}(target, stub, key, args),`);
+        out.push(
+          `      (stub, key, obj0, a0, a1, a2, a3, a4) => ${fastDispatchFn}(target, stub, key, obj0, a0, a1, a2, a3, a4),`,
+        );
+        out.push(`    )`);
+      } else {
+        out.push(`    @JniRuntime.pin_override((stub, key, args) => ${dispatchFn}(target, stub, key, args))`);
+      }
       out.push(`  })`);
       out.push(`}`);
       out.push("");

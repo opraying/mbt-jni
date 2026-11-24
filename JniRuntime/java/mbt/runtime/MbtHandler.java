@@ -125,6 +125,37 @@ public final class MbtHandler implements InvocationHandler {
         return nativeInvoke(handle, key, args);
     }
 
+    /** Direct unboxed fast paths for hot @jni_subclass signatures (zero boxing, zero Object[]). */
+    public static void callV(long handle, String key, Object self) {
+        nativeInvokeV(handle, key, self);
+    }
+
+    public static void callIV(long handle, String key, Object self, int a0) {
+        nativeInvokeIV(handle, key, self, a0);
+    }
+
+    public static void callIIV(long handle, String key, Object self, int a0, int a1) {
+        nativeInvokeIIV(handle, key, self, a0, a1);
+    }
+
+    public static void callIIIIV(
+            long handle, String key, Object self, int a0, int a1, int a2, int a3) {
+        nativeInvokeIIIIV(handle, key, self, a0, a1, a2, a3);
+    }
+
+    public static void callZIIIIV(
+            long handle, String key, Object self, boolean a0, int a1, int a2, int a3, int a4) {
+        nativeInvokeZIIIIV(handle, key, self, a0, a1, a2, a3, a4);
+    }
+
+    public static void callLV(long handle, String key, Object self, Object a0) {
+        nativeInvokeLV(handle, key, self, a0);
+    }
+
+    public static boolean callLZ(long handle, String key, Object self, Object a0) {
+        return nativeInvokeLZ(handle, key, self, a0);
+    }
+
     /** A stub constructor: release `handle` once `owner` is collected. */
     public static void track(Object owner, long handle) {
         Reaper.track(owner, handle);
@@ -231,6 +262,22 @@ public final class MbtHandler implements InvocationHandler {
     }
 
     private static native Object nativeInvoke(long handle, String name, Object[] args);
+
+    private static native void nativeInvokeV(long handle, String name, Object self);
+
+    private static native void nativeInvokeIV(long handle, String name, Object self, int a0);
+
+    private static native void nativeInvokeIIV(long handle, String name, Object self, int a0, int a1);
+
+    private static native void nativeInvokeIIIIV(
+            long handle, String name, Object self, int a0, int a1, int a2, int a3);
+
+    private static native void nativeInvokeZIIIIV(
+            long handle, String name, Object self, boolean a0, int a1, int a2, int a3, int a4);
+
+    private static native void nativeInvokeLV(long handle, String name, Object self, Object a0);
+
+    private static native boolean nativeInvokeLZ(long handle, String name, Object self, Object a0);
 
     private static native void release(long handle);
 

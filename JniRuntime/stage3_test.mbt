@@ -32,3 +32,16 @@ test "primitive array ArrayView and BytesView constructors typecheck cleanly and
     assert_eq(arr.to_bytes_checked(), b"\x01\x02")
   }
 }
+
+///|
+test "exit_process and pin_override_fast symbols typecheck cleanly on host" {
+  let exit_fn : (Int) -> Unit = fn(code : Int) { @JniRuntime.exit_process(code) }
+  ignore(exit_fn)
+  let handle = @JniRuntime.pin_override_fast(
+    (_host, _key, _args) => None,
+    (_host, _key, _obj0, _a0, _a1, _a2, _a3, _a4) => 1,
+  )
+  assert_true(handle != 0L)
+  assert_eq(@JniRuntime.handler_count() > 0, true)
+  @JniRuntime.drop_override(handle)
+}

@@ -1,6 +1,11 @@
 /* Host moon test links this stub. JNI itself is Android-only (F6):
  * #cfg cannot wrap a statement, so the split is #ifdef __ANDROID__.
  * The host branch aborts if a Java call is actually reached. */
+#include <stdint.h>
+#include <stdlib.h>
+
+void mbt_jni_exit_process(int32_t code) { exit((int)code); }
+
 #ifdef __ANDROID__
 
 #include "runtime.h"

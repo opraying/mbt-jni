@@ -58,6 +58,7 @@ for required in \
   "${SDK_DIR}/moon.mod" \
   "${SDK_DIR}/.moonignore" \
   "${SDK_DIR}/LICENSE" \
+  "${SDK_DIR}/scripts/prebuild.mjs" \
   "${SDK_DIR}/scripts/prebuild.py" \
   "${SDK_DIR}/JniRuntime/moon.pkg" \
   "${SDK_DIR}/JniUi/moon.pkg" \
@@ -133,11 +134,19 @@ fn main {
 }
 EOF
 
-echo "==> 4. Verifying prebuild.py from unpacked SDK"
+echo "==> 4. Verifying prebuild.mjs & prebuild.py from unpacked SDK (even when cwd=consumer)"
 (
   cd "${CONSUMER_DIR}"
-  prebuild_out="$(MOON_MOD="${SDK_DIR}/moon.mod" python3 "${SDK_DIR}/scripts/prebuild.py")"
-  echo "prebuild.py output: ${prebuild_out}"
+  if command -v node >/dev/null 2>&1; then
+    prebuild_mjs_out="$(env -u MOON_MOD node "${SDK_DIR}/scripts/prebuild.mjs")"
+    echo "prebuild.mjs output: ${prebuild_mjs_out}"
+    prebuild_mjs_android="$(MOON_MOD="${CONSUMER_DIR}/moon.mod" JNI_TARGET=android node "${SDK_DIR}/scripts/prebuild.mjs")"
+    printf '%s' "${prebuild_mjs_android}" | grep -q '"opraying/jni/JniRuntime"'
+  fi
+  if command -v python3 >/dev/null 2>&1; then
+    prebuild_out="$(MOON_MOD="${CONSUMER_DIR}/moon.mod" python3 "${SDK_DIR}/scripts/prebuild.py")"
+    echo "prebuild.py output: ${prebuild_out}"
+  fi
 )
 
 echo "==> 5. Running moon check --deny-warn --target native . (no android.jar)"

@@ -12,11 +12,16 @@
 #include "moonbit.h"
 
 typedef void *(*jni_invoke_fn)(void *closure, uint16_t *name, int64_t *packed);
+typedef int32_t (*jni_fast_fn)(
+    void *closure, uint16_t *name, int64_t self_bits, int64_t obj0_bits,
+    int32_t a0, int32_t a1, int32_t a2, int32_t a3, int32_t a4);
 typedef void (*jni_fire_fn)(void *closure);
 
 typedef struct {
   jni_invoke_fn invoke;
   void *closure;
+  jni_fast_fn fast;
+  void *fast_closure;
 } jni_handler_t;
 
 static int32_t g_handler_count;
@@ -58,6 +63,26 @@ int64_t jni_pin_handler(jni_invoke_fn invoke, void *closure) {
   }
   handler->invoke = invoke;
   handler->closure = closure;
+  handler->fast = NULL;
+  handler->fast_closure = NULL;
+  __atomic_fetch_add(&g_handler_count, 1, __ATOMIC_RELAXED);
+  jni_gil_source_inc();
+  return (int64_t)(intptr_t)handler;
+}
+
+int64_t jni_pin_fast_handler(jni_invoke_fn invoke, void *closure,
+                             jni_fast_fn fast, void *fast_closure) {
+  jni_handler_t *handler = (jni_handler_t *)malloc(sizeof(jni_handler_t));
+  if (closure != NULL) {
+    moonbit_incref(closure);
+  }
+  if (fast_closure != NULL) {
+    moonbit_incref(fast_closure);
+  }
+  handler->invoke = invoke;
+  handler->closure = closure;
+  handler->fast = fast;
+  handler->fast_closure = fast_closure;
   __atomic_fetch_add(&g_handler_count, 1, __ATOMIC_RELAXED);
   jni_gil_source_inc();
   return (int64_t)(intptr_t)handler;
@@ -66,15 +91,22 @@ int64_t jni_pin_handler(jni_invoke_fn invoke, void *closure) {
 static void release_handler(int64_t bits) {
   jni_handler_t *handler = (jni_handler_t *)(intptr_t)bits;
   void *closure;
+  void *fast_closure;
   if (handler == NULL) {
     return;
   }
   closure = handler->closure;
+  fast_closure = handler->fast_closure;
   handler->closure = NULL;
   handler->invoke = NULL;
+  handler->fast_closure = NULL;
+  handler->fast = NULL;
   free(handler);
   if (closure != NULL) {
     moonbit_decref(closure);
+  }
+  if (fast_closure != NULL) {
+    moonbit_decref(fast_closure);
   }
   __atomic_fetch_sub(&g_handler_count, 1, __ATOMIC_RELAXED);
   jni_gil_source_dec();
@@ -230,11 +262,27 @@ static jobject class_loader(void) { return (jobject)jni_app_loader(); }
 
 static jobject native_invoke(JNIEnv *env, jclass cls, jlong handle, jstring name,
                              jobjectArray args);
+static void native_invoke_v(JNIEnv *env, jclass cls, jlong handle, jstring name,
+                            jobject self);
+static void native_invoke_iv(JNIEnv *env, jclass cls, jlong handle, jstring name,
+                             jobject self, jint a0);
+static void native_invoke_iiv(JNIEnv *env, jclass cls, jlong handle,
+                              jstring name, jobject self, jint a0, jint a1);
+static void native_invoke_iiiiv(JNIEnv *env, jclass cls, jlong handle,
+                                jstring name, jobject self, jint a0, jint a1,
+                                jint a2, jint a3);
+static void native_invoke_ziiiiv(JNIEnv *env, jclass cls, jlong handle,
+                                 jstring name, jobject self, jboolean a0,
+                                 jint a1, jint a2, jint a3, jint a4);
+static void native_invoke_lv(JNIEnv *env, jclass cls, jlong handle,
+                             jstring name, jobject self, jobject obj0);
+static jboolean native_invoke_lz(JNIEnv *env, jclass cls, jlong handle,
+                                 jstring name, jobject self, jobject obj0);
 static void native_release(JNIEnv *env, jclass cls, jlong handle);
 static void native_free(JNIEnv *env, jclass cls, jlong ptr);
 
 static int register_handler(JNIEnv *env) {
-  JNINativeMethod methods[3];
+  JNINativeMethod methods[10];
   jclass local;
   if (g_natives_registered) {
     return 1;
@@ -253,7 +301,30 @@ static int register_handler(JNIEnv *env) {
   methods[2].name = "nativeFree";
   methods[2].signature = "(J)V";
   methods[2].fnPtr = (void *)native_free;
-  if ((*env)->RegisterNatives(env, local, methods, 3) != 0) {
+  methods[3].name = "nativeInvokeV";
+  methods[3].signature = "(JLjava/lang/String;Ljava/lang/Object;)V";
+  methods[3].fnPtr = (void *)native_invoke_v;
+  methods[4].name = "nativeInvokeIV";
+  methods[4].signature = "(JLjava/lang/String;Ljava/lang/Object;I)V";
+  methods[4].fnPtr = (void *)native_invoke_iv;
+  methods[5].name = "nativeInvokeIIV";
+  methods[5].signature = "(JLjava/lang/String;Ljava/lang/Object;II)V";
+  methods[5].fnPtr = (void *)native_invoke_iiv;
+  methods[6].name = "nativeInvokeIIIIV";
+  methods[6].signature = "(JLjava/lang/String;Ljava/lang/Object;IIII)V";
+  methods[6].fnPtr = (void *)native_invoke_iiiiv;
+  methods[7].name = "nativeInvokeZIIIIV";
+  methods[7].signature = "(JLjava/lang/String;Ljava/lang/Object;ZIIII)V";
+  methods[7].fnPtr = (void *)native_invoke_ziiiiv;
+  methods[8].name = "nativeInvokeLV";
+  methods[8].signature =
+      "(JLjava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V";
+  methods[8].fnPtr = (void *)native_invoke_lv;
+  methods[9].name = "nativeInvokeLZ";
+  methods[9].signature =
+      "(JLjava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)Z";
+  methods[9].fnPtr = (void *)native_invoke_lz;
+  if ((*env)->RegisterNatives(env, local, methods, 10) != 0) {
     (*env)->ExceptionClear(env);
     (*env)->DeleteLocalRef(env, local);
     return 0;
@@ -379,6 +450,210 @@ static jobject native_invoke(JNIEnv *env, jclass cls, jlong handle, jstring name
     jni_entry_exit(env);
   }
   return local;
+}
+
+static int32_t call_fast_handler(JNIEnv *env, jlong handle, jstring name,
+                                 jobject self_obj, jobject obj0, int32_t a0,
+                                 int32_t a1, int32_t a2, int32_t a3, int32_t a4,
+                                 int32_t need_bool_ret, int32_t arity,
+                                 int32_t has_obj0, int32_t a0_is_bool) {
+  jni_handler_t *handler = (jni_handler_t *)(intptr_t)handle;
+  int32_t ret = 0;
+  int64_t self_bits = 0;
+  int64_t obj0_bits = 0;
+  uint16_t *text;
+  if (handler == NULL) {
+    return 0;
+  }
+  if (handler->fast != NULL) {
+    if (self_obj != NULL) {
+      jobject local_self = (*env)->NewLocalRef(env, self_obj);
+      if (local_self != NULL) {
+        self_bits = (int64_t)(intptr_t)jni_promote(env, local_self);
+      }
+    }
+    if (obj0 != NULL) {
+      jobject local_obj0 = (*env)->NewLocalRef(env, obj0);
+      if (local_obj0 != NULL) {
+        obj0_bits = (int64_t)(intptr_t)jni_promote(env, local_obj0);
+      }
+    }
+    text = moon_string(env, name);
+    g_raised = 0;
+    g_raise_msg[0] = 0;
+    if (handler->fast_closure != NULL) {
+      moonbit_incref(handler->fast_closure);
+    }
+    ret = handler->fast(handler->fast_closure, text, self_bits, obj0_bits, a0,
+                        a1, a2, a3, a4);
+    if (handler->fast_closure != NULL) {
+      moonbit_decref(handler->fast_closure);
+    }
+    moonbit_decref(text);
+    if (self_bits != 0) {
+      moonbit_decref((void *)(intptr_t)self_bits);
+    }
+    if (obj0_bits != 0) {
+      moonbit_decref((void *)(intptr_t)obj0_bits);
+    }
+    return ret;
+  }
+  if (handler->invoke != NULL) {
+    jclass obj_cls = (*env)->FindClass(env, "java/lang/Object");
+    jobjectArray arr = obj_cls != NULL
+                           ? (*env)->NewObjectArray(env, arity + 1, obj_cls, NULL)
+                           : NULL;
+    void *result;
+    if (obj_cls != NULL) {
+      (*env)->DeleteLocalRef(env, obj_cls);
+    }
+    if (arr != NULL) {
+      (*env)->SetObjectArrayElement(env, arr, 0, self_obj);
+      if (has_obj0) {
+        (*env)->SetObjectArrayElement(env, arr, 1, obj0);
+      } else if (arity > 0) {
+        jint ints[5] = {a0, a1, a2, a3, a4};
+        jclass int_cls = (*env)->FindClass(env, "java/lang/Integer");
+        jmethodID int_val =
+            int_cls != NULL
+                ? (*env)->GetStaticMethodID(env, int_cls, "valueOf",
+                                            "(I)Ljava/lang/Integer;")
+                : NULL;
+        int32_t idx = 0;
+        if (a0_is_bool) {
+          jclass bool_cls = (*env)->FindClass(env, "java/lang/Boolean");
+          jmethodID bool_val =
+              bool_cls != NULL
+                  ? (*env)->GetStaticMethodID(env, bool_cls, "valueOf",
+                                              "(Z)Ljava/lang/Boolean;")
+                  : NULL;
+          if (bool_cls != NULL && bool_val != NULL) {
+            jobject bv = (*env)->CallStaticObjectMethod(
+                env, bool_cls, bool_val, a0 ? JNI_TRUE : JNI_FALSE);
+            (*env)->SetObjectArrayElement(env, arr, 1, bv);
+            if (bv != NULL) (*env)->DeleteLocalRef(env, bv);
+          }
+          if (bool_cls != NULL) (*env)->DeleteLocalRef(env, bool_cls);
+          idx = 1;
+        }
+        if (int_cls != NULL && int_val != NULL) {
+          for (; idx < arity; idx++) {
+            jobject iv = (*env)->CallStaticObjectMethod(env, int_cls, int_val,
+                                                        ints[idx]);
+            (*env)->SetObjectArrayElement(env, arr, idx + 1, iv);
+            if (iv != NULL) (*env)->DeleteLocalRef(env, iv);
+          }
+        }
+        if (int_cls != NULL) (*env)->DeleteLocalRef(env, int_cls);
+      }
+    }
+    result = call_handler(env, handle, name, arr);
+    if (arr != NULL) {
+      (*env)->DeleteLocalRef(env, arr);
+    }
+    if (result != NULL) {
+      if (need_bool_ret) {
+        jobject global = unwrap_obj(result);
+        if (global != NULL) {
+          jclass bcls = (*env)->FindClass(env, "java/lang/Boolean");
+          jmethodID bval =
+              bcls != NULL ? (*env)->GetMethodID(env, bcls, "booleanValue", "()Z")
+                           : NULL;
+          if (bcls != NULL && bval != NULL &&
+              (*env)->IsInstanceOf(env, global, bcls)) {
+            ret = (*env)->CallBooleanMethod(env, global, bval) ? 1 : 0;
+          }
+          if (bcls != NULL) (*env)->DeleteLocalRef(env, bcls);
+        }
+      }
+      moonbit_decref(result);
+    }
+  }
+  return ret;
+}
+
+static int32_t run_fast_invoke(JNIEnv *env, jlong handle, jstring name,
+                               jobject self, jobject obj0, int32_t a0,
+                               int32_t a1, int32_t a2, int32_t a3, int32_t a4,
+                               int32_t need_bool_ret, int32_t arity,
+                               int32_t has_obj0, int32_t a0_is_bool) {
+  int nested = jni_in_native();
+  int32_t ret;
+  if (!nested) {
+    jni_env_enter(env);
+  }
+  {
+    JNI_GIL_HOLD_SCOPE;
+    ret = call_fast_handler(env, handle, name, self, obj0, a0, a1, a2, a3, a4,
+                            need_bool_ret, arity, has_obj0, a0_is_bool);
+  }
+  if (g_raised) {
+    jclass runtime;
+    if (!nested) {
+      jni_leave_native();
+    }
+    runtime = (*env)->FindClass(env, "java/lang/RuntimeException");
+    if (runtime != NULL) {
+      (*env)->ThrowNew(env, runtime, g_raise_msg[0] ? g_raise_msg : "jni");
+      (*env)->DeleteLocalRef(env, runtime);
+    }
+  } else if (!nested) {
+    jni_entry_exit(env);
+  }
+  return ret;
+}
+
+static void native_invoke_v(JNIEnv *env, jclass cls, jlong handle, jstring name,
+                            jobject self) {
+  (void)cls;
+  (void)run_fast_invoke(env, handle, name, self, NULL, 0, 0, 0, 0, 0, 0, 0, 0,
+                        0);
+}
+
+static void native_invoke_iv(JNIEnv *env, jclass cls, jlong handle, jstring name,
+                             jobject self, jint a0) {
+  (void)cls;
+  (void)run_fast_invoke(env, handle, name, self, NULL, a0, 0, 0, 0, 0, 0, 1, 0,
+                        0);
+}
+
+static void native_invoke_iiv(JNIEnv *env, jclass cls, jlong handle,
+                              jstring name, jobject self, jint a0, jint a1) {
+  (void)cls;
+  (void)run_fast_invoke(env, handle, name, self, NULL, a0, a1, 0, 0, 0, 0, 2, 0,
+                        0);
+}
+
+static void native_invoke_iiiiv(JNIEnv *env, jclass cls, jlong handle,
+                                jstring name, jobject self, jint a0, jint a1,
+                                jint a2, jint a3) {
+  (void)cls;
+  (void)run_fast_invoke(env, handle, name, self, NULL, a0, a1, a2, a3, 0, 0, 4,
+                        0, 0);
+}
+
+static void native_invoke_ziiiiv(JNIEnv *env, jclass cls, jlong handle,
+                                 jstring name, jobject self, jboolean a0,
+                                 jint a1, jint a2, jint a3, jint a4) {
+  (void)cls;
+  (void)run_fast_invoke(env, handle, name, self, NULL, a0 ? 1 : 0, a1, a2, a3,
+                        a4, 0, 5, 0, 1);
+}
+
+static void native_invoke_lv(JNIEnv *env, jclass cls, jlong handle,
+                             jstring name, jobject self, jobject obj0) {
+  (void)cls;
+  (void)run_fast_invoke(env, handle, name, self, obj0, 0, 0, 0, 0, 0, 0, 1, 1,
+                        0);
+}
+
+static jboolean native_invoke_lz(JNIEnv *env, jclass cls, jlong handle,
+                                 jstring name, jobject self, jobject obj0) {
+  (void)cls;
+  return run_fast_invoke(env, handle, name, self, obj0, 0, 0, 0, 0, 0, 1, 1, 1,
+                         0) != 0
+             ? JNI_TRUE
+             : JNI_FALSE;
 }
 
 static void native_release(JNIEnv *env, jclass cls, jlong handle) {

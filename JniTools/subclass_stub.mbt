@@ -273,16 +273,39 @@ fn stub_ctor(builder : ClassBuilder, spec : StubSpec, super_desc : String, with_
 }
 
 ///|
+fn fast_call_spec(
+  args : Array[@JniEncode.JType],
+  ret : @JniEncode.JType?,
+) -> (String, String)? {
+  match ret {
+    None | Some(Void) =>
+      match args {
+        [] => Some(("callV", "(JLjava/lang/String;Ljava/lang/Object;)V"))
+        [Int] => Some(("callIV", "(JLjava/lang/String;Ljava/lang/Object;I)V"))
+        [Int, Int] => Some(("callIIV", "(JLjava/lang/String;Ljava/lang/Object;II)V"))
+        [Int, Int, Int, Int] =>
+          Some(("callIIIIV", "(JLjava/lang/String;Ljava/lang/Object;IIII)V"))
+        [Boolean, Int, Int, Int, Int] =>
+          Some(("callZIIIIV", "(JLjava/lang/String;Ljava/lang/Object;ZIIII)V"))
+        [Object(_)] =>
+          Some(("callLV", "(JLjava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V"))
+        _ => None
+      }
+    Some(Boolean) =>
+      match args {
+        [Object(_)] =>
+          Some(("callLZ", "(JLjava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)Z"))
+        _ => None
+      }
+    _ => None
+  }
+}
+
+///|
 fn stub_method(builder : ClassBuilder, spec : StubSpec, m : StubMethod) -> Unit {
   let args = arg_types(m.descriptor)
   let ret = ret_type(m.descriptor)
   let handle = builder.field_ref(spec.name, "handle", "J")
-  let call = builder.method_ref(
-    HANDLER,
-    "call",
-    "(JLjava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;",
-  )
-  let object_cls = builder.class_ref("java/lang/Object")
   let code = ClassBytes::new()
   let mut used = 0
   for ty in args {
@@ -293,6 +316,37 @@ fn stub_method(builder : ClassBuilder, spec : StubSpec, m : StubMethod) -> Unit 
     ignore(load_args(code, args, 1))
     invokespecial(code, builder.method_ref(spec.super_name, m.name, m.descriptor))
   }
+  match fast_call_spec(args, ret) {
+    Some((helper_name, helper_desc)) => {
+      load_handle(code, handle)
+      ldc_w(code, builder.string_ref(m.key))
+      aload(code, 0)
+      ignore(load_args(code, args, 1))
+      invokestatic(code, builder.method_ref(HANDLER, helper_name, helper_desc))
+      match ret {
+        Some(Boolean) => code.op(0xAC) // ireturn
+        _ => code.op(0xB1) // return
+      }
+      let stack = if used + 4 > 8 { used + 4 } else { 8 }
+      builder.add_code(
+        ACC_PUBLIC,
+        m.name,
+        m.descriptor,
+        code,
+        stack,
+        used + 1,
+        annotations=m.annotations,
+      )
+      return
+    }
+    None => ()
+  }
+  let call = builder.method_ref(
+    HANDLER,
+    "call",
+    "(JLjava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;",
+  )
+  let object_cls = builder.class_ref("java/lang/Object")
   load_handle(code, handle)
   ldc_w(code, builder.string_ref(m.key))
   push_int(code, args.length() + 1)

@@ -22,6 +22,107 @@ pub fn pin_override(
 }
 
 ///|
+#borrow(closure, fast_closure)
+extern "C" fn jni_pin_fast_handler(
+  invoke : FuncRef[(
+    (String, FixedArray[Int64]) -> NullableObject,
+    String,
+    FixedArray[Int64],
+  ) -> NullableObject],
+  closure : (String, FixedArray[Int64]) -> NullableObject,
+  fast : FuncRef[(
+    (String, Int64, Int64, Int, Int, Int, Int, Int) -> Int,
+    String,
+    Int64,
+    Int64,
+    Int,
+    Int,
+    Int,
+    Int,
+    Int,
+  ) -> Int],
+  fast_closure : (String, Int64, Int64, Int, Int, Int, Int, Int) -> Int,
+) -> Int64 = "jni_pin_fast_handler"
+
+///|
+/// Pins `dispatch_slow` together with a direct unboxed `dispatch_fast` handler
+/// for hot `@jni_subclass` signatures (`()V`, `(I)V`, `(II)V`, `(IIII)V`,
+/// `(ZIIII)V`, `(Object)V`, `(Object)Z`), avoiding Java boxing and `Object[]`.
+pub fn pin_override_fast(
+  dispatch_slow : (JObject, String, Array[JObject?]) -> JObject? raise,
+  dispatch_fast : (
+    JObject,
+    String,
+    JObject?,
+    Int,
+    Int,
+    Int,
+    Int,
+    Int,
+  ) -> Int raise,
+) -> Int64 {
+  let adapted_slow = fn(name : String, packed : FixedArray[Int64]) -> NullableObject {
+    let args : Array[JObject?] = []
+    let mut i = 0
+    while i < packed.length() {
+      let bits = packed[i]
+      if bits == 0L {
+        args.push(None)
+      } else {
+        args.push(Some(jni_bits_object(bits)))
+      }
+      i = i + 1
+    }
+    try {
+      match args.get(0) {
+        Some(Some(host)) =>
+          match dispatch_slow(host, name, args) {
+            Some(obj) => jni_as_nullable(obj)
+            None => jni_nullable_null()
+          }
+        _ => raise Missing
+      }
+    } catch {
+      caught => {
+        jni_note_raise(caught.to_string())
+        jni_nullable_null()
+      }
+    }
+  }
+  let adapted_fast = fn(
+    name : String,
+    self_bits : Int64,
+    obj0_bits : Int64,
+    a0 : Int,
+    a1 : Int,
+    a2 : Int,
+    a3 : Int,
+    a4 : Int,
+  ) -> Int {
+    if self_bits == 0L {
+      jni_note_raise("Missing")
+      return 0
+    }
+    let host = jni_bits_object(self_bits)
+    let obj0 = if obj0_bits == 0L { None } else { Some(jni_bits_object(obj0_bits)) }
+    dispatch_fast(host, name, obj0, a0, a1, a2, a3, a4) catch {
+      caught => {
+        jni_note_raise(caught.to_string())
+        0
+      }
+    }
+  }
+  jni_pin_fast_handler(
+    fn(call, name, packed) { call(name, packed) },
+    adapted_slow,
+    fn(call, name, self_bits, obj0_bits, a0, a1, a2, a3, a4) {
+      call(name, self_bits, obj0_bits, a0, a1, a2, a3, a4)
+    },
+    adapted_fast,
+  )
+}
+
+///|
 /// Releases a handle from `pin_override` that no Java object took over
 /// (the stub constructor failed). `MbtHandler.track` releases the others.
 pub fn drop_override(handle : Int64) -> Unit {

@@ -590,3 +590,12 @@ pub fn check_jni() -> Unit raise JniError {
     None => raise Missing
   }
 }
+
+///|
+extern "C" fn c_exit_process(code : Int32) -> Unit = "mbt_jni_exit_process"
+
+///|
+/// Terminate the current OS process with exit status `code`.
+pub fn exit_process(code : Int32) -> Unit {
+  c_exit_process(code)
+}

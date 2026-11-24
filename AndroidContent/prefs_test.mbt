@@ -77,5 +77,14 @@ test "prefs helpers raise unavailable JniError safely on host" {
       checks = checks + 1
     }
   }
-  assert_eq(checks, 9)
+  let prefs = @AndroidContent.SharedPreferences::from_jobject(@JniRuntime.null_object())
+  try {
+    prefs.edit_with(fn(ed) { ignore(ed.put_string("k", Some("v"))) })
+  } catch {
+    e => {
+      assert_true(e.is_unavailable())
+      checks = checks + 1
+    }
+  }
+  assert_eq(checks, 10)
 }

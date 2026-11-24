@@ -141,3 +141,25 @@ pub fn[C : IsContext] prefs_remove(
   prefs.edit().remove(key).apply()
   @JniRuntime.check_jni()
 }
+
+///|
+/// Edit `self` in a scoped batch: invokes `f(editor)` and calls `apply()`
+/// (or `commit()` when `commit=true`) only if `f` returns without raising.
+pub fn SharedPreferences::edit_with(
+  self : SharedPreferences,
+  commit? : Bool = false,
+  f : (SharedPreferences_Editor) -> Unit raise @JniRuntime.JniError,
+) -> Unit raise @JniRuntime.JniError {
+  if !@JniRuntime.is_android() {
+    raise @JniRuntime.JniError::unavailable()
+  }
+  let ed = self.edit()
+  @JniRuntime.check_jni()
+  f(ed)
+  if commit {
+    ignore(ed.commit())
+  } else {
+    ed.apply()
+  }
+  @JniRuntime.check_jni()
+}
