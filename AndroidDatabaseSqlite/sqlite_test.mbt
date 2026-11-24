@@ -20,6 +20,10 @@ test "SqlValue equality and show" {
     @AndroidDatabaseSqlite.SqlValue::Blob(b"\x01\x02"),
     @AndroidDatabaseSqlite.SqlValue::Blob(b"\x01\x02"),
   )
+  assert_eq(
+    @AndroidDatabaseSqlite.SqlValue::from_bytes_view(b"\x00\x01\x02\x03"[1:3]),
+    @AndroidDatabaseSqlite.SqlValue::Blob(b"\x01\x02"),
+  )
   assert_not_eq(
     @AndroidDatabaseSqlite.SqlValue::Int(1L),
     @AndroidDatabaseSqlite.SqlValue::Text("1"),

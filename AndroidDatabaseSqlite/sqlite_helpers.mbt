@@ -30,6 +30,12 @@ pub extend SqlValue with @debug.Debug::{to_repr}
 pub extend SqlValue with Show::{output, to_string}
 
 ///|
+/// Construct a `SqlValue::Blob` directly from a `BytesView`.
+pub fn SqlValue::from_bytes_view(view : BytesView) -> SqlValue {
+  SqlValue::Blob(view.to_owned())
+}
+
+///|
 /// High-level handle to an Android `android.database.sqlite.SQLiteDatabase`.
 pub struct Database {
   priv db : SQLiteDatabase
@@ -348,6 +354,21 @@ pub fn Database::query_rows(
   }
   @JniRuntime.check_jni()
   rows
+}
+
+///|
+/// Execute a `SELECT` query and return at most the first row, or `None` when empty.
+pub fn Database::query_one(
+  self : Database,
+  sql : String,
+  params? : ArrayView[SqlValue] = [],
+) -> Array[(String, SqlValue)]? raise @JniRuntime.JniError {
+  let rows = self.query_rows(sql, params~)
+  if rows.length() > 0 {
+    Some(rows[0])
+  } else {
+    None
+  }
 }
 
 ///|

@@ -514,6 +514,16 @@ int32_t jni_array_region_bytes(void *array_obj, int32_t kind, int32_t start,
   return jni_array_region(array_obj, kind, start, buf, len, store);
 }
 
+int32_t jni_array_region_bytes_slice(void *array_obj, int32_t kind,
+                                     int32_t start, uint8_t *buf,
+                                     int32_t buf_offset, int32_t len,
+                                     int32_t store) {
+  if (buf == NULL || buf_offset < 0 || len < 0) {
+    return -1;
+  }
+  return jni_array_region(array_obj, kind, start, buf + buf_offset, len, store);
+}
+
 int32_t jni_array_region_i32(void *array_obj, int32_t kind, int32_t start,
                              int32_t *buf, int32_t len, int32_t store) {
   return jni_array_region(array_obj, kind, start, buf, len, store);

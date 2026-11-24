@@ -2241,6 +2241,8 @@ void jni_call_reset(void) {}
 void jni_gil_enter(void) { jni_host_only("jni_gil_enter"); }
 void jni_gil_source_inc(void) {}
 void jni_gil_source_dec(void) {}
+int32_t jni_gil_release(void) { return 0; }
+void jni_gil_restore(int32_t token) { (void)token; }
 int32_t jni_gil_leaf_release(void) { return 0; }
 void jni_gil_ping(void) {}
 int32_t jni_gil_touch(int32_t x) { return x; }

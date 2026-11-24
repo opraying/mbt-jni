@@ -51,3 +51,18 @@ pub fn gil_touch(x : Int) -> Int {
 
 ///|
 extern "C" fn jni_gil_touch(x : Int) -> Int = "jni_gil_touch"
+
+///|
+extern "C" fn jni_gil_release() -> Int = "jni_gil_release"
+
+///|
+extern "C" fn jni_gil_restore(token : Int) -> Unit = "jni_gil_restore"
+
+///|
+/// Temporarily release the `JniRuntime` GIL while running `f`, always
+/// restoring it on normal return or error. Safe no-op on host targets.
+pub fn[R] with_gil_released(f : () -> R raise?) -> R raise? {
+  let token = jni_gil_release()
+  defer jni_gil_restore(token)
+  f()
+}

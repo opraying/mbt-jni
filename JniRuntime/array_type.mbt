@@ -104,6 +104,21 @@ pub fn JBooleanArray::from_array(values : FixedArray[Bool]) -> JBooleanArray? {
 }
 
 ///|
+/// Allocate a Java `boolean[]` holding `values`, raising `JniError` on JVM failure.
+pub fn JBooleanArray::of(
+  values : ArrayView[Bool],
+) -> JBooleanArray raise JniError {
+  let fixed = FixedArray::makei(values.length(), fn(i) { values[i] })
+  match JBooleanArray::from_array(fixed) {
+    Some(arr) => arr
+    None => {
+      check_jni()
+      raise Missing
+    }
+  }
+}
+
+///|
 /// Iterate over a snapshot of the elements, taken with one region copy.
 pub fn JBooleanArray::iter(self : JBooleanArray) -> Iter[Bool] {
   self.to_array().iter()
@@ -230,6 +245,40 @@ pub fn JByteArray::from_bytes(bytes : Bytes) -> JByteArray? {
       Some({ obj, })
     }
   }
+}
+
+///|
+/// Allocate a Java `byte[]` directly from `view` without copying to a temporary `Bytes`.
+pub fn JByteArray::from_bytes_view(view : BytesView) -> JByteArray? {
+  match new_byte_array(view.length()) {
+    None => None
+    Some(obj) => {
+      if view.length() > 0 {
+        byte_array_set_view(obj, 0, view)
+      }
+      Some({ obj, })
+    }
+  }
+}
+
+///|
+/// Allocate a Java `byte[]` holding `view`, raising `JniError` on JVM failure.
+pub fn JByteArray::of_bytes(view : BytesView) -> JByteArray raise JniError {
+  match JByteArray::from_bytes_view(view) {
+    Some(arr) => arr
+    None => {
+      check_jni()
+      raise Missing
+    }
+  }
+}
+
+///|
+/// Copy this Java `byte[]` into MoonBit `Bytes` and check pending JNI exceptions.
+pub fn JByteArray::to_bytes_checked(self : JByteArray) -> Bytes raise JniError {
+  let out = self.to_bytes()
+  check_jni()
+  out
 }
 
 ///|
@@ -634,6 +683,19 @@ pub fn JIntArray::from_array(values : FixedArray[Int]) -> JIntArray? {
 }
 
 ///|
+/// Allocate a Java `int[]` holding `values`, raising `JniError` on JVM failure.
+pub fn JIntArray::of(values : ArrayView[Int]) -> JIntArray raise JniError {
+  let fixed = FixedArray::makei(values.length(), fn(i) { values[i] })
+  match JIntArray::from_array(fixed) {
+    Some(arr) => arr
+    None => {
+      check_jni()
+      raise Missing
+    }
+  }
+}
+
+///|
 /// Iterate over a snapshot of the elements, taken with one region copy.
 pub fn JIntArray::iter(self : JIntArray) -> Iter[Int] {
   self.to_array().iter()
@@ -758,6 +820,19 @@ pub fn JLongArray::from_array(values : FixedArray[Int64]) -> JLongArray? {
         long_array_set(obj, 0, values)
       }
       Some({ obj, })
+    }
+  }
+}
+
+///|
+/// Allocate a Java `long[]` holding `values`, raising `JniError` on JVM failure.
+pub fn JLongArray::of(values : ArrayView[Int64]) -> JLongArray raise JniError {
+  let fixed = FixedArray::makei(values.length(), fn(i) { values[i] })
+  match JLongArray::from_array(fixed) {
+    Some(arr) => arr
+    None => {
+      check_jni()
+      raise Missing
     }
   }
 }
@@ -892,6 +967,19 @@ pub fn JFloatArray::from_array(values : FixedArray[Float]) -> JFloatArray? {
 }
 
 ///|
+/// Allocate a Java `float[]` holding `values`, raising `JniError` on JVM failure.
+pub fn JFloatArray::of(values : ArrayView[Float]) -> JFloatArray raise JniError {
+  let fixed = FixedArray::makei(values.length(), fn(i) { values[i] })
+  match JFloatArray::from_array(fixed) {
+    Some(arr) => arr
+    None => {
+      check_jni()
+      raise Missing
+    }
+  }
+}
+
+///|
 /// Iterate over a snapshot of the elements, taken with one region copy.
 pub fn JFloatArray::iter(self : JFloatArray) -> Iter[Float] {
   self.to_array().iter()
@@ -1016,6 +1104,21 @@ pub fn JDoubleArray::from_array(values : FixedArray[Double]) -> JDoubleArray? {
         double_array_set(obj, 0, values)
       }
       Some({ obj, })
+    }
+  }
+}
+
+///|
+/// Allocate a Java `double[]` holding `values`, raising `JniError` on JVM failure.
+pub fn JDoubleArray::of(
+  values : ArrayView[Double],
+) -> JDoubleArray raise JniError {
+  let fixed = FixedArray::makei(values.length(), fn(i) { values[i] })
+  match JDoubleArray::from_array(fixed) {
+    Some(arr) => arr
+    None => {
+      check_jni()
+      raise Missing
     }
   }
 }

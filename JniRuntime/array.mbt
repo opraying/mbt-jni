@@ -38,6 +38,18 @@ extern "C" fn jni_array_region(
 
 ///|
 #borrow(array_obj, buf)
+extern "C" fn jni_array_region_slice(
+  array_obj : JObject,
+  kind : Int,
+  start : Int,
+  buf : Bytes,
+  buf_offset : Int,
+  len : Int,
+  store : Int,
+) -> Int = "jni_array_region_bytes_slice"
+
+///|
+#borrow(array_obj, buf)
 extern "C" fn jni_array_region_i32(
   array_obj : JObject,
   kind : Int,
@@ -208,6 +220,30 @@ pub fn byte_array_get(array_obj : JObject, start : Int, buf : Bytes) -> Unit {
 /// (`SetByteArrayRegion`; a critical section for large in-bounds copies).
 pub fn byte_array_set(array_obj : JObject, start : Int, buf : Bytes) -> Unit {
   ignore(jni_array_region(array_obj, 1, start, buf, buf.length(), 1))
+}
+
+///|
+/// Copies `view` directly from its backing `Bytes` slice into the Java array
+/// starting at `start` without allocating an intermediate `Bytes`.
+pub fn byte_array_set_view(
+  array_obj : JObject,
+  start : Int,
+  view : BytesView,
+) -> Unit {
+  if view.length() == 0 {
+    return
+  }
+  ignore(
+    jni_array_region_slice(
+      array_obj,
+      1,
+      start,
+      view.data(),
+      view.start_offset(),
+      view.length(),
+      1,
+    ),
+  )
 }
 
 ///|
