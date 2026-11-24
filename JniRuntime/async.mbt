@@ -17,8 +17,23 @@ extern "C" fn jni_call_box_new() -> CallBox = "jni_call_box_new"
 extern "C" fn jni_call_box_is_ready(box : CallBox) -> Int32 = "jni_call_box_is_ready"
 
 ///|
+#borrow(fds)
+extern "C" fn jni_call_box_pipe_open(fds : FixedArray[UInt64]) -> Int32 = "jni_call_box_pipe_open"
+
+///|
+extern "C" fn jni_call_box_pipe_close(fd : UInt64) -> Unit = "jni_call_box_pipe_close"
+
+///|
+#cfg(not(platform="windows"))
+extern "C" fn jni_call_box_fd_from_bits(bits : UInt64) -> @types.Fd = "jni_call_box_fd_from_bits"
+
+///|
+#cfg(platform="windows")
+extern "C" fn jni_call_box_fd_from_bits(bits : UInt64) -> @types.Fd = "jni_call_box_fd_from_bits"
+
+///|
 #borrow(box)
-extern "C" fn jni_call_box_arm(box : CallBox, fd : Int32) -> Int32 = "jni_call_box_arm"
+extern "C" fn jni_call_box_arm(box : CallBox, fd : UInt64) -> Int32 = "jni_call_box_arm"
 
 ///|
 #borrow(box)
@@ -48,13 +63,22 @@ pub async fn CallBox::wait(self : CallBox) -> Unit raise {
   if self.is_ready() {
     return
   }
-  let (r, w) = @pipe.pipe()
+  let fds : FixedArray[UInt64] = [0UL, 0UL]
+  if jni_call_box_pipe_open(fds) != 0 {
+    fail("CallBox::wait: pipe open failed")
+  }
+  let r_fd = jni_call_box_fd_from_bits(fds[0])
+  let w_bits = fds[1]
+  let r = {
+    errdefer jni_call_box_pipe_close(w_bits)
+    @raw_fd.RawFdStream(r_fd)
+  }
   defer {
     jni_call_box_disarm(self)
-    w.close()
+    jni_call_box_pipe_close(w_bits)
     r.close()
   }
-  if jni_call_box_arm(self, w.fd()) == 0 {
+  if jni_call_box_arm(self, w_bits) == 0 {
     ignore(r.read_exactly(1))
   }
 }

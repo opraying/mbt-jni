@@ -78,7 +78,7 @@ let m_entry_value : MemberCell = MemberCell::make(
 pub fn java_iterator_iter(iterator : JObject) -> Iter[JObject?] {
   let args = Args::make(0)
   let mut done = false
-  Iter::new(fn() {
+  Iter(fn() {
     if done {
       return None
     }
@@ -111,7 +111,7 @@ pub fn java_iterable_iter(iterable : JObject) -> Iter[JObject?] {
 pub fn java_enumeration_iter(enumeration : JObject) -> Iter[JObject?] {
   let args = Args::make(0)
   let mut done = false
-  Iter::new(fn() {
+  Iter(fn() {
     if done {
       return None
     }

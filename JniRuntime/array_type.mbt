@@ -1257,7 +1257,7 @@ pub fn[T : JavaObject] JObjectArray::set(
 pub fn[T : JavaObject] JObjectArray::iter(self : JObjectArray[T]) -> Iter[T?] {
   let n = self.length()
   let mut i = 0
-  Iter::new(fn() {
+  Iter(fn() {
     if i < n {
       let elem = match object_array_get(self.obj, i) {
         None => None
