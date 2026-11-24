@@ -38,6 +38,9 @@ fail=0
 echo "==> 1. tree integrity check"
 ./scripts/check-tree.sh || fail=1
 
+echo "==> 1b. C extern ABI check"
+node scripts/check-c-extern-abi.mjs || fail=1
+
 echo "==> 2. host unit tests (JniEncode, JniTools, JniRuntime)"
 ./scripts/jni-build.sh test || fail=1
 
@@ -52,6 +55,9 @@ if [[ -d "${BASELINE_DIR}" ]]; then
   echo "==> 4b. API snapshot diff against ${BASELINE_DIR}"
   ./scripts/api-snapshot.sh diff "${BASELINE_DIR}" || fail=1
 fi
+
+echo "==> 4c. source-driven @jni_subclass host + JVM test"
+./scripts/test-gen-jni-subclass.sh || fail=1
 
 if [[ "${RUN_ABI}" -eq 1 ]]; then
   echo "==> 5. multi-ABI strict link + FFI prototypes"

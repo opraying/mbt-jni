@@ -199,6 +199,14 @@ void *jni_as_nullable(void *obj) { return obj; }
 
 void *jni_nullable_null(void) { return NULL; }
 
+int32_t jni_wb_fixed_obj_matches(void **objs, int32_t n, void *first,
+                                 void *second) {
+  if (objs == NULL || n != 2) {
+    return 0;
+  }
+  return (objs[0] == first && objs[1] == second) ? 1 : 0;
+}
+
 #ifdef __ANDROID__
 
 #include <android/log.h>
@@ -427,8 +435,7 @@ static void *new_proxy_impl(int64_t handle, void **classes, int32_t n,
   class_cls = (*env)->FindClass(env, "java/lang/Class");
   ifaces = (*env)->NewObjectArray(env, n, class_cls, NULL);
   for (i = 0; i < n; i++) {
-    void *external = classes[i] == NULL ? NULL : *(void **)classes[i];
-    (*env)->SetObjectArrayElement(env, ifaces, i, unwrap_obj(external));
+    (*env)->SetObjectArrayElement(env, ifaces, i, unwrap_obj(classes[i]));
   }
   proxy = (*env)->GetStaticMethodID(
       env, g_handler_class, factory_name,

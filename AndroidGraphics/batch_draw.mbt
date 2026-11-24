@@ -711,7 +711,7 @@ pub extend TextMetrics with Show::{output, to_string}
 /// Encodes `requests` into the little-endian binary format expected by
 /// `MbtCanvasBridge.measureTextBatchInto`.
 pub fn encode_text_measure_batch(
-  requests : Array[TextMeasureRequest],
+  requests : ArrayView[TextMeasureRequest],
 ) -> Bytes {
   let buf : Array[Byte] = Array(capacity=4 + requests.length() * 24)
   push_i32_le(buf, requests.length())
@@ -796,7 +796,7 @@ pub fn measure_text_batch_direct(
 ///
 /// Raises `@JniRuntime.JniError::unavailable()` on non-Android hosts without a JVM.
 pub fn measure_text_batch(
-  requests : Array[TextMeasureRequest],
+  requests : ArrayView[TextMeasureRequest],
 ) -> Array[TextMetrics] raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()

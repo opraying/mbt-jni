@@ -48,6 +48,8 @@ int64_t jni_mono_ns(void) {
   return (int64_t)ts.tv_sec * 1000000000LL + (int64_t)ts.tv_nsec;
 }
 
+void jni_ffi_nop(void) {}
+
 #ifdef __ANDROID__
 
 #include "runtime.h"

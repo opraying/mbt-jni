@@ -10,6 +10,9 @@
 extern "C" fn jni_mono_ns() -> Int64 = "jni_mono_ns"
 
 ///|
+extern "C" fn jni_ffi_nop() -> Unit = "jni_ffi_nop"
+
+///|
 #borrow(array_obj)
 extern "C" fn jni_array_length(array_obj : JObject) -> Int = "jni_array_length"
 
@@ -123,6 +126,12 @@ extern "C" fn jni_object_array_set(
 /// `CLOCK_MONOTONIC` in nanoseconds. For benchmarks.
 pub fn mono_ns() -> Int64 {
   jni_mono_ns()
+}
+
+///|
+/// Empty native C FFI call. For FFI boundary overhead microbenchmarks.
+pub fn ffi_nop() -> Unit {
+  jni_ffi_nop()
 }
 
 ///|

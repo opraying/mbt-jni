@@ -14,6 +14,7 @@ Usage:
   ./scripts/jni-build.sh build    <path>
   ./scripts/jni-build.sh run      <path>
   ./scripts/jni-build.sh pack     [--generate] [--check] [-j N]
+  ./scripts/jni-build.sh extern-abi
   ./scripts/jni-build.sh publish-check
   ./scripts/jni-build.sh apk      [example]
   ./scripts/jni-build.sh apk-smoke [-s SERIAL]... [--no-build] [example ...]
@@ -237,6 +238,9 @@ case "${CMD}" in
   pack)
     exec ./scripts/pack-sdk.sh "$@"
     ;;
+  extern-abi)
+    node scripts/check-c-extern-abi.mjs "$@"
+    ;;
   publish-check)
     if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
       usage
@@ -244,6 +248,8 @@ case "${CMD}" in
     fi
     echo "==> 1. tree integrity check"
     ./scripts/check-tree.sh
+    echo "==> 1b. C extern ABI check"
+    node scripts/check-c-extern-abi.mjs
     echo "==> 2. 0-warning check"
     ./scripts/jni-build.sh check
     echo "==> 3. verify generated stubs & .moonignore dry run"

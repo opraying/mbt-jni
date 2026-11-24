@@ -269,8 +269,8 @@ pub struct WebSocketClient {
 /// Raises `@JniRuntime.JniError::unavailable()` on non-Android hosts without a JVM.
 pub fn connect_websocket(
   url : String,
-  protocols? : Array[String] = [],
-  headers? : Array[(String, String)] = [],
+  protocols? : ArrayView[String] = [],
+  headers? : ArrayView[(String, String)] = [],
   connect_timeout_ms? : Int = 30000,
   read_timeout_ms? : Int = 0,
 ) -> WebSocketClient raise @JniRuntime.JniError {

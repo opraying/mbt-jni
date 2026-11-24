@@ -31,7 +31,7 @@ fn pin_named(handler : (String, Array[JObject?]) -> JObject? raise) -> Int64 {
 
 ///|
 fn implement_with(
-  interfaces : Array[Bytes],
+  interfaces : ArrayView[Bytes],
   handler : (String, Array[JObject?]) -> JObject? raise?,
   with_sig : Bool,
 ) -> JObject raise JniError {
@@ -52,10 +52,11 @@ fn implement_with(
     }
     i = i + 1
   }
+  let fixed = FixedArray::from_array(held[:])
   let raw = if with_sig {
-    jni_new_proxy_sig(handle, held, held.length())
+    jni_new_proxy_sig(handle, fixed, fixed.length())
   } else {
-    jni_new_proxy(handle, held, held.length())
+    jni_new_proxy(handle, fixed, fixed.length())
   }
   match adopt_object(raw) {
     Some(proxy) => proxy
@@ -72,7 +73,7 @@ fn implement_with(
 /// A `raise` becomes a Java `RuntimeException` from `InvocationHandler.invoke`.
 /// The closure stays alive until the proxy is collected.
 pub fn implement(
-  interfaces : Array[Bytes],
+  interfaces : ArrayView[Bytes],
   handler : (String, Array[JObject?]) -> JObject? raise?,
 ) -> JObject raise JniError {
   implement_with(interfaces, handler, false)
@@ -84,7 +85,7 @@ pub fn implement(
 /// and `java.lang.Object` methods (`equals`, `hashCode`, `toString`) are always
 /// handled in Java even when re-declared abstract in an interface.
 pub fn implement_sig(
-  interfaces : Array[Bytes],
+  interfaces : ArrayView[Bytes],
   handler : (String, Array[JObject?]) -> JObject? raise?,
 ) -> JObject raise JniError {
   implement_with(interfaces, handler, true)
@@ -135,8 +136,8 @@ pub fn Subscription::empty() -> Subscription {
 
 ///|
 /// Combine multiple `Subscription`s so cancelling the composite cancels every child.
-pub fn Subscription::combine(subs : Array[Subscription]) -> Subscription {
-  let copy = subs.copy()
+pub fn Subscription::combine(subs : ArrayView[Subscription]) -> Subscription {
+  let copy = subs.to_owned()
   Subscription::with_active(
     fn() {
       for sub in copy {
@@ -522,7 +523,7 @@ extern "C" fn jni_release_handler(handle : Int64) -> Unit = "jni_release_handler
 #borrow(classes)
 extern "C" fn jni_new_proxy(
   handle : Int64,
-  classes : Array[JObject],
+  classes : FixedArray[JObject],
   n : Int,
 ) -> NullableObject = "jni_new_proxy"
 
@@ -530,7 +531,7 @@ extern "C" fn jni_new_proxy(
 #borrow(classes)
 extern "C" fn jni_new_proxy_sig(
   handle : Int64,
-  classes : Array[JObject],
+  classes : FixedArray[JObject],
   n : Int,
 ) -> NullableObject = "jni_new_proxy_sig"
 

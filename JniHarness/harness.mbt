@@ -148,12 +148,14 @@ extern "C" fn jni_is_main_looper() -> Int = "jni_is_main_looper"
 extern "C" fn jni_pump(timeout_ms : Int) -> Unit = "jni_pump"
 
 ///|
+#borrow(closure)
 extern "C" fn jni_set_fire(
   invoke : FuncRef[(() -> Unit) -> Unit],
   closure : () -> Unit,
 ) -> Unit = "jni_set_fire"
 
 ///|
+#borrow(closure)
 extern "C" fn jni_set_drive(
   invoke : FuncRef[(() -> Unit) -> Unit],
   closure : () -> Unit,

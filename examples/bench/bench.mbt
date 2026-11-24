@@ -1,10 +1,4 @@
 ///|
-extern "C" fn jni_bench_now() -> Int64 = "jni_bench_now"
-
-///|
-extern "C" fn jni_bench_nop() -> Unit = "jni_bench_nop"
-
-///|
 /// Runtime overhead microbenchmark (BUILD.md "Runtime overhead"). Each line
 /// is "<label> <ns per op>" (one decimal), the best of three timed runs of
 /// `iters` operations. Run with CheckJNI off
@@ -16,9 +10,9 @@ fn per_op(iters : Int, body : (Int) -> Unit) -> Int64 {
   let mut best = 9223372036854775807L
   let mut round = 0
   while round < 3 {
-    let start = jni_bench_now()
+    let start = @JniRuntime.mono_ns()
     body(iters)
-    let took = jni_bench_now() - start
+    let took = @JniRuntime.mono_ns() - start
     if took < best {
       best = took
     }
@@ -105,7 +99,7 @@ pub fn run(iters : Int) -> String {
   r.ns("ffi.empty_extern", per_op(iters, n => {
     let mut i = 0
     while i < n {
-      jni_bench_nop()
+      @JniRuntime.ffi_nop()
       i = i + 1
     }
   }))

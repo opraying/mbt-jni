@@ -57,7 +57,7 @@ fn open_database_flags(read_only : Bool, create_if_missing : Bool) -> Int {
 ///|
 fn bind_program_params(
   program : SQLiteProgram,
-  params : Array[SqlValue],
+  params : ArrayView[SqlValue],
 ) -> Unit raise @JniRuntime.JniError {
   program.clear_bindings()
   @JniRuntime.check_jni()
@@ -253,7 +253,7 @@ pub fn[T] Database::with_transaction(
 pub fn Database::exec_params(
   self : Database,
   sql : String,
-  params : Array[SqlValue],
+  params : ArrayView[SqlValue],
 ) -> Unit raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
@@ -274,7 +274,7 @@ pub fn Database::exec_params(
 pub fn Database::query_rows(
   self : Database,
   sql : String,
-  params? : Array[SqlValue] = [],
+  params? : ArrayView[SqlValue] = [],
 ) -> Array[Array[(String, SqlValue)]] raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
@@ -366,7 +366,7 @@ pub fn Statement::raw(self : Statement) -> SQLiteStatement {
 /// Clear prior bindings and bind `params` (1-indexed) to this prepared statement.
 pub fn Statement::bind(
   self : Statement,
-  params : Array[SqlValue],
+  params : ArrayView[SqlValue],
 ) -> Unit raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()

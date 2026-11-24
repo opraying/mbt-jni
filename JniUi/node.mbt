@@ -15,14 +15,14 @@ pub struct Node {
 
 ///|
 /// Column. Empty `key` means "position among siblings".
-pub fn column(key : String, kids : Array[Node]) -> Node {
-  box(1, key, "", kids, None, None, 0, None, None, 0)
+pub fn column(key : String, kids : ArrayView[Node]) -> Node {
+  box(1, key, "", kids.to_owned(), None, None, 0, None, None, 0)
 }
 
 ///|
 /// Horizontal `LinearLayout`.
-pub fn row(key : String, kids : Array[Node]) -> Node {
-  box(2, key, "", kids, None, None, 0, None, None, 0)
+pub fn row(key : String, kids : ArrayView[Node]) -> Node {
+  box(2, key, "", kids.to_owned(), None, None, 0, None, None, 0)
 }
 
 ///|

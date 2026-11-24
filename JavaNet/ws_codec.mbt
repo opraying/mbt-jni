@@ -520,8 +520,8 @@ fn ws_is_reserved_upgrade_header(lower_name : String) -> Bool {
 fn ws_build_upgrade_request(
   parsed : WsUrl,
   sec_key : String,
-  protocols : Array[String],
-  headers : Array[(String, String)],
+  protocols : ArrayView[String],
+  headers : ArrayView[(String, String)],
 ) -> Bytes {
   let buf = StringBuilder()
   let host_part = if parsed.host.contains(":") {
@@ -589,7 +589,7 @@ fn ws_header_has_token(value : String, token_lower : String) -> Bool {
 fn ws_parse_upgrade_response(
   raw_head : String,
   sec_key : String,
-  requested_protocols : Array[String],
+  requested_protocols : ArrayView[String],
 ) -> Result[String?, String] {
   let lines : Array[String] = []
   for part in raw_head.split("\r\n") {

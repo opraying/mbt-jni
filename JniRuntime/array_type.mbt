@@ -1176,7 +1176,7 @@ pub fn[T : JavaObject] JObjectArray::to_array(self : JObjectArray[T]) -> Array[T
 
 ///|
 /// Allocate a Java `T[]` holding `values`. See `JObjectArray::make`.
-pub fn[T : JavaObject] JObjectArray::from_array(values : Array[T?]) -> JObjectArray[T]? {
+pub fn[T : JavaObject] JObjectArray::from_array(values : ArrayView[T?]) -> JObjectArray[T]? {
   match JObjectArray::make(values.length()) {
     None => None
     Some(arr) => {

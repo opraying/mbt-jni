@@ -16,7 +16,7 @@ fn read_stream_all_bytes(
 fn prepare_http_connection(
   url : String,
   method_ : String,
-  headers : Array[(String, String)],
+  headers : ArrayView[(String, String)],
   body : Bytes?,
   connect_timeout_ms : Int,
   read_timeout_ms : Int,
@@ -95,7 +95,7 @@ fn read_response_headers(
 pub fn http_request_bytes(
   url : String,
   method_? : String = "GET",
-  headers? : Array[(String, String)] = [],
+  headers? : ArrayView[(String, String)] = [],
   body? : Bytes? = None,
 ) -> (Int, Array[(String, String)], Bytes) raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
@@ -138,7 +138,7 @@ pub struct HttpStream {
 pub fn open_http_stream(
   url : String,
   method_? : String = "GET",
-  headers? : Array[(String, String)] = [],
+  headers? : ArrayView[(String, String)] = [],
   body? : Bytes? = None,
   connect_timeout_ms? : Int = 30000,
   read_timeout_ms? : Int = 0,
