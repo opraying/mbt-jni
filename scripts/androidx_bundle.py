@@ -103,7 +103,7 @@ def strip_tools(elem):
 
 def main():
     list_path, out_dir, aapt2, d8, android_jar = sys.argv[1:6]
-    min_api = sys.argv[6] if len(sys.argv) > 6 else "33"
+    min_api = sys.argv[6] if len(sys.argv) > 6 else "26"
     paths = artifacts(list_path)
     stamp = stamp_of(paths) + "\nmin-api " + min_api
     stamp_path = os.path.join(out_dir, "stamp")

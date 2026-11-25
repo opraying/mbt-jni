@@ -28,7 +28,7 @@ cat > "$DEST/AndroidManifest.xml" <<EOF
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="research.mbt.$NAME">
-    <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="35" />
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
     <application android:label="mbt $NAME" android:hasCode="true">
         <activity android:name="mbt.runtime.MbtActivity" android:exported="true">
             <intent-filter>

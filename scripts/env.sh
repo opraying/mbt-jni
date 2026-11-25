@@ -55,7 +55,7 @@ export ANDROID_API
 # and the NDK API level native code is compiled for (the clang triple). A .so
 # built for a newer level than the device's can fail dlopen on missing libc
 # symbols, so native code must not target ANDROID_API (the compile SDK).
-ANDROID_MIN_API="${ANDROID_MIN_API:-33}"
+ANDROID_MIN_API="${ANDROID_MIN_API:-26}"
 export ANDROID_MIN_API
 
 _prebuilt=$(ls -d "$ANDROID_NDK_HOME"/toolchains/llvm/prebuilt/* 2>/dev/null | head -n 1)

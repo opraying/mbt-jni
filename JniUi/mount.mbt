@@ -121,20 +121,39 @@ fn bind_insets(root : @AndroidView.View) -> Unit {
 fn pad_for_insets(view_obj : @JniRuntime.JObject, insets_obj : @JniRuntime.JObject) -> Unit {
   let view = @AndroidView.View::from_jobject(view_obj)
   let insets = @AndroidView.WindowInsets::from_jobject(insets_obj)
-  let bars = insets.get_insets(@AndroidView.WindowInsets_Type::system_bars())
-  let ime = insets.get_insets(@AndroidView.WindowInsets_Type::ime())
-  let bottom = if ime.get_bottom() > bars.get_bottom() {
-    ime.get_bottom()
-  } else {
-    bars.get_bottom()
-  }
   let extra = 12
-  view.set_padding(
-    bars.get_left() + extra,
-    bars.get_top() + extra,
-    bars.get_right() + extra,
-    bottom + extra,
-  )
+  let (in_l, in_t, in_r, in_b) = if @AndroidView.WindowInsets::get_insets_available() &&
+    @AndroidView.WindowInsets_Type::system_bars_available() &&
+    @AndroidView.WindowInsets_Type::ime_available() {
+    try {
+      let bars = insets.get_insets(@AndroidView.WindowInsets_Type::system_bars())
+      let ime = insets.get_insets(@AndroidView.WindowInsets_Type::ime())
+      let ime_bottom = ime.get_bottom()
+      let bars_bottom = bars.get_bottom()
+      let bottom = if ime_bottom > bars_bottom {
+        ime_bottom
+      } else {
+        bars_bottom
+      }
+      (bars.get_left(), bars.get_top(), bars.get_right(), bottom)
+    } catch {
+      _ =>
+        (
+          insets.system_window_inset_left(),
+          insets.system_window_inset_top(),
+          insets.system_window_inset_right(),
+          insets.system_window_inset_bottom(),
+        )
+    }
+  } else {
+    (
+      insets.system_window_inset_left(),
+      insets.system_window_inset_top(),
+      insets.system_window_inset_right(),
+      insets.system_window_inset_bottom(),
+    )
+  }
+  view.set_padding(in_l + extra, in_t + extra, in_r + extra, in_b + extra)
 }
 
 ///|

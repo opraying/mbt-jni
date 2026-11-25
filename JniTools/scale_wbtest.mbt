@@ -563,12 +563,12 @@ test "typed emit of TextView, View, Intent, and String" {
       assert_true(text.contains("pub fn TextView::text(self : TextView) -> @JavaLang.CharSequence?"))
       assert_true(text.contains("pub fn TextView::measure(self : TextView, width_measure_spec : Int, height_measure_spec : Int) -> Unit"))
       assert_true(!(text.contains("/// since: 26")))
-      // API 26 is below min_sdk 33: no probe, no guard.
+      // API 26 is at min_sdk 26: no probe, no guard.
       assert_true(!(text.contains("auto_size_max_text_size_available")))
       // API 35 is above it: doc line, raise, and the require_api guard.
       assert_true(
         text.contains(
-          "/// Since: Android 15 (API 35) (floor API 33); older devices raise JniError (is_unavailable()).",
+          "/// Since: Android 15 (API 35) (floor API 26); older devices raise JniError (is_unavailable()).",
         ),
       )
       assert_true(

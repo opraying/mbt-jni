@@ -1,6 +1,6 @@
 #!/bin/sh
 # Fail when the Java that goes into every APK uses an API above minSdk.
-#   check-min-sdk.sh [--min N]   (default $ANDROID_MIN_API, else 33: the APK minSdkVersion)
+#   check-min-sdk.sh [--min N]   (default $ANDROID_MIN_API, else 26: the APK minSdkVersion)
 # Scans the bytecode of JniRuntime/java (MbtHandler), the JniHostGen classes
 # (MbtActivity, MbtAdapter, MbtBench) and every [subclass] stub
 # (generated/stubs/*.stub) against the platform's data/api-versions.xml, the
@@ -13,7 +13,7 @@ set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
-MIN="${ANDROID_MIN_API:-33}"
+MIN="${ANDROID_MIN_API:-26}"
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --min) MIN="$2"; shift 2 ;;

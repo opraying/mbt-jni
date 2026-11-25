@@ -18,9 +18,9 @@ fn system_bars_appearance_flags(
 
 ///|
 /// Configure edge-to-edge rendering on `window` (`WindowCompat`-equivalent on
-/// API 33+): disables decor fitting for system windows, sets transparent status
+/// API 26+): disables decor fitting for system windows, sets transparent status
 /// and navigation bar colors without forced contrast scrims, and updates the
-/// `WindowInsetsController` light/dark bar icon appearance.
+/// light/dark bar icon appearance.
 ///
 /// Safe no-op on non-Android hosts without a JVM.
 pub fn configure_edge_to_edge(
@@ -31,19 +31,55 @@ pub fn configure_edge_to_edge(
   if !@JniRuntime.is_android() {
     return
   }
-  window.set_decor_fits_system_windows(false)
   window.set_status_bar_color(0)
   window.set_navigation_bar_color(0)
-  window.set_status_bar_contrast_enforced(false)
-  window.set_navigation_bar_contrast_enforced(false)
-  match window.insets_controller() {
-    Some(controller) => {
-      let (appearance, mask) = system_bars_appearance_flags(
-        light_status_bar, light_nav_bar,
-      )
-      controller.set_system_bars_appearance(appearance, mask)
+  if Window::set_status_bar_contrast_enforced_available() {
+    window.set_status_bar_contrast_enforced(false) catch {
+      _ => ()
     }
-    None => ()
+  }
+  if Window::set_navigation_bar_contrast_enforced_available() {
+    window.set_navigation_bar_contrast_enforced(false) catch {
+      _ => ()
+    }
+  }
+  if Window::set_decor_fits_system_windows_available() {
+    window.set_decor_fits_system_windows(false) catch {
+      _ => ()
+    }
+  } else {
+    let decor = window.decor_view()
+    let mut flags = decor.system_ui_visibility() |
+      View_SYSTEM_UI_FLAG_LAYOUT_STABLE |
+      View_SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN |
+      View_SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+    if light_status_bar {
+      flags = flags | View_SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+    } else {
+      flags = flags & View_SYSTEM_UI_FLAG_LIGHT_STATUS_BAR.lnot()
+    }
+    if light_nav_bar {
+      flags = flags | View_SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+    } else {
+      flags = flags & View_SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR.lnot()
+    }
+    decor.set_system_ui_visibility(flags)
+  }
+  if Window::insets_controller_available() {
+    try {
+      match window.insets_controller() {
+        Some(controller) =>
+          if WindowInsetsController::set_system_bars_appearance_available() {
+            let (appearance, mask) = system_bars_appearance_flags(
+              light_status_bar, light_nav_bar,
+            )
+            controller.set_system_bars_appearance(appearance, mask)
+          }
+        None => ()
+      }
+    } catch {
+      _ => ()
+    }
   }
   @JniRuntime.check_jni() catch {
     _ => ()
@@ -114,20 +150,89 @@ pub fn View::apply_system_bar_padding(
   let base_t = self.padding_top()
   let base_r = self.padding_right()
   let base_b = self.padding_bottom()
-  let mut mask = WindowInsets_Type::system_bars()
-  if include_display_cutout {
-    mask = mask | WindowInsets_Type::display_cutout()
-  }
-  if include_ime {
-    mask = mask | WindowInsets_Type::ime()
+  let use_insets_api30 = WindowInsets_Type::system_bars_available() &&
+    WindowInsets::get_insets_available()
+  let mut mask = 0
+  if use_insets_api30 {
+    try {
+      mask = WindowInsets_Type::system_bars()
+      if include_display_cutout &&
+        WindowInsets_Type::display_cutout_available() {
+        mask = mask | WindowInsets_Type::display_cutout()
+      }
+      if include_ime && WindowInsets_Type::ime_available() {
+        mask = mask | WindowInsets_Type::ime()
+      }
+    } catch {
+      _ => ()
+    }
   }
   let sub = self.on_window_insets(fn(v, window_insets) {
-    let insets = window_insets.get_insets(mask)
+    let (in_l, in_t, in_r, in_b) = if use_insets_api30 && mask != 0 {
+      try {
+        let insets = window_insets.get_insets(mask)
+        (
+          insets.get_left(),
+          insets.get_top(),
+          insets.get_right(),
+          insets.get_bottom(),
+        )
+      } catch {
+        _ =>
+          (
+            window_insets.system_window_inset_left(),
+            window_insets.system_window_inset_top(),
+            window_insets.system_window_inset_right(),
+            window_insets.system_window_inset_bottom(),
+          )
+      }
+    } else {
+      let mut l = window_insets.system_window_inset_left()
+      let mut t = window_insets.system_window_inset_top()
+      let mut r = window_insets.system_window_inset_right()
+      let mut b = window_insets.system_window_inset_bottom()
+      if include_display_cutout && WindowInsets::display_cutout_available() {
+        try {
+          match window_insets.display_cutout() {
+            Some(cutout) => {
+              if DisplayCutout::safe_inset_left_available() {
+                let cl = cutout.safe_inset_left()
+                if cl > l {
+                  l = cl
+                }
+              }
+              if DisplayCutout::safe_inset_top_available() {
+                let ct = cutout.safe_inset_top()
+                if ct > t {
+                  t = ct
+                }
+              }
+              if DisplayCutout::safe_inset_right_available() {
+                let cr = cutout.safe_inset_right()
+                if cr > r {
+                  r = cr
+                }
+              }
+              if DisplayCutout::safe_inset_bottom_available() {
+                let cb = cutout.safe_inset_bottom()
+                if cb > b {
+                  b = cb
+                }
+              }
+            }
+            None => ()
+          }
+        } catch {
+          _ => ()
+        }
+      }
+      (l, t, r, b)
+    }
     v.set_padding(
-      base_l + (if left { insets.get_left() } else { 0 }),
-      base_t + (if top { insets.get_top() } else { 0 }),
-      base_r + (if right { insets.get_right() } else { 0 }),
-      base_b + (if bottom { insets.get_bottom() } else { 0 }),
+      base_l + (if left { in_l } else { 0 }),
+      base_t + (if top { in_t } else { 0 }),
+      base_r + (if right { in_r } else { 0 }),
+      base_b + (if bottom { in_b } else { 0 }),
     )
     window_insets
   })

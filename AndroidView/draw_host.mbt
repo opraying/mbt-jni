@@ -48,8 +48,11 @@ pub fn View::new_render_node_host(
   render_node : @AndroidGraphics.RenderNode,
 ) -> View raise @JniRuntime.JniError {
   View::new_draw_host(context, on_draw=fn(_view, canvas) {
-    if canvas.is_hardware_accelerated() {
-      canvas.draw_render_node(render_node)
+    if canvas.is_hardware_accelerated() &&
+      @AndroidGraphics.Canvas::draw_render_node_available() {
+      canvas.draw_render_node(render_node) catch {
+        _ => ()
+      }
     }
   })
 }
