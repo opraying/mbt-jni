@@ -903,3 +903,671 @@ pub fn MemberCell::invoke_nonvirtual_string(
     Some(jni_local_take_string(bits))
   }
 }
+
+// --- Direct 0-arg and 1-arg fast invokers (zero Args allocation) ---
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_void_0(recv : JObject, mid : JMethod) -> Unit = "jni_invoke_void_0"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_obj_0(recv : JObject, mid : JMethod) -> NullableObject = "jni_invoke_obj_0"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_obj_bits_0(recv : JObject, mid : JMethod) -> UInt64 = "jni_invoke_obj_bits_0"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_bool_0(recv : JObject, mid : JMethod) -> Int = "jni_invoke_bool_0"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_byte_0(recv : JObject, mid : JMethod) -> Int = "jni_invoke_byte_0"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_char_0(recv : JObject, mid : JMethod) -> Int = "jni_invoke_char_0"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_i16_0(recv : JObject, mid : JMethod) -> Int = "jni_invoke_i16_0"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_i32_0(recv : JObject, mid : JMethod) -> Int = "jni_invoke_i32_0"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_i64_0(recv : JObject, mid : JMethod) -> Int64 = "jni_invoke_i64_0"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_f32_0(recv : JObject, mid : JMethod) -> Float = "jni_invoke_f32_0"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_f64_0(recv : JObject, mid : JMethod) -> Double = "jni_invoke_f64_0"
+
+///|
+#borrow(cls, mid)
+extern "C" fn jni_invoke_static_void_0(cls : JHandle, mid : JMethod) -> Unit = "jni_invoke_static_void_0"
+
+///|
+#borrow(cls, mid)
+extern "C" fn jni_invoke_static_obj_0(cls : JHandle, mid : JMethod) -> NullableObject = "jni_invoke_static_obj_0"
+
+///|
+#borrow(cls, mid)
+extern "C" fn jni_invoke_static_obj_bits_0(cls : JHandle, mid : JMethod) -> UInt64 = "jni_invoke_static_obj_bits_0"
+
+///|
+#borrow(cls, mid)
+extern "C" fn jni_invoke_static_bool_0(cls : JHandle, mid : JMethod) -> Int = "jni_invoke_static_bool_0"
+
+///|
+#borrow(cls, mid)
+extern "C" fn jni_invoke_static_byte_0(cls : JHandle, mid : JMethod) -> Int = "jni_invoke_static_byte_0"
+
+///|
+#borrow(cls, mid)
+extern "C" fn jni_invoke_static_char_0(cls : JHandle, mid : JMethod) -> Int = "jni_invoke_static_char_0"
+
+///|
+#borrow(cls, mid)
+extern "C" fn jni_invoke_static_i16_0(cls : JHandle, mid : JMethod) -> Int = "jni_invoke_static_i16_0"
+
+///|
+#borrow(cls, mid)
+extern "C" fn jni_invoke_static_i32_0(cls : JHandle, mid : JMethod) -> Int = "jni_invoke_static_i32_0"
+
+///|
+#borrow(cls, mid)
+extern "C" fn jni_invoke_static_i64_0(cls : JHandle, mid : JMethod) -> Int64 = "jni_invoke_static_i64_0"
+
+///|
+#borrow(cls, mid)
+extern "C" fn jni_invoke_static_f32_0(cls : JHandle, mid : JMethod) -> Float = "jni_invoke_static_f32_0"
+
+///|
+#borrow(cls, mid)
+extern "C" fn jni_invoke_static_f64_0(cls : JHandle, mid : JMethod) -> Double = "jni_invoke_static_f64_0"
+
+///|
+#borrow(cls, mid)
+extern "C" fn jni_invoke_new_0(cls : JHandle, mid : JMethod) -> NullableObject = "jni_invoke_new_0"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_void_i32(recv : JObject, mid : JMethod, a0 : Int) -> Unit = "jni_invoke_void_i32"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_void_i64(recv : JObject, mid : JMethod, a0 : Int64) -> Unit = "jni_invoke_void_i64"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_void_f32(recv : JObject, mid : JMethod, a0 : Float) -> Unit = "jni_invoke_void_f32"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_void_f64(recv : JObject, mid : JMethod, a0 : Double) -> Unit = "jni_invoke_void_f64"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_void_bool(recv : JObject, mid : JMethod, a0 : Int) -> Unit = "jni_invoke_void_bool"
+
+///|
+#borrow(recv, mid, a0)
+extern "C" fn jni_invoke_void_obj(recv : JObject, mid : JMethod, a0 : JObject) -> Unit = "jni_invoke_void_obj"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_obj_i32(recv : JObject, mid : JMethod, a0 : Int) -> NullableObject = "jni_invoke_obj_i32"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_obj_i64(recv : JObject, mid : JMethod, a0 : Int64) -> NullableObject = "jni_invoke_obj_i64"
+
+///|
+#borrow(recv, mid, a0)
+extern "C" fn jni_invoke_obj_obj(recv : JObject, mid : JMethod, a0 : JObject) -> NullableObject = "jni_invoke_obj_obj"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_obj_bits_i32(recv : JObject, mid : JMethod, a0 : Int) -> UInt64 = "jni_invoke_obj_bits_i32"
+
+///|
+#borrow(recv, mid, a0)
+extern "C" fn jni_invoke_obj_bits_obj(recv : JObject, mid : JMethod, a0 : JObject) -> UInt64 = "jni_invoke_obj_bits_obj"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_bool_i32(recv : JObject, mid : JMethod, a0 : Int) -> Int = "jni_invoke_bool_i32"
+
+///|
+#borrow(recv, mid, a0)
+extern "C" fn jni_invoke_bool_obj(recv : JObject, mid : JMethod, a0 : JObject) -> Int = "jni_invoke_bool_obj"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_i32_i32(recv : JObject, mid : JMethod, a0 : Int) -> Int = "jni_invoke_i32_i32"
+
+///|
+#borrow(recv, mid, a0)
+extern "C" fn jni_invoke_i32_obj(recv : JObject, mid : JMethod, a0 : JObject) -> Int = "jni_invoke_i32_obj"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_i64_i32(recv : JObject, mid : JMethod, a0 : Int) -> Int64 = "jni_invoke_i64_i32"
+
+///|
+#borrow(recv, mid, a0)
+extern "C" fn jni_invoke_i64_obj(recv : JObject, mid : JMethod, a0 : JObject) -> Int64 = "jni_invoke_i64_obj"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_f32_i32(recv : JObject, mid : JMethod, a0 : Int) -> Float = "jni_invoke_f32_i32"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_f64_i32(recv : JObject, mid : JMethod, a0 : Int) -> Double = "jni_invoke_f64_i32"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_char_i32(recv : JObject, mid : JMethod, a0 : Int) -> Int = "jni_invoke_char_i32"
+
+///|
+#borrow(cls, mid)
+extern "C" fn jni_invoke_new_i32(cls : JHandle, mid : JMethod, a0 : Int) -> NullableObject = "jni_invoke_new_i32"
+
+///|
+#borrow(cls, mid, a0)
+extern "C" fn jni_invoke_new_obj(cls : JHandle, mid : JMethod, a0 : JObject) -> NullableObject = "jni_invoke_new_obj"
+
+///|
+#borrow(cls, mid)
+extern "C" fn jni_invoke_static_void_i32(cls : JHandle, mid : JMethod, a0 : Int) -> Unit = "jni_invoke_static_void_i32"
+
+///|
+#borrow(cls, mid, a0)
+extern "C" fn jni_invoke_static_void_obj(cls : JHandle, mid : JMethod, a0 : JObject) -> Unit = "jni_invoke_static_void_obj"
+
+///|
+#borrow(cls, mid)
+extern "C" fn jni_invoke_static_obj_i32(cls : JHandle, mid : JMethod, a0 : Int) -> NullableObject = "jni_invoke_static_obj_i32"
+
+///|
+#borrow(cls, mid, a0)
+extern "C" fn jni_invoke_static_obj_obj(cls : JHandle, mid : JMethod, a0 : JObject) -> NullableObject = "jni_invoke_static_obj_obj"
+
+///|
+#borrow(cls, mid)
+extern "C" fn jni_invoke_static_obj_bits_i32(cls : JHandle, mid : JMethod, a0 : Int) -> UInt64 = "jni_invoke_static_obj_bits_i32"
+
+///|
+#borrow(cls, mid, a0)
+extern "C" fn jni_invoke_static_obj_bits_obj(cls : JHandle, mid : JMethod, a0 : JObject) -> UInt64 = "jni_invoke_static_obj_bits_obj"
+
+///|
+#borrow(cls, mid, a0)
+extern "C" fn jni_invoke_static_bool_obj(cls : JHandle, mid : JMethod, a0 : JObject) -> Int = "jni_invoke_static_bool_obj"
+
+///|
+#borrow(cls, mid, a0)
+extern "C" fn jni_invoke_static_i32_obj(cls : JHandle, mid : JMethod, a0 : JObject) -> Int = "jni_invoke_static_i32_obj"
+
+///|
+pub fn MemberCell::invoke_void_0(self : MemberCell, recv : JObject) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_void_0(recv, self.mid)
+}
+
+///|
+pub fn MemberCell::invoke_obj_0(self : MemberCell, recv : JObject) -> JObject? {
+  if !self.ready {
+    self.ensure()
+  }
+  adopt_if_ok(jni_invoke_obj_0(recv, self.mid))
+}
+
+///|
+pub fn MemberCell::invoke_string_0(self : MemberCell, recv : JObject) -> String? {
+  if !self.ready {
+    self.ensure()
+  }
+  let bits = jni_invoke_obj_bits_0(recv, self.mid)
+  if bits == 0UL {
+    None
+  } else {
+    Some(jni_local_take_string(bits))
+  }
+}
+
+///|
+pub fn MemberCell::invoke_bool_0(self : MemberCell, recv : JObject) -> Bool {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_bool_0(recv, self.mid) != 0
+}
+
+///|
+pub fn MemberCell::invoke_byte_0(self : MemberCell, recv : JObject) -> Byte {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_byte_0(recv, self.mid).to_byte()
+}
+
+///|
+pub fn MemberCell::invoke_char_0(self : MemberCell, recv : JObject) -> UInt16 {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_char_0(recv, self.mid).to_uint16()
+}
+
+///|
+pub fn MemberCell::invoke_i16_0(self : MemberCell, recv : JObject) -> Int16 {
+  if !self.ready {
+    self.ensure()
+  }
+  Int16::from_int(jni_invoke_i16_0(recv, self.mid))
+}
+
+///|
+pub fn MemberCell::invoke_i32_0(self : MemberCell, recv : JObject) -> Int {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_i32_0(recv, self.mid)
+}
+
+///|
+pub fn MemberCell::invoke_i64_0(self : MemberCell, recv : JObject) -> Int64 {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_i64_0(recv, self.mid)
+}
+
+///|
+pub fn MemberCell::invoke_f32_0(self : MemberCell, recv : JObject) -> Float {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_f32_0(recv, self.mid)
+}
+
+///|
+pub fn MemberCell::invoke_f64_0(self : MemberCell, recv : JObject) -> Double {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_f64_0(recv, self.mid)
+}
+
+///|
+pub fn MemberCell::invoke_static_void_0(self : MemberCell) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_static_void_0(self.cls, self.mid)
+}
+
+///|
+pub fn MemberCell::invoke_static_obj_0(self : MemberCell) -> JObject? {
+  if !self.ready {
+    self.ensure()
+  }
+  adopt_if_ok(jni_invoke_static_obj_0(self.cls, self.mid))
+}
+
+///|
+pub fn MemberCell::invoke_static_string_0(self : MemberCell) -> String? {
+  if !self.ready {
+    self.ensure()
+  }
+  let bits = jni_invoke_static_obj_bits_0(self.cls, self.mid)
+  if bits == 0UL {
+    None
+  } else {
+    Some(jni_local_take_string(bits))
+  }
+}
+
+///|
+pub fn MemberCell::invoke_static_bool_0(self : MemberCell) -> Bool {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_static_bool_0(self.cls, self.mid) != 0
+}
+
+///|
+pub fn MemberCell::invoke_static_byte_0(self : MemberCell) -> Byte {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_static_byte_0(self.cls, self.mid).to_byte()
+}
+
+///|
+pub fn MemberCell::invoke_static_char_0(self : MemberCell) -> UInt16 {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_static_char_0(self.cls, self.mid).to_uint16()
+}
+
+///|
+pub fn MemberCell::invoke_static_i16_0(self : MemberCell) -> Int16 {
+  if !self.ready {
+    self.ensure()
+  }
+  Int16::from_int(jni_invoke_static_i16_0(self.cls, self.mid))
+}
+
+///|
+pub fn MemberCell::invoke_static_i32_0(self : MemberCell) -> Int {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_static_i32_0(self.cls, self.mid)
+}
+
+///|
+pub fn MemberCell::invoke_static_i64_0(self : MemberCell) -> Int64 {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_static_i64_0(self.cls, self.mid)
+}
+
+///|
+pub fn MemberCell::invoke_static_f32_0(self : MemberCell) -> Float {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_static_f32_0(self.cls, self.mid)
+}
+
+///|
+pub fn MemberCell::invoke_static_f64_0(self : MemberCell) -> Double {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_static_f64_0(self.cls, self.mid)
+}
+
+///|
+pub fn MemberCell::invoke_new_0(self : MemberCell) -> JObject? {
+  if !self.ready {
+    self.ensure()
+  }
+  adopt_if_ok(jni_invoke_new_0(self.cls, self.mid))
+}
+
+///|
+pub fn MemberCell::invoke_void_i32(self : MemberCell, recv : JObject, a0 : Int) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_void_i32(recv, self.mid, a0)
+}
+
+///|
+pub fn MemberCell::invoke_void_i64(self : MemberCell, recv : JObject, a0 : Int64) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_void_i64(recv, self.mid, a0)
+}
+
+///|
+pub fn MemberCell::invoke_void_f32(self : MemberCell, recv : JObject, a0 : Float) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_void_f32(recv, self.mid, a0)
+}
+
+///|
+pub fn MemberCell::invoke_void_f64(self : MemberCell, recv : JObject, a0 : Double) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_void_f64(recv, self.mid, a0)
+}
+
+///|
+pub fn MemberCell::invoke_void_bool(self : MemberCell, recv : JObject, a0 : Bool) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_void_bool(recv, self.mid, if a0 { 1 } else { 0 })
+}
+
+///|
+pub fn MemberCell::invoke_void_obj(self : MemberCell, recv : JObject, a0 : JObject) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_void_obj(recv, self.mid, a0)
+}
+
+///|
+pub fn MemberCell::invoke_obj_i32(self : MemberCell, recv : JObject, a0 : Int) -> JObject? {
+  if !self.ready {
+    self.ensure()
+  }
+  adopt_if_ok(jni_invoke_obj_i32(recv, self.mid, a0))
+}
+
+///|
+pub fn MemberCell::invoke_obj_i64(self : MemberCell, recv : JObject, a0 : Int64) -> JObject? {
+  if !self.ready {
+    self.ensure()
+  }
+  adopt_if_ok(jni_invoke_obj_i64(recv, self.mid, a0))
+}
+
+///|
+pub fn MemberCell::invoke_obj_obj(self : MemberCell, recv : JObject, a0 : JObject) -> JObject? {
+  if !self.ready {
+    self.ensure()
+  }
+  adopt_if_ok(jni_invoke_obj_obj(recv, self.mid, a0))
+}
+
+///|
+pub fn MemberCell::invoke_string_i32(self : MemberCell, recv : JObject, a0 : Int) -> String? {
+  if !self.ready {
+    self.ensure()
+  }
+  let bits = jni_invoke_obj_bits_i32(recv, self.mid, a0)
+  if bits == 0UL {
+    None
+  } else {
+    Some(jni_local_take_string(bits))
+  }
+}
+
+///|
+pub fn MemberCell::invoke_string_obj(self : MemberCell, recv : JObject, a0 : JObject) -> String? {
+  if !self.ready {
+    self.ensure()
+  }
+  let bits = jni_invoke_obj_bits_obj(recv, self.mid, a0)
+  if bits == 0UL {
+    None
+  } else {
+    Some(jni_local_take_string(bits))
+  }
+}
+
+///|
+pub fn MemberCell::invoke_bool_i32(self : MemberCell, recv : JObject, a0 : Int) -> Bool {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_bool_i32(recv, self.mid, a0) != 0
+}
+
+///|
+pub fn MemberCell::invoke_bool_obj(self : MemberCell, recv : JObject, a0 : JObject) -> Bool {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_bool_obj(recv, self.mid, a0) != 0
+}
+
+///|
+pub fn MemberCell::invoke_i32_i32(self : MemberCell, recv : JObject, a0 : Int) -> Int {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_i32_i32(recv, self.mid, a0)
+}
+
+///|
+pub fn MemberCell::invoke_i32_obj(self : MemberCell, recv : JObject, a0 : JObject) -> Int {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_i32_obj(recv, self.mid, a0)
+}
+
+///|
+pub fn MemberCell::invoke_i64_i32(self : MemberCell, recv : JObject, a0 : Int) -> Int64 {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_i64_i32(recv, self.mid, a0)
+}
+
+///|
+pub fn MemberCell::invoke_i64_obj(self : MemberCell, recv : JObject, a0 : JObject) -> Int64 {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_i64_obj(recv, self.mid, a0)
+}
+
+///|
+pub fn MemberCell::invoke_f32_i32(self : MemberCell, recv : JObject, a0 : Int) -> Float {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_f32_i32(recv, self.mid, a0)
+}
+
+///|
+pub fn MemberCell::invoke_f64_i32(self : MemberCell, recv : JObject, a0 : Int) -> Double {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_f64_i32(recv, self.mid, a0)
+}
+
+///|
+pub fn MemberCell::invoke_char_i32(self : MemberCell, recv : JObject, a0 : Int) -> UInt16 {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_char_i32(recv, self.mid, a0).to_uint16()
+}
+
+///|
+pub fn MemberCell::invoke_new_i32(self : MemberCell, a0 : Int) -> JObject? {
+  if !self.ready {
+    self.ensure()
+  }
+  adopt_if_ok(jni_invoke_new_i32(self.cls, self.mid, a0))
+}
+
+///|
+pub fn MemberCell::invoke_new_obj(self : MemberCell, a0 : JObject) -> JObject? {
+  if !self.ready {
+    self.ensure()
+  }
+  adopt_if_ok(jni_invoke_new_obj(self.cls, self.mid, a0))
+}
+
+///|
+pub fn MemberCell::invoke_static_void_i32(self : MemberCell, a0 : Int) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_static_void_i32(self.cls, self.mid, a0)
+}
+
+///|
+pub fn MemberCell::invoke_static_void_obj(self : MemberCell, a0 : JObject) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_static_void_obj(self.cls, self.mid, a0)
+}
+
+///|
+pub fn MemberCell::invoke_static_obj_i32(self : MemberCell, a0 : Int) -> JObject? {
+  if !self.ready {
+    self.ensure()
+  }
+  adopt_if_ok(jni_invoke_static_obj_i32(self.cls, self.mid, a0))
+}
+
+///|
+pub fn MemberCell::invoke_static_obj_obj(self : MemberCell, a0 : JObject) -> JObject? {
+  if !self.ready {
+    self.ensure()
+  }
+  adopt_if_ok(jni_invoke_static_obj_obj(self.cls, self.mid, a0))
+}
+
+///|
+pub fn MemberCell::invoke_static_string_i32(self : MemberCell, a0 : Int) -> String? {
+  if !self.ready {
+    self.ensure()
+  }
+  let bits = jni_invoke_static_obj_bits_i32(self.cls, self.mid, a0)
+  if bits == 0UL {
+    None
+  } else {
+    Some(jni_local_take_string(bits))
+  }
+}
+
+///|
+pub fn MemberCell::invoke_static_string_obj(self : MemberCell, a0 : JObject) -> String? {
+  if !self.ready {
+    self.ensure()
+  }
+  let bits = jni_invoke_static_obj_bits_obj(self.cls, self.mid, a0)
+  if bits == 0UL {
+    None
+  } else {
+    Some(jni_local_take_string(bits))
+  }
+}
+
+///|
+pub fn MemberCell::invoke_static_bool_obj(self : MemberCell, a0 : JObject) -> Bool {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_static_bool_obj(self.cls, self.mid, a0) != 0
+}
+
+///|
+pub fn MemberCell::invoke_static_i32_obj(self : MemberCell, a0 : JObject) -> Int {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_static_i32_obj(self.cls, self.mid, a0)
+}

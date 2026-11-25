@@ -49,6 +49,18 @@ extern "C" fn jni_array_region_slice(
 ) -> Int = "jni_array_region_bytes_slice"
 
 ///|
+#borrow(array_obj)
+extern "C" fn jni_byte_array_get_one(array_obj : JObject, index : Int) -> Int = "jni_byte_array_get_one"
+
+///|
+#borrow(array_obj)
+extern "C" fn jni_byte_array_set_one(
+  array_obj : JObject,
+  index : Int,
+  value : Int,
+) -> Unit = "jni_byte_array_set_one"
+
+///|
 #borrow(array_obj, buf)
 extern "C" fn jni_array_region_i32(
   array_obj : JObject,
@@ -526,6 +538,20 @@ pub fn DirectBuffer::from_bytes(src : Bytes) -> DirectBuffer? {
 }
 
 ///|
+/// Allocates a `DirectBuffer` initialized with `src` without copying to a temporary `Bytes`.
+pub fn DirectBuffer::from_bytes_view(src : BytesView) -> DirectBuffer? {
+  match DirectBuffer::alloc(src.length()) {
+    None => None
+    Some(buf) =>
+      if buf.write_bytes_view(0, src) {
+        Some(buf)
+      } else {
+        None
+      }
+  }
+}
+
+///|
 pub fn DirectBuffer::as_jobject(self : DirectBuffer) -> JObject {
   self.obj
 }
@@ -561,6 +587,29 @@ pub fn DirectBuffer::write_bytes(
     return false
   }
   jni_direct_buffer_copy_bytes(self.obj, offset.to_int64(), src, start, n, 1) == 0
+}
+
+///|
+/// Copies `src` directly from its backing `Bytes` slice into `self` at `offset`
+/// without allocating an intermediate `Bytes`.
+pub fn DirectBuffer::write_bytes_view(
+  self : DirectBuffer,
+  offset : Int,
+  src : BytesView,
+) -> Bool {
+  let n = src.length()
+  if offset < 0 || n < 0 || n > self.cap - offset {
+    return false
+  }
+  jni_direct_buffer_copy_bytes(
+    self.obj,
+    offset.to_int64(),
+    src.data(),
+    src.start_offset(),
+    n,
+    1,
+  ) ==
+  0
 }
 
 ///|

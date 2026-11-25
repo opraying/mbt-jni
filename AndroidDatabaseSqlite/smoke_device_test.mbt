@@ -38,6 +38,24 @@ test "AndroidDatabaseSqlite Database, Statement, SqlValue, and transactions roun
   let inserted_id = ins.execute_insert()
   assert_eq(inserted_id, 2L)
 
+  let view_ins = db.prepare(
+    "INSERT INTO items (count, score, label, raw, note) VALUES (?, ?, ?, ?, ?)",
+  )
+  defer view_ins.close()
+  view_ins.bind([
+    @AndroidDatabaseSqlite.SqlValue::Int(100L),
+    @AndroidDatabaseSqlite.SqlValue::Float(2.5),
+    @AndroidDatabaseSqlite.SqlValue::Text("gamma"),
+    @AndroidDatabaseSqlite.SqlValue::Null,
+    @AndroidDatabaseSqlite.SqlValue::Null,
+  ])
+  view_ins.bind_blob_view(4, b"\xaa\xbb\xcc\xdd\xee"[1:4])
+  assert_eq(view_ins.execute_insert(), 3L)
+  let view_row = db.query_one("SELECT raw FROM items WHERE id = ?", params=[
+    @AndroidDatabaseSqlite.SqlValue::Int(3L),
+  ])
+  assert_eq(view_row, Some([("raw", @AndroidDatabaseSqlite.SqlValue::Blob(b"\xbb\xcc\xdd"))]))
+
   let count_stmt = db.prepare("SELECT COUNT(*) FROM items WHERE count >= ?")
   defer count_stmt.close()
   count_stmt.bind([@AndroidDatabaseSqlite.SqlValue::Int(40L)])

@@ -61,7 +61,7 @@ test "generic collections emit typed type parameters" {
       let api = ApiDb::empty()
       let config = load_config()
       let list = emit_declared(index, api, "java/util/ArrayList", config, ParamIndex::empty())
-      assert_true(list.contains("pub struct ArrayList[E] {"))
+      assert_true(list.contains("pub struct ArrayList[E](@JniRuntime.JObject)"))
       assert_true(list.contains("pub impl[E] @JniRuntime.JavaObject for ArrayList[E] with as_jobject(self)"))
       assert_true(list.contains("pub fn[E] ArrayList::new() -> ArrayList[E] {"))
       assert_true(list.contains("ArrayList::get(self : ArrayList[E], index : Int) -> E?"))
@@ -71,7 +71,7 @@ test "generic collections emit typed type parameters" {
       assert_true(list.contains("as_array_list(Self) -> ArrayList[@JniRuntime.JObject]"))
       // Inherited members keep the substitution E -> E through List<E>.
       let map = emit_declared(index, api, "java/util/HashMap", config, ParamIndex::empty())
-      assert_true(map.contains("pub struct HashMap[K, V] {"))
+      assert_true(map.contains("pub struct HashMap[K, V](@JniRuntime.JObject)"))
       assert_true(map.contains("HashMap::iter2(self : HashMap[K, V]) -> Iter2[K?, V?]"))
       assert_true(map.contains("HashMap::put(self : HashMap[K, V], key : K, value : V) -> V?"))
       let opt = emit_declared(index, api, "java/util/Optional", config, ParamIndex::empty())
@@ -82,7 +82,7 @@ test "generic collections emit typed type parameters" {
       assert_true(ctx.contains("(self : Context, service_class : @JavaLang.Class[T]) -> T?"))
       // Raw and non-generic classes are unchanged.
       let view = emit_declared(index, api, "android/view/View", config, ParamIndex::empty())
-      assert_true(view.contains("pub struct View {"))
+      assert_true(view.contains("pub struct View(@JniRuntime.JObject)"))
     }
   }
 }

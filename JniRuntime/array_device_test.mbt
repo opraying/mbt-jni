@@ -259,4 +259,28 @@ test "DirectBuffer round trip and Java ByteBuffer interop" {
     Some(empty_buf) => assert_eq(empty_buf.capacity(), 0)
     None => assert_true(false)
   }
+  let sliced_src = b"0123456789"[2:7]
+  match @JniRuntime.DirectBuffer::from_bytes_view(sliced_src) {
+    Some(vb) => {
+      assert_eq(vb.capacity(), 5)
+      assert_eq(vb.to_bytes(), Some(b"23456"))
+      assert_true(vb.write_bytes_view(1, b"abcdef"[2:5]))
+      assert_eq(vb.to_bytes(), Some(b"2cde6"))
+      assert_true(!vb.write_bytes_view(-1, sliced_src))
+      assert_true(!vb.write_bytes_view(3, b"xyz"[0:3]))
+    }
+    None => assert_true(false)
+  }
+  let jba = @JniRuntime.JByteArray::of_bytes(b"\x10\x20\x30\x40"[1:4])
+  assert_eq(jba[0], b'\x20')
+  assert_eq(jba[2], b'\x40')
+  jba[1] = b'\xff'
+  assert_eq(jba[1], b'\xff')
+  assert_eq(jba.to_bytes(), b"\x20\xff\x40")
+  assert_eq(jba[1:3], b"\xff\x40")
+  assert_eq(jba[:2], b"\x20\xff")
+  assert_eq(jba[1:], b"\xff\x40")
+  assert_eq(jba[-5:2], b"\x20\xff")
+  assert_eq(jba[2:99], b"\x40")
+  assert_eq(jba[2:1], b"")
 }

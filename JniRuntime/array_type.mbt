@@ -21,20 +21,18 @@ fn check_index(index : Int, length : Int) -> Unit {
 
 ///|
 /// Java `boolean[]`.
-pub struct JBooleanArray {
-  priv obj : JObject
-}
+pub struct JBooleanArray(JObject)
 
 ///|
 /// Wrap a Java `boolean[]` ref. Does not check the runtime type.
 pub fn JBooleanArray::from_jobject(obj : JObject) -> JBooleanArray {
-  { obj, }
+  JBooleanArray(obj)
 }
 
 ///|
 /// The underlying array ref.
 pub fn JBooleanArray::as_jobject(self : JBooleanArray) -> JObject {
-  self.obj
+  self.0
 }
 
 ///|
@@ -42,14 +40,14 @@ pub fn JBooleanArray::as_jobject(self : JBooleanArray) -> JObject {
 pub fn JBooleanArray::make(length : Int) -> JBooleanArray? {
   match new_boolean_array(length) {
     None => None
-    Some(obj) => Some({ obj, })
+    Some(obj) => Some(JBooleanArray(obj))
   }
 }
 
 ///|
 /// Number of elements (`GetArrayLength`).
 pub fn JBooleanArray::length(self : JBooleanArray) -> Int {
-  array_length(self.obj)
+  array_length(self.0)
 }
 
 ///|
@@ -64,7 +62,7 @@ pub fn JBooleanArray::is_empty(self : JBooleanArray) -> Bool {
 pub fn JBooleanArray::get(self : JBooleanArray, index : Int) -> Bool {
   check_index(index, self.length())
   let one = Bytes::make(1, b'\x00')
-  boolean_array_get(self.obj, index, one)
+  boolean_array_get(self.0, index, one)
   one[0] != b'\x00'
 }
 
@@ -74,7 +72,7 @@ pub fn JBooleanArray::get(self : JBooleanArray, index : Int) -> Bool {
 pub fn JBooleanArray::set(self : JBooleanArray, index : Int, value : Bool) -> Unit {
   check_index(index, self.length())
   let one = Bytes::make(1, if value { b'\x01' } else { b'\x00' })
-  boolean_array_set(self.obj, index, one)
+  boolean_array_set(self.0, index, one)
 }
 
 ///|
@@ -83,7 +81,7 @@ pub fn JBooleanArray::to_array(self : JBooleanArray) -> FixedArray[Bool] {
   let n = self.length()
   let raw = Bytes::make(n, b'\x00')
   if n > 0 {
-    boolean_array_get(self.obj, 0, raw)
+    boolean_array_get(self.0, 0, raw)
   }
   FixedArray::makei(n, i => raw[i] != b'\x00')
 }
@@ -98,7 +96,7 @@ pub fn JBooleanArray::from_array(values : FixedArray[Bool]) -> JBooleanArray? {
         let raw = Bytes::makei(values.length(), i => if values[i] { b'\x01' } else { b'\x00' })
         boolean_array_set(obj, 0, raw)
       }
-      Some({ obj, })
+      Some(JBooleanArray(obj))
     }
   }
 }
@@ -126,7 +124,7 @@ pub fn JBooleanArray::iter(self : JBooleanArray) -> Iter[Bool] {
 
 ///|
 pub impl Eq for JBooleanArray with equal(self, other) {
-  self.obj == other.obj
+  self.0 == other.0
 }
 
 ///|
@@ -134,7 +132,7 @@ pub extend JBooleanArray with Eq::{equal, not_equal}
 
 ///|
 pub impl Hash for JBooleanArray with hash_combine(self, hasher) {
-  self.obj.hash_combine(hasher)
+  self.0.hash_combine(hasher)
 }
 
 ///|
@@ -167,20 +165,18 @@ pub extend JBooleanArray with Debug::{to_repr}
 
 ///|
 /// Java `byte[]`.
-pub struct JByteArray {
-  priv obj : JObject
-}
+pub struct JByteArray(JObject)
 
 ///|
 /// Wrap a Java `byte[]` ref. Does not check the runtime type.
 pub fn JByteArray::from_jobject(obj : JObject) -> JByteArray {
-  { obj, }
+  JByteArray(obj)
 }
 
 ///|
 /// The underlying array ref.
 pub fn JByteArray::as_jobject(self : JByteArray) -> JObject {
-  self.obj
+  self.0
 }
 
 ///|
@@ -188,14 +184,14 @@ pub fn JByteArray::as_jobject(self : JByteArray) -> JObject {
 pub fn JByteArray::make(length : Int) -> JByteArray? {
   match new_byte_array(length) {
     None => None
-    Some(obj) => Some({ obj, })
+    Some(obj) => Some(JByteArray(obj))
   }
 }
 
 ///|
 /// Number of elements (`GetArrayLength`).
 pub fn JByteArray::length(self : JByteArray) -> Int {
-  array_length(self.obj)
+  array_length(self.0)
 }
 
 ///|
@@ -209,9 +205,7 @@ pub fn JByteArray::is_empty(self : JByteArray) -> Bool {
 #alias("_[_]")
 pub fn JByteArray::get(self : JByteArray, index : Int) -> Byte {
   check_index(index, self.length())
-  let one = Bytes::make(1, b'\x00')
-  byte_array_get(self.obj, index, one)
-  one[0]
+  jni_byte_array_get_one(self.0, index).to_byte()
 }
 
 ///|
@@ -219,7 +213,7 @@ pub fn JByteArray::get(self : JByteArray, index : Int) -> Byte {
 #alias("_[_]=_")
 pub fn JByteArray::set(self : JByteArray, index : Int, value : Byte) -> Unit {
   check_index(index, self.length())
-  byte_array_set(self.obj, index, Bytes::make(1, value))
+  jni_byte_array_set_one(self.0, index, value.to_int())
 }
 
 ///|
@@ -228,7 +222,31 @@ pub fn JByteArray::to_bytes(self : JByteArray) -> Bytes {
   let n = self.length()
   let out = Bytes::make(n, b'\x00')
   if n > 0 {
-    byte_array_get(self.obj, 0, out)
+    byte_array_get(self.0, 0, out)
+  }
+  out
+}
+
+///|
+/// Copies the `[start, end)` byte sub-range into MoonBit `Bytes` (`GetByteArrayRegion`),
+/// clamping out-of-range offsets to `[0, length]`. Also available as `arr[start:end]`.
+#alias("_[_:_]")
+pub fn JByteArray::clamped_view(
+  self : JByteArray,
+  start? : Int = 0,
+  end? : Int,
+) -> Bytes {
+  let len = self.length()
+  let lo = if start < 0 { 0 } else if start > len { len } else { start }
+  let raw_hi = match end {
+    None => len
+    Some(e) => if e < 0 { 0 } else if e > len { len } else { e }
+  }
+  let hi = if raw_hi > lo { raw_hi } else { lo }
+  let n = hi - lo
+  let out = Bytes::make(n, b'\x00')
+  if n > 0 {
+    byte_array_get(self.0, lo, out)
   }
   out
 }
@@ -242,7 +260,7 @@ pub fn JByteArray::from_bytes(bytes : Bytes) -> JByteArray? {
       if bytes.length() > 0 {
         byte_array_set(obj, 0, bytes)
       }
-      Some({ obj, })
+      Some(JByteArray(obj))
     }
   }
 }
@@ -256,7 +274,7 @@ pub fn JByteArray::from_bytes_view(view : BytesView) -> JByteArray? {
       if view.length() > 0 {
         byte_array_set_view(obj, 0, view)
       }
-      Some({ obj, })
+      Some(JByteArray(obj))
     }
   }
 }
@@ -303,7 +321,7 @@ pub fn JByteArray::iter(self : JByteArray) -> Iter[Byte] {
 
 ///|
 pub impl Eq for JByteArray with equal(self, other) {
-  self.obj == other.obj
+  self.0 == other.0
 }
 
 ///|
@@ -311,7 +329,7 @@ pub extend JByteArray with Eq::{equal, not_equal}
 
 ///|
 pub impl Hash for JByteArray with hash_combine(self, hasher) {
-  self.obj.hash_combine(hasher)
+  self.0.hash_combine(hasher)
 }
 
 ///|
@@ -344,20 +362,18 @@ pub extend JByteArray with Debug::{to_repr}
 
 ///|
 /// Java `char[]`.
-pub struct JCharArray {
-  priv obj : JObject
-}
+pub struct JCharArray(JObject)
 
 ///|
 /// Wrap a Java `char[]` ref. Does not check the runtime type.
 pub fn JCharArray::from_jobject(obj : JObject) -> JCharArray {
-  { obj, }
+  JCharArray(obj)
 }
 
 ///|
 /// The underlying array ref.
 pub fn JCharArray::as_jobject(self : JCharArray) -> JObject {
-  self.obj
+  self.0
 }
 
 ///|
@@ -365,14 +381,14 @@ pub fn JCharArray::as_jobject(self : JCharArray) -> JObject {
 pub fn JCharArray::make(length : Int) -> JCharArray? {
   match new_char_array(length) {
     None => None
-    Some(obj) => Some({ obj, })
+    Some(obj) => Some(JCharArray(obj))
   }
 }
 
 ///|
 /// Number of elements (`GetArrayLength`).
 pub fn JCharArray::length(self : JCharArray) -> Int {
-  array_length(self.obj)
+  array_length(self.0)
 }
 
 ///|
@@ -387,7 +403,7 @@ pub fn JCharArray::is_empty(self : JCharArray) -> Bool {
 pub fn JCharArray::get(self : JCharArray, index : Int) -> UInt16 {
   check_index(index, self.length())
   let one : FixedArray[UInt16] = FixedArray::make(1, 0)
-  char_array_get(self.obj, index, one)
+  char_array_get(self.0, index, one)
   one[0]
 }
 
@@ -396,7 +412,7 @@ pub fn JCharArray::get(self : JCharArray, index : Int) -> UInt16 {
 #alias("_[_]=_")
 pub fn JCharArray::set(self : JCharArray, index : Int, value : UInt16) -> Unit {
   check_index(index, self.length())
-  char_array_set(self.obj, index, FixedArray::make(1, value))
+  char_array_set(self.0, index, FixedArray::make(1, value))
 }
 
 ///|
@@ -405,7 +421,7 @@ pub fn JCharArray::to_array(self : JCharArray) -> FixedArray[UInt16] {
   let n = self.length()
   let out : FixedArray[UInt16] = FixedArray::make(n, 0)
   if n > 0 {
-    char_array_get(self.obj, 0, out)
+    char_array_get(self.0, 0, out)
   }
   out
 }
@@ -419,7 +435,7 @@ pub fn JCharArray::from_array(values : FixedArray[UInt16]) -> JCharArray? {
       if values.length() > 0 {
         char_array_set(obj, 0, values)
       }
-      Some({ obj, })
+      Some(JCharArray(obj))
     }
   }
 }
@@ -432,7 +448,7 @@ pub fn JCharArray::iter(self : JCharArray) -> Iter[UInt16] {
 
 ///|
 pub impl Eq for JCharArray with equal(self, other) {
-  self.obj == other.obj
+  self.0 == other.0
 }
 
 ///|
@@ -440,7 +456,7 @@ pub extend JCharArray with Eq::{equal, not_equal}
 
 ///|
 pub impl Hash for JCharArray with hash_combine(self, hasher) {
-  self.obj.hash_combine(hasher)
+  self.0.hash_combine(hasher)
 }
 
 ///|
@@ -473,20 +489,18 @@ pub extend JCharArray with Debug::{to_repr}
 
 ///|
 /// Java `short[]`.
-pub struct JShortArray {
-  priv obj : JObject
-}
+pub struct JShortArray(JObject)
 
 ///|
 /// Wrap a Java `short[]` ref. Does not check the runtime type.
 pub fn JShortArray::from_jobject(obj : JObject) -> JShortArray {
-  { obj, }
+  JShortArray(obj)
 }
 
 ///|
 /// The underlying array ref.
 pub fn JShortArray::as_jobject(self : JShortArray) -> JObject {
-  self.obj
+  self.0
 }
 
 ///|
@@ -494,14 +508,14 @@ pub fn JShortArray::as_jobject(self : JShortArray) -> JObject {
 pub fn JShortArray::make(length : Int) -> JShortArray? {
   match new_short_array(length) {
     None => None
-    Some(obj) => Some({ obj, })
+    Some(obj) => Some(JShortArray(obj))
   }
 }
 
 ///|
 /// Number of elements (`GetArrayLength`).
 pub fn JShortArray::length(self : JShortArray) -> Int {
-  array_length(self.obj)
+  array_length(self.0)
 }
 
 ///|
@@ -516,7 +530,7 @@ pub fn JShortArray::is_empty(self : JShortArray) -> Bool {
 pub fn JShortArray::get(self : JShortArray, index : Int) -> Int16 {
   check_index(index, self.length())
   let one : FixedArray[Int16] = FixedArray::make(1, 0)
-  short_array_get(self.obj, index, one)
+  short_array_get(self.0, index, one)
   one[0]
 }
 
@@ -525,7 +539,7 @@ pub fn JShortArray::get(self : JShortArray, index : Int) -> Int16 {
 #alias("_[_]=_")
 pub fn JShortArray::set(self : JShortArray, index : Int, value : Int16) -> Unit {
   check_index(index, self.length())
-  short_array_set(self.obj, index, FixedArray::make(1, value))
+  short_array_set(self.0, index, FixedArray::make(1, value))
 }
 
 ///|
@@ -534,7 +548,7 @@ pub fn JShortArray::to_array(self : JShortArray) -> FixedArray[Int16] {
   let n = self.length()
   let out : FixedArray[Int16] = FixedArray::make(n, 0)
   if n > 0 {
-    short_array_get(self.obj, 0, out)
+    short_array_get(self.0, 0, out)
   }
   out
 }
@@ -548,7 +562,7 @@ pub fn JShortArray::from_array(values : FixedArray[Int16]) -> JShortArray? {
       if values.length() > 0 {
         short_array_set(obj, 0, values)
       }
-      Some({ obj, })
+      Some(JShortArray(obj))
     }
   }
 }
@@ -561,7 +575,7 @@ pub fn JShortArray::iter(self : JShortArray) -> Iter[Int16] {
 
 ///|
 pub impl Eq for JShortArray with equal(self, other) {
-  self.obj == other.obj
+  self.0 == other.0
 }
 
 ///|
@@ -569,7 +583,7 @@ pub extend JShortArray with Eq::{equal, not_equal}
 
 ///|
 pub impl Hash for JShortArray with hash_combine(self, hasher) {
-  self.obj.hash_combine(hasher)
+  self.0.hash_combine(hasher)
 }
 
 ///|
@@ -602,20 +616,18 @@ pub extend JShortArray with Debug::{to_repr}
 
 ///|
 /// Java `int[]`.
-pub struct JIntArray {
-  priv obj : JObject
-}
+pub struct JIntArray(JObject)
 
 ///|
 /// Wrap a Java `int[]` ref. Does not check the runtime type.
 pub fn JIntArray::from_jobject(obj : JObject) -> JIntArray {
-  { obj, }
+  JIntArray(obj)
 }
 
 ///|
 /// The underlying array ref.
 pub fn JIntArray::as_jobject(self : JIntArray) -> JObject {
-  self.obj
+  self.0
 }
 
 ///|
@@ -623,14 +635,14 @@ pub fn JIntArray::as_jobject(self : JIntArray) -> JObject {
 pub fn JIntArray::make(length : Int) -> JIntArray? {
   match new_int_array(length) {
     None => None
-    Some(obj) => Some({ obj, })
+    Some(obj) => Some(JIntArray(obj))
   }
 }
 
 ///|
 /// Number of elements (`GetArrayLength`).
 pub fn JIntArray::length(self : JIntArray) -> Int {
-  array_length(self.obj)
+  array_length(self.0)
 }
 
 ///|
@@ -645,7 +657,7 @@ pub fn JIntArray::is_empty(self : JIntArray) -> Bool {
 pub fn JIntArray::get(self : JIntArray, index : Int) -> Int {
   check_index(index, self.length())
   let one : FixedArray[Int] = FixedArray::make(1, 0)
-  int_array_get(self.obj, index, one)
+  int_array_get(self.0, index, one)
   one[0]
 }
 
@@ -654,7 +666,7 @@ pub fn JIntArray::get(self : JIntArray, index : Int) -> Int {
 #alias("_[_]=_")
 pub fn JIntArray::set(self : JIntArray, index : Int, value : Int) -> Unit {
   check_index(index, self.length())
-  int_array_set(self.obj, index, FixedArray::make(1, value))
+  int_array_set(self.0, index, FixedArray::make(1, value))
 }
 
 ///|
@@ -663,7 +675,7 @@ pub fn JIntArray::to_array(self : JIntArray) -> FixedArray[Int] {
   let n = self.length()
   let out : FixedArray[Int] = FixedArray::make(n, 0)
   if n > 0 {
-    int_array_get(self.obj, 0, out)
+    int_array_get(self.0, 0, out)
   }
   out
 }
@@ -677,7 +689,7 @@ pub fn JIntArray::from_array(values : FixedArray[Int]) -> JIntArray? {
       if values.length() > 0 {
         int_array_set(obj, 0, values)
       }
-      Some({ obj, })
+      Some(JIntArray(obj))
     }
   }
 }
@@ -703,7 +715,7 @@ pub fn JIntArray::iter(self : JIntArray) -> Iter[Int] {
 
 ///|
 pub impl Eq for JIntArray with equal(self, other) {
-  self.obj == other.obj
+  self.0 == other.0
 }
 
 ///|
@@ -711,7 +723,7 @@ pub extend JIntArray with Eq::{equal, not_equal}
 
 ///|
 pub impl Hash for JIntArray with hash_combine(self, hasher) {
-  self.obj.hash_combine(hasher)
+  self.0.hash_combine(hasher)
 }
 
 ///|
@@ -744,20 +756,18 @@ pub extend JIntArray with Debug::{to_repr}
 
 ///|
 /// Java `long[]`.
-pub struct JLongArray {
-  priv obj : JObject
-}
+pub struct JLongArray(JObject)
 
 ///|
 /// Wrap a Java `long[]` ref. Does not check the runtime type.
 pub fn JLongArray::from_jobject(obj : JObject) -> JLongArray {
-  { obj, }
+  JLongArray(obj)
 }
 
 ///|
 /// The underlying array ref.
 pub fn JLongArray::as_jobject(self : JLongArray) -> JObject {
-  self.obj
+  self.0
 }
 
 ///|
@@ -765,14 +775,14 @@ pub fn JLongArray::as_jobject(self : JLongArray) -> JObject {
 pub fn JLongArray::make(length : Int) -> JLongArray? {
   match new_long_array(length) {
     None => None
-    Some(obj) => Some({ obj, })
+    Some(obj) => Some(JLongArray(obj))
   }
 }
 
 ///|
 /// Number of elements (`GetArrayLength`).
 pub fn JLongArray::length(self : JLongArray) -> Int {
-  array_length(self.obj)
+  array_length(self.0)
 }
 
 ///|
@@ -787,7 +797,7 @@ pub fn JLongArray::is_empty(self : JLongArray) -> Bool {
 pub fn JLongArray::get(self : JLongArray, index : Int) -> Int64 {
   check_index(index, self.length())
   let one : FixedArray[Int64] = FixedArray::make(1, 0)
-  long_array_get(self.obj, index, one)
+  long_array_get(self.0, index, one)
   one[0]
 }
 
@@ -796,7 +806,7 @@ pub fn JLongArray::get(self : JLongArray, index : Int) -> Int64 {
 #alias("_[_]=_")
 pub fn JLongArray::set(self : JLongArray, index : Int, value : Int64) -> Unit {
   check_index(index, self.length())
-  long_array_set(self.obj, index, FixedArray::make(1, value))
+  long_array_set(self.0, index, FixedArray::make(1, value))
 }
 
 ///|
@@ -805,7 +815,7 @@ pub fn JLongArray::to_array(self : JLongArray) -> FixedArray[Int64] {
   let n = self.length()
   let out : FixedArray[Int64] = FixedArray::make(n, 0)
   if n > 0 {
-    long_array_get(self.obj, 0, out)
+    long_array_get(self.0, 0, out)
   }
   out
 }
@@ -819,7 +829,7 @@ pub fn JLongArray::from_array(values : FixedArray[Int64]) -> JLongArray? {
       if values.length() > 0 {
         long_array_set(obj, 0, values)
       }
-      Some({ obj, })
+      Some(JLongArray(obj))
     }
   }
 }
@@ -845,7 +855,7 @@ pub fn JLongArray::iter(self : JLongArray) -> Iter[Int64] {
 
 ///|
 pub impl Eq for JLongArray with equal(self, other) {
-  self.obj == other.obj
+  self.0 == other.0
 }
 
 ///|
@@ -853,7 +863,7 @@ pub extend JLongArray with Eq::{equal, not_equal}
 
 ///|
 pub impl Hash for JLongArray with hash_combine(self, hasher) {
-  self.obj.hash_combine(hasher)
+  self.0.hash_combine(hasher)
 }
 
 ///|
@@ -886,20 +896,18 @@ pub extend JLongArray with Debug::{to_repr}
 
 ///|
 /// Java `float[]`.
-pub struct JFloatArray {
-  priv obj : JObject
-}
+pub struct JFloatArray(JObject)
 
 ///|
 /// Wrap a Java `float[]` ref. Does not check the runtime type.
 pub fn JFloatArray::from_jobject(obj : JObject) -> JFloatArray {
-  { obj, }
+  JFloatArray(obj)
 }
 
 ///|
 /// The underlying array ref.
 pub fn JFloatArray::as_jobject(self : JFloatArray) -> JObject {
-  self.obj
+  self.0
 }
 
 ///|
@@ -907,14 +915,14 @@ pub fn JFloatArray::as_jobject(self : JFloatArray) -> JObject {
 pub fn JFloatArray::make(length : Int) -> JFloatArray? {
   match new_float_array(length) {
     None => None
-    Some(obj) => Some({ obj, })
+    Some(obj) => Some(JFloatArray(obj))
   }
 }
 
 ///|
 /// Number of elements (`GetArrayLength`).
 pub fn JFloatArray::length(self : JFloatArray) -> Int {
-  array_length(self.obj)
+  array_length(self.0)
 }
 
 ///|
@@ -929,7 +937,7 @@ pub fn JFloatArray::is_empty(self : JFloatArray) -> Bool {
 pub fn JFloatArray::get(self : JFloatArray, index : Int) -> Float {
   check_index(index, self.length())
   let one : FixedArray[Float] = FixedArray::make(1, 0)
-  float_array_get(self.obj, index, one)
+  float_array_get(self.0, index, one)
   one[0]
 }
 
@@ -938,7 +946,7 @@ pub fn JFloatArray::get(self : JFloatArray, index : Int) -> Float {
 #alias("_[_]=_")
 pub fn JFloatArray::set(self : JFloatArray, index : Int, value : Float) -> Unit {
   check_index(index, self.length())
-  float_array_set(self.obj, index, FixedArray::make(1, value))
+  float_array_set(self.0, index, FixedArray::make(1, value))
 }
 
 ///|
@@ -947,7 +955,7 @@ pub fn JFloatArray::to_array(self : JFloatArray) -> FixedArray[Float] {
   let n = self.length()
   let out : FixedArray[Float] = FixedArray::make(n, 0)
   if n > 0 {
-    float_array_get(self.obj, 0, out)
+    float_array_get(self.0, 0, out)
   }
   out
 }
@@ -961,7 +969,7 @@ pub fn JFloatArray::from_array(values : FixedArray[Float]) -> JFloatArray? {
       if values.length() > 0 {
         float_array_set(obj, 0, values)
       }
-      Some({ obj, })
+      Some(JFloatArray(obj))
     }
   }
 }
@@ -987,7 +995,7 @@ pub fn JFloatArray::iter(self : JFloatArray) -> Iter[Float] {
 
 ///|
 pub impl Eq for JFloatArray with equal(self, other) {
-  self.obj == other.obj
+  self.0 == other.0
 }
 
 ///|
@@ -995,7 +1003,7 @@ pub extend JFloatArray with Eq::{equal, not_equal}
 
 ///|
 pub impl Hash for JFloatArray with hash_combine(self, hasher) {
-  self.obj.hash_combine(hasher)
+  self.0.hash_combine(hasher)
 }
 
 ///|
@@ -1028,20 +1036,18 @@ pub extend JFloatArray with Debug::{to_repr}
 
 ///|
 /// Java `double[]`.
-pub struct JDoubleArray {
-  priv obj : JObject
-}
+pub struct JDoubleArray(JObject)
 
 ///|
 /// Wrap a Java `double[]` ref. Does not check the runtime type.
 pub fn JDoubleArray::from_jobject(obj : JObject) -> JDoubleArray {
-  { obj, }
+  JDoubleArray(obj)
 }
 
 ///|
 /// The underlying array ref.
 pub fn JDoubleArray::as_jobject(self : JDoubleArray) -> JObject {
-  self.obj
+  self.0
 }
 
 ///|
@@ -1049,14 +1055,14 @@ pub fn JDoubleArray::as_jobject(self : JDoubleArray) -> JObject {
 pub fn JDoubleArray::make(length : Int) -> JDoubleArray? {
   match new_double_array(length) {
     None => None
-    Some(obj) => Some({ obj, })
+    Some(obj) => Some(JDoubleArray(obj))
   }
 }
 
 ///|
 /// Number of elements (`GetArrayLength`).
 pub fn JDoubleArray::length(self : JDoubleArray) -> Int {
-  array_length(self.obj)
+  array_length(self.0)
 }
 
 ///|
@@ -1071,7 +1077,7 @@ pub fn JDoubleArray::is_empty(self : JDoubleArray) -> Bool {
 pub fn JDoubleArray::get(self : JDoubleArray, index : Int) -> Double {
   check_index(index, self.length())
   let one : FixedArray[Double] = FixedArray::make(1, 0)
-  double_array_get(self.obj, index, one)
+  double_array_get(self.0, index, one)
   one[0]
 }
 
@@ -1080,7 +1086,7 @@ pub fn JDoubleArray::get(self : JDoubleArray, index : Int) -> Double {
 #alias("_[_]=_")
 pub fn JDoubleArray::set(self : JDoubleArray, index : Int, value : Double) -> Unit {
   check_index(index, self.length())
-  double_array_set(self.obj, index, FixedArray::make(1, value))
+  double_array_set(self.0, index, FixedArray::make(1, value))
 }
 
 ///|
@@ -1089,7 +1095,7 @@ pub fn JDoubleArray::to_array(self : JDoubleArray) -> FixedArray[Double] {
   let n = self.length()
   let out : FixedArray[Double] = FixedArray::make(n, 0)
   if n > 0 {
-    double_array_get(self.obj, 0, out)
+    double_array_get(self.0, 0, out)
   }
   out
 }
@@ -1103,7 +1109,7 @@ pub fn JDoubleArray::from_array(values : FixedArray[Double]) -> JDoubleArray? {
       if values.length() > 0 {
         double_array_set(obj, 0, values)
       }
-      Some({ obj, })
+      Some(JDoubleArray(obj))
     }
   }
 }
@@ -1131,7 +1137,7 @@ pub fn JDoubleArray::iter(self : JDoubleArray) -> Iter[Double] {
 
 ///|
 pub impl Eq for JDoubleArray with equal(self, other) {
-  self.obj == other.obj
+  self.0 == other.0
 }
 
 ///|
@@ -1139,7 +1145,7 @@ pub extend JDoubleArray with Eq::{equal, not_equal}
 
 ///|
 pub impl Hash for JDoubleArray with hash_combine(self, hasher) {
-  self.obj.hash_combine(hasher)
+  self.0.hash_combine(hasher)
 }
 
 ///|
@@ -1173,23 +1179,18 @@ pub extend JDoubleArray with Debug::{to_repr}
 ///|
 /// Java `T[]`. `T` is the element wrapper (`TextView`, `JIntArray`, …);
 /// reading an element calls `T::from_jobject`, no extra array is allocated.
-pub struct JObjectArray[T] {
-  priv obj : JObject
-  /// Phantom slot that carries `T`; always `None`.
-  priv tag : T?
-}
+pub struct JObjectArray[T](JObject)
 
 ///|
 /// Wrap a Java object array ref. Does not check the runtime type.
 pub fn[T] JObjectArray::from_jobject(obj : JObject) -> JObjectArray[T] {
-  { obj, tag: None }
+  JObjectArray(obj)
 }
 
 ///|
 /// The underlying array ref.
 pub fn[T] JObjectArray::as_jobject(self : JObjectArray[T]) -> JObject {
-  let { obj, tag: _ } = self
-  obj
+  self.0
 }
 
 ///|
@@ -1204,7 +1205,7 @@ pub fn[T : JavaObject] JObjectArray::make(length : Int) -> JObjectArray[T]? {
         Some(cls) =>
           match new_object_array(cls, length, None) {
             None => None
-            Some(obj) => Some({ obj, tag: None })
+            Some(obj) => Some(JObjectArray(obj))
           }
       }
   }
@@ -1213,7 +1214,7 @@ pub fn[T : JavaObject] JObjectArray::make(length : Int) -> JObjectArray[T]? {
 ///|
 /// Number of elements (`GetArrayLength`).
 pub fn[T] JObjectArray::length(self : JObjectArray[T]) -> Int {
-  array_length(self.obj)
+  array_length(self.0)
 }
 
 ///|
@@ -1228,7 +1229,7 @@ pub fn[T] JObjectArray::is_empty(self : JObjectArray[T]) -> Bool {
 #alias("_[_]")
 pub fn[T : JavaObject] JObjectArray::get(self : JObjectArray[T], index : Int) -> T? {
   check_index(index, self.length())
-  match object_array_get(self.obj, index) {
+  match object_array_get(self.0, index) {
     None => None
     Some(obj) => Some(T::from_jobject(obj))
   }
@@ -1246,8 +1247,8 @@ pub fn[T : JavaObject] JObjectArray::set(
 ) -> Unit {
   check_index(index, self.length())
   match value {
-    None => object_array_set(self.obj, index, None)
-    Some(elem) => object_array_set(self.obj, index, Some(elem.as_jobject()))
+    None => object_array_set(self.0, index, None)
+    Some(elem) => object_array_set(self.0, index, Some(elem.as_jobject()))
   }
 }
 
@@ -1259,7 +1260,7 @@ pub fn[T : JavaObject] JObjectArray::iter(self : JObjectArray[T]) -> Iter[T?] {
   let mut i = 0
   Iter(fn() {
     if i < n {
-      let elem = match object_array_get(self.obj, i) {
+      let elem = match object_array_get(self.0, i) {
         None => None
         Some(obj) => Some(T::from_jobject(obj))
       }
@@ -1293,7 +1294,7 @@ pub fn[T : JavaObject] JObjectArray::from_array(values : ArrayView[T?]) -> JObje
 
 ///|
 pub impl[T] Eq for JObjectArray[T] with equal(self, other) {
-  self.obj == other.obj
+  self.0 == other.0
 }
 
 ///|
@@ -1301,7 +1302,7 @@ pub extend JObjectArray with Eq::{equal, not_equal}
 
 ///|
 pub impl[T] Hash for JObjectArray[T] with hash_combine(self, hasher) {
-  self.obj.hash_combine(hasher)
+  self.0.hash_combine(hasher)
 }
 
 ///|
@@ -1317,7 +1318,7 @@ pub impl[T] Show for JObjectArray[T] with output(self, logger) {
     if i > 0 {
       logger.write_string(", ")
     }
-    match object_array_get(self.obj, i) {
+    match object_array_get(self.0, i) {
       None => logger.write_string("null")
       Some(obj) => logger.write_string(obj.to_string())
     }

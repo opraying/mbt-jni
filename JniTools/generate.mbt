@@ -1,5 +1,5 @@
 ///|
-let emit_schema : String = "9a-5"
+let emit_schema : String = "9a-6"
 
 ///|
 #borrow(path)
@@ -1784,19 +1784,59 @@ fn old_test_imports(pkg_name : String) -> Array[String] {
 }
 
 ///|
+/// Extra non-`opraying/jni/` main `import { ... }` entries in `pkg_name/moon.pkg`.
+fn old_extra_imports(pkg_name : String) -> Array[String] {
+  let old = text_of(jni_read_file(pkg_name + "/moon.pkg"))
+  let out : Array[String] = []
+  let main = match old.find("}") {
+    Some(cut) => slice_between(old, 0, cut)
+    None => return out
+  }
+  for line in split_lines(main) {
+    let t = trim(line)
+    if t.has_prefix("\"") &&
+      !t.has_prefix("\"opraying/jni/") &&
+      !t.has_prefix("\"moonbitlang/core/debug\"") {
+      let inner = slice_between(t, 1, t.length())
+      match inner.find("\"") {
+        Some(q) => {
+          let pkg = slice_between(inner, 0, q)
+          if !out.contains(pkg) {
+            out.push(pkg)
+          }
+        }
+        None => ()
+      }
+    }
+  }
+  out
+}
+
+///|
 fn write_moon_pkg(pkg_name : String, imports : Array[String]) -> Unit {
   let buf = StringBuilder()
   buf.write_string("import {\n")
   // JniRuntime first, the rest sorted: discovery order varies with sharding.
   let sorted = imports.filter(name => name != "JniRuntime")
+  let extra = old_extra_imports(pkg_name)
+  let old_pkg_text = text_of(jni_read_file(pkg_name + "/moon.pkg"))
+  let mut allow_exp = old_pkg_text.contains("allow-experimental-packages")
   for fname in split_lines(jni_list_hand_mbt(pkg_name)) {
     let trimmed = trim(fname)
     if trimmed != "" {
       let bytes = jni_read_file(pkg_name + "/" + trimmed)
       if bytes.length() > 0 {
-        note_hand_imports(text_of(bytes), sorted, pkg_name)
+        let hand_text = text_of(bytes)
+        note_hand_imports(hand_text, sorted, pkg_name)
+        if hand_text.contains("@io.") &&
+          !extra.contains("moonbitlang/core/async/io") {
+          extra.push("moonbitlang/core/async/io")
+        }
       }
     }
+  }
+  if extra.contains("moonbitlang/core/async/io") {
+    allow_exp = true
   }
   sorted.sort_by((a, b) => str_cmp(a, b))
   if imports.contains("JniRuntime") {
@@ -1809,6 +1849,9 @@ fn write_moon_pkg(pkg_name : String, imports : Array[String]) -> Unit {
   }
   // `@debug.Debug` on every wrapper (a Java class may itself be named `Debug`).
   buf.write_string("  \"moonbitlang/core/debug\",\n")
+  for ext in extra {
+    buf.write_string("  \"" + ext + "\",\n")
+  }
   buf.write_string("}\n\n")
   // Test imports: JniHarness for the device tests, plus whatever the shell's
   // moon.pkg already lists (a test that drives a package above this one).
@@ -1827,6 +1870,9 @@ fn write_moon_pkg(pkg_name : String, imports : Array[String]) -> Unit {
   buf.write_string("supported_targets = \"native\"\n\n")
   // Generic wrappers carry their Java type parameters as phantoms.
   buf.write_string("warnings = \"-unused_type_variable\"\n")
+  if allow_exp {
+    buf.write_string("\noptions(\n  \"allow-experimental-packages\": true,\n)\n")
+  }
   write_text(pkg_name + "/moon.pkg", buf.to_string())
 }
 

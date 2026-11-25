@@ -1821,8 +1821,545 @@ void *jni_invoke_new(void *cls, void *method, int32_t n,
   return wrap_local(env, obj);
 }
 
-MOONBIT_FFI_EXPORT
-void jni_invoke_nonvirtual_void(void *recv, void *cls, void *method,
+/* Direct zero-Args and 1-arg fast invokers (stack jvalue / NULL, #borrow JObject). */
+static inline void call_void_a(void *recv, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    (*env)->CallVoidMethodA(env, unwrap(recv), (jmethodID)method, args);
+    stash(t, env);
+  }
+}
+
+static inline void *call_obj_a(void *recv, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jobject obj;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return NULL;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    obj = (*env)->CallObjectMethodA(env, unwrap(recv), (jmethodID)method, args);
+    if (stash(t, env)) {
+      if (obj != NULL) {
+        (*env)->DeleteLocalRef(env, obj);
+      }
+      return NULL;
+    }
+  }
+  return wrap_local(env, obj);
+}
+
+static inline uint64_t call_obj_bits_a(void *recv, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jobject obj;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    obj = (*env)->CallObjectMethodA(env, unwrap(recv), (jmethodID)method, args);
+    if (stash(t, env)) {
+      if (obj != NULL) {
+        (*env)->DeleteLocalRef(env, obj);
+      }
+      return 0;
+    }
+  }
+  return (uint64_t)(uintptr_t)obj;
+}
+
+static inline int32_t call_bool_a(void *recv, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jboolean v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallBooleanMethodA(env, unwrap(recv), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return v ? 1 : 0;
+}
+
+static inline int32_t call_byte_a(void *recv, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jbyte v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallByteMethodA(env, unwrap(recv), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return (int32_t)v;
+}
+
+static inline int32_t call_char_a(void *recv, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jchar v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallCharMethodA(env, unwrap(recv), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return (int32_t)(uint16_t)v;
+}
+
+static inline int32_t call_i16_a(void *recv, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jshort v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallShortMethodA(env, unwrap(recv), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return (int32_t)v;
+}
+
+static inline int32_t call_i32_a(void *recv, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jint v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallIntMethodA(env, unwrap(recv), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return v;
+}
+
+static inline int64_t call_i64_a(void *recv, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jlong v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallLongMethodA(env, unwrap(recv), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return v;
+}
+
+static inline float call_f32_a(void *recv, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jfloat v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallFloatMethodA(env, unwrap(recv), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return v;
+}
+
+static inline double call_f64_a(void *recv, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jdouble v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallDoubleMethodA(env, unwrap(recv), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return v;
+}
+
+static inline void call_static_void_a(void *cls, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    (*env)->CallStaticVoidMethodA(env, (jclass)unwrap(cls), (jmethodID)method, args);
+    stash(t, env);
+  }
+}
+
+static inline void *call_static_obj_a(void *cls, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jobject obj;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return NULL;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    obj = (*env)->CallStaticObjectMethodA(env, (jclass)unwrap(cls), (jmethodID)method, args);
+    if (stash(t, env)) {
+      if (obj != NULL) {
+        (*env)->DeleteLocalRef(env, obj);
+      }
+      return NULL;
+    }
+  }
+  return wrap_local(env, obj);
+}
+
+static inline uint64_t call_static_obj_bits_a(void *cls, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jobject obj;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    obj = (*env)->CallStaticObjectMethodA(env, (jclass)unwrap(cls), (jmethodID)method, args);
+    if (stash(t, env)) {
+      if (obj != NULL) {
+        (*env)->DeleteLocalRef(env, obj);
+      }
+      return 0;
+    }
+  }
+  return (uint64_t)(uintptr_t)obj;
+}
+
+static inline int32_t call_static_bool_a(void *cls, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jboolean v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallStaticBooleanMethodA(env, (jclass)unwrap(cls), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return v ? 1 : 0;
+}
+
+static inline int32_t call_static_byte_a(void *cls, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jbyte v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallStaticByteMethodA(env, (jclass)unwrap(cls), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return (int32_t)v;
+}
+
+static inline int32_t call_static_char_a(void *cls, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jchar v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallStaticCharMethodA(env, (jclass)unwrap(cls), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return (int32_t)(uint16_t)v;
+}
+
+static inline int32_t call_static_i16_a(void *cls, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jshort v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallStaticShortMethodA(env, (jclass)unwrap(cls), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return (int32_t)v;
+}
+
+static inline int32_t call_static_i32_a(void *cls, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jint v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallStaticIntMethodA(env, (jclass)unwrap(cls), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return v;
+}
+
+static inline int64_t call_static_i64_a(void *cls, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jlong v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallStaticLongMethodA(env, (jclass)unwrap(cls), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return v;
+}
+
+static inline float call_static_f32_a(void *cls, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jfloat v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallStaticFloatMethodA(env, (jclass)unwrap(cls), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return v;
+}
+
+static inline double call_static_f64_a(void *cls, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jdouble v;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    v = (*env)->CallStaticDoubleMethodA(env, (jclass)unwrap(cls), (jmethodID)method, args);
+    if (stash(t, env)) {
+      return 0;
+    }
+  }
+  return v;
+}
+
+static inline void *call_new_a(void *cls, void *method, const jvalue *args) {
+  JNIEnv *env;
+  jobject obj;
+  jni_thread_t *t = jni_this();
+  if (!java_enter(t, &env)) {
+    return NULL;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    jni_count_tick();
+    obj = (*env)->NewObjectA(env, (jclass)unwrap(cls), (jmethodID)method, args);
+    if (stash(t, env)) {
+      if (obj != NULL) {
+        (*env)->DeleteLocalRef(env, obj);
+      }
+      return NULL;
+    }
+  }
+  return wrap_local(env, obj);
+}
+
+/* 0-arg direct invokers */
+MOONBIT_FFI_EXPORT void jni_invoke_void_0(void *recv, void *method) { call_void_a(recv, method, NULL); }
+MOONBIT_FFI_EXPORT void *jni_invoke_obj_0(void *recv, void *method) { return call_obj_a(recv, method, NULL); }
+MOONBIT_FFI_EXPORT uint64_t jni_invoke_obj_bits_0(void *recv, void *method) { return call_obj_bits_a(recv, method, NULL); }
+MOONBIT_FFI_EXPORT int32_t jni_invoke_bool_0(void *recv, void *method) { return call_bool_a(recv, method, NULL); }
+MOONBIT_FFI_EXPORT int32_t jni_invoke_byte_0(void *recv, void *method) { return call_byte_a(recv, method, NULL); }
+MOONBIT_FFI_EXPORT int32_t jni_invoke_char_0(void *recv, void *method) { return call_char_a(recv, method, NULL); }
+MOONBIT_FFI_EXPORT int32_t jni_invoke_i16_0(void *recv, void *method) { return call_i16_a(recv, method, NULL); }
+MOONBIT_FFI_EXPORT int32_t jni_invoke_i32_0(void *recv, void *method) { return call_i32_a(recv, method, NULL); }
+MOONBIT_FFI_EXPORT int64_t jni_invoke_i64_0(void *recv, void *method) { return call_i64_a(recv, method, NULL); }
+MOONBIT_FFI_EXPORT float jni_invoke_f32_0(void *recv, void *method) { return call_f32_a(recv, method, NULL); }
+MOONBIT_FFI_EXPORT double jni_invoke_f64_0(void *recv, void *method) { return call_f64_a(recv, method, NULL); }
+
+MOONBIT_FFI_EXPORT void jni_invoke_static_void_0(void *cls, void *method) { call_static_void_a(cls, method, NULL); }
+MOONBIT_FFI_EXPORT void *jni_invoke_static_obj_0(void *cls, void *method) { return call_static_obj_a(cls, method, NULL); }
+MOONBIT_FFI_EXPORT uint64_t jni_invoke_static_obj_bits_0(void *cls, void *method) { return call_static_obj_bits_a(cls, method, NULL); }
+MOONBIT_FFI_EXPORT int32_t jni_invoke_static_bool_0(void *cls, void *method) { return call_static_bool_a(cls, method, NULL); }
+MOONBIT_FFI_EXPORT int32_t jni_invoke_static_byte_0(void *cls, void *method) { return call_static_byte_a(cls, method, NULL); }
+MOONBIT_FFI_EXPORT int32_t jni_invoke_static_char_0(void *cls, void *method) { return call_static_char_a(cls, method, NULL); }
+MOONBIT_FFI_EXPORT int32_t jni_invoke_static_i16_0(void *cls, void *method) { return call_static_i16_a(cls, method, NULL); }
+MOONBIT_FFI_EXPORT int32_t jni_invoke_static_i32_0(void *cls, void *method) { return call_static_i32_a(cls, method, NULL); }
+MOONBIT_FFI_EXPORT int64_t jni_invoke_static_i64_0(void *cls, void *method) { return call_static_i64_a(cls, method, NULL); }
+MOONBIT_FFI_EXPORT float jni_invoke_static_f32_0(void *cls, void *method) { return call_static_f32_a(cls, method, NULL); }
+MOONBIT_FFI_EXPORT double jni_invoke_static_f64_0(void *cls, void *method) { return call_static_f64_a(cls, method, NULL); }
+MOONBIT_FFI_EXPORT void *jni_invoke_new_0(void *cls, void *method) { return call_new_a(cls, method, NULL); }
+
+/* 1-arg direct invokers (stack jvalue) */
+MOONBIT_FFI_EXPORT void jni_invoke_void_i32(void *recv, void *method, int32_t a0) {
+  jvalue a = {0}; a.i = a0; call_void_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT void jni_invoke_void_i64(void *recv, void *method, int64_t a0) {
+  jvalue a = {0}; a.j = a0; call_void_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT void jni_invoke_void_f32(void *recv, void *method, float a0) {
+  jvalue a = {0}; a.f = a0; call_void_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT void jni_invoke_void_f64(void *recv, void *method, double a0) {
+  jvalue a = {0}; a.d = a0; call_void_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT void jni_invoke_void_bool(void *recv, void *method, int32_t a0) {
+  jvalue a = {0}; a.z = a0 ? JNI_TRUE : JNI_FALSE; call_void_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT void jni_invoke_void_obj(void *recv, void *method, void *a0) {
+  jvalue a = {0}; a.l = unwrap(a0); call_void_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT void *jni_invoke_obj_i32(void *recv, void *method, int32_t a0) {
+  jvalue a = {0}; a.i = a0; return call_obj_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT void *jni_invoke_obj_i64(void *recv, void *method, int64_t a0) {
+  jvalue a = {0}; a.j = a0; return call_obj_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT void *jni_invoke_obj_obj(void *recv, void *method, void *a0) {
+  jvalue a = {0}; a.l = unwrap(a0); return call_obj_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT uint64_t jni_invoke_obj_bits_i32(void *recv, void *method, int32_t a0) {
+  jvalue a = {0}; a.i = a0; return call_obj_bits_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT uint64_t jni_invoke_obj_bits_obj(void *recv, void *method, void *a0) {
+  jvalue a = {0}; a.l = unwrap(a0); return call_obj_bits_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT int32_t jni_invoke_bool_i32(void *recv, void *method, int32_t a0) {
+  jvalue a = {0}; a.i = a0; return call_bool_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT int32_t jni_invoke_bool_obj(void *recv, void *method, void *a0) {
+  jvalue a = {0}; a.l = unwrap(a0); return call_bool_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT int32_t jni_invoke_i32_i32(void *recv, void *method, int32_t a0) {
+  jvalue a = {0}; a.i = a0; return call_i32_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT int32_t jni_invoke_i32_obj(void *recv, void *method, void *a0) {
+  jvalue a = {0}; a.l = unwrap(a0); return call_i32_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT int64_t jni_invoke_i64_i32(void *recv, void *method, int32_t a0) {
+  jvalue a = {0}; a.i = a0; return call_i64_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT int64_t jni_invoke_i64_obj(void *recv, void *method, void *a0) {
+  jvalue a = {0}; a.l = unwrap(a0); return call_i64_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT float jni_invoke_f32_i32(void *recv, void *method, int32_t a0) {
+  jvalue a = {0}; a.i = a0; return call_f32_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT double jni_invoke_f64_i32(void *recv, void *method, int32_t a0) {
+  jvalue a = {0}; a.i = a0; return call_f64_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT int32_t jni_invoke_char_i32(void *recv, void *method, int32_t a0) {
+  jvalue a = {0}; a.i = a0; return call_char_a(recv, method, &a);
+}
+MOONBIT_FFI_EXPORT void *jni_invoke_new_i32(void *cls, void *method, int32_t a0) {
+  jvalue a = {0}; a.i = a0; return call_new_a(cls, method, &a);
+}
+MOONBIT_FFI_EXPORT void *jni_invoke_new_obj(void *cls, void *method, void *a0) {
+  jvalue a = {0}; a.l = unwrap(a0); return call_new_a(cls, method, &a);
+}
+MOONBIT_FFI_EXPORT void jni_invoke_static_void_i32(void *cls, void *method, int32_t a0) {
+  jvalue a = {0}; a.i = a0; call_static_void_a(cls, method, &a);
+}
+MOONBIT_FFI_EXPORT void jni_invoke_static_void_obj(void *cls, void *method, void *a0) {
+  jvalue a = {0}; a.l = unwrap(a0); call_static_void_a(cls, method, &a);
+}
+MOONBIT_FFI_EXPORT void *jni_invoke_static_obj_i32(void *cls, void *method, int32_t a0) {
+  jvalue a = {0}; a.i = a0; return call_static_obj_a(cls, method, &a);
+}
+MOONBIT_FFI_EXPORT void *jni_invoke_static_obj_obj(void *cls, void *method, void *a0) {
+  jvalue a = {0}; a.l = unwrap(a0); return call_static_obj_a(cls, method, &a);
+}
+MOONBIT_FFI_EXPORT uint64_t jni_invoke_static_obj_bits_i32(void *cls, void *method, int32_t a0) {
+  jvalue a = {0}; a.i = a0; return call_static_obj_bits_a(cls, method, &a);
+}
+MOONBIT_FFI_EXPORT uint64_t jni_invoke_static_obj_bits_obj(void *cls, void *method, void *a0) {
+  jvalue a = {0}; a.l = unwrap(a0); return call_static_obj_bits_a(cls, method, &a);
+}
+MOONBIT_FFI_EXPORT int32_t jni_invoke_static_bool_obj(void *cls, void *method, void *a0) {
+  jvalue a = {0}; a.l = unwrap(a0); return call_static_bool_a(cls, method, &a);
+}
+MOONBIT_FFI_EXPORT int32_t jni_invoke_static_i32_obj(void *cls, void *method, void *a0) {
+  jvalue a = {0}; a.l = unwrap(a0); return call_static_i32_a(cls, method, &a);
+}
                                 int32_t n, int64_t *slots) {
   JNIEnv *env;
   const jvalue *args;
@@ -2402,6 +2939,59 @@ void *jni_invoke_new(void *cls, void *method, int32_t n, void *buf) {
   (void)cls; (void)method; (void)n; (void)buf;
   jni_host_only("jni_invoke_new"); return 0;
 }
+void jni_invoke_void_0(void *recv, void *method) { (void)recv; (void)method; jni_host_only("jni_invoke_void_0"); }
+void *jni_invoke_obj_0(void *recv, void *method) { (void)recv; (void)method; jni_host_only("jni_invoke_obj_0"); return 0; }
+uint64_t jni_invoke_obj_bits_0(void *recv, void *method) { (void)recv; (void)method; jni_host_only("jni_invoke_obj_bits_0"); return 0; }
+int32_t jni_invoke_bool_0(void *recv, void *method) { (void)recv; (void)method; jni_host_only("jni_invoke_bool_0"); return 0; }
+int32_t jni_invoke_byte_0(void *recv, void *method) { (void)recv; (void)method; jni_host_only("jni_invoke_byte_0"); return 0; }
+int32_t jni_invoke_char_0(void *recv, void *method) { (void)recv; (void)method; jni_host_only("jni_invoke_char_0"); return 0; }
+int32_t jni_invoke_i16_0(void *recv, void *method) { (void)recv; (void)method; jni_host_only("jni_invoke_i16_0"); return 0; }
+int32_t jni_invoke_i32_0(void *recv, void *method) { (void)recv; (void)method; jni_host_only("jni_invoke_i32_0"); return 0; }
+int64_t jni_invoke_i64_0(void *recv, void *method) { (void)recv; (void)method; jni_host_only("jni_invoke_i64_0"); return 0; }
+float jni_invoke_f32_0(void *recv, void *method) { (void)recv; (void)method; jni_host_only("jni_invoke_f32_0"); return 0; }
+double jni_invoke_f64_0(void *recv, void *method) { (void)recv; (void)method; jni_host_only("jni_invoke_f64_0"); return 0; }
+void jni_invoke_static_void_0(void *cls, void *method) { (void)cls; (void)method; jni_host_only("jni_invoke_static_void_0"); }
+void *jni_invoke_static_obj_0(void *cls, void *method) { (void)cls; (void)method; jni_host_only("jni_invoke_static_obj_0"); return 0; }
+uint64_t jni_invoke_static_obj_bits_0(void *cls, void *method) { (void)cls; (void)method; jni_host_only("jni_invoke_static_obj_bits_0"); return 0; }
+int32_t jni_invoke_static_bool_0(void *cls, void *method) { (void)cls; (void)method; jni_host_only("jni_invoke_static_bool_0"); return 0; }
+int32_t jni_invoke_static_byte_0(void *cls, void *method) { (void)cls; (void)method; jni_host_only("jni_invoke_static_byte_0"); return 0; }
+int32_t jni_invoke_static_char_0(void *cls, void *method) { (void)cls; (void)method; jni_host_only("jni_invoke_static_char_0"); return 0; }
+int32_t jni_invoke_static_i16_0(void *cls, void *method) { (void)cls; (void)method; jni_host_only("jni_invoke_static_i16_0"); return 0; }
+int32_t jni_invoke_static_i32_0(void *cls, void *method) { (void)cls; (void)method; jni_host_only("jni_invoke_static_i32_0"); return 0; }
+int64_t jni_invoke_static_i64_0(void *cls, void *method) { (void)cls; (void)method; jni_host_only("jni_invoke_static_i64_0"); return 0; }
+float jni_invoke_static_f32_0(void *cls, void *method) { (void)cls; (void)method; jni_host_only("jni_invoke_static_f32_0"); return 0; }
+double jni_invoke_static_f64_0(void *cls, void *method) { (void)cls; (void)method; jni_host_only("jni_invoke_static_f64_0"); return 0; }
+void *jni_invoke_new_0(void *cls, void *method) { (void)cls; (void)method; jni_host_only("jni_invoke_new_0"); return 0; }
+void jni_invoke_void_i32(void *recv, void *method, int32_t a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_void_i32"); }
+void jni_invoke_void_i64(void *recv, void *method, int64_t a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_void_i64"); }
+void jni_invoke_void_f32(void *recv, void *method, float a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_void_f32"); }
+void jni_invoke_void_f64(void *recv, void *method, double a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_void_f64"); }
+void jni_invoke_void_bool(void *recv, void *method, int32_t a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_void_bool"); }
+void jni_invoke_void_obj(void *recv, void *method, void *a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_void_obj"); }
+void *jni_invoke_obj_i32(void *recv, void *method, int32_t a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_obj_i32"); return 0; }
+void *jni_invoke_obj_i64(void *recv, void *method, int64_t a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_obj_i64"); return 0; }
+void *jni_invoke_obj_obj(void *recv, void *method, void *a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_obj_obj"); return 0; }
+uint64_t jni_invoke_obj_bits_i32(void *recv, void *method, int32_t a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_obj_bits_i32"); return 0; }
+uint64_t jni_invoke_obj_bits_obj(void *recv, void *method, void *a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_obj_bits_obj"); return 0; }
+int32_t jni_invoke_bool_i32(void *recv, void *method, int32_t a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_bool_i32"); return 0; }
+int32_t jni_invoke_bool_obj(void *recv, void *method, void *a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_bool_obj"); return 0; }
+int32_t jni_invoke_i32_i32(void *recv, void *method, int32_t a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_i32_i32"); return 0; }
+int32_t jni_invoke_i32_obj(void *recv, void *method, void *a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_i32_obj"); return 0; }
+int64_t jni_invoke_i64_i32(void *recv, void *method, int32_t a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_i64_i32"); return 0; }
+int64_t jni_invoke_i64_obj(void *recv, void *method, void *a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_i64_obj"); return 0; }
+float jni_invoke_f32_i32(void *recv, void *method, int32_t a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_f32_i32"); return 0; }
+double jni_invoke_f64_i32(void *recv, void *method, int32_t a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_f64_i32"); return 0; }
+int32_t jni_invoke_char_i32(void *recv, void *method, int32_t a0) { (void)recv; (void)method; (void)a0; jni_host_only("jni_invoke_char_i32"); return 0; }
+void *jni_invoke_new_i32(void *cls, void *method, int32_t a0) { (void)cls; (void)method; (void)a0; jni_host_only("jni_invoke_new_i32"); return 0; }
+void *jni_invoke_new_obj(void *cls, void *method, void *a0) { (void)cls; (void)method; (void)a0; jni_host_only("jni_invoke_new_obj"); return 0; }
+void jni_invoke_static_void_i32(void *cls, void *method, int32_t a0) { (void)cls; (void)method; (void)a0; jni_host_only("jni_invoke_static_void_i32"); }
+void jni_invoke_static_void_obj(void *cls, void *method, void *a0) { (void)cls; (void)method; (void)a0; jni_host_only("jni_invoke_static_void_obj"); }
+void *jni_invoke_static_obj_i32(void *cls, void *method, int32_t a0) { (void)cls; (void)method; (void)a0; jni_host_only("jni_invoke_static_obj_i32"); return 0; }
+void *jni_invoke_static_obj_obj(void *cls, void *method, void *a0) { (void)cls; (void)method; (void)a0; jni_host_only("jni_invoke_static_obj_obj"); return 0; }
+uint64_t jni_invoke_static_obj_bits_i32(void *cls, void *method, int32_t a0) { (void)cls; (void)method; (void)a0; jni_host_only("jni_invoke_static_obj_bits_i32"); return 0; }
+uint64_t jni_invoke_static_obj_bits_obj(void *cls, void *method, void *a0) { (void)cls; (void)method; (void)a0; jni_host_only("jni_invoke_static_obj_bits_obj"); return 0; }
+int32_t jni_invoke_static_bool_obj(void *cls, void *method, void *a0) { (void)cls; (void)method; (void)a0; jni_host_only("jni_invoke_static_bool_obj"); return 0; }
+int32_t jni_invoke_static_i32_obj(void *cls, void *method, void *a0) { (void)cls; (void)method; (void)a0; jni_host_only("jni_invoke_static_i32_obj"); return 0; }
 void jni_invoke_nonvirtual_void(void *recv, void *cls, void *method, int32_t n, void *buf) {
   (void)recv; (void)cls; (void)method; (void)n; (void)buf;
   jni_host_only("jni_invoke_nonvirtual_void");

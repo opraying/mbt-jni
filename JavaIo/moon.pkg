@@ -8,8 +8,18 @@ import {
   "opraying/jni/JavaSecurity",
   "opraying/jni/JavaUtilStream",
   "moonbitlang/core/debug",
+  "moonbitlang/core/async/io",
 }
+
+import {
+  "moonbitlang/core/async",
+  "opraying/jni/JniHarness",
+} for "test"
 
 supported_targets = "native"
 
 warnings = "-unused_type_variable"
+
+options(
+  "allow-experimental-packages": true,
+)

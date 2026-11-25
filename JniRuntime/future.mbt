@@ -282,6 +282,10 @@ pub async fn await_suspend(call : (JObject) -> JObject? raise) -> JObject? raise
   if !is_suspended(s.first) {
     return finish_suspend(s, false)
   }
+  errdefer {
+    keepalive(s.continuation)
+    s.slot.val = None
+  }
   s.box.wait()
   finish_suspend(s, true)
 }

@@ -63,7 +63,7 @@ pub fn emit_declared(
         removed: ir.removed,
         ancestors: ir.ancestors,
       }
-      emit_ir(filtered, config, pnames, false, []) +
+      emit_ir(filtered, config, pnames, false, [], include_tap=!has_tap_on(ir)) +
       emit_forwards(index, api, ir, config, pnames) +
       emit_iteration(ir, config) +
       emit_sam(ir, config, pnames) +
@@ -251,7 +251,7 @@ fn emit_iteration(ir : ClassIr, config : TransConfig) -> String {
       buf.write_string("/// `" + b.ty + "?` (`None` for Java `null`).\n")
       buf.write_string(
         "pub fn" + clause_for([b]) + " " + ty + "::iter(self : " + full + ") -> Iter[" + b.ty +
-        "?] {\n  @JniRuntime." + helper + "(self.obj)" + conv(b) + "\n}\n\n",
+        "?] {\n  @JniRuntime." + helper + "(self.0)" + conv(b) + "\n}\n\n",
       )
     }
     _ => ()
@@ -260,11 +260,11 @@ fn emit_iteration(ir : ClassIr, config : TransConfig) -> String {
     let k = elem("java/util/Map", 0)
     let v = elem("java/util/Map", 1)
     let body = if k.path == "@JniRuntime.JObject" && v.path == "@JniRuntime.JObject" {
-      "@JniRuntime.java_map_iter2(self.obj)"
+      "@JniRuntime.java_map_iter2(self.0)"
     } else {
       let kc = if k.path == "@JniRuntime.JObject" { "p.0" } else { "p.0.map(" + k.path + "::from_jobject)" }
       let vc = if v.path == "@JniRuntime.JObject" { "p.1" } else { "p.1.map(" + v.path + "::from_jobject)" }
-      "Iter2(\n    @JniRuntime.java_map_iter2(self.obj).iter().map(fn(p) { (" + kc + ", " + vc + ") }),\n  )"
+      "Iter2(\n    @JniRuntime.java_map_iter2(self.0).iter().map(fn(p) { (" + kc + ", " + vc + ") }),\n  )"
     }
     buf.write_string("/// Iterate this `java.util.Map` as key/value pairs (`for k, v in map`),\n")
     buf.write_string("/// through `entrySet()`.\n")
@@ -667,7 +667,7 @@ fn emit_forward(
             })
             buf.write_string(
               "  let super_ : " + q + "[" + parts.join(", ") + "] = " + q +
-              "::from_jobject(self.obj)\n",
+              "::from_jobject(self.0)\n",
             )
           }
           buf.write_string(
@@ -722,9 +722,12 @@ pub fn emit_name_shell(index : ClassIndex, file : ClassFile, config : TransConfi
   let buf = StringBuilder()
   buf.write_string("/// java: " + slashes_to_dots(file.this_class) + "\n")
   buf.write_string("/// shell: name only\n")
-  let (clause, _) = gen_parts(file.this_class, ty)
-  buf.write_string("pub struct " + ty + clause + " {\n  priv obj : @JniRuntime.JObject\n}\n\n")
-  buf.write_string(emit_java_object(ty, file.this_class))
+  let (clause, full) = gen_parts(file.this_class, ty)
+  ignore(clause)
+  let has_tap = file.methods.iter().any(m => snake(m.name) == "tap" || m.name == "tap") ||
+    file.fields.iter().any(f => f.name == "tap")
+  buf.write_string("pub struct " + full + "(@JniRuntime.JObject)\n\n")
+  buf.write_string(emit_java_object(ty, file.this_class, include_tap=!has_tap))
   buf.write_string(emit_is_trait(ty, file.this_class))
   let ancestors = collect_ancestors(index, file.this_class)
   let used : Array[String] = [as_name(ty)]
@@ -756,8 +759,14 @@ fn emit_resolved(
   set_gen_index(index)
   match resolve_class(index, api, binary, config) {
     None => ""
-    Some(ir) => emit_ir(ir, config, pnames, only_named, java_names)
+    Some(ir) => emit_ir(ir, config, pnames, only_named, java_names, include_tap=!has_tap_on(ir))
   }
+}
+
+///|
+fn has_tap_on(ir : ClassIr) -> Bool {
+  ir.methods.iter().any(m => m.moon_name == "tap" || m.name == "tap") ||
+  ir.fields.iter().any(f => f.name == "tap")
 }
 
 ///|
@@ -767,6 +776,7 @@ fn emit_ir(
   pnames : ParamIndex,
   only_named : Bool,
   java_names : Array[String],
+  include_tap? : Bool = true,
 ) -> String {
   let buf = StringBuilder()
   let ty = ir.moon_name
@@ -777,9 +787,9 @@ fn emit_ir(
     write_since_api(buf, ir.since, ir.removed, config.min_sdk)
     write_docs_link(buf, ir.binary, "")
     buf.write_string("/// java: " + slashes_to_dots(ir.binary) + "\n")
-    let (clause, _) = gen_parts(ir.binary, ty)
-    buf.write_string("pub struct " + ty + clause + " {\n  priv obj : @JniRuntime.JObject\n}\n\n")
-    buf.write_string(emit_java_object(ty, ir.binary))
+    let (_, full) = gen_parts(ir.binary, ty)
+    buf.write_string("pub struct " + full + "(@JniRuntime.JObject)\n\n")
+    buf.write_string(emit_java_object(ty, ir.binary, include_tap~))
     buf.write_string(emit_is_trait(ty, ir.binary))
     let used : Array[String] = [as_name(ty)]
     let mut k = 0
@@ -820,7 +830,7 @@ fn emit_ir(
   }
   if ir.binary == "java/lang/CharSequence" {
     buf.write_string(
-      "pub impl ToCharSequence for CharSequence with to_char_sequence(self) {\n  self.obj\n}\n\n",
+      "pub impl ToCharSequence for CharSequence with to_char_sequence(self) {\n  self.0\n}\n\n",
     )
     buf.write_string("pub extend CharSequence with ToCharSequence::{to_char_sequence}\n\n")
   }
@@ -903,7 +913,7 @@ fn emit_is_trait(ty : String, owner : String) -> String {
   let witness = as_name(ty)
   let bound_name = "Is" + ty
   let (clause, full) = gen_parts(owner, ty)
-  let body = if clause == "" { "self" } else { ty + "::from_jobject(self.obj)" }
+  let body = if clause == "" { "self" } else { ty + "::from_jobject(self.0)" }
   "pub(open) trait " +
   bound_name +
   " {\n  " +
@@ -958,7 +968,7 @@ fn emit_ancestor(
     witness +
     "(self : " +
     full +
-    ") -> @JniRuntime.JObject {\n  self.obj\n}\n\n"
+    ") -> @JniRuntime.JObject {\n  self.0\n}\n\n"
   } else {
     let impl_txt = "pub impl" +
     clause +
@@ -970,7 +980,7 @@ fn emit_ancestor(
     witness +
     "(self) {\n  " +
     parent_ty +
-    "::from_jobject(self.obj)\n}\n\n"
+    "::from_jobject(self.0)\n}\n\n"
     if bring {
       impl_txt +
       "pub extend " +
@@ -1059,7 +1069,7 @@ fn emit_rich_field(
   let (gclause, gfull) = gen_parts(owner, ty)
   let fclause = if field.is_static { "" } else { gclause }
   let self_args = if field.is_static { "()" } else { "(self : " + gfull + ")" }
-  let recv = if field.is_static { "()" } else { "(self.obj)" }
+  let recv = if field.is_static { "()" } else { "(self.0)" }
   let api_check = api_guard(field.since, field.removed, config.min_sdk)
   let getter_raise = if api_check != "" { " raise @JniRuntime.JniError" } else { "" }
   write_member_docs(buf, field.since, field.removed, field.signature, config.min_sdk)
@@ -1120,7 +1130,7 @@ fn emit_rich_field(
   buf.write_string(api_check)
   if is_object_desc(field.descriptor) && is_string_desc(field.descriptor, true) {
     buf.write_string("  let held = " + string_hold("value", field.null_kind is Nullable) + "\n")
-    let call_recv = if field.is_static { "(Some(held))" } else { "(self.obj, Some(held))" }
+    let call_recv = if field.is_static { "(Some(held))" } else { "(self.0, Some(held))" }
     buf.write_string(
       "  " + cell + "." + set + call_recv + "\n  @JniRuntime.keepalive(held)\n}\n\n",
     )
@@ -1130,10 +1140,10 @@ fn emit_rich_field(
     } else {
       "Some(value.as_jobject())"
     }
-    let call_recv = if field.is_static { "(" + expr + ")" } else { "(self.obj, " + expr + ")" }
+    let call_recv = if field.is_static { "(" + expr + ")" } else { "(self.0, " + expr + ")" }
     buf.write_string("  " + cell + "." + set + call_recv + "\n}\n\n")
   } else {
-    let call_recv = if field.is_static { "(value)" } else { "(self.obj, value)" }
+    let call_recv = if field.is_static { "(value)" } else { "(self.0, value)" }
     buf.write_string("  " + cell + "." + set + call_recv + "\n}\n\n")
   }
   buf.to_string()
@@ -1245,33 +1255,83 @@ fn emit_rich_body(
   )
   buf.write_string(api_check)
   let n = desc.args.length()
-  if n == 0 {
-    buf.write_string("  let args = @JniRuntime.Args::make(0)\n")
-  } else {
-    buf.write_string("  let args = " + cell + ".borrow_args(" + n.to_string() + ")\n")
-  }
-  let mut i = 0
-  while i < n {
-    write_arg(
-      buf,
-      desc.args[i],
-      effective_param_kind(meth, i, pnames),
-      i,
-      slot_name(pnames, meth, i),
-      config,
-      pkg,
-      typing.args[i] is Some(_),
-    )
-    i = i + 1
-  }
   let strings = string_slots(desc, typing)
-  let drop = if strings.contains(true) { "  args.drop_locals()\n" } else { "" }
-  let release = if n == 0 { "" } else { drop + "  " + cell + ".release_args()\n" }
+  let ret_desc = meth.descriptor_ret(desc)
   let ret_path = match typing.ret {
     Some(b) => Some(b.path)
     None => None
   }
-  write_call(buf, cell, meth, desc, invoke, ty, config, pkg, pnames, release, raises, ret_path, strings)
+  let string_ret = ret_path is None &&
+    is_string_desc(ret_desc, false) &&
+    !is_char_seq(ret_desc)
+  let direct : (String, String)? = if n == 0 {
+    let fc = fast_invoke_0(desc.ret, meth.is_ctor, meth.is_static, string_ret)
+    let frecv = if meth.is_ctor || meth.is_static { "()" } else { "(self.0)" }
+    Some((fc, frecv))
+  } else if n == 1 && !strings[0] {
+    match fast_invoke_1(desc.ret, desc.args[0], meth.is_ctor, meth.is_static, string_ret) {
+      Some(fc) => {
+        let a0 = direct_arg_expr(
+          buf,
+          desc.args[0],
+          effective_param_kind(meth, 0, pnames),
+          slot_name(pnames, meth, 0),
+          config,
+          pkg,
+          typing.args[0] is Some(_),
+        )
+        let frecv = if meth.is_ctor || meth.is_static {
+          "(" + a0 + ")"
+        } else {
+          "(self.0, " + a0 + ")"
+        }
+        Some((fc, frecv))
+      }
+      None => None
+    }
+  } else {
+    None
+  }
+  match direct {
+    Some((fc, frecv)) =>
+      write_call(
+        buf,
+        cell,
+        meth,
+        desc,
+        invoke,
+        ty,
+        config,
+        pkg,
+        pnames,
+        "",
+        raises,
+        ret_path,
+        strings,
+        fast_call=Some(fc),
+        fast_recv=frecv,
+      )
+    None => {
+      buf.write_string("  let args = " + cell + ".borrow_args(" + n.to_string() + ")\n")
+      let mut i = 0
+      while i < n {
+        write_arg(
+          buf,
+          desc.args[i],
+          effective_param_kind(meth, i, pnames),
+          i,
+          slot_name(pnames, meth, i),
+          config,
+          pkg,
+          typing.args[i] is Some(_),
+        )
+        i = i + 1
+      }
+      let drop = if strings.contains(true) { "  args.drop_locals()\n" } else { "" }
+      let release = drop + "  " + cell + ".release_args()\n"
+      write_call(buf, cell, meth, desc, invoke, ty, config, pkg, pnames, release, raises, ret_path, strings)
+    }
+  }
   buf.write_string("}\n")
   if needs_probe(meth.since, meth.removed, config.min_sdk) {
     let reflect = "@JniRuntime.member_available(b\"" +
@@ -1692,6 +1752,70 @@ fn string_hold(expr : String, nullable : Bool) -> String {
 }
 
 ///|
+fn direct_arg_expr(
+  buf : StringBuilder,
+  ty : @JniEncode.JType,
+  kind : NullKind,
+  arg : String,
+  config : TransConfig,
+  pkg : String,
+  typed : Bool,
+) -> String {
+  match ty {
+    Object(name) =>
+      if typed {
+        if kind is Nullable {
+          buf.write_string(
+            "  let held0 = match " +
+            arg +
+            " {\n    None => @JniRuntime.null_object()\n    Some(obj) => obj.as_jobject()\n  }\n",
+          )
+          "held0"
+        } else {
+          arg + ".as_jobject()"
+        }
+      } else if name == "java/lang/CharSequence" {
+        arg + ".to_char_sequence()"
+      } else if class_trait_name(ty, config, pkg) != "" {
+        let call = as_name(config.type_name(name))
+        if kind is Nullable {
+          buf.write_string(
+            "  let held0 = match " +
+            arg +
+            " {\n    None => @JniRuntime.null_object()\n    Some(obj) => obj." +
+            call +
+            "().as_jobject()\n  }\n",
+          )
+          "held0"
+        } else {
+          arg + "." + call + "().as_jobject()"
+        }
+      } else if kind is Nullable {
+        buf.write_string(
+          "  let held0 = match " +
+          arg +
+          " {\n    None => @JniRuntime.null_object()\n    Some(obj) => obj.as_jobject()\n  }\n",
+        )
+        "held0"
+      } else {
+        arg + ".as_jobject()"
+      }
+    Array(_) =>
+      if kind is Nullable {
+        buf.write_string(
+          "  let held0 = match " +
+          arg +
+          " {\n    None => @JniRuntime.null_object()\n    Some(arr) => arr.as_jobject()\n  }\n",
+        )
+        "held0"
+      } else {
+        arg + ".as_jobject()"
+      }
+    _ => arg
+  }
+}
+
+///|
 fn write_call(
   buf : StringBuilder,
   cell : String,
@@ -1706,11 +1830,18 @@ fn write_call(
   raises : Bool,
   ret_path : String?,
   strings : Array[Bool],
+  fast_call? : String? = None,
+  fast_recv? : String = "",
 ) -> Unit {
   if meth.is_ctor {
-    buf.write_string("  let made = " + cell + ".invoke_new(args)\n")
-    buf.write_string(release)
-    ignore_holds(buf, desc, meth, pnames, strings)
+    match fast_call {
+      Some(fc) => buf.write_string("  let made = " + cell + "." + fc + fast_recv + "\n")
+      None => {
+        buf.write_string("  let made = " + cell + ".invoke_new(args)\n")
+        buf.write_string(release)
+        ignore_holds(buf, desc, meth, pnames, strings)
+      }
+    }
     if meth.checked_throws.length() > 0 {
       buf.write_string("  match made {\n")
       buf.write_string("    Some(obj) => " + ty + "::from_jobject(obj)\n")
@@ -1725,7 +1856,10 @@ fn write_call(
       buf.write_string("  }\n")
     }
   } else {
-    let recv = if meth.is_static { "(args)" } else { "(self.obj, args)" }
+    let recv = match fast_call {
+      Some(_) => fast_recv
+      None => if meth.is_static { "(args)" } else { "(self.0, args)" }
+    }
     let obj_ret = match desc.ret {
       Object(_) | Array(_) => true
       _ => false
@@ -1736,10 +1870,15 @@ fn write_call(
       !is_char_seq(ret_desc)
     if obj_ret && string_ret {
       // Copied out of a local ref: no global ref or JObject for the result.
-      let call = if meth.is_static { "invoke_static_string" } else { "invoke_string" }
+      let call = match fast_call {
+        Some(fc) => fc
+        None => if meth.is_static { "invoke_static_string" } else { "invoke_string" }
+      }
       buf.write_string("  let value = " + cell + "." + call + recv + "\n")
-      buf.write_string(release)
-      ignore_holds(buf, desc, meth, pnames, strings)
+      if fast_call is None {
+        buf.write_string(release)
+        ignore_holds(buf, desc, meth, pnames, strings)
+      }
       if meth.checked_throws.length() > 0 {
         buf.write_string("  @JniRuntime.check_jni()\n")
       }
@@ -1751,9 +1890,15 @@ fn write_call(
         buf.write_string("  value\n")
       }
     } else if obj_ret {
-      buf.write_string("  let value = " + cell + "." + invoke + recv + "\n")
-      buf.write_string(release)
-      ignore_holds(buf, desc, meth, pnames, strings)
+      let call = match fast_call {
+        Some(fc) => fc
+        None => invoke
+      }
+      buf.write_string("  let value = " + cell + "." + call + recv + "\n")
+      if fast_call is None {
+        buf.write_string(release)
+        ignore_holds(buf, desc, meth, pnames, strings)
+      }
       if meth.checked_throws.length() > 0 {
         buf.write_string("  @JniRuntime.check_jni()\n")
       }
@@ -1766,21 +1911,29 @@ fn write_call(
       buf.write_string(arms)
       buf.write_string("  }\n")
     } else {
+      let call = match fast_call {
+        Some(fc) => fc
+        None => invoke
+      }
       let is_void = match desc.ret {
         Void => true
         _ => false
       }
       if is_void {
-        buf.write_string("  " + cell + "." + invoke + recv + "\n")
-        buf.write_string(release)
-        ignore_holds(buf, desc, meth, pnames, strings)
+        buf.write_string("  " + cell + "." + call + recv + "\n")
+        if fast_call is None {
+          buf.write_string(release)
+          ignore_holds(buf, desc, meth, pnames, strings)
+        }
         if raises {
           buf.write_string("  @JniRuntime.check_jni()\n")
         }
       } else {
-        buf.write_string("  let value = " + cell + "." + invoke + recv + "\n")
-        buf.write_string(release)
-        ignore_holds(buf, desc, meth, pnames, strings)
+        buf.write_string("  let value = " + cell + "." + call + recv + "\n")
+        if fast_call is None {
+          buf.write_string(release)
+          ignore_holds(buf, desc, meth, pnames, strings)
+        }
         if raises {
           buf.write_string("  @JniRuntime.check_jni()\n")
         }

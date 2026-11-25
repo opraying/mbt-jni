@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Static ABI linter for MoonBit v0.10.20 `--target native` `extern "C"` FFI boundaries.
+// Static ABI linter for MoonBit v0.10.22 `--target native` `extern "C"` FFI boundaries.
 // Scans `.mbt` and `.c`/`.m`/`.mm` files across one or more MoonBit native repos and enforces:
 //   1. Perceus RC `#external` finalizer leak (`moonbit_make_external_object` returned as `#external`)
 //   2. Forbidden `Option[T]` / `T?` in `extern "C"` parameters or returns
@@ -8,7 +8,8 @@
 //   4. Placement boundary (`extern "C"` in `<Pkg>/typed.mbt`, `examples/`, or non-Runtime/Tools `.mbt`)
 //   5. Early-`raise` `keep_alive` UAF hazard (`check_*` / `raise` before non-`defer` `keep_alive*`)
 //   6. `#borrow(...)` / `#owned(...)` consistency on GC-managed parameters (`Bytes`, `String`,
-//      `FixedArray`, and non-`#external` RC handle types)
+//      `FixedArray`, non-`#external` RC handle types, non-`#valtype` structs), plus `#borrow`
+//      unguarded-`moonbit_decref` UAF and unused-`#owned` leak checks
 //
 // Usage:
 //   node scripts/check-c-extern-abi.mjs [--report] [--json] [<repo-dir> ...]
@@ -291,9 +292,35 @@ function analyzeCFiles(cFiles) {
       }
       if (depth !== 0) continue
       const body = clean.slice(m.index + m[0].length, i - 1)
+      const rawParams = m[2].trim()
+      const cParamNames = []
+      if (rawParams && rawParams !== "void") {
+        for (const pPart of splitTopLevel(rawParams, ",")) {
+          const pClean = pPart.replace(/\[[^\]]*\]/g, "").trim()
+          const idMatch = /([A-Za-z_][A-Za-z0-9_]*)\s*$/.exec(pClean)
+          if (idMatch) cParamNames.push(idMatch[1])
+        }
+      }
+      const unguardedDecrefParams = new Set()
+      const referencedParams = new Set()
+      for (const pName of cParamNames) {
+        const escaped = pName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+        if (new RegExp(`\\b${escaped}\\b`).test(body)) {
+          referencedParams.add(pName)
+        }
+        if (
+          new RegExp(`\\bmoonbit_decref\\s*\\(\\s*${escaped}\\s*\\)`).test(body) &&
+          !new RegExp(`\\bmoonbit_incref\\s*\\(\\s*${escaped}\\s*\\)`).test(body)
+        ) {
+          unguardedDecrefParams.add(pName)
+        }
+      }
       funcBodies.set(fnName, {
         body,
         hasDecref: body.includes("moonbit_decref"),
+        cParamNames,
+        unguardedDecrefParams,
+        referencedParams,
       })
       if (body.includes("moonbit_make_external_object")) {
         directMakers.add(fnName)
@@ -420,9 +447,10 @@ function collectMbtTypeMetadata(mbtFiles, repoRoot) {
   const rcHandleTypes = new Set()
   const suberrorTypes = new Set()
   const payloadEnumTypes = new Set()
+  const tupleStructWrappers = []
   const fileCache = new Map()
 
-  const typeDeclRe = /^[ \t]*(?:(?:priv|pub(?:\([^)]*\))?)[ \t]+)?(type|suberror|enum)[ \t]+([A-Z][A-Za-z0-9_]*)/gm
+  const typeDeclRe = /^[ \t]*(?:(?:priv|pub(?:\([^)]*\))?)[ \t]+)?(type|suberror|enum|struct)[ \t]+([A-Z][A-Za-z0-9_]*)/gm
 
   for (const f of mbtFiles) {
     const raw = readFileSync(f, "utf8")
@@ -433,7 +461,7 @@ function collectMbtTypeMetadata(mbtFiles, repoRoot) {
     const hasExtern = raw.includes("extern")
     const hasKeepAlive = raw.includes("keep_alive")
     const hasTypeDecl =
-      raw.includes("type ") || raw.includes("suberror ") || raw.includes("enum ")
+      raw.includes("type ") || raw.includes("suberror ") || raw.includes("enum ") || raw.includes("struct ")
 
     if (hasTypeDecl) {
       const typeSrc = !isGen && (hasExtern || hasKeepAlive) ? maskMbtCommentsAndStrings(raw) : raw
@@ -482,6 +510,56 @@ function collectMbtTypeMetadata(mbtFiles, repoRoot) {
           } else if (!fileExtTypes.has(name)) {
             addType(rcHandleTypes, name)
           }
+        } else if (kind === "struct") {
+          // Check preceding attributes for `#valtype`
+          let isValtype = false
+          let pEnd = lineStart - 1
+          while (pEnd >= 0) {
+            const pStart = pEnd > 0 ? typeSrc.lastIndexOf("\n", pEnd - 1) + 1 : 0
+            const pLine = typeSrc.slice(pStart, pEnd).trim()
+            if (!pLine) {
+              if (pStart === 0) break
+              pEnd = pStart - 1
+              continue
+            }
+            if (pLine.startsWith("#valtype")) {
+              isValtype = true
+              break
+            }
+            if (!pLine.startsWith("#") && !pLine.startsWith("//")) break
+            if (pStart === 0) break
+            pEnd = pStart - 1
+          }
+          if (isValtype) continue
+          const afterGeneric = restOfLine.startsWith("[")
+            ? restOfLine.replace(/^\[[^\]]*\]\s*/, "")
+            : restOfLine
+          const tupleMatch = /^\(([^)]+)\)/.exec(afterGeneric)
+          if (tupleMatch) {
+            // Single-field tuple struct unboxes globally to its inner type (multi-field is heap-allocated).
+            const tupleFields = splitTopLevel(tupleMatch[1], ",").map((s) => s.trim()).filter(Boolean)
+            if (tupleFields.length === 1) {
+              tupleStructWrappers.push({ name, pkgShort, inner: tupleFields[0] })
+            } else if (tupleFields.length > 1) {
+              addType(rcHandleTypes, name)
+            }
+          } else {
+            const braceIdx = typeSrc.indexOf("{", m.index + m[0].length)
+            if (braceIdx >= 0 && (lineEnd < 0 || braceIdx <= lineEnd)) {
+              let i = braceIdx + 1
+              let depth = 1
+              while (i < typeSrc.length && depth > 0) {
+                if (typeSrc[i] === "{") depth++
+                else if (typeSrc[i] === "}") depth--
+                i++
+              }
+              const body = typeSrc.slice(braceIdx + 1, i - 1).trim()
+              // Empty struct `{}` unboxes to Unit; non-empty named struct is heap-allocated RC object.
+              if (body.length > 0) {
+                addType(rcHandleTypes, name)
+              }
+            }
+          }
         } else if (kind === "suberror") {
           addType(suberrorTypes, name)
         } else if (kind === "enum") {
@@ -508,6 +586,28 @@ function collectMbtTypeMetadata(mbtFiles, repoRoot) {
   }
 
   for (const t of externalTypes) rcHandleTypes.delete(t)
+
+  // Propagate GC-managed status to single-field tuple structs wrapping GC-managed types.
+  let changed = true
+  while (changed) {
+    changed = false
+    for (const w of tupleStructWrappers) {
+      const qName = w.pkgShort ? `@${w.pkgShort}.${w.name}` : w.name
+      if (rcHandleTypes.has(w.name)) continue
+      const innerNorm = normalizeType(w.inner)
+      const { qualified: iq, head: ih } = parseTypeHead(innerNorm)
+      const innerIsGc =
+        GC_MANAGED_HEADS.has(ih) ||
+        rcHandleTypes.has(innerNorm) ||
+        rcHandleTypes.has(iq) ||
+        rcHandleTypes.has(ih)
+      if (innerIsGc) {
+        rcHandleTypes.add(w.name)
+        if (w.pkgShort) rcHandleTypes.add(qName)
+        changed = true
+      }
+    }
+  }
 
   // Identify explicit nullable stand-in `#external` types (`Nullable*`) that are immediately
   // unwrapped via `adopt_*` / `assume_*` into an owned RC handle type.
@@ -983,7 +1083,9 @@ function scanRepo(repoRoot) {
       }
 
       // Rules 2, 3, and 6 on parameters
-      for (const p of decl.params) {
+      const cInfo = decl.cSym ? funcBodies.get(decl.cSym) : null
+      for (let pIdx = 0; pIdx < decl.params.length; pIdx++) {
+        const p = decl.params[pIdx]
         const typeErr = classifyMemo(p.type)
         if (typeErr) {
           violations.push({
@@ -997,8 +1099,8 @@ function scanRepo(repoRoot) {
           })
         }
 
-        if (isGcMemo(p.type) && !decl.borrowed.has(p.name) && !decl.owned.has(p.name)) {
-          const cInfo = decl.cSym ? funcBodies.get(decl.cSym) : null
+        const isGc = isGcMemo(p.type)
+        if (isGc && !decl.borrowed.has(p.name) && !decl.owned.has(p.name)) {
           const looksConsuming =
             CONSUMING_NAME_RE.test(decl.fnName) ||
             (decl.cSym && CONSUMING_NAME_RE.test(decl.cSym)) ||
@@ -1014,6 +1116,29 @@ function scanRepo(repoRoot) {
               ? `GC-managed param \`${p.name} : ${p.type}\` lacks \`#borrow\`/\`#owned\` (name/C body suggests ownership transfer; add \`#owned(${p.name})\` or \`#borrow(${p.name})\`).`
               : `GC-managed param \`${p.name} : ${p.type}\` lacks \`#borrow(${p.name})\` (C receives +1 ref without \`moonbit_decref\` -> RC leak).`,
           })
+        } else if (isGc && cInfo && cInfo.cParamNames.length === decl.params.length) {
+          const cParam = cInfo.cParamNames[pIdx]
+          if (decl.borrowed.has(p.name) && cInfo.unguardedDecrefParams.has(cParam)) {
+            violations.push({
+              file: rel,
+              line: decl.line,
+              fn: decl.fnName,
+              slot: `param ${p.name}`,
+              type: p.type,
+              code: "borrowed_param_decref_uaf",
+              reason: `Param \`${p.name}\` is marked \`#borrow(${p.name})\`, but C function \`${decl.cSym}\` calls \`moonbit_decref(${cParam})\` without \`moonbit_incref\` (double-free / UAF hazard).`,
+            })
+          } else if (decl.owned.has(p.name) && !cInfo.referencedParams.has(cParam)) {
+            violations.push({
+              file: rel,
+              line: decl.line,
+              fn: decl.fnName,
+              slot: `param ${p.name}`,
+              type: p.type,
+              code: "owned_param_unused_leak",
+              reason: `Param \`${p.name}\` is marked \`#owned(${p.name})\`, but C param \`${cParam}\` is unused in \`${decl.cSym}\` (RC leak).`,
+            })
+          }
         }
       }
 

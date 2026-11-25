@@ -43,6 +43,10 @@ test "WeakRef[T] compiles and reports cleared on host without JVM" {
   let wr : @JniRuntime.WeakRef[@JniRuntime.JObject] = @JniRuntime.WeakRef::new(obj)
   assert_true(wr.is_cleared())
   assert_true(wr.get() is None)
+  let mut tapped = false
+  let ret = obj.tap(_ => tapped = true)
+  assert_true(tapped)
+  assert_true(physical_equal(ret, obj))
 }
 
 ///|
@@ -329,4 +333,55 @@ async test "all_async and any_async respect max_concurrent" {
   )
   assert_eq(first, "ok-3")
   assert_true(max_seen.val >= 1 && max_seen.val <= 2)
+}
+
+///|
+async test "run_blocking propagates cancellation under with_timeout_opt and task_group" {
+  let defer_ran = @ref.Ref(false)
+  let timed_out = @async.with_timeout_opt(15, async fn() {
+    defer {
+      defer_ran.val = true
+    }
+    @JniRuntime.run_blocking(fn() {
+      @JniRuntime.with_gil_released(fn() { @JniHarness.sleep_ms(120) })
+      42
+    })
+  })
+  assert_eq(timed_out, None)
+  assert_true(defer_ran.val)
+
+  let mut saw_timeout = false
+  try {
+    ignore(
+      @JniRuntime.with_timeout(15, async fn() {
+        @JniRuntime.run_blocking(fn() {
+          @JniRuntime.with_gil_released(fn() { @JniHarness.sleep_ms(120) })
+          99
+        })
+      }),
+    )
+  } catch {
+    e => saw_timeout = e.is_timeout()
+  }
+  assert_true(saw_timeout)
+
+  let task_defer_ran = @ref.Ref(false)
+  let task_finished_normally = @ref.Ref(false)
+  @async.with_task_group(async fn(tg) {
+    let t = tg.spawn(async fn() {
+      defer {
+        task_defer_ran.val = true
+      }
+      let v = @JniRuntime.run_blocking(fn() {
+        @JniRuntime.with_gil_released(fn() { @JniHarness.sleep_ms(120) })
+        7
+      })
+      task_finished_normally.val = true
+      v
+    })
+    @JniRuntime.sleep_ms(5)
+    t.cancel()
+  })
+  assert_true(task_defer_ran.val)
+  assert_true(!task_finished_normally.val)
 }

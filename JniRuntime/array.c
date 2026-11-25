@@ -245,6 +245,48 @@ int32_t jni_array_region(void *array_obj, int32_t kind, int32_t start,
   return 0;
 }
 
+int32_t jni_byte_array_get_one(void *array_obj, int32_t index) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jbyteArray arr;
+  jbyte value = 0;
+  if (env == NULL || array_obj == NULL || index < 0) {
+    return 0;
+  }
+  arr = (jbyteArray)peer(array_obj);
+  if (arr == NULL) {
+    return 0;
+  }
+  {
+    JNI_GIL_LEAF_SCOPE;
+    (*env)->GetByteArrayRegion(env, arr, (jsize)index, 1, &value);
+    if ((*env)->ExceptionCheck(env)) {
+      jni_capture_exception(env);
+      return 0;
+    }
+  }
+  return (int32_t)(uint8_t)value;
+}
+
+void jni_byte_array_set_one(void *array_obj, int32_t index, int32_t value) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jbyteArray arr;
+  jbyte b = (jbyte)(uint8_t)value;
+  if (env == NULL || array_obj == NULL || index < 0) {
+    return;
+  }
+  arr = (jbyteArray)peer(array_obj);
+  if (arr == NULL) {
+    return;
+  }
+  {
+    JNI_GIL_LEAF_SCOPE;
+    (*env)->SetByteArrayRegion(env, arr, (jsize)index, 1, &b);
+    if ((*env)->ExceptionCheck(env)) {
+      jni_capture_exception(env);
+    }
+  }
+}
+
 void *jni_new_object_array(void *cls, int32_t len, void *init_obj) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
   jobject arr;
@@ -453,6 +495,18 @@ int32_t jni_array_region(void *array_obj, int32_t kind, int32_t start,
   (void)len;
   (void)store;
   return -1;
+}
+
+int32_t jni_byte_array_get_one(void *array_obj, int32_t index) {
+  (void)array_obj;
+  (void)index;
+  return 0;
+}
+
+void jni_byte_array_set_one(void *array_obj, int32_t index, int32_t value) {
+  (void)array_obj;
+  (void)index;
+  (void)value;
 }
 
 void *jni_new_object_array(void *cls, int32_t len, void *init_obj) {

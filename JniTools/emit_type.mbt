@@ -24,11 +24,12 @@ pub fn emit_wrapper(
     return ""
   }
   let ty = simple_type_name(owner)
+  let (_, full) = gen_parts(owner, ty)
+  let has_tap = methods.iter().any(m => fn_name(m) == "tap" || m.name == "tap") ||
+    fields.iter().any(f => f.name == "tap")
   let buf = StringBuilder()
-  buf.write_string(
-    "pub struct " + ty + " {\n  priv obj : @JniRuntime.JObject\n}\n\n",
-  )
-  buf.write_string(emit_java_object(ty, owner))
+  buf.write_string("pub struct " + full + "(@JniRuntime.JObject)\n\n")
+  buf.write_string(emit_java_object(ty, owner, include_tap=!has_tap))
   if super_name != "" {
     buf.write_string(emit_upcast(ty, super_name))
   }
@@ -54,17 +55,28 @@ pub fn emit_wrapper(
 }
 
 ///|
-fn emit_java_object(ty : String, owner : String) -> String {
+fn emit_java_object(
+  ty : String,
+  owner : String,
+  include_tap? : Bool = true,
+) -> String {
   let (clause, full) = gen_parts(owner, ty)
   let head = "pub impl" + clause + " "
+  let java_obj_methods = if include_tap {
+    "as_jobject, from_jobject, static_class_name, tap"
+  } else {
+    "as_jobject, from_jobject, static_class_name"
+  }
   head +
   "@JniRuntime.JavaObject for " +
   full +
-  " with as_jobject(self) {\n  self.obj\n}\n\n" +
+  " with as_jobject(self) {\n  self.0\n}\n\n" +
   head +
   "@JniRuntime.JavaObject for " +
   full +
-  " with from_jobject(obj) {\n  { obj, }\n}\n\n" +
+  " with from_jobject(obj) {\n  " +
+  ty +
+  "(obj)\n}\n\n" +
   head +
   "@JniRuntime.JavaObject for " +
   full +
@@ -74,18 +86,20 @@ fn emit_java_object(ty : String, owner : String) -> String {
   head +
   "Eq for " +
   full +
-  " with equal(self, other) {\n  self.obj == other.obj\n}\n\n" +
+  " with equal(self, other) {\n  self.0 == other.0\n}\n\n" +
   head +
   "Hash for " +
   full +
-  " with hash_combine(self, hasher) {\n  hasher.combine_int(self.obj.hash())\n}\n\n" +
+  " with hash_combine(self, hasher) {\n  hasher.combine_int(self.0.hash())\n}\n\n" +
   head +
   "Show for " +
   full +
-  " with output(self, logger) {\n  logger.write_string(self.obj.to_string())\n}\n\n" +
+  " with output(self, logger) {\n  logger.write_string(self.0.to_string())\n}\n\n" +
   "pub extend " +
   ty +
-  " with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name}\n\n" +
+  " with @JniRuntime.JavaObject::{" +
+  java_obj_methods +
+  "}\n\n" +
   "pub extend " +
   ty +
   " with Eq::{equal, not_equal}\n\n" +
@@ -100,7 +114,7 @@ fn emit_java_object(ty : String, owner : String) -> String {
   full +
   " with to_repr(self) {\n  @debug.Repr::opaque_(\"" +
   ty +
-  "\", @debug.Repr::literal(self.obj.to_string()))\n}\n\n" +
+  "\", @debug.Repr::literal(self.0.to_string()))\n}\n\n" +
   "pub extend " +
   ty +
   " with @debug.Debug::{to_repr}\n\n"
@@ -131,7 +145,7 @@ fn emit_upcast(ty : String, parent : String) -> String {
   parent_ty +
   " {\n  " +
   parent_ty +
-  "::from_jobject(self.obj)\n}\n\n"
+  "::from_jobject(self.0)\n}\n\n"
 }
 
 ///|
@@ -287,7 +301,7 @@ fn emit_field_access(ty : String, owner : String, field : ClassField) -> String 
       cell +
       "." +
       access.get +
-      "(self.obj)\n}\n\n",
+      "(self.0)\n}\n\n",
     )
     buf.write_string(
       "pub fn " +
@@ -302,7 +316,7 @@ fn emit_field_access(ty : String, owner : String, field : ClassField) -> String 
       cell +
       "." +
       access.set +
-      "(self.obj, value)\n}\n\n",
+      "(self.0, value)\n}\n\n",
     )
   }
   buf.to_string()

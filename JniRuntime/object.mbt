@@ -398,6 +398,13 @@ pub(open) trait JavaObject {
   as_jobject(Self) -> JObject
   from_jobject(JObject) -> Self
   static_class_name() -> Bytes?
+  tap(Self, (Self) -> Unit) -> Self = _
+}
+
+///|
+impl JavaObject with tap(self, f) {
+  f(self)
+  self
 }
 
 ///|
@@ -416,7 +423,7 @@ pub impl JavaObject for JObject with static_class_name() {
 }
 
 ///|
-pub extend JObject with JavaObject::{as_jobject, from_jobject, static_class_name}
+pub extend JObject with JavaObject::{as_jobject, from_jobject, static_class_name, tap}
 
 ///|
 /// `IsInstanceOf` against `T::static_class_name()`. `None` when the class

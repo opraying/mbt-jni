@@ -1,12 +1,7 @@
 let m_text_view__append : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"append", b"(Ljava/lang/CharSequence;)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/TextView#append(java.lang.CharSequence)>
 pub fn[T : @JavaLang.ToCharSequence] TextView::append(self : TextView, text : T) -> Unit {
-  let args = m_text_view__append.borrow_args(1)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  m_text_view__append.invoke_void(self.obj, args)
-  m_text_view__append.release_args()
-  @JniRuntime.keepalive(held0)
+  m_text_view__append.invoke_void_obj(self.0, text.to_char_sequence())
 }
 
 let m_text_view__append_int_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"append", b"(Ljava/lang/CharSequence;II)V", false)
@@ -17,7 +12,7 @@ pub fn[T : @JavaLang.ToCharSequence] TextView::append_int_int(self : TextView, t
   args.set_obj(0, held0)
   args.set_i32(1, start)
   args.set_i32(2, end)
-  m_text_view__append_int_int.invoke_void(self.obj, args)
+  m_text_view__append_int_int.invoke_void(self.0, args)
   m_text_view__append_int_int.release_args()
   @JniRuntime.keepalive(held0)
 }
@@ -25,8 +20,7 @@ pub fn[T : @JavaLang.ToCharSequence] TextView::append_int_int(self : TextView, t
 let m_text_view__auto_size_max_text_size : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"getAutoSizeMaxTextSize", b"()I", false)
 /// Docs: <https://developer.android.com/reference/android/widget/TextView#getAutoSizeMaxTextSize()>
 pub fn TextView::auto_size_max_text_size(self : TextView) -> Int {
-  let args = @JniRuntime.Args::make(0)
-  let value = m_text_view__auto_size_max_text_size.invoke_i32(self.obj, args)
+  let value = m_text_view__auto_size_max_text_size.invoke_i32_0(self.0)
   value
 }
 
@@ -36,19 +30,14 @@ pub fn TextView::measure(self : TextView, width_measure_spec : Int, height_measu
   let args = m_text_view__measure.borrow_args(2)
   args.set_i32(0, width_measure_spec)
   args.set_i32(1, height_measure_spec)
-  m_text_view__measure.invoke_void(self.obj, args)
+  m_text_view__measure.invoke_void(self.0, args)
   m_text_view__measure.release_args()
 }
 
 let m_text_view__new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"<init>", b"(Landroid/content/Context;)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/TextView#TextView(android.content.Context)>
 pub fn[T : @AndroidContent.IsContext] TextView::new(context : T) -> TextView {
-  let args = m_text_view__new.borrow_args(1)
-  let held0 = context.as_context().as_jobject()
-  args.set_obj(0, held0)
-  let made = m_text_view__new.invoke_new(args)
-  m_text_view__new.release_args()
-  @JniRuntime.keepalive(held0)
+  let made = m_text_view__new.invoke_new_obj(context.as_context().as_jobject())
   match made {
     Some(obj) => TextView::from_jobject(obj)
     None => {
@@ -136,21 +125,13 @@ pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] TextVie
 let m_text_view__set_text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"setText", b"(Ljava/lang/CharSequence;)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/TextView#setText(java.lang.CharSequence)>
 pub fn[T : @JavaLang.ToCharSequence] TextView::set_text(self : TextView, text : T) -> Unit {
-  let args = m_text_view__set_text.borrow_args(1)
-  let held0 = text.to_char_sequence()
-  args.set_obj(0, held0)
-  m_text_view__set_text.invoke_void(self.obj, args)
-  m_text_view__set_text.release_args()
-  @JniRuntime.keepalive(held0)
+  m_text_view__set_text.invoke_void_obj(self.0, text.to_char_sequence())
 }
 
 let m_text_view__set_text_appearance : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"setTextAppearance", b"(I)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/TextView#setTextAppearance(int)>
 pub fn TextView::set_text_appearance(self : TextView, res_id : Int) -> Unit {
-  let args = m_text_view__set_text_appearance.borrow_args(1)
-  args.set_i32(0, res_id)
-  m_text_view__set_text_appearance.invoke_void(self.obj, args)
-  m_text_view__set_text_appearance.release_args()
+  m_text_view__set_text_appearance.invoke_void_i32(self.0, res_id)
 }
 
 let m_text_view__set_text_appearance_context_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"setTextAppearance", b"(Landroid/content/Context;I)V", false)
@@ -160,7 +141,7 @@ pub fn[T : @AndroidContent.IsContext] TextView::set_text_appearance_context_int(
   let held0 = context.as_context().as_jobject()
   args.set_obj(0, held0)
   args.set_i32(1, res_id)
-  m_text_view__set_text_appearance_context_int.invoke_void(self.obj, args)
+  m_text_view__set_text_appearance_context_int.invoke_void(self.0, args)
   m_text_view__set_text_appearance_context_int.release_args()
   @JniRuntime.keepalive(held0)
 }
@@ -173,7 +154,7 @@ pub fn TextView::set_text_array_char_int_int(self : TextView, text : @JniRuntime
   args.set_obj(0, held0)
   args.set_i32(1, start)
   args.set_i32(2, len)
-  m_text_view__set_text_array_char_int_int.invoke_void(self.obj, args)
+  m_text_view__set_text_array_char_int_int.invoke_void(self.0, args)
   m_text_view__set_text_array_char_int_int.release_args()
   @JniRuntime.keepalive(held0)
 }
@@ -186,7 +167,7 @@ pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextView_BufferType] TextView::set_
   args.set_obj(0, held0)
   let held1 = type_.as_text_view_buffer_type().as_jobject()
   args.set_obj(1, held1)
-  m_text_view__set_text_buffer_type.invoke_void(self.obj, args)
+  m_text_view__set_text_buffer_type.invoke_void(self.0, args)
   m_text_view__set_text_buffer_type.release_args()
   @JniRuntime.keepalive(held0)
   @JniRuntime.keepalive(held1)
@@ -195,30 +176,19 @@ pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextView_BufferType] TextView::set_
 let m_text_view__set_text_color : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"setTextColor", b"(I)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/TextView#setTextColor(int)>
 pub fn TextView::set_text_color(self : TextView, color : Int) -> Unit {
-  let args = m_text_view__set_text_color.borrow_args(1)
-  args.set_i32(0, color)
-  m_text_view__set_text_color.invoke_void(self.obj, args)
-  m_text_view__set_text_color.release_args()
+  m_text_view__set_text_color.invoke_void_i32(self.0, color)
 }
 
 let m_text_view__set_text_color_color_state_list : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"setTextColor", b"(Landroid/content/res/ColorStateList;)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/TextView#setTextColor(android.content.res.ColorStateList)>
 pub fn[T : @AndroidContentRes.IsColorStateList] TextView::set_text_color_color_state_list(self : TextView, colors : T) -> Unit {
-  let args = m_text_view__set_text_color_color_state_list.borrow_args(1)
-  let held0 = colors.as_color_state_list().as_jobject()
-  args.set_obj(0, held0)
-  m_text_view__set_text_color_color_state_list.invoke_void(self.obj, args)
-  m_text_view__set_text_color_color_state_list.release_args()
-  @JniRuntime.keepalive(held0)
+  m_text_view__set_text_color_color_state_list.invoke_void_obj(self.0, colors.as_color_state_list().as_jobject())
 }
 
 let m_text_view__set_text_int : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"setText", b"(I)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/TextView#setText(int)>
 pub fn TextView::set_text_int(self : TextView, resid : Int) -> Unit {
-  let args = m_text_view__set_text_int.borrow_args(1)
-  args.set_i32(0, resid)
-  m_text_view__set_text_int.invoke_void(self.obj, args)
-  m_text_view__set_text_int.release_args()
+  m_text_view__set_text_int.invoke_void_i32(self.0, resid)
 }
 
 let m_text_view__set_text_int_buffer_type : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"setText", b"(ILandroid/widget/TextView$BufferType;)V", false)
@@ -228,7 +198,7 @@ pub fn[T : IsTextView_BufferType] TextView::set_text_int_buffer_type(self : Text
   args.set_i32(0, resid)
   let held1 = type_.as_text_view_buffer_type().as_jobject()
   args.set_obj(1, held1)
-  m_text_view__set_text_int_buffer_type.invoke_void(self.obj, args)
+  m_text_view__set_text_int_buffer_type.invoke_void(self.0, args)
   m_text_view__set_text_int_buffer_type.release_args()
   @JniRuntime.keepalive(held1)
 }
@@ -236,10 +206,7 @@ pub fn[T : IsTextView_BufferType] TextView::set_text_int_buffer_type(self : Text
 let m_text_view__set_text_size : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"setTextSize", b"(F)V", false)
 /// Docs: <https://developer.android.com/reference/android/widget/TextView#setTextSize(float)>
 pub fn TextView::set_text_size(self : TextView, size : Float) -> Unit {
-  let args = m_text_view__set_text_size.borrow_args(1)
-  args.set_f32(0, size)
-  m_text_view__set_text_size.invoke_void(self.obj, args)
-  m_text_view__set_text_size.release_args()
+  m_text_view__set_text_size.invoke_void_f32(self.0, size)
 }
 
 let m_text_view__set_text_size_int_float : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"setTextSize", b"(IF)V", false)
@@ -248,15 +215,14 @@ pub fn TextView::set_text_size_int_float(self : TextView, unit : Int, size : Flo
   let args = m_text_view__set_text_size_int_float.borrow_args(2)
   args.set_i32(0, unit)
   args.set_f32(1, size)
-  m_text_view__set_text_size_int_float.invoke_void(self.obj, args)
+  m_text_view__set_text_size_int_float.invoke_void(self.0, args)
   m_text_view__set_text_size_int_float.release_args()
 }
 
 let m_text_view__text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/widget/TextView", b"getText", b"()Ljava/lang/CharSequence;", false)
 /// Docs: <https://developer.android.com/reference/android/widget/TextView#getText()>
 pub fn TextView::text(self : TextView) -> @JavaLang.CharSequence? {
-  let args = @JniRuntime.Args::make(0)
-  let value = m_text_view__text.invoke_obj(self.obj, args)
+  let value = m_text_view__text.invoke_obj_0(self.0)
   match value {
     None => None
     Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
@@ -268,8 +234,7 @@ let m_text_view__use_bounds_for_width : @JniRuntime.MemberCell = @JniRuntime.Mem
 /// Docs: <https://developer.android.com/reference/android/widget/TextView#getUseBoundsForWidth()>
 pub fn TextView::use_bounds_for_width(self : TextView) -> Bool raise @JniRuntime.JniError {
   @JniRuntime.require_api(35)
-  let args = @JniRuntime.Args::make(0)
-  let value = m_text_view__use_bounds_for_width.invoke_bool(self.obj, args)
+  let value = m_text_view__use_bounds_for_width.invoke_bool_0(self.0)
   value
 }
 pub fn TextView::use_bounds_for_width_available() -> Bool {

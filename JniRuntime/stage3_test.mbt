@@ -19,7 +19,13 @@ test "primitive array ArrayView and BytesView constructors typecheck cleanly and
   let check_sigs = fn() raise @JniRuntime.JniError {
     ignore(@JniRuntime.JByteArray::from_bytes_view(slice))
     let arr = @JniRuntime.JByteArray::of_bytes(slice)
+    arr[0] = b'\x7f'
+    ignore(arr[0])
     ignore(arr.to_bytes_checked())
+    match @JniRuntime.DirectBuffer::from_bytes_view(slice) {
+      Some(b) => ignore(b.write_bytes_view(0, slice))
+      None => ()
+    }
     ignore(@JniRuntime.JIntArray::of([1, 2, 3][:]))
     ignore(@JniRuntime.JLongArray::of([10L, 20L][:]))
     ignore(@JniRuntime.JFloatArray::of([(1.0 : Float)][:]))
@@ -29,7 +35,17 @@ test "primitive array ArrayView and BytesView constructors typecheck cleanly and
   ignore(check_sigs)
   if @JniRuntime.is_android() {
     let arr = @JniRuntime.JByteArray::of_bytes(slice)
-    assert_eq(arr.to_bytes_checked(), b"\x01\x02")
+    assert_eq(arr[0], b'\x01')
+    assert_eq(arr[1], b'\x02')
+    arr[1] = b'\xfe'
+    assert_eq(arr[1], b'\xfe')
+    assert_eq(arr.to_bytes_checked(), b"\x01\xfe")
+    let buf = @JniRuntime.DirectBuffer::from_bytes_view(bytes[1:4]).unwrap()
+    assert_eq(buf.to_bytes(), Some(b"\x01\x02\x03"))
+    assert_true(buf.write_bytes_view(1, bytes[2:4]))
+    assert_eq(buf.to_bytes(), Some(b"\x01\x02\x03"))
+    assert_true(buf.write_bytes_view(0, b"xyzw"[1:3]))
+    assert_eq(buf.to_bytes(), Some(b"yz\x03"))
   }
 }
 

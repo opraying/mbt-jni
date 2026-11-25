@@ -616,11 +616,11 @@ fn emit_super_bridge(
   }
   match desc.ret {
     Void => {
-      buf.write_string("  " + cell + "." + inv + "(self.obj, super_cls, args)\n")
+      buf.write_string("  " + cell + "." + inv + "(self.0, super_cls, args)\n")
       finish()
     }
     Object(name) if name == "java/lang/String" => {
-      buf.write_string("  let value = " + cell + "." + inv + "(self.obj, super_cls, args)\n")
+      buf.write_string("  let value = " + cell + "." + inv + "(self.0, super_cls, args)\n")
       finish()
       if meth.ret_null is NonNull {
         buf.write_string(
@@ -631,14 +631,14 @@ fn emit_super_bridge(
       }
     }
     Object(_) | Array(_) => {
-      buf.write_string("  let value = " + cell + "." + inv + "(self.obj, super_cls, args)\n")
+      buf.write_string("  let value = " + cell + "." + inv + "(self.0, super_cls, args)\n")
       finish()
       buf.write_string("  match value {\n")
       buf.write_string(object_match(ret_desc, meth.ret_null, config, pkg, "    "))
       buf.write_string("  }\n")
     }
     _ => {
-      buf.write_string("  let value = " + cell + "." + inv + "(self.obj, super_cls, args)\n")
+      buf.write_string("  let value = " + cell + "." + inv + "(self.0, super_cls, args)\n")
       finish()
       buf.write_string("  value\n")
     }

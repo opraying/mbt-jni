@@ -71,7 +71,7 @@ Inner classes map `$` to `_` in MoonBit (`LinearLayout$LayoutParams` → `Linear
 
 ## MoonBit idioms on generated wrappers
 
-- Every wrapper is `pub struct T { priv obj : @JniRuntime.JObject }`; `as_jobject()` / `T::from_jobject` are the escape hatches.
+- Every wrapper is an unboxed single-field tuple struct `pub struct T(@JniRuntime.JObject)`; `as_jobject()` / `T::from_jobject` are the escape hatches, and `tap` is included from `JavaObject` unless the class declares a `tap` member.
 - `Eq` / `Hash` are Java identity (`IsSameObject`, `identityHashCode`); `Show` is `toString()`; `@debug.Debug` prints `<T: toString()>` so `assert_eq` and `debug_inspect` work. Every generated `moon.pkg` imports `moonbitlang/core/debug` (a Java class can itself be named `Debug`).
 - A class that is (or extends) `java.lang.Iterable`, `java.util.Iterator` or `java.util.Enumeration` gets `iter() -> Iter[E?]` (the element type substituted through the supertypes; `@JniRuntime.JObject` when erased); a `java.util.Map` gets `iter2() -> Iter2[K?, V?]`, so `for x in list.iter()` and `for k, v in map` work. Both go through `JniRuntime` interface cells, one JNI call per step. Skipped when a Java method already maps to that name.
 - Fields: `get_x` / `set_x`, but `final` fields get no setter (JNI writes to a final field are undefined and CheckJNI rejects them; removed 1,499 platform setters such as `Boolean::set_true`). Enum constants and Kotlin `Companion` / `INSTANCE` singletons are never null: their getters return `T`, not `T?` (`Bitmap_Config::get_argb_8888() -> Bitmap_Config`).
@@ -95,7 +95,7 @@ Type parameters come from the class and method `Signature` attributes. The
 rules only ever add precision over the erased form; anything without a sound
 MoonBit spelling degrades to what the descriptor alone would give.
 
-- **Classes**: `ArrayList<E>` becomes `pub struct ArrayList[E] { priv obj }`
+- **Classes**: `ArrayList<E>` becomes `pub struct ArrayList[E](@JniRuntime.JObject)`
   (a phantom parameter; generated `moon.pkg` files set
   `warnings = "-unused_type_variable"`). All impls are `impl[E] … for ArrayList[E]`.
   Java names of one or two upper-case letters/digits are kept (`E`, `K`, `V`, `T1`),
@@ -125,7 +125,7 @@ MoonBit spelling degrades to what the descriptor alone would give.
   `HashMap[K, V]::put(K, V) -> V?` and `Spinner::set_adapter[T : IsSpinnerAdapter]` (from
   `AdapterView<SpinnerAdapter>`). A variable bound to a concrete non-generic class stays a witness
   so subclasses are accepted; the forward narrows it with `as_x()` before calling the typed parent
-  (`let parent : Enum[Thread_State] = Enum::from_jobject(self.obj)`).
+  (`let parent : Enum[Thread_State] = Enum::from_jobject(self.0)`).
 - **Not typed**: fields (descriptor type with erased arguments), bounded variables (`<T extends View>`
   keeps the `View` erasure), SAM `implement` callbacks for methods with their own variables, and
   anything whose `Signature` fails to parse (falls back to the descriptor).
@@ -135,9 +135,9 @@ MoonBit spelling degrades to what the descriptor alone would give.
 
 ## `keepalive` RC safety
 
-Generated calls pack object arguments into `@JniRuntime.Args` (`FixedArray[Int64]`) as raw `jobject` pointer bits. A raw pointer inside `FixedArray[Int64]` is not a GC root, and `ignore(x)` inlines away under `--release`, which would let Perceus drop a temporary `JObject` (calling `DeleteGlobalRef`) before `Call*MethodA` executes.
+Generated calls with 2+ arguments (or `String`/unlisted 1-arg signatures) pack object arguments into `@JniRuntime.Args` (`FixedArray[Int64]`) as raw `jobject` pointer bits. A raw pointer inside `FixedArray[Int64]` is not a GC root, and `ignore(x)` inlines away under `--release`, which would let Perceus drop a temporary `JObject` (calling `DeleteGlobalRef`) before `Call*MethodA` executes.
 
-Therefore, generated code calls `@JniRuntime.keepalive(held)` — a `#borrow` C extern the optimizer cannot eliminate — immediately **after** every JNI invoke that passes object arguments via `Args`.
+Therefore, generated code calls `@JniRuntime.keepalive(held)` — a `#borrow` C extern the optimizer cannot eliminate — immediately **after** every JNI invoke that passes object arguments via `Args`. 0-arg and fast 1-arg calls bypass `Args` completely via direct `MemberCell::invoke_*_0` / `invoke_*` trampolines (stack `jvalue` in C, `#borrow` on `JObject`).
 
 `String` parameters are the exception: `args.set_string(i, s)` stores a JNI *local* ref made from the MoonBit string and flags the slot, and `args.drop_locals()` (emitted before `release_args()`) deletes the flagged locals. No `JObject` exists, so there is nothing to keep alive and no global ref or finalizer per call. A `String` return (not `CharSequence`) goes through `invoke_string` / `invoke_static_string`, which copy the characters out of the returned local ref and delete it. This halves the cost of a 16-char `String` argument or return (about 210 ns to about 110 ns on an API 35 emulator; BUILD.md "Runtime overhead").
 

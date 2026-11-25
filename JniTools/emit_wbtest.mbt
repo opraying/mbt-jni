@@ -10,9 +10,9 @@ test "setText stays void" {
   }).unwrap()
   assert_true(src.contains("pub fn TextView::set_text(self : TextView, arg0 : @JniRuntime.JObject) -> Unit {"))
   assert_true(src.contains("let m_text_view_set_text : @JniRuntime.MemberCell"))
-  assert_true(src.contains("m_text_view_set_text.borrow_args(1)"))
-  assert_true(src.contains("m_text_view_set_text.invoke_void(self.obj, args)"))
-  assert_true(src.contains("m_text_view_set_text.release_args()"))
+  assert_true(src.contains("m_text_view_set_text.invoke_void_obj(self.0, arg0)"))
+  assert_true(!(src.contains("borrow_args")))
+  assert_true(!(src.contains("release_args")))
   assert_true(!(src.contains("raise")))
   assert_true(!(src.contains("JniEnv")))
 }
@@ -28,9 +28,9 @@ test "constructor is optional and static keeps the java type" {
     checked_throws: [],
   }).unwrap()
   assert_true(ctor.contains("pub fn TextView::new(arg0 : @JniRuntime.JObject) -> TextView? {"))
-  assert_true(ctor.contains("let made = m_text_view_new.invoke_new(args)"))
-  assert_true(ctor.contains("m_text_view_new.release_args()"))
-  assert_true(ctor.contains("Some(TextView::{ obj })"))
+  assert_true(ctor.contains("let made = m_text_view_new.invoke_new_obj(arg0)"))
+  assert_true(!(ctor.contains("release_args")))
+  assert_true(ctor.contains("Some(TextView(obj))"))
   let stat = emit_method({
     owner: "java/lang/System",
     name: "nanoTime",
@@ -40,10 +40,22 @@ test "constructor is optional and static keeps the java type" {
     checked_throws: [],
   }).unwrap()
   assert_true(stat.contains("pub fn System::nano_time() -> Int64 {"))
-  assert_true(stat.contains("Args::make(0)"))
-  assert_true(stat.contains("m_system_nano_time.invoke_static_i64(args)"))
+  assert_true(!(stat.contains("Args::make")))
+  assert_true(stat.contains("m_system_nano_time.invoke_static_i64_0()"))
   assert_true(!(stat.contains("borrow_args")))
   assert_true(!(stat.contains("raise")))
+
+  let multi = emit_method({
+    owner: "android/view/View",
+    name: "measure",
+    descriptor: "(II)V",
+    is_ctor: false,
+    is_static: false,
+    checked_throws: [],
+  }).unwrap()
+  assert_true(multi.contains("m_view_measure.borrow_args(2)"))
+  assert_true(multi.contains("m_view_measure.invoke_void(self.0, args)"))
+  assert_true(multi.contains("m_view_measure.release_args()"))
 }
 
 ///|

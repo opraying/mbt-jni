@@ -43,10 +43,65 @@ fn emit_body(meth : MethodIr, desc : @JniEncode.MethodDesc, invoke : String) -> 
     ret_ty(meth, desc, ty) +
     " {\n",
   )
-  write_args(buf, desc, cell)
-  write_invoke(buf, meth, desc, invoke, ty, cell)
+  let n = desc.args.length()
+  let direct : String? = if n == 0 {
+    Some(fast_invoke_0(desc.ret, meth.is_ctor, meth.is_static, false))
+  } else if n == 1 {
+    fast_invoke_1(desc.ret, desc.args[0], meth.is_ctor, meth.is_static, false)
+  } else {
+    None
+  }
+  match direct {
+    Some(fast_call) =>
+      write_fast_invoke(buf, meth, desc, fast_call, ty, cell, n)
+    None => {
+      write_args(buf, desc, cell)
+      write_invoke(buf, meth, desc, invoke, ty, cell)
+    }
+  }
   buf.write_string("}\n")
   buf.to_string()
+}
+
+///|
+fn write_fast_invoke(
+  buf : StringBuilder,
+  meth : MethodIr,
+  desc : @JniEncode.MethodDesc,
+  fast_call : String,
+  ty : String,
+  cell : String,
+  n : Int,
+) -> Unit {
+  let arg_list = if n == 0 {
+    if meth.is_ctor || meth.is_static { "()" } else { "(self.0)" }
+  } else {
+    if meth.is_ctor || meth.is_static { "(arg0)" } else { "(self.0, arg0)" }
+  }
+  if meth.is_ctor {
+    buf.write_string("  let made = " + cell + "." + fast_call + arg_list + "\n")
+    if must_raise(meth) {
+      buf.write_string("  match made {\n")
+      buf.write_string("    Some(obj) => " + ty + "(obj)\n")
+      buf.write_string("    None => { @JniRuntime.check_jni()\n")
+      buf.write_string("      raise @JniRuntime.Missing }\n")
+      buf.write_string("  }\n")
+    } else {
+      buf.write_string("  match made {\n")
+      buf.write_string("    None => None\n")
+      buf.write_string("    Some(obj) => Some(" + ty + "(obj))\n")
+      buf.write_string("  }\n")
+    }
+  } else if must_raise(meth) && !(desc.ret is Void) {
+    buf.write_string("  let value = " + cell + "." + fast_call + arg_list + "\n")
+    buf.write_string("  @JniRuntime.check_jni()\n")
+    buf.write_string("  value\n")
+  } else {
+    buf.write_string("  " + cell + "." + fast_call + arg_list + "\n")
+    if must_raise(meth) {
+      buf.write_string("  @JniRuntime.check_jni()\n")
+    }
+  }
 }
 
 ///|
@@ -73,18 +128,18 @@ fn write_invoke(
     buf.write_string(release)
     if must_raise(meth) {
       buf.write_string("  match made {\n")
-      buf.write_string("    Some(obj) => " + ty + "::{ obj }\n")
+      buf.write_string("    Some(obj) => " + ty + "(obj)\n")
       buf.write_string("    None => { @JniRuntime.check_jni()\n")
       buf.write_string("      raise @JniRuntime.Missing }\n")
       buf.write_string("  }\n")
     } else {
       buf.write_string("  match made {\n")
       buf.write_string("    None => None\n")
-      buf.write_string("    Some(obj) => Some(" + ty + "::{ obj })\n")
+      buf.write_string("    Some(obj) => Some(" + ty + "(obj))\n")
       buf.write_string("  }\n")
     }
   } else if must_raise(meth) && !(desc.ret is Void) {
-    let recv = if meth.is_static { "(args)" } else { "(self.obj, args)" }
+    let recv = if meth.is_static { "(args)" } else { "(self.0, args)" }
     buf.write_string("  let value = " + cell + "." + invoke + recv + "\n")
     buf.write_string(release)
     buf.write_string("  @JniRuntime.check_jni()\n")
@@ -96,7 +151,7 @@ fn write_invoke(
       buf.write_string("  @JniRuntime.check_jni()\n")
     }
   } else {
-    buf.write_string("  " + cell + "." + invoke + "(self.obj, args)\n")
+    buf.write_string("  " + cell + "." + invoke + "(self.0, args)\n")
     buf.write_string(release)
     if must_raise(meth) {
       buf.write_string("  @JniRuntime.check_jni()\n")

@@ -209,6 +209,9 @@ pub async fn[T] run_blocking(
 ) -> T raise JniError {
   let box = CallBox::new()
   let slot : @ref.Ref[Result[T, JniError]?] = @ref.Ref(None)
+  errdefer {
+    slot.val = None
+  }
   jni_async_spawn_box(
     fn(call) { call() },
     fn() {
@@ -218,17 +221,13 @@ pub async fn[T] run_blocking(
     box,
   )
   box.wait() catch {
-    e => {
-      if @async.is_being_cancelled() {
-        @async.pause()
-        raise JniError::cancelled()
+    e =>
+      if slot.val is None {
+        match e {
+          Exception(ex) => raise Exception(ex)
+          _ => raise Missing
+        }
       }
-      match e {
-        Exception(ex) => raise Exception(ex)
-        Missing => raise Missing
-        _ => raise Missing
-      }
-    }
   }
   match slot.val {
     Some(Ok(v)) => v

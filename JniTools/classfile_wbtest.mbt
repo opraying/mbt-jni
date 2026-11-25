@@ -146,7 +146,7 @@ test "parse demo.Consts fields and constants" {
       assert_true(src.contains("Consts::get_shared() -> Int"))
       assert_true(src.contains("Consts::as_object(self : Consts) -> Object"))
       assert_true(src.contains("Consts::as_runnable(self : Consts) -> Runnable"))
-      assert_true(src.contains("from_jobject(self.obj)"))
+      assert_true(src.contains("from_jobject(self.0)"))
       assert_true(!(src.contains("as_object(self : Consts) -> Object {\n  jni")))
     }
   }

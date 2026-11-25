@@ -396,6 +396,28 @@ pub fn Statement::bind(
 }
 
 ///|
+/// Bind a `BytesView` blob parameter (1-indexed) directly without copying
+/// into an intermediate `Bytes`.
+pub fn Statement::bind_blob_view(
+  self : Statement,
+  index : Int,
+  value : BytesView,
+) -> Unit raise @JniRuntime.JniError {
+  if !@JniRuntime.is_android() {
+    raise @JniRuntime.JniError::unavailable()
+  }
+  let arr = match @JniRuntime.JByteArray::from_bytes_view(value) {
+    Some(a) => a
+    None => {
+      @JniRuntime.check_jni()
+      raise @JniRuntime.Missing
+    }
+  }
+  self.stmt.bind_blob(index, arr)
+  @JniRuntime.check_jni()
+}
+
+///|
 /// Clear all bound parameters on this statement.
 pub fn Statement::clear_bindings(
   self : Statement,

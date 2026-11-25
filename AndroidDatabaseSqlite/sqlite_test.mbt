@@ -176,5 +176,13 @@ test "Database and Statement helpers fail safely with unavailable on host" {
       checks = checks + 1
     }
   }
-  assert_eq(checks, 15)
+  try {
+    stmt.bind_blob_view(1, b"\x00\x01\x02\x03"[1:3])
+  } catch {
+    e => {
+      assert_true(e.is_unavailable())
+      checks = checks + 1
+    }
+  }
+  assert_eq(checks, 16)
 }
