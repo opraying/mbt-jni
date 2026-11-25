@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: higher-order
+
+///|
 fn system_bars_appearance_flags(
   light_status_bar : Bool,
   light_nav_bar : Bool,

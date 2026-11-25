@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: raii-async
+
+///|
 /// Read plain text from the system clipboard, or `None` if empty / unavailable.
 pub fn[C : IsContext] clipboard_text(
   ctx : C,

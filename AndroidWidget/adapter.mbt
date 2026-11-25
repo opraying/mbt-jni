@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: higher-order
+
+///|
 /// The process-wide `MbtAdapter`. `getView`'s convert view may be absent;
 /// the parent is the `ViewGroup` Java passes in.
 pub fn base_adapter(

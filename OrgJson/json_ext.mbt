@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: sum-view
+
+///|
 /// Algebraic view over an `org.json.JSONObject` / `org.json.JSONArray` entry.
 #derive(Eq, Debug)
 pub(all) enum JsonView {

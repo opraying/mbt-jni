@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: builder-values
+
+///|
 /// True when Android's global `"animator_duration_scale"` setting is `0.0`.
 /// Falls back to `false` when the setting is unset (`1.0` default).
 pub fn[C : @AndroidContent.IsContext] is_reduce_motion_enabled(

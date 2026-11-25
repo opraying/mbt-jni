@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: builder-values
+
+///|
 fn rgba_expected_byte_len(width : Int, height : Int) -> Int? {
   if width <= 0 || height <= 0 {
     return None

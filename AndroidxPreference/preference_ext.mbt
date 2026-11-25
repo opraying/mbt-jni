@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: builder-values
+
+///|
 /// Return the default `SharedPreferences` instance via AndroidX `PreferenceManager`,
 /// raising `JniError::unavailable()` cleanly on host.
 pub fn[C : @AndroidContent.IsContext] PreferenceManager::default_preferences(

@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: builder-values
+
+///|
 /// Add `child` (any `IsView` subtype) to this `ViewGroup` without calling `.as_view()`.
 /// Safe no-op on non-Android hosts without a JVM.
 pub fn[V : IsView] ViewGroup::add_view_typed(

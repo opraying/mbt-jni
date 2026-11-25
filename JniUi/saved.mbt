@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: builder-values
+
+///|
 priv enum Slot {
   Str(String, @ref.Ref[String])
   Int(String, @ref.Ref[Int])

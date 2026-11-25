@@ -41,6 +41,9 @@ echo "==> 1. tree integrity check"
 echo "==> 1b. C extern ABI check"
 node scripts/check-c-extern-abi.mjs || fail=1
 
+echo "==> 1c. MoonBit idiom & overlay ratchet check"
+node scripts/check-mbt-idioms.mjs || fail=1
+
 echo "==> 2. host unit tests (JniEncode, JniTools, JniRuntime)"
 ./scripts/jni-build.sh test || fail=1
 

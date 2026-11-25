@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: higher-order
+
+///|
 fn noop_life(_activity : Activity) -> Unit {
   ()
 }

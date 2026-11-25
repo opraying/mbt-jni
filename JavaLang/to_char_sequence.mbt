@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: stdlib-traits
+
+///|
 /// A Java `CharSequence` parameter. `String` allocates the JNI string;
 /// a `CharSequence` wrapper passes its existing reference.
 pub trait ToCharSequence {

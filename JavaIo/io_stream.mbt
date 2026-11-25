@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: stdlib-traits
+
+///|
 /// Async `@io.BinaryReader` adapter over a Java `java.io.InputStream`.
 ///
 /// Each `raw_read_impl` call offloads `InputStream.read(byte[], int, int)` onto

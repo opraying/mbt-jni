@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: raii-async
+
+///|
 fn read_stream_all_bytes(
   stream : @JavaIo.InputStream,
 ) -> Bytes raise @JniRuntime.JniError {

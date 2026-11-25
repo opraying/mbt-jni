@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: higher-order
+
+///|
 /// A mounted tree. `rerender` diffs `next` against the tree from the last call.
 pub struct Mount {
   activity : @AndroidApp.Activity

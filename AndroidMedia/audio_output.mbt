@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: raii-async
+
+///|
 /// Returns `true` when the native low-latency `AAudio` float32 PCM backend is
 /// available on this device.
 pub fn audio_output_supported() -> Bool {

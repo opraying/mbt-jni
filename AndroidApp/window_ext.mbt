@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: builder-values
+
+///|
 /// Configure edge-to-edge window chrome on `self.window()`, forwarding to
 /// `@AndroidView.configure_edge_to_edge`.
 ///

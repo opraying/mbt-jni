@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: sum-view
+
+///|
 /// A decoded RFC 6455 WebSocket application or close frame.
 #derive(Eq, Debug)
 pub(all) enum WsFrame {

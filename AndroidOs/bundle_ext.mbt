@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: builder-values
+
+///|
 /// Typed entry for `Bundle::of`.
 pub(all) enum BundleValue {
   Bool(Bool)

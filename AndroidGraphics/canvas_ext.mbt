@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: raii-async
+
+///|
 /// Save the current `Canvas` state and always restore to that save count when `f` returns or raises.
 pub fn[R] Canvas::with_save(self : Canvas, f : () -> R raise?) -> R raise? {
   let count = self.save()

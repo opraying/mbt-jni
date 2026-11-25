@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: builder-values
+
+///|
 fn bytes_to_jbyte_array(
   data : Bytes,
 ) -> @JniRuntime.JByteArray raise @JniRuntime.JniError {
@@ -14,6 +17,9 @@ fn hmac_digest(
   key : Bytes,
   data : Bytes,
 ) -> Bytes raise @JniRuntime.JniError {
+  if !@JniRuntime.is_android() {
+    raise @JniRuntime.JniError::unavailable()
+  }
   let mac = match Mac::get_instance(algorithm) {
     Some(m) => m
     None => raise @JniRuntime.Missing
@@ -72,6 +78,9 @@ pub fn pbkdf2_hmac_sha256(
   iterations : Int,
   key_bits : Int,
 ) -> Bytes raise @JniRuntime.JniError {
+  if !@JniRuntime.is_android() {
+    raise @JniRuntime.JniError::unavailable()
+  }
   let factory = match SecretKeyFactory::get_instance("PBKDF2WithHmacSHA256") {
     Some(f) => f
     None => raise @JniRuntime.Missing
@@ -112,6 +121,9 @@ fn aes_gcm_crypt(
   aad : Bytes,
   tag_bits : Int,
 ) -> Bytes raise @JniRuntime.JniError {
+  if !@JniRuntime.is_android() {
+    raise @JniRuntime.JniError::unavailable()
+  }
   let cipher = match Cipher::get_instance("AES/GCM/NoPadding") {
     Some(c) => c
     None => raise @JniRuntime.Missing

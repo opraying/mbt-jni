@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: builder-values
+
+///|
 /// Generate `len` cryptographically strong random bytes via `java.security.SecureRandom`.
 pub fn random_bytes(len : Int) -> Bytes raise @JniRuntime.JniError {
   if len < 0 {
@@ -6,6 +9,9 @@ pub fn random_bytes(len : Int) -> Bytes raise @JniRuntime.JniError {
   }
   if len == 0 {
     return b""
+  }
+  if !@JniRuntime.is_android() {
+    raise @JniRuntime.JniError::unavailable()
   }
   let buf = match @JniRuntime.JByteArray::make(len) {
     Some(arr) => arr
@@ -22,6 +28,9 @@ fn digest_bytes(
   algorithm : String,
   data : Bytes,
 ) -> Bytes raise @JniRuntime.JniError {
+  if !@JniRuntime.is_android() {
+    raise @JniRuntime.JniError::unavailable()
+  }
   let md = MessageDigest::get_instance(algorithm)
   let input = match @JniRuntime.JByteArray::from_bytes(data) {
     Some(arr) => arr

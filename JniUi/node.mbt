@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: builder-values
+
+///|
 /// One widget in a declarative tree. No JNI.
 pub struct Node {
   key : String

@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: raii-async
+
+///|
 priv struct TextChangeWatcher {
   weak_view : @JniRuntime.WeakRef[TextView]
   handler : (TextView, String) -> Unit

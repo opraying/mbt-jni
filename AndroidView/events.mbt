@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: raii-async
+
+///|
 /// Registers a click handler on `self` and returns a `Subscription` whose
 /// `cancel()` removes the listener (`set_on_click_listener(None)`).
 pub fn View::on_click(

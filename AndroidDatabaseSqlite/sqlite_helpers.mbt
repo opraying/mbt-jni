@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: raii-async
+
+///|
 /// Typed SQL parameter or query result column value.
 #derive(Eq, Debug)
 pub(all) enum SqlValue {

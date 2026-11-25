@@ -1,4 +1,7 @@
 ///|
+/// - **Overlay**: higher-order
+
+///|
 priv struct DrawHostImpl {
   on_draw_fn : (View, @AndroidGraphics.Canvas) -> Unit
   on_size_changed_fn : ((View, Int, Int, Int, Int) -> Unit)?
