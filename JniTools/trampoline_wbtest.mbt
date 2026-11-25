@@ -28,6 +28,10 @@ test "every JVM return type has an invoke trampoline" {
   assert_eq(fast_invoke_1(desc_of("(I)Ljava/lang/Object;").ret, desc_of("(I)Ljava/lang/Object;").args[0], false, false, false), Some("invoke_obj_i32"))
   assert_eq(fast_invoke_1(desc_of("(Landroid/content/Context;)V").ret, desc_of("(Landroid/content/Context;)V").args[0], true, false, false), Some("invoke_new_obj"))
   assert_eq(fast_invoke_1(desc_of("(B)I").ret, desc_of("(B)I").args[0], false, false, false), None)
+  let d_layout = desc_of("(IIII)V")
+  assert_eq(fast_invoke_n(d_layout.ret, d_layout.args, false, false, false), Some("invoke_void_i32_i32_i32_i32"))
+  let d_draw_rect = desc_of("(FFFFLandroid/graphics/Paint;)V")
+  assert_eq(fast_invoke_n(d_draw_rect.ret, d_draw_rect.args, false, false, false), Some("invoke_void_f32_f32_f32_f32_obj"))
 }
 
 ///|

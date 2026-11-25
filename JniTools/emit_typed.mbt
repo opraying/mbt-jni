@@ -1279,6 +1279,7 @@ fn emit_rich_body(
           config,
           pkg,
           typing.args[0] is Some(_),
+          0,
         )
         let frecv = if meth.is_ctor || meth.is_static {
           "(" + a0 + ")"
@@ -1288,6 +1289,39 @@ fn emit_rich_body(
         Some((fc, frecv))
       }
       None => None
+    }
+  } else if n >= 2 && n <= 5 {
+    let mut any_str = false
+    for s_flag in strings {
+      if s_flag {
+        any_str = true
+        break
+      }
+    }
+    if any_str {
+      None
+    } else {
+      match fast_invoke_n(desc.ret, desc.args, meth.is_ctor, meth.is_static, string_ret) {
+        Some(fc) => {
+          let exprs : Array[String] = Array(capacity=n)
+          for k in 0..<n {
+            exprs.push(
+              direct_arg_expr(
+                buf,
+                desc.args[k],
+                effective_param_kind(meth, k, pnames),
+                slot_name(pnames, meth, k),
+                config,
+                pkg,
+                typing.args[k] is Some(_),
+                k,
+              ),
+            )
+          }
+          Some((fc, "(self.0, " + exprs.join(", ") + ")"))
+        }
+        None => None
+      }
     }
   } else {
     None
@@ -1760,17 +1794,21 @@ fn direct_arg_expr(
   config : TransConfig,
   pkg : String,
   typed : Bool,
+  idx : Int,
 ) -> String {
+  let held = "held" + idx.to_string()
   match ty {
     Object(name) =>
       if typed {
         if kind is Nullable {
           buf.write_string(
-            "  let held0 = match " +
+            "  let " +
+            held +
+            " = match " +
             arg +
             " {\n    None => @JniRuntime.null_object()\n    Some(obj) => obj.as_jobject()\n  }\n",
           )
-          "held0"
+          held
         } else {
           arg + ".as_jobject()"
         }
@@ -1780,34 +1818,40 @@ fn direct_arg_expr(
         let call = as_name(config.type_name(name))
         if kind is Nullable {
           buf.write_string(
-            "  let held0 = match " +
+            "  let " +
+            held +
+            " = match " +
             arg +
             " {\n    None => @JniRuntime.null_object()\n    Some(obj) => obj." +
             call +
             "().as_jobject()\n  }\n",
           )
-          "held0"
+          held
         } else {
           arg + "." + call + "().as_jobject()"
         }
       } else if kind is Nullable {
         buf.write_string(
-          "  let held0 = match " +
+          "  let " +
+          held +
+          " = match " +
           arg +
           " {\n    None => @JniRuntime.null_object()\n    Some(obj) => obj.as_jobject()\n  }\n",
         )
-        "held0"
+        held
       } else {
         arg + ".as_jobject()"
       }
     Array(_) =>
       if kind is Nullable {
         buf.write_string(
-          "  let held0 = match " +
+          "  let " +
+          held +
+          " = match " +
           arg +
           " {\n    None => @JniRuntime.null_object()\n    Some(arr) => arr.as_jobject()\n  }\n",
         )
-        "held0"
+        held
       } else {
         arg + ".as_jobject()"
       }

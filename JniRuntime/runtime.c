@@ -138,7 +138,11 @@ static void gil_lock(void) {
     gil_note(gil_now() - t0);
     return;
   }
-  pthread_mutex_lock(&g_gil);
+  if (__builtin_expect(pthread_mutex_trylock(&g_gil) != 0, 0)) {
+    atomic_fetch_add_explicit(&g_gil_waiters, 1, memory_order_relaxed);
+    pthread_mutex_lock(&g_gil);
+    atomic_fetch_sub_explicit(&g_gil_waiters, 1, memory_order_relaxed);
+  }
   jni_tls.gil_held = 1;
 }
 
@@ -2359,6 +2363,62 @@ MOONBIT_FFI_EXPORT int32_t jni_invoke_static_bool_obj(void *cls, void *method, v
 }
 MOONBIT_FFI_EXPORT int32_t jni_invoke_static_i32_obj(void *cls, void *method, void *a0) {
   jvalue a = {0}; a.l = unwrap(a0); return call_static_i32_a(cls, method, &a);
+}
+
+/* 2..5-arg direct invokers (stack jvalue[], zero Args/FixedArray allocation) */
+MOONBIT_FFI_EXPORT void jni_invoke_void_i32_i32(void *recv, void *method, int32_t a0, int32_t a1) {
+  jvalue a[2] = {{0}}; a[0].i = a0; a[1].i = a1; call_void_a(recv, method, a);
+}
+MOONBIT_FFI_EXPORT void jni_invoke_void_i32_f32(void *recv, void *method, int32_t a0, float a1) {
+  jvalue a[2] = {{0}}; a[0].i = a0; a[1].f = a1; call_void_a(recv, method, a);
+}
+MOONBIT_FFI_EXPORT void jni_invoke_void_f32_f32(void *recv, void *method, float a0, float a1) {
+  jvalue a[2] = {{0}}; a[0].f = a0; a[1].f = a1; call_void_a(recv, method, a);
+}
+MOONBIT_FFI_EXPORT void jni_invoke_void_i32_obj(void *recv, void *method, int32_t a0, void *a1) {
+  jvalue a[2] = {{0}}; a[0].i = a0; a[1].l = unwrap(a1); call_void_a(recv, method, a);
+}
+MOONBIT_FFI_EXPORT void jni_invoke_void_obj_i32(void *recv, void *method, void *a0, int32_t a1) {
+  jvalue a[2] = {{0}}; a[0].l = unwrap(a0); a[1].i = a1; call_void_a(recv, method, a);
+}
+MOONBIT_FFI_EXPORT void jni_invoke_void_obj_obj(void *recv, void *method, void *a0, void *a1) {
+  jvalue a[2] = {{0}}; a[0].l = unwrap(a0); a[1].l = unwrap(a1); call_void_a(recv, method, a);
+}
+MOONBIT_FFI_EXPORT int32_t jni_invoke_i32_i32_i32(void *recv, void *method, int32_t a0, int32_t a1) {
+  jvalue a[2] = {{0}}; a[0].i = a0; a[1].i = a1; return call_i32_a(recv, method, a);
+}
+MOONBIT_FFI_EXPORT int32_t jni_invoke_i32_obj_i32(void *recv, void *method, void *a0, int32_t a1) {
+  jvalue a[2] = {{0}}; a[0].l = unwrap(a0); a[1].i = a1; return call_i32_a(recv, method, a);
+}
+MOONBIT_FFI_EXPORT int32_t jni_invoke_bool_obj_bool(void *recv, void *method, void *a0, int32_t a1) {
+  jvalue a[2] = {{0}}; a[0].l = unwrap(a0); a[1].z = a1 ? JNI_TRUE : JNI_FALSE; return call_bool_a(recv, method, a);
+}
+MOONBIT_FFI_EXPORT void *jni_invoke_obj_i32_i32(void *recv, void *method, int32_t a0, int32_t a1) {
+  jvalue a[2] = {{0}}; a[0].i = a0; a[1].i = a1; return call_obj_a(recv, method, a);
+}
+MOONBIT_FFI_EXPORT void *jni_invoke_obj_i32_obj(void *recv, void *method, int32_t a0, void *a1) {
+  jvalue a[2] = {{0}}; a[0].i = a0; a[1].l = unwrap(a1); return call_obj_a(recv, method, a);
+}
+MOONBIT_FFI_EXPORT void *jni_invoke_obj_obj_obj(void *recv, void *method, void *a0, void *a1) {
+  jvalue a[2] = {{0}}; a[0].l = unwrap(a0); a[1].l = unwrap(a1); return call_obj_a(recv, method, a);
+}
+MOONBIT_FFI_EXPORT uint64_t jni_invoke_obj_bits_i32_i32(void *recv, void *method, int32_t a0, int32_t a1) {
+  jvalue a[2] = {{0}}; a[0].i = a0; a[1].i = a1; return call_obj_bits_a(recv, method, a);
+}
+MOONBIT_FFI_EXPORT uint64_t jni_invoke_obj_bits_obj_obj(void *recv, void *method, void *a0, void *a1) {
+  jvalue a[2] = {{0}}; a[0].l = unwrap(a0); a[1].l = unwrap(a1); return call_obj_bits_a(recv, method, a);
+}
+MOONBIT_FFI_EXPORT void jni_invoke_void_obj_i32_i32(void *recv, void *method, void *a0, int32_t a1, int32_t a2) {
+  jvalue a[3] = {{0}}; a[0].l = unwrap(a0); a[1].i = a1; a[2].i = a2; call_void_a(recv, method, a);
+}
+MOONBIT_FFI_EXPORT void jni_invoke_void_i32_i32_i32_i32(void *recv, void *method, int32_t a0, int32_t a1, int32_t a2, int32_t a3) {
+  jvalue a[4] = {{0}}; a[0].i = a0; a[1].i = a1; a[2].i = a2; a[3].i = a3; call_void_a(recv, method, a);
+}
+MOONBIT_FFI_EXPORT void jni_invoke_void_f32_f32_f32_f32(void *recv, void *method, float a0, float a1, float a2, float a3) {
+  jvalue a[4] = {{0}}; a[0].f = a0; a[1].f = a1; a[2].f = a2; a[3].f = a3; call_void_a(recv, method, a);
+}
+MOONBIT_FFI_EXPORT void jni_invoke_void_f32_f32_f32_f32_obj(void *recv, void *method, float a0, float a1, float a2, float a3, void *a4) {
+  jvalue a[5] = {{0}}; a[0].f = a0; a[1].f = a1; a[2].f = a2; a[3].f = a3; a[4].l = unwrap(a4); call_void_a(recv, method, a);
 }
                                 int32_t n, int64_t *slots) {
   JNIEnv *env;

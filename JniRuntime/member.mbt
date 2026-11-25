@@ -1571,3 +1571,249 @@ pub fn MemberCell::invoke_static_i32_obj(self : MemberCell, a0 : JObject) -> Int
   }
   jni_invoke_static_i32_obj(self.cls, self.mid, a0)
 }
+
+// --- Direct 2..5-arg fast invokers (zero Args / FixedArray allocation) ---
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_void_i32_i32(recv : JObject, mid : JMethod, a0 : Int, a1 : Int) -> Unit = "jni_invoke_void_i32_i32"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_void_i32_f32(recv : JObject, mid : JMethod, a0 : Int, a1 : Float) -> Unit = "jni_invoke_void_i32_f32"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_void_f32_f32(recv : JObject, mid : JMethod, a0 : Float, a1 : Float) -> Unit = "jni_invoke_void_f32_f32"
+
+///|
+#borrow(recv, mid, a1)
+extern "C" fn jni_invoke_void_i32_obj(recv : JObject, mid : JMethod, a0 : Int, a1 : JObject) -> Unit = "jni_invoke_void_i32_obj"
+
+///|
+#borrow(recv, mid, a0)
+extern "C" fn jni_invoke_void_obj_i32(recv : JObject, mid : JMethod, a0 : JObject, a1 : Int) -> Unit = "jni_invoke_void_obj_i32"
+
+///|
+#borrow(recv, mid, a0, a1)
+extern "C" fn jni_invoke_void_obj_obj(recv : JObject, mid : JMethod, a0 : JObject, a1 : JObject) -> Unit = "jni_invoke_void_obj_obj"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_i32_i32_i32(recv : JObject, mid : JMethod, a0 : Int, a1 : Int) -> Int = "jni_invoke_i32_i32_i32"
+
+///|
+#borrow(recv, mid, a0)
+extern "C" fn jni_invoke_i32_obj_i32(recv : JObject, mid : JMethod, a0 : JObject, a1 : Int) -> Int = "jni_invoke_i32_obj_i32"
+
+///|
+#borrow(recv, mid, a0)
+extern "C" fn jni_invoke_bool_obj_bool(recv : JObject, mid : JMethod, a0 : JObject, a1 : Int) -> Int = "jni_invoke_bool_obj_bool"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_obj_i32_i32(recv : JObject, mid : JMethod, a0 : Int, a1 : Int) -> NullableObject = "jni_invoke_obj_i32_i32"
+
+///|
+#borrow(recv, mid, a1)
+extern "C" fn jni_invoke_obj_i32_obj(recv : JObject, mid : JMethod, a0 : Int, a1 : JObject) -> NullableObject = "jni_invoke_obj_i32_obj"
+
+///|
+#borrow(recv, mid, a0, a1)
+extern "C" fn jni_invoke_obj_obj_obj(recv : JObject, mid : JMethod, a0 : JObject, a1 : JObject) -> NullableObject = "jni_invoke_obj_obj_obj"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_obj_bits_i32_i32(recv : JObject, mid : JMethod, a0 : Int, a1 : Int) -> UInt64 = "jni_invoke_obj_bits_i32_i32"
+
+///|
+#borrow(recv, mid, a0, a1)
+extern "C" fn jni_invoke_obj_bits_obj_obj(recv : JObject, mid : JMethod, a0 : JObject, a1 : JObject) -> UInt64 = "jni_invoke_obj_bits_obj_obj"
+
+///|
+#borrow(recv, mid, a0)
+extern "C" fn jni_invoke_void_obj_i32_i32(recv : JObject, mid : JMethod, a0 : JObject, a1 : Int, a2 : Int) -> Unit = "jni_invoke_void_obj_i32_i32"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_void_i32_i32_i32_i32(recv : JObject, mid : JMethod, a0 : Int, a1 : Int, a2 : Int, a3 : Int) -> Unit = "jni_invoke_void_i32_i32_i32_i32"
+
+///|
+#borrow(recv, mid)
+extern "C" fn jni_invoke_void_f32_f32_f32_f32(recv : JObject, mid : JMethod, a0 : Float, a1 : Float, a2 : Float, a3 : Float) -> Unit = "jni_invoke_void_f32_f32_f32_f32"
+
+///|
+#borrow(recv, mid, a4)
+extern "C" fn jni_invoke_void_f32_f32_f32_f32_obj(recv : JObject, mid : JMethod, a0 : Float, a1 : Float, a2 : Float, a3 : Float, a4 : JObject) -> Unit = "jni_invoke_void_f32_f32_f32_f32_obj"
+
+///|
+/// Direct 2-arg `(II)V` invocation without `Args` allocation.
+pub fn MemberCell::invoke_void_i32_i32(self : MemberCell, recv : JObject, a0 : Int, a1 : Int) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_void_i32_i32(recv, self.mid, a0, a1)
+}
+
+///|
+/// Direct 2-arg `(IF)V` invocation without `Args` allocation.
+pub fn MemberCell::invoke_void_i32_f32(self : MemberCell, recv : JObject, a0 : Int, a1 : Float) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_void_i32_f32(recv, self.mid, a0, a1)
+}
+
+///|
+/// Direct 2-arg `(FF)V` invocation without `Args` allocation.
+pub fn MemberCell::invoke_void_f32_f32(self : MemberCell, recv : JObject, a0 : Float, a1 : Float) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_void_f32_f32(recv, self.mid, a0, a1)
+}
+
+///|
+/// Direct 2-arg `(IL)V` invocation without `Args` allocation.
+pub fn MemberCell::invoke_void_i32_obj(self : MemberCell, recv : JObject, a0 : Int, a1 : JObject) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_void_i32_obj(recv, self.mid, a0, a1)
+}
+
+///|
+/// Direct 2-arg `(LI)V` invocation without `Args` allocation.
+pub fn MemberCell::invoke_void_obj_i32(self : MemberCell, recv : JObject, a0 : JObject, a1 : Int) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_void_obj_i32(recv, self.mid, a0, a1)
+}
+
+///|
+/// Direct 2-arg `(LL)V` invocation without `Args` allocation.
+pub fn MemberCell::invoke_void_obj_obj(self : MemberCell, recv : JObject, a0 : JObject, a1 : JObject) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_void_obj_obj(recv, self.mid, a0, a1)
+}
+
+///|
+/// Direct 2-arg `(II)I` invocation without `Args` allocation.
+pub fn MemberCell::invoke_i32_i32_i32(self : MemberCell, recv : JObject, a0 : Int, a1 : Int) -> Int {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_i32_i32_i32(recv, self.mid, a0, a1)
+}
+
+///|
+/// Direct 2-arg `(LI)I` invocation without `Args` allocation.
+pub fn MemberCell::invoke_i32_obj_i32(self : MemberCell, recv : JObject, a0 : JObject, a1 : Int) -> Int {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_i32_obj_i32(recv, self.mid, a0, a1)
+}
+
+///|
+/// Direct 2-arg `(LZ)Z` invocation without `Args` allocation.
+pub fn MemberCell::invoke_bool_obj_bool(self : MemberCell, recv : JObject, a0 : JObject, a1 : Bool) -> Bool {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_bool_obj_bool(recv, self.mid, a0, if a1 { 1 } else { 0 }) != 0
+}
+
+///|
+/// Direct 2-arg `(II)L` invocation without `Args` allocation.
+pub fn MemberCell::invoke_obj_i32_i32(self : MemberCell, recv : JObject, a0 : Int, a1 : Int) -> JObject? {
+  if !self.ready {
+    self.ensure()
+  }
+  adopt_if_ok(jni_invoke_obj_i32_i32(recv, self.mid, a0, a1))
+}
+
+///|
+/// Direct 2-arg `(IL)L` invocation without `Args` allocation.
+pub fn MemberCell::invoke_obj_i32_obj(self : MemberCell, recv : JObject, a0 : Int, a1 : JObject) -> JObject? {
+  if !self.ready {
+    self.ensure()
+  }
+  adopt_if_ok(jni_invoke_obj_i32_obj(recv, self.mid, a0, a1))
+}
+
+///|
+/// Direct 2-arg `(LL)L` invocation without `Args` allocation.
+pub fn MemberCell::invoke_obj_obj_obj(self : MemberCell, recv : JObject, a0 : JObject, a1 : JObject) -> JObject? {
+  if !self.ready {
+    self.ensure()
+  }
+  adopt_if_ok(jni_invoke_obj_obj_obj(recv, self.mid, a0, a1))
+}
+
+///|
+/// Direct 2-arg `(II)Ljava/lang/String;` invocation without `Args` allocation.
+pub fn MemberCell::invoke_string_i32_i32(self : MemberCell, recv : JObject, a0 : Int, a1 : Int) -> String? {
+  if !self.ready {
+    self.ensure()
+  }
+  let bits = jni_invoke_obj_bits_i32_i32(recv, self.mid, a0, a1)
+  if bits == 0UL {
+    None
+  } else {
+    Some(jni_local_take_string(bits))
+  }
+}
+
+///|
+/// Direct 2-arg `(LL)Ljava/lang/String;` invocation without `Args` allocation.
+pub fn MemberCell::invoke_string_obj_obj(self : MemberCell, recv : JObject, a0 : JObject, a1 : JObject) -> String? {
+  if !self.ready {
+    self.ensure()
+  }
+  let bits = jni_invoke_obj_bits_obj_obj(recv, self.mid, a0, a1)
+  if bits == 0UL {
+    None
+  } else {
+    Some(jni_local_take_string(bits))
+  }
+}
+
+///|
+/// Direct 3-arg `(LII)V` invocation without `Args` allocation.
+pub fn MemberCell::invoke_void_obj_i32_i32(self : MemberCell, recv : JObject, a0 : JObject, a1 : Int, a2 : Int) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_void_obj_i32_i32(recv, self.mid, a0, a1, a2)
+}
+
+///|
+/// Direct 4-arg `(IIII)V` invocation (`View.layout`, `setPadding`) without `Args` allocation.
+pub fn MemberCell::invoke_void_i32_i32_i32_i32(self : MemberCell, recv : JObject, a0 : Int, a1 : Int, a2 : Int, a3 : Int) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_void_i32_i32_i32_i32(recv, self.mid, a0, a1, a2, a3)
+}
+
+///|
+/// Direct 4-arg `(FFFF)V` invocation (`RectF.set`, `Canvas.clipRect`) without `Args` allocation.
+pub fn MemberCell::invoke_void_f32_f32_f32_f32(self : MemberCell, recv : JObject, a0 : Float, a1 : Float, a2 : Float, a3 : Float) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_void_f32_f32_f32_f32(recv, self.mid, a0, a1, a2, a3)
+}
+
+///|
+/// Direct 5-arg `(FFFFL)V` invocation (`Canvas.drawRect`, `drawLine`) without `Args` allocation.
+pub fn MemberCell::invoke_void_f32_f32_f32_f32_obj(self : MemberCell, recv : JObject, a0 : Float, a1 : Float, a2 : Float, a3 : Float, a4 : JObject) -> Unit {
+  if !self.ready {
+    self.ensure()
+  }
+  jni_invoke_void_f32_f32_f32_f32_obj(recv, self.mid, a0, a1, a2, a3, a4)
+}
