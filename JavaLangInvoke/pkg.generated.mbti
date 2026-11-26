@@ -1,0 +1,119 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaLangInvoke"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MethodType(@JniRuntime.JObject)
+pub fn MethodType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MethodType::as_method_type(Self) -> Self
+pub fn MethodType::as_type_descriptor(Self) -> TypeDescriptor
+pub fn MethodType::as_type_descriptor_of_method(Self) -> TypeDescriptor_OfMethod[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn MethodType::equal(Self, Self) -> Bool
+pub fn MethodType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MethodType::hash(Self) -> Int32
+pub fn MethodType::hash_combine(Self, Hasher) -> Unit
+pub fn MethodType::not_equal(Self, Self) -> Bool
+pub fn MethodType::output(Self, &Logger) -> Unit
+pub fn MethodType::static_class_name() -> Bytes?
+pub fn MethodType::tap(Self, (Self) -> Unit) -> Self
+pub fn MethodType::to_repr(Self) -> @debug.Repr
+pub fn MethodType::to_string(Self) -> String
+pub impl Eq for MethodType
+pub impl Hash for MethodType
+pub impl Show for MethodType
+pub impl @debug.Debug for MethodType
+pub impl IsMethodType for MethodType
+pub impl IsTypeDescriptor for MethodType
+pub impl IsTypeDescriptor_OfMethod for MethodType
+pub impl @JniRuntime.JavaObject for MethodType
+
+pub struct TypeDescriptor(@JniRuntime.JObject)
+pub fn TypeDescriptor::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TypeDescriptor::as_type_descriptor(Self) -> Self
+pub fn TypeDescriptor::equal(Self, Self) -> Bool
+pub fn TypeDescriptor::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TypeDescriptor::hash(Self) -> Int32
+pub fn TypeDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn TypeDescriptor::not_equal(Self, Self) -> Bool
+pub fn TypeDescriptor::output(Self, &Logger) -> Unit
+pub fn TypeDescriptor::static_class_name() -> Bytes?
+pub fn TypeDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn TypeDescriptor::to_repr(Self) -> @debug.Repr
+pub fn TypeDescriptor::to_string(Self) -> String
+pub impl Eq for TypeDescriptor
+pub impl Hash for TypeDescriptor
+pub impl Show for TypeDescriptor
+pub impl @debug.Debug for TypeDescriptor
+pub impl IsTypeDescriptor for TypeDescriptor
+pub impl @JniRuntime.JavaObject for TypeDescriptor
+
+pub struct TypeDescriptor_OfField[F](@JniRuntime.JObject)
+pub fn[F] TypeDescriptor_OfField::as_jobject(Self[F]) -> @JniRuntime.JObject
+pub fn[F] TypeDescriptor_OfField::as_type_descriptor(Self[F]) -> TypeDescriptor
+pub fn[F] TypeDescriptor_OfField::as_type_descriptor_of_field(Self[F]) -> Self[@JniRuntime.JObject]
+pub fn[F] TypeDescriptor_OfField::equal(Self[F], Self[F]) -> Bool
+pub fn[F] TypeDescriptor_OfField::from_jobject(@JniRuntime.JObject) -> Self[F]
+pub fn[F] TypeDescriptor_OfField::hash(Self[F]) -> Int32
+pub fn[F] TypeDescriptor_OfField::hash_combine(Self[F], Hasher) -> Unit
+pub fn[F] TypeDescriptor_OfField::not_equal(Self[F], Self[F]) -> Bool
+pub fn[F] TypeDescriptor_OfField::output(Self[F], &Logger) -> Unit
+pub fn[F] TypeDescriptor_OfField::static_class_name() -> Bytes?
+pub fn[F] TypeDescriptor_OfField::tap(Self[F], (Self[F]) -> Unit) -> Self[F]
+pub fn[F] TypeDescriptor_OfField::to_repr(Self[F]) -> @debug.Repr
+pub fn[F] TypeDescriptor_OfField::to_string(Self[F]) -> String
+pub impl[F] Eq for TypeDescriptor_OfField[F]
+pub impl[F] Hash for TypeDescriptor_OfField[F]
+pub impl[F] Show for TypeDescriptor_OfField[F]
+pub impl[F] @debug.Debug for TypeDescriptor_OfField[F]
+pub impl[F] IsTypeDescriptor for TypeDescriptor_OfField[F]
+pub impl[F] IsTypeDescriptor_OfField for TypeDescriptor_OfField[F]
+pub impl[F] @JniRuntime.JavaObject for TypeDescriptor_OfField[F]
+
+pub struct TypeDescriptor_OfMethod[F, M](@JniRuntime.JObject)
+pub fn[F, M] TypeDescriptor_OfMethod::as_jobject(Self[F, M]) -> @JniRuntime.JObject
+pub fn[F, M] TypeDescriptor_OfMethod::as_type_descriptor(Self[F, M]) -> TypeDescriptor
+pub fn[F, M] TypeDescriptor_OfMethod::as_type_descriptor_of_method(Self[F, M]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[F, M] TypeDescriptor_OfMethod::equal(Self[F, M], Self[F, M]) -> Bool
+pub fn[F, M] TypeDescriptor_OfMethod::from_jobject(@JniRuntime.JObject) -> Self[F, M]
+pub fn[F, M] TypeDescriptor_OfMethod::hash(Self[F, M]) -> Int32
+pub fn[F, M] TypeDescriptor_OfMethod::hash_combine(Self[F, M], Hasher) -> Unit
+pub fn[F, M] TypeDescriptor_OfMethod::not_equal(Self[F, M], Self[F, M]) -> Bool
+pub fn[F, M] TypeDescriptor_OfMethod::output(Self[F, M], &Logger) -> Unit
+pub fn[F, M] TypeDescriptor_OfMethod::static_class_name() -> Bytes?
+pub fn[F, M] TypeDescriptor_OfMethod::tap(Self[F, M], (Self[F, M]) -> Unit) -> Self[F, M]
+pub fn[F, M] TypeDescriptor_OfMethod::to_repr(Self[F, M]) -> @debug.Repr
+pub fn[F, M] TypeDescriptor_OfMethod::to_string(Self[F, M]) -> String
+pub impl[F, M] Eq for TypeDescriptor_OfMethod[F, M]
+pub impl[F, M] Hash for TypeDescriptor_OfMethod[F, M]
+pub impl[F, M] Show for TypeDescriptor_OfMethod[F, M]
+pub impl[F, M] @debug.Debug for TypeDescriptor_OfMethod[F, M]
+pub impl[F, M] IsTypeDescriptor for TypeDescriptor_OfMethod[F, M]
+pub impl[F, M] IsTypeDescriptor_OfMethod for TypeDescriptor_OfMethod[F, M]
+pub impl[F, M] @JniRuntime.JavaObject for TypeDescriptor_OfMethod[F, M]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsMethodType {
+  fn as_method_type(Self) -> MethodType
+}
+
+pub(open) trait IsTypeDescriptor {
+  fn as_type_descriptor(Self) -> TypeDescriptor
+}
+
+pub(open) trait IsTypeDescriptor_OfField {
+  fn as_type_descriptor_of_field(Self) -> TypeDescriptor_OfField[@JniRuntime.JObject]
+}
+
+pub(open) trait IsTypeDescriptor_OfMethod {
+  fn as_type_descriptor_of_method(Self) -> TypeDescriptor_OfMethod[@JniRuntime.JObject, @JniRuntime.JObject]
+}

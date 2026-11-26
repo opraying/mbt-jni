@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaxSecurityAuthX500"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct X500Principal(@JniRuntime.JObject)
+pub fn X500Principal::as_jobject(Self) -> @JniRuntime.JObject
+pub fn X500Principal::as_x500principal(Self) -> Self
+pub fn X500Principal::equal(Self, Self) -> Bool
+pub fn X500Principal::from_jobject(@JniRuntime.JObject) -> Self
+pub fn X500Principal::hash(Self) -> Int32
+pub fn X500Principal::hash_combine(Self, Hasher) -> Unit
+pub fn X500Principal::not_equal(Self, Self) -> Bool
+pub fn X500Principal::output(Self, &Logger) -> Unit
+pub fn X500Principal::static_class_name() -> Bytes?
+pub fn X500Principal::tap(Self, (Self) -> Unit) -> Self
+pub fn X500Principal::to_repr(Self) -> @debug.Repr
+pub fn X500Principal::to_string(Self) -> String
+pub impl Eq for X500Principal
+pub impl Hash for X500Principal
+pub impl Show for X500Principal
+pub impl @debug.Debug for X500Principal
+pub impl IsX500Principal for X500Principal
+pub impl @JniRuntime.JavaObject for X500Principal
+
+// Type aliases
+
+// Traits
+pub(open) trait IsX500Principal {
+  fn as_x500principal(Self) -> X500Principal
+}

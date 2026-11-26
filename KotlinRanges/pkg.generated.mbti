@@ -1,0 +1,117 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/KotlinRanges"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ClosedRange[T](@JniRuntime.JObject)
+pub fn[T] ClosedRange::as_closed_range(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] ClosedRange::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] ClosedRange::equal(Self[T], Self[T]) -> Bool
+pub fn[T] ClosedRange::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] ClosedRange::hash(Self[T]) -> Int32
+pub fn[T] ClosedRange::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] ClosedRange::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] ClosedRange::output(Self[T], &Logger) -> Unit
+pub fn[T] ClosedRange::static_class_name() -> Bytes?
+pub fn[T] ClosedRange::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] ClosedRange::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] ClosedRange::to_string(Self[T]) -> String
+pub impl[T] Eq for ClosedRange[T]
+pub impl[T] Hash for ClosedRange[T]
+pub impl[T] Show for ClosedRange[T]
+pub impl[T] @debug.Debug for ClosedRange[T]
+pub impl[T] @JniRuntime.JavaObject for ClosedRange[T]
+pub impl[T] IsClosedRange for ClosedRange[T]
+
+pub struct IntProgression(@JniRuntime.JObject)
+pub fn IntProgression::as_int_progression(Self) -> Self
+pub fn IntProgression::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntProgression::equal(Self, Self) -> Bool
+pub fn IntProgression::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntProgression::hash(Self) -> Int32
+pub fn IntProgression::hash_combine(Self, Hasher) -> Unit
+pub fn IntProgression::not_equal(Self, Self) -> Bool
+pub fn IntProgression::output(Self, &Logger) -> Unit
+pub fn IntProgression::static_class_name() -> Bytes?
+pub fn IntProgression::tap(Self, (Self) -> Unit) -> Self
+pub fn IntProgression::to_repr(Self) -> @debug.Repr
+pub fn IntProgression::to_string(Self) -> String
+pub impl Eq for IntProgression
+pub impl Hash for IntProgression
+pub impl Show for IntProgression
+pub impl @debug.Debug for IntProgression
+pub impl @JniRuntime.JavaObject for IntProgression
+pub impl IsIntProgression for IntProgression
+
+pub struct IntRange(@JniRuntime.JObject)
+pub fn IntRange::as_closed_range(Self) -> ClosedRange[@JniRuntime.JObject]
+pub fn IntRange::as_int_progression(Self) -> IntProgression
+pub fn IntRange::as_int_range(Self) -> Self
+pub fn IntRange::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntRange::as_open_end_range(Self) -> OpenEndRange[@JniRuntime.JObject]
+pub fn IntRange::equal(Self, Self) -> Bool
+pub fn IntRange::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntRange::hash(Self) -> Int32
+pub fn IntRange::hash_combine(Self, Hasher) -> Unit
+pub fn IntRange::not_equal(Self, Self) -> Bool
+pub fn IntRange::output(Self, &Logger) -> Unit
+pub fn IntRange::static_class_name() -> Bytes?
+pub fn IntRange::tap(Self, (Self) -> Unit) -> Self
+pub fn IntRange::to_repr(Self) -> @debug.Repr
+pub fn IntRange::to_string(Self) -> String
+pub impl Eq for IntRange
+pub impl Hash for IntRange
+pub impl Show for IntRange
+pub impl @debug.Debug for IntRange
+pub impl @JniRuntime.JavaObject for IntRange
+pub impl IsClosedRange for IntRange
+pub impl IsIntProgression for IntRange
+pub impl IsIntRange for IntRange
+pub impl IsOpenEndRange for IntRange
+
+pub struct OpenEndRange[T](@JniRuntime.JObject)
+pub fn[T] OpenEndRange::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] OpenEndRange::as_open_end_range(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] OpenEndRange::equal(Self[T], Self[T]) -> Bool
+pub fn[T] OpenEndRange::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] OpenEndRange::hash(Self[T]) -> Int32
+pub fn[T] OpenEndRange::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] OpenEndRange::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] OpenEndRange::output(Self[T], &Logger) -> Unit
+pub fn[T] OpenEndRange::static_class_name() -> Bytes?
+pub fn[T] OpenEndRange::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] OpenEndRange::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] OpenEndRange::to_string(Self[T]) -> String
+pub impl[T] Eq for OpenEndRange[T]
+pub impl[T] Hash for OpenEndRange[T]
+pub impl[T] Show for OpenEndRange[T]
+pub impl[T] @debug.Debug for OpenEndRange[T]
+pub impl[T] @JniRuntime.JavaObject for OpenEndRange[T]
+pub impl[T] IsOpenEndRange for OpenEndRange[T]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsClosedRange {
+  fn as_closed_range(Self) -> ClosedRange[@JniRuntime.JObject]
+}
+
+pub(open) trait IsIntProgression {
+  fn as_int_progression(Self) -> IntProgression
+}
+
+pub(open) trait IsIntRange {
+  fn as_int_range(Self) -> IntRange
+}
+
+pub(open) trait IsOpenEndRange {
+  fn as_open_end_range(Self) -> OpenEndRange[@JniRuntime.JObject]
+}

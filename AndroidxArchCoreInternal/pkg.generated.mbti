@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxArchCoreInternal"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SafeIterableMap[K, V](@JniRuntime.JObject)
+pub fn[K, V] SafeIterableMap::as_jobject(Self[K, V]) -> @JniRuntime.JObject
+pub fn[K, V] SafeIterableMap::as_safe_iterable_map(Self[K, V]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[K, V] SafeIterableMap::equal(Self[K, V], Self[K, V]) -> Bool
+pub fn[K, V] SafeIterableMap::from_jobject(@JniRuntime.JObject) -> Self[K, V]
+pub fn[K, V] SafeIterableMap::hash(Self[K, V]) -> Int32
+pub fn[K, V] SafeIterableMap::hash_combine(Self[K, V], Hasher) -> Unit
+pub fn[K, V] SafeIterableMap::not_equal(Self[K, V], Self[K, V]) -> Bool
+pub fn[K, V] SafeIterableMap::output(Self[K, V], &Logger) -> Unit
+pub fn[K, V] SafeIterableMap::static_class_name() -> Bytes?
+pub fn[K, V] SafeIterableMap::tap(Self[K, V], (Self[K, V]) -> Unit) -> Self[K, V]
+pub fn[K, V] SafeIterableMap::to_repr(Self[K, V]) -> @debug.Repr
+pub fn[K, V] SafeIterableMap::to_string(Self[K, V]) -> String
+pub impl[K, V] Eq for SafeIterableMap[K, V]
+pub impl[K, V] Hash for SafeIterableMap[K, V]
+pub impl[K, V] Show for SafeIterableMap[K, V]
+pub impl[K, V] @debug.Debug for SafeIterableMap[K, V]
+pub impl[K, V] IsSafeIterableMap for SafeIterableMap[K, V]
+pub impl[K, V] @JniRuntime.JavaObject for SafeIterableMap[K, V]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsSafeIterableMap {
+  fn as_safe_iterable_map(Self) -> SafeIterableMap[@JniRuntime.JObject, @JniRuntime.JObject]
+}

@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxCardviewWidget"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CardView(@JniRuntime.JObject)
+pub fn CardView::as_card_view(Self) -> Self
+pub fn CardView::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CardView::equal(Self, Self) -> Bool
+pub fn CardView::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CardView::hash(Self) -> Int32
+pub fn CardView::hash_combine(Self, Hasher) -> Unit
+pub fn CardView::not_equal(Self, Self) -> Bool
+pub fn CardView::output(Self, &Logger) -> Unit
+pub fn CardView::static_class_name() -> Bytes?
+pub fn CardView::tap(Self, (Self) -> Unit) -> Self
+pub fn CardView::to_repr(Self) -> @debug.Repr
+pub fn CardView::to_string(Self) -> String
+pub impl Eq for CardView
+pub impl Hash for CardView
+pub impl Show for CardView
+pub impl @debug.Debug for CardView
+pub impl IsCardView for CardView
+pub impl @JniRuntime.JavaObject for CardView
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCardView {
+  fn as_card_view(Self) -> CardView
+}

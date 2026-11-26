@@ -1,0 +1,89 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/ComGoogleAndroidMaterialExpandable"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ExpandableTransformationWidget(@JniRuntime.JObject)
+pub fn ExpandableTransformationWidget::as_expandable_transformation_widget(Self) -> Self
+pub fn ExpandableTransformationWidget::as_expandable_widget(Self) -> ExpandableWidget
+pub fn ExpandableTransformationWidget::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExpandableTransformationWidget::equal(Self, Self) -> Bool
+pub fn ExpandableTransformationWidget::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExpandableTransformationWidget::hash(Self) -> Int32
+pub fn ExpandableTransformationWidget::hash_combine(Self, Hasher) -> Unit
+pub fn ExpandableTransformationWidget::not_equal(Self, Self) -> Bool
+pub fn ExpandableTransformationWidget::output(Self, &Logger) -> Unit
+pub fn ExpandableTransformationWidget::static_class_name() -> Bytes?
+pub fn ExpandableTransformationWidget::tap(Self, (Self) -> Unit) -> Self
+pub fn ExpandableTransformationWidget::to_repr(Self) -> @debug.Repr
+pub fn ExpandableTransformationWidget::to_string(Self) -> String
+pub impl Eq for ExpandableTransformationWidget
+pub impl Hash for ExpandableTransformationWidget
+pub impl Show for ExpandableTransformationWidget
+pub impl @debug.Debug for ExpandableTransformationWidget
+pub impl IsExpandableTransformationWidget for ExpandableTransformationWidget
+pub impl IsExpandableWidget for ExpandableTransformationWidget
+pub impl @JniRuntime.JavaObject for ExpandableTransformationWidget
+
+pub struct ExpandableWidget(@JniRuntime.JObject)
+pub fn ExpandableWidget::as_expandable_widget(Self) -> Self
+pub fn ExpandableWidget::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExpandableWidget::equal(Self, Self) -> Bool
+pub fn ExpandableWidget::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExpandableWidget::hash(Self) -> Int32
+pub fn ExpandableWidget::hash_combine(Self, Hasher) -> Unit
+pub fn ExpandableWidget::not_equal(Self, Self) -> Bool
+pub fn ExpandableWidget::output(Self, &Logger) -> Unit
+pub fn ExpandableWidget::static_class_name() -> Bytes?
+pub fn ExpandableWidget::tap(Self, (Self) -> Unit) -> Self
+pub fn ExpandableWidget::to_repr(Self) -> @debug.Repr
+pub fn ExpandableWidget::to_string(Self) -> String
+pub impl Eq for ExpandableWidget
+pub impl Hash for ExpandableWidget
+pub impl Show for ExpandableWidget
+pub impl @debug.Debug for ExpandableWidget
+pub impl IsExpandableWidget for ExpandableWidget
+pub impl @JniRuntime.JavaObject for ExpandableWidget
+
+pub struct ExpandableWidgetHelper(@JniRuntime.JObject)
+pub fn ExpandableWidgetHelper::as_expandable_widget_helper(Self) -> Self
+pub fn ExpandableWidgetHelper::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExpandableWidgetHelper::equal(Self, Self) -> Bool
+pub fn ExpandableWidgetHelper::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExpandableWidgetHelper::hash(Self) -> Int32
+pub fn ExpandableWidgetHelper::hash_combine(Self, Hasher) -> Unit
+pub fn ExpandableWidgetHelper::not_equal(Self, Self) -> Bool
+pub fn ExpandableWidgetHelper::output(Self, &Logger) -> Unit
+pub fn ExpandableWidgetHelper::static_class_name() -> Bytes?
+pub fn ExpandableWidgetHelper::tap(Self, (Self) -> Unit) -> Self
+pub fn ExpandableWidgetHelper::to_repr(Self) -> @debug.Repr
+pub fn ExpandableWidgetHelper::to_string(Self) -> String
+pub impl Eq for ExpandableWidgetHelper
+pub impl Hash for ExpandableWidgetHelper
+pub impl Show for ExpandableWidgetHelper
+pub impl @debug.Debug for ExpandableWidgetHelper
+pub impl IsExpandableWidgetHelper for ExpandableWidgetHelper
+pub impl @JniRuntime.JavaObject for ExpandableWidgetHelper
+
+// Type aliases
+
+// Traits
+pub(open) trait IsExpandableTransformationWidget {
+  fn as_expandable_transformation_widget(Self) -> ExpandableTransformationWidget
+}
+
+pub(open) trait IsExpandableWidget {
+  fn as_expandable_widget(Self) -> ExpandableWidget
+}
+
+pub(open) trait IsExpandableWidgetHelper {
+  fn as_expandable_widget_helper(Self) -> ExpandableWidgetHelper
+}

@@ -1,0 +1,111 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxAppcompatView"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ActionMode(@JniRuntime.JObject)
+pub fn ActionMode::as_action_mode(Self) -> Self
+pub fn ActionMode::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActionMode::equal(Self, Self) -> Bool
+pub fn ActionMode::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActionMode::hash(Self) -> Int32
+pub fn ActionMode::hash_combine(Self, Hasher) -> Unit
+pub fn ActionMode::not_equal(Self, Self) -> Bool
+pub fn ActionMode::output(Self, &Logger) -> Unit
+pub fn ActionMode::static_class_name() -> Bytes?
+pub fn ActionMode::tap(Self, (Self) -> Unit) -> Self
+pub fn ActionMode::to_repr(Self) -> @debug.Repr
+pub fn ActionMode::to_string(Self) -> String
+pub impl Eq for ActionMode
+pub impl Hash for ActionMode
+pub impl Show for ActionMode
+pub impl @debug.Debug for ActionMode
+pub impl IsActionMode for ActionMode
+pub impl @JniRuntime.JavaObject for ActionMode
+
+pub struct ActionMode_Callback(@JniRuntime.JObject)
+pub fn ActionMode_Callback::as_action_mode_callback(Self) -> Self
+pub fn ActionMode_Callback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActionMode_Callback::equal(Self, Self) -> Bool
+pub fn ActionMode_Callback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActionMode_Callback::hash(Self) -> Int32
+pub fn ActionMode_Callback::hash_combine(Self, Hasher) -> Unit
+pub fn ActionMode_Callback::not_equal(Self, Self) -> Bool
+pub fn ActionMode_Callback::output(Self, &Logger) -> Unit
+pub fn ActionMode_Callback::static_class_name() -> Bytes?
+pub fn ActionMode_Callback::tap(Self, (Self) -> Unit) -> Self
+pub fn ActionMode_Callback::to_repr(Self) -> @debug.Repr
+pub fn ActionMode_Callback::to_string(Self) -> String
+pub impl Eq for ActionMode_Callback
+pub impl Hash for ActionMode_Callback
+pub impl Show for ActionMode_Callback
+pub impl @debug.Debug for ActionMode_Callback
+pub impl IsActionMode_Callback for ActionMode_Callback
+pub impl @JniRuntime.JavaObject for ActionMode_Callback
+
+pub struct CollapsibleActionView(@JniRuntime.JObject)
+pub fn CollapsibleActionView::as_collapsible_action_view(Self) -> Self
+pub fn CollapsibleActionView::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CollapsibleActionView::equal(Self, Self) -> Bool
+pub fn CollapsibleActionView::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CollapsibleActionView::hash(Self) -> Int32
+pub fn CollapsibleActionView::hash_combine(Self, Hasher) -> Unit
+pub fn CollapsibleActionView::not_equal(Self, Self) -> Bool
+pub fn CollapsibleActionView::output(Self, &Logger) -> Unit
+pub fn CollapsibleActionView::static_class_name() -> Bytes?
+pub fn CollapsibleActionView::tap(Self, (Self) -> Unit) -> Self
+pub fn CollapsibleActionView::to_repr(Self) -> @debug.Repr
+pub fn CollapsibleActionView::to_string(Self) -> String
+pub impl Eq for CollapsibleActionView
+pub impl Hash for CollapsibleActionView
+pub impl Show for CollapsibleActionView
+pub impl @debug.Debug for CollapsibleActionView
+pub impl IsCollapsibleActionView for CollapsibleActionView
+pub impl @JniRuntime.JavaObject for CollapsibleActionView
+
+pub struct ViewPropertyAnimatorCompatSet(@JniRuntime.JObject)
+pub fn ViewPropertyAnimatorCompatSet::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ViewPropertyAnimatorCompatSet::as_view_property_animator_compat_set(Self) -> Self
+pub fn ViewPropertyAnimatorCompatSet::equal(Self, Self) -> Bool
+pub fn ViewPropertyAnimatorCompatSet::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ViewPropertyAnimatorCompatSet::hash(Self) -> Int32
+pub fn ViewPropertyAnimatorCompatSet::hash_combine(Self, Hasher) -> Unit
+pub fn ViewPropertyAnimatorCompatSet::not_equal(Self, Self) -> Bool
+pub fn ViewPropertyAnimatorCompatSet::output(Self, &Logger) -> Unit
+pub fn ViewPropertyAnimatorCompatSet::static_class_name() -> Bytes?
+pub fn ViewPropertyAnimatorCompatSet::tap(Self, (Self) -> Unit) -> Self
+pub fn ViewPropertyAnimatorCompatSet::to_repr(Self) -> @debug.Repr
+pub fn ViewPropertyAnimatorCompatSet::to_string(Self) -> String
+pub impl Eq for ViewPropertyAnimatorCompatSet
+pub impl Hash for ViewPropertyAnimatorCompatSet
+pub impl Show for ViewPropertyAnimatorCompatSet
+pub impl @debug.Debug for ViewPropertyAnimatorCompatSet
+pub impl IsViewPropertyAnimatorCompatSet for ViewPropertyAnimatorCompatSet
+pub impl @JniRuntime.JavaObject for ViewPropertyAnimatorCompatSet
+
+// Type aliases
+
+// Traits
+pub(open) trait IsActionMode {
+  fn as_action_mode(Self) -> ActionMode
+}
+
+pub(open) trait IsActionMode_Callback {
+  fn as_action_mode_callback(Self) -> ActionMode_Callback
+}
+
+pub(open) trait IsCollapsibleActionView {
+  fn as_collapsible_action_view(Self) -> CollapsibleActionView
+}
+
+pub(open) trait IsViewPropertyAnimatorCompatSet {
+  fn as_view_property_animator_compat_set(Self) -> ViewPropertyAnimatorCompatSet
+}

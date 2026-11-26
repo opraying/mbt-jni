@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidViewTextclassifier"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct TextClassifier(@JniRuntime.JObject)
+pub fn TextClassifier::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextClassifier::as_text_classifier(Self) -> Self
+pub fn TextClassifier::equal(Self, Self) -> Bool
+pub fn TextClassifier::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextClassifier::hash(Self) -> Int32
+pub fn TextClassifier::hash_combine(Self, Hasher) -> Unit
+pub fn TextClassifier::not_equal(Self, Self) -> Bool
+pub fn TextClassifier::output(Self, &Logger) -> Unit
+pub fn TextClassifier::static_class_name() -> Bytes?
+pub fn TextClassifier::tap(Self, (Self) -> Unit) -> Self
+pub fn TextClassifier::to_repr(Self) -> @debug.Repr
+pub fn TextClassifier::to_string(Self) -> String
+pub impl Eq for TextClassifier
+pub impl Hash for TextClassifier
+pub impl Show for TextClassifier
+pub impl @debug.Debug for TextClassifier
+pub impl IsTextClassifier for TextClassifier
+pub impl @JniRuntime.JavaObject for TextClassifier
+
+pub struct TextLinks(@JniRuntime.JObject)
+pub fn TextLinks::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextLinks::as_text_links(Self) -> Self
+pub fn TextLinks::equal(Self, Self) -> Bool
+pub fn TextLinks::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextLinks::hash(Self) -> Int32
+pub fn TextLinks::hash_combine(Self, Hasher) -> Unit
+pub fn TextLinks::not_equal(Self, Self) -> Bool
+pub fn TextLinks::output(Self, &Logger) -> Unit
+pub fn TextLinks::static_class_name() -> Bytes?
+pub fn TextLinks::tap(Self, (Self) -> Unit) -> Self
+pub fn TextLinks::to_repr(Self) -> @debug.Repr
+pub fn TextLinks::to_string(Self) -> String
+pub impl Eq for TextLinks
+pub impl Hash for TextLinks
+pub impl Show for TextLinks
+pub impl @debug.Debug for TextLinks
+pub impl IsTextLinks for TextLinks
+pub impl @JniRuntime.JavaObject for TextLinks
+
+// Type aliases
+
+// Traits
+pub(open) trait IsTextClassifier {
+  fn as_text_classifier(Self) -> TextClassifier
+}
+
+pub(open) trait IsTextLinks {
+  fn as_text_links(Self) -> TextLinks
+}

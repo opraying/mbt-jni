@@ -1,0 +1,360 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JniTools"
+
+import {
+  "moonbitlang/core/hashmap",
+  "opraying/jni/JniEncode",
+}
+
+// Values
+pub const ACC_NATIVE : Int32 = 0x0100
+
+pub const ACC_PRIVATE : Int32 = 0x0002
+
+pub const ACC_PUBLIC : Int32 = 0x0001
+
+pub const ACC_STATIC : Int32 = 0x0008
+
+pub const ACC_SUPER : Int32 = 0x0020
+
+pub fn binary_package(String) -> String
+
+pub fn cached_moon_name(ClassIndex, ApiDb, TransConfig, String, String, String) -> String
+
+pub fn checked_throws(Array[(String, Array[String])]) -> Array[String]
+
+pub fn dotted(String) -> String
+
+pub fn emit_class(Array[MethodIr]) -> String
+
+pub fn emit_declared(ClassIndex, ApiDb, String, TransConfig, ParamIndex) -> String
+
+pub fn emit_method(MethodIr) -> String?
+
+pub fn emit_name_shell(ClassIndex, ClassFile, TransConfig) -> String
+
+pub fn emit_subclass(ClassIr, TransConfig) -> String
+
+pub fn emit_typed(ClassIndex, ApiDb, String, TransConfig) -> String
+
+pub fn emit_typed_named(ClassIndex, ApiDb, String, TransConfig, Array[String]) -> String
+
+pub fn emit_typed_params(ClassIndex, ApiDb, String, TransConfig, ParamIndex) -> String
+
+pub fn emit_wrapper(String, String, Array[String], Array[MethodIr], Array[ClassField]) -> String
+
+pub fn fast_invoke_0(@JniEncode.JType, Bool, Bool, Bool) -> String
+
+pub fn fast_invoke_1(@JniEncode.JType, @JniEncode.JType, Bool, Bool, Bool) -> String?
+
+pub fn fast_invoke_n(@JniEncode.JType, Array[@JniEncode.JType], Bool, Bool, Bool) -> String?
+
+pub fn invoke_name(@JniEncode.MethodDesc, Bool, Bool) -> String?
+
+pub fn is_checked_exception(Array[String]) -> Bool
+
+pub fn java_package_of(String) -> String
+
+pub fn mbt_activity_class(String) -> Bytes
+
+pub fn mbt_adapter_class() -> Bytes
+
+pub fn mbt_bench_class() -> Bytes
+
+pub fn moon_simple_name(String) -> String
+
+pub fn name_overloads(Array[RichMethod], TransConfig) -> Array[RichMethod]
+
+pub fn package_readme(String, String) -> String
+
+pub fn resolve_class(ClassIndex, ApiDb, String, TransConfig) -> ClassIr?
+
+pub fn run_generate(Array[String]) -> Int32
+
+pub fn safe_ident(String) -> String
+
+pub fn sam_abstract_method(ClassIr) -> RichMethod?
+
+pub fn set_resolve_stamp(String) -> Unit
+
+pub fn setter_name(@JniEncode.JType) -> String?
+
+pub fn stub_class(StubSpec) -> Bytes
+
+pub fn stub_name(String) -> String
+
+pub fn subclass_spec(ClassIr, TransConfig) -> StubSpec?
+
+pub fn subclass_spec_for(ClassIndex, ApiDb, String, TransConfig) -> StubSpec?
+
+pub fn write_sdk_readmes() -> Int32
+
+pub fn zip_deflated(String, Bytes) -> Bytes
+
+pub fn zip_pair(String, Bytes, String, Bytes) -> Bytes
+
+pub fn zip_stored(String, Bytes) -> Bytes
+
+// Errors
+
+// Types and methods
+pub struct ApiDb {
+  classes : @hashmap.HashMap[String, ApiFact]
+  methods : @hashmap.HashMap[String, ApiFact]
+  fields : @hashmap.HashMap[String, ApiFact]
+  supers : @hashmap.HashMap[String, Array[(String, Int32)]]
+}
+pub fn ApiDb::class_fact(Self, String) -> ApiFact?
+pub fn ApiDb::empty() -> Self
+pub fn ApiDb::field_fact(Self, String, String) -> ApiFact?
+pub fn ApiDb::inherited_method_fact(Self, String, String, String) -> ApiFact?
+pub fn ApiDb::method_fact(Self, String, String, String) -> ApiFact?
+pub fn ApiDb::parse(String) -> Self
+
+pub struct ApiFact {
+  since : Int32
+  removed : Int32
+}
+
+pub struct ClassBuilder {
+  name : String
+  super_name : String
+  interfaces : Array[String]
+  fields : Array[HostField]
+  methods : Array[HostMethod]
+  pool : Pool
+}
+pub fn ClassBuilder::add_code(Self, Int32, String, String, ClassBytes, Int32, Int32, annotations? : Array[String]) -> Unit
+pub fn ClassBuilder::add_field(Self, Int32, String, String) -> Unit
+pub fn ClassBuilder::add_interface(Self, String) -> Unit
+pub fn ClassBuilder::add_native(Self, Int32, String, String, Bool, annotations? : Array[String]) -> Unit
+pub fn ClassBuilder::class_ref(Self, String) -> Int32
+pub fn ClassBuilder::emit(Self) -> Bytes
+pub fn ClassBuilder::field_ref(Self, String, String, String) -> Int32
+pub fn ClassBuilder::method_ref(Self, String, String, String) -> Int32
+pub fn ClassBuilder::new(String, String) -> Self
+pub fn ClassBuilder::string_ref(Self, String) -> Int32
+
+pub struct ClassBytes {
+  ops : Array[Int32]
+}
+pub fn ClassBytes::length(Self) -> Int32
+pub fn ClassBytes::new() -> Self
+pub fn ClassBytes::op(Self, Int32) -> Unit
+pub fn ClassBytes::u16(Self, Int32) -> Unit
+
+pub struct ClassField {
+  name : String
+  descriptor : String
+  access : Int32
+  is_static : Bool
+  is_public : Bool
+  is_final : Bool
+  constant : FieldValue?
+  signature : String
+  null_kind : NullKind
+}
+
+pub struct ClassFile {
+  this_class : String
+  super_class : String
+  access : Int32
+  interfaces : Array[String]
+  signature : String
+  fields : Array[ClassField]
+  methods : Array[ClassMethod]
+  inners : Array[InnerClass]
+}
+pub fn ClassFile::parse(Bytes) -> Result[Self, String]
+
+pub struct ClassIndex {
+  jar : Jar
+  slots : @hashmap.HashMap[String, Int32]
+  cache : @hashmap.HashMap[String, ClassFile]
+  extra : Array[ExtraJar]
+}
+pub fn ClassIndex::binaries(Self) -> Array[String]
+pub fn ClassIndex::binaries_unsorted(Self) -> Array[String]
+pub fn ClassIndex::from_jar(Jar) -> Self
+pub fn ClassIndex::load(Self, String) -> ClassFile?
+pub fn ClassIndex::open(String) -> Self?
+pub fn ClassIndex::parse_all(Self) -> (Int32, Int32)
+pub fn ClassIndex::with_fallback(Self, Self) -> Self
+pub fn ClassIndex::with_listed(Self, Self) -> Self
+
+pub struct ClassIr {
+  binary : String
+  access : Int32
+  super_name : String
+  interfaces : Array[String]
+  signature : String
+  moon_name : String
+  methods : Array[RichMethod]
+  fields : Array[RichField]
+  since : Int32
+  removed : Int32
+  ancestors : Array[String]
+}
+
+pub struct ClassMethod {
+  name : String
+  descriptor : String
+  access : Int32
+  is_static : Bool
+  is_public : Bool
+  throws : Array[String]
+  signature : String
+  ret_null : NullKind
+  param_null : Array[NullKind]
+  param_names : Array[String]
+}
+pub fn ClassMethod::to_method_ir(Self, String, Array[String]) -> MethodIr
+
+type ExtraJar
+
+pub enum FieldValue {
+  Int(Int32)
+  Long(Int64)
+  FloatBits(Int32)
+  DoubleBits(Int64)
+  Str(String)
+}
+
+type HostField
+
+type HostMethod
+
+pub struct InnerClass {
+  inner : String
+  outer : String
+  simple : String
+  access : Int32
+}
+
+pub struct Jar {
+  raw : Int64
+}
+pub fn Jar::bytes_at(Self, Int32) -> Bytes
+pub fn Jar::close(Self) -> Unit
+pub fn Jar::count(Self) -> Int32
+pub fn Jar::find(Self, String) -> Bytes?
+pub fn Jar::name_at(Self, Int32) -> String
+pub fn Jar::nested(Self, String) -> Self?
+pub fn Jar::open_bytes(Bytes) -> Self?
+pub fn Jar::open_path(String) -> Self?
+
+pub struct MethodIr {
+  owner : String
+  name : String
+  descriptor : String
+  is_ctor : Bool
+  is_static : Bool
+  checked_throws : Array[String]
+}
+
+pub enum NullKind {
+  Unknown
+  NonNull
+  Nullable
+}
+
+pub struct ParamIndex {
+  by_key : @hashmap.HashMap[String, Array[String]]
+  nulls : @hashmap.HashMap[String, Array[Int32]]
+  docs : @hashmap.HashMap[String, String]
+  class_docs : @hashmap.HashMap[String, String]
+  // private fields
+}
+pub fn ParamIndex::add_source(Self, String, String) -> Unit
+pub fn ParamIndex::class_doc(Self, String) -> String
+pub fn ParamIndex::class_doc_rows(Self) -> Array[(String, String)]
+pub fn ParamIndex::doc(Self, String, String, String) -> String
+pub fn ParamIndex::doc_rows(Self) -> Array[(String, String)]
+pub fn ParamIndex::empty() -> Self
+pub fn ParamIndex::insert(Self, String, Array[String]) -> Unit
+pub fn ParamIndex::insert_class_doc(Self, String, String) -> Unit
+pub fn ParamIndex::insert_doc(Self, String, String) -> Unit
+pub fn ParamIndex::insert_null(Self, String, Array[Int32]) -> Unit
+pub fn ParamIndex::lookup(Self, String, String, String) -> Array[String]?
+pub fn ParamIndex::lookup_exact(Self, String, String, String) -> Array[String]?
+pub fn ParamIndex::null_rows(Self) -> Array[(String, Array[Int32])]
+pub fn ParamIndex::rows(Self) -> Array[(String, Array[String])]
+pub fn ParamIndex::source_null(Self, String, String, String) -> Array[Int32]?
+
+type Pool
+
+pub struct RichField {
+  name : String
+  descriptor : String
+  access : Int32
+  is_static : Bool
+  is_final : Bool
+  constant : FieldValue?
+  signature : String
+  null_kind : NullKind
+  since : Int32
+  removed : Int32
+}
+
+pub struct RichMethod {
+  mut owner : String
+  mut declared : String
+  name : String
+  descriptor : String
+  access : Int32
+  is_ctor : Bool
+  is_static : Bool
+  checked_throws : Array[String]
+  signature : String
+  param_null : Array[NullKind]
+  ret_null : NullKind
+  since : Int32
+  removed : Int32
+  mut moon_name : String
+  mut pinned : Bool
+  param_names : Array[String]
+}
+
+pub struct StubMethod {
+  name : String
+  descriptor : String
+  key : String
+  call_super : Bool
+  annotations : Array[String]
+}
+
+pub struct StubSpec {
+  name : String
+  super_name : String
+  interfaces : Array[String]
+  ctors : Array[String]
+  methods : Array[StubMethod]
+}
+pub fn StubSpec::parse(String) -> Self?
+pub fn StubSpec::to_text(Self) -> String
+
+pub struct TransConfig {
+  packages : @hashmap.HashMap[String, String]
+  skip : @hashmap.HashMap[String, Int32]
+  rename : @hashmap.HashMap[String, String]
+  overload : @hashmap.HashMap[String, String]
+  nonnull : @hashmap.HashMap[String, Int32]
+  subclass : @hashmap.HashMap[String, Array[String]]
+  subclass_manual : @hashmap.HashMap[String, Array[String]]
+  subclass_interfaces : @hashmap.HashMap[String, Array[String]]
+  subclass_methods : @hashmap.HashMap[String, Array[String]]
+  mut min_sdk : Int32
+  mut layers : Array[String]
+}
+pub fn TransConfig::empty() -> Self
+pub fn TransConfig::forces_nonnull(Self, String, String, String) -> Bool
+pub fn TransConfig::has_subclass(Self, String) -> Bool
+pub fn TransConfig::overload_name(Self, String, String, String) -> String?
+pub fn TransConfig::package_name(Self, String) -> String
+pub fn TransConfig::parse(String) -> Self
+pub fn TransConfig::skips(Self, String) -> Bool
+pub fn TransConfig::type_name(Self, String) -> String
+
+// Type aliases
+
+// Traits

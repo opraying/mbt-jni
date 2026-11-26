@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/Kotlin"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct JUnit(@JniRuntime.JObject)
+pub fn JUnit::as_j_unit(Self) -> Self
+pub fn JUnit::as_jobject(Self) -> @JniRuntime.JObject
+pub fn JUnit::equal(Self, Self) -> Bool
+pub fn JUnit::from_jobject(@JniRuntime.JObject) -> Self
+pub fn JUnit::hash(Self) -> Int32
+pub fn JUnit::hash_combine(Self, Hasher) -> Unit
+pub fn JUnit::not_equal(Self, Self) -> Bool
+pub fn JUnit::output(Self, &Logger) -> Unit
+pub fn JUnit::static_class_name() -> Bytes?
+pub fn JUnit::tap(Self, (Self) -> Unit) -> Self
+pub fn JUnit::to_repr(Self) -> @debug.Repr
+pub fn JUnit::to_string(Self) -> String
+pub impl Eq for JUnit
+pub impl Hash for JUnit
+pub impl Show for JUnit
+pub impl @debug.Debug for JUnit
+pub impl @JniRuntime.JavaObject for JUnit
+pub impl IsJUnit for JUnit
+
+pub struct Lazy[T](@JniRuntime.JObject)
+pub fn[T] Lazy::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Lazy::as_lazy(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] Lazy::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Lazy::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Lazy::hash(Self[T]) -> Int32
+pub fn[T] Lazy::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Lazy::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Lazy::output(Self[T], &Logger) -> Unit
+pub fn[T] Lazy::static_class_name() -> Bytes?
+pub fn[T] Lazy::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Lazy::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Lazy::to_string(Self[T]) -> String
+pub impl[T] Eq for Lazy[T]
+pub impl[T] Hash for Lazy[T]
+pub impl[T] Show for Lazy[T]
+pub impl[T] @debug.Debug for Lazy[T]
+pub impl[T] @JniRuntime.JavaObject for Lazy[T]
+pub impl[T] IsLazy for Lazy[T]
+
+pub struct Pair[A, B](@JniRuntime.JObject)
+pub fn[A, B] Pair::as_jobject(Self[A, B]) -> @JniRuntime.JObject
+pub fn[A, B] Pair::as_pair(Self[A, B]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[A, B] Pair::equal(Self[A, B], Self[A, B]) -> Bool
+pub fn[A, B] Pair::from_jobject(@JniRuntime.JObject) -> Self[A, B]
+pub fn[A, B] Pair::hash(Self[A, B]) -> Int32
+pub fn[A, B] Pair::hash_combine(Self[A, B], Hasher) -> Unit
+pub fn[A, B] Pair::not_equal(Self[A, B], Self[A, B]) -> Bool
+pub fn[A, B] Pair::output(Self[A, B], &Logger) -> Unit
+pub fn[A, B] Pair::static_class_name() -> Bytes?
+pub fn[A, B] Pair::tap(Self[A, B], (Self[A, B]) -> Unit) -> Self[A, B]
+pub fn[A, B] Pair::to_repr(Self[A, B]) -> @debug.Repr
+pub fn[A, B] Pair::to_string(Self[A, B]) -> String
+pub impl[A, B] Eq for Pair[A, B]
+pub impl[A, B] Hash for Pair[A, B]
+pub impl[A, B] Show for Pair[A, B]
+pub impl[A, B] @debug.Debug for Pair[A, B]
+pub impl[A, B] @JniRuntime.JavaObject for Pair[A, B]
+pub impl[A, B] IsPair for Pair[A, B]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsJUnit {
+  fn as_j_unit(Self) -> JUnit
+}
+
+pub(open) trait IsLazy {
+  fn as_lazy(Self) -> Lazy[@JniRuntime.JObject]
+}
+
+pub(open) trait IsPair {
+  fn as_pair(Self) -> Pair[@JniRuntime.JObject, @JniRuntime.JObject]
+}

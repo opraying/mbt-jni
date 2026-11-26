@@ -1,0 +1,256 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxViewpager2Adapter"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidView",
+  "opraying/jni/AndroidxFragmentApp",
+  "opraying/jni/AndroidxLifecycle",
+  "opraying/jni/AndroidxRecyclerviewWidget",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaLangAnnotation",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct FragmentStateAdapter(@JniRuntime.JObject)
+pub fn FragmentStateAdapter::as_fragment_state_adapter(Self) -> Self
+pub fn FragmentStateAdapter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FragmentStateAdapter::as_object(Self) -> @JavaLang.Object
+pub fn FragmentStateAdapter::as_recycler_view_adapter(Self) -> @AndroidxRecyclerviewWidget.RecyclerView_Adapter[@JniRuntime.JObject]
+pub fn FragmentStateAdapter::as_stateful_adapter(Self) -> StatefulAdapter
+pub fn[T : IsFragmentViewHolder] FragmentStateAdapter::bind_view_holder(Self, T, Int32) -> Unit
+pub fn[T : @JniRuntime.JavaObject] FragmentStateAdapter::cast(T) -> Self?
+pub fn FragmentStateAdapter::contains_item(Self, Int64) -> Bool
+pub fn FragmentStateAdapter::create_fragment(Self, Int32) -> @AndroidxFragmentApp.Fragment
+pub fn[T : @AndroidView.IsViewGroup] FragmentStateAdapter::create_view_holder(Self, T, Int32) -> FragmentViewHolder
+pub fn FragmentStateAdapter::equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidxRecyclerviewWidget.IsRecyclerView_Adapter, T1 : @AndroidxRecyclerviewWidget.IsRecyclerView_ViewHolder] FragmentStateAdapter::find_relative_adapter_position_in(Self, T0, T1, Int32) -> Int32
+pub fn FragmentStateAdapter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FragmentStateAdapter::get_item_id(Self, Int32) -> Int64
+pub fn FragmentStateAdapter::get_item_view_type(Self, Int32) -> Int32
+pub fn FragmentStateAdapter::has_observers(Self) -> Bool
+pub fn FragmentStateAdapter::has_stable_ids(Self) -> Bool
+pub fn FragmentStateAdapter::hash(Self) -> Int32
+pub fn FragmentStateAdapter::hash_combine(Self, Hasher) -> Unit
+pub fn FragmentStateAdapter::item_count(Self) -> Int32
+pub fn[T : @AndroidxFragmentApp.IsFragment] FragmentStateAdapter::new(T) -> Self
+pub fn[T : @AndroidxFragmentApp.IsFragmentActivity] FragmentStateAdapter::new_fragment_activity(T) -> Self
+pub fn[T0 : @AndroidxFragmentApp.IsFragmentManager, T1 : @AndroidxLifecycle.IsLifecycle] FragmentStateAdapter::new_fragment_manager_lifecycle(T0, T1) -> Self
+pub fn FragmentStateAdapter::not_equal(Self, Self) -> Bool
+pub fn FragmentStateAdapter::notify_data_set_changed(Self) -> Unit
+pub fn FragmentStateAdapter::notify_item_changed(Self, Int32) -> Unit
+pub fn[T : @JavaLang.IsObject] FragmentStateAdapter::notify_item_changed_object(Self, Int32, T?) -> Unit
+pub fn FragmentStateAdapter::notify_item_inserted(Self, Int32) -> Unit
+pub fn FragmentStateAdapter::notify_item_moved(Self, Int32, Int32) -> Unit
+pub fn FragmentStateAdapter::notify_item_range_changed(Self, Int32, Int32) -> Unit
+pub fn[T : @JavaLang.IsObject] FragmentStateAdapter::notify_item_range_changed_object(Self, Int32, Int32, T?) -> Unit
+pub fn FragmentStateAdapter::notify_item_range_inserted(Self, Int32, Int32) -> Unit
+pub fn FragmentStateAdapter::notify_item_range_removed(Self, Int32, Int32) -> Unit
+pub fn FragmentStateAdapter::notify_item_removed(Self, Int32) -> Unit
+pub fn[T : @AndroidxRecyclerviewWidget.IsRecyclerView] FragmentStateAdapter::on_attached_to_recycler_view(Self, T) -> Unit
+pub fn[T : IsFragmentViewHolder] FragmentStateAdapter::on_bind_view_holder(Self, T, Int32) -> Unit
+pub fn[T0 : IsFragmentViewHolder, T2 : @JavaUtil.IsList] FragmentStateAdapter::on_bind_view_holder_list(Self, T0, Int32, T2) -> Unit
+pub fn[T : @AndroidView.IsViewGroup] FragmentStateAdapter::on_create_view_holder(Self, T, Int32) -> FragmentViewHolder
+pub fn[T : @AndroidxRecyclerviewWidget.IsRecyclerView] FragmentStateAdapter::on_detached_from_recycler_view(Self, T) -> Unit
+pub fn[T : IsFragmentViewHolder] FragmentStateAdapter::on_failed_to_recycle_view(Self, T) -> Bool
+pub fn[T : IsFragmentViewHolder] FragmentStateAdapter::on_view_attached_to_window(Self, T) -> Unit
+pub fn[T : IsFragmentViewHolder] FragmentStateAdapter::on_view_detached_from_window(Self, T) -> Unit
+pub fn[T : IsFragmentViewHolder] FragmentStateAdapter::on_view_recycled(Self, T) -> Unit
+pub fn FragmentStateAdapter::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidxRecyclerviewWidget.IsRecyclerView_AdapterDataObserver] FragmentStateAdapter::register_adapter_data_observer(Self, T) -> Unit
+pub fn[T : IsFragmentStateAdapter_FragmentTransactionCallback] FragmentStateAdapter::register_fragment_transaction_callback(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsParcelable] FragmentStateAdapter::restore_state(Self, T) -> Unit
+pub fn FragmentStateAdapter::save_state(Self) -> @AndroidOs.Parcelable
+pub fn FragmentStateAdapter::set_has_stable_ids(Self, Bool) -> Unit
+pub fn[T : @AndroidxRecyclerviewWidget.IsRecyclerView_Adapter_StateRestorationPolicy] FragmentStateAdapter::set_state_restoration_policy(Self, T) -> Unit
+pub fn FragmentStateAdapter::state_restoration_policy(Self) -> @AndroidxRecyclerviewWidget.RecyclerView_Adapter_StateRestorationPolicy
+pub fn FragmentStateAdapter::static_class_name() -> Bytes?
+pub fn FragmentStateAdapter::tap(Self, (Self) -> Unit) -> Self
+pub fn FragmentStateAdapter::to_repr(Self) -> @debug.Repr
+pub fn FragmentStateAdapter::to_string(Self) -> String
+pub fn[T : @AndroidxRecyclerviewWidget.IsRecyclerView_AdapterDataObserver] FragmentStateAdapter::unregister_adapter_data_observer(Self, T) -> Unit
+pub fn[T : IsFragmentStateAdapter_FragmentTransactionCallback] FragmentStateAdapter::unregister_fragment_transaction_callback(Self, T) -> Unit
+pub impl Eq for FragmentStateAdapter
+pub impl Hash for FragmentStateAdapter
+pub impl Show for FragmentStateAdapter
+pub impl @debug.Debug for FragmentStateAdapter
+pub impl @AndroidxRecyclerviewWidget.IsRecyclerView_Adapter for FragmentStateAdapter
+pub impl IsFragmentStateAdapter for FragmentStateAdapter
+pub impl IsStatefulAdapter for FragmentStateAdapter
+pub impl @JavaLang.IsObject for FragmentStateAdapter
+pub impl @JniRuntime.JavaObject for FragmentStateAdapter
+
+pub struct FragmentStateAdapter_ExperimentalFragmentStateAdapterApi(@JniRuntime.JObject)
+pub fn FragmentStateAdapter_ExperimentalFragmentStateAdapterApi::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn FragmentStateAdapter_ExperimentalFragmentStateAdapterApi::as_fragment_state_adapter_experimental_fragment_state_adapter_api(Self) -> Self
+pub fn FragmentStateAdapter_ExperimentalFragmentStateAdapterApi::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FragmentStateAdapter_ExperimentalFragmentStateAdapterApi::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] FragmentStateAdapter_ExperimentalFragmentStateAdapterApi::cast(T) -> Self?
+pub fn FragmentStateAdapter_ExperimentalFragmentStateAdapterApi::equal(Self, Self) -> Bool
+pub fn FragmentStateAdapter_ExperimentalFragmentStateAdapterApi::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FragmentStateAdapter_ExperimentalFragmentStateAdapterApi::hash(Self) -> Int32
+pub fn FragmentStateAdapter_ExperimentalFragmentStateAdapterApi::hash_combine(Self, Hasher) -> Unit
+pub fn FragmentStateAdapter_ExperimentalFragmentStateAdapterApi::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn FragmentStateAdapter_ExperimentalFragmentStateAdapterApi::not_equal(Self, Self) -> Bool
+pub fn FragmentStateAdapter_ExperimentalFragmentStateAdapterApi::output(Self, &Logger) -> Unit
+pub fn FragmentStateAdapter_ExperimentalFragmentStateAdapterApi::static_class_name() -> Bytes?
+pub fn FragmentStateAdapter_ExperimentalFragmentStateAdapterApi::tap(Self, (Self) -> Unit) -> Self
+pub fn FragmentStateAdapter_ExperimentalFragmentStateAdapterApi::to_repr(Self) -> @debug.Repr
+pub fn FragmentStateAdapter_ExperimentalFragmentStateAdapterApi::to_string(Self) -> String
+pub impl Eq for FragmentStateAdapter_ExperimentalFragmentStateAdapterApi
+pub impl Hash for FragmentStateAdapter_ExperimentalFragmentStateAdapterApi
+pub impl Show for FragmentStateAdapter_ExperimentalFragmentStateAdapterApi
+pub impl @debug.Debug for FragmentStateAdapter_ExperimentalFragmentStateAdapterApi
+pub impl IsFragmentStateAdapter_ExperimentalFragmentStateAdapterApi for FragmentStateAdapter_ExperimentalFragmentStateAdapterApi
+pub impl @JavaLang.IsObject for FragmentStateAdapter_ExperimentalFragmentStateAdapterApi
+pub impl @JavaLangAnnotation.IsAnnotation for FragmentStateAdapter_ExperimentalFragmentStateAdapterApi
+pub impl @JniRuntime.JavaObject for FragmentStateAdapter_ExperimentalFragmentStateAdapterApi
+
+pub struct FragmentStateAdapter_FragmentTransactionCallback(@JniRuntime.JObject)
+pub fn FragmentStateAdapter_FragmentTransactionCallback::as_fragment_state_adapter_fragment_transaction_callback(Self) -> Self
+pub fn FragmentStateAdapter_FragmentTransactionCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FragmentStateAdapter_FragmentTransactionCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] FragmentStateAdapter_FragmentTransactionCallback::cast(T) -> Self?
+pub fn FragmentStateAdapter_FragmentTransactionCallback::equal(Self, Self) -> Bool
+pub fn FragmentStateAdapter_FragmentTransactionCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FragmentStateAdapter_FragmentTransactionCallback::hash(Self) -> Int32
+pub fn FragmentStateAdapter_FragmentTransactionCallback::hash_combine(Self, Hasher) -> Unit
+pub fn FragmentStateAdapter_FragmentTransactionCallback::new() -> Self
+pub fn FragmentStateAdapter_FragmentTransactionCallback::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidxFragmentApp.IsFragment, T1 : @AndroidxLifecycle.IsLifecycle_State] FragmentStateAdapter_FragmentTransactionCallback::on_fragment_max_lifecycle_pre_updated(Self, T0, T1) -> FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener
+pub fn[T : @AndroidxFragmentApp.IsFragment] FragmentStateAdapter_FragmentTransactionCallback::on_fragment_pre_added(Self, T) -> FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener
+pub fn[T : @AndroidxFragmentApp.IsFragment] FragmentStateAdapter_FragmentTransactionCallback::on_fragment_pre_removed(Self, T) -> FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener
+pub fn[T : @AndroidxFragmentApp.IsFragment] FragmentStateAdapter_FragmentTransactionCallback::on_fragment_pre_saved_instance_state(Self, T) -> FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener
+pub fn FragmentStateAdapter_FragmentTransactionCallback::output(Self, &Logger) -> Unit
+pub fn FragmentStateAdapter_FragmentTransactionCallback::static_class_name() -> Bytes?
+pub fn FragmentStateAdapter_FragmentTransactionCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn FragmentStateAdapter_FragmentTransactionCallback::to_repr(Self) -> @debug.Repr
+pub fn FragmentStateAdapter_FragmentTransactionCallback::to_string(Self) -> String
+pub impl Eq for FragmentStateAdapter_FragmentTransactionCallback
+pub impl Hash for FragmentStateAdapter_FragmentTransactionCallback
+pub impl Show for FragmentStateAdapter_FragmentTransactionCallback
+pub impl @debug.Debug for FragmentStateAdapter_FragmentTransactionCallback
+pub impl IsFragmentStateAdapter_FragmentTransactionCallback for FragmentStateAdapter_FragmentTransactionCallback
+pub impl @JavaLang.IsObject for FragmentStateAdapter_FragmentTransactionCallback
+pub impl @JniRuntime.JavaObject for FragmentStateAdapter_FragmentTransactionCallback
+
+pub struct FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener(@JniRuntime.JObject)
+pub fn FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener::as_fragment_state_adapter_fragment_transaction_callback_on_post_event_listener(Self) -> Self
+pub fn FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener::cast(T) -> Self?
+pub fn FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener::equal(Self, Self) -> Bool
+pub fn FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener::hash(Self) -> Int32
+pub fn FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener::hash_combine(Self, Hasher) -> Unit
+pub fn FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener::implement(() -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener::not_equal(Self, Self) -> Bool
+pub fn FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener::on_post(Self) -> Unit
+pub fn FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener::output(Self, &Logger) -> Unit
+pub fn FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener::static_class_name() -> Bytes?
+pub fn FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener::tap(Self, (Self) -> Unit) -> Self
+pub fn FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener::to_repr(Self) -> @debug.Repr
+pub fn FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener::to_string(Self) -> String
+pub impl Eq for FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener
+pub impl Hash for FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener
+pub impl Show for FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener
+pub impl @debug.Debug for FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener
+pub impl IsFragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener for FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener
+pub impl @JavaLang.IsObject for FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener
+pub impl @JniRuntime.JavaObject for FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener
+
+pub struct FragmentViewHolder(@JniRuntime.JObject)
+pub fn FragmentViewHolder::absolute_adapter_position(Self) -> Int32
+pub fn FragmentViewHolder::adapter_position(Self) -> Int32
+pub fn FragmentViewHolder::as_fragment_view_holder(Self) -> Self
+pub fn FragmentViewHolder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FragmentViewHolder::as_object(Self) -> @JavaLang.Object
+pub fn FragmentViewHolder::as_recycler_view_view_holder(Self) -> @AndroidxRecyclerviewWidget.RecyclerView_ViewHolder
+pub fn FragmentViewHolder::binding_adapter(Self) -> @AndroidxRecyclerviewWidget.RecyclerView_Adapter[@AndroidxRecyclerviewWidget.RecyclerView_ViewHolder]?
+pub fn FragmentViewHolder::binding_adapter_position(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] FragmentViewHolder::cast(T) -> Self?
+pub fn FragmentViewHolder::equal(Self, Self) -> Bool
+pub fn FragmentViewHolder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FragmentViewHolder::hash(Self) -> Int32
+pub fn FragmentViewHolder::hash_combine(Self, Hasher) -> Unit
+pub fn FragmentViewHolder::is_recyclable(Self) -> Bool
+pub fn FragmentViewHolder::item_id(Self) -> Int64
+pub fn FragmentViewHolder::item_view_type(Self) -> Int32
+pub fn FragmentViewHolder::layout_position(Self) -> Int32
+pub fn FragmentViewHolder::not_equal(Self, Self) -> Bool
+pub fn FragmentViewHolder::old_position(Self) -> Int32
+pub fn FragmentViewHolder::output(Self, &Logger) -> Unit
+pub fn FragmentViewHolder::position(Self) -> Int32
+pub fn FragmentViewHolder::set_is_recyclable(Self, Bool) -> Unit
+pub fn FragmentViewHolder::static_class_name() -> Bytes?
+pub fn FragmentViewHolder::tap(Self, (Self) -> Unit) -> Self
+pub fn FragmentViewHolder::to_repr(Self) -> @debug.Repr
+pub fn FragmentViewHolder::to_string(Self) -> String
+pub fn FragmentViewHolder::to_string_(Self) -> String?
+pub impl Eq for FragmentViewHolder
+pub impl Hash for FragmentViewHolder
+pub impl Show for FragmentViewHolder
+pub impl @debug.Debug for FragmentViewHolder
+pub impl @AndroidxRecyclerviewWidget.IsRecyclerView_ViewHolder for FragmentViewHolder
+pub impl IsFragmentViewHolder for FragmentViewHolder
+pub impl @JavaLang.IsObject for FragmentViewHolder
+pub impl @JniRuntime.JavaObject for FragmentViewHolder
+
+pub struct StatefulAdapter(@JniRuntime.JObject)
+pub fn StatefulAdapter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StatefulAdapter::as_object(Self) -> @JavaLang.Object
+pub fn StatefulAdapter::as_stateful_adapter(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] StatefulAdapter::cast(T) -> Self?
+pub fn StatefulAdapter::equal(Self, Self) -> Bool
+pub fn StatefulAdapter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StatefulAdapter::hash(Self) -> Int32
+pub fn StatefulAdapter::hash_combine(Self, Hasher) -> Unit
+pub fn StatefulAdapter::not_equal(Self, Self) -> Bool
+pub fn StatefulAdapter::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidOs.IsParcelable] StatefulAdapter::restore_state(Self, T) -> Unit
+pub fn StatefulAdapter::save_state(Self) -> @AndroidOs.Parcelable
+pub fn StatefulAdapter::static_class_name() -> Bytes?
+pub fn StatefulAdapter::tap(Self, (Self) -> Unit) -> Self
+pub fn StatefulAdapter::to_repr(Self) -> @debug.Repr
+pub fn StatefulAdapter::to_string(Self) -> String
+pub impl Eq for StatefulAdapter
+pub impl Hash for StatefulAdapter
+pub impl Show for StatefulAdapter
+pub impl @debug.Debug for StatefulAdapter
+pub impl IsStatefulAdapter for StatefulAdapter
+pub impl @JavaLang.IsObject for StatefulAdapter
+pub impl @JniRuntime.JavaObject for StatefulAdapter
+
+// Type aliases
+
+// Traits
+pub(open) trait IsFragmentStateAdapter {
+  fn as_fragment_state_adapter(Self) -> FragmentStateAdapter
+}
+
+pub(open) trait IsFragmentStateAdapter_ExperimentalFragmentStateAdapterApi {
+  fn as_fragment_state_adapter_experimental_fragment_state_adapter_api(Self) -> FragmentStateAdapter_ExperimentalFragmentStateAdapterApi
+}
+
+pub(open) trait IsFragmentStateAdapter_FragmentTransactionCallback {
+  fn as_fragment_state_adapter_fragment_transaction_callback(Self) -> FragmentStateAdapter_FragmentTransactionCallback
+}
+
+pub(open) trait IsFragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener {
+  fn as_fragment_state_adapter_fragment_transaction_callback_on_post_event_listener(Self) -> FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener
+}
+
+pub(open) trait IsFragmentViewHolder {
+  fn as_fragment_view_holder(Self) -> FragmentViewHolder
+}
+
+pub(open) trait IsStatefulAdapter {
+  fn as_stateful_adapter(Self) -> StatefulAdapter
+}

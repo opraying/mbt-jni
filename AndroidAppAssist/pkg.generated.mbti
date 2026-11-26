@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidAppAssist"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AssistContent(@JniRuntime.JObject)
+pub fn AssistContent::as_assist_content(Self) -> Self
+pub fn AssistContent::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AssistContent::equal(Self, Self) -> Bool
+pub fn AssistContent::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AssistContent::hash(Self) -> Int32
+pub fn AssistContent::hash_combine(Self, Hasher) -> Unit
+pub fn AssistContent::not_equal(Self, Self) -> Bool
+pub fn AssistContent::output(Self, &Logger) -> Unit
+pub fn AssistContent::static_class_name() -> Bytes?
+pub fn AssistContent::tap(Self, (Self) -> Unit) -> Self
+pub fn AssistContent::to_repr(Self) -> @debug.Repr
+pub fn AssistContent::to_string(Self) -> String
+pub impl Eq for AssistContent
+pub impl Hash for AssistContent
+pub impl Show for AssistContent
+pub impl @debug.Debug for AssistContent
+pub impl IsAssistContent for AssistContent
+pub impl @JniRuntime.JavaObject for AssistContent
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAssistContent {
+  fn as_assist_content(Self) -> AssistContent
+}

@@ -1,0 +1,135 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxCoreUtil"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Consumer[T](@JniRuntime.JObject)
+pub fn[T] Consumer::as_consumer(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] Consumer::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Consumer::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Consumer::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Consumer::hash(Self[T]) -> Int32
+pub fn[T] Consumer::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Consumer::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Consumer::output(Self[T], &Logger) -> Unit
+pub fn[T] Consumer::static_class_name() -> Bytes?
+pub fn[T] Consumer::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Consumer::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Consumer::to_string(Self[T]) -> String
+pub impl[T] Eq for Consumer[T]
+pub impl[T] Hash for Consumer[T]
+pub impl[T] Show for Consumer[T]
+pub impl[T] @debug.Debug for Consumer[T]
+pub impl[T] IsConsumer for Consumer[T]
+pub impl[T] @JniRuntime.JavaObject for Consumer[T]
+
+pub struct Pair[F, S](@JniRuntime.JObject)
+pub fn[F, S] Pair::as_jobject(Self[F, S]) -> @JniRuntime.JObject
+pub fn[F, S] Pair::as_pair(Self[F, S]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[F, S] Pair::equal(Self[F, S], Self[F, S]) -> Bool
+pub fn[F, S] Pair::from_jobject(@JniRuntime.JObject) -> Self[F, S]
+pub fn[F, S] Pair::hash(Self[F, S]) -> Int32
+pub fn[F, S] Pair::hash_combine(Self[F, S], Hasher) -> Unit
+pub fn[F, S] Pair::not_equal(Self[F, S], Self[F, S]) -> Bool
+pub fn[F, S] Pair::output(Self[F, S], &Logger) -> Unit
+pub fn[F, S] Pair::static_class_name() -> Bytes?
+pub fn[F, S] Pair::tap(Self[F, S], (Self[F, S]) -> Unit) -> Self[F, S]
+pub fn[F, S] Pair::to_repr(Self[F, S]) -> @debug.Repr
+pub fn[F, S] Pair::to_string(Self[F, S]) -> String
+pub impl[F, S] Eq for Pair[F, S]
+pub impl[F, S] Hash for Pair[F, S]
+pub impl[F, S] Show for Pair[F, S]
+pub impl[F, S] @debug.Debug for Pair[F, S]
+pub impl[F, S] IsPair for Pair[F, S]
+pub impl[F, S] @JniRuntime.JavaObject for Pair[F, S]
+
+pub struct Pools_Pool[T](@JniRuntime.JObject)
+pub fn[T] Pools_Pool::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Pools_Pool::as_pools_pool(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] Pools_Pool::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Pools_Pool::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Pools_Pool::hash(Self[T]) -> Int32
+pub fn[T] Pools_Pool::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Pools_Pool::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Pools_Pool::output(Self[T], &Logger) -> Unit
+pub fn[T] Pools_Pool::static_class_name() -> Bytes?
+pub fn[T] Pools_Pool::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Pools_Pool::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Pools_Pool::to_string(Self[T]) -> String
+pub impl[T] Eq for Pools_Pool[T]
+pub impl[T] Hash for Pools_Pool[T]
+pub impl[T] Show for Pools_Pool[T]
+pub impl[T] @debug.Debug for Pools_Pool[T]
+pub impl[T] IsPools_Pool for Pools_Pool[T]
+pub impl[T] @JniRuntime.JavaObject for Pools_Pool[T]
+
+pub struct Predicate[T](@JniRuntime.JObject)
+pub fn[T] Predicate::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Predicate::as_predicate(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] Predicate::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Predicate::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Predicate::hash(Self[T]) -> Int32
+pub fn[T] Predicate::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Predicate::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Predicate::output(Self[T], &Logger) -> Unit
+pub fn[T] Predicate::static_class_name() -> Bytes?
+pub fn[T] Predicate::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Predicate::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Predicate::to_string(Self[T]) -> String
+pub impl[T] Eq for Predicate[T]
+pub impl[T] Hash for Predicate[T]
+pub impl[T] Show for Predicate[T]
+pub impl[T] @debug.Debug for Predicate[T]
+pub impl[T] IsPredicate for Predicate[T]
+pub impl[T] @JniRuntime.JavaObject for Predicate[T]
+
+pub struct Supplier[T](@JniRuntime.JObject)
+pub fn[T] Supplier::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Supplier::as_supplier(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] Supplier::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Supplier::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Supplier::hash(Self[T]) -> Int32
+pub fn[T] Supplier::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Supplier::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Supplier::output(Self[T], &Logger) -> Unit
+pub fn[T] Supplier::static_class_name() -> Bytes?
+pub fn[T] Supplier::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Supplier::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Supplier::to_string(Self[T]) -> String
+pub impl[T] Eq for Supplier[T]
+pub impl[T] Hash for Supplier[T]
+pub impl[T] Show for Supplier[T]
+pub impl[T] @debug.Debug for Supplier[T]
+pub impl[T] IsSupplier for Supplier[T]
+pub impl[T] @JniRuntime.JavaObject for Supplier[T]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsConsumer {
+  fn as_consumer(Self) -> Consumer[@JniRuntime.JObject]
+}
+
+pub(open) trait IsPair {
+  fn as_pair(Self) -> Pair[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsPools_Pool {
+  fn as_pools_pool(Self) -> Pools_Pool[@JniRuntime.JObject]
+}
+
+pub(open) trait IsPredicate {
+  fn as_predicate(Self) -> Predicate[@JniRuntime.JObject]
+}
+
+pub(open) trait IsSupplier {
+  fn as_supplier(Self) -> Supplier[@JniRuntime.JObject]
+}

@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/OrgXmlpullV1"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct XmlPullParser(@JniRuntime.JObject)
+pub fn XmlPullParser::as_jobject(Self) -> @JniRuntime.JObject
+pub fn XmlPullParser::as_xml_pull_parser(Self) -> Self
+pub fn XmlPullParser::equal(Self, Self) -> Bool
+pub fn XmlPullParser::from_jobject(@JniRuntime.JObject) -> Self
+pub fn XmlPullParser::hash(Self) -> Int32
+pub fn XmlPullParser::hash_combine(Self, Hasher) -> Unit
+pub fn XmlPullParser::not_equal(Self, Self) -> Bool
+pub fn XmlPullParser::output(Self, &Logger) -> Unit
+pub fn XmlPullParser::static_class_name() -> Bytes?
+pub fn XmlPullParser::tap(Self, (Self) -> Unit) -> Self
+pub fn XmlPullParser::to_repr(Self) -> @debug.Repr
+pub fn XmlPullParser::to_string(Self) -> String
+pub impl Eq for XmlPullParser
+pub impl Hash for XmlPullParser
+pub impl Show for XmlPullParser
+pub impl @debug.Debug for XmlPullParser
+pub impl @JniRuntime.JavaObject for XmlPullParser
+pub impl IsXmlPullParser for XmlPullParser
+
+pub struct XmlSerializer(@JniRuntime.JObject)
+pub fn XmlSerializer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn XmlSerializer::as_xml_serializer(Self) -> Self
+pub fn XmlSerializer::equal(Self, Self) -> Bool
+pub fn XmlSerializer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn XmlSerializer::hash(Self) -> Int32
+pub fn XmlSerializer::hash_combine(Self, Hasher) -> Unit
+pub fn XmlSerializer::not_equal(Self, Self) -> Bool
+pub fn XmlSerializer::output(Self, &Logger) -> Unit
+pub fn XmlSerializer::static_class_name() -> Bytes?
+pub fn XmlSerializer::tap(Self, (Self) -> Unit) -> Self
+pub fn XmlSerializer::to_repr(Self) -> @debug.Repr
+pub fn XmlSerializer::to_string(Self) -> String
+pub impl Eq for XmlSerializer
+pub impl Hash for XmlSerializer
+pub impl Show for XmlSerializer
+pub impl @debug.Debug for XmlSerializer
+pub impl @JniRuntime.JavaObject for XmlSerializer
+pub impl IsXmlSerializer for XmlSerializer
+
+// Type aliases
+
+// Traits
+pub(open) trait IsXmlPullParser {
+  fn as_xml_pull_parser(Self) -> XmlPullParser
+}
+
+pub(open) trait IsXmlSerializer {
+  fn as_xml_serializer(Self) -> XmlSerializer
+}

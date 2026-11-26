@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxViewpagerWidget"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct PagerAdapter(@JniRuntime.JObject)
+pub fn PagerAdapter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PagerAdapter::as_pager_adapter(Self) -> Self
+pub fn PagerAdapter::equal(Self, Self) -> Bool
+pub fn PagerAdapter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PagerAdapter::hash(Self) -> Int32
+pub fn PagerAdapter::hash_combine(Self, Hasher) -> Unit
+pub fn PagerAdapter::not_equal(Self, Self) -> Bool
+pub fn PagerAdapter::output(Self, &Logger) -> Unit
+pub fn PagerAdapter::static_class_name() -> Bytes?
+pub fn PagerAdapter::tap(Self, (Self) -> Unit) -> Self
+pub fn PagerAdapter::to_repr(Self) -> @debug.Repr
+pub fn PagerAdapter::to_string(Self) -> String
+pub impl Eq for PagerAdapter
+pub impl Hash for PagerAdapter
+pub impl Show for PagerAdapter
+pub impl @debug.Debug for PagerAdapter
+pub impl IsPagerAdapter for PagerAdapter
+pub impl @JniRuntime.JavaObject for PagerAdapter
+
+pub struct ViewPager(@JniRuntime.JObject)
+pub fn ViewPager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ViewPager::as_view_pager(Self) -> Self
+pub fn ViewPager::equal(Self, Self) -> Bool
+pub fn ViewPager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ViewPager::hash(Self) -> Int32
+pub fn ViewPager::hash_combine(Self, Hasher) -> Unit
+pub fn ViewPager::not_equal(Self, Self) -> Bool
+pub fn ViewPager::output(Self, &Logger) -> Unit
+pub fn ViewPager::static_class_name() -> Bytes?
+pub fn ViewPager::tap(Self, (Self) -> Unit) -> Self
+pub fn ViewPager::to_repr(Self) -> @debug.Repr
+pub fn ViewPager::to_string(Self) -> String
+pub impl Eq for ViewPager
+pub impl Hash for ViewPager
+pub impl Show for ViewPager
+pub impl @debug.Debug for ViewPager
+pub impl IsViewPager for ViewPager
+pub impl @JniRuntime.JavaObject for ViewPager
+
+pub struct ViewPager_OnPageChangeListener(@JniRuntime.JObject)
+pub fn ViewPager_OnPageChangeListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ViewPager_OnPageChangeListener::as_view_pager_on_page_change_listener(Self) -> Self
+pub fn ViewPager_OnPageChangeListener::equal(Self, Self) -> Bool
+pub fn ViewPager_OnPageChangeListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ViewPager_OnPageChangeListener::hash(Self) -> Int32
+pub fn ViewPager_OnPageChangeListener::hash_combine(Self, Hasher) -> Unit
+pub fn ViewPager_OnPageChangeListener::not_equal(Self, Self) -> Bool
+pub fn ViewPager_OnPageChangeListener::output(Self, &Logger) -> Unit
+pub fn ViewPager_OnPageChangeListener::static_class_name() -> Bytes?
+pub fn ViewPager_OnPageChangeListener::tap(Self, (Self) -> Unit) -> Self
+pub fn ViewPager_OnPageChangeListener::to_repr(Self) -> @debug.Repr
+pub fn ViewPager_OnPageChangeListener::to_string(Self) -> String
+pub impl Eq for ViewPager_OnPageChangeListener
+pub impl Hash for ViewPager_OnPageChangeListener
+pub impl Show for ViewPager_OnPageChangeListener
+pub impl @debug.Debug for ViewPager_OnPageChangeListener
+pub impl IsViewPager_OnPageChangeListener for ViewPager_OnPageChangeListener
+pub impl @JniRuntime.JavaObject for ViewPager_OnPageChangeListener
+
+// Type aliases
+
+// Traits
+pub(open) trait IsPagerAdapter {
+  fn as_pager_adapter(Self) -> PagerAdapter
+}
+
+pub(open) trait IsViewPager {
+  fn as_view_pager(Self) -> ViewPager
+}
+
+pub(open) trait IsViewPager_OnPageChangeListener {
+  fn as_view_pager_on_page_change_listener(Self) -> ViewPager_OnPageChangeListener
+}

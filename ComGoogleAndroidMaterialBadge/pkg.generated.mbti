@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/ComGoogleAndroidMaterialBadge"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BadgeDrawable(@JniRuntime.JObject)
+pub fn BadgeDrawable::as_badge_drawable(Self) -> Self
+pub fn BadgeDrawable::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BadgeDrawable::equal(Self, Self) -> Bool
+pub fn BadgeDrawable::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BadgeDrawable::hash(Self) -> Int32
+pub fn BadgeDrawable::hash_combine(Self, Hasher) -> Unit
+pub fn BadgeDrawable::not_equal(Self, Self) -> Bool
+pub fn BadgeDrawable::output(Self, &Logger) -> Unit
+pub fn BadgeDrawable::static_class_name() -> Bytes?
+pub fn BadgeDrawable::tap(Self, (Self) -> Unit) -> Self
+pub fn BadgeDrawable::to_repr(Self) -> @debug.Repr
+pub fn BadgeDrawable::to_string(Self) -> String
+pub impl Eq for BadgeDrawable
+pub impl Hash for BadgeDrawable
+pub impl Show for BadgeDrawable
+pub impl @debug.Debug for BadgeDrawable
+pub impl IsBadgeDrawable for BadgeDrawable
+pub impl @JniRuntime.JavaObject for BadgeDrawable
+
+// Type aliases
+
+// Traits
+pub(open) trait IsBadgeDrawable {
+  fn as_badge_drawable(Self) -> BadgeDrawable
+}

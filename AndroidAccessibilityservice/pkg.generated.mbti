@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidAccessibilityservice"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AccessibilityServiceInfo(@JniRuntime.JObject)
+pub fn AccessibilityServiceInfo::as_accessibility_service_info(Self) -> Self
+pub fn AccessibilityServiceInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityServiceInfo::equal(Self, Self) -> Bool
+pub fn AccessibilityServiceInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityServiceInfo::hash(Self) -> Int32
+pub fn AccessibilityServiceInfo::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityServiceInfo::not_equal(Self, Self) -> Bool
+pub fn AccessibilityServiceInfo::output(Self, &Logger) -> Unit
+pub fn AccessibilityServiceInfo::static_class_name() -> Bytes?
+pub fn AccessibilityServiceInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityServiceInfo::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityServiceInfo::to_string(Self) -> String
+pub impl Eq for AccessibilityServiceInfo
+pub impl Hash for AccessibilityServiceInfo
+pub impl Show for AccessibilityServiceInfo
+pub impl @debug.Debug for AccessibilityServiceInfo
+pub impl IsAccessibilityServiceInfo for AccessibilityServiceInfo
+pub impl @JniRuntime.JavaObject for AccessibilityServiceInfo
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAccessibilityServiceInfo {
+  fn as_accessibility_service_info(Self) -> AccessibilityServiceInfo
+}

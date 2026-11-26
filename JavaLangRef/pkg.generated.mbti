@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaLangRef"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Reference[T](@JniRuntime.JObject)
+pub fn[T] Reference::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Reference::as_reference(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] Reference::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Reference::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Reference::hash(Self[T]) -> Int32
+pub fn[T] Reference::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Reference::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Reference::output(Self[T], &Logger) -> Unit
+pub fn[T] Reference::static_class_name() -> Bytes?
+pub fn[T] Reference::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Reference::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Reference::to_string(Self[T]) -> String
+pub impl[T] Eq for Reference[T]
+pub impl[T] Hash for Reference[T]
+pub impl[T] Show for Reference[T]
+pub impl[T] @debug.Debug for Reference[T]
+pub impl[T] IsReference for Reference[T]
+pub impl[T] @JniRuntime.JavaObject for Reference[T]
+
+pub struct WeakReference[T](@JniRuntime.JObject)
+pub fn[T] WeakReference::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] WeakReference::as_reference(Self[T]) -> Reference[@JniRuntime.JObject]
+pub fn[T] WeakReference::as_weak_reference(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] WeakReference::equal(Self[T], Self[T]) -> Bool
+pub fn[T] WeakReference::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] WeakReference::hash(Self[T]) -> Int32
+pub fn[T] WeakReference::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] WeakReference::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] WeakReference::output(Self[T], &Logger) -> Unit
+pub fn[T] WeakReference::static_class_name() -> Bytes?
+pub fn[T] WeakReference::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] WeakReference::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] WeakReference::to_string(Self[T]) -> String
+pub impl[T] Eq for WeakReference[T]
+pub impl[T] Hash for WeakReference[T]
+pub impl[T] Show for WeakReference[T]
+pub impl[T] @debug.Debug for WeakReference[T]
+pub impl[T] IsReference for WeakReference[T]
+pub impl[T] IsWeakReference for WeakReference[T]
+pub impl[T] @JniRuntime.JavaObject for WeakReference[T]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsReference {
+  fn as_reference(Self) -> Reference[@JniRuntime.JObject]
+}
+
+pub(open) trait IsWeakReference {
+  fn as_weak_reference(Self) -> WeakReference[@JniRuntime.JObject]
+}

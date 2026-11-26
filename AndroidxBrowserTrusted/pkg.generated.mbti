@@ -1,0 +1,965 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxBrowserTrusted"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidApp",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentPm",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/AndroidxBrowserCustomtabs",
+  "opraying/jni/AndroidxBrowserTrustedSharing",
+  "opraying/jni/ComGoogleCommonUtilConcurrent",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaLangAnnotation",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const FileHandlingData_KEY_URIS : String = "androidx.browser.trusted.KEY_URIS"
+
+pub const LaunchHandlerClientMode_AUTO : Int32 = 0
+
+pub const LaunchHandlerClientMode_FOCUS_EXISTING : Int32 = 2
+
+pub const LaunchHandlerClientMode_NAVIGATE_EXISTING : Int32 = 1
+
+pub const LaunchHandlerClientMode_NAVIGATE_NEW : Int32 = 3
+
+pub const ScreenOrientation_ANY : Int32 = 5
+
+pub const ScreenOrientation_DEFAULT : Int32 = 0
+
+pub const ScreenOrientation_LANDSCAPE : Int32 = 6
+
+pub const ScreenOrientation_LANDSCAPE_PRIMARY : Int32 = 3
+
+pub const ScreenOrientation_LANDSCAPE_SECONDARY : Int32 = 4
+
+pub const ScreenOrientation_NATURAL : Int32 = 8
+
+pub const ScreenOrientation_PORTRAIT : Int32 = 7
+
+pub const ScreenOrientation_PORTRAIT_PRIMARY : Int32 = 1
+
+pub const ScreenOrientation_PORTRAIT_SECONDARY : Int32 = 2
+
+pub const TrustedWebActivityDisplayMode_ImmersiveMode_KEY_CUTOUT_MODE : String = "androidx.browser.trusted.displaymode.KEY_CUTOUT_MODE"
+
+pub const TrustedWebActivityDisplayMode_ImmersiveMode_KEY_STICKY : String = "androidx.browser.trusted.displaymode.KEY_STICKY"
+
+pub const TrustedWebActivityDisplayMode_KEY_ID : String = "androidx.browser.trusted.displaymode.KEY_ID"
+
+pub const TrustedWebActivityIntentBuilder_EXTRA_ADDITIONAL_TRUSTED_ORIGINS : String = "android.support.customtabs.extra.ADDITIONAL_TRUSTED_ORIGINS"
+
+pub const TrustedWebActivityIntentBuilder_EXTRA_DISPLAY_MODE : String = "androidx.browser.trusted.extra.DISPLAY_MODE"
+
+pub const TrustedWebActivityIntentBuilder_EXTRA_DISPLAY_OVERRIDE : String = "androidx.browser.trusted.extra.DISPLAY_OVERRIDE"
+
+pub const TrustedWebActivityIntentBuilder_EXTRA_FILE_HANDLING_DATA : String = "androidx.browser.trusted.extra.FILE_HANDLING_DATA"
+
+pub const TrustedWebActivityIntentBuilder_EXTRA_LAUNCH_HANDLER_CLIENT_MODE : String = "androidx.browser.trusted.extra.LAUNCH_HANDLER_CLIENT_MODE"
+
+pub const TrustedWebActivityIntentBuilder_EXTRA_ORIGINAL_LAUNCH_URL : String = "androidx.browser.trusted.extra.ORIGINAL_LAUNCH_URL"
+
+pub const TrustedWebActivityIntentBuilder_EXTRA_SCREEN_ORIENTATION : String = "androidx.browser.trusted.extra.SCREEN_ORIENTATION"
+
+pub const TrustedWebActivityIntentBuilder_EXTRA_SHARE_DATA : String = "androidx.browser.trusted.extra.SHARE_DATA"
+
+pub const TrustedWebActivityIntentBuilder_EXTRA_SHARE_TARGET : String = "androidx.browser.trusted.extra.SHARE_TARGET"
+
+pub const TrustedWebActivityIntentBuilder_EXTRA_SPLASH_SCREEN_PARAMS : String = "androidx.browser.trusted.EXTRA_SPLASH_SCREEN_PARAMS"
+
+pub const TrustedWebActivityService_ACTION_TRUSTED_WEB_ACTIVITY_SERVICE : String = "android.support.customtabs.trusted.TRUSTED_WEB_ACTIVITY_SERVICE"
+
+pub const TrustedWebActivityService_KEY_SMALL_ICON_BITMAP : String = "android.support.customtabs.trusted.SMALL_ICON_BITMAP"
+
+pub const TrustedWebActivityService_KEY_SUCCESS : String = "androidx.browser.trusted.SUCCESS"
+
+pub const TrustedWebActivityService_META_DATA_NAME_SMALL_ICON : String = "android.support.customtabs.trusted.SMALL_ICON"
+
+pub const TrustedWebActivityService_SMALL_ICON_NOT_SET : Int32 = -1
+
+// Errors
+
+// Types and methods
+pub struct FileHandlingData(@JniRuntime.JObject)
+pub fn FileHandlingData::as_file_handling_data(Self) -> Self
+pub fn FileHandlingData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileHandlingData::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] FileHandlingData::cast(T) -> Self?
+pub fn FileHandlingData::equal(Self, Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] FileHandlingData::from_bundle(T) -> Self
+pub fn FileHandlingData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FileHandlingData::get_uris(Self) -> @JavaUtil.List[@JniRuntime.JObject]?
+pub fn FileHandlingData::hash(Self) -> Int32
+pub fn FileHandlingData::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaUtil.IsList] FileHandlingData::new(T) -> Self
+pub fn FileHandlingData::not_equal(Self, Self) -> Bool
+pub fn FileHandlingData::output(Self, &Logger) -> Unit
+pub fn FileHandlingData::static_class_name() -> Bytes?
+pub fn FileHandlingData::tap(Self, (Self) -> Unit) -> Self
+pub fn FileHandlingData::to_bundle(Self) -> @AndroidOs.Bundle
+pub fn FileHandlingData::to_repr(Self) -> @debug.Repr
+pub fn FileHandlingData::to_string(Self) -> String
+pub impl Eq for FileHandlingData
+pub impl Hash for FileHandlingData
+pub impl Show for FileHandlingData
+pub impl @debug.Debug for FileHandlingData
+pub impl IsFileHandlingData for FileHandlingData
+pub impl @JavaLang.IsObject for FileHandlingData
+pub impl @JniRuntime.JavaObject for FileHandlingData
+
+pub struct LaunchHandlerClientMode(@JniRuntime.JObject)
+pub fn LaunchHandlerClientMode::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LaunchHandlerClientMode::as_launch_handler_client_mode(Self) -> Self
+pub fn LaunchHandlerClientMode::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LaunchHandlerClientMode::cast(T) -> Self?
+pub fn LaunchHandlerClientMode::equal(Self, Self) -> Bool
+pub fn LaunchHandlerClientMode::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LaunchHandlerClientMode::hash(Self) -> Int32
+pub fn LaunchHandlerClientMode::hash_combine(Self, Hasher) -> Unit
+pub fn LaunchHandlerClientMode::not_equal(Self, Self) -> Bool
+pub fn LaunchHandlerClientMode::output(Self, &Logger) -> Unit
+pub fn LaunchHandlerClientMode::static_class_name() -> Bytes?
+pub fn LaunchHandlerClientMode::tap(Self, (Self) -> Unit) -> Self
+pub fn LaunchHandlerClientMode::to_repr(Self) -> @debug.Repr
+pub fn LaunchHandlerClientMode::to_string(Self) -> String
+pub impl Eq for LaunchHandlerClientMode
+pub impl Hash for LaunchHandlerClientMode
+pub impl Show for LaunchHandlerClientMode
+pub impl @debug.Debug for LaunchHandlerClientMode
+pub impl IsLaunchHandlerClientMode for LaunchHandlerClientMode
+pub impl @JavaLang.IsObject for LaunchHandlerClientMode
+pub impl @JniRuntime.JavaObject for LaunchHandlerClientMode
+
+pub struct LaunchHandlerClientMode_ClientMode(@JniRuntime.JObject)
+pub fn LaunchHandlerClientMode_ClientMode::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn LaunchHandlerClientMode_ClientMode::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LaunchHandlerClientMode_ClientMode::as_launch_handler_client_mode_client_mode(Self) -> Self
+pub fn LaunchHandlerClientMode_ClientMode::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LaunchHandlerClientMode_ClientMode::cast(T) -> Self?
+pub fn LaunchHandlerClientMode_ClientMode::equal(Self, Self) -> Bool
+pub fn LaunchHandlerClientMode_ClientMode::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LaunchHandlerClientMode_ClientMode::hash(Self) -> Int32
+pub fn LaunchHandlerClientMode_ClientMode::hash_combine(Self, Hasher) -> Unit
+pub fn LaunchHandlerClientMode_ClientMode::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn LaunchHandlerClientMode_ClientMode::not_equal(Self, Self) -> Bool
+pub fn LaunchHandlerClientMode_ClientMode::output(Self, &Logger) -> Unit
+pub fn LaunchHandlerClientMode_ClientMode::static_class_name() -> Bytes?
+pub fn LaunchHandlerClientMode_ClientMode::tap(Self, (Self) -> Unit) -> Self
+pub fn LaunchHandlerClientMode_ClientMode::to_repr(Self) -> @debug.Repr
+pub fn LaunchHandlerClientMode_ClientMode::to_string(Self) -> String
+pub impl Eq for LaunchHandlerClientMode_ClientMode
+pub impl Hash for LaunchHandlerClientMode_ClientMode
+pub impl Show for LaunchHandlerClientMode_ClientMode
+pub impl @debug.Debug for LaunchHandlerClientMode_ClientMode
+pub impl IsLaunchHandlerClientMode_ClientMode for LaunchHandlerClientMode_ClientMode
+pub impl @JavaLang.IsObject for LaunchHandlerClientMode_ClientMode
+pub impl @JavaLangAnnotation.IsAnnotation for LaunchHandlerClientMode_ClientMode
+pub impl @JniRuntime.JavaObject for LaunchHandlerClientMode_ClientMode
+
+pub struct NotificationApiHelperForM(@JniRuntime.JObject)
+pub fn NotificationApiHelperForM::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NotificationApiHelperForM::as_notification_api_helper_for_m(Self) -> Self
+pub fn NotificationApiHelperForM::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NotificationApiHelperForM::cast(T) -> Self?
+pub fn NotificationApiHelperForM::equal(Self, Self) -> Bool
+pub fn NotificationApiHelperForM::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NotificationApiHelperForM::hash(Self) -> Int32
+pub fn NotificationApiHelperForM::hash_combine(Self, Hasher) -> Unit
+pub fn NotificationApiHelperForM::not_equal(Self, Self) -> Bool
+pub fn NotificationApiHelperForM::output(Self, &Logger) -> Unit
+pub fn NotificationApiHelperForM::static_class_name() -> Bytes?
+pub fn NotificationApiHelperForM::tap(Self, (Self) -> Unit) -> Self
+pub fn NotificationApiHelperForM::to_repr(Self) -> @debug.Repr
+pub fn NotificationApiHelperForM::to_string(Self) -> String
+pub impl Eq for NotificationApiHelperForM
+pub impl Hash for NotificationApiHelperForM
+pub impl Show for NotificationApiHelperForM
+pub impl @debug.Debug for NotificationApiHelperForM
+pub impl IsNotificationApiHelperForM for NotificationApiHelperForM
+pub impl @JavaLang.IsObject for NotificationApiHelperForM
+pub impl @JniRuntime.JavaObject for NotificationApiHelperForM
+
+pub struct ScreenOrientation(@JniRuntime.JObject)
+pub fn ScreenOrientation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ScreenOrientation::as_object(Self) -> @JavaLang.Object
+pub fn ScreenOrientation::as_screen_orientation(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ScreenOrientation::cast(T) -> Self?
+pub fn ScreenOrientation::equal(Self, Self) -> Bool
+pub fn ScreenOrientation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ScreenOrientation::hash(Self) -> Int32
+pub fn ScreenOrientation::hash_combine(Self, Hasher) -> Unit
+pub fn ScreenOrientation::not_equal(Self, Self) -> Bool
+pub fn ScreenOrientation::output(Self, &Logger) -> Unit
+pub fn ScreenOrientation::static_class_name() -> Bytes?
+pub fn ScreenOrientation::tap(Self, (Self) -> Unit) -> Self
+pub fn ScreenOrientation::to_repr(Self) -> @debug.Repr
+pub fn ScreenOrientation::to_string(Self) -> String
+pub impl Eq for ScreenOrientation
+pub impl Hash for ScreenOrientation
+pub impl Show for ScreenOrientation
+pub impl @debug.Debug for ScreenOrientation
+pub impl IsScreenOrientation for ScreenOrientation
+pub impl @JavaLang.IsObject for ScreenOrientation
+pub impl @JniRuntime.JavaObject for ScreenOrientation
+
+pub struct ScreenOrientation_LockType(@JniRuntime.JObject)
+pub fn ScreenOrientation_LockType::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ScreenOrientation_LockType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ScreenOrientation_LockType::as_object(Self) -> @JavaLang.Object
+pub fn ScreenOrientation_LockType::as_screen_orientation_lock_type(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ScreenOrientation_LockType::cast(T) -> Self?
+pub fn ScreenOrientation_LockType::equal(Self, Self) -> Bool
+pub fn ScreenOrientation_LockType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ScreenOrientation_LockType::hash(Self) -> Int32
+pub fn ScreenOrientation_LockType::hash_combine(Self, Hasher) -> Unit
+pub fn ScreenOrientation_LockType::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ScreenOrientation_LockType::not_equal(Self, Self) -> Bool
+pub fn ScreenOrientation_LockType::output(Self, &Logger) -> Unit
+pub fn ScreenOrientation_LockType::static_class_name() -> Bytes?
+pub fn ScreenOrientation_LockType::tap(Self, (Self) -> Unit) -> Self
+pub fn ScreenOrientation_LockType::to_repr(Self) -> @debug.Repr
+pub fn ScreenOrientation_LockType::to_string(Self) -> String
+pub impl Eq for ScreenOrientation_LockType
+pub impl Hash for ScreenOrientation_LockType
+pub impl Show for ScreenOrientation_LockType
+pub impl @debug.Debug for ScreenOrientation_LockType
+pub impl IsScreenOrientation_LockType for ScreenOrientation_LockType
+pub impl @JavaLang.IsObject for ScreenOrientation_LockType
+pub impl @JavaLangAnnotation.IsAnnotation for ScreenOrientation_LockType
+pub impl @JniRuntime.JavaObject for ScreenOrientation_LockType
+
+pub struct Token(@JniRuntime.JObject)
+pub fn Token::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Token::as_object(Self) -> @JavaLang.Object
+pub fn Token::as_token(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Token::cast(T) -> Self?
+pub fn[T : @AndroidContentPm.IsPackageManager] Token::create(String, T) -> Self?
+pub fn Token::deserialize(@JniRuntime.JByteArray) -> Self
+pub fn Token::equal(Self, Self) -> Bool
+pub fn Token::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Token::hash(Self) -> Int32
+pub fn Token::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidContentPm.IsPackageManager] Token::matches(Self, String, T) -> Bool
+pub fn Token::not_equal(Self, Self) -> Bool
+pub fn Token::output(Self, &Logger) -> Unit
+pub fn Token::serialize(Self) -> @JniRuntime.JByteArray
+pub fn Token::static_class_name() -> Bytes?
+pub fn Token::tap(Self, (Self) -> Unit) -> Self
+pub fn Token::to_repr(Self) -> @debug.Repr
+pub fn Token::to_string(Self) -> String
+pub impl Eq for Token
+pub impl Hash for Token
+pub impl Show for Token
+pub impl @debug.Debug for Token
+pub impl IsToken for Token
+pub impl @JavaLang.IsObject for Token
+pub impl @JniRuntime.JavaObject for Token
+
+pub struct TokenStore(@JniRuntime.JObject)
+pub fn TokenStore::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TokenStore::as_object(Self) -> @JavaLang.Object
+pub fn TokenStore::as_token_store(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TokenStore::cast(T) -> Self?
+pub fn TokenStore::equal(Self, Self) -> Bool
+pub fn TokenStore::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TokenStore::hash(Self) -> Int32
+pub fn TokenStore::hash_combine(Self, Hasher) -> Unit
+pub fn TokenStore::load(Self) -> Token?
+pub fn TokenStore::not_equal(Self, Self) -> Bool
+pub fn TokenStore::output(Self, &Logger) -> Unit
+pub fn TokenStore::static_class_name() -> Bytes?
+pub fn[T : IsToken] TokenStore::store(Self, T?) -> Unit
+pub fn TokenStore::tap(Self, (Self) -> Unit) -> Self
+pub fn TokenStore::to_repr(Self) -> @debug.Repr
+pub fn TokenStore::to_string(Self) -> String
+pub impl Eq for TokenStore
+pub impl Hash for TokenStore
+pub impl Show for TokenStore
+pub impl @debug.Debug for TokenStore
+pub impl IsTokenStore for TokenStore
+pub impl @JavaLang.IsObject for TokenStore
+pub impl @JniRuntime.JavaObject for TokenStore
+
+pub struct TrustedWebActivityCallback(@JniRuntime.JObject)
+pub fn TrustedWebActivityCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustedWebActivityCallback::as_object(Self) -> @JavaLang.Object
+pub fn TrustedWebActivityCallback::as_trusted_web_activity_callback(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TrustedWebActivityCallback::cast(T) -> Self?
+pub fn TrustedWebActivityCallback::equal(Self, Self) -> Bool
+pub fn TrustedWebActivityCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustedWebActivityCallback::hash(Self) -> Int32
+pub fn TrustedWebActivityCallback::hash_combine(Self, Hasher) -> Unit
+pub fn TrustedWebActivityCallback::new() -> Self
+pub fn TrustedWebActivityCallback::not_equal(Self, Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] TrustedWebActivityCallback::on_extra_callback(Self, String, T?) -> Unit
+pub fn TrustedWebActivityCallback::output(Self, &Logger) -> Unit
+pub fn TrustedWebActivityCallback::static_class_name() -> Bytes?
+pub fn TrustedWebActivityCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustedWebActivityCallback::to_repr(Self) -> @debug.Repr
+pub fn TrustedWebActivityCallback::to_string(Self) -> String
+pub impl Eq for TrustedWebActivityCallback
+pub impl Hash for TrustedWebActivityCallback
+pub impl Show for TrustedWebActivityCallback
+pub impl @debug.Debug for TrustedWebActivityCallback
+pub impl IsTrustedWebActivityCallback for TrustedWebActivityCallback
+pub impl @JavaLang.IsObject for TrustedWebActivityCallback
+pub impl @JniRuntime.JavaObject for TrustedWebActivityCallback
+
+pub struct TrustedWebActivityCallbackRemote(@JniRuntime.JObject)
+pub fn TrustedWebActivityCallbackRemote::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustedWebActivityCallbackRemote::as_object(Self) -> @JavaLang.Object
+pub fn TrustedWebActivityCallbackRemote::as_trusted_web_activity_callback_remote(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TrustedWebActivityCallbackRemote::cast(T) -> Self?
+pub fn TrustedWebActivityCallbackRemote::equal(Self, Self) -> Bool
+pub fn TrustedWebActivityCallbackRemote::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustedWebActivityCallbackRemote::hash(Self) -> Int32
+pub fn TrustedWebActivityCallbackRemote::hash_combine(Self, Hasher) -> Unit
+pub fn TrustedWebActivityCallbackRemote::not_equal(Self, Self) -> Bool
+pub fn TrustedWebActivityCallbackRemote::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidOs.IsBundle] TrustedWebActivityCallbackRemote::run_extra_callback(Self, String, T) -> Unit raise @JniRuntime.JniError
+pub fn TrustedWebActivityCallbackRemote::static_class_name() -> Bytes?
+pub fn TrustedWebActivityCallbackRemote::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustedWebActivityCallbackRemote::to_repr(Self) -> @debug.Repr
+pub fn TrustedWebActivityCallbackRemote::to_string(Self) -> String
+pub impl Eq for TrustedWebActivityCallbackRemote
+pub impl Hash for TrustedWebActivityCallbackRemote
+pub impl Show for TrustedWebActivityCallbackRemote
+pub impl @debug.Debug for TrustedWebActivityCallbackRemote
+pub impl IsTrustedWebActivityCallbackRemote for TrustedWebActivityCallbackRemote
+pub impl @JavaLang.IsObject for TrustedWebActivityCallbackRemote
+pub impl @JniRuntime.JavaObject for TrustedWebActivityCallbackRemote
+
+pub struct TrustedWebActivityDisplayMode(@JniRuntime.JObject)
+pub fn TrustedWebActivityDisplayMode::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustedWebActivityDisplayMode::as_object(Self) -> @JavaLang.Object
+pub fn TrustedWebActivityDisplayMode::as_trusted_web_activity_display_mode(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TrustedWebActivityDisplayMode::cast(T) -> Self?
+pub fn TrustedWebActivityDisplayMode::equal(Self, Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] TrustedWebActivityDisplayMode::from_bundle(T) -> Self
+pub fn TrustedWebActivityDisplayMode::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustedWebActivityDisplayMode::hash(Self) -> Int32
+pub fn TrustedWebActivityDisplayMode::hash_combine(Self, Hasher) -> Unit
+pub fn TrustedWebActivityDisplayMode::implement(() -> @AndroidOs.Bundle raise?) -> Self raise @JniRuntime.JniError
+pub fn TrustedWebActivityDisplayMode::not_equal(Self, Self) -> Bool
+pub fn TrustedWebActivityDisplayMode::output(Self, &Logger) -> Unit
+pub fn TrustedWebActivityDisplayMode::static_class_name() -> Bytes?
+pub fn TrustedWebActivityDisplayMode::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustedWebActivityDisplayMode::to_bundle(Self) -> @AndroidOs.Bundle
+pub fn TrustedWebActivityDisplayMode::to_repr(Self) -> @debug.Repr
+pub fn TrustedWebActivityDisplayMode::to_string(Self) -> String
+pub impl Eq for TrustedWebActivityDisplayMode
+pub impl Hash for TrustedWebActivityDisplayMode
+pub impl Show for TrustedWebActivityDisplayMode
+pub impl @debug.Debug for TrustedWebActivityDisplayMode
+pub impl IsTrustedWebActivityDisplayMode for TrustedWebActivityDisplayMode
+pub impl @JavaLang.IsObject for TrustedWebActivityDisplayMode
+pub impl @JniRuntime.JavaObject for TrustedWebActivityDisplayMode
+
+pub struct TrustedWebActivityDisplayMode_BrowserMode(@JniRuntime.JObject)
+pub fn TrustedWebActivityDisplayMode_BrowserMode::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustedWebActivityDisplayMode_BrowserMode::as_object(Self) -> @JavaLang.Object
+pub fn TrustedWebActivityDisplayMode_BrowserMode::as_trusted_web_activity_display_mode(Self) -> TrustedWebActivityDisplayMode
+pub fn TrustedWebActivityDisplayMode_BrowserMode::as_trusted_web_activity_display_mode_browser_mode(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TrustedWebActivityDisplayMode_BrowserMode::cast(T) -> Self?
+pub fn TrustedWebActivityDisplayMode_BrowserMode::equal(Self, Self) -> Bool
+pub fn TrustedWebActivityDisplayMode_BrowserMode::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustedWebActivityDisplayMode_BrowserMode::hash(Self) -> Int32
+pub fn TrustedWebActivityDisplayMode_BrowserMode::hash_combine(Self, Hasher) -> Unit
+pub fn TrustedWebActivityDisplayMode_BrowserMode::new() -> Self
+pub fn TrustedWebActivityDisplayMode_BrowserMode::not_equal(Self, Self) -> Bool
+pub fn TrustedWebActivityDisplayMode_BrowserMode::output(Self, &Logger) -> Unit
+pub fn TrustedWebActivityDisplayMode_BrowserMode::static_class_name() -> Bytes?
+pub fn TrustedWebActivityDisplayMode_BrowserMode::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustedWebActivityDisplayMode_BrowserMode::to_bundle(Self) -> @AndroidOs.Bundle
+pub fn TrustedWebActivityDisplayMode_BrowserMode::to_repr(Self) -> @debug.Repr
+pub fn TrustedWebActivityDisplayMode_BrowserMode::to_string(Self) -> String
+pub impl Eq for TrustedWebActivityDisplayMode_BrowserMode
+pub impl Hash for TrustedWebActivityDisplayMode_BrowserMode
+pub impl Show for TrustedWebActivityDisplayMode_BrowserMode
+pub impl @debug.Debug for TrustedWebActivityDisplayMode_BrowserMode
+pub impl IsTrustedWebActivityDisplayMode for TrustedWebActivityDisplayMode_BrowserMode
+pub impl IsTrustedWebActivityDisplayMode_BrowserMode for TrustedWebActivityDisplayMode_BrowserMode
+pub impl @JavaLang.IsObject for TrustedWebActivityDisplayMode_BrowserMode
+pub impl @JniRuntime.JavaObject for TrustedWebActivityDisplayMode_BrowserMode
+
+pub struct TrustedWebActivityDisplayMode_DefaultMode(@JniRuntime.JObject)
+pub fn TrustedWebActivityDisplayMode_DefaultMode::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustedWebActivityDisplayMode_DefaultMode::as_object(Self) -> @JavaLang.Object
+pub fn TrustedWebActivityDisplayMode_DefaultMode::as_trusted_web_activity_display_mode(Self) -> TrustedWebActivityDisplayMode
+pub fn TrustedWebActivityDisplayMode_DefaultMode::as_trusted_web_activity_display_mode_default_mode(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TrustedWebActivityDisplayMode_DefaultMode::cast(T) -> Self?
+pub fn TrustedWebActivityDisplayMode_DefaultMode::equal(Self, Self) -> Bool
+pub fn TrustedWebActivityDisplayMode_DefaultMode::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustedWebActivityDisplayMode_DefaultMode::hash(Self) -> Int32
+pub fn TrustedWebActivityDisplayMode_DefaultMode::hash_combine(Self, Hasher) -> Unit
+pub fn TrustedWebActivityDisplayMode_DefaultMode::new() -> Self
+pub fn TrustedWebActivityDisplayMode_DefaultMode::not_equal(Self, Self) -> Bool
+pub fn TrustedWebActivityDisplayMode_DefaultMode::output(Self, &Logger) -> Unit
+pub fn TrustedWebActivityDisplayMode_DefaultMode::static_class_name() -> Bytes?
+pub fn TrustedWebActivityDisplayMode_DefaultMode::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustedWebActivityDisplayMode_DefaultMode::to_bundle(Self) -> @AndroidOs.Bundle
+pub fn TrustedWebActivityDisplayMode_DefaultMode::to_repr(Self) -> @debug.Repr
+pub fn TrustedWebActivityDisplayMode_DefaultMode::to_string(Self) -> String
+pub impl Eq for TrustedWebActivityDisplayMode_DefaultMode
+pub impl Hash for TrustedWebActivityDisplayMode_DefaultMode
+pub impl Show for TrustedWebActivityDisplayMode_DefaultMode
+pub impl @debug.Debug for TrustedWebActivityDisplayMode_DefaultMode
+pub impl IsTrustedWebActivityDisplayMode for TrustedWebActivityDisplayMode_DefaultMode
+pub impl IsTrustedWebActivityDisplayMode_DefaultMode for TrustedWebActivityDisplayMode_DefaultMode
+pub impl @JavaLang.IsObject for TrustedWebActivityDisplayMode_DefaultMode
+pub impl @JniRuntime.JavaObject for TrustedWebActivityDisplayMode_DefaultMode
+
+pub struct TrustedWebActivityDisplayMode_ImmersiveMode(@JniRuntime.JObject)
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::as_object(Self) -> @JavaLang.Object
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::as_trusted_web_activity_display_mode(Self) -> TrustedWebActivityDisplayMode
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::as_trusted_web_activity_display_mode_immersive_mode(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TrustedWebActivityDisplayMode_ImmersiveMode::cast(T) -> Self?
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::equal(Self, Self) -> Bool
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::hash(Self) -> Int32
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::hash_combine(Self, Hasher) -> Unit
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::is_sticky(Self) -> Bool
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::layout_in_display_cutout_mode(Self) -> Int32
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::new(Bool, Int32) -> Self
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::not_equal(Self, Self) -> Bool
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::output(Self, &Logger) -> Unit
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::static_class_name() -> Bytes?
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::to_bundle(Self) -> @AndroidOs.Bundle
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::to_repr(Self) -> @debug.Repr
+pub fn TrustedWebActivityDisplayMode_ImmersiveMode::to_string(Self) -> String
+pub impl Eq for TrustedWebActivityDisplayMode_ImmersiveMode
+pub impl Hash for TrustedWebActivityDisplayMode_ImmersiveMode
+pub impl Show for TrustedWebActivityDisplayMode_ImmersiveMode
+pub impl @debug.Debug for TrustedWebActivityDisplayMode_ImmersiveMode
+pub impl IsTrustedWebActivityDisplayMode for TrustedWebActivityDisplayMode_ImmersiveMode
+pub impl IsTrustedWebActivityDisplayMode_ImmersiveMode for TrustedWebActivityDisplayMode_ImmersiveMode
+pub impl @JavaLang.IsObject for TrustedWebActivityDisplayMode_ImmersiveMode
+pub impl @JniRuntime.JavaObject for TrustedWebActivityDisplayMode_ImmersiveMode
+
+pub struct TrustedWebActivityDisplayMode_MinimalUiMode(@JniRuntime.JObject)
+pub fn TrustedWebActivityDisplayMode_MinimalUiMode::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustedWebActivityDisplayMode_MinimalUiMode::as_object(Self) -> @JavaLang.Object
+pub fn TrustedWebActivityDisplayMode_MinimalUiMode::as_trusted_web_activity_display_mode(Self) -> TrustedWebActivityDisplayMode
+pub fn TrustedWebActivityDisplayMode_MinimalUiMode::as_trusted_web_activity_display_mode_minimal_ui_mode(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TrustedWebActivityDisplayMode_MinimalUiMode::cast(T) -> Self?
+pub fn TrustedWebActivityDisplayMode_MinimalUiMode::equal(Self, Self) -> Bool
+pub fn TrustedWebActivityDisplayMode_MinimalUiMode::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustedWebActivityDisplayMode_MinimalUiMode::hash(Self) -> Int32
+pub fn TrustedWebActivityDisplayMode_MinimalUiMode::hash_combine(Self, Hasher) -> Unit
+pub fn TrustedWebActivityDisplayMode_MinimalUiMode::new() -> Self
+pub fn TrustedWebActivityDisplayMode_MinimalUiMode::not_equal(Self, Self) -> Bool
+pub fn TrustedWebActivityDisplayMode_MinimalUiMode::output(Self, &Logger) -> Unit
+pub fn TrustedWebActivityDisplayMode_MinimalUiMode::static_class_name() -> Bytes?
+pub fn TrustedWebActivityDisplayMode_MinimalUiMode::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustedWebActivityDisplayMode_MinimalUiMode::to_bundle(Self) -> @AndroidOs.Bundle
+pub fn TrustedWebActivityDisplayMode_MinimalUiMode::to_repr(Self) -> @debug.Repr
+pub fn TrustedWebActivityDisplayMode_MinimalUiMode::to_string(Self) -> String
+pub impl Eq for TrustedWebActivityDisplayMode_MinimalUiMode
+pub impl Hash for TrustedWebActivityDisplayMode_MinimalUiMode
+pub impl Show for TrustedWebActivityDisplayMode_MinimalUiMode
+pub impl @debug.Debug for TrustedWebActivityDisplayMode_MinimalUiMode
+pub impl IsTrustedWebActivityDisplayMode for TrustedWebActivityDisplayMode_MinimalUiMode
+pub impl IsTrustedWebActivityDisplayMode_MinimalUiMode for TrustedWebActivityDisplayMode_MinimalUiMode
+pub impl @JavaLang.IsObject for TrustedWebActivityDisplayMode_MinimalUiMode
+pub impl @JniRuntime.JavaObject for TrustedWebActivityDisplayMode_MinimalUiMode
+
+pub struct TrustedWebActivityDisplayMode_TabbedMode(@JniRuntime.JObject)
+pub fn TrustedWebActivityDisplayMode_TabbedMode::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustedWebActivityDisplayMode_TabbedMode::as_object(Self) -> @JavaLang.Object
+pub fn TrustedWebActivityDisplayMode_TabbedMode::as_trusted_web_activity_display_mode(Self) -> TrustedWebActivityDisplayMode
+pub fn TrustedWebActivityDisplayMode_TabbedMode::as_trusted_web_activity_display_mode_tabbed_mode(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TrustedWebActivityDisplayMode_TabbedMode::cast(T) -> Self?
+pub fn TrustedWebActivityDisplayMode_TabbedMode::equal(Self, Self) -> Bool
+pub fn TrustedWebActivityDisplayMode_TabbedMode::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustedWebActivityDisplayMode_TabbedMode::hash(Self) -> Int32
+pub fn TrustedWebActivityDisplayMode_TabbedMode::hash_combine(Self, Hasher) -> Unit
+pub fn TrustedWebActivityDisplayMode_TabbedMode::new() -> Self
+pub fn TrustedWebActivityDisplayMode_TabbedMode::not_equal(Self, Self) -> Bool
+pub fn TrustedWebActivityDisplayMode_TabbedMode::output(Self, &Logger) -> Unit
+pub fn TrustedWebActivityDisplayMode_TabbedMode::static_class_name() -> Bytes?
+pub fn TrustedWebActivityDisplayMode_TabbedMode::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustedWebActivityDisplayMode_TabbedMode::to_bundle(Self) -> @AndroidOs.Bundle
+pub fn TrustedWebActivityDisplayMode_TabbedMode::to_repr(Self) -> @debug.Repr
+pub fn TrustedWebActivityDisplayMode_TabbedMode::to_string(Self) -> String
+pub impl Eq for TrustedWebActivityDisplayMode_TabbedMode
+pub impl Hash for TrustedWebActivityDisplayMode_TabbedMode
+pub impl Show for TrustedWebActivityDisplayMode_TabbedMode
+pub impl @debug.Debug for TrustedWebActivityDisplayMode_TabbedMode
+pub impl IsTrustedWebActivityDisplayMode for TrustedWebActivityDisplayMode_TabbedMode
+pub impl IsTrustedWebActivityDisplayMode_TabbedMode for TrustedWebActivityDisplayMode_TabbedMode
+pub impl @JavaLang.IsObject for TrustedWebActivityDisplayMode_TabbedMode
+pub impl @JniRuntime.JavaObject for TrustedWebActivityDisplayMode_TabbedMode
+
+pub struct TrustedWebActivityDisplayMode_WindowControlsOverlayMode(@JniRuntime.JObject)
+pub fn TrustedWebActivityDisplayMode_WindowControlsOverlayMode::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustedWebActivityDisplayMode_WindowControlsOverlayMode::as_object(Self) -> @JavaLang.Object
+pub fn TrustedWebActivityDisplayMode_WindowControlsOverlayMode::as_trusted_web_activity_display_mode(Self) -> TrustedWebActivityDisplayMode
+pub fn TrustedWebActivityDisplayMode_WindowControlsOverlayMode::as_trusted_web_activity_display_mode_window_controls_overlay_mode(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TrustedWebActivityDisplayMode_WindowControlsOverlayMode::cast(T) -> Self?
+pub fn TrustedWebActivityDisplayMode_WindowControlsOverlayMode::equal(Self, Self) -> Bool
+pub fn TrustedWebActivityDisplayMode_WindowControlsOverlayMode::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustedWebActivityDisplayMode_WindowControlsOverlayMode::hash(Self) -> Int32
+pub fn TrustedWebActivityDisplayMode_WindowControlsOverlayMode::hash_combine(Self, Hasher) -> Unit
+pub fn TrustedWebActivityDisplayMode_WindowControlsOverlayMode::new() -> Self
+pub fn TrustedWebActivityDisplayMode_WindowControlsOverlayMode::not_equal(Self, Self) -> Bool
+pub fn TrustedWebActivityDisplayMode_WindowControlsOverlayMode::output(Self, &Logger) -> Unit
+pub fn TrustedWebActivityDisplayMode_WindowControlsOverlayMode::static_class_name() -> Bytes?
+pub fn TrustedWebActivityDisplayMode_WindowControlsOverlayMode::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustedWebActivityDisplayMode_WindowControlsOverlayMode::to_bundle(Self) -> @AndroidOs.Bundle
+pub fn TrustedWebActivityDisplayMode_WindowControlsOverlayMode::to_repr(Self) -> @debug.Repr
+pub fn TrustedWebActivityDisplayMode_WindowControlsOverlayMode::to_string(Self) -> String
+pub impl Eq for TrustedWebActivityDisplayMode_WindowControlsOverlayMode
+pub impl Hash for TrustedWebActivityDisplayMode_WindowControlsOverlayMode
+pub impl Show for TrustedWebActivityDisplayMode_WindowControlsOverlayMode
+pub impl @debug.Debug for TrustedWebActivityDisplayMode_WindowControlsOverlayMode
+pub impl IsTrustedWebActivityDisplayMode for TrustedWebActivityDisplayMode_WindowControlsOverlayMode
+pub impl IsTrustedWebActivityDisplayMode_WindowControlsOverlayMode for TrustedWebActivityDisplayMode_WindowControlsOverlayMode
+pub impl @JavaLang.IsObject for TrustedWebActivityDisplayMode_WindowControlsOverlayMode
+pub impl @JniRuntime.JavaObject for TrustedWebActivityDisplayMode_WindowControlsOverlayMode
+
+pub struct TrustedWebActivityIntent(@JniRuntime.JObject)
+pub fn TrustedWebActivityIntent::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustedWebActivityIntent::as_object(Self) -> @JavaLang.Object
+pub fn TrustedWebActivityIntent::as_trusted_web_activity_intent(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TrustedWebActivityIntent::cast(T) -> Self?
+pub fn TrustedWebActivityIntent::display_override_list(Self) -> @JavaUtil.List[TrustedWebActivityDisplayMode]
+pub fn TrustedWebActivityIntent::equal(Self, Self) -> Bool
+pub fn TrustedWebActivityIntent::file_handling_data(Self) -> FileHandlingData?
+pub fn TrustedWebActivityIntent::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustedWebActivityIntent::hash(Self) -> Int32
+pub fn TrustedWebActivityIntent::hash_combine(Self, Hasher) -> Unit
+pub fn TrustedWebActivityIntent::intent(Self) -> @AndroidContent.Intent
+pub fn TrustedWebActivityIntent::launch_handler_client_mode(Self) -> Int32
+pub fn[T : @AndroidContent.IsContext] TrustedWebActivityIntent::launch_trusted_web_activity(Self, T) -> Unit
+pub fn TrustedWebActivityIntent::not_equal(Self, Self) -> Bool
+pub fn TrustedWebActivityIntent::original_launch_url(Self) -> @AndroidNet.Uri?
+pub fn TrustedWebActivityIntent::output(Self, &Logger) -> Unit
+pub fn TrustedWebActivityIntent::static_class_name() -> Bytes?
+pub fn TrustedWebActivityIntent::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustedWebActivityIntent::to_repr(Self) -> @debug.Repr
+pub fn TrustedWebActivityIntent::to_string(Self) -> String
+pub impl Eq for TrustedWebActivityIntent
+pub impl Hash for TrustedWebActivityIntent
+pub impl Show for TrustedWebActivityIntent
+pub impl @debug.Debug for TrustedWebActivityIntent
+pub impl IsTrustedWebActivityIntent for TrustedWebActivityIntent
+pub impl @JavaLang.IsObject for TrustedWebActivityIntent
+pub impl @JniRuntime.JavaObject for TrustedWebActivityIntent
+
+pub struct TrustedWebActivityIntentBuilder(@JniRuntime.JObject)
+pub fn TrustedWebActivityIntentBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustedWebActivityIntentBuilder::as_object(Self) -> @JavaLang.Object
+pub fn TrustedWebActivityIntentBuilder::as_trusted_web_activity_intent_builder(Self) -> Self
+pub fn[T : @AndroidxBrowserCustomtabs.IsCustomTabsSession] TrustedWebActivityIntentBuilder::build(Self, T) -> TrustedWebActivityIntent
+pub fn TrustedWebActivityIntentBuilder::build_custom_tabs_intent(Self) -> @AndroidxBrowserCustomtabs.CustomTabsIntent
+pub fn[T : @JniRuntime.JavaObject] TrustedWebActivityIntentBuilder::cast(T) -> Self?
+pub fn TrustedWebActivityIntentBuilder::display_mode(Self) -> TrustedWebActivityDisplayMode
+pub fn TrustedWebActivityIntentBuilder::equal(Self, Self) -> Bool
+pub fn TrustedWebActivityIntentBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustedWebActivityIntentBuilder::hash(Self) -> Int32
+pub fn TrustedWebActivityIntentBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidNet.IsUri] TrustedWebActivityIntentBuilder::new(T) -> Self
+pub fn TrustedWebActivityIntentBuilder::not_equal(Self, Self) -> Bool
+pub fn TrustedWebActivityIntentBuilder::output(Self, &Logger) -> Unit
+pub fn[T : @JavaUtil.IsList] TrustedWebActivityIntentBuilder::set_additional_trusted_origins(Self, T) -> Self
+pub fn TrustedWebActivityIntentBuilder::set_color_scheme(Self, Int32) -> Self
+pub fn[T : @AndroidxBrowserCustomtabs.IsCustomTabColorSchemeParams] TrustedWebActivityIntentBuilder::set_color_scheme_params(Self, Int32, T) -> Self
+pub fn[T : @AndroidxBrowserCustomtabs.IsCustomTabColorSchemeParams] TrustedWebActivityIntentBuilder::set_default_color_scheme_params(Self, T) -> Self
+pub fn[T : IsTrustedWebActivityDisplayMode] TrustedWebActivityIntentBuilder::set_display_mode(Self, T) -> Self
+pub fn[T : @JavaUtil.IsList] TrustedWebActivityIntentBuilder::set_display_override_list(Self, T?) -> Self
+pub fn[T : IsFileHandlingData] TrustedWebActivityIntentBuilder::set_file_handling_data(Self, T) -> Self
+pub fn TrustedWebActivityIntentBuilder::set_launch_handler_client_mode(Self, Int32) -> Self
+pub fn TrustedWebActivityIntentBuilder::set_navigation_bar_color(Self, Int32) -> Self
+pub fn TrustedWebActivityIntentBuilder::set_navigation_bar_divider_color(Self, Int32) -> Self
+pub fn[T : @AndroidNet.IsUri] TrustedWebActivityIntentBuilder::set_original_launch_url(Self, T) -> Self
+pub fn TrustedWebActivityIntentBuilder::set_screen_orientation(Self, Int32) -> Self
+pub fn[T0 : @AndroidxBrowserTrustedSharing.IsShareTarget, T1 : @AndroidxBrowserTrustedSharing.IsShareData] TrustedWebActivityIntentBuilder::set_share_params(Self, T0, T1) -> Self
+pub fn[T : @AndroidOs.IsBundle] TrustedWebActivityIntentBuilder::set_splash_screen_params(Self, T) -> Self
+pub fn TrustedWebActivityIntentBuilder::set_toolbar_color(Self, Int32) -> Self
+pub fn TrustedWebActivityIntentBuilder::static_class_name() -> Bytes?
+pub fn TrustedWebActivityIntentBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustedWebActivityIntentBuilder::to_repr(Self) -> @debug.Repr
+pub fn TrustedWebActivityIntentBuilder::to_string(Self) -> String
+pub fn TrustedWebActivityIntentBuilder::uri(Self) -> @AndroidNet.Uri
+pub impl Eq for TrustedWebActivityIntentBuilder
+pub impl Hash for TrustedWebActivityIntentBuilder
+pub impl Show for TrustedWebActivityIntentBuilder
+pub impl @debug.Debug for TrustedWebActivityIntentBuilder
+pub impl IsTrustedWebActivityIntentBuilder for TrustedWebActivityIntentBuilder
+pub impl @JavaLang.IsObject for TrustedWebActivityIntentBuilder
+pub impl @JniRuntime.JavaObject for TrustedWebActivityIntentBuilder
+
+pub struct TrustedWebActivityService(@JniRuntime.JObject)
+pub fn TrustedWebActivityService::application(Self) -> @AndroidApp.Application?
+pub fn TrustedWebActivityService::application_context(Self) -> @AndroidContent.Context
+pub fn TrustedWebActivityService::as_component_callbacks(Self) -> @AndroidContent.ComponentCallbacks
+pub fn TrustedWebActivityService::as_component_callbacks2(Self) -> @AndroidContent.ComponentCallbacks2
+pub fn TrustedWebActivityService::as_context(Self) -> @AndroidContent.Context
+pub fn TrustedWebActivityService::as_context_wrapper(Self) -> @AndroidContent.ContextWrapper
+pub fn TrustedWebActivityService::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustedWebActivityService::as_object(Self) -> @JavaLang.Object
+pub fn TrustedWebActivityService::as_service(Self) -> @AndroidApp.Service
+pub fn TrustedWebActivityService::as_trusted_web_activity_service(Self) -> Self
+pub fn TrustedWebActivityService::assets(Self) -> @AndroidContentRes.AssetManager
+pub fn[T : @AndroidContent.IsContext] TrustedWebActivityService::attach_base_context(Self, T) -> Unit
+pub fn TrustedWebActivityService::attribution_source(Self) -> @AndroidContent.AttributionSource raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::attribution_tag(Self) -> String? raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::base_context(Self) -> @AndroidContent.Context?
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] TrustedWebActivityService::bind_isolated_service(Self, T0, Int32, String, T3, T4) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] TrustedWebActivityService::bind_isolated_service_bind_service_flags_string_executor_service_connection(Self, T0, T1, String, T3, T4) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection] TrustedWebActivityService::bind_service(Self, T0, T1, Int32) -> Bool
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T3 : @AndroidOs.IsUserHandle] TrustedWebActivityService::bind_service_as_user(Self, T0, T1, Int32, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags, T3 : @AndroidOs.IsUserHandle] TrustedWebActivityService::bind_service_as_user_bind_service_flags_user_handle(Self, T0, T1, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags] TrustedWebActivityService::bind_service_bind_service_flags(Self, T0, T1, T2) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] TrustedWebActivityService::bind_service_bind_service_flags_executor_service_connection(Self, T0, T1, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] TrustedWebActivityService::bind_service_int_executor_service_connection(Self, T0, Int32, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::cache_dir(Self) -> @JavaIo.File
+pub fn[T : @JniRuntime.JavaObject] TrustedWebActivityService::cast(T) -> Self?
+pub fn TrustedWebActivityService::check_calling_or_self_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] TrustedWebActivityService::check_calling_or_self_uri_permission(Self, T, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] TrustedWebActivityService::check_calling_or_self_uri_permissions(Self, T, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::check_calling_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] TrustedWebActivityService::check_calling_uri_permission(Self, T, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] TrustedWebActivityService::check_calling_uri_permissions(Self, T, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] TrustedWebActivityService::check_content_uri_permission_full(Self, T, Int32, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::check_permission(Self, String, Int32, Int32) -> Int32
+pub fn TrustedWebActivityService::check_self_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] TrustedWebActivityService::check_uri_permission(Self, T, Int32, Int32, Int32) -> Int32
+pub fn[T : @AndroidNet.IsUri] TrustedWebActivityService::check_uri_permission_string_string_int_int_int(Self, T?, String?, String?, Int32, Int32, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] TrustedWebActivityService::check_uri_permissions(Self, T, Int32, Int32, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::class_loader(Self) -> @JavaLang.ClassLoader
+pub fn TrustedWebActivityService::clear_wallpaper(Self) -> Unit raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::code_cache_dir(Self) -> @JavaIo.File?
+pub fn TrustedWebActivityService::content_resolver(Self) -> @AndroidContent.ContentResolver
+pub fn TrustedWebActivityService::create_attribution_context(Self, String?) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsConfiguration] TrustedWebActivityService::create_configuration_context(Self, T) -> @AndroidContent.Context?
+pub fn[T : @AndroidContent.IsContextParams] TrustedWebActivityService::create_context(Self, T) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::create_context_for_split(Self, String) -> @AndroidContent.Context? raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::create_device_context(Self, Int32) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::create_device_protected_storage_context(Self) -> @AndroidContent.Context?
+pub fn TrustedWebActivityService::create_package_context(Self, String, Int32) -> @AndroidContent.Context? raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] TrustedWebActivityService::create_window_context(Self, Int32, T?) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::data_dir(Self) -> @JavaIo.File?
+pub fn TrustedWebActivityService::database_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn TrustedWebActivityService::delete_database(Self, String) -> Bool
+pub fn TrustedWebActivityService::delete_file(Self, String) -> Bool
+pub fn TrustedWebActivityService::delete_shared_preferences(Self, String) -> Bool
+pub fn TrustedWebActivityService::device_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @JavaIo.IsFileDescriptor, T1 : @JavaIo.IsPrintWriter] TrustedWebActivityService::dump(Self, T0, T1, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn TrustedWebActivityService::enforce_calling_or_self_permission(Self, String, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] TrustedWebActivityService::enforce_calling_or_self_uri_permission(Self, T, Int32, String) -> Unit
+pub fn TrustedWebActivityService::enforce_calling_permission(Self, String, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] TrustedWebActivityService::enforce_calling_uri_permission(Self, T, Int32, String) -> Unit
+pub fn TrustedWebActivityService::enforce_permission(Self, String, Int32, Int32, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] TrustedWebActivityService::enforce_uri_permission(Self, T, Int32, Int32, Int32, String) -> Unit
+pub fn[T : @AndroidNet.IsUri] TrustedWebActivityService::enforce_uri_permission_string_string_int_int_int_string(Self, T?, String?, String?, Int32, Int32, Int32, String?) -> Unit
+pub fn TrustedWebActivityService::equal(Self, Self) -> Bool
+pub fn TrustedWebActivityService::external_cache_dir(Self) -> @JavaIo.File?
+pub fn TrustedWebActivityService::external_cache_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn TrustedWebActivityService::external_media_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn TrustedWebActivityService::file_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn TrustedWebActivityService::files_dir(Self) -> @JavaIo.File
+pub fn TrustedWebActivityService::foreground_service_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustedWebActivityService::get_color(Self, Int32) -> Int32
+pub fn TrustedWebActivityService::get_color_state_list(Self, Int32) -> @AndroidContentRes.ColorStateList
+pub fn TrustedWebActivityService::get_database_path(Self, String) -> @JavaIo.File?
+pub fn TrustedWebActivityService::get_dir(Self, String, Int32) -> @JavaIo.File?
+pub fn TrustedWebActivityService::get_drawable(Self, Int32) -> @AndroidGraphicsDrawable.Drawable?
+pub fn TrustedWebActivityService::get_external_files_dir(Self, String?) -> @JavaIo.File?
+pub fn TrustedWebActivityService::get_external_files_dirs(Self, String) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn TrustedWebActivityService::get_file_stream_path(Self, String) -> @JavaIo.File?
+pub fn TrustedWebActivityService::get_shared_preferences(Self, String, Int32) -> @AndroidContent.SharedPreferences
+pub fn TrustedWebActivityService::get_string(Self, Int32) -> String
+pub fn TrustedWebActivityService::get_string_array_object(Self, Int32, @JniRuntime.JObjectArray[@JavaLang.Object]) -> String
+pub fn TrustedWebActivityService::get_system_service(Self, String) -> @JavaLang.Object?
+pub fn[T : @JniRuntime.JavaObject] TrustedWebActivityService::get_system_service_class(Self, @JavaLang.Class[T]) -> T?
+pub fn[T : @JavaLang.IsClass] TrustedWebActivityService::get_system_service_name(Self, T) -> String?
+pub fn TrustedWebActivityService::get_text(Self, Int32) -> @JavaLang.CharSequence
+pub fn[T : @AndroidNet.IsUri] TrustedWebActivityService::grant_uri_permission(Self, String, T, Int32) -> Unit
+pub fn TrustedWebActivityService::hash(Self) -> Int32
+pub fn TrustedWebActivityService::hash_combine(Self, Hasher) -> Unit
+pub fn TrustedWebActivityService::is_device_protected_storage(Self) -> Bool
+pub fn TrustedWebActivityService::is_restricted(Self) -> Bool
+pub fn TrustedWebActivityService::is_ui_context(Self) -> Bool raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::main_executor(Self) -> @JavaUtilConcurrent.Executor? raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::main_looper(Self) -> @AndroidOs.Looper
+pub fn[T : @AndroidContent.IsContext] TrustedWebActivityService::move_database_from(Self, T, String) -> Bool
+pub fn[T : @AndroidContent.IsContext] TrustedWebActivityService::move_shared_preferences_from(Self, T, String) -> Bool
+pub fn TrustedWebActivityService::new() -> Self
+pub fn TrustedWebActivityService::no_backup_files_dir(Self) -> @JavaIo.File?
+pub fn TrustedWebActivityService::not_equal(Self, Self) -> Bool
+pub fn TrustedWebActivityService::obb_dir(Self) -> @JavaIo.File?
+pub fn TrustedWebActivityService::obb_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn TrustedWebActivityService::obtain_styled_attributes(Self, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidUtil.IsAttributeSet] TrustedWebActivityService::obtain_styled_attributes_attribute_set_array_int(Self, T?, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidUtil.IsAttributeSet] TrustedWebActivityService::obtain_styled_attributes_attribute_set_array_int_int_int(Self, T?, @JniRuntime.JIntArray, Int32, Int32) -> @AndroidContentRes.TypedArray
+pub fn TrustedWebActivityService::obtain_styled_attributes_int_array_int(Self, Int32, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn TrustedWebActivityService::on_are_notifications_enabled(Self, String) -> Bool
+pub fn[T : @AndroidContent.IsIntent] TrustedWebActivityService::on_bind(Self, T?) -> @AndroidOs.IBinder?
+pub fn TrustedWebActivityService::on_cancel_notification(Self, String, Int32) -> Unit
+pub fn[T : @AndroidContentRes.IsConfiguration] TrustedWebActivityService::on_configuration_changed(Self, T) -> Unit
+pub fn TrustedWebActivityService::on_create(Self) -> Unit
+pub fn TrustedWebActivityService::on_destroy(Self) -> Unit
+pub fn[T1 : @AndroidOs.IsBundle, T2 : IsTrustedWebActivityCallbackRemote] TrustedWebActivityService::on_extra_command(Self, String, T1, T2?) -> @AndroidOs.Bundle?
+pub fn TrustedWebActivityService::on_get_active_notifications(Self) -> @JniRuntime.JObjectArray[@AndroidOs.Parcelable]
+pub fn TrustedWebActivityService::on_get_small_icon_bitmap(Self) -> @AndroidOs.Bundle
+pub fn TrustedWebActivityService::on_get_small_icon_id(Self) -> Int32
+pub fn TrustedWebActivityService::on_low_memory(Self) -> Unit
+pub fn[T : @AndroidApp.IsNotification] TrustedWebActivityService::on_notify_notification_with_channel(Self, String, Int32, T, String) -> Bool
+pub fn[T : @AndroidContent.IsIntent] TrustedWebActivityService::on_rebind(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsIntent] TrustedWebActivityService::on_start(Self, T, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] TrustedWebActivityService::on_start_command(Self, T, Int32, Int32) -> Int32
+pub fn[T : @AndroidContent.IsIntent] TrustedWebActivityService::on_task_removed(Self, T) -> Unit
+pub fn TrustedWebActivityService::on_timeout(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::on_timeout_int(Self, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::on_trim_memory(Self, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] TrustedWebActivityService::on_unbind(Self, T?) -> Bool
+pub fn TrustedWebActivityService::op_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::open_file_input(Self, String) -> @JavaIo.FileInputStream? raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::open_file_output(Self, String, Int32) -> @JavaIo.FileOutputStream? raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::output(Self, &Logger) -> Unit
+pub fn TrustedWebActivityService::package_code_path(Self) -> String?
+pub fn TrustedWebActivityService::package_name(Self) -> String
+pub fn TrustedWebActivityService::package_resource_path(Self) -> String?
+pub fn TrustedWebActivityService::params(Self) -> @AndroidContent.ContextParams? raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::peek_wallpaper(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn[T : @AndroidContent.IsComponentCallbacks] TrustedWebActivityService::register_component_callbacks(Self, T) -> Unit
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsIntConsumer] TrustedWebActivityService::register_device_id_change_listener(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] TrustedWebActivityService::register_receiver(Self, T0?, T1) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] TrustedWebActivityService::register_receiver_int(Self, T0?, T1, Int32) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] TrustedWebActivityService::register_receiver_string_handler(Self, T0?, T1, String?, T3?) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] TrustedWebActivityService::register_receiver_string_handler_int(Self, T0?, T1, String?, T3?, Int32) -> @AndroidContent.Intent?
+pub fn[T : @AndroidContent.IsIntent] TrustedWebActivityService::remove_sticky_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] TrustedWebActivityService::remove_sticky_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn TrustedWebActivityService::resources(Self) -> @AndroidContentRes.Resources
+pub fn TrustedWebActivityService::revoke_self_permission_on_kill(Self, String) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsCollection] TrustedWebActivityService::revoke_self_permissions_on_kill(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] TrustedWebActivityService::revoke_uri_permission(Self, T, Int32) -> Unit
+pub fn[T : @AndroidNet.IsUri] TrustedWebActivityService::revoke_uri_permission_string_uri_int(Self, String, T, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] TrustedWebActivityService::send_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] TrustedWebActivityService::send_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] TrustedWebActivityService::send_broadcast_as_user_string(Self, T0, T1, String) -> Unit
+pub fn[T : @AndroidContent.IsIntent] TrustedWebActivityService::send_broadcast_string(Self, T, String?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] TrustedWebActivityService::send_broadcast_string_bundle(Self, T0, String?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] TrustedWebActivityService::send_broadcast_with_multiple_permissions(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] TrustedWebActivityService::send_ordered_broadcast(Self, T, String?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] TrustedWebActivityService::send_ordered_broadcast_as_user(Self, T0, T1, String?, T3?, T4?, Int32, String?, T7?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] TrustedWebActivityService::send_ordered_broadcast_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, T2?, T3?, Int32, String?, T6?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] TrustedWebActivityService::send_ordered_broadcast_bundle(Self, T0, String?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] TrustedWebActivityService::send_ordered_broadcast_bundle_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, T2?, T3?, T4?, Int32, String?, T7?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T4 : @AndroidContent.IsBroadcastReceiver, T5 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle, T8 : @AndroidOs.IsBundle] TrustedWebActivityService::send_ordered_broadcast_int_string_string_broadcast_receiver_handler_string_bundle_bundle(Self, T0, Int32, String?, String?, T4?, T5?, String?, T7?, T8?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] TrustedWebActivityService::send_ordered_broadcast_string_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, String?, T3?, T4?, Int32, String?, T7?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] TrustedWebActivityService::send_sticky_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] TrustedWebActivityService::send_sticky_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] TrustedWebActivityService::send_sticky_broadcast_bundle(Self, T0, T1?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsBroadcastReceiver, T2 : @AndroidOs.IsHandler, T5 : @AndroidOs.IsBundle] TrustedWebActivityService::send_sticky_ordered_broadcast(Self, T0, T1?, T2?, Int32, String?, T5?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] TrustedWebActivityService::send_sticky_ordered_broadcast_as_user(Self, T0, T1, T2?, T3?, Int32, String?, T6?) -> Unit
+pub fn TrustedWebActivityService::set_theme(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBitmap] TrustedWebActivityService::set_wallpaper(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaIo.IsInputStream] TrustedWebActivityService::set_wallpaper_input_stream(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::start_activities(Self, @JniRuntime.JObjectArray[@AndroidContent.Intent]) -> Unit
+pub fn[T : @AndroidOs.IsBundle] TrustedWebActivityService::start_activities_bundle(Self, @JniRuntime.JObjectArray[@AndroidContent.Intent], T?) -> Unit
+pub fn[T : @AndroidContent.IsIntent] TrustedWebActivityService::start_activity(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] TrustedWebActivityService::start_activity_bundle(Self, T0, T1?) -> Unit
+pub fn[T : @AndroidApp.IsNotification] TrustedWebActivityService::start_foreground(Self, Int32, T) -> Unit
+pub fn[T : @AndroidApp.IsNotification] TrustedWebActivityService::start_foreground_int(Self, Int32, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] TrustedWebActivityService::start_foreground_service(Self, T) -> @AndroidContent.ComponentName?
+pub fn[T0 : @AndroidContent.IsComponentName, T2 : @AndroidOs.IsBundle] TrustedWebActivityService::start_instrumentation(Self, T0, String?, T2?) -> Bool
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent] TrustedWebActivityService::start_intent_sender(Self, T0, T1?, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent, T5 : @AndroidOs.IsBundle] TrustedWebActivityService::start_intent_sender_bundle(Self, T0, T1?, Int32, Int32, Int32, T5?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] TrustedWebActivityService::start_service(Self, T) -> @AndroidContent.ComponentName?
+pub fn TrustedWebActivityService::static_class_name() -> Bytes?
+pub fn TrustedWebActivityService::stop_foreground(Self, Bool) -> Unit
+pub fn TrustedWebActivityService::stop_foreground_int(Self, Int32) -> Unit
+pub fn TrustedWebActivityService::stop_self(Self) -> Unit
+pub fn TrustedWebActivityService::stop_self_int(Self, Int32) -> Unit
+pub fn TrustedWebActivityService::stop_self_result(Self, Int32) -> Bool
+pub fn[T : @AndroidContent.IsIntent] TrustedWebActivityService::stop_service(Self, T) -> Bool
+pub fn TrustedWebActivityService::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustedWebActivityService::theme(Self) -> @AndroidContentRes.Resources_Theme
+pub fn TrustedWebActivityService::to_repr(Self) -> @debug.Repr
+pub fn TrustedWebActivityService::to_string(Self) -> String
+pub fn TrustedWebActivityService::token_store(Self) -> TokenStore
+pub fn[T : @AndroidContent.IsServiceConnection] TrustedWebActivityService::unbind_service(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsComponentCallbacks] TrustedWebActivityService::unregister_component_callbacks(Self, T) -> Unit
+pub fn[T : @JavaUtilFunction.IsIntConsumer] TrustedWebActivityService::unregister_device_id_change_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsBroadcastReceiver] TrustedWebActivityService::unregister_receiver(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsServiceConnection] TrustedWebActivityService::update_service_group(Self, T, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn TrustedWebActivityService::wallpaper(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn TrustedWebActivityService::wallpaper_desired_minimum_height(Self) -> Int32
+pub fn TrustedWebActivityService::wallpaper_desired_minimum_width(Self) -> Int32
+pub impl Eq for TrustedWebActivityService
+pub impl Hash for TrustedWebActivityService
+pub impl Show for TrustedWebActivityService
+pub impl @debug.Debug for TrustedWebActivityService
+pub impl @AndroidApp.IsService for TrustedWebActivityService
+pub impl @AndroidContent.IsComponentCallbacks for TrustedWebActivityService
+pub impl @AndroidContent.IsComponentCallbacks2 for TrustedWebActivityService
+pub impl @AndroidContent.IsContext for TrustedWebActivityService
+pub impl @AndroidContent.IsContextWrapper for TrustedWebActivityService
+pub impl IsTrustedWebActivityService for TrustedWebActivityService
+pub impl @JavaLang.IsObject for TrustedWebActivityService
+pub impl @JniRuntime.JavaObject for TrustedWebActivityService
+
+pub struct TrustedWebActivityServiceConnection(@JniRuntime.JObject)
+pub fn TrustedWebActivityServiceConnection::active_notifications(Self) -> @JniRuntime.JObjectArray[@AndroidOs.Parcelable] raise @JniRuntime.JniError
+pub fn TrustedWebActivityServiceConnection::are_notifications_enabled(Self, String) -> Bool raise @JniRuntime.JniError
+pub fn TrustedWebActivityServiceConnection::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustedWebActivityServiceConnection::as_object(Self) -> @JavaLang.Object
+pub fn TrustedWebActivityServiceConnection::as_trusted_web_activity_service_connection(Self) -> Self
+pub fn TrustedWebActivityServiceConnection::cancel(Self, String, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] TrustedWebActivityServiceConnection::cast(T) -> Self?
+pub fn TrustedWebActivityServiceConnection::component_name(Self) -> @AndroidContent.ComponentName
+pub fn TrustedWebActivityServiceConnection::equal(Self, Self) -> Bool
+pub fn TrustedWebActivityServiceConnection::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustedWebActivityServiceConnection::hash(Self) -> Int32
+pub fn TrustedWebActivityServiceConnection::hash_combine(Self, Hasher) -> Unit
+pub fn TrustedWebActivityServiceConnection::not_equal(Self, Self) -> Bool
+pub fn[T : @AndroidApp.IsNotification] TrustedWebActivityServiceConnection::notify(Self, String, Int32, T, String) -> Bool raise @JniRuntime.JniError
+pub fn TrustedWebActivityServiceConnection::output(Self, &Logger) -> Unit
+pub fn[T1 : @AndroidOs.IsBundle, T2 : IsTrustedWebActivityCallback] TrustedWebActivityServiceConnection::send_extra_command(Self, String, T1, T2?) -> @AndroidOs.Bundle? raise @JniRuntime.JniError
+pub fn TrustedWebActivityServiceConnection::small_icon_bitmap(Self) -> @AndroidGraphics.Bitmap? raise @JniRuntime.JniError
+pub fn TrustedWebActivityServiceConnection::small_icon_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TrustedWebActivityServiceConnection::static_class_name() -> Bytes?
+pub fn TrustedWebActivityServiceConnection::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustedWebActivityServiceConnection::to_repr(Self) -> @debug.Repr
+pub fn TrustedWebActivityServiceConnection::to_string(Self) -> String
+pub impl Eq for TrustedWebActivityServiceConnection
+pub impl Hash for TrustedWebActivityServiceConnection
+pub impl Show for TrustedWebActivityServiceConnection
+pub impl @debug.Debug for TrustedWebActivityServiceConnection
+pub impl IsTrustedWebActivityServiceConnection for TrustedWebActivityServiceConnection
+pub impl @JavaLang.IsObject for TrustedWebActivityServiceConnection
+pub impl @JniRuntime.JavaObject for TrustedWebActivityServiceConnection
+
+pub struct TrustedWebActivityServiceConnectionPool(@JniRuntime.JObject)
+pub fn TrustedWebActivityServiceConnectionPool::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustedWebActivityServiceConnectionPool::as_object(Self) -> @JavaLang.Object
+pub fn TrustedWebActivityServiceConnectionPool::as_trusted_web_activity_service_connection_pool(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TrustedWebActivityServiceConnectionPool::cast(T) -> Self?
+pub fn[T0 : @AndroidNet.IsUri, T1 : @JavaUtil.IsSet, T2 : @JavaUtilConcurrent.IsExecutor] TrustedWebActivityServiceConnectionPool::connect(Self, T0, T1, T2) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[TrustedWebActivityServiceConnection]
+pub fn[T : @AndroidContent.IsContext] TrustedWebActivityServiceConnectionPool::create(T) -> Self
+pub fn TrustedWebActivityServiceConnectionPool::equal(Self, Self) -> Bool
+pub fn TrustedWebActivityServiceConnectionPool::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustedWebActivityServiceConnectionPool::hash(Self) -> Int32
+pub fn TrustedWebActivityServiceConnectionPool::hash_combine(Self, Hasher) -> Unit
+pub fn TrustedWebActivityServiceConnectionPool::not_equal(Self, Self) -> Bool
+pub fn TrustedWebActivityServiceConnectionPool::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidNet.IsUri, T1 : @JavaUtil.IsSet] TrustedWebActivityServiceConnectionPool::service_exists_for_scope(Self, T0, T1) -> Bool
+pub fn TrustedWebActivityServiceConnectionPool::static_class_name() -> Bytes?
+pub fn TrustedWebActivityServiceConnectionPool::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustedWebActivityServiceConnectionPool::to_repr(Self) -> @debug.Repr
+pub fn TrustedWebActivityServiceConnectionPool::to_string(Self) -> String
+pub impl Eq for TrustedWebActivityServiceConnectionPool
+pub impl Hash for TrustedWebActivityServiceConnectionPool
+pub impl Show for TrustedWebActivityServiceConnectionPool
+pub impl @debug.Debug for TrustedWebActivityServiceConnectionPool
+pub impl IsTrustedWebActivityServiceConnectionPool for TrustedWebActivityServiceConnectionPool
+pub impl @JavaLang.IsObject for TrustedWebActivityServiceConnectionPool
+pub impl @JniRuntime.JavaObject for TrustedWebActivityServiceConnectionPool
+
+// Type aliases
+
+// Traits
+pub(open) trait IsFileHandlingData {
+  fn as_file_handling_data(Self) -> FileHandlingData
+}
+
+pub(open) trait IsLaunchHandlerClientMode {
+  fn as_launch_handler_client_mode(Self) -> LaunchHandlerClientMode
+}
+
+pub(open) trait IsLaunchHandlerClientMode_ClientMode {
+  fn as_launch_handler_client_mode_client_mode(Self) -> LaunchHandlerClientMode_ClientMode
+}
+
+pub(open) trait IsNotificationApiHelperForM {
+  fn as_notification_api_helper_for_m(Self) -> NotificationApiHelperForM
+}
+
+pub(open) trait IsScreenOrientation {
+  fn as_screen_orientation(Self) -> ScreenOrientation
+}
+
+pub(open) trait IsScreenOrientation_LockType {
+  fn as_screen_orientation_lock_type(Self) -> ScreenOrientation_LockType
+}
+
+pub(open) trait IsToken {
+  fn as_token(Self) -> Token
+}
+
+pub(open) trait IsTokenStore {
+  fn as_token_store(Self) -> TokenStore
+}
+
+pub(open) trait IsTrustedWebActivityCallback {
+  fn as_trusted_web_activity_callback(Self) -> TrustedWebActivityCallback
+}
+
+pub(open) trait IsTrustedWebActivityCallbackRemote {
+  fn as_trusted_web_activity_callback_remote(Self) -> TrustedWebActivityCallbackRemote
+}
+
+pub(open) trait IsTrustedWebActivityDisplayMode {
+  fn as_trusted_web_activity_display_mode(Self) -> TrustedWebActivityDisplayMode
+}
+
+pub(open) trait IsTrustedWebActivityDisplayMode_BrowserMode {
+  fn as_trusted_web_activity_display_mode_browser_mode(Self) -> TrustedWebActivityDisplayMode_BrowserMode
+}
+
+pub(open) trait IsTrustedWebActivityDisplayMode_DefaultMode {
+  fn as_trusted_web_activity_display_mode_default_mode(Self) -> TrustedWebActivityDisplayMode_DefaultMode
+}
+
+pub(open) trait IsTrustedWebActivityDisplayMode_ImmersiveMode {
+  fn as_trusted_web_activity_display_mode_immersive_mode(Self) -> TrustedWebActivityDisplayMode_ImmersiveMode
+}
+
+pub(open) trait IsTrustedWebActivityDisplayMode_MinimalUiMode {
+  fn as_trusted_web_activity_display_mode_minimal_ui_mode(Self) -> TrustedWebActivityDisplayMode_MinimalUiMode
+}
+
+pub(open) trait IsTrustedWebActivityDisplayMode_TabbedMode {
+  fn as_trusted_web_activity_display_mode_tabbed_mode(Self) -> TrustedWebActivityDisplayMode_TabbedMode
+}
+
+pub(open) trait IsTrustedWebActivityDisplayMode_WindowControlsOverlayMode {
+  fn as_trusted_web_activity_display_mode_window_controls_overlay_mode(Self) -> TrustedWebActivityDisplayMode_WindowControlsOverlayMode
+}
+
+pub(open) trait IsTrustedWebActivityIntent {
+  fn as_trusted_web_activity_intent(Self) -> TrustedWebActivityIntent
+}
+
+pub(open) trait IsTrustedWebActivityIntentBuilder {
+  fn as_trusted_web_activity_intent_builder(Self) -> TrustedWebActivityIntentBuilder
+}
+
+pub(open) trait IsTrustedWebActivityService {
+  fn as_trusted_web_activity_service(Self) -> TrustedWebActivityService
+}
+
+pub(open) trait IsTrustedWebActivityServiceConnection {
+  fn as_trusted_web_activity_service_connection(Self) -> TrustedWebActivityServiceConnection
+}
+
+pub(open) trait IsTrustedWebActivityServiceConnectionPool {
+  fn as_trusted_web_activity_service_connection_pool(Self) -> TrustedWebActivityServiceConnectionPool
+}

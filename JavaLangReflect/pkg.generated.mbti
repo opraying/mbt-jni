@@ -1,0 +1,345 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaLangReflect"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AccessibleObject(@JniRuntime.JObject)
+pub fn AccessibleObject::as_accessible_object(Self) -> Self
+pub fn AccessibleObject::as_annotated_element(Self) -> AnnotatedElement
+pub fn AccessibleObject::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibleObject::equal(Self, Self) -> Bool
+pub fn AccessibleObject::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibleObject::hash(Self) -> Int32
+pub fn AccessibleObject::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibleObject::not_equal(Self, Self) -> Bool
+pub fn AccessibleObject::output(Self, &Logger) -> Unit
+pub fn AccessibleObject::static_class_name() -> Bytes?
+pub fn AccessibleObject::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibleObject::to_repr(Self) -> @debug.Repr
+pub fn AccessibleObject::to_string(Self) -> String
+pub impl Eq for AccessibleObject
+pub impl Hash for AccessibleObject
+pub impl Show for AccessibleObject
+pub impl @debug.Debug for AccessibleObject
+pub impl IsAccessibleObject for AccessibleObject
+pub impl IsAnnotatedElement for AccessibleObject
+pub impl @JniRuntime.JavaObject for AccessibleObject
+
+pub struct AnnotatedElement(@JniRuntime.JObject)
+pub fn AnnotatedElement::as_annotated_element(Self) -> Self
+pub fn AnnotatedElement::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AnnotatedElement::equal(Self, Self) -> Bool
+pub fn AnnotatedElement::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AnnotatedElement::hash(Self) -> Int32
+pub fn AnnotatedElement::hash_combine(Self, Hasher) -> Unit
+pub fn AnnotatedElement::not_equal(Self, Self) -> Bool
+pub fn AnnotatedElement::output(Self, &Logger) -> Unit
+pub fn AnnotatedElement::static_class_name() -> Bytes?
+pub fn AnnotatedElement::tap(Self, (Self) -> Unit) -> Self
+pub fn AnnotatedElement::to_repr(Self) -> @debug.Repr
+pub fn AnnotatedElement::to_string(Self) -> String
+pub impl Eq for AnnotatedElement
+pub impl Hash for AnnotatedElement
+pub impl Show for AnnotatedElement
+pub impl @debug.Debug for AnnotatedElement
+pub impl IsAnnotatedElement for AnnotatedElement
+pub impl @JniRuntime.JavaObject for AnnotatedElement
+
+pub struct Constructor[T](@JniRuntime.JObject)
+pub fn[T] Constructor::as_accessible_object(Self[T]) -> AccessibleObject
+pub fn[T] Constructor::as_annotated_element(Self[T]) -> AnnotatedElement
+pub fn[T] Constructor::as_constructor(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] Constructor::as_executable(Self[T]) -> Executable
+pub fn[T] Constructor::as_generic_declaration(Self[T]) -> GenericDeclaration
+pub fn[T] Constructor::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Constructor::as_member(Self[T]) -> Member
+pub fn[T] Constructor::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Constructor::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Constructor::hash(Self[T]) -> Int32
+pub fn[T] Constructor::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Constructor::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Constructor::output(Self[T], &Logger) -> Unit
+pub fn[T] Constructor::static_class_name() -> Bytes?
+pub fn[T] Constructor::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Constructor::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Constructor::to_string(Self[T]) -> String
+pub impl[T] Eq for Constructor[T]
+pub impl[T] Hash for Constructor[T]
+pub impl[T] Show for Constructor[T]
+pub impl[T] @debug.Debug for Constructor[T]
+pub impl[T] IsAccessibleObject for Constructor[T]
+pub impl[T] IsAnnotatedElement for Constructor[T]
+pub impl[T] IsConstructor for Constructor[T]
+pub impl[T] IsExecutable for Constructor[T]
+pub impl[T] IsGenericDeclaration for Constructor[T]
+pub impl[T] IsMember for Constructor[T]
+pub impl[T] @JniRuntime.JavaObject for Constructor[T]
+
+pub struct Executable(@JniRuntime.JObject)
+pub fn Executable::as_accessible_object(Self) -> AccessibleObject
+pub fn Executable::as_annotated_element(Self) -> AnnotatedElement
+pub fn Executable::as_executable(Self) -> Self
+pub fn Executable::as_generic_declaration(Self) -> GenericDeclaration
+pub fn Executable::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Executable::as_member(Self) -> Member
+pub fn Executable::equal(Self, Self) -> Bool
+pub fn Executable::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Executable::hash(Self) -> Int32
+pub fn Executable::hash_combine(Self, Hasher) -> Unit
+pub fn Executable::not_equal(Self, Self) -> Bool
+pub fn Executable::output(Self, &Logger) -> Unit
+pub fn Executable::static_class_name() -> Bytes?
+pub fn Executable::tap(Self, (Self) -> Unit) -> Self
+pub fn Executable::to_repr(Self) -> @debug.Repr
+pub fn Executable::to_string(Self) -> String
+pub impl Eq for Executable
+pub impl Hash for Executable
+pub impl Show for Executable
+pub impl @debug.Debug for Executable
+pub impl IsAccessibleObject for Executable
+pub impl IsAnnotatedElement for Executable
+pub impl IsExecutable for Executable
+pub impl IsGenericDeclaration for Executable
+pub impl IsMember for Executable
+pub impl @JniRuntime.JavaObject for Executable
+
+pub struct Field(@JniRuntime.JObject)
+pub fn Field::as_accessible_object(Self) -> AccessibleObject
+pub fn Field::as_annotated_element(Self) -> AnnotatedElement
+pub fn Field::as_field(Self) -> Self
+pub fn Field::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Field::as_member(Self) -> Member
+pub fn Field::equal(Self, Self) -> Bool
+pub fn Field::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Field::hash(Self) -> Int32
+pub fn Field::hash_combine(Self, Hasher) -> Unit
+pub fn Field::not_equal(Self, Self) -> Bool
+pub fn Field::output(Self, &Logger) -> Unit
+pub fn Field::static_class_name() -> Bytes?
+pub fn Field::tap(Self, (Self) -> Unit) -> Self
+pub fn Field::to_repr(Self) -> @debug.Repr
+pub fn Field::to_string(Self) -> String
+pub impl Eq for Field
+pub impl Hash for Field
+pub impl Show for Field
+pub impl @debug.Debug for Field
+pub impl IsAccessibleObject for Field
+pub impl IsAnnotatedElement for Field
+pub impl IsField for Field
+pub impl IsMember for Field
+pub impl @JniRuntime.JavaObject for Field
+
+pub struct GenericDeclaration(@JniRuntime.JObject)
+pub fn GenericDeclaration::as_annotated_element(Self) -> AnnotatedElement
+pub fn GenericDeclaration::as_generic_declaration(Self) -> Self
+pub fn GenericDeclaration::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GenericDeclaration::equal(Self, Self) -> Bool
+pub fn GenericDeclaration::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GenericDeclaration::hash(Self) -> Int32
+pub fn GenericDeclaration::hash_combine(Self, Hasher) -> Unit
+pub fn GenericDeclaration::not_equal(Self, Self) -> Bool
+pub fn GenericDeclaration::output(Self, &Logger) -> Unit
+pub fn GenericDeclaration::static_class_name() -> Bytes?
+pub fn GenericDeclaration::tap(Self, (Self) -> Unit) -> Self
+pub fn GenericDeclaration::to_repr(Self) -> @debug.Repr
+pub fn GenericDeclaration::to_string(Self) -> String
+pub impl Eq for GenericDeclaration
+pub impl Hash for GenericDeclaration
+pub impl Show for GenericDeclaration
+pub impl @debug.Debug for GenericDeclaration
+pub impl IsAnnotatedElement for GenericDeclaration
+pub impl IsGenericDeclaration for GenericDeclaration
+pub impl @JniRuntime.JavaObject for GenericDeclaration
+
+pub struct InvocationHandler(@JniRuntime.JObject)
+pub fn InvocationHandler::as_invocation_handler(Self) -> Self
+pub fn InvocationHandler::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InvocationHandler::equal(Self, Self) -> Bool
+pub fn InvocationHandler::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InvocationHandler::hash(Self) -> Int32
+pub fn InvocationHandler::hash_combine(Self, Hasher) -> Unit
+pub fn InvocationHandler::not_equal(Self, Self) -> Bool
+pub fn InvocationHandler::output(Self, &Logger) -> Unit
+pub fn InvocationHandler::static_class_name() -> Bytes?
+pub fn InvocationHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn InvocationHandler::to_repr(Self) -> @debug.Repr
+pub fn InvocationHandler::to_string(Self) -> String
+pub impl Eq for InvocationHandler
+pub impl Hash for InvocationHandler
+pub impl Show for InvocationHandler
+pub impl @debug.Debug for InvocationHandler
+pub impl IsInvocationHandler for InvocationHandler
+pub impl @JniRuntime.JavaObject for InvocationHandler
+
+pub struct Member(@JniRuntime.JObject)
+pub fn Member::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Member::as_member(Self) -> Self
+pub fn Member::equal(Self, Self) -> Bool
+pub fn Member::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Member::hash(Self) -> Int32
+pub fn Member::hash_combine(Self, Hasher) -> Unit
+pub fn Member::not_equal(Self, Self) -> Bool
+pub fn Member::output(Self, &Logger) -> Unit
+pub fn Member::static_class_name() -> Bytes?
+pub fn Member::tap(Self, (Self) -> Unit) -> Self
+pub fn Member::to_repr(Self) -> @debug.Repr
+pub fn Member::to_string(Self) -> String
+pub impl Eq for Member
+pub impl Hash for Member
+pub impl Show for Member
+pub impl @debug.Debug for Member
+pub impl IsMember for Member
+pub impl @JniRuntime.JavaObject for Member
+
+pub struct Method(@JniRuntime.JObject)
+pub fn Method::as_accessible_object(Self) -> AccessibleObject
+pub fn Method::as_annotated_element(Self) -> AnnotatedElement
+pub fn Method::as_executable(Self) -> Executable
+pub fn Method::as_generic_declaration(Self) -> GenericDeclaration
+pub fn Method::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Method::as_member(Self) -> Member
+pub fn Method::as_method(Self) -> Self
+pub fn Method::equal(Self, Self) -> Bool
+pub fn Method::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Method::hash(Self) -> Int32
+pub fn Method::hash_combine(Self, Hasher) -> Unit
+pub fn Method::not_equal(Self, Self) -> Bool
+pub fn Method::output(Self, &Logger) -> Unit
+pub fn Method::static_class_name() -> Bytes?
+pub fn Method::tap(Self, (Self) -> Unit) -> Self
+pub fn Method::to_repr(Self) -> @debug.Repr
+pub fn Method::to_string(Self) -> String
+pub impl Eq for Method
+pub impl Hash for Method
+pub impl Show for Method
+pub impl @debug.Debug for Method
+pub impl IsAccessibleObject for Method
+pub impl IsAnnotatedElement for Method
+pub impl IsExecutable for Method
+pub impl IsGenericDeclaration for Method
+pub impl IsMember for Method
+pub impl IsMethod for Method
+pub impl @JniRuntime.JavaObject for Method
+
+pub struct RecordComponent(@JniRuntime.JObject)
+pub fn RecordComponent::as_annotated_element(Self) -> AnnotatedElement
+pub fn RecordComponent::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RecordComponent::as_record_component(Self) -> Self
+pub fn RecordComponent::equal(Self, Self) -> Bool
+pub fn RecordComponent::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RecordComponent::hash(Self) -> Int32
+pub fn RecordComponent::hash_combine(Self, Hasher) -> Unit
+pub fn RecordComponent::not_equal(Self, Self) -> Bool
+pub fn RecordComponent::output(Self, &Logger) -> Unit
+pub fn RecordComponent::static_class_name() -> Bytes?
+pub fn RecordComponent::tap(Self, (Self) -> Unit) -> Self
+pub fn RecordComponent::to_repr(Self) -> @debug.Repr
+pub fn RecordComponent::to_string(Self) -> String
+pub impl Eq for RecordComponent
+pub impl Hash for RecordComponent
+pub impl Show for RecordComponent
+pub impl @debug.Debug for RecordComponent
+pub impl IsAnnotatedElement for RecordComponent
+pub impl IsRecordComponent for RecordComponent
+pub impl @JniRuntime.JavaObject for RecordComponent
+
+pub struct Type(@JniRuntime.JObject)
+pub fn Type::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Type::as_type(Self) -> Self
+pub fn Type::equal(Self, Self) -> Bool
+pub fn Type::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Type::hash(Self) -> Int32
+pub fn Type::hash_combine(Self, Hasher) -> Unit
+pub fn Type::not_equal(Self, Self) -> Bool
+pub fn Type::output(Self, &Logger) -> Unit
+pub fn Type::static_class_name() -> Bytes?
+pub fn Type::tap(Self, (Self) -> Unit) -> Self
+pub fn Type::to_repr(Self) -> @debug.Repr
+pub fn Type::to_string(Self) -> String
+pub impl Eq for Type
+pub impl Hash for Type
+pub impl Show for Type
+pub impl @debug.Debug for Type
+pub impl IsType for Type
+pub impl @JniRuntime.JavaObject for Type
+
+pub struct TypeVariable[D](@JniRuntime.JObject)
+pub fn[D] TypeVariable::as_jobject(Self[D]) -> @JniRuntime.JObject
+pub fn[D] TypeVariable::as_type(Self[D]) -> Type
+pub fn[D] TypeVariable::as_type_variable(Self[D]) -> Self[@JniRuntime.JObject]
+pub fn[D] TypeVariable::equal(Self[D], Self[D]) -> Bool
+pub fn[D] TypeVariable::from_jobject(@JniRuntime.JObject) -> Self[D]
+pub fn[D] TypeVariable::hash(Self[D]) -> Int32
+pub fn[D] TypeVariable::hash_combine(Self[D], Hasher) -> Unit
+pub fn[D] TypeVariable::not_equal(Self[D], Self[D]) -> Bool
+pub fn[D] TypeVariable::output(Self[D], &Logger) -> Unit
+pub fn[D] TypeVariable::static_class_name() -> Bytes?
+pub fn[D] TypeVariable::tap(Self[D], (Self[D]) -> Unit) -> Self[D]
+pub fn[D] TypeVariable::to_repr(Self[D]) -> @debug.Repr
+pub fn[D] TypeVariable::to_string(Self[D]) -> String
+pub impl[D] Eq for TypeVariable[D]
+pub impl[D] Hash for TypeVariable[D]
+pub impl[D] Show for TypeVariable[D]
+pub impl[D] @debug.Debug for TypeVariable[D]
+pub impl[D] IsType for TypeVariable[D]
+pub impl[D] IsTypeVariable for TypeVariable[D]
+pub impl[D] @JniRuntime.JavaObject for TypeVariable[D]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAccessibleObject {
+  fn as_accessible_object(Self) -> AccessibleObject
+}
+
+pub(open) trait IsAnnotatedElement {
+  fn as_annotated_element(Self) -> AnnotatedElement
+}
+
+pub(open) trait IsConstructor {
+  fn as_constructor(Self) -> Constructor[@JniRuntime.JObject]
+}
+
+pub(open) trait IsExecutable {
+  fn as_executable(Self) -> Executable
+}
+
+pub(open) trait IsField {
+  fn as_field(Self) -> Field
+}
+
+pub(open) trait IsGenericDeclaration {
+  fn as_generic_declaration(Self) -> GenericDeclaration
+}
+
+pub(open) trait IsInvocationHandler {
+  fn as_invocation_handler(Self) -> InvocationHandler
+}
+
+pub(open) trait IsMember {
+  fn as_member(Self) -> Member
+}
+
+pub(open) trait IsMethod {
+  fn as_method(Self) -> Method
+}
+
+pub(open) trait IsRecordComponent {
+  fn as_record_component(Self) -> RecordComponent
+}
+
+pub(open) trait IsType {
+  fn as_type(Self) -> Type
+}
+
+pub(open) trait IsTypeVariable {
+  fn as_type_variable(Self) -> TypeVariable[@JniRuntime.JObject]
+}

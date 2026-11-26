@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/KotlinxCoroutinesChannels"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ProducerScope[E](@JniRuntime.JObject)
+pub fn[E] ProducerScope::as_jobject(Self[E]) -> @JniRuntime.JObject
+pub fn[E] ProducerScope::as_producer_scope(Self[E]) -> Self[@JniRuntime.JObject]
+pub fn[E] ProducerScope::as_send_channel(Self[E]) -> SendChannel[@JniRuntime.JObject]
+pub fn[E] ProducerScope::equal(Self[E], Self[E]) -> Bool
+pub fn[E] ProducerScope::from_jobject(@JniRuntime.JObject) -> Self[E]
+pub fn[E] ProducerScope::hash(Self[E]) -> Int32
+pub fn[E] ProducerScope::hash_combine(Self[E], Hasher) -> Unit
+pub fn[E] ProducerScope::not_equal(Self[E], Self[E]) -> Bool
+pub fn[E] ProducerScope::output(Self[E], &Logger) -> Unit
+pub fn[E] ProducerScope::static_class_name() -> Bytes?
+pub fn[E] ProducerScope::tap(Self[E], (Self[E]) -> Unit) -> Self[E]
+pub fn[E] ProducerScope::to_repr(Self[E]) -> @debug.Repr
+pub fn[E] ProducerScope::to_string(Self[E]) -> String
+pub impl[E] Eq for ProducerScope[E]
+pub impl[E] Hash for ProducerScope[E]
+pub impl[E] Show for ProducerScope[E]
+pub impl[E] @debug.Debug for ProducerScope[E]
+pub impl[E] @JniRuntime.JavaObject for ProducerScope[E]
+pub impl[E] IsProducerScope for ProducerScope[E]
+pub impl[E] IsSendChannel for ProducerScope[E]
+
+pub struct SendChannel[E](@JniRuntime.JObject)
+pub fn[E] SendChannel::as_jobject(Self[E]) -> @JniRuntime.JObject
+pub fn[E] SendChannel::as_send_channel(Self[E]) -> Self[@JniRuntime.JObject]
+pub fn[E] SendChannel::equal(Self[E], Self[E]) -> Bool
+pub fn[E] SendChannel::from_jobject(@JniRuntime.JObject) -> Self[E]
+pub fn[E] SendChannel::hash(Self[E]) -> Int32
+pub fn[E] SendChannel::hash_combine(Self[E], Hasher) -> Unit
+pub fn[E] SendChannel::not_equal(Self[E], Self[E]) -> Bool
+pub fn[E] SendChannel::output(Self[E], &Logger) -> Unit
+pub fn[E] SendChannel::static_class_name() -> Bytes?
+pub fn[E] SendChannel::tap(Self[E], (Self[E]) -> Unit) -> Self[E]
+pub fn[E] SendChannel::to_repr(Self[E]) -> @debug.Repr
+pub fn[E] SendChannel::to_string(Self[E]) -> String
+pub impl[E] Eq for SendChannel[E]
+pub impl[E] Hash for SendChannel[E]
+pub impl[E] Show for SendChannel[E]
+pub impl[E] @debug.Debug for SendChannel[E]
+pub impl[E] @JniRuntime.JavaObject for SendChannel[E]
+pub impl[E] IsSendChannel for SendChannel[E]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsProducerScope {
+  fn as_producer_scope(Self) -> ProducerScope[@JniRuntime.JObject]
+}
+
+pub(open) trait IsSendChannel {
+  fn as_send_channel(Self) -> SendChannel[@JniRuntime.JObject]
+}

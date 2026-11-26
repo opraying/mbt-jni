@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxAppcompatGraphicsDrawable"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DrawerArrowDrawable(@JniRuntime.JObject)
+pub fn DrawerArrowDrawable::as_drawer_arrow_drawable(Self) -> Self
+pub fn DrawerArrowDrawable::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DrawerArrowDrawable::equal(Self, Self) -> Bool
+pub fn DrawerArrowDrawable::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DrawerArrowDrawable::hash(Self) -> Int32
+pub fn DrawerArrowDrawable::hash_combine(Self, Hasher) -> Unit
+pub fn DrawerArrowDrawable::not_equal(Self, Self) -> Bool
+pub fn DrawerArrowDrawable::output(Self, &Logger) -> Unit
+pub fn DrawerArrowDrawable::static_class_name() -> Bytes?
+pub fn DrawerArrowDrawable::tap(Self, (Self) -> Unit) -> Self
+pub fn DrawerArrowDrawable::to_repr(Self) -> @debug.Repr
+pub fn DrawerArrowDrawable::to_string(Self) -> String
+pub impl Eq for DrawerArrowDrawable
+pub impl Hash for DrawerArrowDrawable
+pub impl Show for DrawerArrowDrawable
+pub impl @debug.Debug for DrawerArrowDrawable
+pub impl IsDrawerArrowDrawable for DrawerArrowDrawable
+pub impl @JniRuntime.JavaObject for DrawerArrowDrawable
+
+// Type aliases
+
+// Traits
+pub(open) trait IsDrawerArrowDrawable {
+  fn as_drawer_arrow_drawable(Self) -> DrawerArrowDrawable
+}

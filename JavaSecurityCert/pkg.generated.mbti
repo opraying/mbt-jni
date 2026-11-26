@@ -1,0 +1,139 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaSecurityCert"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CertPath(@JniRuntime.JObject)
+pub fn CertPath::as_cert_path(Self) -> Self
+pub fn CertPath::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CertPath::equal(Self, Self) -> Bool
+pub fn CertPath::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CertPath::hash(Self) -> Int32
+pub fn CertPath::hash_combine(Self, Hasher) -> Unit
+pub fn CertPath::not_equal(Self, Self) -> Bool
+pub fn CertPath::output(Self, &Logger) -> Unit
+pub fn CertPath::static_class_name() -> Bytes?
+pub fn CertPath::tap(Self, (Self) -> Unit) -> Self
+pub fn CertPath::to_repr(Self) -> @debug.Repr
+pub fn CertPath::to_string(Self) -> String
+pub impl Eq for CertPath
+pub impl Hash for CertPath
+pub impl Show for CertPath
+pub impl @debug.Debug for CertPath
+pub impl IsCertPath for CertPath
+pub impl @JniRuntime.JavaObject for CertPath
+
+pub struct CertPathParameters(@JniRuntime.JObject)
+pub fn CertPathParameters::as_cert_path_parameters(Self) -> Self
+pub fn CertPathParameters::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CertPathParameters::equal(Self, Self) -> Bool
+pub fn CertPathParameters::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CertPathParameters::hash(Self) -> Int32
+pub fn CertPathParameters::hash_combine(Self, Hasher) -> Unit
+pub fn CertPathParameters::not_equal(Self, Self) -> Bool
+pub fn CertPathParameters::output(Self, &Logger) -> Unit
+pub fn CertPathParameters::static_class_name() -> Bytes?
+pub fn CertPathParameters::tap(Self, (Self) -> Unit) -> Self
+pub fn CertPathParameters::to_repr(Self) -> @debug.Repr
+pub fn CertPathParameters::to_string(Self) -> String
+pub impl Eq for CertPathParameters
+pub impl Hash for CertPathParameters
+pub impl Show for CertPathParameters
+pub impl @debug.Debug for CertPathParameters
+pub impl IsCertPathParameters for CertPathParameters
+pub impl @JniRuntime.JavaObject for CertPathParameters
+
+pub struct Certificate(@JniRuntime.JObject)
+pub fn Certificate::as_certificate(Self) -> Self
+pub fn Certificate::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Certificate::equal(Self, Self) -> Bool
+pub fn Certificate::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Certificate::hash(Self) -> Int32
+pub fn Certificate::hash_combine(Self, Hasher) -> Unit
+pub fn Certificate::not_equal(Self, Self) -> Bool
+pub fn Certificate::output(Self, &Logger) -> Unit
+pub fn Certificate::static_class_name() -> Bytes?
+pub fn Certificate::tap(Self, (Self) -> Unit) -> Self
+pub fn Certificate::to_repr(Self) -> @debug.Repr
+pub fn Certificate::to_string(Self) -> String
+pub impl Eq for Certificate
+pub impl Hash for Certificate
+pub impl Show for Certificate
+pub impl @debug.Debug for Certificate
+pub impl IsCertificate for Certificate
+pub impl @JniRuntime.JavaObject for Certificate
+
+pub struct X509Certificate(@JniRuntime.JObject)
+pub fn X509Certificate::as_certificate(Self) -> Certificate
+pub fn X509Certificate::as_jobject(Self) -> @JniRuntime.JObject
+pub fn X509Certificate::as_x509certificate(Self) -> Self
+pub fn X509Certificate::as_x509extension(Self) -> X509Extension
+pub fn X509Certificate::equal(Self, Self) -> Bool
+pub fn X509Certificate::from_jobject(@JniRuntime.JObject) -> Self
+pub fn X509Certificate::hash(Self) -> Int32
+pub fn X509Certificate::hash_combine(Self, Hasher) -> Unit
+pub fn X509Certificate::not_equal(Self, Self) -> Bool
+pub fn X509Certificate::output(Self, &Logger) -> Unit
+pub fn X509Certificate::static_class_name() -> Bytes?
+pub fn X509Certificate::tap(Self, (Self) -> Unit) -> Self
+pub fn X509Certificate::to_repr(Self) -> @debug.Repr
+pub fn X509Certificate::to_string(Self) -> String
+pub impl Eq for X509Certificate
+pub impl Hash for X509Certificate
+pub impl Show for X509Certificate
+pub impl @debug.Debug for X509Certificate
+pub impl IsCertificate for X509Certificate
+pub impl IsX509Certificate for X509Certificate
+pub impl IsX509Extension for X509Certificate
+pub impl @JniRuntime.JavaObject for X509Certificate
+
+pub struct X509Extension(@JniRuntime.JObject)
+pub fn X509Extension::as_jobject(Self) -> @JniRuntime.JObject
+pub fn X509Extension::as_x509extension(Self) -> Self
+pub fn X509Extension::equal(Self, Self) -> Bool
+pub fn X509Extension::from_jobject(@JniRuntime.JObject) -> Self
+pub fn X509Extension::hash(Self) -> Int32
+pub fn X509Extension::hash_combine(Self, Hasher) -> Unit
+pub fn X509Extension::not_equal(Self, Self) -> Bool
+pub fn X509Extension::output(Self, &Logger) -> Unit
+pub fn X509Extension::static_class_name() -> Bytes?
+pub fn X509Extension::tap(Self, (Self) -> Unit) -> Self
+pub fn X509Extension::to_repr(Self) -> @debug.Repr
+pub fn X509Extension::to_string(Self) -> String
+pub impl Eq for X509Extension
+pub impl Hash for X509Extension
+pub impl Show for X509Extension
+pub impl @debug.Debug for X509Extension
+pub impl IsX509Extension for X509Extension
+pub impl @JniRuntime.JavaObject for X509Extension
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCertPath {
+  fn as_cert_path(Self) -> CertPath
+}
+
+pub(open) trait IsCertPathParameters {
+  fn as_cert_path_parameters(Self) -> CertPathParameters
+}
+
+pub(open) trait IsCertificate {
+  fn as_certificate(Self) -> Certificate
+}
+
+pub(open) trait IsX509Certificate {
+  fn as_x509certificate(Self) -> X509Certificate
+}
+
+pub(open) trait IsX509Extension {
+  fn as_x509extension(Self) -> X509Extension
+}

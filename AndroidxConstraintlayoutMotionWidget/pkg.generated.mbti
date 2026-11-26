@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxConstraintlayoutMotionWidget"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MotionLayout(@JniRuntime.JObject)
+pub fn MotionLayout::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MotionLayout::as_motion_layout(Self) -> Self
+pub fn MotionLayout::equal(Self, Self) -> Bool
+pub fn MotionLayout::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MotionLayout::hash(Self) -> Int32
+pub fn MotionLayout::hash_combine(Self, Hasher) -> Unit
+pub fn MotionLayout::not_equal(Self, Self) -> Bool
+pub fn MotionLayout::output(Self, &Logger) -> Unit
+pub fn MotionLayout::static_class_name() -> Bytes?
+pub fn MotionLayout::tap(Self, (Self) -> Unit) -> Self
+pub fn MotionLayout::to_repr(Self) -> @debug.Repr
+pub fn MotionLayout::to_string(Self) -> String
+pub impl Eq for MotionLayout
+pub impl Hash for MotionLayout
+pub impl Show for MotionLayout
+pub impl @debug.Debug for MotionLayout
+pub impl IsMotionLayout for MotionLayout
+pub impl @JniRuntime.JavaObject for MotionLayout
+
+pub struct MotionScene(@JniRuntime.JObject)
+pub fn MotionScene::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MotionScene::as_motion_scene(Self) -> Self
+pub fn MotionScene::equal(Self, Self) -> Bool
+pub fn MotionScene::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MotionScene::hash(Self) -> Int32
+pub fn MotionScene::hash_combine(Self, Hasher) -> Unit
+pub fn MotionScene::not_equal(Self, Self) -> Bool
+pub fn MotionScene::output(Self, &Logger) -> Unit
+pub fn MotionScene::static_class_name() -> Bytes?
+pub fn MotionScene::tap(Self, (Self) -> Unit) -> Self
+pub fn MotionScene::to_repr(Self) -> @debug.Repr
+pub fn MotionScene::to_string(Self) -> String
+pub impl Eq for MotionScene
+pub impl Hash for MotionScene
+pub impl Show for MotionScene
+pub impl @debug.Debug for MotionScene
+pub impl IsMotionScene for MotionScene
+pub impl @JniRuntime.JavaObject for MotionScene
+
+// Type aliases
+
+// Traits
+pub(open) trait IsMotionLayout {
+  fn as_motion_layout(Self) -> MotionLayout
+}
+
+pub(open) trait IsMotionScene {
+  fn as_motion_scene(Self) -> MotionScene
+}

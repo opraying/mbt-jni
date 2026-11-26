@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidNetIpsecIke"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct IkeTunnelConnectionParams(@JniRuntime.JObject)
+pub fn IkeTunnelConnectionParams::as_ike_tunnel_connection_params(Self) -> Self
+pub fn IkeTunnelConnectionParams::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IkeTunnelConnectionParams::equal(Self, Self) -> Bool
+pub fn IkeTunnelConnectionParams::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IkeTunnelConnectionParams::hash(Self) -> Int32
+pub fn IkeTunnelConnectionParams::hash_combine(Self, Hasher) -> Unit
+pub fn IkeTunnelConnectionParams::not_equal(Self, Self) -> Bool
+pub fn IkeTunnelConnectionParams::output(Self, &Logger) -> Unit
+pub fn IkeTunnelConnectionParams::static_class_name() -> Bytes?
+pub fn IkeTunnelConnectionParams::tap(Self, (Self) -> Unit) -> Self
+pub fn IkeTunnelConnectionParams::to_repr(Self) -> @debug.Repr
+pub fn IkeTunnelConnectionParams::to_string(Self) -> String
+pub impl Eq for IkeTunnelConnectionParams
+pub impl Hash for IkeTunnelConnectionParams
+pub impl Show for IkeTunnelConnectionParams
+pub impl @debug.Debug for IkeTunnelConnectionParams
+pub impl IsIkeTunnelConnectionParams for IkeTunnelConnectionParams
+pub impl @JniRuntime.JavaObject for IkeTunnelConnectionParams
+
+// Type aliases
+
+// Traits
+pub(open) trait IsIkeTunnelConnectionParams {
+  fn as_ike_tunnel_connection_params(Self) -> IkeTunnelConnectionParams
+}

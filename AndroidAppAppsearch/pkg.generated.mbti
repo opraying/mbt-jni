@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidAppAppsearch"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct GenericDocument(@JniRuntime.JObject)
+pub fn GenericDocument::as_generic_document(Self) -> Self
+pub fn GenericDocument::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GenericDocument::equal(Self, Self) -> Bool
+pub fn GenericDocument::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GenericDocument::hash(Self) -> Int32
+pub fn GenericDocument::hash_combine(Self, Hasher) -> Unit
+pub fn GenericDocument::not_equal(Self, Self) -> Bool
+pub fn GenericDocument::output(Self, &Logger) -> Unit
+pub fn GenericDocument::static_class_name() -> Bytes?
+pub fn GenericDocument::tap(Self, (Self) -> Unit) -> Self
+pub fn GenericDocument::to_repr(Self) -> @debug.Repr
+pub fn GenericDocument::to_string(Self) -> String
+pub impl Eq for GenericDocument
+pub impl Hash for GenericDocument
+pub impl Show for GenericDocument
+pub impl @debug.Debug for GenericDocument
+pub impl IsGenericDocument for GenericDocument
+pub impl @JniRuntime.JavaObject for GenericDocument
+
+// Type aliases
+
+// Traits
+pub(open) trait IsGenericDocument {
+  fn as_generic_document(Self) -> GenericDocument
+}

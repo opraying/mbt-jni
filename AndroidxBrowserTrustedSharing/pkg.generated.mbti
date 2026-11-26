@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxBrowserTrustedSharing"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ShareData(@JniRuntime.JObject)
+pub fn ShareData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ShareData::as_share_data(Self) -> Self
+pub fn ShareData::equal(Self, Self) -> Bool
+pub fn ShareData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ShareData::hash(Self) -> Int32
+pub fn ShareData::hash_combine(Self, Hasher) -> Unit
+pub fn ShareData::not_equal(Self, Self) -> Bool
+pub fn ShareData::output(Self, &Logger) -> Unit
+pub fn ShareData::static_class_name() -> Bytes?
+pub fn ShareData::tap(Self, (Self) -> Unit) -> Self
+pub fn ShareData::to_repr(Self) -> @debug.Repr
+pub fn ShareData::to_string(Self) -> String
+pub impl Eq for ShareData
+pub impl Hash for ShareData
+pub impl Show for ShareData
+pub impl @debug.Debug for ShareData
+pub impl IsShareData for ShareData
+pub impl @JniRuntime.JavaObject for ShareData
+
+pub struct ShareTarget(@JniRuntime.JObject)
+pub fn ShareTarget::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ShareTarget::as_share_target(Self) -> Self
+pub fn ShareTarget::equal(Self, Self) -> Bool
+pub fn ShareTarget::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ShareTarget::hash(Self) -> Int32
+pub fn ShareTarget::hash_combine(Self, Hasher) -> Unit
+pub fn ShareTarget::not_equal(Self, Self) -> Bool
+pub fn ShareTarget::output(Self, &Logger) -> Unit
+pub fn ShareTarget::static_class_name() -> Bytes?
+pub fn ShareTarget::tap(Self, (Self) -> Unit) -> Self
+pub fn ShareTarget::to_repr(Self) -> @debug.Repr
+pub fn ShareTarget::to_string(Self) -> String
+pub impl Eq for ShareTarget
+pub impl Hash for ShareTarget
+pub impl Show for ShareTarget
+pub impl @debug.Debug for ShareTarget
+pub impl IsShareTarget for ShareTarget
+pub impl @JniRuntime.JavaObject for ShareTarget
+
+// Type aliases
+
+// Traits
+pub(open) trait IsShareData {
+  fn as_share_data(Self) -> ShareData
+}
+
+pub(open) trait IsShareTarget {
+  fn as_share_target(Self) -> ShareTarget
+}

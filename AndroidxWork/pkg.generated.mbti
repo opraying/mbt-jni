@@ -1,0 +1,3389 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxWork"
+
+import {
+  "moonbitlang/core/builtin",
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidApp",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidxCoreUtil",
+  "opraying/jni/AndroidxLifecycle",
+  "opraying/jni/AndroidxStartup",
+  "opraying/jni/AndroidxWorkImplModel",
+  "opraying/jni/AndroidxWorkImplUtils",
+  "opraying/jni/AndroidxWorkImplUtilsTaskexecutor",
+  "opraying/jni/ComGoogleCommonUtilConcurrent",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaLangAnnotation",
+  "opraying/jni/JavaTime",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JniRuntime",
+  "opraying/jni/Kotlin",
+  "opraying/jni/KotlinCoroutines",
+  "opraying/jni/KotlinEnums",
+  "opraying/jni/KotlinJvmFunctions",
+  "opraying/jni/KotlinReflect",
+  "opraying/jni/KotlinxCoroutines",
+  "opraying/jni/KotlinxCoroutinesFlow",
+}
+
+// Values
+pub const ConfigurationKt_DEFAULT_CONTENT_URI_TRIGGERS_WORKERS_LIMIT : Int32 = 8
+
+pub const Configuration_MIN_SCHEDULER_LIMIT : Int32 = 20
+
+pub const ConstraintsKt_CONSTRAINTS_COLUMNS : String = "required_network_type, required_network_request, requires_charging, requires_device_idle, requires_battery_not_low, requires_storage_not_low, trigger_content_update_delay, trigger_max_content_delay, content_uri_triggers"
+
+pub const Data_MAX_DATA_BYTES : Int32 = 10240
+
+pub const PeriodicWorkRequest_MIN_PERIODIC_FLEX_MILLIS : Int64 = 300000
+
+pub const PeriodicWorkRequest_MIN_PERIODIC_INTERVAL_MILLIS : Int64 = 900000
+
+pub const WorkInfo_STOP_REASON_APP_STANDBY : Int32 = 12
+
+pub const WorkInfo_STOP_REASON_BACKGROUND_RESTRICTION : Int32 = 11
+
+pub const WorkInfo_STOP_REASON_CANCELLED_BY_APP : Int32 = 1
+
+pub const WorkInfo_STOP_REASON_CONSTRAINT_BATTERY_NOT_LOW : Int32 = 5
+
+pub const WorkInfo_STOP_REASON_CONSTRAINT_CHARGING : Int32 = 6
+
+pub const WorkInfo_STOP_REASON_CONSTRAINT_CONNECTIVITY : Int32 = 7
+
+pub const WorkInfo_STOP_REASON_CONSTRAINT_DEVICE_IDLE : Int32 = 8
+
+pub const WorkInfo_STOP_REASON_CONSTRAINT_STORAGE_NOT_LOW : Int32 = 9
+
+pub const WorkInfo_STOP_REASON_DEVICE_STATE : Int32 = 4
+
+pub const WorkInfo_STOP_REASON_ESTIMATED_APP_LAUNCH_TIME_CHANGED : Int32 = 15
+
+pub const WorkInfo_STOP_REASON_FOREGROUND_SERVICE_TIMEOUT : Int32 = -128
+
+pub const WorkInfo_STOP_REASON_NOT_STOPPED : Int32 = -256
+
+pub const WorkInfo_STOP_REASON_PREEMPT : Int32 = 2
+
+pub const WorkInfo_STOP_REASON_QUOTA : Int32 = 10
+
+pub const WorkInfo_STOP_REASON_SYSTEM_PROCESSING : Int32 = 14
+
+pub const WorkInfo_STOP_REASON_TIMEOUT : Int32 = 3
+
+pub const WorkInfo_STOP_REASON_UNKNOWN : Int32 = -512
+
+pub const WorkInfo_STOP_REASON_USER : Int32 = 13
+
+pub const WorkRequest_DEFAULT_BACKOFF_DELAY_MILLIS : Int64 = 30000
+
+pub const WorkRequest_MAX_BACKOFF_MILLIS : Int64 = 18000000
+
+pub const WorkRequest_MIN_BACKOFF_MILLIS : Int64 = 10000
+
+// Errors
+
+// Types and methods
+pub struct ArrayCreatingInputMerger(@JniRuntime.JObject)
+pub fn ArrayCreatingInputMerger::as_array_creating_input_merger(Self) -> Self
+pub fn ArrayCreatingInputMerger::as_input_merger(Self) -> InputMerger
+pub fn ArrayCreatingInputMerger::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ArrayCreatingInputMerger::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ArrayCreatingInputMerger::cast(T) -> Self?
+pub fn ArrayCreatingInputMerger::equal(Self, Self) -> Bool
+pub fn ArrayCreatingInputMerger::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ArrayCreatingInputMerger::hash(Self) -> Int32
+pub fn ArrayCreatingInputMerger::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaUtil.IsList] ArrayCreatingInputMerger::merge(Self, T) -> Data
+pub fn ArrayCreatingInputMerger::new() -> Self
+pub fn ArrayCreatingInputMerger::not_equal(Self, Self) -> Bool
+pub fn ArrayCreatingInputMerger::output(Self, &@builtin.Logger) -> Unit
+pub fn ArrayCreatingInputMerger::static_class_name() -> Bytes?
+pub fn ArrayCreatingInputMerger::tap(Self, (Self) -> Unit) -> Self
+pub fn ArrayCreatingInputMerger::to_repr(Self) -> @debug.Repr
+pub fn ArrayCreatingInputMerger::to_string(Self) -> String
+pub impl Eq for ArrayCreatingInputMerger
+pub impl Hash for ArrayCreatingInputMerger
+pub impl Show for ArrayCreatingInputMerger
+pub impl @debug.Debug for ArrayCreatingInputMerger
+pub impl IsArrayCreatingInputMerger for ArrayCreatingInputMerger
+pub impl IsInputMerger for ArrayCreatingInputMerger
+pub impl @JavaLang.IsObject for ArrayCreatingInputMerger
+pub impl @JniRuntime.JavaObject for ArrayCreatingInputMerger
+
+pub struct BackoffPolicy(@JniRuntime.JObject)
+pub fn BackoffPolicy::as_backoff_policy(Self) -> Self
+pub fn BackoffPolicy::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn BackoffPolicy::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn BackoffPolicy::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BackoffPolicy::as_object(Self) -> @JavaLang.Object
+pub fn BackoffPolicy::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] BackoffPolicy::cast(T) -> Self?
+pub fn BackoffPolicy::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsBackoffPolicy] BackoffPolicy::compare_to(Self, T) -> Int32
+pub fn BackoffPolicy::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn BackoffPolicy::entries() -> @KotlinEnums.EnumEntries[Self]
+pub fn BackoffPolicy::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] BackoffPolicy::equals(Self, T?) -> Bool
+pub fn BackoffPolicy::finalize(Self) -> Unit
+pub fn BackoffPolicy::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BackoffPolicy::get_exponential() -> Self
+pub fn BackoffPolicy::get_linear() -> Self
+pub fn BackoffPolicy::hash(Self) -> Int32
+pub fn BackoffPolicy::hash_code(Self) -> Int32
+pub fn BackoffPolicy::hash_combine(Self, Hasher) -> Unit
+pub fn BackoffPolicy::name(Self) -> String
+pub fn BackoffPolicy::not_equal(Self, Self) -> Bool
+pub fn BackoffPolicy::ordinal(Self) -> Int32
+pub fn BackoffPolicy::output(Self, &@builtin.Logger) -> Unit
+pub fn BackoffPolicy::static_class_name() -> Bytes?
+pub fn BackoffPolicy::tap(Self, (Self) -> Unit) -> Self
+pub fn BackoffPolicy::to_repr(Self) -> @debug.Repr
+pub fn BackoffPolicy::to_string(Self) -> String
+pub fn BackoffPolicy::to_string_(Self) -> String
+pub fn BackoffPolicy::value_of(String) -> Self?
+pub fn BackoffPolicy::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for BackoffPolicy
+pub impl Hash for BackoffPolicy
+pub impl Show for BackoffPolicy
+pub impl @debug.Debug for BackoffPolicy
+pub impl IsBackoffPolicy for BackoffPolicy
+pub impl @JavaIo.IsSerializable for BackoffPolicy
+pub impl @JavaLang.IsComparable for BackoffPolicy
+pub impl @JavaLang.IsEnum for BackoffPolicy
+pub impl @JavaLang.IsObject for BackoffPolicy
+pub impl @JniRuntime.JavaObject for BackoffPolicy
+
+pub struct Clock(@JniRuntime.JObject)
+pub fn Clock::as_clock(Self) -> Self
+pub fn Clock::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Clock::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Clock::cast(T) -> Self?
+pub fn Clock::current_time_millis(Self) -> Int64
+pub fn Clock::equal(Self, Self) -> Bool
+pub fn Clock::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Clock::hash(Self) -> Int32
+pub fn Clock::hash_combine(Self, Hasher) -> Unit
+pub fn Clock::implement(() -> Int64 raise?) -> Self raise @JniRuntime.JniError
+pub fn Clock::not_equal(Self, Self) -> Bool
+pub fn Clock::output(Self, &@builtin.Logger) -> Unit
+pub fn Clock::static_class_name() -> Bytes?
+pub fn Clock::tap(Self, (Self) -> Unit) -> Self
+pub fn Clock::to_repr(Self) -> @debug.Repr
+pub fn Clock::to_string(Self) -> String
+pub impl Eq for Clock
+pub impl Hash for Clock
+pub impl Show for Clock
+pub impl @debug.Debug for Clock
+pub impl IsClock for Clock
+pub impl @JavaLang.IsObject for Clock
+pub impl @JniRuntime.JavaObject for Clock
+
+pub struct Configuration(@JniRuntime.JObject)
+pub fn Configuration::as_configuration(Self) -> Self
+pub fn Configuration::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Configuration::as_object(Self) -> @JavaLang.Object
+pub fn Configuration::calculate_executor_parallelism_limit() -> Int32
+pub fn[T : @JniRuntime.JavaObject] Configuration::cast(T) -> Self?
+pub fn Configuration::clock(Self) -> Clock
+pub fn Configuration::content_uri_trigger_workers_limit(Self) -> Int32
+pub fn Configuration::default_process_name(Self) -> String?
+pub fn Configuration::equal(Self, Self) -> Bool
+pub fn Configuration::execution_event_listener(Self) -> ExecutionEventListener?
+pub fn Configuration::executor(Self) -> @JavaUtilConcurrent.Executor
+pub fn Configuration::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Configuration::get_companion() -> Configuration_Companion
+pub fn Configuration::hash(Self) -> Int32
+pub fn Configuration::hash_combine(Self, Hasher) -> Unit
+pub fn Configuration::initialization_exception_handler(Self) -> @AndroidxCoreUtil.Consumer[@JavaLang.Throwable]?
+pub fn Configuration::input_merger_factory(Self) -> InputMergerFactory
+pub fn Configuration::is_greedy_scheduler_enabled(Self) -> Bool
+pub fn Configuration::is_marking_jobs_as_important_while_foreground(Self) -> Bool
+pub fn Configuration::is_remote_cancellation_propagation_fix_enabled(Self) -> Bool
+pub fn Configuration::is_representative_jobs_enabled(Self) -> Bool
+pub fn Configuration::is_using_default_task_executor(Self) -> Bool
+pub fn Configuration::max_job_scheduler_id(Self) -> Int32
+pub fn Configuration::max_scheduler_limit(Self) -> Int32
+pub fn Configuration::min_job_scheduler_id(Self) -> Int32
+pub fn Configuration::minimum_logging_level(Self) -> Int32
+pub fn[T : IsConfiguration_Builder] Configuration::new(T) -> Self
+pub fn Configuration::not_equal(Self, Self) -> Bool
+pub fn Configuration::output(Self, &@builtin.Logger) -> Unit
+pub fn Configuration::remote_session_timeout_millis(Self) -> Int64
+pub fn Configuration::runnable_scheduler(Self) -> RunnableScheduler
+pub fn Configuration::schedule_event_listener(Self) -> ScheduleEventListener?
+pub fn Configuration::scheduling_exception_handler(Self) -> @AndroidxCoreUtil.Consumer[@JavaLang.Throwable]?
+pub fn Configuration::static_class_name() -> Bytes?
+pub fn Configuration::tap(Self, (Self) -> Unit) -> Self
+pub fn Configuration::task_executor(Self) -> @JavaUtilConcurrent.Executor
+pub fn Configuration::to_repr(Self) -> @debug.Repr
+pub fn Configuration::to_string(Self) -> String
+pub fn Configuration::tracer(Self) -> Tracer
+pub fn Configuration::worker_coroutine_context(Self) -> @KotlinCoroutines.CoroutineContext
+pub fn Configuration::worker_execution_exception_handler(Self) -> @AndroidxCoreUtil.Consumer[WorkerExceptionInfo]?
+pub fn Configuration::worker_factory(Self) -> WorkerFactory
+pub fn Configuration::worker_initialization_exception_handler(Self) -> @AndroidxCoreUtil.Consumer[WorkerExceptionInfo]?
+pub impl Eq for Configuration
+pub impl Hash for Configuration
+pub impl Show for Configuration
+pub impl @debug.Debug for Configuration
+pub impl IsConfiguration for Configuration
+pub impl @JavaLang.IsObject for Configuration
+pub impl @JniRuntime.JavaObject for Configuration
+
+pub struct ConfigurationKt(@JniRuntime.JObject)
+pub fn ConfigurationKt::as_configuration_kt(Self) -> Self
+pub fn ConfigurationKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ConfigurationKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ConfigurationKt::cast(T) -> Self?
+pub fn ConfigurationKt::equal(Self, Self) -> Bool
+pub fn ConfigurationKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ConfigurationKt::hash(Self) -> Int32
+pub fn ConfigurationKt::hash_combine(Self, Hasher) -> Unit
+pub fn ConfigurationKt::not_equal(Self, Self) -> Bool
+pub fn ConfigurationKt::output(Self, &@builtin.Logger) -> Unit
+pub fn ConfigurationKt::static_class_name() -> Bytes?
+pub fn ConfigurationKt::tap(Self, (Self) -> Unit) -> Self
+pub fn ConfigurationKt::to_repr(Self) -> @debug.Repr
+pub fn ConfigurationKt::to_string(Self) -> String
+pub impl Eq for ConfigurationKt
+pub impl Hash for ConfigurationKt
+pub impl Show for ConfigurationKt
+pub impl @debug.Debug for ConfigurationKt
+pub impl IsConfigurationKt for ConfigurationKt
+pub impl @JavaLang.IsObject for ConfigurationKt
+pub impl @JniRuntime.JavaObject for ConfigurationKt
+
+pub struct Configuration_Builder(@JniRuntime.JObject)
+pub fn Configuration_Builder::as_configuration_builder(Self) -> Self
+pub fn Configuration_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Configuration_Builder::as_object(Self) -> @JavaLang.Object
+pub fn Configuration_Builder::build(Self) -> Configuration
+pub fn[T : @JniRuntime.JavaObject] Configuration_Builder::cast(T) -> Self?
+pub fn Configuration_Builder::equal(Self, Self) -> Bool
+pub fn Configuration_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Configuration_Builder::hash(Self) -> Int32
+pub fn Configuration_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn Configuration_Builder::new() -> Self
+pub fn[T : IsConfiguration] Configuration_Builder::new_configuration(T) -> Self
+pub fn Configuration_Builder::not_equal(Self, Self) -> Bool
+pub fn Configuration_Builder::output(Self, &@builtin.Logger) -> Unit
+pub fn[T : IsClock] Configuration_Builder::set_clock(Self, T) -> Self
+pub fn Configuration_Builder::set_content_uri_trigger_workers_limit(Self, Int32) -> Self
+pub fn Configuration_Builder::set_default_process_name(Self, String) -> Self
+pub fn[T : IsExecutionEventListener] Configuration_Builder::set_execution_event_listener(Self, T) -> Self
+pub fn[T : @JavaUtilConcurrent.IsExecutor] Configuration_Builder::set_executor(Self, T) -> Self
+pub fn Configuration_Builder::set_greedy_scheduler_enabled(Self, Bool) -> Self
+pub fn[T : @AndroidxCoreUtil.IsConsumer] Configuration_Builder::set_initialization_exception_handler(Self, T) -> Self
+pub fn[T : IsInputMergerFactory] Configuration_Builder::set_input_merger_factory(Self, T) -> Self
+pub fn Configuration_Builder::set_job_scheduler_job_id_range(Self, Int32, Int32) -> Self
+pub fn Configuration_Builder::set_marking_jobs_as_important_while_foreground(Self, Bool) -> Self
+pub fn Configuration_Builder::set_max_scheduler_limit(Self, Int32) -> Self
+pub fn Configuration_Builder::set_minimum_logging_level(Self, Int32) -> Self
+pub fn Configuration_Builder::set_remote_cancellation_propagation_fix_enabled(Self, Bool) -> Self
+pub fn Configuration_Builder::set_remote_session_timeout_millis(Self, Int64) -> Self
+pub fn Configuration_Builder::set_representative_jobs_enabled(Self, Bool) -> Self
+pub fn[T : IsRunnableScheduler] Configuration_Builder::set_runnable_scheduler(Self, T) -> Self
+pub fn[T : IsScheduleEventListener] Configuration_Builder::set_schedule_event_listener(Self, T) -> Self
+pub fn[T : @AndroidxCoreUtil.IsConsumer] Configuration_Builder::set_scheduling_exception_handler(Self, T) -> Self
+pub fn[T : @JavaUtilConcurrent.IsExecutor] Configuration_Builder::set_task_executor(Self, T) -> Self
+pub fn[T : IsTracer] Configuration_Builder::set_tracer(Self, T) -> Self
+pub fn[T : @KotlinCoroutines.IsCoroutineContext] Configuration_Builder::set_worker_coroutine_context(Self, T) -> Self
+pub fn[T : @AndroidxCoreUtil.IsConsumer] Configuration_Builder::set_worker_execution_exception_handler(Self, T) -> Self
+pub fn[T : IsWorkerFactory] Configuration_Builder::set_worker_factory(Self, T) -> Self
+pub fn[T : @AndroidxCoreUtil.IsConsumer] Configuration_Builder::set_worker_initialization_exception_handler(Self, T) -> Self
+pub fn Configuration_Builder::static_class_name() -> Bytes?
+pub fn Configuration_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn Configuration_Builder::to_repr(Self) -> @debug.Repr
+pub fn Configuration_Builder::to_string(Self) -> String
+pub impl Eq for Configuration_Builder
+pub impl Hash for Configuration_Builder
+pub impl Show for Configuration_Builder
+pub impl @debug.Debug for Configuration_Builder
+pub impl IsConfiguration_Builder for Configuration_Builder
+pub impl @JavaLang.IsObject for Configuration_Builder
+pub impl @JniRuntime.JavaObject for Configuration_Builder
+
+pub struct Configuration_Companion(@JniRuntime.JObject)
+pub fn Configuration_Companion::as_configuration_companion(Self) -> Self
+pub fn Configuration_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Configuration_Companion::as_object(Self) -> @JavaLang.Object
+pub fn Configuration_Companion::calculate_executor_parallelism_limit(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] Configuration_Companion::cast(T) -> Self?
+pub fn Configuration_Companion::equal(Self, Self) -> Bool
+pub fn Configuration_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Configuration_Companion::hash(Self) -> Int32
+pub fn Configuration_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn Configuration_Companion::not_equal(Self, Self) -> Bool
+pub fn Configuration_Companion::output(Self, &@builtin.Logger) -> Unit
+pub fn Configuration_Companion::static_class_name() -> Bytes?
+pub fn Configuration_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn Configuration_Companion::to_repr(Self) -> @debug.Repr
+pub fn Configuration_Companion::to_string(Self) -> String
+pub impl Eq for Configuration_Companion
+pub impl Hash for Configuration_Companion
+pub impl Show for Configuration_Companion
+pub impl @debug.Debug for Configuration_Companion
+pub impl IsConfiguration_Companion for Configuration_Companion
+pub impl @JavaLang.IsObject for Configuration_Companion
+pub impl @JniRuntime.JavaObject for Configuration_Companion
+
+pub struct Configuration_Provider(@JniRuntime.JObject)
+pub fn Configuration_Provider::as_configuration_provider(Self) -> Self
+pub fn Configuration_Provider::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Configuration_Provider::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Configuration_Provider::cast(T) -> Self?
+pub fn Configuration_Provider::equal(Self, Self) -> Bool
+pub fn Configuration_Provider::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Configuration_Provider::hash(Self) -> Int32
+pub fn Configuration_Provider::hash_combine(Self, Hasher) -> Unit
+pub fn Configuration_Provider::implement(() -> Configuration raise?) -> Self raise @JniRuntime.JniError
+pub fn Configuration_Provider::not_equal(Self, Self) -> Bool
+pub fn Configuration_Provider::output(Self, &@builtin.Logger) -> Unit
+pub fn Configuration_Provider::static_class_name() -> Bytes?
+pub fn Configuration_Provider::tap(Self, (Self) -> Unit) -> Self
+pub fn Configuration_Provider::to_repr(Self) -> @debug.Repr
+pub fn Configuration_Provider::to_string(Self) -> String
+pub fn Configuration_Provider::work_manager_configuration(Self) -> Configuration
+pub impl Eq for Configuration_Provider
+pub impl Hash for Configuration_Provider
+pub impl Show for Configuration_Provider
+pub impl @debug.Debug for Configuration_Provider
+pub impl IsConfiguration_Provider for Configuration_Provider
+pub impl @JavaLang.IsObject for Configuration_Provider
+pub impl @JniRuntime.JavaObject for Configuration_Provider
+
+pub struct Constraints(@JniRuntime.JObject)
+pub fn Constraints::as_constraints(Self) -> Self
+pub fn Constraints::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Constraints::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Constraints::cast(T) -> Self?
+pub fn Constraints::content_trigger_max_delay_millis(Self) -> Int64
+pub fn Constraints::content_trigger_update_delay_millis(Self) -> Int64
+pub fn Constraints::content_uri_triggers(Self) -> @JavaUtil.Set[Constraints_ContentUriTrigger]
+pub fn Constraints::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Constraints::equals(Self, T?) -> Bool
+pub fn Constraints::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Constraints::get_companion() -> Constraints_Companion
+pub fn Constraints::get_none() -> Self
+pub fn Constraints::has_content_uri_triggers(Self) -> Bool
+pub fn Constraints::hash(Self) -> Int32
+pub fn Constraints::hash_code(Self) -> Int32
+pub fn Constraints::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsConstraints] Constraints::new(T) -> Self
+pub fn[T0 : @AndroidxWorkImplUtils.IsNetworkRequestCompat, T1 : IsNetworkType, T8 : @JavaUtil.IsSet] Constraints::new_network_request_compat_network_type_bool_bool_bool_bool_long_long_set(T0, T1, Bool, Bool, Bool, Bool, Int64, Int64, T8) -> Self
+pub fn[T : IsNetworkType] Constraints::new_network_type_bool_bool_bool(T, Bool, Bool, Bool) -> Self
+pub fn[T : IsNetworkType] Constraints::new_network_type_bool_bool_bool_bool(T, Bool, Bool, Bool, Bool) -> Self
+pub fn[T0 : IsNetworkType, T7 : @JavaUtil.IsSet] Constraints::new_network_type_bool_bool_bool_bool_long_long_set(T0, Bool, Bool, Bool, Bool, Int64, Int64, T7) -> Self
+pub fn Constraints::not_equal(Self, Self) -> Bool
+pub fn Constraints::output(Self, &@builtin.Logger) -> Unit
+pub fn Constraints::required_network_request(Self) -> @AndroidNet.NetworkRequest?
+pub fn Constraints::required_network_type(Self) -> NetworkType
+pub fn Constraints::requires_battery_not_low(Self) -> Bool
+pub fn Constraints::requires_charging(Self) -> Bool
+pub fn Constraints::requires_device_idle(Self) -> Bool
+pub fn Constraints::requires_storage_not_low(Self) -> Bool
+pub fn Constraints::static_class_name() -> Bytes?
+pub fn Constraints::tap(Self, (Self) -> Unit) -> Self
+pub fn Constraints::to_repr(Self) -> @debug.Repr
+pub fn Constraints::to_string(Self) -> String
+pub fn Constraints::to_string_(Self) -> String
+pub impl Eq for Constraints
+pub impl Hash for Constraints
+pub impl Show for Constraints
+pub impl @debug.Debug for Constraints
+pub impl IsConstraints for Constraints
+pub impl @JavaLang.IsObject for Constraints
+pub impl @JniRuntime.JavaObject for Constraints
+
+pub struct ConstraintsKt(@JniRuntime.JObject)
+pub fn ConstraintsKt::as_constraints_kt(Self) -> Self
+pub fn ConstraintsKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ConstraintsKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ConstraintsKt::cast(T) -> Self?
+pub fn ConstraintsKt::equal(Self, Self) -> Bool
+pub fn ConstraintsKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ConstraintsKt::hash(Self) -> Int32
+pub fn ConstraintsKt::hash_combine(Self, Hasher) -> Unit
+pub fn ConstraintsKt::not_equal(Self, Self) -> Bool
+pub fn ConstraintsKt::output(Self, &@builtin.Logger) -> Unit
+pub fn ConstraintsKt::static_class_name() -> Bytes?
+pub fn ConstraintsKt::tap(Self, (Self) -> Unit) -> Self
+pub fn ConstraintsKt::to_repr(Self) -> @debug.Repr
+pub fn ConstraintsKt::to_string(Self) -> String
+pub impl Eq for ConstraintsKt
+pub impl Hash for ConstraintsKt
+pub impl Show for ConstraintsKt
+pub impl @debug.Debug for ConstraintsKt
+pub impl IsConstraintsKt for ConstraintsKt
+pub impl @JavaLang.IsObject for ConstraintsKt
+pub impl @JniRuntime.JavaObject for ConstraintsKt
+
+pub struct Constraints_Builder(@JniRuntime.JObject)
+pub fn[T : @AndroidNet.IsUri] Constraints_Builder::add_content_uri_trigger(Self, T, Bool) -> Self
+pub fn Constraints_Builder::as_constraints_builder(Self) -> Self
+pub fn Constraints_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Constraints_Builder::as_object(Self) -> @JavaLang.Object
+pub fn Constraints_Builder::build(Self) -> Constraints
+pub fn[T : @JniRuntime.JavaObject] Constraints_Builder::cast(T) -> Self?
+pub fn Constraints_Builder::equal(Self, Self) -> Bool
+pub fn Constraints_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Constraints_Builder::hash(Self) -> Int32
+pub fn Constraints_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn Constraints_Builder::new() -> Self
+pub fn[T : IsConstraints] Constraints_Builder::new_constraints(T) -> Self
+pub fn Constraints_Builder::not_equal(Self, Self) -> Bool
+pub fn Constraints_Builder::output(Self, &@builtin.Logger) -> Unit
+pub fn[T0 : @AndroidNet.IsNetworkRequest, T1 : IsNetworkType] Constraints_Builder::set_required_network_request(Self, T0, T1) -> Self
+pub fn[T : IsNetworkType] Constraints_Builder::set_required_network_type(Self, T) -> Self
+pub fn Constraints_Builder::set_requires_battery_not_low(Self, Bool) -> Self
+pub fn Constraints_Builder::set_requires_charging(Self, Bool) -> Self
+pub fn Constraints_Builder::set_requires_device_idle(Self, Bool) -> Self
+pub fn Constraints_Builder::set_requires_storage_not_low(Self, Bool) -> Self
+pub fn[T : @JavaTime.IsDuration] Constraints_Builder::set_trigger_content_max_delay(Self, T) -> Self
+pub fn[T : @JavaUtilConcurrent.IsTimeUnit] Constraints_Builder::set_trigger_content_max_delay_long_time_unit(Self, Int64, T) -> Self
+pub fn[T : @JavaTime.IsDuration] Constraints_Builder::set_trigger_content_update_delay(Self, T) -> Self
+pub fn[T : @JavaUtilConcurrent.IsTimeUnit] Constraints_Builder::set_trigger_content_update_delay_long_time_unit(Self, Int64, T) -> Self
+pub fn Constraints_Builder::static_class_name() -> Bytes?
+pub fn Constraints_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn Constraints_Builder::to_repr(Self) -> @debug.Repr
+pub fn Constraints_Builder::to_string(Self) -> String
+pub impl Eq for Constraints_Builder
+pub impl Hash for Constraints_Builder
+pub impl Show for Constraints_Builder
+pub impl @debug.Debug for Constraints_Builder
+pub impl IsConstraints_Builder for Constraints_Builder
+pub impl @JavaLang.IsObject for Constraints_Builder
+pub impl @JniRuntime.JavaObject for Constraints_Builder
+
+pub struct Constraints_Companion(@JniRuntime.JObject)
+pub fn Constraints_Companion::as_constraints_companion(Self) -> Self
+pub fn Constraints_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Constraints_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Constraints_Companion::cast(T) -> Self?
+pub fn Constraints_Companion::equal(Self, Self) -> Bool
+pub fn Constraints_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Constraints_Companion::hash(Self) -> Int32
+pub fn Constraints_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn Constraints_Companion::not_equal(Self, Self) -> Bool
+pub fn Constraints_Companion::output(Self, &@builtin.Logger) -> Unit
+pub fn Constraints_Companion::static_class_name() -> Bytes?
+pub fn Constraints_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn Constraints_Companion::to_repr(Self) -> @debug.Repr
+pub fn Constraints_Companion::to_string(Self) -> String
+pub impl Eq for Constraints_Companion
+pub impl Hash for Constraints_Companion
+pub impl Show for Constraints_Companion
+pub impl @debug.Debug for Constraints_Companion
+pub impl IsConstraints_Companion for Constraints_Companion
+pub impl @JavaLang.IsObject for Constraints_Companion
+pub impl @JniRuntime.JavaObject for Constraints_Companion
+
+pub struct Constraints_ContentUriTrigger(@JniRuntime.JObject)
+pub fn Constraints_ContentUriTrigger::as_constraints_content_uri_trigger(Self) -> Self
+pub fn Constraints_ContentUriTrigger::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Constraints_ContentUriTrigger::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Constraints_ContentUriTrigger::cast(T) -> Self?
+pub fn Constraints_ContentUriTrigger::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Constraints_ContentUriTrigger::equals(Self, T?) -> Bool
+pub fn Constraints_ContentUriTrigger::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Constraints_ContentUriTrigger::hash(Self) -> Int32
+pub fn Constraints_ContentUriTrigger::hash_code(Self) -> Int32
+pub fn Constraints_ContentUriTrigger::hash_combine(Self, Hasher) -> Unit
+pub fn Constraints_ContentUriTrigger::is_triggered_for_descendants(Self) -> Bool
+pub fn[T : @AndroidNet.IsUri] Constraints_ContentUriTrigger::new(T, Bool) -> Self
+pub fn Constraints_ContentUriTrigger::not_equal(Self, Self) -> Bool
+pub fn Constraints_ContentUriTrigger::output(Self, &@builtin.Logger) -> Unit
+pub fn Constraints_ContentUriTrigger::static_class_name() -> Bytes?
+pub fn Constraints_ContentUriTrigger::tap(Self, (Self) -> Unit) -> Self
+pub fn Constraints_ContentUriTrigger::to_repr(Self) -> @debug.Repr
+pub fn Constraints_ContentUriTrigger::to_string(Self) -> String
+pub fn Constraints_ContentUriTrigger::uri(Self) -> @AndroidNet.Uri
+pub impl Eq for Constraints_ContentUriTrigger
+pub impl Hash for Constraints_ContentUriTrigger
+pub impl Show for Constraints_ContentUriTrigger
+pub impl @debug.Debug for Constraints_ContentUriTrigger
+pub impl IsConstraints_ContentUriTrigger for Constraints_ContentUriTrigger
+pub impl @JavaLang.IsObject for Constraints_ContentUriTrigger
+pub impl @JniRuntime.JavaObject for Constraints_ContentUriTrigger
+
+pub struct CoroutineWorker(@JniRuntime.JObject)
+pub fn CoroutineWorker::application_context(Self) -> @AndroidContent.Context
+pub fn CoroutineWorker::as_coroutine_worker(Self) -> Self
+pub fn CoroutineWorker::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CoroutineWorker::as_listenable_worker(Self) -> ListenableWorker
+pub fn CoroutineWorker::as_object(Self) -> @JavaLang.Object
+pub fn CoroutineWorker::background_executor(Self) -> @JavaUtilConcurrent.Executor
+pub fn[T : @JniRuntime.JavaObject] CoroutineWorker::cast(T) -> Self?
+pub fn CoroutineWorker::coroutine_context(Self) -> @KotlinxCoroutines.CoroutineDispatcher
+pub fn CoroutineWorker::equal(Self, Self) -> Bool
+pub fn CoroutineWorker::foreground_info_async(Self) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[ForegroundInfo]
+pub fn CoroutineWorker::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CoroutineWorker::hash(Self) -> Int32
+pub fn CoroutineWorker::hash_combine(Self, Hasher) -> Unit
+pub fn CoroutineWorker::id(Self) -> @JavaUtil.UUID
+pub fn CoroutineWorker::input_data(Self) -> Data
+pub fn CoroutineWorker::is_stopped(Self) -> Bool
+pub fn CoroutineWorker::is_used(Self) -> Bool
+pub fn CoroutineWorker::network(Self) -> @AndroidNet.Network?
+pub fn[T0 : @AndroidContent.IsContext, T1 : IsWorkerParameters] CoroutineWorker::new(T0, T1) -> Self
+pub fn CoroutineWorker::not_equal(Self, Self) -> Bool
+pub fn CoroutineWorker::on_stopped(Self) -> Unit
+pub fn CoroutineWorker::output(Self, &@builtin.Logger) -> Unit
+pub fn CoroutineWorker::run_attempt_count(Self) -> Int32
+pub fn[T : IsForegroundInfo] CoroutineWorker::set_foreground_async(Self, T) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JavaLang.Void]
+pub fn[T : IsData] CoroutineWorker::set_progress_async(Self, T) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JavaLang.Void]
+pub fn CoroutineWorker::set_used(Self) -> Unit
+pub fn CoroutineWorker::start_work(Self) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[ListenableWorker_Result]
+pub fn CoroutineWorker::static_class_name() -> Bytes?
+pub fn CoroutineWorker::stop(Self, Int32) -> Unit
+pub fn CoroutineWorker::stop_reason(Self) -> Int32
+pub fn CoroutineWorker::tags(Self) -> @JavaUtil.Set[@JavaLang.JString]
+pub fn CoroutineWorker::tap(Self, (Self) -> Unit) -> Self
+pub fn CoroutineWorker::task_executor(Self) -> @AndroidxWorkImplUtilsTaskexecutor.TaskExecutor
+pub fn CoroutineWorker::to_repr(Self) -> @debug.Repr
+pub fn CoroutineWorker::to_string(Self) -> String
+pub fn CoroutineWorker::triggered_content_authorities(Self) -> @JavaUtil.List[@JavaLang.JString]
+pub fn CoroutineWorker::triggered_content_uris(Self) -> @JavaUtil.List[@AndroidNet.Uri]
+pub fn CoroutineWorker::worker_factory(Self) -> WorkerFactory
+pub impl Eq for CoroutineWorker
+pub impl Hash for CoroutineWorker
+pub impl Show for CoroutineWorker
+pub impl @debug.Debug for CoroutineWorker
+pub impl IsCoroutineWorker for CoroutineWorker
+pub impl IsListenableWorker for CoroutineWorker
+pub impl @JavaLang.IsObject for CoroutineWorker
+pub impl @JniRuntime.JavaObject for CoroutineWorker
+
+pub struct Data(@JniRuntime.JObject)
+pub fn Data::as_data(Self) -> Self
+pub fn Data::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Data::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Data::cast(T) -> Self?
+pub fn Data::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Data::equals(Self, T?) -> Bool
+pub fn Data::from_byte_array(@JniRuntime.JByteArray) -> Self
+pub fn Data::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Data::get_boolean(Self, String, Bool) -> Bool
+pub fn Data::get_boolean_array(Self, String) -> @JniRuntime.JBooleanArray?
+pub fn Data::get_byte(Self, String, Byte) -> Byte
+pub fn Data::get_byte_array(Self, String) -> @JniRuntime.JByteArray?
+pub fn Data::get_companion() -> Data_Companion
+pub fn Data::get_double(Self, String, Double) -> Double
+pub fn Data::get_double_array(Self, String) -> @JniRuntime.JDoubleArray?
+pub fn Data::get_empty() -> Self
+pub fn Data::get_float(Self, String, Float) -> Float
+pub fn Data::get_float_array(Self, String) -> @JniRuntime.JFloatArray?
+pub fn Data::get_int(Self, String, Int32) -> Int32
+pub fn Data::get_int_array(Self, String) -> @JniRuntime.JIntArray?
+pub fn Data::get_long(Self, String, Int64) -> Int64
+pub fn Data::get_long_array(Self, String) -> @JniRuntime.JLongArray?
+pub fn Data::get_nullable_string_array(Self, String) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn Data::get_string(Self, String) -> String?
+pub fn Data::get_string_array(Self, String) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn[W : @JavaLang.IsClass] Data::has_key_with_value_of_type(Self, String, W) -> Bool
+pub fn Data::hash(Self) -> Int32
+pub fn Data::hash_code(Self) -> Int32
+pub fn Data::hash_combine(Self, Hasher) -> Unit
+pub fn Data::key_value_map(Self) -> @JavaUtil.Map[@JavaLang.JString, @JavaLang.Object]
+pub fn[T : IsData] Data::new(T) -> Self
+pub fn[T : @JavaUtil.IsMap] Data::new_map(T) -> Self
+pub fn Data::not_equal(Self, Self) -> Bool
+pub fn Data::output(Self, &@builtin.Logger) -> Unit
+pub fn Data::size(Self) -> Int32
+pub fn Data::static_class_name() -> Bytes?
+pub fn Data::tap(Self, (Self) -> Unit) -> Self
+pub fn Data::to_byte_array(Self) -> @JniRuntime.JByteArray
+pub fn[T : IsData] Data::to_byte_array_internal_v0(T) -> @JniRuntime.JByteArray
+pub fn[T : IsData] Data::to_byte_array_internal_v1(T) -> @JniRuntime.JByteArray
+pub fn Data::to_repr(Self) -> @debug.Repr
+pub fn Data::to_string(Self) -> String
+pub fn Data::to_string_(Self) -> String
+pub impl Eq for Data
+pub impl Hash for Data
+pub impl Show for Data
+pub impl @debug.Debug for Data
+pub impl IsData for Data
+pub impl @JavaLang.IsObject for Data
+pub impl @JniRuntime.JavaObject for Data
+
+pub struct DataKt(@JniRuntime.JObject)
+pub fn DataKt::as_data_kt(Self) -> Self
+pub fn DataKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DataKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DataKt::cast(T) -> Self?
+pub fn DataKt::equal(Self, Self) -> Bool
+pub fn DataKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DataKt::hash(Self) -> Int32
+pub fn DataKt::hash_combine(Self, Hasher) -> Unit
+pub fn DataKt::not_equal(Self, Self) -> Bool
+pub fn DataKt::output(Self, &@builtin.Logger) -> Unit
+pub fn DataKt::static_class_name() -> Bytes?
+pub fn DataKt::tap(Self, (Self) -> Unit) -> Self
+pub fn DataKt::to_repr(Self) -> @debug.Repr
+pub fn DataKt::to_string(Self) -> String
+pub fn DataKt::work_data_of(@JniRuntime.JObjectArray[@Kotlin.Pair[@JniRuntime.JObject, @JniRuntime.JObject]]) -> Data
+pub impl Eq for DataKt
+pub impl Hash for DataKt
+pub impl Show for DataKt
+pub impl @debug.Debug for DataKt
+pub impl IsDataKt for DataKt
+pub impl @JavaLang.IsObject for DataKt
+pub impl @JniRuntime.JavaObject for DataKt
+
+pub struct Data_Builder(@JniRuntime.JObject)
+pub fn Data_Builder::as_data_builder(Self) -> Self
+pub fn Data_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Data_Builder::as_object(Self) -> @JavaLang.Object
+pub fn Data_Builder::build(Self) -> Data
+pub fn[T : @JniRuntime.JavaObject] Data_Builder::cast(T) -> Self?
+pub fn Data_Builder::equal(Self, Self) -> Bool
+pub fn Data_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Data_Builder::hash(Self) -> Int32
+pub fn Data_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn Data_Builder::new() -> Self
+pub fn Data_Builder::not_equal(Self, Self) -> Bool
+pub fn Data_Builder::output(Self, &@builtin.Logger) -> Unit
+pub fn[T : @JavaLang.IsObject] Data_Builder::put(Self, String, T?) -> Self
+pub fn[T : IsData] Data_Builder::put_all(Self, T) -> Self
+pub fn[T : @JavaUtil.IsMap] Data_Builder::put_all_map(Self, T) -> Self
+pub fn Data_Builder::put_boolean(Self, String, Bool) -> Self
+pub fn Data_Builder::put_boolean_array(Self, String, @JniRuntime.JBooleanArray) -> Self
+pub fn Data_Builder::put_byte(Self, String, Byte) -> Self
+pub fn Data_Builder::put_byte_array(Self, String, @JniRuntime.JByteArray) -> Self
+pub fn Data_Builder::put_double(Self, String, Double) -> Self
+pub fn Data_Builder::put_double_array(Self, String, @JniRuntime.JDoubleArray) -> Self
+pub fn Data_Builder::put_float(Self, String, Float) -> Self
+pub fn Data_Builder::put_float_array(Self, String, @JniRuntime.JFloatArray) -> Self
+pub fn Data_Builder::put_int(Self, String, Int32) -> Self
+pub fn Data_Builder::put_int_array(Self, String, @JniRuntime.JIntArray) -> Self
+pub fn Data_Builder::put_long(Self, String, Int64) -> Self
+pub fn Data_Builder::put_long_array(Self, String, @JniRuntime.JLongArray) -> Self
+pub fn Data_Builder::put_string(Self, String, String?) -> Self
+pub fn Data_Builder::put_string_array(Self, String, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Self
+pub fn Data_Builder::static_class_name() -> Bytes?
+pub fn Data_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn Data_Builder::to_repr(Self) -> @debug.Repr
+pub fn Data_Builder::to_string(Self) -> String
+pub impl Eq for Data_Builder
+pub impl Hash for Data_Builder
+pub impl Show for Data_Builder
+pub impl @debug.Debug for Data_Builder
+pub impl IsData_Builder for Data_Builder
+pub impl @JavaLang.IsObject for Data_Builder
+pub impl @JniRuntime.JavaObject for Data_Builder
+
+pub struct Data_Companion(@JniRuntime.JObject)
+pub fn Data_Companion::as_data_companion(Self) -> Self
+pub fn Data_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Data_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Data_Companion::cast(T) -> Self?
+pub fn Data_Companion::equal(Self, Self) -> Bool
+pub fn Data_Companion::from_byte_array(Self, @JniRuntime.JByteArray) -> Data
+pub fn Data_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Data_Companion::hash(Self) -> Int32
+pub fn Data_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn Data_Companion::not_equal(Self, Self) -> Bool
+pub fn Data_Companion::output(Self, &@builtin.Logger) -> Unit
+pub fn Data_Companion::static_class_name() -> Bytes?
+pub fn Data_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn[T : IsData] Data_Companion::to_byte_array_internal_v0(Self, T) -> @JniRuntime.JByteArray
+pub fn[T : IsData] Data_Companion::to_byte_array_internal_v1(Self, T) -> @JniRuntime.JByteArray
+pub fn Data_Companion::to_repr(Self) -> @debug.Repr
+pub fn Data_Companion::to_string(Self) -> String
+pub impl Eq for Data_Companion
+pub impl Hash for Data_Companion
+pub impl Show for Data_Companion
+pub impl @debug.Debug for Data_Companion
+pub impl IsData_Companion for Data_Companion
+pub impl @JavaLang.IsObject for Data_Companion
+pub impl @JniRuntime.JavaObject for Data_Companion
+
+pub struct Data_Kt(@JniRuntime.JObject)
+pub fn Data_Kt::as_data_kt(Self) -> Self
+pub fn Data_Kt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Data_Kt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Data_Kt::cast(T) -> Self?
+pub fn Data_Kt::equal(Self, Self) -> Bool
+pub fn Data_Kt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Data_Kt::hash(Self) -> Int32
+pub fn Data_Kt::hash_combine(Self, Hasher) -> Unit
+pub fn Data_Kt::not_equal(Self, Self) -> Bool
+pub fn Data_Kt::output(Self, &@builtin.Logger) -> Unit
+pub fn Data_Kt::static_class_name() -> Bytes?
+pub fn Data_Kt::tap(Self, (Self) -> Unit) -> Self
+pub fn Data_Kt::to_repr(Self) -> @debug.Repr
+pub fn Data_Kt::to_string(Self) -> String
+pub impl Eq for Data_Kt
+pub impl Hash for Data_Kt
+pub impl Show for Data_Kt
+pub impl @debug.Debug for Data_Kt
+pub impl IsData_Kt for Data_Kt
+pub impl @JavaLang.IsObject for Data_Kt
+pub impl @JniRuntime.JavaObject for Data_Kt
+
+pub struct DefaultWorkerFactory(@JniRuntime.JObject)
+pub fn DefaultWorkerFactory::as_default_worker_factory(Self) -> Self
+pub fn DefaultWorkerFactory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DefaultWorkerFactory::as_object(Self) -> @JavaLang.Object
+pub fn DefaultWorkerFactory::as_worker_factory(Self) -> WorkerFactory
+pub fn[T : @JniRuntime.JavaObject] DefaultWorkerFactory::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T2 : IsWorkerParameters] DefaultWorkerFactory::create_worker(Self, T0, String, T2) -> @JavaLang.Void?
+pub fn[T0 : @AndroidContent.IsContext, T2 : IsWorkerParameters] DefaultWorkerFactory::create_worker_with_default_fallback(Self, T0, String, T2) -> ListenableWorker
+pub fn DefaultWorkerFactory::equal(Self, Self) -> Bool
+pub fn DefaultWorkerFactory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DefaultWorkerFactory::get_instance() -> Self
+pub fn DefaultWorkerFactory::hash(Self) -> Int32
+pub fn DefaultWorkerFactory::hash_combine(Self, Hasher) -> Unit
+pub fn DefaultWorkerFactory::not_equal(Self, Self) -> Bool
+pub fn DefaultWorkerFactory::output(Self, &@builtin.Logger) -> Unit
+pub fn DefaultWorkerFactory::static_class_name() -> Bytes?
+pub fn DefaultWorkerFactory::tap(Self, (Self) -> Unit) -> Self
+pub fn DefaultWorkerFactory::to_repr(Self) -> @debug.Repr
+pub fn DefaultWorkerFactory::to_string(Self) -> String
+pub impl Eq for DefaultWorkerFactory
+pub impl Hash for DefaultWorkerFactory
+pub impl Show for DefaultWorkerFactory
+pub impl @debug.Debug for DefaultWorkerFactory
+pub impl IsDefaultWorkerFactory for DefaultWorkerFactory
+pub impl IsWorkerFactory for DefaultWorkerFactory
+pub impl @JavaLang.IsObject for DefaultWorkerFactory
+pub impl @JniRuntime.JavaObject for DefaultWorkerFactory
+
+pub struct DelegatingWorkerFactory(@JniRuntime.JObject)
+pub fn[T : IsWorkerFactory] DelegatingWorkerFactory::add_factory(Self, T) -> Unit
+pub fn DelegatingWorkerFactory::as_delegating_worker_factory(Self) -> Self
+pub fn DelegatingWorkerFactory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DelegatingWorkerFactory::as_object(Self) -> @JavaLang.Object
+pub fn DelegatingWorkerFactory::as_worker_factory(Self) -> WorkerFactory
+pub fn[T : @JniRuntime.JavaObject] DelegatingWorkerFactory::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T2 : IsWorkerParameters] DelegatingWorkerFactory::create_worker(Self, T0, String, T2) -> ListenableWorker?
+pub fn[T0 : @AndroidContent.IsContext, T2 : IsWorkerParameters] DelegatingWorkerFactory::create_worker_with_default_fallback(Self, T0, String, T2) -> ListenableWorker
+pub fn DelegatingWorkerFactory::equal(Self, Self) -> Bool
+pub fn DelegatingWorkerFactory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DelegatingWorkerFactory::hash(Self) -> Int32
+pub fn DelegatingWorkerFactory::hash_combine(Self, Hasher) -> Unit
+pub fn DelegatingWorkerFactory::new() -> Self
+pub fn DelegatingWorkerFactory::not_equal(Self, Self) -> Bool
+pub fn DelegatingWorkerFactory::output(Self, &@builtin.Logger) -> Unit
+pub fn DelegatingWorkerFactory::static_class_name() -> Bytes?
+pub fn DelegatingWorkerFactory::tap(Self, (Self) -> Unit) -> Self
+pub fn DelegatingWorkerFactory::to_repr(Self) -> @debug.Repr
+pub fn DelegatingWorkerFactory::to_string(Self) -> String
+pub impl Eq for DelegatingWorkerFactory
+pub impl Hash for DelegatingWorkerFactory
+pub impl Show for DelegatingWorkerFactory
+pub impl @debug.Debug for DelegatingWorkerFactory
+pub impl IsDelegatingWorkerFactory for DelegatingWorkerFactory
+pub impl IsWorkerFactory for DelegatingWorkerFactory
+pub impl @JavaLang.IsObject for DelegatingWorkerFactory
+pub impl @JniRuntime.JavaObject for DelegatingWorkerFactory
+
+pub struct DelegatingWorkerFactoryKt(@JniRuntime.JObject)
+pub fn DelegatingWorkerFactoryKt::as_delegating_worker_factory_kt(Self) -> Self
+pub fn DelegatingWorkerFactoryKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DelegatingWorkerFactoryKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DelegatingWorkerFactoryKt::cast(T) -> Self?
+pub fn DelegatingWorkerFactoryKt::equal(Self, Self) -> Bool
+pub fn DelegatingWorkerFactoryKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DelegatingWorkerFactoryKt::hash(Self) -> Int32
+pub fn DelegatingWorkerFactoryKt::hash_combine(Self, Hasher) -> Unit
+pub fn DelegatingWorkerFactoryKt::not_equal(Self, Self) -> Bool
+pub fn DelegatingWorkerFactoryKt::output(Self, &@builtin.Logger) -> Unit
+pub fn DelegatingWorkerFactoryKt::static_class_name() -> Bytes?
+pub fn DelegatingWorkerFactoryKt::tap(Self, (Self) -> Unit) -> Self
+pub fn DelegatingWorkerFactoryKt::to_repr(Self) -> @debug.Repr
+pub fn DelegatingWorkerFactoryKt::to_string(Self) -> String
+pub impl Eq for DelegatingWorkerFactoryKt
+pub impl Hash for DelegatingWorkerFactoryKt
+pub impl Show for DelegatingWorkerFactoryKt
+pub impl @debug.Debug for DelegatingWorkerFactoryKt
+pub impl IsDelegatingWorkerFactoryKt for DelegatingWorkerFactoryKt
+pub impl @JavaLang.IsObject for DelegatingWorkerFactoryKt
+pub impl @JniRuntime.JavaObject for DelegatingWorkerFactoryKt
+
+pub struct DirectExecutor(@JniRuntime.JObject)
+pub fn DirectExecutor::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn DirectExecutor::as_direct_executor(Self) -> Self
+pub fn DirectExecutor::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn DirectExecutor::as_executor(Self) -> @JavaUtilConcurrent.Executor
+pub fn DirectExecutor::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DirectExecutor::as_object(Self) -> @JavaLang.Object
+pub fn DirectExecutor::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] DirectExecutor::cast(T) -> Self?
+pub fn DirectExecutor::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsDirectExecutor] DirectExecutor::compare_to(Self, T) -> Int32
+pub fn DirectExecutor::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn DirectExecutor::entries() -> @KotlinEnums.EnumEntries[Self]
+pub fn DirectExecutor::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] DirectExecutor::equals(Self, T?) -> Bool
+pub fn[T : @JavaLang.IsRunnable] DirectExecutor::execute(Self, T) -> Unit
+pub fn DirectExecutor::finalize(Self) -> Unit
+pub fn DirectExecutor::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DirectExecutor::get_instance() -> Self
+pub fn DirectExecutor::hash(Self) -> Int32
+pub fn DirectExecutor::hash_code(Self) -> Int32
+pub fn DirectExecutor::hash_combine(Self, Hasher) -> Unit
+pub fn DirectExecutor::name(Self) -> String
+pub fn DirectExecutor::not_equal(Self, Self) -> Bool
+pub fn DirectExecutor::ordinal(Self) -> Int32
+pub fn DirectExecutor::output(Self, &@builtin.Logger) -> Unit
+pub fn DirectExecutor::static_class_name() -> Bytes?
+pub fn DirectExecutor::tap(Self, (Self) -> Unit) -> Self
+pub fn DirectExecutor::to_repr(Self) -> @debug.Repr
+pub fn DirectExecutor::to_string(Self) -> String
+pub fn DirectExecutor::to_string_(Self) -> String
+pub fn DirectExecutor::value_of(String) -> Self?
+pub fn DirectExecutor::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for DirectExecutor
+pub impl Hash for DirectExecutor
+pub impl Show for DirectExecutor
+pub impl @debug.Debug for DirectExecutor
+pub impl IsDirectExecutor for DirectExecutor
+pub impl @JavaIo.IsSerializable for DirectExecutor
+pub impl @JavaLang.IsComparable for DirectExecutor
+pub impl @JavaLang.IsEnum for DirectExecutor
+pub impl @JavaLang.IsObject for DirectExecutor
+pub impl @JavaUtilConcurrent.IsExecutor for DirectExecutor
+pub impl @JniRuntime.JavaObject for DirectExecutor
+
+pub struct ExecutionEventListener(@JniRuntime.JObject)
+pub fn ExecutionEventListener::as_execution_event_listener(Self) -> Self
+pub fn ExecutionEventListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExecutionEventListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ExecutionEventListener::cast(T) -> Self?
+pub fn ExecutionEventListener::equal(Self, Self) -> Bool
+pub fn ExecutionEventListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExecutionEventListener::hash(Self) -> Int32
+pub fn ExecutionEventListener::hash_combine(Self, Hasher) -> Unit
+pub fn ExecutionEventListener::not_equal(Self, Self) -> Bool
+pub fn ExecutionEventListener::output(Self, &@builtin.Logger) -> Unit
+pub fn ExecutionEventListener::static_class_name() -> Bytes?
+pub fn ExecutionEventListener::tap(Self, (Self) -> Unit) -> Self
+pub fn ExecutionEventListener::to_repr(Self) -> @debug.Repr
+pub fn ExecutionEventListener::to_string(Self) -> String
+pub impl Eq for ExecutionEventListener
+pub impl Hash for ExecutionEventListener
+pub impl Show for ExecutionEventListener
+pub impl @debug.Debug for ExecutionEventListener
+pub impl IsExecutionEventListener for ExecutionEventListener
+pub impl @JavaLang.IsObject for ExecutionEventListener
+pub impl @JniRuntime.JavaObject for ExecutionEventListener
+
+pub struct ExistingPeriodicWorkPolicy(@JniRuntime.JObject)
+pub fn ExistingPeriodicWorkPolicy::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn ExistingPeriodicWorkPolicy::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn ExistingPeriodicWorkPolicy::as_existing_periodic_work_policy(Self) -> Self
+pub fn ExistingPeriodicWorkPolicy::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExistingPeriodicWorkPolicy::as_object(Self) -> @JavaLang.Object
+pub fn ExistingPeriodicWorkPolicy::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] ExistingPeriodicWorkPolicy::cast(T) -> Self?
+pub fn ExistingPeriodicWorkPolicy::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsExistingPeriodicWorkPolicy] ExistingPeriodicWorkPolicy::compare_to(Self, T) -> Int32
+pub fn ExistingPeriodicWorkPolicy::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn ExistingPeriodicWorkPolicy::entries() -> @KotlinEnums.EnumEntries[Self]
+pub fn ExistingPeriodicWorkPolicy::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] ExistingPeriodicWorkPolicy::equals(Self, T?) -> Bool
+pub fn ExistingPeriodicWorkPolicy::finalize(Self) -> Unit
+pub fn ExistingPeriodicWorkPolicy::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExistingPeriodicWorkPolicy::get_cancel_and_reenqueue() -> Self
+pub fn ExistingPeriodicWorkPolicy::get_keep() -> Self
+pub fn ExistingPeriodicWorkPolicy::get_replace() -> Self
+pub fn ExistingPeriodicWorkPolicy::get_update() -> Self
+pub fn ExistingPeriodicWorkPolicy::hash(Self) -> Int32
+pub fn ExistingPeriodicWorkPolicy::hash_code(Self) -> Int32
+pub fn ExistingPeriodicWorkPolicy::hash_combine(Self, Hasher) -> Unit
+pub fn ExistingPeriodicWorkPolicy::name(Self) -> String
+pub fn ExistingPeriodicWorkPolicy::not_equal(Self, Self) -> Bool
+pub fn ExistingPeriodicWorkPolicy::ordinal(Self) -> Int32
+pub fn ExistingPeriodicWorkPolicy::output(Self, &@builtin.Logger) -> Unit
+pub fn ExistingPeriodicWorkPolicy::static_class_name() -> Bytes?
+pub fn ExistingPeriodicWorkPolicy::tap(Self, (Self) -> Unit) -> Self
+pub fn ExistingPeriodicWorkPolicy::to_repr(Self) -> @debug.Repr
+pub fn ExistingPeriodicWorkPolicy::to_string(Self) -> String
+pub fn ExistingPeriodicWorkPolicy::to_string_(Self) -> String
+pub fn ExistingPeriodicWorkPolicy::value_of(String) -> Self?
+pub fn ExistingPeriodicWorkPolicy::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for ExistingPeriodicWorkPolicy
+pub impl Hash for ExistingPeriodicWorkPolicy
+pub impl Show for ExistingPeriodicWorkPolicy
+pub impl @debug.Debug for ExistingPeriodicWorkPolicy
+pub impl IsExistingPeriodicWorkPolicy for ExistingPeriodicWorkPolicy
+pub impl @JavaIo.IsSerializable for ExistingPeriodicWorkPolicy
+pub impl @JavaLang.IsComparable for ExistingPeriodicWorkPolicy
+pub impl @JavaLang.IsEnum for ExistingPeriodicWorkPolicy
+pub impl @JavaLang.IsObject for ExistingPeriodicWorkPolicy
+pub impl @JniRuntime.JavaObject for ExistingPeriodicWorkPolicy
+
+pub struct ExistingWorkPolicy(@JniRuntime.JObject)
+pub fn ExistingWorkPolicy::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn ExistingWorkPolicy::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn ExistingWorkPolicy::as_existing_work_policy(Self) -> Self
+pub fn ExistingWorkPolicy::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExistingWorkPolicy::as_object(Self) -> @JavaLang.Object
+pub fn ExistingWorkPolicy::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] ExistingWorkPolicy::cast(T) -> Self?
+pub fn ExistingWorkPolicy::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsExistingWorkPolicy] ExistingWorkPolicy::compare_to(Self, T) -> Int32
+pub fn ExistingWorkPolicy::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn ExistingWorkPolicy::entries() -> @KotlinEnums.EnumEntries[Self]
+pub fn ExistingWorkPolicy::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] ExistingWorkPolicy::equals(Self, T?) -> Bool
+pub fn ExistingWorkPolicy::finalize(Self) -> Unit
+pub fn ExistingWorkPolicy::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExistingWorkPolicy::get_append() -> Self
+pub fn ExistingWorkPolicy::get_append_or_replace() -> Self
+pub fn ExistingWorkPolicy::get_keep() -> Self
+pub fn ExistingWorkPolicy::get_replace() -> Self
+pub fn ExistingWorkPolicy::hash(Self) -> Int32
+pub fn ExistingWorkPolicy::hash_code(Self) -> Int32
+pub fn ExistingWorkPolicy::hash_combine(Self, Hasher) -> Unit
+pub fn ExistingWorkPolicy::name(Self) -> String
+pub fn ExistingWorkPolicy::not_equal(Self, Self) -> Bool
+pub fn ExistingWorkPolicy::ordinal(Self) -> Int32
+pub fn ExistingWorkPolicy::output(Self, &@builtin.Logger) -> Unit
+pub fn ExistingWorkPolicy::static_class_name() -> Bytes?
+pub fn ExistingWorkPolicy::tap(Self, (Self) -> Unit) -> Self
+pub fn ExistingWorkPolicy::to_repr(Self) -> @debug.Repr
+pub fn ExistingWorkPolicy::to_string(Self) -> String
+pub fn ExistingWorkPolicy::to_string_(Self) -> String
+pub fn ExistingWorkPolicy::value_of(String) -> Self?
+pub fn ExistingWorkPolicy::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for ExistingWorkPolicy
+pub impl Hash for ExistingWorkPolicy
+pub impl Show for ExistingWorkPolicy
+pub impl @debug.Debug for ExistingWorkPolicy
+pub impl IsExistingWorkPolicy for ExistingWorkPolicy
+pub impl @JavaIo.IsSerializable for ExistingWorkPolicy
+pub impl @JavaLang.IsComparable for ExistingWorkPolicy
+pub impl @JavaLang.IsEnum for ExistingWorkPolicy
+pub impl @JavaLang.IsObject for ExistingWorkPolicy
+pub impl @JniRuntime.JavaObject for ExistingWorkPolicy
+
+pub struct ExperimentalConfigurationApi(@JniRuntime.JObject)
+pub fn ExperimentalConfigurationApi::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ExperimentalConfigurationApi::as_experimental_configuration_api(Self) -> Self
+pub fn ExperimentalConfigurationApi::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExperimentalConfigurationApi::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ExperimentalConfigurationApi::cast(T) -> Self?
+pub fn ExperimentalConfigurationApi::equal(Self, Self) -> Bool
+pub fn ExperimentalConfigurationApi::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExperimentalConfigurationApi::hash(Self) -> Int32
+pub fn ExperimentalConfigurationApi::hash_combine(Self, Hasher) -> Unit
+pub fn ExperimentalConfigurationApi::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ExperimentalConfigurationApi::not_equal(Self, Self) -> Bool
+pub fn ExperimentalConfigurationApi::output(Self, &@builtin.Logger) -> Unit
+pub fn ExperimentalConfigurationApi::static_class_name() -> Bytes?
+pub fn ExperimentalConfigurationApi::tap(Self, (Self) -> Unit) -> Self
+pub fn ExperimentalConfigurationApi::to_repr(Self) -> @debug.Repr
+pub fn ExperimentalConfigurationApi::to_string(Self) -> String
+pub impl Eq for ExperimentalConfigurationApi
+pub impl Hash for ExperimentalConfigurationApi
+pub impl Show for ExperimentalConfigurationApi
+pub impl @debug.Debug for ExperimentalConfigurationApi
+pub impl IsExperimentalConfigurationApi for ExperimentalConfigurationApi
+pub impl @JavaLang.IsObject for ExperimentalConfigurationApi
+pub impl @JavaLangAnnotation.IsAnnotation for ExperimentalConfigurationApi
+pub impl @JniRuntime.JavaObject for ExperimentalConfigurationApi
+
+pub struct ExperimentalEventsApi(@JniRuntime.JObject)
+pub fn ExperimentalEventsApi::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ExperimentalEventsApi::as_experimental_events_api(Self) -> Self
+pub fn ExperimentalEventsApi::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExperimentalEventsApi::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ExperimentalEventsApi::cast(T) -> Self?
+pub fn ExperimentalEventsApi::equal(Self, Self) -> Bool
+pub fn ExperimentalEventsApi::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExperimentalEventsApi::hash(Self) -> Int32
+pub fn ExperimentalEventsApi::hash_combine(Self, Hasher) -> Unit
+pub fn ExperimentalEventsApi::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ExperimentalEventsApi::not_equal(Self, Self) -> Bool
+pub fn ExperimentalEventsApi::output(Self, &@builtin.Logger) -> Unit
+pub fn ExperimentalEventsApi::static_class_name() -> Bytes?
+pub fn ExperimentalEventsApi::tap(Self, (Self) -> Unit) -> Self
+pub fn ExperimentalEventsApi::to_repr(Self) -> @debug.Repr
+pub fn ExperimentalEventsApi::to_string(Self) -> String
+pub impl Eq for ExperimentalEventsApi
+pub impl Hash for ExperimentalEventsApi
+pub impl Show for ExperimentalEventsApi
+pub impl @debug.Debug for ExperimentalEventsApi
+pub impl IsExperimentalEventsApi for ExperimentalEventsApi
+pub impl @JavaLang.IsObject for ExperimentalEventsApi
+pub impl @JavaLangAnnotation.IsAnnotation for ExperimentalEventsApi
+pub impl @JniRuntime.JavaObject for ExperimentalEventsApi
+
+pub struct ExperimentalWorkRequestBuilderApi(@JniRuntime.JObject)
+pub fn ExperimentalWorkRequestBuilderApi::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ExperimentalWorkRequestBuilderApi::as_experimental_work_request_builder_api(Self) -> Self
+pub fn ExperimentalWorkRequestBuilderApi::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExperimentalWorkRequestBuilderApi::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ExperimentalWorkRequestBuilderApi::cast(T) -> Self?
+pub fn ExperimentalWorkRequestBuilderApi::equal(Self, Self) -> Bool
+pub fn ExperimentalWorkRequestBuilderApi::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExperimentalWorkRequestBuilderApi::hash(Self) -> Int32
+pub fn ExperimentalWorkRequestBuilderApi::hash_combine(Self, Hasher) -> Unit
+pub fn ExperimentalWorkRequestBuilderApi::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ExperimentalWorkRequestBuilderApi::not_equal(Self, Self) -> Bool
+pub fn ExperimentalWorkRequestBuilderApi::output(Self, &@builtin.Logger) -> Unit
+pub fn ExperimentalWorkRequestBuilderApi::static_class_name() -> Bytes?
+pub fn ExperimentalWorkRequestBuilderApi::tap(Self, (Self) -> Unit) -> Self
+pub fn ExperimentalWorkRequestBuilderApi::to_repr(Self) -> @debug.Repr
+pub fn ExperimentalWorkRequestBuilderApi::to_string(Self) -> String
+pub impl Eq for ExperimentalWorkRequestBuilderApi
+pub impl Hash for ExperimentalWorkRequestBuilderApi
+pub impl Show for ExperimentalWorkRequestBuilderApi
+pub impl @debug.Debug for ExperimentalWorkRequestBuilderApi
+pub impl IsExperimentalWorkRequestBuilderApi for ExperimentalWorkRequestBuilderApi
+pub impl @JavaLang.IsObject for ExperimentalWorkRequestBuilderApi
+pub impl @JavaLangAnnotation.IsAnnotation for ExperimentalWorkRequestBuilderApi
+pub impl @JniRuntime.JavaObject for ExperimentalWorkRequestBuilderApi
+
+pub struct ForegroundInfo(@JniRuntime.JObject)
+pub fn ForegroundInfo::as_foreground_info(Self) -> Self
+pub fn ForegroundInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ForegroundInfo::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ForegroundInfo::cast(T) -> Self?
+pub fn ForegroundInfo::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] ForegroundInfo::equals(Self, T) -> Bool
+pub fn ForegroundInfo::foreground_service_type(Self) -> Int32
+pub fn ForegroundInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ForegroundInfo::hash(Self) -> Int32
+pub fn ForegroundInfo::hash_code(Self) -> Int32
+pub fn ForegroundInfo::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidApp.IsNotification] ForegroundInfo::new(Int32, T) -> Self
+pub fn[T : @AndroidApp.IsNotification] ForegroundInfo::new_int(Int32, T, Int32) -> Self
+pub fn ForegroundInfo::not_equal(Self, Self) -> Bool
+pub fn ForegroundInfo::notification(Self) -> @AndroidApp.Notification
+pub fn ForegroundInfo::notification_id(Self) -> Int32
+pub fn ForegroundInfo::output(Self, &@builtin.Logger) -> Unit
+pub fn ForegroundInfo::static_class_name() -> Bytes?
+pub fn ForegroundInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn ForegroundInfo::to_repr(Self) -> @debug.Repr
+pub fn ForegroundInfo::to_string(Self) -> String
+pub fn ForegroundInfo::to_string_(Self) -> String?
+pub impl Eq for ForegroundInfo
+pub impl Hash for ForegroundInfo
+pub impl Show for ForegroundInfo
+pub impl @debug.Debug for ForegroundInfo
+pub impl IsForegroundInfo for ForegroundInfo
+pub impl @JavaLang.IsObject for ForegroundInfo
+pub impl @JniRuntime.JavaObject for ForegroundInfo
+
+pub struct ForegroundUpdater(@JniRuntime.JObject)
+pub fn ForegroundUpdater::as_foreground_updater(Self) -> Self
+pub fn ForegroundUpdater::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ForegroundUpdater::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ForegroundUpdater::cast(T) -> Self?
+pub fn ForegroundUpdater::equal(Self, Self) -> Bool
+pub fn ForegroundUpdater::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ForegroundUpdater::hash(Self) -> Int32
+pub fn ForegroundUpdater::hash_combine(Self, Hasher) -> Unit
+pub fn ForegroundUpdater::implement((@AndroidContent.Context, @JavaUtil.UUID, ForegroundInfo) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JniRuntime.JObject] raise?) -> Self raise @JniRuntime.JniError
+pub fn ForegroundUpdater::not_equal(Self, Self) -> Bool
+pub fn ForegroundUpdater::output(Self, &@builtin.Logger) -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaUtil.IsUUID, T2 : IsForegroundInfo] ForegroundUpdater::set_foreground_async(Self, T0, T1, T2) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JavaLang.Void]
+pub fn ForegroundUpdater::static_class_name() -> Bytes?
+pub fn ForegroundUpdater::tap(Self, (Self) -> Unit) -> Self
+pub fn ForegroundUpdater::to_repr(Self) -> @debug.Repr
+pub fn ForegroundUpdater::to_string(Self) -> String
+pub impl Eq for ForegroundUpdater
+pub impl Hash for ForegroundUpdater
+pub impl Show for ForegroundUpdater
+pub impl @debug.Debug for ForegroundUpdater
+pub impl IsForegroundUpdater for ForegroundUpdater
+pub impl @JavaLang.IsObject for ForegroundUpdater
+pub impl @JniRuntime.JavaObject for ForegroundUpdater
+
+pub struct InputMerger(@JniRuntime.JObject)
+pub fn InputMerger::as_input_merger(Self) -> Self
+pub fn InputMerger::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputMerger::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] InputMerger::cast(T) -> Self?
+pub fn InputMerger::equal(Self, Self) -> Bool
+pub fn InputMerger::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputMerger::hash(Self) -> Int32
+pub fn InputMerger::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaUtil.IsList] InputMerger::merge(Self, T) -> Data
+pub fn InputMerger::new() -> Self
+pub fn InputMerger::not_equal(Self, Self) -> Bool
+pub fn InputMerger::output(Self, &@builtin.Logger) -> Unit
+pub fn InputMerger::static_class_name() -> Bytes?
+pub fn InputMerger::tap(Self, (Self) -> Unit) -> Self
+pub fn InputMerger::to_repr(Self) -> @debug.Repr
+pub fn InputMerger::to_string(Self) -> String
+pub impl Eq for InputMerger
+pub impl Hash for InputMerger
+pub impl Show for InputMerger
+pub impl @debug.Debug for InputMerger
+pub impl IsInputMerger for InputMerger
+pub impl @JavaLang.IsObject for InputMerger
+pub impl @JniRuntime.JavaObject for InputMerger
+
+pub struct InputMergerFactory(@JniRuntime.JObject)
+pub fn InputMergerFactory::as_input_merger_factory(Self) -> Self
+pub fn InputMergerFactory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputMergerFactory::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] InputMergerFactory::cast(T) -> Self?
+pub fn InputMergerFactory::create_input_merger(Self, String) -> InputMerger?
+pub fn InputMergerFactory::create_input_merger_with_default_fallback(Self, String) -> InputMerger?
+pub fn InputMergerFactory::equal(Self, Self) -> Bool
+pub fn InputMergerFactory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputMergerFactory::hash(Self) -> Int32
+pub fn InputMergerFactory::hash_combine(Self, Hasher) -> Unit
+pub fn InputMergerFactory::new() -> Self
+pub fn InputMergerFactory::not_equal(Self, Self) -> Bool
+pub fn InputMergerFactory::output(Self, &@builtin.Logger) -> Unit
+pub fn InputMergerFactory::static_class_name() -> Bytes?
+pub fn InputMergerFactory::tap(Self, (Self) -> Unit) -> Self
+pub fn InputMergerFactory::to_repr(Self) -> @debug.Repr
+pub fn InputMergerFactory::to_string(Self) -> String
+pub impl Eq for InputMergerFactory
+pub impl Hash for InputMergerFactory
+pub impl Show for InputMergerFactory
+pub impl @debug.Debug for InputMergerFactory
+pub impl IsInputMergerFactory for InputMergerFactory
+pub impl @JavaLang.IsObject for InputMergerFactory
+pub impl @JniRuntime.JavaObject for InputMergerFactory
+
+pub struct InputMergerKt(@JniRuntime.JObject)
+pub fn InputMergerKt::as_input_merger_kt(Self) -> Self
+pub fn InputMergerKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputMergerKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] InputMergerKt::cast(T) -> Self?
+pub fn InputMergerKt::equal(Self, Self) -> Bool
+pub fn InputMergerKt::from_class_name(String) -> InputMerger?
+pub fn InputMergerKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputMergerKt::hash(Self) -> Int32
+pub fn InputMergerKt::hash_combine(Self, Hasher) -> Unit
+pub fn InputMergerKt::not_equal(Self, Self) -> Bool
+pub fn InputMergerKt::output(Self, &@builtin.Logger) -> Unit
+pub fn InputMergerKt::static_class_name() -> Bytes?
+pub fn InputMergerKt::tap(Self, (Self) -> Unit) -> Self
+pub fn InputMergerKt::to_repr(Self) -> @debug.Repr
+pub fn InputMergerKt::to_string(Self) -> String
+pub impl Eq for InputMergerKt
+pub impl Hash for InputMergerKt
+pub impl Show for InputMergerKt
+pub impl @debug.Debug for InputMergerKt
+pub impl IsInputMergerKt for InputMergerKt
+pub impl @JavaLang.IsObject for InputMergerKt
+pub impl @JniRuntime.JavaObject for InputMergerKt
+
+pub struct ListenableFutureKt(@JniRuntime.JObject)
+pub fn ListenableFutureKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ListenableFutureKt::as_listenable_future_kt(Self) -> Self
+pub fn ListenableFutureKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ListenableFutureKt::cast(T) -> Self?
+pub fn ListenableFutureKt::equal(Self, Self) -> Bool
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T2 : @KotlinJvmFunctions.IsFunction0] ListenableFutureKt::execute_async(T0, String, T2) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JniRuntime.JObject]
+pub fn ListenableFutureKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ListenableFutureKt::hash(Self) -> Int32
+pub fn ListenableFutureKt::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @KotlinCoroutines.IsCoroutineContext, T1 : @KotlinxCoroutines.IsCoroutineStart, T2 : @KotlinJvmFunctions.IsFunction2] ListenableFutureKt::launch_future(T0, T1, T2) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JniRuntime.JObject]
+pub fn ListenableFutureKt::not_equal(Self, Self) -> Bool
+pub fn ListenableFutureKt::output(Self, &@builtin.Logger) -> Unit
+pub fn ListenableFutureKt::static_class_name() -> Bytes?
+pub fn ListenableFutureKt::tap(Self, (Self) -> Unit) -> Self
+pub fn ListenableFutureKt::to_repr(Self) -> @debug.Repr
+pub fn ListenableFutureKt::to_string(Self) -> String
+pub impl Eq for ListenableFutureKt
+pub impl Hash for ListenableFutureKt
+pub impl Show for ListenableFutureKt
+pub impl @debug.Debug for ListenableFutureKt
+pub impl IsListenableFutureKt for ListenableFutureKt
+pub impl @JavaLang.IsObject for ListenableFutureKt
+pub impl @JniRuntime.JavaObject for ListenableFutureKt
+
+pub struct ListenableWorker(@JniRuntime.JObject)
+pub fn ListenableWorker::application_context(Self) -> @AndroidContent.Context
+pub fn ListenableWorker::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ListenableWorker::as_listenable_worker(Self) -> Self
+pub fn ListenableWorker::as_object(Self) -> @JavaLang.Object
+pub fn ListenableWorker::background_executor(Self) -> @JavaUtilConcurrent.Executor
+pub fn[T : @JniRuntime.JavaObject] ListenableWorker::cast(T) -> Self?
+pub fn ListenableWorker::equal(Self, Self) -> Bool
+pub fn ListenableWorker::foreground_info_async(Self) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[ForegroundInfo]
+pub fn ListenableWorker::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ListenableWorker::hash(Self) -> Int32
+pub fn ListenableWorker::hash_combine(Self, Hasher) -> Unit
+pub fn ListenableWorker::id(Self) -> @JavaUtil.UUID
+pub fn ListenableWorker::input_data(Self) -> Data
+pub fn ListenableWorker::is_stopped(Self) -> Bool
+pub fn ListenableWorker::is_used(Self) -> Bool
+pub fn ListenableWorker::network(Self) -> @AndroidNet.Network?
+pub fn[T0 : @AndroidContent.IsContext, T1 : IsWorkerParameters] ListenableWorker::new(T0, T1) -> Self
+pub fn ListenableWorker::not_equal(Self, Self) -> Bool
+pub fn ListenableWorker::on_stopped(Self) -> Unit
+pub fn ListenableWorker::output(Self, &@builtin.Logger) -> Unit
+pub fn ListenableWorker::run_attempt_count(Self) -> Int32
+pub fn[T : IsForegroundInfo] ListenableWorker::set_foreground_async(Self, T) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JavaLang.Void]
+pub fn[T : IsData] ListenableWorker::set_progress_async(Self, T) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JavaLang.Void]
+pub fn ListenableWorker::set_used(Self) -> Unit
+pub fn ListenableWorker::start_work(Self) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[ListenableWorker_Result]
+pub fn ListenableWorker::static_class_name() -> Bytes?
+pub fn ListenableWorker::stop(Self, Int32) -> Unit
+pub fn ListenableWorker::stop_reason(Self) -> Int32
+pub fn ListenableWorker::tags(Self) -> @JavaUtil.Set[@JavaLang.JString]
+pub fn ListenableWorker::tap(Self, (Self) -> Unit) -> Self
+pub fn ListenableWorker::task_executor(Self) -> @AndroidxWorkImplUtilsTaskexecutor.TaskExecutor
+pub fn ListenableWorker::to_repr(Self) -> @debug.Repr
+pub fn ListenableWorker::to_string(Self) -> String
+pub fn ListenableWorker::triggered_content_authorities(Self) -> @JavaUtil.List[@JavaLang.JString]
+pub fn ListenableWorker::triggered_content_uris(Self) -> @JavaUtil.List[@AndroidNet.Uri]
+pub fn ListenableWorker::worker_factory(Self) -> WorkerFactory
+pub impl Eq for ListenableWorker
+pub impl Hash for ListenableWorker
+pub impl Show for ListenableWorker
+pub impl @debug.Debug for ListenableWorker
+pub impl IsListenableWorker for ListenableWorker
+pub impl @JavaLang.IsObject for ListenableWorker
+pub impl @JniRuntime.JavaObject for ListenableWorker
+
+pub struct ListenableWorker_Result(@JniRuntime.JObject)
+pub fn ListenableWorker_Result::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ListenableWorker_Result::as_listenable_worker_result(Self) -> Self
+pub fn ListenableWorker_Result::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ListenableWorker_Result::cast(T) -> Self?
+pub fn ListenableWorker_Result::equal(Self, Self) -> Bool
+pub fn ListenableWorker_Result::failure() -> Self
+pub fn[T : IsData] ListenableWorker_Result::failure_data(T) -> Self
+pub fn ListenableWorker_Result::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ListenableWorker_Result::hash(Self) -> Int32
+pub fn ListenableWorker_Result::hash_combine(Self, Hasher) -> Unit
+pub fn ListenableWorker_Result::not_equal(Self, Self) -> Bool
+pub fn ListenableWorker_Result::output(Self, &@builtin.Logger) -> Unit
+pub fn ListenableWorker_Result::output_data(Self) -> Data
+pub fn ListenableWorker_Result::retry() -> Self
+pub fn ListenableWorker_Result::static_class_name() -> Bytes?
+pub fn ListenableWorker_Result::success() -> Self
+pub fn[T : IsData] ListenableWorker_Result::success_data(T) -> Self
+pub fn ListenableWorker_Result::tap(Self, (Self) -> Unit) -> Self
+pub fn ListenableWorker_Result::to_repr(Self) -> @debug.Repr
+pub fn ListenableWorker_Result::to_string(Self) -> String
+pub impl Eq for ListenableWorker_Result
+pub impl Hash for ListenableWorker_Result
+pub impl Show for ListenableWorker_Result
+pub impl @debug.Debug for ListenableWorker_Result
+pub impl IsListenableWorker_Result for ListenableWorker_Result
+pub impl @JavaLang.IsObject for ListenableWorker_Result
+pub impl @JniRuntime.JavaObject for ListenableWorker_Result
+
+pub struct ListenableWorker_Result_Failure(@JniRuntime.JObject)
+pub fn ListenableWorker_Result_Failure::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ListenableWorker_Result_Failure::as_listenable_worker_result(Self) -> ListenableWorker_Result
+pub fn ListenableWorker_Result_Failure::as_listenable_worker_result_failure(Self) -> Self
+pub fn ListenableWorker_Result_Failure::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ListenableWorker_Result_Failure::cast(T) -> Self?
+pub fn ListenableWorker_Result_Failure::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] ListenableWorker_Result_Failure::equals(Self, T) -> Bool
+pub fn ListenableWorker_Result_Failure::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ListenableWorker_Result_Failure::hash(Self) -> Int32
+pub fn ListenableWorker_Result_Failure::hash_code(Self) -> Int32
+pub fn ListenableWorker_Result_Failure::hash_combine(Self, Hasher) -> Unit
+pub fn ListenableWorker_Result_Failure::new() -> Self
+pub fn[T : IsData] ListenableWorker_Result_Failure::new_data(T) -> Self
+pub fn ListenableWorker_Result_Failure::not_equal(Self, Self) -> Bool
+pub fn ListenableWorker_Result_Failure::output(Self, &@builtin.Logger) -> Unit
+pub fn ListenableWorker_Result_Failure::output_data(Self) -> Data
+pub fn ListenableWorker_Result_Failure::static_class_name() -> Bytes?
+pub fn ListenableWorker_Result_Failure::tap(Self, (Self) -> Unit) -> Self
+pub fn ListenableWorker_Result_Failure::to_repr(Self) -> @debug.Repr
+pub fn ListenableWorker_Result_Failure::to_string(Self) -> String
+pub fn ListenableWorker_Result_Failure::to_string_(Self) -> String
+pub impl Eq for ListenableWorker_Result_Failure
+pub impl Hash for ListenableWorker_Result_Failure
+pub impl Show for ListenableWorker_Result_Failure
+pub impl @debug.Debug for ListenableWorker_Result_Failure
+pub impl IsListenableWorker_Result for ListenableWorker_Result_Failure
+pub impl IsListenableWorker_Result_Failure for ListenableWorker_Result_Failure
+pub impl @JavaLang.IsObject for ListenableWorker_Result_Failure
+pub impl @JniRuntime.JavaObject for ListenableWorker_Result_Failure
+
+pub struct ListenableWorker_Result_Retry(@JniRuntime.JObject)
+pub fn ListenableWorker_Result_Retry::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ListenableWorker_Result_Retry::as_listenable_worker_result(Self) -> ListenableWorker_Result
+pub fn ListenableWorker_Result_Retry::as_listenable_worker_result_retry(Self) -> Self
+pub fn ListenableWorker_Result_Retry::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ListenableWorker_Result_Retry::cast(T) -> Self?
+pub fn ListenableWorker_Result_Retry::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] ListenableWorker_Result_Retry::equals(Self, T) -> Bool
+pub fn ListenableWorker_Result_Retry::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ListenableWorker_Result_Retry::hash(Self) -> Int32
+pub fn ListenableWorker_Result_Retry::hash_code(Self) -> Int32
+pub fn ListenableWorker_Result_Retry::hash_combine(Self, Hasher) -> Unit
+pub fn ListenableWorker_Result_Retry::new() -> Self
+pub fn ListenableWorker_Result_Retry::not_equal(Self, Self) -> Bool
+pub fn ListenableWorker_Result_Retry::output(Self, &@builtin.Logger) -> Unit
+pub fn ListenableWorker_Result_Retry::output_data(Self) -> Data
+pub fn ListenableWorker_Result_Retry::static_class_name() -> Bytes?
+pub fn ListenableWorker_Result_Retry::tap(Self, (Self) -> Unit) -> Self
+pub fn ListenableWorker_Result_Retry::to_repr(Self) -> @debug.Repr
+pub fn ListenableWorker_Result_Retry::to_string(Self) -> String
+pub fn ListenableWorker_Result_Retry::to_string_(Self) -> String
+pub impl Eq for ListenableWorker_Result_Retry
+pub impl Hash for ListenableWorker_Result_Retry
+pub impl Show for ListenableWorker_Result_Retry
+pub impl @debug.Debug for ListenableWorker_Result_Retry
+pub impl IsListenableWorker_Result for ListenableWorker_Result_Retry
+pub impl IsListenableWorker_Result_Retry for ListenableWorker_Result_Retry
+pub impl @JavaLang.IsObject for ListenableWorker_Result_Retry
+pub impl @JniRuntime.JavaObject for ListenableWorker_Result_Retry
+
+pub struct ListenableWorker_Result_Success(@JniRuntime.JObject)
+pub fn ListenableWorker_Result_Success::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ListenableWorker_Result_Success::as_listenable_worker_result(Self) -> ListenableWorker_Result
+pub fn ListenableWorker_Result_Success::as_listenable_worker_result_success(Self) -> Self
+pub fn ListenableWorker_Result_Success::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ListenableWorker_Result_Success::cast(T) -> Self?
+pub fn ListenableWorker_Result_Success::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] ListenableWorker_Result_Success::equals(Self, T) -> Bool
+pub fn ListenableWorker_Result_Success::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ListenableWorker_Result_Success::hash(Self) -> Int32
+pub fn ListenableWorker_Result_Success::hash_code(Self) -> Int32
+pub fn ListenableWorker_Result_Success::hash_combine(Self, Hasher) -> Unit
+pub fn ListenableWorker_Result_Success::new() -> Self
+pub fn[T : IsData] ListenableWorker_Result_Success::new_data(T) -> Self
+pub fn ListenableWorker_Result_Success::not_equal(Self, Self) -> Bool
+pub fn ListenableWorker_Result_Success::output(Self, &@builtin.Logger) -> Unit
+pub fn ListenableWorker_Result_Success::output_data(Self) -> Data
+pub fn ListenableWorker_Result_Success::static_class_name() -> Bytes?
+pub fn ListenableWorker_Result_Success::tap(Self, (Self) -> Unit) -> Self
+pub fn ListenableWorker_Result_Success::to_repr(Self) -> @debug.Repr
+pub fn ListenableWorker_Result_Success::to_string(Self) -> String
+pub fn ListenableWorker_Result_Success::to_string_(Self) -> String
+pub impl Eq for ListenableWorker_Result_Success
+pub impl Hash for ListenableWorker_Result_Success
+pub impl Show for ListenableWorker_Result_Success
+pub impl @debug.Debug for ListenableWorker_Result_Success
+pub impl IsListenableWorker_Result for ListenableWorker_Result_Success
+pub impl IsListenableWorker_Result_Success for ListenableWorker_Result_Success
+pub impl @JavaLang.IsObject for ListenableWorker_Result_Success
+pub impl @JniRuntime.JavaObject for ListenableWorker_Result_Success
+
+pub struct Logger(@JniRuntime.JObject)
+pub fn Logger::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Logger::as_logger(Self) -> Self
+pub fn Logger::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Logger::cast(T) -> Self?
+pub fn Logger::debug(Self, String, String) -> Unit
+pub fn[T : @JavaLang.IsThrowable] Logger::debug_throwable(Self, String, String, T) -> Unit
+pub fn Logger::equal(Self, Self) -> Bool
+pub fn Logger::error(Self, String, String) -> Unit
+pub fn[T : @JavaLang.IsThrowable] Logger::error_throwable(Self, String, String, T) -> Unit
+pub fn Logger::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Logger::get() -> Self
+pub fn Logger::hash(Self) -> Int32
+pub fn Logger::hash_combine(Self, Hasher) -> Unit
+pub fn Logger::info(Self, String, String) -> Unit
+pub fn[T : @JavaLang.IsThrowable] Logger::info_throwable(Self, String, String, T) -> Unit
+pub fn Logger::new(Int32) -> Self
+pub fn Logger::not_equal(Self, Self) -> Bool
+pub fn Logger::output(Self, &@builtin.Logger) -> Unit
+pub fn[T : IsLogger] Logger::set_logger(T) -> Unit
+pub fn Logger::static_class_name() -> Bytes?
+pub fn Logger::tag_with_prefix(String) -> String
+pub fn Logger::tap(Self, (Self) -> Unit) -> Self
+pub fn Logger::to_repr(Self) -> @debug.Repr
+pub fn Logger::to_string(Self) -> String
+pub fn Logger::verbose(Self, String, String) -> Unit
+pub fn[T : @JavaLang.IsThrowable] Logger::verbose_throwable(Self, String, String, T) -> Unit
+pub fn Logger::warning(Self, String, String) -> Unit
+pub fn[T : @JavaLang.IsThrowable] Logger::warning_throwable(Self, String, String, T) -> Unit
+pub impl Eq for Logger
+pub impl Hash for Logger
+pub impl Show for Logger
+pub impl @debug.Debug for Logger
+pub impl IsLogger for Logger
+pub impl @JavaLang.IsObject for Logger
+pub impl @JniRuntime.JavaObject for Logger
+
+pub struct LoggerExtKt(@JniRuntime.JObject)
+pub fn LoggerExtKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LoggerExtKt::as_logger_ext_kt(Self) -> Self
+pub fn LoggerExtKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LoggerExtKt::cast(T) -> Self?
+pub fn LoggerExtKt::equal(Self, Self) -> Bool
+pub fn LoggerExtKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LoggerExtKt::hash(Self) -> Int32
+pub fn LoggerExtKt::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @KotlinJvmFunctions.IsFunction0] LoggerExtKt::logd(String, T) -> Unit
+pub fn[T1 : @JavaLang.IsThrowable, T2 : @KotlinJvmFunctions.IsFunction0] LoggerExtKt::logd_throwable_function0(String, T1, T2) -> Unit
+pub fn[T : @KotlinJvmFunctions.IsFunction0] LoggerExtKt::loge(String, T) -> Unit
+pub fn[T1 : @JavaLang.IsThrowable, T2 : @KotlinJvmFunctions.IsFunction0] LoggerExtKt::loge_throwable_function0(String, T1, T2) -> Unit
+pub fn[T : @KotlinJvmFunctions.IsFunction0] LoggerExtKt::logi(String, T) -> Unit
+pub fn[T1 : @JavaLang.IsThrowable, T2 : @KotlinJvmFunctions.IsFunction0] LoggerExtKt::logi_throwable_function0(String, T1, T2) -> Unit
+pub fn LoggerExtKt::not_equal(Self, Self) -> Bool
+pub fn LoggerExtKt::output(Self, &@builtin.Logger) -> Unit
+pub fn LoggerExtKt::static_class_name() -> Bytes?
+pub fn LoggerExtKt::tap(Self, (Self) -> Unit) -> Self
+pub fn LoggerExtKt::to_repr(Self) -> @debug.Repr
+pub fn LoggerExtKt::to_string(Self) -> String
+pub impl Eq for LoggerExtKt
+pub impl Hash for LoggerExtKt
+pub impl Show for LoggerExtKt
+pub impl @debug.Debug for LoggerExtKt
+pub impl IsLoggerExtKt for LoggerExtKt
+pub impl @JavaLang.IsObject for LoggerExtKt
+pub impl @JniRuntime.JavaObject for LoggerExtKt
+
+pub struct Logger_LogcatLogger(@JniRuntime.JObject)
+pub fn Logger_LogcatLogger::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Logger_LogcatLogger::as_logger(Self) -> Logger
+pub fn Logger_LogcatLogger::as_logger_logcat_logger(Self) -> Self
+pub fn Logger_LogcatLogger::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Logger_LogcatLogger::cast(T) -> Self?
+pub fn Logger_LogcatLogger::debug(Self, String, String) -> Unit
+pub fn[T : @JavaLang.IsThrowable] Logger_LogcatLogger::debug_throwable(Self, String, String, T) -> Unit
+pub fn Logger_LogcatLogger::equal(Self, Self) -> Bool
+pub fn Logger_LogcatLogger::error(Self, String, String) -> Unit
+pub fn[T : @JavaLang.IsThrowable] Logger_LogcatLogger::error_throwable(Self, String, String, T) -> Unit
+pub fn Logger_LogcatLogger::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Logger_LogcatLogger::hash(Self) -> Int32
+pub fn Logger_LogcatLogger::hash_combine(Self, Hasher) -> Unit
+pub fn Logger_LogcatLogger::info(Self, String, String) -> Unit
+pub fn[T : @JavaLang.IsThrowable] Logger_LogcatLogger::info_throwable(Self, String, String, T) -> Unit
+pub fn Logger_LogcatLogger::new(Int32) -> Self
+pub fn Logger_LogcatLogger::not_equal(Self, Self) -> Bool
+pub fn Logger_LogcatLogger::output(Self, &@builtin.Logger) -> Unit
+pub fn Logger_LogcatLogger::static_class_name() -> Bytes?
+pub fn Logger_LogcatLogger::tap(Self, (Self) -> Unit) -> Self
+pub fn Logger_LogcatLogger::to_repr(Self) -> @debug.Repr
+pub fn Logger_LogcatLogger::to_string(Self) -> String
+pub fn Logger_LogcatLogger::verbose(Self, String, String) -> Unit
+pub fn[T : @JavaLang.IsThrowable] Logger_LogcatLogger::verbose_throwable(Self, String, String, T) -> Unit
+pub fn Logger_LogcatLogger::warning(Self, String, String) -> Unit
+pub fn[T : @JavaLang.IsThrowable] Logger_LogcatLogger::warning_throwable(Self, String, String, T) -> Unit
+pub impl Eq for Logger_LogcatLogger
+pub impl Hash for Logger_LogcatLogger
+pub impl Show for Logger_LogcatLogger
+pub impl @debug.Debug for Logger_LogcatLogger
+pub impl IsLogger for Logger_LogcatLogger
+pub impl IsLogger_LogcatLogger for Logger_LogcatLogger
+pub impl @JavaLang.IsObject for Logger_LogcatLogger
+pub impl @JniRuntime.JavaObject for Logger_LogcatLogger
+
+pub struct NetworkType(@JniRuntime.JObject)
+pub fn NetworkType::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn NetworkType::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn NetworkType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NetworkType::as_network_type(Self) -> Self
+pub fn NetworkType::as_object(Self) -> @JavaLang.Object
+pub fn NetworkType::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] NetworkType::cast(T) -> Self?
+pub fn NetworkType::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsNetworkType] NetworkType::compare_to(Self, T) -> Int32
+pub fn NetworkType::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn NetworkType::entries() -> @KotlinEnums.EnumEntries[Self]
+pub fn NetworkType::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] NetworkType::equals(Self, T?) -> Bool
+pub fn NetworkType::finalize(Self) -> Unit
+pub fn NetworkType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NetworkType::get_connected() -> Self
+pub fn NetworkType::get_metered() -> Self
+pub fn NetworkType::get_not_required() -> Self
+pub fn NetworkType::get_not_roaming() -> Self
+pub fn NetworkType::get_temporarily_unmetered() -> Self
+pub fn NetworkType::get_unmetered() -> Self
+pub fn NetworkType::hash(Self) -> Int32
+pub fn NetworkType::hash_code(Self) -> Int32
+pub fn NetworkType::hash_combine(Self, Hasher) -> Unit
+pub fn NetworkType::name(Self) -> String
+pub fn NetworkType::not_equal(Self, Self) -> Bool
+pub fn NetworkType::ordinal(Self) -> Int32
+pub fn NetworkType::output(Self, &@builtin.Logger) -> Unit
+pub fn NetworkType::static_class_name() -> Bytes?
+pub fn NetworkType::tap(Self, (Self) -> Unit) -> Self
+pub fn NetworkType::to_repr(Self) -> @debug.Repr
+pub fn NetworkType::to_string(Self) -> String
+pub fn NetworkType::to_string_(Self) -> String
+pub fn NetworkType::value_of(String) -> Self?
+pub fn NetworkType::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for NetworkType
+pub impl Hash for NetworkType
+pub impl Show for NetworkType
+pub impl @debug.Debug for NetworkType
+pub impl IsNetworkType for NetworkType
+pub impl @JavaIo.IsSerializable for NetworkType
+pub impl @JavaLang.IsComparable for NetworkType
+pub impl @JavaLang.IsEnum for NetworkType
+pub impl @JavaLang.IsObject for NetworkType
+pub impl @JniRuntime.JavaObject for NetworkType
+
+pub struct NoOpInputMergerFactory(@JniRuntime.JObject)
+pub fn NoOpInputMergerFactory::as_input_merger_factory(Self) -> InputMergerFactory
+pub fn NoOpInputMergerFactory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NoOpInputMergerFactory::as_no_op_input_merger_factory(Self) -> Self
+pub fn NoOpInputMergerFactory::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NoOpInputMergerFactory::cast(T) -> Self?
+pub fn NoOpInputMergerFactory::create_input_merger(Self, String) -> @JavaLang.Void?
+pub fn NoOpInputMergerFactory::create_input_merger_with_default_fallback(Self, String) -> InputMerger?
+pub fn NoOpInputMergerFactory::equal(Self, Self) -> Bool
+pub fn NoOpInputMergerFactory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NoOpInputMergerFactory::get_instance() -> Self
+pub fn NoOpInputMergerFactory::hash(Self) -> Int32
+pub fn NoOpInputMergerFactory::hash_combine(Self, Hasher) -> Unit
+pub fn NoOpInputMergerFactory::not_equal(Self, Self) -> Bool
+pub fn NoOpInputMergerFactory::output(Self, &@builtin.Logger) -> Unit
+pub fn NoOpInputMergerFactory::static_class_name() -> Bytes?
+pub fn NoOpInputMergerFactory::tap(Self, (Self) -> Unit) -> Self
+pub fn NoOpInputMergerFactory::to_repr(Self) -> @debug.Repr
+pub fn NoOpInputMergerFactory::to_string(Self) -> String
+pub impl Eq for NoOpInputMergerFactory
+pub impl Hash for NoOpInputMergerFactory
+pub impl Show for NoOpInputMergerFactory
+pub impl @debug.Debug for NoOpInputMergerFactory
+pub impl IsInputMergerFactory for NoOpInputMergerFactory
+pub impl IsNoOpInputMergerFactory for NoOpInputMergerFactory
+pub impl @JavaLang.IsObject for NoOpInputMergerFactory
+pub impl @JniRuntime.JavaObject for NoOpInputMergerFactory
+
+pub struct OneTimeWorkRequest(@JniRuntime.JObject)
+pub fn OneTimeWorkRequest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OneTimeWorkRequest::as_object(Self) -> @JavaLang.Object
+pub fn OneTimeWorkRequest::as_one_time_work_request(Self) -> Self
+pub fn OneTimeWorkRequest::as_work_request(Self) -> WorkRequest
+pub fn[T : @JniRuntime.JavaObject] OneTimeWorkRequest::cast(T) -> Self?
+pub fn OneTimeWorkRequest::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsClass] OneTimeWorkRequest::from(T) -> Self
+pub fn OneTimeWorkRequest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaUtil.IsList] OneTimeWorkRequest::from_list(T) -> @JavaUtil.List[Self]
+pub fn OneTimeWorkRequest::get_companion() -> OneTimeWorkRequest_Companion
+pub fn OneTimeWorkRequest::hash(Self) -> Int32
+pub fn OneTimeWorkRequest::hash_combine(Self, Hasher) -> Unit
+pub fn OneTimeWorkRequest::id(Self) -> @JavaUtil.UUID
+pub fn[T : IsOneTimeWorkRequest_Builder] OneTimeWorkRequest::new(T) -> Self
+pub fn OneTimeWorkRequest::not_equal(Self, Self) -> Bool
+pub fn OneTimeWorkRequest::output(Self, &@builtin.Logger) -> Unit
+pub fn OneTimeWorkRequest::static_class_name() -> Bytes?
+pub fn OneTimeWorkRequest::string_id(Self) -> String
+pub fn OneTimeWorkRequest::tags(Self) -> @JavaUtil.Set[@JavaLang.JString]
+pub fn OneTimeWorkRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn OneTimeWorkRequest::to_repr(Self) -> @debug.Repr
+pub fn OneTimeWorkRequest::to_string(Self) -> String
+pub fn OneTimeWorkRequest::work_spec(Self) -> @AndroidxWorkImplModel.WorkSpec
+pub impl Eq for OneTimeWorkRequest
+pub impl Hash for OneTimeWorkRequest
+pub impl Show for OneTimeWorkRequest
+pub impl @debug.Debug for OneTimeWorkRequest
+pub impl IsOneTimeWorkRequest for OneTimeWorkRequest
+pub impl IsWorkRequest for OneTimeWorkRequest
+pub impl @JavaLang.IsObject for OneTimeWorkRequest
+pub impl @JniRuntime.JavaObject for OneTimeWorkRequest
+
+pub struct OneTimeWorkRequestKt(@JniRuntime.JObject)
+pub fn OneTimeWorkRequestKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OneTimeWorkRequestKt::as_object(Self) -> @JavaLang.Object
+pub fn OneTimeWorkRequestKt::as_one_time_work_request_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] OneTimeWorkRequestKt::cast(T) -> Self?
+pub fn OneTimeWorkRequestKt::equal(Self, Self) -> Bool
+pub fn OneTimeWorkRequestKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OneTimeWorkRequestKt::hash(Self) -> Int32
+pub fn OneTimeWorkRequestKt::hash_combine(Self, Hasher) -> Unit
+pub fn OneTimeWorkRequestKt::not_equal(Self, Self) -> Bool
+pub fn OneTimeWorkRequestKt::output(Self, &@builtin.Logger) -> Unit
+pub fn[T0 : IsOneTimeWorkRequest_Builder, T1 : @KotlinReflect.IsKClass] OneTimeWorkRequestKt::set_input_merger(T0, T1) -> OneTimeWorkRequest_Builder
+pub fn OneTimeWorkRequestKt::static_class_name() -> Bytes?
+pub fn OneTimeWorkRequestKt::tap(Self, (Self) -> Unit) -> Self
+pub fn OneTimeWorkRequestKt::to_repr(Self) -> @debug.Repr
+pub fn OneTimeWorkRequestKt::to_string(Self) -> String
+pub impl Eq for OneTimeWorkRequestKt
+pub impl Hash for OneTimeWorkRequestKt
+pub impl Show for OneTimeWorkRequestKt
+pub impl @debug.Debug for OneTimeWorkRequestKt
+pub impl IsOneTimeWorkRequestKt for OneTimeWorkRequestKt
+pub impl @JavaLang.IsObject for OneTimeWorkRequestKt
+pub impl @JniRuntime.JavaObject for OneTimeWorkRequestKt
+
+pub struct OneTimeWorkRequest_Builder(@JniRuntime.JObject)
+pub fn OneTimeWorkRequest_Builder::add_tag(Self, String) -> Self
+pub fn OneTimeWorkRequest_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OneTimeWorkRequest_Builder::as_object(Self) -> @JavaLang.Object
+pub fn OneTimeWorkRequest_Builder::as_one_time_work_request_builder(Self) -> Self
+pub fn OneTimeWorkRequest_Builder::as_work_request_builder(Self) -> WorkRequest_Builder[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn OneTimeWorkRequest_Builder::build(Self) -> OneTimeWorkRequest
+pub fn[T : @JniRuntime.JavaObject] OneTimeWorkRequest_Builder::cast(T) -> Self?
+pub fn OneTimeWorkRequest_Builder::equal(Self, Self) -> Bool
+pub fn OneTimeWorkRequest_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OneTimeWorkRequest_Builder::hash(Self) -> Int32
+pub fn OneTimeWorkRequest_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaTime.IsDuration] OneTimeWorkRequest_Builder::keep_results_for_at_least(Self, T) -> Self
+pub fn[T : @JavaUtilConcurrent.IsTimeUnit] OneTimeWorkRequest_Builder::keep_results_for_at_least_long_time_unit(Self, Int64, T) -> Self
+pub fn[T : @JavaLang.IsClass] OneTimeWorkRequest_Builder::new(T) -> Self
+pub fn[T : @KotlinReflect.IsKClass] OneTimeWorkRequest_Builder::new_k_class(T) -> Self
+pub fn OneTimeWorkRequest_Builder::not_equal(Self, Self) -> Bool
+pub fn OneTimeWorkRequest_Builder::output(Self, &@builtin.Logger) -> Unit
+pub fn[T0 : IsBackoffPolicy, T1 : @JavaTime.IsDuration] OneTimeWorkRequest_Builder::set_backoff_criteria(Self, T0, T1) -> Self
+pub fn[T0 : IsBackoffPolicy, T2 : @JavaUtilConcurrent.IsTimeUnit] OneTimeWorkRequest_Builder::set_backoff_criteria_long_time_unit(Self, T0, Int64, T2) -> Self
+pub fn OneTimeWorkRequest_Builder::set_backoff_for_system_interruptions(Self) -> Self
+pub fn[T : IsConstraints] OneTimeWorkRequest_Builder::set_constraints(Self, T) -> Self
+pub fn[T : IsOutOfQuotaPolicy] OneTimeWorkRequest_Builder::set_expedited(Self, T) -> Self
+pub fn[T : @JavaUtil.IsUUID] OneTimeWorkRequest_Builder::set_id(Self, T) -> Self
+pub fn[T : @JavaTime.IsDuration] OneTimeWorkRequest_Builder::set_initial_delay(Self, T) -> Self
+pub fn[T : @JavaUtilConcurrent.IsTimeUnit] OneTimeWorkRequest_Builder::set_initial_delay_long_time_unit(Self, Int64, T) -> Self
+pub fn OneTimeWorkRequest_Builder::set_initial_run_attempt_count(Self, Int32) -> Self
+pub fn[T : IsWorkInfo_State] OneTimeWorkRequest_Builder::set_initial_state(Self, T) -> Self
+pub fn[T : IsData] OneTimeWorkRequest_Builder::set_input_data(Self, T) -> Self
+pub fn[T : @JavaLang.IsClass] OneTimeWorkRequest_Builder::set_input_merger(Self, T) -> Self
+pub fn[T : @JavaUtilConcurrent.IsTimeUnit] OneTimeWorkRequest_Builder::set_last_enqueue_time(Self, Int64, T) -> Self
+pub fn[T : @JavaUtilConcurrent.IsTimeUnit] OneTimeWorkRequest_Builder::set_schedule_requested_at(Self, Int64, T) -> Self
+pub fn OneTimeWorkRequest_Builder::set_trace_tag(Self, String) -> Self
+pub fn OneTimeWorkRequest_Builder::static_class_name() -> Bytes?
+pub fn OneTimeWorkRequest_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn OneTimeWorkRequest_Builder::to_repr(Self) -> @debug.Repr
+pub fn OneTimeWorkRequest_Builder::to_string(Self) -> String
+pub impl Eq for OneTimeWorkRequest_Builder
+pub impl Hash for OneTimeWorkRequest_Builder
+pub impl Show for OneTimeWorkRequest_Builder
+pub impl @debug.Debug for OneTimeWorkRequest_Builder
+pub impl IsOneTimeWorkRequest_Builder for OneTimeWorkRequest_Builder
+pub impl IsWorkRequest_Builder for OneTimeWorkRequest_Builder
+pub impl @JavaLang.IsObject for OneTimeWorkRequest_Builder
+pub impl @JniRuntime.JavaObject for OneTimeWorkRequest_Builder
+
+pub struct OneTimeWorkRequest_Companion(@JniRuntime.JObject)
+pub fn OneTimeWorkRequest_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OneTimeWorkRequest_Companion::as_object(Self) -> @JavaLang.Object
+pub fn OneTimeWorkRequest_Companion::as_one_time_work_request_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] OneTimeWorkRequest_Companion::cast(T) -> Self?
+pub fn OneTimeWorkRequest_Companion::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsClass] OneTimeWorkRequest_Companion::from(Self, T) -> OneTimeWorkRequest
+pub fn OneTimeWorkRequest_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaUtil.IsList] OneTimeWorkRequest_Companion::from_list(Self, T) -> @JavaUtil.List[OneTimeWorkRequest]
+pub fn OneTimeWorkRequest_Companion::hash(Self) -> Int32
+pub fn OneTimeWorkRequest_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn OneTimeWorkRequest_Companion::not_equal(Self, Self) -> Bool
+pub fn OneTimeWorkRequest_Companion::output(Self, &@builtin.Logger) -> Unit
+pub fn OneTimeWorkRequest_Companion::static_class_name() -> Bytes?
+pub fn OneTimeWorkRequest_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn OneTimeWorkRequest_Companion::to_repr(Self) -> @debug.Repr
+pub fn OneTimeWorkRequest_Companion::to_string(Self) -> String
+pub impl Eq for OneTimeWorkRequest_Companion
+pub impl Hash for OneTimeWorkRequest_Companion
+pub impl Show for OneTimeWorkRequest_Companion
+pub impl @debug.Debug for OneTimeWorkRequest_Companion
+pub impl IsOneTimeWorkRequest_Companion for OneTimeWorkRequest_Companion
+pub impl @JavaLang.IsObject for OneTimeWorkRequest_Companion
+pub impl @JniRuntime.JavaObject for OneTimeWorkRequest_Companion
+
+pub struct Operation(@JniRuntime.JObject)
+pub fn Operation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Operation::as_object(Self) -> @JavaLang.Object
+pub fn Operation::as_operation(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Operation::cast(T) -> Self?
+pub fn Operation::equal(Self, Self) -> Bool
+pub fn Operation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Operation::get_in_progress() -> Operation_State_IN_PROGRESS?
+pub fn Operation::get_success() -> Operation_State_SUCCESS?
+pub fn Operation::hash(Self) -> Int32
+pub fn Operation::hash_combine(Self, Hasher) -> Unit
+pub fn Operation::not_equal(Self, Self) -> Bool
+pub fn Operation::output(Self, &@builtin.Logger) -> Unit
+pub fn Operation::result(Self) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[Operation_State_SUCCESS]
+pub fn Operation::state(Self) -> @AndroidxLifecycle.LiveData[Operation_State]
+pub fn Operation::static_class_name() -> Bytes?
+pub fn Operation::tap(Self, (Self) -> Unit) -> Self
+pub fn Operation::to_repr(Self) -> @debug.Repr
+pub fn Operation::to_string(Self) -> String
+pub impl Eq for Operation
+pub impl Hash for Operation
+pub impl Show for Operation
+pub impl @debug.Debug for Operation
+pub impl IsOperation for Operation
+pub impl @JavaLang.IsObject for Operation
+pub impl @JniRuntime.JavaObject for Operation
+
+pub struct OperationKt(@JniRuntime.JObject)
+pub fn OperationKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OperationKt::as_object(Self) -> @JavaLang.Object
+pub fn OperationKt::as_operation_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] OperationKt::cast(T) -> Self?
+pub fn OperationKt::equal(Self, Self) -> Bool
+pub fn OperationKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OperationKt::hash(Self) -> Int32
+pub fn OperationKt::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsTracer, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @KotlinJvmFunctions.IsFunction0] OperationKt::launch_operation(T0, String, T2, T3) -> Operation
+pub fn OperationKt::not_equal(Self, Self) -> Bool
+pub fn OperationKt::output(Self, &@builtin.Logger) -> Unit
+pub fn OperationKt::static_class_name() -> Bytes?
+pub fn OperationKt::tap(Self, (Self) -> Unit) -> Self
+pub fn OperationKt::to_repr(Self) -> @debug.Repr
+pub fn OperationKt::to_string(Self) -> String
+pub impl Eq for OperationKt
+pub impl Hash for OperationKt
+pub impl Show for OperationKt
+pub impl @debug.Debug for OperationKt
+pub impl IsOperationKt for OperationKt
+pub impl @JavaLang.IsObject for OperationKt
+pub impl @JniRuntime.JavaObject for OperationKt
+
+pub struct Operation_State(@JniRuntime.JObject)
+pub fn Operation_State::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Operation_State::as_object(Self) -> @JavaLang.Object
+pub fn Operation_State::as_operation_state(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Operation_State::cast(T) -> Self?
+pub fn Operation_State::equal(Self, Self) -> Bool
+pub fn Operation_State::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Operation_State::hash(Self) -> Int32
+pub fn Operation_State::hash_combine(Self, Hasher) -> Unit
+pub fn Operation_State::not_equal(Self, Self) -> Bool
+pub fn Operation_State::output(Self, &@builtin.Logger) -> Unit
+pub fn Operation_State::static_class_name() -> Bytes?
+pub fn Operation_State::tap(Self, (Self) -> Unit) -> Self
+pub fn Operation_State::to_repr(Self) -> @debug.Repr
+pub fn Operation_State::to_string(Self) -> String
+pub impl Eq for Operation_State
+pub impl Hash for Operation_State
+pub impl Show for Operation_State
+pub impl @debug.Debug for Operation_State
+pub impl IsOperation_State for Operation_State
+pub impl @JavaLang.IsObject for Operation_State
+pub impl @JniRuntime.JavaObject for Operation_State
+
+pub struct Operation_State_FAILURE(@JniRuntime.JObject)
+pub fn Operation_State_FAILURE::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Operation_State_FAILURE::as_object(Self) -> @JavaLang.Object
+pub fn Operation_State_FAILURE::as_operation_state(Self) -> Operation_State
+pub fn Operation_State_FAILURE::as_operation_state_failure(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Operation_State_FAILURE::cast(T) -> Self?
+pub fn Operation_State_FAILURE::equal(Self, Self) -> Bool
+pub fn Operation_State_FAILURE::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Operation_State_FAILURE::hash(Self) -> Int32
+pub fn Operation_State_FAILURE::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] Operation_State_FAILURE::new(T) -> Self
+pub fn Operation_State_FAILURE::not_equal(Self, Self) -> Bool
+pub fn Operation_State_FAILURE::output(Self, &@builtin.Logger) -> Unit
+pub fn Operation_State_FAILURE::static_class_name() -> Bytes?
+pub fn Operation_State_FAILURE::tap(Self, (Self) -> Unit) -> Self
+pub fn Operation_State_FAILURE::throwable(Self) -> @JavaLang.Throwable
+pub fn Operation_State_FAILURE::to_repr(Self) -> @debug.Repr
+pub fn Operation_State_FAILURE::to_string(Self) -> String
+pub fn Operation_State_FAILURE::to_string_(Self) -> String
+pub impl Eq for Operation_State_FAILURE
+pub impl Hash for Operation_State_FAILURE
+pub impl Show for Operation_State_FAILURE
+pub impl @debug.Debug for Operation_State_FAILURE
+pub impl IsOperation_State for Operation_State_FAILURE
+pub impl IsOperation_State_FAILURE for Operation_State_FAILURE
+pub impl @JavaLang.IsObject for Operation_State_FAILURE
+pub impl @JniRuntime.JavaObject for Operation_State_FAILURE
+
+pub struct Operation_State_IN_PROGRESS(@JniRuntime.JObject)
+pub fn Operation_State_IN_PROGRESS::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Operation_State_IN_PROGRESS::as_object(Self) -> @JavaLang.Object
+pub fn Operation_State_IN_PROGRESS::as_operation_state(Self) -> Operation_State
+pub fn Operation_State_IN_PROGRESS::as_operation_state_in_progress(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Operation_State_IN_PROGRESS::cast(T) -> Self?
+pub fn Operation_State_IN_PROGRESS::equal(Self, Self) -> Bool
+pub fn Operation_State_IN_PROGRESS::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Operation_State_IN_PROGRESS::hash(Self) -> Int32
+pub fn Operation_State_IN_PROGRESS::hash_combine(Self, Hasher) -> Unit
+pub fn Operation_State_IN_PROGRESS::not_equal(Self, Self) -> Bool
+pub fn Operation_State_IN_PROGRESS::output(Self, &@builtin.Logger) -> Unit
+pub fn Operation_State_IN_PROGRESS::static_class_name() -> Bytes?
+pub fn Operation_State_IN_PROGRESS::tap(Self, (Self) -> Unit) -> Self
+pub fn Operation_State_IN_PROGRESS::to_repr(Self) -> @debug.Repr
+pub fn Operation_State_IN_PROGRESS::to_string(Self) -> String
+pub fn Operation_State_IN_PROGRESS::to_string_(Self) -> String
+pub impl Eq for Operation_State_IN_PROGRESS
+pub impl Hash for Operation_State_IN_PROGRESS
+pub impl Show for Operation_State_IN_PROGRESS
+pub impl @debug.Debug for Operation_State_IN_PROGRESS
+pub impl IsOperation_State for Operation_State_IN_PROGRESS
+pub impl IsOperation_State_IN_PROGRESS for Operation_State_IN_PROGRESS
+pub impl @JavaLang.IsObject for Operation_State_IN_PROGRESS
+pub impl @JniRuntime.JavaObject for Operation_State_IN_PROGRESS
+
+pub struct Operation_State_SUCCESS(@JniRuntime.JObject)
+pub fn Operation_State_SUCCESS::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Operation_State_SUCCESS::as_object(Self) -> @JavaLang.Object
+pub fn Operation_State_SUCCESS::as_operation_state(Self) -> Operation_State
+pub fn Operation_State_SUCCESS::as_operation_state_success(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Operation_State_SUCCESS::cast(T) -> Self?
+pub fn Operation_State_SUCCESS::equal(Self, Self) -> Bool
+pub fn Operation_State_SUCCESS::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Operation_State_SUCCESS::hash(Self) -> Int32
+pub fn Operation_State_SUCCESS::hash_combine(Self, Hasher) -> Unit
+pub fn Operation_State_SUCCESS::not_equal(Self, Self) -> Bool
+pub fn Operation_State_SUCCESS::output(Self, &@builtin.Logger) -> Unit
+pub fn Operation_State_SUCCESS::static_class_name() -> Bytes?
+pub fn Operation_State_SUCCESS::tap(Self, (Self) -> Unit) -> Self
+pub fn Operation_State_SUCCESS::to_repr(Self) -> @debug.Repr
+pub fn Operation_State_SUCCESS::to_string(Self) -> String
+pub fn Operation_State_SUCCESS::to_string_(Self) -> String
+pub impl Eq for Operation_State_SUCCESS
+pub impl Hash for Operation_State_SUCCESS
+pub impl Show for Operation_State_SUCCESS
+pub impl @debug.Debug for Operation_State_SUCCESS
+pub impl IsOperation_State for Operation_State_SUCCESS
+pub impl IsOperation_State_SUCCESS for Operation_State_SUCCESS
+pub impl @JavaLang.IsObject for Operation_State_SUCCESS
+pub impl @JniRuntime.JavaObject for Operation_State_SUCCESS
+
+pub struct OutOfQuotaPolicy(@JniRuntime.JObject)
+pub fn OutOfQuotaPolicy::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn OutOfQuotaPolicy::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn OutOfQuotaPolicy::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OutOfQuotaPolicy::as_object(Self) -> @JavaLang.Object
+pub fn OutOfQuotaPolicy::as_out_of_quota_policy(Self) -> Self
+pub fn OutOfQuotaPolicy::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] OutOfQuotaPolicy::cast(T) -> Self?
+pub fn OutOfQuotaPolicy::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsOutOfQuotaPolicy] OutOfQuotaPolicy::compare_to(Self, T) -> Int32
+pub fn OutOfQuotaPolicy::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn OutOfQuotaPolicy::entries() -> @KotlinEnums.EnumEntries[Self]
+pub fn OutOfQuotaPolicy::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] OutOfQuotaPolicy::equals(Self, T?) -> Bool
+pub fn OutOfQuotaPolicy::finalize(Self) -> Unit
+pub fn OutOfQuotaPolicy::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OutOfQuotaPolicy::get_drop_work_request() -> Self
+pub fn OutOfQuotaPolicy::get_run_as_non_expedited_work_request() -> Self
+pub fn OutOfQuotaPolicy::hash(Self) -> Int32
+pub fn OutOfQuotaPolicy::hash_code(Self) -> Int32
+pub fn OutOfQuotaPolicy::hash_combine(Self, Hasher) -> Unit
+pub fn OutOfQuotaPolicy::name(Self) -> String
+pub fn OutOfQuotaPolicy::not_equal(Self, Self) -> Bool
+pub fn OutOfQuotaPolicy::ordinal(Self) -> Int32
+pub fn OutOfQuotaPolicy::output(Self, &@builtin.Logger) -> Unit
+pub fn OutOfQuotaPolicy::static_class_name() -> Bytes?
+pub fn OutOfQuotaPolicy::tap(Self, (Self) -> Unit) -> Self
+pub fn OutOfQuotaPolicy::to_repr(Self) -> @debug.Repr
+pub fn OutOfQuotaPolicy::to_string(Self) -> String
+pub fn OutOfQuotaPolicy::to_string_(Self) -> String
+pub fn OutOfQuotaPolicy::value_of(String) -> Self?
+pub fn OutOfQuotaPolicy::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for OutOfQuotaPolicy
+pub impl Hash for OutOfQuotaPolicy
+pub impl Show for OutOfQuotaPolicy
+pub impl @debug.Debug for OutOfQuotaPolicy
+pub impl IsOutOfQuotaPolicy for OutOfQuotaPolicy
+pub impl @JavaIo.IsSerializable for OutOfQuotaPolicy
+pub impl @JavaLang.IsComparable for OutOfQuotaPolicy
+pub impl @JavaLang.IsEnum for OutOfQuotaPolicy
+pub impl @JavaLang.IsObject for OutOfQuotaPolicy
+pub impl @JniRuntime.JavaObject for OutOfQuotaPolicy
+
+pub struct OverwritingInputMerger(@JniRuntime.JObject)
+pub fn OverwritingInputMerger::as_input_merger(Self) -> InputMerger
+pub fn OverwritingInputMerger::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OverwritingInputMerger::as_object(Self) -> @JavaLang.Object
+pub fn OverwritingInputMerger::as_overwriting_input_merger(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] OverwritingInputMerger::cast(T) -> Self?
+pub fn OverwritingInputMerger::equal(Self, Self) -> Bool
+pub fn OverwritingInputMerger::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OverwritingInputMerger::hash(Self) -> Int32
+pub fn OverwritingInputMerger::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaUtil.IsList] OverwritingInputMerger::merge(Self, T) -> Data
+pub fn OverwritingInputMerger::new() -> Self
+pub fn OverwritingInputMerger::not_equal(Self, Self) -> Bool
+pub fn OverwritingInputMerger::output(Self, &@builtin.Logger) -> Unit
+pub fn OverwritingInputMerger::static_class_name() -> Bytes?
+pub fn OverwritingInputMerger::tap(Self, (Self) -> Unit) -> Self
+pub fn OverwritingInputMerger::to_repr(Self) -> @debug.Repr
+pub fn OverwritingInputMerger::to_string(Self) -> String
+pub impl Eq for OverwritingInputMerger
+pub impl Hash for OverwritingInputMerger
+pub impl Show for OverwritingInputMerger
+pub impl @debug.Debug for OverwritingInputMerger
+pub impl IsInputMerger for OverwritingInputMerger
+pub impl IsOverwritingInputMerger for OverwritingInputMerger
+pub impl @JavaLang.IsObject for OverwritingInputMerger
+pub impl @JniRuntime.JavaObject for OverwritingInputMerger
+
+pub struct PeriodicWorkRequest(@JniRuntime.JObject)
+pub fn PeriodicWorkRequest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PeriodicWorkRequest::as_object(Self) -> @JavaLang.Object
+pub fn PeriodicWorkRequest::as_periodic_work_request(Self) -> Self
+pub fn PeriodicWorkRequest::as_work_request(Self) -> WorkRequest
+pub fn[T : @JniRuntime.JavaObject] PeriodicWorkRequest::cast(T) -> Self?
+pub fn PeriodicWorkRequest::equal(Self, Self) -> Bool
+pub fn PeriodicWorkRequest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PeriodicWorkRequest::get_companion() -> PeriodicWorkRequest_Companion
+pub fn PeriodicWorkRequest::hash(Self) -> Int32
+pub fn PeriodicWorkRequest::hash_combine(Self, Hasher) -> Unit
+pub fn PeriodicWorkRequest::id(Self) -> @JavaUtil.UUID
+pub fn[T : IsPeriodicWorkRequest_Builder] PeriodicWorkRequest::new(T) -> Self
+pub fn PeriodicWorkRequest::not_equal(Self, Self) -> Bool
+pub fn PeriodicWorkRequest::output(Self, &@builtin.Logger) -> Unit
+pub fn PeriodicWorkRequest::static_class_name() -> Bytes?
+pub fn PeriodicWorkRequest::string_id(Self) -> String
+pub fn PeriodicWorkRequest::tags(Self) -> @JavaUtil.Set[@JavaLang.JString]
+pub fn PeriodicWorkRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn PeriodicWorkRequest::to_repr(Self) -> @debug.Repr
+pub fn PeriodicWorkRequest::to_string(Self) -> String
+pub fn PeriodicWorkRequest::work_spec(Self) -> @AndroidxWorkImplModel.WorkSpec
+pub impl Eq for PeriodicWorkRequest
+pub impl Hash for PeriodicWorkRequest
+pub impl Show for PeriodicWorkRequest
+pub impl @debug.Debug for PeriodicWorkRequest
+pub impl IsPeriodicWorkRequest for PeriodicWorkRequest
+pub impl IsWorkRequest for PeriodicWorkRequest
+pub impl @JavaLang.IsObject for PeriodicWorkRequest
+pub impl @JniRuntime.JavaObject for PeriodicWorkRequest
+
+pub struct PeriodicWorkRequestKt(@JniRuntime.JObject)
+pub fn PeriodicWorkRequestKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PeriodicWorkRequestKt::as_object(Self) -> @JavaLang.Object
+pub fn PeriodicWorkRequestKt::as_periodic_work_request_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PeriodicWorkRequestKt::cast(T) -> Self?
+pub fn PeriodicWorkRequestKt::equal(Self, Self) -> Bool
+pub fn PeriodicWorkRequestKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PeriodicWorkRequestKt::hash(Self) -> Int32
+pub fn PeriodicWorkRequestKt::hash_combine(Self, Hasher) -> Unit
+pub fn PeriodicWorkRequestKt::not_equal(Self, Self) -> Bool
+pub fn PeriodicWorkRequestKt::output(Self, &@builtin.Logger) -> Unit
+pub fn PeriodicWorkRequestKt::static_class_name() -> Bytes?
+pub fn PeriodicWorkRequestKt::tap(Self, (Self) -> Unit) -> Self
+pub fn PeriodicWorkRequestKt::to_repr(Self) -> @debug.Repr
+pub fn PeriodicWorkRequestKt::to_string(Self) -> String
+pub impl Eq for PeriodicWorkRequestKt
+pub impl Hash for PeriodicWorkRequestKt
+pub impl Show for PeriodicWorkRequestKt
+pub impl @debug.Debug for PeriodicWorkRequestKt
+pub impl IsPeriodicWorkRequestKt for PeriodicWorkRequestKt
+pub impl @JavaLang.IsObject for PeriodicWorkRequestKt
+pub impl @JniRuntime.JavaObject for PeriodicWorkRequestKt
+
+pub struct PeriodicWorkRequest_Builder(@JniRuntime.JObject)
+pub fn PeriodicWorkRequest_Builder::add_tag(Self, String) -> Self
+pub fn PeriodicWorkRequest_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PeriodicWorkRequest_Builder::as_object(Self) -> @JavaLang.Object
+pub fn PeriodicWorkRequest_Builder::as_periodic_work_request_builder(Self) -> Self
+pub fn PeriodicWorkRequest_Builder::as_work_request_builder(Self) -> WorkRequest_Builder[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn PeriodicWorkRequest_Builder::build(Self) -> PeriodicWorkRequest
+pub fn[T : @JniRuntime.JavaObject] PeriodicWorkRequest_Builder::cast(T) -> Self?
+pub fn PeriodicWorkRequest_Builder::clear_next_schedule_time_override(Self) -> Self
+pub fn PeriodicWorkRequest_Builder::equal(Self, Self) -> Bool
+pub fn PeriodicWorkRequest_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PeriodicWorkRequest_Builder::hash(Self) -> Int32
+pub fn PeriodicWorkRequest_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaTime.IsDuration] PeriodicWorkRequest_Builder::keep_results_for_at_least(Self, T) -> Self
+pub fn[T : @JavaUtilConcurrent.IsTimeUnit] PeriodicWorkRequest_Builder::keep_results_for_at_least_long_time_unit(Self, Int64, T) -> Self
+pub fn[T0 : @JavaLang.IsClass, T1 : @JavaTime.IsDuration] PeriodicWorkRequest_Builder::new(T0, T1) -> Self
+pub fn[T0 : @JavaLang.IsClass, T1 : @JavaTime.IsDuration, T2 : @JavaTime.IsDuration] PeriodicWorkRequest_Builder::new_duration(T0, T1, T2) -> Self
+pub fn[T0 : @KotlinReflect.IsKClass, T1 : @JavaTime.IsDuration] PeriodicWorkRequest_Builder::new_k_class_duration(T0, T1) -> Self
+pub fn[T0 : @KotlinReflect.IsKClass, T1 : @JavaTime.IsDuration, T2 : @JavaTime.IsDuration] PeriodicWorkRequest_Builder::new_k_class_duration_duration(T0, T1, T2) -> Self
+pub fn[T0 : @KotlinReflect.IsKClass, T2 : @JavaUtilConcurrent.IsTimeUnit] PeriodicWorkRequest_Builder::new_k_class_long_time_unit(T0, Int64, T2) -> Self
+pub fn[T0 : @KotlinReflect.IsKClass, T2 : @JavaUtilConcurrent.IsTimeUnit, T4 : @JavaUtilConcurrent.IsTimeUnit] PeriodicWorkRequest_Builder::new_k_class_long_time_unit_long_time_unit(T0, Int64, T2, Int64, T4) -> Self
+pub fn[T0 : @JavaLang.IsClass, T2 : @JavaUtilConcurrent.IsTimeUnit] PeriodicWorkRequest_Builder::new_long_time_unit(T0, Int64, T2) -> Self
+pub fn[T0 : @JavaLang.IsClass, T2 : @JavaUtilConcurrent.IsTimeUnit, T4 : @JavaUtilConcurrent.IsTimeUnit] PeriodicWorkRequest_Builder::new_long_time_unit_long_time_unit(T0, Int64, T2, Int64, T4) -> Self
+pub fn PeriodicWorkRequest_Builder::not_equal(Self, Self) -> Bool
+pub fn PeriodicWorkRequest_Builder::output(Self, &@builtin.Logger) -> Unit
+pub fn[T0 : IsBackoffPolicy, T1 : @JavaTime.IsDuration] PeriodicWorkRequest_Builder::set_backoff_criteria(Self, T0, T1) -> Self
+pub fn[T0 : IsBackoffPolicy, T2 : @JavaUtilConcurrent.IsTimeUnit] PeriodicWorkRequest_Builder::set_backoff_criteria_long_time_unit(Self, T0, Int64, T2) -> Self
+pub fn PeriodicWorkRequest_Builder::set_backoff_for_system_interruptions(Self) -> Self
+pub fn[T : IsConstraints] PeriodicWorkRequest_Builder::set_constraints(Self, T) -> Self
+pub fn[T : IsOutOfQuotaPolicy] PeriodicWorkRequest_Builder::set_expedited(Self, T) -> Self
+pub fn[T : @JavaUtil.IsUUID] PeriodicWorkRequest_Builder::set_id(Self, T) -> Self
+pub fn[T : @JavaTime.IsDuration] PeriodicWorkRequest_Builder::set_initial_delay(Self, T) -> Self
+pub fn[T : @JavaUtilConcurrent.IsTimeUnit] PeriodicWorkRequest_Builder::set_initial_delay_long_time_unit(Self, Int64, T) -> Self
+pub fn PeriodicWorkRequest_Builder::set_initial_run_attempt_count(Self, Int32) -> Self
+pub fn[T : IsWorkInfo_State] PeriodicWorkRequest_Builder::set_initial_state(Self, T) -> Self
+pub fn[T : IsData] PeriodicWorkRequest_Builder::set_input_data(Self, T) -> Self
+pub fn[T : @JavaUtilConcurrent.IsTimeUnit] PeriodicWorkRequest_Builder::set_last_enqueue_time(Self, Int64, T) -> Self
+pub fn PeriodicWorkRequest_Builder::set_next_schedule_time_override(Self, Int64) -> Self
+pub fn[T : @JavaUtilConcurrent.IsTimeUnit] PeriodicWorkRequest_Builder::set_schedule_requested_at(Self, Int64, T) -> Self
+pub fn PeriodicWorkRequest_Builder::set_trace_tag(Self, String) -> Self
+pub fn PeriodicWorkRequest_Builder::static_class_name() -> Bytes?
+pub fn PeriodicWorkRequest_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn PeriodicWorkRequest_Builder::to_repr(Self) -> @debug.Repr
+pub fn PeriodicWorkRequest_Builder::to_string(Self) -> String
+pub impl Eq for PeriodicWorkRequest_Builder
+pub impl Hash for PeriodicWorkRequest_Builder
+pub impl Show for PeriodicWorkRequest_Builder
+pub impl @debug.Debug for PeriodicWorkRequest_Builder
+pub impl IsPeriodicWorkRequest_Builder for PeriodicWorkRequest_Builder
+pub impl IsWorkRequest_Builder for PeriodicWorkRequest_Builder
+pub impl @JavaLang.IsObject for PeriodicWorkRequest_Builder
+pub impl @JniRuntime.JavaObject for PeriodicWorkRequest_Builder
+
+pub struct PeriodicWorkRequest_Companion(@JniRuntime.JObject)
+pub fn PeriodicWorkRequest_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PeriodicWorkRequest_Companion::as_object(Self) -> @JavaLang.Object
+pub fn PeriodicWorkRequest_Companion::as_periodic_work_request_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PeriodicWorkRequest_Companion::cast(T) -> Self?
+pub fn PeriodicWorkRequest_Companion::equal(Self, Self) -> Bool
+pub fn PeriodicWorkRequest_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PeriodicWorkRequest_Companion::hash(Self) -> Int32
+pub fn PeriodicWorkRequest_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn PeriodicWorkRequest_Companion::not_equal(Self, Self) -> Bool
+pub fn PeriodicWorkRequest_Companion::output(Self, &@builtin.Logger) -> Unit
+pub fn PeriodicWorkRequest_Companion::static_class_name() -> Bytes?
+pub fn PeriodicWorkRequest_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn PeriodicWorkRequest_Companion::to_repr(Self) -> @debug.Repr
+pub fn PeriodicWorkRequest_Companion::to_string(Self) -> String
+pub impl Eq for PeriodicWorkRequest_Companion
+pub impl Hash for PeriodicWorkRequest_Companion
+pub impl Show for PeriodicWorkRequest_Companion
+pub impl @debug.Debug for PeriodicWorkRequest_Companion
+pub impl IsPeriodicWorkRequest_Companion for PeriodicWorkRequest_Companion
+pub impl @JavaLang.IsObject for PeriodicWorkRequest_Companion
+pub impl @JniRuntime.JavaObject for PeriodicWorkRequest_Companion
+
+pub struct ProgressUpdater(@JniRuntime.JObject)
+pub fn ProgressUpdater::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ProgressUpdater::as_object(Self) -> @JavaLang.Object
+pub fn ProgressUpdater::as_progress_updater(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ProgressUpdater::cast(T) -> Self?
+pub fn ProgressUpdater::equal(Self, Self) -> Bool
+pub fn ProgressUpdater::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ProgressUpdater::hash(Self) -> Int32
+pub fn ProgressUpdater::hash_combine(Self, Hasher) -> Unit
+pub fn ProgressUpdater::implement((@AndroidContent.Context, @JavaUtil.UUID, Data) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JniRuntime.JObject] raise?) -> Self raise @JniRuntime.JniError
+pub fn ProgressUpdater::not_equal(Self, Self) -> Bool
+pub fn ProgressUpdater::output(Self, &@builtin.Logger) -> Unit
+pub fn ProgressUpdater::static_class_name() -> Bytes?
+pub fn ProgressUpdater::tap(Self, (Self) -> Unit) -> Self
+pub fn ProgressUpdater::to_repr(Self) -> @debug.Repr
+pub fn ProgressUpdater::to_string(Self) -> String
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaUtil.IsUUID, T2 : IsData] ProgressUpdater::update_progress(Self, T0, T1, T2) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JavaLang.Void]
+pub impl Eq for ProgressUpdater
+pub impl Hash for ProgressUpdater
+pub impl Show for ProgressUpdater
+pub impl @debug.Debug for ProgressUpdater
+pub impl IsProgressUpdater for ProgressUpdater
+pub impl @JavaLang.IsObject for ProgressUpdater
+pub impl @JniRuntime.JavaObject for ProgressUpdater
+
+pub struct RunnableScheduler(@JniRuntime.JObject)
+pub fn RunnableScheduler::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RunnableScheduler::as_object(Self) -> @JavaLang.Object
+pub fn RunnableScheduler::as_runnable_scheduler(Self) -> Self
+pub fn[T : @JavaLang.IsRunnable] RunnableScheduler::cancel(Self, T) -> Unit
+pub fn[T : @JniRuntime.JavaObject] RunnableScheduler::cast(T) -> Self?
+pub fn RunnableScheduler::equal(Self, Self) -> Bool
+pub fn RunnableScheduler::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RunnableScheduler::hash(Self) -> Int32
+pub fn RunnableScheduler::hash_combine(Self, Hasher) -> Unit
+pub fn RunnableScheduler::not_equal(Self, Self) -> Bool
+pub fn RunnableScheduler::output(Self, &@builtin.Logger) -> Unit
+pub fn[T : @JavaLang.IsRunnable] RunnableScheduler::schedule_with_delay(Self, Int64, T) -> Unit
+pub fn RunnableScheduler::static_class_name() -> Bytes?
+pub fn RunnableScheduler::tap(Self, (Self) -> Unit) -> Self
+pub fn RunnableScheduler::to_repr(Self) -> @debug.Repr
+pub fn RunnableScheduler::to_string(Self) -> String
+pub impl Eq for RunnableScheduler
+pub impl Hash for RunnableScheduler
+pub impl Show for RunnableScheduler
+pub impl @debug.Debug for RunnableScheduler
+pub impl IsRunnableScheduler for RunnableScheduler
+pub impl @JavaLang.IsObject for RunnableScheduler
+pub impl @JniRuntime.JavaObject for RunnableScheduler
+
+pub struct ScheduleEventListener(@JniRuntime.JObject)
+pub fn ScheduleEventListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ScheduleEventListener::as_object(Self) -> @JavaLang.Object
+pub fn ScheduleEventListener::as_schedule_event_listener(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ScheduleEventListener::cast(T) -> Self?
+pub fn ScheduleEventListener::equal(Self, Self) -> Bool
+pub fn ScheduleEventListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ScheduleEventListener::hash(Self) -> Int32
+pub fn ScheduleEventListener::hash_combine(Self, Hasher) -> Unit
+pub fn ScheduleEventListener::not_equal(Self, Self) -> Bool
+pub fn ScheduleEventListener::output(Self, &@builtin.Logger) -> Unit
+pub fn ScheduleEventListener::static_class_name() -> Bytes?
+pub fn ScheduleEventListener::tap(Self, (Self) -> Unit) -> Self
+pub fn ScheduleEventListener::to_repr(Self) -> @debug.Repr
+pub fn ScheduleEventListener::to_string(Self) -> String
+pub impl Eq for ScheduleEventListener
+pub impl Hash for ScheduleEventListener
+pub impl Show for ScheduleEventListener
+pub impl @debug.Debug for ScheduleEventListener
+pub impl IsScheduleEventListener for ScheduleEventListener
+pub impl @JavaLang.IsObject for ScheduleEventListener
+pub impl @JniRuntime.JavaObject for ScheduleEventListener
+
+pub struct StopReason(@JniRuntime.JObject)
+pub fn StopReason::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn StopReason::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StopReason::as_object(Self) -> @JavaLang.Object
+pub fn StopReason::as_stop_reason(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] StopReason::cast(T) -> Self?
+pub fn StopReason::equal(Self, Self) -> Bool
+pub fn StopReason::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StopReason::hash(Self) -> Int32
+pub fn StopReason::hash_combine(Self, Hasher) -> Unit
+pub fn StopReason::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn StopReason::not_equal(Self, Self) -> Bool
+pub fn StopReason::output(Self, &@builtin.Logger) -> Unit
+pub fn StopReason::static_class_name() -> Bytes?
+pub fn StopReason::tap(Self, (Self) -> Unit) -> Self
+pub fn StopReason::to_repr(Self) -> @debug.Repr
+pub fn StopReason::to_string(Self) -> String
+pub impl Eq for StopReason
+pub impl Hash for StopReason
+pub impl Show for StopReason
+pub impl @debug.Debug for StopReason
+pub impl IsStopReason for StopReason
+pub impl @JavaLang.IsObject for StopReason
+pub impl @JavaLangAnnotation.IsAnnotation for StopReason
+pub impl @JniRuntime.JavaObject for StopReason
+
+pub struct SystemClock(@JniRuntime.JObject)
+pub fn SystemClock::as_clock(Self) -> Clock
+pub fn SystemClock::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SystemClock::as_object(Self) -> @JavaLang.Object
+pub fn SystemClock::as_system_clock(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SystemClock::cast(T) -> Self?
+pub fn SystemClock::current_time_millis(Self) -> Int64
+pub fn SystemClock::equal(Self, Self) -> Bool
+pub fn SystemClock::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SystemClock::hash(Self) -> Int32
+pub fn SystemClock::hash_combine(Self, Hasher) -> Unit
+pub fn SystemClock::new() -> Self
+pub fn SystemClock::not_equal(Self, Self) -> Bool
+pub fn SystemClock::output(Self, &@builtin.Logger) -> Unit
+pub fn SystemClock::static_class_name() -> Bytes?
+pub fn SystemClock::tap(Self, (Self) -> Unit) -> Self
+pub fn SystemClock::to_repr(Self) -> @debug.Repr
+pub fn SystemClock::to_string(Self) -> String
+pub impl Eq for SystemClock
+pub impl Hash for SystemClock
+pub impl Show for SystemClock
+pub impl @debug.Debug for SystemClock
+pub impl IsClock for SystemClock
+pub impl IsSystemClock for SystemClock
+pub impl @JavaLang.IsObject for SystemClock
+pub impl @JniRuntime.JavaObject for SystemClock
+
+pub struct Tracer(@JniRuntime.JObject)
+pub fn Tracer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Tracer::as_object(Self) -> @JavaLang.Object
+pub fn Tracer::as_tracer(Self) -> Self
+pub fn Tracer::begin_async_section(Self, String, Int32) -> Unit
+pub fn Tracer::begin_section(Self, String) -> Unit
+pub fn[T : @JniRuntime.JavaObject] Tracer::cast(T) -> Self?
+pub fn Tracer::end_async_section(Self, String, Int32) -> Unit
+pub fn Tracer::end_section(Self) -> Unit
+pub fn Tracer::equal(Self, Self) -> Bool
+pub fn Tracer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Tracer::hash(Self) -> Int32
+pub fn Tracer::hash_combine(Self, Hasher) -> Unit
+pub fn Tracer::is_enabled(Self) -> Bool
+pub fn Tracer::not_equal(Self, Self) -> Bool
+pub fn Tracer::output(Self, &@builtin.Logger) -> Unit
+pub fn Tracer::static_class_name() -> Bytes?
+pub fn Tracer::tap(Self, (Self) -> Unit) -> Self
+pub fn Tracer::to_repr(Self) -> @debug.Repr
+pub fn Tracer::to_string(Self) -> String
+pub impl Eq for Tracer
+pub impl Hash for Tracer
+pub impl Show for Tracer
+pub impl @debug.Debug for Tracer
+pub impl IsTracer for Tracer
+pub impl @JavaLang.IsObject for Tracer
+pub impl @JniRuntime.JavaObject for Tracer
+
+pub struct TracerKt(@JniRuntime.JObject)
+pub fn TracerKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TracerKt::as_object(Self) -> @JavaLang.Object
+pub fn TracerKt::as_tracer_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TracerKt::cast(T) -> Self?
+pub fn TracerKt::equal(Self, Self) -> Bool
+pub fn TracerKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TracerKt::hash(Self) -> Int32
+pub fn TracerKt::hash_combine(Self, Hasher) -> Unit
+pub fn TracerKt::not_equal(Self, Self) -> Bool
+pub fn TracerKt::output(Self, &@builtin.Logger) -> Unit
+pub fn TracerKt::static_class_name() -> Bytes?
+pub fn TracerKt::tap(Self, (Self) -> Unit) -> Self
+pub fn TracerKt::to_repr(Self) -> @debug.Repr
+pub fn TracerKt::to_string(Self) -> String
+pub fn[T0 : IsTracer, T2 : @KotlinJvmFunctions.IsFunction0] TracerKt::traced(T0, String, T2) -> @JavaLang.Object?
+pub impl Eq for TracerKt
+pub impl Hash for TracerKt
+pub impl Show for TracerKt
+pub impl @debug.Debug for TracerKt
+pub impl IsTracerKt for TracerKt
+pub impl @JavaLang.IsObject for TracerKt
+pub impl @JniRuntime.JavaObject for TracerKt
+
+pub struct WorkContinuation(@JniRuntime.JObject)
+pub fn WorkContinuation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkContinuation::as_object(Self) -> @JavaLang.Object
+pub fn WorkContinuation::as_work_continuation(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkContinuation::cast(T) -> Self?
+pub fn[T : @JavaUtil.IsList] WorkContinuation::combine(T) -> Self
+pub fn[T : @JavaUtil.IsList] WorkContinuation::combine_internal(Self, T) -> Self
+pub fn WorkContinuation::enqueue(Self) -> Operation
+pub fn WorkContinuation::equal(Self, Self) -> Bool
+pub fn WorkContinuation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkContinuation::hash(Self) -> Int32
+pub fn WorkContinuation::hash_combine(Self, Hasher) -> Unit
+pub fn WorkContinuation::new() -> Self
+pub fn WorkContinuation::not_equal(Self, Self) -> Bool
+pub fn WorkContinuation::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkContinuation::static_class_name() -> Bytes?
+pub fn WorkContinuation::tap(Self, (Self) -> Unit) -> Self
+pub fn[T : IsOneTimeWorkRequest] WorkContinuation::then(Self, T) -> Self
+pub fn[T : @JavaUtil.IsList] WorkContinuation::then_list(Self, T) -> Self
+pub fn WorkContinuation::to_repr(Self) -> @debug.Repr
+pub fn WorkContinuation::to_string(Self) -> String
+pub fn WorkContinuation::work_infos(Self) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JavaUtil.List[WorkInfo]]
+pub fn WorkContinuation::work_infos_live_data(Self) -> @AndroidxLifecycle.LiveData[@JavaUtil.List[WorkInfo]]
+pub impl Eq for WorkContinuation
+pub impl Hash for WorkContinuation
+pub impl Show for WorkContinuation
+pub impl @debug.Debug for WorkContinuation
+pub impl IsWorkContinuation for WorkContinuation
+pub impl @JavaLang.IsObject for WorkContinuation
+pub impl @JniRuntime.JavaObject for WorkContinuation
+
+pub struct WorkInfo(@JniRuntime.JObject)
+pub fn WorkInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkInfo::as_object(Self) -> @JavaLang.Object
+pub fn WorkInfo::as_work_info(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkInfo::cast(T) -> Self?
+pub fn WorkInfo::constraints(Self) -> Constraints
+pub fn WorkInfo::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] WorkInfo::equals(Self, T?) -> Bool
+pub fn WorkInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkInfo::generation(Self) -> Int32
+pub fn WorkInfo::get_companion() -> WorkInfo_Companion
+pub fn WorkInfo::hash(Self) -> Int32
+pub fn WorkInfo::hash_code(Self) -> Int32
+pub fn WorkInfo::hash_combine(Self, Hasher) -> Unit
+pub fn WorkInfo::id(Self) -> @JavaUtil.UUID
+pub fn WorkInfo::initial_delay_millis(Self) -> Int64
+pub fn[T0 : @JavaUtil.IsUUID, T1 : IsWorkInfo_State, T2 : @JavaUtil.IsSet] WorkInfo::new(T0, T1, T2) -> Self
+pub fn[T0 : @JavaUtil.IsUUID, T1 : IsWorkInfo_State, T2 : @JavaUtil.IsSet, T3 : IsData] WorkInfo::new_data(T0, T1, T2, T3) -> Self
+pub fn[T0 : @JavaUtil.IsUUID, T1 : IsWorkInfo_State, T2 : @JavaUtil.IsSet, T3 : IsData, T4 : IsData] WorkInfo::new_data_data(T0, T1, T2, T3, T4) -> Self
+pub fn[T0 : @JavaUtil.IsUUID, T1 : IsWorkInfo_State, T2 : @JavaUtil.IsSet, T3 : IsData, T4 : IsData] WorkInfo::new_data_data_int(T0, T1, T2, T3, T4, Int32) -> Self
+pub fn[T0 : @JavaUtil.IsUUID, T1 : IsWorkInfo_State, T2 : @JavaUtil.IsSet, T3 : IsData, T4 : IsData] WorkInfo::new_data_data_int_int(T0, T1, T2, T3, T4, Int32, Int32) -> Self
+pub fn[T0 : @JavaUtil.IsUUID, T1 : IsWorkInfo_State, T2 : @JavaUtil.IsSet, T3 : IsData, T4 : IsData, T7 : IsConstraints] WorkInfo::new_data_data_int_int_constraints(T0, T1, T2, T3, T4, Int32, Int32, T7) -> Self
+pub fn[T0 : @JavaUtil.IsUUID, T1 : IsWorkInfo_State, T2 : @JavaUtil.IsSet, T3 : IsData, T4 : IsData, T7 : IsConstraints] WorkInfo::new_data_data_int_int_constraints_long(T0, T1, T2, T3, T4, Int32, Int32, T7, Int64) -> Self
+pub fn[T0 : @JavaUtil.IsUUID, T1 : IsWorkInfo_State, T2 : @JavaUtil.IsSet, T3 : IsData, T4 : IsData, T7 : IsConstraints, T9 : IsWorkInfo_PeriodicityInfo] WorkInfo::new_data_data_int_int_constraints_long_periodicity_info(T0, T1, T2, T3, T4, Int32, Int32, T7, Int64, T9?) -> Self
+pub fn[T0 : @JavaUtil.IsUUID, T1 : IsWorkInfo_State, T2 : @JavaUtil.IsSet, T3 : IsData, T4 : IsData, T7 : IsConstraints, T9 : IsWorkInfo_PeriodicityInfo] WorkInfo::new_data_data_int_int_constraints_long_periodicity_info_long(T0, T1, T2, T3, T4, Int32, Int32, T7, Int64, T9?, Int64) -> Self
+pub fn[T0 : @JavaUtil.IsUUID, T1 : IsWorkInfo_State, T2 : @JavaUtil.IsSet, T3 : IsData, T4 : IsData, T7 : IsConstraints, T9 : IsWorkInfo_PeriodicityInfo] WorkInfo::new_data_data_int_int_constraints_long_periodicity_info_long_int(T0, T1, T2, T3, T4, Int32, Int32, T7, Int64, T9?, Int64, Int32) -> Self
+pub fn[T0 : @JavaUtil.IsUUID, T1 : IsWorkInfo_State, T2 : @JavaUtil.IsSet, T3 : IsData, T4 : IsData, T7 : IsConstraints, T9 : IsWorkInfo_PeriodicityInfo] WorkInfo::new_data_data_int_int_constraints_long_periodicity_info_long_int_string(T0, T1, T2, T3, T4, Int32, Int32, T7, Int64, T9?, Int64, Int32, String?) -> Self
+pub fn WorkInfo::next_schedule_time_millis(Self) -> Int64
+pub fn WorkInfo::not_equal(Self, Self) -> Bool
+pub fn WorkInfo::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkInfo::output_data(Self) -> Data
+pub fn WorkInfo::periodicity_info(Self) -> WorkInfo_PeriodicityInfo?
+pub fn WorkInfo::progress(Self) -> Data
+pub fn WorkInfo::run_attempt_count(Self) -> Int32
+pub fn WorkInfo::state(Self) -> WorkInfo_State
+pub fn WorkInfo::static_class_name() -> Bytes?
+pub fn WorkInfo::stop_reason(Self) -> Int32
+pub fn WorkInfo::tags(Self) -> @JavaUtil.Set[@JavaLang.JString]
+pub fn WorkInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkInfo::to_repr(Self) -> @debug.Repr
+pub fn WorkInfo::to_string(Self) -> String
+pub fn WorkInfo::to_string_(Self) -> String
+pub fn WorkInfo::worker_class_name(Self) -> String?
+pub impl Eq for WorkInfo
+pub impl Hash for WorkInfo
+pub impl Show for WorkInfo
+pub impl @debug.Debug for WorkInfo
+pub impl IsWorkInfo for WorkInfo
+pub impl @JavaLang.IsObject for WorkInfo
+pub impl @JniRuntime.JavaObject for WorkInfo
+
+pub struct WorkInfo_Companion(@JniRuntime.JObject)
+pub fn WorkInfo_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkInfo_Companion::as_object(Self) -> @JavaLang.Object
+pub fn WorkInfo_Companion::as_work_info_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkInfo_Companion::cast(T) -> Self?
+pub fn WorkInfo_Companion::equal(Self, Self) -> Bool
+pub fn WorkInfo_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkInfo_Companion::hash(Self) -> Int32
+pub fn WorkInfo_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn WorkInfo_Companion::not_equal(Self, Self) -> Bool
+pub fn WorkInfo_Companion::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkInfo_Companion::static_class_name() -> Bytes?
+pub fn WorkInfo_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkInfo_Companion::to_repr(Self) -> @debug.Repr
+pub fn WorkInfo_Companion::to_string(Self) -> String
+pub impl Eq for WorkInfo_Companion
+pub impl Hash for WorkInfo_Companion
+pub impl Show for WorkInfo_Companion
+pub impl @debug.Debug for WorkInfo_Companion
+pub impl IsWorkInfo_Companion for WorkInfo_Companion
+pub impl @JavaLang.IsObject for WorkInfo_Companion
+pub impl @JniRuntime.JavaObject for WorkInfo_Companion
+
+pub struct WorkInfo_PeriodicityInfo(@JniRuntime.JObject)
+pub fn WorkInfo_PeriodicityInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkInfo_PeriodicityInfo::as_object(Self) -> @JavaLang.Object
+pub fn WorkInfo_PeriodicityInfo::as_work_info_periodicity_info(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkInfo_PeriodicityInfo::cast(T) -> Self?
+pub fn WorkInfo_PeriodicityInfo::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] WorkInfo_PeriodicityInfo::equals(Self, T?) -> Bool
+pub fn WorkInfo_PeriodicityInfo::flex_interval_millis(Self) -> Int64
+pub fn WorkInfo_PeriodicityInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkInfo_PeriodicityInfo::hash(Self) -> Int32
+pub fn WorkInfo_PeriodicityInfo::hash_code(Self) -> Int32
+pub fn WorkInfo_PeriodicityInfo::hash_combine(Self, Hasher) -> Unit
+pub fn WorkInfo_PeriodicityInfo::new(Int64, Int64) -> Self
+pub fn WorkInfo_PeriodicityInfo::not_equal(Self, Self) -> Bool
+pub fn WorkInfo_PeriodicityInfo::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkInfo_PeriodicityInfo::repeat_interval_millis(Self) -> Int64
+pub fn WorkInfo_PeriodicityInfo::static_class_name() -> Bytes?
+pub fn WorkInfo_PeriodicityInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkInfo_PeriodicityInfo::to_repr(Self) -> @debug.Repr
+pub fn WorkInfo_PeriodicityInfo::to_string(Self) -> String
+pub fn WorkInfo_PeriodicityInfo::to_string_(Self) -> String
+pub impl Eq for WorkInfo_PeriodicityInfo
+pub impl Hash for WorkInfo_PeriodicityInfo
+pub impl Show for WorkInfo_PeriodicityInfo
+pub impl @debug.Debug for WorkInfo_PeriodicityInfo
+pub impl IsWorkInfo_PeriodicityInfo for WorkInfo_PeriodicityInfo
+pub impl @JavaLang.IsObject for WorkInfo_PeriodicityInfo
+pub impl @JniRuntime.JavaObject for WorkInfo_PeriodicityInfo
+
+pub struct WorkInfo_State(@JniRuntime.JObject)
+pub fn WorkInfo_State::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn WorkInfo_State::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn WorkInfo_State::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkInfo_State::as_object(Self) -> @JavaLang.Object
+pub fn WorkInfo_State::as_serializable(Self) -> @JavaIo.Serializable
+pub fn WorkInfo_State::as_work_info_state(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkInfo_State::cast(T) -> Self?
+pub fn WorkInfo_State::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsWorkInfo_State] WorkInfo_State::compare_to(Self, T) -> Int32
+pub fn WorkInfo_State::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn WorkInfo_State::entries() -> @KotlinEnums.EnumEntries[Self]
+pub fn WorkInfo_State::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] WorkInfo_State::equals(Self, T?) -> Bool
+pub fn WorkInfo_State::finalize(Self) -> Unit
+pub fn WorkInfo_State::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkInfo_State::get_blocked() -> Self
+pub fn WorkInfo_State::get_cancelled() -> Self
+pub fn WorkInfo_State::get_enqueued() -> Self
+pub fn WorkInfo_State::get_failed() -> Self
+pub fn WorkInfo_State::get_running() -> Self
+pub fn WorkInfo_State::get_succeeded() -> Self
+pub fn WorkInfo_State::hash(Self) -> Int32
+pub fn WorkInfo_State::hash_code(Self) -> Int32
+pub fn WorkInfo_State::hash_combine(Self, Hasher) -> Unit
+pub fn WorkInfo_State::is_finished(Self) -> Bool
+pub fn WorkInfo_State::name(Self) -> String
+pub fn WorkInfo_State::not_equal(Self, Self) -> Bool
+pub fn WorkInfo_State::ordinal(Self) -> Int32
+pub fn WorkInfo_State::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkInfo_State::static_class_name() -> Bytes?
+pub fn WorkInfo_State::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkInfo_State::to_repr(Self) -> @debug.Repr
+pub fn WorkInfo_State::to_string(Self) -> String
+pub fn WorkInfo_State::to_string_(Self) -> String
+pub fn WorkInfo_State::value_of(String) -> Self?
+pub fn WorkInfo_State::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for WorkInfo_State
+pub impl Hash for WorkInfo_State
+pub impl Show for WorkInfo_State
+pub impl @debug.Debug for WorkInfo_State
+pub impl IsWorkInfo_State for WorkInfo_State
+pub impl @JavaIo.IsSerializable for WorkInfo_State
+pub impl @JavaLang.IsComparable for WorkInfo_State
+pub impl @JavaLang.IsEnum for WorkInfo_State
+pub impl @JavaLang.IsObject for WorkInfo_State
+pub impl @JniRuntime.JavaObject for WorkInfo_State
+
+pub struct WorkManager(@JniRuntime.JObject)
+pub fn WorkManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkManager::as_object(Self) -> @JavaLang.Object
+pub fn WorkManager::as_work_manager(Self) -> Self
+pub fn[T1 : IsExistingWorkPolicy, T2 : IsOneTimeWorkRequest] WorkManager::begin_unique_work(Self, String, T1, T2) -> WorkContinuation
+pub fn[T1 : IsExistingWorkPolicy, T2 : @JavaUtil.IsList] WorkManager::begin_unique_work_list(Self, String, T1, T2) -> WorkContinuation
+pub fn[T : IsOneTimeWorkRequest] WorkManager::begin_with(Self, T) -> WorkContinuation
+pub fn[T : @JavaUtil.IsList] WorkManager::begin_with_list(Self, T) -> WorkContinuation
+pub fn WorkManager::cancel_all_work(Self) -> Operation
+pub fn WorkManager::cancel_all_work_by_tag(Self, String) -> Operation
+pub fn WorkManager::cancel_unique_work(Self, String) -> Operation
+pub fn[T : @JavaUtil.IsUUID] WorkManager::cancel_work_by_id(Self, T) -> Operation
+pub fn[T : @JniRuntime.JavaObject] WorkManager::cast(T) -> Self?
+pub fn WorkManager::configuration(Self) -> Configuration
+pub fn[T : @JavaUtil.IsUUID] WorkManager::create_cancel_pending_intent(Self, T) -> @AndroidApp.PendingIntent
+pub fn[T : IsWorkRequest] WorkManager::enqueue(Self, T) -> Operation
+pub fn[T : @JavaUtil.IsList] WorkManager::enqueue_list(Self, T) -> Operation
+pub fn[T1 : IsExistingPeriodicWorkPolicy, T2 : IsPeriodicWorkRequest] WorkManager::enqueue_unique_periodic_work(Self, String, T1, T2) -> Operation
+pub fn[T1 : IsExistingWorkPolicy, T2 : IsOneTimeWorkRequest] WorkManager::enqueue_unique_work(Self, String, T1, T2) -> Operation
+pub fn[T1 : IsExistingWorkPolicy, T2 : @JavaUtil.IsList] WorkManager::enqueue_unique_work_list(Self, String, T1, T2) -> Operation
+pub fn WorkManager::equal(Self, Self) -> Bool
+pub fn WorkManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkManager::get_companion() -> WorkManager_Companion
+pub fn[T : @AndroidContent.IsContext] WorkManager::get_instance(T) -> Self
+pub fn[T : @JavaUtil.IsUUID] WorkManager::get_work_info_by_id(Self, T) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[WorkInfo]
+pub fn[T : @JavaUtil.IsUUID] WorkManager::get_work_info_by_id_flow(Self, T) -> @KotlinxCoroutinesFlow.Flow[WorkInfo]
+pub fn[T : @JavaUtil.IsUUID] WorkManager::get_work_info_by_id_live_data(Self, T) -> @AndroidxLifecycle.LiveData[WorkInfo]
+pub fn[T : IsWorkQuery] WorkManager::get_work_infos(Self, T) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JavaUtil.List[WorkInfo]]
+pub fn WorkManager::get_work_infos_by_tag(Self, String) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JavaUtil.List[WorkInfo]]
+pub fn WorkManager::get_work_infos_by_tag_flow(Self, String) -> @KotlinxCoroutinesFlow.Flow[@JavaUtil.List[WorkInfo]]
+pub fn WorkManager::get_work_infos_by_tag_live_data(Self, String) -> @AndroidxLifecycle.LiveData[@JavaUtil.List[WorkInfo]]
+pub fn[T : IsWorkQuery] WorkManager::get_work_infos_flow(Self, T) -> @KotlinxCoroutinesFlow.Flow[@JavaUtil.List[WorkInfo]]
+pub fn WorkManager::get_work_infos_for_unique_work(Self, String) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JavaUtil.List[WorkInfo]]
+pub fn WorkManager::get_work_infos_for_unique_work_flow(Self, String) -> @KotlinxCoroutinesFlow.Flow[@JavaUtil.List[WorkInfo]]
+pub fn WorkManager::get_work_infos_for_unique_work_live_data(Self, String) -> @AndroidxLifecycle.LiveData[@JavaUtil.List[WorkInfo]]
+pub fn[T : IsWorkQuery] WorkManager::get_work_infos_live_data(Self, T) -> @AndroidxLifecycle.LiveData[@JavaUtil.List[WorkInfo]]
+pub fn WorkManager::hash(Self) -> Int32
+pub fn WorkManager::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T1 : IsConfiguration] WorkManager::initialize(T0, T1) -> Unit
+pub fn WorkManager::instance() -> Self
+pub fn WorkManager::is_initialized() -> Bool
+pub fn WorkManager::last_cancel_all_time_millis(Self) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JavaLang.Long]
+pub fn WorkManager::last_cancel_all_time_millis_live_data(Self) -> @AndroidxLifecycle.LiveData[@JavaLang.Long]
+pub fn WorkManager::new() -> Self
+pub fn WorkManager::not_equal(Self, Self) -> Bool
+pub fn WorkManager::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkManager::prune_work(Self) -> Operation
+pub fn WorkManager::static_class_name() -> Bytes?
+pub fn WorkManager::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkManager::to_repr(Self) -> @debug.Repr
+pub fn WorkManager::to_string(Self) -> String
+pub fn[T : IsWorkRequest] WorkManager::update_work(Self, T) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[WorkManager_UpdateResult]
+pub impl Eq for WorkManager
+pub impl Hash for WorkManager
+pub impl Show for WorkManager
+pub impl @debug.Debug for WorkManager
+pub impl IsWorkManager for WorkManager
+pub impl @JavaLang.IsObject for WorkManager
+pub impl @JniRuntime.JavaObject for WorkManager
+
+pub struct WorkManagerInitializer(@JniRuntime.JObject)
+pub fn WorkManagerInitializer::as_initializer(Self) -> @AndroidxStartup.Initializer[@JniRuntime.JObject]
+pub fn WorkManagerInitializer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkManagerInitializer::as_object(Self) -> @JavaLang.Object
+pub fn WorkManagerInitializer::as_work_manager_initializer(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkManagerInitializer::cast(T) -> Self?
+pub fn[T : @AndroidContent.IsContext] WorkManagerInitializer::create(Self, T) -> WorkManager
+pub fn WorkManagerInitializer::dependencies(Self) -> @JavaUtil.List[@JavaLang.Class[@AndroidxStartup.Initializer[@JniRuntime.JObject]]]
+pub fn WorkManagerInitializer::equal(Self, Self) -> Bool
+pub fn WorkManagerInitializer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkManagerInitializer::hash(Self) -> Int32
+pub fn WorkManagerInitializer::hash_combine(Self, Hasher) -> Unit
+pub fn WorkManagerInitializer::new() -> Self
+pub fn WorkManagerInitializer::not_equal(Self, Self) -> Bool
+pub fn WorkManagerInitializer::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkManagerInitializer::static_class_name() -> Bytes?
+pub fn WorkManagerInitializer::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkManagerInitializer::to_repr(Self) -> @debug.Repr
+pub fn WorkManagerInitializer::to_string(Self) -> String
+pub impl Eq for WorkManagerInitializer
+pub impl Hash for WorkManagerInitializer
+pub impl Show for WorkManagerInitializer
+pub impl @debug.Debug for WorkManagerInitializer
+pub impl @AndroidxStartup.IsInitializer for WorkManagerInitializer
+pub impl IsWorkManagerInitializer for WorkManagerInitializer
+pub impl @JavaLang.IsObject for WorkManagerInitializer
+pub impl @JniRuntime.JavaObject for WorkManagerInitializer
+
+pub struct WorkManager_Companion(@JniRuntime.JObject)
+pub fn WorkManager_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkManager_Companion::as_object(Self) -> @JavaLang.Object
+pub fn WorkManager_Companion::as_work_manager_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkManager_Companion::cast(T) -> Self?
+pub fn WorkManager_Companion::equal(Self, Self) -> Bool
+pub fn WorkManager_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidContent.IsContext] WorkManager_Companion::get_instance(Self, T) -> WorkManager
+pub fn WorkManager_Companion::hash(Self) -> Int32
+pub fn WorkManager_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T1 : IsConfiguration] WorkManager_Companion::initialize(Self, T0, T1) -> Unit
+pub fn WorkManager_Companion::instance(Self) -> WorkManager
+pub fn WorkManager_Companion::is_initialized(Self) -> Bool
+pub fn WorkManager_Companion::not_equal(Self, Self) -> Bool
+pub fn WorkManager_Companion::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkManager_Companion::static_class_name() -> Bytes?
+pub fn WorkManager_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkManager_Companion::to_repr(Self) -> @debug.Repr
+pub fn WorkManager_Companion::to_string(Self) -> String
+pub impl Eq for WorkManager_Companion
+pub impl Hash for WorkManager_Companion
+pub impl Show for WorkManager_Companion
+pub impl @debug.Debug for WorkManager_Companion
+pub impl IsWorkManager_Companion for WorkManager_Companion
+pub impl @JavaLang.IsObject for WorkManager_Companion
+pub impl @JniRuntime.JavaObject for WorkManager_Companion
+
+pub struct WorkManager_UpdateResult(@JniRuntime.JObject)
+pub fn WorkManager_UpdateResult::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn WorkManager_UpdateResult::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn WorkManager_UpdateResult::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkManager_UpdateResult::as_object(Self) -> @JavaLang.Object
+pub fn WorkManager_UpdateResult::as_serializable(Self) -> @JavaIo.Serializable
+pub fn WorkManager_UpdateResult::as_work_manager_update_result(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkManager_UpdateResult::cast(T) -> Self?
+pub fn WorkManager_UpdateResult::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsWorkManager_UpdateResult] WorkManager_UpdateResult::compare_to(Self, T) -> Int32
+pub fn WorkManager_UpdateResult::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn WorkManager_UpdateResult::entries() -> @KotlinEnums.EnumEntries[Self]
+pub fn WorkManager_UpdateResult::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] WorkManager_UpdateResult::equals(Self, T?) -> Bool
+pub fn WorkManager_UpdateResult::finalize(Self) -> Unit
+pub fn WorkManager_UpdateResult::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkManager_UpdateResult::get_applied_for_next_run() -> Self
+pub fn WorkManager_UpdateResult::get_applied_immediately() -> Self
+pub fn WorkManager_UpdateResult::get_not_applied() -> Self
+pub fn WorkManager_UpdateResult::hash(Self) -> Int32
+pub fn WorkManager_UpdateResult::hash_code(Self) -> Int32
+pub fn WorkManager_UpdateResult::hash_combine(Self, Hasher) -> Unit
+pub fn WorkManager_UpdateResult::name(Self) -> String
+pub fn WorkManager_UpdateResult::not_equal(Self, Self) -> Bool
+pub fn WorkManager_UpdateResult::ordinal(Self) -> Int32
+pub fn WorkManager_UpdateResult::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkManager_UpdateResult::static_class_name() -> Bytes?
+pub fn WorkManager_UpdateResult::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkManager_UpdateResult::to_repr(Self) -> @debug.Repr
+pub fn WorkManager_UpdateResult::to_string(Self) -> String
+pub fn WorkManager_UpdateResult::to_string_(Self) -> String
+pub fn WorkManager_UpdateResult::value_of(String) -> Self?
+pub fn WorkManager_UpdateResult::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for WorkManager_UpdateResult
+pub impl Hash for WorkManager_UpdateResult
+pub impl Show for WorkManager_UpdateResult
+pub impl @debug.Debug for WorkManager_UpdateResult
+pub impl IsWorkManager_UpdateResult for WorkManager_UpdateResult
+pub impl @JavaIo.IsSerializable for WorkManager_UpdateResult
+pub impl @JavaLang.IsComparable for WorkManager_UpdateResult
+pub impl @JavaLang.IsEnum for WorkManager_UpdateResult
+pub impl @JavaLang.IsObject for WorkManager_UpdateResult
+pub impl @JniRuntime.JavaObject for WorkManager_UpdateResult
+
+pub struct WorkQuery(@JniRuntime.JObject)
+pub fn WorkQuery::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkQuery::as_object(Self) -> @JavaLang.Object
+pub fn WorkQuery::as_work_query(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkQuery::cast(T) -> Self?
+pub fn WorkQuery::equal(Self, Self) -> Bool
+pub fn[T : @JavaUtil.IsList] WorkQuery::from_ids(T) -> Self
+pub fn WorkQuery::from_ids_array_uuid(@JniRuntime.JObjectArray[@JavaUtil.UUID]) -> Self
+pub fn WorkQuery::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaUtil.IsList] WorkQuery::from_states(T) -> Self
+pub fn WorkQuery::from_states_array_state(@JniRuntime.JObjectArray[WorkInfo_State]) -> Self
+pub fn[T : @JavaUtil.IsList] WorkQuery::from_tags(T) -> Self
+pub fn WorkQuery::from_tags_array_string(@JniRuntime.JObjectArray[@JavaLang.JString]) -> Self
+pub fn[T : @JavaUtil.IsList] WorkQuery::from_unique_work_names(T) -> Self
+pub fn WorkQuery::from_unique_work_names_array_string(@JniRuntime.JObjectArray[@JavaLang.JString]) -> Self
+pub fn WorkQuery::get_companion() -> WorkQuery_Companion
+pub fn WorkQuery::hash(Self) -> Int32
+pub fn WorkQuery::hash_combine(Self, Hasher) -> Unit
+pub fn WorkQuery::ids(Self) -> @JavaUtil.List[@JavaUtil.UUID]
+pub fn WorkQuery::new() -> Self
+pub fn[T0 : @JavaUtil.IsList, T1 : @JavaUtil.IsList, T2 : @JavaUtil.IsList, T3 : @JavaUtil.IsList] WorkQuery::new_list_list_list_list(T0, T1, T2, T3) -> Self
+pub fn WorkQuery::not_equal(Self, Self) -> Bool
+pub fn WorkQuery::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkQuery::states(Self) -> @JavaUtil.List[WorkInfo_State]
+pub fn WorkQuery::static_class_name() -> Bytes?
+pub fn WorkQuery::tags(Self) -> @JavaUtil.List[@JavaLang.JString]
+pub fn WorkQuery::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkQuery::to_repr(Self) -> @debug.Repr
+pub fn WorkQuery::to_string(Self) -> String
+pub fn WorkQuery::unique_work_names(Self) -> @JavaUtil.List[@JavaLang.JString]
+pub impl Eq for WorkQuery
+pub impl Hash for WorkQuery
+pub impl Show for WorkQuery
+pub impl @debug.Debug for WorkQuery
+pub impl IsWorkQuery for WorkQuery
+pub impl @JavaLang.IsObject for WorkQuery
+pub impl @JniRuntime.JavaObject for WorkQuery
+
+pub struct WorkQuery_Builder(@JniRuntime.JObject)
+pub fn[T : @JavaUtil.IsList] WorkQuery_Builder::add_ids(Self, T) -> Self
+pub fn[T : @JavaUtil.IsList] WorkQuery_Builder::add_states(Self, T) -> Self
+pub fn[T : @JavaUtil.IsList] WorkQuery_Builder::add_tags(Self, T) -> Self
+pub fn[T : @JavaUtil.IsList] WorkQuery_Builder::add_unique_work_names(Self, T) -> Self
+pub fn WorkQuery_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkQuery_Builder::as_object(Self) -> @JavaLang.Object
+pub fn WorkQuery_Builder::as_work_query_builder(Self) -> Self
+pub fn WorkQuery_Builder::build(Self) -> WorkQuery
+pub fn[T : @JniRuntime.JavaObject] WorkQuery_Builder::cast(T) -> Self?
+pub fn WorkQuery_Builder::equal(Self, Self) -> Bool
+pub fn[T : @JavaUtil.IsList] WorkQuery_Builder::from_ids(T) -> Self
+pub fn WorkQuery_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaUtil.IsList] WorkQuery_Builder::from_states(T) -> Self
+pub fn[T : @JavaUtil.IsList] WorkQuery_Builder::from_tags(T) -> Self
+pub fn[T : @JavaUtil.IsList] WorkQuery_Builder::from_unique_work_names(T) -> Self
+pub fn WorkQuery_Builder::get_companion() -> WorkQuery_Builder_Companion
+pub fn WorkQuery_Builder::hash(Self) -> Int32
+pub fn WorkQuery_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn WorkQuery_Builder::not_equal(Self, Self) -> Bool
+pub fn WorkQuery_Builder::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkQuery_Builder::static_class_name() -> Bytes?
+pub fn WorkQuery_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkQuery_Builder::to_repr(Self) -> @debug.Repr
+pub fn WorkQuery_Builder::to_string(Self) -> String
+pub impl Eq for WorkQuery_Builder
+pub impl Hash for WorkQuery_Builder
+pub impl Show for WorkQuery_Builder
+pub impl @debug.Debug for WorkQuery_Builder
+pub impl IsWorkQuery_Builder for WorkQuery_Builder
+pub impl @JavaLang.IsObject for WorkQuery_Builder
+pub impl @JniRuntime.JavaObject for WorkQuery_Builder
+
+pub struct WorkQuery_Builder_Companion(@JniRuntime.JObject)
+pub fn WorkQuery_Builder_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkQuery_Builder_Companion::as_object(Self) -> @JavaLang.Object
+pub fn WorkQuery_Builder_Companion::as_work_query_builder_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkQuery_Builder_Companion::cast(T) -> Self?
+pub fn WorkQuery_Builder_Companion::equal(Self, Self) -> Bool
+pub fn[T : @JavaUtil.IsList] WorkQuery_Builder_Companion::from_ids(Self, T) -> WorkQuery_Builder
+pub fn WorkQuery_Builder_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaUtil.IsList] WorkQuery_Builder_Companion::from_states(Self, T) -> WorkQuery_Builder
+pub fn[T : @JavaUtil.IsList] WorkQuery_Builder_Companion::from_tags(Self, T) -> WorkQuery_Builder
+pub fn[T : @JavaUtil.IsList] WorkQuery_Builder_Companion::from_unique_work_names(Self, T) -> WorkQuery_Builder
+pub fn WorkQuery_Builder_Companion::hash(Self) -> Int32
+pub fn WorkQuery_Builder_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn WorkQuery_Builder_Companion::not_equal(Self, Self) -> Bool
+pub fn WorkQuery_Builder_Companion::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkQuery_Builder_Companion::static_class_name() -> Bytes?
+pub fn WorkQuery_Builder_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkQuery_Builder_Companion::to_repr(Self) -> @debug.Repr
+pub fn WorkQuery_Builder_Companion::to_string(Self) -> String
+pub impl Eq for WorkQuery_Builder_Companion
+pub impl Hash for WorkQuery_Builder_Companion
+pub impl Show for WorkQuery_Builder_Companion
+pub impl @debug.Debug for WorkQuery_Builder_Companion
+pub impl IsWorkQuery_Builder_Companion for WorkQuery_Builder_Companion
+pub impl @JavaLang.IsObject for WorkQuery_Builder_Companion
+pub impl @JniRuntime.JavaObject for WorkQuery_Builder_Companion
+
+pub struct WorkQuery_Companion(@JniRuntime.JObject)
+pub fn WorkQuery_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkQuery_Companion::as_object(Self) -> @JavaLang.Object
+pub fn WorkQuery_Companion::as_work_query_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkQuery_Companion::cast(T) -> Self?
+pub fn WorkQuery_Companion::equal(Self, Self) -> Bool
+pub fn[T : @JavaUtil.IsList] WorkQuery_Companion::from_ids(Self, T) -> WorkQuery
+pub fn WorkQuery_Companion::from_ids_array_uuid(Self, @JniRuntime.JObjectArray[@JavaUtil.UUID]) -> WorkQuery
+pub fn WorkQuery_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaUtil.IsList] WorkQuery_Companion::from_states(Self, T) -> WorkQuery
+pub fn WorkQuery_Companion::from_states_array_state(Self, @JniRuntime.JObjectArray[WorkInfo_State]) -> WorkQuery
+pub fn[T : @JavaUtil.IsList] WorkQuery_Companion::from_tags(Self, T) -> WorkQuery
+pub fn WorkQuery_Companion::from_tags_array_string(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> WorkQuery
+pub fn[T : @JavaUtil.IsList] WorkQuery_Companion::from_unique_work_names(Self, T) -> WorkQuery
+pub fn WorkQuery_Companion::from_unique_work_names_array_string(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> WorkQuery
+pub fn WorkQuery_Companion::hash(Self) -> Int32
+pub fn WorkQuery_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn WorkQuery_Companion::not_equal(Self, Self) -> Bool
+pub fn WorkQuery_Companion::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkQuery_Companion::static_class_name() -> Bytes?
+pub fn WorkQuery_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkQuery_Companion::to_repr(Self) -> @debug.Repr
+pub fn WorkQuery_Companion::to_string(Self) -> String
+pub impl Eq for WorkQuery_Companion
+pub impl Hash for WorkQuery_Companion
+pub impl Show for WorkQuery_Companion
+pub impl @debug.Debug for WorkQuery_Companion
+pub impl IsWorkQuery_Companion for WorkQuery_Companion
+pub impl @JavaLang.IsObject for WorkQuery_Companion
+pub impl @JniRuntime.JavaObject for WorkQuery_Companion
+
+pub struct WorkRequest(@JniRuntime.JObject)
+pub fn WorkRequest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkRequest::as_object(Self) -> @JavaLang.Object
+pub fn WorkRequest::as_work_request(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkRequest::cast(T) -> Self?
+pub fn WorkRequest::equal(Self, Self) -> Bool
+pub fn WorkRequest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkRequest::get_companion() -> WorkRequest_Companion
+pub fn WorkRequest::hash(Self) -> Int32
+pub fn WorkRequest::hash_combine(Self, Hasher) -> Unit
+pub fn WorkRequest::id(Self) -> @JavaUtil.UUID
+pub fn[T0 : @JavaUtil.IsUUID, T1 : @AndroidxWorkImplModel.IsWorkSpec, T2 : @JavaUtil.IsSet] WorkRequest::new(T0, T1, T2) -> Self
+pub fn WorkRequest::not_equal(Self, Self) -> Bool
+pub fn WorkRequest::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkRequest::static_class_name() -> Bytes?
+pub fn WorkRequest::string_id(Self) -> String
+pub fn WorkRequest::tags(Self) -> @JavaUtil.Set[@JavaLang.JString]
+pub fn WorkRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkRequest::to_repr(Self) -> @debug.Repr
+pub fn WorkRequest::to_string(Self) -> String
+pub fn WorkRequest::work_spec(Self) -> @AndroidxWorkImplModel.WorkSpec
+pub impl Eq for WorkRequest
+pub impl Hash for WorkRequest
+pub impl Show for WorkRequest
+pub impl @debug.Debug for WorkRequest
+pub impl IsWorkRequest for WorkRequest
+pub impl @JavaLang.IsObject for WorkRequest
+pub impl @JniRuntime.JavaObject for WorkRequest
+
+pub struct WorkRequest_Builder[B, W](@JniRuntime.JObject)
+pub fn[B : @JniRuntime.JavaObject, W] WorkRequest_Builder::add_tag(Self[B, W], String) -> B
+pub fn[B, W] WorkRequest_Builder::as_jobject(Self[B, W]) -> @JniRuntime.JObject
+pub fn[B, W] WorkRequest_Builder::as_object(Self[B, W]) -> @JavaLang.Object
+pub fn[B, W] WorkRequest_Builder::as_work_request_builder(Self[B, W]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[B, W : @JniRuntime.JavaObject] WorkRequest_Builder::build(Self[B, W]) -> W
+pub fn[T : @JniRuntime.JavaObject, B, W] WorkRequest_Builder::cast(T) -> Self[B, W]?
+pub fn[B, W] WorkRequest_Builder::equal(Self[B, W], Self[B, W]) -> Bool
+pub fn[B, W] WorkRequest_Builder::from_jobject(@JniRuntime.JObject) -> Self[B, W]
+pub fn[B, W] WorkRequest_Builder::hash(Self[B, W]) -> Int32
+pub fn[B, W] WorkRequest_Builder::hash_combine(Self[B, W], Hasher) -> Unit
+pub fn[B : @JniRuntime.JavaObject, W, T : @JavaTime.IsDuration] WorkRequest_Builder::keep_results_for_at_least(Self[B, W], T) -> B
+pub fn[B : @JniRuntime.JavaObject, W, T : @JavaUtilConcurrent.IsTimeUnit] WorkRequest_Builder::keep_results_for_at_least_long_time_unit(Self[B, W], Int64, T) -> B
+pub fn[B, W, T : @JavaLang.IsClass] WorkRequest_Builder::new(T) -> Self[B, W]
+pub fn[B, W] WorkRequest_Builder::not_equal(Self[B, W], Self[B, W]) -> Bool
+pub fn[B, W] WorkRequest_Builder::output(Self[B, W], &@builtin.Logger) -> Unit
+pub fn[B : @JniRuntime.JavaObject, W, T0 : IsBackoffPolicy, T1 : @JavaTime.IsDuration] WorkRequest_Builder::set_backoff_criteria(Self[B, W], T0, T1) -> B
+pub fn[B : @JniRuntime.JavaObject, W, T0 : IsBackoffPolicy, T2 : @JavaUtilConcurrent.IsTimeUnit] WorkRequest_Builder::set_backoff_criteria_long_time_unit(Self[B, W], T0, Int64, T2) -> B
+pub fn[B : @JniRuntime.JavaObject, W] WorkRequest_Builder::set_backoff_for_system_interruptions(Self[B, W]) -> B
+pub fn[B : @JniRuntime.JavaObject, W, T : IsConstraints] WorkRequest_Builder::set_constraints(Self[B, W], T) -> B
+pub fn[B : @JniRuntime.JavaObject, W, T : IsOutOfQuotaPolicy] WorkRequest_Builder::set_expedited(Self[B, W], T) -> B
+pub fn[B : @JniRuntime.JavaObject, W, T : @JavaUtil.IsUUID] WorkRequest_Builder::set_id(Self[B, W], T) -> B
+pub fn[B : @JniRuntime.JavaObject, W, T : @JavaTime.IsDuration] WorkRequest_Builder::set_initial_delay(Self[B, W], T) -> B
+pub fn[B : @JniRuntime.JavaObject, W, T : @JavaUtilConcurrent.IsTimeUnit] WorkRequest_Builder::set_initial_delay_long_time_unit(Self[B, W], Int64, T) -> B
+pub fn[B : @JniRuntime.JavaObject, W] WorkRequest_Builder::set_initial_run_attempt_count(Self[B, W], Int32) -> B
+pub fn[B : @JniRuntime.JavaObject, W, T : IsWorkInfo_State] WorkRequest_Builder::set_initial_state(Self[B, W], T) -> B
+pub fn[B : @JniRuntime.JavaObject, W, T : IsData] WorkRequest_Builder::set_input_data(Self[B, W], T) -> B
+pub fn[B : @JniRuntime.JavaObject, W, T : @JavaUtilConcurrent.IsTimeUnit] WorkRequest_Builder::set_last_enqueue_time(Self[B, W], Int64, T) -> B
+pub fn[B : @JniRuntime.JavaObject, W, T : @JavaUtilConcurrent.IsTimeUnit] WorkRequest_Builder::set_schedule_requested_at(Self[B, W], Int64, T) -> B
+pub fn[B : @JniRuntime.JavaObject, W] WorkRequest_Builder::set_trace_tag(Self[B, W], String) -> B
+pub fn[B, W] WorkRequest_Builder::static_class_name() -> Bytes?
+pub fn[B, W] WorkRequest_Builder::tap(Self[B, W], (Self[B, W]) -> Unit) -> Self[B, W]
+pub fn[B, W] WorkRequest_Builder::to_repr(Self[B, W]) -> @debug.Repr
+pub fn[B, W] WorkRequest_Builder::to_string(Self[B, W]) -> String
+pub impl[B, W] Eq for WorkRequest_Builder[B, W]
+pub impl[B, W] Hash for WorkRequest_Builder[B, W]
+pub impl[B, W] Show for WorkRequest_Builder[B, W]
+pub impl[B, W] @debug.Debug for WorkRequest_Builder[B, W]
+pub impl[B, W] IsWorkRequest_Builder for WorkRequest_Builder[B, W]
+pub impl[B, W] @JavaLang.IsObject for WorkRequest_Builder[B, W]
+pub impl[B, W] @JniRuntime.JavaObject for WorkRequest_Builder[B, W]
+
+pub struct WorkRequest_Companion(@JniRuntime.JObject)
+pub fn WorkRequest_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkRequest_Companion::as_object(Self) -> @JavaLang.Object
+pub fn WorkRequest_Companion::as_work_request_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkRequest_Companion::cast(T) -> Self?
+pub fn WorkRequest_Companion::equal(Self, Self) -> Bool
+pub fn WorkRequest_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkRequest_Companion::hash(Self) -> Int32
+pub fn WorkRequest_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn WorkRequest_Companion::not_equal(Self, Self) -> Bool
+pub fn WorkRequest_Companion::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkRequest_Companion::static_class_name() -> Bytes?
+pub fn WorkRequest_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkRequest_Companion::to_repr(Self) -> @debug.Repr
+pub fn WorkRequest_Companion::to_string(Self) -> String
+pub impl Eq for WorkRequest_Companion
+pub impl Hash for WorkRequest_Companion
+pub impl Show for WorkRequest_Companion
+pub impl @debug.Debug for WorkRequest_Companion
+pub impl IsWorkRequest_Companion for WorkRequest_Companion
+pub impl @JavaLang.IsObject for WorkRequest_Companion
+pub impl @JniRuntime.JavaObject for WorkRequest_Companion
+
+pub struct Worker(@JniRuntime.JObject)
+pub fn Worker::application_context(Self) -> @AndroidContent.Context
+pub fn Worker::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Worker::as_listenable_worker(Self) -> ListenableWorker
+pub fn Worker::as_object(Self) -> @JavaLang.Object
+pub fn Worker::as_worker(Self) -> Self
+pub fn Worker::background_executor(Self) -> @JavaUtilConcurrent.Executor
+pub fn[T : @JniRuntime.JavaObject] Worker::cast(T) -> Self?
+pub fn Worker::do_work(Self) -> ListenableWorker_Result
+pub fn Worker::equal(Self, Self) -> Bool
+pub fn Worker::foreground_info(Self) -> ForegroundInfo
+pub fn Worker::foreground_info_async(Self) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[ForegroundInfo]
+pub fn Worker::from_impl(&WorkerImpl, @AndroidContent.Context, WorkerParameters) -> Self raise @JniRuntime.JniError
+pub fn Worker::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Worker::hash(Self) -> Int32
+pub fn Worker::hash_combine(Self, Hasher) -> Unit
+pub fn Worker::id(Self) -> @JavaUtil.UUID
+pub fn Worker::impl_class_name() -> String
+pub fn Worker::input_data(Self) -> Data
+pub fn Worker::is_stopped(Self) -> Bool
+pub fn Worker::is_used(Self) -> Bool
+pub fn Worker::network(Self) -> @AndroidNet.Network?
+pub fn[T0 : @AndroidContent.IsContext, T1 : IsWorkerParameters] Worker::new(T0, T1) -> Self
+pub fn Worker::not_equal(Self, Self) -> Bool
+pub fn Worker::on_stopped(Self) -> Unit
+pub fn Worker::output(Self, &@builtin.Logger) -> Unit
+pub fn Worker::register_impl_factory((Self) -> &WorkerImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn Worker::replace_impl_factory((Self) -> &WorkerImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn Worker::run_attempt_count(Self) -> Int32
+pub fn[T : IsForegroundInfo] Worker::set_foreground_async(Self, T) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JavaLang.Void]
+pub fn[T : IsData] Worker::set_progress_async(Self, T) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JavaLang.Void]
+pub fn Worker::set_used(Self) -> Unit
+pub fn Worker::start_work(Self) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[ListenableWorker_Result]
+pub fn Worker::static_class_name() -> Bytes?
+pub fn Worker::stop(Self, Int32) -> Unit
+pub fn Worker::stop_reason(Self) -> Int32
+pub fn Worker::tags(Self) -> @JavaUtil.Set[@JavaLang.JString]
+pub fn Worker::tap(Self, (Self) -> Unit) -> Self
+pub fn Worker::task_executor(Self) -> @AndroidxWorkImplUtilsTaskexecutor.TaskExecutor
+pub fn Worker::to_repr(Self) -> @debug.Repr
+pub fn Worker::to_string(Self) -> String
+pub fn Worker::triggered_content_authorities(Self) -> @JavaUtil.List[@JavaLang.JString]
+pub fn Worker::triggered_content_uris(Self) -> @JavaUtil.List[@AndroidNet.Uri]
+pub fn Worker::worker_factory(Self) -> WorkerFactory
+pub impl Eq for Worker
+pub impl Hash for Worker
+pub impl Show for Worker
+pub impl @debug.Debug for Worker
+pub impl IsListenableWorker for Worker
+pub impl IsWorker for Worker
+pub impl @JavaLang.IsObject for Worker
+pub impl @JniRuntime.JavaObject for Worker
+
+pub struct WorkerExceptionInfo(@JniRuntime.JObject)
+pub fn WorkerExceptionInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkerExceptionInfo::as_object(Self) -> @JavaLang.Object
+pub fn WorkerExceptionInfo::as_worker_exception_info(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkerExceptionInfo::cast(T) -> Self?
+pub fn WorkerExceptionInfo::equal(Self, Self) -> Bool
+pub fn WorkerExceptionInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkerExceptionInfo::hash(Self) -> Int32
+pub fn WorkerExceptionInfo::hash_combine(Self, Hasher) -> Unit
+pub fn[T1 : IsWorkerParameters, T2 : @JavaLang.IsThrowable] WorkerExceptionInfo::new(String, T1, T2) -> Self
+pub fn WorkerExceptionInfo::not_equal(Self, Self) -> Bool
+pub fn WorkerExceptionInfo::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkerExceptionInfo::static_class_name() -> Bytes?
+pub fn WorkerExceptionInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkerExceptionInfo::throwable(Self) -> @JavaLang.Throwable
+pub fn WorkerExceptionInfo::to_repr(Self) -> @debug.Repr
+pub fn WorkerExceptionInfo::to_string(Self) -> String
+pub fn WorkerExceptionInfo::worker_class_name(Self) -> String
+pub fn WorkerExceptionInfo::worker_parameters(Self) -> WorkerParameters
+pub impl Eq for WorkerExceptionInfo
+pub impl Hash for WorkerExceptionInfo
+pub impl Show for WorkerExceptionInfo
+pub impl @debug.Debug for WorkerExceptionInfo
+pub impl IsWorkerExceptionInfo for WorkerExceptionInfo
+pub impl @JavaLang.IsObject for WorkerExceptionInfo
+pub impl @JniRuntime.JavaObject for WorkerExceptionInfo
+
+pub struct WorkerFactory(@JniRuntime.JObject)
+pub fn WorkerFactory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkerFactory::as_object(Self) -> @JavaLang.Object
+pub fn WorkerFactory::as_worker_factory(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkerFactory::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T2 : IsWorkerParameters] WorkerFactory::create_worker(Self, T0, String, T2) -> ListenableWorker?
+pub fn[T0 : @AndroidContent.IsContext, T2 : IsWorkerParameters] WorkerFactory::create_worker_with_default_fallback(Self, T0, String, T2) -> ListenableWorker
+pub fn WorkerFactory::equal(Self, Self) -> Bool
+pub fn WorkerFactory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkerFactory::hash(Self) -> Int32
+pub fn WorkerFactory::hash_combine(Self, Hasher) -> Unit
+pub fn WorkerFactory::new() -> Self
+pub fn WorkerFactory::not_equal(Self, Self) -> Bool
+pub fn WorkerFactory::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkerFactory::static_class_name() -> Bytes?
+pub fn WorkerFactory::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkerFactory::to_repr(Self) -> @debug.Repr
+pub fn WorkerFactory::to_string(Self) -> String
+pub impl Eq for WorkerFactory
+pub impl Hash for WorkerFactory
+pub impl Show for WorkerFactory
+pub impl @debug.Debug for WorkerFactory
+pub impl IsWorkerFactory for WorkerFactory
+pub impl @JavaLang.IsObject for WorkerFactory
+pub impl @JniRuntime.JavaObject for WorkerFactory
+
+pub struct WorkerFactoryKt(@JniRuntime.JObject)
+pub fn WorkerFactoryKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkerFactoryKt::as_object(Self) -> @JavaLang.Object
+pub fn WorkerFactoryKt::as_worker_factory_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkerFactoryKt::cast(T) -> Self?
+pub fn WorkerFactoryKt::equal(Self, Self) -> Bool
+pub fn WorkerFactoryKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkerFactoryKt::hash(Self) -> Int32
+pub fn WorkerFactoryKt::hash_combine(Self, Hasher) -> Unit
+pub fn WorkerFactoryKt::not_equal(Self, Self) -> Bool
+pub fn WorkerFactoryKt::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkerFactoryKt::static_class_name() -> Bytes?
+pub fn WorkerFactoryKt::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkerFactoryKt::to_repr(Self) -> @debug.Repr
+pub fn WorkerFactoryKt::to_string(Self) -> String
+pub impl Eq for WorkerFactoryKt
+pub impl Hash for WorkerFactoryKt
+pub impl Show for WorkerFactoryKt
+pub impl @debug.Debug for WorkerFactoryKt
+pub impl IsWorkerFactoryKt for WorkerFactoryKt
+pub impl @JavaLang.IsObject for WorkerFactoryKt
+pub impl @JniRuntime.JavaObject for WorkerFactoryKt
+
+pub struct WorkerKt(@JniRuntime.JObject)
+pub fn WorkerKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkerKt::as_object(Self) -> @JavaLang.Object
+pub fn WorkerKt::as_worker_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkerKt::cast(T) -> Self?
+pub fn WorkerKt::equal(Self, Self) -> Bool
+pub fn WorkerKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkerKt::hash(Self) -> Int32
+pub fn WorkerKt::hash_combine(Self, Hasher) -> Unit
+pub fn WorkerKt::not_equal(Self, Self) -> Bool
+pub fn WorkerKt::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkerKt::static_class_name() -> Bytes?
+pub fn WorkerKt::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkerKt::to_repr(Self) -> @debug.Repr
+pub fn WorkerKt::to_string(Self) -> String
+pub impl Eq for WorkerKt
+pub impl Hash for WorkerKt
+pub impl Show for WorkerKt
+pub impl @debug.Debug for WorkerKt
+pub impl IsWorkerKt for WorkerKt
+pub impl @JavaLang.IsObject for WorkerKt
+pub impl @JniRuntime.JavaObject for WorkerKt
+
+pub struct WorkerParameters(@JniRuntime.JObject)
+pub fn WorkerParameters::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkerParameters::as_object(Self) -> @JavaLang.Object
+pub fn WorkerParameters::as_worker_parameters(Self) -> Self
+pub fn WorkerParameters::background_executor(Self) -> @JavaUtilConcurrent.Executor
+pub fn[T : @JniRuntime.JavaObject] WorkerParameters::cast(T) -> Self?
+pub fn WorkerParameters::equal(Self, Self) -> Bool
+pub fn WorkerParameters::foreground_updater(Self) -> ForegroundUpdater
+pub fn WorkerParameters::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkerParameters::generation(Self) -> Int32
+pub fn WorkerParameters::hash(Self) -> Int32
+pub fn WorkerParameters::hash_combine(Self, Hasher) -> Unit
+pub fn WorkerParameters::id(Self) -> @JavaUtil.UUID
+pub fn WorkerParameters::input_data(Self) -> Data
+pub fn WorkerParameters::network(Self) -> @AndroidNet.Network?
+pub fn[T0 : @JavaUtil.IsUUID, T1 : IsData, T2 : @JavaUtil.IsCollection, T3 : IsWorkerParameters_RuntimeExtras, T6 : @JavaUtilConcurrent.IsExecutor, T7 : @KotlinCoroutines.IsCoroutineContext, T8 : @AndroidxWorkImplUtilsTaskexecutor.IsTaskExecutor, T9 : IsWorkerFactory, T10 : IsProgressUpdater, T11 : IsForegroundUpdater] WorkerParameters::new(T0, T1, T2, T3, Int32, Int32, T6, T7, T8, T9, T10, T11) -> Self
+pub fn WorkerParameters::not_equal(Self, Self) -> Bool
+pub fn WorkerParameters::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkerParameters::progress_updater(Self) -> ProgressUpdater
+pub fn WorkerParameters::run_attempt_count(Self) -> Int32
+pub fn WorkerParameters::runtime_extras(Self) -> WorkerParameters_RuntimeExtras
+pub fn WorkerParameters::static_class_name() -> Bytes?
+pub fn WorkerParameters::tags(Self) -> @JavaUtil.Set[@JavaLang.JString]
+pub fn WorkerParameters::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkerParameters::task_executor(Self) -> @AndroidxWorkImplUtilsTaskexecutor.TaskExecutor
+pub fn WorkerParameters::to_repr(Self) -> @debug.Repr
+pub fn WorkerParameters::to_string(Self) -> String
+pub fn WorkerParameters::triggered_content_authorities(Self) -> @JavaUtil.List[@JavaLang.JString]
+pub fn WorkerParameters::triggered_content_uris(Self) -> @JavaUtil.List[@AndroidNet.Uri]
+pub fn WorkerParameters::worker_context(Self) -> @KotlinCoroutines.CoroutineContext
+pub fn WorkerParameters::worker_factory(Self) -> WorkerFactory
+pub impl Eq for WorkerParameters
+pub impl Hash for WorkerParameters
+pub impl Show for WorkerParameters
+pub impl @debug.Debug for WorkerParameters
+pub impl IsWorkerParameters for WorkerParameters
+pub impl @JavaLang.IsObject for WorkerParameters
+pub impl @JniRuntime.JavaObject for WorkerParameters
+
+pub struct WorkerParametersExtensions(@JniRuntime.JObject)
+pub fn WorkerParametersExtensions::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkerParametersExtensions::as_object(Self) -> @JavaLang.Object
+pub fn WorkerParametersExtensions::as_worker_parameters_extensions(Self) -> Self
+pub fn[T1 : @AndroidContent.IsComponentName, T2 : IsData] WorkerParametersExtensions::build_delegated_remote_request_data(String, T1, T2) -> Data
+pub fn[T : @JniRuntime.JavaObject] WorkerParametersExtensions::cast(T) -> Self?
+pub fn WorkerParametersExtensions::equal(Self, Self) -> Bool
+pub fn WorkerParametersExtensions::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkerParametersExtensions::hash(Self) -> Int32
+pub fn WorkerParametersExtensions::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsData] WorkerParametersExtensions::is_remote_work_request(T) -> Bool
+pub fn[T : IsWorkerParameters] WorkerParametersExtensions::is_remote_work_request_worker_parameters(T) -> Bool
+pub fn WorkerParametersExtensions::not_equal(Self, Self) -> Bool
+pub fn WorkerParametersExtensions::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkerParametersExtensions::static_class_name() -> Bytes?
+pub fn WorkerParametersExtensions::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkerParametersExtensions::to_repr(Self) -> @debug.Repr
+pub fn WorkerParametersExtensions::to_string(Self) -> String
+pub fn[T0 : IsWorkerParameters, T2 : @AndroidContent.IsComponentName] WorkerParametersExtensions::using_remote_service(T0, String, T2) -> WorkerParameters
+pub impl Eq for WorkerParametersExtensions
+pub impl Hash for WorkerParametersExtensions
+pub impl Show for WorkerParametersExtensions
+pub impl @debug.Debug for WorkerParametersExtensions
+pub impl IsWorkerParametersExtensions for WorkerParametersExtensions
+pub impl @JavaLang.IsObject for WorkerParametersExtensions
+pub impl @JniRuntime.JavaObject for WorkerParametersExtensions
+
+pub struct WorkerParameters_RuntimeExtras(@JniRuntime.JObject)
+pub fn WorkerParameters_RuntimeExtras::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkerParameters_RuntimeExtras::as_object(Self) -> @JavaLang.Object
+pub fn WorkerParameters_RuntimeExtras::as_worker_parameters_runtime_extras(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WorkerParameters_RuntimeExtras::cast(T) -> Self?
+pub fn WorkerParameters_RuntimeExtras::equal(Self, Self) -> Bool
+pub fn WorkerParameters_RuntimeExtras::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkerParameters_RuntimeExtras::get_network(Self) -> @AndroidNet.Network?
+pub fn WorkerParameters_RuntimeExtras::get_triggered_content_authorities(Self) -> @JavaUtil.List[@JniRuntime.JObject]?
+pub fn WorkerParameters_RuntimeExtras::get_triggered_content_uris(Self) -> @JavaUtil.List[@JniRuntime.JObject]?
+pub fn WorkerParameters_RuntimeExtras::hash(Self) -> Int32
+pub fn WorkerParameters_RuntimeExtras::hash_combine(Self, Hasher) -> Unit
+pub fn WorkerParameters_RuntimeExtras::new() -> Self
+pub fn WorkerParameters_RuntimeExtras::not_equal(Self, Self) -> Bool
+pub fn WorkerParameters_RuntimeExtras::output(Self, &@builtin.Logger) -> Unit
+pub fn WorkerParameters_RuntimeExtras::set_network(Self, @AndroidNet.Network) -> Unit
+pub fn WorkerParameters_RuntimeExtras::set_triggered_content_authorities(Self, @JavaUtil.List[@JniRuntime.JObject]) -> Unit
+pub fn WorkerParameters_RuntimeExtras::set_triggered_content_uris(Self, @JavaUtil.List[@JniRuntime.JObject]) -> Unit
+pub fn WorkerParameters_RuntimeExtras::static_class_name() -> Bytes?
+pub fn WorkerParameters_RuntimeExtras::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkerParameters_RuntimeExtras::to_repr(Self) -> @debug.Repr
+pub fn WorkerParameters_RuntimeExtras::to_string(Self) -> String
+pub impl Eq for WorkerParameters_RuntimeExtras
+pub impl Hash for WorkerParameters_RuntimeExtras
+pub impl Show for WorkerParameters_RuntimeExtras
+pub impl @debug.Debug for WorkerParameters_RuntimeExtras
+pub impl IsWorkerParameters_RuntimeExtras for WorkerParameters_RuntimeExtras
+pub impl @JavaLang.IsObject for WorkerParameters_RuntimeExtras
+pub impl @JniRuntime.JavaObject for WorkerParameters_RuntimeExtras
+
+// Type aliases
+
+// Traits
+pub(open) trait IsArrayCreatingInputMerger {
+  fn as_array_creating_input_merger(Self) -> ArrayCreatingInputMerger
+}
+
+pub(open) trait IsBackoffPolicy {
+  fn as_backoff_policy(Self) -> BackoffPolicy
+}
+
+pub(open) trait IsClock {
+  fn as_clock(Self) -> Clock
+}
+
+pub(open) trait IsConfiguration {
+  fn as_configuration(Self) -> Configuration
+}
+
+pub(open) trait IsConfigurationKt {
+  fn as_configuration_kt(Self) -> ConfigurationKt
+}
+
+pub(open) trait IsConfiguration_Builder {
+  fn as_configuration_builder(Self) -> Configuration_Builder
+}
+
+pub(open) trait IsConfiguration_Companion {
+  fn as_configuration_companion(Self) -> Configuration_Companion
+}
+
+pub(open) trait IsConfiguration_Provider {
+  fn as_configuration_provider(Self) -> Configuration_Provider
+}
+
+pub(open) trait IsConstraints {
+  fn as_constraints(Self) -> Constraints
+}
+
+pub(open) trait IsConstraintsKt {
+  fn as_constraints_kt(Self) -> ConstraintsKt
+}
+
+pub(open) trait IsConstraints_Builder {
+  fn as_constraints_builder(Self) -> Constraints_Builder
+}
+
+pub(open) trait IsConstraints_Companion {
+  fn as_constraints_companion(Self) -> Constraints_Companion
+}
+
+pub(open) trait IsConstraints_ContentUriTrigger {
+  fn as_constraints_content_uri_trigger(Self) -> Constraints_ContentUriTrigger
+}
+
+pub(open) trait IsCoroutineWorker {
+  fn as_coroutine_worker(Self) -> CoroutineWorker
+}
+
+pub(open) trait IsData {
+  fn as_data(Self) -> Data
+}
+
+pub(open) trait IsDataKt {
+  fn as_data_kt(Self) -> DataKt
+}
+
+pub(open) trait IsData_Builder {
+  fn as_data_builder(Self) -> Data_Builder
+}
+
+pub(open) trait IsData_Companion {
+  fn as_data_companion(Self) -> Data_Companion
+}
+
+pub(open) trait IsData_Kt {
+  fn as_data_kt(Self) -> Data_Kt
+}
+
+pub(open) trait IsDefaultWorkerFactory {
+  fn as_default_worker_factory(Self) -> DefaultWorkerFactory
+}
+
+pub(open) trait IsDelegatingWorkerFactory {
+  fn as_delegating_worker_factory(Self) -> DelegatingWorkerFactory
+}
+
+pub(open) trait IsDelegatingWorkerFactoryKt {
+  fn as_delegating_worker_factory_kt(Self) -> DelegatingWorkerFactoryKt
+}
+
+pub(open) trait IsDirectExecutor {
+  fn as_direct_executor(Self) -> DirectExecutor
+}
+
+pub(open) trait IsExecutionEventListener {
+  fn as_execution_event_listener(Self) -> ExecutionEventListener
+}
+
+pub(open) trait IsExistingPeriodicWorkPolicy {
+  fn as_existing_periodic_work_policy(Self) -> ExistingPeriodicWorkPolicy
+}
+
+pub(open) trait IsExistingWorkPolicy {
+  fn as_existing_work_policy(Self) -> ExistingWorkPolicy
+}
+
+pub(open) trait IsExperimentalConfigurationApi {
+  fn as_experimental_configuration_api(Self) -> ExperimentalConfigurationApi
+}
+
+pub(open) trait IsExperimentalEventsApi {
+  fn as_experimental_events_api(Self) -> ExperimentalEventsApi
+}
+
+pub(open) trait IsExperimentalWorkRequestBuilderApi {
+  fn as_experimental_work_request_builder_api(Self) -> ExperimentalWorkRequestBuilderApi
+}
+
+pub(open) trait IsForegroundInfo {
+  fn as_foreground_info(Self) -> ForegroundInfo
+}
+
+pub(open) trait IsForegroundUpdater {
+  fn as_foreground_updater(Self) -> ForegroundUpdater
+}
+
+pub(open) trait IsInputMerger {
+  fn as_input_merger(Self) -> InputMerger
+}
+
+pub(open) trait IsInputMergerFactory {
+  fn as_input_merger_factory(Self) -> InputMergerFactory
+}
+
+pub(open) trait IsInputMergerKt {
+  fn as_input_merger_kt(Self) -> InputMergerKt
+}
+
+pub(open) trait IsListenableFutureKt {
+  fn as_listenable_future_kt(Self) -> ListenableFutureKt
+}
+
+pub(open) trait IsListenableWorker {
+  fn as_listenable_worker(Self) -> ListenableWorker
+}
+
+pub(open) trait IsListenableWorker_Result {
+  fn as_listenable_worker_result(Self) -> ListenableWorker_Result
+}
+
+pub(open) trait IsListenableWorker_Result_Failure {
+  fn as_listenable_worker_result_failure(Self) -> ListenableWorker_Result_Failure
+}
+
+pub(open) trait IsListenableWorker_Result_Retry {
+  fn as_listenable_worker_result_retry(Self) -> ListenableWorker_Result_Retry
+}
+
+pub(open) trait IsListenableWorker_Result_Success {
+  fn as_listenable_worker_result_success(Self) -> ListenableWorker_Result_Success
+}
+
+pub(open) trait IsLogger {
+  fn as_logger(Self) -> Logger
+}
+
+pub(open) trait IsLoggerExtKt {
+  fn as_logger_ext_kt(Self) -> LoggerExtKt
+}
+
+pub(open) trait IsLogger_LogcatLogger {
+  fn as_logger_logcat_logger(Self) -> Logger_LogcatLogger
+}
+
+pub(open) trait IsNetworkType {
+  fn as_network_type(Self) -> NetworkType
+}
+
+pub(open) trait IsNoOpInputMergerFactory {
+  fn as_no_op_input_merger_factory(Self) -> NoOpInputMergerFactory
+}
+
+pub(open) trait IsOneTimeWorkRequest {
+  fn as_one_time_work_request(Self) -> OneTimeWorkRequest
+}
+
+pub(open) trait IsOneTimeWorkRequestKt {
+  fn as_one_time_work_request_kt(Self) -> OneTimeWorkRequestKt
+}
+
+pub(open) trait IsOneTimeWorkRequest_Builder {
+  fn as_one_time_work_request_builder(Self) -> OneTimeWorkRequest_Builder
+}
+
+pub(open) trait IsOneTimeWorkRequest_Companion {
+  fn as_one_time_work_request_companion(Self) -> OneTimeWorkRequest_Companion
+}
+
+pub(open) trait IsOperation {
+  fn as_operation(Self) -> Operation
+}
+
+pub(open) trait IsOperationKt {
+  fn as_operation_kt(Self) -> OperationKt
+}
+
+pub(open) trait IsOperation_State {
+  fn as_operation_state(Self) -> Operation_State
+}
+
+pub(open) trait IsOperation_State_FAILURE {
+  fn as_operation_state_failure(Self) -> Operation_State_FAILURE
+}
+
+pub(open) trait IsOperation_State_IN_PROGRESS {
+  fn as_operation_state_in_progress(Self) -> Operation_State_IN_PROGRESS
+}
+
+pub(open) trait IsOperation_State_SUCCESS {
+  fn as_operation_state_success(Self) -> Operation_State_SUCCESS
+}
+
+pub(open) trait IsOutOfQuotaPolicy {
+  fn as_out_of_quota_policy(Self) -> OutOfQuotaPolicy
+}
+
+pub(open) trait IsOverwritingInputMerger {
+  fn as_overwriting_input_merger(Self) -> OverwritingInputMerger
+}
+
+pub(open) trait IsPeriodicWorkRequest {
+  fn as_periodic_work_request(Self) -> PeriodicWorkRequest
+}
+
+pub(open) trait IsPeriodicWorkRequestKt {
+  fn as_periodic_work_request_kt(Self) -> PeriodicWorkRequestKt
+}
+
+pub(open) trait IsPeriodicWorkRequest_Builder {
+  fn as_periodic_work_request_builder(Self) -> PeriodicWorkRequest_Builder
+}
+
+pub(open) trait IsPeriodicWorkRequest_Companion {
+  fn as_periodic_work_request_companion(Self) -> PeriodicWorkRequest_Companion
+}
+
+pub(open) trait IsProgressUpdater {
+  fn as_progress_updater(Self) -> ProgressUpdater
+}
+
+pub(open) trait IsRunnableScheduler {
+  fn as_runnable_scheduler(Self) -> RunnableScheduler
+}
+
+pub(open) trait IsScheduleEventListener {
+  fn as_schedule_event_listener(Self) -> ScheduleEventListener
+}
+
+pub(open) trait IsStopReason {
+  fn as_stop_reason(Self) -> StopReason
+}
+
+pub(open) trait IsSystemClock {
+  fn as_system_clock(Self) -> SystemClock
+}
+
+pub(open) trait IsTracer {
+  fn as_tracer(Self) -> Tracer
+}
+
+pub(open) trait IsTracerKt {
+  fn as_tracer_kt(Self) -> TracerKt
+}
+
+pub(open) trait IsWorkContinuation {
+  fn as_work_continuation(Self) -> WorkContinuation
+}
+
+pub(open) trait IsWorkInfo {
+  fn as_work_info(Self) -> WorkInfo
+}
+
+pub(open) trait IsWorkInfo_Companion {
+  fn as_work_info_companion(Self) -> WorkInfo_Companion
+}
+
+pub(open) trait IsWorkInfo_PeriodicityInfo {
+  fn as_work_info_periodicity_info(Self) -> WorkInfo_PeriodicityInfo
+}
+
+pub(open) trait IsWorkInfo_State {
+  fn as_work_info_state(Self) -> WorkInfo_State
+}
+
+pub(open) trait IsWorkManager {
+  fn as_work_manager(Self) -> WorkManager
+}
+
+pub(open) trait IsWorkManagerInitializer {
+  fn as_work_manager_initializer(Self) -> WorkManagerInitializer
+}
+
+pub(open) trait IsWorkManager_Companion {
+  fn as_work_manager_companion(Self) -> WorkManager_Companion
+}
+
+pub(open) trait IsWorkManager_UpdateResult {
+  fn as_work_manager_update_result(Self) -> WorkManager_UpdateResult
+}
+
+pub(open) trait IsWorkQuery {
+  fn as_work_query(Self) -> WorkQuery
+}
+
+pub(open) trait IsWorkQuery_Builder {
+  fn as_work_query_builder(Self) -> WorkQuery_Builder
+}
+
+pub(open) trait IsWorkQuery_Builder_Companion {
+  fn as_work_query_builder_companion(Self) -> WorkQuery_Builder_Companion
+}
+
+pub(open) trait IsWorkQuery_Companion {
+  fn as_work_query_companion(Self) -> WorkQuery_Companion
+}
+
+pub(open) trait IsWorkRequest {
+  fn as_work_request(Self) -> WorkRequest
+}
+
+pub(open) trait IsWorkRequest_Builder {
+  fn as_work_request_builder(Self) -> WorkRequest_Builder[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsWorkRequest_Companion {
+  fn as_work_request_companion(Self) -> WorkRequest_Companion
+}
+
+pub(open) trait IsWorker {
+  fn as_worker(Self) -> Worker
+}
+
+pub(open) trait IsWorkerExceptionInfo {
+  fn as_worker_exception_info(Self) -> WorkerExceptionInfo
+}
+
+pub(open) trait IsWorkerFactory {
+  fn as_worker_factory(Self) -> WorkerFactory
+}
+
+pub(open) trait IsWorkerFactoryKt {
+  fn as_worker_factory_kt(Self) -> WorkerFactoryKt
+}
+
+pub(open) trait IsWorkerKt {
+  fn as_worker_kt(Self) -> WorkerKt
+}
+
+pub(open) trait IsWorkerParameters {
+  fn as_worker_parameters(Self) -> WorkerParameters
+}
+
+pub(open) trait IsWorkerParametersExtensions {
+  fn as_worker_parameters_extensions(Self) -> WorkerParametersExtensions
+}
+
+pub(open) trait IsWorkerParameters_RuntimeExtras {
+  fn as_worker_parameters_runtime_extras(Self) -> WorkerParameters_RuntimeExtras
+}
+
+pub(open) trait WorkerImpl {
+  fn do_work(Self, Worker) -> ListenableWorker_Result raise
+}

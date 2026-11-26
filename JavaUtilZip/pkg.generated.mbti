@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaUtilZip"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CRC32(@JniRuntime.JObject)
+pub fn CRC32::as_checksum(Self) -> Checksum
+pub fn CRC32::as_crc32(Self) -> Self
+pub fn CRC32::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CRC32::equal(Self, Self) -> Bool
+pub fn CRC32::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CRC32::hash(Self) -> Int32
+pub fn CRC32::hash_combine(Self, Hasher) -> Unit
+pub fn CRC32::not_equal(Self, Self) -> Bool
+pub fn CRC32::output(Self, &Logger) -> Unit
+pub fn CRC32::static_class_name() -> Bytes?
+pub fn CRC32::tap(Self, (Self) -> Unit) -> Self
+pub fn CRC32::to_repr(Self) -> @debug.Repr
+pub fn CRC32::to_string(Self) -> String
+pub impl Eq for CRC32
+pub impl Hash for CRC32
+pub impl Show for CRC32
+pub impl @debug.Debug for CRC32
+pub impl IsCRC32 for CRC32
+pub impl IsChecksum for CRC32
+pub impl @JniRuntime.JavaObject for CRC32
+
+pub struct Checksum(@JniRuntime.JObject)
+pub fn Checksum::as_checksum(Self) -> Self
+pub fn Checksum::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Checksum::equal(Self, Self) -> Bool
+pub fn Checksum::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Checksum::hash(Self) -> Int32
+pub fn Checksum::hash_combine(Self, Hasher) -> Unit
+pub fn Checksum::not_equal(Self, Self) -> Bool
+pub fn Checksum::output(Self, &Logger) -> Unit
+pub fn Checksum::static_class_name() -> Bytes?
+pub fn Checksum::tap(Self, (Self) -> Unit) -> Self
+pub fn Checksum::to_repr(Self) -> @debug.Repr
+pub fn Checksum::to_string(Self) -> String
+pub impl Eq for Checksum
+pub impl Hash for Checksum
+pub impl Show for Checksum
+pub impl @debug.Debug for Checksum
+pub impl IsChecksum for Checksum
+pub impl @JniRuntime.JavaObject for Checksum
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCRC32 {
+  fn as_crc32(Self) -> CRC32
+}
+
+pub(open) trait IsChecksum {
+  fn as_checksum(Self) -> Checksum
+}

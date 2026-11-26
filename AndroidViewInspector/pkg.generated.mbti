@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidViewInspector"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct InspectionCompanion[T](@JniRuntime.JObject)
+pub fn[T] InspectionCompanion::as_inspection_companion(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] InspectionCompanion::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] InspectionCompanion::equal(Self[T], Self[T]) -> Bool
+pub fn[T] InspectionCompanion::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] InspectionCompanion::hash(Self[T]) -> Int32
+pub fn[T] InspectionCompanion::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] InspectionCompanion::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] InspectionCompanion::output(Self[T], &Logger) -> Unit
+pub fn[T] InspectionCompanion::static_class_name() -> Bytes?
+pub fn[T] InspectionCompanion::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] InspectionCompanion::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] InspectionCompanion::to_string(Self[T]) -> String
+pub impl[T] Eq for InspectionCompanion[T]
+pub impl[T] Hash for InspectionCompanion[T]
+pub impl[T] Show for InspectionCompanion[T]
+pub impl[T] @debug.Debug for InspectionCompanion[T]
+pub impl[T] IsInspectionCompanion for InspectionCompanion[T]
+pub impl[T] @JniRuntime.JavaObject for InspectionCompanion[T]
+
+pub struct PropertyMapper(@JniRuntime.JObject)
+pub fn PropertyMapper::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PropertyMapper::as_property_mapper(Self) -> Self
+pub fn PropertyMapper::equal(Self, Self) -> Bool
+pub fn PropertyMapper::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PropertyMapper::hash(Self) -> Int32
+pub fn PropertyMapper::hash_combine(Self, Hasher) -> Unit
+pub fn PropertyMapper::not_equal(Self, Self) -> Bool
+pub fn PropertyMapper::output(Self, &Logger) -> Unit
+pub fn PropertyMapper::static_class_name() -> Bytes?
+pub fn PropertyMapper::tap(Self, (Self) -> Unit) -> Self
+pub fn PropertyMapper::to_repr(Self) -> @debug.Repr
+pub fn PropertyMapper::to_string(Self) -> String
+pub impl Eq for PropertyMapper
+pub impl Hash for PropertyMapper
+pub impl Show for PropertyMapper
+pub impl @debug.Debug for PropertyMapper
+pub impl IsPropertyMapper for PropertyMapper
+pub impl @JniRuntime.JavaObject for PropertyMapper
+
+pub struct PropertyReader(@JniRuntime.JObject)
+pub fn PropertyReader::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PropertyReader::as_property_reader(Self) -> Self
+pub fn PropertyReader::equal(Self, Self) -> Bool
+pub fn PropertyReader::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PropertyReader::hash(Self) -> Int32
+pub fn PropertyReader::hash_combine(Self, Hasher) -> Unit
+pub fn PropertyReader::not_equal(Self, Self) -> Bool
+pub fn PropertyReader::output(Self, &Logger) -> Unit
+pub fn PropertyReader::static_class_name() -> Bytes?
+pub fn PropertyReader::tap(Self, (Self) -> Unit) -> Self
+pub fn PropertyReader::to_repr(Self) -> @debug.Repr
+pub fn PropertyReader::to_string(Self) -> String
+pub impl Eq for PropertyReader
+pub impl Hash for PropertyReader
+pub impl Show for PropertyReader
+pub impl @debug.Debug for PropertyReader
+pub impl IsPropertyReader for PropertyReader
+pub impl @JniRuntime.JavaObject for PropertyReader
+
+// Type aliases
+
+// Traits
+pub(open) trait IsInspectionCompanion {
+  fn as_inspection_companion(Self) -> InspectionCompanion[@JniRuntime.JObject]
+}
+
+pub(open) trait IsPropertyMapper {
+  fn as_property_mapper(Self) -> PropertyMapper
+}
+
+pub(open) trait IsPropertyReader {
+  fn as_property_reader(Self) -> PropertyReader
+}

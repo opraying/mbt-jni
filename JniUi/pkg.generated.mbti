@@ -1,0 +1,67 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JniUi"
+
+import {
+  "moonbitlang/core/ref",
+  "opraying/jni/AndroidApp",
+}
+
+// Values
+pub fn button(String, () -> Unit, key? : String) -> Node
+
+pub fn column(String, ArrayView[Node]) -> Node
+
+pub fn edit(String, (String) -> Unit, key? : String) -> Node
+
+pub fn image(Int32, key? : String) -> Node
+
+pub fn list(Int32, (Int32) -> String, (Int32) -> Node, key_name? : String) -> Node
+
+pub fn mount(@AndroidApp.Activity, Node) -> Mount
+
+pub fn node_key(Node, Int32) -> String
+
+pub fn row(String, ArrayView[Node]) -> Node
+
+pub fn saved_bool(String, @ref.Ref[Bool]) -> Unit
+
+pub fn saved_double(String, @ref.Ref[Double]) -> Unit
+
+pub fn saved_int(String, @ref.Ref[Int32]) -> Unit
+
+pub fn saved_string(String, @ref.Ref[String]) -> Unit
+
+pub fn spacer(Int32, key? : String) -> Node
+
+pub fn text(String, key? : String) -> Node
+
+// Errors
+
+// Types and methods
+type Host
+
+pub struct Mount {
+  activity : @AndroidApp.Activity
+  current : @ref.Ref[Host?]
+}
+pub fn Mount::list_count_at(Self, Int32) -> Int32
+pub fn Mount::rerender(Self, Node) -> Unit
+pub fn Mount::scroll_list(Self, Int32, Int32) -> Unit
+pub fn Mount::unmount(Self) -> Unit
+
+pub struct Node {
+  key : String
+  tag : Int32
+  text : String
+  kids : Array[Node]
+  on_click : (() -> Unit)?
+  on_change : ((String) -> Unit)?
+  count : Int32
+  key_fn : ((Int32) -> String)?
+  row_fn : ((Int32) -> Node)?
+  color : Int32
+}
+
+// Type aliases
+
+// Traits

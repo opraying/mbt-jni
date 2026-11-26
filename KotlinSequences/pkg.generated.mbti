@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/KotlinSequences"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Sequence[T](@JniRuntime.JObject)
+pub fn[T] Sequence::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Sequence::as_sequence(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] Sequence::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Sequence::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Sequence::hash(Self[T]) -> Int32
+pub fn[T] Sequence::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Sequence::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Sequence::output(Self[T], &Logger) -> Unit
+pub fn[T] Sequence::static_class_name() -> Bytes?
+pub fn[T] Sequence::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Sequence::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Sequence::to_string(Self[T]) -> String
+pub impl[T] Eq for Sequence[T]
+pub impl[T] Hash for Sequence[T]
+pub impl[T] Show for Sequence[T]
+pub impl[T] @debug.Debug for Sequence[T]
+pub impl[T] @JniRuntime.JavaObject for Sequence[T]
+pub impl[T] IsSequence for Sequence[T]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsSequence {
+  fn as_sequence(Self) -> Sequence[@JniRuntime.JObject]
+}

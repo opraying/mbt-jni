@@ -1,0 +1,2856 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidTextStyle"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidGraphicsText",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidText",
+  "opraying/jni/AndroidView",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const BulletSpan_STANDARD_GAP_WIDTH : Int32 = 2
+
+pub const DynamicDrawableSpan_ALIGN_BASELINE : Int32 = 1
+
+pub const DynamicDrawableSpan_ALIGN_BOTTOM : Int32 = 0
+
+pub const DynamicDrawableSpan_ALIGN_CENTER : Int32 = 2
+
+pub const EasyEditSpan_EXTRA_TEXT_CHANGED_TYPE : String = "android.text.style.EXTRA_TEXT_CHANGED_TYPE"
+
+pub const EasyEditSpan_TEXT_DELETED : Int32 = 1
+
+pub const EasyEditSpan_TEXT_MODIFIED : Int32 = 2
+
+pub const QuoteSpan_STANDARD_COLOR : Int32 = -16776961
+
+pub const QuoteSpan_STANDARD_GAP_WIDTH_PX : Int32 = 2
+
+pub const QuoteSpan_STANDARD_STRIPE_WIDTH_PX : Int32 = 2
+
+pub const SuggestionSpan_ACTION_SUGGESTION_PICKED : String = "android.text.style.SUGGESTION_PICKED"
+
+pub const SuggestionSpan_FLAG_AUTO_CORRECTION : Int32 = 4
+
+pub const SuggestionSpan_FLAG_EASY_CORRECT : Int32 = 1
+
+pub const SuggestionSpan_FLAG_GRAMMAR_ERROR : Int32 = 8
+
+pub const SuggestionSpan_FLAG_MISSPELLED : Int32 = 2
+
+pub const SuggestionSpan_SUGGESTIONS_MAX_SIZE : Int32 = 5
+
+pub const SuggestionSpan_SUGGESTION_SPAN_PICKED_AFTER : String = "after"
+
+pub const SuggestionSpan_SUGGESTION_SPAN_PICKED_BEFORE : String = "before"
+
+pub const SuggestionSpan_SUGGESTION_SPAN_PICKED_HASHCODE : String = "hashcode"
+
+pub const TtsSpan_ANIMACY_ANIMATE : String = "android.animate"
+
+pub const TtsSpan_ANIMACY_INANIMATE : String = "android.inanimate"
+
+pub const TtsSpan_ARG_ANIMACY : String = "android.arg.animacy"
+
+pub const TtsSpan_ARG_CASE : String = "android.arg.case"
+
+pub const TtsSpan_ARG_COUNTRY_CODE : String = "android.arg.country_code"
+
+pub const TtsSpan_ARG_CURRENCY : String = "android.arg.money"
+
+pub const TtsSpan_ARG_DAY : String = "android.arg.day"
+
+pub const TtsSpan_ARG_DENOMINATOR : String = "android.arg.denominator"
+
+pub const TtsSpan_ARG_DIGITS : String = "android.arg.digits"
+
+pub const TtsSpan_ARG_DOMAIN : String = "android.arg.domain"
+
+pub const TtsSpan_ARG_EXTENSION : String = "android.arg.extension"
+
+pub const TtsSpan_ARG_FRACTIONAL_PART : String = "android.arg.fractional_part"
+
+pub const TtsSpan_ARG_FRAGMENT_ID : String = "android.arg.fragment_id"
+
+pub const TtsSpan_ARG_GENDER : String = "android.arg.gender"
+
+pub const TtsSpan_ARG_HOURS : String = "android.arg.hours"
+
+pub const TtsSpan_ARG_INTEGER_PART : String = "android.arg.integer_part"
+
+pub const TtsSpan_ARG_MINUTES : String = "android.arg.minutes"
+
+pub const TtsSpan_ARG_MONTH : String = "android.arg.month"
+
+pub const TtsSpan_ARG_MULTIPLICITY : String = "android.arg.multiplicity"
+
+pub const TtsSpan_ARG_NUMBER : String = "android.arg.number"
+
+pub const TtsSpan_ARG_NUMBER_PARTS : String = "android.arg.number_parts"
+
+pub const TtsSpan_ARG_NUMERATOR : String = "android.arg.numerator"
+
+pub const TtsSpan_ARG_PASSWORD : String = "android.arg.password"
+
+pub const TtsSpan_ARG_PATH : String = "android.arg.path"
+
+pub const TtsSpan_ARG_PORT : String = "android.arg.port"
+
+pub const TtsSpan_ARG_PROTOCOL : String = "android.arg.protocol"
+
+pub const TtsSpan_ARG_QUANTITY : String = "android.arg.quantity"
+
+pub const TtsSpan_ARG_QUERY_STRING : String = "android.arg.query_string"
+
+pub const TtsSpan_ARG_TEXT : String = "android.arg.text"
+
+pub const TtsSpan_ARG_UNIT : String = "android.arg.unit"
+
+pub const TtsSpan_ARG_USERNAME : String = "android.arg.username"
+
+pub const TtsSpan_ARG_VERBATIM : String = "android.arg.verbatim"
+
+pub const TtsSpan_ARG_WEEKDAY : String = "android.arg.weekday"
+
+pub const TtsSpan_ARG_YEAR : String = "android.arg.year"
+
+pub const TtsSpan_CASE_ABLATIVE : String = "android.ablative"
+
+pub const TtsSpan_CASE_ACCUSATIVE : String = "android.accusative"
+
+pub const TtsSpan_CASE_DATIVE : String = "android.dative"
+
+pub const TtsSpan_CASE_GENITIVE : String = "android.genitive"
+
+pub const TtsSpan_CASE_INSTRUMENTAL : String = "android.instrumental"
+
+pub const TtsSpan_CASE_LOCATIVE : String = "android.locative"
+
+pub const TtsSpan_CASE_NOMINATIVE : String = "android.nominative"
+
+pub const TtsSpan_CASE_VOCATIVE : String = "android.vocative"
+
+pub const TtsSpan_GENDER_FEMALE : String = "android.female"
+
+pub const TtsSpan_GENDER_MALE : String = "android.male"
+
+pub const TtsSpan_GENDER_NEUTRAL : String = "android.neutral"
+
+pub const TtsSpan_MONTH_APRIL : Int32 = 3
+
+pub const TtsSpan_MONTH_AUGUST : Int32 = 7
+
+pub const TtsSpan_MONTH_DECEMBER : Int32 = 11
+
+pub const TtsSpan_MONTH_FEBRUARY : Int32 = 1
+
+pub const TtsSpan_MONTH_JANUARY : Int32 = 0
+
+pub const TtsSpan_MONTH_JULY : Int32 = 6
+
+pub const TtsSpan_MONTH_JUNE : Int32 = 5
+
+pub const TtsSpan_MONTH_MARCH : Int32 = 2
+
+pub const TtsSpan_MONTH_MAY : Int32 = 4
+
+pub const TtsSpan_MONTH_NOVEMBER : Int32 = 10
+
+pub const TtsSpan_MONTH_OCTOBER : Int32 = 9
+
+pub const TtsSpan_MONTH_SEPTEMBER : Int32 = 8
+
+pub const TtsSpan_MULTIPLICITY_DUAL : String = "android.dual"
+
+pub const TtsSpan_MULTIPLICITY_PLURAL : String = "android.plural"
+
+pub const TtsSpan_MULTIPLICITY_SINGLE : String = "android.single"
+
+pub const TtsSpan_TYPE_CARDINAL : String = "android.type.cardinal"
+
+pub const TtsSpan_TYPE_DATE : String = "android.type.date"
+
+pub const TtsSpan_TYPE_DECIMAL : String = "android.type.decimal"
+
+pub const TtsSpan_TYPE_DIGITS : String = "android.type.digits"
+
+pub const TtsSpan_TYPE_ELECTRONIC : String = "android.type.electronic"
+
+pub const TtsSpan_TYPE_FRACTION : String = "android.type.fraction"
+
+pub const TtsSpan_TYPE_MEASURE : String = "android.type.measure"
+
+pub const TtsSpan_TYPE_MONEY : String = "android.type.money"
+
+pub const TtsSpan_TYPE_ORDINAL : String = "android.type.ordinal"
+
+pub const TtsSpan_TYPE_TELEPHONE : String = "android.type.telephone"
+
+pub const TtsSpan_TYPE_TEXT : String = "android.type.text"
+
+pub const TtsSpan_TYPE_TIME : String = "android.type.time"
+
+pub const TtsSpan_TYPE_VERBATIM : String = "android.type.verbatim"
+
+pub const TtsSpan_WEEKDAY_FRIDAY : Int32 = 6
+
+pub const TtsSpan_WEEKDAY_MONDAY : Int32 = 2
+
+pub const TtsSpan_WEEKDAY_SATURDAY : Int32 = 7
+
+pub const TtsSpan_WEEKDAY_SUNDAY : Int32 = 1
+
+pub const TtsSpan_WEEKDAY_THURSDAY : Int32 = 5
+
+pub const TtsSpan_WEEKDAY_TUESDAY : Int32 = 3
+
+pub const TtsSpan_WEEKDAY_WEDNESDAY : Int32 = 4
+
+// Errors
+
+// Types and methods
+pub struct AbsoluteSizeSpan(@JniRuntime.JObject)
+pub fn AbsoluteSizeSpan::as_absolute_size_span(Self) -> Self
+pub fn AbsoluteSizeSpan::as_character_style(Self) -> CharacterStyle
+pub fn AbsoluteSizeSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AbsoluteSizeSpan::as_metric_affecting_span(Self) -> MetricAffectingSpan
+pub fn AbsoluteSizeSpan::as_object(Self) -> @JavaLang.Object
+pub fn AbsoluteSizeSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn AbsoluteSizeSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn AbsoluteSizeSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn AbsoluteSizeSpan::as_update_layout(Self) -> UpdateLayout
+pub fn[T : @JniRuntime.JavaObject] AbsoluteSizeSpan::cast(T) -> Self?
+pub fn AbsoluteSizeSpan::describe_contents(Self) -> Int32
+pub fn AbsoluteSizeSpan::dip(Self) -> Bool
+pub fn AbsoluteSizeSpan::equal(Self, Self) -> Bool
+pub fn AbsoluteSizeSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AbsoluteSizeSpan::hash(Self) -> Int32
+pub fn AbsoluteSizeSpan::hash_combine(Self, Hasher) -> Unit
+pub fn AbsoluteSizeSpan::new(Int32) -> Self
+pub fn AbsoluteSizeSpan::new_bool(Int32, Bool) -> Self
+pub fn[T : @AndroidOs.IsParcel] AbsoluteSizeSpan::new_parcel(T) -> Self
+pub fn AbsoluteSizeSpan::not_equal(Self, Self) -> Bool
+pub fn AbsoluteSizeSpan::output(Self, &Logger) -> Unit
+pub fn AbsoluteSizeSpan::size(Self) -> Int32
+pub fn AbsoluteSizeSpan::span_type_id(Self) -> Int32
+pub fn AbsoluteSizeSpan::static_class_name() -> Bytes?
+pub fn AbsoluteSizeSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn AbsoluteSizeSpan::to_repr(Self) -> @debug.Repr
+pub fn AbsoluteSizeSpan::to_string(Self) -> String
+pub fn AbsoluteSizeSpan::to_string_(Self) -> String?
+pub fn AbsoluteSizeSpan::underlying(Self) -> MetricAffectingSpan?
+pub fn[T : @AndroidText.IsTextPaint] AbsoluteSizeSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidText.IsTextPaint] AbsoluteSizeSpan::update_measure_state(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsParcel] AbsoluteSizeSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for AbsoluteSizeSpan
+pub impl Hash for AbsoluteSizeSpan
+pub impl Show for AbsoluteSizeSpan
+pub impl @debug.Debug for AbsoluteSizeSpan
+pub impl @AndroidOs.IsParcelable for AbsoluteSizeSpan
+pub impl @AndroidText.IsParcelableSpan for AbsoluteSizeSpan
+pub impl IsAbsoluteSizeSpan for AbsoluteSizeSpan
+pub impl IsCharacterStyle for AbsoluteSizeSpan
+pub impl IsMetricAffectingSpan for AbsoluteSizeSpan
+pub impl IsUpdateAppearance for AbsoluteSizeSpan
+pub impl IsUpdateLayout for AbsoluteSizeSpan
+pub impl @JavaLang.IsObject for AbsoluteSizeSpan
+pub impl @JniRuntime.JavaObject for AbsoluteSizeSpan
+
+pub struct AlignmentSpan(@JniRuntime.JObject)
+pub fn AlignmentSpan::alignment(Self) -> @AndroidText.Layout_Alignment?
+pub fn AlignmentSpan::as_alignment_span(Self) -> Self
+pub fn AlignmentSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AlignmentSpan::as_object(Self) -> @JavaLang.Object
+pub fn AlignmentSpan::as_paragraph_style(Self) -> ParagraphStyle
+pub fn[T : @JniRuntime.JavaObject] AlignmentSpan::cast(T) -> Self?
+pub fn AlignmentSpan::equal(Self, Self) -> Bool
+pub fn AlignmentSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AlignmentSpan::hash(Self) -> Int32
+pub fn AlignmentSpan::hash_combine(Self, Hasher) -> Unit
+pub fn AlignmentSpan::implement(() -> @AndroidText.Layout_Alignment? raise?) -> Self raise @JniRuntime.JniError
+pub fn AlignmentSpan::not_equal(Self, Self) -> Bool
+pub fn AlignmentSpan::output(Self, &Logger) -> Unit
+pub fn AlignmentSpan::static_class_name() -> Bytes?
+pub fn AlignmentSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn AlignmentSpan::to_repr(Self) -> @debug.Repr
+pub fn AlignmentSpan::to_string(Self) -> String
+pub impl Eq for AlignmentSpan
+pub impl Hash for AlignmentSpan
+pub impl Show for AlignmentSpan
+pub impl @debug.Debug for AlignmentSpan
+pub impl IsAlignmentSpan for AlignmentSpan
+pub impl IsParagraphStyle for AlignmentSpan
+pub impl @JavaLang.IsObject for AlignmentSpan
+pub impl @JniRuntime.JavaObject for AlignmentSpan
+
+pub struct AlignmentSpan_Standard(@JniRuntime.JObject)
+pub fn AlignmentSpan_Standard::alignment(Self) -> @AndroidText.Layout_Alignment?
+pub fn AlignmentSpan_Standard::as_alignment_span(Self) -> AlignmentSpan
+pub fn AlignmentSpan_Standard::as_alignment_span_standard(Self) -> Self
+pub fn AlignmentSpan_Standard::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AlignmentSpan_Standard::as_object(Self) -> @JavaLang.Object
+pub fn AlignmentSpan_Standard::as_paragraph_style(Self) -> ParagraphStyle
+pub fn AlignmentSpan_Standard::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn AlignmentSpan_Standard::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn[T : @JniRuntime.JavaObject] AlignmentSpan_Standard::cast(T) -> Self?
+pub fn AlignmentSpan_Standard::describe_contents(Self) -> Int32
+pub fn AlignmentSpan_Standard::equal(Self, Self) -> Bool
+pub fn AlignmentSpan_Standard::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AlignmentSpan_Standard::hash(Self) -> Int32
+pub fn AlignmentSpan_Standard::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidText.IsLayout_Alignment] AlignmentSpan_Standard::new(T) -> Self
+pub fn[T : @AndroidOs.IsParcel] AlignmentSpan_Standard::new_parcel(T) -> Self
+pub fn AlignmentSpan_Standard::not_equal(Self, Self) -> Bool
+pub fn AlignmentSpan_Standard::output(Self, &Logger) -> Unit
+pub fn AlignmentSpan_Standard::span_type_id(Self) -> Int32
+pub fn AlignmentSpan_Standard::static_class_name() -> Bytes?
+pub fn AlignmentSpan_Standard::tap(Self, (Self) -> Unit) -> Self
+pub fn AlignmentSpan_Standard::to_repr(Self) -> @debug.Repr
+pub fn AlignmentSpan_Standard::to_string(Self) -> String
+pub fn AlignmentSpan_Standard::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] AlignmentSpan_Standard::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for AlignmentSpan_Standard
+pub impl Hash for AlignmentSpan_Standard
+pub impl Show for AlignmentSpan_Standard
+pub impl @debug.Debug for AlignmentSpan_Standard
+pub impl @AndroidOs.IsParcelable for AlignmentSpan_Standard
+pub impl @AndroidText.IsParcelableSpan for AlignmentSpan_Standard
+pub impl IsAlignmentSpan for AlignmentSpan_Standard
+pub impl IsAlignmentSpan_Standard for AlignmentSpan_Standard
+pub impl IsParagraphStyle for AlignmentSpan_Standard
+pub impl @JavaLang.IsObject for AlignmentSpan_Standard
+pub impl @JniRuntime.JavaObject for AlignmentSpan_Standard
+
+pub struct BackgroundColorSpan(@JniRuntime.JObject)
+pub fn BackgroundColorSpan::as_background_color_span(Self) -> Self
+pub fn BackgroundColorSpan::as_character_style(Self) -> CharacterStyle
+pub fn BackgroundColorSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BackgroundColorSpan::as_object(Self) -> @JavaLang.Object
+pub fn BackgroundColorSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn BackgroundColorSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn BackgroundColorSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn BackgroundColorSpan::background_color(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] BackgroundColorSpan::cast(T) -> Self?
+pub fn BackgroundColorSpan::describe_contents(Self) -> Int32
+pub fn BackgroundColorSpan::equal(Self, Self) -> Bool
+pub fn BackgroundColorSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BackgroundColorSpan::hash(Self) -> Int32
+pub fn BackgroundColorSpan::hash_combine(Self, Hasher) -> Unit
+pub fn BackgroundColorSpan::new(Int32) -> Self
+pub fn[T : @AndroidOs.IsParcel] BackgroundColorSpan::new_parcel(T) -> Self
+pub fn BackgroundColorSpan::not_equal(Self, Self) -> Bool
+pub fn BackgroundColorSpan::output(Self, &Logger) -> Unit
+pub fn BackgroundColorSpan::span_type_id(Self) -> Int32
+pub fn BackgroundColorSpan::static_class_name() -> Bytes?
+pub fn BackgroundColorSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn BackgroundColorSpan::to_repr(Self) -> @debug.Repr
+pub fn BackgroundColorSpan::to_string(Self) -> String
+pub fn BackgroundColorSpan::to_string_(Self) -> String?
+pub fn BackgroundColorSpan::underlying(Self) -> CharacterStyle?
+pub fn[T : @AndroidText.IsTextPaint] BackgroundColorSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsParcel] BackgroundColorSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for BackgroundColorSpan
+pub impl Hash for BackgroundColorSpan
+pub impl Show for BackgroundColorSpan
+pub impl @debug.Debug for BackgroundColorSpan
+pub impl @AndroidOs.IsParcelable for BackgroundColorSpan
+pub impl @AndroidText.IsParcelableSpan for BackgroundColorSpan
+pub impl IsBackgroundColorSpan for BackgroundColorSpan
+pub impl IsCharacterStyle for BackgroundColorSpan
+pub impl IsUpdateAppearance for BackgroundColorSpan
+pub impl @JavaLang.IsObject for BackgroundColorSpan
+pub impl @JniRuntime.JavaObject for BackgroundColorSpan
+
+pub struct BulletSpan(@JniRuntime.JObject)
+pub fn BulletSpan::as_bullet_span(Self) -> Self
+pub fn BulletSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BulletSpan::as_leading_margin_span(Self) -> LeadingMarginSpan
+pub fn BulletSpan::as_object(Self) -> @JavaLang.Object
+pub fn BulletSpan::as_paragraph_style(Self) -> ParagraphStyle
+pub fn BulletSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn BulletSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn BulletSpan::bullet_radius(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BulletSpan::bullet_radius_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] BulletSpan::cast(T) -> Self?
+pub fn BulletSpan::color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BulletSpan::color_available() -> Bool
+pub fn BulletSpan::describe_contents(Self) -> Int32
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsPaint, T7 : @JavaLang.ToCharSequence, T11 : @AndroidText.IsLayout] BulletSpan::draw_leading_margin(Self, T0, T1, Int32, Int32, Int32, Int32, Int32, T7, Int32, Int32, Bool, T11?) -> Unit
+pub fn BulletSpan::equal(Self, Self) -> Bool
+pub fn BulletSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BulletSpan::gap_width(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BulletSpan::gap_width_available() -> Bool
+pub fn BulletSpan::get_leading_margin(Self, Bool) -> Int32
+pub fn BulletSpan::hash(Self) -> Int32
+pub fn BulletSpan::hash_combine(Self, Hasher) -> Unit
+pub fn BulletSpan::new() -> Self
+pub fn BulletSpan::new_int(Int32) -> Self
+pub fn BulletSpan::new_int_int(Int32, Int32) -> Self
+pub fn BulletSpan::new_int_int_int(Int32, Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn BulletSpan::new_int_int_int_available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] BulletSpan::new_parcel(T) -> Self
+pub fn BulletSpan::not_equal(Self, Self) -> Bool
+pub fn BulletSpan::output(Self, &Logger) -> Unit
+pub fn BulletSpan::span_type_id(Self) -> Int32
+pub fn BulletSpan::static_class_name() -> Bytes?
+pub fn BulletSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn BulletSpan::to_repr(Self) -> @debug.Repr
+pub fn BulletSpan::to_string(Self) -> String
+pub fn BulletSpan::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] BulletSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for BulletSpan
+pub impl Hash for BulletSpan
+pub impl Show for BulletSpan
+pub impl @debug.Debug for BulletSpan
+pub impl @AndroidOs.IsParcelable for BulletSpan
+pub impl @AndroidText.IsParcelableSpan for BulletSpan
+pub impl IsBulletSpan for BulletSpan
+pub impl IsLeadingMarginSpan for BulletSpan
+pub impl IsParagraphStyle for BulletSpan
+pub impl @JavaLang.IsObject for BulletSpan
+pub impl @JniRuntime.JavaObject for BulletSpan
+
+pub struct CharacterStyle(@JniRuntime.JObject)
+pub fn CharacterStyle::as_character_style(Self) -> Self
+pub fn CharacterStyle::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CharacterStyle::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CharacterStyle::cast(T) -> Self?
+pub fn CharacterStyle::equal(Self, Self) -> Bool
+pub fn CharacterStyle::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CharacterStyle::hash(Self) -> Int32
+pub fn CharacterStyle::hash_combine(Self, Hasher) -> Unit
+pub fn CharacterStyle::new() -> Self
+pub fn CharacterStyle::not_equal(Self, Self) -> Bool
+pub fn CharacterStyle::output(Self, &Logger) -> Unit
+pub fn CharacterStyle::static_class_name() -> Bytes?
+pub fn CharacterStyle::tap(Self, (Self) -> Unit) -> Self
+pub fn CharacterStyle::to_repr(Self) -> @debug.Repr
+pub fn CharacterStyle::to_string(Self) -> String
+pub fn CharacterStyle::underlying(Self) -> Self?
+pub fn[T : @AndroidText.IsTextPaint] CharacterStyle::update_draw_state(Self, T) -> Unit
+pub fn[T : IsCharacterStyle] CharacterStyle::wrap(T) -> Self?
+pub impl Eq for CharacterStyle
+pub impl Hash for CharacterStyle
+pub impl Show for CharacterStyle
+pub impl @debug.Debug for CharacterStyle
+pub impl IsCharacterStyle for CharacterStyle
+pub impl @JavaLang.IsObject for CharacterStyle
+pub impl @JniRuntime.JavaObject for CharacterStyle
+
+pub struct ClickableSpan(@JniRuntime.JObject)
+pub fn ClickableSpan::as_character_style(Self) -> CharacterStyle
+pub fn ClickableSpan::as_clickable_span(Self) -> Self
+pub fn ClickableSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ClickableSpan::as_object(Self) -> @JavaLang.Object
+pub fn ClickableSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn[T : @JniRuntime.JavaObject] ClickableSpan::cast(T) -> Self?
+pub fn ClickableSpan::equal(Self, Self) -> Bool
+pub fn ClickableSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ClickableSpan::hash(Self) -> Int32
+pub fn ClickableSpan::hash_combine(Self, Hasher) -> Unit
+pub fn ClickableSpan::new() -> Self
+pub fn ClickableSpan::not_equal(Self, Self) -> Bool
+pub fn[T : @AndroidView.IsView] ClickableSpan::on_click(Self, T) -> Unit
+pub fn ClickableSpan::output(Self, &Logger) -> Unit
+pub fn ClickableSpan::static_class_name() -> Bytes?
+pub fn ClickableSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn ClickableSpan::to_repr(Self) -> @debug.Repr
+pub fn ClickableSpan::to_string(Self) -> String
+pub fn ClickableSpan::to_string_(Self) -> String?
+pub fn ClickableSpan::underlying(Self) -> CharacterStyle?
+pub fn[T : @AndroidText.IsTextPaint] ClickableSpan::update_draw_state(Self, T) -> Unit
+pub impl Eq for ClickableSpan
+pub impl Hash for ClickableSpan
+pub impl Show for ClickableSpan
+pub impl @debug.Debug for ClickableSpan
+pub impl IsCharacterStyle for ClickableSpan
+pub impl IsClickableSpan for ClickableSpan
+pub impl IsUpdateAppearance for ClickableSpan
+pub impl @JavaLang.IsObject for ClickableSpan
+pub impl @JniRuntime.JavaObject for ClickableSpan
+
+pub struct DrawableMarginSpan(@JniRuntime.JObject)
+pub fn DrawableMarginSpan::as_drawable_margin_span(Self) -> Self
+pub fn DrawableMarginSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DrawableMarginSpan::as_leading_margin_span(Self) -> LeadingMarginSpan
+pub fn DrawableMarginSpan::as_line_height_span(Self) -> LineHeightSpan
+pub fn DrawableMarginSpan::as_object(Self) -> @JavaLang.Object
+pub fn DrawableMarginSpan::as_paragraph_style(Self) -> ParagraphStyle
+pub fn DrawableMarginSpan::as_wrap_together_span(Self) -> WrapTogetherSpan
+pub fn[T : @JniRuntime.JavaObject] DrawableMarginSpan::cast(T) -> Self?
+pub fn[T0 : @JavaLang.ToCharSequence, T5 : @AndroidGraphics.IsPaint_FontMetricsInt] DrawableMarginSpan::choose_height(Self, T0, Int32, Int32, Int32, Int32, T5) -> Unit
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsPaint, T7 : @JavaLang.ToCharSequence, T11 : @AndroidText.IsLayout] DrawableMarginSpan::draw_leading_margin(Self, T0, T1, Int32, Int32, Int32, Int32, Int32, T7, Int32, Int32, Bool, T11) -> Unit
+pub fn DrawableMarginSpan::drawable(Self) -> @AndroidGraphicsDrawable.Drawable raise @JniRuntime.JniError
+pub fn DrawableMarginSpan::drawable_available() -> Bool
+pub fn DrawableMarginSpan::equal(Self, Self) -> Bool
+pub fn DrawableMarginSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DrawableMarginSpan::get_leading_margin(Self, Bool) -> Int32
+pub fn DrawableMarginSpan::hash(Self) -> Int32
+pub fn DrawableMarginSpan::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] DrawableMarginSpan::new(T) -> Self
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] DrawableMarginSpan::new_int(T, Int32) -> Self
+pub fn DrawableMarginSpan::not_equal(Self, Self) -> Bool
+pub fn DrawableMarginSpan::output(Self, &Logger) -> Unit
+pub fn DrawableMarginSpan::padding(Self) -> Int32 raise @JniRuntime.JniError
+pub fn DrawableMarginSpan::padding_available() -> Bool
+pub fn DrawableMarginSpan::static_class_name() -> Bytes?
+pub fn DrawableMarginSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn DrawableMarginSpan::to_repr(Self) -> @debug.Repr
+pub fn DrawableMarginSpan::to_string(Self) -> String
+pub fn DrawableMarginSpan::to_string_(Self) -> String?
+pub impl Eq for DrawableMarginSpan
+pub impl Hash for DrawableMarginSpan
+pub impl Show for DrawableMarginSpan
+pub impl @debug.Debug for DrawableMarginSpan
+pub impl IsDrawableMarginSpan for DrawableMarginSpan
+pub impl IsLeadingMarginSpan for DrawableMarginSpan
+pub impl IsLineHeightSpan for DrawableMarginSpan
+pub impl IsParagraphStyle for DrawableMarginSpan
+pub impl IsWrapTogetherSpan for DrawableMarginSpan
+pub impl @JavaLang.IsObject for DrawableMarginSpan
+pub impl @JniRuntime.JavaObject for DrawableMarginSpan
+
+pub struct DynamicDrawableSpan(@JniRuntime.JObject)
+pub fn DynamicDrawableSpan::as_character_style(Self) -> CharacterStyle
+pub fn DynamicDrawableSpan::as_dynamic_drawable_span(Self) -> Self
+pub fn DynamicDrawableSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DynamicDrawableSpan::as_metric_affecting_span(Self) -> MetricAffectingSpan
+pub fn DynamicDrawableSpan::as_object(Self) -> @JavaLang.Object
+pub fn DynamicDrawableSpan::as_replacement_span(Self) -> ReplacementSpan
+pub fn DynamicDrawableSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn DynamicDrawableSpan::as_update_layout(Self) -> UpdateLayout
+pub fn[T : @JniRuntime.JavaObject] DynamicDrawableSpan::cast(T) -> Self?
+pub fn DynamicDrawableSpan::content_description(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @JavaLang.ToCharSequence, T8 : @AndroidGraphics.IsPaint] DynamicDrawableSpan::draw(Self, T0, T1, Int32, Int32, Float, Int32, Int32, Int32, T8) -> Unit
+pub fn DynamicDrawableSpan::drawable(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn DynamicDrawableSpan::equal(Self, Self) -> Bool
+pub fn DynamicDrawableSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DynamicDrawableSpan::get_m_vertical_alignment(Self) -> Int32
+pub fn[T0 : @AndroidGraphics.IsPaint, T1 : @JavaLang.ToCharSequence, T4 : @AndroidGraphics.IsPaint_FontMetricsInt] DynamicDrawableSpan::get_size(Self, T0, T1, Int32, Int32, T4?) -> Int32
+pub fn DynamicDrawableSpan::hash(Self) -> Int32
+pub fn DynamicDrawableSpan::hash_combine(Self, Hasher) -> Unit
+pub fn DynamicDrawableSpan::new() -> Self
+pub fn DynamicDrawableSpan::new_int(Int32) -> Self
+pub fn DynamicDrawableSpan::not_equal(Self, Self) -> Bool
+pub fn DynamicDrawableSpan::output(Self, &Logger) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] DynamicDrawableSpan::set_content_description(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn DynamicDrawableSpan::static_class_name() -> Bytes?
+pub fn DynamicDrawableSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn DynamicDrawableSpan::to_repr(Self) -> @debug.Repr
+pub fn DynamicDrawableSpan::to_string(Self) -> String
+pub fn DynamicDrawableSpan::to_string_(Self) -> String?
+pub fn DynamicDrawableSpan::underlying(Self) -> MetricAffectingSpan?
+pub fn[T : @AndroidText.IsTextPaint] DynamicDrawableSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidText.IsTextPaint] DynamicDrawableSpan::update_measure_state(Self, T) -> Unit
+pub fn DynamicDrawableSpan::vertical_alignment(Self) -> Int32
+pub impl Eq for DynamicDrawableSpan
+pub impl Hash for DynamicDrawableSpan
+pub impl Show for DynamicDrawableSpan
+pub impl @debug.Debug for DynamicDrawableSpan
+pub impl IsCharacterStyle for DynamicDrawableSpan
+pub impl IsDynamicDrawableSpan for DynamicDrawableSpan
+pub impl IsMetricAffectingSpan for DynamicDrawableSpan
+pub impl IsReplacementSpan for DynamicDrawableSpan
+pub impl IsUpdateAppearance for DynamicDrawableSpan
+pub impl IsUpdateLayout for DynamicDrawableSpan
+pub impl @JavaLang.IsObject for DynamicDrawableSpan
+pub impl @JniRuntime.JavaObject for DynamicDrawableSpan
+
+pub struct EasyEditSpan(@JniRuntime.JObject)
+pub fn EasyEditSpan::as_easy_edit_span(Self) -> Self
+pub fn EasyEditSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EasyEditSpan::as_object(Self) -> @JavaLang.Object
+pub fn EasyEditSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn EasyEditSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn[T : @JniRuntime.JavaObject] EasyEditSpan::cast(T) -> Self?
+pub fn EasyEditSpan::describe_contents(Self) -> Int32
+pub fn EasyEditSpan::equal(Self, Self) -> Bool
+pub fn EasyEditSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EasyEditSpan::hash(Self) -> Int32
+pub fn EasyEditSpan::hash_combine(Self, Hasher) -> Unit
+pub fn EasyEditSpan::new() -> Self
+pub fn[T : @AndroidOs.IsParcel] EasyEditSpan::new_parcel(T) -> Self
+pub fn EasyEditSpan::new_pending_intent(@JniRuntime.JObject) -> Self
+pub fn EasyEditSpan::not_equal(Self, Self) -> Bool
+pub fn EasyEditSpan::output(Self, &Logger) -> Unit
+pub fn EasyEditSpan::span_type_id(Self) -> Int32
+pub fn EasyEditSpan::static_class_name() -> Bytes?
+pub fn EasyEditSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn EasyEditSpan::to_repr(Self) -> @debug.Repr
+pub fn EasyEditSpan::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] EasyEditSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for EasyEditSpan
+pub impl Hash for EasyEditSpan
+pub impl Show for EasyEditSpan
+pub impl @debug.Debug for EasyEditSpan
+pub impl @AndroidOs.IsParcelable for EasyEditSpan
+pub impl @AndroidText.IsParcelableSpan for EasyEditSpan
+pub impl IsEasyEditSpan for EasyEditSpan
+pub impl @JavaLang.IsObject for EasyEditSpan
+pub impl @JniRuntime.JavaObject for EasyEditSpan
+
+pub struct ForegroundColorSpan(@JniRuntime.JObject)
+pub fn ForegroundColorSpan::as_character_style(Self) -> CharacterStyle
+pub fn ForegroundColorSpan::as_foreground_color_span(Self) -> Self
+pub fn ForegroundColorSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ForegroundColorSpan::as_object(Self) -> @JavaLang.Object
+pub fn ForegroundColorSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn ForegroundColorSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn ForegroundColorSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn[T : @JniRuntime.JavaObject] ForegroundColorSpan::cast(T) -> Self?
+pub fn ForegroundColorSpan::describe_contents(Self) -> Int32
+pub fn ForegroundColorSpan::equal(Self, Self) -> Bool
+pub fn ForegroundColorSpan::foreground_color(Self) -> Int32
+pub fn ForegroundColorSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ForegroundColorSpan::hash(Self) -> Int32
+pub fn ForegroundColorSpan::hash_combine(Self, Hasher) -> Unit
+pub fn ForegroundColorSpan::new(Int32) -> Self
+pub fn[T : @AndroidOs.IsParcel] ForegroundColorSpan::new_parcel(T) -> Self
+pub fn ForegroundColorSpan::not_equal(Self, Self) -> Bool
+pub fn ForegroundColorSpan::output(Self, &Logger) -> Unit
+pub fn ForegroundColorSpan::span_type_id(Self) -> Int32
+pub fn ForegroundColorSpan::static_class_name() -> Bytes?
+pub fn ForegroundColorSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn ForegroundColorSpan::to_repr(Self) -> @debug.Repr
+pub fn ForegroundColorSpan::to_string(Self) -> String
+pub fn ForegroundColorSpan::to_string_(Self) -> String?
+pub fn ForegroundColorSpan::underlying(Self) -> CharacterStyle?
+pub fn[T : @AndroidText.IsTextPaint] ForegroundColorSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsParcel] ForegroundColorSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for ForegroundColorSpan
+pub impl Hash for ForegroundColorSpan
+pub impl Show for ForegroundColorSpan
+pub impl @debug.Debug for ForegroundColorSpan
+pub impl @AndroidOs.IsParcelable for ForegroundColorSpan
+pub impl @AndroidText.IsParcelableSpan for ForegroundColorSpan
+pub impl IsCharacterStyle for ForegroundColorSpan
+pub impl IsForegroundColorSpan for ForegroundColorSpan
+pub impl IsUpdateAppearance for ForegroundColorSpan
+pub impl @JavaLang.IsObject for ForegroundColorSpan
+pub impl @JniRuntime.JavaObject for ForegroundColorSpan
+
+pub struct IconMarginSpan(@JniRuntime.JObject)
+pub fn IconMarginSpan::as_icon_margin_span(Self) -> Self
+pub fn IconMarginSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IconMarginSpan::as_leading_margin_span(Self) -> LeadingMarginSpan
+pub fn IconMarginSpan::as_line_height_span(Self) -> LineHeightSpan
+pub fn IconMarginSpan::as_object(Self) -> @JavaLang.Object
+pub fn IconMarginSpan::as_paragraph_style(Self) -> ParagraphStyle
+pub fn IconMarginSpan::as_wrap_together_span(Self) -> WrapTogetherSpan
+pub fn IconMarginSpan::bitmap(Self) -> @AndroidGraphics.Bitmap raise @JniRuntime.JniError
+pub fn IconMarginSpan::bitmap_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] IconMarginSpan::cast(T) -> Self?
+pub fn[T0 : @JavaLang.ToCharSequence, T5 : @AndroidGraphics.IsPaint_FontMetricsInt] IconMarginSpan::choose_height(Self, T0, Int32, Int32, Int32, Int32, T5) -> Unit
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsPaint, T7 : @JavaLang.ToCharSequence, T11 : @AndroidText.IsLayout] IconMarginSpan::draw_leading_margin(Self, T0, T1, Int32, Int32, Int32, Int32, Int32, T7, Int32, Int32, Bool, T11) -> Unit
+pub fn IconMarginSpan::equal(Self, Self) -> Bool
+pub fn IconMarginSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IconMarginSpan::get_leading_margin(Self, Bool) -> Int32
+pub fn IconMarginSpan::hash(Self) -> Int32
+pub fn IconMarginSpan::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidGraphics.IsBitmap] IconMarginSpan::new(T) -> Self
+pub fn[T : @AndroidGraphics.IsBitmap] IconMarginSpan::new_int(T, Int32) -> Self
+pub fn IconMarginSpan::not_equal(Self, Self) -> Bool
+pub fn IconMarginSpan::output(Self, &Logger) -> Unit
+pub fn IconMarginSpan::padding(Self) -> Int32 raise @JniRuntime.JniError
+pub fn IconMarginSpan::padding_available() -> Bool
+pub fn IconMarginSpan::static_class_name() -> Bytes?
+pub fn IconMarginSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn IconMarginSpan::to_repr(Self) -> @debug.Repr
+pub fn IconMarginSpan::to_string(Self) -> String
+pub fn IconMarginSpan::to_string_(Self) -> String?
+pub impl Eq for IconMarginSpan
+pub impl Hash for IconMarginSpan
+pub impl Show for IconMarginSpan
+pub impl @debug.Debug for IconMarginSpan
+pub impl IsIconMarginSpan for IconMarginSpan
+pub impl IsLeadingMarginSpan for IconMarginSpan
+pub impl IsLineHeightSpan for IconMarginSpan
+pub impl IsParagraphStyle for IconMarginSpan
+pub impl IsWrapTogetherSpan for IconMarginSpan
+pub impl @JavaLang.IsObject for IconMarginSpan
+pub impl @JniRuntime.JavaObject for IconMarginSpan
+
+pub struct ImageSpan(@JniRuntime.JObject)
+pub fn ImageSpan::as_character_style(Self) -> CharacterStyle
+pub fn ImageSpan::as_dynamic_drawable_span(Self) -> DynamicDrawableSpan
+pub fn ImageSpan::as_image_span(Self) -> Self
+pub fn ImageSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ImageSpan::as_metric_affecting_span(Self) -> MetricAffectingSpan
+pub fn ImageSpan::as_object(Self) -> @JavaLang.Object
+pub fn ImageSpan::as_replacement_span(Self) -> ReplacementSpan
+pub fn ImageSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn ImageSpan::as_update_layout(Self) -> UpdateLayout
+pub fn[T : @JniRuntime.JavaObject] ImageSpan::cast(T) -> Self?
+pub fn ImageSpan::content_description(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @JavaLang.ToCharSequence, T8 : @AndroidGraphics.IsPaint] ImageSpan::draw(Self, T0, T1, Int32, Int32, Float, Int32, Int32, Int32, T8) -> Unit
+pub fn ImageSpan::drawable(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn ImageSpan::equal(Self, Self) -> Bool
+pub fn ImageSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidGraphics.IsPaint, T1 : @JavaLang.ToCharSequence, T4 : @AndroidGraphics.IsPaint_FontMetricsInt] ImageSpan::get_size(Self, T0, T1, Int32, Int32, T4?) -> Int32
+pub fn ImageSpan::hash(Self) -> Int32
+pub fn ImageSpan::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidGraphics.IsBitmap] ImageSpan::new(T) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidGraphics.IsBitmap] ImageSpan::new_context_bitmap(T0, T1) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidGraphics.IsBitmap] ImageSpan::new_context_bitmap_int(T0, T1, Int32) -> Self
+pub fn[T : @AndroidContent.IsContext] ImageSpan::new_context_int(T, Int32) -> Self
+pub fn[T : @AndroidContent.IsContext] ImageSpan::new_context_int_int(T, Int32, Int32) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] ImageSpan::new_context_uri(T0, T1) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] ImageSpan::new_context_uri_int(T0, T1, Int32) -> Self
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ImageSpan::new_drawable(T) -> Self
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ImageSpan::new_drawable_int(T, Int32) -> Self
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ImageSpan::new_drawable_string(T, String) -> Self
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ImageSpan::new_drawable_string_int(T, String, Int32) -> Self
+pub fn[T : @AndroidGraphics.IsBitmap] ImageSpan::new_int(T, Int32) -> Self
+pub fn ImageSpan::not_equal(Self, Self) -> Bool
+pub fn ImageSpan::output(Self, &Logger) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ImageSpan::set_content_description(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ImageSpan::source(Self) -> String?
+pub fn ImageSpan::static_class_name() -> Bytes?
+pub fn ImageSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn ImageSpan::to_repr(Self) -> @debug.Repr
+pub fn ImageSpan::to_string(Self) -> String
+pub fn ImageSpan::to_string_(Self) -> String?
+pub fn ImageSpan::underlying(Self) -> MetricAffectingSpan?
+pub fn[T : @AndroidText.IsTextPaint] ImageSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidText.IsTextPaint] ImageSpan::update_measure_state(Self, T) -> Unit
+pub fn ImageSpan::vertical_alignment(Self) -> Int32
+pub impl Eq for ImageSpan
+pub impl Hash for ImageSpan
+pub impl Show for ImageSpan
+pub impl @debug.Debug for ImageSpan
+pub impl IsCharacterStyle for ImageSpan
+pub impl IsDynamicDrawableSpan for ImageSpan
+pub impl IsImageSpan for ImageSpan
+pub impl IsMetricAffectingSpan for ImageSpan
+pub impl IsReplacementSpan for ImageSpan
+pub impl IsUpdateAppearance for ImageSpan
+pub impl IsUpdateLayout for ImageSpan
+pub impl @JavaLang.IsObject for ImageSpan
+pub impl @JniRuntime.JavaObject for ImageSpan
+
+pub struct LeadingMarginSpan(@JniRuntime.JObject)
+pub fn LeadingMarginSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LeadingMarginSpan::as_leading_margin_span(Self) -> Self
+pub fn LeadingMarginSpan::as_object(Self) -> @JavaLang.Object
+pub fn LeadingMarginSpan::as_paragraph_style(Self) -> ParagraphStyle
+pub fn[T : @JniRuntime.JavaObject] LeadingMarginSpan::cast(T) -> Self?
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsPaint, T7 : @JavaLang.ToCharSequence, T11 : @AndroidText.IsLayout] LeadingMarginSpan::draw_leading_margin(Self, T0, T1, Int32, Int32, Int32, Int32, Int32, T7, Int32, Int32, Bool, T11) -> Unit
+pub fn LeadingMarginSpan::equal(Self, Self) -> Bool
+pub fn LeadingMarginSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LeadingMarginSpan::get_leading_margin(Self, Bool) -> Int32
+pub fn LeadingMarginSpan::hash(Self) -> Int32
+pub fn LeadingMarginSpan::hash_combine(Self, Hasher) -> Unit
+pub fn LeadingMarginSpan::not_equal(Self, Self) -> Bool
+pub fn LeadingMarginSpan::output(Self, &Logger) -> Unit
+pub fn LeadingMarginSpan::static_class_name() -> Bytes?
+pub fn LeadingMarginSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn LeadingMarginSpan::to_repr(Self) -> @debug.Repr
+pub fn LeadingMarginSpan::to_string(Self) -> String
+pub impl Eq for LeadingMarginSpan
+pub impl Hash for LeadingMarginSpan
+pub impl Show for LeadingMarginSpan
+pub impl @debug.Debug for LeadingMarginSpan
+pub impl IsLeadingMarginSpan for LeadingMarginSpan
+pub impl IsParagraphStyle for LeadingMarginSpan
+pub impl @JavaLang.IsObject for LeadingMarginSpan
+pub impl @JniRuntime.JavaObject for LeadingMarginSpan
+
+pub struct LeadingMarginSpan_LeadingMarginSpan2(@JniRuntime.JObject)
+pub fn LeadingMarginSpan_LeadingMarginSpan2::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LeadingMarginSpan_LeadingMarginSpan2::as_leading_margin_span(Self) -> LeadingMarginSpan
+pub fn LeadingMarginSpan_LeadingMarginSpan2::as_leading_margin_span_leading_margin_span2(Self) -> Self
+pub fn LeadingMarginSpan_LeadingMarginSpan2::as_object(Self) -> @JavaLang.Object
+pub fn LeadingMarginSpan_LeadingMarginSpan2::as_paragraph_style(Self) -> ParagraphStyle
+pub fn LeadingMarginSpan_LeadingMarginSpan2::as_wrap_together_span(Self) -> WrapTogetherSpan
+pub fn[T : @JniRuntime.JavaObject] LeadingMarginSpan_LeadingMarginSpan2::cast(T) -> Self?
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsPaint, T7 : @JavaLang.ToCharSequence, T11 : @AndroidText.IsLayout] LeadingMarginSpan_LeadingMarginSpan2::draw_leading_margin(Self, T0, T1, Int32, Int32, Int32, Int32, Int32, T7, Int32, Int32, Bool, T11) -> Unit
+pub fn LeadingMarginSpan_LeadingMarginSpan2::equal(Self, Self) -> Bool
+pub fn LeadingMarginSpan_LeadingMarginSpan2::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LeadingMarginSpan_LeadingMarginSpan2::get_leading_margin(Self, Bool) -> Int32
+pub fn LeadingMarginSpan_LeadingMarginSpan2::hash(Self) -> Int32
+pub fn LeadingMarginSpan_LeadingMarginSpan2::hash_combine(Self, Hasher) -> Unit
+pub fn LeadingMarginSpan_LeadingMarginSpan2::leading_margin_line_count(Self) -> Int32
+pub fn LeadingMarginSpan_LeadingMarginSpan2::not_equal(Self, Self) -> Bool
+pub fn LeadingMarginSpan_LeadingMarginSpan2::output(Self, &Logger) -> Unit
+pub fn LeadingMarginSpan_LeadingMarginSpan2::static_class_name() -> Bytes?
+pub fn LeadingMarginSpan_LeadingMarginSpan2::tap(Self, (Self) -> Unit) -> Self
+pub fn LeadingMarginSpan_LeadingMarginSpan2::to_repr(Self) -> @debug.Repr
+pub fn LeadingMarginSpan_LeadingMarginSpan2::to_string(Self) -> String
+pub impl Eq for LeadingMarginSpan_LeadingMarginSpan2
+pub impl Hash for LeadingMarginSpan_LeadingMarginSpan2
+pub impl Show for LeadingMarginSpan_LeadingMarginSpan2
+pub impl @debug.Debug for LeadingMarginSpan_LeadingMarginSpan2
+pub impl IsLeadingMarginSpan for LeadingMarginSpan_LeadingMarginSpan2
+pub impl IsLeadingMarginSpan_LeadingMarginSpan2 for LeadingMarginSpan_LeadingMarginSpan2
+pub impl IsParagraphStyle for LeadingMarginSpan_LeadingMarginSpan2
+pub impl IsWrapTogetherSpan for LeadingMarginSpan_LeadingMarginSpan2
+pub impl @JavaLang.IsObject for LeadingMarginSpan_LeadingMarginSpan2
+pub impl @JniRuntime.JavaObject for LeadingMarginSpan_LeadingMarginSpan2
+
+pub struct LeadingMarginSpan_Standard(@JniRuntime.JObject)
+pub fn LeadingMarginSpan_Standard::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LeadingMarginSpan_Standard::as_leading_margin_span(Self) -> LeadingMarginSpan
+pub fn LeadingMarginSpan_Standard::as_leading_margin_span_standard(Self) -> Self
+pub fn LeadingMarginSpan_Standard::as_object(Self) -> @JavaLang.Object
+pub fn LeadingMarginSpan_Standard::as_paragraph_style(Self) -> ParagraphStyle
+pub fn LeadingMarginSpan_Standard::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn LeadingMarginSpan_Standard::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn[T : @JniRuntime.JavaObject] LeadingMarginSpan_Standard::cast(T) -> Self?
+pub fn LeadingMarginSpan_Standard::describe_contents(Self) -> Int32
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsPaint, T7 : @JavaLang.ToCharSequence, T11 : @AndroidText.IsLayout] LeadingMarginSpan_Standard::draw_leading_margin(Self, T0, T1, Int32, Int32, Int32, Int32, Int32, T7, Int32, Int32, Bool, T11) -> Unit
+pub fn LeadingMarginSpan_Standard::equal(Self, Self) -> Bool
+pub fn LeadingMarginSpan_Standard::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LeadingMarginSpan_Standard::get_leading_margin(Self, Bool) -> Int32
+pub fn LeadingMarginSpan_Standard::hash(Self) -> Int32
+pub fn LeadingMarginSpan_Standard::hash_combine(Self, Hasher) -> Unit
+pub fn LeadingMarginSpan_Standard::new(Int32) -> Self
+pub fn LeadingMarginSpan_Standard::new_int(Int32, Int32) -> Self
+pub fn[T : @AndroidOs.IsParcel] LeadingMarginSpan_Standard::new_parcel(T) -> Self
+pub fn LeadingMarginSpan_Standard::not_equal(Self, Self) -> Bool
+pub fn LeadingMarginSpan_Standard::output(Self, &Logger) -> Unit
+pub fn LeadingMarginSpan_Standard::span_type_id(Self) -> Int32
+pub fn LeadingMarginSpan_Standard::static_class_name() -> Bytes?
+pub fn LeadingMarginSpan_Standard::tap(Self, (Self) -> Unit) -> Self
+pub fn LeadingMarginSpan_Standard::to_repr(Self) -> @debug.Repr
+pub fn LeadingMarginSpan_Standard::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] LeadingMarginSpan_Standard::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for LeadingMarginSpan_Standard
+pub impl Hash for LeadingMarginSpan_Standard
+pub impl Show for LeadingMarginSpan_Standard
+pub impl @debug.Debug for LeadingMarginSpan_Standard
+pub impl @AndroidOs.IsParcelable for LeadingMarginSpan_Standard
+pub impl @AndroidText.IsParcelableSpan for LeadingMarginSpan_Standard
+pub impl IsLeadingMarginSpan for LeadingMarginSpan_Standard
+pub impl IsLeadingMarginSpan_Standard for LeadingMarginSpan_Standard
+pub impl IsParagraphStyle for LeadingMarginSpan_Standard
+pub impl @JavaLang.IsObject for LeadingMarginSpan_Standard
+pub impl @JniRuntime.JavaObject for LeadingMarginSpan_Standard
+
+pub struct LineBackgroundSpan(@JniRuntime.JObject)
+pub fn LineBackgroundSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LineBackgroundSpan::as_line_background_span(Self) -> Self
+pub fn LineBackgroundSpan::as_object(Self) -> @JavaLang.Object
+pub fn LineBackgroundSpan::as_paragraph_style(Self) -> ParagraphStyle
+pub fn[T : @JniRuntime.JavaObject] LineBackgroundSpan::cast(T) -> Self?
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsPaint, T7 : @JavaLang.ToCharSequence] LineBackgroundSpan::draw_background(Self, T0, T1, Int32, Int32, Int32, Int32, Int32, T7, Int32, Int32, Int32) -> Unit
+pub fn LineBackgroundSpan::equal(Self, Self) -> Bool
+pub fn LineBackgroundSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LineBackgroundSpan::hash(Self) -> Int32
+pub fn LineBackgroundSpan::hash_combine(Self, Hasher) -> Unit
+pub fn LineBackgroundSpan::implement((@AndroidGraphics.Canvas, @AndroidGraphics.Paint, Int32, Int32, Int32, Int32, Int32, @JavaLang.CharSequence, Int32, Int32, Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn LineBackgroundSpan::not_equal(Self, Self) -> Bool
+pub fn LineBackgroundSpan::output(Self, &Logger) -> Unit
+pub fn LineBackgroundSpan::static_class_name() -> Bytes?
+pub fn LineBackgroundSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn LineBackgroundSpan::to_repr(Self) -> @debug.Repr
+pub fn LineBackgroundSpan::to_string(Self) -> String
+pub impl Eq for LineBackgroundSpan
+pub impl Hash for LineBackgroundSpan
+pub impl Show for LineBackgroundSpan
+pub impl @debug.Debug for LineBackgroundSpan
+pub impl IsLineBackgroundSpan for LineBackgroundSpan
+pub impl IsParagraphStyle for LineBackgroundSpan
+pub impl @JavaLang.IsObject for LineBackgroundSpan
+pub impl @JniRuntime.JavaObject for LineBackgroundSpan
+
+pub struct LineBackgroundSpan_Standard(@JniRuntime.JObject)
+pub fn LineBackgroundSpan_Standard::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LineBackgroundSpan_Standard::as_line_background_span(Self) -> LineBackgroundSpan
+pub fn LineBackgroundSpan_Standard::as_line_background_span_standard(Self) -> Self
+pub fn LineBackgroundSpan_Standard::as_object(Self) -> @JavaLang.Object
+pub fn LineBackgroundSpan_Standard::as_paragraph_style(Self) -> ParagraphStyle
+pub fn LineBackgroundSpan_Standard::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn LineBackgroundSpan_Standard::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn[T : @JniRuntime.JavaObject] LineBackgroundSpan_Standard::cast(T) -> Self?
+pub fn LineBackgroundSpan_Standard::color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn LineBackgroundSpan_Standard::color_available() -> Bool
+pub fn LineBackgroundSpan_Standard::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn LineBackgroundSpan_Standard::describe_contents_available() -> Bool
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsPaint, T7 : @JavaLang.ToCharSequence] LineBackgroundSpan_Standard::draw_background(Self, T0, T1, Int32, Int32, Int32, Int32, Int32, T7, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn LineBackgroundSpan_Standard::draw_background_available() -> Bool
+pub fn LineBackgroundSpan_Standard::equal(Self, Self) -> Bool
+pub fn LineBackgroundSpan_Standard::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LineBackgroundSpan_Standard::hash(Self) -> Int32
+pub fn LineBackgroundSpan_Standard::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidOs.IsParcel] LineBackgroundSpan_Standard::new(T) -> Self raise @JniRuntime.JniError
+pub fn LineBackgroundSpan_Standard::new_available() -> Bool
+pub fn LineBackgroundSpan_Standard::new_int(Int32) -> Self raise @JniRuntime.JniError
+pub fn LineBackgroundSpan_Standard::new_int_available() -> Bool
+pub fn LineBackgroundSpan_Standard::not_equal(Self, Self) -> Bool
+pub fn LineBackgroundSpan_Standard::output(Self, &Logger) -> Unit
+pub fn LineBackgroundSpan_Standard::span_type_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn LineBackgroundSpan_Standard::span_type_id_available() -> Bool
+pub fn LineBackgroundSpan_Standard::static_class_name() -> Bytes?
+pub fn LineBackgroundSpan_Standard::tap(Self, (Self) -> Unit) -> Self
+pub fn LineBackgroundSpan_Standard::to_repr(Self) -> @debug.Repr
+pub fn LineBackgroundSpan_Standard::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] LineBackgroundSpan_Standard::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn LineBackgroundSpan_Standard::write_to_parcel_available() -> Bool
+pub impl Eq for LineBackgroundSpan_Standard
+pub impl Hash for LineBackgroundSpan_Standard
+pub impl Show for LineBackgroundSpan_Standard
+pub impl @debug.Debug for LineBackgroundSpan_Standard
+pub impl @AndroidOs.IsParcelable for LineBackgroundSpan_Standard
+pub impl @AndroidText.IsParcelableSpan for LineBackgroundSpan_Standard
+pub impl IsLineBackgroundSpan for LineBackgroundSpan_Standard
+pub impl IsLineBackgroundSpan_Standard for LineBackgroundSpan_Standard
+pub impl IsParagraphStyle for LineBackgroundSpan_Standard
+pub impl @JavaLang.IsObject for LineBackgroundSpan_Standard
+pub impl @JniRuntime.JavaObject for LineBackgroundSpan_Standard
+
+pub struct LineBreakConfigSpan(@JniRuntime.JObject)
+pub fn LineBreakConfigSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LineBreakConfigSpan::as_line_break_config_span(Self) -> Self
+pub fn LineBreakConfigSpan::as_object(Self) -> @JavaLang.Object
+pub fn LineBreakConfigSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn LineBreakConfigSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn[T : @JniRuntime.JavaObject] LineBreakConfigSpan::cast(T) -> Self?
+pub fn LineBreakConfigSpan::create_no_break_span() -> Self raise @JniRuntime.JniError
+pub fn LineBreakConfigSpan::create_no_break_span_available() -> Bool
+pub fn LineBreakConfigSpan::create_no_hyphenation_span() -> Self raise @JniRuntime.JniError
+pub fn LineBreakConfigSpan::create_no_hyphenation_span_available() -> Bool
+pub fn LineBreakConfigSpan::creator_available() -> Bool
+pub fn LineBreakConfigSpan::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn LineBreakConfigSpan::describe_contents_available() -> Bool
+pub fn LineBreakConfigSpan::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] LineBreakConfigSpan::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn LineBreakConfigSpan::equals_available() -> Bool
+pub fn LineBreakConfigSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LineBreakConfigSpan::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn LineBreakConfigSpan::hash(Self) -> Int32
+pub fn LineBreakConfigSpan::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn LineBreakConfigSpan::hash_code_available() -> Bool
+pub fn LineBreakConfigSpan::hash_combine(Self, Hasher) -> Unit
+pub fn LineBreakConfigSpan::line_break_config(Self) -> @AndroidGraphicsText.LineBreakConfig raise @JniRuntime.JniError
+pub fn LineBreakConfigSpan::line_break_config_available() -> Bool
+pub fn[T : @AndroidGraphicsText.IsLineBreakConfig] LineBreakConfigSpan::new(T) -> Self raise @JniRuntime.JniError
+pub fn LineBreakConfigSpan::new_available() -> Bool
+pub fn LineBreakConfigSpan::not_equal(Self, Self) -> Bool
+pub fn LineBreakConfigSpan::output(Self, &Logger) -> Unit
+pub fn LineBreakConfigSpan::span_type_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn LineBreakConfigSpan::span_type_id_available() -> Bool
+pub fn LineBreakConfigSpan::static_class_name() -> Bytes?
+pub fn LineBreakConfigSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn LineBreakConfigSpan::to_repr(Self) -> @debug.Repr
+pub fn LineBreakConfigSpan::to_string(Self) -> String
+pub fn LineBreakConfigSpan::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn LineBreakConfigSpan::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] LineBreakConfigSpan::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn LineBreakConfigSpan::write_to_parcel_available() -> Bool
+pub impl Eq for LineBreakConfigSpan
+pub impl Hash for LineBreakConfigSpan
+pub impl Show for LineBreakConfigSpan
+pub impl @debug.Debug for LineBreakConfigSpan
+pub impl @AndroidOs.IsParcelable for LineBreakConfigSpan
+pub impl @AndroidText.IsParcelableSpan for LineBreakConfigSpan
+pub impl IsLineBreakConfigSpan for LineBreakConfigSpan
+pub impl @JavaLang.IsObject for LineBreakConfigSpan
+pub impl @JniRuntime.JavaObject for LineBreakConfigSpan
+
+pub struct LineHeightSpan(@JniRuntime.JObject)
+pub fn LineHeightSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LineHeightSpan::as_line_height_span(Self) -> Self
+pub fn LineHeightSpan::as_object(Self) -> @JavaLang.Object
+pub fn LineHeightSpan::as_paragraph_style(Self) -> ParagraphStyle
+pub fn LineHeightSpan::as_wrap_together_span(Self) -> WrapTogetherSpan
+pub fn[T : @JniRuntime.JavaObject] LineHeightSpan::cast(T) -> Self?
+pub fn[T0 : @JavaLang.ToCharSequence, T5 : @AndroidGraphics.IsPaint_FontMetricsInt] LineHeightSpan::choose_height(Self, T0, Int32, Int32, Int32, Int32, T5) -> Unit
+pub fn LineHeightSpan::equal(Self, Self) -> Bool
+pub fn LineHeightSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LineHeightSpan::hash(Self) -> Int32
+pub fn LineHeightSpan::hash_combine(Self, Hasher) -> Unit
+pub fn LineHeightSpan::implement((@JavaLang.CharSequence?, Int32, Int32, Int32, Int32, @AndroidGraphics.Paint_FontMetricsInt?) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn LineHeightSpan::not_equal(Self, Self) -> Bool
+pub fn LineHeightSpan::output(Self, &Logger) -> Unit
+pub fn LineHeightSpan::static_class_name() -> Bytes?
+pub fn LineHeightSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn LineHeightSpan::to_repr(Self) -> @debug.Repr
+pub fn LineHeightSpan::to_string(Self) -> String
+pub impl Eq for LineHeightSpan
+pub impl Hash for LineHeightSpan
+pub impl Show for LineHeightSpan
+pub impl @debug.Debug for LineHeightSpan
+pub impl IsLineHeightSpan for LineHeightSpan
+pub impl IsParagraphStyle for LineHeightSpan
+pub impl IsWrapTogetherSpan for LineHeightSpan
+pub impl @JavaLang.IsObject for LineHeightSpan
+pub impl @JniRuntime.JavaObject for LineHeightSpan
+
+pub struct LineHeightSpan_Standard(@JniRuntime.JObject)
+pub fn LineHeightSpan_Standard::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LineHeightSpan_Standard::as_line_height_span(Self) -> LineHeightSpan
+pub fn LineHeightSpan_Standard::as_line_height_span_standard(Self) -> Self
+pub fn LineHeightSpan_Standard::as_object(Self) -> @JavaLang.Object
+pub fn LineHeightSpan_Standard::as_paragraph_style(Self) -> ParagraphStyle
+pub fn LineHeightSpan_Standard::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn LineHeightSpan_Standard::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn LineHeightSpan_Standard::as_wrap_together_span(Self) -> WrapTogetherSpan
+pub fn[T : @JniRuntime.JavaObject] LineHeightSpan_Standard::cast(T) -> Self?
+pub fn[T0 : @JavaLang.ToCharSequence, T5 : @AndroidGraphics.IsPaint_FontMetricsInt] LineHeightSpan_Standard::choose_height(Self, T0, Int32, Int32, Int32, Int32, T5) -> Unit raise @JniRuntime.JniError
+pub fn LineHeightSpan_Standard::choose_height_available() -> Bool
+pub fn LineHeightSpan_Standard::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn LineHeightSpan_Standard::describe_contents_available() -> Bool
+pub fn LineHeightSpan_Standard::equal(Self, Self) -> Bool
+pub fn LineHeightSpan_Standard::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LineHeightSpan_Standard::hash(Self) -> Int32
+pub fn LineHeightSpan_Standard::hash_combine(Self, Hasher) -> Unit
+pub fn LineHeightSpan_Standard::height(Self) -> Int32 raise @JniRuntime.JniError
+pub fn LineHeightSpan_Standard::height_available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] LineHeightSpan_Standard::new(T) -> Self raise @JniRuntime.JniError
+pub fn LineHeightSpan_Standard::new_available() -> Bool
+pub fn LineHeightSpan_Standard::new_int(Int32) -> Self raise @JniRuntime.JniError
+pub fn LineHeightSpan_Standard::new_int_available() -> Bool
+pub fn LineHeightSpan_Standard::not_equal(Self, Self) -> Bool
+pub fn LineHeightSpan_Standard::output(Self, &Logger) -> Unit
+pub fn LineHeightSpan_Standard::span_type_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn LineHeightSpan_Standard::span_type_id_available() -> Bool
+pub fn LineHeightSpan_Standard::static_class_name() -> Bytes?
+pub fn LineHeightSpan_Standard::tap(Self, (Self) -> Unit) -> Self
+pub fn LineHeightSpan_Standard::to_repr(Self) -> @debug.Repr
+pub fn LineHeightSpan_Standard::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] LineHeightSpan_Standard::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn LineHeightSpan_Standard::write_to_parcel_available() -> Bool
+pub impl Eq for LineHeightSpan_Standard
+pub impl Hash for LineHeightSpan_Standard
+pub impl Show for LineHeightSpan_Standard
+pub impl @debug.Debug for LineHeightSpan_Standard
+pub impl @AndroidOs.IsParcelable for LineHeightSpan_Standard
+pub impl @AndroidText.IsParcelableSpan for LineHeightSpan_Standard
+pub impl IsLineHeightSpan for LineHeightSpan_Standard
+pub impl IsLineHeightSpan_Standard for LineHeightSpan_Standard
+pub impl IsParagraphStyle for LineHeightSpan_Standard
+pub impl IsWrapTogetherSpan for LineHeightSpan_Standard
+pub impl @JavaLang.IsObject for LineHeightSpan_Standard
+pub impl @JniRuntime.JavaObject for LineHeightSpan_Standard
+
+pub struct LineHeightSpan_WithDensity(@JniRuntime.JObject)
+pub fn LineHeightSpan_WithDensity::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LineHeightSpan_WithDensity::as_line_height_span(Self) -> LineHeightSpan
+pub fn LineHeightSpan_WithDensity::as_line_height_span_with_density(Self) -> Self
+pub fn LineHeightSpan_WithDensity::as_object(Self) -> @JavaLang.Object
+pub fn LineHeightSpan_WithDensity::as_paragraph_style(Self) -> ParagraphStyle
+pub fn LineHeightSpan_WithDensity::as_wrap_together_span(Self) -> WrapTogetherSpan
+pub fn[T : @JniRuntime.JavaObject] LineHeightSpan_WithDensity::cast(T) -> Self?
+pub fn[T0 : @JavaLang.ToCharSequence, T5 : @AndroidGraphics.IsPaint_FontMetricsInt] LineHeightSpan_WithDensity::choose_height(Self, T0, Int32, Int32, Int32, Int32, T5) -> Unit
+pub fn[T0 : @JavaLang.ToCharSequence, T5 : @AndroidGraphics.IsPaint_FontMetricsInt, T6 : @AndroidText.IsTextPaint] LineHeightSpan_WithDensity::choose_height_text_paint(Self, T0, Int32, Int32, Int32, Int32, T5, T6) -> Unit
+pub fn LineHeightSpan_WithDensity::equal(Self, Self) -> Bool
+pub fn LineHeightSpan_WithDensity::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LineHeightSpan_WithDensity::hash(Self) -> Int32
+pub fn LineHeightSpan_WithDensity::hash_combine(Self, Hasher) -> Unit
+pub fn LineHeightSpan_WithDensity::not_equal(Self, Self) -> Bool
+pub fn LineHeightSpan_WithDensity::output(Self, &Logger) -> Unit
+pub fn LineHeightSpan_WithDensity::static_class_name() -> Bytes?
+pub fn LineHeightSpan_WithDensity::tap(Self, (Self) -> Unit) -> Self
+pub fn LineHeightSpan_WithDensity::to_repr(Self) -> @debug.Repr
+pub fn LineHeightSpan_WithDensity::to_string(Self) -> String
+pub impl Eq for LineHeightSpan_WithDensity
+pub impl Hash for LineHeightSpan_WithDensity
+pub impl Show for LineHeightSpan_WithDensity
+pub impl @debug.Debug for LineHeightSpan_WithDensity
+pub impl IsLineHeightSpan for LineHeightSpan_WithDensity
+pub impl IsLineHeightSpan_WithDensity for LineHeightSpan_WithDensity
+pub impl IsParagraphStyle for LineHeightSpan_WithDensity
+pub impl IsWrapTogetherSpan for LineHeightSpan_WithDensity
+pub impl @JavaLang.IsObject for LineHeightSpan_WithDensity
+pub impl @JniRuntime.JavaObject for LineHeightSpan_WithDensity
+
+pub struct LocaleSpan(@JniRuntime.JObject)
+pub fn LocaleSpan::as_character_style(Self) -> CharacterStyle
+pub fn LocaleSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LocaleSpan::as_locale_span(Self) -> Self
+pub fn LocaleSpan::as_metric_affecting_span(Self) -> MetricAffectingSpan
+pub fn LocaleSpan::as_object(Self) -> @JavaLang.Object
+pub fn LocaleSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn LocaleSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn LocaleSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn LocaleSpan::as_update_layout(Self) -> UpdateLayout
+pub fn[T : @JniRuntime.JavaObject] LocaleSpan::cast(T) -> Self?
+pub fn LocaleSpan::describe_contents(Self) -> Int32
+pub fn LocaleSpan::equal(Self, Self) -> Bool
+pub fn LocaleSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LocaleSpan::hash(Self) -> Int32
+pub fn LocaleSpan::hash_combine(Self, Hasher) -> Unit
+pub fn LocaleSpan::locale(Self) -> @JavaUtil.Locale?
+pub fn LocaleSpan::locales(Self) -> @AndroidOs.LocaleList
+pub fn[T : @AndroidOs.IsParcel] LocaleSpan::new(T) -> Self
+pub fn[T : @JavaUtil.IsLocale] LocaleSpan::new_locale(T?) -> Self
+pub fn[T : @AndroidOs.IsLocaleList] LocaleSpan::new_locale_list(T) -> Self
+pub fn LocaleSpan::not_equal(Self, Self) -> Bool
+pub fn LocaleSpan::output(Self, &Logger) -> Unit
+pub fn LocaleSpan::span_type_id(Self) -> Int32
+pub fn LocaleSpan::static_class_name() -> Bytes?
+pub fn LocaleSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn LocaleSpan::to_repr(Self) -> @debug.Repr
+pub fn LocaleSpan::to_string(Self) -> String
+pub fn LocaleSpan::to_string_(Self) -> String?
+pub fn LocaleSpan::underlying(Self) -> MetricAffectingSpan?
+pub fn[T : @AndroidText.IsTextPaint] LocaleSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidText.IsTextPaint] LocaleSpan::update_measure_state(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsParcel] LocaleSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for LocaleSpan
+pub impl Hash for LocaleSpan
+pub impl Show for LocaleSpan
+pub impl @debug.Debug for LocaleSpan
+pub impl @AndroidOs.IsParcelable for LocaleSpan
+pub impl @AndroidText.IsParcelableSpan for LocaleSpan
+pub impl IsCharacterStyle for LocaleSpan
+pub impl IsLocaleSpan for LocaleSpan
+pub impl IsMetricAffectingSpan for LocaleSpan
+pub impl IsUpdateAppearance for LocaleSpan
+pub impl IsUpdateLayout for LocaleSpan
+pub impl @JavaLang.IsObject for LocaleSpan
+pub impl @JniRuntime.JavaObject for LocaleSpan
+
+pub struct MaskFilterSpan(@JniRuntime.JObject)
+pub fn MaskFilterSpan::as_character_style(Self) -> CharacterStyle
+pub fn MaskFilterSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MaskFilterSpan::as_mask_filter_span(Self) -> Self
+pub fn MaskFilterSpan::as_object(Self) -> @JavaLang.Object
+pub fn MaskFilterSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn[T : @JniRuntime.JavaObject] MaskFilterSpan::cast(T) -> Self?
+pub fn MaskFilterSpan::equal(Self, Self) -> Bool
+pub fn MaskFilterSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MaskFilterSpan::hash(Self) -> Int32
+pub fn MaskFilterSpan::hash_combine(Self, Hasher) -> Unit
+pub fn MaskFilterSpan::mask_filter(Self) -> @AndroidGraphics.MaskFilter?
+pub fn[T : @AndroidGraphics.IsMaskFilter] MaskFilterSpan::new(T) -> Self
+pub fn MaskFilterSpan::not_equal(Self, Self) -> Bool
+pub fn MaskFilterSpan::output(Self, &Logger) -> Unit
+pub fn MaskFilterSpan::static_class_name() -> Bytes?
+pub fn MaskFilterSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn MaskFilterSpan::to_repr(Self) -> @debug.Repr
+pub fn MaskFilterSpan::to_string(Self) -> String
+pub fn MaskFilterSpan::to_string_(Self) -> String?
+pub fn MaskFilterSpan::underlying(Self) -> CharacterStyle?
+pub fn[T : @AndroidText.IsTextPaint] MaskFilterSpan::update_draw_state(Self, T) -> Unit
+pub impl Eq for MaskFilterSpan
+pub impl Hash for MaskFilterSpan
+pub impl Show for MaskFilterSpan
+pub impl @debug.Debug for MaskFilterSpan
+pub impl IsCharacterStyle for MaskFilterSpan
+pub impl IsMaskFilterSpan for MaskFilterSpan
+pub impl IsUpdateAppearance for MaskFilterSpan
+pub impl @JavaLang.IsObject for MaskFilterSpan
+pub impl @JniRuntime.JavaObject for MaskFilterSpan
+
+pub struct MetricAffectingSpan(@JniRuntime.JObject)
+pub fn MetricAffectingSpan::as_character_style(Self) -> CharacterStyle
+pub fn MetricAffectingSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MetricAffectingSpan::as_metric_affecting_span(Self) -> Self
+pub fn MetricAffectingSpan::as_object(Self) -> @JavaLang.Object
+pub fn MetricAffectingSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn MetricAffectingSpan::as_update_layout(Self) -> UpdateLayout
+pub fn[T : @JniRuntime.JavaObject] MetricAffectingSpan::cast(T) -> Self?
+pub fn MetricAffectingSpan::equal(Self, Self) -> Bool
+pub fn MetricAffectingSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MetricAffectingSpan::hash(Self) -> Int32
+pub fn MetricAffectingSpan::hash_combine(Self, Hasher) -> Unit
+pub fn MetricAffectingSpan::new() -> Self
+pub fn MetricAffectingSpan::not_equal(Self, Self) -> Bool
+pub fn MetricAffectingSpan::output(Self, &Logger) -> Unit
+pub fn MetricAffectingSpan::static_class_name() -> Bytes?
+pub fn MetricAffectingSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn MetricAffectingSpan::to_repr(Self) -> @debug.Repr
+pub fn MetricAffectingSpan::to_string(Self) -> String
+pub fn MetricAffectingSpan::underlying(Self) -> Self?
+pub fn[T : @AndroidText.IsTextPaint] MetricAffectingSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidText.IsTextPaint] MetricAffectingSpan::update_measure_state(Self, T) -> Unit
+pub impl Eq for MetricAffectingSpan
+pub impl Hash for MetricAffectingSpan
+pub impl Show for MetricAffectingSpan
+pub impl @debug.Debug for MetricAffectingSpan
+pub impl IsCharacterStyle for MetricAffectingSpan
+pub impl IsMetricAffectingSpan for MetricAffectingSpan
+pub impl IsUpdateAppearance for MetricAffectingSpan
+pub impl IsUpdateLayout for MetricAffectingSpan
+pub impl @JavaLang.IsObject for MetricAffectingSpan
+pub impl @JniRuntime.JavaObject for MetricAffectingSpan
+
+pub struct ParagraphStyle(@JniRuntime.JObject)
+pub fn ParagraphStyle::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ParagraphStyle::as_object(Self) -> @JavaLang.Object
+pub fn ParagraphStyle::as_paragraph_style(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ParagraphStyle::cast(T) -> Self?
+pub fn ParagraphStyle::equal(Self, Self) -> Bool
+pub fn ParagraphStyle::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ParagraphStyle::hash(Self) -> Int32
+pub fn ParagraphStyle::hash_combine(Self, Hasher) -> Unit
+pub fn ParagraphStyle::not_equal(Self, Self) -> Bool
+pub fn ParagraphStyle::output(Self, &Logger) -> Unit
+pub fn ParagraphStyle::static_class_name() -> Bytes?
+pub fn ParagraphStyle::tap(Self, (Self) -> Unit) -> Self
+pub fn ParagraphStyle::to_repr(Self) -> @debug.Repr
+pub fn ParagraphStyle::to_string(Self) -> String
+pub impl Eq for ParagraphStyle
+pub impl Hash for ParagraphStyle
+pub impl Show for ParagraphStyle
+pub impl @debug.Debug for ParagraphStyle
+pub impl IsParagraphStyle for ParagraphStyle
+pub impl @JavaLang.IsObject for ParagraphStyle
+pub impl @JniRuntime.JavaObject for ParagraphStyle
+
+pub struct QuoteSpan(@JniRuntime.JObject)
+pub fn QuoteSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn QuoteSpan::as_leading_margin_span(Self) -> LeadingMarginSpan
+pub fn QuoteSpan::as_object(Self) -> @JavaLang.Object
+pub fn QuoteSpan::as_paragraph_style(Self) -> ParagraphStyle
+pub fn QuoteSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn QuoteSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn QuoteSpan::as_quote_span(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] QuoteSpan::cast(T) -> Self?
+pub fn QuoteSpan::color(Self) -> Int32
+pub fn QuoteSpan::describe_contents(Self) -> Int32
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsPaint, T7 : @JavaLang.ToCharSequence, T11 : @AndroidText.IsLayout] QuoteSpan::draw_leading_margin(Self, T0, T1, Int32, Int32, Int32, Int32, Int32, T7, Int32, Int32, Bool, T11) -> Unit
+pub fn QuoteSpan::equal(Self, Self) -> Bool
+pub fn QuoteSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn QuoteSpan::gap_width(Self) -> Int32 raise @JniRuntime.JniError
+pub fn QuoteSpan::gap_width_available() -> Bool
+pub fn QuoteSpan::get_leading_margin(Self, Bool) -> Int32
+pub fn QuoteSpan::hash(Self) -> Int32
+pub fn QuoteSpan::hash_combine(Self, Hasher) -> Unit
+pub fn QuoteSpan::new() -> Self
+pub fn QuoteSpan::new_int(Int32) -> Self
+pub fn QuoteSpan::new_int_int_int(Int32, Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn QuoteSpan::new_int_int_int_available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] QuoteSpan::new_parcel(T) -> Self
+pub fn QuoteSpan::not_equal(Self, Self) -> Bool
+pub fn QuoteSpan::output(Self, &Logger) -> Unit
+pub fn QuoteSpan::span_type_id(Self) -> Int32
+pub fn QuoteSpan::static_class_name() -> Bytes?
+pub fn QuoteSpan::stripe_width(Self) -> Int32 raise @JniRuntime.JniError
+pub fn QuoteSpan::stripe_width_available() -> Bool
+pub fn QuoteSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn QuoteSpan::to_repr(Self) -> @debug.Repr
+pub fn QuoteSpan::to_string(Self) -> String
+pub fn QuoteSpan::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] QuoteSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for QuoteSpan
+pub impl Hash for QuoteSpan
+pub impl Show for QuoteSpan
+pub impl @debug.Debug for QuoteSpan
+pub impl @AndroidOs.IsParcelable for QuoteSpan
+pub impl @AndroidText.IsParcelableSpan for QuoteSpan
+pub impl IsLeadingMarginSpan for QuoteSpan
+pub impl IsParagraphStyle for QuoteSpan
+pub impl IsQuoteSpan for QuoteSpan
+pub impl @JavaLang.IsObject for QuoteSpan
+pub impl @JniRuntime.JavaObject for QuoteSpan
+
+pub struct RelativeSizeSpan(@JniRuntime.JObject)
+pub fn RelativeSizeSpan::as_character_style(Self) -> CharacterStyle
+pub fn RelativeSizeSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RelativeSizeSpan::as_metric_affecting_span(Self) -> MetricAffectingSpan
+pub fn RelativeSizeSpan::as_object(Self) -> @JavaLang.Object
+pub fn RelativeSizeSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn RelativeSizeSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn RelativeSizeSpan::as_relative_size_span(Self) -> Self
+pub fn RelativeSizeSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn RelativeSizeSpan::as_update_layout(Self) -> UpdateLayout
+pub fn[T : @JniRuntime.JavaObject] RelativeSizeSpan::cast(T) -> Self?
+pub fn RelativeSizeSpan::describe_contents(Self) -> Int32
+pub fn RelativeSizeSpan::equal(Self, Self) -> Bool
+pub fn RelativeSizeSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RelativeSizeSpan::hash(Self) -> Int32
+pub fn RelativeSizeSpan::hash_combine(Self, Hasher) -> Unit
+pub fn RelativeSizeSpan::new(Float) -> Self
+pub fn[T : @AndroidOs.IsParcel] RelativeSizeSpan::new_parcel(T) -> Self
+pub fn RelativeSizeSpan::not_equal(Self, Self) -> Bool
+pub fn RelativeSizeSpan::output(Self, &Logger) -> Unit
+pub fn RelativeSizeSpan::size_change(Self) -> Float
+pub fn RelativeSizeSpan::span_type_id(Self) -> Int32
+pub fn RelativeSizeSpan::static_class_name() -> Bytes?
+pub fn RelativeSizeSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn RelativeSizeSpan::to_repr(Self) -> @debug.Repr
+pub fn RelativeSizeSpan::to_string(Self) -> String
+pub fn RelativeSizeSpan::to_string_(Self) -> String?
+pub fn RelativeSizeSpan::underlying(Self) -> MetricAffectingSpan?
+pub fn[T : @AndroidText.IsTextPaint] RelativeSizeSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidText.IsTextPaint] RelativeSizeSpan::update_measure_state(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsParcel] RelativeSizeSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for RelativeSizeSpan
+pub impl Hash for RelativeSizeSpan
+pub impl Show for RelativeSizeSpan
+pub impl @debug.Debug for RelativeSizeSpan
+pub impl @AndroidOs.IsParcelable for RelativeSizeSpan
+pub impl @AndroidText.IsParcelableSpan for RelativeSizeSpan
+pub impl IsCharacterStyle for RelativeSizeSpan
+pub impl IsMetricAffectingSpan for RelativeSizeSpan
+pub impl IsRelativeSizeSpan for RelativeSizeSpan
+pub impl IsUpdateAppearance for RelativeSizeSpan
+pub impl IsUpdateLayout for RelativeSizeSpan
+pub impl @JavaLang.IsObject for RelativeSizeSpan
+pub impl @JniRuntime.JavaObject for RelativeSizeSpan
+
+pub struct ReplacementSpan(@JniRuntime.JObject)
+pub fn ReplacementSpan::as_character_style(Self) -> CharacterStyle
+pub fn ReplacementSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ReplacementSpan::as_metric_affecting_span(Self) -> MetricAffectingSpan
+pub fn ReplacementSpan::as_object(Self) -> @JavaLang.Object
+pub fn ReplacementSpan::as_replacement_span(Self) -> Self
+pub fn ReplacementSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn ReplacementSpan::as_update_layout(Self) -> UpdateLayout
+pub fn[T : @JniRuntime.JavaObject] ReplacementSpan::cast(T) -> Self?
+pub fn ReplacementSpan::content_description(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn ReplacementSpan::content_description_available() -> Bool
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @JavaLang.ToCharSequence, T8 : @AndroidGraphics.IsPaint] ReplacementSpan::draw(Self, T0, T1, Int32, Int32, Float, Int32, Int32, Int32, T8) -> Unit
+pub fn ReplacementSpan::equal(Self, Self) -> Bool
+pub fn ReplacementSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidGraphics.IsPaint, T1 : @JavaLang.ToCharSequence, T4 : @AndroidGraphics.IsPaint_FontMetricsInt] ReplacementSpan::get_size(Self, T0, T1, Int32, Int32, T4?) -> Int32
+pub fn ReplacementSpan::hash(Self) -> Int32
+pub fn ReplacementSpan::hash_combine(Self, Hasher) -> Unit
+pub fn ReplacementSpan::new() -> Self
+pub fn ReplacementSpan::not_equal(Self, Self) -> Bool
+pub fn ReplacementSpan::output(Self, &Logger) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ReplacementSpan::set_content_description(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ReplacementSpan::set_content_description_available() -> Bool
+pub fn ReplacementSpan::static_class_name() -> Bytes?
+pub fn ReplacementSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn ReplacementSpan::to_repr(Self) -> @debug.Repr
+pub fn ReplacementSpan::to_string(Self) -> String
+pub fn ReplacementSpan::underlying(Self) -> MetricAffectingSpan?
+pub fn[T : @AndroidText.IsTextPaint] ReplacementSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidText.IsTextPaint] ReplacementSpan::update_measure_state(Self, T) -> Unit
+pub impl Eq for ReplacementSpan
+pub impl Hash for ReplacementSpan
+pub impl Show for ReplacementSpan
+pub impl @debug.Debug for ReplacementSpan
+pub impl IsCharacterStyle for ReplacementSpan
+pub impl IsMetricAffectingSpan for ReplacementSpan
+pub impl IsReplacementSpan for ReplacementSpan
+pub impl IsUpdateAppearance for ReplacementSpan
+pub impl IsUpdateLayout for ReplacementSpan
+pub impl @JavaLang.IsObject for ReplacementSpan
+pub impl @JniRuntime.JavaObject for ReplacementSpan
+
+pub struct ScaleXSpan(@JniRuntime.JObject)
+pub fn ScaleXSpan::as_character_style(Self) -> CharacterStyle
+pub fn ScaleXSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ScaleXSpan::as_metric_affecting_span(Self) -> MetricAffectingSpan
+pub fn ScaleXSpan::as_object(Self) -> @JavaLang.Object
+pub fn ScaleXSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn ScaleXSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn ScaleXSpan::as_scale_x_span(Self) -> Self
+pub fn ScaleXSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn ScaleXSpan::as_update_layout(Self) -> UpdateLayout
+pub fn[T : @JniRuntime.JavaObject] ScaleXSpan::cast(T) -> Self?
+pub fn ScaleXSpan::describe_contents(Self) -> Int32
+pub fn ScaleXSpan::equal(Self, Self) -> Bool
+pub fn ScaleXSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ScaleXSpan::hash(Self) -> Int32
+pub fn ScaleXSpan::hash_combine(Self, Hasher) -> Unit
+pub fn ScaleXSpan::new(Float) -> Self
+pub fn[T : @AndroidOs.IsParcel] ScaleXSpan::new_parcel(T) -> Self
+pub fn ScaleXSpan::not_equal(Self, Self) -> Bool
+pub fn ScaleXSpan::output(Self, &Logger) -> Unit
+pub fn ScaleXSpan::scale_x(Self) -> Float
+pub fn ScaleXSpan::span_type_id(Self) -> Int32
+pub fn ScaleXSpan::static_class_name() -> Bytes?
+pub fn ScaleXSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn ScaleXSpan::to_repr(Self) -> @debug.Repr
+pub fn ScaleXSpan::to_string(Self) -> String
+pub fn ScaleXSpan::to_string_(Self) -> String?
+pub fn ScaleXSpan::underlying(Self) -> MetricAffectingSpan?
+pub fn[T : @AndroidText.IsTextPaint] ScaleXSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidText.IsTextPaint] ScaleXSpan::update_measure_state(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsParcel] ScaleXSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for ScaleXSpan
+pub impl Hash for ScaleXSpan
+pub impl Show for ScaleXSpan
+pub impl @debug.Debug for ScaleXSpan
+pub impl @AndroidOs.IsParcelable for ScaleXSpan
+pub impl @AndroidText.IsParcelableSpan for ScaleXSpan
+pub impl IsCharacterStyle for ScaleXSpan
+pub impl IsMetricAffectingSpan for ScaleXSpan
+pub impl IsScaleXSpan for ScaleXSpan
+pub impl IsUpdateAppearance for ScaleXSpan
+pub impl IsUpdateLayout for ScaleXSpan
+pub impl @JavaLang.IsObject for ScaleXSpan
+pub impl @JniRuntime.JavaObject for ScaleXSpan
+
+pub struct StrikethroughSpan(@JniRuntime.JObject)
+pub fn StrikethroughSpan::as_character_style(Self) -> CharacterStyle
+pub fn StrikethroughSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StrikethroughSpan::as_object(Self) -> @JavaLang.Object
+pub fn StrikethroughSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn StrikethroughSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn StrikethroughSpan::as_strikethrough_span(Self) -> Self
+pub fn StrikethroughSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn[T : @JniRuntime.JavaObject] StrikethroughSpan::cast(T) -> Self?
+pub fn StrikethroughSpan::describe_contents(Self) -> Int32
+pub fn StrikethroughSpan::equal(Self, Self) -> Bool
+pub fn StrikethroughSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StrikethroughSpan::hash(Self) -> Int32
+pub fn StrikethroughSpan::hash_combine(Self, Hasher) -> Unit
+pub fn StrikethroughSpan::new() -> Self
+pub fn[T : @AndroidOs.IsParcel] StrikethroughSpan::new_parcel(T) -> Self
+pub fn StrikethroughSpan::not_equal(Self, Self) -> Bool
+pub fn StrikethroughSpan::output(Self, &Logger) -> Unit
+pub fn StrikethroughSpan::span_type_id(Self) -> Int32
+pub fn StrikethroughSpan::static_class_name() -> Bytes?
+pub fn StrikethroughSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn StrikethroughSpan::to_repr(Self) -> @debug.Repr
+pub fn StrikethroughSpan::to_string(Self) -> String
+pub fn StrikethroughSpan::to_string_(Self) -> String?
+pub fn StrikethroughSpan::underlying(Self) -> CharacterStyle?
+pub fn[T : @AndroidText.IsTextPaint] StrikethroughSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsParcel] StrikethroughSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for StrikethroughSpan
+pub impl Hash for StrikethroughSpan
+pub impl Show for StrikethroughSpan
+pub impl @debug.Debug for StrikethroughSpan
+pub impl @AndroidOs.IsParcelable for StrikethroughSpan
+pub impl @AndroidText.IsParcelableSpan for StrikethroughSpan
+pub impl IsCharacterStyle for StrikethroughSpan
+pub impl IsStrikethroughSpan for StrikethroughSpan
+pub impl IsUpdateAppearance for StrikethroughSpan
+pub impl @JavaLang.IsObject for StrikethroughSpan
+pub impl @JniRuntime.JavaObject for StrikethroughSpan
+
+pub struct StyleSpan(@JniRuntime.JObject)
+pub fn StyleSpan::as_character_style(Self) -> CharacterStyle
+pub fn StyleSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StyleSpan::as_metric_affecting_span(Self) -> MetricAffectingSpan
+pub fn StyleSpan::as_object(Self) -> @JavaLang.Object
+pub fn StyleSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn StyleSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn StyleSpan::as_style_span(Self) -> Self
+pub fn StyleSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn StyleSpan::as_update_layout(Self) -> UpdateLayout
+pub fn[T : @JniRuntime.JavaObject] StyleSpan::cast(T) -> Self?
+pub fn StyleSpan::describe_contents(Self) -> Int32
+pub fn StyleSpan::equal(Self, Self) -> Bool
+pub fn StyleSpan::font_weight_adjustment(Self) -> Int32 raise @JniRuntime.JniError
+pub fn StyleSpan::font_weight_adjustment_available() -> Bool
+pub fn StyleSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StyleSpan::hash(Self) -> Int32
+pub fn StyleSpan::hash_combine(Self, Hasher) -> Unit
+pub fn StyleSpan::new(Int32) -> Self
+pub fn StyleSpan::new_int(Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn StyleSpan::new_int_available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] StyleSpan::new_parcel(T) -> Self
+pub fn StyleSpan::not_equal(Self, Self) -> Bool
+pub fn StyleSpan::output(Self, &Logger) -> Unit
+pub fn StyleSpan::span_type_id(Self) -> Int32
+pub fn StyleSpan::static_class_name() -> Bytes?
+pub fn StyleSpan::style(Self) -> Int32
+pub fn StyleSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn StyleSpan::to_repr(Self) -> @debug.Repr
+pub fn StyleSpan::to_string(Self) -> String
+pub fn StyleSpan::to_string_(Self) -> String?
+pub fn StyleSpan::underlying(Self) -> MetricAffectingSpan?
+pub fn[T : @AndroidText.IsTextPaint] StyleSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidText.IsTextPaint] StyleSpan::update_measure_state(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsParcel] StyleSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for StyleSpan
+pub impl Hash for StyleSpan
+pub impl Show for StyleSpan
+pub impl @debug.Debug for StyleSpan
+pub impl @AndroidOs.IsParcelable for StyleSpan
+pub impl @AndroidText.IsParcelableSpan for StyleSpan
+pub impl IsCharacterStyle for StyleSpan
+pub impl IsMetricAffectingSpan for StyleSpan
+pub impl IsStyleSpan for StyleSpan
+pub impl IsUpdateAppearance for StyleSpan
+pub impl IsUpdateLayout for StyleSpan
+pub impl @JavaLang.IsObject for StyleSpan
+pub impl @JniRuntime.JavaObject for StyleSpan
+
+pub struct SubscriptSpan(@JniRuntime.JObject)
+pub fn SubscriptSpan::as_character_style(Self) -> CharacterStyle
+pub fn SubscriptSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SubscriptSpan::as_metric_affecting_span(Self) -> MetricAffectingSpan
+pub fn SubscriptSpan::as_object(Self) -> @JavaLang.Object
+pub fn SubscriptSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn SubscriptSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn SubscriptSpan::as_subscript_span(Self) -> Self
+pub fn SubscriptSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn SubscriptSpan::as_update_layout(Self) -> UpdateLayout
+pub fn[T : @JniRuntime.JavaObject] SubscriptSpan::cast(T) -> Self?
+pub fn SubscriptSpan::describe_contents(Self) -> Int32
+pub fn SubscriptSpan::equal(Self, Self) -> Bool
+pub fn SubscriptSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SubscriptSpan::hash(Self) -> Int32
+pub fn SubscriptSpan::hash_combine(Self, Hasher) -> Unit
+pub fn SubscriptSpan::new() -> Self
+pub fn[T : @AndroidOs.IsParcel] SubscriptSpan::new_parcel(T) -> Self
+pub fn SubscriptSpan::not_equal(Self, Self) -> Bool
+pub fn SubscriptSpan::output(Self, &Logger) -> Unit
+pub fn SubscriptSpan::span_type_id(Self) -> Int32
+pub fn SubscriptSpan::static_class_name() -> Bytes?
+pub fn SubscriptSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn SubscriptSpan::to_repr(Self) -> @debug.Repr
+pub fn SubscriptSpan::to_string(Self) -> String
+pub fn SubscriptSpan::to_string_(Self) -> String?
+pub fn SubscriptSpan::underlying(Self) -> MetricAffectingSpan?
+pub fn[T : @AndroidText.IsTextPaint] SubscriptSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidText.IsTextPaint] SubscriptSpan::update_measure_state(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsParcel] SubscriptSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for SubscriptSpan
+pub impl Hash for SubscriptSpan
+pub impl Show for SubscriptSpan
+pub impl @debug.Debug for SubscriptSpan
+pub impl @AndroidOs.IsParcelable for SubscriptSpan
+pub impl @AndroidText.IsParcelableSpan for SubscriptSpan
+pub impl IsCharacterStyle for SubscriptSpan
+pub impl IsMetricAffectingSpan for SubscriptSpan
+pub impl IsSubscriptSpan for SubscriptSpan
+pub impl IsUpdateAppearance for SubscriptSpan
+pub impl IsUpdateLayout for SubscriptSpan
+pub impl @JavaLang.IsObject for SubscriptSpan
+pub impl @JniRuntime.JavaObject for SubscriptSpan
+
+pub struct SuggestionRangeSpan(@JniRuntime.JObject)
+pub fn SuggestionRangeSpan::as_character_style(Self) -> CharacterStyle
+pub fn SuggestionRangeSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SuggestionRangeSpan::as_object(Self) -> @JavaLang.Object
+pub fn SuggestionRangeSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn SuggestionRangeSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn SuggestionRangeSpan::as_suggestion_range_span(Self) -> Self
+pub fn SuggestionRangeSpan::background_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SuggestionRangeSpan::background_color_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] SuggestionRangeSpan::cast(T) -> Self?
+pub fn SuggestionRangeSpan::creator_available() -> Bool
+pub fn SuggestionRangeSpan::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SuggestionRangeSpan::describe_contents_available() -> Bool
+pub fn SuggestionRangeSpan::equal(Self, Self) -> Bool
+pub fn SuggestionRangeSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SuggestionRangeSpan::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn SuggestionRangeSpan::hash(Self) -> Int32
+pub fn SuggestionRangeSpan::hash_combine(Self, Hasher) -> Unit
+pub fn SuggestionRangeSpan::new() -> Self raise @JniRuntime.JniError
+pub fn SuggestionRangeSpan::new_available() -> Bool
+pub fn SuggestionRangeSpan::not_equal(Self, Self) -> Bool
+pub fn SuggestionRangeSpan::output(Self, &Logger) -> Unit
+pub fn SuggestionRangeSpan::set_background_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SuggestionRangeSpan::set_background_color_available() -> Bool
+pub fn SuggestionRangeSpan::span_type_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SuggestionRangeSpan::span_type_id_available() -> Bool
+pub fn SuggestionRangeSpan::static_class_name() -> Bytes?
+pub fn SuggestionRangeSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn SuggestionRangeSpan::to_repr(Self) -> @debug.Repr
+pub fn SuggestionRangeSpan::to_string(Self) -> String
+pub fn SuggestionRangeSpan::underlying(Self) -> CharacterStyle?
+pub fn[T : @AndroidText.IsTextPaint] SuggestionRangeSpan::update_draw_state(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SuggestionRangeSpan::update_draw_state_available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] SuggestionRangeSpan::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SuggestionRangeSpan::write_to_parcel_available() -> Bool
+pub impl Eq for SuggestionRangeSpan
+pub impl Hash for SuggestionRangeSpan
+pub impl Show for SuggestionRangeSpan
+pub impl @debug.Debug for SuggestionRangeSpan
+pub impl @AndroidOs.IsParcelable for SuggestionRangeSpan
+pub impl @AndroidText.IsParcelableSpan for SuggestionRangeSpan
+pub impl IsCharacterStyle for SuggestionRangeSpan
+pub impl IsSuggestionRangeSpan for SuggestionRangeSpan
+pub impl @JavaLang.IsObject for SuggestionRangeSpan
+pub impl @JniRuntime.JavaObject for SuggestionRangeSpan
+
+pub struct SuggestionSpan(@JniRuntime.JObject)
+pub fn SuggestionSpan::as_character_style(Self) -> CharacterStyle
+pub fn SuggestionSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SuggestionSpan::as_object(Self) -> @JavaLang.Object
+pub fn SuggestionSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn SuggestionSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn SuggestionSpan::as_suggestion_span(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SuggestionSpan::cast(T) -> Self?
+pub fn SuggestionSpan::describe_contents(Self) -> Int32
+pub fn SuggestionSpan::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] SuggestionSpan::equals(Self, T?) -> Bool
+pub fn SuggestionSpan::flags(Self) -> Int32
+pub fn SuggestionSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SuggestionSpan::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn SuggestionSpan::hash(Self) -> Int32
+pub fn SuggestionSpan::hash_code(Self) -> Int32
+pub fn SuggestionSpan::hash_combine(Self, Hasher) -> Unit
+pub fn SuggestionSpan::locale(Self) -> String
+pub fn SuggestionSpan::locale_object(Self) -> @JavaUtil.Locale?
+pub fn[T : @AndroidOs.IsParcel] SuggestionSpan::new(T) -> Self
+pub fn[T : @AndroidContent.IsContext] SuggestionSpan::new_context_array_string_int(T, @JniRuntime.JObjectArray[@JavaLang.JString], Int32) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaUtil.IsLocale, T4 : @JavaLang.IsClass] SuggestionSpan::new_context_locale_array_string_int_class(T0, T1, @JniRuntime.JObjectArray[@JavaLang.JString], Int32, T4) -> Self
+pub fn[T : @JavaUtil.IsLocale] SuggestionSpan::new_locale_array_string_int(T, @JniRuntime.JObjectArray[@JavaLang.JString], Int32) -> Self
+pub fn SuggestionSpan::not_equal(Self, Self) -> Bool
+pub fn SuggestionSpan::output(Self, &Logger) -> Unit
+pub fn SuggestionSpan::set_flags(Self, Int32) -> Unit
+pub fn SuggestionSpan::span_type_id(Self) -> Int32
+pub fn SuggestionSpan::static_class_name() -> Bytes?
+pub fn SuggestionSpan::suggestions(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SuggestionSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn SuggestionSpan::to_repr(Self) -> @debug.Repr
+pub fn SuggestionSpan::to_string(Self) -> String
+pub fn SuggestionSpan::underline_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SuggestionSpan::underline_color_available() -> Bool
+pub fn SuggestionSpan::underlying(Self) -> CharacterStyle?
+pub fn[T : @AndroidText.IsTextPaint] SuggestionSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsParcel] SuggestionSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for SuggestionSpan
+pub impl Hash for SuggestionSpan
+pub impl Show for SuggestionSpan
+pub impl @debug.Debug for SuggestionSpan
+pub impl @AndroidOs.IsParcelable for SuggestionSpan
+pub impl @AndroidText.IsParcelableSpan for SuggestionSpan
+pub impl IsCharacterStyle for SuggestionSpan
+pub impl IsSuggestionSpan for SuggestionSpan
+pub impl @JavaLang.IsObject for SuggestionSpan
+pub impl @JniRuntime.JavaObject for SuggestionSpan
+
+pub struct SuperscriptSpan(@JniRuntime.JObject)
+pub fn SuperscriptSpan::as_character_style(Self) -> CharacterStyle
+pub fn SuperscriptSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SuperscriptSpan::as_metric_affecting_span(Self) -> MetricAffectingSpan
+pub fn SuperscriptSpan::as_object(Self) -> @JavaLang.Object
+pub fn SuperscriptSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn SuperscriptSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn SuperscriptSpan::as_superscript_span(Self) -> Self
+pub fn SuperscriptSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn SuperscriptSpan::as_update_layout(Self) -> UpdateLayout
+pub fn[T : @JniRuntime.JavaObject] SuperscriptSpan::cast(T) -> Self?
+pub fn SuperscriptSpan::describe_contents(Self) -> Int32
+pub fn SuperscriptSpan::equal(Self, Self) -> Bool
+pub fn SuperscriptSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SuperscriptSpan::hash(Self) -> Int32
+pub fn SuperscriptSpan::hash_combine(Self, Hasher) -> Unit
+pub fn SuperscriptSpan::new() -> Self
+pub fn[T : @AndroidOs.IsParcel] SuperscriptSpan::new_parcel(T) -> Self
+pub fn SuperscriptSpan::not_equal(Self, Self) -> Bool
+pub fn SuperscriptSpan::output(Self, &Logger) -> Unit
+pub fn SuperscriptSpan::span_type_id(Self) -> Int32
+pub fn SuperscriptSpan::static_class_name() -> Bytes?
+pub fn SuperscriptSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn SuperscriptSpan::to_repr(Self) -> @debug.Repr
+pub fn SuperscriptSpan::to_string(Self) -> String
+pub fn SuperscriptSpan::to_string_(Self) -> String?
+pub fn SuperscriptSpan::underlying(Self) -> MetricAffectingSpan?
+pub fn[T : @AndroidText.IsTextPaint] SuperscriptSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidText.IsTextPaint] SuperscriptSpan::update_measure_state(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsParcel] SuperscriptSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for SuperscriptSpan
+pub impl Hash for SuperscriptSpan
+pub impl Show for SuperscriptSpan
+pub impl @debug.Debug for SuperscriptSpan
+pub impl @AndroidOs.IsParcelable for SuperscriptSpan
+pub impl @AndroidText.IsParcelableSpan for SuperscriptSpan
+pub impl IsCharacterStyle for SuperscriptSpan
+pub impl IsMetricAffectingSpan for SuperscriptSpan
+pub impl IsSuperscriptSpan for SuperscriptSpan
+pub impl IsUpdateAppearance for SuperscriptSpan
+pub impl IsUpdateLayout for SuperscriptSpan
+pub impl @JavaLang.IsObject for SuperscriptSpan
+pub impl @JniRuntime.JavaObject for SuperscriptSpan
+
+pub struct TabStopSpan(@JniRuntime.JObject)
+pub fn TabStopSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TabStopSpan::as_object(Self) -> @JavaLang.Object
+pub fn TabStopSpan::as_paragraph_style(Self) -> ParagraphStyle
+pub fn TabStopSpan::as_tab_stop_span(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TabStopSpan::cast(T) -> Self?
+pub fn TabStopSpan::equal(Self, Self) -> Bool
+pub fn TabStopSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TabStopSpan::hash(Self) -> Int32
+pub fn TabStopSpan::hash_combine(Self, Hasher) -> Unit
+pub fn TabStopSpan::implement(() -> Int32 raise?) -> Self raise @JniRuntime.JniError
+pub fn TabStopSpan::not_equal(Self, Self) -> Bool
+pub fn TabStopSpan::output(Self, &Logger) -> Unit
+pub fn TabStopSpan::static_class_name() -> Bytes?
+pub fn TabStopSpan::tab_stop(Self) -> Int32
+pub fn TabStopSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn TabStopSpan::to_repr(Self) -> @debug.Repr
+pub fn TabStopSpan::to_string(Self) -> String
+pub impl Eq for TabStopSpan
+pub impl Hash for TabStopSpan
+pub impl Show for TabStopSpan
+pub impl @debug.Debug for TabStopSpan
+pub impl IsParagraphStyle for TabStopSpan
+pub impl IsTabStopSpan for TabStopSpan
+pub impl @JavaLang.IsObject for TabStopSpan
+pub impl @JniRuntime.JavaObject for TabStopSpan
+
+pub struct TabStopSpan_Standard(@JniRuntime.JObject)
+pub fn TabStopSpan_Standard::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TabStopSpan_Standard::as_object(Self) -> @JavaLang.Object
+pub fn TabStopSpan_Standard::as_paragraph_style(Self) -> ParagraphStyle
+pub fn TabStopSpan_Standard::as_tab_stop_span(Self) -> TabStopSpan
+pub fn TabStopSpan_Standard::as_tab_stop_span_standard(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TabStopSpan_Standard::cast(T) -> Self?
+pub fn TabStopSpan_Standard::equal(Self, Self) -> Bool
+pub fn TabStopSpan_Standard::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TabStopSpan_Standard::hash(Self) -> Int32
+pub fn TabStopSpan_Standard::hash_combine(Self, Hasher) -> Unit
+pub fn TabStopSpan_Standard::new(Int32) -> Self
+pub fn TabStopSpan_Standard::not_equal(Self, Self) -> Bool
+pub fn TabStopSpan_Standard::output(Self, &Logger) -> Unit
+pub fn TabStopSpan_Standard::static_class_name() -> Bytes?
+pub fn TabStopSpan_Standard::tab_stop(Self) -> Int32
+pub fn TabStopSpan_Standard::tap(Self, (Self) -> Unit) -> Self
+pub fn TabStopSpan_Standard::to_repr(Self) -> @debug.Repr
+pub fn TabStopSpan_Standard::to_string(Self) -> String
+pub fn TabStopSpan_Standard::to_string_(Self) -> String?
+pub impl Eq for TabStopSpan_Standard
+pub impl Hash for TabStopSpan_Standard
+pub impl Show for TabStopSpan_Standard
+pub impl @debug.Debug for TabStopSpan_Standard
+pub impl IsParagraphStyle for TabStopSpan_Standard
+pub impl IsTabStopSpan for TabStopSpan_Standard
+pub impl IsTabStopSpan_Standard for TabStopSpan_Standard
+pub impl @JavaLang.IsObject for TabStopSpan_Standard
+pub impl @JniRuntime.JavaObject for TabStopSpan_Standard
+
+pub struct TextAppearanceSpan(@JniRuntime.JObject)
+pub fn TextAppearanceSpan::as_character_style(Self) -> CharacterStyle
+pub fn TextAppearanceSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextAppearanceSpan::as_metric_affecting_span(Self) -> MetricAffectingSpan
+pub fn TextAppearanceSpan::as_object(Self) -> @JavaLang.Object
+pub fn TextAppearanceSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn TextAppearanceSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn TextAppearanceSpan::as_text_appearance_span(Self) -> Self
+pub fn TextAppearanceSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn TextAppearanceSpan::as_update_layout(Self) -> UpdateLayout
+pub fn[T : @JniRuntime.JavaObject] TextAppearanceSpan::cast(T) -> Self?
+pub fn TextAppearanceSpan::describe_contents(Self) -> Int32
+pub fn TextAppearanceSpan::equal(Self, Self) -> Bool
+pub fn TextAppearanceSpan::family(Self) -> String?
+pub fn TextAppearanceSpan::font_feature_settings(Self) -> String? raise @JniRuntime.JniError
+pub fn TextAppearanceSpan::font_feature_settings_available() -> Bool
+pub fn TextAppearanceSpan::font_variation_settings(Self) -> String? raise @JniRuntime.JniError
+pub fn TextAppearanceSpan::font_variation_settings_available() -> Bool
+pub fn TextAppearanceSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextAppearanceSpan::hash(Self) -> Int32
+pub fn TextAppearanceSpan::hash_combine(Self, Hasher) -> Unit
+pub fn TextAppearanceSpan::is_elegant_text_height(Self) -> Bool raise @JniRuntime.JniError
+pub fn TextAppearanceSpan::is_elegant_text_height_available() -> Bool
+pub fn TextAppearanceSpan::letter_spacing(Self) -> Float raise @JniRuntime.JniError
+pub fn TextAppearanceSpan::letter_spacing_available() -> Bool
+pub fn TextAppearanceSpan::link_text_color(Self) -> @AndroidContentRes.ColorStateList?
+pub fn[T : @AndroidContent.IsContext] TextAppearanceSpan::new(T, Int32) -> Self
+pub fn[T : @AndroidContent.IsContext] TextAppearanceSpan::new_int(T, Int32, Int32) -> Self
+pub fn[T : @AndroidOs.IsParcel] TextAppearanceSpan::new_parcel(T) -> Self
+pub fn[T3 : @AndroidContentRes.IsColorStateList, T4 : @AndroidContentRes.IsColorStateList] TextAppearanceSpan::new_string_int_int_color_state_list_color_state_list(String, Int32, Int32, T3, T4) -> Self
+pub fn TextAppearanceSpan::not_equal(Self, Self) -> Bool
+pub fn TextAppearanceSpan::output(Self, &Logger) -> Unit
+pub fn TextAppearanceSpan::shadow_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextAppearanceSpan::shadow_color_available() -> Bool
+pub fn TextAppearanceSpan::shadow_dx(Self) -> Float raise @JniRuntime.JniError
+pub fn TextAppearanceSpan::shadow_dx_available() -> Bool
+pub fn TextAppearanceSpan::shadow_dy(Self) -> Float raise @JniRuntime.JniError
+pub fn TextAppearanceSpan::shadow_dy_available() -> Bool
+pub fn TextAppearanceSpan::shadow_radius(Self) -> Float raise @JniRuntime.JniError
+pub fn TextAppearanceSpan::shadow_radius_available() -> Bool
+pub fn TextAppearanceSpan::span_type_id(Self) -> Int32
+pub fn TextAppearanceSpan::static_class_name() -> Bytes?
+pub fn TextAppearanceSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn TextAppearanceSpan::text_color(Self) -> @AndroidContentRes.ColorStateList?
+pub fn TextAppearanceSpan::text_font_weight(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextAppearanceSpan::text_font_weight_available() -> Bool
+pub fn TextAppearanceSpan::text_locales(Self) -> @AndroidOs.LocaleList? raise @JniRuntime.JniError
+pub fn TextAppearanceSpan::text_locales_available() -> Bool
+pub fn TextAppearanceSpan::text_size(Self) -> Int32
+pub fn TextAppearanceSpan::text_style(Self) -> Int32
+pub fn TextAppearanceSpan::to_repr(Self) -> @debug.Repr
+pub fn TextAppearanceSpan::to_string(Self) -> String
+pub fn TextAppearanceSpan::to_string_(Self) -> String?
+pub fn TextAppearanceSpan::typeface(Self) -> @AndroidGraphics.Typeface? raise @JniRuntime.JniError
+pub fn TextAppearanceSpan::typeface_available() -> Bool
+pub fn TextAppearanceSpan::underlying(Self) -> MetricAffectingSpan?
+pub fn[T : @AndroidText.IsTextPaint] TextAppearanceSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidText.IsTextPaint] TextAppearanceSpan::update_measure_state(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsParcel] TextAppearanceSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for TextAppearanceSpan
+pub impl Hash for TextAppearanceSpan
+pub impl Show for TextAppearanceSpan
+pub impl @debug.Debug for TextAppearanceSpan
+pub impl @AndroidOs.IsParcelable for TextAppearanceSpan
+pub impl @AndroidText.IsParcelableSpan for TextAppearanceSpan
+pub impl IsCharacterStyle for TextAppearanceSpan
+pub impl IsMetricAffectingSpan for TextAppearanceSpan
+pub impl IsTextAppearanceSpan for TextAppearanceSpan
+pub impl IsUpdateAppearance for TextAppearanceSpan
+pub impl IsUpdateLayout for TextAppearanceSpan
+pub impl @JavaLang.IsObject for TextAppearanceSpan
+pub impl @JniRuntime.JavaObject for TextAppearanceSpan
+
+pub struct TtsSpan(@JniRuntime.JObject)
+pub fn TtsSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TtsSpan::as_object(Self) -> @JavaLang.Object
+pub fn TtsSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn TtsSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn TtsSpan::as_tts_span(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TtsSpan::cast(T) -> Self?
+pub fn TtsSpan::describe_contents(Self) -> Int32
+pub fn TtsSpan::equal(Self, Self) -> Bool
+pub fn TtsSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TtsSpan::get_args(Self) -> @AndroidOs.PersistableBundle?
+pub fn TtsSpan::get_type(Self) -> String?
+pub fn TtsSpan::hash(Self) -> Int32
+pub fn TtsSpan::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidOs.IsParcel] TtsSpan::new(T) -> Self
+pub fn[T : @AndroidOs.IsPersistableBundle] TtsSpan::new_string_persistable_bundle(String, T) -> Self
+pub fn TtsSpan::not_equal(Self, Self) -> Bool
+pub fn TtsSpan::output(Self, &Logger) -> Unit
+pub fn TtsSpan::span_type_id(Self) -> Int32
+pub fn TtsSpan::static_class_name() -> Bytes?
+pub fn TtsSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn TtsSpan::to_repr(Self) -> @debug.Repr
+pub fn TtsSpan::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] TtsSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for TtsSpan
+pub impl Hash for TtsSpan
+pub impl Show for TtsSpan
+pub impl @debug.Debug for TtsSpan
+pub impl @AndroidOs.IsParcelable for TtsSpan
+pub impl @AndroidText.IsParcelableSpan for TtsSpan
+pub impl IsTtsSpan for TtsSpan
+pub impl @JavaLang.IsObject for TtsSpan
+pub impl @JniRuntime.JavaObject for TtsSpan
+
+pub struct TtsSpan_Builder[C](@JniRuntime.JObject)
+pub fn[C] TtsSpan_Builder::as_jobject(Self[C]) -> @JniRuntime.JObject
+pub fn[C] TtsSpan_Builder::as_object(Self[C]) -> @JavaLang.Object
+pub fn[C] TtsSpan_Builder::as_tts_span_builder(Self[C]) -> Self[@JniRuntime.JObject]
+pub fn[C] TtsSpan_Builder::build(Self[C]) -> TtsSpan?
+pub fn[T : @JniRuntime.JavaObject, C] TtsSpan_Builder::cast(T) -> Self[C]?
+pub fn[C] TtsSpan_Builder::equal(Self[C], Self[C]) -> Bool
+pub fn[C] TtsSpan_Builder::from_jobject(@JniRuntime.JObject) -> Self[C]
+pub fn[C] TtsSpan_Builder::hash(Self[C]) -> Int32
+pub fn[C] TtsSpan_Builder::hash_combine(Self[C], Hasher) -> Unit
+pub fn[C] TtsSpan_Builder::new(String) -> Self[C]
+pub fn[C] TtsSpan_Builder::not_equal(Self[C], Self[C]) -> Bool
+pub fn[C] TtsSpan_Builder::output(Self[C], &Logger) -> Unit
+pub fn[C : @JniRuntime.JavaObject] TtsSpan_Builder::set_int_argument(Self[C], String, Int32) -> C
+pub fn[C : @JniRuntime.JavaObject] TtsSpan_Builder::set_long_argument(Self[C], String, Int64) -> C
+pub fn[C : @JniRuntime.JavaObject] TtsSpan_Builder::set_string_argument(Self[C], String, String) -> C
+pub fn[C] TtsSpan_Builder::static_class_name() -> Bytes?
+pub fn[C] TtsSpan_Builder::tap(Self[C], (Self[C]) -> Unit) -> Self[C]
+pub fn[C] TtsSpan_Builder::to_repr(Self[C]) -> @debug.Repr
+pub fn[C] TtsSpan_Builder::to_string(Self[C]) -> String
+pub impl[C] Eq for TtsSpan_Builder[C]
+pub impl[C] Hash for TtsSpan_Builder[C]
+pub impl[C] Show for TtsSpan_Builder[C]
+pub impl[C] @debug.Debug for TtsSpan_Builder[C]
+pub impl[C] IsTtsSpan_Builder for TtsSpan_Builder[C]
+pub impl[C] @JavaLang.IsObject for TtsSpan_Builder[C]
+pub impl[C] @JniRuntime.JavaObject for TtsSpan_Builder[C]
+
+pub struct TtsSpan_CardinalBuilder(@JniRuntime.JObject)
+pub fn TtsSpan_CardinalBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TtsSpan_CardinalBuilder::as_object(Self) -> @JavaLang.Object
+pub fn TtsSpan_CardinalBuilder::as_tts_span_builder(Self) -> TtsSpan_Builder[@JniRuntime.JObject]
+pub fn TtsSpan_CardinalBuilder::as_tts_span_cardinal_builder(Self) -> Self
+pub fn TtsSpan_CardinalBuilder::as_tts_span_semiotic_class_builder(Self) -> TtsSpan_SemioticClassBuilder[@JniRuntime.JObject]
+pub fn TtsSpan_CardinalBuilder::build(Self) -> TtsSpan?
+pub fn[T : @JniRuntime.JavaObject] TtsSpan_CardinalBuilder::cast(T) -> Self?
+pub fn TtsSpan_CardinalBuilder::equal(Self, Self) -> Bool
+pub fn TtsSpan_CardinalBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TtsSpan_CardinalBuilder::hash(Self) -> Int32
+pub fn TtsSpan_CardinalBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn TtsSpan_CardinalBuilder::new() -> Self
+pub fn TtsSpan_CardinalBuilder::new_long(Int64) -> Self
+pub fn TtsSpan_CardinalBuilder::new_string(String) -> Self
+pub fn TtsSpan_CardinalBuilder::not_equal(Self, Self) -> Bool
+pub fn TtsSpan_CardinalBuilder::output(Self, &Logger) -> Unit
+pub fn TtsSpan_CardinalBuilder::set_animacy(Self, String) -> Self
+pub fn TtsSpan_CardinalBuilder::set_case(Self, String) -> Self
+pub fn TtsSpan_CardinalBuilder::set_gender(Self, String) -> Self
+pub fn TtsSpan_CardinalBuilder::set_int_argument(Self, String, Int32) -> Self
+pub fn TtsSpan_CardinalBuilder::set_long_argument(Self, String, Int64) -> Self
+pub fn TtsSpan_CardinalBuilder::set_multiplicity(Self, String) -> Self
+pub fn TtsSpan_CardinalBuilder::set_number(Self, String) -> Self
+pub fn TtsSpan_CardinalBuilder::set_number_long(Self, Int64) -> Self
+pub fn TtsSpan_CardinalBuilder::set_string_argument(Self, String, String) -> Self
+pub fn TtsSpan_CardinalBuilder::static_class_name() -> Bytes?
+pub fn TtsSpan_CardinalBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn TtsSpan_CardinalBuilder::to_repr(Self) -> @debug.Repr
+pub fn TtsSpan_CardinalBuilder::to_string(Self) -> String
+pub impl Eq for TtsSpan_CardinalBuilder
+pub impl Hash for TtsSpan_CardinalBuilder
+pub impl Show for TtsSpan_CardinalBuilder
+pub impl @debug.Debug for TtsSpan_CardinalBuilder
+pub impl IsTtsSpan_Builder for TtsSpan_CardinalBuilder
+pub impl IsTtsSpan_CardinalBuilder for TtsSpan_CardinalBuilder
+pub impl IsTtsSpan_SemioticClassBuilder for TtsSpan_CardinalBuilder
+pub impl @JavaLang.IsObject for TtsSpan_CardinalBuilder
+pub impl @JniRuntime.JavaObject for TtsSpan_CardinalBuilder
+
+pub struct TtsSpan_DateBuilder(@JniRuntime.JObject)
+pub fn TtsSpan_DateBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TtsSpan_DateBuilder::as_object(Self) -> @JavaLang.Object
+pub fn TtsSpan_DateBuilder::as_tts_span_builder(Self) -> TtsSpan_Builder[@JniRuntime.JObject]
+pub fn TtsSpan_DateBuilder::as_tts_span_date_builder(Self) -> Self
+pub fn TtsSpan_DateBuilder::as_tts_span_semiotic_class_builder(Self) -> TtsSpan_SemioticClassBuilder[@JniRuntime.JObject]
+pub fn TtsSpan_DateBuilder::build(Self) -> TtsSpan?
+pub fn[T : @JniRuntime.JavaObject] TtsSpan_DateBuilder::cast(T) -> Self?
+pub fn TtsSpan_DateBuilder::equal(Self, Self) -> Bool
+pub fn TtsSpan_DateBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TtsSpan_DateBuilder::hash(Self) -> Int32
+pub fn TtsSpan_DateBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn TtsSpan_DateBuilder::new() -> Self
+pub fn[T0 : @JavaLang.IsInteger, T1 : @JavaLang.IsInteger, T2 : @JavaLang.IsInteger, T3 : @JavaLang.IsInteger] TtsSpan_DateBuilder::new_integer_integer_integer_integer(T0, T1, T2, T3) -> Self
+pub fn TtsSpan_DateBuilder::not_equal(Self, Self) -> Bool
+pub fn TtsSpan_DateBuilder::output(Self, &Logger) -> Unit
+pub fn TtsSpan_DateBuilder::set_animacy(Self, String) -> Self
+pub fn TtsSpan_DateBuilder::set_case(Self, String) -> Self
+pub fn TtsSpan_DateBuilder::set_day(Self, Int32) -> Self
+pub fn TtsSpan_DateBuilder::set_gender(Self, String) -> Self
+pub fn TtsSpan_DateBuilder::set_int_argument(Self, String, Int32) -> Self
+pub fn TtsSpan_DateBuilder::set_long_argument(Self, String, Int64) -> Self
+pub fn TtsSpan_DateBuilder::set_month(Self, Int32) -> Self
+pub fn TtsSpan_DateBuilder::set_multiplicity(Self, String) -> Self
+pub fn TtsSpan_DateBuilder::set_string_argument(Self, String, String) -> Self
+pub fn TtsSpan_DateBuilder::set_weekday(Self, Int32) -> Self
+pub fn TtsSpan_DateBuilder::set_year(Self, Int32) -> Self
+pub fn TtsSpan_DateBuilder::static_class_name() -> Bytes?
+pub fn TtsSpan_DateBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn TtsSpan_DateBuilder::to_repr(Self) -> @debug.Repr
+pub fn TtsSpan_DateBuilder::to_string(Self) -> String
+pub impl Eq for TtsSpan_DateBuilder
+pub impl Hash for TtsSpan_DateBuilder
+pub impl Show for TtsSpan_DateBuilder
+pub impl @debug.Debug for TtsSpan_DateBuilder
+pub impl IsTtsSpan_Builder for TtsSpan_DateBuilder
+pub impl IsTtsSpan_DateBuilder for TtsSpan_DateBuilder
+pub impl IsTtsSpan_SemioticClassBuilder for TtsSpan_DateBuilder
+pub impl @JavaLang.IsObject for TtsSpan_DateBuilder
+pub impl @JniRuntime.JavaObject for TtsSpan_DateBuilder
+
+pub struct TtsSpan_DecimalBuilder(@JniRuntime.JObject)
+pub fn TtsSpan_DecimalBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TtsSpan_DecimalBuilder::as_object(Self) -> @JavaLang.Object
+pub fn TtsSpan_DecimalBuilder::as_tts_span_builder(Self) -> TtsSpan_Builder[@JniRuntime.JObject]
+pub fn TtsSpan_DecimalBuilder::as_tts_span_decimal_builder(Self) -> Self
+pub fn TtsSpan_DecimalBuilder::as_tts_span_semiotic_class_builder(Self) -> TtsSpan_SemioticClassBuilder[@JniRuntime.JObject]
+pub fn TtsSpan_DecimalBuilder::build(Self) -> TtsSpan?
+pub fn[T : @JniRuntime.JavaObject] TtsSpan_DecimalBuilder::cast(T) -> Self?
+pub fn TtsSpan_DecimalBuilder::equal(Self, Self) -> Bool
+pub fn TtsSpan_DecimalBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TtsSpan_DecimalBuilder::hash(Self) -> Int32
+pub fn TtsSpan_DecimalBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn TtsSpan_DecimalBuilder::new() -> Self
+pub fn TtsSpan_DecimalBuilder::new_double_int_int(Double, Int32, Int32) -> Self
+pub fn TtsSpan_DecimalBuilder::new_string_string(String, String) -> Self
+pub fn TtsSpan_DecimalBuilder::not_equal(Self, Self) -> Bool
+pub fn TtsSpan_DecimalBuilder::output(Self, &Logger) -> Unit
+pub fn TtsSpan_DecimalBuilder::set_animacy(Self, String) -> Self
+pub fn TtsSpan_DecimalBuilder::set_arguments_from_double(Self, Double, Int32, Int32) -> Self
+pub fn TtsSpan_DecimalBuilder::set_case(Self, String) -> Self
+pub fn TtsSpan_DecimalBuilder::set_fractional_part(Self, String) -> Self
+pub fn TtsSpan_DecimalBuilder::set_gender(Self, String) -> Self
+pub fn TtsSpan_DecimalBuilder::set_int_argument(Self, String, Int32) -> Self
+pub fn TtsSpan_DecimalBuilder::set_integer_part(Self, String) -> Self
+pub fn TtsSpan_DecimalBuilder::set_integer_part_long(Self, Int64) -> Self
+pub fn TtsSpan_DecimalBuilder::set_long_argument(Self, String, Int64) -> Self
+pub fn TtsSpan_DecimalBuilder::set_multiplicity(Self, String) -> Self
+pub fn TtsSpan_DecimalBuilder::set_string_argument(Self, String, String) -> Self
+pub fn TtsSpan_DecimalBuilder::static_class_name() -> Bytes?
+pub fn TtsSpan_DecimalBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn TtsSpan_DecimalBuilder::to_repr(Self) -> @debug.Repr
+pub fn TtsSpan_DecimalBuilder::to_string(Self) -> String
+pub impl Eq for TtsSpan_DecimalBuilder
+pub impl Hash for TtsSpan_DecimalBuilder
+pub impl Show for TtsSpan_DecimalBuilder
+pub impl @debug.Debug for TtsSpan_DecimalBuilder
+pub impl IsTtsSpan_Builder for TtsSpan_DecimalBuilder
+pub impl IsTtsSpan_DecimalBuilder for TtsSpan_DecimalBuilder
+pub impl IsTtsSpan_SemioticClassBuilder for TtsSpan_DecimalBuilder
+pub impl @JavaLang.IsObject for TtsSpan_DecimalBuilder
+pub impl @JniRuntime.JavaObject for TtsSpan_DecimalBuilder
+
+pub struct TtsSpan_DigitsBuilder(@JniRuntime.JObject)
+pub fn TtsSpan_DigitsBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TtsSpan_DigitsBuilder::as_object(Self) -> @JavaLang.Object
+pub fn TtsSpan_DigitsBuilder::as_tts_span_builder(Self) -> TtsSpan_Builder[@JniRuntime.JObject]
+pub fn TtsSpan_DigitsBuilder::as_tts_span_digits_builder(Self) -> Self
+pub fn TtsSpan_DigitsBuilder::as_tts_span_semiotic_class_builder(Self) -> TtsSpan_SemioticClassBuilder[@JniRuntime.JObject]
+pub fn TtsSpan_DigitsBuilder::build(Self) -> TtsSpan?
+pub fn[T : @JniRuntime.JavaObject] TtsSpan_DigitsBuilder::cast(T) -> Self?
+pub fn TtsSpan_DigitsBuilder::equal(Self, Self) -> Bool
+pub fn TtsSpan_DigitsBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TtsSpan_DigitsBuilder::hash(Self) -> Int32
+pub fn TtsSpan_DigitsBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn TtsSpan_DigitsBuilder::new() -> Self
+pub fn TtsSpan_DigitsBuilder::new_string(String) -> Self
+pub fn TtsSpan_DigitsBuilder::not_equal(Self, Self) -> Bool
+pub fn TtsSpan_DigitsBuilder::output(Self, &Logger) -> Unit
+pub fn TtsSpan_DigitsBuilder::set_animacy(Self, String) -> Self
+pub fn TtsSpan_DigitsBuilder::set_case(Self, String) -> Self
+pub fn TtsSpan_DigitsBuilder::set_digits(Self, String) -> Self
+pub fn TtsSpan_DigitsBuilder::set_gender(Self, String) -> Self
+pub fn TtsSpan_DigitsBuilder::set_int_argument(Self, String, Int32) -> Self
+pub fn TtsSpan_DigitsBuilder::set_long_argument(Self, String, Int64) -> Self
+pub fn TtsSpan_DigitsBuilder::set_multiplicity(Self, String) -> Self
+pub fn TtsSpan_DigitsBuilder::set_string_argument(Self, String, String) -> Self
+pub fn TtsSpan_DigitsBuilder::static_class_name() -> Bytes?
+pub fn TtsSpan_DigitsBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn TtsSpan_DigitsBuilder::to_repr(Self) -> @debug.Repr
+pub fn TtsSpan_DigitsBuilder::to_string(Self) -> String
+pub impl Eq for TtsSpan_DigitsBuilder
+pub impl Hash for TtsSpan_DigitsBuilder
+pub impl Show for TtsSpan_DigitsBuilder
+pub impl @debug.Debug for TtsSpan_DigitsBuilder
+pub impl IsTtsSpan_Builder for TtsSpan_DigitsBuilder
+pub impl IsTtsSpan_DigitsBuilder for TtsSpan_DigitsBuilder
+pub impl IsTtsSpan_SemioticClassBuilder for TtsSpan_DigitsBuilder
+pub impl @JavaLang.IsObject for TtsSpan_DigitsBuilder
+pub impl @JniRuntime.JavaObject for TtsSpan_DigitsBuilder
+
+pub struct TtsSpan_ElectronicBuilder(@JniRuntime.JObject)
+pub fn TtsSpan_ElectronicBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TtsSpan_ElectronicBuilder::as_object(Self) -> @JavaLang.Object
+pub fn TtsSpan_ElectronicBuilder::as_tts_span_builder(Self) -> TtsSpan_Builder[@JniRuntime.JObject]
+pub fn TtsSpan_ElectronicBuilder::as_tts_span_electronic_builder(Self) -> Self
+pub fn TtsSpan_ElectronicBuilder::as_tts_span_semiotic_class_builder(Self) -> TtsSpan_SemioticClassBuilder[@JniRuntime.JObject]
+pub fn TtsSpan_ElectronicBuilder::build(Self) -> TtsSpan?
+pub fn[T : @JniRuntime.JavaObject] TtsSpan_ElectronicBuilder::cast(T) -> Self?
+pub fn TtsSpan_ElectronicBuilder::equal(Self, Self) -> Bool
+pub fn TtsSpan_ElectronicBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TtsSpan_ElectronicBuilder::hash(Self) -> Int32
+pub fn TtsSpan_ElectronicBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn TtsSpan_ElectronicBuilder::new() -> Self
+pub fn TtsSpan_ElectronicBuilder::not_equal(Self, Self) -> Bool
+pub fn TtsSpan_ElectronicBuilder::output(Self, &Logger) -> Unit
+pub fn TtsSpan_ElectronicBuilder::set_animacy(Self, String) -> Self
+pub fn TtsSpan_ElectronicBuilder::set_case(Self, String) -> Self
+pub fn TtsSpan_ElectronicBuilder::set_domain(Self, String) -> Self
+pub fn TtsSpan_ElectronicBuilder::set_email_arguments(Self, String, String) -> Self
+pub fn TtsSpan_ElectronicBuilder::set_fragment_id(Self, String) -> Self
+pub fn TtsSpan_ElectronicBuilder::set_gender(Self, String) -> Self
+pub fn TtsSpan_ElectronicBuilder::set_int_argument(Self, String, Int32) -> Self
+pub fn TtsSpan_ElectronicBuilder::set_long_argument(Self, String, Int64) -> Self
+pub fn TtsSpan_ElectronicBuilder::set_multiplicity(Self, String) -> Self
+pub fn TtsSpan_ElectronicBuilder::set_password(Self, String) -> Self
+pub fn TtsSpan_ElectronicBuilder::set_path(Self, String) -> Self
+pub fn TtsSpan_ElectronicBuilder::set_port(Self, Int32) -> Self
+pub fn TtsSpan_ElectronicBuilder::set_protocol(Self, String) -> Self
+pub fn TtsSpan_ElectronicBuilder::set_query_string(Self, String) -> Self
+pub fn TtsSpan_ElectronicBuilder::set_string_argument(Self, String, String) -> Self
+pub fn TtsSpan_ElectronicBuilder::set_username(Self, String) -> Self
+pub fn TtsSpan_ElectronicBuilder::static_class_name() -> Bytes?
+pub fn TtsSpan_ElectronicBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn TtsSpan_ElectronicBuilder::to_repr(Self) -> @debug.Repr
+pub fn TtsSpan_ElectronicBuilder::to_string(Self) -> String
+pub impl Eq for TtsSpan_ElectronicBuilder
+pub impl Hash for TtsSpan_ElectronicBuilder
+pub impl Show for TtsSpan_ElectronicBuilder
+pub impl @debug.Debug for TtsSpan_ElectronicBuilder
+pub impl IsTtsSpan_Builder for TtsSpan_ElectronicBuilder
+pub impl IsTtsSpan_ElectronicBuilder for TtsSpan_ElectronicBuilder
+pub impl IsTtsSpan_SemioticClassBuilder for TtsSpan_ElectronicBuilder
+pub impl @JavaLang.IsObject for TtsSpan_ElectronicBuilder
+pub impl @JniRuntime.JavaObject for TtsSpan_ElectronicBuilder
+
+pub struct TtsSpan_FractionBuilder(@JniRuntime.JObject)
+pub fn TtsSpan_FractionBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TtsSpan_FractionBuilder::as_object(Self) -> @JavaLang.Object
+pub fn TtsSpan_FractionBuilder::as_tts_span_builder(Self) -> TtsSpan_Builder[@JniRuntime.JObject]
+pub fn TtsSpan_FractionBuilder::as_tts_span_fraction_builder(Self) -> Self
+pub fn TtsSpan_FractionBuilder::as_tts_span_semiotic_class_builder(Self) -> TtsSpan_SemioticClassBuilder[@JniRuntime.JObject]
+pub fn TtsSpan_FractionBuilder::build(Self) -> TtsSpan?
+pub fn[T : @JniRuntime.JavaObject] TtsSpan_FractionBuilder::cast(T) -> Self?
+pub fn TtsSpan_FractionBuilder::equal(Self, Self) -> Bool
+pub fn TtsSpan_FractionBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TtsSpan_FractionBuilder::hash(Self) -> Int32
+pub fn TtsSpan_FractionBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn TtsSpan_FractionBuilder::new() -> Self
+pub fn TtsSpan_FractionBuilder::new_long_long_long(Int64, Int64, Int64) -> Self
+pub fn TtsSpan_FractionBuilder::not_equal(Self, Self) -> Bool
+pub fn TtsSpan_FractionBuilder::output(Self, &Logger) -> Unit
+pub fn TtsSpan_FractionBuilder::set_animacy(Self, String) -> Self
+pub fn TtsSpan_FractionBuilder::set_case(Self, String) -> Self
+pub fn TtsSpan_FractionBuilder::set_denominator(Self, String) -> Self
+pub fn TtsSpan_FractionBuilder::set_denominator_long(Self, Int64) -> Self
+pub fn TtsSpan_FractionBuilder::set_gender(Self, String) -> Self
+pub fn TtsSpan_FractionBuilder::set_int_argument(Self, String, Int32) -> Self
+pub fn TtsSpan_FractionBuilder::set_integer_part(Self, String) -> Self
+pub fn TtsSpan_FractionBuilder::set_integer_part_long(Self, Int64) -> Self
+pub fn TtsSpan_FractionBuilder::set_long_argument(Self, String, Int64) -> Self
+pub fn TtsSpan_FractionBuilder::set_multiplicity(Self, String) -> Self
+pub fn TtsSpan_FractionBuilder::set_numerator(Self, String) -> Self
+pub fn TtsSpan_FractionBuilder::set_numerator_long(Self, Int64) -> Self
+pub fn TtsSpan_FractionBuilder::set_string_argument(Self, String, String) -> Self
+pub fn TtsSpan_FractionBuilder::static_class_name() -> Bytes?
+pub fn TtsSpan_FractionBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn TtsSpan_FractionBuilder::to_repr(Self) -> @debug.Repr
+pub fn TtsSpan_FractionBuilder::to_string(Self) -> String
+pub impl Eq for TtsSpan_FractionBuilder
+pub impl Hash for TtsSpan_FractionBuilder
+pub impl Show for TtsSpan_FractionBuilder
+pub impl @debug.Debug for TtsSpan_FractionBuilder
+pub impl IsTtsSpan_Builder for TtsSpan_FractionBuilder
+pub impl IsTtsSpan_FractionBuilder for TtsSpan_FractionBuilder
+pub impl IsTtsSpan_SemioticClassBuilder for TtsSpan_FractionBuilder
+pub impl @JavaLang.IsObject for TtsSpan_FractionBuilder
+pub impl @JniRuntime.JavaObject for TtsSpan_FractionBuilder
+
+pub struct TtsSpan_MeasureBuilder(@JniRuntime.JObject)
+pub fn TtsSpan_MeasureBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TtsSpan_MeasureBuilder::as_object(Self) -> @JavaLang.Object
+pub fn TtsSpan_MeasureBuilder::as_tts_span_builder(Self) -> TtsSpan_Builder[@JniRuntime.JObject]
+pub fn TtsSpan_MeasureBuilder::as_tts_span_measure_builder(Self) -> Self
+pub fn TtsSpan_MeasureBuilder::as_tts_span_semiotic_class_builder(Self) -> TtsSpan_SemioticClassBuilder[@JniRuntime.JObject]
+pub fn TtsSpan_MeasureBuilder::build(Self) -> TtsSpan?
+pub fn[T : @JniRuntime.JavaObject] TtsSpan_MeasureBuilder::cast(T) -> Self?
+pub fn TtsSpan_MeasureBuilder::equal(Self, Self) -> Bool
+pub fn TtsSpan_MeasureBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TtsSpan_MeasureBuilder::hash(Self) -> Int32
+pub fn TtsSpan_MeasureBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn TtsSpan_MeasureBuilder::new() -> Self
+pub fn TtsSpan_MeasureBuilder::not_equal(Self, Self) -> Bool
+pub fn TtsSpan_MeasureBuilder::output(Self, &Logger) -> Unit
+pub fn TtsSpan_MeasureBuilder::set_animacy(Self, String) -> Self
+pub fn TtsSpan_MeasureBuilder::set_case(Self, String) -> Self
+pub fn TtsSpan_MeasureBuilder::set_denominator(Self, String) -> Self
+pub fn TtsSpan_MeasureBuilder::set_denominator_long(Self, Int64) -> Self
+pub fn TtsSpan_MeasureBuilder::set_fractional_part(Self, String) -> Self
+pub fn TtsSpan_MeasureBuilder::set_gender(Self, String) -> Self
+pub fn TtsSpan_MeasureBuilder::set_int_argument(Self, String, Int32) -> Self
+pub fn TtsSpan_MeasureBuilder::set_integer_part(Self, String) -> Self
+pub fn TtsSpan_MeasureBuilder::set_integer_part_long(Self, Int64) -> Self
+pub fn TtsSpan_MeasureBuilder::set_long_argument(Self, String, Int64) -> Self
+pub fn TtsSpan_MeasureBuilder::set_multiplicity(Self, String) -> Self
+pub fn TtsSpan_MeasureBuilder::set_number(Self, String) -> Self
+pub fn TtsSpan_MeasureBuilder::set_number_long(Self, Int64) -> Self
+pub fn TtsSpan_MeasureBuilder::set_numerator(Self, String) -> Self
+pub fn TtsSpan_MeasureBuilder::set_numerator_long(Self, Int64) -> Self
+pub fn TtsSpan_MeasureBuilder::set_string_argument(Self, String, String) -> Self
+pub fn TtsSpan_MeasureBuilder::set_unit(Self, String) -> Self
+pub fn TtsSpan_MeasureBuilder::static_class_name() -> Bytes?
+pub fn TtsSpan_MeasureBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn TtsSpan_MeasureBuilder::to_repr(Self) -> @debug.Repr
+pub fn TtsSpan_MeasureBuilder::to_string(Self) -> String
+pub impl Eq for TtsSpan_MeasureBuilder
+pub impl Hash for TtsSpan_MeasureBuilder
+pub impl Show for TtsSpan_MeasureBuilder
+pub impl @debug.Debug for TtsSpan_MeasureBuilder
+pub impl IsTtsSpan_Builder for TtsSpan_MeasureBuilder
+pub impl IsTtsSpan_MeasureBuilder for TtsSpan_MeasureBuilder
+pub impl IsTtsSpan_SemioticClassBuilder for TtsSpan_MeasureBuilder
+pub impl @JavaLang.IsObject for TtsSpan_MeasureBuilder
+pub impl @JniRuntime.JavaObject for TtsSpan_MeasureBuilder
+
+pub struct TtsSpan_MoneyBuilder(@JniRuntime.JObject)
+pub fn TtsSpan_MoneyBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TtsSpan_MoneyBuilder::as_object(Self) -> @JavaLang.Object
+pub fn TtsSpan_MoneyBuilder::as_tts_span_builder(Self) -> TtsSpan_Builder[@JniRuntime.JObject]
+pub fn TtsSpan_MoneyBuilder::as_tts_span_money_builder(Self) -> Self
+pub fn TtsSpan_MoneyBuilder::as_tts_span_semiotic_class_builder(Self) -> TtsSpan_SemioticClassBuilder[@JniRuntime.JObject]
+pub fn TtsSpan_MoneyBuilder::build(Self) -> TtsSpan?
+pub fn[T : @JniRuntime.JavaObject] TtsSpan_MoneyBuilder::cast(T) -> Self?
+pub fn TtsSpan_MoneyBuilder::equal(Self, Self) -> Bool
+pub fn TtsSpan_MoneyBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TtsSpan_MoneyBuilder::hash(Self) -> Int32
+pub fn TtsSpan_MoneyBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn TtsSpan_MoneyBuilder::new() -> Self
+pub fn TtsSpan_MoneyBuilder::not_equal(Self, Self) -> Bool
+pub fn TtsSpan_MoneyBuilder::output(Self, &Logger) -> Unit
+pub fn TtsSpan_MoneyBuilder::set_animacy(Self, String) -> Self
+pub fn TtsSpan_MoneyBuilder::set_case(Self, String) -> Self
+pub fn TtsSpan_MoneyBuilder::set_currency(Self, String) -> Self
+pub fn TtsSpan_MoneyBuilder::set_fractional_part(Self, String) -> Self
+pub fn TtsSpan_MoneyBuilder::set_gender(Self, String) -> Self
+pub fn TtsSpan_MoneyBuilder::set_int_argument(Self, String, Int32) -> Self
+pub fn TtsSpan_MoneyBuilder::set_integer_part(Self, String) -> Self
+pub fn TtsSpan_MoneyBuilder::set_integer_part_long(Self, Int64) -> Self
+pub fn TtsSpan_MoneyBuilder::set_long_argument(Self, String, Int64) -> Self
+pub fn TtsSpan_MoneyBuilder::set_multiplicity(Self, String) -> Self
+pub fn TtsSpan_MoneyBuilder::set_quantity(Self, String) -> Self
+pub fn TtsSpan_MoneyBuilder::set_string_argument(Self, String, String) -> Self
+pub fn TtsSpan_MoneyBuilder::static_class_name() -> Bytes?
+pub fn TtsSpan_MoneyBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn TtsSpan_MoneyBuilder::to_repr(Self) -> @debug.Repr
+pub fn TtsSpan_MoneyBuilder::to_string(Self) -> String
+pub impl Eq for TtsSpan_MoneyBuilder
+pub impl Hash for TtsSpan_MoneyBuilder
+pub impl Show for TtsSpan_MoneyBuilder
+pub impl @debug.Debug for TtsSpan_MoneyBuilder
+pub impl IsTtsSpan_Builder for TtsSpan_MoneyBuilder
+pub impl IsTtsSpan_MoneyBuilder for TtsSpan_MoneyBuilder
+pub impl IsTtsSpan_SemioticClassBuilder for TtsSpan_MoneyBuilder
+pub impl @JavaLang.IsObject for TtsSpan_MoneyBuilder
+pub impl @JniRuntime.JavaObject for TtsSpan_MoneyBuilder
+
+pub struct TtsSpan_OrdinalBuilder(@JniRuntime.JObject)
+pub fn TtsSpan_OrdinalBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TtsSpan_OrdinalBuilder::as_object(Self) -> @JavaLang.Object
+pub fn TtsSpan_OrdinalBuilder::as_tts_span_builder(Self) -> TtsSpan_Builder[@JniRuntime.JObject]
+pub fn TtsSpan_OrdinalBuilder::as_tts_span_ordinal_builder(Self) -> Self
+pub fn TtsSpan_OrdinalBuilder::as_tts_span_semiotic_class_builder(Self) -> TtsSpan_SemioticClassBuilder[@JniRuntime.JObject]
+pub fn TtsSpan_OrdinalBuilder::build(Self) -> TtsSpan?
+pub fn[T : @JniRuntime.JavaObject] TtsSpan_OrdinalBuilder::cast(T) -> Self?
+pub fn TtsSpan_OrdinalBuilder::equal(Self, Self) -> Bool
+pub fn TtsSpan_OrdinalBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TtsSpan_OrdinalBuilder::hash(Self) -> Int32
+pub fn TtsSpan_OrdinalBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn TtsSpan_OrdinalBuilder::new() -> Self
+pub fn TtsSpan_OrdinalBuilder::new_long(Int64) -> Self
+pub fn TtsSpan_OrdinalBuilder::new_string(String) -> Self
+pub fn TtsSpan_OrdinalBuilder::not_equal(Self, Self) -> Bool
+pub fn TtsSpan_OrdinalBuilder::output(Self, &Logger) -> Unit
+pub fn TtsSpan_OrdinalBuilder::set_animacy(Self, String) -> Self
+pub fn TtsSpan_OrdinalBuilder::set_case(Self, String) -> Self
+pub fn TtsSpan_OrdinalBuilder::set_gender(Self, String) -> Self
+pub fn TtsSpan_OrdinalBuilder::set_int_argument(Self, String, Int32) -> Self
+pub fn TtsSpan_OrdinalBuilder::set_long_argument(Self, String, Int64) -> Self
+pub fn TtsSpan_OrdinalBuilder::set_multiplicity(Self, String) -> Self
+pub fn TtsSpan_OrdinalBuilder::set_number(Self, String) -> Self
+pub fn TtsSpan_OrdinalBuilder::set_number_long(Self, Int64) -> Self
+pub fn TtsSpan_OrdinalBuilder::set_string_argument(Self, String, String) -> Self
+pub fn TtsSpan_OrdinalBuilder::static_class_name() -> Bytes?
+pub fn TtsSpan_OrdinalBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn TtsSpan_OrdinalBuilder::to_repr(Self) -> @debug.Repr
+pub fn TtsSpan_OrdinalBuilder::to_string(Self) -> String
+pub impl Eq for TtsSpan_OrdinalBuilder
+pub impl Hash for TtsSpan_OrdinalBuilder
+pub impl Show for TtsSpan_OrdinalBuilder
+pub impl @debug.Debug for TtsSpan_OrdinalBuilder
+pub impl IsTtsSpan_Builder for TtsSpan_OrdinalBuilder
+pub impl IsTtsSpan_OrdinalBuilder for TtsSpan_OrdinalBuilder
+pub impl IsTtsSpan_SemioticClassBuilder for TtsSpan_OrdinalBuilder
+pub impl @JavaLang.IsObject for TtsSpan_OrdinalBuilder
+pub impl @JniRuntime.JavaObject for TtsSpan_OrdinalBuilder
+
+pub struct TtsSpan_SemioticClassBuilder[C](@JniRuntime.JObject)
+pub fn[C] TtsSpan_SemioticClassBuilder::as_jobject(Self[C]) -> @JniRuntime.JObject
+pub fn[C] TtsSpan_SemioticClassBuilder::as_object(Self[C]) -> @JavaLang.Object
+pub fn[C] TtsSpan_SemioticClassBuilder::as_tts_span_builder(Self[C]) -> TtsSpan_Builder[@JniRuntime.JObject]
+pub fn[C] TtsSpan_SemioticClassBuilder::as_tts_span_semiotic_class_builder(Self[C]) -> Self[@JniRuntime.JObject]
+pub fn[C] TtsSpan_SemioticClassBuilder::build(Self[C]) -> TtsSpan?
+pub fn[T : @JniRuntime.JavaObject, C] TtsSpan_SemioticClassBuilder::cast(T) -> Self[C]?
+pub fn[C] TtsSpan_SemioticClassBuilder::equal(Self[C], Self[C]) -> Bool
+pub fn[C] TtsSpan_SemioticClassBuilder::from_jobject(@JniRuntime.JObject) -> Self[C]
+pub fn[C] TtsSpan_SemioticClassBuilder::hash(Self[C]) -> Int32
+pub fn[C] TtsSpan_SemioticClassBuilder::hash_combine(Self[C], Hasher) -> Unit
+pub fn[C] TtsSpan_SemioticClassBuilder::new(String) -> Self[C]
+pub fn[C] TtsSpan_SemioticClassBuilder::not_equal(Self[C], Self[C]) -> Bool
+pub fn[C] TtsSpan_SemioticClassBuilder::output(Self[C], &Logger) -> Unit
+pub fn[C : @JniRuntime.JavaObject] TtsSpan_SemioticClassBuilder::set_animacy(Self[C], String) -> C
+pub fn[C : @JniRuntime.JavaObject] TtsSpan_SemioticClassBuilder::set_case(Self[C], String) -> C
+pub fn[C : @JniRuntime.JavaObject] TtsSpan_SemioticClassBuilder::set_gender(Self[C], String) -> C
+pub fn[C : @JniRuntime.JavaObject] TtsSpan_SemioticClassBuilder::set_int_argument(Self[C], String, Int32) -> C
+pub fn[C : @JniRuntime.JavaObject] TtsSpan_SemioticClassBuilder::set_long_argument(Self[C], String, Int64) -> C
+pub fn[C : @JniRuntime.JavaObject] TtsSpan_SemioticClassBuilder::set_multiplicity(Self[C], String) -> C
+pub fn[C : @JniRuntime.JavaObject] TtsSpan_SemioticClassBuilder::set_string_argument(Self[C], String, String) -> C
+pub fn[C] TtsSpan_SemioticClassBuilder::static_class_name() -> Bytes?
+pub fn[C] TtsSpan_SemioticClassBuilder::tap(Self[C], (Self[C]) -> Unit) -> Self[C]
+pub fn[C] TtsSpan_SemioticClassBuilder::to_repr(Self[C]) -> @debug.Repr
+pub fn[C] TtsSpan_SemioticClassBuilder::to_string(Self[C]) -> String
+pub impl[C] Eq for TtsSpan_SemioticClassBuilder[C]
+pub impl[C] Hash for TtsSpan_SemioticClassBuilder[C]
+pub impl[C] Show for TtsSpan_SemioticClassBuilder[C]
+pub impl[C] @debug.Debug for TtsSpan_SemioticClassBuilder[C]
+pub impl[C] IsTtsSpan_Builder for TtsSpan_SemioticClassBuilder[C]
+pub impl[C] IsTtsSpan_SemioticClassBuilder for TtsSpan_SemioticClassBuilder[C]
+pub impl[C] @JavaLang.IsObject for TtsSpan_SemioticClassBuilder[C]
+pub impl[C] @JniRuntime.JavaObject for TtsSpan_SemioticClassBuilder[C]
+
+pub struct TtsSpan_TelephoneBuilder(@JniRuntime.JObject)
+pub fn TtsSpan_TelephoneBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TtsSpan_TelephoneBuilder::as_object(Self) -> @JavaLang.Object
+pub fn TtsSpan_TelephoneBuilder::as_tts_span_builder(Self) -> TtsSpan_Builder[@JniRuntime.JObject]
+pub fn TtsSpan_TelephoneBuilder::as_tts_span_semiotic_class_builder(Self) -> TtsSpan_SemioticClassBuilder[@JniRuntime.JObject]
+pub fn TtsSpan_TelephoneBuilder::as_tts_span_telephone_builder(Self) -> Self
+pub fn TtsSpan_TelephoneBuilder::build(Self) -> TtsSpan?
+pub fn[T : @JniRuntime.JavaObject] TtsSpan_TelephoneBuilder::cast(T) -> Self?
+pub fn TtsSpan_TelephoneBuilder::equal(Self, Self) -> Bool
+pub fn TtsSpan_TelephoneBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TtsSpan_TelephoneBuilder::hash(Self) -> Int32
+pub fn TtsSpan_TelephoneBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn TtsSpan_TelephoneBuilder::new() -> Self
+pub fn TtsSpan_TelephoneBuilder::new_string(String) -> Self
+pub fn TtsSpan_TelephoneBuilder::not_equal(Self, Self) -> Bool
+pub fn TtsSpan_TelephoneBuilder::output(Self, &Logger) -> Unit
+pub fn TtsSpan_TelephoneBuilder::set_animacy(Self, String) -> Self
+pub fn TtsSpan_TelephoneBuilder::set_case(Self, String) -> Self
+pub fn TtsSpan_TelephoneBuilder::set_country_code(Self, String) -> Self
+pub fn TtsSpan_TelephoneBuilder::set_extension(Self, String) -> Self
+pub fn TtsSpan_TelephoneBuilder::set_gender(Self, String) -> Self
+pub fn TtsSpan_TelephoneBuilder::set_int_argument(Self, String, Int32) -> Self
+pub fn TtsSpan_TelephoneBuilder::set_long_argument(Self, String, Int64) -> Self
+pub fn TtsSpan_TelephoneBuilder::set_multiplicity(Self, String) -> Self
+pub fn TtsSpan_TelephoneBuilder::set_number_parts(Self, String) -> Self
+pub fn TtsSpan_TelephoneBuilder::set_string_argument(Self, String, String) -> Self
+pub fn TtsSpan_TelephoneBuilder::static_class_name() -> Bytes?
+pub fn TtsSpan_TelephoneBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn TtsSpan_TelephoneBuilder::to_repr(Self) -> @debug.Repr
+pub fn TtsSpan_TelephoneBuilder::to_string(Self) -> String
+pub impl Eq for TtsSpan_TelephoneBuilder
+pub impl Hash for TtsSpan_TelephoneBuilder
+pub impl Show for TtsSpan_TelephoneBuilder
+pub impl @debug.Debug for TtsSpan_TelephoneBuilder
+pub impl IsTtsSpan_Builder for TtsSpan_TelephoneBuilder
+pub impl IsTtsSpan_SemioticClassBuilder for TtsSpan_TelephoneBuilder
+pub impl IsTtsSpan_TelephoneBuilder for TtsSpan_TelephoneBuilder
+pub impl @JavaLang.IsObject for TtsSpan_TelephoneBuilder
+pub impl @JniRuntime.JavaObject for TtsSpan_TelephoneBuilder
+
+pub struct TtsSpan_TextBuilder(@JniRuntime.JObject)
+pub fn TtsSpan_TextBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TtsSpan_TextBuilder::as_object(Self) -> @JavaLang.Object
+pub fn TtsSpan_TextBuilder::as_tts_span_builder(Self) -> TtsSpan_Builder[@JniRuntime.JObject]
+pub fn TtsSpan_TextBuilder::as_tts_span_semiotic_class_builder(Self) -> TtsSpan_SemioticClassBuilder[@JniRuntime.JObject]
+pub fn TtsSpan_TextBuilder::as_tts_span_text_builder(Self) -> Self
+pub fn TtsSpan_TextBuilder::build(Self) -> TtsSpan?
+pub fn[T : @JniRuntime.JavaObject] TtsSpan_TextBuilder::cast(T) -> Self?
+pub fn TtsSpan_TextBuilder::equal(Self, Self) -> Bool
+pub fn TtsSpan_TextBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TtsSpan_TextBuilder::hash(Self) -> Int32
+pub fn TtsSpan_TextBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn TtsSpan_TextBuilder::new() -> Self
+pub fn TtsSpan_TextBuilder::new_string(String) -> Self
+pub fn TtsSpan_TextBuilder::not_equal(Self, Self) -> Bool
+pub fn TtsSpan_TextBuilder::output(Self, &Logger) -> Unit
+pub fn TtsSpan_TextBuilder::set_animacy(Self, String) -> Self
+pub fn TtsSpan_TextBuilder::set_case(Self, String) -> Self
+pub fn TtsSpan_TextBuilder::set_gender(Self, String) -> Self
+pub fn TtsSpan_TextBuilder::set_int_argument(Self, String, Int32) -> Self
+pub fn TtsSpan_TextBuilder::set_long_argument(Self, String, Int64) -> Self
+pub fn TtsSpan_TextBuilder::set_multiplicity(Self, String) -> Self
+pub fn TtsSpan_TextBuilder::set_string_argument(Self, String, String) -> Self
+pub fn TtsSpan_TextBuilder::set_text(Self, String) -> Self
+pub fn TtsSpan_TextBuilder::static_class_name() -> Bytes?
+pub fn TtsSpan_TextBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn TtsSpan_TextBuilder::to_repr(Self) -> @debug.Repr
+pub fn TtsSpan_TextBuilder::to_string(Self) -> String
+pub impl Eq for TtsSpan_TextBuilder
+pub impl Hash for TtsSpan_TextBuilder
+pub impl Show for TtsSpan_TextBuilder
+pub impl @debug.Debug for TtsSpan_TextBuilder
+pub impl IsTtsSpan_Builder for TtsSpan_TextBuilder
+pub impl IsTtsSpan_SemioticClassBuilder for TtsSpan_TextBuilder
+pub impl IsTtsSpan_TextBuilder for TtsSpan_TextBuilder
+pub impl @JavaLang.IsObject for TtsSpan_TextBuilder
+pub impl @JniRuntime.JavaObject for TtsSpan_TextBuilder
+
+pub struct TtsSpan_TimeBuilder(@JniRuntime.JObject)
+pub fn TtsSpan_TimeBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TtsSpan_TimeBuilder::as_object(Self) -> @JavaLang.Object
+pub fn TtsSpan_TimeBuilder::as_tts_span_builder(Self) -> TtsSpan_Builder[@JniRuntime.JObject]
+pub fn TtsSpan_TimeBuilder::as_tts_span_semiotic_class_builder(Self) -> TtsSpan_SemioticClassBuilder[@JniRuntime.JObject]
+pub fn TtsSpan_TimeBuilder::as_tts_span_time_builder(Self) -> Self
+pub fn TtsSpan_TimeBuilder::build(Self) -> TtsSpan?
+pub fn[T : @JniRuntime.JavaObject] TtsSpan_TimeBuilder::cast(T) -> Self?
+pub fn TtsSpan_TimeBuilder::equal(Self, Self) -> Bool
+pub fn TtsSpan_TimeBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TtsSpan_TimeBuilder::hash(Self) -> Int32
+pub fn TtsSpan_TimeBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn TtsSpan_TimeBuilder::new() -> Self
+pub fn TtsSpan_TimeBuilder::new_int_int(Int32, Int32) -> Self
+pub fn TtsSpan_TimeBuilder::not_equal(Self, Self) -> Bool
+pub fn TtsSpan_TimeBuilder::output(Self, &Logger) -> Unit
+pub fn TtsSpan_TimeBuilder::set_animacy(Self, String) -> Self
+pub fn TtsSpan_TimeBuilder::set_case(Self, String) -> Self
+pub fn TtsSpan_TimeBuilder::set_gender(Self, String) -> Self
+pub fn TtsSpan_TimeBuilder::set_hours(Self, Int32) -> Self
+pub fn TtsSpan_TimeBuilder::set_int_argument(Self, String, Int32) -> Self
+pub fn TtsSpan_TimeBuilder::set_long_argument(Self, String, Int64) -> Self
+pub fn TtsSpan_TimeBuilder::set_minutes(Self, Int32) -> Self
+pub fn TtsSpan_TimeBuilder::set_multiplicity(Self, String) -> Self
+pub fn TtsSpan_TimeBuilder::set_string_argument(Self, String, String) -> Self
+pub fn TtsSpan_TimeBuilder::static_class_name() -> Bytes?
+pub fn TtsSpan_TimeBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn TtsSpan_TimeBuilder::to_repr(Self) -> @debug.Repr
+pub fn TtsSpan_TimeBuilder::to_string(Self) -> String
+pub impl Eq for TtsSpan_TimeBuilder
+pub impl Hash for TtsSpan_TimeBuilder
+pub impl Show for TtsSpan_TimeBuilder
+pub impl @debug.Debug for TtsSpan_TimeBuilder
+pub impl IsTtsSpan_Builder for TtsSpan_TimeBuilder
+pub impl IsTtsSpan_SemioticClassBuilder for TtsSpan_TimeBuilder
+pub impl IsTtsSpan_TimeBuilder for TtsSpan_TimeBuilder
+pub impl @JavaLang.IsObject for TtsSpan_TimeBuilder
+pub impl @JniRuntime.JavaObject for TtsSpan_TimeBuilder
+
+pub struct TtsSpan_VerbatimBuilder(@JniRuntime.JObject)
+pub fn TtsSpan_VerbatimBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TtsSpan_VerbatimBuilder::as_object(Self) -> @JavaLang.Object
+pub fn TtsSpan_VerbatimBuilder::as_tts_span_builder(Self) -> TtsSpan_Builder[@JniRuntime.JObject]
+pub fn TtsSpan_VerbatimBuilder::as_tts_span_semiotic_class_builder(Self) -> TtsSpan_SemioticClassBuilder[@JniRuntime.JObject]
+pub fn TtsSpan_VerbatimBuilder::as_tts_span_verbatim_builder(Self) -> Self
+pub fn TtsSpan_VerbatimBuilder::build(Self) -> TtsSpan?
+pub fn[T : @JniRuntime.JavaObject] TtsSpan_VerbatimBuilder::cast(T) -> Self?
+pub fn TtsSpan_VerbatimBuilder::equal(Self, Self) -> Bool
+pub fn TtsSpan_VerbatimBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TtsSpan_VerbatimBuilder::hash(Self) -> Int32
+pub fn TtsSpan_VerbatimBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn TtsSpan_VerbatimBuilder::new() -> Self
+pub fn TtsSpan_VerbatimBuilder::new_string(String) -> Self
+pub fn TtsSpan_VerbatimBuilder::not_equal(Self, Self) -> Bool
+pub fn TtsSpan_VerbatimBuilder::output(Self, &Logger) -> Unit
+pub fn TtsSpan_VerbatimBuilder::set_animacy(Self, String) -> Self
+pub fn TtsSpan_VerbatimBuilder::set_case(Self, String) -> Self
+pub fn TtsSpan_VerbatimBuilder::set_gender(Self, String) -> Self
+pub fn TtsSpan_VerbatimBuilder::set_int_argument(Self, String, Int32) -> Self
+pub fn TtsSpan_VerbatimBuilder::set_long_argument(Self, String, Int64) -> Self
+pub fn TtsSpan_VerbatimBuilder::set_multiplicity(Self, String) -> Self
+pub fn TtsSpan_VerbatimBuilder::set_string_argument(Self, String, String) -> Self
+pub fn TtsSpan_VerbatimBuilder::set_verbatim(Self, String) -> Self
+pub fn TtsSpan_VerbatimBuilder::static_class_name() -> Bytes?
+pub fn TtsSpan_VerbatimBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn TtsSpan_VerbatimBuilder::to_repr(Self) -> @debug.Repr
+pub fn TtsSpan_VerbatimBuilder::to_string(Self) -> String
+pub impl Eq for TtsSpan_VerbatimBuilder
+pub impl Hash for TtsSpan_VerbatimBuilder
+pub impl Show for TtsSpan_VerbatimBuilder
+pub impl @debug.Debug for TtsSpan_VerbatimBuilder
+pub impl IsTtsSpan_Builder for TtsSpan_VerbatimBuilder
+pub impl IsTtsSpan_SemioticClassBuilder for TtsSpan_VerbatimBuilder
+pub impl IsTtsSpan_VerbatimBuilder for TtsSpan_VerbatimBuilder
+pub impl @JavaLang.IsObject for TtsSpan_VerbatimBuilder
+pub impl @JniRuntime.JavaObject for TtsSpan_VerbatimBuilder
+
+pub struct TypefaceSpan(@JniRuntime.JObject)
+pub fn TypefaceSpan::as_character_style(Self) -> CharacterStyle
+pub fn TypefaceSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TypefaceSpan::as_metric_affecting_span(Self) -> MetricAffectingSpan
+pub fn TypefaceSpan::as_object(Self) -> @JavaLang.Object
+pub fn TypefaceSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn TypefaceSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn TypefaceSpan::as_typeface_span(Self) -> Self
+pub fn TypefaceSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn TypefaceSpan::as_update_layout(Self) -> UpdateLayout
+pub fn[T : @JniRuntime.JavaObject] TypefaceSpan::cast(T) -> Self?
+pub fn TypefaceSpan::describe_contents(Self) -> Int32
+pub fn TypefaceSpan::equal(Self, Self) -> Bool
+pub fn TypefaceSpan::family(Self) -> String?
+pub fn TypefaceSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TypefaceSpan::hash(Self) -> Int32
+pub fn TypefaceSpan::hash_combine(Self, Hasher) -> Unit
+pub fn TypefaceSpan::new(String?) -> Self
+pub fn[T : @AndroidOs.IsParcel] TypefaceSpan::new_parcel(T) -> Self
+pub fn[T : @AndroidGraphics.IsTypeface] TypefaceSpan::new_typeface(T) -> Self raise @JniRuntime.JniError
+pub fn TypefaceSpan::new_typeface_available() -> Bool
+pub fn TypefaceSpan::not_equal(Self, Self) -> Bool
+pub fn TypefaceSpan::output(Self, &Logger) -> Unit
+pub fn TypefaceSpan::span_type_id(Self) -> Int32
+pub fn TypefaceSpan::static_class_name() -> Bytes?
+pub fn TypefaceSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn TypefaceSpan::to_repr(Self) -> @debug.Repr
+pub fn TypefaceSpan::to_string(Self) -> String
+pub fn TypefaceSpan::to_string_(Self) -> String?
+pub fn TypefaceSpan::typeface(Self) -> @AndroidGraphics.Typeface? raise @JniRuntime.JniError
+pub fn TypefaceSpan::typeface_available() -> Bool
+pub fn TypefaceSpan::underlying(Self) -> MetricAffectingSpan?
+pub fn[T : @AndroidText.IsTextPaint] TypefaceSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidText.IsTextPaint] TypefaceSpan::update_measure_state(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsParcel] TypefaceSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for TypefaceSpan
+pub impl Hash for TypefaceSpan
+pub impl Show for TypefaceSpan
+pub impl @debug.Debug for TypefaceSpan
+pub impl @AndroidOs.IsParcelable for TypefaceSpan
+pub impl @AndroidText.IsParcelableSpan for TypefaceSpan
+pub impl IsCharacterStyle for TypefaceSpan
+pub impl IsMetricAffectingSpan for TypefaceSpan
+pub impl IsTypefaceSpan for TypefaceSpan
+pub impl IsUpdateAppearance for TypefaceSpan
+pub impl IsUpdateLayout for TypefaceSpan
+pub impl @JavaLang.IsObject for TypefaceSpan
+pub impl @JniRuntime.JavaObject for TypefaceSpan
+
+pub struct URLSpan(@JniRuntime.JObject)
+pub fn URLSpan::as_character_style(Self) -> CharacterStyle
+pub fn URLSpan::as_clickable_span(Self) -> ClickableSpan
+pub fn URLSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn URLSpan::as_object(Self) -> @JavaLang.Object
+pub fn URLSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn URLSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn URLSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn URLSpan::as_url_span(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] URLSpan::cast(T) -> Self?
+pub fn URLSpan::describe_contents(Self) -> Int32
+pub fn URLSpan::equal(Self, Self) -> Bool
+pub fn URLSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn URLSpan::hash(Self) -> Int32
+pub fn URLSpan::hash_combine(Self, Hasher) -> Unit
+pub fn URLSpan::new(String) -> Self
+pub fn[T : @AndroidOs.IsParcel] URLSpan::new_parcel(T) -> Self
+pub fn URLSpan::not_equal(Self, Self) -> Bool
+pub fn[T : @AndroidView.IsView] URLSpan::on_click(Self, T) -> Unit
+pub fn URLSpan::output(Self, &Logger) -> Unit
+pub fn URLSpan::span_type_id(Self) -> Int32
+pub fn URLSpan::static_class_name() -> Bytes?
+pub fn URLSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn URLSpan::to_repr(Self) -> @debug.Repr
+pub fn URLSpan::to_string(Self) -> String
+pub fn URLSpan::to_string_(Self) -> String?
+pub fn URLSpan::underlying(Self) -> CharacterStyle?
+pub fn[T : @AndroidText.IsTextPaint] URLSpan::update_draw_state(Self, T) -> Unit
+pub fn URLSpan::url(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] URLSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for URLSpan
+pub impl Hash for URLSpan
+pub impl Show for URLSpan
+pub impl @debug.Debug for URLSpan
+pub impl @AndroidOs.IsParcelable for URLSpan
+pub impl @AndroidText.IsParcelableSpan for URLSpan
+pub impl IsCharacterStyle for URLSpan
+pub impl IsClickableSpan for URLSpan
+pub impl IsURLSpan for URLSpan
+pub impl IsUpdateAppearance for URLSpan
+pub impl @JavaLang.IsObject for URLSpan
+pub impl @JniRuntime.JavaObject for URLSpan
+
+pub struct UnderlineSpan(@JniRuntime.JObject)
+pub fn UnderlineSpan::as_character_style(Self) -> CharacterStyle
+pub fn UnderlineSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UnderlineSpan::as_object(Self) -> @JavaLang.Object
+pub fn UnderlineSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn UnderlineSpan::as_parcelable_span(Self) -> @AndroidText.ParcelableSpan
+pub fn UnderlineSpan::as_underline_span(Self) -> Self
+pub fn UnderlineSpan::as_update_appearance(Self) -> UpdateAppearance
+pub fn[T : @JniRuntime.JavaObject] UnderlineSpan::cast(T) -> Self?
+pub fn UnderlineSpan::describe_contents(Self) -> Int32
+pub fn UnderlineSpan::equal(Self, Self) -> Bool
+pub fn UnderlineSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UnderlineSpan::hash(Self) -> Int32
+pub fn UnderlineSpan::hash_combine(Self, Hasher) -> Unit
+pub fn UnderlineSpan::new() -> Self
+pub fn[T : @AndroidOs.IsParcel] UnderlineSpan::new_parcel(T) -> Self
+pub fn UnderlineSpan::not_equal(Self, Self) -> Bool
+pub fn UnderlineSpan::output(Self, &Logger) -> Unit
+pub fn UnderlineSpan::span_type_id(Self) -> Int32
+pub fn UnderlineSpan::static_class_name() -> Bytes?
+pub fn UnderlineSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn UnderlineSpan::to_repr(Self) -> @debug.Repr
+pub fn UnderlineSpan::to_string(Self) -> String
+pub fn UnderlineSpan::to_string_(Self) -> String?
+pub fn UnderlineSpan::underlying(Self) -> CharacterStyle?
+pub fn[T : @AndroidText.IsTextPaint] UnderlineSpan::update_draw_state(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsParcel] UnderlineSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for UnderlineSpan
+pub impl Hash for UnderlineSpan
+pub impl Show for UnderlineSpan
+pub impl @debug.Debug for UnderlineSpan
+pub impl @AndroidOs.IsParcelable for UnderlineSpan
+pub impl @AndroidText.IsParcelableSpan for UnderlineSpan
+pub impl IsCharacterStyle for UnderlineSpan
+pub impl IsUnderlineSpan for UnderlineSpan
+pub impl IsUpdateAppearance for UnderlineSpan
+pub impl @JavaLang.IsObject for UnderlineSpan
+pub impl @JniRuntime.JavaObject for UnderlineSpan
+
+pub struct UpdateAppearance(@JniRuntime.JObject)
+pub fn UpdateAppearance::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UpdateAppearance::as_object(Self) -> @JavaLang.Object
+pub fn UpdateAppearance::as_update_appearance(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UpdateAppearance::cast(T) -> Self?
+pub fn UpdateAppearance::equal(Self, Self) -> Bool
+pub fn UpdateAppearance::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UpdateAppearance::hash(Self) -> Int32
+pub fn UpdateAppearance::hash_combine(Self, Hasher) -> Unit
+pub fn UpdateAppearance::not_equal(Self, Self) -> Bool
+pub fn UpdateAppearance::output(Self, &Logger) -> Unit
+pub fn UpdateAppearance::static_class_name() -> Bytes?
+pub fn UpdateAppearance::tap(Self, (Self) -> Unit) -> Self
+pub fn UpdateAppearance::to_repr(Self) -> @debug.Repr
+pub fn UpdateAppearance::to_string(Self) -> String
+pub impl Eq for UpdateAppearance
+pub impl Hash for UpdateAppearance
+pub impl Show for UpdateAppearance
+pub impl @debug.Debug for UpdateAppearance
+pub impl IsUpdateAppearance for UpdateAppearance
+pub impl @JavaLang.IsObject for UpdateAppearance
+pub impl @JniRuntime.JavaObject for UpdateAppearance
+
+pub struct UpdateLayout(@JniRuntime.JObject)
+pub fn UpdateLayout::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UpdateLayout::as_object(Self) -> @JavaLang.Object
+pub fn UpdateLayout::as_update_appearance(Self) -> UpdateAppearance
+pub fn UpdateLayout::as_update_layout(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UpdateLayout::cast(T) -> Self?
+pub fn UpdateLayout::equal(Self, Self) -> Bool
+pub fn UpdateLayout::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UpdateLayout::hash(Self) -> Int32
+pub fn UpdateLayout::hash_combine(Self, Hasher) -> Unit
+pub fn UpdateLayout::not_equal(Self, Self) -> Bool
+pub fn UpdateLayout::output(Self, &Logger) -> Unit
+pub fn UpdateLayout::static_class_name() -> Bytes?
+pub fn UpdateLayout::tap(Self, (Self) -> Unit) -> Self
+pub fn UpdateLayout::to_repr(Self) -> @debug.Repr
+pub fn UpdateLayout::to_string(Self) -> String
+pub impl Eq for UpdateLayout
+pub impl Hash for UpdateLayout
+pub impl Show for UpdateLayout
+pub impl @debug.Debug for UpdateLayout
+pub impl IsUpdateAppearance for UpdateLayout
+pub impl IsUpdateLayout for UpdateLayout
+pub impl @JavaLang.IsObject for UpdateLayout
+pub impl @JniRuntime.JavaObject for UpdateLayout
+
+pub struct WrapTogetherSpan(@JniRuntime.JObject)
+pub fn WrapTogetherSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WrapTogetherSpan::as_object(Self) -> @JavaLang.Object
+pub fn WrapTogetherSpan::as_paragraph_style(Self) -> ParagraphStyle
+pub fn WrapTogetherSpan::as_wrap_together_span(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WrapTogetherSpan::cast(T) -> Self?
+pub fn WrapTogetherSpan::equal(Self, Self) -> Bool
+pub fn WrapTogetherSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WrapTogetherSpan::hash(Self) -> Int32
+pub fn WrapTogetherSpan::hash_combine(Self, Hasher) -> Unit
+pub fn WrapTogetherSpan::not_equal(Self, Self) -> Bool
+pub fn WrapTogetherSpan::output(Self, &Logger) -> Unit
+pub fn WrapTogetherSpan::static_class_name() -> Bytes?
+pub fn WrapTogetherSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn WrapTogetherSpan::to_repr(Self) -> @debug.Repr
+pub fn WrapTogetherSpan::to_string(Self) -> String
+pub impl Eq for WrapTogetherSpan
+pub impl Hash for WrapTogetherSpan
+pub impl Show for WrapTogetherSpan
+pub impl @debug.Debug for WrapTogetherSpan
+pub impl IsParagraphStyle for WrapTogetherSpan
+pub impl IsWrapTogetherSpan for WrapTogetherSpan
+pub impl @JavaLang.IsObject for WrapTogetherSpan
+pub impl @JniRuntime.JavaObject for WrapTogetherSpan
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAbsoluteSizeSpan {
+  fn as_absolute_size_span(Self) -> AbsoluteSizeSpan
+}
+
+pub(open) trait IsAlignmentSpan {
+  fn as_alignment_span(Self) -> AlignmentSpan
+}
+
+pub(open) trait IsAlignmentSpan_Standard {
+  fn as_alignment_span_standard(Self) -> AlignmentSpan_Standard
+}
+
+pub(open) trait IsBackgroundColorSpan {
+  fn as_background_color_span(Self) -> BackgroundColorSpan
+}
+
+pub(open) trait IsBulletSpan {
+  fn as_bullet_span(Self) -> BulletSpan
+}
+
+pub(open) trait IsCharacterStyle {
+  fn as_character_style(Self) -> CharacterStyle
+}
+
+pub(open) trait IsClickableSpan {
+  fn as_clickable_span(Self) -> ClickableSpan
+}
+
+pub(open) trait IsDrawableMarginSpan {
+  fn as_drawable_margin_span(Self) -> DrawableMarginSpan
+}
+
+pub(open) trait IsDynamicDrawableSpan {
+  fn as_dynamic_drawable_span(Self) -> DynamicDrawableSpan
+}
+
+pub(open) trait IsEasyEditSpan {
+  fn as_easy_edit_span(Self) -> EasyEditSpan
+}
+
+pub(open) trait IsForegroundColorSpan {
+  fn as_foreground_color_span(Self) -> ForegroundColorSpan
+}
+
+pub(open) trait IsIconMarginSpan {
+  fn as_icon_margin_span(Self) -> IconMarginSpan
+}
+
+pub(open) trait IsImageSpan {
+  fn as_image_span(Self) -> ImageSpan
+}
+
+pub(open) trait IsLeadingMarginSpan {
+  fn as_leading_margin_span(Self) -> LeadingMarginSpan
+}
+
+pub(open) trait IsLeadingMarginSpan_LeadingMarginSpan2 {
+  fn as_leading_margin_span_leading_margin_span2(Self) -> LeadingMarginSpan_LeadingMarginSpan2
+}
+
+pub(open) trait IsLeadingMarginSpan_Standard {
+  fn as_leading_margin_span_standard(Self) -> LeadingMarginSpan_Standard
+}
+
+pub(open) trait IsLineBackgroundSpan {
+  fn as_line_background_span(Self) -> LineBackgroundSpan
+}
+
+pub(open) trait IsLineBackgroundSpan_Standard {
+  fn as_line_background_span_standard(Self) -> LineBackgroundSpan_Standard
+}
+
+pub(open) trait IsLineBreakConfigSpan {
+  fn as_line_break_config_span(Self) -> LineBreakConfigSpan
+}
+
+pub(open) trait IsLineHeightSpan {
+  fn as_line_height_span(Self) -> LineHeightSpan
+}
+
+pub(open) trait IsLineHeightSpan_Standard {
+  fn as_line_height_span_standard(Self) -> LineHeightSpan_Standard
+}
+
+pub(open) trait IsLineHeightSpan_WithDensity {
+  fn as_line_height_span_with_density(Self) -> LineHeightSpan_WithDensity
+}
+
+pub(open) trait IsLocaleSpan {
+  fn as_locale_span(Self) -> LocaleSpan
+}
+
+pub(open) trait IsMaskFilterSpan {
+  fn as_mask_filter_span(Self) -> MaskFilterSpan
+}
+
+pub(open) trait IsMetricAffectingSpan {
+  fn as_metric_affecting_span(Self) -> MetricAffectingSpan
+}
+
+pub(open) trait IsParagraphStyle {
+  fn as_paragraph_style(Self) -> ParagraphStyle
+}
+
+pub(open) trait IsQuoteSpan {
+  fn as_quote_span(Self) -> QuoteSpan
+}
+
+pub(open) trait IsRelativeSizeSpan {
+  fn as_relative_size_span(Self) -> RelativeSizeSpan
+}
+
+pub(open) trait IsReplacementSpan {
+  fn as_replacement_span(Self) -> ReplacementSpan
+}
+
+pub(open) trait IsScaleXSpan {
+  fn as_scale_x_span(Self) -> ScaleXSpan
+}
+
+pub(open) trait IsStrikethroughSpan {
+  fn as_strikethrough_span(Self) -> StrikethroughSpan
+}
+
+pub(open) trait IsStyleSpan {
+  fn as_style_span(Self) -> StyleSpan
+}
+
+pub(open) trait IsSubscriptSpan {
+  fn as_subscript_span(Self) -> SubscriptSpan
+}
+
+pub(open) trait IsSuggestionRangeSpan {
+  fn as_suggestion_range_span(Self) -> SuggestionRangeSpan
+}
+
+pub(open) trait IsSuggestionSpan {
+  fn as_suggestion_span(Self) -> SuggestionSpan
+}
+
+pub(open) trait IsSuperscriptSpan {
+  fn as_superscript_span(Self) -> SuperscriptSpan
+}
+
+pub(open) trait IsTabStopSpan {
+  fn as_tab_stop_span(Self) -> TabStopSpan
+}
+
+pub(open) trait IsTabStopSpan_Standard {
+  fn as_tab_stop_span_standard(Self) -> TabStopSpan_Standard
+}
+
+pub(open) trait IsTextAppearanceSpan {
+  fn as_text_appearance_span(Self) -> TextAppearanceSpan
+}
+
+pub(open) trait IsTtsSpan {
+  fn as_tts_span(Self) -> TtsSpan
+}
+
+pub(open) trait IsTtsSpan_Builder {
+  fn as_tts_span_builder(Self) -> TtsSpan_Builder[@JniRuntime.JObject]
+}
+
+pub(open) trait IsTtsSpan_CardinalBuilder {
+  fn as_tts_span_cardinal_builder(Self) -> TtsSpan_CardinalBuilder
+}
+
+pub(open) trait IsTtsSpan_DateBuilder {
+  fn as_tts_span_date_builder(Self) -> TtsSpan_DateBuilder
+}
+
+pub(open) trait IsTtsSpan_DecimalBuilder {
+  fn as_tts_span_decimal_builder(Self) -> TtsSpan_DecimalBuilder
+}
+
+pub(open) trait IsTtsSpan_DigitsBuilder {
+  fn as_tts_span_digits_builder(Self) -> TtsSpan_DigitsBuilder
+}
+
+pub(open) trait IsTtsSpan_ElectronicBuilder {
+  fn as_tts_span_electronic_builder(Self) -> TtsSpan_ElectronicBuilder
+}
+
+pub(open) trait IsTtsSpan_FractionBuilder {
+  fn as_tts_span_fraction_builder(Self) -> TtsSpan_FractionBuilder
+}
+
+pub(open) trait IsTtsSpan_MeasureBuilder {
+  fn as_tts_span_measure_builder(Self) -> TtsSpan_MeasureBuilder
+}
+
+pub(open) trait IsTtsSpan_MoneyBuilder {
+  fn as_tts_span_money_builder(Self) -> TtsSpan_MoneyBuilder
+}
+
+pub(open) trait IsTtsSpan_OrdinalBuilder {
+  fn as_tts_span_ordinal_builder(Self) -> TtsSpan_OrdinalBuilder
+}
+
+pub(open) trait IsTtsSpan_SemioticClassBuilder {
+  fn as_tts_span_semiotic_class_builder(Self) -> TtsSpan_SemioticClassBuilder[@JniRuntime.JObject]
+}
+
+pub(open) trait IsTtsSpan_TelephoneBuilder {
+  fn as_tts_span_telephone_builder(Self) -> TtsSpan_TelephoneBuilder
+}
+
+pub(open) trait IsTtsSpan_TextBuilder {
+  fn as_tts_span_text_builder(Self) -> TtsSpan_TextBuilder
+}
+
+pub(open) trait IsTtsSpan_TimeBuilder {
+  fn as_tts_span_time_builder(Self) -> TtsSpan_TimeBuilder
+}
+
+pub(open) trait IsTtsSpan_VerbatimBuilder {
+  fn as_tts_span_verbatim_builder(Self) -> TtsSpan_VerbatimBuilder
+}
+
+pub(open) trait IsTypefaceSpan {
+  fn as_typeface_span(Self) -> TypefaceSpan
+}
+
+pub(open) trait IsURLSpan {
+  fn as_url_span(Self) -> URLSpan
+}
+
+pub(open) trait IsUnderlineSpan {
+  fn as_underline_span(Self) -> UnderlineSpan
+}
+
+pub(open) trait IsUpdateAppearance {
+  fn as_update_appearance(Self) -> UpdateAppearance
+}
+
+pub(open) trait IsUpdateLayout {
+  fn as_update_layout(Self) -> UpdateLayout
+}
+
+pub(open) trait IsWrapTogetherSpan {
+  fn as_wrap_together_span(Self) -> WrapTogetherSpan
+}

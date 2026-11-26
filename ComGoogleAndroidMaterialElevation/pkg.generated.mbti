@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/ComGoogleAndroidMaterialElevation"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ElevationOverlayProvider(@JniRuntime.JObject)
+pub fn ElevationOverlayProvider::as_elevation_overlay_provider(Self) -> Self
+pub fn ElevationOverlayProvider::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ElevationOverlayProvider::equal(Self, Self) -> Bool
+pub fn ElevationOverlayProvider::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ElevationOverlayProvider::hash(Self) -> Int32
+pub fn ElevationOverlayProvider::hash_combine(Self, Hasher) -> Unit
+pub fn ElevationOverlayProvider::not_equal(Self, Self) -> Bool
+pub fn ElevationOverlayProvider::output(Self, &Logger) -> Unit
+pub fn ElevationOverlayProvider::static_class_name() -> Bytes?
+pub fn ElevationOverlayProvider::tap(Self, (Self) -> Unit) -> Self
+pub fn ElevationOverlayProvider::to_repr(Self) -> @debug.Repr
+pub fn ElevationOverlayProvider::to_string(Self) -> String
+pub impl Eq for ElevationOverlayProvider
+pub impl Hash for ElevationOverlayProvider
+pub impl Show for ElevationOverlayProvider
+pub impl @debug.Debug for ElevationOverlayProvider
+pub impl IsElevationOverlayProvider for ElevationOverlayProvider
+pub impl @JniRuntime.JavaObject for ElevationOverlayProvider
+
+// Type aliases
+
+// Traits
+pub(open) trait IsElevationOverlayProvider {
+  fn as_elevation_overlay_provider(Self) -> ElevationOverlayProvider
+}

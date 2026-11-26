@@ -1,0 +1,566 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaNioCharset"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaNio",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CharacterCodingException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] CharacterCodingException::add_suppressed(Self, T) -> Unit
+pub fn CharacterCodingException::as_character_coding_exception(Self) -> Self
+pub fn CharacterCodingException::as_exception(Self) -> @JavaLang.Exception
+pub fn CharacterCodingException::as_io_exception(Self) -> @JniRuntime.JObject
+pub fn CharacterCodingException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CharacterCodingException::as_object(Self) -> @JavaLang.Object
+pub fn CharacterCodingException::as_serializable(Self) -> @JniRuntime.JObject
+pub fn CharacterCodingException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] CharacterCodingException::cast(T) -> Self?
+pub fn CharacterCodingException::cause(Self) -> @JavaLang.Throwable?
+pub fn CharacterCodingException::equal(Self, Self) -> Bool
+pub fn CharacterCodingException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn CharacterCodingException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CharacterCodingException::hash(Self) -> Int32
+pub fn CharacterCodingException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] CharacterCodingException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn CharacterCodingException::localized_message(Self) -> String?
+pub fn CharacterCodingException::message(Self) -> String?
+pub fn CharacterCodingException::new() -> Self
+pub fn CharacterCodingException::not_equal(Self, Self) -> Bool
+pub fn CharacterCodingException::output(Self, &Logger) -> Unit
+pub fn CharacterCodingException::print_stack_trace(Self) -> Unit
+pub fn CharacterCodingException::print_stack_trace_print_stream(Self, @JniRuntime.JObject) -> Unit
+pub fn CharacterCodingException::print_stack_trace_print_writer(Self, @JniRuntime.JObject) -> Unit
+pub fn CharacterCodingException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn CharacterCodingException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn CharacterCodingException::static_class_name() -> Bytes?
+pub fn CharacterCodingException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn CharacterCodingException::tap(Self, (Self) -> Unit) -> Self
+pub fn CharacterCodingException::to_repr(Self) -> @debug.Repr
+pub fn CharacterCodingException::to_string(Self) -> String
+pub fn CharacterCodingException::to_string_(Self) -> String
+pub impl Eq for CharacterCodingException
+pub impl Hash for CharacterCodingException
+pub impl Show for CharacterCodingException
+pub impl @debug.Debug for CharacterCodingException
+pub impl @JavaLang.IsException for CharacterCodingException
+pub impl @JavaLang.IsObject for CharacterCodingException
+pub impl @JavaLang.IsThrowable for CharacterCodingException
+pub impl IsCharacterCodingException for CharacterCodingException
+pub impl @JniRuntime.JavaObject for CharacterCodingException
+
+pub struct Charset(@JniRuntime.JObject)
+pub fn Charset::aliases(Self) -> @JniRuntime.JObject?
+pub fn Charset::as_charset(Self) -> Self
+pub fn Charset::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn Charset::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Charset::as_object(Self) -> @JavaLang.Object
+pub fn Charset::available_charsets() -> @JniRuntime.JObject?
+pub fn Charset::can_encode(Self) -> Bool
+pub fn[T : @JniRuntime.JavaObject] Charset::cast(T) -> Self?
+pub fn[T : IsCharset] Charset::compare_to(Self, T) -> Int32
+pub fn[T : IsCharset] Charset::contains(Self, T) -> Bool
+pub fn[T : @JavaNio.IsByteBuffer] Charset::decode(Self, T) -> @JavaNio.CharBuffer?
+pub fn Charset::default_charset() -> Self?
+pub fn Charset::display_name(Self) -> String?
+pub fn Charset::display_name_locale(Self, @JniRuntime.JObject) -> String?
+pub fn Charset::encode(Self, String) -> @JavaNio.ByteBuffer?
+pub fn[T : @JavaNio.IsCharBuffer] Charset::encode_char_buffer(Self, T) -> @JavaNio.ByteBuffer?
+pub fn Charset::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Charset::equals(Self, T) -> Bool
+pub fn Charset::for_name(String) -> Self?
+pub fn Charset::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Charset::hash(Self) -> Int32
+pub fn Charset::hash_code(Self) -> Int32
+pub fn Charset::hash_combine(Self, Hasher) -> Unit
+pub fn Charset::is_registered(Self) -> Bool
+pub fn Charset::is_supported(String) -> Bool
+pub fn Charset::name(Self) -> String?
+pub fn Charset::new(String, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Self
+pub fn Charset::new_decoder(Self) -> CharsetDecoder?
+pub fn Charset::new_encoder(Self) -> CharsetEncoder?
+pub fn Charset::not_equal(Self, Self) -> Bool
+pub fn Charset::output(Self, &Logger) -> Unit
+pub fn Charset::static_class_name() -> Bytes?
+pub fn Charset::tap(Self, (Self) -> Unit) -> Self
+pub fn Charset::to_repr(Self) -> @debug.Repr
+pub fn Charset::to_string(Self) -> String
+pub fn Charset::to_string_(Self) -> String?
+pub impl Eq for Charset
+pub impl Hash for Charset
+pub impl Show for Charset
+pub impl @debug.Debug for Charset
+pub impl @JavaLang.IsComparable for Charset
+pub impl @JavaLang.IsObject for Charset
+pub impl IsCharset for Charset
+pub impl @JniRuntime.JavaObject for Charset
+
+pub struct CharsetDecoder(@JniRuntime.JObject)
+pub fn CharsetDecoder::as_charset_decoder(Self) -> Self
+pub fn CharsetDecoder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CharsetDecoder::as_object(Self) -> @JavaLang.Object
+pub fn CharsetDecoder::average_chars_per_byte(Self) -> Float
+pub fn[T : @JniRuntime.JavaObject] CharsetDecoder::cast(T) -> Self?
+pub fn CharsetDecoder::charset(Self) -> Charset?
+pub fn[T : @JavaNio.IsByteBuffer] CharsetDecoder::decode(Self, T) -> @JavaNio.CharBuffer? raise @JniRuntime.JniError
+pub fn[T0 : @JavaNio.IsByteBuffer, T1 : @JavaNio.IsCharBuffer] CharsetDecoder::decode_char_buffer_bool(Self, T0, T1, Bool) -> CoderResult?
+pub fn[T0 : @JavaNio.IsByteBuffer, T1 : @JavaNio.IsCharBuffer] CharsetDecoder::decode_loop(Self, T0, T1) -> CoderResult?
+pub fn CharsetDecoder::detected_charset(Self) -> Charset?
+pub fn CharsetDecoder::equal(Self, Self) -> Bool
+pub fn[T : @JavaNio.IsCharBuffer] CharsetDecoder::flush(Self, T) -> CoderResult?
+pub fn CharsetDecoder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CharsetDecoder::hash(Self) -> Int32
+pub fn CharsetDecoder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaNio.IsCharBuffer] CharsetDecoder::impl_flush(Self, T) -> CoderResult?
+pub fn[T : IsCodingErrorAction] CharsetDecoder::impl_on_malformed_input(Self, T) -> Unit
+pub fn[T : IsCodingErrorAction] CharsetDecoder::impl_on_unmappable_character(Self, T) -> Unit
+pub fn CharsetDecoder::impl_replace_with(Self, String) -> Unit
+pub fn CharsetDecoder::impl_reset(Self) -> Unit
+pub fn CharsetDecoder::is_auto_detecting(Self) -> Bool
+pub fn CharsetDecoder::is_charset_detected(Self) -> Bool
+pub fn CharsetDecoder::malformed_input_action(Self) -> CodingErrorAction?
+pub fn CharsetDecoder::max_chars_per_byte(Self) -> Float
+pub fn[T : IsCharset] CharsetDecoder::new(T, Float, Float) -> Self
+pub fn CharsetDecoder::not_equal(Self, Self) -> Bool
+pub fn[T : IsCodingErrorAction] CharsetDecoder::on_malformed_input(Self, T) -> Self?
+pub fn[T : IsCodingErrorAction] CharsetDecoder::on_unmappable_character(Self, T) -> Self?
+pub fn CharsetDecoder::output(Self, &Logger) -> Unit
+pub fn CharsetDecoder::replace_with(Self, String) -> Self?
+pub fn CharsetDecoder::replacement(Self) -> String?
+pub fn CharsetDecoder::reset(Self) -> Self?
+pub fn CharsetDecoder::static_class_name() -> Bytes?
+pub fn CharsetDecoder::tap(Self, (Self) -> Unit) -> Self
+pub fn CharsetDecoder::to_repr(Self) -> @debug.Repr
+pub fn CharsetDecoder::to_string(Self) -> String
+pub fn CharsetDecoder::unmappable_character_action(Self) -> CodingErrorAction?
+pub impl Eq for CharsetDecoder
+pub impl Hash for CharsetDecoder
+pub impl Show for CharsetDecoder
+pub impl @debug.Debug for CharsetDecoder
+pub impl @JavaLang.IsObject for CharsetDecoder
+pub impl IsCharsetDecoder for CharsetDecoder
+pub impl @JniRuntime.JavaObject for CharsetDecoder
+
+pub struct CharsetEncoder(@JniRuntime.JObject)
+pub fn CharsetEncoder::as_charset_encoder(Self) -> Self
+pub fn CharsetEncoder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CharsetEncoder::as_object(Self) -> @JavaLang.Object
+pub fn CharsetEncoder::average_bytes_per_char(Self) -> Float
+pub fn[T : @JavaLang.ToCharSequence] CharsetEncoder::can_encode(Self, T) -> Bool
+pub fn CharsetEncoder::can_encode_char(Self, UInt16) -> Bool
+pub fn[T : @JniRuntime.JavaObject] CharsetEncoder::cast(T) -> Self?
+pub fn CharsetEncoder::charset(Self) -> Charset?
+pub fn[T : @JavaNio.IsCharBuffer] CharsetEncoder::encode(Self, T) -> @JavaNio.ByteBuffer? raise @JniRuntime.JniError
+pub fn[T0 : @JavaNio.IsCharBuffer, T1 : @JavaNio.IsByteBuffer] CharsetEncoder::encode_byte_buffer_bool(Self, T0, T1, Bool) -> CoderResult?
+pub fn[T0 : @JavaNio.IsCharBuffer, T1 : @JavaNio.IsByteBuffer] CharsetEncoder::encode_loop(Self, T0, T1) -> CoderResult?
+pub fn CharsetEncoder::equal(Self, Self) -> Bool
+pub fn[T : @JavaNio.IsByteBuffer] CharsetEncoder::flush(Self, T) -> CoderResult?
+pub fn CharsetEncoder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CharsetEncoder::hash(Self) -> Int32
+pub fn CharsetEncoder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaNio.IsByteBuffer] CharsetEncoder::impl_flush(Self, T) -> CoderResult?
+pub fn[T : IsCodingErrorAction] CharsetEncoder::impl_on_malformed_input(Self, T) -> Unit
+pub fn[T : IsCodingErrorAction] CharsetEncoder::impl_on_unmappable_character(Self, T) -> Unit
+pub fn CharsetEncoder::impl_replace_with(Self, @JniRuntime.JByteArray) -> Unit
+pub fn CharsetEncoder::impl_reset(Self) -> Unit
+pub fn CharsetEncoder::is_legal_replacement(Self, @JniRuntime.JByteArray) -> Bool
+pub fn CharsetEncoder::malformed_input_action(Self) -> CodingErrorAction?
+pub fn CharsetEncoder::max_bytes_per_char(Self) -> Float
+pub fn[T : IsCharset] CharsetEncoder::new(T, Float, Float) -> Self
+pub fn[T : IsCharset] CharsetEncoder::new_array_byte(T, Float, Float, @JniRuntime.JByteArray) -> Self
+pub fn CharsetEncoder::not_equal(Self, Self) -> Bool
+pub fn[T : IsCodingErrorAction] CharsetEncoder::on_malformed_input(Self, T) -> Self?
+pub fn[T : IsCodingErrorAction] CharsetEncoder::on_unmappable_character(Self, T) -> Self?
+pub fn CharsetEncoder::output(Self, &Logger) -> Unit
+pub fn CharsetEncoder::replace_with(Self, @JniRuntime.JByteArray) -> Self?
+pub fn CharsetEncoder::replacement(Self) -> @JniRuntime.JByteArray?
+pub fn CharsetEncoder::reset(Self) -> Self?
+pub fn CharsetEncoder::static_class_name() -> Bytes?
+pub fn CharsetEncoder::tap(Self, (Self) -> Unit) -> Self
+pub fn CharsetEncoder::to_repr(Self) -> @debug.Repr
+pub fn CharsetEncoder::to_string(Self) -> String
+pub fn CharsetEncoder::unmappable_character_action(Self) -> CodingErrorAction?
+pub impl Eq for CharsetEncoder
+pub impl Hash for CharsetEncoder
+pub impl Show for CharsetEncoder
+pub impl @debug.Debug for CharsetEncoder
+pub impl @JavaLang.IsObject for CharsetEncoder
+pub impl IsCharsetEncoder for CharsetEncoder
+pub impl @JniRuntime.JavaObject for CharsetEncoder
+
+pub struct CoderMalfunctionError(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] CoderMalfunctionError::add_suppressed(Self, T) -> Unit
+pub fn CoderMalfunctionError::as_coder_malfunction_error(Self) -> Self
+pub fn CoderMalfunctionError::as_j_error(Self) -> @JavaLang.JError
+pub fn CoderMalfunctionError::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CoderMalfunctionError::as_object(Self) -> @JavaLang.Object
+pub fn CoderMalfunctionError::as_serializable(Self) -> @JniRuntime.JObject
+pub fn CoderMalfunctionError::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] CoderMalfunctionError::cast(T) -> Self?
+pub fn CoderMalfunctionError::cause(Self) -> @JavaLang.Throwable?
+pub fn CoderMalfunctionError::equal(Self, Self) -> Bool
+pub fn CoderMalfunctionError::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn CoderMalfunctionError::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CoderMalfunctionError::hash(Self) -> Int32
+pub fn CoderMalfunctionError::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] CoderMalfunctionError::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn CoderMalfunctionError::localized_message(Self) -> String?
+pub fn CoderMalfunctionError::message(Self) -> String?
+pub fn[T : @JavaLang.IsException] CoderMalfunctionError::new(T) -> Self
+pub fn CoderMalfunctionError::not_equal(Self, Self) -> Bool
+pub fn CoderMalfunctionError::output(Self, &Logger) -> Unit
+pub fn CoderMalfunctionError::print_stack_trace(Self) -> Unit
+pub fn CoderMalfunctionError::print_stack_trace_print_stream(Self, @JniRuntime.JObject) -> Unit
+pub fn CoderMalfunctionError::print_stack_trace_print_writer(Self, @JniRuntime.JObject) -> Unit
+pub fn CoderMalfunctionError::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn CoderMalfunctionError::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn CoderMalfunctionError::static_class_name() -> Bytes?
+pub fn CoderMalfunctionError::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn CoderMalfunctionError::tap(Self, (Self) -> Unit) -> Self
+pub fn CoderMalfunctionError::to_repr(Self) -> @debug.Repr
+pub fn CoderMalfunctionError::to_string(Self) -> String
+pub fn CoderMalfunctionError::to_string_(Self) -> String
+pub impl Eq for CoderMalfunctionError
+pub impl Hash for CoderMalfunctionError
+pub impl Show for CoderMalfunctionError
+pub impl @debug.Debug for CoderMalfunctionError
+pub impl @JavaLang.IsJError for CoderMalfunctionError
+pub impl @JavaLang.IsObject for CoderMalfunctionError
+pub impl @JavaLang.IsThrowable for CoderMalfunctionError
+pub impl IsCoderMalfunctionError for CoderMalfunctionError
+pub impl @JniRuntime.JavaObject for CoderMalfunctionError
+
+pub struct CoderResult(@JniRuntime.JObject)
+pub fn CoderResult::as_coder_result(Self) -> Self
+pub fn CoderResult::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CoderResult::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CoderResult::cast(T) -> Self?
+pub fn CoderResult::equal(Self, Self) -> Bool
+pub fn CoderResult::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CoderResult::get_overflow() -> Self?
+pub fn CoderResult::get_underflow() -> Self?
+pub fn CoderResult::hash(Self) -> Int32
+pub fn CoderResult::hash_combine(Self, Hasher) -> Unit
+pub fn CoderResult::is_error(Self) -> Bool
+pub fn CoderResult::is_malformed(Self) -> Bool
+pub fn CoderResult::is_overflow(Self) -> Bool
+pub fn CoderResult::is_underflow(Self) -> Bool
+pub fn CoderResult::is_unmappable(Self) -> Bool
+pub fn CoderResult::length(Self) -> Int32
+pub fn CoderResult::malformed_for_length(Int32) -> Self?
+pub fn CoderResult::not_equal(Self, Self) -> Bool
+pub fn CoderResult::output(Self, &Logger) -> Unit
+pub fn CoderResult::static_class_name() -> Bytes?
+pub fn CoderResult::tap(Self, (Self) -> Unit) -> Self
+pub fn CoderResult::throw_exception(Self) -> Unit raise @JniRuntime.JniError
+pub fn CoderResult::to_repr(Self) -> @debug.Repr
+pub fn CoderResult::to_string(Self) -> String
+pub fn CoderResult::to_string_(Self) -> String?
+pub fn CoderResult::unmappable_for_length(Int32) -> Self?
+pub impl Eq for CoderResult
+pub impl Hash for CoderResult
+pub impl Show for CoderResult
+pub impl @debug.Debug for CoderResult
+pub impl @JavaLang.IsObject for CoderResult
+pub impl IsCoderResult for CoderResult
+pub impl @JniRuntime.JavaObject for CoderResult
+
+pub struct CodingErrorAction(@JniRuntime.JObject)
+pub fn CodingErrorAction::as_coding_error_action(Self) -> Self
+pub fn CodingErrorAction::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CodingErrorAction::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CodingErrorAction::cast(T) -> Self?
+pub fn CodingErrorAction::equal(Self, Self) -> Bool
+pub fn CodingErrorAction::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CodingErrorAction::get_ignore() -> Self?
+pub fn CodingErrorAction::get_replace() -> Self?
+pub fn CodingErrorAction::get_report() -> Self?
+pub fn CodingErrorAction::hash(Self) -> Int32
+pub fn CodingErrorAction::hash_combine(Self, Hasher) -> Unit
+pub fn CodingErrorAction::not_equal(Self, Self) -> Bool
+pub fn CodingErrorAction::output(Self, &Logger) -> Unit
+pub fn CodingErrorAction::static_class_name() -> Bytes?
+pub fn CodingErrorAction::tap(Self, (Self) -> Unit) -> Self
+pub fn CodingErrorAction::to_repr(Self) -> @debug.Repr
+pub fn CodingErrorAction::to_string(Self) -> String
+pub fn CodingErrorAction::to_string_(Self) -> String?
+pub impl Eq for CodingErrorAction
+pub impl Hash for CodingErrorAction
+pub impl Show for CodingErrorAction
+pub impl @debug.Debug for CodingErrorAction
+pub impl @JavaLang.IsObject for CodingErrorAction
+pub impl IsCodingErrorAction for CodingErrorAction
+pub impl @JniRuntime.JavaObject for CodingErrorAction
+
+pub struct IllegalCharsetNameException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] IllegalCharsetNameException::add_suppressed(Self, T) -> Unit
+pub fn IllegalCharsetNameException::as_exception(Self) -> @JavaLang.Exception
+pub fn IllegalCharsetNameException::as_illegal_argument_exception(Self) -> @JavaLang.IllegalArgumentException
+pub fn IllegalCharsetNameException::as_illegal_charset_name_exception(Self) -> Self
+pub fn IllegalCharsetNameException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IllegalCharsetNameException::as_object(Self) -> @JavaLang.Object
+pub fn IllegalCharsetNameException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn IllegalCharsetNameException::as_serializable(Self) -> @JniRuntime.JObject
+pub fn IllegalCharsetNameException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] IllegalCharsetNameException::cast(T) -> Self?
+pub fn IllegalCharsetNameException::cause(Self) -> @JavaLang.Throwable?
+pub fn IllegalCharsetNameException::charset_name(Self) -> String?
+pub fn IllegalCharsetNameException::equal(Self, Self) -> Bool
+pub fn IllegalCharsetNameException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn IllegalCharsetNameException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IllegalCharsetNameException::hash(Self) -> Int32
+pub fn IllegalCharsetNameException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] IllegalCharsetNameException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn IllegalCharsetNameException::localized_message(Self) -> String?
+pub fn IllegalCharsetNameException::message(Self) -> String?
+pub fn IllegalCharsetNameException::new(String) -> Self
+pub fn IllegalCharsetNameException::not_equal(Self, Self) -> Bool
+pub fn IllegalCharsetNameException::output(Self, &Logger) -> Unit
+pub fn IllegalCharsetNameException::print_stack_trace(Self) -> Unit
+pub fn IllegalCharsetNameException::print_stack_trace_print_stream(Self, @JniRuntime.JObject) -> Unit
+pub fn IllegalCharsetNameException::print_stack_trace_print_writer(Self, @JniRuntime.JObject) -> Unit
+pub fn IllegalCharsetNameException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn IllegalCharsetNameException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn IllegalCharsetNameException::static_class_name() -> Bytes?
+pub fn IllegalCharsetNameException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn IllegalCharsetNameException::tap(Self, (Self) -> Unit) -> Self
+pub fn IllegalCharsetNameException::to_repr(Self) -> @debug.Repr
+pub fn IllegalCharsetNameException::to_string(Self) -> String
+pub fn IllegalCharsetNameException::to_string_(Self) -> String
+pub impl Eq for IllegalCharsetNameException
+pub impl Hash for IllegalCharsetNameException
+pub impl Show for IllegalCharsetNameException
+pub impl @debug.Debug for IllegalCharsetNameException
+pub impl @JavaLang.IsException for IllegalCharsetNameException
+pub impl @JavaLang.IsIllegalArgumentException for IllegalCharsetNameException
+pub impl @JavaLang.IsObject for IllegalCharsetNameException
+pub impl @JavaLang.IsRuntimeException for IllegalCharsetNameException
+pub impl @JavaLang.IsThrowable for IllegalCharsetNameException
+pub impl IsIllegalCharsetNameException for IllegalCharsetNameException
+pub impl @JniRuntime.JavaObject for IllegalCharsetNameException
+
+pub struct MalformedInputException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] MalformedInputException::add_suppressed(Self, T) -> Unit
+pub fn MalformedInputException::as_character_coding_exception(Self) -> CharacterCodingException
+pub fn MalformedInputException::as_exception(Self) -> @JavaLang.Exception
+pub fn MalformedInputException::as_io_exception(Self) -> @JniRuntime.JObject
+pub fn MalformedInputException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MalformedInputException::as_malformed_input_exception(Self) -> Self
+pub fn MalformedInputException::as_object(Self) -> @JavaLang.Object
+pub fn MalformedInputException::as_serializable(Self) -> @JniRuntime.JObject
+pub fn MalformedInputException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] MalformedInputException::cast(T) -> Self?
+pub fn MalformedInputException::cause(Self) -> @JavaLang.Throwable?
+pub fn MalformedInputException::equal(Self, Self) -> Bool
+pub fn MalformedInputException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn MalformedInputException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MalformedInputException::hash(Self) -> Int32
+pub fn MalformedInputException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] MalformedInputException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn MalformedInputException::input_length(Self) -> Int32
+pub fn MalformedInputException::localized_message(Self) -> String?
+pub fn MalformedInputException::message(Self) -> String?
+pub fn MalformedInputException::new(Int32) -> Self
+pub fn MalformedInputException::not_equal(Self, Self) -> Bool
+pub fn MalformedInputException::output(Self, &Logger) -> Unit
+pub fn MalformedInputException::print_stack_trace(Self) -> Unit
+pub fn MalformedInputException::print_stack_trace_print_stream(Self, @JniRuntime.JObject) -> Unit
+pub fn MalformedInputException::print_stack_trace_print_writer(Self, @JniRuntime.JObject) -> Unit
+pub fn MalformedInputException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn MalformedInputException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn MalformedInputException::static_class_name() -> Bytes?
+pub fn MalformedInputException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn MalformedInputException::tap(Self, (Self) -> Unit) -> Self
+pub fn MalformedInputException::to_repr(Self) -> @debug.Repr
+pub fn MalformedInputException::to_string(Self) -> String
+pub fn MalformedInputException::to_string_(Self) -> String
+pub impl Eq for MalformedInputException
+pub impl Hash for MalformedInputException
+pub impl Show for MalformedInputException
+pub impl @debug.Debug for MalformedInputException
+pub impl @JavaLang.IsException for MalformedInputException
+pub impl @JavaLang.IsObject for MalformedInputException
+pub impl @JavaLang.IsThrowable for MalformedInputException
+pub impl IsCharacterCodingException for MalformedInputException
+pub impl IsMalformedInputException for MalformedInputException
+pub impl @JniRuntime.JavaObject for MalformedInputException
+
+pub struct StandardCharsets(@JniRuntime.JObject)
+pub fn StandardCharsets::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StandardCharsets::as_object(Self) -> @JavaLang.Object
+pub fn StandardCharsets::as_standard_charsets(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] StandardCharsets::cast(T) -> Self?
+pub fn StandardCharsets::equal(Self, Self) -> Bool
+pub fn StandardCharsets::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StandardCharsets::get_iso_8859_1() -> Charset?
+pub fn StandardCharsets::get_us_ascii() -> Charset?
+pub fn StandardCharsets::get_utf_16() -> Charset?
+pub fn StandardCharsets::get_utf_16be() -> Charset?
+pub fn StandardCharsets::get_utf_16le() -> Charset?
+pub fn StandardCharsets::get_utf_8() -> Charset?
+pub fn StandardCharsets::hash(Self) -> Int32
+pub fn StandardCharsets::hash_combine(Self, Hasher) -> Unit
+pub fn StandardCharsets::not_equal(Self, Self) -> Bool
+pub fn StandardCharsets::output(Self, &Logger) -> Unit
+pub fn StandardCharsets::static_class_name() -> Bytes?
+pub fn StandardCharsets::tap(Self, (Self) -> Unit) -> Self
+pub fn StandardCharsets::to_repr(Self) -> @debug.Repr
+pub fn StandardCharsets::to_string(Self) -> String
+pub impl Eq for StandardCharsets
+pub impl Hash for StandardCharsets
+pub impl Show for StandardCharsets
+pub impl @debug.Debug for StandardCharsets
+pub impl @JavaLang.IsObject for StandardCharsets
+pub impl IsStandardCharsets for StandardCharsets
+pub impl @JniRuntime.JavaObject for StandardCharsets
+
+pub struct UnmappableCharacterException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] UnmappableCharacterException::add_suppressed(Self, T) -> Unit
+pub fn UnmappableCharacterException::as_character_coding_exception(Self) -> CharacterCodingException
+pub fn UnmappableCharacterException::as_exception(Self) -> @JavaLang.Exception
+pub fn UnmappableCharacterException::as_io_exception(Self) -> @JniRuntime.JObject
+pub fn UnmappableCharacterException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UnmappableCharacterException::as_object(Self) -> @JavaLang.Object
+pub fn UnmappableCharacterException::as_serializable(Self) -> @JniRuntime.JObject
+pub fn UnmappableCharacterException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn UnmappableCharacterException::as_unmappable_character_exception(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UnmappableCharacterException::cast(T) -> Self?
+pub fn UnmappableCharacterException::cause(Self) -> @JavaLang.Throwable?
+pub fn UnmappableCharacterException::equal(Self, Self) -> Bool
+pub fn UnmappableCharacterException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn UnmappableCharacterException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UnmappableCharacterException::hash(Self) -> Int32
+pub fn UnmappableCharacterException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] UnmappableCharacterException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn UnmappableCharacterException::input_length(Self) -> Int32
+pub fn UnmappableCharacterException::localized_message(Self) -> String?
+pub fn UnmappableCharacterException::message(Self) -> String?
+pub fn UnmappableCharacterException::new(Int32) -> Self
+pub fn UnmappableCharacterException::not_equal(Self, Self) -> Bool
+pub fn UnmappableCharacterException::output(Self, &Logger) -> Unit
+pub fn UnmappableCharacterException::print_stack_trace(Self) -> Unit
+pub fn UnmappableCharacterException::print_stack_trace_print_stream(Self, @JniRuntime.JObject) -> Unit
+pub fn UnmappableCharacterException::print_stack_trace_print_writer(Self, @JniRuntime.JObject) -> Unit
+pub fn UnmappableCharacterException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn UnmappableCharacterException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn UnmappableCharacterException::static_class_name() -> Bytes?
+pub fn UnmappableCharacterException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn UnmappableCharacterException::tap(Self, (Self) -> Unit) -> Self
+pub fn UnmappableCharacterException::to_repr(Self) -> @debug.Repr
+pub fn UnmappableCharacterException::to_string(Self) -> String
+pub fn UnmappableCharacterException::to_string_(Self) -> String
+pub impl Eq for UnmappableCharacterException
+pub impl Hash for UnmappableCharacterException
+pub impl Show for UnmappableCharacterException
+pub impl @debug.Debug for UnmappableCharacterException
+pub impl @JavaLang.IsException for UnmappableCharacterException
+pub impl @JavaLang.IsObject for UnmappableCharacterException
+pub impl @JavaLang.IsThrowable for UnmappableCharacterException
+pub impl IsCharacterCodingException for UnmappableCharacterException
+pub impl IsUnmappableCharacterException for UnmappableCharacterException
+pub impl @JniRuntime.JavaObject for UnmappableCharacterException
+
+pub struct UnsupportedCharsetException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] UnsupportedCharsetException::add_suppressed(Self, T) -> Unit
+pub fn UnsupportedCharsetException::as_exception(Self) -> @JavaLang.Exception
+pub fn UnsupportedCharsetException::as_illegal_argument_exception(Self) -> @JavaLang.IllegalArgumentException
+pub fn UnsupportedCharsetException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UnsupportedCharsetException::as_object(Self) -> @JavaLang.Object
+pub fn UnsupportedCharsetException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn UnsupportedCharsetException::as_serializable(Self) -> @JniRuntime.JObject
+pub fn UnsupportedCharsetException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn UnsupportedCharsetException::as_unsupported_charset_exception(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UnsupportedCharsetException::cast(T) -> Self?
+pub fn UnsupportedCharsetException::cause(Self) -> @JavaLang.Throwable?
+pub fn UnsupportedCharsetException::charset_name(Self) -> String?
+pub fn UnsupportedCharsetException::equal(Self, Self) -> Bool
+pub fn UnsupportedCharsetException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn UnsupportedCharsetException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UnsupportedCharsetException::hash(Self) -> Int32
+pub fn UnsupportedCharsetException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] UnsupportedCharsetException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn UnsupportedCharsetException::localized_message(Self) -> String?
+pub fn UnsupportedCharsetException::message(Self) -> String?
+pub fn UnsupportedCharsetException::new(String) -> Self
+pub fn UnsupportedCharsetException::not_equal(Self, Self) -> Bool
+pub fn UnsupportedCharsetException::output(Self, &Logger) -> Unit
+pub fn UnsupportedCharsetException::print_stack_trace(Self) -> Unit
+pub fn UnsupportedCharsetException::print_stack_trace_print_stream(Self, @JniRuntime.JObject) -> Unit
+pub fn UnsupportedCharsetException::print_stack_trace_print_writer(Self, @JniRuntime.JObject) -> Unit
+pub fn UnsupportedCharsetException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn UnsupportedCharsetException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn UnsupportedCharsetException::static_class_name() -> Bytes?
+pub fn UnsupportedCharsetException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn UnsupportedCharsetException::tap(Self, (Self) -> Unit) -> Self
+pub fn UnsupportedCharsetException::to_repr(Self) -> @debug.Repr
+pub fn UnsupportedCharsetException::to_string(Self) -> String
+pub fn UnsupportedCharsetException::to_string_(Self) -> String
+pub impl Eq for UnsupportedCharsetException
+pub impl Hash for UnsupportedCharsetException
+pub impl Show for UnsupportedCharsetException
+pub impl @debug.Debug for UnsupportedCharsetException
+pub impl @JavaLang.IsException for UnsupportedCharsetException
+pub impl @JavaLang.IsIllegalArgumentException for UnsupportedCharsetException
+pub impl @JavaLang.IsObject for UnsupportedCharsetException
+pub impl @JavaLang.IsRuntimeException for UnsupportedCharsetException
+pub impl @JavaLang.IsThrowable for UnsupportedCharsetException
+pub impl IsUnsupportedCharsetException for UnsupportedCharsetException
+pub impl @JniRuntime.JavaObject for UnsupportedCharsetException
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCharacterCodingException {
+  fn as_character_coding_exception(Self) -> CharacterCodingException
+}
+
+pub(open) trait IsCharset {
+  fn as_charset(Self) -> Charset
+}
+
+pub(open) trait IsCharsetDecoder {
+  fn as_charset_decoder(Self) -> CharsetDecoder
+}
+
+pub(open) trait IsCharsetEncoder {
+  fn as_charset_encoder(Self) -> CharsetEncoder
+}
+
+pub(open) trait IsCoderMalfunctionError {
+  fn as_coder_malfunction_error(Self) -> CoderMalfunctionError
+}
+
+pub(open) trait IsCoderResult {
+  fn as_coder_result(Self) -> CoderResult
+}
+
+pub(open) trait IsCodingErrorAction {
+  fn as_coding_error_action(Self) -> CodingErrorAction
+}
+
+pub(open) trait IsIllegalCharsetNameException {
+  fn as_illegal_charset_name_exception(Self) -> IllegalCharsetNameException
+}
+
+pub(open) trait IsMalformedInputException {
+  fn as_malformed_input_exception(Self) -> MalformedInputException
+}
+
+pub(open) trait IsStandardCharsets {
+  fn as_standard_charsets(Self) -> StandardCharsets
+}
+
+pub(open) trait IsUnmappableCharacterException {
+  fn as_unmappable_character_exception(Self) -> UnmappableCharacterException
+}
+
+pub(open) trait IsUnsupportedCharsetException {
+  fn as_unsupported_charset_exception(Self) -> UnsupportedCharsetException
+}

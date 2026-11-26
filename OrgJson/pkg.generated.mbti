@@ -1,0 +1,355 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/OrgJson"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct JSONArray(@JniRuntime.JObject)
+pub fn JSONArray::as_jobject(Self) -> @JniRuntime.JObject
+pub fn JSONArray::as_json_array(Self) -> Self
+pub fn JSONArray::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] JSONArray::cast(T) -> Self?
+pub fn JSONArray::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] JSONArray::equals(Self, T) -> Bool
+pub fn JSONArray::from_jobject(@JniRuntime.JObject) -> Self
+pub fn JSONArray::get(Self, Int32) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn JSONArray::get_boolean(Self, Int32) -> Bool raise @JniRuntime.JniError
+pub fn JSONArray::get_double(Self, Int32) -> Double raise @JniRuntime.JniError
+pub fn JSONArray::get_int(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn JSONArray::get_json_array(Self, Int32) -> Self? raise @JniRuntime.JniError
+pub fn JSONArray::get_json_object(Self, Int32) -> JSONObject? raise @JniRuntime.JniError
+pub fn JSONArray::get_long(Self, Int32) -> Int64 raise @JniRuntime.JniError
+pub fn JSONArray::get_string(Self, Int32) -> String? raise @JniRuntime.JniError
+pub fn JSONArray::get_view(Self, Int32) -> JsonView raise @JniRuntime.JniError
+pub fn JSONArray::hash(Self) -> Int32
+pub fn JSONArray::hash_code(Self) -> Int32
+pub fn JSONArray::hash_combine(Self, Hasher) -> Unit
+pub fn JSONArray::is_null(Self, Int32) -> Bool
+pub fn JSONArray::iter_views(Self) -> Iter[JsonView]
+pub fn JSONArray::join(Self, String) -> String? raise @JniRuntime.JniError
+pub fn JSONArray::length(Self) -> Int32
+pub fn JSONArray::new() -> Self
+pub fn JSONArray::new_collection(@JniRuntime.JObject) -> Self
+pub fn[T : IsJSONTokener] JSONArray::new_json_tokener(T) -> Self raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsObject] JSONArray::new_object(T) -> Self raise @JniRuntime.JniError
+pub fn JSONArray::new_string(String) -> Self raise @JniRuntime.JniError
+pub fn JSONArray::not_equal(Self, Self) -> Bool
+pub fn JSONArray::opt(Self, Int32) -> @JavaLang.Object?
+pub fn JSONArray::opt_boolean(Self, Int32) -> Bool
+pub fn JSONArray::opt_boolean_bool(Self, Int32, Bool) -> Bool
+pub fn JSONArray::opt_double(Self, Int32) -> Double
+pub fn JSONArray::opt_double_double(Self, Int32, Double) -> Double
+pub fn JSONArray::opt_int(Self, Int32) -> Int32
+pub fn JSONArray::opt_int_int(Self, Int32, Int32) -> Int32
+pub fn JSONArray::opt_json_array(Self, Int32) -> Self?
+pub fn JSONArray::opt_json_object(Self, Int32) -> JSONObject?
+pub fn JSONArray::opt_long(Self, Int32) -> Int64
+pub fn JSONArray::opt_long_long(Self, Int32, Int64) -> Int64
+pub fn JSONArray::opt_string(Self, Int32) -> String?
+pub fn JSONArray::opt_string_string(Self, Int32, String) -> String?
+pub fn JSONArray::output(Self, &Logger) -> Unit
+pub fn[T : @JavaLang.IsObject] JSONArray::put(Self, T) -> Self?
+pub fn JSONArray::put_bool(Self, Bool) -> Self?
+pub fn JSONArray::put_double(Self, Double) -> Self? raise @JniRuntime.JniError
+pub fn JSONArray::put_int(Self, Int32) -> Self?
+pub fn JSONArray::put_int_bool(Self, Int32, Bool) -> Self? raise @JniRuntime.JniError
+pub fn JSONArray::put_int_double(Self, Int32, Double) -> Self? raise @JniRuntime.JniError
+pub fn JSONArray::put_int_int(Self, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn JSONArray::put_int_long(Self, Int32, Int64) -> Self? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsObject] JSONArray::put_int_object(Self, Int32, T) -> Self? raise @JniRuntime.JniError
+pub fn JSONArray::put_long(Self, Int64) -> Self?
+pub fn JSONArray::remove(Self, Int32) -> @JavaLang.Object?
+pub fn JSONArray::static_class_name() -> Bytes?
+pub fn JSONArray::tap(Self, (Self) -> Unit) -> Self
+pub fn[T : IsJSONArray] JSONArray::to_json_object(Self, T) -> JSONObject? raise @JniRuntime.JniError
+pub fn JSONArray::to_json_value(Self) -> JsonInput
+pub fn JSONArray::to_repr(Self) -> @debug.Repr
+pub fn JSONArray::to_string(Self) -> String
+pub fn JSONArray::to_string_(Self) -> String?
+pub fn JSONArray::to_string_int(Self, Int32) -> String? raise @JniRuntime.JniError
+pub impl Eq for JSONArray
+pub impl Hash for JSONArray
+pub impl Show for JSONArray
+pub impl @debug.Debug for JSONArray
+pub impl @JavaLang.IsObject for JSONArray
+pub impl @JniRuntime.JavaObject for JSONArray
+pub impl IsJSONArray for JSONArray
+pub impl ToJsonValue for JSONArray
+
+pub struct JSONException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] JSONException::add_suppressed(Self, T) -> Unit
+pub fn JSONException::as_exception(Self) -> @JavaLang.Exception
+pub fn JSONException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn JSONException::as_json_exception(Self) -> Self
+pub fn JSONException::as_object(Self) -> @JavaLang.Object
+pub fn JSONException::as_serializable(Self) -> @JniRuntime.JObject
+pub fn JSONException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] JSONException::cast(T) -> Self?
+pub fn JSONException::cause(Self) -> @JavaLang.Throwable?
+pub fn JSONException::equal(Self, Self) -> Bool
+pub fn JSONException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn JSONException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn JSONException::hash(Self) -> Int32
+pub fn JSONException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] JSONException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn JSONException::localized_message(Self) -> String?
+pub fn JSONException::message(Self) -> String?
+pub fn JSONException::new(String) -> Self
+pub fn[T : @JavaLang.IsThrowable] JSONException::new_throwable(String, T) -> Self raise @JniRuntime.JniError
+pub fn JSONException::new_throwable_available() -> Bool
+pub fn[T : @JavaLang.IsThrowable] JSONException::new_throwable_void(T) -> Self raise @JniRuntime.JniError
+pub fn JSONException::new_throwable_void_available() -> Bool
+pub fn JSONException::not_equal(Self, Self) -> Bool
+pub fn JSONException::output(Self, &Logger) -> Unit
+pub fn JSONException::print_stack_trace(Self) -> Unit
+pub fn JSONException::print_stack_trace_print_stream(Self, @JniRuntime.JObject) -> Unit
+pub fn JSONException::print_stack_trace_print_writer(Self, @JniRuntime.JObject) -> Unit
+pub fn JSONException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn JSONException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn JSONException::static_class_name() -> Bytes?
+pub fn JSONException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn JSONException::tap(Self, (Self) -> Unit) -> Self
+pub fn JSONException::to_repr(Self) -> @debug.Repr
+pub fn JSONException::to_string(Self) -> String
+pub fn JSONException::to_string_(Self) -> String
+pub impl Eq for JSONException
+pub impl Hash for JSONException
+pub impl Show for JSONException
+pub impl @debug.Debug for JSONException
+pub impl @JavaLang.IsException for JSONException
+pub impl @JavaLang.IsObject for JSONException
+pub impl @JavaLang.IsThrowable for JSONException
+pub impl @JniRuntime.JavaObject for JSONException
+pub impl IsJSONException for JSONException
+
+pub struct JSONObject(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsObject] JSONObject::accumulate(Self, String, T?) -> Self raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsObject] JSONObject::append(Self, String, T?) -> Self raise @JniRuntime.JniError
+pub fn JSONObject::append_available() -> Bool
+pub fn JSONObject::as_jobject(Self) -> @JniRuntime.JObject
+pub fn JSONObject::as_json_object(Self) -> Self
+pub fn JSONObject::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] JSONObject::cast(T) -> Self?
+pub fn JSONObject::equal(Self, Self) -> Bool
+pub fn JSONObject::from_entries(ArrayView[(String, JsonInput)]) -> Self raise @JniRuntime.JniError
+pub fn JSONObject::from_jobject(@JniRuntime.JObject) -> Self
+pub fn JSONObject::get(Self, String) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn JSONObject::get_boolean(Self, String) -> Bool raise @JniRuntime.JniError
+pub fn JSONObject::get_double(Self, String) -> Double raise @JniRuntime.JniError
+pub fn JSONObject::get_int(Self, String) -> Int32 raise @JniRuntime.JniError
+pub fn JSONObject::get_json_array(Self, String) -> JSONArray raise @JniRuntime.JniError
+pub fn JSONObject::get_json_object(Self, String) -> Self raise @JniRuntime.JniError
+pub fn JSONObject::get_long(Self, String) -> Int64 raise @JniRuntime.JniError
+pub fn JSONObject::get_null() -> @JavaLang.Object
+pub fn JSONObject::get_string(Self, String) -> String raise @JniRuntime.JniError
+pub fn JSONObject::get_view(Self, String) -> JsonView? raise @JniRuntime.JniError
+pub fn JSONObject::has(Self, String?) -> Bool
+pub fn JSONObject::hash(Self) -> Int32
+pub fn JSONObject::hash_combine(Self, Hasher) -> Unit
+pub fn JSONObject::is_null(Self, String?) -> Bool
+pub fn JSONObject::keys(Self) -> @JniRuntime.JObject
+pub fn JSONObject::keys_iter(Self) -> Iter[String]
+pub fn JSONObject::length(Self) -> Int32
+pub fn JSONObject::names(Self) -> JSONArray?
+pub fn JSONObject::new() -> Self
+pub fn[T : IsJSONObject] JSONObject::new_json_object_array_string(T, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Self raise @JniRuntime.JniError
+pub fn[T : IsJSONTokener] JSONObject::new_json_tokener(T) -> Self raise @JniRuntime.JniError
+pub fn JSONObject::new_map(@JniRuntime.JObject) -> Self
+pub fn JSONObject::new_string(String) -> Self raise @JniRuntime.JniError
+pub fn JSONObject::not_equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsNumber] JSONObject::number_to_string(T) -> String raise @JniRuntime.JniError
+pub fn[T : ToJsonValue] JSONObject::of(ArrayView[(String, T)]) -> Self raise @JniRuntime.JniError
+pub fn JSONObject::opt(Self, String?) -> @JavaLang.Object?
+pub fn JSONObject::opt_array(Self, String) -> JSONArray?
+pub fn JSONObject::opt_bool_val(Self, String) -> Bool?
+pub fn JSONObject::opt_boolean(Self, String?) -> Bool
+pub fn JSONObject::opt_boolean_bool(Self, String?, Bool) -> Bool
+pub fn JSONObject::opt_double(Self, String?) -> Double
+pub fn JSONObject::opt_double_double(Self, String?, Double) -> Double
+pub fn JSONObject::opt_double_val(Self, String) -> Double?
+pub fn JSONObject::opt_int(Self, String?) -> Int32
+pub fn JSONObject::opt_int_int(Self, String?, Int32) -> Int32
+pub fn JSONObject::opt_int_val(Self, String) -> Int32?
+pub fn JSONObject::opt_json_array(Self, String?) -> JSONArray?
+pub fn JSONObject::opt_json_object(Self, String?) -> Self?
+pub fn JSONObject::opt_long(Self, String?) -> Int64
+pub fn JSONObject::opt_long_long(Self, String?, Int64) -> Int64
+pub fn JSONObject::opt_long_val(Self, String) -> Int64?
+pub fn JSONObject::opt_object(Self, String) -> Self?
+pub fn JSONObject::opt_string(Self, String?) -> String
+pub fn JSONObject::opt_string_string(Self, String?, String) -> String
+pub fn JSONObject::opt_string_val(Self, String) -> String?
+pub fn JSONObject::output(Self, &Logger) -> Unit
+pub fn[T : @JavaLang.IsObject] JSONObject::put(Self, String, T?) -> Self raise @JniRuntime.JniError
+pub fn JSONObject::put_bool(Self, String, Bool) -> Self raise @JniRuntime.JniError
+pub fn JSONObject::put_double(Self, String, Double) -> Self raise @JniRuntime.JniError
+pub fn JSONObject::put_int(Self, String, Int32) -> Self raise @JniRuntime.JniError
+pub fn JSONObject::put_long(Self, String, Int64) -> Self raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsObject] JSONObject::put_opt(Self, String?, T?) -> Self raise @JniRuntime.JniError
+pub fn JSONObject::quote(String?) -> String
+pub fn JSONObject::remove(Self, String?) -> @JavaLang.Object?
+pub fn JSONObject::static_class_name() -> Bytes?
+pub fn JSONObject::tap(Self, (Self) -> Unit) -> Self
+pub fn[T : IsJSONArray] JSONObject::to_json_array(Self, T?) -> JSONArray? raise @JniRuntime.JniError
+pub fn JSONObject::to_json_value(Self) -> JsonInput
+pub fn JSONObject::to_repr(Self) -> @debug.Repr
+pub fn JSONObject::to_string(Self) -> String
+pub fn JSONObject::to_string_(Self) -> String
+pub fn JSONObject::to_string_int(Self, Int32) -> String raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsObject] JSONObject::wrap(T?) -> @JavaLang.Object?
+pub impl Eq for JSONObject
+pub impl Hash for JSONObject
+pub impl Show for JSONObject
+pub impl @debug.Debug for JSONObject
+pub impl @JavaLang.IsObject for JSONObject
+pub impl @JniRuntime.JavaObject for JSONObject
+pub impl IsJSONObject for JSONObject
+pub impl ToJsonValue for JSONObject
+
+pub struct JSONStringer(@JniRuntime.JObject)
+pub fn JSONStringer::array(Self) -> Self? raise @JniRuntime.JniError
+pub fn JSONStringer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn JSONStringer::as_json_stringer(Self) -> Self
+pub fn JSONStringer::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] JSONStringer::cast(T) -> Self?
+pub fn JSONStringer::end_array(Self) -> Self? raise @JniRuntime.JniError
+pub fn JSONStringer::end_object(Self) -> Self? raise @JniRuntime.JniError
+pub fn JSONStringer::equal(Self, Self) -> Bool
+pub fn JSONStringer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn JSONStringer::hash(Self) -> Int32
+pub fn JSONStringer::hash_combine(Self, Hasher) -> Unit
+pub fn JSONStringer::key(Self, String) -> Self? raise @JniRuntime.JniError
+pub fn JSONStringer::new() -> Self
+pub fn JSONStringer::not_equal(Self, Self) -> Bool
+pub fn JSONStringer::object(Self) -> Self? raise @JniRuntime.JniError
+pub fn JSONStringer::output(Self, &Logger) -> Unit
+pub fn JSONStringer::static_class_name() -> Bytes?
+pub fn JSONStringer::tap(Self, (Self) -> Unit) -> Self
+pub fn JSONStringer::to_repr(Self) -> @debug.Repr
+pub fn JSONStringer::to_string(Self) -> String
+pub fn JSONStringer::to_string_(Self) -> String?
+pub fn[T : @JavaLang.IsObject] JSONStringer::value(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn JSONStringer::value_bool(Self, Bool) -> Self? raise @JniRuntime.JniError
+pub fn JSONStringer::value_double(Self, Double) -> Self? raise @JniRuntime.JniError
+pub fn JSONStringer::value_long(Self, Int64) -> Self? raise @JniRuntime.JniError
+pub impl Eq for JSONStringer
+pub impl Hash for JSONStringer
+pub impl Show for JSONStringer
+pub impl @debug.Debug for JSONStringer
+pub impl @JavaLang.IsObject for JSONStringer
+pub impl @JniRuntime.JavaObject for JSONStringer
+pub impl IsJSONStringer for JSONStringer
+
+pub struct JSONTokener(@JniRuntime.JObject)
+pub fn JSONTokener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn JSONTokener::as_json_tokener(Self) -> Self
+pub fn JSONTokener::as_object(Self) -> @JavaLang.Object
+pub fn JSONTokener::back(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] JSONTokener::cast(T) -> Self?
+pub fn JSONTokener::dehexchar(UInt16) -> Int32
+pub fn JSONTokener::equal(Self, Self) -> Bool
+pub fn JSONTokener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn JSONTokener::hash(Self) -> Int32
+pub fn JSONTokener::hash_combine(Self, Hasher) -> Unit
+pub fn JSONTokener::more(Self) -> Bool
+pub fn JSONTokener::new(String) -> Self
+pub fn JSONTokener::next(Self) -> UInt16
+pub fn JSONTokener::next_char(Self, UInt16) -> UInt16 raise @JniRuntime.JniError
+pub fn JSONTokener::next_clean(Self) -> UInt16 raise @JniRuntime.JniError
+pub fn JSONTokener::next_int(Self, Int32) -> String? raise @JniRuntime.JniError
+pub fn JSONTokener::next_string(Self, UInt16) -> String? raise @JniRuntime.JniError
+pub fn JSONTokener::next_to(Self, String) -> String?
+pub fn JSONTokener::next_to_char(Self, UInt16) -> String?
+pub fn JSONTokener::next_value(Self) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn JSONTokener::not_equal(Self, Self) -> Bool
+pub fn JSONTokener::output(Self, &Logger) -> Unit
+pub fn JSONTokener::skip_past(Self, String) -> Unit
+pub fn JSONTokener::skip_to(Self, UInt16) -> UInt16
+pub fn JSONTokener::static_class_name() -> Bytes?
+pub fn JSONTokener::syntax_error(Self, String) -> JSONException?
+pub fn JSONTokener::tap(Self, (Self) -> Unit) -> Self
+pub fn JSONTokener::to_repr(Self) -> @debug.Repr
+pub fn JSONTokener::to_string(Self) -> String
+pub fn JSONTokener::to_string_(Self) -> String?
+pub impl Eq for JSONTokener
+pub impl Hash for JSONTokener
+pub impl Show for JSONTokener
+pub impl @debug.Debug for JSONTokener
+pub impl @JavaLang.IsObject for JSONTokener
+pub impl @JniRuntime.JavaObject for JSONTokener
+pub impl IsJSONTokener for JSONTokener
+
+#derive(Eq, @debug.Debug)
+pub(all) enum JsonInput {
+  Null
+  Bool(Bool)
+  Int(Int64)
+  Float(Double)
+  Str(String)
+  Arr(JSONArray)
+  Obj(JSONObject)
+}
+pub fn JsonInput::equal(Self, Self) -> Bool
+pub fn JsonInput::not_equal(Self, Self) -> Bool
+pub fn JsonInput::to_json_value(Self) -> Self
+pub fn JsonInput::to_repr(Self) -> @debug.Repr
+pub impl ToJsonValue for JsonInput
+
+#derive(Eq, @debug.Debug)
+pub(all) enum JsonView {
+  Null
+  Bool(Bool)
+  Int(Int64)
+  Number(Double)
+  String(String)
+  Array(JSONArray)
+  Object(JSONObject)
+}
+pub fn JsonView::equal(Self, Self) -> Bool
+pub fn JsonView::not_equal(Self, Self) -> Bool
+pub fn JsonView::output(Self, &Logger) -> Unit
+pub fn JsonView::to_json_value(Self) -> JsonInput
+pub fn JsonView::to_repr(Self) -> @debug.Repr
+pub fn JsonView::to_string(Self) -> String
+pub impl Show for JsonView
+pub impl ToJsonValue for JsonView
+
+// Type aliases
+
+// Traits
+pub(open) trait IsJSONArray {
+  fn as_json_array(Self) -> JSONArray
+}
+
+pub(open) trait IsJSONException {
+  fn as_json_exception(Self) -> JSONException
+}
+
+pub(open) trait IsJSONObject {
+  fn as_json_object(Self) -> JSONObject
+}
+
+pub(open) trait IsJSONStringer {
+  fn as_json_stringer(Self) -> JSONStringer
+}
+
+pub(open) trait IsJSONTokener {
+  fn as_json_tokener(Self) -> JSONTokener
+}
+
+pub(open) trait ToJsonValue {
+  fn to_json_value(Self) -> JsonInput
+}
+pub impl ToJsonValue for Bool
+pub impl ToJsonValue for Int32
+pub impl ToJsonValue for Int64
+pub impl ToJsonValue for Double
+pub impl ToJsonValue for String

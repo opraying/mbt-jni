@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidContentResLoader"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ResourcesLoader(@JniRuntime.JObject)
+pub fn ResourcesLoader::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ResourcesLoader::as_resources_loader(Self) -> Self
+pub fn ResourcesLoader::equal(Self, Self) -> Bool
+pub fn ResourcesLoader::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ResourcesLoader::hash(Self) -> Int32
+pub fn ResourcesLoader::hash_combine(Self, Hasher) -> Unit
+pub fn ResourcesLoader::not_equal(Self, Self) -> Bool
+pub fn ResourcesLoader::output(Self, &Logger) -> Unit
+pub fn ResourcesLoader::static_class_name() -> Bytes?
+pub fn ResourcesLoader::tap(Self, (Self) -> Unit) -> Self
+pub fn ResourcesLoader::to_repr(Self) -> @debug.Repr
+pub fn ResourcesLoader::to_string(Self) -> String
+pub impl Eq for ResourcesLoader
+pub impl Hash for ResourcesLoader
+pub impl Show for ResourcesLoader
+pub impl @debug.Debug for ResourcesLoader
+pub impl IsResourcesLoader for ResourcesLoader
+pub impl @JniRuntime.JavaObject for ResourcesLoader
+
+// Type aliases
+
+// Traits
+pub(open) trait IsResourcesLoader {
+  fn as_resources_loader(Self) -> ResourcesLoader
+}

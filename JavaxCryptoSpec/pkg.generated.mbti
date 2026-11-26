@@ -1,0 +1,606 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaxCryptoSpec"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaMath",
+  "opraying/jni/JavaSecurity",
+  "opraying/jni/JavaSecuritySpec",
+  "opraying/jni/JavaxSecurityAuth",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const DESKeySpec_DES_KEY_LEN : Int32 = 8
+
+pub const DESedeKeySpec_DES_EDE_KEY_LEN : Int32 = 24
+
+// Errors
+
+// Types and methods
+pub struct ChaCha20ParameterSpec(@JniRuntime.JObject)
+pub fn ChaCha20ParameterSpec::as_algorithm_parameter_spec(Self) -> @JavaSecuritySpec.AlgorithmParameterSpec
+pub fn ChaCha20ParameterSpec::as_cha_cha20parameter_spec(Self) -> Self
+pub fn ChaCha20ParameterSpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ChaCha20ParameterSpec::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ChaCha20ParameterSpec::cast(T) -> Self?
+pub fn ChaCha20ParameterSpec::counter(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ChaCha20ParameterSpec::counter_available() -> Bool
+pub fn ChaCha20ParameterSpec::equal(Self, Self) -> Bool
+pub fn ChaCha20ParameterSpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ChaCha20ParameterSpec::hash(Self) -> Int32
+pub fn ChaCha20ParameterSpec::hash_combine(Self, Hasher) -> Unit
+pub fn ChaCha20ParameterSpec::new(@JniRuntime.JByteArray, Int32) -> Self raise @JniRuntime.JniError
+pub fn ChaCha20ParameterSpec::new_available() -> Bool
+pub fn ChaCha20ParameterSpec::nonce(Self) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn ChaCha20ParameterSpec::nonce_available() -> Bool
+pub fn ChaCha20ParameterSpec::not_equal(Self, Self) -> Bool
+pub fn ChaCha20ParameterSpec::output(Self, &Logger) -> Unit
+pub fn ChaCha20ParameterSpec::static_class_name() -> Bytes?
+pub fn ChaCha20ParameterSpec::tap(Self, (Self) -> Unit) -> Self
+pub fn ChaCha20ParameterSpec::to_repr(Self) -> @debug.Repr
+pub fn ChaCha20ParameterSpec::to_string(Self) -> String
+pub impl Eq for ChaCha20ParameterSpec
+pub impl Hash for ChaCha20ParameterSpec
+pub impl Show for ChaCha20ParameterSpec
+pub impl @debug.Debug for ChaCha20ParameterSpec
+pub impl @JavaLang.IsObject for ChaCha20ParameterSpec
+pub impl @JavaSecuritySpec.IsAlgorithmParameterSpec for ChaCha20ParameterSpec
+pub impl IsChaCha20ParameterSpec for ChaCha20ParameterSpec
+pub impl @JniRuntime.JavaObject for ChaCha20ParameterSpec
+
+pub struct DESKeySpec(@JniRuntime.JObject)
+pub fn DESKeySpec::as_des_key_spec(Self) -> Self
+pub fn DESKeySpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DESKeySpec::as_key_spec(Self) -> @JavaSecuritySpec.KeySpec
+pub fn DESKeySpec::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DESKeySpec::cast(T) -> Self?
+pub fn DESKeySpec::equal(Self, Self) -> Bool
+pub fn DESKeySpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DESKeySpec::hash(Self) -> Int32
+pub fn DESKeySpec::hash_combine(Self, Hasher) -> Unit
+pub fn DESKeySpec::is_parity_adjusted(@JniRuntime.JByteArray, Int32) -> Bool raise @JniRuntime.JniError
+pub fn DESKeySpec::is_weak(@JniRuntime.JByteArray, Int32) -> Bool raise @JniRuntime.JniError
+pub fn DESKeySpec::key(Self) -> @JniRuntime.JByteArray?
+pub fn DESKeySpec::new(@JniRuntime.JByteArray) -> Self raise @JniRuntime.JniError
+pub fn DESKeySpec::new_int(@JniRuntime.JByteArray, Int32) -> Self raise @JniRuntime.JniError
+pub fn DESKeySpec::not_equal(Self, Self) -> Bool
+pub fn DESKeySpec::output(Self, &Logger) -> Unit
+pub fn DESKeySpec::static_class_name() -> Bytes?
+pub fn DESKeySpec::tap(Self, (Self) -> Unit) -> Self
+pub fn DESKeySpec::to_repr(Self) -> @debug.Repr
+pub fn DESKeySpec::to_string(Self) -> String
+pub impl Eq for DESKeySpec
+pub impl Hash for DESKeySpec
+pub impl Show for DESKeySpec
+pub impl @debug.Debug for DESKeySpec
+pub impl @JavaLang.IsObject for DESKeySpec
+pub impl @JavaSecuritySpec.IsKeySpec for DESKeySpec
+pub impl IsDESKeySpec for DESKeySpec
+pub impl @JniRuntime.JavaObject for DESKeySpec
+
+pub struct DESedeKeySpec(@JniRuntime.JObject)
+pub fn DESedeKeySpec::as_de_sede_key_spec(Self) -> Self
+pub fn DESedeKeySpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DESedeKeySpec::as_key_spec(Self) -> @JavaSecuritySpec.KeySpec
+pub fn DESedeKeySpec::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DESedeKeySpec::cast(T) -> Self?
+pub fn DESedeKeySpec::equal(Self, Self) -> Bool
+pub fn DESedeKeySpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DESedeKeySpec::hash(Self) -> Int32
+pub fn DESedeKeySpec::hash_combine(Self, Hasher) -> Unit
+pub fn DESedeKeySpec::is_parity_adjusted(@JniRuntime.JByteArray, Int32) -> Bool raise @JniRuntime.JniError
+pub fn DESedeKeySpec::key(Self) -> @JniRuntime.JByteArray?
+pub fn DESedeKeySpec::new(@JniRuntime.JByteArray) -> Self raise @JniRuntime.JniError
+pub fn DESedeKeySpec::new_int(@JniRuntime.JByteArray, Int32) -> Self raise @JniRuntime.JniError
+pub fn DESedeKeySpec::not_equal(Self, Self) -> Bool
+pub fn DESedeKeySpec::output(Self, &Logger) -> Unit
+pub fn DESedeKeySpec::static_class_name() -> Bytes?
+pub fn DESedeKeySpec::tap(Self, (Self) -> Unit) -> Self
+pub fn DESedeKeySpec::to_repr(Self) -> @debug.Repr
+pub fn DESedeKeySpec::to_string(Self) -> String
+pub impl Eq for DESedeKeySpec
+pub impl Hash for DESedeKeySpec
+pub impl Show for DESedeKeySpec
+pub impl @debug.Debug for DESedeKeySpec
+pub impl @JavaLang.IsObject for DESedeKeySpec
+pub impl @JavaSecuritySpec.IsKeySpec for DESedeKeySpec
+pub impl IsDESedeKeySpec for DESedeKeySpec
+pub impl @JniRuntime.JavaObject for DESedeKeySpec
+
+pub struct DHGenParameterSpec(@JniRuntime.JObject)
+pub fn DHGenParameterSpec::as_algorithm_parameter_spec(Self) -> @JavaSecuritySpec.AlgorithmParameterSpec
+pub fn DHGenParameterSpec::as_dh_gen_parameter_spec(Self) -> Self
+pub fn DHGenParameterSpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DHGenParameterSpec::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DHGenParameterSpec::cast(T) -> Self?
+pub fn DHGenParameterSpec::equal(Self, Self) -> Bool
+pub fn DHGenParameterSpec::exponent_size(Self) -> Int32
+pub fn DHGenParameterSpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DHGenParameterSpec::hash(Self) -> Int32
+pub fn DHGenParameterSpec::hash_combine(Self, Hasher) -> Unit
+pub fn DHGenParameterSpec::new(Int32, Int32) -> Self
+pub fn DHGenParameterSpec::not_equal(Self, Self) -> Bool
+pub fn DHGenParameterSpec::output(Self, &Logger) -> Unit
+pub fn DHGenParameterSpec::prime_size(Self) -> Int32
+pub fn DHGenParameterSpec::static_class_name() -> Bytes?
+pub fn DHGenParameterSpec::tap(Self, (Self) -> Unit) -> Self
+pub fn DHGenParameterSpec::to_repr(Self) -> @debug.Repr
+pub fn DHGenParameterSpec::to_string(Self) -> String
+pub impl Eq for DHGenParameterSpec
+pub impl Hash for DHGenParameterSpec
+pub impl Show for DHGenParameterSpec
+pub impl @debug.Debug for DHGenParameterSpec
+pub impl @JavaLang.IsObject for DHGenParameterSpec
+pub impl @JavaSecuritySpec.IsAlgorithmParameterSpec for DHGenParameterSpec
+pub impl IsDHGenParameterSpec for DHGenParameterSpec
+pub impl @JniRuntime.JavaObject for DHGenParameterSpec
+
+pub struct DHParameterSpec(@JniRuntime.JObject)
+pub fn DHParameterSpec::as_algorithm_parameter_spec(Self) -> @JavaSecuritySpec.AlgorithmParameterSpec
+pub fn DHParameterSpec::as_dh_parameter_spec(Self) -> Self
+pub fn DHParameterSpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DHParameterSpec::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DHParameterSpec::cast(T) -> Self?
+pub fn DHParameterSpec::equal(Self, Self) -> Bool
+pub fn DHParameterSpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DHParameterSpec::g(Self) -> @JavaMath.BigInteger?
+pub fn DHParameterSpec::hash(Self) -> Int32
+pub fn DHParameterSpec::hash_combine(Self, Hasher) -> Unit
+pub fn DHParameterSpec::l(Self) -> Int32
+pub fn[T0 : @JavaMath.IsBigInteger, T1 : @JavaMath.IsBigInteger] DHParameterSpec::new(T0, T1) -> Self
+pub fn[T0 : @JavaMath.IsBigInteger, T1 : @JavaMath.IsBigInteger] DHParameterSpec::new_int(T0, T1, Int32) -> Self
+pub fn DHParameterSpec::not_equal(Self, Self) -> Bool
+pub fn DHParameterSpec::output(Self, &Logger) -> Unit
+pub fn DHParameterSpec::p(Self) -> @JavaMath.BigInteger?
+pub fn DHParameterSpec::static_class_name() -> Bytes?
+pub fn DHParameterSpec::tap(Self, (Self) -> Unit) -> Self
+pub fn DHParameterSpec::to_repr(Self) -> @debug.Repr
+pub fn DHParameterSpec::to_string(Self) -> String
+pub impl Eq for DHParameterSpec
+pub impl Hash for DHParameterSpec
+pub impl Show for DHParameterSpec
+pub impl @debug.Debug for DHParameterSpec
+pub impl @JavaLang.IsObject for DHParameterSpec
+pub impl @JavaSecuritySpec.IsAlgorithmParameterSpec for DHParameterSpec
+pub impl IsDHParameterSpec for DHParameterSpec
+pub impl @JniRuntime.JavaObject for DHParameterSpec
+
+pub struct DHPrivateKeySpec(@JniRuntime.JObject)
+pub fn DHPrivateKeySpec::as_dh_private_key_spec(Self) -> Self
+pub fn DHPrivateKeySpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DHPrivateKeySpec::as_key_spec(Self) -> @JavaSecuritySpec.KeySpec
+pub fn DHPrivateKeySpec::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DHPrivateKeySpec::cast(T) -> Self?
+pub fn DHPrivateKeySpec::equal(Self, Self) -> Bool
+pub fn DHPrivateKeySpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DHPrivateKeySpec::g(Self) -> @JavaMath.BigInteger?
+pub fn DHPrivateKeySpec::hash(Self) -> Int32
+pub fn DHPrivateKeySpec::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @JavaMath.IsBigInteger, T1 : @JavaMath.IsBigInteger, T2 : @JavaMath.IsBigInteger] DHPrivateKeySpec::new(T0, T1, T2) -> Self
+pub fn DHPrivateKeySpec::not_equal(Self, Self) -> Bool
+pub fn DHPrivateKeySpec::output(Self, &Logger) -> Unit
+pub fn DHPrivateKeySpec::p(Self) -> @JavaMath.BigInteger?
+pub fn DHPrivateKeySpec::static_class_name() -> Bytes?
+pub fn DHPrivateKeySpec::tap(Self, (Self) -> Unit) -> Self
+pub fn DHPrivateKeySpec::to_repr(Self) -> @debug.Repr
+pub fn DHPrivateKeySpec::to_string(Self) -> String
+pub fn DHPrivateKeySpec::x(Self) -> @JavaMath.BigInteger?
+pub impl Eq for DHPrivateKeySpec
+pub impl Hash for DHPrivateKeySpec
+pub impl Show for DHPrivateKeySpec
+pub impl @debug.Debug for DHPrivateKeySpec
+pub impl @JavaLang.IsObject for DHPrivateKeySpec
+pub impl @JavaSecuritySpec.IsKeySpec for DHPrivateKeySpec
+pub impl IsDHPrivateKeySpec for DHPrivateKeySpec
+pub impl @JniRuntime.JavaObject for DHPrivateKeySpec
+
+pub struct DHPublicKeySpec(@JniRuntime.JObject)
+pub fn DHPublicKeySpec::as_dh_public_key_spec(Self) -> Self
+pub fn DHPublicKeySpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DHPublicKeySpec::as_key_spec(Self) -> @JavaSecuritySpec.KeySpec
+pub fn DHPublicKeySpec::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DHPublicKeySpec::cast(T) -> Self?
+pub fn DHPublicKeySpec::equal(Self, Self) -> Bool
+pub fn DHPublicKeySpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DHPublicKeySpec::g(Self) -> @JavaMath.BigInteger?
+pub fn DHPublicKeySpec::hash(Self) -> Int32
+pub fn DHPublicKeySpec::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @JavaMath.IsBigInteger, T1 : @JavaMath.IsBigInteger, T2 : @JavaMath.IsBigInteger] DHPublicKeySpec::new(T0, T1, T2) -> Self
+pub fn DHPublicKeySpec::not_equal(Self, Self) -> Bool
+pub fn DHPublicKeySpec::output(Self, &Logger) -> Unit
+pub fn DHPublicKeySpec::p(Self) -> @JavaMath.BigInteger?
+pub fn DHPublicKeySpec::static_class_name() -> Bytes?
+pub fn DHPublicKeySpec::tap(Self, (Self) -> Unit) -> Self
+pub fn DHPublicKeySpec::to_repr(Self) -> @debug.Repr
+pub fn DHPublicKeySpec::to_string(Self) -> String
+pub fn DHPublicKeySpec::y(Self) -> @JavaMath.BigInteger?
+pub impl Eq for DHPublicKeySpec
+pub impl Hash for DHPublicKeySpec
+pub impl Show for DHPublicKeySpec
+pub impl @debug.Debug for DHPublicKeySpec
+pub impl @JavaLang.IsObject for DHPublicKeySpec
+pub impl @JavaSecuritySpec.IsKeySpec for DHPublicKeySpec
+pub impl IsDHPublicKeySpec for DHPublicKeySpec
+pub impl @JniRuntime.JavaObject for DHPublicKeySpec
+
+pub struct GCMParameterSpec(@JniRuntime.JObject)
+pub fn GCMParameterSpec::as_algorithm_parameter_spec(Self) -> @JavaSecuritySpec.AlgorithmParameterSpec
+pub fn GCMParameterSpec::as_gcm_parameter_spec(Self) -> Self
+pub fn GCMParameterSpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GCMParameterSpec::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] GCMParameterSpec::cast(T) -> Self?
+pub fn GCMParameterSpec::equal(Self, Self) -> Bool
+pub fn GCMParameterSpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GCMParameterSpec::hash(Self) -> Int32
+pub fn GCMParameterSpec::hash_combine(Self, Hasher) -> Unit
+pub fn GCMParameterSpec::iv(Self) -> @JniRuntime.JByteArray?
+pub fn GCMParameterSpec::new(Int32, @JniRuntime.JByteArray) -> Self
+pub fn GCMParameterSpec::new_int_int(Int32, @JniRuntime.JByteArray, Int32, Int32) -> Self
+pub fn GCMParameterSpec::not_equal(Self, Self) -> Bool
+pub fn GCMParameterSpec::output(Self, &Logger) -> Unit
+pub fn GCMParameterSpec::static_class_name() -> Bytes?
+pub fn GCMParameterSpec::t_len(Self) -> Int32
+pub fn GCMParameterSpec::tap(Self, (Self) -> Unit) -> Self
+pub fn GCMParameterSpec::to_repr(Self) -> @debug.Repr
+pub fn GCMParameterSpec::to_string(Self) -> String
+pub impl Eq for GCMParameterSpec
+pub impl Hash for GCMParameterSpec
+pub impl Show for GCMParameterSpec
+pub impl @debug.Debug for GCMParameterSpec
+pub impl @JavaLang.IsObject for GCMParameterSpec
+pub impl @JavaSecuritySpec.IsAlgorithmParameterSpec for GCMParameterSpec
+pub impl IsGCMParameterSpec for GCMParameterSpec
+pub impl @JniRuntime.JavaObject for GCMParameterSpec
+
+pub struct IvParameterSpec(@JniRuntime.JObject)
+pub fn IvParameterSpec::as_algorithm_parameter_spec(Self) -> @JavaSecuritySpec.AlgorithmParameterSpec
+pub fn IvParameterSpec::as_iv_parameter_spec(Self) -> Self
+pub fn IvParameterSpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IvParameterSpec::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] IvParameterSpec::cast(T) -> Self?
+pub fn IvParameterSpec::equal(Self, Self) -> Bool
+pub fn IvParameterSpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IvParameterSpec::hash(Self) -> Int32
+pub fn IvParameterSpec::hash_combine(Self, Hasher) -> Unit
+pub fn IvParameterSpec::iv(Self) -> @JniRuntime.JByteArray?
+pub fn IvParameterSpec::new(@JniRuntime.JByteArray) -> Self
+pub fn IvParameterSpec::new_int_int(@JniRuntime.JByteArray, Int32, Int32) -> Self
+pub fn IvParameterSpec::not_equal(Self, Self) -> Bool
+pub fn IvParameterSpec::output(Self, &Logger) -> Unit
+pub fn IvParameterSpec::static_class_name() -> Bytes?
+pub fn IvParameterSpec::tap(Self, (Self) -> Unit) -> Self
+pub fn IvParameterSpec::to_repr(Self) -> @debug.Repr
+pub fn IvParameterSpec::to_string(Self) -> String
+pub impl Eq for IvParameterSpec
+pub impl Hash for IvParameterSpec
+pub impl Show for IvParameterSpec
+pub impl @debug.Debug for IvParameterSpec
+pub impl @JavaLang.IsObject for IvParameterSpec
+pub impl @JavaSecuritySpec.IsAlgorithmParameterSpec for IvParameterSpec
+pub impl IsIvParameterSpec for IvParameterSpec
+pub impl @JniRuntime.JavaObject for IvParameterSpec
+
+pub struct OAEPParameterSpec(@JniRuntime.JObject)
+pub fn OAEPParameterSpec::as_algorithm_parameter_spec(Self) -> @JavaSecuritySpec.AlgorithmParameterSpec
+pub fn OAEPParameterSpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OAEPParameterSpec::as_oaep_parameter_spec(Self) -> Self
+pub fn OAEPParameterSpec::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] OAEPParameterSpec::cast(T) -> Self?
+pub fn OAEPParameterSpec::digest_algorithm(Self) -> String?
+pub fn OAEPParameterSpec::equal(Self, Self) -> Bool
+pub fn OAEPParameterSpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OAEPParameterSpec::get_default() -> Self?
+pub fn OAEPParameterSpec::hash(Self) -> Int32
+pub fn OAEPParameterSpec::hash_combine(Self, Hasher) -> Unit
+pub fn OAEPParameterSpec::mgf_algorithm(Self) -> String?
+pub fn OAEPParameterSpec::mgf_parameters(Self) -> @JavaSecuritySpec.AlgorithmParameterSpec?
+pub fn[T2 : @JavaSecuritySpec.IsAlgorithmParameterSpec, T3 : IsPSource] OAEPParameterSpec::new(String, String, T2, T3) -> Self
+pub fn OAEPParameterSpec::not_equal(Self, Self) -> Bool
+pub fn OAEPParameterSpec::output(Self, &Logger) -> Unit
+pub fn OAEPParameterSpec::p_source(Self) -> PSource?
+pub fn OAEPParameterSpec::static_class_name() -> Bytes?
+pub fn OAEPParameterSpec::tap(Self, (Self) -> Unit) -> Self
+pub fn OAEPParameterSpec::to_repr(Self) -> @debug.Repr
+pub fn OAEPParameterSpec::to_string(Self) -> String
+pub impl Eq for OAEPParameterSpec
+pub impl Hash for OAEPParameterSpec
+pub impl Show for OAEPParameterSpec
+pub impl @debug.Debug for OAEPParameterSpec
+pub impl @JavaLang.IsObject for OAEPParameterSpec
+pub impl @JavaSecuritySpec.IsAlgorithmParameterSpec for OAEPParameterSpec
+pub impl IsOAEPParameterSpec for OAEPParameterSpec
+pub impl @JniRuntime.JavaObject for OAEPParameterSpec
+
+pub struct PBEKeySpec(@JniRuntime.JObject)
+pub fn PBEKeySpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PBEKeySpec::as_key_spec(Self) -> @JavaSecuritySpec.KeySpec
+pub fn PBEKeySpec::as_object(Self) -> @JavaLang.Object
+pub fn PBEKeySpec::as_pbe_key_spec(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PBEKeySpec::cast(T) -> Self?
+pub fn PBEKeySpec::clear_password(Self) -> Unit
+pub fn PBEKeySpec::equal(Self, Self) -> Bool
+pub fn PBEKeySpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PBEKeySpec::hash(Self) -> Int32
+pub fn PBEKeySpec::hash_combine(Self, Hasher) -> Unit
+pub fn PBEKeySpec::iteration_count(Self) -> Int32
+pub fn PBEKeySpec::key_length(Self) -> Int32
+pub fn PBEKeySpec::new(@JniRuntime.JCharArray) -> Self
+pub fn PBEKeySpec::new_array_byte_int(@JniRuntime.JCharArray, @JniRuntime.JByteArray, Int32) -> Self
+pub fn PBEKeySpec::new_array_byte_int_int(@JniRuntime.JCharArray, @JniRuntime.JByteArray, Int32, Int32) -> Self
+pub fn PBEKeySpec::not_equal(Self, Self) -> Bool
+pub fn PBEKeySpec::output(Self, &Logger) -> Unit
+pub fn PBEKeySpec::password(Self) -> @JniRuntime.JCharArray?
+pub fn PBEKeySpec::salt(Self) -> @JniRuntime.JByteArray?
+pub fn PBEKeySpec::static_class_name() -> Bytes?
+pub fn PBEKeySpec::tap(Self, (Self) -> Unit) -> Self
+pub fn PBEKeySpec::to_repr(Self) -> @debug.Repr
+pub fn PBEKeySpec::to_string(Self) -> String
+pub impl Eq for PBEKeySpec
+pub impl Hash for PBEKeySpec
+pub impl Show for PBEKeySpec
+pub impl @debug.Debug for PBEKeySpec
+pub impl @JavaLang.IsObject for PBEKeySpec
+pub impl @JavaSecuritySpec.IsKeySpec for PBEKeySpec
+pub impl IsPBEKeySpec for PBEKeySpec
+pub impl @JniRuntime.JavaObject for PBEKeySpec
+
+pub struct PBEParameterSpec(@JniRuntime.JObject)
+pub fn PBEParameterSpec::as_algorithm_parameter_spec(Self) -> @JavaSecuritySpec.AlgorithmParameterSpec
+pub fn PBEParameterSpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PBEParameterSpec::as_object(Self) -> @JavaLang.Object
+pub fn PBEParameterSpec::as_pbe_parameter_spec(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PBEParameterSpec::cast(T) -> Self?
+pub fn PBEParameterSpec::equal(Self, Self) -> Bool
+pub fn PBEParameterSpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PBEParameterSpec::hash(Self) -> Int32
+pub fn PBEParameterSpec::hash_combine(Self, Hasher) -> Unit
+pub fn PBEParameterSpec::iteration_count(Self) -> Int32
+pub fn PBEParameterSpec::new(@JniRuntime.JByteArray, Int32) -> Self
+pub fn[T : @JavaSecuritySpec.IsAlgorithmParameterSpec] PBEParameterSpec::new_algorithm_parameter_spec(@JniRuntime.JByteArray, Int32, T) -> Self
+pub fn PBEParameterSpec::not_equal(Self, Self) -> Bool
+pub fn PBEParameterSpec::output(Self, &Logger) -> Unit
+pub fn PBEParameterSpec::parameter_spec(Self) -> @JavaSecuritySpec.AlgorithmParameterSpec?
+pub fn PBEParameterSpec::salt(Self) -> @JniRuntime.JByteArray?
+pub fn PBEParameterSpec::static_class_name() -> Bytes?
+pub fn PBEParameterSpec::tap(Self, (Self) -> Unit) -> Self
+pub fn PBEParameterSpec::to_repr(Self) -> @debug.Repr
+pub fn PBEParameterSpec::to_string(Self) -> String
+pub impl Eq for PBEParameterSpec
+pub impl Hash for PBEParameterSpec
+pub impl Show for PBEParameterSpec
+pub impl @debug.Debug for PBEParameterSpec
+pub impl @JavaLang.IsObject for PBEParameterSpec
+pub impl @JavaSecuritySpec.IsAlgorithmParameterSpec for PBEParameterSpec
+pub impl IsPBEParameterSpec for PBEParameterSpec
+pub impl @JniRuntime.JavaObject for PBEParameterSpec
+
+pub struct PSource(@JniRuntime.JObject)
+pub fn PSource::algorithm(Self) -> String?
+pub fn PSource::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PSource::as_object(Self) -> @JavaLang.Object
+pub fn PSource::as_p_source(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PSource::cast(T) -> Self?
+pub fn PSource::equal(Self, Self) -> Bool
+pub fn PSource::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PSource::hash(Self) -> Int32
+pub fn PSource::hash_combine(Self, Hasher) -> Unit
+pub fn PSource::new(String) -> Self
+pub fn PSource::not_equal(Self, Self) -> Bool
+pub fn PSource::output(Self, &Logger) -> Unit
+pub fn PSource::static_class_name() -> Bytes?
+pub fn PSource::tap(Self, (Self) -> Unit) -> Self
+pub fn PSource::to_repr(Self) -> @debug.Repr
+pub fn PSource::to_string(Self) -> String
+pub impl Eq for PSource
+pub impl Hash for PSource
+pub impl Show for PSource
+pub impl @debug.Debug for PSource
+pub impl @JavaLang.IsObject for PSource
+pub impl IsPSource for PSource
+pub impl @JniRuntime.JavaObject for PSource
+
+pub struct PSource_PSpecified(@JniRuntime.JObject)
+pub fn PSource_PSpecified::algorithm(Self) -> String?
+pub fn PSource_PSpecified::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PSource_PSpecified::as_object(Self) -> @JavaLang.Object
+pub fn PSource_PSpecified::as_p_source(Self) -> PSource
+pub fn PSource_PSpecified::as_p_source_p_specified(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PSource_PSpecified::cast(T) -> Self?
+pub fn PSource_PSpecified::equal(Self, Self) -> Bool
+pub fn PSource_PSpecified::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PSource_PSpecified::get_default() -> Self?
+pub fn PSource_PSpecified::hash(Self) -> Int32
+pub fn PSource_PSpecified::hash_combine(Self, Hasher) -> Unit
+pub fn PSource_PSpecified::new(@JniRuntime.JByteArray) -> Self
+pub fn PSource_PSpecified::not_equal(Self, Self) -> Bool
+pub fn PSource_PSpecified::output(Self, &Logger) -> Unit
+pub fn PSource_PSpecified::static_class_name() -> Bytes?
+pub fn PSource_PSpecified::tap(Self, (Self) -> Unit) -> Self
+pub fn PSource_PSpecified::to_repr(Self) -> @debug.Repr
+pub fn PSource_PSpecified::to_string(Self) -> String
+pub fn PSource_PSpecified::value(Self) -> @JniRuntime.JByteArray?
+pub impl Eq for PSource_PSpecified
+pub impl Hash for PSource_PSpecified
+pub impl Show for PSource_PSpecified
+pub impl @debug.Debug for PSource_PSpecified
+pub impl @JavaLang.IsObject for PSource_PSpecified
+pub impl IsPSource for PSource_PSpecified
+pub impl IsPSource_PSpecified for PSource_PSpecified
+pub impl @JniRuntime.JavaObject for PSource_PSpecified
+
+pub struct RC2ParameterSpec(@JniRuntime.JObject)
+pub fn RC2ParameterSpec::as_algorithm_parameter_spec(Self) -> @JavaSecuritySpec.AlgorithmParameterSpec
+pub fn RC2ParameterSpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RC2ParameterSpec::as_object(Self) -> @JavaLang.Object
+pub fn RC2ParameterSpec::as_rc2parameter_spec(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] RC2ParameterSpec::cast(T) -> Self?
+pub fn RC2ParameterSpec::effective_key_bits(Self) -> Int32
+pub fn RC2ParameterSpec::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] RC2ParameterSpec::equals(Self, T) -> Bool
+pub fn RC2ParameterSpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RC2ParameterSpec::hash(Self) -> Int32
+pub fn RC2ParameterSpec::hash_code(Self) -> Int32
+pub fn RC2ParameterSpec::hash_combine(Self, Hasher) -> Unit
+pub fn RC2ParameterSpec::iv(Self) -> @JniRuntime.JByteArray?
+pub fn RC2ParameterSpec::new(Int32) -> Self
+pub fn RC2ParameterSpec::new_array_byte(Int32, @JniRuntime.JByteArray) -> Self
+pub fn RC2ParameterSpec::new_array_byte_int(Int32, @JniRuntime.JByteArray, Int32) -> Self
+pub fn RC2ParameterSpec::not_equal(Self, Self) -> Bool
+pub fn RC2ParameterSpec::output(Self, &Logger) -> Unit
+pub fn RC2ParameterSpec::static_class_name() -> Bytes?
+pub fn RC2ParameterSpec::tap(Self, (Self) -> Unit) -> Self
+pub fn RC2ParameterSpec::to_repr(Self) -> @debug.Repr
+pub fn RC2ParameterSpec::to_string(Self) -> String
+pub impl Eq for RC2ParameterSpec
+pub impl Hash for RC2ParameterSpec
+pub impl Show for RC2ParameterSpec
+pub impl @debug.Debug for RC2ParameterSpec
+pub impl @JavaLang.IsObject for RC2ParameterSpec
+pub impl @JavaSecuritySpec.IsAlgorithmParameterSpec for RC2ParameterSpec
+pub impl IsRC2ParameterSpec for RC2ParameterSpec
+pub impl @JniRuntime.JavaObject for RC2ParameterSpec
+
+pub struct RC5ParameterSpec(@JniRuntime.JObject)
+pub fn RC5ParameterSpec::as_algorithm_parameter_spec(Self) -> @JavaSecuritySpec.AlgorithmParameterSpec
+pub fn RC5ParameterSpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RC5ParameterSpec::as_object(Self) -> @JavaLang.Object
+pub fn RC5ParameterSpec::as_rc5parameter_spec(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] RC5ParameterSpec::cast(T) -> Self?
+pub fn RC5ParameterSpec::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] RC5ParameterSpec::equals(Self, T) -> Bool
+pub fn RC5ParameterSpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RC5ParameterSpec::hash(Self) -> Int32
+pub fn RC5ParameterSpec::hash_code(Self) -> Int32
+pub fn RC5ParameterSpec::hash_combine(Self, Hasher) -> Unit
+pub fn RC5ParameterSpec::iv(Self) -> @JniRuntime.JByteArray?
+pub fn RC5ParameterSpec::new(Int32, Int32, Int32) -> Self
+pub fn RC5ParameterSpec::new_array_byte(Int32, Int32, Int32, @JniRuntime.JByteArray) -> Self
+pub fn RC5ParameterSpec::new_array_byte_int(Int32, Int32, Int32, @JniRuntime.JByteArray, Int32) -> Self
+pub fn RC5ParameterSpec::not_equal(Self, Self) -> Bool
+pub fn RC5ParameterSpec::output(Self, &Logger) -> Unit
+pub fn RC5ParameterSpec::rounds(Self) -> Int32
+pub fn RC5ParameterSpec::static_class_name() -> Bytes?
+pub fn RC5ParameterSpec::tap(Self, (Self) -> Unit) -> Self
+pub fn RC5ParameterSpec::to_repr(Self) -> @debug.Repr
+pub fn RC5ParameterSpec::to_string(Self) -> String
+pub fn RC5ParameterSpec::version(Self) -> Int32
+pub fn RC5ParameterSpec::word_size(Self) -> Int32
+pub impl Eq for RC5ParameterSpec
+pub impl Hash for RC5ParameterSpec
+pub impl Show for RC5ParameterSpec
+pub impl @debug.Debug for RC5ParameterSpec
+pub impl @JavaLang.IsObject for RC5ParameterSpec
+pub impl @JavaSecuritySpec.IsAlgorithmParameterSpec for RC5ParameterSpec
+pub impl IsRC5ParameterSpec for RC5ParameterSpec
+pub impl @JniRuntime.JavaObject for RC5ParameterSpec
+
+pub struct SecretKeySpec(@JniRuntime.JObject)
+pub fn SecretKeySpec::algorithm(Self) -> String?
+pub fn SecretKeySpec::as_destroyable(Self) -> @JavaxSecurityAuth.Destroyable
+pub fn SecretKeySpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SecretKeySpec::as_key(Self) -> @JavaSecurity.Key
+pub fn SecretKeySpec::as_key_spec(Self) -> @JavaSecuritySpec.KeySpec
+pub fn SecretKeySpec::as_object(Self) -> @JavaLang.Object
+pub fn SecretKeySpec::as_secret_key(Self) -> @JniRuntime.JObject
+pub fn SecretKeySpec::as_secret_key_spec(Self) -> Self
+pub fn SecretKeySpec::as_serializable(Self) -> @JniRuntime.JObject
+pub fn[T : @JniRuntime.JavaObject] SecretKeySpec::cast(T) -> Self?
+pub fn SecretKeySpec::encoded(Self) -> @JniRuntime.JByteArray?
+pub fn SecretKeySpec::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] SecretKeySpec::equals(Self, T) -> Bool
+pub fn SecretKeySpec::format(Self) -> String?
+pub fn SecretKeySpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SecretKeySpec::hash(Self) -> Int32
+pub fn SecretKeySpec::hash_code(Self) -> Int32
+pub fn SecretKeySpec::hash_combine(Self, Hasher) -> Unit
+pub fn SecretKeySpec::new(@JniRuntime.JByteArray, String) -> Self
+pub fn SecretKeySpec::new_int_int_string(@JniRuntime.JByteArray, Int32, Int32, String) -> Self
+pub fn SecretKeySpec::not_equal(Self, Self) -> Bool
+pub fn SecretKeySpec::output(Self, &Logger) -> Unit
+pub fn SecretKeySpec::static_class_name() -> Bytes?
+pub fn SecretKeySpec::tap(Self, (Self) -> Unit) -> Self
+pub fn SecretKeySpec::to_repr(Self) -> @debug.Repr
+pub fn SecretKeySpec::to_string(Self) -> String
+pub impl Eq for SecretKeySpec
+pub impl Hash for SecretKeySpec
+pub impl Show for SecretKeySpec
+pub impl @debug.Debug for SecretKeySpec
+pub impl @JavaLang.IsObject for SecretKeySpec
+pub impl @JavaSecurity.IsKey for SecretKeySpec
+pub impl @JavaSecuritySpec.IsKeySpec for SecretKeySpec
+pub impl IsSecretKeySpec for SecretKeySpec
+pub impl @JavaxSecurityAuth.IsDestroyable for SecretKeySpec
+pub impl @JniRuntime.JavaObject for SecretKeySpec
+
+// Type aliases
+
+// Traits
+pub(open) trait IsChaCha20ParameterSpec {
+  fn as_cha_cha20parameter_spec(Self) -> ChaCha20ParameterSpec
+}
+
+pub(open) trait IsDESKeySpec {
+  fn as_des_key_spec(Self) -> DESKeySpec
+}
+
+pub(open) trait IsDESedeKeySpec {
+  fn as_de_sede_key_spec(Self) -> DESedeKeySpec
+}
+
+pub(open) trait IsDHGenParameterSpec {
+  fn as_dh_gen_parameter_spec(Self) -> DHGenParameterSpec
+}
+
+pub(open) trait IsDHParameterSpec {
+  fn as_dh_parameter_spec(Self) -> DHParameterSpec
+}
+
+pub(open) trait IsDHPrivateKeySpec {
+  fn as_dh_private_key_spec(Self) -> DHPrivateKeySpec
+}
+
+pub(open) trait IsDHPublicKeySpec {
+  fn as_dh_public_key_spec(Self) -> DHPublicKeySpec
+}
+
+pub(open) trait IsGCMParameterSpec {
+  fn as_gcm_parameter_spec(Self) -> GCMParameterSpec
+}
+
+pub(open) trait IsIvParameterSpec {
+  fn as_iv_parameter_spec(Self) -> IvParameterSpec
+}
+
+pub(open) trait IsOAEPParameterSpec {
+  fn as_oaep_parameter_spec(Self) -> OAEPParameterSpec
+}
+
+pub(open) trait IsPBEKeySpec {
+  fn as_pbe_key_spec(Self) -> PBEKeySpec
+}
+
+pub(open) trait IsPBEParameterSpec {
+  fn as_pbe_parameter_spec(Self) -> PBEParameterSpec
+}
+
+pub(open) trait IsPSource {
+  fn as_p_source(Self) -> PSource
+}
+
+pub(open) trait IsPSource_PSpecified {
+  fn as_p_source_p_specified(Self) -> PSource_PSpecified
+}
+
+pub(open) trait IsRC2ParameterSpec {
+  fn as_rc2parameter_spec(Self) -> RC2ParameterSpec
+}
+
+pub(open) trait IsRC5ParameterSpec {
+  fn as_rc5parameter_spec(Self) -> RC5ParameterSpec
+}
+
+pub(open) trait IsSecretKeySpec {
+  fn as_secret_key_spec(Self) -> SecretKeySpec
+}

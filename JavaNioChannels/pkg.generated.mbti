@@ -1,0 +1,475 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaNioChannels"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ByteChannel(@JniRuntime.JObject)
+pub fn ByteChannel::as_byte_channel(Self) -> Self
+pub fn ByteChannel::as_channel(Self) -> Channel
+pub fn ByteChannel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ByteChannel::as_readable_byte_channel(Self) -> ReadableByteChannel
+pub fn ByteChannel::as_writable_byte_channel(Self) -> WritableByteChannel
+pub fn ByteChannel::equal(Self, Self) -> Bool
+pub fn ByteChannel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ByteChannel::hash(Self) -> Int32
+pub fn ByteChannel::hash_combine(Self, Hasher) -> Unit
+pub fn ByteChannel::not_equal(Self, Self) -> Bool
+pub fn ByteChannel::output(Self, &Logger) -> Unit
+pub fn ByteChannel::static_class_name() -> Bytes?
+pub fn ByteChannel::tap(Self, (Self) -> Unit) -> Self
+pub fn ByteChannel::to_repr(Self) -> @debug.Repr
+pub fn ByteChannel::to_string(Self) -> String
+pub impl Eq for ByteChannel
+pub impl Hash for ByteChannel
+pub impl Show for ByteChannel
+pub impl @debug.Debug for ByteChannel
+pub impl IsByteChannel for ByteChannel
+pub impl IsChannel for ByteChannel
+pub impl IsReadableByteChannel for ByteChannel
+pub impl IsWritableByteChannel for ByteChannel
+pub impl @JniRuntime.JavaObject for ByteChannel
+
+pub struct Channel(@JniRuntime.JObject)
+pub fn Channel::as_channel(Self) -> Self
+pub fn Channel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Channel::equal(Self, Self) -> Bool
+pub fn Channel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Channel::hash(Self) -> Int32
+pub fn Channel::hash_combine(Self, Hasher) -> Unit
+pub fn Channel::not_equal(Self, Self) -> Bool
+pub fn Channel::output(Self, &Logger) -> Unit
+pub fn Channel::static_class_name() -> Bytes?
+pub fn Channel::tap(Self, (Self) -> Unit) -> Self
+pub fn Channel::to_repr(Self) -> @debug.Repr
+pub fn Channel::to_string(Self) -> String
+pub impl Eq for Channel
+pub impl Hash for Channel
+pub impl Show for Channel
+pub impl @debug.Debug for Channel
+pub impl IsChannel for Channel
+pub impl @JniRuntime.JavaObject for Channel
+
+pub struct DatagramChannel(@JniRuntime.JObject)
+pub fn DatagramChannel::as_byte_channel(Self) -> ByteChannel
+pub fn DatagramChannel::as_channel(Self) -> Channel
+pub fn DatagramChannel::as_datagram_channel(Self) -> Self
+pub fn DatagramChannel::as_gathering_byte_channel(Self) -> GatheringByteChannel
+pub fn DatagramChannel::as_interruptible_channel(Self) -> InterruptibleChannel
+pub fn DatagramChannel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DatagramChannel::as_multicast_channel(Self) -> MulticastChannel
+pub fn DatagramChannel::as_network_channel(Self) -> NetworkChannel
+pub fn DatagramChannel::as_readable_byte_channel(Self) -> ReadableByteChannel
+pub fn DatagramChannel::as_scattering_byte_channel(Self) -> ScatteringByteChannel
+pub fn DatagramChannel::as_selectable_channel(Self) -> SelectableChannel
+pub fn DatagramChannel::as_writable_byte_channel(Self) -> WritableByteChannel
+pub fn DatagramChannel::equal(Self, Self) -> Bool
+pub fn DatagramChannel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DatagramChannel::hash(Self) -> Int32
+pub fn DatagramChannel::hash_combine(Self, Hasher) -> Unit
+pub fn DatagramChannel::not_equal(Self, Self) -> Bool
+pub fn DatagramChannel::output(Self, &Logger) -> Unit
+pub fn DatagramChannel::static_class_name() -> Bytes?
+pub fn DatagramChannel::tap(Self, (Self) -> Unit) -> Self
+pub fn DatagramChannel::to_repr(Self) -> @debug.Repr
+pub fn DatagramChannel::to_string(Self) -> String
+pub impl Eq for DatagramChannel
+pub impl Hash for DatagramChannel
+pub impl Show for DatagramChannel
+pub impl @debug.Debug for DatagramChannel
+pub impl IsByteChannel for DatagramChannel
+pub impl IsChannel for DatagramChannel
+pub impl IsDatagramChannel for DatagramChannel
+pub impl IsGatheringByteChannel for DatagramChannel
+pub impl IsInterruptibleChannel for DatagramChannel
+pub impl IsMulticastChannel for DatagramChannel
+pub impl IsNetworkChannel for DatagramChannel
+pub impl IsReadableByteChannel for DatagramChannel
+pub impl IsScatteringByteChannel for DatagramChannel
+pub impl IsSelectableChannel for DatagramChannel
+pub impl IsWritableByteChannel for DatagramChannel
+pub impl @JniRuntime.JavaObject for DatagramChannel
+
+pub struct FileChannel(@JniRuntime.JObject)
+pub fn FileChannel::as_byte_channel(Self) -> ByteChannel
+pub fn FileChannel::as_channel(Self) -> Channel
+pub fn FileChannel::as_file_channel(Self) -> Self
+pub fn FileChannel::as_gathering_byte_channel(Self) -> GatheringByteChannel
+pub fn FileChannel::as_interruptible_channel(Self) -> InterruptibleChannel
+pub fn FileChannel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileChannel::as_readable_byte_channel(Self) -> ReadableByteChannel
+pub fn FileChannel::as_scattering_byte_channel(Self) -> ScatteringByteChannel
+pub fn FileChannel::as_seekable_byte_channel(Self) -> SeekableByteChannel
+pub fn FileChannel::as_writable_byte_channel(Self) -> WritableByteChannel
+pub fn FileChannel::equal(Self, Self) -> Bool
+pub fn FileChannel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FileChannel::hash(Self) -> Int32
+pub fn FileChannel::hash_combine(Self, Hasher) -> Unit
+pub fn FileChannel::not_equal(Self, Self) -> Bool
+pub fn FileChannel::output(Self, &Logger) -> Unit
+pub fn FileChannel::static_class_name() -> Bytes?
+pub fn FileChannel::tap(Self, (Self) -> Unit) -> Self
+pub fn FileChannel::to_repr(Self) -> @debug.Repr
+pub fn FileChannel::to_string(Self) -> String
+pub impl Eq for FileChannel
+pub impl Hash for FileChannel
+pub impl Show for FileChannel
+pub impl @debug.Debug for FileChannel
+pub impl IsByteChannel for FileChannel
+pub impl IsChannel for FileChannel
+pub impl IsFileChannel for FileChannel
+pub impl IsGatheringByteChannel for FileChannel
+pub impl IsInterruptibleChannel for FileChannel
+pub impl IsReadableByteChannel for FileChannel
+pub impl IsScatteringByteChannel for FileChannel
+pub impl IsSeekableByteChannel for FileChannel
+pub impl IsWritableByteChannel for FileChannel
+pub impl @JniRuntime.JavaObject for FileChannel
+
+pub struct GatheringByteChannel(@JniRuntime.JObject)
+pub fn GatheringByteChannel::as_channel(Self) -> Channel
+pub fn GatheringByteChannel::as_gathering_byte_channel(Self) -> Self
+pub fn GatheringByteChannel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GatheringByteChannel::as_writable_byte_channel(Self) -> WritableByteChannel
+pub fn GatheringByteChannel::equal(Self, Self) -> Bool
+pub fn GatheringByteChannel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GatheringByteChannel::hash(Self) -> Int32
+pub fn GatheringByteChannel::hash_combine(Self, Hasher) -> Unit
+pub fn GatheringByteChannel::not_equal(Self, Self) -> Bool
+pub fn GatheringByteChannel::output(Self, &Logger) -> Unit
+pub fn GatheringByteChannel::static_class_name() -> Bytes?
+pub fn GatheringByteChannel::tap(Self, (Self) -> Unit) -> Self
+pub fn GatheringByteChannel::to_repr(Self) -> @debug.Repr
+pub fn GatheringByteChannel::to_string(Self) -> String
+pub impl Eq for GatheringByteChannel
+pub impl Hash for GatheringByteChannel
+pub impl Show for GatheringByteChannel
+pub impl @debug.Debug for GatheringByteChannel
+pub impl IsChannel for GatheringByteChannel
+pub impl IsGatheringByteChannel for GatheringByteChannel
+pub impl IsWritableByteChannel for GatheringByteChannel
+pub impl @JniRuntime.JavaObject for GatheringByteChannel
+
+pub struct InterruptibleChannel(@JniRuntime.JObject)
+pub fn InterruptibleChannel::as_channel(Self) -> Channel
+pub fn InterruptibleChannel::as_interruptible_channel(Self) -> Self
+pub fn InterruptibleChannel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InterruptibleChannel::equal(Self, Self) -> Bool
+pub fn InterruptibleChannel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InterruptibleChannel::hash(Self) -> Int32
+pub fn InterruptibleChannel::hash_combine(Self, Hasher) -> Unit
+pub fn InterruptibleChannel::not_equal(Self, Self) -> Bool
+pub fn InterruptibleChannel::output(Self, &Logger) -> Unit
+pub fn InterruptibleChannel::static_class_name() -> Bytes?
+pub fn InterruptibleChannel::tap(Self, (Self) -> Unit) -> Self
+pub fn InterruptibleChannel::to_repr(Self) -> @debug.Repr
+pub fn InterruptibleChannel::to_string(Self) -> String
+pub impl Eq for InterruptibleChannel
+pub impl Hash for InterruptibleChannel
+pub impl Show for InterruptibleChannel
+pub impl @debug.Debug for InterruptibleChannel
+pub impl IsChannel for InterruptibleChannel
+pub impl IsInterruptibleChannel for InterruptibleChannel
+pub impl @JniRuntime.JavaObject for InterruptibleChannel
+
+pub struct MulticastChannel(@JniRuntime.JObject)
+pub fn MulticastChannel::as_channel(Self) -> Channel
+pub fn MulticastChannel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MulticastChannel::as_multicast_channel(Self) -> Self
+pub fn MulticastChannel::as_network_channel(Self) -> NetworkChannel
+pub fn MulticastChannel::equal(Self, Self) -> Bool
+pub fn MulticastChannel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MulticastChannel::hash(Self) -> Int32
+pub fn MulticastChannel::hash_combine(Self, Hasher) -> Unit
+pub fn MulticastChannel::not_equal(Self, Self) -> Bool
+pub fn MulticastChannel::output(Self, &Logger) -> Unit
+pub fn MulticastChannel::static_class_name() -> Bytes?
+pub fn MulticastChannel::tap(Self, (Self) -> Unit) -> Self
+pub fn MulticastChannel::to_repr(Self) -> @debug.Repr
+pub fn MulticastChannel::to_string(Self) -> String
+pub impl Eq for MulticastChannel
+pub impl Hash for MulticastChannel
+pub impl Show for MulticastChannel
+pub impl @debug.Debug for MulticastChannel
+pub impl IsChannel for MulticastChannel
+pub impl IsMulticastChannel for MulticastChannel
+pub impl IsNetworkChannel for MulticastChannel
+pub impl @JniRuntime.JavaObject for MulticastChannel
+
+pub struct NetworkChannel(@JniRuntime.JObject)
+pub fn NetworkChannel::as_channel(Self) -> Channel
+pub fn NetworkChannel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NetworkChannel::as_network_channel(Self) -> Self
+pub fn NetworkChannel::equal(Self, Self) -> Bool
+pub fn NetworkChannel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NetworkChannel::hash(Self) -> Int32
+pub fn NetworkChannel::hash_combine(Self, Hasher) -> Unit
+pub fn NetworkChannel::not_equal(Self, Self) -> Bool
+pub fn NetworkChannel::output(Self, &Logger) -> Unit
+pub fn NetworkChannel::static_class_name() -> Bytes?
+pub fn NetworkChannel::tap(Self, (Self) -> Unit) -> Self
+pub fn NetworkChannel::to_repr(Self) -> @debug.Repr
+pub fn NetworkChannel::to_string(Self) -> String
+pub impl Eq for NetworkChannel
+pub impl Hash for NetworkChannel
+pub impl Show for NetworkChannel
+pub impl @debug.Debug for NetworkChannel
+pub impl IsChannel for NetworkChannel
+pub impl IsNetworkChannel for NetworkChannel
+pub impl @JniRuntime.JavaObject for NetworkChannel
+
+pub struct ReadableByteChannel(@JniRuntime.JObject)
+pub fn ReadableByteChannel::as_channel(Self) -> Channel
+pub fn ReadableByteChannel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ReadableByteChannel::as_readable_byte_channel(Self) -> Self
+pub fn ReadableByteChannel::equal(Self, Self) -> Bool
+pub fn ReadableByteChannel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ReadableByteChannel::hash(Self) -> Int32
+pub fn ReadableByteChannel::hash_combine(Self, Hasher) -> Unit
+pub fn ReadableByteChannel::not_equal(Self, Self) -> Bool
+pub fn ReadableByteChannel::output(Self, &Logger) -> Unit
+pub fn ReadableByteChannel::static_class_name() -> Bytes?
+pub fn ReadableByteChannel::tap(Self, (Self) -> Unit) -> Self
+pub fn ReadableByteChannel::to_repr(Self) -> @debug.Repr
+pub fn ReadableByteChannel::to_string(Self) -> String
+pub impl Eq for ReadableByteChannel
+pub impl Hash for ReadableByteChannel
+pub impl Show for ReadableByteChannel
+pub impl @debug.Debug for ReadableByteChannel
+pub impl IsChannel for ReadableByteChannel
+pub impl IsReadableByteChannel for ReadableByteChannel
+pub impl @JniRuntime.JavaObject for ReadableByteChannel
+
+pub struct ScatteringByteChannel(@JniRuntime.JObject)
+pub fn ScatteringByteChannel::as_channel(Self) -> Channel
+pub fn ScatteringByteChannel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ScatteringByteChannel::as_readable_byte_channel(Self) -> ReadableByteChannel
+pub fn ScatteringByteChannel::as_scattering_byte_channel(Self) -> Self
+pub fn ScatteringByteChannel::equal(Self, Self) -> Bool
+pub fn ScatteringByteChannel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ScatteringByteChannel::hash(Self) -> Int32
+pub fn ScatteringByteChannel::hash_combine(Self, Hasher) -> Unit
+pub fn ScatteringByteChannel::not_equal(Self, Self) -> Bool
+pub fn ScatteringByteChannel::output(Self, &Logger) -> Unit
+pub fn ScatteringByteChannel::static_class_name() -> Bytes?
+pub fn ScatteringByteChannel::tap(Self, (Self) -> Unit) -> Self
+pub fn ScatteringByteChannel::to_repr(Self) -> @debug.Repr
+pub fn ScatteringByteChannel::to_string(Self) -> String
+pub impl Eq for ScatteringByteChannel
+pub impl Hash for ScatteringByteChannel
+pub impl Show for ScatteringByteChannel
+pub impl @debug.Debug for ScatteringByteChannel
+pub impl IsChannel for ScatteringByteChannel
+pub impl IsReadableByteChannel for ScatteringByteChannel
+pub impl IsScatteringByteChannel for ScatteringByteChannel
+pub impl @JniRuntime.JavaObject for ScatteringByteChannel
+
+pub struct SeekableByteChannel(@JniRuntime.JObject)
+pub fn SeekableByteChannel::as_byte_channel(Self) -> ByteChannel
+pub fn SeekableByteChannel::as_channel(Self) -> Channel
+pub fn SeekableByteChannel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SeekableByteChannel::as_readable_byte_channel(Self) -> ReadableByteChannel
+pub fn SeekableByteChannel::as_seekable_byte_channel(Self) -> Self
+pub fn SeekableByteChannel::as_writable_byte_channel(Self) -> WritableByteChannel
+pub fn SeekableByteChannel::equal(Self, Self) -> Bool
+pub fn SeekableByteChannel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SeekableByteChannel::hash(Self) -> Int32
+pub fn SeekableByteChannel::hash_combine(Self, Hasher) -> Unit
+pub fn SeekableByteChannel::not_equal(Self, Self) -> Bool
+pub fn SeekableByteChannel::output(Self, &Logger) -> Unit
+pub fn SeekableByteChannel::static_class_name() -> Bytes?
+pub fn SeekableByteChannel::tap(Self, (Self) -> Unit) -> Self
+pub fn SeekableByteChannel::to_repr(Self) -> @debug.Repr
+pub fn SeekableByteChannel::to_string(Self) -> String
+pub impl Eq for SeekableByteChannel
+pub impl Hash for SeekableByteChannel
+pub impl Show for SeekableByteChannel
+pub impl @debug.Debug for SeekableByteChannel
+pub impl IsByteChannel for SeekableByteChannel
+pub impl IsChannel for SeekableByteChannel
+pub impl IsReadableByteChannel for SeekableByteChannel
+pub impl IsSeekableByteChannel for SeekableByteChannel
+pub impl IsWritableByteChannel for SeekableByteChannel
+pub impl @JniRuntime.JavaObject for SeekableByteChannel
+
+pub struct SelectableChannel(@JniRuntime.JObject)
+pub fn SelectableChannel::as_channel(Self) -> Channel
+pub fn SelectableChannel::as_interruptible_channel(Self) -> InterruptibleChannel
+pub fn SelectableChannel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SelectableChannel::as_selectable_channel(Self) -> Self
+pub fn SelectableChannel::equal(Self, Self) -> Bool
+pub fn SelectableChannel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SelectableChannel::hash(Self) -> Int32
+pub fn SelectableChannel::hash_combine(Self, Hasher) -> Unit
+pub fn SelectableChannel::not_equal(Self, Self) -> Bool
+pub fn SelectableChannel::output(Self, &Logger) -> Unit
+pub fn SelectableChannel::static_class_name() -> Bytes?
+pub fn SelectableChannel::tap(Self, (Self) -> Unit) -> Self
+pub fn SelectableChannel::to_repr(Self) -> @debug.Repr
+pub fn SelectableChannel::to_string(Self) -> String
+pub impl Eq for SelectableChannel
+pub impl Hash for SelectableChannel
+pub impl Show for SelectableChannel
+pub impl @debug.Debug for SelectableChannel
+pub impl IsChannel for SelectableChannel
+pub impl IsInterruptibleChannel for SelectableChannel
+pub impl IsSelectableChannel for SelectableChannel
+pub impl @JniRuntime.JavaObject for SelectableChannel
+
+pub struct ServerSocketChannel(@JniRuntime.JObject)
+pub fn ServerSocketChannel::as_channel(Self) -> Channel
+pub fn ServerSocketChannel::as_interruptible_channel(Self) -> InterruptibleChannel
+pub fn ServerSocketChannel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ServerSocketChannel::as_network_channel(Self) -> NetworkChannel
+pub fn ServerSocketChannel::as_selectable_channel(Self) -> SelectableChannel
+pub fn ServerSocketChannel::as_server_socket_channel(Self) -> Self
+pub fn ServerSocketChannel::equal(Self, Self) -> Bool
+pub fn ServerSocketChannel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ServerSocketChannel::hash(Self) -> Int32
+pub fn ServerSocketChannel::hash_combine(Self, Hasher) -> Unit
+pub fn ServerSocketChannel::not_equal(Self, Self) -> Bool
+pub fn ServerSocketChannel::output(Self, &Logger) -> Unit
+pub fn ServerSocketChannel::static_class_name() -> Bytes?
+pub fn ServerSocketChannel::tap(Self, (Self) -> Unit) -> Self
+pub fn ServerSocketChannel::to_repr(Self) -> @debug.Repr
+pub fn ServerSocketChannel::to_string(Self) -> String
+pub impl Eq for ServerSocketChannel
+pub impl Hash for ServerSocketChannel
+pub impl Show for ServerSocketChannel
+pub impl @debug.Debug for ServerSocketChannel
+pub impl IsChannel for ServerSocketChannel
+pub impl IsInterruptibleChannel for ServerSocketChannel
+pub impl IsNetworkChannel for ServerSocketChannel
+pub impl IsSelectableChannel for ServerSocketChannel
+pub impl IsServerSocketChannel for ServerSocketChannel
+pub impl @JniRuntime.JavaObject for ServerSocketChannel
+
+pub struct SocketChannel(@JniRuntime.JObject)
+pub fn SocketChannel::as_byte_channel(Self) -> ByteChannel
+pub fn SocketChannel::as_channel(Self) -> Channel
+pub fn SocketChannel::as_gathering_byte_channel(Self) -> GatheringByteChannel
+pub fn SocketChannel::as_interruptible_channel(Self) -> InterruptibleChannel
+pub fn SocketChannel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SocketChannel::as_network_channel(Self) -> NetworkChannel
+pub fn SocketChannel::as_readable_byte_channel(Self) -> ReadableByteChannel
+pub fn SocketChannel::as_scattering_byte_channel(Self) -> ScatteringByteChannel
+pub fn SocketChannel::as_selectable_channel(Self) -> SelectableChannel
+pub fn SocketChannel::as_socket_channel(Self) -> Self
+pub fn SocketChannel::as_writable_byte_channel(Self) -> WritableByteChannel
+pub fn SocketChannel::equal(Self, Self) -> Bool
+pub fn SocketChannel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SocketChannel::hash(Self) -> Int32
+pub fn SocketChannel::hash_combine(Self, Hasher) -> Unit
+pub fn SocketChannel::not_equal(Self, Self) -> Bool
+pub fn SocketChannel::output(Self, &Logger) -> Unit
+pub fn SocketChannel::static_class_name() -> Bytes?
+pub fn SocketChannel::tap(Self, (Self) -> Unit) -> Self
+pub fn SocketChannel::to_repr(Self) -> @debug.Repr
+pub fn SocketChannel::to_string(Self) -> String
+pub impl Eq for SocketChannel
+pub impl Hash for SocketChannel
+pub impl Show for SocketChannel
+pub impl @debug.Debug for SocketChannel
+pub impl IsByteChannel for SocketChannel
+pub impl IsChannel for SocketChannel
+pub impl IsGatheringByteChannel for SocketChannel
+pub impl IsInterruptibleChannel for SocketChannel
+pub impl IsNetworkChannel for SocketChannel
+pub impl IsReadableByteChannel for SocketChannel
+pub impl IsScatteringByteChannel for SocketChannel
+pub impl IsSelectableChannel for SocketChannel
+pub impl IsSocketChannel for SocketChannel
+pub impl IsWritableByteChannel for SocketChannel
+pub impl @JniRuntime.JavaObject for SocketChannel
+
+pub struct WritableByteChannel(@JniRuntime.JObject)
+pub fn WritableByteChannel::as_channel(Self) -> Channel
+pub fn WritableByteChannel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WritableByteChannel::as_writable_byte_channel(Self) -> Self
+pub fn WritableByteChannel::equal(Self, Self) -> Bool
+pub fn WritableByteChannel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WritableByteChannel::hash(Self) -> Int32
+pub fn WritableByteChannel::hash_combine(Self, Hasher) -> Unit
+pub fn WritableByteChannel::not_equal(Self, Self) -> Bool
+pub fn WritableByteChannel::output(Self, &Logger) -> Unit
+pub fn WritableByteChannel::static_class_name() -> Bytes?
+pub fn WritableByteChannel::tap(Self, (Self) -> Unit) -> Self
+pub fn WritableByteChannel::to_repr(Self) -> @debug.Repr
+pub fn WritableByteChannel::to_string(Self) -> String
+pub impl Eq for WritableByteChannel
+pub impl Hash for WritableByteChannel
+pub impl Show for WritableByteChannel
+pub impl @debug.Debug for WritableByteChannel
+pub impl IsChannel for WritableByteChannel
+pub impl IsWritableByteChannel for WritableByteChannel
+pub impl @JniRuntime.JavaObject for WritableByteChannel
+
+// Type aliases
+
+// Traits
+pub(open) trait IsByteChannel {
+  fn as_byte_channel(Self) -> ByteChannel
+}
+
+pub(open) trait IsChannel {
+  fn as_channel(Self) -> Channel
+}
+
+pub(open) trait IsDatagramChannel {
+  fn as_datagram_channel(Self) -> DatagramChannel
+}
+
+pub(open) trait IsFileChannel {
+  fn as_file_channel(Self) -> FileChannel
+}
+
+pub(open) trait IsGatheringByteChannel {
+  fn as_gathering_byte_channel(Self) -> GatheringByteChannel
+}
+
+pub(open) trait IsInterruptibleChannel {
+  fn as_interruptible_channel(Self) -> InterruptibleChannel
+}
+
+pub(open) trait IsMulticastChannel {
+  fn as_multicast_channel(Self) -> MulticastChannel
+}
+
+pub(open) trait IsNetworkChannel {
+  fn as_network_channel(Self) -> NetworkChannel
+}
+
+pub(open) trait IsReadableByteChannel {
+  fn as_readable_byte_channel(Self) -> ReadableByteChannel
+}
+
+pub(open) trait IsScatteringByteChannel {
+  fn as_scattering_byte_channel(Self) -> ScatteringByteChannel
+}
+
+pub(open) trait IsSeekableByteChannel {
+  fn as_seekable_byte_channel(Self) -> SeekableByteChannel
+}
+
+pub(open) trait IsSelectableChannel {
+  fn as_selectable_channel(Self) -> SelectableChannel
+}
+
+pub(open) trait IsServerSocketChannel {
+  fn as_server_socket_channel(Self) -> ServerSocketChannel
+}
+
+pub(open) trait IsSocketChannel {
+  fn as_socket_channel(Self) -> SocketChannel
+}
+
+pub(open) trait IsWritableByteChannel {
+  fn as_writable_byte_channel(Self) -> WritableByteChannel
+}

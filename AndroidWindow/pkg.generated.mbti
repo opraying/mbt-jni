@@ -1,0 +1,405 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidWindow"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaTime",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const BackEvent_EDGE_LEFT : Int32 = 0
+
+pub const BackEvent_EDGE_RIGHT : Int32 = 1
+
+pub const OnBackInvokedDispatcher_PRIORITY_DEFAULT : Int32 = 0
+
+pub const OnBackInvokedDispatcher_PRIORITY_OVERLAY : Int32 = 1000000
+
+pub const SplashScreen_SPLASH_SCREEN_STYLE_ICON : Int32 = 1
+
+pub const SplashScreen_SPLASH_SCREEN_STYLE_SOLID_COLOR : Int32 = 0
+
+// Errors
+
+// Types and methods
+pub struct BackEvent(@JniRuntime.JObject)
+pub fn BackEvent::as_back_event(Self) -> Self
+pub fn BackEvent::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BackEvent::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BackEvent::cast(T) -> Self?
+pub fn BackEvent::equal(Self, Self) -> Bool
+pub fn BackEvent::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BackEvent::hash(Self) -> Int32
+pub fn BackEvent::hash_combine(Self, Hasher) -> Unit
+pub fn BackEvent::new(Float, Float, Float, Int32) -> Self raise @JniRuntime.JniError
+pub fn BackEvent::new_available() -> Bool
+pub fn BackEvent::not_equal(Self, Self) -> Bool
+pub fn BackEvent::output(Self, &Logger) -> Unit
+pub fn BackEvent::progress(Self) -> Float raise @JniRuntime.JniError
+pub fn BackEvent::progress_available() -> Bool
+pub fn BackEvent::static_class_name() -> Bytes?
+pub fn BackEvent::swipe_edge(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BackEvent::swipe_edge_available() -> Bool
+pub fn BackEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn BackEvent::to_repr(Self) -> @debug.Repr
+pub fn BackEvent::to_string(Self) -> String
+pub fn BackEvent::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn BackEvent::to_string__available() -> Bool
+pub fn BackEvent::touch_x(Self) -> Float raise @JniRuntime.JniError
+pub fn BackEvent::touch_x_available() -> Bool
+pub fn BackEvent::touch_y(Self) -> Float raise @JniRuntime.JniError
+pub fn BackEvent::touch_y_available() -> Bool
+pub impl Eq for BackEvent
+pub impl Hash for BackEvent
+pub impl Show for BackEvent
+pub impl @debug.Debug for BackEvent
+pub impl IsBackEvent for BackEvent
+pub impl @JavaLang.IsObject for BackEvent
+pub impl @JniRuntime.JavaObject for BackEvent
+
+pub struct InputTransferToken(@JniRuntime.JObject)
+pub fn InputTransferToken::as_input_transfer_token(Self) -> Self
+pub fn InputTransferToken::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputTransferToken::as_object(Self) -> @JavaLang.Object
+pub fn InputTransferToken::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] InputTransferToken::cast(T) -> Self?
+pub fn InputTransferToken::creator_available() -> Bool
+pub fn InputTransferToken::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn InputTransferToken::describe_contents_available() -> Bool
+pub fn InputTransferToken::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] InputTransferToken::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn InputTransferToken::equals_available() -> Bool
+pub fn InputTransferToken::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputTransferToken::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn InputTransferToken::hash(Self) -> Int32
+pub fn InputTransferToken::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn InputTransferToken::hash_code_available() -> Bool
+pub fn InputTransferToken::hash_combine(Self, Hasher) -> Unit
+pub fn InputTransferToken::not_equal(Self, Self) -> Bool
+pub fn InputTransferToken::output(Self, &Logger) -> Unit
+pub fn InputTransferToken::static_class_name() -> Bytes?
+pub fn InputTransferToken::tap(Self, (Self) -> Unit) -> Self
+pub fn InputTransferToken::to_repr(Self) -> @debug.Repr
+pub fn InputTransferToken::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] InputTransferToken::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn InputTransferToken::write_to_parcel_available() -> Bool
+pub impl Eq for InputTransferToken
+pub impl Hash for InputTransferToken
+pub impl Show for InputTransferToken
+pub impl @debug.Debug for InputTransferToken
+pub impl @AndroidOs.IsParcelable for InputTransferToken
+pub impl IsInputTransferToken for InputTransferToken
+pub impl @JavaLang.IsObject for InputTransferToken
+pub impl @JniRuntime.JavaObject for InputTransferToken
+
+pub struct OnBackAnimationCallback(@JniRuntime.JObject)
+pub fn OnBackAnimationCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OnBackAnimationCallback::as_object(Self) -> @JavaLang.Object
+pub fn OnBackAnimationCallback::as_on_back_animation_callback(Self) -> Self
+pub fn OnBackAnimationCallback::as_on_back_invoked_callback(Self) -> OnBackInvokedCallback
+pub fn[T : @JniRuntime.JavaObject] OnBackAnimationCallback::cast(T) -> Self?
+pub fn OnBackAnimationCallback::equal(Self, Self) -> Bool
+pub fn OnBackAnimationCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OnBackAnimationCallback::hash(Self) -> Int32
+pub fn OnBackAnimationCallback::hash_combine(Self, Hasher) -> Unit
+pub fn OnBackAnimationCallback::implement(() -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn OnBackAnimationCallback::not_equal(Self, Self) -> Bool
+pub fn OnBackAnimationCallback::on_back_cancelled(Self) -> Unit raise @JniRuntime.JniError
+pub fn OnBackAnimationCallback::on_back_cancelled_available() -> Bool
+pub fn OnBackAnimationCallback::on_back_invoked(Self) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsBackEvent] OnBackAnimationCallback::on_back_progressed(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn OnBackAnimationCallback::on_back_progressed_available() -> Bool
+pub fn[T : IsBackEvent] OnBackAnimationCallback::on_back_started(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn OnBackAnimationCallback::on_back_started_available() -> Bool
+pub fn OnBackAnimationCallback::output(Self, &Logger) -> Unit
+pub fn OnBackAnimationCallback::static_class_name() -> Bytes?
+pub fn OnBackAnimationCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn OnBackAnimationCallback::to_repr(Self) -> @debug.Repr
+pub fn OnBackAnimationCallback::to_string(Self) -> String
+pub impl Eq for OnBackAnimationCallback
+pub impl Hash for OnBackAnimationCallback
+pub impl Show for OnBackAnimationCallback
+pub impl @debug.Debug for OnBackAnimationCallback
+pub impl IsOnBackAnimationCallback for OnBackAnimationCallback
+pub impl IsOnBackInvokedCallback for OnBackAnimationCallback
+pub impl @JavaLang.IsObject for OnBackAnimationCallback
+pub impl @JniRuntime.JavaObject for OnBackAnimationCallback
+
+pub struct OnBackInvokedCallback(@JniRuntime.JObject)
+pub fn OnBackInvokedCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OnBackInvokedCallback::as_object(Self) -> @JavaLang.Object
+pub fn OnBackInvokedCallback::as_on_back_invoked_callback(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] OnBackInvokedCallback::cast(T) -> Self?
+pub fn OnBackInvokedCallback::equal(Self, Self) -> Bool
+pub fn OnBackInvokedCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OnBackInvokedCallback::hash(Self) -> Int32
+pub fn OnBackInvokedCallback::hash_combine(Self, Hasher) -> Unit
+pub fn OnBackInvokedCallback::implement(() -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn OnBackInvokedCallback::not_equal(Self, Self) -> Bool
+pub fn OnBackInvokedCallback::on_back_invoked(Self) -> Unit raise @JniRuntime.JniError
+pub fn OnBackInvokedCallback::on_back_invoked_available() -> Bool
+pub fn OnBackInvokedCallback::output(Self, &Logger) -> Unit
+pub fn OnBackInvokedCallback::static_class_name() -> Bytes?
+pub fn OnBackInvokedCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn OnBackInvokedCallback::to_repr(Self) -> @debug.Repr
+pub fn OnBackInvokedCallback::to_string(Self) -> String
+pub impl Eq for OnBackInvokedCallback
+pub impl Hash for OnBackInvokedCallback
+pub impl Show for OnBackInvokedCallback
+pub impl @debug.Debug for OnBackInvokedCallback
+pub impl IsOnBackInvokedCallback for OnBackInvokedCallback
+pub impl @JavaLang.IsObject for OnBackInvokedCallback
+pub impl @JniRuntime.JavaObject for OnBackInvokedCallback
+
+pub struct OnBackInvokedDispatcher(@JniRuntime.JObject)
+pub fn OnBackInvokedDispatcher::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OnBackInvokedDispatcher::as_object(Self) -> @JavaLang.Object
+pub fn OnBackInvokedDispatcher::as_on_back_invoked_dispatcher(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] OnBackInvokedDispatcher::cast(T) -> Self?
+pub fn OnBackInvokedDispatcher::equal(Self, Self) -> Bool
+pub fn OnBackInvokedDispatcher::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OnBackInvokedDispatcher::hash(Self) -> Int32
+pub fn OnBackInvokedDispatcher::hash_combine(Self, Hasher) -> Unit
+pub fn OnBackInvokedDispatcher::not_equal(Self, Self) -> Bool
+pub fn OnBackInvokedDispatcher::output(Self, &Logger) -> Unit
+pub fn[T : IsOnBackInvokedCallback] OnBackInvokedDispatcher::register_on_back_invoked_callback(Self, Int32, T) -> Unit raise @JniRuntime.JniError
+pub fn OnBackInvokedDispatcher::register_on_back_invoked_callback_available() -> Bool
+pub fn OnBackInvokedDispatcher::static_class_name() -> Bytes?
+pub fn OnBackInvokedDispatcher::tap(Self, (Self) -> Unit) -> Self
+pub fn OnBackInvokedDispatcher::to_repr(Self) -> @debug.Repr
+pub fn OnBackInvokedDispatcher::to_string(Self) -> String
+pub fn[T : IsOnBackInvokedCallback] OnBackInvokedDispatcher::unregister_on_back_invoked_callback(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn OnBackInvokedDispatcher::unregister_on_back_invoked_callback_available() -> Bool
+pub impl Eq for OnBackInvokedDispatcher
+pub impl Hash for OnBackInvokedDispatcher
+pub impl Show for OnBackInvokedDispatcher
+pub impl @debug.Debug for OnBackInvokedDispatcher
+pub impl IsOnBackInvokedDispatcher for OnBackInvokedDispatcher
+pub impl @JavaLang.IsObject for OnBackInvokedDispatcher
+pub impl @JniRuntime.JavaObject for OnBackInvokedDispatcher
+
+pub struct SplashScreen(@JniRuntime.JObject)
+pub fn SplashScreen::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SplashScreen::as_object(Self) -> @JavaLang.Object
+pub fn SplashScreen::as_splash_screen(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SplashScreen::cast(T) -> Self?
+pub fn SplashScreen::clear_on_exit_animation_listener(Self) -> Unit raise @JniRuntime.JniError
+pub fn SplashScreen::clear_on_exit_animation_listener_available() -> Bool
+pub fn SplashScreen::equal(Self, Self) -> Bool
+pub fn SplashScreen::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SplashScreen::hash(Self) -> Int32
+pub fn SplashScreen::hash_combine(Self, Hasher) -> Unit
+pub fn SplashScreen::not_equal(Self, Self) -> Bool
+pub fn SplashScreen::output(Self, &Logger) -> Unit
+pub fn[T : IsSplashScreen_OnExitAnimationListener] SplashScreen::set_on_exit_animation_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SplashScreen::set_on_exit_animation_listener_available() -> Bool
+pub fn SplashScreen::set_splash_screen_theme(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SplashScreen::set_splash_screen_theme_available() -> Bool
+pub fn SplashScreen::static_class_name() -> Bytes?
+pub fn SplashScreen::tap(Self, (Self) -> Unit) -> Self
+pub fn SplashScreen::to_repr(Self) -> @debug.Repr
+pub fn SplashScreen::to_string(Self) -> String
+pub impl Eq for SplashScreen
+pub impl Hash for SplashScreen
+pub impl Show for SplashScreen
+pub impl @debug.Debug for SplashScreen
+pub impl IsSplashScreen for SplashScreen
+pub impl @JavaLang.IsObject for SplashScreen
+pub impl @JniRuntime.JavaObject for SplashScreen
+
+pub struct SplashScreenView(@JniRuntime.JObject)
+pub fn SplashScreenView::as_accessibility_event_source(Self) -> @JniRuntime.JObject
+pub fn SplashScreenView::as_drawable_callback(Self) -> @AndroidGraphicsDrawable.Drawable_Callback
+pub fn SplashScreenView::as_frame_layout(Self) -> @JniRuntime.JObject
+pub fn SplashScreenView::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SplashScreenView::as_key_event_callback(Self) -> @JniRuntime.JObject
+pub fn SplashScreenView::as_object(Self) -> @JavaLang.Object
+pub fn SplashScreenView::as_splash_screen_view(Self) -> Self
+pub fn SplashScreenView::as_view(Self) -> @JniRuntime.JObject
+pub fn SplashScreenView::as_view_group(Self) -> @JniRuntime.JObject
+pub fn SplashScreenView::as_view_manager(Self) -> @JniRuntime.JObject
+pub fn SplashScreenView::as_view_parent(Self) -> @JniRuntime.JObject
+pub fn[T : @JniRuntime.JavaObject] SplashScreenView::cast(T) -> Self?
+pub fn SplashScreenView::equal(Self, Self) -> Bool
+pub fn SplashScreenView::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SplashScreenView::hash(Self) -> Int32
+pub fn SplashScreenView::hash_combine(Self, Hasher) -> Unit
+pub fn SplashScreenView::icon_animation_duration(Self) -> @JavaTime.Duration? raise @JniRuntime.JniError
+pub fn SplashScreenView::icon_animation_duration_available() -> Bool
+pub fn SplashScreenView::icon_animation_start(Self) -> @JavaTime.Instant? raise @JniRuntime.JniError
+pub fn SplashScreenView::icon_animation_start_available() -> Bool
+pub fn SplashScreenView::icon_view(Self) -> @JniRuntime.JObject? raise @JniRuntime.JniError
+pub fn SplashScreenView::icon_view_available() -> Bool
+pub fn SplashScreenView::not_equal(Self, Self) -> Bool
+pub fn SplashScreenView::on_detached_from_window(Self) -> Unit raise @JniRuntime.JniError
+pub fn SplashScreenView::on_detached_from_window_available() -> Bool
+pub fn SplashScreenView::on_layout(Self, Bool, Int32, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SplashScreenView::on_layout_available() -> Bool
+pub fn SplashScreenView::output(Self, &Logger) -> Unit
+pub fn SplashScreenView::remove(Self) -> Unit raise @JniRuntime.JniError
+pub fn SplashScreenView::remove_available() -> Bool
+pub fn SplashScreenView::set_alpha(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn SplashScreenView::set_alpha_available() -> Bool
+pub fn SplashScreenView::static_class_name() -> Bytes?
+pub fn SplashScreenView::tap(Self, (Self) -> Unit) -> Self
+pub fn SplashScreenView::to_repr(Self) -> @debug.Repr
+pub fn SplashScreenView::to_string(Self) -> String
+pub impl Eq for SplashScreenView
+pub impl Hash for SplashScreenView
+pub impl Show for SplashScreenView
+pub impl @debug.Debug for SplashScreenView
+pub impl @AndroidGraphicsDrawable.IsDrawable_Callback for SplashScreenView
+pub impl IsSplashScreenView for SplashScreenView
+pub impl @JavaLang.IsObject for SplashScreenView
+pub impl @JniRuntime.JavaObject for SplashScreenView
+
+pub struct SplashScreen_OnExitAnimationListener(@JniRuntime.JObject)
+pub fn SplashScreen_OnExitAnimationListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SplashScreen_OnExitAnimationListener::as_object(Self) -> @JavaLang.Object
+pub fn SplashScreen_OnExitAnimationListener::as_splash_screen_on_exit_animation_listener(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SplashScreen_OnExitAnimationListener::cast(T) -> Self?
+pub fn SplashScreen_OnExitAnimationListener::equal(Self, Self) -> Bool
+pub fn SplashScreen_OnExitAnimationListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SplashScreen_OnExitAnimationListener::hash(Self) -> Int32
+pub fn SplashScreen_OnExitAnimationListener::hash_combine(Self, Hasher) -> Unit
+pub fn SplashScreen_OnExitAnimationListener::implement((SplashScreenView) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn SplashScreen_OnExitAnimationListener::not_equal(Self, Self) -> Bool
+pub fn[T : IsSplashScreenView] SplashScreen_OnExitAnimationListener::on_splash_screen_exit(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SplashScreen_OnExitAnimationListener::on_splash_screen_exit_available() -> Bool
+pub fn SplashScreen_OnExitAnimationListener::output(Self, &Logger) -> Unit
+pub fn SplashScreen_OnExitAnimationListener::static_class_name() -> Bytes?
+pub fn SplashScreen_OnExitAnimationListener::tap(Self, (Self) -> Unit) -> Self
+pub fn SplashScreen_OnExitAnimationListener::to_repr(Self) -> @debug.Repr
+pub fn SplashScreen_OnExitAnimationListener::to_string(Self) -> String
+pub impl Eq for SplashScreen_OnExitAnimationListener
+pub impl Hash for SplashScreen_OnExitAnimationListener
+pub impl Show for SplashScreen_OnExitAnimationListener
+pub impl @debug.Debug for SplashScreen_OnExitAnimationListener
+pub impl IsSplashScreen_OnExitAnimationListener for SplashScreen_OnExitAnimationListener
+pub impl @JavaLang.IsObject for SplashScreen_OnExitAnimationListener
+pub impl @JniRuntime.JavaObject for SplashScreen_OnExitAnimationListener
+
+pub struct SurfaceSyncGroup(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsRunnable] SurfaceSyncGroup::add(Self, @JniRuntime.JObject?, T?) -> Bool raise @JniRuntime.JniError
+pub fn SurfaceSyncGroup::add_available() -> Bool
+pub fn[T : @JavaLang.IsRunnable] SurfaceSyncGroup::add_surface_package_runnable(Self, @JniRuntime.JObject, T?) -> Bool raise @JniRuntime.JniError
+pub fn SurfaceSyncGroup::add_surface_package_runnable_available() -> Bool
+pub fn SurfaceSyncGroup::add_transaction(Self, @JniRuntime.JObject) -> Unit raise @JniRuntime.JniError
+pub fn SurfaceSyncGroup::add_transaction_available() -> Bool
+pub fn SurfaceSyncGroup::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SurfaceSyncGroup::as_object(Self) -> @JavaLang.Object
+pub fn SurfaceSyncGroup::as_surface_sync_group(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SurfaceSyncGroup::cast(T) -> Self?
+pub fn SurfaceSyncGroup::equal(Self, Self) -> Bool
+pub fn SurfaceSyncGroup::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SurfaceSyncGroup::hash(Self) -> Int32
+pub fn SurfaceSyncGroup::hash_combine(Self, Hasher) -> Unit
+pub fn SurfaceSyncGroup::mark_sync_ready(Self) -> Unit raise @JniRuntime.JniError
+pub fn SurfaceSyncGroup::mark_sync_ready_available() -> Bool
+pub fn SurfaceSyncGroup::new(String) -> Self raise @JniRuntime.JniError
+pub fn SurfaceSyncGroup::new_available() -> Bool
+pub fn SurfaceSyncGroup::not_equal(Self, Self) -> Bool
+pub fn SurfaceSyncGroup::output(Self, &Logger) -> Unit
+pub fn SurfaceSyncGroup::static_class_name() -> Bytes?
+pub fn SurfaceSyncGroup::tap(Self, (Self) -> Unit) -> Self
+pub fn SurfaceSyncGroup::to_repr(Self) -> @debug.Repr
+pub fn SurfaceSyncGroup::to_string(Self) -> String
+pub impl Eq for SurfaceSyncGroup
+pub impl Hash for SurfaceSyncGroup
+pub impl Show for SurfaceSyncGroup
+pub impl @debug.Debug for SurfaceSyncGroup
+pub impl IsSurfaceSyncGroup for SurfaceSyncGroup
+pub impl @JavaLang.IsObject for SurfaceSyncGroup
+pub impl @JniRuntime.JavaObject for SurfaceSyncGroup
+
+pub struct TrustedPresentationThresholds(@JniRuntime.JObject)
+pub fn TrustedPresentationThresholds::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustedPresentationThresholds::as_object(Self) -> @JavaLang.Object
+pub fn TrustedPresentationThresholds::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn TrustedPresentationThresholds::as_trusted_presentation_thresholds(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TrustedPresentationThresholds::cast(T) -> Self?
+pub fn TrustedPresentationThresholds::creator_available() -> Bool
+pub fn TrustedPresentationThresholds::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TrustedPresentationThresholds::describe_contents_available() -> Bool
+pub fn TrustedPresentationThresholds::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] TrustedPresentationThresholds::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn TrustedPresentationThresholds::equals_available() -> Bool
+pub fn TrustedPresentationThresholds::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustedPresentationThresholds::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn TrustedPresentationThresholds::hash(Self) -> Int32
+pub fn TrustedPresentationThresholds::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TrustedPresentationThresholds::hash_code_available() -> Bool
+pub fn TrustedPresentationThresholds::hash_combine(Self, Hasher) -> Unit
+pub fn TrustedPresentationThresholds::min_alpha(Self) -> Float raise @JniRuntime.JniError
+pub fn TrustedPresentationThresholds::min_alpha_available() -> Bool
+pub fn TrustedPresentationThresholds::min_fraction_rendered(Self) -> Float raise @JniRuntime.JniError
+pub fn TrustedPresentationThresholds::min_fraction_rendered_available() -> Bool
+pub fn TrustedPresentationThresholds::new(Float, Float, Int32) -> Self raise @JniRuntime.JniError
+pub fn TrustedPresentationThresholds::new_available() -> Bool
+pub fn TrustedPresentationThresholds::not_equal(Self, Self) -> Bool
+pub fn TrustedPresentationThresholds::output(Self, &Logger) -> Unit
+pub fn TrustedPresentationThresholds::stability_requirement_millis(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TrustedPresentationThresholds::stability_requirement_millis_available() -> Bool
+pub fn TrustedPresentationThresholds::static_class_name() -> Bytes?
+pub fn TrustedPresentationThresholds::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustedPresentationThresholds::to_repr(Self) -> @debug.Repr
+pub fn TrustedPresentationThresholds::to_string(Self) -> String
+pub fn TrustedPresentationThresholds::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn TrustedPresentationThresholds::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] TrustedPresentationThresholds::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn TrustedPresentationThresholds::write_to_parcel_available() -> Bool
+pub impl Eq for TrustedPresentationThresholds
+pub impl Hash for TrustedPresentationThresholds
+pub impl Show for TrustedPresentationThresholds
+pub impl @debug.Debug for TrustedPresentationThresholds
+pub impl @AndroidOs.IsParcelable for TrustedPresentationThresholds
+pub impl IsTrustedPresentationThresholds for TrustedPresentationThresholds
+pub impl @JavaLang.IsObject for TrustedPresentationThresholds
+pub impl @JniRuntime.JavaObject for TrustedPresentationThresholds
+
+// Type aliases
+
+// Traits
+pub(open) trait IsBackEvent {
+  fn as_back_event(Self) -> BackEvent
+}
+
+pub(open) trait IsInputTransferToken {
+  fn as_input_transfer_token(Self) -> InputTransferToken
+}
+
+pub(open) trait IsOnBackAnimationCallback {
+  fn as_on_back_animation_callback(Self) -> OnBackAnimationCallback
+}
+
+pub(open) trait IsOnBackInvokedCallback {
+  fn as_on_back_invoked_callback(Self) -> OnBackInvokedCallback
+}
+
+pub(open) trait IsOnBackInvokedDispatcher {
+  fn as_on_back_invoked_dispatcher(Self) -> OnBackInvokedDispatcher
+}
+
+pub(open) trait IsSplashScreen {
+  fn as_splash_screen(Self) -> SplashScreen
+}
+
+pub(open) trait IsSplashScreenView {
+  fn as_splash_screen_view(Self) -> SplashScreenView
+}
+
+pub(open) trait IsSplashScreen_OnExitAnimationListener {
+  fn as_splash_screen_on_exit_animation_listener(Self) -> SplashScreen_OnExitAnimationListener
+}
+
+pub(open) trait IsSurfaceSyncGroup {
+  fn as_surface_sync_group(Self) -> SurfaceSyncGroup
+}
+
+pub(open) trait IsTrustedPresentationThresholds {
+  fn as_trusted_presentation_thresholds(Self) -> TrustedPresentationThresholds
+}

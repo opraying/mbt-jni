@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidGraphicsDrawableShapes"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Shape(@JniRuntime.JObject)
+pub fn Shape::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Shape::as_shape(Self) -> Self
+pub fn Shape::equal(Self, Self) -> Bool
+pub fn Shape::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Shape::hash(Self) -> Int32
+pub fn Shape::hash_combine(Self, Hasher) -> Unit
+pub fn Shape::not_equal(Self, Self) -> Bool
+pub fn Shape::output(Self, &Logger) -> Unit
+pub fn Shape::static_class_name() -> Bytes?
+pub fn Shape::tap(Self, (Self) -> Unit) -> Self
+pub fn Shape::to_repr(Self) -> @debug.Repr
+pub fn Shape::to_string(Self) -> String
+pub impl Eq for Shape
+pub impl Hash for Shape
+pub impl Show for Shape
+pub impl @debug.Debug for Shape
+pub impl IsShape for Shape
+pub impl @JniRuntime.JavaObject for Shape
+
+// Type aliases
+
+// Traits
+pub(open) trait IsShape {
+  fn as_shape(Self) -> Shape
+}

@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/KotlinEnums"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct EnumEntries[E](@JniRuntime.JObject)
+pub fn[E] EnumEntries::as_enum_entries(Self[E]) -> Self[@JniRuntime.JObject]
+pub fn[E] EnumEntries::as_jobject(Self[E]) -> @JniRuntime.JObject
+pub fn[E] EnumEntries::equal(Self[E], Self[E]) -> Bool
+pub fn[E] EnumEntries::from_jobject(@JniRuntime.JObject) -> Self[E]
+pub fn[E] EnumEntries::hash(Self[E]) -> Int32
+pub fn[E] EnumEntries::hash_combine(Self[E], Hasher) -> Unit
+pub fn[E] EnumEntries::not_equal(Self[E], Self[E]) -> Bool
+pub fn[E] EnumEntries::output(Self[E], &Logger) -> Unit
+pub fn[E] EnumEntries::static_class_name() -> Bytes?
+pub fn[E] EnumEntries::tap(Self[E], (Self[E]) -> Unit) -> Self[E]
+pub fn[E] EnumEntries::to_repr(Self[E]) -> @debug.Repr
+pub fn[E] EnumEntries::to_string(Self[E]) -> String
+pub impl[E] Eq for EnumEntries[E]
+pub impl[E] Hash for EnumEntries[E]
+pub impl[E] Show for EnumEntries[E]
+pub impl[E] @debug.Debug for EnumEntries[E]
+pub impl[E] @JniRuntime.JavaObject for EnumEntries[E]
+pub impl[E] IsEnumEntries for EnumEntries[E]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsEnumEntries {
+  fn as_enum_entries(Self) -> EnumEntries[@JniRuntime.JObject]
+}

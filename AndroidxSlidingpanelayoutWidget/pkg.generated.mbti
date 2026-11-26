@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxSlidingpanelayoutWidget"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SlidingPaneLayout(@JniRuntime.JObject)
+pub fn SlidingPaneLayout::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SlidingPaneLayout::as_sliding_pane_layout(Self) -> Self
+pub fn SlidingPaneLayout::equal(Self, Self) -> Bool
+pub fn SlidingPaneLayout::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SlidingPaneLayout::hash(Self) -> Int32
+pub fn SlidingPaneLayout::hash_combine(Self, Hasher) -> Unit
+pub fn SlidingPaneLayout::not_equal(Self, Self) -> Bool
+pub fn SlidingPaneLayout::output(Self, &Logger) -> Unit
+pub fn SlidingPaneLayout::static_class_name() -> Bytes?
+pub fn SlidingPaneLayout::tap(Self, (Self) -> Unit) -> Self
+pub fn SlidingPaneLayout::to_repr(Self) -> @debug.Repr
+pub fn SlidingPaneLayout::to_string(Self) -> String
+pub impl Eq for SlidingPaneLayout
+pub impl Hash for SlidingPaneLayout
+pub impl Show for SlidingPaneLayout
+pub impl @debug.Debug for SlidingPaneLayout
+pub impl IsSlidingPaneLayout for SlidingPaneLayout
+pub impl @JniRuntime.JavaObject for SlidingPaneLayout
+
+// Type aliases
+
+// Traits
+pub(open) trait IsSlidingPaneLayout {
+  fn as_sliding_pane_layout(Self) -> SlidingPaneLayout
+}

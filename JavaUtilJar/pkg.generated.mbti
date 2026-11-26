@@ -1,0 +1,111 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaUtilJar"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Attributes(@JniRuntime.JObject)
+pub fn Attributes::as_attributes(Self) -> Self
+pub fn Attributes::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Attributes::equal(Self, Self) -> Bool
+pub fn Attributes::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Attributes::hash(Self) -> Int32
+pub fn Attributes::hash_combine(Self, Hasher) -> Unit
+pub fn Attributes::not_equal(Self, Self) -> Bool
+pub fn Attributes::output(Self, &Logger) -> Unit
+pub fn Attributes::static_class_name() -> Bytes?
+pub fn Attributes::tap(Self, (Self) -> Unit) -> Self
+pub fn Attributes::to_repr(Self) -> @debug.Repr
+pub fn Attributes::to_string(Self) -> String
+pub impl Eq for Attributes
+pub impl Hash for Attributes
+pub impl Show for Attributes
+pub impl @debug.Debug for Attributes
+pub impl IsAttributes for Attributes
+pub impl @JniRuntime.JavaObject for Attributes
+
+pub struct JarEntry(@JniRuntime.JObject)
+pub fn JarEntry::as_jar_entry(Self) -> Self
+pub fn JarEntry::as_jobject(Self) -> @JniRuntime.JObject
+pub fn JarEntry::equal(Self, Self) -> Bool
+pub fn JarEntry::from_jobject(@JniRuntime.JObject) -> Self
+pub fn JarEntry::hash(Self) -> Int32
+pub fn JarEntry::hash_combine(Self, Hasher) -> Unit
+pub fn JarEntry::not_equal(Self, Self) -> Bool
+pub fn JarEntry::output(Self, &Logger) -> Unit
+pub fn JarEntry::static_class_name() -> Bytes?
+pub fn JarEntry::tap(Self, (Self) -> Unit) -> Self
+pub fn JarEntry::to_repr(Self) -> @debug.Repr
+pub fn JarEntry::to_string(Self) -> String
+pub impl Eq for JarEntry
+pub impl Hash for JarEntry
+pub impl Show for JarEntry
+pub impl @debug.Debug for JarEntry
+pub impl IsJarEntry for JarEntry
+pub impl @JniRuntime.JavaObject for JarEntry
+
+pub struct JarFile(@JniRuntime.JObject)
+pub fn JarFile::as_jar_file(Self) -> Self
+pub fn JarFile::as_jobject(Self) -> @JniRuntime.JObject
+pub fn JarFile::equal(Self, Self) -> Bool
+pub fn JarFile::from_jobject(@JniRuntime.JObject) -> Self
+pub fn JarFile::hash(Self) -> Int32
+pub fn JarFile::hash_combine(Self, Hasher) -> Unit
+pub fn JarFile::not_equal(Self, Self) -> Bool
+pub fn JarFile::output(Self, &Logger) -> Unit
+pub fn JarFile::static_class_name() -> Bytes?
+pub fn JarFile::tap(Self, (Self) -> Unit) -> Self
+pub fn JarFile::to_repr(Self) -> @debug.Repr
+pub fn JarFile::to_string(Self) -> String
+pub impl Eq for JarFile
+pub impl Hash for JarFile
+pub impl Show for JarFile
+pub impl @debug.Debug for JarFile
+pub impl IsJarFile for JarFile
+pub impl @JniRuntime.JavaObject for JarFile
+
+pub struct Manifest(@JniRuntime.JObject)
+pub fn Manifest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Manifest::as_manifest(Self) -> Self
+pub fn Manifest::equal(Self, Self) -> Bool
+pub fn Manifest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Manifest::hash(Self) -> Int32
+pub fn Manifest::hash_combine(Self, Hasher) -> Unit
+pub fn Manifest::not_equal(Self, Self) -> Bool
+pub fn Manifest::output(Self, &Logger) -> Unit
+pub fn Manifest::static_class_name() -> Bytes?
+pub fn Manifest::tap(Self, (Self) -> Unit) -> Self
+pub fn Manifest::to_repr(Self) -> @debug.Repr
+pub fn Manifest::to_string(Self) -> String
+pub impl Eq for Manifest
+pub impl Hash for Manifest
+pub impl Show for Manifest
+pub impl @debug.Debug for Manifest
+pub impl IsManifest for Manifest
+pub impl @JniRuntime.JavaObject for Manifest
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAttributes {
+  fn as_attributes(Self) -> Attributes
+}
+
+pub(open) trait IsJarEntry {
+  fn as_jar_entry(Self) -> JarEntry
+}
+
+pub(open) trait IsJarFile {
+  fn as_jar_file(Self) -> JarFile
+}
+
+pub(open) trait IsManifest {
+  fn as_manifest(Self) -> Manifest
+}

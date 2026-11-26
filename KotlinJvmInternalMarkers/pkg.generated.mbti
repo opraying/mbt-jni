@@ -1,0 +1,66 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/KotlinJvmInternalMarkers"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct KMappedMarker(@JniRuntime.JObject)
+pub fn KMappedMarker::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KMappedMarker::as_k_mapped_marker(Self) -> Self
+pub fn KMappedMarker::equal(Self, Self) -> Bool
+pub fn KMappedMarker::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KMappedMarker::hash(Self) -> Int32
+pub fn KMappedMarker::hash_combine(Self, Hasher) -> Unit
+pub fn KMappedMarker::not_equal(Self, Self) -> Bool
+pub fn KMappedMarker::output(Self, &Logger) -> Unit
+pub fn KMappedMarker::static_class_name() -> Bytes?
+pub fn KMappedMarker::tap(Self, (Self) -> Unit) -> Self
+pub fn KMappedMarker::to_repr(Self) -> @debug.Repr
+pub fn KMappedMarker::to_string(Self) -> String
+pub impl Eq for KMappedMarker
+pub impl Hash for KMappedMarker
+pub impl Show for KMappedMarker
+pub impl @debug.Debug for KMappedMarker
+pub impl @JniRuntime.JavaObject for KMappedMarker
+pub impl IsKMappedMarker for KMappedMarker
+
+pub struct KMutableIterator {
+  // private fields
+}
+pub fn KMutableIterator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KMutableIterator::as_k_mapped_marker(Self) -> KMappedMarker
+pub fn KMutableIterator::as_k_mutable_iterator(Self) -> Self
+pub fn KMutableIterator::equal(Self, Self) -> Bool
+pub fn KMutableIterator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KMutableIterator::hash(Self) -> Int32
+pub fn KMutableIterator::hash_combine(Self, Hasher) -> Unit
+pub fn KMutableIterator::not_equal(Self, Self) -> Bool
+pub fn KMutableIterator::output(Self, &Logger) -> Unit
+pub fn KMutableIterator::static_class_name() -> Bytes?
+pub fn KMutableIterator::to_repr(Self) -> @debug.Repr
+pub fn KMutableIterator::to_string(Self) -> String
+pub impl Eq for KMutableIterator
+pub impl Hash for KMutableIterator
+pub impl Show for KMutableIterator
+pub impl @debug.Debug for KMutableIterator
+pub impl @JniRuntime.JavaObject for KMutableIterator
+pub impl IsKMappedMarker for KMutableIterator
+pub impl IsKMutableIterator for KMutableIterator
+
+// Type aliases
+
+// Traits
+pub(open) trait IsKMappedMarker {
+  fn as_k_mapped_marker(Self) -> KMappedMarker
+}
+
+pub(open) trait IsKMutableIterator {
+  fn as_k_mutable_iterator(Self) -> KMutableIterator
+}

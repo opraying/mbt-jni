@@ -1,0 +1,1825 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidDatabaseSqlite"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidDatabase",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JavaUtilRegex",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const SQLiteDatabase_CONFLICT_ABORT : Int32 = 2
+
+pub const SQLiteDatabase_CONFLICT_FAIL : Int32 = 3
+
+pub const SQLiteDatabase_CONFLICT_IGNORE : Int32 = 4
+
+pub const SQLiteDatabase_CONFLICT_NONE : Int32 = 0
+
+pub const SQLiteDatabase_CONFLICT_REPLACE : Int32 = 5
+
+pub const SQLiteDatabase_CONFLICT_ROLLBACK : Int32 = 1
+
+pub const SQLiteDatabase_CREATE_IF_NECESSARY : Int32 = 268435456
+
+pub const SQLiteDatabase_ENABLE_WRITE_AHEAD_LOGGING : Int32 = 536870912
+
+pub const SQLiteDatabase_JOURNAL_MODE_DELETE : String = "DELETE"
+
+pub const SQLiteDatabase_JOURNAL_MODE_MEMORY : String = "MEMORY"
+
+pub const SQLiteDatabase_JOURNAL_MODE_OFF : String = "OFF"
+
+pub const SQLiteDatabase_JOURNAL_MODE_PERSIST : String = "PERSIST"
+
+pub const SQLiteDatabase_JOURNAL_MODE_TRUNCATE : String = "TRUNCATE"
+
+pub const SQLiteDatabase_JOURNAL_MODE_WAL : String = "WAL"
+
+pub const SQLiteDatabase_MAX_SQL_CACHE_SIZE : Int32 = 100
+
+pub const SQLiteDatabase_NO_LOCALIZED_COLLATORS : Int32 = 16
+
+pub const SQLiteDatabase_OPEN_READONLY : Int32 = 1
+
+pub const SQLiteDatabase_OPEN_READWRITE : Int32 = 0
+
+pub const SQLiteDatabase_SQLITE_MAX_LIKE_PATTERN_LENGTH : Int32 = 50000
+
+pub const SQLiteDatabase_SYNC_MODE_EXTRA : String = "EXTRA"
+
+pub const SQLiteDatabase_SYNC_MODE_FULL : String = "FULL"
+
+pub const SQLiteDatabase_SYNC_MODE_NORMAL : String = "NORMAL"
+
+pub const SQLiteDatabase_SYNC_MODE_OFF : String = "OFF"
+
+pub const SQLiteRawStatement_SQLITE_DATA_TYPE_BLOB : Int32 = 4
+
+pub const SQLiteRawStatement_SQLITE_DATA_TYPE_FLOAT : Int32 = 2
+
+pub const SQLiteRawStatement_SQLITE_DATA_TYPE_INTEGER : Int32 = 1
+
+pub const SQLiteRawStatement_SQLITE_DATA_TYPE_NULL : Int32 = 5
+
+pub const SQLiteRawStatement_SQLITE_DATA_TYPE_TEXT : Int32 = 3
+
+// Errors
+
+// Types and methods
+pub struct Database {
+  // private fields
+}
+pub fn Database::begin_transaction(Self) -> Unit raise @JniRuntime.JniError
+pub fn Database::close(Self) -> Unit
+pub fn Database::end_transaction(Self) -> Unit raise @JniRuntime.JniError
+pub fn Database::exec(Self, String) -> Unit raise @JniRuntime.JniError
+pub fn Database::exec_params(Self, String, ArrayView[SqlValue]) -> Unit raise @JniRuntime.JniError
+pub fn Database::from_sqlite_database(SQLiteDatabase) -> Self
+pub fn Database::is_open(Self) -> Bool
+pub fn Database::open_file(String, read_only? : Bool, create_if_missing? : Bool) -> Self raise @JniRuntime.JniError
+pub fn Database::open_memory() -> Self raise @JniRuntime.JniError
+pub fn Database::prepare(Self, String) -> Statement raise @JniRuntime.JniError
+pub fn Database::query_one(Self, String, params? : ArrayView[SqlValue]) -> Array[(String, SqlValue)]? raise @JniRuntime.JniError
+pub fn Database::query_rows(Self, String, params? : ArrayView[SqlValue]) -> Array[Array[(String, SqlValue)]] raise @JniRuntime.JniError
+pub fn Database::raw(Self) -> SQLiteDatabase
+pub fn Database::set_transaction_successful(Self) -> Unit raise @JniRuntime.JniError
+pub fn[T] Database::with_transaction(Self, (Self) -> T raise) -> T raise
+
+pub struct SQLiteAbortException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLiteAbortException::add_suppressed(Self, T) -> Unit
+pub fn SQLiteAbortException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLiteAbortException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteAbortException::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteAbortException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLiteAbortException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLiteAbortException::as_sq_lite_abort_exception(Self) -> Self
+pub fn SQLiteAbortException::as_sq_lite_exception(Self) -> SQLiteException
+pub fn SQLiteAbortException::as_sql_exception(Self) -> @AndroidDatabase.SQLException
+pub fn SQLiteAbortException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLiteAbortException::cast(T) -> Self?
+pub fn SQLiteAbortException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLiteAbortException::equal(Self, Self) -> Bool
+pub fn SQLiteAbortException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLiteAbortException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteAbortException::hash(Self) -> Int32
+pub fn SQLiteAbortException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLiteAbortException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLiteAbortException::localized_message(Self) -> String?
+pub fn SQLiteAbortException::message(Self) -> String?
+pub fn SQLiteAbortException::new() -> Self
+pub fn SQLiteAbortException::new_string(String) -> Self
+pub fn SQLiteAbortException::not_equal(Self, Self) -> Bool
+pub fn SQLiteAbortException::output(Self, &Logger) -> Unit
+pub fn SQLiteAbortException::print_stack_trace(Self) -> Unit
+pub fn SQLiteAbortException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLiteAbortException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLiteAbortException::static_class_name() -> Bytes?
+pub fn SQLiteAbortException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLiteAbortException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteAbortException::to_repr(Self) -> @debug.Repr
+pub fn SQLiteAbortException::to_string(Self) -> String
+pub fn SQLiteAbortException::to_string_(Self) -> String
+pub impl Eq for SQLiteAbortException
+pub impl Hash for SQLiteAbortException
+pub impl Show for SQLiteAbortException
+pub impl @debug.Debug for SQLiteAbortException
+pub impl @AndroidDatabase.IsSQLException for SQLiteAbortException
+pub impl IsSQLiteAbortException for SQLiteAbortException
+pub impl IsSQLiteException for SQLiteAbortException
+pub impl @JavaIo.IsSerializable for SQLiteAbortException
+pub impl @JavaLang.IsException for SQLiteAbortException
+pub impl @JavaLang.IsObject for SQLiteAbortException
+pub impl @JavaLang.IsRuntimeException for SQLiteAbortException
+pub impl @JavaLang.IsThrowable for SQLiteAbortException
+pub impl @JniRuntime.JavaObject for SQLiteAbortException
+
+pub struct SQLiteAccessPermException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLiteAccessPermException::add_suppressed(Self, T) -> Unit
+pub fn SQLiteAccessPermException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLiteAccessPermException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteAccessPermException::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteAccessPermException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLiteAccessPermException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLiteAccessPermException::as_sq_lite_access_perm_exception(Self) -> Self
+pub fn SQLiteAccessPermException::as_sq_lite_exception(Self) -> SQLiteException
+pub fn SQLiteAccessPermException::as_sql_exception(Self) -> @AndroidDatabase.SQLException
+pub fn SQLiteAccessPermException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLiteAccessPermException::cast(T) -> Self?
+pub fn SQLiteAccessPermException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLiteAccessPermException::equal(Self, Self) -> Bool
+pub fn SQLiteAccessPermException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLiteAccessPermException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteAccessPermException::hash(Self) -> Int32
+pub fn SQLiteAccessPermException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLiteAccessPermException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLiteAccessPermException::localized_message(Self) -> String?
+pub fn SQLiteAccessPermException::message(Self) -> String?
+pub fn SQLiteAccessPermException::new() -> Self
+pub fn SQLiteAccessPermException::new_string(String) -> Self
+pub fn SQLiteAccessPermException::not_equal(Self, Self) -> Bool
+pub fn SQLiteAccessPermException::output(Self, &Logger) -> Unit
+pub fn SQLiteAccessPermException::print_stack_trace(Self) -> Unit
+pub fn SQLiteAccessPermException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLiteAccessPermException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLiteAccessPermException::static_class_name() -> Bytes?
+pub fn SQLiteAccessPermException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLiteAccessPermException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteAccessPermException::to_repr(Self) -> @debug.Repr
+pub fn SQLiteAccessPermException::to_string(Self) -> String
+pub fn SQLiteAccessPermException::to_string_(Self) -> String
+pub impl Eq for SQLiteAccessPermException
+pub impl Hash for SQLiteAccessPermException
+pub impl Show for SQLiteAccessPermException
+pub impl @debug.Debug for SQLiteAccessPermException
+pub impl @AndroidDatabase.IsSQLException for SQLiteAccessPermException
+pub impl IsSQLiteAccessPermException for SQLiteAccessPermException
+pub impl IsSQLiteException for SQLiteAccessPermException
+pub impl @JavaIo.IsSerializable for SQLiteAccessPermException
+pub impl @JavaLang.IsException for SQLiteAccessPermException
+pub impl @JavaLang.IsObject for SQLiteAccessPermException
+pub impl @JavaLang.IsRuntimeException for SQLiteAccessPermException
+pub impl @JavaLang.IsThrowable for SQLiteAccessPermException
+pub impl @JniRuntime.JavaObject for SQLiteAccessPermException
+
+pub struct SQLiteBindOrColumnIndexOutOfRangeException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLiteBindOrColumnIndexOutOfRangeException::add_suppressed(Self, T) -> Unit
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::as_sq_lite_bind_or_column_index_out_of_range_exception(Self) -> Self
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::as_sq_lite_exception(Self) -> SQLiteException
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::as_sql_exception(Self) -> @AndroidDatabase.SQLException
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLiteBindOrColumnIndexOutOfRangeException::cast(T) -> Self?
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::equal(Self, Self) -> Bool
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::hash(Self) -> Int32
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLiteBindOrColumnIndexOutOfRangeException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::localized_message(Self) -> String?
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::message(Self) -> String?
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::new() -> Self
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::new_string(String) -> Self
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::not_equal(Self, Self) -> Bool
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::output(Self, &Logger) -> Unit
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::print_stack_trace(Self) -> Unit
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::static_class_name() -> Bytes?
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::to_repr(Self) -> @debug.Repr
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::to_string(Self) -> String
+pub fn SQLiteBindOrColumnIndexOutOfRangeException::to_string_(Self) -> String
+pub impl Eq for SQLiteBindOrColumnIndexOutOfRangeException
+pub impl Hash for SQLiteBindOrColumnIndexOutOfRangeException
+pub impl Show for SQLiteBindOrColumnIndexOutOfRangeException
+pub impl @debug.Debug for SQLiteBindOrColumnIndexOutOfRangeException
+pub impl @AndroidDatabase.IsSQLException for SQLiteBindOrColumnIndexOutOfRangeException
+pub impl IsSQLiteBindOrColumnIndexOutOfRangeException for SQLiteBindOrColumnIndexOutOfRangeException
+pub impl IsSQLiteException for SQLiteBindOrColumnIndexOutOfRangeException
+pub impl @JavaIo.IsSerializable for SQLiteBindOrColumnIndexOutOfRangeException
+pub impl @JavaLang.IsException for SQLiteBindOrColumnIndexOutOfRangeException
+pub impl @JavaLang.IsObject for SQLiteBindOrColumnIndexOutOfRangeException
+pub impl @JavaLang.IsRuntimeException for SQLiteBindOrColumnIndexOutOfRangeException
+pub impl @JavaLang.IsThrowable for SQLiteBindOrColumnIndexOutOfRangeException
+pub impl @JniRuntime.JavaObject for SQLiteBindOrColumnIndexOutOfRangeException
+
+pub struct SQLiteBlobTooBigException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLiteBlobTooBigException::add_suppressed(Self, T) -> Unit
+pub fn SQLiteBlobTooBigException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLiteBlobTooBigException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteBlobTooBigException::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteBlobTooBigException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLiteBlobTooBigException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLiteBlobTooBigException::as_sq_lite_blob_too_big_exception(Self) -> Self
+pub fn SQLiteBlobTooBigException::as_sq_lite_exception(Self) -> SQLiteException
+pub fn SQLiteBlobTooBigException::as_sql_exception(Self) -> @AndroidDatabase.SQLException
+pub fn SQLiteBlobTooBigException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLiteBlobTooBigException::cast(T) -> Self?
+pub fn SQLiteBlobTooBigException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLiteBlobTooBigException::equal(Self, Self) -> Bool
+pub fn SQLiteBlobTooBigException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLiteBlobTooBigException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteBlobTooBigException::hash(Self) -> Int32
+pub fn SQLiteBlobTooBigException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLiteBlobTooBigException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLiteBlobTooBigException::localized_message(Self) -> String?
+pub fn SQLiteBlobTooBigException::message(Self) -> String?
+pub fn SQLiteBlobTooBigException::new() -> Self
+pub fn SQLiteBlobTooBigException::new_string(String) -> Self
+pub fn SQLiteBlobTooBigException::not_equal(Self, Self) -> Bool
+pub fn SQLiteBlobTooBigException::output(Self, &Logger) -> Unit
+pub fn SQLiteBlobTooBigException::print_stack_trace(Self) -> Unit
+pub fn SQLiteBlobTooBigException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLiteBlobTooBigException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLiteBlobTooBigException::static_class_name() -> Bytes?
+pub fn SQLiteBlobTooBigException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLiteBlobTooBigException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteBlobTooBigException::to_repr(Self) -> @debug.Repr
+pub fn SQLiteBlobTooBigException::to_string(Self) -> String
+pub fn SQLiteBlobTooBigException::to_string_(Self) -> String
+pub impl Eq for SQLiteBlobTooBigException
+pub impl Hash for SQLiteBlobTooBigException
+pub impl Show for SQLiteBlobTooBigException
+pub impl @debug.Debug for SQLiteBlobTooBigException
+pub impl @AndroidDatabase.IsSQLException for SQLiteBlobTooBigException
+pub impl IsSQLiteBlobTooBigException for SQLiteBlobTooBigException
+pub impl IsSQLiteException for SQLiteBlobTooBigException
+pub impl @JavaIo.IsSerializable for SQLiteBlobTooBigException
+pub impl @JavaLang.IsException for SQLiteBlobTooBigException
+pub impl @JavaLang.IsObject for SQLiteBlobTooBigException
+pub impl @JavaLang.IsRuntimeException for SQLiteBlobTooBigException
+pub impl @JavaLang.IsThrowable for SQLiteBlobTooBigException
+pub impl @JniRuntime.JavaObject for SQLiteBlobTooBigException
+
+pub struct SQLiteCantOpenDatabaseException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLiteCantOpenDatabaseException::add_suppressed(Self, T) -> Unit
+pub fn SQLiteCantOpenDatabaseException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLiteCantOpenDatabaseException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteCantOpenDatabaseException::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteCantOpenDatabaseException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLiteCantOpenDatabaseException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLiteCantOpenDatabaseException::as_sq_lite_cant_open_database_exception(Self) -> Self
+pub fn SQLiteCantOpenDatabaseException::as_sq_lite_exception(Self) -> SQLiteException
+pub fn SQLiteCantOpenDatabaseException::as_sql_exception(Self) -> @AndroidDatabase.SQLException
+pub fn SQLiteCantOpenDatabaseException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLiteCantOpenDatabaseException::cast(T) -> Self?
+pub fn SQLiteCantOpenDatabaseException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLiteCantOpenDatabaseException::equal(Self, Self) -> Bool
+pub fn SQLiteCantOpenDatabaseException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLiteCantOpenDatabaseException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteCantOpenDatabaseException::hash(Self) -> Int32
+pub fn SQLiteCantOpenDatabaseException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLiteCantOpenDatabaseException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLiteCantOpenDatabaseException::localized_message(Self) -> String?
+pub fn SQLiteCantOpenDatabaseException::message(Self) -> String?
+pub fn SQLiteCantOpenDatabaseException::new() -> Self
+pub fn SQLiteCantOpenDatabaseException::new_string(String) -> Self
+pub fn SQLiteCantOpenDatabaseException::not_equal(Self, Self) -> Bool
+pub fn SQLiteCantOpenDatabaseException::output(Self, &Logger) -> Unit
+pub fn SQLiteCantOpenDatabaseException::print_stack_trace(Self) -> Unit
+pub fn SQLiteCantOpenDatabaseException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLiteCantOpenDatabaseException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLiteCantOpenDatabaseException::static_class_name() -> Bytes?
+pub fn SQLiteCantOpenDatabaseException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLiteCantOpenDatabaseException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteCantOpenDatabaseException::to_repr(Self) -> @debug.Repr
+pub fn SQLiteCantOpenDatabaseException::to_string(Self) -> String
+pub fn SQLiteCantOpenDatabaseException::to_string_(Self) -> String
+pub impl Eq for SQLiteCantOpenDatabaseException
+pub impl Hash for SQLiteCantOpenDatabaseException
+pub impl Show for SQLiteCantOpenDatabaseException
+pub impl @debug.Debug for SQLiteCantOpenDatabaseException
+pub impl @AndroidDatabase.IsSQLException for SQLiteCantOpenDatabaseException
+pub impl IsSQLiteCantOpenDatabaseException for SQLiteCantOpenDatabaseException
+pub impl IsSQLiteException for SQLiteCantOpenDatabaseException
+pub impl @JavaIo.IsSerializable for SQLiteCantOpenDatabaseException
+pub impl @JavaLang.IsException for SQLiteCantOpenDatabaseException
+pub impl @JavaLang.IsObject for SQLiteCantOpenDatabaseException
+pub impl @JavaLang.IsRuntimeException for SQLiteCantOpenDatabaseException
+pub impl @JavaLang.IsThrowable for SQLiteCantOpenDatabaseException
+pub impl @JniRuntime.JavaObject for SQLiteCantOpenDatabaseException
+
+pub struct SQLiteClosable(@JniRuntime.JObject)
+pub fn SQLiteClosable::acquire_reference(Self) -> Unit
+pub fn SQLiteClosable::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn SQLiteClosable::as_closeable(Self) -> @JavaIo.Closeable
+pub fn SQLiteClosable::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteClosable::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteClosable::as_sq_lite_closable(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SQLiteClosable::cast(T) -> Self?
+pub fn SQLiteClosable::close(Self) -> Unit
+pub fn SQLiteClosable::equal(Self, Self) -> Bool
+pub fn SQLiteClosable::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteClosable::hash(Self) -> Int32
+pub fn SQLiteClosable::hash_combine(Self, Hasher) -> Unit
+pub fn SQLiteClosable::new() -> Self
+pub fn SQLiteClosable::not_equal(Self, Self) -> Bool
+pub fn SQLiteClosable::on_all_references_released(Self) -> Unit
+pub fn SQLiteClosable::on_all_references_released_from_container(Self) -> Unit
+pub fn SQLiteClosable::output(Self, &Logger) -> Unit
+pub fn SQLiteClosable::release_reference(Self) -> Unit
+pub fn SQLiteClosable::release_reference_from_container(Self) -> Unit
+pub fn SQLiteClosable::static_class_name() -> Bytes?
+pub fn SQLiteClosable::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteClosable::to_repr(Self) -> @debug.Repr
+pub fn SQLiteClosable::to_string(Self) -> String
+pub impl Eq for SQLiteClosable
+pub impl Hash for SQLiteClosable
+pub impl Show for SQLiteClosable
+pub impl @debug.Debug for SQLiteClosable
+pub impl IsSQLiteClosable for SQLiteClosable
+pub impl @JavaIo.IsCloseable for SQLiteClosable
+pub impl @JavaLang.IsAutoCloseable for SQLiteClosable
+pub impl @JavaLang.IsObject for SQLiteClosable
+pub impl @JniRuntime.JavaObject for SQLiteClosable
+
+pub struct SQLiteConstraintException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLiteConstraintException::add_suppressed(Self, T) -> Unit
+pub fn SQLiteConstraintException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLiteConstraintException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteConstraintException::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteConstraintException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLiteConstraintException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLiteConstraintException::as_sq_lite_constraint_exception(Self) -> Self
+pub fn SQLiteConstraintException::as_sq_lite_exception(Self) -> SQLiteException
+pub fn SQLiteConstraintException::as_sql_exception(Self) -> @AndroidDatabase.SQLException
+pub fn SQLiteConstraintException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLiteConstraintException::cast(T) -> Self?
+pub fn SQLiteConstraintException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLiteConstraintException::equal(Self, Self) -> Bool
+pub fn SQLiteConstraintException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLiteConstraintException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteConstraintException::hash(Self) -> Int32
+pub fn SQLiteConstraintException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLiteConstraintException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLiteConstraintException::localized_message(Self) -> String?
+pub fn SQLiteConstraintException::message(Self) -> String?
+pub fn SQLiteConstraintException::new() -> Self
+pub fn SQLiteConstraintException::new_string(String) -> Self
+pub fn SQLiteConstraintException::not_equal(Self, Self) -> Bool
+pub fn SQLiteConstraintException::output(Self, &Logger) -> Unit
+pub fn SQLiteConstraintException::print_stack_trace(Self) -> Unit
+pub fn SQLiteConstraintException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLiteConstraintException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLiteConstraintException::static_class_name() -> Bytes?
+pub fn SQLiteConstraintException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLiteConstraintException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteConstraintException::to_repr(Self) -> @debug.Repr
+pub fn SQLiteConstraintException::to_string(Self) -> String
+pub fn SQLiteConstraintException::to_string_(Self) -> String
+pub impl Eq for SQLiteConstraintException
+pub impl Hash for SQLiteConstraintException
+pub impl Show for SQLiteConstraintException
+pub impl @debug.Debug for SQLiteConstraintException
+pub impl @AndroidDatabase.IsSQLException for SQLiteConstraintException
+pub impl IsSQLiteConstraintException for SQLiteConstraintException
+pub impl IsSQLiteException for SQLiteConstraintException
+pub impl @JavaIo.IsSerializable for SQLiteConstraintException
+pub impl @JavaLang.IsException for SQLiteConstraintException
+pub impl @JavaLang.IsObject for SQLiteConstraintException
+pub impl @JavaLang.IsRuntimeException for SQLiteConstraintException
+pub impl @JavaLang.IsThrowable for SQLiteConstraintException
+pub impl @JniRuntime.JavaObject for SQLiteConstraintException
+
+pub struct SQLiteCursor(@JniRuntime.JObject)
+pub fn SQLiteCursor::as_abstract_cursor(Self) -> @AndroidDatabase.AbstractCursor
+pub fn SQLiteCursor::as_abstract_windowed_cursor(Self) -> @AndroidDatabase.AbstractWindowedCursor
+pub fn SQLiteCursor::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn SQLiteCursor::as_closeable(Self) -> @JavaIo.Closeable
+pub fn SQLiteCursor::as_cross_process_cursor(Self) -> @AndroidDatabase.CrossProcessCursor
+pub fn SQLiteCursor::as_cursor(Self) -> @AndroidDatabase.Cursor
+pub fn SQLiteCursor::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteCursor::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteCursor::as_sq_lite_cursor(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SQLiteCursor::cast(T) -> Self?
+pub fn SQLiteCursor::check_position(Self) -> Unit
+pub fn SQLiteCursor::close(Self) -> Unit
+pub fn SQLiteCursor::column_count(Self) -> Int32
+pub fn SQLiteCursor::column_names(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn[T : @AndroidDatabase.IsCharArrayBuffer] SQLiteCursor::copy_string_to_buffer(Self, Int32, T) -> Unit
+pub fn SQLiteCursor::count(Self) -> Int32
+pub fn SQLiteCursor::database(Self) -> SQLiteDatabase?
+pub fn SQLiteCursor::deactivate(Self) -> Unit
+pub fn SQLiteCursor::equal(Self, Self) -> Bool
+pub fn SQLiteCursor::extras(Self) -> @AndroidOs.Bundle?
+pub fn[T : @AndroidDatabase.IsCursorWindow] SQLiteCursor::fill_window(Self, Int32, T) -> Unit
+pub fn SQLiteCursor::finalize(Self) -> Unit
+pub fn SQLiteCursor::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteCursor::get_blob(Self, Int32) -> @JniRuntime.JByteArray?
+pub fn SQLiteCursor::get_column_index(Self, String) -> Int32
+pub fn SQLiteCursor::get_column_index_or_throw(Self, String) -> Int32
+pub fn SQLiteCursor::get_column_name(Self, Int32) -> String?
+pub fn SQLiteCursor::get_double(Self, Int32) -> Double
+pub fn SQLiteCursor::get_float(Self, Int32) -> Float
+pub fn SQLiteCursor::get_int(Self, Int32) -> Int32
+pub fn SQLiteCursor::get_long(Self, Int32) -> Int64
+pub fn SQLiteCursor::get_short(Self, Int32) -> Int16
+pub fn SQLiteCursor::get_string(Self, Int32) -> String?
+pub fn SQLiteCursor::get_type(Self, Int32) -> Int32
+pub fn SQLiteCursor::get_updated_field(Self, Int32) -> @JavaLang.Object?
+pub fn SQLiteCursor::has_window(Self) -> Bool
+pub fn SQLiteCursor::hash(Self) -> Int32
+pub fn SQLiteCursor::hash_combine(Self, Hasher) -> Unit
+pub fn SQLiteCursor::is_after_last(Self) -> Bool
+pub fn SQLiteCursor::is_before_first(Self) -> Bool
+pub fn SQLiteCursor::is_blob(Self, Int32) -> Bool
+pub fn SQLiteCursor::is_closed(Self) -> Bool
+pub fn SQLiteCursor::is_field_updated(Self, Int32) -> Bool
+pub fn SQLiteCursor::is_first(Self) -> Bool
+pub fn SQLiteCursor::is_float(Self, Int32) -> Bool
+pub fn SQLiteCursor::is_last(Self) -> Bool
+pub fn SQLiteCursor::is_long(Self, Int32) -> Bool
+pub fn SQLiteCursor::is_null(Self, Int32) -> Bool
+pub fn SQLiteCursor::is_string(Self, Int32) -> Bool
+pub fn SQLiteCursor::move_(Self, Int32) -> Bool
+pub fn SQLiteCursor::move_to_first(Self) -> Bool
+pub fn SQLiteCursor::move_to_last(Self) -> Bool
+pub fn SQLiteCursor::move_to_next(Self) -> Bool
+pub fn SQLiteCursor::move_to_position(Self, Int32) -> Bool
+pub fn SQLiteCursor::move_to_previous(Self) -> Bool
+pub fn[T0 : IsSQLiteDatabase, T1 : IsSQLiteCursorDriver, T3 : IsSQLiteQuery] SQLiteCursor::new(T0, T1, String, T3) -> Self
+pub fn[T0 : IsSQLiteCursorDriver, T2 : IsSQLiteQuery] SQLiteCursor::new_sq_lite_cursor_driver_string_sq_lite_query(T0, String, T2) -> Self
+pub fn SQLiteCursor::not_equal(Self, Self) -> Bool
+pub fn SQLiteCursor::notification_uri(Self) -> @AndroidNet.Uri?
+pub fn SQLiteCursor::notification_uris(Self) -> @JavaUtil.List[@AndroidNet.Uri]? raise @JniRuntime.JniError
+pub fn SQLiteCursor::on_change(Self, Bool) -> Unit
+pub fn SQLiteCursor::on_move(Self, Int32, Int32) -> Bool
+pub fn SQLiteCursor::output(Self, &Logger) -> Unit
+pub fn SQLiteCursor::position(Self) -> Int32
+pub fn[T : @AndroidDatabase.IsContentObserver] SQLiteCursor::register_content_observer(Self, T) -> Unit
+pub fn[T : @AndroidDatabase.IsDataSetObserver] SQLiteCursor::register_data_set_observer(Self, T) -> Unit
+pub fn SQLiteCursor::requery(Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] SQLiteCursor::respond(Self, T) -> @AndroidOs.Bundle?
+pub fn[T : @AndroidOs.IsBundle] SQLiteCursor::set_extras(Self, T) -> Unit
+pub fn SQLiteCursor::set_fill_window_forward_only(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteCursor::set_fill_window_forward_only_available() -> Bool
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @AndroidNet.IsUri] SQLiteCursor::set_notification_uri(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @JavaUtil.IsList] SQLiteCursor::set_notification_uris(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteCursor::set_selection_arguments(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn[T : @AndroidDatabase.IsCursorWindow] SQLiteCursor::set_window(Self, T) -> Unit
+pub fn SQLiteCursor::static_class_name() -> Bytes?
+pub fn SQLiteCursor::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteCursor::to_repr(Self) -> @debug.Repr
+pub fn SQLiteCursor::to_string(Self) -> String
+pub fn[T : @AndroidDatabase.IsContentObserver] SQLiteCursor::unregister_content_observer(Self, T) -> Unit
+pub fn[T : @AndroidDatabase.IsDataSetObserver] SQLiteCursor::unregister_data_set_observer(Self, T) -> Unit
+pub fn SQLiteCursor::wants_all_on_move_calls(Self) -> Bool
+pub fn SQLiteCursor::window(Self) -> @AndroidDatabase.CursorWindow?
+pub impl Eq for SQLiteCursor
+pub impl Hash for SQLiteCursor
+pub impl Show for SQLiteCursor
+pub impl @debug.Debug for SQLiteCursor
+pub impl @AndroidDatabase.IsAbstractCursor for SQLiteCursor
+pub impl @AndroidDatabase.IsAbstractWindowedCursor for SQLiteCursor
+pub impl @AndroidDatabase.IsCrossProcessCursor for SQLiteCursor
+pub impl @AndroidDatabase.IsCursor for SQLiteCursor
+pub impl IsSQLiteCursor for SQLiteCursor
+pub impl @JavaIo.IsCloseable for SQLiteCursor
+pub impl @JavaLang.IsAutoCloseable for SQLiteCursor
+pub impl @JavaLang.IsObject for SQLiteCursor
+pub impl @JniRuntime.JavaObject for SQLiteCursor
+
+pub struct SQLiteCursorDriver(@JniRuntime.JObject)
+pub fn SQLiteCursorDriver::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteCursorDriver::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteCursorDriver::as_sq_lite_cursor_driver(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SQLiteCursorDriver::cast(T) -> Self?
+pub fn SQLiteCursorDriver::cursor_closed(Self) -> Unit
+pub fn SQLiteCursorDriver::cursor_deactivated(Self) -> Unit
+pub fn[T : @AndroidDatabase.IsCursor] SQLiteCursorDriver::cursor_requeried(Self, T) -> Unit
+pub fn SQLiteCursorDriver::equal(Self, Self) -> Bool
+pub fn SQLiteCursorDriver::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteCursorDriver::hash(Self) -> Int32
+pub fn SQLiteCursorDriver::hash_combine(Self, Hasher) -> Unit
+pub fn SQLiteCursorDriver::not_equal(Self, Self) -> Bool
+pub fn SQLiteCursorDriver::output(Self, &Logger) -> Unit
+pub fn[T : IsSQLiteDatabase_CursorFactory] SQLiteCursorDriver::query(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString]) -> @AndroidDatabase.Cursor?
+pub fn SQLiteCursorDriver::set_bind_arguments(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn SQLiteCursorDriver::static_class_name() -> Bytes?
+pub fn SQLiteCursorDriver::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteCursorDriver::to_repr(Self) -> @debug.Repr
+pub fn SQLiteCursorDriver::to_string(Self) -> String
+pub impl Eq for SQLiteCursorDriver
+pub impl Hash for SQLiteCursorDriver
+pub impl Show for SQLiteCursorDriver
+pub impl @debug.Debug for SQLiteCursorDriver
+pub impl IsSQLiteCursorDriver for SQLiteCursorDriver
+pub impl @JavaLang.IsObject for SQLiteCursorDriver
+pub impl @JniRuntime.JavaObject for SQLiteCursorDriver
+
+pub struct SQLiteDatabase(@JniRuntime.JObject)
+pub fn SQLiteDatabase::acquire_reference(Self) -> Unit
+pub fn SQLiteDatabase::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn SQLiteDatabase::as_closeable(Self) -> @JavaIo.Closeable
+pub fn SQLiteDatabase::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteDatabase::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteDatabase::as_sq_lite_closable(Self) -> SQLiteClosable
+pub fn SQLiteDatabase::as_sq_lite_database(Self) -> Self
+pub fn SQLiteDatabase::attached_dbs(Self) -> @JavaUtil.List[@AndroidUtil.Pair[@JavaLang.JString, @JavaLang.JString]]?
+pub fn SQLiteDatabase::begin_transaction(Self) -> Unit
+pub fn SQLiteDatabase::begin_transaction_non_exclusive(Self) -> Unit
+pub fn SQLiteDatabase::begin_transaction_read_only(Self) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteDatabase::begin_transaction_read_only_available() -> Bool
+pub fn[T : IsSQLiteTransactionListener] SQLiteDatabase::begin_transaction_with_listener(Self, T?) -> Unit
+pub fn[T : IsSQLiteTransactionListener] SQLiteDatabase::begin_transaction_with_listener_non_exclusive(Self, T?) -> Unit
+pub fn[T : IsSQLiteTransactionListener] SQLiteDatabase::begin_transaction_with_listener_read_only(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteDatabase::begin_transaction_with_listener_read_only_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] SQLiteDatabase::cast(T) -> Self?
+pub fn SQLiteDatabase::close(Self) -> Unit
+pub fn SQLiteDatabase::compile_statement(Self, String) -> SQLiteStatement?
+pub fn[T : IsSQLiteDatabase_CursorFactory] SQLiteDatabase::create(T?) -> Self
+pub fn[T : IsSQLiteDatabase_OpenParams] SQLiteDatabase::create_in_memory(T) -> Self raise @JniRuntime.JniError
+pub fn SQLiteDatabase::create_in_memory_available() -> Bool
+pub fn SQLiteDatabase::create_raw_statement(Self, String) -> SQLiteRawStatement raise @JniRuntime.JniError
+pub fn SQLiteDatabase::create_raw_statement_available() -> Bool
+pub fn SQLiteDatabase::delete(Self, String, String?, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Int32
+pub fn[T : @JavaIo.IsFile] SQLiteDatabase::delete_database(T) -> Bool
+pub fn SQLiteDatabase::disable_write_ahead_logging(Self) -> Unit
+pub fn SQLiteDatabase::enable_write_ahead_logging(Self) -> Bool
+pub fn SQLiteDatabase::end_transaction(Self) -> Unit
+pub fn SQLiteDatabase::equal(Self, Self) -> Bool
+pub fn SQLiteDatabase::exec_per_connection_sql(Self, String, @JniRuntime.JObjectArray[@JavaLang.Object]?) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteDatabase::exec_per_connection_sql_available() -> Bool
+pub fn SQLiteDatabase::exec_sql(Self, String) -> Unit
+pub fn SQLiteDatabase::exec_sql_array_object(Self, String, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Unit
+pub fn SQLiteDatabase::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteDatabase::find_edit_table(String) -> String?
+pub fn SQLiteDatabase::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteDatabase::hash(Self) -> Int32
+pub fn SQLiteDatabase::hash_combine(Self, Hasher) -> Unit
+pub fn SQLiteDatabase::in_transaction(Self) -> Bool
+pub fn[T : @AndroidContent.IsContentValues] SQLiteDatabase::insert(Self, String, String?, T?) -> Int64
+pub fn[T : @AndroidContent.IsContentValues] SQLiteDatabase::insert_or_throw(Self, String, String?, T?) -> Int64
+pub fn[T : @AndroidContent.IsContentValues] SQLiteDatabase::insert_with_on_conflict(Self, String, String?, T?, Int32) -> Int64
+pub fn SQLiteDatabase::is_database_integrity_ok(Self) -> Bool
+pub fn SQLiteDatabase::is_db_locked_by_current_thread(Self) -> Bool
+pub fn SQLiteDatabase::is_db_locked_by_other_threads(Self) -> Bool
+pub fn SQLiteDatabase::is_open(Self) -> Bool
+pub fn SQLiteDatabase::is_read_only(Self) -> Bool
+pub fn SQLiteDatabase::is_write_ahead_logging_enabled(Self) -> Bool
+pub fn SQLiteDatabase::last_changed_row_count(Self) -> Int64 raise @JniRuntime.JniError
+pub fn SQLiteDatabase::last_changed_row_count_available() -> Bool
+pub fn SQLiteDatabase::last_insert_row_id(Self) -> Int64 raise @JniRuntime.JniError
+pub fn SQLiteDatabase::last_insert_row_id_available() -> Bool
+pub fn SQLiteDatabase::mark_table_syncable(Self, String, String) -> Unit
+pub fn SQLiteDatabase::mark_table_syncable_string(Self, String, String, String) -> Unit
+pub fn SQLiteDatabase::maximum_size(Self) -> Int64
+pub fn SQLiteDatabase::need_upgrade(Self, Int32) -> Bool
+pub fn SQLiteDatabase::not_equal(Self, Self) -> Bool
+pub fn SQLiteDatabase::on_all_references_released(Self) -> Unit
+pub fn SQLiteDatabase::on_all_references_released_from_container(Self) -> Unit
+pub fn[T : IsSQLiteDatabase_CursorFactory] SQLiteDatabase::open_database(String, T?, Int32) -> Self?
+pub fn[T1 : IsSQLiteDatabase_CursorFactory, T3 : @AndroidDatabase.IsDatabaseErrorHandler] SQLiteDatabase::open_database_database_error_handler(String, T1?, Int32, T3?) -> Self?
+pub fn[T0 : @JavaIo.IsFile, T1 : IsSQLiteDatabase_OpenParams] SQLiteDatabase::open_database_file_open_params(T0, T1) -> Self? raise @JniRuntime.JniError
+pub fn SQLiteDatabase::open_database_file_open_params_available() -> Bool
+pub fn[T0 : @JavaIo.IsFile, T1 : IsSQLiteDatabase_CursorFactory] SQLiteDatabase::open_or_create_database(T0, T1?) -> Self?
+pub fn[T : IsSQLiteDatabase_CursorFactory] SQLiteDatabase::open_or_create_database_string_cursor_factory(String, T?) -> Self?
+pub fn[T1 : IsSQLiteDatabase_CursorFactory, T2 : @AndroidDatabase.IsDatabaseErrorHandler] SQLiteDatabase::open_or_create_database_string_cursor_factory_database_error_handler(String, T1?, T2?) -> Self?
+pub fn SQLiteDatabase::output(Self, &Logger) -> Unit
+pub fn SQLiteDatabase::page_size(Self) -> Int64
+pub fn SQLiteDatabase::path(Self) -> String?
+pub fn SQLiteDatabase::query(Self, String, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?, String?, String?) -> @AndroidDatabase.Cursor
+pub fn SQLiteDatabase::query_bool_string_array_string_string_array_string_string_string_string_string(Self, Bool, String, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?, String?, String?, String?) -> @AndroidDatabase.Cursor
+pub fn[T : @AndroidOs.IsCancellationSignal] SQLiteDatabase::query_bool_string_array_string_string_array_string_string_string_string_string_cancellation_signal(Self, Bool, String, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?, String?, String?, String?, T?) -> @AndroidDatabase.Cursor
+pub fn SQLiteDatabase::query_string(Self, String, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?, String?, String?, String?) -> @AndroidDatabase.Cursor
+pub fn[T : IsSQLiteDatabase_CursorFactory] SQLiteDatabase::query_with_factory(Self, T?, Bool, String, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?, String?, String?, String?) -> @AndroidDatabase.Cursor
+pub fn[T0 : IsSQLiteDatabase_CursorFactory, T10 : @AndroidOs.IsCancellationSignal] SQLiteDatabase::query_with_factory_cancellation_signal(Self, T0?, Bool, String, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?, String?, String?, String?, T10?) -> @AndroidDatabase.Cursor
+pub fn SQLiteDatabase::raw_query(Self, String, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> @AndroidDatabase.Cursor
+pub fn[T : @AndroidOs.IsCancellationSignal] SQLiteDatabase::raw_query_cancellation_signal(Self, String, @JniRuntime.JObjectArray[@JavaLang.JString]?, T?) -> @AndroidDatabase.Cursor
+pub fn[T : IsSQLiteDatabase_CursorFactory] SQLiteDatabase::raw_query_with_factory(Self, T?, String, @JniRuntime.JObjectArray[@JavaLang.JString]?, String) -> @AndroidDatabase.Cursor
+pub fn[T0 : IsSQLiteDatabase_CursorFactory, T4 : @AndroidOs.IsCancellationSignal] SQLiteDatabase::raw_query_with_factory_cancellation_signal(Self, T0?, String, @JniRuntime.JObjectArray[@JavaLang.JString]?, String, T4?) -> @AndroidDatabase.Cursor
+pub fn SQLiteDatabase::release_memory() -> Int32
+pub fn SQLiteDatabase::release_reference(Self) -> Unit
+pub fn SQLiteDatabase::release_reference_from_container(Self) -> Unit
+pub fn[T : @AndroidContent.IsContentValues] SQLiteDatabase::replace(Self, String, String?, T?) -> Int64
+pub fn[T : @AndroidContent.IsContentValues] SQLiteDatabase::replace_or_throw(Self, String, String?, T?) -> Int64
+pub fn[T : @JavaUtilFunction.IsBinaryOperator] SQLiteDatabase::set_custom_aggregate_function(Self, String, T) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteDatabase::set_custom_aggregate_function_available() -> Bool
+pub fn[T : @JavaUtilFunction.IsUnaryOperator] SQLiteDatabase::set_custom_scalar_function(Self, String, T) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteDatabase::set_custom_scalar_function_available() -> Bool
+pub fn SQLiteDatabase::set_foreign_key_constraints_enabled(Self, Bool) -> Unit
+pub fn[T : @JavaUtil.IsLocale] SQLiteDatabase::set_locale(Self, T) -> Unit
+pub fn SQLiteDatabase::set_locking_enabled(Self, Bool) -> Unit
+pub fn SQLiteDatabase::set_max_sql_cache_size(Self, Int32) -> Unit
+pub fn SQLiteDatabase::set_maximum_size(Self, Int64) -> Int64
+pub fn SQLiteDatabase::set_page_size(Self, Int64) -> Unit
+pub fn SQLiteDatabase::set_transaction_successful(Self) -> Unit
+pub fn SQLiteDatabase::set_version(Self, Int32) -> Unit
+pub fn SQLiteDatabase::static_class_name() -> Bytes?
+pub fn SQLiteDatabase::synced_tables(Self) -> @JavaUtil.Map[@JavaLang.JString, @JavaLang.JString]?
+pub fn SQLiteDatabase::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteDatabase::to_repr(Self) -> @debug.Repr
+pub fn SQLiteDatabase::to_string(Self) -> String
+pub fn SQLiteDatabase::to_string_(Self) -> String?
+pub fn SQLiteDatabase::total_changed_row_count(Self) -> Int64 raise @JniRuntime.JniError
+pub fn SQLiteDatabase::total_changed_row_count_available() -> Bool
+pub fn[T : @AndroidContent.IsContentValues] SQLiteDatabase::update(Self, String, T?, String?, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Int32
+pub fn[T : @AndroidContent.IsContentValues] SQLiteDatabase::update_with_on_conflict(Self, String, T?, String?, @JniRuntime.JObjectArray[@JavaLang.JString]?, Int32) -> Int32
+pub fn[T : @AndroidOs.IsCancellationSignal] SQLiteDatabase::validate_sql(Self, String, T?) -> Unit
+pub fn SQLiteDatabase::version(Self) -> Int32
+pub fn SQLiteDatabase::yield_if_contended(Self) -> Bool
+pub fn SQLiteDatabase::yield_if_contended_safely(Self) -> Bool
+pub fn SQLiteDatabase::yield_if_contended_safely_long(Self, Int64) -> Bool
+pub impl Eq for SQLiteDatabase
+pub impl Hash for SQLiteDatabase
+pub impl Show for SQLiteDatabase
+pub impl @debug.Debug for SQLiteDatabase
+pub impl IsSQLiteClosable for SQLiteDatabase
+pub impl IsSQLiteDatabase for SQLiteDatabase
+pub impl @JavaIo.IsCloseable for SQLiteDatabase
+pub impl @JavaLang.IsAutoCloseable for SQLiteDatabase
+pub impl @JavaLang.IsObject for SQLiteDatabase
+pub impl @JniRuntime.JavaObject for SQLiteDatabase
+
+pub struct SQLiteDatabaseCorruptException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLiteDatabaseCorruptException::add_suppressed(Self, T) -> Unit
+pub fn SQLiteDatabaseCorruptException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLiteDatabaseCorruptException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteDatabaseCorruptException::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteDatabaseCorruptException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLiteDatabaseCorruptException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLiteDatabaseCorruptException::as_sq_lite_database_corrupt_exception(Self) -> Self
+pub fn SQLiteDatabaseCorruptException::as_sq_lite_exception(Self) -> SQLiteException
+pub fn SQLiteDatabaseCorruptException::as_sql_exception(Self) -> @AndroidDatabase.SQLException
+pub fn SQLiteDatabaseCorruptException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLiteDatabaseCorruptException::cast(T) -> Self?
+pub fn SQLiteDatabaseCorruptException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLiteDatabaseCorruptException::equal(Self, Self) -> Bool
+pub fn SQLiteDatabaseCorruptException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLiteDatabaseCorruptException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteDatabaseCorruptException::hash(Self) -> Int32
+pub fn SQLiteDatabaseCorruptException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLiteDatabaseCorruptException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLiteDatabaseCorruptException::localized_message(Self) -> String?
+pub fn SQLiteDatabaseCorruptException::message(Self) -> String?
+pub fn SQLiteDatabaseCorruptException::new() -> Self
+pub fn SQLiteDatabaseCorruptException::new_string(String) -> Self
+pub fn SQLiteDatabaseCorruptException::not_equal(Self, Self) -> Bool
+pub fn SQLiteDatabaseCorruptException::output(Self, &Logger) -> Unit
+pub fn SQLiteDatabaseCorruptException::print_stack_trace(Self) -> Unit
+pub fn SQLiteDatabaseCorruptException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLiteDatabaseCorruptException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLiteDatabaseCorruptException::static_class_name() -> Bytes?
+pub fn SQLiteDatabaseCorruptException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLiteDatabaseCorruptException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteDatabaseCorruptException::to_repr(Self) -> @debug.Repr
+pub fn SQLiteDatabaseCorruptException::to_string(Self) -> String
+pub fn SQLiteDatabaseCorruptException::to_string_(Self) -> String
+pub impl Eq for SQLiteDatabaseCorruptException
+pub impl Hash for SQLiteDatabaseCorruptException
+pub impl Show for SQLiteDatabaseCorruptException
+pub impl @debug.Debug for SQLiteDatabaseCorruptException
+pub impl @AndroidDatabase.IsSQLException for SQLiteDatabaseCorruptException
+pub impl IsSQLiteDatabaseCorruptException for SQLiteDatabaseCorruptException
+pub impl IsSQLiteException for SQLiteDatabaseCorruptException
+pub impl @JavaIo.IsSerializable for SQLiteDatabaseCorruptException
+pub impl @JavaLang.IsException for SQLiteDatabaseCorruptException
+pub impl @JavaLang.IsObject for SQLiteDatabaseCorruptException
+pub impl @JavaLang.IsRuntimeException for SQLiteDatabaseCorruptException
+pub impl @JavaLang.IsThrowable for SQLiteDatabaseCorruptException
+pub impl @JniRuntime.JavaObject for SQLiteDatabaseCorruptException
+
+pub struct SQLiteDatabaseLockedException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLiteDatabaseLockedException::add_suppressed(Self, T) -> Unit
+pub fn SQLiteDatabaseLockedException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLiteDatabaseLockedException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteDatabaseLockedException::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteDatabaseLockedException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLiteDatabaseLockedException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLiteDatabaseLockedException::as_sq_lite_database_locked_exception(Self) -> Self
+pub fn SQLiteDatabaseLockedException::as_sq_lite_exception(Self) -> SQLiteException
+pub fn SQLiteDatabaseLockedException::as_sql_exception(Self) -> @AndroidDatabase.SQLException
+pub fn SQLiteDatabaseLockedException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLiteDatabaseLockedException::cast(T) -> Self?
+pub fn SQLiteDatabaseLockedException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLiteDatabaseLockedException::equal(Self, Self) -> Bool
+pub fn SQLiteDatabaseLockedException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLiteDatabaseLockedException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteDatabaseLockedException::hash(Self) -> Int32
+pub fn SQLiteDatabaseLockedException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLiteDatabaseLockedException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLiteDatabaseLockedException::localized_message(Self) -> String?
+pub fn SQLiteDatabaseLockedException::message(Self) -> String?
+pub fn SQLiteDatabaseLockedException::new() -> Self
+pub fn SQLiteDatabaseLockedException::new_string(String) -> Self
+pub fn SQLiteDatabaseLockedException::not_equal(Self, Self) -> Bool
+pub fn SQLiteDatabaseLockedException::output(Self, &Logger) -> Unit
+pub fn SQLiteDatabaseLockedException::print_stack_trace(Self) -> Unit
+pub fn SQLiteDatabaseLockedException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLiteDatabaseLockedException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLiteDatabaseLockedException::static_class_name() -> Bytes?
+pub fn SQLiteDatabaseLockedException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLiteDatabaseLockedException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteDatabaseLockedException::to_repr(Self) -> @debug.Repr
+pub fn SQLiteDatabaseLockedException::to_string(Self) -> String
+pub fn SQLiteDatabaseLockedException::to_string_(Self) -> String
+pub impl Eq for SQLiteDatabaseLockedException
+pub impl Hash for SQLiteDatabaseLockedException
+pub impl Show for SQLiteDatabaseLockedException
+pub impl @debug.Debug for SQLiteDatabaseLockedException
+pub impl @AndroidDatabase.IsSQLException for SQLiteDatabaseLockedException
+pub impl IsSQLiteDatabaseLockedException for SQLiteDatabaseLockedException
+pub impl IsSQLiteException for SQLiteDatabaseLockedException
+pub impl @JavaIo.IsSerializable for SQLiteDatabaseLockedException
+pub impl @JavaLang.IsException for SQLiteDatabaseLockedException
+pub impl @JavaLang.IsObject for SQLiteDatabaseLockedException
+pub impl @JavaLang.IsRuntimeException for SQLiteDatabaseLockedException
+pub impl @JavaLang.IsThrowable for SQLiteDatabaseLockedException
+pub impl @JniRuntime.JavaObject for SQLiteDatabaseLockedException
+
+pub struct SQLiteDatabase_CursorFactory(@JniRuntime.JObject)
+pub fn SQLiteDatabase_CursorFactory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteDatabase_CursorFactory::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteDatabase_CursorFactory::as_sq_lite_database_cursor_factory(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SQLiteDatabase_CursorFactory::cast(T) -> Self?
+pub fn SQLiteDatabase_CursorFactory::equal(Self, Self) -> Bool
+pub fn SQLiteDatabase_CursorFactory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteDatabase_CursorFactory::hash(Self) -> Int32
+pub fn SQLiteDatabase_CursorFactory::hash_combine(Self, Hasher) -> Unit
+pub fn SQLiteDatabase_CursorFactory::implement((SQLiteDatabase?, SQLiteCursorDriver?, String?, SQLiteQuery?) -> @AndroidDatabase.Cursor? raise?) -> Self raise @JniRuntime.JniError
+pub fn[T0 : IsSQLiteDatabase, T1 : IsSQLiteCursorDriver, T3 : IsSQLiteQuery] SQLiteDatabase_CursorFactory::new_cursor(Self, T0, T1, String, T3) -> @AndroidDatabase.Cursor?
+pub fn SQLiteDatabase_CursorFactory::not_equal(Self, Self) -> Bool
+pub fn SQLiteDatabase_CursorFactory::output(Self, &Logger) -> Unit
+pub fn SQLiteDatabase_CursorFactory::static_class_name() -> Bytes?
+pub fn SQLiteDatabase_CursorFactory::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteDatabase_CursorFactory::to_repr(Self) -> @debug.Repr
+pub fn SQLiteDatabase_CursorFactory::to_string(Self) -> String
+pub impl Eq for SQLiteDatabase_CursorFactory
+pub impl Hash for SQLiteDatabase_CursorFactory
+pub impl Show for SQLiteDatabase_CursorFactory
+pub impl @debug.Debug for SQLiteDatabase_CursorFactory
+pub impl IsSQLiteDatabase_CursorFactory for SQLiteDatabase_CursorFactory
+pub impl @JavaLang.IsObject for SQLiteDatabase_CursorFactory
+pub impl @JniRuntime.JavaObject for SQLiteDatabase_CursorFactory
+
+pub struct SQLiteDatabase_OpenParams(@JniRuntime.JObject)
+pub fn SQLiteDatabase_OpenParams::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteDatabase_OpenParams::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteDatabase_OpenParams::as_sq_lite_database_open_params(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SQLiteDatabase_OpenParams::cast(T) -> Self?
+pub fn SQLiteDatabase_OpenParams::cursor_factory(Self) -> SQLiteDatabase_CursorFactory? raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams::cursor_factory_available() -> Bool
+pub fn SQLiteDatabase_OpenParams::equal(Self, Self) -> Bool
+pub fn SQLiteDatabase_OpenParams::error_handler(Self) -> @AndroidDatabase.DatabaseErrorHandler? raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams::error_handler_available() -> Bool
+pub fn SQLiteDatabase_OpenParams::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteDatabase_OpenParams::hash(Self) -> Int32
+pub fn SQLiteDatabase_OpenParams::hash_combine(Self, Hasher) -> Unit
+pub fn SQLiteDatabase_OpenParams::idle_connection_timeout(Self) -> Int64 raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams::idle_connection_timeout_available() -> Bool
+pub fn SQLiteDatabase_OpenParams::journal_mode(Self) -> String? raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams::journal_mode_available() -> Bool
+pub fn SQLiteDatabase_OpenParams::lookaside_slot_count(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams::lookaside_slot_count_available() -> Bool
+pub fn SQLiteDatabase_OpenParams::lookaside_slot_size(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams::lookaside_slot_size_available() -> Bool
+pub fn SQLiteDatabase_OpenParams::not_equal(Self, Self) -> Bool
+pub fn SQLiteDatabase_OpenParams::open_flags(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams::open_flags_available() -> Bool
+pub fn SQLiteDatabase_OpenParams::output(Self, &Logger) -> Unit
+pub fn SQLiteDatabase_OpenParams::static_class_name() -> Bytes?
+pub fn SQLiteDatabase_OpenParams::synchronous_mode(Self) -> String? raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams::synchronous_mode_available() -> Bool
+pub fn SQLiteDatabase_OpenParams::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteDatabase_OpenParams::to_repr(Self) -> @debug.Repr
+pub fn SQLiteDatabase_OpenParams::to_string(Self) -> String
+pub impl Eq for SQLiteDatabase_OpenParams
+pub impl Hash for SQLiteDatabase_OpenParams
+pub impl Show for SQLiteDatabase_OpenParams
+pub impl @debug.Debug for SQLiteDatabase_OpenParams
+pub impl IsSQLiteDatabase_OpenParams for SQLiteDatabase_OpenParams
+pub impl @JavaLang.IsObject for SQLiteDatabase_OpenParams
+pub impl @JniRuntime.JavaObject for SQLiteDatabase_OpenParams
+
+pub struct SQLiteDatabase_OpenParams_Builder(@JniRuntime.JObject)
+pub fn SQLiteDatabase_OpenParams_Builder::add_open_flags(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams_Builder::add_open_flags_available() -> Bool
+pub fn SQLiteDatabase_OpenParams_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteDatabase_OpenParams_Builder::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteDatabase_OpenParams_Builder::as_sq_lite_database_open_params_builder(Self) -> Self
+pub fn SQLiteDatabase_OpenParams_Builder::build(Self) -> SQLiteDatabase_OpenParams raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] SQLiteDatabase_OpenParams_Builder::cast(T) -> Self?
+pub fn SQLiteDatabase_OpenParams_Builder::equal(Self, Self) -> Bool
+pub fn SQLiteDatabase_OpenParams_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteDatabase_OpenParams_Builder::hash(Self) -> Int32
+pub fn SQLiteDatabase_OpenParams_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn SQLiteDatabase_OpenParams_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams_Builder::new_available() -> Bool
+pub fn[T : IsSQLiteDatabase_OpenParams] SQLiteDatabase_OpenParams_Builder::new_open_params(T) -> Self raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams_Builder::new_open_params_available() -> Bool
+pub fn SQLiteDatabase_OpenParams_Builder::not_equal(Self, Self) -> Bool
+pub fn SQLiteDatabase_OpenParams_Builder::output(Self, &Logger) -> Unit
+pub fn SQLiteDatabase_OpenParams_Builder::remove_open_flags(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams_Builder::remove_open_flags_available() -> Bool
+pub fn[T : IsSQLiteDatabase_CursorFactory] SQLiteDatabase_OpenParams_Builder::set_cursor_factory(Self, T?) -> Self raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams_Builder::set_cursor_factory_available() -> Bool
+pub fn[T : @AndroidDatabase.IsDatabaseErrorHandler] SQLiteDatabase_OpenParams_Builder::set_error_handler(Self, T?) -> Self raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams_Builder::set_error_handler_available() -> Bool
+pub fn SQLiteDatabase_OpenParams_Builder::set_idle_connection_timeout(Self, Int64) -> Self raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams_Builder::set_idle_connection_timeout_available() -> Bool
+pub fn SQLiteDatabase_OpenParams_Builder::set_journal_mode(Self, String) -> Self raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams_Builder::set_journal_mode_available() -> Bool
+pub fn SQLiteDatabase_OpenParams_Builder::set_lookaside_config(Self, Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams_Builder::set_lookaside_config_available() -> Bool
+pub fn SQLiteDatabase_OpenParams_Builder::set_open_flags(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams_Builder::set_open_flags_available() -> Bool
+pub fn SQLiteDatabase_OpenParams_Builder::set_synchronous_mode(Self, String) -> Self raise @JniRuntime.JniError
+pub fn SQLiteDatabase_OpenParams_Builder::set_synchronous_mode_available() -> Bool
+pub fn SQLiteDatabase_OpenParams_Builder::static_class_name() -> Bytes?
+pub fn SQLiteDatabase_OpenParams_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteDatabase_OpenParams_Builder::to_repr(Self) -> @debug.Repr
+pub fn SQLiteDatabase_OpenParams_Builder::to_string(Self) -> String
+pub impl Eq for SQLiteDatabase_OpenParams_Builder
+pub impl Hash for SQLiteDatabase_OpenParams_Builder
+pub impl Show for SQLiteDatabase_OpenParams_Builder
+pub impl @debug.Debug for SQLiteDatabase_OpenParams_Builder
+pub impl IsSQLiteDatabase_OpenParams_Builder for SQLiteDatabase_OpenParams_Builder
+pub impl @JavaLang.IsObject for SQLiteDatabase_OpenParams_Builder
+pub impl @JniRuntime.JavaObject for SQLiteDatabase_OpenParams_Builder
+
+pub struct SQLiteDatatypeMismatchException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLiteDatatypeMismatchException::add_suppressed(Self, T) -> Unit
+pub fn SQLiteDatatypeMismatchException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLiteDatatypeMismatchException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteDatatypeMismatchException::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteDatatypeMismatchException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLiteDatatypeMismatchException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLiteDatatypeMismatchException::as_sq_lite_datatype_mismatch_exception(Self) -> Self
+pub fn SQLiteDatatypeMismatchException::as_sq_lite_exception(Self) -> SQLiteException
+pub fn SQLiteDatatypeMismatchException::as_sql_exception(Self) -> @AndroidDatabase.SQLException
+pub fn SQLiteDatatypeMismatchException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLiteDatatypeMismatchException::cast(T) -> Self?
+pub fn SQLiteDatatypeMismatchException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLiteDatatypeMismatchException::equal(Self, Self) -> Bool
+pub fn SQLiteDatatypeMismatchException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLiteDatatypeMismatchException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteDatatypeMismatchException::hash(Self) -> Int32
+pub fn SQLiteDatatypeMismatchException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLiteDatatypeMismatchException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLiteDatatypeMismatchException::localized_message(Self) -> String?
+pub fn SQLiteDatatypeMismatchException::message(Self) -> String?
+pub fn SQLiteDatatypeMismatchException::new() -> Self
+pub fn SQLiteDatatypeMismatchException::new_string(String) -> Self
+pub fn SQLiteDatatypeMismatchException::not_equal(Self, Self) -> Bool
+pub fn SQLiteDatatypeMismatchException::output(Self, &Logger) -> Unit
+pub fn SQLiteDatatypeMismatchException::print_stack_trace(Self) -> Unit
+pub fn SQLiteDatatypeMismatchException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLiteDatatypeMismatchException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLiteDatatypeMismatchException::static_class_name() -> Bytes?
+pub fn SQLiteDatatypeMismatchException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLiteDatatypeMismatchException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteDatatypeMismatchException::to_repr(Self) -> @debug.Repr
+pub fn SQLiteDatatypeMismatchException::to_string(Self) -> String
+pub fn SQLiteDatatypeMismatchException::to_string_(Self) -> String
+pub impl Eq for SQLiteDatatypeMismatchException
+pub impl Hash for SQLiteDatatypeMismatchException
+pub impl Show for SQLiteDatatypeMismatchException
+pub impl @debug.Debug for SQLiteDatatypeMismatchException
+pub impl @AndroidDatabase.IsSQLException for SQLiteDatatypeMismatchException
+pub impl IsSQLiteDatatypeMismatchException for SQLiteDatatypeMismatchException
+pub impl IsSQLiteException for SQLiteDatatypeMismatchException
+pub impl @JavaIo.IsSerializable for SQLiteDatatypeMismatchException
+pub impl @JavaLang.IsException for SQLiteDatatypeMismatchException
+pub impl @JavaLang.IsObject for SQLiteDatatypeMismatchException
+pub impl @JavaLang.IsRuntimeException for SQLiteDatatypeMismatchException
+pub impl @JavaLang.IsThrowable for SQLiteDatatypeMismatchException
+pub impl @JniRuntime.JavaObject for SQLiteDatatypeMismatchException
+
+pub struct SQLiteDiskIOException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLiteDiskIOException::add_suppressed(Self, T) -> Unit
+pub fn SQLiteDiskIOException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLiteDiskIOException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteDiskIOException::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteDiskIOException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLiteDiskIOException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLiteDiskIOException::as_sq_lite_disk_io_exception(Self) -> Self
+pub fn SQLiteDiskIOException::as_sq_lite_exception(Self) -> SQLiteException
+pub fn SQLiteDiskIOException::as_sql_exception(Self) -> @AndroidDatabase.SQLException
+pub fn SQLiteDiskIOException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLiteDiskIOException::cast(T) -> Self?
+pub fn SQLiteDiskIOException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLiteDiskIOException::equal(Self, Self) -> Bool
+pub fn SQLiteDiskIOException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLiteDiskIOException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteDiskIOException::hash(Self) -> Int32
+pub fn SQLiteDiskIOException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLiteDiskIOException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLiteDiskIOException::localized_message(Self) -> String?
+pub fn SQLiteDiskIOException::message(Self) -> String?
+pub fn SQLiteDiskIOException::new() -> Self
+pub fn SQLiteDiskIOException::new_string(String) -> Self
+pub fn SQLiteDiskIOException::not_equal(Self, Self) -> Bool
+pub fn SQLiteDiskIOException::output(Self, &Logger) -> Unit
+pub fn SQLiteDiskIOException::print_stack_trace(Self) -> Unit
+pub fn SQLiteDiskIOException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLiteDiskIOException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLiteDiskIOException::static_class_name() -> Bytes?
+pub fn SQLiteDiskIOException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLiteDiskIOException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteDiskIOException::to_repr(Self) -> @debug.Repr
+pub fn SQLiteDiskIOException::to_string(Self) -> String
+pub fn SQLiteDiskIOException::to_string_(Self) -> String
+pub impl Eq for SQLiteDiskIOException
+pub impl Hash for SQLiteDiskIOException
+pub impl Show for SQLiteDiskIOException
+pub impl @debug.Debug for SQLiteDiskIOException
+pub impl @AndroidDatabase.IsSQLException for SQLiteDiskIOException
+pub impl IsSQLiteDiskIOException for SQLiteDiskIOException
+pub impl IsSQLiteException for SQLiteDiskIOException
+pub impl @JavaIo.IsSerializable for SQLiteDiskIOException
+pub impl @JavaLang.IsException for SQLiteDiskIOException
+pub impl @JavaLang.IsObject for SQLiteDiskIOException
+pub impl @JavaLang.IsRuntimeException for SQLiteDiskIOException
+pub impl @JavaLang.IsThrowable for SQLiteDiskIOException
+pub impl @JniRuntime.JavaObject for SQLiteDiskIOException
+
+pub struct SQLiteDoneException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLiteDoneException::add_suppressed(Self, T) -> Unit
+pub fn SQLiteDoneException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLiteDoneException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteDoneException::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteDoneException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLiteDoneException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLiteDoneException::as_sq_lite_done_exception(Self) -> Self
+pub fn SQLiteDoneException::as_sq_lite_exception(Self) -> SQLiteException
+pub fn SQLiteDoneException::as_sql_exception(Self) -> @AndroidDatabase.SQLException
+pub fn SQLiteDoneException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLiteDoneException::cast(T) -> Self?
+pub fn SQLiteDoneException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLiteDoneException::equal(Self, Self) -> Bool
+pub fn SQLiteDoneException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLiteDoneException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteDoneException::hash(Self) -> Int32
+pub fn SQLiteDoneException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLiteDoneException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLiteDoneException::localized_message(Self) -> String?
+pub fn SQLiteDoneException::message(Self) -> String?
+pub fn SQLiteDoneException::new() -> Self
+pub fn SQLiteDoneException::new_string(String) -> Self
+pub fn SQLiteDoneException::not_equal(Self, Self) -> Bool
+pub fn SQLiteDoneException::output(Self, &Logger) -> Unit
+pub fn SQLiteDoneException::print_stack_trace(Self) -> Unit
+pub fn SQLiteDoneException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLiteDoneException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLiteDoneException::static_class_name() -> Bytes?
+pub fn SQLiteDoneException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLiteDoneException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteDoneException::to_repr(Self) -> @debug.Repr
+pub fn SQLiteDoneException::to_string(Self) -> String
+pub fn SQLiteDoneException::to_string_(Self) -> String
+pub impl Eq for SQLiteDoneException
+pub impl Hash for SQLiteDoneException
+pub impl Show for SQLiteDoneException
+pub impl @debug.Debug for SQLiteDoneException
+pub impl @AndroidDatabase.IsSQLException for SQLiteDoneException
+pub impl IsSQLiteDoneException for SQLiteDoneException
+pub impl IsSQLiteException for SQLiteDoneException
+pub impl @JavaIo.IsSerializable for SQLiteDoneException
+pub impl @JavaLang.IsException for SQLiteDoneException
+pub impl @JavaLang.IsObject for SQLiteDoneException
+pub impl @JavaLang.IsRuntimeException for SQLiteDoneException
+pub impl @JavaLang.IsThrowable for SQLiteDoneException
+pub impl @JniRuntime.JavaObject for SQLiteDoneException
+
+pub struct SQLiteException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLiteException::add_suppressed(Self, T) -> Unit
+pub fn SQLiteException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLiteException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteException::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLiteException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLiteException::as_sq_lite_exception(Self) -> Self
+pub fn SQLiteException::as_sql_exception(Self) -> @AndroidDatabase.SQLException
+pub fn SQLiteException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLiteException::cast(T) -> Self?
+pub fn SQLiteException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLiteException::equal(Self, Self) -> Bool
+pub fn SQLiteException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLiteException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteException::hash(Self) -> Int32
+pub fn SQLiteException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLiteException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLiteException::localized_message(Self) -> String?
+pub fn SQLiteException::message(Self) -> String?
+pub fn SQLiteException::new() -> Self
+pub fn SQLiteException::new_string(String) -> Self
+pub fn[T : @JavaLang.IsThrowable] SQLiteException::new_string_throwable(String, T) -> Self
+pub fn SQLiteException::not_equal(Self, Self) -> Bool
+pub fn SQLiteException::output(Self, &Logger) -> Unit
+pub fn SQLiteException::print_stack_trace(Self) -> Unit
+pub fn SQLiteException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLiteException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLiteException::static_class_name() -> Bytes?
+pub fn SQLiteException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLiteException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteException::to_repr(Self) -> @debug.Repr
+pub fn SQLiteException::to_string(Self) -> String
+pub fn SQLiteException::to_string_(Self) -> String
+pub impl Eq for SQLiteException
+pub impl Hash for SQLiteException
+pub impl Show for SQLiteException
+pub impl @debug.Debug for SQLiteException
+pub impl @AndroidDatabase.IsSQLException for SQLiteException
+pub impl IsSQLiteException for SQLiteException
+pub impl @JavaIo.IsSerializable for SQLiteException
+pub impl @JavaLang.IsException for SQLiteException
+pub impl @JavaLang.IsObject for SQLiteException
+pub impl @JavaLang.IsRuntimeException for SQLiteException
+pub impl @JavaLang.IsThrowable for SQLiteException
+pub impl @JniRuntime.JavaObject for SQLiteException
+
+pub struct SQLiteFullException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLiteFullException::add_suppressed(Self, T) -> Unit
+pub fn SQLiteFullException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLiteFullException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteFullException::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteFullException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLiteFullException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLiteFullException::as_sq_lite_exception(Self) -> SQLiteException
+pub fn SQLiteFullException::as_sq_lite_full_exception(Self) -> Self
+pub fn SQLiteFullException::as_sql_exception(Self) -> @AndroidDatabase.SQLException
+pub fn SQLiteFullException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLiteFullException::cast(T) -> Self?
+pub fn SQLiteFullException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLiteFullException::equal(Self, Self) -> Bool
+pub fn SQLiteFullException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLiteFullException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteFullException::hash(Self) -> Int32
+pub fn SQLiteFullException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLiteFullException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLiteFullException::localized_message(Self) -> String?
+pub fn SQLiteFullException::message(Self) -> String?
+pub fn SQLiteFullException::new() -> Self
+pub fn SQLiteFullException::new_string(String) -> Self
+pub fn SQLiteFullException::not_equal(Self, Self) -> Bool
+pub fn SQLiteFullException::output(Self, &Logger) -> Unit
+pub fn SQLiteFullException::print_stack_trace(Self) -> Unit
+pub fn SQLiteFullException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLiteFullException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLiteFullException::static_class_name() -> Bytes?
+pub fn SQLiteFullException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLiteFullException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteFullException::to_repr(Self) -> @debug.Repr
+pub fn SQLiteFullException::to_string(Self) -> String
+pub fn SQLiteFullException::to_string_(Self) -> String
+pub impl Eq for SQLiteFullException
+pub impl Hash for SQLiteFullException
+pub impl Show for SQLiteFullException
+pub impl @debug.Debug for SQLiteFullException
+pub impl @AndroidDatabase.IsSQLException for SQLiteFullException
+pub impl IsSQLiteException for SQLiteFullException
+pub impl IsSQLiteFullException for SQLiteFullException
+pub impl @JavaIo.IsSerializable for SQLiteFullException
+pub impl @JavaLang.IsException for SQLiteFullException
+pub impl @JavaLang.IsObject for SQLiteFullException
+pub impl @JavaLang.IsRuntimeException for SQLiteFullException
+pub impl @JavaLang.IsThrowable for SQLiteFullException
+pub impl @JniRuntime.JavaObject for SQLiteFullException
+
+pub struct SQLiteMisuseException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLiteMisuseException::add_suppressed(Self, T) -> Unit
+pub fn SQLiteMisuseException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLiteMisuseException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteMisuseException::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteMisuseException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLiteMisuseException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLiteMisuseException::as_sq_lite_exception(Self) -> SQLiteException
+pub fn SQLiteMisuseException::as_sq_lite_misuse_exception(Self) -> Self
+pub fn SQLiteMisuseException::as_sql_exception(Self) -> @AndroidDatabase.SQLException
+pub fn SQLiteMisuseException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLiteMisuseException::cast(T) -> Self?
+pub fn SQLiteMisuseException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLiteMisuseException::equal(Self, Self) -> Bool
+pub fn SQLiteMisuseException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLiteMisuseException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteMisuseException::hash(Self) -> Int32
+pub fn SQLiteMisuseException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLiteMisuseException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLiteMisuseException::localized_message(Self) -> String?
+pub fn SQLiteMisuseException::message(Self) -> String?
+pub fn SQLiteMisuseException::new() -> Self
+pub fn SQLiteMisuseException::new_string(String) -> Self
+pub fn SQLiteMisuseException::not_equal(Self, Self) -> Bool
+pub fn SQLiteMisuseException::output(Self, &Logger) -> Unit
+pub fn SQLiteMisuseException::print_stack_trace(Self) -> Unit
+pub fn SQLiteMisuseException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLiteMisuseException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLiteMisuseException::static_class_name() -> Bytes?
+pub fn SQLiteMisuseException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLiteMisuseException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteMisuseException::to_repr(Self) -> @debug.Repr
+pub fn SQLiteMisuseException::to_string(Self) -> String
+pub fn SQLiteMisuseException::to_string_(Self) -> String
+pub impl Eq for SQLiteMisuseException
+pub impl Hash for SQLiteMisuseException
+pub impl Show for SQLiteMisuseException
+pub impl @debug.Debug for SQLiteMisuseException
+pub impl @AndroidDatabase.IsSQLException for SQLiteMisuseException
+pub impl IsSQLiteException for SQLiteMisuseException
+pub impl IsSQLiteMisuseException for SQLiteMisuseException
+pub impl @JavaIo.IsSerializable for SQLiteMisuseException
+pub impl @JavaLang.IsException for SQLiteMisuseException
+pub impl @JavaLang.IsObject for SQLiteMisuseException
+pub impl @JavaLang.IsRuntimeException for SQLiteMisuseException
+pub impl @JavaLang.IsThrowable for SQLiteMisuseException
+pub impl @JniRuntime.JavaObject for SQLiteMisuseException
+
+pub struct SQLiteOpenHelper(@JniRuntime.JObject)
+pub fn SQLiteOpenHelper::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn SQLiteOpenHelper::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteOpenHelper::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteOpenHelper::as_sq_lite_open_helper(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SQLiteOpenHelper::cast(T) -> Self?
+pub fn SQLiteOpenHelper::close(Self) -> Unit
+pub fn SQLiteOpenHelper::database_name(Self) -> String?
+pub fn SQLiteOpenHelper::equal(Self, Self) -> Bool
+pub fn SQLiteOpenHelper::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteOpenHelper::hash(Self) -> Int32
+pub fn SQLiteOpenHelper::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T2 : IsSQLiteDatabase_CursorFactory] SQLiteOpenHelper::new(T0?, String?, T2?, Int32) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T2 : IsSQLiteDatabase_CursorFactory, T4 : @AndroidDatabase.IsDatabaseErrorHandler] SQLiteOpenHelper::new_database_error_handler(T0?, String?, T2?, Int32, T4?) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T3 : IsSQLiteDatabase_OpenParams] SQLiteOpenHelper::new_int_open_params(T0?, String?, Int32, T3) -> Self raise @JniRuntime.JniError
+pub fn SQLiteOpenHelper::new_int_open_params_available() -> Bool
+pub fn SQLiteOpenHelper::not_equal(Self, Self) -> Bool
+pub fn[T : IsSQLiteDatabase] SQLiteOpenHelper::on_configure(Self, T) -> Unit
+pub fn[T : IsSQLiteDatabase] SQLiteOpenHelper::on_create(Self, T) -> Unit
+pub fn[T : IsSQLiteDatabase] SQLiteOpenHelper::on_downgrade(Self, T, Int32, Int32) -> Unit
+pub fn[T : IsSQLiteDatabase] SQLiteOpenHelper::on_open(Self, T) -> Unit
+pub fn[T : IsSQLiteDatabase] SQLiteOpenHelper::on_upgrade(Self, T, Int32, Int32) -> Unit
+pub fn SQLiteOpenHelper::output(Self, &Logger) -> Unit
+pub fn SQLiteOpenHelper::readable_database(Self) -> SQLiteDatabase?
+pub fn SQLiteOpenHelper::set_idle_connection_timeout(Self, Int64) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteOpenHelper::set_idle_connection_timeout_available() -> Bool
+pub fn SQLiteOpenHelper::set_lookaside_config(Self, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteOpenHelper::set_lookaside_config_available() -> Bool
+pub fn[T : IsSQLiteDatabase_OpenParams] SQLiteOpenHelper::set_open_params(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteOpenHelper::set_open_params_available() -> Bool
+pub fn SQLiteOpenHelper::set_write_ahead_logging_enabled(Self, Bool) -> Unit
+pub fn SQLiteOpenHelper::static_class_name() -> Bytes?
+pub fn SQLiteOpenHelper::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteOpenHelper::to_repr(Self) -> @debug.Repr
+pub fn SQLiteOpenHelper::to_string(Self) -> String
+pub fn SQLiteOpenHelper::writable_database(Self) -> SQLiteDatabase?
+pub impl Eq for SQLiteOpenHelper
+pub impl Hash for SQLiteOpenHelper
+pub impl Show for SQLiteOpenHelper
+pub impl @debug.Debug for SQLiteOpenHelper
+pub impl IsSQLiteOpenHelper for SQLiteOpenHelper
+pub impl @JavaLang.IsAutoCloseable for SQLiteOpenHelper
+pub impl @JavaLang.IsObject for SQLiteOpenHelper
+pub impl @JniRuntime.JavaObject for SQLiteOpenHelper
+
+pub struct SQLiteOutOfMemoryException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLiteOutOfMemoryException::add_suppressed(Self, T) -> Unit
+pub fn SQLiteOutOfMemoryException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLiteOutOfMemoryException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteOutOfMemoryException::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteOutOfMemoryException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLiteOutOfMemoryException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLiteOutOfMemoryException::as_sq_lite_exception(Self) -> SQLiteException
+pub fn SQLiteOutOfMemoryException::as_sq_lite_out_of_memory_exception(Self) -> Self
+pub fn SQLiteOutOfMemoryException::as_sql_exception(Self) -> @AndroidDatabase.SQLException
+pub fn SQLiteOutOfMemoryException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLiteOutOfMemoryException::cast(T) -> Self?
+pub fn SQLiteOutOfMemoryException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLiteOutOfMemoryException::equal(Self, Self) -> Bool
+pub fn SQLiteOutOfMemoryException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLiteOutOfMemoryException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteOutOfMemoryException::hash(Self) -> Int32
+pub fn SQLiteOutOfMemoryException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLiteOutOfMemoryException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLiteOutOfMemoryException::localized_message(Self) -> String?
+pub fn SQLiteOutOfMemoryException::message(Self) -> String?
+pub fn SQLiteOutOfMemoryException::new() -> Self
+pub fn SQLiteOutOfMemoryException::new_string(String) -> Self
+pub fn SQLiteOutOfMemoryException::not_equal(Self, Self) -> Bool
+pub fn SQLiteOutOfMemoryException::output(Self, &Logger) -> Unit
+pub fn SQLiteOutOfMemoryException::print_stack_trace(Self) -> Unit
+pub fn SQLiteOutOfMemoryException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLiteOutOfMemoryException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLiteOutOfMemoryException::static_class_name() -> Bytes?
+pub fn SQLiteOutOfMemoryException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLiteOutOfMemoryException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteOutOfMemoryException::to_repr(Self) -> @debug.Repr
+pub fn SQLiteOutOfMemoryException::to_string(Self) -> String
+pub fn SQLiteOutOfMemoryException::to_string_(Self) -> String
+pub impl Eq for SQLiteOutOfMemoryException
+pub impl Hash for SQLiteOutOfMemoryException
+pub impl Show for SQLiteOutOfMemoryException
+pub impl @debug.Debug for SQLiteOutOfMemoryException
+pub impl @AndroidDatabase.IsSQLException for SQLiteOutOfMemoryException
+pub impl IsSQLiteException for SQLiteOutOfMemoryException
+pub impl IsSQLiteOutOfMemoryException for SQLiteOutOfMemoryException
+pub impl @JavaIo.IsSerializable for SQLiteOutOfMemoryException
+pub impl @JavaLang.IsException for SQLiteOutOfMemoryException
+pub impl @JavaLang.IsObject for SQLiteOutOfMemoryException
+pub impl @JavaLang.IsRuntimeException for SQLiteOutOfMemoryException
+pub impl @JavaLang.IsThrowable for SQLiteOutOfMemoryException
+pub impl @JniRuntime.JavaObject for SQLiteOutOfMemoryException
+
+pub struct SQLiteProgram(@JniRuntime.JObject)
+pub fn SQLiteProgram::acquire_reference(Self) -> Unit
+pub fn SQLiteProgram::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn SQLiteProgram::as_closeable(Self) -> @JavaIo.Closeable
+pub fn SQLiteProgram::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteProgram::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteProgram::as_sq_lite_closable(Self) -> SQLiteClosable
+pub fn SQLiteProgram::as_sq_lite_program(Self) -> Self
+pub fn SQLiteProgram::bind_all_args_as_strings(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn SQLiteProgram::bind_blob(Self, Int32, @JniRuntime.JByteArray) -> Unit
+pub fn SQLiteProgram::bind_double(Self, Int32, Double) -> Unit
+pub fn SQLiteProgram::bind_long(Self, Int32, Int64) -> Unit
+pub fn SQLiteProgram::bind_null(Self, Int32) -> Unit
+pub fn SQLiteProgram::bind_string(Self, Int32, String) -> Unit
+pub fn[T : @JniRuntime.JavaObject] SQLiteProgram::cast(T) -> Self?
+pub fn SQLiteProgram::clear_bindings(Self) -> Unit
+pub fn SQLiteProgram::close(Self) -> Unit
+pub fn SQLiteProgram::equal(Self, Self) -> Bool
+pub fn SQLiteProgram::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteProgram::hash(Self) -> Int32
+pub fn SQLiteProgram::hash_combine(Self, Hasher) -> Unit
+pub fn SQLiteProgram::not_equal(Self, Self) -> Bool
+pub fn SQLiteProgram::on_all_references_released(Self) -> Unit
+pub fn SQLiteProgram::on_all_references_released_from_container(Self) -> Unit
+pub fn SQLiteProgram::output(Self, &Logger) -> Unit
+pub fn SQLiteProgram::release_reference(Self) -> Unit
+pub fn SQLiteProgram::release_reference_from_container(Self) -> Unit
+pub fn SQLiteProgram::static_class_name() -> Bytes?
+pub fn SQLiteProgram::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteProgram::to_repr(Self) -> @debug.Repr
+pub fn SQLiteProgram::to_string(Self) -> String
+pub fn SQLiteProgram::unique_id(Self) -> Int32
+pub impl Eq for SQLiteProgram
+pub impl Hash for SQLiteProgram
+pub impl Show for SQLiteProgram
+pub impl @debug.Debug for SQLiteProgram
+pub impl IsSQLiteClosable for SQLiteProgram
+pub impl IsSQLiteProgram for SQLiteProgram
+pub impl @JavaIo.IsCloseable for SQLiteProgram
+pub impl @JavaLang.IsAutoCloseable for SQLiteProgram
+pub impl @JavaLang.IsObject for SQLiteProgram
+pub impl @JniRuntime.JavaObject for SQLiteProgram
+
+pub struct SQLiteQuery(@JniRuntime.JObject)
+pub fn SQLiteQuery::acquire_reference(Self) -> Unit
+pub fn SQLiteQuery::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn SQLiteQuery::as_closeable(Self) -> @JavaIo.Closeable
+pub fn SQLiteQuery::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteQuery::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteQuery::as_sq_lite_closable(Self) -> SQLiteClosable
+pub fn SQLiteQuery::as_sq_lite_program(Self) -> SQLiteProgram
+pub fn SQLiteQuery::as_sq_lite_query(Self) -> Self
+pub fn SQLiteQuery::bind_all_args_as_strings(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn SQLiteQuery::bind_blob(Self, Int32, @JniRuntime.JByteArray) -> Unit
+pub fn SQLiteQuery::bind_double(Self, Int32, Double) -> Unit
+pub fn SQLiteQuery::bind_long(Self, Int32, Int64) -> Unit
+pub fn SQLiteQuery::bind_null(Self, Int32) -> Unit
+pub fn SQLiteQuery::bind_string(Self, Int32, String) -> Unit
+pub fn[T : @JniRuntime.JavaObject] SQLiteQuery::cast(T) -> Self?
+pub fn SQLiteQuery::clear_bindings(Self) -> Unit
+pub fn SQLiteQuery::close(Self) -> Unit
+pub fn SQLiteQuery::equal(Self, Self) -> Bool
+pub fn SQLiteQuery::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteQuery::hash(Self) -> Int32
+pub fn SQLiteQuery::hash_combine(Self, Hasher) -> Unit
+pub fn SQLiteQuery::not_equal(Self, Self) -> Bool
+pub fn SQLiteQuery::on_all_references_released(Self) -> Unit
+pub fn SQLiteQuery::on_all_references_released_from_container(Self) -> Unit
+pub fn SQLiteQuery::output(Self, &Logger) -> Unit
+pub fn SQLiteQuery::release_reference(Self) -> Unit
+pub fn SQLiteQuery::release_reference_from_container(Self) -> Unit
+pub fn SQLiteQuery::static_class_name() -> Bytes?
+pub fn SQLiteQuery::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteQuery::to_repr(Self) -> @debug.Repr
+pub fn SQLiteQuery::to_string(Self) -> String
+pub fn SQLiteQuery::to_string_(Self) -> String?
+pub fn SQLiteQuery::unique_id(Self) -> Int32
+pub impl Eq for SQLiteQuery
+pub impl Hash for SQLiteQuery
+pub impl Show for SQLiteQuery
+pub impl @debug.Debug for SQLiteQuery
+pub impl IsSQLiteClosable for SQLiteQuery
+pub impl IsSQLiteProgram for SQLiteQuery
+pub impl IsSQLiteQuery for SQLiteQuery
+pub impl @JavaIo.IsCloseable for SQLiteQuery
+pub impl @JavaLang.IsAutoCloseable for SQLiteQuery
+pub impl @JavaLang.IsObject for SQLiteQuery
+pub impl @JniRuntime.JavaObject for SQLiteQuery
+
+pub struct SQLiteQueryBuilder(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsStringBuilder] SQLiteQueryBuilder::append_columns(T, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] SQLiteQueryBuilder::append_where(Self, T) -> Unit
+pub fn SQLiteQueryBuilder::append_where_escape_string(Self, String) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] SQLiteQueryBuilder::append_where_standalone(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteQueryBuilder::append_where_standalone_available() -> Bool
+pub fn SQLiteQueryBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteQueryBuilder::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteQueryBuilder::as_sq_lite_query_builder(Self) -> Self
+pub fn SQLiteQueryBuilder::build_query(Self, @JniRuntime.JObjectArray[@JavaLang.JString], String, @JniRuntime.JObjectArray[@JavaLang.JString], String, String, String, String) -> String?
+pub fn SQLiteQueryBuilder::build_query_string(Bool, String, @JniRuntime.JObjectArray[@JavaLang.JString], String, String, String, String, String) -> String?
+pub fn SQLiteQueryBuilder::build_query_string_string_string_string(Self, @JniRuntime.JObjectArray[@JavaLang.JString], String, String, String, String, String) -> String?
+pub fn SQLiteQueryBuilder::build_union_query(Self, @JniRuntime.JObjectArray[@JavaLang.JString], String, String) -> String?
+pub fn[T : @JavaUtil.IsSet] SQLiteQueryBuilder::build_union_sub_query(Self, String, @JniRuntime.JObjectArray[@JavaLang.JString], T, Int32, String, String, @JniRuntime.JObjectArray[@JavaLang.JString], String, String) -> String?
+pub fn[T : @JavaUtil.IsSet] SQLiteQueryBuilder::build_union_sub_query_string_string(Self, String, @JniRuntime.JObjectArray[@JavaLang.JString], T, Int32, String, String, String, String) -> String?
+pub fn[T : @JniRuntime.JavaObject] SQLiteQueryBuilder::cast(T) -> Self?
+pub fn SQLiteQueryBuilder::cursor_factory(Self) -> SQLiteDatabase_CursorFactory? raise @JniRuntime.JniError
+pub fn SQLiteQueryBuilder::cursor_factory_available() -> Bool
+pub fn[T : IsSQLiteDatabase] SQLiteQueryBuilder::delete(Self, T, String?, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Int32 raise @JniRuntime.JniError
+pub fn SQLiteQueryBuilder::delete_available() -> Bool
+pub fn SQLiteQueryBuilder::equal(Self, Self) -> Bool
+pub fn SQLiteQueryBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteQueryBuilder::hash(Self) -> Int32
+pub fn SQLiteQueryBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsSQLiteDatabase, T1 : @AndroidContent.IsContentValues] SQLiteQueryBuilder::insert(Self, T0, T1) -> Int64 raise @JniRuntime.JniError
+pub fn SQLiteQueryBuilder::insert_available() -> Bool
+pub fn SQLiteQueryBuilder::is_distinct(Self) -> Bool raise @JniRuntime.JniError
+pub fn SQLiteQueryBuilder::is_distinct_available() -> Bool
+pub fn SQLiteQueryBuilder::is_strict(Self) -> Bool raise @JniRuntime.JniError
+pub fn SQLiteQueryBuilder::is_strict_available() -> Bool
+pub fn SQLiteQueryBuilder::is_strict_columns(Self) -> Bool raise @JniRuntime.JniError
+pub fn SQLiteQueryBuilder::is_strict_columns_available() -> Bool
+pub fn SQLiteQueryBuilder::is_strict_grammar(Self) -> Bool raise @JniRuntime.JniError
+pub fn SQLiteQueryBuilder::is_strict_grammar_available() -> Bool
+pub fn SQLiteQueryBuilder::new() -> Self
+pub fn SQLiteQueryBuilder::not_equal(Self, Self) -> Bool
+pub fn SQLiteQueryBuilder::output(Self, &Logger) -> Unit
+pub fn SQLiteQueryBuilder::projection_greylist(Self) -> @JavaUtil.Collection[@JavaUtilRegex.Pattern]? raise @JniRuntime.JniError
+pub fn SQLiteQueryBuilder::projection_greylist_available() -> Bool
+pub fn SQLiteQueryBuilder::projection_map(Self) -> @JavaUtil.Map[@JavaLang.JString, @JavaLang.JString]? raise @JniRuntime.JniError
+pub fn SQLiteQueryBuilder::projection_map_available() -> Bool
+pub fn[T : IsSQLiteDatabase] SQLiteQueryBuilder::query(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString], String, @JniRuntime.JObjectArray[@JavaLang.JString], String, String, String) -> @AndroidDatabase.Cursor?
+pub fn[T : IsSQLiteDatabase] SQLiteQueryBuilder::query_string(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString], String, @JniRuntime.JObjectArray[@JavaLang.JString], String, String, String, String) -> @AndroidDatabase.Cursor?
+pub fn[T0 : IsSQLiteDatabase, T8 : @AndroidOs.IsCancellationSignal] SQLiteQueryBuilder::query_string_cancellation_signal(Self, T0, @JniRuntime.JObjectArray[@JavaLang.JString], String, @JniRuntime.JObjectArray[@JavaLang.JString], String, String, String, String, T8) -> @AndroidDatabase.Cursor?
+pub fn[T : IsSQLiteDatabase_CursorFactory] SQLiteQueryBuilder::set_cursor_factory(Self, T?) -> Unit
+pub fn SQLiteQueryBuilder::set_distinct(Self, Bool) -> Unit
+pub fn[T : @JavaUtil.IsCollection] SQLiteQueryBuilder::set_projection_greylist(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteQueryBuilder::set_projection_greylist_available() -> Bool
+pub fn[T : @JavaUtil.IsMap] SQLiteQueryBuilder::set_projection_map(Self, T?) -> Unit
+pub fn SQLiteQueryBuilder::set_strict(Self, Bool) -> Unit
+pub fn SQLiteQueryBuilder::set_strict_columns(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteQueryBuilder::set_strict_columns_available() -> Bool
+pub fn SQLiteQueryBuilder::set_strict_grammar(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteQueryBuilder::set_strict_grammar_available() -> Bool
+pub fn SQLiteQueryBuilder::set_tables(Self, String?) -> Unit
+pub fn SQLiteQueryBuilder::static_class_name() -> Bytes?
+pub fn SQLiteQueryBuilder::tables(Self) -> String?
+pub fn SQLiteQueryBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteQueryBuilder::to_repr(Self) -> @debug.Repr
+pub fn SQLiteQueryBuilder::to_string(Self) -> String
+pub fn[T0 : IsSQLiteDatabase, T1 : @AndroidContent.IsContentValues] SQLiteQueryBuilder::update(Self, T0, T1, String?, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Int32 raise @JniRuntime.JniError
+pub fn SQLiteQueryBuilder::update_available() -> Bool
+pub impl Eq for SQLiteQueryBuilder
+pub impl Hash for SQLiteQueryBuilder
+pub impl Show for SQLiteQueryBuilder
+pub impl @debug.Debug for SQLiteQueryBuilder
+pub impl IsSQLiteQueryBuilder for SQLiteQueryBuilder
+pub impl @JavaLang.IsObject for SQLiteQueryBuilder
+pub impl @JniRuntime.JavaObject for SQLiteQueryBuilder
+
+pub struct SQLiteRawStatement(@JniRuntime.JObject)
+pub fn SQLiteRawStatement::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn SQLiteRawStatement::as_closeable(Self) -> @JavaIo.Closeable
+pub fn SQLiteRawStatement::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteRawStatement::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteRawStatement::as_sq_lite_raw_statement(Self) -> Self
+pub fn SQLiteRawStatement::bind_blob(Self, Int32, @JniRuntime.JByteArray) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::bind_blob_available() -> Bool
+pub fn SQLiteRawStatement::bind_blob_int_int(Self, Int32, @JniRuntime.JByteArray, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::bind_blob_int_int_available() -> Bool
+pub fn SQLiteRawStatement::bind_double(Self, Int32, Double) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::bind_double_available() -> Bool
+pub fn SQLiteRawStatement::bind_int(Self, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::bind_int_available() -> Bool
+pub fn SQLiteRawStatement::bind_long(Self, Int32, Int64) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::bind_long_available() -> Bool
+pub fn SQLiteRawStatement::bind_null(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::bind_null_available() -> Bool
+pub fn SQLiteRawStatement::bind_text(Self, Int32, String) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::bind_text_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] SQLiteRawStatement::cast(T) -> Self?
+pub fn SQLiteRawStatement::clear_bindings(Self) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::clear_bindings_available() -> Bool
+pub fn SQLiteRawStatement::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::close_available() -> Bool
+pub fn SQLiteRawStatement::equal(Self, Self) -> Bool
+pub fn SQLiteRawStatement::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteRawStatement::get_column_blob(Self, Int32) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::get_column_blob_available() -> Bool
+pub fn SQLiteRawStatement::get_column_double(Self, Int32) -> Double raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::get_column_double_available() -> Bool
+pub fn SQLiteRawStatement::get_column_int(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::get_column_int_available() -> Bool
+pub fn SQLiteRawStatement::get_column_length(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::get_column_length_available() -> Bool
+pub fn SQLiteRawStatement::get_column_long(Self, Int32) -> Int64 raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::get_column_long_available() -> Bool
+pub fn SQLiteRawStatement::get_column_name(Self, Int32) -> String raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::get_column_name_available() -> Bool
+pub fn SQLiteRawStatement::get_column_text(Self, Int32) -> String raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::get_column_text_available() -> Bool
+pub fn SQLiteRawStatement::get_column_type(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::get_column_type_available() -> Bool
+pub fn SQLiteRawStatement::get_parameter_index(Self, String) -> Int32 raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::get_parameter_index_available() -> Bool
+pub fn SQLiteRawStatement::get_parameter_name(Self, Int32) -> String? raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::get_parameter_name_available() -> Bool
+pub fn SQLiteRawStatement::hash(Self) -> Int32
+pub fn SQLiteRawStatement::hash_combine(Self, Hasher) -> Unit
+pub fn SQLiteRawStatement::is_open(Self) -> Bool raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::is_open_available() -> Bool
+pub fn SQLiteRawStatement::not_equal(Self, Self) -> Bool
+pub fn SQLiteRawStatement::output(Self, &Logger) -> Unit
+pub fn SQLiteRawStatement::parameter_count(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::parameter_count_available() -> Bool
+pub fn SQLiteRawStatement::read_column_blob(Self, Int32, @JniRuntime.JByteArray, Int32, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::read_column_blob_available() -> Bool
+pub fn SQLiteRawStatement::reset(Self) -> Unit raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::reset_available() -> Bool
+pub fn SQLiteRawStatement::result_column_count(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::result_column_count_available() -> Bool
+pub fn SQLiteRawStatement::static_class_name() -> Bytes?
+pub fn SQLiteRawStatement::step(Self) -> Bool raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::step_available() -> Bool
+pub fn SQLiteRawStatement::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteRawStatement::to_repr(Self) -> @debug.Repr
+pub fn SQLiteRawStatement::to_string(Self) -> String
+pub fn SQLiteRawStatement::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn SQLiteRawStatement::to_string__available() -> Bool
+pub impl Eq for SQLiteRawStatement
+pub impl Hash for SQLiteRawStatement
+pub impl Show for SQLiteRawStatement
+pub impl @debug.Debug for SQLiteRawStatement
+pub impl IsSQLiteRawStatement for SQLiteRawStatement
+pub impl @JavaIo.IsCloseable for SQLiteRawStatement
+pub impl @JavaLang.IsAutoCloseable for SQLiteRawStatement
+pub impl @JavaLang.IsObject for SQLiteRawStatement
+pub impl @JniRuntime.JavaObject for SQLiteRawStatement
+
+pub struct SQLiteReadOnlyDatabaseException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLiteReadOnlyDatabaseException::add_suppressed(Self, T) -> Unit
+pub fn SQLiteReadOnlyDatabaseException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLiteReadOnlyDatabaseException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteReadOnlyDatabaseException::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteReadOnlyDatabaseException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLiteReadOnlyDatabaseException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLiteReadOnlyDatabaseException::as_sq_lite_exception(Self) -> SQLiteException
+pub fn SQLiteReadOnlyDatabaseException::as_sq_lite_read_only_database_exception(Self) -> Self
+pub fn SQLiteReadOnlyDatabaseException::as_sql_exception(Self) -> @AndroidDatabase.SQLException
+pub fn SQLiteReadOnlyDatabaseException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLiteReadOnlyDatabaseException::cast(T) -> Self?
+pub fn SQLiteReadOnlyDatabaseException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLiteReadOnlyDatabaseException::equal(Self, Self) -> Bool
+pub fn SQLiteReadOnlyDatabaseException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLiteReadOnlyDatabaseException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteReadOnlyDatabaseException::hash(Self) -> Int32
+pub fn SQLiteReadOnlyDatabaseException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLiteReadOnlyDatabaseException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLiteReadOnlyDatabaseException::localized_message(Self) -> String?
+pub fn SQLiteReadOnlyDatabaseException::message(Self) -> String?
+pub fn SQLiteReadOnlyDatabaseException::new() -> Self
+pub fn SQLiteReadOnlyDatabaseException::new_string(String) -> Self
+pub fn SQLiteReadOnlyDatabaseException::not_equal(Self, Self) -> Bool
+pub fn SQLiteReadOnlyDatabaseException::output(Self, &Logger) -> Unit
+pub fn SQLiteReadOnlyDatabaseException::print_stack_trace(Self) -> Unit
+pub fn SQLiteReadOnlyDatabaseException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLiteReadOnlyDatabaseException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLiteReadOnlyDatabaseException::static_class_name() -> Bytes?
+pub fn SQLiteReadOnlyDatabaseException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLiteReadOnlyDatabaseException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteReadOnlyDatabaseException::to_repr(Self) -> @debug.Repr
+pub fn SQLiteReadOnlyDatabaseException::to_string(Self) -> String
+pub fn SQLiteReadOnlyDatabaseException::to_string_(Self) -> String
+pub impl Eq for SQLiteReadOnlyDatabaseException
+pub impl Hash for SQLiteReadOnlyDatabaseException
+pub impl Show for SQLiteReadOnlyDatabaseException
+pub impl @debug.Debug for SQLiteReadOnlyDatabaseException
+pub impl @AndroidDatabase.IsSQLException for SQLiteReadOnlyDatabaseException
+pub impl IsSQLiteException for SQLiteReadOnlyDatabaseException
+pub impl IsSQLiteReadOnlyDatabaseException for SQLiteReadOnlyDatabaseException
+pub impl @JavaIo.IsSerializable for SQLiteReadOnlyDatabaseException
+pub impl @JavaLang.IsException for SQLiteReadOnlyDatabaseException
+pub impl @JavaLang.IsObject for SQLiteReadOnlyDatabaseException
+pub impl @JavaLang.IsRuntimeException for SQLiteReadOnlyDatabaseException
+pub impl @JavaLang.IsThrowable for SQLiteReadOnlyDatabaseException
+pub impl @JniRuntime.JavaObject for SQLiteReadOnlyDatabaseException
+
+pub struct SQLiteStatement(@JniRuntime.JObject)
+pub fn SQLiteStatement::acquire_reference(Self) -> Unit
+pub fn SQLiteStatement::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn SQLiteStatement::as_closeable(Self) -> @JavaIo.Closeable
+pub fn SQLiteStatement::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteStatement::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteStatement::as_sq_lite_closable(Self) -> SQLiteClosable
+pub fn SQLiteStatement::as_sq_lite_program(Self) -> SQLiteProgram
+pub fn SQLiteStatement::as_sq_lite_statement(Self) -> Self
+pub fn SQLiteStatement::bind_all_args_as_strings(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn SQLiteStatement::bind_blob(Self, Int32, @JniRuntime.JByteArray) -> Unit
+pub fn SQLiteStatement::bind_double(Self, Int32, Double) -> Unit
+pub fn SQLiteStatement::bind_long(Self, Int32, Int64) -> Unit
+pub fn SQLiteStatement::bind_null(Self, Int32) -> Unit
+pub fn SQLiteStatement::bind_string(Self, Int32, String) -> Unit
+pub fn[T : @JniRuntime.JavaObject] SQLiteStatement::cast(T) -> Self?
+pub fn SQLiteStatement::clear_bindings(Self) -> Unit
+pub fn SQLiteStatement::close(Self) -> Unit
+pub fn SQLiteStatement::equal(Self, Self) -> Bool
+pub fn SQLiteStatement::execute(Self) -> Unit
+pub fn SQLiteStatement::execute_insert(Self) -> Int64
+pub fn SQLiteStatement::execute_update_delete(Self) -> Int32
+pub fn SQLiteStatement::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteStatement::hash(Self) -> Int32
+pub fn SQLiteStatement::hash_combine(Self, Hasher) -> Unit
+pub fn SQLiteStatement::not_equal(Self, Self) -> Bool
+pub fn SQLiteStatement::on_all_references_released(Self) -> Unit
+pub fn SQLiteStatement::on_all_references_released_from_container(Self) -> Unit
+pub fn SQLiteStatement::output(Self, &Logger) -> Unit
+pub fn SQLiteStatement::release_reference(Self) -> Unit
+pub fn SQLiteStatement::release_reference_from_container(Self) -> Unit
+pub fn SQLiteStatement::simple_query_for_blob_file_descriptor(Self) -> @AndroidOs.ParcelFileDescriptor?
+pub fn SQLiteStatement::simple_query_for_long(Self) -> Int64
+pub fn SQLiteStatement::simple_query_for_string(Self) -> String?
+pub fn SQLiteStatement::static_class_name() -> Bytes?
+pub fn SQLiteStatement::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteStatement::to_repr(Self) -> @debug.Repr
+pub fn SQLiteStatement::to_string(Self) -> String
+pub fn SQLiteStatement::to_string_(Self) -> String?
+pub fn SQLiteStatement::unique_id(Self) -> Int32
+pub impl Eq for SQLiteStatement
+pub impl Hash for SQLiteStatement
+pub impl Show for SQLiteStatement
+pub impl @debug.Debug for SQLiteStatement
+pub impl IsSQLiteClosable for SQLiteStatement
+pub impl IsSQLiteProgram for SQLiteStatement
+pub impl IsSQLiteStatement for SQLiteStatement
+pub impl @JavaIo.IsCloseable for SQLiteStatement
+pub impl @JavaLang.IsAutoCloseable for SQLiteStatement
+pub impl @JavaLang.IsObject for SQLiteStatement
+pub impl @JniRuntime.JavaObject for SQLiteStatement
+
+pub struct SQLiteTableLockedException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLiteTableLockedException::add_suppressed(Self, T) -> Unit
+pub fn SQLiteTableLockedException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLiteTableLockedException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteTableLockedException::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteTableLockedException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLiteTableLockedException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLiteTableLockedException::as_sq_lite_exception(Self) -> SQLiteException
+pub fn SQLiteTableLockedException::as_sq_lite_table_locked_exception(Self) -> Self
+pub fn SQLiteTableLockedException::as_sql_exception(Self) -> @AndroidDatabase.SQLException
+pub fn SQLiteTableLockedException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLiteTableLockedException::cast(T) -> Self?
+pub fn SQLiteTableLockedException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLiteTableLockedException::equal(Self, Self) -> Bool
+pub fn SQLiteTableLockedException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLiteTableLockedException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteTableLockedException::hash(Self) -> Int32
+pub fn SQLiteTableLockedException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLiteTableLockedException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLiteTableLockedException::localized_message(Self) -> String?
+pub fn SQLiteTableLockedException::message(Self) -> String?
+pub fn SQLiteTableLockedException::new() -> Self
+pub fn SQLiteTableLockedException::new_string(String) -> Self
+pub fn SQLiteTableLockedException::not_equal(Self, Self) -> Bool
+pub fn SQLiteTableLockedException::output(Self, &Logger) -> Unit
+pub fn SQLiteTableLockedException::print_stack_trace(Self) -> Unit
+pub fn SQLiteTableLockedException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLiteTableLockedException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLiteTableLockedException::static_class_name() -> Bytes?
+pub fn SQLiteTableLockedException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLiteTableLockedException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteTableLockedException::to_repr(Self) -> @debug.Repr
+pub fn SQLiteTableLockedException::to_string(Self) -> String
+pub fn SQLiteTableLockedException::to_string_(Self) -> String
+pub impl Eq for SQLiteTableLockedException
+pub impl Hash for SQLiteTableLockedException
+pub impl Show for SQLiteTableLockedException
+pub impl @debug.Debug for SQLiteTableLockedException
+pub impl @AndroidDatabase.IsSQLException for SQLiteTableLockedException
+pub impl IsSQLiteException for SQLiteTableLockedException
+pub impl IsSQLiteTableLockedException for SQLiteTableLockedException
+pub impl @JavaIo.IsSerializable for SQLiteTableLockedException
+pub impl @JavaLang.IsException for SQLiteTableLockedException
+pub impl @JavaLang.IsObject for SQLiteTableLockedException
+pub impl @JavaLang.IsRuntimeException for SQLiteTableLockedException
+pub impl @JavaLang.IsThrowable for SQLiteTableLockedException
+pub impl @JniRuntime.JavaObject for SQLiteTableLockedException
+
+pub struct SQLiteTransactionListener(@JniRuntime.JObject)
+pub fn SQLiteTransactionListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLiteTransactionListener::as_object(Self) -> @JavaLang.Object
+pub fn SQLiteTransactionListener::as_sq_lite_transaction_listener(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SQLiteTransactionListener::cast(T) -> Self?
+pub fn SQLiteTransactionListener::equal(Self, Self) -> Bool
+pub fn SQLiteTransactionListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLiteTransactionListener::hash(Self) -> Int32
+pub fn SQLiteTransactionListener::hash_combine(Self, Hasher) -> Unit
+pub fn SQLiteTransactionListener::not_equal(Self, Self) -> Bool
+pub fn SQLiteTransactionListener::on_begin(Self) -> Unit
+pub fn SQLiteTransactionListener::on_commit(Self) -> Unit
+pub fn SQLiteTransactionListener::on_rollback(Self) -> Unit
+pub fn SQLiteTransactionListener::output(Self, &Logger) -> Unit
+pub fn SQLiteTransactionListener::static_class_name() -> Bytes?
+pub fn SQLiteTransactionListener::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLiteTransactionListener::to_repr(Self) -> @debug.Repr
+pub fn SQLiteTransactionListener::to_string(Self) -> String
+pub impl Eq for SQLiteTransactionListener
+pub impl Hash for SQLiteTransactionListener
+pub impl Show for SQLiteTransactionListener
+pub impl @debug.Debug for SQLiteTransactionListener
+pub impl IsSQLiteTransactionListener for SQLiteTransactionListener
+pub impl @JavaLang.IsObject for SQLiteTransactionListener
+pub impl @JniRuntime.JavaObject for SQLiteTransactionListener
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SqlValue {
+  Null
+  Int(Int64)
+  Float(Double)
+  Text(String)
+  Blob(Bytes)
+}
+pub fn SqlValue::equal(Self, Self) -> Bool
+pub fn SqlValue::from_bytes_view(BytesView) -> Self
+pub fn SqlValue::not_equal(Self, Self) -> Bool
+pub fn SqlValue::output(Self, &Logger) -> Unit
+pub fn SqlValue::to_repr(Self) -> @debug.Repr
+pub fn SqlValue::to_string(Self) -> String
+pub impl Show for SqlValue
+
+pub struct Statement {
+  // private fields
+}
+pub fn Statement::bind(Self, ArrayView[SqlValue]) -> Unit raise @JniRuntime.JniError
+pub fn Statement::bind_blob_view(Self, Int32, BytesView) -> Unit raise @JniRuntime.JniError
+pub fn Statement::clear_bindings(Self) -> Unit raise @JniRuntime.JniError
+pub fn Statement::close(Self) -> Unit
+pub fn Statement::execute(Self) -> Unit raise @JniRuntime.JniError
+pub fn Statement::execute_insert(Self) -> Int64 raise @JniRuntime.JniError
+pub fn Statement::execute_update_delete(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Statement::from_sqlite_statement(SQLiteStatement) -> Self
+pub fn Statement::query_long(Self) -> Int64 raise @JniRuntime.JniError
+pub fn Statement::query_string(Self) -> String? raise @JniRuntime.JniError
+pub fn Statement::raw(Self) -> SQLiteStatement
+
+// Type aliases
+
+// Traits
+pub(open) trait IsSQLiteAbortException {
+  fn as_sq_lite_abort_exception(Self) -> SQLiteAbortException
+}
+
+pub(open) trait IsSQLiteAccessPermException {
+  fn as_sq_lite_access_perm_exception(Self) -> SQLiteAccessPermException
+}
+
+pub(open) trait IsSQLiteBindOrColumnIndexOutOfRangeException {
+  fn as_sq_lite_bind_or_column_index_out_of_range_exception(Self) -> SQLiteBindOrColumnIndexOutOfRangeException
+}
+
+pub(open) trait IsSQLiteBlobTooBigException {
+  fn as_sq_lite_blob_too_big_exception(Self) -> SQLiteBlobTooBigException
+}
+
+pub(open) trait IsSQLiteCantOpenDatabaseException {
+  fn as_sq_lite_cant_open_database_exception(Self) -> SQLiteCantOpenDatabaseException
+}
+
+pub(open) trait IsSQLiteClosable {
+  fn as_sq_lite_closable(Self) -> SQLiteClosable
+}
+
+pub(open) trait IsSQLiteConstraintException {
+  fn as_sq_lite_constraint_exception(Self) -> SQLiteConstraintException
+}
+
+pub(open) trait IsSQLiteCursor {
+  fn as_sq_lite_cursor(Self) -> SQLiteCursor
+}
+
+pub(open) trait IsSQLiteCursorDriver {
+  fn as_sq_lite_cursor_driver(Self) -> SQLiteCursorDriver
+}
+
+pub(open) trait IsSQLiteDatabase {
+  fn as_sq_lite_database(Self) -> SQLiteDatabase
+}
+
+pub(open) trait IsSQLiteDatabaseCorruptException {
+  fn as_sq_lite_database_corrupt_exception(Self) -> SQLiteDatabaseCorruptException
+}
+
+pub(open) trait IsSQLiteDatabaseLockedException {
+  fn as_sq_lite_database_locked_exception(Self) -> SQLiteDatabaseLockedException
+}
+
+pub(open) trait IsSQLiteDatabase_CursorFactory {
+  fn as_sq_lite_database_cursor_factory(Self) -> SQLiteDatabase_CursorFactory
+}
+
+pub(open) trait IsSQLiteDatabase_OpenParams {
+  fn as_sq_lite_database_open_params(Self) -> SQLiteDatabase_OpenParams
+}
+
+pub(open) trait IsSQLiteDatabase_OpenParams_Builder {
+  fn as_sq_lite_database_open_params_builder(Self) -> SQLiteDatabase_OpenParams_Builder
+}
+
+pub(open) trait IsSQLiteDatatypeMismatchException {
+  fn as_sq_lite_datatype_mismatch_exception(Self) -> SQLiteDatatypeMismatchException
+}
+
+pub(open) trait IsSQLiteDiskIOException {
+  fn as_sq_lite_disk_io_exception(Self) -> SQLiteDiskIOException
+}
+
+pub(open) trait IsSQLiteDoneException {
+  fn as_sq_lite_done_exception(Self) -> SQLiteDoneException
+}
+
+pub(open) trait IsSQLiteException {
+  fn as_sq_lite_exception(Self) -> SQLiteException
+}
+
+pub(open) trait IsSQLiteFullException {
+  fn as_sq_lite_full_exception(Self) -> SQLiteFullException
+}
+
+pub(open) trait IsSQLiteMisuseException {
+  fn as_sq_lite_misuse_exception(Self) -> SQLiteMisuseException
+}
+
+pub(open) trait IsSQLiteOpenHelper {
+  fn as_sq_lite_open_helper(Self) -> SQLiteOpenHelper
+}
+
+pub(open) trait IsSQLiteOutOfMemoryException {
+  fn as_sq_lite_out_of_memory_exception(Self) -> SQLiteOutOfMemoryException
+}
+
+pub(open) trait IsSQLiteProgram {
+  fn as_sq_lite_program(Self) -> SQLiteProgram
+}
+
+pub(open) trait IsSQLiteQuery {
+  fn as_sq_lite_query(Self) -> SQLiteQuery
+}
+
+pub(open) trait IsSQLiteQueryBuilder {
+  fn as_sq_lite_query_builder(Self) -> SQLiteQueryBuilder
+}
+
+pub(open) trait IsSQLiteRawStatement {
+  fn as_sq_lite_raw_statement(Self) -> SQLiteRawStatement
+}
+
+pub(open) trait IsSQLiteReadOnlyDatabaseException {
+  fn as_sq_lite_read_only_database_exception(Self) -> SQLiteReadOnlyDatabaseException
+}
+
+pub(open) trait IsSQLiteStatement {
+  fn as_sq_lite_statement(Self) -> SQLiteStatement
+}
+
+pub(open) trait IsSQLiteTableLockedException {
+  fn as_sq_lite_table_locked_exception(Self) -> SQLiteTableLockedException
+}
+
+pub(open) trait IsSQLiteTransactionListener {
+  fn as_sq_lite_transaction_listener(Self) -> SQLiteTransactionListener
+}

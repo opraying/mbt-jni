@@ -1,0 +1,185 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxNavigationevent"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DirectNavigationEventInput(@JniRuntime.JObject)
+pub fn DirectNavigationEventInput::as_direct_navigation_event_input(Self) -> Self
+pub fn DirectNavigationEventInput::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DirectNavigationEventInput::as_navigation_event_input(Self) -> NavigationEventInput
+pub fn DirectNavigationEventInput::equal(Self, Self) -> Bool
+pub fn DirectNavigationEventInput::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DirectNavigationEventInput::hash(Self) -> Int32
+pub fn DirectNavigationEventInput::hash_combine(Self, Hasher) -> Unit
+pub fn DirectNavigationEventInput::not_equal(Self, Self) -> Bool
+pub fn DirectNavigationEventInput::output(Self, &Logger) -> Unit
+pub fn DirectNavigationEventInput::static_class_name() -> Bytes?
+pub fn DirectNavigationEventInput::tap(Self, (Self) -> Unit) -> Self
+pub fn DirectNavigationEventInput::to_repr(Self) -> @debug.Repr
+pub fn DirectNavigationEventInput::to_string(Self) -> String
+pub impl Eq for DirectNavigationEventInput
+pub impl Hash for DirectNavigationEventInput
+pub impl Show for DirectNavigationEventInput
+pub impl @debug.Debug for DirectNavigationEventInput
+pub impl IsDirectNavigationEventInput for DirectNavigationEventInput
+pub impl IsNavigationEventInput for DirectNavigationEventInput
+pub impl @JniRuntime.JavaObject for DirectNavigationEventInput
+
+pub struct NavigationEvent(@JniRuntime.JObject)
+pub fn NavigationEvent::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NavigationEvent::as_navigation_event(Self) -> Self
+pub fn NavigationEvent::equal(Self, Self) -> Bool
+pub fn NavigationEvent::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NavigationEvent::hash(Self) -> Int32
+pub fn NavigationEvent::hash_combine(Self, Hasher) -> Unit
+pub fn NavigationEvent::not_equal(Self, Self) -> Bool
+pub fn NavigationEvent::output(Self, &Logger) -> Unit
+pub fn NavigationEvent::static_class_name() -> Bytes?
+pub fn NavigationEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn NavigationEvent::to_repr(Self) -> @debug.Repr
+pub fn NavigationEvent::to_string(Self) -> String
+pub impl Eq for NavigationEvent
+pub impl Hash for NavigationEvent
+pub impl Show for NavigationEvent
+pub impl @debug.Debug for NavigationEvent
+pub impl IsNavigationEvent for NavigationEvent
+pub impl @JniRuntime.JavaObject for NavigationEvent
+
+pub struct NavigationEventDispatcher(@JniRuntime.JObject)
+pub fn NavigationEventDispatcher::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NavigationEventDispatcher::as_navigation_event_dispatcher(Self) -> Self
+pub fn NavigationEventDispatcher::equal(Self, Self) -> Bool
+pub fn NavigationEventDispatcher::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NavigationEventDispatcher::hash(Self) -> Int32
+pub fn NavigationEventDispatcher::hash_combine(Self, Hasher) -> Unit
+pub fn NavigationEventDispatcher::not_equal(Self, Self) -> Bool
+pub fn NavigationEventDispatcher::output(Self, &Logger) -> Unit
+pub fn NavigationEventDispatcher::static_class_name() -> Bytes?
+pub fn NavigationEventDispatcher::tap(Self, (Self) -> Unit) -> Self
+pub fn NavigationEventDispatcher::to_repr(Self) -> @debug.Repr
+pub fn NavigationEventDispatcher::to_string(Self) -> String
+pub impl Eq for NavigationEventDispatcher
+pub impl Hash for NavigationEventDispatcher
+pub impl Show for NavigationEventDispatcher
+pub impl @debug.Debug for NavigationEventDispatcher
+pub impl IsNavigationEventDispatcher for NavigationEventDispatcher
+pub impl @JniRuntime.JavaObject for NavigationEventDispatcher
+
+pub struct NavigationEventDispatcherOwner(@JniRuntime.JObject)
+pub fn NavigationEventDispatcherOwner::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NavigationEventDispatcherOwner::as_navigation_event_dispatcher_owner(Self) -> Self
+pub fn NavigationEventDispatcherOwner::equal(Self, Self) -> Bool
+pub fn NavigationEventDispatcherOwner::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NavigationEventDispatcherOwner::hash(Self) -> Int32
+pub fn NavigationEventDispatcherOwner::hash_combine(Self, Hasher) -> Unit
+pub fn NavigationEventDispatcherOwner::not_equal(Self, Self) -> Bool
+pub fn NavigationEventDispatcherOwner::output(Self, &Logger) -> Unit
+pub fn NavigationEventDispatcherOwner::static_class_name() -> Bytes?
+pub fn NavigationEventDispatcherOwner::tap(Self, (Self) -> Unit) -> Self
+pub fn NavigationEventDispatcherOwner::to_repr(Self) -> @debug.Repr
+pub fn NavigationEventDispatcherOwner::to_string(Self) -> String
+pub impl Eq for NavigationEventDispatcherOwner
+pub impl Hash for NavigationEventDispatcherOwner
+pub impl Show for NavigationEventDispatcherOwner
+pub impl @debug.Debug for NavigationEventDispatcherOwner
+pub impl IsNavigationEventDispatcherOwner for NavigationEventDispatcherOwner
+pub impl @JniRuntime.JavaObject for NavigationEventDispatcherOwner
+
+pub struct NavigationEventHandler[T](@JniRuntime.JObject)
+pub fn[T] NavigationEventHandler::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] NavigationEventHandler::as_navigation_event_handler(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] NavigationEventHandler::equal(Self[T], Self[T]) -> Bool
+pub fn[T] NavigationEventHandler::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] NavigationEventHandler::hash(Self[T]) -> Int32
+pub fn[T] NavigationEventHandler::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] NavigationEventHandler::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] NavigationEventHandler::output(Self[T], &Logger) -> Unit
+pub fn[T] NavigationEventHandler::static_class_name() -> Bytes?
+pub fn[T] NavigationEventHandler::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] NavigationEventHandler::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] NavigationEventHandler::to_string(Self[T]) -> String
+pub impl[T] Eq for NavigationEventHandler[T]
+pub impl[T] Hash for NavigationEventHandler[T]
+pub impl[T] Show for NavigationEventHandler[T]
+pub impl[T] @debug.Debug for NavigationEventHandler[T]
+pub impl[T] IsNavigationEventHandler for NavigationEventHandler[T]
+pub impl[T] @JniRuntime.JavaObject for NavigationEventHandler[T]
+
+pub struct NavigationEventInfo(@JniRuntime.JObject)
+pub fn NavigationEventInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NavigationEventInfo::as_navigation_event_info(Self) -> Self
+pub fn NavigationEventInfo::equal(Self, Self) -> Bool
+pub fn NavigationEventInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NavigationEventInfo::hash(Self) -> Int32
+pub fn NavigationEventInfo::hash_combine(Self, Hasher) -> Unit
+pub fn NavigationEventInfo::not_equal(Self, Self) -> Bool
+pub fn NavigationEventInfo::output(Self, &Logger) -> Unit
+pub fn NavigationEventInfo::static_class_name() -> Bytes?
+pub fn NavigationEventInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn NavigationEventInfo::to_repr(Self) -> @debug.Repr
+pub fn NavigationEventInfo::to_string(Self) -> String
+pub impl Eq for NavigationEventInfo
+pub impl Hash for NavigationEventInfo
+pub impl Show for NavigationEventInfo
+pub impl @debug.Debug for NavigationEventInfo
+pub impl IsNavigationEventInfo for NavigationEventInfo
+pub impl @JniRuntime.JavaObject for NavigationEventInfo
+
+pub struct NavigationEventInput(@JniRuntime.JObject)
+pub fn NavigationEventInput::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NavigationEventInput::as_navigation_event_input(Self) -> Self
+pub fn NavigationEventInput::equal(Self, Self) -> Bool
+pub fn NavigationEventInput::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NavigationEventInput::hash(Self) -> Int32
+pub fn NavigationEventInput::hash_combine(Self, Hasher) -> Unit
+pub fn NavigationEventInput::not_equal(Self, Self) -> Bool
+pub fn NavigationEventInput::output(Self, &Logger) -> Unit
+pub fn NavigationEventInput::static_class_name() -> Bytes?
+pub fn NavigationEventInput::tap(Self, (Self) -> Unit) -> Self
+pub fn NavigationEventInput::to_repr(Self) -> @debug.Repr
+pub fn NavigationEventInput::to_string(Self) -> String
+pub impl Eq for NavigationEventInput
+pub impl Hash for NavigationEventInput
+pub impl Show for NavigationEventInput
+pub impl @debug.Debug for NavigationEventInput
+pub impl IsNavigationEventInput for NavigationEventInput
+pub impl @JniRuntime.JavaObject for NavigationEventInput
+
+// Type aliases
+
+// Traits
+pub(open) trait IsDirectNavigationEventInput {
+  fn as_direct_navigation_event_input(Self) -> DirectNavigationEventInput
+}
+
+pub(open) trait IsNavigationEvent {
+  fn as_navigation_event(Self) -> NavigationEvent
+}
+
+pub(open) trait IsNavigationEventDispatcher {
+  fn as_navigation_event_dispatcher(Self) -> NavigationEventDispatcher
+}
+
+pub(open) trait IsNavigationEventDispatcherOwner {
+  fn as_navigation_event_dispatcher_owner(Self) -> NavigationEventDispatcherOwner
+}
+
+pub(open) trait IsNavigationEventHandler {
+  fn as_navigation_event_handler(Self) -> NavigationEventHandler[@JniRuntime.JObject]
+}
+
+pub(open) trait IsNavigationEventInfo {
+  fn as_navigation_event_info(Self) -> NavigationEventInfo
+}
+
+pub(open) trait IsNavigationEventInput {
+  fn as_navigation_event_input(Self) -> NavigationEventInput
+}

@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JniEncode"
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub enum JType {
+  Boolean
+  Byte
+  Char
+  Short
+  Int
+  Long
+  Float
+  Double
+  Void
+  Object(String)
+  Array(JType)
+}
+pub fn JType::equal(Self, Self) -> Bool
+pub fn JType::not_equal(Self, Self) -> Bool
+pub fn JType::parse(String) -> Result[Self, String]
+
+#derive(Eq)
+pub struct MethodDesc {
+  args : Array[JType]
+  ret : JType
+}
+pub fn MethodDesc::equal(Self, Self) -> Bool
+pub fn MethodDesc::not_equal(Self, Self) -> Bool
+pub fn MethodDesc::parse(String) -> Result[Self, String]
+
+// Type aliases
+
+// Traits

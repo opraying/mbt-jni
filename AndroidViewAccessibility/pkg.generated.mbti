@@ -1,0 +1,1586 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidViewAccessibility"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidAccessibilityservice",
+  "opraying/jni/AndroidContentPm",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/AndroidView",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaTime",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const AccessibilityEvent_CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION : Int32 = 4
+
+pub const AccessibilityEvent_CONTENT_CHANGE_TYPE_CONTENT_INVALID : Int32 = 1024
+
+pub const AccessibilityEvent_CONTENT_CHANGE_TYPE_DRAG_CANCELLED : Int32 = 512
+
+pub const AccessibilityEvent_CONTENT_CHANGE_TYPE_DRAG_DROPPED : Int32 = 256
+
+pub const AccessibilityEvent_CONTENT_CHANGE_TYPE_DRAG_STARTED : Int32 = 128
+
+pub const AccessibilityEvent_CONTENT_CHANGE_TYPE_ENABLED : Int32 = 4096
+
+pub const AccessibilityEvent_CONTENT_CHANGE_TYPE_ERROR : Int32 = 2048
+
+pub const AccessibilityEvent_CONTENT_CHANGE_TYPE_PANE_APPEARED : Int32 = 16
+
+pub const AccessibilityEvent_CONTENT_CHANGE_TYPE_PANE_DISAPPEARED : Int32 = 32
+
+pub const AccessibilityEvent_CONTENT_CHANGE_TYPE_PANE_TITLE : Int32 = 8
+
+pub const AccessibilityEvent_CONTENT_CHANGE_TYPE_STATE_DESCRIPTION : Int32 = 64
+
+pub const AccessibilityEvent_CONTENT_CHANGE_TYPE_SUBTREE : Int32 = 1
+
+pub const AccessibilityEvent_CONTENT_CHANGE_TYPE_TEXT : Int32 = 2
+
+pub const AccessibilityEvent_CONTENT_CHANGE_TYPE_UNDEFINED : Int32 = 0
+
+pub const AccessibilityEvent_INVALID_POSITION : Int32 = -1
+
+pub const AccessibilityEvent_MAX_TEXT_LENGTH : Int32 = 500
+
+pub const AccessibilityEvent_SPEECH_STATE_LISTENING_END : Int32 = 8
+
+pub const AccessibilityEvent_SPEECH_STATE_LISTENING_START : Int32 = 4
+
+pub const AccessibilityEvent_SPEECH_STATE_SPEAKING_END : Int32 = 2
+
+pub const AccessibilityEvent_SPEECH_STATE_SPEAKING_START : Int32 = 1
+
+pub const AccessibilityEvent_TYPES_ALL_MASK : Int32 = -1
+
+pub const AccessibilityEvent_TYPE_ANNOUNCEMENT : Int32 = 16384
+
+pub const AccessibilityEvent_TYPE_ASSIST_READING_CONTEXT : Int32 = 16777216
+
+pub const AccessibilityEvent_TYPE_GESTURE_DETECTION_END : Int32 = 524288
+
+pub const AccessibilityEvent_TYPE_GESTURE_DETECTION_START : Int32 = 262144
+
+pub const AccessibilityEvent_TYPE_NOTIFICATION_STATE_CHANGED : Int32 = 64
+
+pub const AccessibilityEvent_TYPE_SPEECH_STATE_CHANGE : Int32 = 33554432
+
+pub const AccessibilityEvent_TYPE_TOUCH_EXPLORATION_GESTURE_END : Int32 = 1024
+
+pub const AccessibilityEvent_TYPE_TOUCH_EXPLORATION_GESTURE_START : Int32 = 512
+
+pub const AccessibilityEvent_TYPE_TOUCH_INTERACTION_END : Int32 = 2097152
+
+pub const AccessibilityEvent_TYPE_TOUCH_INTERACTION_START : Int32 = 1048576
+
+pub const AccessibilityEvent_TYPE_VIEW_ACCESSIBILITY_FOCUSED : Int32 = 32768
+
+pub const AccessibilityEvent_TYPE_VIEW_ACCESSIBILITY_FOCUS_CLEARED : Int32 = 65536
+
+pub const AccessibilityEvent_TYPE_VIEW_CLICKED : Int32 = 1
+
+pub const AccessibilityEvent_TYPE_VIEW_CONTEXT_CLICKED : Int32 = 8388608
+
+pub const AccessibilityEvent_TYPE_VIEW_FOCUSED : Int32 = 8
+
+pub const AccessibilityEvent_TYPE_VIEW_HOVER_ENTER : Int32 = 128
+
+pub const AccessibilityEvent_TYPE_VIEW_HOVER_EXIT : Int32 = 256
+
+pub const AccessibilityEvent_TYPE_VIEW_LONG_CLICKED : Int32 = 2
+
+pub const AccessibilityEvent_TYPE_VIEW_SCROLLED : Int32 = 4096
+
+pub const AccessibilityEvent_TYPE_VIEW_SELECTED : Int32 = 4
+
+pub const AccessibilityEvent_TYPE_VIEW_TARGETED_BY_SCROLL : Int32 = 67108864
+
+pub const AccessibilityEvent_TYPE_VIEW_TEXT_CHANGED : Int32 = 16
+
+pub const AccessibilityEvent_TYPE_VIEW_TEXT_SELECTION_CHANGED : Int32 = 8192
+
+pub const AccessibilityEvent_TYPE_VIEW_TEXT_TRAVERSED_AT_MOVEMENT_GRANULARITY : Int32 = 131072
+
+pub const AccessibilityEvent_TYPE_WINDOWS_CHANGED : Int32 = 4194304
+
+pub const AccessibilityEvent_TYPE_WINDOW_CONTENT_CHANGED : Int32 = 2048
+
+pub const AccessibilityEvent_TYPE_WINDOW_STATE_CHANGED : Int32 = 32
+
+pub const AccessibilityEvent_WINDOWS_CHANGE_ACCESSIBILITY_FOCUSED : Int32 = 128
+
+pub const AccessibilityEvent_WINDOWS_CHANGE_ACTIVE : Int32 = 32
+
+pub const AccessibilityEvent_WINDOWS_CHANGE_ADDED : Int32 = 1
+
+pub const AccessibilityEvent_WINDOWS_CHANGE_BOUNDS : Int32 = 8
+
+pub const AccessibilityEvent_WINDOWS_CHANGE_CHILDREN : Int32 = 512
+
+pub const AccessibilityEvent_WINDOWS_CHANGE_FOCUSED : Int32 = 64
+
+pub const AccessibilityEvent_WINDOWS_CHANGE_LAYER : Int32 = 16
+
+pub const AccessibilityEvent_WINDOWS_CHANGE_PARENT : Int32 = 256
+
+pub const AccessibilityEvent_WINDOWS_CHANGE_PIP : Int32 = 1024
+
+pub const AccessibilityEvent_WINDOWS_CHANGE_REMOVED : Int32 = 2
+
+pub const AccessibilityEvent_WINDOWS_CHANGE_TITLE : Int32 = 4
+
+pub const AccessibilityManager_FLAG_CONTENT_CONTROLS : Int32 = 4
+
+pub const AccessibilityManager_FLAG_CONTENT_ICONS : Int32 = 1
+
+pub const AccessibilityManager_FLAG_CONTENT_TEXT : Int32 = 2
+
+pub const AccessibilityNodeInfo_ACTION_ACCESSIBILITY_FOCUS : Int32 = 64
+
+pub const AccessibilityNodeInfo_ACTION_ARGUMENT_COLUMN_INT : String = "android.view.accessibility.action.ARGUMENT_COLUMN_INT"
+
+pub const AccessibilityNodeInfo_ACTION_ARGUMENT_DIRECTION_INT : String = "android.view.accessibility.action.ARGUMENT_DIRECTION_INT"
+
+pub const AccessibilityNodeInfo_ACTION_ARGUMENT_EXTEND_SELECTION_BOOLEAN : String = "ACTION_ARGUMENT_EXTEND_SELECTION_BOOLEAN"
+
+pub const AccessibilityNodeInfo_ACTION_ARGUMENT_HTML_ELEMENT_STRING : String = "ACTION_ARGUMENT_HTML_ELEMENT_STRING"
+
+pub const AccessibilityNodeInfo_ACTION_ARGUMENT_MOVEMENT_GRANULARITY_INT : String = "ACTION_ARGUMENT_MOVEMENT_GRANULARITY_INT"
+
+pub const AccessibilityNodeInfo_ACTION_ARGUMENT_MOVE_WINDOW_X : String = "ACTION_ARGUMENT_MOVE_WINDOW_X"
+
+pub const AccessibilityNodeInfo_ACTION_ARGUMENT_MOVE_WINDOW_Y : String = "ACTION_ARGUMENT_MOVE_WINDOW_Y"
+
+pub const AccessibilityNodeInfo_ACTION_ARGUMENT_PRESS_AND_HOLD_DURATION_MILLIS_INT : String = "android.view.accessibility.action.ARGUMENT_PRESS_AND_HOLD_DURATION_MILLIS_INT"
+
+pub const AccessibilityNodeInfo_ACTION_ARGUMENT_PROGRESS_VALUE : String = "android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"
+
+pub const AccessibilityNodeInfo_ACTION_ARGUMENT_ROW_INT : String = "android.view.accessibility.action.ARGUMENT_ROW_INT"
+
+pub const AccessibilityNodeInfo_ACTION_ARGUMENT_SCROLL_AMOUNT_FLOAT : String = "android.view.accessibility.action.ARGUMENT_SCROLL_AMOUNT_FLOAT"
+
+pub const AccessibilityNodeInfo_ACTION_ARGUMENT_SELECTION_END_INT : String = "ACTION_ARGUMENT_SELECTION_END_INT"
+
+pub const AccessibilityNodeInfo_ACTION_ARGUMENT_SELECTION_START_INT : String = "ACTION_ARGUMENT_SELECTION_START_INT"
+
+pub const AccessibilityNodeInfo_ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE : String = "ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE"
+
+pub const AccessibilityNodeInfo_ACTION_CLEAR_ACCESSIBILITY_FOCUS : Int32 = 128
+
+pub const AccessibilityNodeInfo_ACTION_CLEAR_FOCUS : Int32 = 2
+
+pub const AccessibilityNodeInfo_ACTION_CLEAR_SELECTION : Int32 = 8
+
+pub const AccessibilityNodeInfo_ACTION_CLICK : Int32 = 16
+
+pub const AccessibilityNodeInfo_ACTION_COLLAPSE : Int32 = 524288
+
+pub const AccessibilityNodeInfo_ACTION_COPY : Int32 = 16384
+
+pub const AccessibilityNodeInfo_ACTION_CUT : Int32 = 65536
+
+pub const AccessibilityNodeInfo_ACTION_DISMISS : Int32 = 1048576
+
+pub const AccessibilityNodeInfo_ACTION_EXPAND : Int32 = 262144
+
+pub const AccessibilityNodeInfo_ACTION_FOCUS : Int32 = 1
+
+pub const AccessibilityNodeInfo_ACTION_LONG_CLICK : Int32 = 32
+
+pub const AccessibilityNodeInfo_ACTION_NEXT_AT_MOVEMENT_GRANULARITY : Int32 = 256
+
+pub const AccessibilityNodeInfo_ACTION_NEXT_HTML_ELEMENT : Int32 = 1024
+
+pub const AccessibilityNodeInfo_ACTION_PASTE : Int32 = 32768
+
+pub const AccessibilityNodeInfo_ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY : Int32 = 512
+
+pub const AccessibilityNodeInfo_ACTION_PREVIOUS_HTML_ELEMENT : Int32 = 2048
+
+pub const AccessibilityNodeInfo_ACTION_SCROLL_BACKWARD : Int32 = 8192
+
+pub const AccessibilityNodeInfo_ACTION_SCROLL_FORWARD : Int32 = 4096
+
+pub const AccessibilityNodeInfo_ACTION_SELECT : Int32 = 4
+
+pub const AccessibilityNodeInfo_ACTION_SET_SELECTION : Int32 = 131072
+
+pub const AccessibilityNodeInfo_ACTION_SET_TEXT : Int32 = 2097152
+
+pub const AccessibilityNodeInfo_CollectionInfo_SELECTION_MODE_MULTIPLE : Int32 = 2
+
+pub const AccessibilityNodeInfo_CollectionInfo_SELECTION_MODE_NONE : Int32 = 0
+
+pub const AccessibilityNodeInfo_CollectionInfo_SELECTION_MODE_SINGLE : Int32 = 1
+
+pub const AccessibilityNodeInfo_CollectionInfo_UNDEFINED : Int32 = -1
+
+pub const AccessibilityNodeInfo_EXTRA_DATA_RENDERING_INFO_KEY : String = "android.view.accessibility.extra.DATA_RENDERING_INFO_KEY"
+
+pub const AccessibilityNodeInfo_EXTRA_DATA_TEXT_CHARACTER_LOCATION_ARG_LENGTH : String = "android.view.accessibility.extra.DATA_TEXT_CHARACTER_LOCATION_ARG_LENGTH"
+
+pub const AccessibilityNodeInfo_EXTRA_DATA_TEXT_CHARACTER_LOCATION_ARG_MAX_LENGTH : Int32 = 20000
+
+pub const AccessibilityNodeInfo_EXTRA_DATA_TEXT_CHARACTER_LOCATION_ARG_START_INDEX : String = "android.view.accessibility.extra.DATA_TEXT_CHARACTER_LOCATION_ARG_START_INDEX"
+
+pub const AccessibilityNodeInfo_EXTRA_DATA_TEXT_CHARACTER_LOCATION_KEY : String = "android.view.accessibility.extra.DATA_TEXT_CHARACTER_LOCATION_KEY"
+
+pub const AccessibilityNodeInfo_FLAG_PREFETCH_ANCESTORS : Int32 = 1
+
+pub const AccessibilityNodeInfo_FLAG_PREFETCH_DESCENDANTS_BREADTH_FIRST : Int32 = 16
+
+pub const AccessibilityNodeInfo_FLAG_PREFETCH_DESCENDANTS_DEPTH_FIRST : Int32 = 8
+
+pub const AccessibilityNodeInfo_FLAG_PREFETCH_DESCENDANTS_HYBRID : Int32 = 4
+
+pub const AccessibilityNodeInfo_FLAG_PREFETCH_SIBLINGS : Int32 = 2
+
+pub const AccessibilityNodeInfo_FLAG_PREFETCH_UNINTERRUPTIBLE : Int32 = 32
+
+pub const AccessibilityNodeInfo_FOCUS_ACCESSIBILITY : Int32 = 2
+
+pub const AccessibilityNodeInfo_FOCUS_INPUT : Int32 = 1
+
+pub const AccessibilityNodeInfo_MAX_NUMBER_OF_PREFETCHED_NODES : Int32 = 50
+
+pub const AccessibilityNodeInfo_MOVEMENT_GRANULARITY_CHARACTER : Int32 = 1
+
+pub const AccessibilityNodeInfo_MOVEMENT_GRANULARITY_LINE : Int32 = 4
+
+pub const AccessibilityNodeInfo_MOVEMENT_GRANULARITY_PAGE : Int32 = 16
+
+pub const AccessibilityNodeInfo_MOVEMENT_GRANULARITY_PARAGRAPH : Int32 = 8
+
+pub const AccessibilityNodeInfo_MOVEMENT_GRANULARITY_WORD : Int32 = 2
+
+pub const AccessibilityNodeInfo_RangeInfo_RANGE_TYPE_FLOAT : Int32 = 1
+
+pub const AccessibilityNodeInfo_RangeInfo_RANGE_TYPE_INT : Int32 = 0
+
+pub const AccessibilityNodeInfo_RangeInfo_RANGE_TYPE_PERCENT : Int32 = 2
+
+pub const AccessibilityNodeProvider_HOST_VIEW_ID : Int32 = -1
+
+pub const AccessibilityRequestPreparer_REQUEST_TYPE_EXTRA_DATA : Int32 = 1
+
+pub const AccessibilityWindowInfo_TYPE_ACCESSIBILITY_OVERLAY : Int32 = 4
+
+pub const AccessibilityWindowInfo_TYPE_APPLICATION : Int32 = 1
+
+pub const AccessibilityWindowInfo_TYPE_INPUT_METHOD : Int32 = 2
+
+pub const AccessibilityWindowInfo_TYPE_MAGNIFICATION_OVERLAY : Int32 = 6
+
+pub const AccessibilityWindowInfo_TYPE_SPLIT_SCREEN_DIVIDER : Int32 = 5
+
+pub const AccessibilityWindowInfo_TYPE_SYSTEM : Int32 = 3
+
+pub const CaptioningManager_CaptionStyle_EDGE_TYPE_DEPRESSED : Int32 = 4
+
+pub const CaptioningManager_CaptionStyle_EDGE_TYPE_DROP_SHADOW : Int32 = 2
+
+pub const CaptioningManager_CaptionStyle_EDGE_TYPE_NONE : Int32 = 0
+
+pub const CaptioningManager_CaptionStyle_EDGE_TYPE_OUTLINE : Int32 = 1
+
+pub const CaptioningManager_CaptionStyle_EDGE_TYPE_RAISED : Int32 = 3
+
+pub const CaptioningManager_CaptionStyle_EDGE_TYPE_UNSPECIFIED : Int32 = -1
+
+// Errors
+
+// Types and methods
+pub struct AccessibilityEvent(@JniRuntime.JObject)
+pub fn AccessibilityEvent::action(Self) -> Int32
+pub fn AccessibilityEvent::added_count(Self) -> Int32
+pub fn[T : IsAccessibilityRecord] AccessibilityEvent::append_record(Self, T) -> Unit
+pub fn AccessibilityEvent::as_accessibility_event(Self) -> Self
+pub fn AccessibilityEvent::as_accessibility_record(Self) -> AccessibilityRecord
+pub fn AccessibilityEvent::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityEvent::as_object(Self) -> @JavaLang.Object
+pub fn AccessibilityEvent::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn AccessibilityEvent::before_text(Self) -> @JavaLang.CharSequence?
+pub fn[T : @JniRuntime.JavaObject] AccessibilityEvent::cast(T) -> Self?
+pub fn AccessibilityEvent::class_name(Self) -> @JavaLang.CharSequence?
+pub fn AccessibilityEvent::content_change_types(Self) -> Int32
+pub fn AccessibilityEvent::content_description(Self) -> @JavaLang.CharSequence?
+pub fn AccessibilityEvent::current_item_index(Self) -> Int32
+pub fn AccessibilityEvent::describe_contents(Self) -> Int32
+pub fn AccessibilityEvent::display_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityEvent::equal(Self, Self) -> Bool
+pub fn AccessibilityEvent::event_time(Self) -> Int64
+pub fn AccessibilityEvent::event_type(Self) -> Int32
+pub fn AccessibilityEvent::event_type_to_string(Int32) -> String?
+pub fn AccessibilityEvent::from_index(Self) -> Int32
+pub fn AccessibilityEvent::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityEvent::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn AccessibilityEvent::get_record(Self, Int32) -> AccessibilityRecord?
+pub fn AccessibilityEvent::get_source(Self, Int32) -> AccessibilityNodeInfo? raise @JniRuntime.JniError
+pub fn AccessibilityEvent::hash(Self) -> Int32
+pub fn AccessibilityEvent::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidOs.IsParcel] AccessibilityEvent::init_from_parcel(Self, T) -> Unit
+pub fn AccessibilityEvent::is_accessibility_data_sensitive(Self) -> Bool raise @JniRuntime.JniError
+pub fn AccessibilityEvent::is_accessibility_data_sensitive_available() -> Bool
+pub fn AccessibilityEvent::is_checked(Self) -> Bool
+pub fn AccessibilityEvent::is_enabled(Self) -> Bool
+pub fn AccessibilityEvent::is_full_screen(Self) -> Bool
+pub fn AccessibilityEvent::is_password(Self) -> Bool
+pub fn AccessibilityEvent::is_scrollable(Self) -> Bool
+pub fn AccessibilityEvent::item_count(Self) -> Int32
+pub fn AccessibilityEvent::max_scroll_x(Self) -> Int32
+pub fn AccessibilityEvent::max_scroll_y(Self) -> Int32
+pub fn AccessibilityEvent::movement_granularity(Self) -> Int32
+pub fn AccessibilityEvent::new() -> Self raise @JniRuntime.JniError
+pub fn[T : IsAccessibilityEvent] AccessibilityEvent::new_accessibility_event(T) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityEvent::new_accessibility_event_available() -> Bool
+pub fn AccessibilityEvent::new_available() -> Bool
+pub fn AccessibilityEvent::new_int(Int32) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityEvent::new_int_available() -> Bool
+pub fn AccessibilityEvent::not_equal(Self, Self) -> Bool
+pub fn AccessibilityEvent::obtain() -> Self?
+pub fn[T : IsAccessibilityEvent] AccessibilityEvent::obtain_accessibility_event(T) -> Self?
+pub fn AccessibilityEvent::obtain_int(Int32) -> Self?
+pub fn AccessibilityEvent::output(Self, &Logger) -> Unit
+pub fn AccessibilityEvent::package_name(Self) -> @JavaLang.CharSequence?
+pub fn AccessibilityEvent::parcelable_data(Self) -> @AndroidOs.Parcelable?
+pub fn AccessibilityEvent::record_count(Self) -> Int32
+pub fn AccessibilityEvent::recycle(Self) -> Unit
+pub fn AccessibilityEvent::removed_count(Self) -> Int32
+pub fn AccessibilityEvent::scroll_delta_x(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityEvent::scroll_delta_y(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityEvent::scroll_x(Self) -> Int32
+pub fn AccessibilityEvent::scroll_y(Self) -> Int32
+pub fn AccessibilityEvent::set_accessibility_data_sensitive(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityEvent::set_accessibility_data_sensitive_available() -> Bool
+pub fn AccessibilityEvent::set_action(Self, Int32) -> Unit
+pub fn AccessibilityEvent::set_added_count(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityEvent::set_before_text(Self, T) -> Unit
+pub fn AccessibilityEvent::set_checked(Self, Bool) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityEvent::set_class_name(Self, T) -> Unit
+pub fn AccessibilityEvent::set_content_change_types(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityEvent::set_content_description(Self, T) -> Unit
+pub fn AccessibilityEvent::set_current_item_index(Self, Int32) -> Unit
+pub fn AccessibilityEvent::set_enabled(Self, Bool) -> Unit
+pub fn AccessibilityEvent::set_event_time(Self, Int64) -> Unit
+pub fn AccessibilityEvent::set_event_type(Self, Int32) -> Unit
+pub fn AccessibilityEvent::set_from_index(Self, Int32) -> Unit
+pub fn AccessibilityEvent::set_full_screen(Self, Bool) -> Unit
+pub fn AccessibilityEvent::set_item_count(Self, Int32) -> Unit
+pub fn AccessibilityEvent::set_max_scroll_x(Self, Int32) -> Unit
+pub fn AccessibilityEvent::set_max_scroll_y(Self, Int32) -> Unit
+pub fn AccessibilityEvent::set_movement_granularity(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityEvent::set_package_name(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsParcelable] AccessibilityEvent::set_parcelable_data(Self, T?) -> Unit
+pub fn AccessibilityEvent::set_password(Self, Bool) -> Unit
+pub fn AccessibilityEvent::set_removed_count(Self, Int32) -> Unit
+pub fn AccessibilityEvent::set_scroll_delta_x(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityEvent::set_scroll_delta_y(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityEvent::set_scroll_x(Self, Int32) -> Unit
+pub fn AccessibilityEvent::set_scroll_y(Self, Int32) -> Unit
+pub fn AccessibilityEvent::set_scrollable(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityEvent::set_source(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityEvent::set_source_int(Self, T?, Int32) -> Unit
+pub fn AccessibilityEvent::set_speech_state_change_types(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityEvent::set_speech_state_change_types_available() -> Bool
+pub fn AccessibilityEvent::set_to_index(Self, Int32) -> Unit
+pub fn AccessibilityEvent::source(Self) -> AccessibilityNodeInfo?
+pub fn AccessibilityEvent::speech_state_change_types(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityEvent::speech_state_change_types_available() -> Bool
+pub fn AccessibilityEvent::static_class_name() -> Bytes?
+pub fn AccessibilityEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityEvent::text(Self) -> @JavaUtil.List[@JavaLang.CharSequence]
+pub fn AccessibilityEvent::to_index(Self) -> Int32
+pub fn AccessibilityEvent::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityEvent::to_string(Self) -> String
+pub fn AccessibilityEvent::to_string_(Self) -> String?
+pub fn AccessibilityEvent::window_changes(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityEvent::window_changes_available() -> Bool
+pub fn AccessibilityEvent::window_id(Self) -> Int32
+pub fn[T : @AndroidOs.IsParcel] AccessibilityEvent::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for AccessibilityEvent
+pub impl Hash for AccessibilityEvent
+pub impl Show for AccessibilityEvent
+pub impl @debug.Debug for AccessibilityEvent
+pub impl @AndroidOs.IsParcelable for AccessibilityEvent
+pub impl IsAccessibilityEvent for AccessibilityEvent
+pub impl IsAccessibilityRecord for AccessibilityEvent
+pub impl @JavaLang.IsObject for AccessibilityEvent
+pub impl @JniRuntime.JavaObject for AccessibilityEvent
+
+pub struct AccessibilityEventSource(@JniRuntime.JObject)
+pub fn AccessibilityEventSource::as_accessibility_event_source(Self) -> Self
+pub fn AccessibilityEventSource::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityEventSource::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AccessibilityEventSource::cast(T) -> Self?
+pub fn AccessibilityEventSource::equal(Self, Self) -> Bool
+pub fn AccessibilityEventSource::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityEventSource::hash(Self) -> Int32
+pub fn AccessibilityEventSource::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityEventSource::not_equal(Self, Self) -> Bool
+pub fn AccessibilityEventSource::output(Self, &Logger) -> Unit
+pub fn AccessibilityEventSource::send_accessibility_event(Self, Int32) -> Unit
+pub fn[T : IsAccessibilityEvent] AccessibilityEventSource::send_accessibility_event_unchecked(Self, T) -> Unit
+pub fn AccessibilityEventSource::static_class_name() -> Bytes?
+pub fn AccessibilityEventSource::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityEventSource::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityEventSource::to_string(Self) -> String
+pub impl Eq for AccessibilityEventSource
+pub impl Hash for AccessibilityEventSource
+pub impl Show for AccessibilityEventSource
+pub impl @debug.Debug for AccessibilityEventSource
+pub impl IsAccessibilityEventSource for AccessibilityEventSource
+pub impl @JavaLang.IsObject for AccessibilityEventSource
+pub impl @JniRuntime.JavaObject for AccessibilityEventSource
+
+pub struct AccessibilityManager(@JniRuntime.JObject)
+pub fn AccessibilityManager::accessibility_focus_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityManager::accessibility_focus_color_available() -> Bool
+pub fn AccessibilityManager::accessibility_focus_stroke_width(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityManager::accessibility_focus_stroke_width_available() -> Bool
+pub fn AccessibilityManager::accessibility_service_list(Self) -> @JavaUtil.List[@AndroidContentPm.ServiceInfo]?
+pub fn[T : IsAccessibilityRequestPreparer] AccessibilityManager::add_accessibility_request_preparer(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityManager::add_accessibility_request_preparer_available() -> Bool
+pub fn[T : IsAccessibilityManager_AccessibilityServicesStateChangeListener] AccessibilityManager::add_accessibility_services_state_change_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityManager::add_accessibility_services_state_change_listener_available() -> Bool
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsAccessibilityManager_AccessibilityServicesStateChangeListener] AccessibilityManager::add_accessibility_services_state_change_listener_executor_accessibility_services_state_change_listener(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityManager::add_accessibility_services_state_change_listener_executor_accessibility_services_state_change_listener_available() -> Bool
+pub fn[T : IsAccessibilityManager_AccessibilityStateChangeListener] AccessibilityManager::add_accessibility_state_change_listener(Self, T) -> Bool
+pub fn[T0 : IsAccessibilityManager_AccessibilityStateChangeListener, T1 : @AndroidOs.IsHandler] AccessibilityManager::add_accessibility_state_change_listener_handler(Self, T0, T1?) -> Unit
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsAccessibilityManager_AudioDescriptionRequestedChangeListener] AccessibilityManager::add_audio_description_requested_change_listener(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityManager::add_audio_description_requested_change_listener_available() -> Bool
+pub fn[T : IsAccessibilityManager_TouchExplorationStateChangeListener] AccessibilityManager::add_touch_exploration_state_change_listener(Self, T) -> Bool
+pub fn[T0 : IsAccessibilityManager_TouchExplorationStateChangeListener, T1 : @AndroidOs.IsHandler] AccessibilityManager::add_touch_exploration_state_change_listener_handler(Self, T0, T1?) -> Unit
+pub fn AccessibilityManager::as_accessibility_manager(Self) -> Self
+pub fn AccessibilityManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityManager::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AccessibilityManager::cast(T) -> Self?
+pub fn AccessibilityManager::equal(Self, Self) -> Bool
+pub fn AccessibilityManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityManager::get_enabled_accessibility_service_list(Self, Int32) -> @JavaUtil.List[@AndroidAccessibilityservice.AccessibilityServiceInfo]?
+pub fn AccessibilityManager::get_recommended_timeout_millis(Self, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityManager::get_recommended_timeout_millis_available() -> Bool
+pub fn AccessibilityManager::hash(Self) -> Int32
+pub fn AccessibilityManager::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityManager::installed_accessibility_service_list(Self) -> @JavaUtil.List[@AndroidAccessibilityservice.AccessibilityServiceInfo]?
+pub fn AccessibilityManager::interrupt(Self) -> Unit
+pub fn AccessibilityManager::is_accessibility_button_supported() -> Bool raise @JniRuntime.JniError
+pub fn AccessibilityManager::is_accessibility_button_supported_available() -> Bool
+pub fn AccessibilityManager::is_audio_description_requested(Self) -> Bool raise @JniRuntime.JniError
+pub fn AccessibilityManager::is_audio_description_requested_available() -> Bool
+pub fn AccessibilityManager::is_enabled(Self) -> Bool
+pub fn AccessibilityManager::is_request_from_accessibility_tool(Self) -> Bool raise @JniRuntime.JniError
+pub fn AccessibilityManager::is_request_from_accessibility_tool_available() -> Bool
+pub fn AccessibilityManager::is_touch_exploration_enabled(Self) -> Bool
+pub fn AccessibilityManager::not_equal(Self, Self) -> Bool
+pub fn AccessibilityManager::output(Self, &Logger) -> Unit
+pub fn[T : IsAccessibilityRequestPreparer] AccessibilityManager::remove_accessibility_request_preparer(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityManager::remove_accessibility_request_preparer_available() -> Bool
+pub fn[T : IsAccessibilityManager_AccessibilityServicesStateChangeListener] AccessibilityManager::remove_accessibility_services_state_change_listener(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn AccessibilityManager::remove_accessibility_services_state_change_listener_available() -> Bool
+pub fn[T : IsAccessibilityManager_AccessibilityStateChangeListener] AccessibilityManager::remove_accessibility_state_change_listener(Self, T) -> Bool
+pub fn[T : IsAccessibilityManager_AudioDescriptionRequestedChangeListener] AccessibilityManager::remove_audio_description_requested_change_listener(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn AccessibilityManager::remove_audio_description_requested_change_listener_available() -> Bool
+pub fn[T : IsAccessibilityManager_TouchExplorationStateChangeListener] AccessibilityManager::remove_touch_exploration_state_change_listener(Self, T) -> Bool
+pub fn[T : IsAccessibilityEvent] AccessibilityManager::send_accessibility_event(Self, T) -> Unit
+pub fn AccessibilityManager::static_class_name() -> Bytes?
+pub fn AccessibilityManager::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityManager::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityManager::to_string(Self) -> String
+pub impl Eq for AccessibilityManager
+pub impl Hash for AccessibilityManager
+pub impl Show for AccessibilityManager
+pub impl @debug.Debug for AccessibilityManager
+pub impl IsAccessibilityManager for AccessibilityManager
+pub impl @JavaLang.IsObject for AccessibilityManager
+pub impl @JniRuntime.JavaObject for AccessibilityManager
+
+pub struct AccessibilityManager_AccessibilityServicesStateChangeListener(@JniRuntime.JObject)
+pub fn AccessibilityManager_AccessibilityServicesStateChangeListener::as_accessibility_manager_accessibility_services_state_change_listener(Self) -> Self
+pub fn AccessibilityManager_AccessibilityServicesStateChangeListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityManager_AccessibilityServicesStateChangeListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AccessibilityManager_AccessibilityServicesStateChangeListener::cast(T) -> Self?
+pub fn AccessibilityManager_AccessibilityServicesStateChangeListener::equal(Self, Self) -> Bool
+pub fn AccessibilityManager_AccessibilityServicesStateChangeListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityManager_AccessibilityServicesStateChangeListener::hash(Self) -> Int32
+pub fn AccessibilityManager_AccessibilityServicesStateChangeListener::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityManager_AccessibilityServicesStateChangeListener::implement((AccessibilityManager) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityManager_AccessibilityServicesStateChangeListener::not_equal(Self, Self) -> Bool
+pub fn[T : IsAccessibilityManager] AccessibilityManager_AccessibilityServicesStateChangeListener::on_accessibility_services_state_changed(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityManager_AccessibilityServicesStateChangeListener::on_accessibility_services_state_changed_available() -> Bool
+pub fn AccessibilityManager_AccessibilityServicesStateChangeListener::output(Self, &Logger) -> Unit
+pub fn AccessibilityManager_AccessibilityServicesStateChangeListener::static_class_name() -> Bytes?
+pub fn AccessibilityManager_AccessibilityServicesStateChangeListener::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityManager_AccessibilityServicesStateChangeListener::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityManager_AccessibilityServicesStateChangeListener::to_string(Self) -> String
+pub impl Eq for AccessibilityManager_AccessibilityServicesStateChangeListener
+pub impl Hash for AccessibilityManager_AccessibilityServicesStateChangeListener
+pub impl Show for AccessibilityManager_AccessibilityServicesStateChangeListener
+pub impl @debug.Debug for AccessibilityManager_AccessibilityServicesStateChangeListener
+pub impl IsAccessibilityManager_AccessibilityServicesStateChangeListener for AccessibilityManager_AccessibilityServicesStateChangeListener
+pub impl @JavaLang.IsObject for AccessibilityManager_AccessibilityServicesStateChangeListener
+pub impl @JniRuntime.JavaObject for AccessibilityManager_AccessibilityServicesStateChangeListener
+
+pub struct AccessibilityManager_AccessibilityStateChangeListener(@JniRuntime.JObject)
+pub fn AccessibilityManager_AccessibilityStateChangeListener::as_accessibility_manager_accessibility_state_change_listener(Self) -> Self
+pub fn AccessibilityManager_AccessibilityStateChangeListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityManager_AccessibilityStateChangeListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AccessibilityManager_AccessibilityStateChangeListener::cast(T) -> Self?
+pub fn AccessibilityManager_AccessibilityStateChangeListener::equal(Self, Self) -> Bool
+pub fn AccessibilityManager_AccessibilityStateChangeListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityManager_AccessibilityStateChangeListener::hash(Self) -> Int32
+pub fn AccessibilityManager_AccessibilityStateChangeListener::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityManager_AccessibilityStateChangeListener::implement((Bool) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityManager_AccessibilityStateChangeListener::not_equal(Self, Self) -> Bool
+pub fn AccessibilityManager_AccessibilityStateChangeListener::on_accessibility_state_changed(Self, Bool) -> Unit
+pub fn AccessibilityManager_AccessibilityStateChangeListener::output(Self, &Logger) -> Unit
+pub fn AccessibilityManager_AccessibilityStateChangeListener::static_class_name() -> Bytes?
+pub fn AccessibilityManager_AccessibilityStateChangeListener::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityManager_AccessibilityStateChangeListener::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityManager_AccessibilityStateChangeListener::to_string(Self) -> String
+pub impl Eq for AccessibilityManager_AccessibilityStateChangeListener
+pub impl Hash for AccessibilityManager_AccessibilityStateChangeListener
+pub impl Show for AccessibilityManager_AccessibilityStateChangeListener
+pub impl @debug.Debug for AccessibilityManager_AccessibilityStateChangeListener
+pub impl IsAccessibilityManager_AccessibilityStateChangeListener for AccessibilityManager_AccessibilityStateChangeListener
+pub impl @JavaLang.IsObject for AccessibilityManager_AccessibilityStateChangeListener
+pub impl @JniRuntime.JavaObject for AccessibilityManager_AccessibilityStateChangeListener
+
+pub struct AccessibilityManager_AudioDescriptionRequestedChangeListener(@JniRuntime.JObject)
+pub fn AccessibilityManager_AudioDescriptionRequestedChangeListener::as_accessibility_manager_audio_description_requested_change_listener(Self) -> Self
+pub fn AccessibilityManager_AudioDescriptionRequestedChangeListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityManager_AudioDescriptionRequestedChangeListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AccessibilityManager_AudioDescriptionRequestedChangeListener::cast(T) -> Self?
+pub fn AccessibilityManager_AudioDescriptionRequestedChangeListener::equal(Self, Self) -> Bool
+pub fn AccessibilityManager_AudioDescriptionRequestedChangeListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityManager_AudioDescriptionRequestedChangeListener::hash(Self) -> Int32
+pub fn AccessibilityManager_AudioDescriptionRequestedChangeListener::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityManager_AudioDescriptionRequestedChangeListener::implement((Bool) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityManager_AudioDescriptionRequestedChangeListener::not_equal(Self, Self) -> Bool
+pub fn AccessibilityManager_AudioDescriptionRequestedChangeListener::on_audio_description_requested_changed(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityManager_AudioDescriptionRequestedChangeListener::on_audio_description_requested_changed_available() -> Bool
+pub fn AccessibilityManager_AudioDescriptionRequestedChangeListener::output(Self, &Logger) -> Unit
+pub fn AccessibilityManager_AudioDescriptionRequestedChangeListener::static_class_name() -> Bytes?
+pub fn AccessibilityManager_AudioDescriptionRequestedChangeListener::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityManager_AudioDescriptionRequestedChangeListener::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityManager_AudioDescriptionRequestedChangeListener::to_string(Self) -> String
+pub impl Eq for AccessibilityManager_AudioDescriptionRequestedChangeListener
+pub impl Hash for AccessibilityManager_AudioDescriptionRequestedChangeListener
+pub impl Show for AccessibilityManager_AudioDescriptionRequestedChangeListener
+pub impl @debug.Debug for AccessibilityManager_AudioDescriptionRequestedChangeListener
+pub impl IsAccessibilityManager_AudioDescriptionRequestedChangeListener for AccessibilityManager_AudioDescriptionRequestedChangeListener
+pub impl @JavaLang.IsObject for AccessibilityManager_AudioDescriptionRequestedChangeListener
+pub impl @JniRuntime.JavaObject for AccessibilityManager_AudioDescriptionRequestedChangeListener
+
+pub struct AccessibilityManager_TouchExplorationStateChangeListener(@JniRuntime.JObject)
+pub fn AccessibilityManager_TouchExplorationStateChangeListener::as_accessibility_manager_touch_exploration_state_change_listener(Self) -> Self
+pub fn AccessibilityManager_TouchExplorationStateChangeListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityManager_TouchExplorationStateChangeListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AccessibilityManager_TouchExplorationStateChangeListener::cast(T) -> Self?
+pub fn AccessibilityManager_TouchExplorationStateChangeListener::equal(Self, Self) -> Bool
+pub fn AccessibilityManager_TouchExplorationStateChangeListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityManager_TouchExplorationStateChangeListener::hash(Self) -> Int32
+pub fn AccessibilityManager_TouchExplorationStateChangeListener::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityManager_TouchExplorationStateChangeListener::implement((Bool) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityManager_TouchExplorationStateChangeListener::not_equal(Self, Self) -> Bool
+pub fn AccessibilityManager_TouchExplorationStateChangeListener::on_touch_exploration_state_changed(Self, Bool) -> Unit
+pub fn AccessibilityManager_TouchExplorationStateChangeListener::output(Self, &Logger) -> Unit
+pub fn AccessibilityManager_TouchExplorationStateChangeListener::static_class_name() -> Bytes?
+pub fn AccessibilityManager_TouchExplorationStateChangeListener::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityManager_TouchExplorationStateChangeListener::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityManager_TouchExplorationStateChangeListener::to_string(Self) -> String
+pub impl Eq for AccessibilityManager_TouchExplorationStateChangeListener
+pub impl Hash for AccessibilityManager_TouchExplorationStateChangeListener
+pub impl Show for AccessibilityManager_TouchExplorationStateChangeListener
+pub impl @debug.Debug for AccessibilityManager_TouchExplorationStateChangeListener
+pub impl IsAccessibilityManager_TouchExplorationStateChangeListener for AccessibilityManager_TouchExplorationStateChangeListener
+pub impl @JavaLang.IsObject for AccessibilityManager_TouchExplorationStateChangeListener
+pub impl @JniRuntime.JavaObject for AccessibilityManager_TouchExplorationStateChangeListener
+
+pub struct AccessibilityNodeInfo(@JniRuntime.JObject)
+pub fn AccessibilityNodeInfo::action_list(Self) -> @JavaUtil.List[AccessibilityNodeInfo_AccessibilityAction]?
+pub fn AccessibilityNodeInfo::actions(Self) -> Int32
+pub fn AccessibilityNodeInfo::add_action(Self, Int32) -> Unit
+pub fn[T : IsAccessibilityNodeInfo_AccessibilityAction] AccessibilityNodeInfo::add_action_accessibility_action(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::add_child(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::add_child_int(Self, T, Int32) -> Unit
+pub fn AccessibilityNodeInfo::as_accessibility_node_info(Self) -> Self
+pub fn AccessibilityNodeInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityNodeInfo::as_object(Self) -> @JavaLang.Object
+pub fn AccessibilityNodeInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn AccessibilityNodeInfo::available_extra_data(Self) -> @JavaUtil.List[@JavaLang.JString]?
+pub fn AccessibilityNodeInfo::can_open_popup(Self) -> Bool
+pub fn[T : @JniRuntime.JavaObject] AccessibilityNodeInfo::cast(T) -> Self?
+pub fn AccessibilityNodeInfo::child_count(Self) -> Int32
+pub fn AccessibilityNodeInfo::class_name(Self) -> @JavaLang.CharSequence?
+pub fn AccessibilityNodeInfo::collection_info(Self) -> AccessibilityNodeInfo_CollectionInfo?
+pub fn AccessibilityNodeInfo::collection_item_info(Self) -> AccessibilityNodeInfo_CollectionItemInfo?
+pub fn AccessibilityNodeInfo::container_title(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::container_title_available() -> Bool
+pub fn AccessibilityNodeInfo::content_description(Self) -> @JavaLang.CharSequence?
+pub fn AccessibilityNodeInfo::describe_contents(Self) -> Int32
+pub fn AccessibilityNodeInfo::drawing_order(Self) -> Int32
+pub fn AccessibilityNodeInfo::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] AccessibilityNodeInfo::equals(Self, T?) -> Bool
+pub fn AccessibilityNodeInfo::error(Self) -> @JavaLang.CharSequence?
+pub fn AccessibilityNodeInfo::extra_rendering_info(Self) -> AccessibilityNodeInfo_ExtraRenderingInfo? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::extra_rendering_info_available() -> Bool
+pub fn AccessibilityNodeInfo::extras(Self) -> @AndroidOs.Bundle?
+pub fn AccessibilityNodeInfo::find_accessibility_node_infos_by_text(Self, String) -> @JavaUtil.List[Self]?
+pub fn AccessibilityNodeInfo::find_accessibility_node_infos_by_view_id(Self, String) -> @JavaUtil.List[Self]?
+pub fn AccessibilityNodeInfo::find_focus(Self, Int32) -> Self?
+pub fn AccessibilityNodeInfo::focus_search(Self, Int32) -> Self?
+pub fn AccessibilityNodeInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidGraphics.IsRect] AccessibilityNodeInfo::get_bounds_in_parent(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] AccessibilityNodeInfo::get_bounds_in_screen(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] AccessibilityNodeInfo::get_bounds_in_window(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::get_bounds_in_window_available() -> Bool
+pub fn AccessibilityNodeInfo::get_child(Self, Int32) -> Self?
+pub fn AccessibilityNodeInfo::get_child_int(Self, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::get_child_int_available() -> Bool
+pub fn AccessibilityNodeInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn AccessibilityNodeInfo::get_parent(Self, Int32) -> Self? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::get_parent_available() -> Bool
+pub fn AccessibilityNodeInfo::has_request_initial_accessibility_focus(Self) -> Bool raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::has_request_initial_accessibility_focus_available() -> Bool
+pub fn AccessibilityNodeInfo::hash(Self) -> Int32
+pub fn AccessibilityNodeInfo::hash_code(Self) -> Int32
+pub fn AccessibilityNodeInfo::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityNodeInfo::hint_text(Self) -> @JavaLang.CharSequence?
+pub fn AccessibilityNodeInfo::input_type(Self) -> Int32
+pub fn AccessibilityNodeInfo::is_accessibility_data_sensitive(Self) -> Bool raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::is_accessibility_data_sensitive_available() -> Bool
+pub fn AccessibilityNodeInfo::is_accessibility_focused(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_checkable(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_checked(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_clickable(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_content_invalid(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_context_clickable(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_dismissable(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_editable(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_enabled(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_focusable(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_focused(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_granular_scrolling_supported(Self) -> Bool raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::is_granular_scrolling_supported_available() -> Bool
+pub fn AccessibilityNodeInfo::is_heading(Self) -> Bool raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::is_heading_available() -> Bool
+pub fn AccessibilityNodeInfo::is_important_for_accessibility(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_long_clickable(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_multi_line(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_password(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_screen_reader_focusable(Self) -> Bool raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::is_screen_reader_focusable_available() -> Bool
+pub fn AccessibilityNodeInfo::is_scrollable(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_selected(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_showing_hint_text(Self) -> Bool
+pub fn AccessibilityNodeInfo::is_text_entry_key(Self) -> Bool raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::is_text_entry_key_available() -> Bool
+pub fn AccessibilityNodeInfo::is_text_selectable(Self) -> Bool raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::is_text_selectable_available() -> Bool
+pub fn AccessibilityNodeInfo::is_visible_to_user(Self) -> Bool
+pub fn AccessibilityNodeInfo::label_for(Self) -> Self?
+pub fn AccessibilityNodeInfo::labeled_by(Self) -> Self?
+pub fn AccessibilityNodeInfo::live_region(Self) -> Int32
+pub fn AccessibilityNodeInfo::max_text_length(Self) -> Int32
+pub fn AccessibilityNodeInfo::min_duration_between_content_changes(Self) -> @JavaTime.Duration raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::min_duration_between_content_changes_available() -> Bool
+pub fn AccessibilityNodeInfo::movement_granularities(Self) -> Int32
+pub fn AccessibilityNodeInfo::new() -> Self raise @JniRuntime.JniError
+pub fn[T : IsAccessibilityNodeInfo] AccessibilityNodeInfo::new_accessibility_node_info(T) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::new_accessibility_node_info_available() -> Bool
+pub fn AccessibilityNodeInfo::new_available() -> Bool
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::new_view(T) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::new_view_available() -> Bool
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::new_view_int(T, Int32) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::new_view_int_available() -> Bool
+pub fn AccessibilityNodeInfo::not_equal(Self, Self) -> Bool
+pub fn AccessibilityNodeInfo::obtain() -> Self?
+pub fn[T : IsAccessibilityNodeInfo] AccessibilityNodeInfo::obtain_accessibility_node_info(T) -> Self?
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::obtain_view(T) -> Self?
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::obtain_view_int(T, Int32) -> Self?
+pub fn AccessibilityNodeInfo::output(Self, &Logger) -> Unit
+pub fn AccessibilityNodeInfo::package_name(Self) -> @JavaLang.CharSequence?
+pub fn AccessibilityNodeInfo::pane_title(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::pane_title_available() -> Bool
+pub fn AccessibilityNodeInfo::parent(Self) -> Self?
+pub fn AccessibilityNodeInfo::perform_action(Self, Int32) -> Bool
+pub fn[T : @AndroidOs.IsBundle] AccessibilityNodeInfo::perform_action_bundle(Self, Int32, T) -> Bool
+pub fn AccessibilityNodeInfo::range_info(Self) -> AccessibilityNodeInfo_RangeInfo?
+pub fn AccessibilityNodeInfo::recycle(Self) -> Unit
+pub fn AccessibilityNodeInfo::refresh(Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] AccessibilityNodeInfo::refresh_with_extra_data(Self, String, T) -> Bool
+pub fn[T : IsAccessibilityNodeInfo_AccessibilityAction] AccessibilityNodeInfo::remove_action(Self, T) -> Bool
+pub fn AccessibilityNodeInfo::remove_action_int(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::remove_child(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::remove_child_int(Self, T, Int32) -> Bool
+pub fn AccessibilityNodeInfo::set_accessibility_data_sensitive(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::set_accessibility_data_sensitive_available() -> Bool
+pub fn AccessibilityNodeInfo::set_accessibility_focused(Self, Bool) -> Unit
+pub fn[T : @JavaUtil.IsList] AccessibilityNodeInfo::set_available_extra_data(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] AccessibilityNodeInfo::set_bounds_in_parent(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] AccessibilityNodeInfo::set_bounds_in_screen(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] AccessibilityNodeInfo::set_bounds_in_window(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::set_bounds_in_window_available() -> Bool
+pub fn AccessibilityNodeInfo::set_can_open_popup(Self, Bool) -> Unit
+pub fn AccessibilityNodeInfo::set_checkable(Self, Bool) -> Unit
+pub fn AccessibilityNodeInfo::set_checked(Self, Bool) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityNodeInfo::set_class_name(Self, T) -> Unit
+pub fn AccessibilityNodeInfo::set_clickable(Self, Bool) -> Unit
+pub fn[T : IsAccessibilityNodeInfo_CollectionInfo] AccessibilityNodeInfo::set_collection_info(Self, T) -> Unit
+pub fn[T : IsAccessibilityNodeInfo_CollectionItemInfo] AccessibilityNodeInfo::set_collection_item_info(Self, T) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityNodeInfo::set_container_title(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::set_container_title_available() -> Bool
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityNodeInfo::set_content_description(Self, T) -> Unit
+pub fn AccessibilityNodeInfo::set_content_invalid(Self, Bool) -> Unit
+pub fn AccessibilityNodeInfo::set_context_clickable(Self, Bool) -> Unit
+pub fn AccessibilityNodeInfo::set_dismissable(Self, Bool) -> Unit
+pub fn AccessibilityNodeInfo::set_drawing_order(Self, Int32) -> Unit
+pub fn AccessibilityNodeInfo::set_editable(Self, Bool) -> Unit
+pub fn AccessibilityNodeInfo::set_enabled(Self, Bool) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityNodeInfo::set_error(Self, T) -> Unit
+pub fn AccessibilityNodeInfo::set_focusable(Self, Bool) -> Unit
+pub fn AccessibilityNodeInfo::set_focused(Self, Bool) -> Unit
+pub fn AccessibilityNodeInfo::set_granular_scrolling_supported(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::set_granular_scrolling_supported_available() -> Bool
+pub fn AccessibilityNodeInfo::set_heading(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::set_heading_available() -> Bool
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityNodeInfo::set_hint_text(Self, T) -> Unit
+pub fn AccessibilityNodeInfo::set_important_for_accessibility(Self, Bool) -> Unit
+pub fn AccessibilityNodeInfo::set_input_type(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_label_for(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_label_for_int(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_labeled_by(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_labeled_by_int(Self, T, Int32) -> Unit
+pub fn AccessibilityNodeInfo::set_live_region(Self, Int32) -> Unit
+pub fn AccessibilityNodeInfo::set_long_clickable(Self, Bool) -> Unit
+pub fn AccessibilityNodeInfo::set_max_text_length(Self, Int32) -> Unit
+pub fn[T : @JavaTime.IsDuration] AccessibilityNodeInfo::set_min_duration_between_content_changes(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::set_min_duration_between_content_changes_available() -> Bool
+pub fn AccessibilityNodeInfo::set_movement_granularities(Self, Int32) -> Unit
+pub fn AccessibilityNodeInfo::set_multi_line(Self, Bool) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityNodeInfo::set_package_name(Self, T) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityNodeInfo::set_pane_title(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::set_pane_title_available() -> Bool
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_parent(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_parent_int(Self, T, Int32) -> Unit
+pub fn AccessibilityNodeInfo::set_password(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_query_from_app_process_enabled(Self, T, Bool) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::set_query_from_app_process_enabled_available() -> Bool
+pub fn[T : IsAccessibilityNodeInfo_RangeInfo] AccessibilityNodeInfo::set_range_info(Self, T) -> Unit
+pub fn AccessibilityNodeInfo::set_request_initial_accessibility_focus(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::set_request_initial_accessibility_focus_available() -> Bool
+pub fn AccessibilityNodeInfo::set_screen_reader_focusable(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::set_screen_reader_focusable_available() -> Bool
+pub fn AccessibilityNodeInfo::set_scrollable(Self, Bool) -> Unit
+pub fn AccessibilityNodeInfo::set_selected(Self, Bool) -> Unit
+pub fn AccessibilityNodeInfo::set_showing_hint_text(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_source(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_source_int(Self, T, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityNodeInfo::set_state_description(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::set_state_description_available() -> Bool
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityNodeInfo::set_text(Self, T) -> Unit
+pub fn AccessibilityNodeInfo::set_text_entry_key(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::set_text_entry_key_available() -> Bool
+pub fn AccessibilityNodeInfo::set_text_selectable(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::set_text_selectable_available() -> Bool
+pub fn AccessibilityNodeInfo::set_text_selection(Self, Int32, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityNodeInfo::set_tooltip_text(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::set_tooltip_text_available() -> Bool
+pub fn[T : IsAccessibilityNodeInfo_TouchDelegateInfo] AccessibilityNodeInfo::set_touch_delegate_info(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::set_touch_delegate_info_available() -> Bool
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_traversal_after(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_traversal_after_int(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_traversal_before(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityNodeInfo::set_traversal_before_int(Self, T, Int32) -> Unit
+pub fn AccessibilityNodeInfo::set_unique_id(Self, String?) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::set_unique_id_available() -> Bool
+pub fn AccessibilityNodeInfo::set_view_id_resource_name(Self, String) -> Unit
+pub fn AccessibilityNodeInfo::set_visible_to_user(Self, Bool) -> Unit
+pub fn AccessibilityNodeInfo::state_description(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::state_description_available() -> Bool
+pub fn AccessibilityNodeInfo::static_class_name() -> Bytes?
+pub fn AccessibilityNodeInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityNodeInfo::text(Self) -> @JavaLang.CharSequence?
+pub fn AccessibilityNodeInfo::text_selection_end(Self) -> Int32
+pub fn AccessibilityNodeInfo::text_selection_start(Self) -> Int32
+pub fn AccessibilityNodeInfo::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityNodeInfo::to_string(Self) -> String
+pub fn AccessibilityNodeInfo::to_string_(Self) -> String?
+pub fn AccessibilityNodeInfo::tooltip_text(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::tooltip_text_available() -> Bool
+pub fn AccessibilityNodeInfo::touch_delegate_info(Self) -> AccessibilityNodeInfo_TouchDelegateInfo? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::touch_delegate_info_available() -> Bool
+pub fn AccessibilityNodeInfo::traversal_after(Self) -> Self?
+pub fn AccessibilityNodeInfo::traversal_before(Self) -> Self?
+pub fn AccessibilityNodeInfo::unique_id(Self) -> String? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo::unique_id_available() -> Bool
+pub fn AccessibilityNodeInfo::view_id_resource_name(Self) -> String?
+pub fn AccessibilityNodeInfo::window(Self) -> AccessibilityWindowInfo?
+pub fn AccessibilityNodeInfo::window_id(Self) -> Int32
+pub fn[T : @AndroidOs.IsParcel] AccessibilityNodeInfo::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for AccessibilityNodeInfo
+pub impl Hash for AccessibilityNodeInfo
+pub impl Show for AccessibilityNodeInfo
+pub impl @debug.Debug for AccessibilityNodeInfo
+pub impl @AndroidOs.IsParcelable for AccessibilityNodeInfo
+pub impl IsAccessibilityNodeInfo for AccessibilityNodeInfo
+pub impl @JavaLang.IsObject for AccessibilityNodeInfo
+pub impl @JniRuntime.JavaObject for AccessibilityNodeInfo
+
+pub struct AccessibilityNodeInfo_AccessibilityAction(@JniRuntime.JObject)
+pub fn AccessibilityNodeInfo_AccessibilityAction::action_drag_cancel_available() -> Bool
+pub fn AccessibilityNodeInfo_AccessibilityAction::action_drag_drop_available() -> Bool
+pub fn AccessibilityNodeInfo_AccessibilityAction::action_drag_start_available() -> Bool
+pub fn AccessibilityNodeInfo_AccessibilityAction::action_hide_tooltip_available() -> Bool
+pub fn AccessibilityNodeInfo_AccessibilityAction::action_ime_enter_available() -> Bool
+pub fn AccessibilityNodeInfo_AccessibilityAction::action_page_down_available() -> Bool
+pub fn AccessibilityNodeInfo_AccessibilityAction::action_page_left_available() -> Bool
+pub fn AccessibilityNodeInfo_AccessibilityAction::action_page_right_available() -> Bool
+pub fn AccessibilityNodeInfo_AccessibilityAction::action_page_up_available() -> Bool
+pub fn AccessibilityNodeInfo_AccessibilityAction::action_press_and_hold_available() -> Bool
+pub fn AccessibilityNodeInfo_AccessibilityAction::action_scroll_in_direction_available() -> Bool
+pub fn AccessibilityNodeInfo_AccessibilityAction::action_show_text_suggestions_available() -> Bool
+pub fn AccessibilityNodeInfo_AccessibilityAction::action_show_tooltip_available() -> Bool
+pub fn AccessibilityNodeInfo_AccessibilityAction::as_accessibility_node_info_accessibility_action(Self) -> Self
+pub fn AccessibilityNodeInfo_AccessibilityAction::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityNodeInfo_AccessibilityAction::as_object(Self) -> @JavaLang.Object
+pub fn AccessibilityNodeInfo_AccessibilityAction::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] AccessibilityNodeInfo_AccessibilityAction::cast(T) -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::creator_available() -> Bool
+pub fn AccessibilityNodeInfo_AccessibilityAction::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_AccessibilityAction::describe_contents_available() -> Bool
+pub fn AccessibilityNodeInfo_AccessibilityAction::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] AccessibilityNodeInfo_AccessibilityAction::equals(Self, T?) -> Bool
+pub fn AccessibilityNodeInfo_AccessibilityAction::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_accessibility_focus() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_clear_accessibility_focus() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_clear_focus() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_clear_selection() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_click() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_collapse() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_context_click() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_copy() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_cut() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_dismiss() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_drag_cancel() -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_drag_drop() -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_drag_start() -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_expand() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_focus() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_hide_tooltip() -> Self? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_ime_enter() -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_long_click() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_move_window() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_next_at_movement_granularity() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_next_html_element() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_page_down() -> Self? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_page_left() -> Self? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_page_right() -> Self? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_page_up() -> Self? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_paste() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_press_and_hold() -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_previous_at_movement_granularity() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_previous_html_element() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_scroll_backward() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_scroll_down() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_scroll_forward() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_scroll_in_direction() -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_scroll_left() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_scroll_right() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_scroll_to_position() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_scroll_up() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_select() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_set_progress() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_set_selection() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_set_text() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_show_on_screen() -> Self?
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_show_text_suggestions() -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_action_show_tooltip() -> Self? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_AccessibilityAction::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_AccessibilityAction::hash(Self) -> Int32
+pub fn AccessibilityNodeInfo_AccessibilityAction::hash_code(Self) -> Int32
+pub fn AccessibilityNodeInfo_AccessibilityAction::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityNodeInfo_AccessibilityAction::id(Self) -> Int32
+pub fn AccessibilityNodeInfo_AccessibilityAction::label(Self) -> @JavaLang.CharSequence?
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityNodeInfo_AccessibilityAction::new(Int32, T) -> Self
+pub fn AccessibilityNodeInfo_AccessibilityAction::not_equal(Self, Self) -> Bool
+pub fn AccessibilityNodeInfo_AccessibilityAction::output(Self, &Logger) -> Unit
+pub fn AccessibilityNodeInfo_AccessibilityAction::static_class_name() -> Bytes?
+pub fn AccessibilityNodeInfo_AccessibilityAction::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityNodeInfo_AccessibilityAction::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityNodeInfo_AccessibilityAction::to_string(Self) -> String
+pub fn AccessibilityNodeInfo_AccessibilityAction::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] AccessibilityNodeInfo_AccessibilityAction::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_AccessibilityAction::write_to_parcel_available() -> Bool
+pub impl Eq for AccessibilityNodeInfo_AccessibilityAction
+pub impl Hash for AccessibilityNodeInfo_AccessibilityAction
+pub impl Show for AccessibilityNodeInfo_AccessibilityAction
+pub impl @debug.Debug for AccessibilityNodeInfo_AccessibilityAction
+pub impl @AndroidOs.IsParcelable for AccessibilityNodeInfo_AccessibilityAction
+pub impl IsAccessibilityNodeInfo_AccessibilityAction for AccessibilityNodeInfo_AccessibilityAction
+pub impl @JavaLang.IsObject for AccessibilityNodeInfo_AccessibilityAction
+pub impl @JniRuntime.JavaObject for AccessibilityNodeInfo_AccessibilityAction
+
+pub struct AccessibilityNodeInfo_CollectionInfo(@JniRuntime.JObject)
+pub fn AccessibilityNodeInfo_CollectionInfo::as_accessibility_node_info_collection_info(Self) -> Self
+pub fn AccessibilityNodeInfo_CollectionInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityNodeInfo_CollectionInfo::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AccessibilityNodeInfo_CollectionInfo::cast(T) -> Self?
+pub fn AccessibilityNodeInfo_CollectionInfo::column_count(Self) -> Int32
+pub fn AccessibilityNodeInfo_CollectionInfo::equal(Self, Self) -> Bool
+pub fn AccessibilityNodeInfo_CollectionInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityNodeInfo_CollectionInfo::hash(Self) -> Int32
+pub fn AccessibilityNodeInfo_CollectionInfo::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityNodeInfo_CollectionInfo::important_for_accessibility_item_count(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionInfo::important_for_accessibility_item_count_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionInfo::is_hierarchical(Self) -> Bool
+pub fn AccessibilityNodeInfo_CollectionInfo::item_count(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionInfo::item_count_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionInfo::new(Int32, Int32, Bool) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionInfo::new_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionInfo::new_int(Int32, Int32, Bool, Int32) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionInfo::new_int_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionInfo::not_equal(Self, Self) -> Bool
+pub fn AccessibilityNodeInfo_CollectionInfo::obtain(Int32, Int32, Bool) -> Self?
+pub fn AccessibilityNodeInfo_CollectionInfo::obtain_int(Int32, Int32, Bool, Int32) -> Self?
+pub fn AccessibilityNodeInfo_CollectionInfo::output(Self, &Logger) -> Unit
+pub fn AccessibilityNodeInfo_CollectionInfo::row_count(Self) -> Int32
+pub fn AccessibilityNodeInfo_CollectionInfo::selection_mode(Self) -> Int32
+pub fn AccessibilityNodeInfo_CollectionInfo::static_class_name() -> Bytes?
+pub fn AccessibilityNodeInfo_CollectionInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityNodeInfo_CollectionInfo::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityNodeInfo_CollectionInfo::to_string(Self) -> String
+pub impl Eq for AccessibilityNodeInfo_CollectionInfo
+pub impl Hash for AccessibilityNodeInfo_CollectionInfo
+pub impl Show for AccessibilityNodeInfo_CollectionInfo
+pub impl @debug.Debug for AccessibilityNodeInfo_CollectionInfo
+pub impl IsAccessibilityNodeInfo_CollectionInfo for AccessibilityNodeInfo_CollectionInfo
+pub impl @JavaLang.IsObject for AccessibilityNodeInfo_CollectionInfo
+pub impl @JniRuntime.JavaObject for AccessibilityNodeInfo_CollectionInfo
+
+pub struct AccessibilityNodeInfo_CollectionInfo_Builder(@JniRuntime.JObject)
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::as_accessibility_node_info_collection_info_builder(Self) -> Self
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::as_object(Self) -> @JavaLang.Object
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::build(Self) -> AccessibilityNodeInfo_CollectionInfo raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] AccessibilityNodeInfo_CollectionInfo_Builder::cast(T) -> Self?
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::equal(Self, Self) -> Bool
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::hash(Self) -> Int32
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::new_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::not_equal(Self, Self) -> Bool
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::output(Self, &Logger) -> Unit
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::set_column_count(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::set_column_count_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::set_hierarchical(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::set_hierarchical_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::set_important_for_accessibility_item_count(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::set_important_for_accessibility_item_count_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::set_item_count(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::set_item_count_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::set_row_count(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::set_row_count_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::set_selection_mode(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::set_selection_mode_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::static_class_name() -> Bytes?
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityNodeInfo_CollectionInfo_Builder::to_string(Self) -> String
+pub impl Eq for AccessibilityNodeInfo_CollectionInfo_Builder
+pub impl Hash for AccessibilityNodeInfo_CollectionInfo_Builder
+pub impl Show for AccessibilityNodeInfo_CollectionInfo_Builder
+pub impl @debug.Debug for AccessibilityNodeInfo_CollectionInfo_Builder
+pub impl IsAccessibilityNodeInfo_CollectionInfo_Builder for AccessibilityNodeInfo_CollectionInfo_Builder
+pub impl @JavaLang.IsObject for AccessibilityNodeInfo_CollectionInfo_Builder
+pub impl @JniRuntime.JavaObject for AccessibilityNodeInfo_CollectionInfo_Builder
+
+pub struct AccessibilityNodeInfo_CollectionItemInfo(@JniRuntime.JObject)
+pub fn AccessibilityNodeInfo_CollectionItemInfo::as_accessibility_node_info_collection_item_info(Self) -> Self
+pub fn AccessibilityNodeInfo_CollectionItemInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityNodeInfo_CollectionItemInfo::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AccessibilityNodeInfo_CollectionItemInfo::cast(T) -> Self?
+pub fn AccessibilityNodeInfo_CollectionItemInfo::column_index(Self) -> Int32
+pub fn AccessibilityNodeInfo_CollectionItemInfo::column_span(Self) -> Int32
+pub fn AccessibilityNodeInfo_CollectionItemInfo::column_title(Self) -> String? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionItemInfo::column_title_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo::equal(Self, Self) -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityNodeInfo_CollectionItemInfo::hash(Self) -> Int32
+pub fn AccessibilityNodeInfo_CollectionItemInfo::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityNodeInfo_CollectionItemInfo::is_heading(Self) -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo::is_selected(Self) -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo::new(Int32, Int32, Int32, Int32, Bool) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionItemInfo::new_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo::new_bool(Int32, Int32, Int32, Int32, Bool, Bool) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionItemInfo::new_bool_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo::not_equal(Self, Self) -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo::obtain(Int32, Int32, Int32, Int32, Bool) -> Self?
+pub fn AccessibilityNodeInfo_CollectionItemInfo::obtain_bool(Int32, Int32, Int32, Int32, Bool, Bool) -> Self?
+pub fn AccessibilityNodeInfo_CollectionItemInfo::output(Self, &Logger) -> Unit
+pub fn AccessibilityNodeInfo_CollectionItemInfo::row_index(Self) -> Int32
+pub fn AccessibilityNodeInfo_CollectionItemInfo::row_span(Self) -> Int32
+pub fn AccessibilityNodeInfo_CollectionItemInfo::row_title(Self) -> String? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionItemInfo::row_title_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo::static_class_name() -> Bytes?
+pub fn AccessibilityNodeInfo_CollectionItemInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityNodeInfo_CollectionItemInfo::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityNodeInfo_CollectionItemInfo::to_string(Self) -> String
+pub impl Eq for AccessibilityNodeInfo_CollectionItemInfo
+pub impl Hash for AccessibilityNodeInfo_CollectionItemInfo
+pub impl Show for AccessibilityNodeInfo_CollectionItemInfo
+pub impl @debug.Debug for AccessibilityNodeInfo_CollectionItemInfo
+pub impl IsAccessibilityNodeInfo_CollectionItemInfo for AccessibilityNodeInfo_CollectionItemInfo
+pub impl @JavaLang.IsObject for AccessibilityNodeInfo_CollectionItemInfo
+pub impl @JniRuntime.JavaObject for AccessibilityNodeInfo_CollectionItemInfo
+
+pub struct AccessibilityNodeInfo_CollectionItemInfo_Builder(@JniRuntime.JObject)
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::as_accessibility_node_info_collection_item_info_builder(Self) -> Self
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::as_object(Self) -> @JavaLang.Object
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::build(Self) -> AccessibilityNodeInfo_CollectionItemInfo raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] AccessibilityNodeInfo_CollectionItemInfo_Builder::cast(T) -> Self?
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::equal(Self, Self) -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::hash(Self) -> Int32
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::new_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::not_equal(Self, Self) -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::output(Self, &Logger) -> Unit
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::set_column_index(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::set_column_index_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::set_column_span(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::set_column_span_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::set_column_title(Self, String?) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::set_column_title_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::set_heading(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::set_heading_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::set_row_index(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::set_row_index_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::set_row_span(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::set_row_span_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::set_row_title(Self, String?) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::set_row_title_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::set_selected(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::set_selected_available() -> Bool
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::static_class_name() -> Bytes?
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityNodeInfo_CollectionItemInfo_Builder::to_string(Self) -> String
+pub impl Eq for AccessibilityNodeInfo_CollectionItemInfo_Builder
+pub impl Hash for AccessibilityNodeInfo_CollectionItemInfo_Builder
+pub impl Show for AccessibilityNodeInfo_CollectionItemInfo_Builder
+pub impl @debug.Debug for AccessibilityNodeInfo_CollectionItemInfo_Builder
+pub impl IsAccessibilityNodeInfo_CollectionItemInfo_Builder for AccessibilityNodeInfo_CollectionItemInfo_Builder
+pub impl @JavaLang.IsObject for AccessibilityNodeInfo_CollectionItemInfo_Builder
+pub impl @JniRuntime.JavaObject for AccessibilityNodeInfo_CollectionItemInfo_Builder
+
+pub struct AccessibilityNodeInfo_ExtraRenderingInfo(@JniRuntime.JObject)
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::as_accessibility_node_info_extra_rendering_info(Self) -> Self
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AccessibilityNodeInfo_ExtraRenderingInfo::cast(T) -> Self?
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::equal(Self, Self) -> Bool
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::hash(Self) -> Int32
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::layout_size(Self) -> @AndroidUtil.Size? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::layout_size_available() -> Bool
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::not_equal(Self, Self) -> Bool
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::output(Self, &Logger) -> Unit
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::static_class_name() -> Bytes?
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::text_size_in_px(Self) -> Float raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::text_size_in_px_available() -> Bool
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::text_size_unit(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::text_size_unit_available() -> Bool
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityNodeInfo_ExtraRenderingInfo::to_string(Self) -> String
+pub impl Eq for AccessibilityNodeInfo_ExtraRenderingInfo
+pub impl Hash for AccessibilityNodeInfo_ExtraRenderingInfo
+pub impl Show for AccessibilityNodeInfo_ExtraRenderingInfo
+pub impl @debug.Debug for AccessibilityNodeInfo_ExtraRenderingInfo
+pub impl IsAccessibilityNodeInfo_ExtraRenderingInfo for AccessibilityNodeInfo_ExtraRenderingInfo
+pub impl @JavaLang.IsObject for AccessibilityNodeInfo_ExtraRenderingInfo
+pub impl @JniRuntime.JavaObject for AccessibilityNodeInfo_ExtraRenderingInfo
+
+pub struct AccessibilityNodeInfo_RangeInfo(@JniRuntime.JObject)
+pub fn AccessibilityNodeInfo_RangeInfo::as_accessibility_node_info_range_info(Self) -> Self
+pub fn AccessibilityNodeInfo_RangeInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityNodeInfo_RangeInfo::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AccessibilityNodeInfo_RangeInfo::cast(T) -> Self?
+pub fn AccessibilityNodeInfo_RangeInfo::current(Self) -> Float
+pub fn AccessibilityNodeInfo_RangeInfo::equal(Self, Self) -> Bool
+pub fn AccessibilityNodeInfo_RangeInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityNodeInfo_RangeInfo::get_type(Self) -> Int32
+pub fn AccessibilityNodeInfo_RangeInfo::hash(Self) -> Int32
+pub fn AccessibilityNodeInfo_RangeInfo::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityNodeInfo_RangeInfo::max(Self) -> Float
+pub fn AccessibilityNodeInfo_RangeInfo::min(Self) -> Float
+pub fn AccessibilityNodeInfo_RangeInfo::new(Int32, Float, Float, Float) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_RangeInfo::new_available() -> Bool
+pub fn AccessibilityNodeInfo_RangeInfo::not_equal(Self, Self) -> Bool
+pub fn AccessibilityNodeInfo_RangeInfo::obtain(Int32, Float, Float, Float) -> Self?
+pub fn AccessibilityNodeInfo_RangeInfo::output(Self, &Logger) -> Unit
+pub fn AccessibilityNodeInfo_RangeInfo::static_class_name() -> Bytes?
+pub fn AccessibilityNodeInfo_RangeInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityNodeInfo_RangeInfo::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityNodeInfo_RangeInfo::to_string(Self) -> String
+pub impl Eq for AccessibilityNodeInfo_RangeInfo
+pub impl Hash for AccessibilityNodeInfo_RangeInfo
+pub impl Show for AccessibilityNodeInfo_RangeInfo
+pub impl @debug.Debug for AccessibilityNodeInfo_RangeInfo
+pub impl IsAccessibilityNodeInfo_RangeInfo for AccessibilityNodeInfo_RangeInfo
+pub impl @JavaLang.IsObject for AccessibilityNodeInfo_RangeInfo
+pub impl @JniRuntime.JavaObject for AccessibilityNodeInfo_RangeInfo
+
+pub struct AccessibilityNodeInfo_TouchDelegateInfo(@JniRuntime.JObject)
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::as_accessibility_node_info_touch_delegate_info(Self) -> Self
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::as_object(Self) -> @JavaLang.Object
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] AccessibilityNodeInfo_TouchDelegateInfo::cast(T) -> Self?
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::creator_available() -> Bool
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::describe_contents_available() -> Bool
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::equal(Self, Self) -> Bool
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::get_region_at(Self, Int32) -> @AndroidGraphics.Region raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::get_region_at_available() -> Bool
+pub fn[T : @AndroidGraphics.IsRegion] AccessibilityNodeInfo_TouchDelegateInfo::get_target_for_region(Self, T) -> AccessibilityNodeInfo? raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::get_target_for_region_available() -> Bool
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::hash(Self) -> Int32
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaUtil.IsMap] AccessibilityNodeInfo_TouchDelegateInfo::new(T) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::new_available() -> Bool
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::not_equal(Self, Self) -> Bool
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::output(Self, &Logger) -> Unit
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::region_count(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::region_count_available() -> Bool
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::static_class_name() -> Bytes?
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] AccessibilityNodeInfo_TouchDelegateInfo::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityNodeInfo_TouchDelegateInfo::write_to_parcel_available() -> Bool
+pub impl Eq for AccessibilityNodeInfo_TouchDelegateInfo
+pub impl Hash for AccessibilityNodeInfo_TouchDelegateInfo
+pub impl Show for AccessibilityNodeInfo_TouchDelegateInfo
+pub impl @debug.Debug for AccessibilityNodeInfo_TouchDelegateInfo
+pub impl @AndroidOs.IsParcelable for AccessibilityNodeInfo_TouchDelegateInfo
+pub impl IsAccessibilityNodeInfo_TouchDelegateInfo for AccessibilityNodeInfo_TouchDelegateInfo
+pub impl @JavaLang.IsObject for AccessibilityNodeInfo_TouchDelegateInfo
+pub impl @JniRuntime.JavaObject for AccessibilityNodeInfo_TouchDelegateInfo
+
+pub struct AccessibilityNodeProvider(@JniRuntime.JObject)
+pub fn[T1 : IsAccessibilityNodeInfo, T3 : @AndroidOs.IsBundle] AccessibilityNodeProvider::add_extra_data_to_accessibility_node_info(Self, Int32, T1, String, T3) -> Unit
+pub fn AccessibilityNodeProvider::as_accessibility_node_provider(Self) -> Self
+pub fn AccessibilityNodeProvider::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityNodeProvider::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AccessibilityNodeProvider::cast(T) -> Self?
+pub fn AccessibilityNodeProvider::create_accessibility_node_info(Self, Int32) -> AccessibilityNodeInfo?
+pub fn AccessibilityNodeProvider::equal(Self, Self) -> Bool
+pub fn AccessibilityNodeProvider::find_accessibility_node_infos_by_text(Self, String, Int32) -> @JavaUtil.List[AccessibilityNodeInfo]?
+pub fn AccessibilityNodeProvider::find_focus(Self, Int32) -> AccessibilityNodeInfo?
+pub fn AccessibilityNodeProvider::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityNodeProvider::hash(Self) -> Int32
+pub fn AccessibilityNodeProvider::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityNodeProvider::new() -> Self
+pub fn AccessibilityNodeProvider::not_equal(Self, Self) -> Bool
+pub fn AccessibilityNodeProvider::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidOs.IsBundle] AccessibilityNodeProvider::perform_action(Self, Int32, Int32, T?) -> Bool
+pub fn AccessibilityNodeProvider::static_class_name() -> Bytes?
+pub fn AccessibilityNodeProvider::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityNodeProvider::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityNodeProvider::to_string(Self) -> String
+pub impl Eq for AccessibilityNodeProvider
+pub impl Hash for AccessibilityNodeProvider
+pub impl Show for AccessibilityNodeProvider
+pub impl @debug.Debug for AccessibilityNodeProvider
+pub impl IsAccessibilityNodeProvider for AccessibilityNodeProvider
+pub impl @JavaLang.IsObject for AccessibilityNodeProvider
+pub impl @JniRuntime.JavaObject for AccessibilityNodeProvider
+
+pub struct AccessibilityRecord(@JniRuntime.JObject)
+pub fn AccessibilityRecord::added_count(Self) -> Int32
+pub fn AccessibilityRecord::as_accessibility_record(Self) -> Self
+pub fn AccessibilityRecord::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityRecord::as_object(Self) -> @JavaLang.Object
+pub fn AccessibilityRecord::before_text(Self) -> @JavaLang.CharSequence?
+pub fn[T : @JniRuntime.JavaObject] AccessibilityRecord::cast(T) -> Self?
+pub fn AccessibilityRecord::class_name(Self) -> @JavaLang.CharSequence?
+pub fn AccessibilityRecord::content_description(Self) -> @JavaLang.CharSequence?
+pub fn AccessibilityRecord::current_item_index(Self) -> Int32
+pub fn AccessibilityRecord::display_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityRecord::display_id_available() -> Bool
+pub fn AccessibilityRecord::equal(Self, Self) -> Bool
+pub fn AccessibilityRecord::from_index(Self) -> Int32
+pub fn AccessibilityRecord::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityRecord::get_source(Self, Int32) -> AccessibilityNodeInfo? raise @JniRuntime.JniError
+pub fn AccessibilityRecord::get_source_available() -> Bool
+pub fn AccessibilityRecord::hash(Self) -> Int32
+pub fn AccessibilityRecord::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityRecord::is_checked(Self) -> Bool
+pub fn AccessibilityRecord::is_enabled(Self) -> Bool
+pub fn AccessibilityRecord::is_full_screen(Self) -> Bool
+pub fn AccessibilityRecord::is_password(Self) -> Bool
+pub fn AccessibilityRecord::is_scrollable(Self) -> Bool
+pub fn AccessibilityRecord::item_count(Self) -> Int32
+pub fn AccessibilityRecord::max_scroll_x(Self) -> Int32
+pub fn AccessibilityRecord::max_scroll_y(Self) -> Int32
+pub fn AccessibilityRecord::new() -> Self raise @JniRuntime.JniError
+pub fn[T : IsAccessibilityRecord] AccessibilityRecord::new_accessibility_record(T) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityRecord::new_accessibility_record_available() -> Bool
+pub fn AccessibilityRecord::new_available() -> Bool
+pub fn AccessibilityRecord::not_equal(Self, Self) -> Bool
+pub fn AccessibilityRecord::obtain() -> Self
+pub fn[T : IsAccessibilityRecord] AccessibilityRecord::obtain_accessibility_record(T) -> Self
+pub fn AccessibilityRecord::output(Self, &Logger) -> Unit
+pub fn AccessibilityRecord::parcelable_data(Self) -> @AndroidOs.Parcelable?
+pub fn AccessibilityRecord::recycle(Self) -> Unit
+pub fn AccessibilityRecord::removed_count(Self) -> Int32
+pub fn AccessibilityRecord::scroll_delta_x(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityRecord::scroll_delta_x_available() -> Bool
+pub fn AccessibilityRecord::scroll_delta_y(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityRecord::scroll_delta_y_available() -> Bool
+pub fn AccessibilityRecord::scroll_x(Self) -> Int32
+pub fn AccessibilityRecord::scroll_y(Self) -> Int32
+pub fn AccessibilityRecord::set_added_count(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityRecord::set_before_text(Self, T) -> Unit
+pub fn AccessibilityRecord::set_checked(Self, Bool) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityRecord::set_class_name(Self, T) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] AccessibilityRecord::set_content_description(Self, T) -> Unit
+pub fn AccessibilityRecord::set_current_item_index(Self, Int32) -> Unit
+pub fn AccessibilityRecord::set_enabled(Self, Bool) -> Unit
+pub fn AccessibilityRecord::set_from_index(Self, Int32) -> Unit
+pub fn AccessibilityRecord::set_full_screen(Self, Bool) -> Unit
+pub fn AccessibilityRecord::set_item_count(Self, Int32) -> Unit
+pub fn AccessibilityRecord::set_max_scroll_x(Self, Int32) -> Unit
+pub fn AccessibilityRecord::set_max_scroll_y(Self, Int32) -> Unit
+pub fn[T : @AndroidOs.IsParcelable] AccessibilityRecord::set_parcelable_data(Self, T?) -> Unit
+pub fn AccessibilityRecord::set_password(Self, Bool) -> Unit
+pub fn AccessibilityRecord::set_removed_count(Self, Int32) -> Unit
+pub fn AccessibilityRecord::set_scroll_delta_x(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityRecord::set_scroll_delta_x_available() -> Bool
+pub fn AccessibilityRecord::set_scroll_delta_y(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityRecord::set_scroll_delta_y_available() -> Bool
+pub fn AccessibilityRecord::set_scroll_x(Self, Int32) -> Unit
+pub fn AccessibilityRecord::set_scroll_y(Self, Int32) -> Unit
+pub fn AccessibilityRecord::set_scrollable(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityRecord::set_source(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityRecord::set_source_int(Self, T?, Int32) -> Unit
+pub fn AccessibilityRecord::set_to_index(Self, Int32) -> Unit
+pub fn AccessibilityRecord::source(Self) -> AccessibilityNodeInfo?
+pub fn AccessibilityRecord::static_class_name() -> Bytes?
+pub fn AccessibilityRecord::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityRecord::text(Self) -> @JavaUtil.List[@JavaLang.CharSequence]
+pub fn AccessibilityRecord::to_index(Self) -> Int32
+pub fn AccessibilityRecord::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityRecord::to_string(Self) -> String
+pub fn AccessibilityRecord::to_string_(Self) -> String?
+pub fn AccessibilityRecord::window_id(Self) -> Int32
+pub impl Eq for AccessibilityRecord
+pub impl Hash for AccessibilityRecord
+pub impl Show for AccessibilityRecord
+pub impl @debug.Debug for AccessibilityRecord
+pub impl IsAccessibilityRecord for AccessibilityRecord
+pub impl @JavaLang.IsObject for AccessibilityRecord
+pub impl @JniRuntime.JavaObject for AccessibilityRecord
+
+pub struct AccessibilityRequestPreparer(@JniRuntime.JObject)
+pub fn AccessibilityRequestPreparer::as_accessibility_request_preparer(Self) -> Self
+pub fn AccessibilityRequestPreparer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityRequestPreparer::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AccessibilityRequestPreparer::cast(T) -> Self?
+pub fn AccessibilityRequestPreparer::equal(Self, Self) -> Bool
+pub fn AccessibilityRequestPreparer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessibilityRequestPreparer::hash(Self) -> Int32
+pub fn AccessibilityRequestPreparer::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidView.IsView] AccessibilityRequestPreparer::new(T, Int32) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityRequestPreparer::new_available() -> Bool
+pub fn AccessibilityRequestPreparer::not_equal(Self, Self) -> Bool
+pub fn[T2 : @AndroidOs.IsBundle, T3 : @AndroidOs.IsMessage] AccessibilityRequestPreparer::on_prepare_extra_data(Self, Int32, String, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityRequestPreparer::on_prepare_extra_data_available() -> Bool
+pub fn AccessibilityRequestPreparer::output(Self, &Logger) -> Unit
+pub fn AccessibilityRequestPreparer::static_class_name() -> Bytes?
+pub fn AccessibilityRequestPreparer::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityRequestPreparer::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityRequestPreparer::to_string(Self) -> String
+pub fn AccessibilityRequestPreparer::view(Self) -> @AndroidView.View? raise @JniRuntime.JniError
+pub fn AccessibilityRequestPreparer::view_available() -> Bool
+pub impl Eq for AccessibilityRequestPreparer
+pub impl Hash for AccessibilityRequestPreparer
+pub impl Show for AccessibilityRequestPreparer
+pub impl @debug.Debug for AccessibilityRequestPreparer
+pub impl IsAccessibilityRequestPreparer for AccessibilityRequestPreparer
+pub impl @JavaLang.IsObject for AccessibilityRequestPreparer
+pub impl @JniRuntime.JavaObject for AccessibilityRequestPreparer
+
+pub struct AccessibilityWindowInfo(@JniRuntime.JObject)
+pub fn AccessibilityWindowInfo::anchor(Self) -> AccessibilityNodeInfo?
+pub fn AccessibilityWindowInfo::as_accessibility_window_info(Self) -> Self
+pub fn AccessibilityWindowInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessibilityWindowInfo::as_object(Self) -> @JavaLang.Object
+pub fn AccessibilityWindowInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] AccessibilityWindowInfo::cast(T) -> Self?
+pub fn AccessibilityWindowInfo::child_count(Self) -> Int32
+pub fn AccessibilityWindowInfo::describe_contents(Self) -> Int32
+pub fn AccessibilityWindowInfo::display_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AccessibilityWindowInfo::display_id_available() -> Bool
+pub fn AccessibilityWindowInfo::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] AccessibilityWindowInfo::equals(Self, T?) -> Bool
+pub fn AccessibilityWindowInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidGraphics.IsRect] AccessibilityWindowInfo::get_bounds_in_screen(Self, T) -> Unit
+pub fn AccessibilityWindowInfo::get_child(Self, Int32) -> Self?
+pub fn AccessibilityWindowInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn[T : @AndroidGraphics.IsRegion] AccessibilityWindowInfo::get_region_in_screen(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn AccessibilityWindowInfo::get_region_in_screen_available() -> Bool
+pub fn AccessibilityWindowInfo::get_root(Self, Int32) -> AccessibilityNodeInfo? raise @JniRuntime.JniError
+pub fn AccessibilityWindowInfo::get_root_available() -> Bool
+pub fn AccessibilityWindowInfo::get_type(Self) -> Int32
+pub fn AccessibilityWindowInfo::hash(Self) -> Int32
+pub fn AccessibilityWindowInfo::hash_code(Self) -> Int32
+pub fn AccessibilityWindowInfo::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityWindowInfo::id(Self) -> Int32
+pub fn AccessibilityWindowInfo::is_accessibility_focused(Self) -> Bool
+pub fn AccessibilityWindowInfo::is_active(Self) -> Bool
+pub fn AccessibilityWindowInfo::is_focused(Self) -> Bool
+pub fn AccessibilityWindowInfo::is_in_picture_in_picture_mode(Self) -> Bool
+pub fn AccessibilityWindowInfo::layer(Self) -> Int32
+pub fn AccessibilityWindowInfo::locales(Self) -> @AndroidOs.LocaleList raise @JniRuntime.JniError
+pub fn AccessibilityWindowInfo::locales_available() -> Bool
+pub fn AccessibilityWindowInfo::new() -> Self raise @JniRuntime.JniError
+pub fn[T : IsAccessibilityWindowInfo] AccessibilityWindowInfo::new_accessibility_window_info(T) -> Self raise @JniRuntime.JniError
+pub fn AccessibilityWindowInfo::new_accessibility_window_info_available() -> Bool
+pub fn AccessibilityWindowInfo::new_available() -> Bool
+pub fn AccessibilityWindowInfo::not_equal(Self, Self) -> Bool
+pub fn AccessibilityWindowInfo::obtain() -> Self?
+pub fn[T : IsAccessibilityWindowInfo] AccessibilityWindowInfo::obtain_accessibility_window_info(T) -> Self?
+pub fn AccessibilityWindowInfo::output(Self, &Logger) -> Unit
+pub fn AccessibilityWindowInfo::parent(Self) -> Self?
+pub fn AccessibilityWindowInfo::recycle(Self) -> Unit
+pub fn AccessibilityWindowInfo::root(Self) -> AccessibilityNodeInfo?
+pub fn AccessibilityWindowInfo::static_class_name() -> Bytes?
+pub fn AccessibilityWindowInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessibilityWindowInfo::title(Self) -> @JavaLang.CharSequence?
+pub fn AccessibilityWindowInfo::to_repr(Self) -> @debug.Repr
+pub fn AccessibilityWindowInfo::to_string(Self) -> String
+pub fn AccessibilityWindowInfo::to_string_(Self) -> String?
+pub fn AccessibilityWindowInfo::transition_time_millis(Self) -> Int64 raise @JniRuntime.JniError
+pub fn AccessibilityWindowInfo::transition_time_millis_available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] AccessibilityWindowInfo::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for AccessibilityWindowInfo
+pub impl Hash for AccessibilityWindowInfo
+pub impl Show for AccessibilityWindowInfo
+pub impl @debug.Debug for AccessibilityWindowInfo
+pub impl @AndroidOs.IsParcelable for AccessibilityWindowInfo
+pub impl IsAccessibilityWindowInfo for AccessibilityWindowInfo
+pub impl @JavaLang.IsObject for AccessibilityWindowInfo
+pub impl @JniRuntime.JavaObject for AccessibilityWindowInfo
+
+pub struct CaptioningManager(@JniRuntime.JObject)
+pub fn[T : IsCaptioningManager_CaptioningChangeListener] CaptioningManager::add_captioning_change_listener(Self, T) -> Unit
+pub fn CaptioningManager::as_captioning_manager(Self) -> Self
+pub fn CaptioningManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CaptioningManager::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CaptioningManager::cast(T) -> Self?
+pub fn CaptioningManager::equal(Self, Self) -> Bool
+pub fn CaptioningManager::font_scale(Self) -> Float
+pub fn CaptioningManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CaptioningManager::hash(Self) -> Int32
+pub fn CaptioningManager::hash_combine(Self, Hasher) -> Unit
+pub fn CaptioningManager::is_call_captioning_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn CaptioningManager::is_call_captioning_enabled_available() -> Bool
+pub fn CaptioningManager::is_enabled(Self) -> Bool
+pub fn CaptioningManager::is_system_audio_captioning_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn CaptioningManager::is_system_audio_captioning_enabled_available() -> Bool
+pub fn CaptioningManager::is_system_audio_captioning_ui_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn CaptioningManager::is_system_audio_captioning_ui_enabled_available() -> Bool
+pub fn CaptioningManager::locale(Self) -> @JavaUtil.Locale?
+pub fn CaptioningManager::not_equal(Self, Self) -> Bool
+pub fn CaptioningManager::output(Self, &Logger) -> Unit
+pub fn[T : IsCaptioningManager_CaptioningChangeListener] CaptioningManager::remove_captioning_change_listener(Self, T) -> Unit
+pub fn CaptioningManager::static_class_name() -> Bytes?
+pub fn CaptioningManager::tap(Self, (Self) -> Unit) -> Self
+pub fn CaptioningManager::to_repr(Self) -> @debug.Repr
+pub fn CaptioningManager::to_string(Self) -> String
+pub fn CaptioningManager::user_style(Self) -> CaptioningManager_CaptionStyle
+pub impl Eq for CaptioningManager
+pub impl Hash for CaptioningManager
+pub impl Show for CaptioningManager
+pub impl @debug.Debug for CaptioningManager
+pub impl IsCaptioningManager for CaptioningManager
+pub impl @JavaLang.IsObject for CaptioningManager
+pub impl @JniRuntime.JavaObject for CaptioningManager
+
+pub struct CaptioningManager_CaptionStyle(@JniRuntime.JObject)
+pub fn CaptioningManager_CaptionStyle::as_captioning_manager_caption_style(Self) -> Self
+pub fn CaptioningManager_CaptionStyle::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CaptioningManager_CaptionStyle::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CaptioningManager_CaptionStyle::cast(T) -> Self?
+pub fn CaptioningManager_CaptionStyle::equal(Self, Self) -> Bool
+pub fn CaptioningManager_CaptionStyle::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CaptioningManager_CaptionStyle::get_background_color(Self) -> Int32
+pub fn CaptioningManager_CaptionStyle::get_edge_color(Self) -> Int32
+pub fn CaptioningManager_CaptionStyle::get_edge_type(Self) -> Int32
+pub fn CaptioningManager_CaptionStyle::get_foreground_color(Self) -> Int32
+pub fn CaptioningManager_CaptionStyle::get_window_color(Self) -> Int32
+pub fn CaptioningManager_CaptionStyle::has_background_color(Self) -> Bool
+pub fn CaptioningManager_CaptionStyle::has_edge_color(Self) -> Bool
+pub fn CaptioningManager_CaptionStyle::has_edge_type(Self) -> Bool
+pub fn CaptioningManager_CaptionStyle::has_foreground_color(Self) -> Bool
+pub fn CaptioningManager_CaptionStyle::has_window_color(Self) -> Bool
+pub fn CaptioningManager_CaptionStyle::hash(Self) -> Int32
+pub fn CaptioningManager_CaptionStyle::hash_combine(Self, Hasher) -> Unit
+pub fn CaptioningManager_CaptionStyle::not_equal(Self, Self) -> Bool
+pub fn CaptioningManager_CaptionStyle::output(Self, &Logger) -> Unit
+pub fn CaptioningManager_CaptionStyle::static_class_name() -> Bytes?
+pub fn CaptioningManager_CaptionStyle::tap(Self, (Self) -> Unit) -> Self
+pub fn CaptioningManager_CaptionStyle::to_repr(Self) -> @debug.Repr
+pub fn CaptioningManager_CaptionStyle::to_string(Self) -> String
+pub fn CaptioningManager_CaptionStyle::typeface(Self) -> @AndroidGraphics.Typeface?
+pub impl Eq for CaptioningManager_CaptionStyle
+pub impl Hash for CaptioningManager_CaptionStyle
+pub impl Show for CaptioningManager_CaptionStyle
+pub impl @debug.Debug for CaptioningManager_CaptionStyle
+pub impl IsCaptioningManager_CaptionStyle for CaptioningManager_CaptionStyle
+pub impl @JavaLang.IsObject for CaptioningManager_CaptionStyle
+pub impl @JniRuntime.JavaObject for CaptioningManager_CaptionStyle
+
+pub struct CaptioningManager_CaptioningChangeListener(@JniRuntime.JObject)
+pub fn CaptioningManager_CaptioningChangeListener::as_captioning_manager_captioning_change_listener(Self) -> Self
+pub fn CaptioningManager_CaptioningChangeListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CaptioningManager_CaptioningChangeListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CaptioningManager_CaptioningChangeListener::cast(T) -> Self?
+pub fn CaptioningManager_CaptioningChangeListener::equal(Self, Self) -> Bool
+pub fn CaptioningManager_CaptioningChangeListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CaptioningManager_CaptioningChangeListener::hash(Self) -> Int32
+pub fn CaptioningManager_CaptioningChangeListener::hash_combine(Self, Hasher) -> Unit
+pub fn CaptioningManager_CaptioningChangeListener::new() -> Self
+pub fn CaptioningManager_CaptioningChangeListener::not_equal(Self, Self) -> Bool
+pub fn CaptioningManager_CaptioningChangeListener::on_enabled_changed(Self, Bool) -> Unit
+pub fn CaptioningManager_CaptioningChangeListener::on_font_scale_changed(Self, Float) -> Unit
+pub fn[T : @JavaUtil.IsLocale] CaptioningManager_CaptioningChangeListener::on_locale_changed(Self, T?) -> Unit
+pub fn CaptioningManager_CaptioningChangeListener::on_system_audio_captioning_changed(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn CaptioningManager_CaptioningChangeListener::on_system_audio_captioning_changed_available() -> Bool
+pub fn CaptioningManager_CaptioningChangeListener::on_system_audio_captioning_ui_changed(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn CaptioningManager_CaptioningChangeListener::on_system_audio_captioning_ui_changed_available() -> Bool
+pub fn[T : IsCaptioningManager_CaptionStyle] CaptioningManager_CaptioningChangeListener::on_user_style_changed(Self, T) -> Unit
+pub fn CaptioningManager_CaptioningChangeListener::output(Self, &Logger) -> Unit
+pub fn CaptioningManager_CaptioningChangeListener::static_class_name() -> Bytes?
+pub fn CaptioningManager_CaptioningChangeListener::tap(Self, (Self) -> Unit) -> Self
+pub fn CaptioningManager_CaptioningChangeListener::to_repr(Self) -> @debug.Repr
+pub fn CaptioningManager_CaptioningChangeListener::to_string(Self) -> String
+pub impl Eq for CaptioningManager_CaptioningChangeListener
+pub impl Hash for CaptioningManager_CaptioningChangeListener
+pub impl Show for CaptioningManager_CaptioningChangeListener
+pub impl @debug.Debug for CaptioningManager_CaptioningChangeListener
+pub impl IsCaptioningManager_CaptioningChangeListener for CaptioningManager_CaptioningChangeListener
+pub impl @JavaLang.IsObject for CaptioningManager_CaptioningChangeListener
+pub impl @JniRuntime.JavaObject for CaptioningManager_CaptioningChangeListener
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAccessibilityEvent {
+  fn as_accessibility_event(Self) -> AccessibilityEvent
+}
+
+pub(open) trait IsAccessibilityEventSource {
+  fn as_accessibility_event_source(Self) -> AccessibilityEventSource
+}
+
+pub(open) trait IsAccessibilityManager {
+  fn as_accessibility_manager(Self) -> AccessibilityManager
+}
+
+pub(open) trait IsAccessibilityManager_AccessibilityServicesStateChangeListener {
+  fn as_accessibility_manager_accessibility_services_state_change_listener(Self) -> AccessibilityManager_AccessibilityServicesStateChangeListener
+}
+
+pub(open) trait IsAccessibilityManager_AccessibilityStateChangeListener {
+  fn as_accessibility_manager_accessibility_state_change_listener(Self) -> AccessibilityManager_AccessibilityStateChangeListener
+}
+
+pub(open) trait IsAccessibilityManager_AudioDescriptionRequestedChangeListener {
+  fn as_accessibility_manager_audio_description_requested_change_listener(Self) -> AccessibilityManager_AudioDescriptionRequestedChangeListener
+}
+
+pub(open) trait IsAccessibilityManager_TouchExplorationStateChangeListener {
+  fn as_accessibility_manager_touch_exploration_state_change_listener(Self) -> AccessibilityManager_TouchExplorationStateChangeListener
+}
+
+pub(open) trait IsAccessibilityNodeInfo {
+  fn as_accessibility_node_info(Self) -> AccessibilityNodeInfo
+}
+
+pub(open) trait IsAccessibilityNodeInfo_AccessibilityAction {
+  fn as_accessibility_node_info_accessibility_action(Self) -> AccessibilityNodeInfo_AccessibilityAction
+}
+
+pub(open) trait IsAccessibilityNodeInfo_CollectionInfo {
+  fn as_accessibility_node_info_collection_info(Self) -> AccessibilityNodeInfo_CollectionInfo
+}
+
+pub(open) trait IsAccessibilityNodeInfo_CollectionInfo_Builder {
+  fn as_accessibility_node_info_collection_info_builder(Self) -> AccessibilityNodeInfo_CollectionInfo_Builder
+}
+
+pub(open) trait IsAccessibilityNodeInfo_CollectionItemInfo {
+  fn as_accessibility_node_info_collection_item_info(Self) -> AccessibilityNodeInfo_CollectionItemInfo
+}
+
+pub(open) trait IsAccessibilityNodeInfo_CollectionItemInfo_Builder {
+  fn as_accessibility_node_info_collection_item_info_builder(Self) -> AccessibilityNodeInfo_CollectionItemInfo_Builder
+}
+
+pub(open) trait IsAccessibilityNodeInfo_ExtraRenderingInfo {
+  fn as_accessibility_node_info_extra_rendering_info(Self) -> AccessibilityNodeInfo_ExtraRenderingInfo
+}
+
+pub(open) trait IsAccessibilityNodeInfo_RangeInfo {
+  fn as_accessibility_node_info_range_info(Self) -> AccessibilityNodeInfo_RangeInfo
+}
+
+pub(open) trait IsAccessibilityNodeInfo_TouchDelegateInfo {
+  fn as_accessibility_node_info_touch_delegate_info(Self) -> AccessibilityNodeInfo_TouchDelegateInfo
+}
+
+pub(open) trait IsAccessibilityNodeProvider {
+  fn as_accessibility_node_provider(Self) -> AccessibilityNodeProvider
+}
+
+pub(open) trait IsAccessibilityRecord {
+  fn as_accessibility_record(Self) -> AccessibilityRecord
+}
+
+pub(open) trait IsAccessibilityRequestPreparer {
+  fn as_accessibility_request_preparer(Self) -> AccessibilityRequestPreparer
+}
+
+pub(open) trait IsAccessibilityWindowInfo {
+  fn as_accessibility_window_info(Self) -> AccessibilityWindowInfo
+}
+
+pub(open) trait IsCaptioningManager {
+  fn as_captioning_manager(Self) -> CaptioningManager
+}
+
+pub(open) trait IsCaptioningManager_CaptionStyle {
+  fn as_captioning_manager_caption_style(Self) -> CaptioningManager_CaptionStyle
+}
+
+pub(open) trait IsCaptioningManager_CaptioningChangeListener {
+  fn as_captioning_manager_captioning_change_listener(Self) -> CaptioningManager_CaptioningChangeListener
+}

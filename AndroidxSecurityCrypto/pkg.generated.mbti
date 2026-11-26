@@ -1,0 +1,403 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxSecurityCrypto"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidSecurityKeystore",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const MasterKey_DEFAULT_AES_GCM_MASTER_KEY_SIZE : Int32 = 256
+
+pub const MasterKey_DEFAULT_MASTER_KEY_ALIAS : String = "_androidx_security_master_key_"
+
+// Errors
+
+// Types and methods
+pub struct EncryptedFile(@JniRuntime.JObject)
+pub fn EncryptedFile::as_encrypted_file(Self) -> Self
+pub fn EncryptedFile::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EncryptedFile::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] EncryptedFile::cast(T) -> Self?
+pub fn EncryptedFile::equal(Self, Self) -> Bool
+pub fn EncryptedFile::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EncryptedFile::hash(Self) -> Int32
+pub fn EncryptedFile::hash_combine(Self, Hasher) -> Unit
+pub fn EncryptedFile::not_equal(Self, Self) -> Bool
+pub fn EncryptedFile::open_file_input(Self) -> @JavaIo.FileInputStream raise @JniRuntime.JniError
+pub fn EncryptedFile::open_file_output(Self) -> @JavaIo.FileOutputStream raise @JniRuntime.JniError
+pub fn EncryptedFile::output(Self, &Logger) -> Unit
+pub fn EncryptedFile::static_class_name() -> Bytes?
+pub fn EncryptedFile::tap(Self, (Self) -> Unit) -> Self
+pub fn EncryptedFile::to_repr(Self) -> @debug.Repr
+pub fn EncryptedFile::to_string(Self) -> String
+pub impl Eq for EncryptedFile
+pub impl Hash for EncryptedFile
+pub impl Show for EncryptedFile
+pub impl @debug.Debug for EncryptedFile
+pub impl IsEncryptedFile for EncryptedFile
+pub impl @JavaLang.IsObject for EncryptedFile
+pub impl @JniRuntime.JavaObject for EncryptedFile
+
+pub struct EncryptedFile_Builder(@JniRuntime.JObject)
+pub fn EncryptedFile_Builder::as_encrypted_file_builder(Self) -> Self
+pub fn EncryptedFile_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EncryptedFile_Builder::as_object(Self) -> @JavaLang.Object
+pub fn EncryptedFile_Builder::build(Self) -> EncryptedFile raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] EncryptedFile_Builder::cast(T) -> Self?
+pub fn EncryptedFile_Builder::equal(Self, Self) -> Bool
+pub fn EncryptedFile_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EncryptedFile_Builder::hash(Self) -> Int32
+pub fn EncryptedFile_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaIo.IsFile, T2 : IsMasterKey, T3 : IsEncryptedFile_FileEncryptionScheme] EncryptedFile_Builder::new(T0, T1, T2, T3) -> Self
+pub fn[T0 : @JavaIo.IsFile, T1 : @AndroidContent.IsContext, T3 : IsEncryptedFile_FileEncryptionScheme] EncryptedFile_Builder::new_file_context_string_file_encryption_scheme(T0, T1, String, T3) -> Self
+pub fn EncryptedFile_Builder::not_equal(Self, Self) -> Bool
+pub fn EncryptedFile_Builder::output(Self, &Logger) -> Unit
+pub fn EncryptedFile_Builder::set_keyset_alias(Self, String) -> Self
+pub fn EncryptedFile_Builder::set_keyset_pref_name(Self, String) -> Self
+pub fn EncryptedFile_Builder::static_class_name() -> Bytes?
+pub fn EncryptedFile_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn EncryptedFile_Builder::to_repr(Self) -> @debug.Repr
+pub fn EncryptedFile_Builder::to_string(Self) -> String
+pub impl Eq for EncryptedFile_Builder
+pub impl Hash for EncryptedFile_Builder
+pub impl Show for EncryptedFile_Builder
+pub impl @debug.Debug for EncryptedFile_Builder
+pub impl IsEncryptedFile_Builder for EncryptedFile_Builder
+pub impl @JavaLang.IsObject for EncryptedFile_Builder
+pub impl @JniRuntime.JavaObject for EncryptedFile_Builder
+
+pub struct EncryptedFile_FileEncryptionScheme(@JniRuntime.JObject)
+pub fn EncryptedFile_FileEncryptionScheme::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn EncryptedFile_FileEncryptionScheme::as_encrypted_file_file_encryption_scheme(Self) -> Self
+pub fn EncryptedFile_FileEncryptionScheme::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn EncryptedFile_FileEncryptionScheme::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EncryptedFile_FileEncryptionScheme::as_object(Self) -> @JavaLang.Object
+pub fn EncryptedFile_FileEncryptionScheme::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] EncryptedFile_FileEncryptionScheme::cast(T) -> Self?
+pub fn EncryptedFile_FileEncryptionScheme::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsEncryptedFile_FileEncryptionScheme] EncryptedFile_FileEncryptionScheme::compare_to(Self, T) -> Int32
+pub fn EncryptedFile_FileEncryptionScheme::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn EncryptedFile_FileEncryptionScheme::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] EncryptedFile_FileEncryptionScheme::equals(Self, T?) -> Bool
+pub fn EncryptedFile_FileEncryptionScheme::finalize(Self) -> Unit
+pub fn EncryptedFile_FileEncryptionScheme::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EncryptedFile_FileEncryptionScheme::get_aes256_gcm_hkdf_4kb() -> Self
+pub fn EncryptedFile_FileEncryptionScheme::hash(Self) -> Int32
+pub fn EncryptedFile_FileEncryptionScheme::hash_code(Self) -> Int32
+pub fn EncryptedFile_FileEncryptionScheme::hash_combine(Self, Hasher) -> Unit
+pub fn EncryptedFile_FileEncryptionScheme::name(Self) -> String
+pub fn EncryptedFile_FileEncryptionScheme::not_equal(Self, Self) -> Bool
+pub fn EncryptedFile_FileEncryptionScheme::ordinal(Self) -> Int32
+pub fn EncryptedFile_FileEncryptionScheme::output(Self, &Logger) -> Unit
+pub fn EncryptedFile_FileEncryptionScheme::static_class_name() -> Bytes?
+pub fn EncryptedFile_FileEncryptionScheme::tap(Self, (Self) -> Unit) -> Self
+pub fn EncryptedFile_FileEncryptionScheme::to_repr(Self) -> @debug.Repr
+pub fn EncryptedFile_FileEncryptionScheme::to_string(Self) -> String
+pub fn EncryptedFile_FileEncryptionScheme::to_string_(Self) -> String
+pub fn EncryptedFile_FileEncryptionScheme::value_of(String) -> Self?
+pub fn EncryptedFile_FileEncryptionScheme::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for EncryptedFile_FileEncryptionScheme
+pub impl Hash for EncryptedFile_FileEncryptionScheme
+pub impl Show for EncryptedFile_FileEncryptionScheme
+pub impl @debug.Debug for EncryptedFile_FileEncryptionScheme
+pub impl IsEncryptedFile_FileEncryptionScheme for EncryptedFile_FileEncryptionScheme
+pub impl @JavaIo.IsSerializable for EncryptedFile_FileEncryptionScheme
+pub impl @JavaLang.IsComparable for EncryptedFile_FileEncryptionScheme
+pub impl @JavaLang.IsEnum for EncryptedFile_FileEncryptionScheme
+pub impl @JavaLang.IsObject for EncryptedFile_FileEncryptionScheme
+pub impl @JniRuntime.JavaObject for EncryptedFile_FileEncryptionScheme
+
+pub struct EncryptedSharedPreferences(@JniRuntime.JObject)
+pub fn EncryptedSharedPreferences::all(Self) -> @JavaUtil.Map[@JavaLang.JString, @JniRuntime.JObject]
+pub fn EncryptedSharedPreferences::as_encrypted_shared_preferences(Self) -> Self
+pub fn EncryptedSharedPreferences::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EncryptedSharedPreferences::as_object(Self) -> @JavaLang.Object
+pub fn EncryptedSharedPreferences::as_shared_preferences(Self) -> @AndroidContent.SharedPreferences
+pub fn[T : @JniRuntime.JavaObject] EncryptedSharedPreferences::cast(T) -> Self?
+pub fn EncryptedSharedPreferences::contains(Self, String?) -> Bool
+pub fn[T0 : @AndroidContent.IsContext, T2 : IsMasterKey, T3 : IsEncryptedSharedPreferences_PrefKeyEncryptionScheme, T4 : IsEncryptedSharedPreferences_PrefValueEncryptionScheme] EncryptedSharedPreferences::create(T0, String, T2, T3, T4) -> @AndroidContent.SharedPreferences? raise @JniRuntime.JniError
+pub fn[T2 : @AndroidContent.IsContext, T3 : IsEncryptedSharedPreferences_PrefKeyEncryptionScheme, T4 : IsEncryptedSharedPreferences_PrefValueEncryptionScheme] EncryptedSharedPreferences::create_string_string_context_pref_key_encryption_scheme_pref_value_encryption_scheme(String, String, T2, T3, T4) -> @AndroidContent.SharedPreferences? raise @JniRuntime.JniError
+pub fn EncryptedSharedPreferences::edit(Self) -> @AndroidContent.SharedPreferences_Editor
+pub fn EncryptedSharedPreferences::equal(Self, Self) -> Bool
+pub fn EncryptedSharedPreferences::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EncryptedSharedPreferences::get_boolean(Self, String?, Bool) -> Bool
+pub fn EncryptedSharedPreferences::get_float(Self, String?, Float) -> Float
+pub fn EncryptedSharedPreferences::get_int(Self, String?, Int32) -> Int32
+pub fn EncryptedSharedPreferences::get_long(Self, String?, Int64) -> Int64
+pub fn EncryptedSharedPreferences::get_string(Self, String?, String?) -> String?
+pub fn[T : @JavaUtil.IsSet] EncryptedSharedPreferences::get_string_set(Self, String?, T?) -> @JavaUtil.Set[@JavaLang.JString]?
+pub fn EncryptedSharedPreferences::hash(Self) -> Int32
+pub fn EncryptedSharedPreferences::hash_combine(Self, Hasher) -> Unit
+pub fn EncryptedSharedPreferences::not_equal(Self, Self) -> Bool
+pub fn EncryptedSharedPreferences::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsSharedPreferences_OnSharedPreferenceChangeListener] EncryptedSharedPreferences::register_on_shared_preference_change_listener(Self, T) -> Unit
+pub fn EncryptedSharedPreferences::static_class_name() -> Bytes?
+pub fn EncryptedSharedPreferences::tap(Self, (Self) -> Unit) -> Self
+pub fn EncryptedSharedPreferences::to_repr(Self) -> @debug.Repr
+pub fn EncryptedSharedPreferences::to_string(Self) -> String
+pub fn[T : @AndroidContent.IsSharedPreferences_OnSharedPreferenceChangeListener] EncryptedSharedPreferences::unregister_on_shared_preference_change_listener(Self, T) -> Unit
+pub impl Eq for EncryptedSharedPreferences
+pub impl Hash for EncryptedSharedPreferences
+pub impl Show for EncryptedSharedPreferences
+pub impl @debug.Debug for EncryptedSharedPreferences
+pub impl @AndroidContent.IsSharedPreferences for EncryptedSharedPreferences
+pub impl IsEncryptedSharedPreferences for EncryptedSharedPreferences
+pub impl @JavaLang.IsObject for EncryptedSharedPreferences
+pub impl @JniRuntime.JavaObject for EncryptedSharedPreferences
+
+pub struct EncryptedSharedPreferences_PrefKeyEncryptionScheme(@JniRuntime.JObject)
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::as_encrypted_shared_preferences_pref_key_encryption_scheme(Self) -> Self
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::as_object(Self) -> @JavaLang.Object
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] EncryptedSharedPreferences_PrefKeyEncryptionScheme::cast(T) -> Self?
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsEncryptedSharedPreferences_PrefKeyEncryptionScheme] EncryptedSharedPreferences_PrefKeyEncryptionScheme::compare_to(Self, T) -> Int32
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] EncryptedSharedPreferences_PrefKeyEncryptionScheme::equals(Self, T?) -> Bool
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::finalize(Self) -> Unit
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::get_aes256_siv() -> Self
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::hash(Self) -> Int32
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::hash_code(Self) -> Int32
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::hash_combine(Self, Hasher) -> Unit
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::name(Self) -> String
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::not_equal(Self, Self) -> Bool
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::ordinal(Self) -> Int32
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::output(Self, &Logger) -> Unit
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::static_class_name() -> Bytes?
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::tap(Self, (Self) -> Unit) -> Self
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::to_repr(Self) -> @debug.Repr
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::to_string(Self) -> String
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::to_string_(Self) -> String
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::value_of(String) -> Self?
+pub fn EncryptedSharedPreferences_PrefKeyEncryptionScheme::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for EncryptedSharedPreferences_PrefKeyEncryptionScheme
+pub impl Hash for EncryptedSharedPreferences_PrefKeyEncryptionScheme
+pub impl Show for EncryptedSharedPreferences_PrefKeyEncryptionScheme
+pub impl @debug.Debug for EncryptedSharedPreferences_PrefKeyEncryptionScheme
+pub impl IsEncryptedSharedPreferences_PrefKeyEncryptionScheme for EncryptedSharedPreferences_PrefKeyEncryptionScheme
+pub impl @JavaIo.IsSerializable for EncryptedSharedPreferences_PrefKeyEncryptionScheme
+pub impl @JavaLang.IsComparable for EncryptedSharedPreferences_PrefKeyEncryptionScheme
+pub impl @JavaLang.IsEnum for EncryptedSharedPreferences_PrefKeyEncryptionScheme
+pub impl @JavaLang.IsObject for EncryptedSharedPreferences_PrefKeyEncryptionScheme
+pub impl @JniRuntime.JavaObject for EncryptedSharedPreferences_PrefKeyEncryptionScheme
+
+pub struct EncryptedSharedPreferences_PrefValueEncryptionScheme(@JniRuntime.JObject)
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::as_encrypted_shared_preferences_pref_value_encryption_scheme(Self) -> Self
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::as_object(Self) -> @JavaLang.Object
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] EncryptedSharedPreferences_PrefValueEncryptionScheme::cast(T) -> Self?
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsEncryptedSharedPreferences_PrefValueEncryptionScheme] EncryptedSharedPreferences_PrefValueEncryptionScheme::compare_to(Self, T) -> Int32
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] EncryptedSharedPreferences_PrefValueEncryptionScheme::equals(Self, T?) -> Bool
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::finalize(Self) -> Unit
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::get_aes256_gcm() -> Self
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::hash(Self) -> Int32
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::hash_code(Self) -> Int32
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::hash_combine(Self, Hasher) -> Unit
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::name(Self) -> String
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::not_equal(Self, Self) -> Bool
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::ordinal(Self) -> Int32
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::output(Self, &Logger) -> Unit
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::static_class_name() -> Bytes?
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::tap(Self, (Self) -> Unit) -> Self
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::to_repr(Self) -> @debug.Repr
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::to_string(Self) -> String
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::to_string_(Self) -> String
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::value_of(String) -> Self?
+pub fn EncryptedSharedPreferences_PrefValueEncryptionScheme::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for EncryptedSharedPreferences_PrefValueEncryptionScheme
+pub impl Hash for EncryptedSharedPreferences_PrefValueEncryptionScheme
+pub impl Show for EncryptedSharedPreferences_PrefValueEncryptionScheme
+pub impl @debug.Debug for EncryptedSharedPreferences_PrefValueEncryptionScheme
+pub impl IsEncryptedSharedPreferences_PrefValueEncryptionScheme for EncryptedSharedPreferences_PrefValueEncryptionScheme
+pub impl @JavaIo.IsSerializable for EncryptedSharedPreferences_PrefValueEncryptionScheme
+pub impl @JavaLang.IsComparable for EncryptedSharedPreferences_PrefValueEncryptionScheme
+pub impl @JavaLang.IsEnum for EncryptedSharedPreferences_PrefValueEncryptionScheme
+pub impl @JavaLang.IsObject for EncryptedSharedPreferences_PrefValueEncryptionScheme
+pub impl @JniRuntime.JavaObject for EncryptedSharedPreferences_PrefValueEncryptionScheme
+
+pub struct MasterKey(@JniRuntime.JObject)
+pub fn MasterKey::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MasterKey::as_master_key(Self) -> Self
+pub fn MasterKey::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MasterKey::cast(T) -> Self?
+pub fn MasterKey::default_authentication_validity_duration_seconds() -> Int32
+pub fn MasterKey::equal(Self, Self) -> Bool
+pub fn MasterKey::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MasterKey::hash(Self) -> Int32
+pub fn MasterKey::hash_combine(Self, Hasher) -> Unit
+pub fn MasterKey::is_key_store_backed(Self) -> Bool
+pub fn MasterKey::is_strong_box_backed(Self) -> Bool
+pub fn MasterKey::is_user_authentication_required(Self) -> Bool
+pub fn MasterKey::not_equal(Self, Self) -> Bool
+pub fn MasterKey::output(Self, &Logger) -> Unit
+pub fn MasterKey::static_class_name() -> Bytes?
+pub fn MasterKey::tap(Self, (Self) -> Unit) -> Self
+pub fn MasterKey::to_repr(Self) -> @debug.Repr
+pub fn MasterKey::to_string(Self) -> String
+pub fn MasterKey::to_string_(Self) -> String
+pub fn MasterKey::user_authentication_validity_duration_seconds(Self) -> Int32
+pub impl Eq for MasterKey
+pub impl Hash for MasterKey
+pub impl Show for MasterKey
+pub impl @debug.Debug for MasterKey
+pub impl IsMasterKey for MasterKey
+pub impl @JavaLang.IsObject for MasterKey
+pub impl @JniRuntime.JavaObject for MasterKey
+
+pub struct MasterKey_Builder(@JniRuntime.JObject)
+pub fn MasterKey_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MasterKey_Builder::as_master_key_builder(Self) -> Self
+pub fn MasterKey_Builder::as_object(Self) -> @JavaLang.Object
+pub fn MasterKey_Builder::build(Self) -> MasterKey raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] MasterKey_Builder::cast(T) -> Self?
+pub fn MasterKey_Builder::equal(Self, Self) -> Bool
+pub fn MasterKey_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MasterKey_Builder::hash(Self) -> Int32
+pub fn MasterKey_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidContent.IsContext] MasterKey_Builder::new(T) -> Self
+pub fn[T : @AndroidContent.IsContext] MasterKey_Builder::new_string(T, String) -> Self
+pub fn MasterKey_Builder::not_equal(Self, Self) -> Bool
+pub fn MasterKey_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidSecurityKeystore.IsKeyGenParameterSpec] MasterKey_Builder::set_key_gen_parameter_spec(Self, T) -> Self
+pub fn[T : IsMasterKey_KeyScheme] MasterKey_Builder::set_key_scheme(Self, T) -> Self
+pub fn MasterKey_Builder::set_request_strong_box_backed(Self, Bool) -> Self
+pub fn MasterKey_Builder::set_user_authentication_required(Self, Bool) -> Self
+pub fn MasterKey_Builder::set_user_authentication_required_int(Self, Bool, Int32) -> Self
+pub fn MasterKey_Builder::static_class_name() -> Bytes?
+pub fn MasterKey_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn MasterKey_Builder::to_repr(Self) -> @debug.Repr
+pub fn MasterKey_Builder::to_string(Self) -> String
+pub impl Eq for MasterKey_Builder
+pub impl Hash for MasterKey_Builder
+pub impl Show for MasterKey_Builder
+pub impl @debug.Debug for MasterKey_Builder
+pub impl IsMasterKey_Builder for MasterKey_Builder
+pub impl @JavaLang.IsObject for MasterKey_Builder
+pub impl @JniRuntime.JavaObject for MasterKey_Builder
+
+pub struct MasterKey_KeyScheme(@JniRuntime.JObject)
+pub fn MasterKey_KeyScheme::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn MasterKey_KeyScheme::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn MasterKey_KeyScheme::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MasterKey_KeyScheme::as_master_key_key_scheme(Self) -> Self
+pub fn MasterKey_KeyScheme::as_object(Self) -> @JavaLang.Object
+pub fn MasterKey_KeyScheme::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] MasterKey_KeyScheme::cast(T) -> Self?
+pub fn MasterKey_KeyScheme::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsMasterKey_KeyScheme] MasterKey_KeyScheme::compare_to(Self, T) -> Int32
+pub fn MasterKey_KeyScheme::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn MasterKey_KeyScheme::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] MasterKey_KeyScheme::equals(Self, T?) -> Bool
+pub fn MasterKey_KeyScheme::finalize(Self) -> Unit
+pub fn MasterKey_KeyScheme::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MasterKey_KeyScheme::get_aes256_gcm() -> Self
+pub fn MasterKey_KeyScheme::hash(Self) -> Int32
+pub fn MasterKey_KeyScheme::hash_code(Self) -> Int32
+pub fn MasterKey_KeyScheme::hash_combine(Self, Hasher) -> Unit
+pub fn MasterKey_KeyScheme::name(Self) -> String
+pub fn MasterKey_KeyScheme::not_equal(Self, Self) -> Bool
+pub fn MasterKey_KeyScheme::ordinal(Self) -> Int32
+pub fn MasterKey_KeyScheme::output(Self, &Logger) -> Unit
+pub fn MasterKey_KeyScheme::static_class_name() -> Bytes?
+pub fn MasterKey_KeyScheme::tap(Self, (Self) -> Unit) -> Self
+pub fn MasterKey_KeyScheme::to_repr(Self) -> @debug.Repr
+pub fn MasterKey_KeyScheme::to_string(Self) -> String
+pub fn MasterKey_KeyScheme::to_string_(Self) -> String
+pub fn MasterKey_KeyScheme::value_of(String) -> Self?
+pub fn MasterKey_KeyScheme::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for MasterKey_KeyScheme
+pub impl Hash for MasterKey_KeyScheme
+pub impl Show for MasterKey_KeyScheme
+pub impl @debug.Debug for MasterKey_KeyScheme
+pub impl IsMasterKey_KeyScheme for MasterKey_KeyScheme
+pub impl @JavaIo.IsSerializable for MasterKey_KeyScheme
+pub impl @JavaLang.IsComparable for MasterKey_KeyScheme
+pub impl @JavaLang.IsEnum for MasterKey_KeyScheme
+pub impl @JavaLang.IsObject for MasterKey_KeyScheme
+pub impl @JniRuntime.JavaObject for MasterKey_KeyScheme
+
+pub struct MasterKeys(@JniRuntime.JObject)
+pub fn MasterKeys::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MasterKeys::as_master_keys(Self) -> Self
+pub fn MasterKeys::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MasterKeys::cast(T) -> Self?
+pub fn MasterKeys::equal(Self, Self) -> Bool
+pub fn MasterKeys::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MasterKeys::get_aes256_gcm_spec() -> @AndroidSecurityKeystore.KeyGenParameterSpec?
+pub fn[T : @AndroidSecurityKeystore.IsKeyGenParameterSpec] MasterKeys::get_or_create(T) -> String raise @JniRuntime.JniError
+pub fn MasterKeys::hash(Self) -> Int32
+pub fn MasterKeys::hash_combine(Self, Hasher) -> Unit
+pub fn MasterKeys::not_equal(Self, Self) -> Bool
+pub fn MasterKeys::output(Self, &Logger) -> Unit
+pub fn MasterKeys::static_class_name() -> Bytes?
+pub fn MasterKeys::tap(Self, (Self) -> Unit) -> Self
+pub fn MasterKeys::to_repr(Self) -> @debug.Repr
+pub fn MasterKeys::to_string(Self) -> String
+pub impl Eq for MasterKeys
+pub impl Hash for MasterKeys
+pub impl Show for MasterKeys
+pub impl @debug.Debug for MasterKeys
+pub impl IsMasterKeys for MasterKeys
+pub impl @JavaLang.IsObject for MasterKeys
+pub impl @JniRuntime.JavaObject for MasterKeys
+
+// Type aliases
+
+// Traits
+pub(open) trait IsEncryptedFile {
+  fn as_encrypted_file(Self) -> EncryptedFile
+}
+
+pub(open) trait IsEncryptedFile_Builder {
+  fn as_encrypted_file_builder(Self) -> EncryptedFile_Builder
+}
+
+pub(open) trait IsEncryptedFile_FileEncryptionScheme {
+  fn as_encrypted_file_file_encryption_scheme(Self) -> EncryptedFile_FileEncryptionScheme
+}
+
+pub(open) trait IsEncryptedSharedPreferences {
+  fn as_encrypted_shared_preferences(Self) -> EncryptedSharedPreferences
+}
+
+pub(open) trait IsEncryptedSharedPreferences_PrefKeyEncryptionScheme {
+  fn as_encrypted_shared_preferences_pref_key_encryption_scheme(Self) -> EncryptedSharedPreferences_PrefKeyEncryptionScheme
+}
+
+pub(open) trait IsEncryptedSharedPreferences_PrefValueEncryptionScheme {
+  fn as_encrypted_shared_preferences_pref_value_encryption_scheme(Self) -> EncryptedSharedPreferences_PrefValueEncryptionScheme
+}
+
+pub(open) trait IsMasterKey {
+  fn as_master_key(Self) -> MasterKey
+}
+
+pub(open) trait IsMasterKey_Builder {
+  fn as_master_key_builder(Self) -> MasterKey_Builder
+}
+
+pub(open) trait IsMasterKey_KeyScheme {
+  fn as_master_key_key_scheme(Self) -> MasterKey_KeyScheme
+}
+
+pub(open) trait IsMasterKeys {
+  fn as_master_keys(Self) -> MasterKeys
+}

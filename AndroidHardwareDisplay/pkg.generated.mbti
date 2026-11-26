@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidHardwareDisplay"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DeviceProductInfo(@JniRuntime.JObject)
+pub fn DeviceProductInfo::as_device_product_info(Self) -> Self
+pub fn DeviceProductInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DeviceProductInfo::equal(Self, Self) -> Bool
+pub fn DeviceProductInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DeviceProductInfo::hash(Self) -> Int32
+pub fn DeviceProductInfo::hash_combine(Self, Hasher) -> Unit
+pub fn DeviceProductInfo::not_equal(Self, Self) -> Bool
+pub fn DeviceProductInfo::output(Self, &Logger) -> Unit
+pub fn DeviceProductInfo::static_class_name() -> Bytes?
+pub fn DeviceProductInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn DeviceProductInfo::to_repr(Self) -> @debug.Repr
+pub fn DeviceProductInfo::to_string(Self) -> String
+pub impl Eq for DeviceProductInfo
+pub impl Hash for DeviceProductInfo
+pub impl Show for DeviceProductInfo
+pub impl @debug.Debug for DeviceProductInfo
+pub impl IsDeviceProductInfo for DeviceProductInfo
+pub impl @JniRuntime.JavaObject for DeviceProductInfo
+
+// Type aliases
+
+// Traits
+pub(open) trait IsDeviceProductInfo {
+  fn as_device_product_info(Self) -> DeviceProductInfo
+}

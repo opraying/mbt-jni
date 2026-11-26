@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidWidgetInline"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct InlineContentView(@JniRuntime.JObject)
+pub fn InlineContentView::as_inline_content_view(Self) -> Self
+pub fn InlineContentView::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InlineContentView::equal(Self, Self) -> Bool
+pub fn InlineContentView::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InlineContentView::hash(Self) -> Int32
+pub fn InlineContentView::hash_combine(Self, Hasher) -> Unit
+pub fn InlineContentView::not_equal(Self, Self) -> Bool
+pub fn InlineContentView::output(Self, &Logger) -> Unit
+pub fn InlineContentView::static_class_name() -> Bytes?
+pub fn InlineContentView::tap(Self, (Self) -> Unit) -> Self
+pub fn InlineContentView::to_repr(Self) -> @debug.Repr
+pub fn InlineContentView::to_string(Self) -> String
+pub impl Eq for InlineContentView
+pub impl Hash for InlineContentView
+pub impl Show for InlineContentView
+pub impl @debug.Debug for InlineContentView
+pub impl IsInlineContentView for InlineContentView
+pub impl @JniRuntime.JavaObject for InlineContentView
+
+pub struct InlinePresentationSpec(@JniRuntime.JObject)
+pub fn InlinePresentationSpec::as_inline_presentation_spec(Self) -> Self
+pub fn InlinePresentationSpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InlinePresentationSpec::equal(Self, Self) -> Bool
+pub fn InlinePresentationSpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InlinePresentationSpec::hash(Self) -> Int32
+pub fn InlinePresentationSpec::hash_combine(Self, Hasher) -> Unit
+pub fn InlinePresentationSpec::not_equal(Self, Self) -> Bool
+pub fn InlinePresentationSpec::output(Self, &Logger) -> Unit
+pub fn InlinePresentationSpec::static_class_name() -> Bytes?
+pub fn InlinePresentationSpec::tap(Self, (Self) -> Unit) -> Self
+pub fn InlinePresentationSpec::to_repr(Self) -> @debug.Repr
+pub fn InlinePresentationSpec::to_string(Self) -> String
+pub impl Eq for InlinePresentationSpec
+pub impl Hash for InlinePresentationSpec
+pub impl Show for InlinePresentationSpec
+pub impl @debug.Debug for InlinePresentationSpec
+pub impl IsInlinePresentationSpec for InlinePresentationSpec
+pub impl @JniRuntime.JavaObject for InlinePresentationSpec
+
+// Type aliases
+
+// Traits
+pub(open) trait IsInlineContentView {
+  fn as_inline_content_view(Self) -> InlineContentView
+}
+
+pub(open) trait IsInlinePresentationSpec {
+  fn as_inline_presentation_spec(Self) -> InlinePresentationSpec
+}

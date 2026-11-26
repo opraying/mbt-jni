@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidTransition"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Scene(@JniRuntime.JObject)
+pub fn Scene::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Scene::as_scene(Self) -> Self
+pub fn Scene::equal(Self, Self) -> Bool
+pub fn Scene::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Scene::hash(Self) -> Int32
+pub fn Scene::hash_combine(Self, Hasher) -> Unit
+pub fn Scene::not_equal(Self, Self) -> Bool
+pub fn Scene::output(Self, &Logger) -> Unit
+pub fn Scene::static_class_name() -> Bytes?
+pub fn Scene::tap(Self, (Self) -> Unit) -> Self
+pub fn Scene::to_repr(Self) -> @debug.Repr
+pub fn Scene::to_string(Self) -> String
+pub impl Eq for Scene
+pub impl Hash for Scene
+pub impl Show for Scene
+pub impl @debug.Debug for Scene
+pub impl IsScene for Scene
+pub impl @JniRuntime.JavaObject for Scene
+
+pub struct Transition(@JniRuntime.JObject)
+pub fn Transition::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Transition::as_transition(Self) -> Self
+pub fn Transition::equal(Self, Self) -> Bool
+pub fn Transition::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Transition::hash(Self) -> Int32
+pub fn Transition::hash_combine(Self, Hasher) -> Unit
+pub fn Transition::not_equal(Self, Self) -> Bool
+pub fn Transition::output(Self, &Logger) -> Unit
+pub fn Transition::static_class_name() -> Bytes?
+pub fn Transition::tap(Self, (Self) -> Unit) -> Self
+pub fn Transition::to_repr(Self) -> @debug.Repr
+pub fn Transition::to_string(Self) -> String
+pub impl Eq for Transition
+pub impl Hash for Transition
+pub impl Show for Transition
+pub impl @debug.Debug for Transition
+pub impl IsTransition for Transition
+pub impl @JniRuntime.JavaObject for Transition
+
+pub struct TransitionManager(@JniRuntime.JObject)
+pub fn TransitionManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TransitionManager::as_transition_manager(Self) -> Self
+pub fn TransitionManager::equal(Self, Self) -> Bool
+pub fn TransitionManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TransitionManager::hash(Self) -> Int32
+pub fn TransitionManager::hash_combine(Self, Hasher) -> Unit
+pub fn TransitionManager::not_equal(Self, Self) -> Bool
+pub fn TransitionManager::output(Self, &Logger) -> Unit
+pub fn TransitionManager::static_class_name() -> Bytes?
+pub fn TransitionManager::tap(Self, (Self) -> Unit) -> Self
+pub fn TransitionManager::to_repr(Self) -> @debug.Repr
+pub fn TransitionManager::to_string(Self) -> String
+pub impl Eq for TransitionManager
+pub impl Hash for TransitionManager
+pub impl Show for TransitionManager
+pub impl @debug.Debug for TransitionManager
+pub impl IsTransitionManager for TransitionManager
+pub impl @JniRuntime.JavaObject for TransitionManager
+
+// Type aliases
+
+// Traits
+pub(open) trait IsScene {
+  fn as_scene(Self) -> Scene
+}
+
+pub(open) trait IsTransition {
+  fn as_transition(Self) -> Transition
+}
+
+pub(open) trait IsTransitionManager {
+  fn as_transition_manager(Self) -> TransitionManager
+}

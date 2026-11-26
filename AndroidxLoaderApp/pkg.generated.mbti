@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxLoaderApp"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct LoaderManager(@JniRuntime.JObject)
+pub fn LoaderManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LoaderManager::as_loader_manager(Self) -> Self
+pub fn LoaderManager::equal(Self, Self) -> Bool
+pub fn LoaderManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LoaderManager::hash(Self) -> Int32
+pub fn LoaderManager::hash_combine(Self, Hasher) -> Unit
+pub fn LoaderManager::not_equal(Self, Self) -> Bool
+pub fn LoaderManager::output(Self, &Logger) -> Unit
+pub fn LoaderManager::static_class_name() -> Bytes?
+pub fn LoaderManager::tap(Self, (Self) -> Unit) -> Self
+pub fn LoaderManager::to_repr(Self) -> @debug.Repr
+pub fn LoaderManager::to_string(Self) -> String
+pub impl Eq for LoaderManager
+pub impl Hash for LoaderManager
+pub impl Show for LoaderManager
+pub impl @debug.Debug for LoaderManager
+pub impl IsLoaderManager for LoaderManager
+pub impl @JniRuntime.JavaObject for LoaderManager
+
+// Type aliases
+
+// Traits
+pub(open) trait IsLoaderManager {
+  fn as_loader_manager(Self) -> LoaderManager
+}

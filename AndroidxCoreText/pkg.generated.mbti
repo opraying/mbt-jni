@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxCoreText"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct PrecomputedTextCompat(@JniRuntime.JObject)
+pub fn PrecomputedTextCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PrecomputedTextCompat::as_precomputed_text_compat(Self) -> Self
+pub fn PrecomputedTextCompat::equal(Self, Self) -> Bool
+pub fn PrecomputedTextCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PrecomputedTextCompat::hash(Self) -> Int32
+pub fn PrecomputedTextCompat::hash_combine(Self, Hasher) -> Unit
+pub fn PrecomputedTextCompat::not_equal(Self, Self) -> Bool
+pub fn PrecomputedTextCompat::output(Self, &Logger) -> Unit
+pub fn PrecomputedTextCompat::static_class_name() -> Bytes?
+pub fn PrecomputedTextCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn PrecomputedTextCompat::to_repr(Self) -> @debug.Repr
+pub fn PrecomputedTextCompat::to_string(Self) -> String
+pub impl Eq for PrecomputedTextCompat
+pub impl Hash for PrecomputedTextCompat
+pub impl Show for PrecomputedTextCompat
+pub impl @debug.Debug for PrecomputedTextCompat
+pub impl IsPrecomputedTextCompat for PrecomputedTextCompat
+pub impl @JniRuntime.JavaObject for PrecomputedTextCompat
+
+pub struct PrecomputedTextCompat_Params(@JniRuntime.JObject)
+pub fn PrecomputedTextCompat_Params::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PrecomputedTextCompat_Params::as_precomputed_text_compat_params(Self) -> Self
+pub fn PrecomputedTextCompat_Params::equal(Self, Self) -> Bool
+pub fn PrecomputedTextCompat_Params::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PrecomputedTextCompat_Params::hash(Self) -> Int32
+pub fn PrecomputedTextCompat_Params::hash_combine(Self, Hasher) -> Unit
+pub fn PrecomputedTextCompat_Params::not_equal(Self, Self) -> Bool
+pub fn PrecomputedTextCompat_Params::output(Self, &Logger) -> Unit
+pub fn PrecomputedTextCompat_Params::static_class_name() -> Bytes?
+pub fn PrecomputedTextCompat_Params::tap(Self, (Self) -> Unit) -> Self
+pub fn PrecomputedTextCompat_Params::to_repr(Self) -> @debug.Repr
+pub fn PrecomputedTextCompat_Params::to_string(Self) -> String
+pub impl Eq for PrecomputedTextCompat_Params
+pub impl Hash for PrecomputedTextCompat_Params
+pub impl Show for PrecomputedTextCompat_Params
+pub impl @debug.Debug for PrecomputedTextCompat_Params
+pub impl IsPrecomputedTextCompat_Params for PrecomputedTextCompat_Params
+pub impl @JniRuntime.JavaObject for PrecomputedTextCompat_Params
+
+// Type aliases
+
+// Traits
+pub(open) trait IsPrecomputedTextCompat {
+  fn as_precomputed_text_compat(Self) -> PrecomputedTextCompat
+}
+
+pub(open) trait IsPrecomputedTextCompat_Params {
+  fn as_precomputed_text_compat_params(Self) -> PrecomputedTextCompat_Params
+}

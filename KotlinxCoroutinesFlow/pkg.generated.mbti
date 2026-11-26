@@ -1,0 +1,181 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/KotlinxCoroutinesFlow"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Flow[T](@JniRuntime.JObject)
+pub fn[T] Flow::as_flow(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] Flow::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Flow::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Flow::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Flow::hash(Self[T]) -> Int32
+pub fn[T] Flow::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Flow::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Flow::output(Self[T], &Logger) -> Unit
+pub fn[T] Flow::static_class_name() -> Bytes?
+pub fn[T] Flow::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Flow::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Flow::to_string(Self[T]) -> String
+pub impl[T] Eq for Flow[T]
+pub impl[T] Hash for Flow[T]
+pub impl[T] Show for Flow[T]
+pub impl[T] @debug.Debug for Flow[T]
+pub impl[T] @JniRuntime.JavaObject for Flow[T]
+pub impl[T] IsFlow for Flow[T]
+
+pub struct FlowCollector[T](@JniRuntime.JObject)
+pub fn[T] FlowCollector::as_flow_collector(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] FlowCollector::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] FlowCollector::equal(Self[T], Self[T]) -> Bool
+pub fn[T] FlowCollector::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] FlowCollector::hash(Self[T]) -> Int32
+pub fn[T] FlowCollector::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] FlowCollector::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] FlowCollector::output(Self[T], &Logger) -> Unit
+pub fn[T] FlowCollector::static_class_name() -> Bytes?
+pub fn[T] FlowCollector::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] FlowCollector::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] FlowCollector::to_string(Self[T]) -> String
+pub impl[T] Eq for FlowCollector[T]
+pub impl[T] Hash for FlowCollector[T]
+pub impl[T] Show for FlowCollector[T]
+pub impl[T] @debug.Debug for FlowCollector[T]
+pub impl[T] @JniRuntime.JavaObject for FlowCollector[T]
+pub impl[T] IsFlowCollector for FlowCollector[T]
+
+pub struct MutableSharedFlow[T](@JniRuntime.JObject)
+pub fn[T] MutableSharedFlow::as_flow(Self[T]) -> Flow[@JniRuntime.JObject]
+pub fn[T] MutableSharedFlow::as_flow_collector(Self[T]) -> FlowCollector[@JniRuntime.JObject]
+pub fn[T] MutableSharedFlow::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] MutableSharedFlow::as_mutable_shared_flow(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] MutableSharedFlow::as_shared_flow(Self[T]) -> SharedFlow[@JniRuntime.JObject]
+pub fn[T] MutableSharedFlow::equal(Self[T], Self[T]) -> Bool
+pub fn[T] MutableSharedFlow::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] MutableSharedFlow::hash(Self[T]) -> Int32
+pub fn[T] MutableSharedFlow::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] MutableSharedFlow::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] MutableSharedFlow::output(Self[T], &Logger) -> Unit
+pub fn[T] MutableSharedFlow::static_class_name() -> Bytes?
+pub fn[T] MutableSharedFlow::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] MutableSharedFlow::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] MutableSharedFlow::to_string(Self[T]) -> String
+pub impl[T] Eq for MutableSharedFlow[T]
+pub impl[T] Hash for MutableSharedFlow[T]
+pub impl[T] Show for MutableSharedFlow[T]
+pub impl[T] @debug.Debug for MutableSharedFlow[T]
+pub impl[T] @JniRuntime.JavaObject for MutableSharedFlow[T]
+pub impl[T] IsFlow for MutableSharedFlow[T]
+pub impl[T] IsFlowCollector for MutableSharedFlow[T]
+pub impl[T] IsMutableSharedFlow for MutableSharedFlow[T]
+pub impl[T] IsSharedFlow for MutableSharedFlow[T]
+
+pub struct MutableStateFlow[T](@JniRuntime.JObject)
+pub fn[T] MutableStateFlow::as_flow(Self[T]) -> Flow[@JniRuntime.JObject]
+pub fn[T] MutableStateFlow::as_flow_collector(Self[T]) -> FlowCollector[@JniRuntime.JObject]
+pub fn[T] MutableStateFlow::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] MutableStateFlow::as_mutable_shared_flow(Self[T]) -> MutableSharedFlow[@JniRuntime.JObject]
+pub fn[T] MutableStateFlow::as_mutable_state_flow(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] MutableStateFlow::as_shared_flow(Self[T]) -> SharedFlow[@JniRuntime.JObject]
+pub fn[T] MutableStateFlow::as_state_flow(Self[T]) -> StateFlow[@JniRuntime.JObject]
+pub fn[T] MutableStateFlow::equal(Self[T], Self[T]) -> Bool
+pub fn[T] MutableStateFlow::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] MutableStateFlow::hash(Self[T]) -> Int32
+pub fn[T] MutableStateFlow::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] MutableStateFlow::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] MutableStateFlow::output(Self[T], &Logger) -> Unit
+pub fn[T] MutableStateFlow::static_class_name() -> Bytes?
+pub fn[T] MutableStateFlow::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] MutableStateFlow::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] MutableStateFlow::to_string(Self[T]) -> String
+pub impl[T] Eq for MutableStateFlow[T]
+pub impl[T] Hash for MutableStateFlow[T]
+pub impl[T] Show for MutableStateFlow[T]
+pub impl[T] @debug.Debug for MutableStateFlow[T]
+pub impl[T] @JniRuntime.JavaObject for MutableStateFlow[T]
+pub impl[T] IsFlow for MutableStateFlow[T]
+pub impl[T] IsFlowCollector for MutableStateFlow[T]
+pub impl[T] IsMutableSharedFlow for MutableStateFlow[T]
+pub impl[T] IsMutableStateFlow for MutableStateFlow[T]
+pub impl[T] IsSharedFlow for MutableStateFlow[T]
+pub impl[T] IsStateFlow for MutableStateFlow[T]
+
+pub struct SharedFlow[T](@JniRuntime.JObject)
+pub fn[T] SharedFlow::as_flow(Self[T]) -> Flow[@JniRuntime.JObject]
+pub fn[T] SharedFlow::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] SharedFlow::as_shared_flow(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] SharedFlow::equal(Self[T], Self[T]) -> Bool
+pub fn[T] SharedFlow::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] SharedFlow::hash(Self[T]) -> Int32
+pub fn[T] SharedFlow::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] SharedFlow::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] SharedFlow::output(Self[T], &Logger) -> Unit
+pub fn[T] SharedFlow::static_class_name() -> Bytes?
+pub fn[T] SharedFlow::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] SharedFlow::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] SharedFlow::to_string(Self[T]) -> String
+pub impl[T] Eq for SharedFlow[T]
+pub impl[T] Hash for SharedFlow[T]
+pub impl[T] Show for SharedFlow[T]
+pub impl[T] @debug.Debug for SharedFlow[T]
+pub impl[T] @JniRuntime.JavaObject for SharedFlow[T]
+pub impl[T] IsFlow for SharedFlow[T]
+pub impl[T] IsSharedFlow for SharedFlow[T]
+
+pub struct StateFlow[T](@JniRuntime.JObject)
+pub fn[T] StateFlow::as_flow(Self[T]) -> Flow[@JniRuntime.JObject]
+pub fn[T] StateFlow::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] StateFlow::as_shared_flow(Self[T]) -> SharedFlow[@JniRuntime.JObject]
+pub fn[T] StateFlow::as_state_flow(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] StateFlow::equal(Self[T], Self[T]) -> Bool
+pub fn[T] StateFlow::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] StateFlow::hash(Self[T]) -> Int32
+pub fn[T] StateFlow::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] StateFlow::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] StateFlow::output(Self[T], &Logger) -> Unit
+pub fn[T] StateFlow::static_class_name() -> Bytes?
+pub fn[T] StateFlow::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] StateFlow::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] StateFlow::to_string(Self[T]) -> String
+pub impl[T] Eq for StateFlow[T]
+pub impl[T] Hash for StateFlow[T]
+pub impl[T] Show for StateFlow[T]
+pub impl[T] @debug.Debug for StateFlow[T]
+pub impl[T] @JniRuntime.JavaObject for StateFlow[T]
+pub impl[T] IsFlow for StateFlow[T]
+pub impl[T] IsSharedFlow for StateFlow[T]
+pub impl[T] IsStateFlow for StateFlow[T]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsFlow {
+  fn as_flow(Self) -> Flow[@JniRuntime.JObject]
+}
+
+pub(open) trait IsFlowCollector {
+  fn as_flow_collector(Self) -> FlowCollector[@JniRuntime.JObject]
+}
+
+pub(open) trait IsMutableSharedFlow {
+  fn as_mutable_shared_flow(Self) -> MutableSharedFlow[@JniRuntime.JObject]
+}
+
+pub(open) trait IsMutableStateFlow {
+  fn as_mutable_state_flow(Self) -> MutableStateFlow[@JniRuntime.JObject]
+}
+
+pub(open) trait IsSharedFlow {
+  fn as_shared_flow(Self) -> SharedFlow[@JniRuntime.JObject]
+}
+
+pub(open) trait IsStateFlow {
+  fn as_state_flow(Self) -> StateFlow[@JniRuntime.JObject]
+}

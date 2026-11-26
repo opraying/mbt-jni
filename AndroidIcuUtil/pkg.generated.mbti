@@ -1,0 +1,309 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidIcuUtil"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Calendar(@JniRuntime.JObject)
+pub fn Calendar::as_calendar(Self) -> Self
+pub fn Calendar::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Calendar::equal(Self, Self) -> Bool
+pub fn Calendar::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Calendar::hash(Self) -> Int32
+pub fn Calendar::hash_combine(Self, Hasher) -> Unit
+pub fn Calendar::not_equal(Self, Self) -> Bool
+pub fn Calendar::output(Self, &Logger) -> Unit
+pub fn Calendar::static_class_name() -> Bytes?
+pub fn Calendar::tap(Self, (Self) -> Unit) -> Self
+pub fn Calendar::to_repr(Self) -> @debug.Repr
+pub fn Calendar::to_string(Self) -> String
+pub impl Eq for Calendar
+pub impl Hash for Calendar
+pub impl Show for Calendar
+pub impl @debug.Debug for Calendar
+pub impl IsCalendar for Calendar
+pub impl @JniRuntime.JavaObject for Calendar
+
+pub struct Currency(@JniRuntime.JObject)
+pub fn Currency::as_currency(Self) -> Self
+pub fn Currency::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Currency::as_measure_unit(Self) -> MeasureUnit
+pub fn Currency::equal(Self, Self) -> Bool
+pub fn Currency::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Currency::hash(Self) -> Int32
+pub fn Currency::hash_combine(Self, Hasher) -> Unit
+pub fn Currency::not_equal(Self, Self) -> Bool
+pub fn Currency::output(Self, &Logger) -> Unit
+pub fn Currency::static_class_name() -> Bytes?
+pub fn Currency::tap(Self, (Self) -> Unit) -> Self
+pub fn Currency::to_repr(Self) -> @debug.Repr
+pub fn Currency::to_string(Self) -> String
+pub impl Eq for Currency
+pub impl Hash for Currency
+pub impl Show for Currency
+pub impl @debug.Debug for Currency
+pub impl IsCurrency for Currency
+pub impl IsMeasureUnit for Currency
+pub impl @JniRuntime.JavaObject for Currency
+
+pub struct CurrencyAmount(@JniRuntime.JObject)
+pub fn CurrencyAmount::as_currency_amount(Self) -> Self
+pub fn CurrencyAmount::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CurrencyAmount::as_measure(Self) -> Measure
+pub fn CurrencyAmount::equal(Self, Self) -> Bool
+pub fn CurrencyAmount::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CurrencyAmount::hash(Self) -> Int32
+pub fn CurrencyAmount::hash_combine(Self, Hasher) -> Unit
+pub fn CurrencyAmount::not_equal(Self, Self) -> Bool
+pub fn CurrencyAmount::output(Self, &Logger) -> Unit
+pub fn CurrencyAmount::static_class_name() -> Bytes?
+pub fn CurrencyAmount::tap(Self, (Self) -> Unit) -> Self
+pub fn CurrencyAmount::to_repr(Self) -> @debug.Repr
+pub fn CurrencyAmount::to_string(Self) -> String
+pub impl Eq for CurrencyAmount
+pub impl Hash for CurrencyAmount
+pub impl Show for CurrencyAmount
+pub impl @debug.Debug for CurrencyAmount
+pub impl IsCurrencyAmount for CurrencyAmount
+pub impl IsMeasure for CurrencyAmount
+pub impl @JniRuntime.JavaObject for CurrencyAmount
+
+pub struct Currency_CurrencyUsage(@JniRuntime.JObject)
+pub fn Currency_CurrencyUsage::as_currency_currency_usage(Self) -> Self
+pub fn Currency_CurrencyUsage::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Currency_CurrencyUsage::equal(Self, Self) -> Bool
+pub fn Currency_CurrencyUsage::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Currency_CurrencyUsage::hash(Self) -> Int32
+pub fn Currency_CurrencyUsage::hash_combine(Self, Hasher) -> Unit
+pub fn Currency_CurrencyUsage::not_equal(Self, Self) -> Bool
+pub fn Currency_CurrencyUsage::output(Self, &Logger) -> Unit
+pub fn Currency_CurrencyUsage::static_class_name() -> Bytes?
+pub fn Currency_CurrencyUsage::tap(Self, (Self) -> Unit) -> Self
+pub fn Currency_CurrencyUsage::to_repr(Self) -> @debug.Repr
+pub fn Currency_CurrencyUsage::to_string(Self) -> String
+pub impl Eq for Currency_CurrencyUsage
+pub impl Hash for Currency_CurrencyUsage
+pub impl Show for Currency_CurrencyUsage
+pub impl @debug.Debug for Currency_CurrencyUsage
+pub impl IsCurrency_CurrencyUsage for Currency_CurrencyUsage
+pub impl @JniRuntime.JavaObject for Currency_CurrencyUsage
+
+pub struct DateInterval(@JniRuntime.JObject)
+pub fn DateInterval::as_date_interval(Self) -> Self
+pub fn DateInterval::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DateInterval::equal(Self, Self) -> Bool
+pub fn DateInterval::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DateInterval::hash(Self) -> Int32
+pub fn DateInterval::hash_combine(Self, Hasher) -> Unit
+pub fn DateInterval::not_equal(Self, Self) -> Bool
+pub fn DateInterval::output(Self, &Logger) -> Unit
+pub fn DateInterval::static_class_name() -> Bytes?
+pub fn DateInterval::tap(Self, (Self) -> Unit) -> Self
+pub fn DateInterval::to_repr(Self) -> @debug.Repr
+pub fn DateInterval::to_string(Self) -> String
+pub impl Eq for DateInterval
+pub impl Hash for DateInterval
+pub impl Show for DateInterval
+pub impl @debug.Debug for DateInterval
+pub impl IsDateInterval for DateInterval
+pub impl @JniRuntime.JavaObject for DateInterval
+
+pub struct Freezable[T](@JniRuntime.JObject)
+pub fn[T] Freezable::as_freezable(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] Freezable::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Freezable::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Freezable::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Freezable::hash(Self[T]) -> Int32
+pub fn[T] Freezable::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Freezable::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Freezable::output(Self[T], &Logger) -> Unit
+pub fn[T] Freezable::static_class_name() -> Bytes?
+pub fn[T] Freezable::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Freezable::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Freezable::to_string(Self[T]) -> String
+pub impl[T] Eq for Freezable[T]
+pub impl[T] Hash for Freezable[T]
+pub impl[T] Show for Freezable[T]
+pub impl[T] @debug.Debug for Freezable[T]
+pub impl[T] IsFreezable for Freezable[T]
+pub impl[T] @JniRuntime.JavaObject for Freezable[T]
+
+pub struct Measure(@JniRuntime.JObject)
+pub fn Measure::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Measure::as_measure(Self) -> Self
+pub fn Measure::equal(Self, Self) -> Bool
+pub fn Measure::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Measure::hash(Self) -> Int32
+pub fn Measure::hash_combine(Self, Hasher) -> Unit
+pub fn Measure::not_equal(Self, Self) -> Bool
+pub fn Measure::output(Self, &Logger) -> Unit
+pub fn Measure::static_class_name() -> Bytes?
+pub fn Measure::tap(Self, (Self) -> Unit) -> Self
+pub fn Measure::to_repr(Self) -> @debug.Repr
+pub fn Measure::to_string(Self) -> String
+pub impl Eq for Measure
+pub impl Hash for Measure
+pub impl Show for Measure
+pub impl @debug.Debug for Measure
+pub impl IsMeasure for Measure
+pub impl @JniRuntime.JavaObject for Measure
+
+pub struct MeasureUnit(@JniRuntime.JObject)
+pub fn MeasureUnit::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MeasureUnit::as_measure_unit(Self) -> Self
+pub fn MeasureUnit::equal(Self, Self) -> Bool
+pub fn MeasureUnit::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MeasureUnit::hash(Self) -> Int32
+pub fn MeasureUnit::hash_combine(Self, Hasher) -> Unit
+pub fn MeasureUnit::not_equal(Self, Self) -> Bool
+pub fn MeasureUnit::output(Self, &Logger) -> Unit
+pub fn MeasureUnit::static_class_name() -> Bytes?
+pub fn MeasureUnit::tap(Self, (Self) -> Unit) -> Self
+pub fn MeasureUnit::to_repr(Self) -> @debug.Repr
+pub fn MeasureUnit::to_string(Self) -> String
+pub impl Eq for MeasureUnit
+pub impl Hash for MeasureUnit
+pub impl Show for MeasureUnit
+pub impl @debug.Debug for MeasureUnit
+pub impl IsMeasureUnit for MeasureUnit
+pub impl @JniRuntime.JavaObject for MeasureUnit
+
+pub struct Output[T](@JniRuntime.JObject)
+pub fn[T] Output::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Output::as_output(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] Output::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Output::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Output::hash(Self[T]) -> Int32
+pub fn[T] Output::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Output::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Output::output(Self[T], &Logger) -> Unit
+pub fn[T] Output::static_class_name() -> Bytes?
+pub fn[T] Output::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Output::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Output::to_string(Self[T]) -> String
+pub impl[T] Eq for Output[T]
+pub impl[T] Hash for Output[T]
+pub impl[T] Show for Output[T]
+pub impl[T] @debug.Debug for Output[T]
+pub impl[T] IsOutput for Output[T]
+pub impl[T] @JniRuntime.JavaObject for Output[T]
+
+pub struct TimeZone(@JniRuntime.JObject)
+pub fn TimeZone::as_freezable(Self) -> Freezable[@JniRuntime.JObject]
+pub fn TimeZone::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeZone::as_time_zone(Self) -> Self
+pub fn TimeZone::equal(Self, Self) -> Bool
+pub fn TimeZone::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimeZone::hash(Self) -> Int32
+pub fn TimeZone::hash_combine(Self, Hasher) -> Unit
+pub fn TimeZone::not_equal(Self, Self) -> Bool
+pub fn TimeZone::output(Self, &Logger) -> Unit
+pub fn TimeZone::static_class_name() -> Bytes?
+pub fn TimeZone::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeZone::to_repr(Self) -> @debug.Repr
+pub fn TimeZone::to_string(Self) -> String
+pub impl Eq for TimeZone
+pub impl Hash for TimeZone
+pub impl Show for TimeZone
+pub impl @debug.Debug for TimeZone
+pub impl IsFreezable for TimeZone
+pub impl IsTimeZone for TimeZone
+pub impl @JniRuntime.JavaObject for TimeZone
+
+pub struct ULocale(@JniRuntime.JObject)
+pub fn ULocale::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ULocale::as_u_locale(Self) -> Self
+pub fn ULocale::equal(Self, Self) -> Bool
+pub fn ULocale::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ULocale::hash(Self) -> Int32
+pub fn ULocale::hash_combine(Self, Hasher) -> Unit
+pub fn ULocale::not_equal(Self, Self) -> Bool
+pub fn ULocale::output(Self, &Logger) -> Unit
+pub fn ULocale::static_class_name() -> Bytes?
+pub fn ULocale::tap(Self, (Self) -> Unit) -> Self
+pub fn ULocale::to_repr(Self) -> @debug.Repr
+pub fn ULocale::to_string(Self) -> String
+pub impl Eq for ULocale
+pub impl Hash for ULocale
+pub impl Show for ULocale
+pub impl @debug.Debug for ULocale
+pub impl IsULocale for ULocale
+pub impl @JniRuntime.JavaObject for ULocale
+
+pub struct VersionInfo(@JniRuntime.JObject)
+pub fn VersionInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn VersionInfo::as_version_info(Self) -> Self
+pub fn VersionInfo::equal(Self, Self) -> Bool
+pub fn VersionInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn VersionInfo::hash(Self) -> Int32
+pub fn VersionInfo::hash_combine(Self, Hasher) -> Unit
+pub fn VersionInfo::not_equal(Self, Self) -> Bool
+pub fn VersionInfo::output(Self, &Logger) -> Unit
+pub fn VersionInfo::static_class_name() -> Bytes?
+pub fn VersionInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn VersionInfo::to_repr(Self) -> @debug.Repr
+pub fn VersionInfo::to_string(Self) -> String
+pub impl Eq for VersionInfo
+pub impl Hash for VersionInfo
+pub impl Show for VersionInfo
+pub impl @debug.Debug for VersionInfo
+pub impl IsVersionInfo for VersionInfo
+pub impl @JniRuntime.JavaObject for VersionInfo
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCalendar {
+  fn as_calendar(Self) -> Calendar
+}
+
+pub(open) trait IsCurrency {
+  fn as_currency(Self) -> Currency
+}
+
+pub(open) trait IsCurrencyAmount {
+  fn as_currency_amount(Self) -> CurrencyAmount
+}
+
+pub(open) trait IsCurrency_CurrencyUsage {
+  fn as_currency_currency_usage(Self) -> Currency_CurrencyUsage
+}
+
+pub(open) trait IsDateInterval {
+  fn as_date_interval(Self) -> DateInterval
+}
+
+pub(open) trait IsFreezable {
+  fn as_freezable(Self) -> Freezable[@JniRuntime.JObject]
+}
+
+pub(open) trait IsMeasure {
+  fn as_measure(Self) -> Measure
+}
+
+pub(open) trait IsMeasureUnit {
+  fn as_measure_unit(Self) -> MeasureUnit
+}
+
+pub(open) trait IsOutput {
+  fn as_output(Self) -> Output[@JniRuntime.JObject]
+}
+
+pub(open) trait IsTimeZone {
+  fn as_time_zone(Self) -> TimeZone
+}
+
+pub(open) trait IsULocale {
+  fn as_u_locale(Self) -> ULocale
+}
+
+pub(open) trait IsVersionInfo {
+  fn as_version_info(Self) -> VersionInfo
+}

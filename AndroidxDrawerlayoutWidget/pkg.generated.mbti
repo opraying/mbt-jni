@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxDrawerlayoutWidget"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DrawerLayout(@JniRuntime.JObject)
+pub fn DrawerLayout::as_drawer_layout(Self) -> Self
+pub fn DrawerLayout::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DrawerLayout::equal(Self, Self) -> Bool
+pub fn DrawerLayout::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DrawerLayout::hash(Self) -> Int32
+pub fn DrawerLayout::hash_combine(Self, Hasher) -> Unit
+pub fn DrawerLayout::not_equal(Self, Self) -> Bool
+pub fn DrawerLayout::output(Self, &Logger) -> Unit
+pub fn DrawerLayout::static_class_name() -> Bytes?
+pub fn DrawerLayout::tap(Self, (Self) -> Unit) -> Self
+pub fn DrawerLayout::to_repr(Self) -> @debug.Repr
+pub fn DrawerLayout::to_string(Self) -> String
+pub impl Eq for DrawerLayout
+pub impl Hash for DrawerLayout
+pub impl Show for DrawerLayout
+pub impl @debug.Debug for DrawerLayout
+pub impl IsDrawerLayout for DrawerLayout
+pub impl @JniRuntime.JavaObject for DrawerLayout
+
+pub struct DrawerLayout_DrawerListener(@JniRuntime.JObject)
+pub fn DrawerLayout_DrawerListener::as_drawer_layout_drawer_listener(Self) -> Self
+pub fn DrawerLayout_DrawerListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DrawerLayout_DrawerListener::equal(Self, Self) -> Bool
+pub fn DrawerLayout_DrawerListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DrawerLayout_DrawerListener::hash(Self) -> Int32
+pub fn DrawerLayout_DrawerListener::hash_combine(Self, Hasher) -> Unit
+pub fn DrawerLayout_DrawerListener::not_equal(Self, Self) -> Bool
+pub fn DrawerLayout_DrawerListener::output(Self, &Logger) -> Unit
+pub fn DrawerLayout_DrawerListener::static_class_name() -> Bytes?
+pub fn DrawerLayout_DrawerListener::tap(Self, (Self) -> Unit) -> Self
+pub fn DrawerLayout_DrawerListener::to_repr(Self) -> @debug.Repr
+pub fn DrawerLayout_DrawerListener::to_string(Self) -> String
+pub impl Eq for DrawerLayout_DrawerListener
+pub impl Hash for DrawerLayout_DrawerListener
+pub impl Show for DrawerLayout_DrawerListener
+pub impl @debug.Debug for DrawerLayout_DrawerListener
+pub impl IsDrawerLayout_DrawerListener for DrawerLayout_DrawerListener
+pub impl @JniRuntime.JavaObject for DrawerLayout_DrawerListener
+
+pub struct DrawerLayout_LayoutParams(@JniRuntime.JObject)
+pub fn DrawerLayout_LayoutParams::as_drawer_layout_layout_params(Self) -> Self
+pub fn DrawerLayout_LayoutParams::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DrawerLayout_LayoutParams::equal(Self, Self) -> Bool
+pub fn DrawerLayout_LayoutParams::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DrawerLayout_LayoutParams::hash(Self) -> Int32
+pub fn DrawerLayout_LayoutParams::hash_combine(Self, Hasher) -> Unit
+pub fn DrawerLayout_LayoutParams::not_equal(Self, Self) -> Bool
+pub fn DrawerLayout_LayoutParams::output(Self, &Logger) -> Unit
+pub fn DrawerLayout_LayoutParams::static_class_name() -> Bytes?
+pub fn DrawerLayout_LayoutParams::tap(Self, (Self) -> Unit) -> Self
+pub fn DrawerLayout_LayoutParams::to_repr(Self) -> @debug.Repr
+pub fn DrawerLayout_LayoutParams::to_string(Self) -> String
+pub impl Eq for DrawerLayout_LayoutParams
+pub impl Hash for DrawerLayout_LayoutParams
+pub impl Show for DrawerLayout_LayoutParams
+pub impl @debug.Debug for DrawerLayout_LayoutParams
+pub impl IsDrawerLayout_LayoutParams for DrawerLayout_LayoutParams
+pub impl @JniRuntime.JavaObject for DrawerLayout_LayoutParams
+
+// Type aliases
+
+// Traits
+pub(open) trait IsDrawerLayout {
+  fn as_drawer_layout(Self) -> DrawerLayout
+}
+
+pub(open) trait IsDrawerLayout_DrawerListener {
+  fn as_drawer_layout_drawer_listener(Self) -> DrawerLayout_DrawerListener
+}
+
+pub(open) trait IsDrawerLayout_LayoutParams {
+  fn as_drawer_layout_layout_params(Self) -> DrawerLayout_LayoutParams
+}

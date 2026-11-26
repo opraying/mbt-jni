@@ -1,0 +1,111 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidViewTranslation"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct TranslationCapability(@JniRuntime.JObject)
+pub fn TranslationCapability::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TranslationCapability::as_translation_capability(Self) -> Self
+pub fn TranslationCapability::equal(Self, Self) -> Bool
+pub fn TranslationCapability::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TranslationCapability::hash(Self) -> Int32
+pub fn TranslationCapability::hash_combine(Self, Hasher) -> Unit
+pub fn TranslationCapability::not_equal(Self, Self) -> Bool
+pub fn TranslationCapability::output(Self, &Logger) -> Unit
+pub fn TranslationCapability::static_class_name() -> Bytes?
+pub fn TranslationCapability::tap(Self, (Self) -> Unit) -> Self
+pub fn TranslationCapability::to_repr(Self) -> @debug.Repr
+pub fn TranslationCapability::to_string(Self) -> String
+pub impl Eq for TranslationCapability
+pub impl Hash for TranslationCapability
+pub impl Show for TranslationCapability
+pub impl @debug.Debug for TranslationCapability
+pub impl IsTranslationCapability for TranslationCapability
+pub impl @JniRuntime.JavaObject for TranslationCapability
+
+pub struct ViewTranslationCallback(@JniRuntime.JObject)
+pub fn ViewTranslationCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ViewTranslationCallback::as_view_translation_callback(Self) -> Self
+pub fn ViewTranslationCallback::equal(Self, Self) -> Bool
+pub fn ViewTranslationCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ViewTranslationCallback::hash(Self) -> Int32
+pub fn ViewTranslationCallback::hash_combine(Self, Hasher) -> Unit
+pub fn ViewTranslationCallback::not_equal(Self, Self) -> Bool
+pub fn ViewTranslationCallback::output(Self, &Logger) -> Unit
+pub fn ViewTranslationCallback::static_class_name() -> Bytes?
+pub fn ViewTranslationCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn ViewTranslationCallback::to_repr(Self) -> @debug.Repr
+pub fn ViewTranslationCallback::to_string(Self) -> String
+pub impl Eq for ViewTranslationCallback
+pub impl Hash for ViewTranslationCallback
+pub impl Show for ViewTranslationCallback
+pub impl @debug.Debug for ViewTranslationCallback
+pub impl IsViewTranslationCallback for ViewTranslationCallback
+pub impl @JniRuntime.JavaObject for ViewTranslationCallback
+
+pub struct ViewTranslationRequest(@JniRuntime.JObject)
+pub fn ViewTranslationRequest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ViewTranslationRequest::as_view_translation_request(Self) -> Self
+pub fn ViewTranslationRequest::equal(Self, Self) -> Bool
+pub fn ViewTranslationRequest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ViewTranslationRequest::hash(Self) -> Int32
+pub fn ViewTranslationRequest::hash_combine(Self, Hasher) -> Unit
+pub fn ViewTranslationRequest::not_equal(Self, Self) -> Bool
+pub fn ViewTranslationRequest::output(Self, &Logger) -> Unit
+pub fn ViewTranslationRequest::static_class_name() -> Bytes?
+pub fn ViewTranslationRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn ViewTranslationRequest::to_repr(Self) -> @debug.Repr
+pub fn ViewTranslationRequest::to_string(Self) -> String
+pub impl Eq for ViewTranslationRequest
+pub impl Hash for ViewTranslationRequest
+pub impl Show for ViewTranslationRequest
+pub impl @debug.Debug for ViewTranslationRequest
+pub impl IsViewTranslationRequest for ViewTranslationRequest
+pub impl @JniRuntime.JavaObject for ViewTranslationRequest
+
+pub struct ViewTranslationResponse(@JniRuntime.JObject)
+pub fn ViewTranslationResponse::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ViewTranslationResponse::as_view_translation_response(Self) -> Self
+pub fn ViewTranslationResponse::equal(Self, Self) -> Bool
+pub fn ViewTranslationResponse::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ViewTranslationResponse::hash(Self) -> Int32
+pub fn ViewTranslationResponse::hash_combine(Self, Hasher) -> Unit
+pub fn ViewTranslationResponse::not_equal(Self, Self) -> Bool
+pub fn ViewTranslationResponse::output(Self, &Logger) -> Unit
+pub fn ViewTranslationResponse::static_class_name() -> Bytes?
+pub fn ViewTranslationResponse::tap(Self, (Self) -> Unit) -> Self
+pub fn ViewTranslationResponse::to_repr(Self) -> @debug.Repr
+pub fn ViewTranslationResponse::to_string(Self) -> String
+pub impl Eq for ViewTranslationResponse
+pub impl Hash for ViewTranslationResponse
+pub impl Show for ViewTranslationResponse
+pub impl @debug.Debug for ViewTranslationResponse
+pub impl IsViewTranslationResponse for ViewTranslationResponse
+pub impl @JniRuntime.JavaObject for ViewTranslationResponse
+
+// Type aliases
+
+// Traits
+pub(open) trait IsTranslationCapability {
+  fn as_translation_capability(Self) -> TranslationCapability
+}
+
+pub(open) trait IsViewTranslationCallback {
+  fn as_view_translation_callback(Self) -> ViewTranslationCallback
+}
+
+pub(open) trait IsViewTranslationRequest {
+  fn as_view_translation_request(Self) -> ViewTranslationRequest
+}
+
+pub(open) trait IsViewTranslationResponse {
+  fn as_view_translation_response(Self) -> ViewTranslationResponse
+}

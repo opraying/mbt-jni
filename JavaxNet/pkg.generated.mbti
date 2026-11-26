@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaxNet"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ServerSocketFactory(@JniRuntime.JObject)
+pub fn ServerSocketFactory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ServerSocketFactory::as_server_socket_factory(Self) -> Self
+pub fn ServerSocketFactory::equal(Self, Self) -> Bool
+pub fn ServerSocketFactory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ServerSocketFactory::hash(Self) -> Int32
+pub fn ServerSocketFactory::hash_combine(Self, Hasher) -> Unit
+pub fn ServerSocketFactory::not_equal(Self, Self) -> Bool
+pub fn ServerSocketFactory::output(Self, &Logger) -> Unit
+pub fn ServerSocketFactory::static_class_name() -> Bytes?
+pub fn ServerSocketFactory::tap(Self, (Self) -> Unit) -> Self
+pub fn ServerSocketFactory::to_repr(Self) -> @debug.Repr
+pub fn ServerSocketFactory::to_string(Self) -> String
+pub impl Eq for ServerSocketFactory
+pub impl Hash for ServerSocketFactory
+pub impl Show for ServerSocketFactory
+pub impl @debug.Debug for ServerSocketFactory
+pub impl IsServerSocketFactory for ServerSocketFactory
+pub impl @JniRuntime.JavaObject for ServerSocketFactory
+
+pub struct SocketFactory(@JniRuntime.JObject)
+pub fn SocketFactory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SocketFactory::as_socket_factory(Self) -> Self
+pub fn SocketFactory::equal(Self, Self) -> Bool
+pub fn SocketFactory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SocketFactory::hash(Self) -> Int32
+pub fn SocketFactory::hash_combine(Self, Hasher) -> Unit
+pub fn SocketFactory::not_equal(Self, Self) -> Bool
+pub fn SocketFactory::output(Self, &Logger) -> Unit
+pub fn SocketFactory::static_class_name() -> Bytes?
+pub fn SocketFactory::tap(Self, (Self) -> Unit) -> Self
+pub fn SocketFactory::to_repr(Self) -> @debug.Repr
+pub fn SocketFactory::to_string(Self) -> String
+pub impl Eq for SocketFactory
+pub impl Hash for SocketFactory
+pub impl Show for SocketFactory
+pub impl @debug.Debug for SocketFactory
+pub impl IsSocketFactory for SocketFactory
+pub impl @JniRuntime.JavaObject for SocketFactory
+
+// Type aliases
+
+// Traits
+pub(open) trait IsServerSocketFactory {
+  fn as_server_socket_factory(Self) -> ServerSocketFactory
+}
+
+pub(open) trait IsSocketFactory {
+  fn as_socket_factory(Self) -> SocketFactory
+}

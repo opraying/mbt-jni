@@ -1,0 +1,1252 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidAnimation"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/AndroidView",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const Animator_DURATION_INFINITE : Int64 = -1
+
+pub const LayoutTransition_APPEARING : Int32 = 2
+
+pub const LayoutTransition_CHANGE_APPEARING : Int32 = 0
+
+pub const LayoutTransition_CHANGE_DISAPPEARING : Int32 = 1
+
+pub const LayoutTransition_CHANGING : Int32 = 4
+
+pub const LayoutTransition_DISAPPEARING : Int32 = 3
+
+pub const ValueAnimator_INFINITE : Int32 = -1
+
+pub const ValueAnimator_RESTART : Int32 = 1
+
+pub const ValueAnimator_REVERSE : Int32 = 2
+
+// Errors
+
+// Types and methods
+pub struct Animator(@JniRuntime.JObject)
+pub fn[T : IsAnimator_AnimatorListener] Animator::add_listener(Self, T) -> Unit
+pub fn[T : IsAnimator_AnimatorPauseListener] Animator::add_pause_listener(Self, T) -> Unit
+pub fn Animator::as_animator(Self) -> Self
+pub fn Animator::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn Animator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Animator::as_object(Self) -> @JavaLang.Object
+pub fn Animator::cancel(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] Animator::cast(T) -> Self?
+pub fn Animator::clone(Self) -> Self?
+pub fn Animator::duration(Self) -> Int64
+pub fn Animator::end(Self) -> Unit
+pub fn Animator::equal(Self, Self) -> Bool
+pub fn Animator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Animator::hash(Self) -> Int32
+pub fn Animator::hash_combine(Self, Hasher) -> Unit
+pub fn Animator::interpolator(Self) -> TimeInterpolator?
+pub fn Animator::is_paused(Self) -> Bool
+pub fn Animator::is_running(Self) -> Bool
+pub fn Animator::is_started(Self) -> Bool
+pub fn Animator::listeners(Self) -> @JavaUtil.ArrayList[Animator_AnimatorListener]?
+pub fn Animator::new() -> Self
+pub fn Animator::not_equal(Self, Self) -> Bool
+pub fn Animator::output(Self, &Logger) -> Unit
+pub fn Animator::pause(Self) -> Unit
+pub fn Animator::remove_all_listeners(Self) -> Unit
+pub fn[T : IsAnimator_AnimatorListener] Animator::remove_listener(Self, T) -> Unit
+pub fn[T : IsAnimator_AnimatorPauseListener] Animator::remove_pause_listener(Self, T) -> Unit
+pub fn Animator::resume_(Self) -> Unit
+pub fn Animator::set_duration(Self, Int64) -> Self?
+pub fn[T : IsTimeInterpolator] Animator::set_interpolator(Self, T) -> Unit
+pub fn Animator::set_start_delay(Self, Int64) -> Unit
+pub fn[T : @JavaLang.IsObject] Animator::set_target(Self, T?) -> Unit
+pub fn Animator::setup_end_values(Self) -> Unit
+pub fn Animator::setup_start_values(Self) -> Unit
+pub fn Animator::start(Self) -> Unit
+pub fn Animator::start_delay(Self) -> Int64
+pub fn Animator::static_class_name() -> Bytes?
+pub fn Animator::tap(Self, (Self) -> Unit) -> Self
+pub fn Animator::to_repr(Self) -> @debug.Repr
+pub fn Animator::to_string(Self) -> String
+pub fn Animator::total_duration(Self) -> Int64
+pub impl Eq for Animator
+pub impl Hash for Animator
+pub impl Show for Animator
+pub impl @debug.Debug for Animator
+pub impl IsAnimator for Animator
+pub impl @JavaLang.IsCloneable for Animator
+pub impl @JavaLang.IsObject for Animator
+pub impl @JniRuntime.JavaObject for Animator
+
+pub struct AnimatorInflater(@JniRuntime.JObject)
+pub fn AnimatorInflater::as_animator_inflater(Self) -> Self
+pub fn AnimatorInflater::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AnimatorInflater::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AnimatorInflater::cast(T) -> Self?
+pub fn AnimatorInflater::equal(Self, Self) -> Bool
+pub fn AnimatorInflater::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AnimatorInflater::hash(Self) -> Int32
+pub fn AnimatorInflater::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidContent.IsContext] AnimatorInflater::load_animator(T, Int32) -> Animator?
+pub fn[T : @AndroidContent.IsContext] AnimatorInflater::load_state_list_animator(T, Int32) -> StateListAnimator?
+pub fn AnimatorInflater::new() -> Self
+pub fn AnimatorInflater::not_equal(Self, Self) -> Bool
+pub fn AnimatorInflater::output(Self, &Logger) -> Unit
+pub fn AnimatorInflater::static_class_name() -> Bytes?
+pub fn AnimatorInflater::tap(Self, (Self) -> Unit) -> Self
+pub fn AnimatorInflater::to_repr(Self) -> @debug.Repr
+pub fn AnimatorInflater::to_string(Self) -> String
+pub impl Eq for AnimatorInflater
+pub impl Hash for AnimatorInflater
+pub impl Show for AnimatorInflater
+pub impl @debug.Debug for AnimatorInflater
+pub impl IsAnimatorInflater for AnimatorInflater
+pub impl @JavaLang.IsObject for AnimatorInflater
+pub impl @JniRuntime.JavaObject for AnimatorInflater
+
+pub struct AnimatorListenerAdapter(@JniRuntime.JObject)
+pub fn AnimatorListenerAdapter::as_animator_animator_listener(Self) -> Animator_AnimatorListener
+pub fn AnimatorListenerAdapter::as_animator_animator_pause_listener(Self) -> Animator_AnimatorPauseListener
+pub fn AnimatorListenerAdapter::as_animator_listener_adapter(Self) -> Self
+pub fn AnimatorListenerAdapter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AnimatorListenerAdapter::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AnimatorListenerAdapter::cast(T) -> Self?
+pub fn AnimatorListenerAdapter::equal(Self, Self) -> Bool
+pub fn AnimatorListenerAdapter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AnimatorListenerAdapter::hash(Self) -> Int32
+pub fn AnimatorListenerAdapter::hash_combine(Self, Hasher) -> Unit
+pub fn AnimatorListenerAdapter::new() -> Self
+pub fn AnimatorListenerAdapter::not_equal(Self, Self) -> Bool
+pub fn[T : IsAnimator] AnimatorListenerAdapter::on_animation_cancel(Self, T) -> Unit
+pub fn[T : IsAnimator] AnimatorListenerAdapter::on_animation_end(Self, T) -> Unit
+pub fn[T : IsAnimator] AnimatorListenerAdapter::on_animation_end_bool(Self, T, Bool) -> Unit
+pub fn[T : IsAnimator] AnimatorListenerAdapter::on_animation_pause(Self, T) -> Unit
+pub fn[T : IsAnimator] AnimatorListenerAdapter::on_animation_repeat(Self, T) -> Unit
+pub fn[T : IsAnimator] AnimatorListenerAdapter::on_animation_resume(Self, T) -> Unit
+pub fn[T : IsAnimator] AnimatorListenerAdapter::on_animation_start(Self, T) -> Unit
+pub fn[T : IsAnimator] AnimatorListenerAdapter::on_animation_start_bool(Self, T, Bool) -> Unit
+pub fn AnimatorListenerAdapter::output(Self, &Logger) -> Unit
+pub fn AnimatorListenerAdapter::static_class_name() -> Bytes?
+pub fn AnimatorListenerAdapter::tap(Self, (Self) -> Unit) -> Self
+pub fn AnimatorListenerAdapter::to_repr(Self) -> @debug.Repr
+pub fn AnimatorListenerAdapter::to_string(Self) -> String
+pub impl Eq for AnimatorListenerAdapter
+pub impl Hash for AnimatorListenerAdapter
+pub impl Show for AnimatorListenerAdapter
+pub impl @debug.Debug for AnimatorListenerAdapter
+pub impl IsAnimatorListenerAdapter for AnimatorListenerAdapter
+pub impl IsAnimator_AnimatorListener for AnimatorListenerAdapter
+pub impl IsAnimator_AnimatorPauseListener for AnimatorListenerAdapter
+pub impl @JavaLang.IsObject for AnimatorListenerAdapter
+pub impl @JniRuntime.JavaObject for AnimatorListenerAdapter
+
+pub struct AnimatorSet(@JniRuntime.JObject)
+pub fn[T : IsAnimator_AnimatorListener] AnimatorSet::add_listener(Self, T) -> Unit
+pub fn[T : IsAnimator_AnimatorPauseListener] AnimatorSet::add_pause_listener(Self, T) -> Unit
+pub fn AnimatorSet::as_animator(Self) -> Animator
+pub fn AnimatorSet::as_animator_set(Self) -> Self
+pub fn AnimatorSet::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn AnimatorSet::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AnimatorSet::as_object(Self) -> @JavaLang.Object
+pub fn AnimatorSet::cancel(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] AnimatorSet::cast(T) -> Self?
+pub fn AnimatorSet::child_animations(Self) -> @JavaUtil.ArrayList[Animator]?
+pub fn AnimatorSet::clone(Self) -> Self?
+pub fn AnimatorSet::current_play_time(Self) -> Int64
+pub fn AnimatorSet::duration(Self) -> Int64
+pub fn AnimatorSet::end(Self) -> Unit
+pub fn AnimatorSet::equal(Self, Self) -> Bool
+pub fn AnimatorSet::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AnimatorSet::hash(Self) -> Int32
+pub fn AnimatorSet::hash_combine(Self, Hasher) -> Unit
+pub fn AnimatorSet::interpolator(Self) -> TimeInterpolator?
+pub fn AnimatorSet::is_paused(Self) -> Bool
+pub fn AnimatorSet::is_running(Self) -> Bool
+pub fn AnimatorSet::is_started(Self) -> Bool
+pub fn AnimatorSet::listeners(Self) -> @JavaUtil.ArrayList[Animator_AnimatorListener]?
+pub fn AnimatorSet::new() -> Self
+pub fn AnimatorSet::not_equal(Self, Self) -> Bool
+pub fn AnimatorSet::output(Self, &Logger) -> Unit
+pub fn AnimatorSet::pause(Self) -> Unit
+pub fn[T : IsAnimator] AnimatorSet::play(Self, T) -> AnimatorSet_Builder?
+pub fn[T : @JavaUtil.IsList] AnimatorSet::play_sequentially(Self, T) -> Unit
+pub fn AnimatorSet::play_sequentially_array_animator(Self, @JniRuntime.JObjectArray[Animator]) -> Unit
+pub fn[T : @JavaUtil.IsCollection] AnimatorSet::play_together(Self, T) -> Unit
+pub fn AnimatorSet::play_together_array_animator(Self, @JniRuntime.JObjectArray[Animator]) -> Unit
+pub fn AnimatorSet::remove_all_listeners(Self) -> Unit
+pub fn[T : IsAnimator_AnimatorListener] AnimatorSet::remove_listener(Self, T) -> Unit
+pub fn[T : IsAnimator_AnimatorPauseListener] AnimatorSet::remove_pause_listener(Self, T) -> Unit
+pub fn AnimatorSet::resume_(Self) -> Unit
+pub fn AnimatorSet::reverse(Self) -> Unit
+pub fn AnimatorSet::set_current_play_time(Self, Int64) -> Unit
+pub fn AnimatorSet::set_duration(Self, Int64) -> Self?
+pub fn[T : IsTimeInterpolator] AnimatorSet::set_interpolator(Self, T) -> Unit
+pub fn AnimatorSet::set_start_delay(Self, Int64) -> Unit
+pub fn[T : @JavaLang.IsObject] AnimatorSet::set_target(Self, T) -> Unit
+pub fn AnimatorSet::setup_end_values(Self) -> Unit
+pub fn AnimatorSet::setup_start_values(Self) -> Unit
+pub fn AnimatorSet::start(Self) -> Unit
+pub fn AnimatorSet::start_delay(Self) -> Int64
+pub fn AnimatorSet::static_class_name() -> Bytes?
+pub fn AnimatorSet::tap(Self, (Self) -> Unit) -> Self
+pub fn AnimatorSet::to_repr(Self) -> @debug.Repr
+pub fn AnimatorSet::to_string(Self) -> String
+pub fn AnimatorSet::to_string_(Self) -> String?
+pub fn AnimatorSet::total_duration(Self) -> Int64
+pub impl Eq for AnimatorSet
+pub impl Hash for AnimatorSet
+pub impl Show for AnimatorSet
+pub impl @debug.Debug for AnimatorSet
+pub impl IsAnimator for AnimatorSet
+pub impl IsAnimatorSet for AnimatorSet
+pub impl @JavaLang.IsCloneable for AnimatorSet
+pub impl @JavaLang.IsObject for AnimatorSet
+pub impl @JniRuntime.JavaObject for AnimatorSet
+
+pub struct AnimatorSet_Builder(@JniRuntime.JObject)
+pub fn[T : IsAnimator] AnimatorSet_Builder::after(Self, T) -> Self
+pub fn AnimatorSet_Builder::after_long(Self, Int64) -> Self
+pub fn AnimatorSet_Builder::as_animator_set_builder(Self) -> Self
+pub fn AnimatorSet_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AnimatorSet_Builder::as_object(Self) -> @JavaLang.Object
+pub fn[T : IsAnimator] AnimatorSet_Builder::before(Self, T) -> Self
+pub fn[T : @JniRuntime.JavaObject] AnimatorSet_Builder::cast(T) -> Self?
+pub fn AnimatorSet_Builder::equal(Self, Self) -> Bool
+pub fn AnimatorSet_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AnimatorSet_Builder::hash(Self) -> Int32
+pub fn AnimatorSet_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn AnimatorSet_Builder::not_equal(Self, Self) -> Bool
+pub fn AnimatorSet_Builder::output(Self, &Logger) -> Unit
+pub fn AnimatorSet_Builder::static_class_name() -> Bytes?
+pub fn AnimatorSet_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn AnimatorSet_Builder::to_repr(Self) -> @debug.Repr
+pub fn AnimatorSet_Builder::to_string(Self) -> String
+pub fn[T : IsAnimator] AnimatorSet_Builder::with_(Self, T) -> Self
+pub impl Eq for AnimatorSet_Builder
+pub impl Hash for AnimatorSet_Builder
+pub impl Show for AnimatorSet_Builder
+pub impl @debug.Debug for AnimatorSet_Builder
+pub impl IsAnimatorSet_Builder for AnimatorSet_Builder
+pub impl @JavaLang.IsObject for AnimatorSet_Builder
+pub impl @JniRuntime.JavaObject for AnimatorSet_Builder
+
+pub struct Animator_AnimatorListener(@JniRuntime.JObject)
+pub fn Animator_AnimatorListener::as_animator_animator_listener(Self) -> Self
+pub fn Animator_AnimatorListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Animator_AnimatorListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Animator_AnimatorListener::cast(T) -> Self?
+pub fn Animator_AnimatorListener::equal(Self, Self) -> Bool
+pub fn Animator_AnimatorListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Animator_AnimatorListener::hash(Self) -> Int32
+pub fn Animator_AnimatorListener::hash_combine(Self, Hasher) -> Unit
+pub fn Animator_AnimatorListener::not_equal(Self, Self) -> Bool
+pub fn[T : IsAnimator] Animator_AnimatorListener::on_animation_cancel(Self, T) -> Unit
+pub fn[T : IsAnimator] Animator_AnimatorListener::on_animation_end(Self, T) -> Unit
+pub fn[T : IsAnimator] Animator_AnimatorListener::on_animation_end_bool(Self, T, Bool) -> Unit
+pub fn[T : IsAnimator] Animator_AnimatorListener::on_animation_repeat(Self, T) -> Unit
+pub fn[T : IsAnimator] Animator_AnimatorListener::on_animation_start(Self, T) -> Unit
+pub fn[T : IsAnimator] Animator_AnimatorListener::on_animation_start_bool(Self, T, Bool) -> Unit
+pub fn Animator_AnimatorListener::output(Self, &Logger) -> Unit
+pub fn Animator_AnimatorListener::static_class_name() -> Bytes?
+pub fn Animator_AnimatorListener::tap(Self, (Self) -> Unit) -> Self
+pub fn Animator_AnimatorListener::to_repr(Self) -> @debug.Repr
+pub fn Animator_AnimatorListener::to_string(Self) -> String
+pub impl Eq for Animator_AnimatorListener
+pub impl Hash for Animator_AnimatorListener
+pub impl Show for Animator_AnimatorListener
+pub impl @debug.Debug for Animator_AnimatorListener
+pub impl IsAnimator_AnimatorListener for Animator_AnimatorListener
+pub impl @JavaLang.IsObject for Animator_AnimatorListener
+pub impl @JniRuntime.JavaObject for Animator_AnimatorListener
+
+pub struct Animator_AnimatorPauseListener(@JniRuntime.JObject)
+pub fn Animator_AnimatorPauseListener::as_animator_animator_pause_listener(Self) -> Self
+pub fn Animator_AnimatorPauseListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Animator_AnimatorPauseListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Animator_AnimatorPauseListener::cast(T) -> Self?
+pub fn Animator_AnimatorPauseListener::equal(Self, Self) -> Bool
+pub fn Animator_AnimatorPauseListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Animator_AnimatorPauseListener::hash(Self) -> Int32
+pub fn Animator_AnimatorPauseListener::hash_combine(Self, Hasher) -> Unit
+pub fn Animator_AnimatorPauseListener::not_equal(Self, Self) -> Bool
+pub fn[T : IsAnimator] Animator_AnimatorPauseListener::on_animation_pause(Self, T) -> Unit
+pub fn[T : IsAnimator] Animator_AnimatorPauseListener::on_animation_resume(Self, T) -> Unit
+pub fn Animator_AnimatorPauseListener::output(Self, &Logger) -> Unit
+pub fn Animator_AnimatorPauseListener::static_class_name() -> Bytes?
+pub fn Animator_AnimatorPauseListener::tap(Self, (Self) -> Unit) -> Self
+pub fn Animator_AnimatorPauseListener::to_repr(Self) -> @debug.Repr
+pub fn Animator_AnimatorPauseListener::to_string(Self) -> String
+pub impl Eq for Animator_AnimatorPauseListener
+pub impl Hash for Animator_AnimatorPauseListener
+pub impl Show for Animator_AnimatorPauseListener
+pub impl @debug.Debug for Animator_AnimatorPauseListener
+pub impl IsAnimator_AnimatorPauseListener for Animator_AnimatorPauseListener
+pub impl @JavaLang.IsObject for Animator_AnimatorPauseListener
+pub impl @JniRuntime.JavaObject for Animator_AnimatorPauseListener
+
+pub struct ArgbEvaluator(@JniRuntime.JObject)
+pub fn ArgbEvaluator::as_argb_evaluator(Self) -> Self
+pub fn ArgbEvaluator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ArgbEvaluator::as_object(Self) -> @JavaLang.Object
+pub fn ArgbEvaluator::as_type_evaluator(Self) -> TypeEvaluator[@JniRuntime.JObject]
+pub fn[T : @JniRuntime.JavaObject] ArgbEvaluator::cast(T) -> Self?
+pub fn ArgbEvaluator::equal(Self, Self) -> Bool
+pub fn[T1 : @JavaLang.IsObject, T2 : @JavaLang.IsObject] ArgbEvaluator::evaluate(Self, Float, T1, T2) -> @JavaLang.Object?
+pub fn ArgbEvaluator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ArgbEvaluator::hash(Self) -> Int32
+pub fn ArgbEvaluator::hash_combine(Self, Hasher) -> Unit
+pub fn ArgbEvaluator::new() -> Self
+pub fn ArgbEvaluator::not_equal(Self, Self) -> Bool
+pub fn ArgbEvaluator::output(Self, &Logger) -> Unit
+pub fn ArgbEvaluator::static_class_name() -> Bytes?
+pub fn ArgbEvaluator::tap(Self, (Self) -> Unit) -> Self
+pub fn ArgbEvaluator::to_repr(Self) -> @debug.Repr
+pub fn ArgbEvaluator::to_string(Self) -> String
+pub impl Eq for ArgbEvaluator
+pub impl Hash for ArgbEvaluator
+pub impl Show for ArgbEvaluator
+pub impl @debug.Debug for ArgbEvaluator
+pub impl IsArgbEvaluator for ArgbEvaluator
+pub impl IsTypeEvaluator for ArgbEvaluator
+pub impl @JavaLang.IsObject for ArgbEvaluator
+pub impl @JniRuntime.JavaObject for ArgbEvaluator
+
+pub struct BidirectionalTypeConverter[T, V](@JniRuntime.JObject)
+pub fn[T, V] BidirectionalTypeConverter::as_bidirectional_type_converter(Self[T, V]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[T, V] BidirectionalTypeConverter::as_jobject(Self[T, V]) -> @JniRuntime.JObject
+pub fn[T, V] BidirectionalTypeConverter::as_object(Self[T, V]) -> @JavaLang.Object
+pub fn[T, V] BidirectionalTypeConverter::as_type_converter(Self[T, V]) -> TypeConverter[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[W : @JniRuntime.JavaObject, T, V] BidirectionalTypeConverter::cast(W) -> Self[T, V]?
+pub fn[T : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] BidirectionalTypeConverter::convert(Self[T, V], T) -> V?
+pub fn[T : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] BidirectionalTypeConverter::convert_back(Self[T, V], V) -> T?
+pub fn[T, V] BidirectionalTypeConverter::equal(Self[T, V], Self[T, V]) -> Bool
+pub fn[T, V] BidirectionalTypeConverter::from_jobject(@JniRuntime.JObject) -> Self[T, V]
+pub fn[T, V] BidirectionalTypeConverter::hash(Self[T, V]) -> Int32
+pub fn[T, V] BidirectionalTypeConverter::hash_combine(Self[T, V], Hasher) -> Unit
+pub fn[T, V] BidirectionalTypeConverter::invert(Self[T, V]) -> Self[V, T]?
+pub fn[T, V, T0 : @JavaLang.IsClass, T1 : @JavaLang.IsClass] BidirectionalTypeConverter::new(T0, T1) -> Self[T, V]
+pub fn[T, V] BidirectionalTypeConverter::not_equal(Self[T, V], Self[T, V]) -> Bool
+pub fn[T, V] BidirectionalTypeConverter::output(Self[T, V], &Logger) -> Unit
+pub fn[T, V] BidirectionalTypeConverter::static_class_name() -> Bytes?
+pub fn[T, V] BidirectionalTypeConverter::tap(Self[T, V], (Self[T, V]) -> Unit) -> Self[T, V]
+pub fn[T, V] BidirectionalTypeConverter::to_repr(Self[T, V]) -> @debug.Repr
+pub fn[T, V] BidirectionalTypeConverter::to_string(Self[T, V]) -> String
+pub impl[T, V] Eq for BidirectionalTypeConverter[T, V]
+pub impl[T, V] Hash for BidirectionalTypeConverter[T, V]
+pub impl[T, V] Show for BidirectionalTypeConverter[T, V]
+pub impl[T, V] @debug.Debug for BidirectionalTypeConverter[T, V]
+pub impl[T, V] IsBidirectionalTypeConverter for BidirectionalTypeConverter[T, V]
+pub impl[T, V] IsTypeConverter for BidirectionalTypeConverter[T, V]
+pub impl[T, V] @JavaLang.IsObject for BidirectionalTypeConverter[T, V]
+pub impl[T, V] @JniRuntime.JavaObject for BidirectionalTypeConverter[T, V]
+
+pub struct FloatArrayEvaluator(@JniRuntime.JObject)
+pub fn FloatArrayEvaluator::as_float_array_evaluator(Self) -> Self
+pub fn FloatArrayEvaluator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FloatArrayEvaluator::as_object(Self) -> @JavaLang.Object
+pub fn FloatArrayEvaluator::as_type_evaluator(Self) -> TypeEvaluator[@JniRuntime.JObject]
+pub fn[T : @JniRuntime.JavaObject] FloatArrayEvaluator::cast(T) -> Self?
+pub fn FloatArrayEvaluator::equal(Self, Self) -> Bool
+pub fn FloatArrayEvaluator::evaluate(Self, Float, @JniRuntime.JFloatArray, @JniRuntime.JFloatArray) -> @JniRuntime.JFloatArray?
+pub fn FloatArrayEvaluator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FloatArrayEvaluator::hash(Self) -> Int32
+pub fn FloatArrayEvaluator::hash_combine(Self, Hasher) -> Unit
+pub fn FloatArrayEvaluator::new() -> Self
+pub fn FloatArrayEvaluator::new_array_float(@JniRuntime.JFloatArray) -> Self
+pub fn FloatArrayEvaluator::not_equal(Self, Self) -> Bool
+pub fn FloatArrayEvaluator::output(Self, &Logger) -> Unit
+pub fn FloatArrayEvaluator::static_class_name() -> Bytes?
+pub fn FloatArrayEvaluator::tap(Self, (Self) -> Unit) -> Self
+pub fn FloatArrayEvaluator::to_repr(Self) -> @debug.Repr
+pub fn FloatArrayEvaluator::to_string(Self) -> String
+pub impl Eq for FloatArrayEvaluator
+pub impl Hash for FloatArrayEvaluator
+pub impl Show for FloatArrayEvaluator
+pub impl @debug.Debug for FloatArrayEvaluator
+pub impl IsFloatArrayEvaluator for FloatArrayEvaluator
+pub impl IsTypeEvaluator for FloatArrayEvaluator
+pub impl @JavaLang.IsObject for FloatArrayEvaluator
+pub impl @JniRuntime.JavaObject for FloatArrayEvaluator
+
+pub struct FloatEvaluator(@JniRuntime.JObject)
+pub fn FloatEvaluator::as_float_evaluator(Self) -> Self
+pub fn FloatEvaluator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FloatEvaluator::as_object(Self) -> @JavaLang.Object
+pub fn FloatEvaluator::as_type_evaluator(Self) -> TypeEvaluator[@JniRuntime.JObject]
+pub fn[T : @JniRuntime.JavaObject] FloatEvaluator::cast(T) -> Self?
+pub fn FloatEvaluator::equal(Self, Self) -> Bool
+pub fn[T1 : @JavaLang.IsNumber, T2 : @JavaLang.IsNumber] FloatEvaluator::evaluate(Self, Float, T1, T2) -> @JavaLang.JFloat?
+pub fn FloatEvaluator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FloatEvaluator::hash(Self) -> Int32
+pub fn FloatEvaluator::hash_combine(Self, Hasher) -> Unit
+pub fn FloatEvaluator::new() -> Self
+pub fn FloatEvaluator::not_equal(Self, Self) -> Bool
+pub fn FloatEvaluator::output(Self, &Logger) -> Unit
+pub fn FloatEvaluator::static_class_name() -> Bytes?
+pub fn FloatEvaluator::tap(Self, (Self) -> Unit) -> Self
+pub fn FloatEvaluator::to_repr(Self) -> @debug.Repr
+pub fn FloatEvaluator::to_string(Self) -> String
+pub impl Eq for FloatEvaluator
+pub impl Hash for FloatEvaluator
+pub impl Show for FloatEvaluator
+pub impl @debug.Debug for FloatEvaluator
+pub impl IsFloatEvaluator for FloatEvaluator
+pub impl IsTypeEvaluator for FloatEvaluator
+pub impl @JavaLang.IsObject for FloatEvaluator
+pub impl @JniRuntime.JavaObject for FloatEvaluator
+
+pub struct IntArrayEvaluator(@JniRuntime.JObject)
+pub fn IntArrayEvaluator::as_int_array_evaluator(Self) -> Self
+pub fn IntArrayEvaluator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntArrayEvaluator::as_object(Self) -> @JavaLang.Object
+pub fn IntArrayEvaluator::as_type_evaluator(Self) -> TypeEvaluator[@JniRuntime.JObject]
+pub fn[T : @JniRuntime.JavaObject] IntArrayEvaluator::cast(T) -> Self?
+pub fn IntArrayEvaluator::equal(Self, Self) -> Bool
+pub fn IntArrayEvaluator::evaluate(Self, Float, @JniRuntime.JIntArray, @JniRuntime.JIntArray) -> @JniRuntime.JIntArray?
+pub fn IntArrayEvaluator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntArrayEvaluator::hash(Self) -> Int32
+pub fn IntArrayEvaluator::hash_combine(Self, Hasher) -> Unit
+pub fn IntArrayEvaluator::new() -> Self
+pub fn IntArrayEvaluator::new_array_int(@JniRuntime.JIntArray) -> Self
+pub fn IntArrayEvaluator::not_equal(Self, Self) -> Bool
+pub fn IntArrayEvaluator::output(Self, &Logger) -> Unit
+pub fn IntArrayEvaluator::static_class_name() -> Bytes?
+pub fn IntArrayEvaluator::tap(Self, (Self) -> Unit) -> Self
+pub fn IntArrayEvaluator::to_repr(Self) -> @debug.Repr
+pub fn IntArrayEvaluator::to_string(Self) -> String
+pub impl Eq for IntArrayEvaluator
+pub impl Hash for IntArrayEvaluator
+pub impl Show for IntArrayEvaluator
+pub impl @debug.Debug for IntArrayEvaluator
+pub impl IsIntArrayEvaluator for IntArrayEvaluator
+pub impl IsTypeEvaluator for IntArrayEvaluator
+pub impl @JavaLang.IsObject for IntArrayEvaluator
+pub impl @JniRuntime.JavaObject for IntArrayEvaluator
+
+pub struct IntEvaluator(@JniRuntime.JObject)
+pub fn IntEvaluator::as_int_evaluator(Self) -> Self
+pub fn IntEvaluator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntEvaluator::as_object(Self) -> @JavaLang.Object
+pub fn IntEvaluator::as_type_evaluator(Self) -> TypeEvaluator[@JniRuntime.JObject]
+pub fn[T : @JniRuntime.JavaObject] IntEvaluator::cast(T) -> Self?
+pub fn IntEvaluator::equal(Self, Self) -> Bool
+pub fn[T1 : @JavaLang.IsInteger, T2 : @JavaLang.IsInteger] IntEvaluator::evaluate(Self, Float, T1, T2) -> @JavaLang.Integer?
+pub fn IntEvaluator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntEvaluator::hash(Self) -> Int32
+pub fn IntEvaluator::hash_combine(Self, Hasher) -> Unit
+pub fn IntEvaluator::new() -> Self
+pub fn IntEvaluator::not_equal(Self, Self) -> Bool
+pub fn IntEvaluator::output(Self, &Logger) -> Unit
+pub fn IntEvaluator::static_class_name() -> Bytes?
+pub fn IntEvaluator::tap(Self, (Self) -> Unit) -> Self
+pub fn IntEvaluator::to_repr(Self) -> @debug.Repr
+pub fn IntEvaluator::to_string(Self) -> String
+pub impl Eq for IntEvaluator
+pub impl Hash for IntEvaluator
+pub impl Show for IntEvaluator
+pub impl @debug.Debug for IntEvaluator
+pub impl IsIntEvaluator for IntEvaluator
+pub impl IsTypeEvaluator for IntEvaluator
+pub impl @JavaLang.IsObject for IntEvaluator
+pub impl @JniRuntime.JavaObject for IntEvaluator
+
+pub struct Keyframe(@JniRuntime.JObject)
+pub fn Keyframe::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn Keyframe::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Keyframe::as_keyframe(Self) -> Self
+pub fn Keyframe::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Keyframe::cast(T) -> Self?
+pub fn Keyframe::clone(Self) -> Self?
+pub fn Keyframe::equal(Self, Self) -> Bool
+pub fn Keyframe::fraction(Self) -> Float
+pub fn Keyframe::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Keyframe::get_type(Self) -> @JavaLang.Class[@JniRuntime.JObject]?
+pub fn Keyframe::has_value(Self) -> Bool
+pub fn Keyframe::hash(Self) -> Int32
+pub fn Keyframe::hash_combine(Self, Hasher) -> Unit
+pub fn Keyframe::interpolator(Self) -> TimeInterpolator?
+pub fn Keyframe::new() -> Self
+pub fn Keyframe::not_equal(Self, Self) -> Bool
+pub fn Keyframe::of_float(Float) -> Self?
+pub fn Keyframe::of_float_float(Float, Float) -> Self?
+pub fn Keyframe::of_int(Float) -> Self?
+pub fn Keyframe::of_int_int(Float, Int32) -> Self?
+pub fn Keyframe::of_object(Float) -> Self?
+pub fn[T : @JavaLang.IsObject] Keyframe::of_object_object(Float, T) -> Self?
+pub fn Keyframe::output(Self, &Logger) -> Unit
+pub fn Keyframe::set_fraction(Self, Float) -> Unit
+pub fn[T : IsTimeInterpolator] Keyframe::set_interpolator(Self, T) -> Unit
+pub fn[T : @JavaLang.IsObject] Keyframe::set_value(Self, T) -> Unit
+pub fn Keyframe::static_class_name() -> Bytes?
+pub fn Keyframe::tap(Self, (Self) -> Unit) -> Self
+pub fn Keyframe::to_repr(Self) -> @debug.Repr
+pub fn Keyframe::to_string(Self) -> String
+pub fn Keyframe::value(Self) -> @JavaLang.Object?
+pub impl Eq for Keyframe
+pub impl Hash for Keyframe
+pub impl Show for Keyframe
+pub impl @debug.Debug for Keyframe
+pub impl IsKeyframe for Keyframe
+pub impl @JavaLang.IsCloneable for Keyframe
+pub impl @JavaLang.IsObject for Keyframe
+pub impl @JniRuntime.JavaObject for Keyframe
+
+pub struct LayoutTransition(@JniRuntime.JObject)
+pub fn[T0 : @AndroidView.IsViewGroup, T1 : @AndroidView.IsView] LayoutTransition::add_child(Self, T0, T1) -> Unit
+pub fn[T : IsLayoutTransition_TransitionListener] LayoutTransition::add_transition_listener(Self, T) -> Unit
+pub fn LayoutTransition::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LayoutTransition::as_layout_transition(Self) -> Self
+pub fn LayoutTransition::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LayoutTransition::cast(T) -> Self?
+pub fn LayoutTransition::disable_transition_type(Self, Int32) -> Unit
+pub fn LayoutTransition::enable_transition_type(Self, Int32) -> Unit
+pub fn LayoutTransition::equal(Self, Self) -> Bool
+pub fn LayoutTransition::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LayoutTransition::get_animator(Self, Int32) -> Animator?
+pub fn LayoutTransition::get_duration(Self, Int32) -> Int64
+pub fn LayoutTransition::get_interpolator(Self, Int32) -> TimeInterpolator?
+pub fn LayoutTransition::get_stagger(Self, Int32) -> Int64
+pub fn LayoutTransition::get_start_delay(Self, Int32) -> Int64
+pub fn LayoutTransition::hash(Self) -> Int32
+pub fn LayoutTransition::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidView.IsViewGroup, T1 : @AndroidView.IsView] LayoutTransition::hide_child(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidView.IsViewGroup, T1 : @AndroidView.IsView] LayoutTransition::hide_child_int(Self, T0, T1, Int32) -> Unit
+pub fn LayoutTransition::is_changing_layout(Self) -> Bool
+pub fn LayoutTransition::is_running(Self) -> Bool
+pub fn LayoutTransition::is_transition_type_enabled(Self, Int32) -> Bool
+pub fn LayoutTransition::new() -> Self
+pub fn LayoutTransition::not_equal(Self, Self) -> Bool
+pub fn LayoutTransition::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidView.IsViewGroup, T1 : @AndroidView.IsView] LayoutTransition::remove_child(Self, T0, T1) -> Unit
+pub fn[T : IsLayoutTransition_TransitionListener] LayoutTransition::remove_transition_listener(Self, T) -> Unit
+pub fn LayoutTransition::set_animate_parent_hierarchy(Self, Bool) -> Unit
+pub fn[T : IsAnimator] LayoutTransition::set_animator(Self, Int32, T) -> Unit
+pub fn LayoutTransition::set_duration(Self, Int64) -> Unit
+pub fn LayoutTransition::set_duration_int_long(Self, Int32, Int64) -> Unit
+pub fn[T : IsTimeInterpolator] LayoutTransition::set_interpolator(Self, Int32, T) -> Unit
+pub fn LayoutTransition::set_stagger(Self, Int32, Int64) -> Unit
+pub fn LayoutTransition::set_start_delay(Self, Int32, Int64) -> Unit
+pub fn[T0 : @AndroidView.IsViewGroup, T1 : @AndroidView.IsView] LayoutTransition::show_child(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidView.IsViewGroup, T1 : @AndroidView.IsView] LayoutTransition::show_child_int(Self, T0, T1, Int32) -> Unit
+pub fn LayoutTransition::static_class_name() -> Bytes?
+pub fn LayoutTransition::tap(Self, (Self) -> Unit) -> Self
+pub fn LayoutTransition::to_repr(Self) -> @debug.Repr
+pub fn LayoutTransition::to_string(Self) -> String
+pub fn LayoutTransition::transition_listeners(Self) -> @JavaUtil.List[LayoutTransition_TransitionListener]?
+pub impl Eq for LayoutTransition
+pub impl Hash for LayoutTransition
+pub impl Show for LayoutTransition
+pub impl @debug.Debug for LayoutTransition
+pub impl IsLayoutTransition for LayoutTransition
+pub impl @JavaLang.IsObject for LayoutTransition
+pub impl @JniRuntime.JavaObject for LayoutTransition
+
+pub struct LayoutTransition_TransitionListener(@JniRuntime.JObject)
+pub fn LayoutTransition_TransitionListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LayoutTransition_TransitionListener::as_layout_transition_transition_listener(Self) -> Self
+pub fn LayoutTransition_TransitionListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LayoutTransition_TransitionListener::cast(T) -> Self?
+pub fn[T0 : IsLayoutTransition, T1 : @AndroidView.IsViewGroup, T2 : @AndroidView.IsView] LayoutTransition_TransitionListener::end_transition(Self, T0, T1, T2, Int32) -> Unit
+pub fn LayoutTransition_TransitionListener::equal(Self, Self) -> Bool
+pub fn LayoutTransition_TransitionListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LayoutTransition_TransitionListener::hash(Self) -> Int32
+pub fn LayoutTransition_TransitionListener::hash_combine(Self, Hasher) -> Unit
+pub fn LayoutTransition_TransitionListener::not_equal(Self, Self) -> Bool
+pub fn LayoutTransition_TransitionListener::output(Self, &Logger) -> Unit
+pub fn[T0 : IsLayoutTransition, T1 : @AndroidView.IsViewGroup, T2 : @AndroidView.IsView] LayoutTransition_TransitionListener::start_transition(Self, T0, T1, T2, Int32) -> Unit
+pub fn LayoutTransition_TransitionListener::static_class_name() -> Bytes?
+pub fn LayoutTransition_TransitionListener::tap(Self, (Self) -> Unit) -> Self
+pub fn LayoutTransition_TransitionListener::to_repr(Self) -> @debug.Repr
+pub fn LayoutTransition_TransitionListener::to_string(Self) -> String
+pub impl Eq for LayoutTransition_TransitionListener
+pub impl Hash for LayoutTransition_TransitionListener
+pub impl Show for LayoutTransition_TransitionListener
+pub impl @debug.Debug for LayoutTransition_TransitionListener
+pub impl IsLayoutTransition_TransitionListener for LayoutTransition_TransitionListener
+pub impl @JavaLang.IsObject for LayoutTransition_TransitionListener
+pub impl @JniRuntime.JavaObject for LayoutTransition_TransitionListener
+
+pub struct ObjectAnimator(@JniRuntime.JObject)
+pub fn[T : IsAnimator_AnimatorListener] ObjectAnimator::add_listener(Self, T) -> Unit
+pub fn[T : IsAnimator_AnimatorPauseListener] ObjectAnimator::add_pause_listener(Self, T) -> Unit
+pub fn[T : IsValueAnimator_AnimatorUpdateListener] ObjectAnimator::add_update_listener(Self, T) -> Unit
+pub fn ObjectAnimator::animated_fraction(Self) -> Float
+pub fn ObjectAnimator::animated_value(Self) -> @JavaLang.Object?
+pub fn ObjectAnimator::as_animator(Self) -> Animator
+pub fn ObjectAnimator::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn ObjectAnimator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ObjectAnimator::as_object(Self) -> @JavaLang.Object
+pub fn ObjectAnimator::as_object_animator(Self) -> Self
+pub fn ObjectAnimator::as_value_animator(Self) -> ValueAnimator
+pub fn ObjectAnimator::cancel(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] ObjectAnimator::cast(T) -> Self?
+pub fn ObjectAnimator::clone(Self) -> Self?
+pub fn ObjectAnimator::current_play_time(Self) -> Int64
+pub fn ObjectAnimator::duration(Self) -> Int64
+pub fn ObjectAnimator::end(Self) -> Unit
+pub fn ObjectAnimator::equal(Self, Self) -> Bool
+pub fn ObjectAnimator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ObjectAnimator::get_animated_value(Self, String) -> @JavaLang.Object?
+pub fn ObjectAnimator::hash(Self) -> Int32
+pub fn ObjectAnimator::hash_combine(Self, Hasher) -> Unit
+pub fn ObjectAnimator::interpolator(Self) -> TimeInterpolator?
+pub fn ObjectAnimator::is_paused(Self) -> Bool
+pub fn ObjectAnimator::is_running(Self) -> Bool
+pub fn ObjectAnimator::is_started(Self) -> Bool
+pub fn ObjectAnimator::listeners(Self) -> @JavaUtil.ArrayList[Animator_AnimatorListener]?
+pub fn ObjectAnimator::new() -> Self
+pub fn ObjectAnimator::not_equal(Self, Self) -> Bool
+pub fn[T : @JniRuntime.JavaObject, W : @AndroidUtil.IsProperty] ObjectAnimator::of_argb(T, W, @JniRuntime.JIntArray) -> Self?
+pub fn[T : @JavaLang.IsObject] ObjectAnimator::of_argb_string_array_int(T, String, @JniRuntime.JIntArray) -> Self?
+pub fn[T : @JavaLang.IsObject] ObjectAnimator::of_float(T, String, @JniRuntime.JFloatArray) -> Self?
+pub fn[T : @JniRuntime.JavaObject, W : @AndroidUtil.IsProperty] ObjectAnimator::of_float_property_array_float(T, W, @JniRuntime.JFloatArray) -> Self?
+pub fn[T : @JniRuntime.JavaObject, T1 : @AndroidUtil.IsProperty, T2 : @AndroidUtil.IsProperty, T3 : @AndroidGraphics.IsPath] ObjectAnimator::of_float_property_property_path(T, T1, T2, T3) -> Self?
+pub fn[T0 : @JavaLang.IsObject, T3 : @AndroidGraphics.IsPath] ObjectAnimator::of_float_string_path(T0, String, String, T3) -> Self?
+pub fn[T : @JavaLang.IsObject] ObjectAnimator::of_int(T, String, @JniRuntime.JIntArray) -> Self?
+pub fn[T : @JniRuntime.JavaObject, W : @AndroidUtil.IsProperty] ObjectAnimator::of_int_property_array_int(T, W, @JniRuntime.JIntArray) -> Self?
+pub fn[T : @JniRuntime.JavaObject, T1 : @AndroidUtil.IsProperty, T2 : @AndroidUtil.IsProperty, T3 : @AndroidGraphics.IsPath] ObjectAnimator::of_int_property_property_path(T, T1, T2, T3) -> Self?
+pub fn[T0 : @JavaLang.IsObject, T3 : @AndroidGraphics.IsPath] ObjectAnimator::of_int_string_path(T0, String, String, T3) -> Self?
+pub fn[T0 : @JavaLang.IsObject, T2 : @AndroidGraphics.IsPath] ObjectAnimator::of_multi_float(T0, String, T2) -> Self?
+pub fn[T : @JavaLang.IsObject] ObjectAnimator::of_multi_float_array_array_float(T, String, @JniRuntime.JObjectArray[@JniRuntime.JFloatArray]) -> Self?
+pub fn[T0 : @JavaLang.IsObject, T2 : IsTypeConverter, T3 : IsTypeEvaluator] ObjectAnimator::of_multi_float_type_converter_type_evaluator_array_object(T0, String, T2, T3, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Self?
+pub fn[T0 : @JavaLang.IsObject, T2 : @AndroidGraphics.IsPath] ObjectAnimator::of_multi_int(T0, String, T2) -> Self?
+pub fn[T : @JavaLang.IsObject] ObjectAnimator::of_multi_int_array_array_int(T, String, @JniRuntime.JObjectArray[@JniRuntime.JIntArray]) -> Self?
+pub fn[T0 : @JavaLang.IsObject, T2 : IsTypeConverter, T3 : IsTypeEvaluator] ObjectAnimator::of_multi_int_type_converter_type_evaluator_array_object(T0, String, T2, T3, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Self?
+pub fn[T0 : @JavaLang.IsObject, T2 : IsTypeEvaluator] ObjectAnimator::of_object(T0, String, T2, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Self?
+pub fn[T : @JniRuntime.JavaObject, T1 : @AndroidUtil.IsProperty, T2 : IsTypeConverter, T3 : @AndroidGraphics.IsPath] ObjectAnimator::of_object_property_type_converter_path(T, T1, T2?, T3) -> Self
+pub fn[T : @JniRuntime.JavaObject, T1 : @AndroidUtil.IsProperty, T2 : IsTypeConverter, T3 : IsTypeEvaluator] ObjectAnimator::of_object_property_type_converter_type_evaluator_array_object(T, T1, T2, T3, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Self
+pub fn[T : @JniRuntime.JavaObject, T1 : @AndroidUtil.IsProperty, T2 : IsTypeEvaluator] ObjectAnimator::of_object_property_type_evaluator_array_object(T, T1, T2, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Self
+pub fn[T0 : @JavaLang.IsObject, T2 : IsTypeConverter, T3 : @AndroidGraphics.IsPath] ObjectAnimator::of_object_type_converter_path(T0, String, T2?, T3) -> Self
+pub fn[T : @JavaLang.IsObject] ObjectAnimator::of_property_values_holder(T, @JniRuntime.JObjectArray[PropertyValuesHolder]) -> Self
+pub fn ObjectAnimator::output(Self, &Logger) -> Unit
+pub fn ObjectAnimator::pause(Self) -> Unit
+pub fn ObjectAnimator::property_name(Self) -> String?
+pub fn ObjectAnimator::remove_all_listeners(Self) -> Unit
+pub fn ObjectAnimator::remove_all_update_listeners(Self) -> Unit
+pub fn[T : IsAnimator_AnimatorListener] ObjectAnimator::remove_listener(Self, T) -> Unit
+pub fn[T : IsAnimator_AnimatorPauseListener] ObjectAnimator::remove_pause_listener(Self, T) -> Unit
+pub fn[T : IsValueAnimator_AnimatorUpdateListener] ObjectAnimator::remove_update_listener(Self, T) -> Unit
+pub fn ObjectAnimator::repeat_count(Self) -> Int32
+pub fn ObjectAnimator::repeat_mode(Self) -> Int32
+pub fn ObjectAnimator::resume_(Self) -> Unit
+pub fn ObjectAnimator::reverse(Self) -> Unit
+pub fn ObjectAnimator::set_auto_cancel(Self, Bool) -> Unit
+pub fn ObjectAnimator::set_current_fraction(Self, Float) -> Unit
+pub fn ObjectAnimator::set_current_play_time(Self, Int64) -> Unit
+pub fn ObjectAnimator::set_duration(Self, Int64) -> Self
+pub fn[T : IsTypeEvaluator] ObjectAnimator::set_evaluator(Self, T) -> Unit
+pub fn ObjectAnimator::set_float_values(Self, @JniRuntime.JFloatArray) -> Unit
+pub fn ObjectAnimator::set_int_values(Self, @JniRuntime.JIntArray) -> Unit
+pub fn[T : IsTimeInterpolator] ObjectAnimator::set_interpolator(Self, T) -> Unit
+pub fn ObjectAnimator::set_object_values(Self, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Unit
+pub fn[T : @AndroidUtil.IsProperty] ObjectAnimator::set_property(Self, T) -> Unit
+pub fn ObjectAnimator::set_property_name(Self, String) -> Unit
+pub fn ObjectAnimator::set_repeat_count(Self, Int32) -> Unit
+pub fn ObjectAnimator::set_repeat_mode(Self, Int32) -> Unit
+pub fn ObjectAnimator::set_start_delay(Self, Int64) -> Unit
+pub fn[T : @JavaLang.IsObject] ObjectAnimator::set_target(Self, T?) -> Unit
+pub fn ObjectAnimator::set_values(Self, @JniRuntime.JObjectArray[PropertyValuesHolder]) -> Unit
+pub fn ObjectAnimator::setup_end_values(Self) -> Unit
+pub fn ObjectAnimator::setup_start_values(Self) -> Unit
+pub fn ObjectAnimator::start(Self) -> Unit
+pub fn ObjectAnimator::start_delay(Self) -> Int64
+pub fn ObjectAnimator::static_class_name() -> Bytes?
+pub fn ObjectAnimator::tap(Self, (Self) -> Unit) -> Self
+pub fn ObjectAnimator::target(Self) -> @JavaLang.Object?
+pub fn ObjectAnimator::to_repr(Self) -> @debug.Repr
+pub fn ObjectAnimator::to_string(Self) -> String
+pub fn ObjectAnimator::to_string_(Self) -> String
+pub fn ObjectAnimator::total_duration(Self) -> Int64
+pub fn ObjectAnimator::values(Self) -> @JniRuntime.JObjectArray[PropertyValuesHolder]?
+pub impl Eq for ObjectAnimator
+pub impl Hash for ObjectAnimator
+pub impl Show for ObjectAnimator
+pub impl @debug.Debug for ObjectAnimator
+pub impl IsAnimator for ObjectAnimator
+pub impl IsObjectAnimator for ObjectAnimator
+pub impl IsValueAnimator for ObjectAnimator
+pub impl @JavaLang.IsCloneable for ObjectAnimator
+pub impl @JavaLang.IsObject for ObjectAnimator
+pub impl @JniRuntime.JavaObject for ObjectAnimator
+
+pub struct PointFEvaluator(@JniRuntime.JObject)
+pub fn PointFEvaluator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PointFEvaluator::as_object(Self) -> @JavaLang.Object
+pub fn PointFEvaluator::as_point_f_evaluator(Self) -> Self
+pub fn PointFEvaluator::as_type_evaluator(Self) -> TypeEvaluator[@JniRuntime.JObject]
+pub fn[T : @JniRuntime.JavaObject] PointFEvaluator::cast(T) -> Self?
+pub fn PointFEvaluator::equal(Self, Self) -> Bool
+pub fn[T1 : @AndroidGraphics.IsPointF, T2 : @AndroidGraphics.IsPointF] PointFEvaluator::evaluate(Self, Float, T1, T2) -> @AndroidGraphics.PointF?
+pub fn PointFEvaluator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PointFEvaluator::hash(Self) -> Int32
+pub fn PointFEvaluator::hash_combine(Self, Hasher) -> Unit
+pub fn PointFEvaluator::new() -> Self
+pub fn[T : @AndroidGraphics.IsPointF] PointFEvaluator::new_point_f(T) -> Self
+pub fn PointFEvaluator::not_equal(Self, Self) -> Bool
+pub fn PointFEvaluator::output(Self, &Logger) -> Unit
+pub fn PointFEvaluator::static_class_name() -> Bytes?
+pub fn PointFEvaluator::tap(Self, (Self) -> Unit) -> Self
+pub fn PointFEvaluator::to_repr(Self) -> @debug.Repr
+pub fn PointFEvaluator::to_string(Self) -> String
+pub impl Eq for PointFEvaluator
+pub impl Hash for PointFEvaluator
+pub impl Show for PointFEvaluator
+pub impl @debug.Debug for PointFEvaluator
+pub impl IsPointFEvaluator for PointFEvaluator
+pub impl IsTypeEvaluator for PointFEvaluator
+pub impl @JavaLang.IsObject for PointFEvaluator
+pub impl @JniRuntime.JavaObject for PointFEvaluator
+
+pub struct PropertyValuesHolder(@JniRuntime.JObject)
+pub fn PropertyValuesHolder::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn PropertyValuesHolder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PropertyValuesHolder::as_object(Self) -> @JavaLang.Object
+pub fn PropertyValuesHolder::as_property_values_holder(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PropertyValuesHolder::cast(T) -> Self?
+pub fn PropertyValuesHolder::clone(Self) -> Self?
+pub fn PropertyValuesHolder::equal(Self, Self) -> Bool
+pub fn PropertyValuesHolder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PropertyValuesHolder::hash(Self) -> Int32
+pub fn PropertyValuesHolder::hash_combine(Self, Hasher) -> Unit
+pub fn PropertyValuesHolder::not_equal(Self, Self) -> Bool
+pub fn PropertyValuesHolder::of_float(String, @JniRuntime.JFloatArray) -> Self?
+pub fn[T : @AndroidUtil.IsProperty] PropertyValuesHolder::of_float_property_array_float(T, @JniRuntime.JFloatArray) -> Self?
+pub fn PropertyValuesHolder::of_int(String, @JniRuntime.JIntArray) -> Self?
+pub fn[T : @AndroidUtil.IsProperty] PropertyValuesHolder::of_int_property_array_int(T, @JniRuntime.JIntArray) -> Self?
+pub fn PropertyValuesHolder::of_keyframe(String, @JniRuntime.JObjectArray[Keyframe]) -> Self?
+pub fn[T : @AndroidUtil.IsProperty] PropertyValuesHolder::of_keyframe_property_array_keyframe(T, @JniRuntime.JObjectArray[Keyframe]) -> Self?
+pub fn[T : @AndroidGraphics.IsPath] PropertyValuesHolder::of_multi_float(String, T) -> Self?
+pub fn PropertyValuesHolder::of_multi_float_array_array_float(String, @JniRuntime.JObjectArray[@JniRuntime.JFloatArray]) -> Self?
+pub fn[T1 : IsTypeConverter, T2 : IsTypeEvaluator] PropertyValuesHolder::of_multi_float_type_converter_type_evaluator_array_keyframe(String, T1, T2, @JniRuntime.JObjectArray[Keyframe]) -> Self?
+pub fn[T1 : IsTypeConverter, T2 : IsTypeEvaluator] PropertyValuesHolder::of_multi_float_type_converter_type_evaluator_array_object(String, T1, T2, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Self?
+pub fn[T : @AndroidGraphics.IsPath] PropertyValuesHolder::of_multi_int(String, T) -> Self?
+pub fn PropertyValuesHolder::of_multi_int_array_array_int(String, @JniRuntime.JObjectArray[@JniRuntime.JIntArray]) -> Self?
+pub fn[T1 : IsTypeConverter, T2 : IsTypeEvaluator] PropertyValuesHolder::of_multi_int_type_converter_type_evaluator_array_keyframe(String, T1, T2, @JniRuntime.JObjectArray[Keyframe]) -> Self?
+pub fn[T1 : IsTypeConverter, T2 : IsTypeEvaluator] PropertyValuesHolder::of_multi_int_type_converter_type_evaluator_array_object(String, T1, T2, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Self?
+pub fn[T : IsTypeEvaluator] PropertyValuesHolder::of_object(String, T, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Self?
+pub fn[T0 : @AndroidUtil.IsProperty, T1 : IsTypeConverter, T2 : @AndroidGraphics.IsPath] PropertyValuesHolder::of_object_property_type_converter_path(T0, T1, T2) -> Self?
+pub fn[T0 : @AndroidUtil.IsProperty, T1 : IsTypeConverter, T2 : IsTypeEvaluator] PropertyValuesHolder::of_object_property_type_converter_type_evaluator_array_object(T0, T1, T2, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Self?
+pub fn[T0 : @AndroidUtil.IsProperty, T1 : IsTypeEvaluator] PropertyValuesHolder::of_object_property_type_evaluator_array_object(T0, T1, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Self?
+pub fn[T1 : IsTypeConverter, T2 : @AndroidGraphics.IsPath] PropertyValuesHolder::of_object_type_converter_path(String, T1, T2) -> Self?
+pub fn PropertyValuesHolder::output(Self, &Logger) -> Unit
+pub fn PropertyValuesHolder::property_name(Self) -> String?
+pub fn[T : IsTypeConverter] PropertyValuesHolder::set_converter(Self, T) -> Unit
+pub fn[T : IsTypeEvaluator] PropertyValuesHolder::set_evaluator(Self, T) -> Unit
+pub fn PropertyValuesHolder::set_float_values(Self, @JniRuntime.JFloatArray) -> Unit
+pub fn PropertyValuesHolder::set_int_values(Self, @JniRuntime.JIntArray) -> Unit
+pub fn PropertyValuesHolder::set_keyframes(Self, @JniRuntime.JObjectArray[Keyframe]) -> Unit
+pub fn PropertyValuesHolder::set_object_values(Self, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Unit
+pub fn[T : @AndroidUtil.IsProperty] PropertyValuesHolder::set_property(Self, T) -> Unit
+pub fn PropertyValuesHolder::set_property_name(Self, String) -> Unit
+pub fn PropertyValuesHolder::static_class_name() -> Bytes?
+pub fn PropertyValuesHolder::tap(Self, (Self) -> Unit) -> Self
+pub fn PropertyValuesHolder::to_repr(Self) -> @debug.Repr
+pub fn PropertyValuesHolder::to_string(Self) -> String
+pub fn PropertyValuesHolder::to_string_(Self) -> String?
+pub impl Eq for PropertyValuesHolder
+pub impl Hash for PropertyValuesHolder
+pub impl Show for PropertyValuesHolder
+pub impl @debug.Debug for PropertyValuesHolder
+pub impl IsPropertyValuesHolder for PropertyValuesHolder
+pub impl @JavaLang.IsCloneable for PropertyValuesHolder
+pub impl @JavaLang.IsObject for PropertyValuesHolder
+pub impl @JniRuntime.JavaObject for PropertyValuesHolder
+
+pub struct RectEvaluator(@JniRuntime.JObject)
+pub fn RectEvaluator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RectEvaluator::as_object(Self) -> @JavaLang.Object
+pub fn RectEvaluator::as_rect_evaluator(Self) -> Self
+pub fn RectEvaluator::as_type_evaluator(Self) -> TypeEvaluator[@JniRuntime.JObject]
+pub fn[T : @JniRuntime.JavaObject] RectEvaluator::cast(T) -> Self?
+pub fn RectEvaluator::equal(Self, Self) -> Bool
+pub fn[T1 : @AndroidGraphics.IsRect, T2 : @AndroidGraphics.IsRect] RectEvaluator::evaluate(Self, Float, T1, T2) -> @AndroidGraphics.Rect?
+pub fn RectEvaluator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RectEvaluator::hash(Self) -> Int32
+pub fn RectEvaluator::hash_combine(Self, Hasher) -> Unit
+pub fn RectEvaluator::new() -> Self
+pub fn[T : @AndroidGraphics.IsRect] RectEvaluator::new_rect(T) -> Self
+pub fn RectEvaluator::not_equal(Self, Self) -> Bool
+pub fn RectEvaluator::output(Self, &Logger) -> Unit
+pub fn RectEvaluator::static_class_name() -> Bytes?
+pub fn RectEvaluator::tap(Self, (Self) -> Unit) -> Self
+pub fn RectEvaluator::to_repr(Self) -> @debug.Repr
+pub fn RectEvaluator::to_string(Self) -> String
+pub impl Eq for RectEvaluator
+pub impl Hash for RectEvaluator
+pub impl Show for RectEvaluator
+pub impl @debug.Debug for RectEvaluator
+pub impl IsRectEvaluator for RectEvaluator
+pub impl IsTypeEvaluator for RectEvaluator
+pub impl @JavaLang.IsObject for RectEvaluator
+pub impl @JniRuntime.JavaObject for RectEvaluator
+
+pub struct StateListAnimator(@JniRuntime.JObject)
+pub fn[T : IsAnimator] StateListAnimator::add_state(Self, @JniRuntime.JIntArray, T) -> Unit
+pub fn StateListAnimator::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn StateListAnimator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StateListAnimator::as_object(Self) -> @JavaLang.Object
+pub fn StateListAnimator::as_state_list_animator(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] StateListAnimator::cast(T) -> Self?
+pub fn StateListAnimator::clone(Self) -> Self?
+pub fn StateListAnimator::equal(Self, Self) -> Bool
+pub fn StateListAnimator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StateListAnimator::hash(Self) -> Int32
+pub fn StateListAnimator::hash_combine(Self, Hasher) -> Unit
+pub fn StateListAnimator::jump_to_current_state(Self) -> Unit
+pub fn StateListAnimator::new() -> Self
+pub fn StateListAnimator::not_equal(Self, Self) -> Bool
+pub fn StateListAnimator::output(Self, &Logger) -> Unit
+pub fn StateListAnimator::static_class_name() -> Bytes?
+pub fn StateListAnimator::tap(Self, (Self) -> Unit) -> Self
+pub fn StateListAnimator::to_repr(Self) -> @debug.Repr
+pub fn StateListAnimator::to_string(Self) -> String
+pub impl Eq for StateListAnimator
+pub impl Hash for StateListAnimator
+pub impl Show for StateListAnimator
+pub impl @debug.Debug for StateListAnimator
+pub impl IsStateListAnimator for StateListAnimator
+pub impl @JavaLang.IsCloneable for StateListAnimator
+pub impl @JavaLang.IsObject for StateListAnimator
+pub impl @JniRuntime.JavaObject for StateListAnimator
+
+pub struct TimeAnimator(@JniRuntime.JObject)
+pub fn[T : IsAnimator_AnimatorListener] TimeAnimator::add_listener(Self, T) -> Unit
+pub fn[T : IsAnimator_AnimatorPauseListener] TimeAnimator::add_pause_listener(Self, T) -> Unit
+pub fn[T : IsValueAnimator_AnimatorUpdateListener] TimeAnimator::add_update_listener(Self, T) -> Unit
+pub fn TimeAnimator::animated_fraction(Self) -> Float
+pub fn TimeAnimator::animated_value(Self) -> @JavaLang.Object?
+pub fn TimeAnimator::as_animator(Self) -> Animator
+pub fn TimeAnimator::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn TimeAnimator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeAnimator::as_object(Self) -> @JavaLang.Object
+pub fn TimeAnimator::as_time_animator(Self) -> Self
+pub fn TimeAnimator::as_value_animator(Self) -> ValueAnimator
+pub fn TimeAnimator::cancel(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] TimeAnimator::cast(T) -> Self?
+pub fn TimeAnimator::clone(Self) -> ValueAnimator?
+pub fn TimeAnimator::current_play_time(Self) -> Int64
+pub fn TimeAnimator::duration(Self) -> Int64
+pub fn TimeAnimator::end(Self) -> Unit
+pub fn TimeAnimator::equal(Self, Self) -> Bool
+pub fn TimeAnimator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimeAnimator::get_animated_value(Self, String) -> @JavaLang.Object?
+pub fn TimeAnimator::hash(Self) -> Int32
+pub fn TimeAnimator::hash_combine(Self, Hasher) -> Unit
+pub fn TimeAnimator::interpolator(Self) -> TimeInterpolator?
+pub fn TimeAnimator::is_paused(Self) -> Bool
+pub fn TimeAnimator::is_running(Self) -> Bool
+pub fn TimeAnimator::is_started(Self) -> Bool
+pub fn TimeAnimator::listeners(Self) -> @JavaUtil.ArrayList[Animator_AnimatorListener]?
+pub fn TimeAnimator::new() -> Self
+pub fn TimeAnimator::not_equal(Self, Self) -> Bool
+pub fn TimeAnimator::output(Self, &Logger) -> Unit
+pub fn TimeAnimator::pause(Self) -> Unit
+pub fn TimeAnimator::remove_all_listeners(Self) -> Unit
+pub fn TimeAnimator::remove_all_update_listeners(Self) -> Unit
+pub fn[T : IsAnimator_AnimatorListener] TimeAnimator::remove_listener(Self, T) -> Unit
+pub fn[T : IsAnimator_AnimatorPauseListener] TimeAnimator::remove_pause_listener(Self, T) -> Unit
+pub fn[T : IsValueAnimator_AnimatorUpdateListener] TimeAnimator::remove_update_listener(Self, T) -> Unit
+pub fn TimeAnimator::repeat_count(Self) -> Int32
+pub fn TimeAnimator::repeat_mode(Self) -> Int32
+pub fn TimeAnimator::resume_(Self) -> Unit
+pub fn TimeAnimator::reverse(Self) -> Unit
+pub fn TimeAnimator::set_current_fraction(Self, Float) -> Unit
+pub fn TimeAnimator::set_current_play_time(Self, Int64) -> Unit
+pub fn TimeAnimator::set_duration(Self, Int64) -> ValueAnimator?
+pub fn[T : IsTypeEvaluator] TimeAnimator::set_evaluator(Self, T) -> Unit
+pub fn TimeAnimator::set_float_values(Self, @JniRuntime.JFloatArray) -> Unit
+pub fn TimeAnimator::set_int_values(Self, @JniRuntime.JIntArray) -> Unit
+pub fn[T : IsTimeInterpolator] TimeAnimator::set_interpolator(Self, T) -> Unit
+pub fn TimeAnimator::set_object_values(Self, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Unit
+pub fn TimeAnimator::set_repeat_count(Self, Int32) -> Unit
+pub fn TimeAnimator::set_repeat_mode(Self, Int32) -> Unit
+pub fn TimeAnimator::set_start_delay(Self, Int64) -> Unit
+pub fn[T : @JavaLang.IsObject] TimeAnimator::set_target(Self, T?) -> Unit
+pub fn[T : IsTimeAnimator_TimeListener] TimeAnimator::set_time_listener(Self, T) -> Unit
+pub fn TimeAnimator::set_values(Self, @JniRuntime.JObjectArray[PropertyValuesHolder]) -> Unit
+pub fn TimeAnimator::setup_end_values(Self) -> Unit
+pub fn TimeAnimator::setup_start_values(Self) -> Unit
+pub fn TimeAnimator::start(Self) -> Unit
+pub fn TimeAnimator::start_delay(Self) -> Int64
+pub fn TimeAnimator::static_class_name() -> Bytes?
+pub fn TimeAnimator::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeAnimator::to_repr(Self) -> @debug.Repr
+pub fn TimeAnimator::to_string(Self) -> String
+pub fn TimeAnimator::to_string_(Self) -> String?
+pub fn TimeAnimator::total_duration(Self) -> Int64
+pub fn TimeAnimator::values(Self) -> @JniRuntime.JObjectArray[PropertyValuesHolder]?
+pub impl Eq for TimeAnimator
+pub impl Hash for TimeAnimator
+pub impl Show for TimeAnimator
+pub impl @debug.Debug for TimeAnimator
+pub impl IsAnimator for TimeAnimator
+pub impl IsTimeAnimator for TimeAnimator
+pub impl IsValueAnimator for TimeAnimator
+pub impl @JavaLang.IsCloneable for TimeAnimator
+pub impl @JavaLang.IsObject for TimeAnimator
+pub impl @JniRuntime.JavaObject for TimeAnimator
+
+pub struct TimeAnimator_TimeListener(@JniRuntime.JObject)
+pub fn TimeAnimator_TimeListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeAnimator_TimeListener::as_object(Self) -> @JavaLang.Object
+pub fn TimeAnimator_TimeListener::as_time_animator_time_listener(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TimeAnimator_TimeListener::cast(T) -> Self?
+pub fn TimeAnimator_TimeListener::equal(Self, Self) -> Bool
+pub fn TimeAnimator_TimeListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimeAnimator_TimeListener::hash(Self) -> Int32
+pub fn TimeAnimator_TimeListener::hash_combine(Self, Hasher) -> Unit
+pub fn TimeAnimator_TimeListener::implement((TimeAnimator?, Int64, Int64) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn TimeAnimator_TimeListener::not_equal(Self, Self) -> Bool
+pub fn[T : IsTimeAnimator] TimeAnimator_TimeListener::on_time_update(Self, T, Int64, Int64) -> Unit
+pub fn TimeAnimator_TimeListener::output(Self, &Logger) -> Unit
+pub fn TimeAnimator_TimeListener::static_class_name() -> Bytes?
+pub fn TimeAnimator_TimeListener::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeAnimator_TimeListener::to_repr(Self) -> @debug.Repr
+pub fn TimeAnimator_TimeListener::to_string(Self) -> String
+pub impl Eq for TimeAnimator_TimeListener
+pub impl Hash for TimeAnimator_TimeListener
+pub impl Show for TimeAnimator_TimeListener
+pub impl @debug.Debug for TimeAnimator_TimeListener
+pub impl IsTimeAnimator_TimeListener for TimeAnimator_TimeListener
+pub impl @JavaLang.IsObject for TimeAnimator_TimeListener
+pub impl @JniRuntime.JavaObject for TimeAnimator_TimeListener
+
+pub struct TimeInterpolator(@JniRuntime.JObject)
+pub fn TimeInterpolator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeInterpolator::as_object(Self) -> @JavaLang.Object
+pub fn TimeInterpolator::as_time_interpolator(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TimeInterpolator::cast(T) -> Self?
+pub fn TimeInterpolator::equal(Self, Self) -> Bool
+pub fn TimeInterpolator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimeInterpolator::get_interpolation(Self, Float) -> Float
+pub fn TimeInterpolator::hash(Self) -> Int32
+pub fn TimeInterpolator::hash_combine(Self, Hasher) -> Unit
+pub fn TimeInterpolator::implement((Float) -> Float raise?) -> Self raise @JniRuntime.JniError
+pub fn TimeInterpolator::not_equal(Self, Self) -> Bool
+pub fn TimeInterpolator::output(Self, &Logger) -> Unit
+pub fn TimeInterpolator::static_class_name() -> Bytes?
+pub fn TimeInterpolator::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeInterpolator::to_repr(Self) -> @debug.Repr
+pub fn TimeInterpolator::to_string(Self) -> String
+pub impl Eq for TimeInterpolator
+pub impl Hash for TimeInterpolator
+pub impl Show for TimeInterpolator
+pub impl @debug.Debug for TimeInterpolator
+pub impl IsTimeInterpolator for TimeInterpolator
+pub impl @JavaLang.IsObject for TimeInterpolator
+pub impl @JniRuntime.JavaObject for TimeInterpolator
+
+pub struct TypeConverter[T, V](@JniRuntime.JObject)
+pub fn[T, V] TypeConverter::as_jobject(Self[T, V]) -> @JniRuntime.JObject
+pub fn[T, V] TypeConverter::as_object(Self[T, V]) -> @JavaLang.Object
+pub fn[T, V] TypeConverter::as_type_converter(Self[T, V]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[W : @JniRuntime.JavaObject, T, V] TypeConverter::cast(W) -> Self[T, V]?
+pub fn[T : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] TypeConverter::convert(Self[T, V], T) -> V?
+pub fn[T, V] TypeConverter::equal(Self[T, V], Self[T, V]) -> Bool
+pub fn[T, V] TypeConverter::from_jobject(@JniRuntime.JObject) -> Self[T, V]
+pub fn[T, V] TypeConverter::hash(Self[T, V]) -> Int32
+pub fn[T, V] TypeConverter::hash_combine(Self[T, V], Hasher) -> Unit
+pub fn[T, V, T0 : @JavaLang.IsClass, T1 : @JavaLang.IsClass] TypeConverter::new(T0, T1) -> Self[T, V]
+pub fn[T, V] TypeConverter::not_equal(Self[T, V], Self[T, V]) -> Bool
+pub fn[T, V] TypeConverter::output(Self[T, V], &Logger) -> Unit
+pub fn[T, V] TypeConverter::static_class_name() -> Bytes?
+pub fn[T, V] TypeConverter::tap(Self[T, V], (Self[T, V]) -> Unit) -> Self[T, V]
+pub fn[T, V] TypeConverter::to_repr(Self[T, V]) -> @debug.Repr
+pub fn[T, V] TypeConverter::to_string(Self[T, V]) -> String
+pub impl[T, V] Eq for TypeConverter[T, V]
+pub impl[T, V] Hash for TypeConverter[T, V]
+pub impl[T, V] Show for TypeConverter[T, V]
+pub impl[T, V] @debug.Debug for TypeConverter[T, V]
+pub impl[T, V] IsTypeConverter for TypeConverter[T, V]
+pub impl[T, V] @JavaLang.IsObject for TypeConverter[T, V]
+pub impl[T, V] @JniRuntime.JavaObject for TypeConverter[T, V]
+
+pub struct TypeEvaluator[T](@JniRuntime.JObject)
+pub fn[T] TypeEvaluator::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] TypeEvaluator::as_object(Self[T]) -> @JavaLang.Object
+pub fn[T] TypeEvaluator::as_type_evaluator(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[W : @JniRuntime.JavaObject, T] TypeEvaluator::cast(W) -> Self[T]?
+pub fn[T] TypeEvaluator::equal(Self[T], Self[T]) -> Bool
+pub fn[T : @JniRuntime.JavaObject] TypeEvaluator::evaluate(Self[T], Float, T, T) -> T?
+pub fn[T] TypeEvaluator::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] TypeEvaluator::hash(Self[T]) -> Int32
+pub fn[T] TypeEvaluator::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T : @JniRuntime.JavaObject] TypeEvaluator::implement((Float, T?, T?) -> T? raise?) -> Self[T] raise @JniRuntime.JniError
+pub fn[T] TypeEvaluator::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] TypeEvaluator::output(Self[T], &Logger) -> Unit
+pub fn[T] TypeEvaluator::static_class_name() -> Bytes?
+pub fn[T] TypeEvaluator::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] TypeEvaluator::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] TypeEvaluator::to_string(Self[T]) -> String
+pub impl[T] Eq for TypeEvaluator[T]
+pub impl[T] Hash for TypeEvaluator[T]
+pub impl[T] Show for TypeEvaluator[T]
+pub impl[T] @debug.Debug for TypeEvaluator[T]
+pub impl[T] IsTypeEvaluator for TypeEvaluator[T]
+pub impl[T] @JavaLang.IsObject for TypeEvaluator[T]
+pub impl[T] @JniRuntime.JavaObject for TypeEvaluator[T]
+
+pub struct ValueAnimator(@JniRuntime.JObject)
+pub fn[T : IsAnimator_AnimatorListener] ValueAnimator::add_listener(Self, T) -> Unit
+pub fn[T : IsAnimator_AnimatorPauseListener] ValueAnimator::add_pause_listener(Self, T) -> Unit
+pub fn[T : IsValueAnimator_AnimatorUpdateListener] ValueAnimator::add_update_listener(Self, T) -> Unit
+pub fn ValueAnimator::animated_fraction(Self) -> Float
+pub fn ValueAnimator::animated_value(Self) -> @JavaLang.Object?
+pub fn ValueAnimator::are_animators_enabled() -> Bool
+pub fn ValueAnimator::as_animator(Self) -> Animator
+pub fn ValueAnimator::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn ValueAnimator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ValueAnimator::as_object(Self) -> @JavaLang.Object
+pub fn ValueAnimator::as_value_animator(Self) -> Self
+pub fn ValueAnimator::cancel(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] ValueAnimator::cast(T) -> Self?
+pub fn ValueAnimator::clone(Self) -> Self?
+pub fn ValueAnimator::current_play_time(Self) -> Int64
+pub fn ValueAnimator::duration(Self) -> Int64
+pub fn ValueAnimator::duration_scale() -> Float raise @JniRuntime.JniError
+pub fn ValueAnimator::duration_scale_available() -> Bool
+pub fn ValueAnimator::end(Self) -> Unit
+pub fn ValueAnimator::equal(Self, Self) -> Bool
+pub fn ValueAnimator::frame_delay() -> Int64
+pub fn ValueAnimator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ValueAnimator::get_animated_value(Self, String) -> @JavaLang.Object?
+pub fn ValueAnimator::hash(Self) -> Int32
+pub fn ValueAnimator::hash_combine(Self, Hasher) -> Unit
+pub fn ValueAnimator::interpolator(Self) -> TimeInterpolator?
+pub fn ValueAnimator::is_paused(Self) -> Bool
+pub fn ValueAnimator::is_running(Self) -> Bool
+pub fn ValueAnimator::is_started(Self) -> Bool
+pub fn ValueAnimator::listeners(Self) -> @JavaUtil.ArrayList[Animator_AnimatorListener]?
+pub fn ValueAnimator::new() -> Self
+pub fn ValueAnimator::not_equal(Self, Self) -> Bool
+pub fn ValueAnimator::of_argb(@JniRuntime.JIntArray) -> Self?
+pub fn ValueAnimator::of_float(@JniRuntime.JFloatArray) -> Self?
+pub fn ValueAnimator::of_int(@JniRuntime.JIntArray) -> Self?
+pub fn[T : IsTypeEvaluator] ValueAnimator::of_object(T, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Self?
+pub fn ValueAnimator::of_property_values_holder(@JniRuntime.JObjectArray[PropertyValuesHolder]) -> Self?
+pub fn ValueAnimator::output(Self, &Logger) -> Unit
+pub fn ValueAnimator::pause(Self) -> Unit
+pub fn[T : IsValueAnimator_DurationScaleChangeListener] ValueAnimator::register_duration_scale_change_listener(T) -> Bool raise @JniRuntime.JniError
+pub fn ValueAnimator::register_duration_scale_change_listener_available() -> Bool
+pub fn ValueAnimator::remove_all_listeners(Self) -> Unit
+pub fn ValueAnimator::remove_all_update_listeners(Self) -> Unit
+pub fn[T : IsAnimator_AnimatorListener] ValueAnimator::remove_listener(Self, T) -> Unit
+pub fn[T : IsAnimator_AnimatorPauseListener] ValueAnimator::remove_pause_listener(Self, T) -> Unit
+pub fn[T : IsValueAnimator_AnimatorUpdateListener] ValueAnimator::remove_update_listener(Self, T) -> Unit
+pub fn ValueAnimator::repeat_count(Self) -> Int32
+pub fn ValueAnimator::repeat_mode(Self) -> Int32
+pub fn ValueAnimator::resume_(Self) -> Unit
+pub fn ValueAnimator::reverse(Self) -> Unit
+pub fn ValueAnimator::set_current_fraction(Self, Float) -> Unit
+pub fn ValueAnimator::set_current_play_time(Self, Int64) -> Unit
+pub fn ValueAnimator::set_duration(Self, Int64) -> Self?
+pub fn[T : IsTypeEvaluator] ValueAnimator::set_evaluator(Self, T) -> Unit
+pub fn ValueAnimator::set_float_values(Self, @JniRuntime.JFloatArray) -> Unit
+pub fn ValueAnimator::set_frame_delay(Int64) -> Unit
+pub fn ValueAnimator::set_int_values(Self, @JniRuntime.JIntArray) -> Unit
+pub fn[T : IsTimeInterpolator] ValueAnimator::set_interpolator(Self, T) -> Unit
+pub fn ValueAnimator::set_object_values(Self, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Unit
+pub fn ValueAnimator::set_repeat_count(Self, Int32) -> Unit
+pub fn ValueAnimator::set_repeat_mode(Self, Int32) -> Unit
+pub fn ValueAnimator::set_start_delay(Self, Int64) -> Unit
+pub fn[T : @JavaLang.IsObject] ValueAnimator::set_target(Self, T?) -> Unit
+pub fn ValueAnimator::set_values(Self, @JniRuntime.JObjectArray[PropertyValuesHolder]) -> Unit
+pub fn ValueAnimator::setup_end_values(Self) -> Unit
+pub fn ValueAnimator::setup_start_values(Self) -> Unit
+pub fn ValueAnimator::start(Self) -> Unit
+pub fn ValueAnimator::start_delay(Self) -> Int64
+pub fn ValueAnimator::static_class_name() -> Bytes?
+pub fn ValueAnimator::tap(Self, (Self) -> Unit) -> Self
+pub fn ValueAnimator::to_repr(Self) -> @debug.Repr
+pub fn ValueAnimator::to_string(Self) -> String
+pub fn ValueAnimator::to_string_(Self) -> String?
+pub fn ValueAnimator::total_duration(Self) -> Int64
+pub fn[T : IsValueAnimator_DurationScaleChangeListener] ValueAnimator::unregister_duration_scale_change_listener(T) -> Bool raise @JniRuntime.JniError
+pub fn ValueAnimator::unregister_duration_scale_change_listener_available() -> Bool
+pub fn ValueAnimator::values(Self) -> @JniRuntime.JObjectArray[PropertyValuesHolder]?
+pub impl Eq for ValueAnimator
+pub impl Hash for ValueAnimator
+pub impl Show for ValueAnimator
+pub impl @debug.Debug for ValueAnimator
+pub impl IsAnimator for ValueAnimator
+pub impl IsValueAnimator for ValueAnimator
+pub impl @JavaLang.IsCloneable for ValueAnimator
+pub impl @JavaLang.IsObject for ValueAnimator
+pub impl @JniRuntime.JavaObject for ValueAnimator
+
+pub struct ValueAnimator_AnimatorUpdateListener(@JniRuntime.JObject)
+pub fn ValueAnimator_AnimatorUpdateListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ValueAnimator_AnimatorUpdateListener::as_object(Self) -> @JavaLang.Object
+pub fn ValueAnimator_AnimatorUpdateListener::as_value_animator_animator_update_listener(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ValueAnimator_AnimatorUpdateListener::cast(T) -> Self?
+pub fn ValueAnimator_AnimatorUpdateListener::equal(Self, Self) -> Bool
+pub fn ValueAnimator_AnimatorUpdateListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ValueAnimator_AnimatorUpdateListener::hash(Self) -> Int32
+pub fn ValueAnimator_AnimatorUpdateListener::hash_combine(Self, Hasher) -> Unit
+pub fn ValueAnimator_AnimatorUpdateListener::implement((ValueAnimator) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn ValueAnimator_AnimatorUpdateListener::not_equal(Self, Self) -> Bool
+pub fn[T : IsValueAnimator] ValueAnimator_AnimatorUpdateListener::on_animation_update(Self, T) -> Unit
+pub fn ValueAnimator_AnimatorUpdateListener::output(Self, &Logger) -> Unit
+pub fn ValueAnimator_AnimatorUpdateListener::static_class_name() -> Bytes?
+pub fn ValueAnimator_AnimatorUpdateListener::tap(Self, (Self) -> Unit) -> Self
+pub fn ValueAnimator_AnimatorUpdateListener::to_repr(Self) -> @debug.Repr
+pub fn ValueAnimator_AnimatorUpdateListener::to_string(Self) -> String
+pub impl Eq for ValueAnimator_AnimatorUpdateListener
+pub impl Hash for ValueAnimator_AnimatorUpdateListener
+pub impl Show for ValueAnimator_AnimatorUpdateListener
+pub impl @debug.Debug for ValueAnimator_AnimatorUpdateListener
+pub impl IsValueAnimator_AnimatorUpdateListener for ValueAnimator_AnimatorUpdateListener
+pub impl @JavaLang.IsObject for ValueAnimator_AnimatorUpdateListener
+pub impl @JniRuntime.JavaObject for ValueAnimator_AnimatorUpdateListener
+
+pub struct ValueAnimator_DurationScaleChangeListener(@JniRuntime.JObject)
+pub fn ValueAnimator_DurationScaleChangeListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ValueAnimator_DurationScaleChangeListener::as_object(Self) -> @JavaLang.Object
+pub fn ValueAnimator_DurationScaleChangeListener::as_value_animator_duration_scale_change_listener(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ValueAnimator_DurationScaleChangeListener::cast(T) -> Self?
+pub fn ValueAnimator_DurationScaleChangeListener::equal(Self, Self) -> Bool
+pub fn ValueAnimator_DurationScaleChangeListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ValueAnimator_DurationScaleChangeListener::hash(Self) -> Int32
+pub fn ValueAnimator_DurationScaleChangeListener::hash_combine(Self, Hasher) -> Unit
+pub fn ValueAnimator_DurationScaleChangeListener::implement((Float) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn ValueAnimator_DurationScaleChangeListener::not_equal(Self, Self) -> Bool
+pub fn ValueAnimator_DurationScaleChangeListener::on_changed(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn ValueAnimator_DurationScaleChangeListener::on_changed_available() -> Bool
+pub fn ValueAnimator_DurationScaleChangeListener::output(Self, &Logger) -> Unit
+pub fn ValueAnimator_DurationScaleChangeListener::static_class_name() -> Bytes?
+pub fn ValueAnimator_DurationScaleChangeListener::tap(Self, (Self) -> Unit) -> Self
+pub fn ValueAnimator_DurationScaleChangeListener::to_repr(Self) -> @debug.Repr
+pub fn ValueAnimator_DurationScaleChangeListener::to_string(Self) -> String
+pub impl Eq for ValueAnimator_DurationScaleChangeListener
+pub impl Hash for ValueAnimator_DurationScaleChangeListener
+pub impl Show for ValueAnimator_DurationScaleChangeListener
+pub impl @debug.Debug for ValueAnimator_DurationScaleChangeListener
+pub impl IsValueAnimator_DurationScaleChangeListener for ValueAnimator_DurationScaleChangeListener
+pub impl @JavaLang.IsObject for ValueAnimator_DurationScaleChangeListener
+pub impl @JniRuntime.JavaObject for ValueAnimator_DurationScaleChangeListener
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAnimator {
+  fn as_animator(Self) -> Animator
+}
+
+pub(open) trait IsAnimatorInflater {
+  fn as_animator_inflater(Self) -> AnimatorInflater
+}
+
+pub(open) trait IsAnimatorListenerAdapter {
+  fn as_animator_listener_adapter(Self) -> AnimatorListenerAdapter
+}
+
+pub(open) trait IsAnimatorSet {
+  fn as_animator_set(Self) -> AnimatorSet
+}
+
+pub(open) trait IsAnimatorSet_Builder {
+  fn as_animator_set_builder(Self) -> AnimatorSet_Builder
+}
+
+pub(open) trait IsAnimator_AnimatorListener {
+  fn as_animator_animator_listener(Self) -> Animator_AnimatorListener
+}
+
+pub(open) trait IsAnimator_AnimatorPauseListener {
+  fn as_animator_animator_pause_listener(Self) -> Animator_AnimatorPauseListener
+}
+
+pub(open) trait IsArgbEvaluator {
+  fn as_argb_evaluator(Self) -> ArgbEvaluator
+}
+
+pub(open) trait IsBidirectionalTypeConverter {
+  fn as_bidirectional_type_converter(Self) -> BidirectionalTypeConverter[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsFloatArrayEvaluator {
+  fn as_float_array_evaluator(Self) -> FloatArrayEvaluator
+}
+
+pub(open) trait IsFloatEvaluator {
+  fn as_float_evaluator(Self) -> FloatEvaluator
+}
+
+pub(open) trait IsIntArrayEvaluator {
+  fn as_int_array_evaluator(Self) -> IntArrayEvaluator
+}
+
+pub(open) trait IsIntEvaluator {
+  fn as_int_evaluator(Self) -> IntEvaluator
+}
+
+pub(open) trait IsKeyframe {
+  fn as_keyframe(Self) -> Keyframe
+}
+
+pub(open) trait IsLayoutTransition {
+  fn as_layout_transition(Self) -> LayoutTransition
+}
+
+pub(open) trait IsLayoutTransition_TransitionListener {
+  fn as_layout_transition_transition_listener(Self) -> LayoutTransition_TransitionListener
+}
+
+pub(open) trait IsObjectAnimator {
+  fn as_object_animator(Self) -> ObjectAnimator
+}
+
+pub(open) trait IsPointFEvaluator {
+  fn as_point_f_evaluator(Self) -> PointFEvaluator
+}
+
+pub(open) trait IsPropertyValuesHolder {
+  fn as_property_values_holder(Self) -> PropertyValuesHolder
+}
+
+pub(open) trait IsRectEvaluator {
+  fn as_rect_evaluator(Self) -> RectEvaluator
+}
+
+pub(open) trait IsStateListAnimator {
+  fn as_state_list_animator(Self) -> StateListAnimator
+}
+
+pub(open) trait IsTimeAnimator {
+  fn as_time_animator(Self) -> TimeAnimator
+}
+
+pub(open) trait IsTimeAnimator_TimeListener {
+  fn as_time_animator_time_listener(Self) -> TimeAnimator_TimeListener
+}
+
+pub(open) trait IsTimeInterpolator {
+  fn as_time_interpolator(Self) -> TimeInterpolator
+}
+
+pub(open) trait IsTypeConverter {
+  fn as_type_converter(Self) -> TypeConverter[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsTypeEvaluator {
+  fn as_type_evaluator(Self) -> TypeEvaluator[@JniRuntime.JObject]
+}
+
+pub(open) trait IsValueAnimator {
+  fn as_value_animator(Self) -> ValueAnimator
+}
+
+pub(open) trait IsValueAnimator_AnimatorUpdateListener {
+  fn as_value_animator_animator_update_listener(Self) -> ValueAnimator_AnimatorUpdateListener
+}
+
+pub(open) trait IsValueAnimator_DurationScaleChangeListener {
+  fn as_value_animator_duration_scale_change_listener(Self) -> ValueAnimator_DurationScaleChangeListener
+}

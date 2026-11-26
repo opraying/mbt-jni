@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/ComGoogleCommonUtilConcurrent"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ListenableFuture[V](@JniRuntime.JObject)
+pub fn[V] ListenableFuture::as_jobject(Self[V]) -> @JniRuntime.JObject
+pub fn[V] ListenableFuture::as_listenable_future(Self[V]) -> Self[@JniRuntime.JObject]
+pub fn[V] ListenableFuture::equal(Self[V], Self[V]) -> Bool
+pub fn[V] ListenableFuture::from_jobject(@JniRuntime.JObject) -> Self[V]
+pub fn[V] ListenableFuture::hash(Self[V]) -> Int32
+pub fn[V] ListenableFuture::hash_combine(Self[V], Hasher) -> Unit
+pub fn[V] ListenableFuture::not_equal(Self[V], Self[V]) -> Bool
+pub fn[V] ListenableFuture::output(Self[V], &Logger) -> Unit
+pub fn[V] ListenableFuture::static_class_name() -> Bytes?
+pub fn[V] ListenableFuture::tap(Self[V], (Self[V]) -> Unit) -> Self[V]
+pub fn[V] ListenableFuture::to_repr(Self[V]) -> @debug.Repr
+pub fn[V] ListenableFuture::to_string(Self[V]) -> String
+pub impl[V] Eq for ListenableFuture[V]
+pub impl[V] Hash for ListenableFuture[V]
+pub impl[V] Show for ListenableFuture[V]
+pub impl[V] @debug.Debug for ListenableFuture[V]
+pub impl[V] IsListenableFuture for ListenableFuture[V]
+pub impl[V] @JniRuntime.JavaObject for ListenableFuture[V]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsListenableFuture {
+  fn as_listenable_future(Self) -> ListenableFuture[@JniRuntime.JObject]
+}

@@ -1,0 +1,145 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/KotlinCoroutines"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AbstractCoroutineContextElement(@JniRuntime.JObject)
+pub fn AbstractCoroutineContextElement::as_abstract_coroutine_context_element(Self) -> Self
+pub fn AbstractCoroutineContextElement::as_coroutine_context(Self) -> CoroutineContext
+pub fn AbstractCoroutineContextElement::as_coroutine_context_element(Self) -> CoroutineContext_Element
+pub fn AbstractCoroutineContextElement::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AbstractCoroutineContextElement::equal(Self, Self) -> Bool
+pub fn AbstractCoroutineContextElement::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AbstractCoroutineContextElement::hash(Self) -> Int32
+pub fn AbstractCoroutineContextElement::hash_combine(Self, Hasher) -> Unit
+pub fn AbstractCoroutineContextElement::not_equal(Self, Self) -> Bool
+pub fn AbstractCoroutineContextElement::output(Self, &Logger) -> Unit
+pub fn AbstractCoroutineContextElement::static_class_name() -> Bytes?
+pub fn AbstractCoroutineContextElement::tap(Self, (Self) -> Unit) -> Self
+pub fn AbstractCoroutineContextElement::to_repr(Self) -> @debug.Repr
+pub fn AbstractCoroutineContextElement::to_string(Self) -> String
+pub impl Eq for AbstractCoroutineContextElement
+pub impl Hash for AbstractCoroutineContextElement
+pub impl Show for AbstractCoroutineContextElement
+pub impl @debug.Debug for AbstractCoroutineContextElement
+pub impl @JniRuntime.JavaObject for AbstractCoroutineContextElement
+pub impl IsAbstractCoroutineContextElement for AbstractCoroutineContextElement
+pub impl IsCoroutineContext for AbstractCoroutineContextElement
+pub impl IsCoroutineContext_Element for AbstractCoroutineContextElement
+
+pub struct Continuation[T](@JniRuntime.JObject)
+pub fn[T] Continuation::as_continuation(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] Continuation::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Continuation::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Continuation::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Continuation::hash(Self[T]) -> Int32
+pub fn[T] Continuation::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Continuation::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Continuation::output(Self[T], &Logger) -> Unit
+pub fn[T] Continuation::static_class_name() -> Bytes?
+pub fn[T] Continuation::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Continuation::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Continuation::to_string(Self[T]) -> String
+pub impl[T] Eq for Continuation[T]
+pub impl[T] Hash for Continuation[T]
+pub impl[T] Show for Continuation[T]
+pub impl[T] @debug.Debug for Continuation[T]
+pub impl[T] @JniRuntime.JavaObject for Continuation[T]
+pub impl[T] IsContinuation for Continuation[T]
+
+pub struct ContinuationInterceptor(@JniRuntime.JObject)
+pub fn ContinuationInterceptor::as_continuation_interceptor(Self) -> Self
+pub fn ContinuationInterceptor::as_coroutine_context(Self) -> CoroutineContext
+pub fn ContinuationInterceptor::as_coroutine_context_element(Self) -> CoroutineContext_Element
+pub fn ContinuationInterceptor::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContinuationInterceptor::equal(Self, Self) -> Bool
+pub fn ContinuationInterceptor::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ContinuationInterceptor::hash(Self) -> Int32
+pub fn ContinuationInterceptor::hash_combine(Self, Hasher) -> Unit
+pub fn ContinuationInterceptor::not_equal(Self, Self) -> Bool
+pub fn ContinuationInterceptor::output(Self, &Logger) -> Unit
+pub fn ContinuationInterceptor::static_class_name() -> Bytes?
+pub fn ContinuationInterceptor::tap(Self, (Self) -> Unit) -> Self
+pub fn ContinuationInterceptor::to_repr(Self) -> @debug.Repr
+pub fn ContinuationInterceptor::to_string(Self) -> String
+pub impl Eq for ContinuationInterceptor
+pub impl Hash for ContinuationInterceptor
+pub impl Show for ContinuationInterceptor
+pub impl @debug.Debug for ContinuationInterceptor
+pub impl @JniRuntime.JavaObject for ContinuationInterceptor
+pub impl IsContinuationInterceptor for ContinuationInterceptor
+pub impl IsCoroutineContext for ContinuationInterceptor
+pub impl IsCoroutineContext_Element for ContinuationInterceptor
+
+pub struct CoroutineContext(@JniRuntime.JObject)
+pub fn CoroutineContext::as_coroutine_context(Self) -> Self
+pub fn CoroutineContext::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CoroutineContext::equal(Self, Self) -> Bool
+pub fn CoroutineContext::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CoroutineContext::hash(Self) -> Int32
+pub fn CoroutineContext::hash_combine(Self, Hasher) -> Unit
+pub fn CoroutineContext::not_equal(Self, Self) -> Bool
+pub fn CoroutineContext::output(Self, &Logger) -> Unit
+pub fn CoroutineContext::static_class_name() -> Bytes?
+pub fn CoroutineContext::tap(Self, (Self) -> Unit) -> Self
+pub fn CoroutineContext::to_repr(Self) -> @debug.Repr
+pub fn CoroutineContext::to_string(Self) -> String
+pub impl Eq for CoroutineContext
+pub impl Hash for CoroutineContext
+pub impl Show for CoroutineContext
+pub impl @debug.Debug for CoroutineContext
+pub impl @JniRuntime.JavaObject for CoroutineContext
+pub impl IsCoroutineContext for CoroutineContext
+
+pub struct CoroutineContext_Element(@JniRuntime.JObject)
+pub fn CoroutineContext_Element::as_coroutine_context(Self) -> CoroutineContext
+pub fn CoroutineContext_Element::as_coroutine_context_element(Self) -> Self
+pub fn CoroutineContext_Element::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CoroutineContext_Element::equal(Self, Self) -> Bool
+pub fn CoroutineContext_Element::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CoroutineContext_Element::hash(Self) -> Int32
+pub fn CoroutineContext_Element::hash_combine(Self, Hasher) -> Unit
+pub fn CoroutineContext_Element::not_equal(Self, Self) -> Bool
+pub fn CoroutineContext_Element::output(Self, &Logger) -> Unit
+pub fn CoroutineContext_Element::static_class_name() -> Bytes?
+pub fn CoroutineContext_Element::tap(Self, (Self) -> Unit) -> Self
+pub fn CoroutineContext_Element::to_repr(Self) -> @debug.Repr
+pub fn CoroutineContext_Element::to_string(Self) -> String
+pub impl Eq for CoroutineContext_Element
+pub impl Hash for CoroutineContext_Element
+pub impl Show for CoroutineContext_Element
+pub impl @debug.Debug for CoroutineContext_Element
+pub impl @JniRuntime.JavaObject for CoroutineContext_Element
+pub impl IsCoroutineContext for CoroutineContext_Element
+pub impl IsCoroutineContext_Element for CoroutineContext_Element
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAbstractCoroutineContextElement {
+  fn as_abstract_coroutine_context_element(Self) -> AbstractCoroutineContextElement
+}
+
+pub(open) trait IsContinuation {
+  fn as_continuation(Self) -> Continuation[@JniRuntime.JObject]
+}
+
+pub(open) trait IsContinuationInterceptor {
+  fn as_continuation_interceptor(Self) -> ContinuationInterceptor
+}
+
+pub(open) trait IsCoroutineContext {
+  fn as_coroutine_context(Self) -> CoroutineContext
+}
+
+pub(open) trait IsCoroutineContext_Element {
+  fn as_coroutine_context_element(Self) -> CoroutineContext_Element
+}

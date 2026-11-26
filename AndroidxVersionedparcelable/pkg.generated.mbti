@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxVersionedparcelable"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct VersionedParcel(@JniRuntime.JObject)
+pub fn VersionedParcel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn VersionedParcel::as_versioned_parcel(Self) -> Self
+pub fn VersionedParcel::equal(Self, Self) -> Bool
+pub fn VersionedParcel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn VersionedParcel::hash(Self) -> Int32
+pub fn VersionedParcel::hash_combine(Self, Hasher) -> Unit
+pub fn VersionedParcel::not_equal(Self, Self) -> Bool
+pub fn VersionedParcel::output(Self, &Logger) -> Unit
+pub fn VersionedParcel::static_class_name() -> Bytes?
+pub fn VersionedParcel::tap(Self, (Self) -> Unit) -> Self
+pub fn VersionedParcel::to_repr(Self) -> @debug.Repr
+pub fn VersionedParcel::to_string(Self) -> String
+pub impl Eq for VersionedParcel
+pub impl Hash for VersionedParcel
+pub impl Show for VersionedParcel
+pub impl @debug.Debug for VersionedParcel
+pub impl IsVersionedParcel for VersionedParcel
+pub impl @JniRuntime.JavaObject for VersionedParcel
+
+pub struct VersionedParcelable(@JniRuntime.JObject)
+pub fn VersionedParcelable::as_jobject(Self) -> @JniRuntime.JObject
+pub fn VersionedParcelable::as_versioned_parcelable(Self) -> Self
+pub fn VersionedParcelable::equal(Self, Self) -> Bool
+pub fn VersionedParcelable::from_jobject(@JniRuntime.JObject) -> Self
+pub fn VersionedParcelable::hash(Self) -> Int32
+pub fn VersionedParcelable::hash_combine(Self, Hasher) -> Unit
+pub fn VersionedParcelable::not_equal(Self, Self) -> Bool
+pub fn VersionedParcelable::output(Self, &Logger) -> Unit
+pub fn VersionedParcelable::static_class_name() -> Bytes?
+pub fn VersionedParcelable::tap(Self, (Self) -> Unit) -> Self
+pub fn VersionedParcelable::to_repr(Self) -> @debug.Repr
+pub fn VersionedParcelable::to_string(Self) -> String
+pub impl Eq for VersionedParcelable
+pub impl Hash for VersionedParcelable
+pub impl Show for VersionedParcelable
+pub impl @debug.Debug for VersionedParcelable
+pub impl IsVersionedParcelable for VersionedParcelable
+pub impl @JniRuntime.JavaObject for VersionedParcelable
+
+// Type aliases
+
+// Traits
+pub(open) trait IsVersionedParcel {
+  fn as_versioned_parcel(Self) -> VersionedParcel
+}
+
+pub(open) trait IsVersionedParcelable {
+  fn as_versioned_parcelable(Self) -> VersionedParcelable
+}

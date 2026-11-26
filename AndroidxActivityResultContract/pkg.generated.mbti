@@ -1,0 +1,1233 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxActivityResultContract"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaLangAnnotation",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const ActivityResultContracts_PickVisualMedia_ACTION_SYSTEM_FALLBACK_PICK_IMAGES : String = "androidx.activity.result.contract.action.PICK_IMAGES"
+
+pub const ActivityResultContracts_PickVisualMedia_EXTRA_SYSTEM_FALLBACK_PICK_IMAGES_ACCENT_COLOR : String = "androidx.activity.result.contract.extra.PICK_IMAGES_ACCENT_COLOR"
+
+pub const ActivityResultContracts_PickVisualMedia_EXTRA_SYSTEM_FALLBACK_PICK_IMAGES_IN_ORDER : String = "androidx.activity.result.contract.extra.PICK_IMAGES_IN_ORDER"
+
+pub const ActivityResultContracts_PickVisualMedia_EXTRA_SYSTEM_FALLBACK_PICK_IMAGES_LAUNCH_TAB : String = "androidx.activity.result.contract.extra.PICK_IMAGES_LAUNCH_TAB"
+
+pub const ActivityResultContracts_PickVisualMedia_EXTRA_SYSTEM_FALLBACK_PICK_IMAGES_MAX : String = "androidx.activity.result.contract.extra.PICK_IMAGES_MAX"
+
+pub const ActivityResultContracts_PickVisualMedia_GMS_ACTION_PICK_IMAGES : String = "com.google.android.gms.provider.action.PICK_IMAGES"
+
+pub const ActivityResultContracts_PickVisualMedia_GMS_EXTRA_PICK_IMAGES_MAX : String = "com.google.android.gms.provider.extra.PICK_IMAGES_MAX"
+
+pub const ActivityResultContracts_PickVisualMedia_MediaCapabilities_TYPE_DOLBY_VISION : Int32 = 3
+
+pub const ActivityResultContracts_PickVisualMedia_MediaCapabilities_TYPE_HDR10 : Int32 = 1
+
+pub const ActivityResultContracts_PickVisualMedia_MediaCapabilities_TYPE_HDR10_PLUS : Int32 = 2
+
+pub const ActivityResultContracts_PickVisualMedia_MediaCapabilities_TYPE_HLG10 : Int32 = 0
+
+pub const ActivityResultContracts_RequestMultiplePermissions_ACTION_REQUEST_PERMISSIONS : String = "androidx.activity.result.contract.action.REQUEST_PERMISSIONS"
+
+pub const ActivityResultContracts_RequestMultiplePermissions_EXTRA_PERMISSIONS : String = "androidx.activity.result.contract.extra.PERMISSIONS"
+
+pub const ActivityResultContracts_RequestMultiplePermissions_EXTRA_PERMISSION_GRANT_RESULTS : String = "androidx.activity.result.contract.extra.PERMISSION_GRANT_RESULTS"
+
+pub const ActivityResultContracts_StartActivityForResult_EXTRA_ACTIVITY_OPTIONS_BUNDLE : String = "androidx.activity.result.contract.extra.ACTIVITY_OPTIONS_BUNDLE"
+
+pub const ActivityResultContracts_StartIntentSenderForResult_ACTION_INTENT_SENDER_REQUEST : String = "androidx.activity.result.contract.action.INTENT_SENDER_REQUEST"
+
+pub const ActivityResultContracts_StartIntentSenderForResult_EXTRA_INTENT_SENDER_REQUEST : String = "androidx.activity.result.contract.extra.INTENT_SENDER_REQUEST"
+
+pub const ActivityResultContracts_StartIntentSenderForResult_EXTRA_SEND_INTENT_EXCEPTION : String = "androidx.activity.result.contract.extra.SEND_INTENT_EXCEPTION"
+
+// Errors
+
+// Types and methods
+pub struct ActivityResultContract[I, O](@JniRuntime.JObject)
+pub fn[I, O] ActivityResultContract::as_activity_result_contract(Self[I, O]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[I, O] ActivityResultContract::as_jobject(Self[I, O]) -> @JniRuntime.JObject
+pub fn[I, O] ActivityResultContract::as_object(Self[I, O]) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject, I, O] ActivityResultContract::cast(T) -> Self[I, O]?
+pub fn[I : @JniRuntime.JavaObject, O, T : @AndroidContent.IsContext] ActivityResultContract::create_intent(Self[I, O], T, I) -> @AndroidContent.Intent
+pub fn[I, O] ActivityResultContract::equal(Self[I, O], Self[I, O]) -> Bool
+pub fn[I, O] ActivityResultContract::from_jobject(@JniRuntime.JObject) -> Self[I, O]
+pub fn[I : @JniRuntime.JavaObject, O, T : @AndroidContent.IsContext] ActivityResultContract::get_synchronous_result(Self[I, O], T, I) -> ActivityResultContract_SynchronousResult[O]?
+pub fn[I, O] ActivityResultContract::hash(Self[I, O]) -> Int32
+pub fn[I, O] ActivityResultContract::hash_combine(Self[I, O], Hasher) -> Unit
+pub fn[I, O] ActivityResultContract::new() -> Self[I, O]
+pub fn[I, O] ActivityResultContract::not_equal(Self[I, O], Self[I, O]) -> Bool
+pub fn[I, O] ActivityResultContract::output(Self[I, O], &Logger) -> Unit
+pub fn[I, O : @JniRuntime.JavaObject, T : @AndroidContent.IsIntent] ActivityResultContract::parse_result(Self[I, O], Int32, T?) -> O?
+pub fn[I, O] ActivityResultContract::static_class_name() -> Bytes?
+pub fn[I, O] ActivityResultContract::tap(Self[I, O], (Self[I, O]) -> Unit) -> Self[I, O]
+pub fn[I, O] ActivityResultContract::to_repr(Self[I, O]) -> @debug.Repr
+pub fn[I, O] ActivityResultContract::to_string(Self[I, O]) -> String
+pub impl[I, O] Eq for ActivityResultContract[I, O]
+pub impl[I, O] Hash for ActivityResultContract[I, O]
+pub impl[I, O] Show for ActivityResultContract[I, O]
+pub impl[I, O] @debug.Debug for ActivityResultContract[I, O]
+pub impl[I, O] IsActivityResultContract for ActivityResultContract[I, O]
+pub impl[I, O] @JavaLang.IsObject for ActivityResultContract[I, O]
+pub impl[I, O] @JniRuntime.JavaObject for ActivityResultContract[I, O]
+
+pub struct ActivityResultContract_SynchronousResult[T](@JniRuntime.JObject)
+pub fn[T] ActivityResultContract_SynchronousResult::as_activity_result_contract_synchronous_result(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] ActivityResultContract_SynchronousResult::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] ActivityResultContract_SynchronousResult::as_object(Self[T]) -> @JavaLang.Object
+pub fn[W : @JniRuntime.JavaObject, T] ActivityResultContract_SynchronousResult::cast(W) -> Self[T]?
+pub fn[T] ActivityResultContract_SynchronousResult::equal(Self[T], Self[T]) -> Bool
+pub fn[T] ActivityResultContract_SynchronousResult::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] ActivityResultContract_SynchronousResult::hash(Self[T]) -> Int32
+pub fn[T] ActivityResultContract_SynchronousResult::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContract_SynchronousResult::new(T) -> Self[T]
+pub fn[T] ActivityResultContract_SynchronousResult::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] ActivityResultContract_SynchronousResult::output(Self[T], &Logger) -> Unit
+pub fn[T] ActivityResultContract_SynchronousResult::static_class_name() -> Bytes?
+pub fn[T] ActivityResultContract_SynchronousResult::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] ActivityResultContract_SynchronousResult::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] ActivityResultContract_SynchronousResult::to_string(Self[T]) -> String
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContract_SynchronousResult::value(Self[T]) -> T?
+pub impl[T] Eq for ActivityResultContract_SynchronousResult[T]
+pub impl[T] Hash for ActivityResultContract_SynchronousResult[T]
+pub impl[T] Show for ActivityResultContract_SynchronousResult[T]
+pub impl[T] @debug.Debug for ActivityResultContract_SynchronousResult[T]
+pub impl[T] IsActivityResultContract_SynchronousResult for ActivityResultContract_SynchronousResult[T]
+pub impl[T] @JavaLang.IsObject for ActivityResultContract_SynchronousResult[T]
+pub impl[T] @JniRuntime.JavaObject for ActivityResultContract_SynchronousResult[T]
+
+pub struct ActivityResultContracts(@JniRuntime.JObject)
+pub fn ActivityResultContracts::as_activity_result_contracts(Self) -> Self
+pub fn ActivityResultContracts::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts::cast(T) -> Self?
+pub fn ActivityResultContracts::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts::hash(Self) -> Int32
+pub fn ActivityResultContracts::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts::static_class_name() -> Bytes?
+pub fn ActivityResultContracts::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts
+pub impl Hash for ActivityResultContracts
+pub impl Show for ActivityResultContracts
+pub impl @debug.Debug for ActivityResultContracts
+pub impl IsActivityResultContracts for ActivityResultContracts
+pub impl @JavaLang.IsObject for ActivityResultContracts
+pub impl @JniRuntime.JavaObject for ActivityResultContracts
+
+pub struct ActivityResultContracts_CaptureVideo(@JniRuntime.JObject)
+pub fn ActivityResultContracts_CaptureVideo::as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ActivityResultContracts_CaptureVideo::as_activity_result_contracts_capture_video(Self) -> Self
+pub fn ActivityResultContracts_CaptureVideo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_CaptureVideo::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_CaptureVideo::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] ActivityResultContracts_CaptureVideo::create_intent(Self, T0, T1) -> @AndroidContent.Intent
+pub fn ActivityResultContracts_CaptureVideo::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_CaptureVideo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] ActivityResultContracts_CaptureVideo::get_synchronous_result(Self, T0, T1) -> ActivityResultContract_SynchronousResult[@JavaLang.Boolean]?
+pub fn ActivityResultContracts_CaptureVideo::hash(Self) -> Int32
+pub fn ActivityResultContracts_CaptureVideo::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_CaptureVideo::new() -> Self
+pub fn ActivityResultContracts_CaptureVideo::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_CaptureVideo::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_CaptureVideo::parse_result(Self, Int32, T?) -> @JavaLang.Boolean
+pub fn ActivityResultContracts_CaptureVideo::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_CaptureVideo::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_CaptureVideo::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_CaptureVideo::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_CaptureVideo
+pub impl Hash for ActivityResultContracts_CaptureVideo
+pub impl Show for ActivityResultContracts_CaptureVideo
+pub impl @debug.Debug for ActivityResultContracts_CaptureVideo
+pub impl IsActivityResultContract for ActivityResultContracts_CaptureVideo
+pub impl IsActivityResultContracts_CaptureVideo for ActivityResultContracts_CaptureVideo
+pub impl @JavaLang.IsObject for ActivityResultContracts_CaptureVideo
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_CaptureVideo
+
+pub struct ActivityResultContracts_CreateDocument(@JniRuntime.JObject)
+pub fn ActivityResultContracts_CreateDocument::as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ActivityResultContracts_CreateDocument::as_activity_result_contracts_create_document(Self) -> Self
+pub fn ActivityResultContracts_CreateDocument::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_CreateDocument::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_CreateDocument::cast(T) -> Self?
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_CreateDocument::create_intent(Self, T, String) -> @AndroidContent.Intent
+pub fn ActivityResultContracts_CreateDocument::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_CreateDocument::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_CreateDocument::get_synchronous_result(Self, T, String) -> ActivityResultContract_SynchronousResult[@AndroidNet.Uri]?
+pub fn ActivityResultContracts_CreateDocument::hash(Self) -> Int32
+pub fn ActivityResultContracts_CreateDocument::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_CreateDocument::new() -> Self
+pub fn ActivityResultContracts_CreateDocument::new_string(String) -> Self
+pub fn ActivityResultContracts_CreateDocument::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_CreateDocument::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_CreateDocument::parse_result(Self, Int32, T?) -> @AndroidNet.Uri?
+pub fn ActivityResultContracts_CreateDocument::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_CreateDocument::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_CreateDocument::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_CreateDocument::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_CreateDocument
+pub impl Hash for ActivityResultContracts_CreateDocument
+pub impl Show for ActivityResultContracts_CreateDocument
+pub impl @debug.Debug for ActivityResultContracts_CreateDocument
+pub impl IsActivityResultContract for ActivityResultContracts_CreateDocument
+pub impl IsActivityResultContracts_CreateDocument for ActivityResultContracts_CreateDocument
+pub impl @JavaLang.IsObject for ActivityResultContracts_CreateDocument
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_CreateDocument
+
+pub struct ActivityResultContracts_GetContent(@JniRuntime.JObject)
+pub fn ActivityResultContracts_GetContent::as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ActivityResultContracts_GetContent::as_activity_result_contracts_get_content(Self) -> Self
+pub fn ActivityResultContracts_GetContent::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_GetContent::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_GetContent::cast(T) -> Self?
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_GetContent::create_intent(Self, T, String) -> @AndroidContent.Intent
+pub fn ActivityResultContracts_GetContent::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_GetContent::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_GetContent::get_synchronous_result(Self, T, String) -> ActivityResultContract_SynchronousResult[@AndroidNet.Uri]?
+pub fn ActivityResultContracts_GetContent::hash(Self) -> Int32
+pub fn ActivityResultContracts_GetContent::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_GetContent::new() -> Self
+pub fn ActivityResultContracts_GetContent::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_GetContent::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_GetContent::parse_result(Self, Int32, T?) -> @AndroidNet.Uri?
+pub fn ActivityResultContracts_GetContent::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_GetContent::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_GetContent::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_GetContent::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_GetContent
+pub impl Hash for ActivityResultContracts_GetContent
+pub impl Show for ActivityResultContracts_GetContent
+pub impl @debug.Debug for ActivityResultContracts_GetContent
+pub impl IsActivityResultContract for ActivityResultContracts_GetContent
+pub impl IsActivityResultContracts_GetContent for ActivityResultContracts_GetContent
+pub impl @JavaLang.IsObject for ActivityResultContracts_GetContent
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_GetContent
+
+pub struct ActivityResultContracts_GetMultipleContents(@JniRuntime.JObject)
+pub fn ActivityResultContracts_GetMultipleContents::as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ActivityResultContracts_GetMultipleContents::as_activity_result_contracts_get_multiple_contents(Self) -> Self
+pub fn ActivityResultContracts_GetMultipleContents::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_GetMultipleContents::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_GetMultipleContents::cast(T) -> Self?
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_GetMultipleContents::create_intent(Self, T, String) -> @AndroidContent.Intent
+pub fn ActivityResultContracts_GetMultipleContents::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_GetMultipleContents::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_GetMultipleContents::get_companion() -> ActivityResultContracts_GetMultipleContents_Companion
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_GetMultipleContents::get_synchronous_result(Self, T, String) -> ActivityResultContract_SynchronousResult[@JavaUtil.List[@AndroidNet.Uri]]?
+pub fn ActivityResultContracts_GetMultipleContents::hash(Self) -> Int32
+pub fn ActivityResultContracts_GetMultipleContents::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_GetMultipleContents::new() -> Self
+pub fn ActivityResultContracts_GetMultipleContents::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_GetMultipleContents::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_GetMultipleContents::parse_result(Self, Int32, T?) -> @JavaUtil.List[@AndroidNet.Uri]
+pub fn ActivityResultContracts_GetMultipleContents::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_GetMultipleContents::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_GetMultipleContents::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_GetMultipleContents::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_GetMultipleContents
+pub impl Hash for ActivityResultContracts_GetMultipleContents
+pub impl Show for ActivityResultContracts_GetMultipleContents
+pub impl @debug.Debug for ActivityResultContracts_GetMultipleContents
+pub impl IsActivityResultContract for ActivityResultContracts_GetMultipleContents
+pub impl IsActivityResultContracts_GetMultipleContents for ActivityResultContracts_GetMultipleContents
+pub impl @JavaLang.IsObject for ActivityResultContracts_GetMultipleContents
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_GetMultipleContents
+
+pub struct ActivityResultContracts_GetMultipleContents_Companion(@JniRuntime.JObject)
+pub fn ActivityResultContracts_GetMultipleContents_Companion::as_activity_result_contracts_get_multiple_contents_companion(Self) -> Self
+pub fn ActivityResultContracts_GetMultipleContents_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_GetMultipleContents_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_GetMultipleContents_Companion::cast(T) -> Self?
+pub fn ActivityResultContracts_GetMultipleContents_Companion::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_GetMultipleContents_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_GetMultipleContents_Companion::hash(Self) -> Int32
+pub fn ActivityResultContracts_GetMultipleContents_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_GetMultipleContents_Companion::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_GetMultipleContents_Companion::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_GetMultipleContents_Companion::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_GetMultipleContents_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_GetMultipleContents_Companion::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_GetMultipleContents_Companion::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_GetMultipleContents_Companion
+pub impl Hash for ActivityResultContracts_GetMultipleContents_Companion
+pub impl Show for ActivityResultContracts_GetMultipleContents_Companion
+pub impl @debug.Debug for ActivityResultContracts_GetMultipleContents_Companion
+pub impl IsActivityResultContracts_GetMultipleContents_Companion for ActivityResultContracts_GetMultipleContents_Companion
+pub impl @JavaLang.IsObject for ActivityResultContracts_GetMultipleContents_Companion
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_GetMultipleContents_Companion
+
+pub struct ActivityResultContracts_OpenDocument(@JniRuntime.JObject)
+pub fn ActivityResultContracts_OpenDocument::as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ActivityResultContracts_OpenDocument::as_activity_result_contracts_open_document(Self) -> Self
+pub fn ActivityResultContracts_OpenDocument::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_OpenDocument::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_OpenDocument::cast(T) -> Self?
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_OpenDocument::create_intent(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString]) -> @AndroidContent.Intent
+pub fn ActivityResultContracts_OpenDocument::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_OpenDocument::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_OpenDocument::get_synchronous_result(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString]) -> ActivityResultContract_SynchronousResult[@AndroidNet.Uri]?
+pub fn ActivityResultContracts_OpenDocument::hash(Self) -> Int32
+pub fn ActivityResultContracts_OpenDocument::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_OpenDocument::new() -> Self
+pub fn ActivityResultContracts_OpenDocument::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_OpenDocument::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_OpenDocument::parse_result(Self, Int32, T?) -> @AndroidNet.Uri?
+pub fn ActivityResultContracts_OpenDocument::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_OpenDocument::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_OpenDocument::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_OpenDocument::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_OpenDocument
+pub impl Hash for ActivityResultContracts_OpenDocument
+pub impl Show for ActivityResultContracts_OpenDocument
+pub impl @debug.Debug for ActivityResultContracts_OpenDocument
+pub impl IsActivityResultContract for ActivityResultContracts_OpenDocument
+pub impl IsActivityResultContracts_OpenDocument for ActivityResultContracts_OpenDocument
+pub impl @JavaLang.IsObject for ActivityResultContracts_OpenDocument
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_OpenDocument
+
+pub struct ActivityResultContracts_OpenDocumentTree(@JniRuntime.JObject)
+pub fn ActivityResultContracts_OpenDocumentTree::as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ActivityResultContracts_OpenDocumentTree::as_activity_result_contracts_open_document_tree(Self) -> Self
+pub fn ActivityResultContracts_OpenDocumentTree::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_OpenDocumentTree::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_OpenDocumentTree::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] ActivityResultContracts_OpenDocumentTree::create_intent(Self, T0, T1?) -> @AndroidContent.Intent
+pub fn ActivityResultContracts_OpenDocumentTree::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_OpenDocumentTree::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] ActivityResultContracts_OpenDocumentTree::get_synchronous_result(Self, T0, T1?) -> ActivityResultContract_SynchronousResult[@AndroidNet.Uri]?
+pub fn ActivityResultContracts_OpenDocumentTree::hash(Self) -> Int32
+pub fn ActivityResultContracts_OpenDocumentTree::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_OpenDocumentTree::new() -> Self
+pub fn ActivityResultContracts_OpenDocumentTree::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_OpenDocumentTree::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_OpenDocumentTree::parse_result(Self, Int32, T?) -> @AndroidNet.Uri?
+pub fn ActivityResultContracts_OpenDocumentTree::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_OpenDocumentTree::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_OpenDocumentTree::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_OpenDocumentTree::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_OpenDocumentTree
+pub impl Hash for ActivityResultContracts_OpenDocumentTree
+pub impl Show for ActivityResultContracts_OpenDocumentTree
+pub impl @debug.Debug for ActivityResultContracts_OpenDocumentTree
+pub impl IsActivityResultContract for ActivityResultContracts_OpenDocumentTree
+pub impl IsActivityResultContracts_OpenDocumentTree for ActivityResultContracts_OpenDocumentTree
+pub impl @JavaLang.IsObject for ActivityResultContracts_OpenDocumentTree
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_OpenDocumentTree
+
+pub struct ActivityResultContracts_OpenMultipleDocuments(@JniRuntime.JObject)
+pub fn ActivityResultContracts_OpenMultipleDocuments::as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ActivityResultContracts_OpenMultipleDocuments::as_activity_result_contracts_open_multiple_documents(Self) -> Self
+pub fn ActivityResultContracts_OpenMultipleDocuments::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_OpenMultipleDocuments::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_OpenMultipleDocuments::cast(T) -> Self?
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_OpenMultipleDocuments::create_intent(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString]) -> @AndroidContent.Intent
+pub fn ActivityResultContracts_OpenMultipleDocuments::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_OpenMultipleDocuments::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_OpenMultipleDocuments::get_synchronous_result(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString]) -> ActivityResultContract_SynchronousResult[@JavaUtil.List[@AndroidNet.Uri]]?
+pub fn ActivityResultContracts_OpenMultipleDocuments::hash(Self) -> Int32
+pub fn ActivityResultContracts_OpenMultipleDocuments::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_OpenMultipleDocuments::new() -> Self
+pub fn ActivityResultContracts_OpenMultipleDocuments::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_OpenMultipleDocuments::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_OpenMultipleDocuments::parse_result(Self, Int32, T?) -> @JavaUtil.List[@AndroidNet.Uri]
+pub fn ActivityResultContracts_OpenMultipleDocuments::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_OpenMultipleDocuments::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_OpenMultipleDocuments::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_OpenMultipleDocuments::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_OpenMultipleDocuments
+pub impl Hash for ActivityResultContracts_OpenMultipleDocuments
+pub impl Show for ActivityResultContracts_OpenMultipleDocuments
+pub impl @debug.Debug for ActivityResultContracts_OpenMultipleDocuments
+pub impl IsActivityResultContract for ActivityResultContracts_OpenMultipleDocuments
+pub impl IsActivityResultContracts_OpenMultipleDocuments for ActivityResultContracts_OpenMultipleDocuments
+pub impl @JavaLang.IsObject for ActivityResultContracts_OpenMultipleDocuments
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_OpenMultipleDocuments
+
+pub struct ActivityResultContracts_PickContact(@JniRuntime.JObject)
+pub fn ActivityResultContracts_PickContact::as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ActivityResultContracts_PickContact::as_activity_result_contracts_pick_contact(Self) -> Self
+pub fn ActivityResultContracts_PickContact::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_PickContact::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_PickContact::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaLang.IsVoid] ActivityResultContracts_PickContact::create_intent(Self, T0, T1?) -> @AndroidContent.Intent
+pub fn ActivityResultContracts_PickContact::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickContact::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaLang.IsVoid] ActivityResultContracts_PickContact::get_synchronous_result(Self, T0, T1) -> ActivityResultContract_SynchronousResult[@AndroidNet.Uri]?
+pub fn ActivityResultContracts_PickContact::hash(Self) -> Int32
+pub fn ActivityResultContracts_PickContact::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_PickContact::new() -> Self
+pub fn ActivityResultContracts_PickContact::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickContact::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_PickContact::parse_result(Self, Int32, T?) -> @AndroidNet.Uri?
+pub fn ActivityResultContracts_PickContact::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_PickContact::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_PickContact::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_PickContact::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_PickContact
+pub impl Hash for ActivityResultContracts_PickContact
+pub impl Show for ActivityResultContracts_PickContact
+pub impl @debug.Debug for ActivityResultContracts_PickContact
+pub impl IsActivityResultContract for ActivityResultContracts_PickContact
+pub impl IsActivityResultContracts_PickContact for ActivityResultContracts_PickContact
+pub impl @JavaLang.IsObject for ActivityResultContracts_PickContact
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_PickContact
+
+pub struct ActivityResultContracts_PickMultipleVisualMedia(@JniRuntime.JObject)
+pub fn ActivityResultContracts_PickMultipleVisualMedia::as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ActivityResultContracts_PickMultipleVisualMedia::as_activity_result_contracts_pick_multiple_visual_media(Self) -> Self
+pub fn ActivityResultContracts_PickMultipleVisualMedia::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_PickMultipleVisualMedia::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_PickMultipleVisualMedia::cast(T) -> Self?
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_PickMultipleVisualMedia::create_intent(Self, T, @JniRuntime.JObject) -> @AndroidContent.Intent
+pub fn ActivityResultContracts_PickMultipleVisualMedia::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickMultipleVisualMedia::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_PickMultipleVisualMedia::get_companion() -> ActivityResultContracts_PickMultipleVisualMedia_Companion
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_PickMultipleVisualMedia::get_synchronous_result(Self, T, @JniRuntime.JObject) -> ActivityResultContract_SynchronousResult[@JavaUtil.List[@AndroidNet.Uri]]?
+pub fn ActivityResultContracts_PickMultipleVisualMedia::hash(Self) -> Int32
+pub fn ActivityResultContracts_PickMultipleVisualMedia::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_PickMultipleVisualMedia::new() -> Self
+pub fn ActivityResultContracts_PickMultipleVisualMedia::new_int(Int32) -> Self
+pub fn ActivityResultContracts_PickMultipleVisualMedia::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickMultipleVisualMedia::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_PickMultipleVisualMedia::parse_result(Self, Int32, T?) -> @JavaUtil.List[@AndroidNet.Uri]
+pub fn ActivityResultContracts_PickMultipleVisualMedia::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_PickMultipleVisualMedia::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_PickMultipleVisualMedia::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_PickMultipleVisualMedia::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_PickMultipleVisualMedia
+pub impl Hash for ActivityResultContracts_PickMultipleVisualMedia
+pub impl Show for ActivityResultContracts_PickMultipleVisualMedia
+pub impl @debug.Debug for ActivityResultContracts_PickMultipleVisualMedia
+pub impl IsActivityResultContract for ActivityResultContracts_PickMultipleVisualMedia
+pub impl IsActivityResultContracts_PickMultipleVisualMedia for ActivityResultContracts_PickMultipleVisualMedia
+pub impl @JavaLang.IsObject for ActivityResultContracts_PickMultipleVisualMedia
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_PickMultipleVisualMedia
+
+pub struct ActivityResultContracts_PickMultipleVisualMedia_Companion(@JniRuntime.JObject)
+pub fn ActivityResultContracts_PickMultipleVisualMedia_Companion::as_activity_result_contracts_pick_multiple_visual_media_companion(Self) -> Self
+pub fn ActivityResultContracts_PickMultipleVisualMedia_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_PickMultipleVisualMedia_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_PickMultipleVisualMedia_Companion::cast(T) -> Self?
+pub fn ActivityResultContracts_PickMultipleVisualMedia_Companion::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickMultipleVisualMedia_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_PickMultipleVisualMedia_Companion::hash(Self) -> Int32
+pub fn ActivityResultContracts_PickMultipleVisualMedia_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_PickMultipleVisualMedia_Companion::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickMultipleVisualMedia_Companion::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_PickMultipleVisualMedia_Companion::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_PickMultipleVisualMedia_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_PickMultipleVisualMedia_Companion::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_PickMultipleVisualMedia_Companion::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_PickMultipleVisualMedia_Companion
+pub impl Hash for ActivityResultContracts_PickMultipleVisualMedia_Companion
+pub impl Show for ActivityResultContracts_PickMultipleVisualMedia_Companion
+pub impl @debug.Debug for ActivityResultContracts_PickMultipleVisualMedia_Companion
+pub impl IsActivityResultContracts_PickMultipleVisualMedia_Companion for ActivityResultContracts_PickMultipleVisualMedia_Companion
+pub impl @JavaLang.IsObject for ActivityResultContracts_PickMultipleVisualMedia_Companion
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_PickMultipleVisualMedia_Companion
+
+pub struct ActivityResultContracts_PickVisualMedia(@JniRuntime.JObject)
+pub fn ActivityResultContracts_PickVisualMedia::as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ActivityResultContracts_PickVisualMedia::as_activity_result_contracts_pick_visual_media(Self) -> Self
+pub fn ActivityResultContracts_PickVisualMedia::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_PickVisualMedia::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_PickVisualMedia::cast(T) -> Self?
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_PickVisualMedia::create_intent(Self, T, @JniRuntime.JObject) -> @AndroidContent.Intent
+pub fn ActivityResultContracts_PickVisualMedia::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_PickVisualMedia::get_companion() -> ActivityResultContracts_PickVisualMedia_Companion
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_PickVisualMedia::get_synchronous_result(Self, T, @JniRuntime.JObject) -> ActivityResultContract_SynchronousResult[@AndroidNet.Uri]?
+pub fn ActivityResultContracts_PickVisualMedia::hash(Self) -> Int32
+pub fn ActivityResultContracts_PickVisualMedia::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia::is_photo_picker_available() -> Bool
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_PickVisualMedia::is_photo_picker_available_context(T) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia::new() -> Self
+pub fn ActivityResultContracts_PickVisualMedia::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_PickVisualMedia::parse_result(Self, Int32, T?) -> @AndroidNet.Uri?
+pub fn ActivityResultContracts_PickVisualMedia::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_PickVisualMedia::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_PickVisualMedia::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_PickVisualMedia::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_PickVisualMedia
+pub impl Hash for ActivityResultContracts_PickVisualMedia
+pub impl Show for ActivityResultContracts_PickVisualMedia
+pub impl @debug.Debug for ActivityResultContracts_PickVisualMedia
+pub impl IsActivityResultContract for ActivityResultContracts_PickVisualMedia
+pub impl IsActivityResultContracts_PickVisualMedia for ActivityResultContracts_PickVisualMedia
+pub impl @JavaLang.IsObject for ActivityResultContracts_PickVisualMedia
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_PickVisualMedia
+
+pub struct ActivityResultContracts_PickVisualMedia_Companion(@JniRuntime.JObject)
+pub fn ActivityResultContracts_PickVisualMedia_Companion::as_activity_result_contracts_pick_visual_media_companion(Self) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_PickVisualMedia_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_PickVisualMedia_Companion::cast(T) -> Self?
+pub fn ActivityResultContracts_PickVisualMedia_Companion::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_Companion::hash(Self) -> Int32
+pub fn ActivityResultContracts_PickVisualMedia_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_Companion::is_photo_picker_available(Self) -> Bool
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_PickVisualMedia_Companion::is_photo_picker_available_context(Self, T) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_Companion::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_Companion::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_Companion::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_PickVisualMedia_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_Companion::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_PickVisualMedia_Companion::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_PickVisualMedia_Companion
+pub impl Hash for ActivityResultContracts_PickVisualMedia_Companion
+pub impl Show for ActivityResultContracts_PickVisualMedia_Companion
+pub impl @debug.Debug for ActivityResultContracts_PickVisualMedia_Companion
+pub impl IsActivityResultContracts_PickVisualMedia_Companion for ActivityResultContracts_PickVisualMedia_Companion
+pub impl @JavaLang.IsObject for ActivityResultContracts_PickVisualMedia_Companion
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_PickVisualMedia_Companion
+
+pub struct ActivityResultContracts_PickVisualMedia_DefaultTab(@JniRuntime.JObject)
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab::as_activity_result_contracts_pick_visual_media_default_tab(Self) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_PickVisualMedia_DefaultTab::cast(T) -> Self?
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab::hash(Self) -> Int32
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab::to_string(Self) -> String
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab::value(Self) -> Int32
+pub impl Eq for ActivityResultContracts_PickVisualMedia_DefaultTab
+pub impl Hash for ActivityResultContracts_PickVisualMedia_DefaultTab
+pub impl Show for ActivityResultContracts_PickVisualMedia_DefaultTab
+pub impl @debug.Debug for ActivityResultContracts_PickVisualMedia_DefaultTab
+pub impl IsActivityResultContracts_PickVisualMedia_DefaultTab for ActivityResultContracts_PickVisualMedia_DefaultTab
+pub impl @JavaLang.IsObject for ActivityResultContracts_PickVisualMedia_DefaultTab
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_PickVisualMedia_DefaultTab
+
+pub struct ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab(@JniRuntime.JObject)
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab::as_activity_result_contracts_pick_visual_media_default_tab(Self) -> ActivityResultContracts_PickVisualMedia_DefaultTab
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab::as_activity_result_contracts_pick_visual_media_default_tab_albums_tab(Self) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab::cast(T) -> Self?
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab::get_instance() -> Self
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab::hash(Self) -> Int32
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab::to_string(Self) -> String
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab::value(Self) -> Int32
+pub impl Eq for ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab
+pub impl Hash for ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab
+pub impl Show for ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab
+pub impl @debug.Debug for ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab
+pub impl IsActivityResultContracts_PickVisualMedia_DefaultTab for ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab
+pub impl IsActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab for ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab
+pub impl @JavaLang.IsObject for ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab
+
+pub struct ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab(@JniRuntime.JObject)
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab::as_activity_result_contracts_pick_visual_media_default_tab(Self) -> ActivityResultContracts_PickVisualMedia_DefaultTab
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab::as_activity_result_contracts_pick_visual_media_default_tab_photos_tab(Self) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab::cast(T) -> Self?
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab::get_instance() -> Self
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab::hash(Self) -> Int32
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab::to_string(Self) -> String
+pub fn ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab::value(Self) -> Int32
+pub impl Eq for ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab
+pub impl Hash for ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab
+pub impl Show for ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab
+pub impl @debug.Debug for ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab
+pub impl IsActivityResultContracts_PickVisualMedia_DefaultTab for ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab
+pub impl IsActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab for ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab
+pub impl @JavaLang.IsObject for ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab
+
+pub struct ActivityResultContracts_PickVisualMedia_ImageAndVideo(@JniRuntime.JObject)
+pub fn ActivityResultContracts_PickVisualMedia_ImageAndVideo::as_activity_result_contracts_pick_visual_media_image_and_video(Self) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_ImageAndVideo::as_activity_result_contracts_pick_visual_media_visual_media_type(Self) -> ActivityResultContracts_PickVisualMedia_VisualMediaType
+pub fn ActivityResultContracts_PickVisualMedia_ImageAndVideo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_PickVisualMedia_ImageAndVideo::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_PickVisualMedia_ImageAndVideo::cast(T) -> Self?
+pub fn ActivityResultContracts_PickVisualMedia_ImageAndVideo::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_ImageAndVideo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_ImageAndVideo::get_instance() -> Self
+pub fn ActivityResultContracts_PickVisualMedia_ImageAndVideo::hash(Self) -> Int32
+pub fn ActivityResultContracts_PickVisualMedia_ImageAndVideo::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_ImageAndVideo::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_ImageAndVideo::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_ImageAndVideo::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_PickVisualMedia_ImageAndVideo::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_ImageAndVideo::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_PickVisualMedia_ImageAndVideo::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_PickVisualMedia_ImageAndVideo
+pub impl Hash for ActivityResultContracts_PickVisualMedia_ImageAndVideo
+pub impl Show for ActivityResultContracts_PickVisualMedia_ImageAndVideo
+pub impl @debug.Debug for ActivityResultContracts_PickVisualMedia_ImageAndVideo
+pub impl IsActivityResultContracts_PickVisualMedia_ImageAndVideo for ActivityResultContracts_PickVisualMedia_ImageAndVideo
+pub impl IsActivityResultContracts_PickVisualMedia_VisualMediaType for ActivityResultContracts_PickVisualMedia_ImageAndVideo
+pub impl @JavaLang.IsObject for ActivityResultContracts_PickVisualMedia_ImageAndVideo
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_PickVisualMedia_ImageAndVideo
+
+pub struct ActivityResultContracts_PickVisualMedia_ImageOnly(@JniRuntime.JObject)
+pub fn ActivityResultContracts_PickVisualMedia_ImageOnly::as_activity_result_contracts_pick_visual_media_image_only(Self) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_ImageOnly::as_activity_result_contracts_pick_visual_media_visual_media_type(Self) -> ActivityResultContracts_PickVisualMedia_VisualMediaType
+pub fn ActivityResultContracts_PickVisualMedia_ImageOnly::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_PickVisualMedia_ImageOnly::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_PickVisualMedia_ImageOnly::cast(T) -> Self?
+pub fn ActivityResultContracts_PickVisualMedia_ImageOnly::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_ImageOnly::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_ImageOnly::get_instance() -> Self
+pub fn ActivityResultContracts_PickVisualMedia_ImageOnly::hash(Self) -> Int32
+pub fn ActivityResultContracts_PickVisualMedia_ImageOnly::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_ImageOnly::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_ImageOnly::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_ImageOnly::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_PickVisualMedia_ImageOnly::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_ImageOnly::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_PickVisualMedia_ImageOnly::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_PickVisualMedia_ImageOnly
+pub impl Hash for ActivityResultContracts_PickVisualMedia_ImageOnly
+pub impl Show for ActivityResultContracts_PickVisualMedia_ImageOnly
+pub impl @debug.Debug for ActivityResultContracts_PickVisualMedia_ImageOnly
+pub impl IsActivityResultContracts_PickVisualMedia_ImageOnly for ActivityResultContracts_PickVisualMedia_ImageOnly
+pub impl IsActivityResultContracts_PickVisualMedia_VisualMediaType for ActivityResultContracts_PickVisualMedia_ImageOnly
+pub impl @JavaLang.IsObject for ActivityResultContracts_PickVisualMedia_ImageOnly
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_PickVisualMedia_ImageOnly
+
+pub struct ActivityResultContracts_PickVisualMedia_MediaCapabilities(@JniRuntime.JObject)
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities::as_activity_result_contracts_pick_visual_media_media_capabilities(Self) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_PickVisualMedia_MediaCapabilities::cast(T) -> Self?
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities::get_companion() -> ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities::hash(Self) -> Int32
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities::new() -> Self
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities::supported_hdr_types(Self) -> @JavaUtil.Set[@JavaLang.Integer]
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_PickVisualMedia_MediaCapabilities
+pub impl Hash for ActivityResultContracts_PickVisualMedia_MediaCapabilities
+pub impl Show for ActivityResultContracts_PickVisualMedia_MediaCapabilities
+pub impl @debug.Debug for ActivityResultContracts_PickVisualMedia_MediaCapabilities
+pub impl IsActivityResultContracts_PickVisualMedia_MediaCapabilities for ActivityResultContracts_PickVisualMedia_MediaCapabilities
+pub impl @JavaLang.IsObject for ActivityResultContracts_PickVisualMedia_MediaCapabilities
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_PickVisualMedia_MediaCapabilities
+
+pub struct ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder(@JniRuntime.JObject)
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder::add_supported_hdr_type(Self, Int32) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder::as_activity_result_contracts_pick_visual_media_media_capabilities_builder(Self) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder::as_object(Self) -> @JavaLang.Object
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder::build(Self) -> ActivityResultContracts_PickVisualMedia_MediaCapabilities
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder::cast(T) -> Self?
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder::hash(Self) -> Int32
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder::new() -> Self
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder
+pub impl Hash for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder
+pub impl Show for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder
+pub impl @debug.Debug for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder
+pub impl IsActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder
+pub impl @JavaLang.IsObject for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder
+
+pub struct ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion(@JniRuntime.JObject)
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion::as_activity_result_contracts_pick_visual_media_media_capabilities_companion(Self) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion::cast(T) -> Self?
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion::hash(Self) -> Int32
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion
+pub impl Hash for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion
+pub impl Show for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion
+pub impl @debug.Debug for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion
+pub impl IsActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion
+pub impl @JavaLang.IsObject for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion
+
+pub struct ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType(@JniRuntime.JObject)
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType::as_activity_result_contracts_pick_visual_media_media_capabilities_companion_hdr_type(Self) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType::cast(T) -> Self?
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType::hash(Self) -> Int32
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType
+pub impl Hash for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType
+pub impl Show for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType
+pub impl @debug.Debug for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType
+pub impl IsActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType
+pub impl @JavaLang.IsObject for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType
+pub impl @JavaLangAnnotation.IsAnnotation for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType
+
+pub struct ActivityResultContracts_PickVisualMedia_SingleMimeType(@JniRuntime.JObject)
+pub fn ActivityResultContracts_PickVisualMedia_SingleMimeType::as_activity_result_contracts_pick_visual_media_single_mime_type(Self) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_SingleMimeType::as_activity_result_contracts_pick_visual_media_visual_media_type(Self) -> ActivityResultContracts_PickVisualMedia_VisualMediaType
+pub fn ActivityResultContracts_PickVisualMedia_SingleMimeType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_PickVisualMedia_SingleMimeType::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_PickVisualMedia_SingleMimeType::cast(T) -> Self?
+pub fn ActivityResultContracts_PickVisualMedia_SingleMimeType::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_SingleMimeType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_SingleMimeType::hash(Self) -> Int32
+pub fn ActivityResultContracts_PickVisualMedia_SingleMimeType::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_SingleMimeType::mime_type(Self) -> String
+pub fn ActivityResultContracts_PickVisualMedia_SingleMimeType::new(String) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_SingleMimeType::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_SingleMimeType::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_SingleMimeType::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_PickVisualMedia_SingleMimeType::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_SingleMimeType::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_PickVisualMedia_SingleMimeType::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_PickVisualMedia_SingleMimeType
+pub impl Hash for ActivityResultContracts_PickVisualMedia_SingleMimeType
+pub impl Show for ActivityResultContracts_PickVisualMedia_SingleMimeType
+pub impl @debug.Debug for ActivityResultContracts_PickVisualMedia_SingleMimeType
+pub impl IsActivityResultContracts_PickVisualMedia_SingleMimeType for ActivityResultContracts_PickVisualMedia_SingleMimeType
+pub impl IsActivityResultContracts_PickVisualMedia_VisualMediaType for ActivityResultContracts_PickVisualMedia_SingleMimeType
+pub impl @JavaLang.IsObject for ActivityResultContracts_PickVisualMedia_SingleMimeType
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_PickVisualMedia_SingleMimeType
+
+pub struct ActivityResultContracts_PickVisualMedia_VideoOnly(@JniRuntime.JObject)
+pub fn ActivityResultContracts_PickVisualMedia_VideoOnly::as_activity_result_contracts_pick_visual_media_video_only(Self) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_VideoOnly::as_activity_result_contracts_pick_visual_media_visual_media_type(Self) -> ActivityResultContracts_PickVisualMedia_VisualMediaType
+pub fn ActivityResultContracts_PickVisualMedia_VideoOnly::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_PickVisualMedia_VideoOnly::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_PickVisualMedia_VideoOnly::cast(T) -> Self?
+pub fn ActivityResultContracts_PickVisualMedia_VideoOnly::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_VideoOnly::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_VideoOnly::get_instance() -> Self
+pub fn ActivityResultContracts_PickVisualMedia_VideoOnly::hash(Self) -> Int32
+pub fn ActivityResultContracts_PickVisualMedia_VideoOnly::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_VideoOnly::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_VideoOnly::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_VideoOnly::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_PickVisualMedia_VideoOnly::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_VideoOnly::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_PickVisualMedia_VideoOnly::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_PickVisualMedia_VideoOnly
+pub impl Hash for ActivityResultContracts_PickVisualMedia_VideoOnly
+pub impl Show for ActivityResultContracts_PickVisualMedia_VideoOnly
+pub impl @debug.Debug for ActivityResultContracts_PickVisualMedia_VideoOnly
+pub impl IsActivityResultContracts_PickVisualMedia_VideoOnly for ActivityResultContracts_PickVisualMedia_VideoOnly
+pub impl IsActivityResultContracts_PickVisualMedia_VisualMediaType for ActivityResultContracts_PickVisualMedia_VideoOnly
+pub impl @JavaLang.IsObject for ActivityResultContracts_PickVisualMedia_VideoOnly
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_PickVisualMedia_VideoOnly
+
+pub struct ActivityResultContracts_PickVisualMedia_VisualMediaType(@JniRuntime.JObject)
+pub fn ActivityResultContracts_PickVisualMedia_VisualMediaType::as_activity_result_contracts_pick_visual_media_visual_media_type(Self) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_VisualMediaType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_PickVisualMedia_VisualMediaType::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_PickVisualMedia_VisualMediaType::cast(T) -> Self?
+pub fn ActivityResultContracts_PickVisualMedia_VisualMediaType::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_VisualMediaType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_VisualMediaType::hash(Self) -> Int32
+pub fn ActivityResultContracts_PickVisualMedia_VisualMediaType::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_VisualMediaType::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_PickVisualMedia_VisualMediaType::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_PickVisualMedia_VisualMediaType::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_PickVisualMedia_VisualMediaType::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_PickVisualMedia_VisualMediaType::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_PickVisualMedia_VisualMediaType::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_PickVisualMedia_VisualMediaType
+pub impl Hash for ActivityResultContracts_PickVisualMedia_VisualMediaType
+pub impl Show for ActivityResultContracts_PickVisualMedia_VisualMediaType
+pub impl @debug.Debug for ActivityResultContracts_PickVisualMedia_VisualMediaType
+pub impl IsActivityResultContracts_PickVisualMedia_VisualMediaType for ActivityResultContracts_PickVisualMedia_VisualMediaType
+pub impl @JavaLang.IsObject for ActivityResultContracts_PickVisualMedia_VisualMediaType
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_PickVisualMedia_VisualMediaType
+
+pub struct ActivityResultContracts_RequestMultiplePermissions(@JniRuntime.JObject)
+pub fn ActivityResultContracts_RequestMultiplePermissions::as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ActivityResultContracts_RequestMultiplePermissions::as_activity_result_contracts_request_multiple_permissions(Self) -> Self
+pub fn ActivityResultContracts_RequestMultiplePermissions::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_RequestMultiplePermissions::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_RequestMultiplePermissions::cast(T) -> Self?
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_RequestMultiplePermissions::create_intent(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString]) -> @AndroidContent.Intent
+pub fn ActivityResultContracts_RequestMultiplePermissions::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_RequestMultiplePermissions::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_RequestMultiplePermissions::get_companion() -> ActivityResultContracts_RequestMultiplePermissions_Companion
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_RequestMultiplePermissions::get_synchronous_result(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString]) -> ActivityResultContract_SynchronousResult[@JavaUtil.Map[@JavaLang.JString, @JavaLang.Boolean]]?
+pub fn ActivityResultContracts_RequestMultiplePermissions::hash(Self) -> Int32
+pub fn ActivityResultContracts_RequestMultiplePermissions::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_RequestMultiplePermissions::new() -> Self
+pub fn ActivityResultContracts_RequestMultiplePermissions::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_RequestMultiplePermissions::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_RequestMultiplePermissions::parse_result(Self, Int32, T?) -> @JavaUtil.Map[@JavaLang.JString, @JavaLang.Boolean]
+pub fn ActivityResultContracts_RequestMultiplePermissions::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_RequestMultiplePermissions::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_RequestMultiplePermissions::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_RequestMultiplePermissions::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_RequestMultiplePermissions
+pub impl Hash for ActivityResultContracts_RequestMultiplePermissions
+pub impl Show for ActivityResultContracts_RequestMultiplePermissions
+pub impl @debug.Debug for ActivityResultContracts_RequestMultiplePermissions
+pub impl IsActivityResultContract for ActivityResultContracts_RequestMultiplePermissions
+pub impl IsActivityResultContracts_RequestMultiplePermissions for ActivityResultContracts_RequestMultiplePermissions
+pub impl @JavaLang.IsObject for ActivityResultContracts_RequestMultiplePermissions
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_RequestMultiplePermissions
+
+pub struct ActivityResultContracts_RequestMultiplePermissions_Companion(@JniRuntime.JObject)
+pub fn ActivityResultContracts_RequestMultiplePermissions_Companion::as_activity_result_contracts_request_multiple_permissions_companion(Self) -> Self
+pub fn ActivityResultContracts_RequestMultiplePermissions_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_RequestMultiplePermissions_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_RequestMultiplePermissions_Companion::cast(T) -> Self?
+pub fn ActivityResultContracts_RequestMultiplePermissions_Companion::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_RequestMultiplePermissions_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_RequestMultiplePermissions_Companion::hash(Self) -> Int32
+pub fn ActivityResultContracts_RequestMultiplePermissions_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_RequestMultiplePermissions_Companion::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_RequestMultiplePermissions_Companion::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_RequestMultiplePermissions_Companion::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_RequestMultiplePermissions_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_RequestMultiplePermissions_Companion::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_RequestMultiplePermissions_Companion::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_RequestMultiplePermissions_Companion
+pub impl Hash for ActivityResultContracts_RequestMultiplePermissions_Companion
+pub impl Show for ActivityResultContracts_RequestMultiplePermissions_Companion
+pub impl @debug.Debug for ActivityResultContracts_RequestMultiplePermissions_Companion
+pub impl IsActivityResultContracts_RequestMultiplePermissions_Companion for ActivityResultContracts_RequestMultiplePermissions_Companion
+pub impl @JavaLang.IsObject for ActivityResultContracts_RequestMultiplePermissions_Companion
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_RequestMultiplePermissions_Companion
+
+pub struct ActivityResultContracts_RequestPermission(@JniRuntime.JObject)
+pub fn ActivityResultContracts_RequestPermission::as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ActivityResultContracts_RequestPermission::as_activity_result_contracts_request_permission(Self) -> Self
+pub fn ActivityResultContracts_RequestPermission::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_RequestPermission::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_RequestPermission::cast(T) -> Self?
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_RequestPermission::create_intent(Self, T, String) -> @AndroidContent.Intent
+pub fn ActivityResultContracts_RequestPermission::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_RequestPermission::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_RequestPermission::get_synchronous_result(Self, T, String) -> ActivityResultContract_SynchronousResult[@JavaLang.Boolean]?
+pub fn ActivityResultContracts_RequestPermission::hash(Self) -> Int32
+pub fn ActivityResultContracts_RequestPermission::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_RequestPermission::new() -> Self
+pub fn ActivityResultContracts_RequestPermission::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_RequestPermission::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_RequestPermission::parse_result(Self, Int32, T?) -> @JavaLang.Boolean
+pub fn ActivityResultContracts_RequestPermission::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_RequestPermission::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_RequestPermission::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_RequestPermission::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_RequestPermission
+pub impl Hash for ActivityResultContracts_RequestPermission
+pub impl Show for ActivityResultContracts_RequestPermission
+pub impl @debug.Debug for ActivityResultContracts_RequestPermission
+pub impl IsActivityResultContract for ActivityResultContracts_RequestPermission
+pub impl IsActivityResultContracts_RequestPermission for ActivityResultContracts_RequestPermission
+pub impl @JavaLang.IsObject for ActivityResultContracts_RequestPermission
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_RequestPermission
+
+pub struct ActivityResultContracts_StartActivityForResult(@JniRuntime.JObject)
+pub fn ActivityResultContracts_StartActivityForResult::as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ActivityResultContracts_StartActivityForResult::as_activity_result_contracts_start_activity_for_result(Self) -> Self
+pub fn ActivityResultContracts_StartActivityForResult::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_StartActivityForResult::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_StartActivityForResult::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContent.IsIntent] ActivityResultContracts_StartActivityForResult::create_intent(Self, T0, T1) -> @AndroidContent.Intent
+pub fn ActivityResultContracts_StartActivityForResult::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_StartActivityForResult::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_StartActivityForResult::get_companion() -> ActivityResultContracts_StartActivityForResult_Companion
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContent.IsIntent] ActivityResultContracts_StartActivityForResult::get_synchronous_result(Self, T0, T1) -> ActivityResultContract_SynchronousResult[@JniRuntime.JObject]?
+pub fn ActivityResultContracts_StartActivityForResult::hash(Self) -> Int32
+pub fn ActivityResultContracts_StartActivityForResult::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_StartActivityForResult::new() -> Self
+pub fn ActivityResultContracts_StartActivityForResult::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_StartActivityForResult::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_StartActivityForResult::parse_result(Self, Int32, T?) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_StartActivityForResult::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_StartActivityForResult::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_StartActivityForResult::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_StartActivityForResult::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_StartActivityForResult
+pub impl Hash for ActivityResultContracts_StartActivityForResult
+pub impl Show for ActivityResultContracts_StartActivityForResult
+pub impl @debug.Debug for ActivityResultContracts_StartActivityForResult
+pub impl IsActivityResultContract for ActivityResultContracts_StartActivityForResult
+pub impl IsActivityResultContracts_StartActivityForResult for ActivityResultContracts_StartActivityForResult
+pub impl @JavaLang.IsObject for ActivityResultContracts_StartActivityForResult
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_StartActivityForResult
+
+pub struct ActivityResultContracts_StartActivityForResult_Companion(@JniRuntime.JObject)
+pub fn ActivityResultContracts_StartActivityForResult_Companion::as_activity_result_contracts_start_activity_for_result_companion(Self) -> Self
+pub fn ActivityResultContracts_StartActivityForResult_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_StartActivityForResult_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_StartActivityForResult_Companion::cast(T) -> Self?
+pub fn ActivityResultContracts_StartActivityForResult_Companion::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_StartActivityForResult_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_StartActivityForResult_Companion::hash(Self) -> Int32
+pub fn ActivityResultContracts_StartActivityForResult_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_StartActivityForResult_Companion::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_StartActivityForResult_Companion::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_StartActivityForResult_Companion::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_StartActivityForResult_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_StartActivityForResult_Companion::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_StartActivityForResult_Companion::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_StartActivityForResult_Companion
+pub impl Hash for ActivityResultContracts_StartActivityForResult_Companion
+pub impl Show for ActivityResultContracts_StartActivityForResult_Companion
+pub impl @debug.Debug for ActivityResultContracts_StartActivityForResult_Companion
+pub impl IsActivityResultContracts_StartActivityForResult_Companion for ActivityResultContracts_StartActivityForResult_Companion
+pub impl @JavaLang.IsObject for ActivityResultContracts_StartActivityForResult_Companion
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_StartActivityForResult_Companion
+
+pub struct ActivityResultContracts_StartIntentSenderForResult(@JniRuntime.JObject)
+pub fn ActivityResultContracts_StartIntentSenderForResult::as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ActivityResultContracts_StartIntentSenderForResult::as_activity_result_contracts_start_intent_sender_for_result(Self) -> Self
+pub fn ActivityResultContracts_StartIntentSenderForResult::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_StartIntentSenderForResult::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_StartIntentSenderForResult::cast(T) -> Self?
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_StartIntentSenderForResult::create_intent(Self, T, @JniRuntime.JObject) -> @AndroidContent.Intent
+pub fn ActivityResultContracts_StartIntentSenderForResult::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_StartIntentSenderForResult::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_StartIntentSenderForResult::get_companion() -> ActivityResultContracts_StartIntentSenderForResult_Companion
+pub fn[T : @AndroidContent.IsContext] ActivityResultContracts_StartIntentSenderForResult::get_synchronous_result(Self, T, @JniRuntime.JObject) -> ActivityResultContract_SynchronousResult[@JniRuntime.JObject]?
+pub fn ActivityResultContracts_StartIntentSenderForResult::hash(Self) -> Int32
+pub fn ActivityResultContracts_StartIntentSenderForResult::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_StartIntentSenderForResult::new() -> Self
+pub fn ActivityResultContracts_StartIntentSenderForResult::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_StartIntentSenderForResult::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_StartIntentSenderForResult::parse_result(Self, Int32, T?) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_StartIntentSenderForResult::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_StartIntentSenderForResult::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_StartIntentSenderForResult::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_StartIntentSenderForResult::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_StartIntentSenderForResult
+pub impl Hash for ActivityResultContracts_StartIntentSenderForResult
+pub impl Show for ActivityResultContracts_StartIntentSenderForResult
+pub impl @debug.Debug for ActivityResultContracts_StartIntentSenderForResult
+pub impl IsActivityResultContract for ActivityResultContracts_StartIntentSenderForResult
+pub impl IsActivityResultContracts_StartIntentSenderForResult for ActivityResultContracts_StartIntentSenderForResult
+pub impl @JavaLang.IsObject for ActivityResultContracts_StartIntentSenderForResult
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_StartIntentSenderForResult
+
+pub struct ActivityResultContracts_StartIntentSenderForResult_Companion(@JniRuntime.JObject)
+pub fn ActivityResultContracts_StartIntentSenderForResult_Companion::as_activity_result_contracts_start_intent_sender_for_result_companion(Self) -> Self
+pub fn ActivityResultContracts_StartIntentSenderForResult_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_StartIntentSenderForResult_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_StartIntentSenderForResult_Companion::cast(T) -> Self?
+pub fn ActivityResultContracts_StartIntentSenderForResult_Companion::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_StartIntentSenderForResult_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultContracts_StartIntentSenderForResult_Companion::hash(Self) -> Int32
+pub fn ActivityResultContracts_StartIntentSenderForResult_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_StartIntentSenderForResult_Companion::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_StartIntentSenderForResult_Companion::output(Self, &Logger) -> Unit
+pub fn ActivityResultContracts_StartIntentSenderForResult_Companion::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_StartIntentSenderForResult_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_StartIntentSenderForResult_Companion::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_StartIntentSenderForResult_Companion::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_StartIntentSenderForResult_Companion
+pub impl Hash for ActivityResultContracts_StartIntentSenderForResult_Companion
+pub impl Show for ActivityResultContracts_StartIntentSenderForResult_Companion
+pub impl @debug.Debug for ActivityResultContracts_StartIntentSenderForResult_Companion
+pub impl IsActivityResultContracts_StartIntentSenderForResult_Companion for ActivityResultContracts_StartIntentSenderForResult_Companion
+pub impl @JavaLang.IsObject for ActivityResultContracts_StartIntentSenderForResult_Companion
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_StartIntentSenderForResult_Companion
+
+pub struct ActivityResultContracts_TakePicture(@JniRuntime.JObject)
+pub fn ActivityResultContracts_TakePicture::as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ActivityResultContracts_TakePicture::as_activity_result_contracts_take_picture(Self) -> Self
+pub fn ActivityResultContracts_TakePicture::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_TakePicture::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_TakePicture::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] ActivityResultContracts_TakePicture::create_intent(Self, T0, T1) -> @AndroidContent.Intent
+pub fn ActivityResultContracts_TakePicture::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_TakePicture::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] ActivityResultContracts_TakePicture::get_synchronous_result(Self, T0, T1) -> ActivityResultContract_SynchronousResult[@JavaLang.Boolean]?
+pub fn ActivityResultContracts_TakePicture::hash(Self) -> Int32
+pub fn ActivityResultContracts_TakePicture::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_TakePicture::new() -> Self
+pub fn ActivityResultContracts_TakePicture::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_TakePicture::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_TakePicture::parse_result(Self, Int32, T?) -> @JavaLang.Boolean
+pub fn ActivityResultContracts_TakePicture::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_TakePicture::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_TakePicture::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_TakePicture::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_TakePicture
+pub impl Hash for ActivityResultContracts_TakePicture
+pub impl Show for ActivityResultContracts_TakePicture
+pub impl @debug.Debug for ActivityResultContracts_TakePicture
+pub impl IsActivityResultContract for ActivityResultContracts_TakePicture
+pub impl IsActivityResultContracts_TakePicture for ActivityResultContracts_TakePicture
+pub impl @JavaLang.IsObject for ActivityResultContracts_TakePicture
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_TakePicture
+
+pub struct ActivityResultContracts_TakePicturePreview(@JniRuntime.JObject)
+pub fn ActivityResultContracts_TakePicturePreview::as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ActivityResultContracts_TakePicturePreview::as_activity_result_contracts_take_picture_preview(Self) -> Self
+pub fn ActivityResultContracts_TakePicturePreview::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_TakePicturePreview::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_TakePicturePreview::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaLang.IsVoid] ActivityResultContracts_TakePicturePreview::create_intent(Self, T0, T1?) -> @AndroidContent.Intent
+pub fn ActivityResultContracts_TakePicturePreview::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_TakePicturePreview::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaLang.IsVoid] ActivityResultContracts_TakePicturePreview::get_synchronous_result(Self, T0, T1?) -> ActivityResultContract_SynchronousResult[@AndroidGraphics.Bitmap]?
+pub fn ActivityResultContracts_TakePicturePreview::hash(Self) -> Int32
+pub fn ActivityResultContracts_TakePicturePreview::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_TakePicturePreview::new() -> Self
+pub fn ActivityResultContracts_TakePicturePreview::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_TakePicturePreview::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_TakePicturePreview::parse_result(Self, Int32, T?) -> @AndroidGraphics.Bitmap?
+pub fn ActivityResultContracts_TakePicturePreview::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_TakePicturePreview::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_TakePicturePreview::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_TakePicturePreview::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_TakePicturePreview
+pub impl Hash for ActivityResultContracts_TakePicturePreview
+pub impl Show for ActivityResultContracts_TakePicturePreview
+pub impl @debug.Debug for ActivityResultContracts_TakePicturePreview
+pub impl IsActivityResultContract for ActivityResultContracts_TakePicturePreview
+pub impl IsActivityResultContracts_TakePicturePreview for ActivityResultContracts_TakePicturePreview
+pub impl @JavaLang.IsObject for ActivityResultContracts_TakePicturePreview
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_TakePicturePreview
+
+pub struct ActivityResultContracts_TakeVideo(@JniRuntime.JObject)
+pub fn ActivityResultContracts_TakeVideo::as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ActivityResultContracts_TakeVideo::as_activity_result_contracts_take_video(Self) -> Self
+pub fn ActivityResultContracts_TakeVideo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultContracts_TakeVideo::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultContracts_TakeVideo::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] ActivityResultContracts_TakeVideo::create_intent(Self, T0, T1) -> @AndroidContent.Intent
+pub fn ActivityResultContracts_TakeVideo::equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_TakeVideo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] ActivityResultContracts_TakeVideo::get_synchronous_result(Self, T0, T1) -> ActivityResultContract_SynchronousResult[@AndroidGraphics.Bitmap]?
+pub fn ActivityResultContracts_TakeVideo::hash(Self) -> Int32
+pub fn ActivityResultContracts_TakeVideo::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultContracts_TakeVideo::new() -> Self
+pub fn ActivityResultContracts_TakeVideo::not_equal(Self, Self) -> Bool
+pub fn ActivityResultContracts_TakeVideo::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ActivityResultContracts_TakeVideo::parse_result(Self, Int32, T?) -> @AndroidGraphics.Bitmap?
+pub fn ActivityResultContracts_TakeVideo::static_class_name() -> Bytes?
+pub fn ActivityResultContracts_TakeVideo::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultContracts_TakeVideo::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultContracts_TakeVideo::to_string(Self) -> String
+pub impl Eq for ActivityResultContracts_TakeVideo
+pub impl Hash for ActivityResultContracts_TakeVideo
+pub impl Show for ActivityResultContracts_TakeVideo
+pub impl @debug.Debug for ActivityResultContracts_TakeVideo
+pub impl IsActivityResultContract for ActivityResultContracts_TakeVideo
+pub impl IsActivityResultContracts_TakeVideo for ActivityResultContracts_TakeVideo
+pub impl @JavaLang.IsObject for ActivityResultContracts_TakeVideo
+pub impl @JniRuntime.JavaObject for ActivityResultContracts_TakeVideo
+
+// Type aliases
+
+// Traits
+pub(open) trait IsActivityResultContract {
+  fn as_activity_result_contract(Self) -> ActivityResultContract[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsActivityResultContract_SynchronousResult {
+  fn as_activity_result_contract_synchronous_result(Self) -> ActivityResultContract_SynchronousResult[@JniRuntime.JObject]
+}
+
+pub(open) trait IsActivityResultContracts {
+  fn as_activity_result_contracts(Self) -> ActivityResultContracts
+}
+
+pub(open) trait IsActivityResultContracts_CaptureVideo {
+  fn as_activity_result_contracts_capture_video(Self) -> ActivityResultContracts_CaptureVideo
+}
+
+pub(open) trait IsActivityResultContracts_CreateDocument {
+  fn as_activity_result_contracts_create_document(Self) -> ActivityResultContracts_CreateDocument
+}
+
+pub(open) trait IsActivityResultContracts_GetContent {
+  fn as_activity_result_contracts_get_content(Self) -> ActivityResultContracts_GetContent
+}
+
+pub(open) trait IsActivityResultContracts_GetMultipleContents {
+  fn as_activity_result_contracts_get_multiple_contents(Self) -> ActivityResultContracts_GetMultipleContents
+}
+
+pub(open) trait IsActivityResultContracts_GetMultipleContents_Companion {
+  fn as_activity_result_contracts_get_multiple_contents_companion(Self) -> ActivityResultContracts_GetMultipleContents_Companion
+}
+
+pub(open) trait IsActivityResultContracts_OpenDocument {
+  fn as_activity_result_contracts_open_document(Self) -> ActivityResultContracts_OpenDocument
+}
+
+pub(open) trait IsActivityResultContracts_OpenDocumentTree {
+  fn as_activity_result_contracts_open_document_tree(Self) -> ActivityResultContracts_OpenDocumentTree
+}
+
+pub(open) trait IsActivityResultContracts_OpenMultipleDocuments {
+  fn as_activity_result_contracts_open_multiple_documents(Self) -> ActivityResultContracts_OpenMultipleDocuments
+}
+
+pub(open) trait IsActivityResultContracts_PickContact {
+  fn as_activity_result_contracts_pick_contact(Self) -> ActivityResultContracts_PickContact
+}
+
+pub(open) trait IsActivityResultContracts_PickMultipleVisualMedia {
+  fn as_activity_result_contracts_pick_multiple_visual_media(Self) -> ActivityResultContracts_PickMultipleVisualMedia
+}
+
+pub(open) trait IsActivityResultContracts_PickMultipleVisualMedia_Companion {
+  fn as_activity_result_contracts_pick_multiple_visual_media_companion(Self) -> ActivityResultContracts_PickMultipleVisualMedia_Companion
+}
+
+pub(open) trait IsActivityResultContracts_PickVisualMedia {
+  fn as_activity_result_contracts_pick_visual_media(Self) -> ActivityResultContracts_PickVisualMedia
+}
+
+pub(open) trait IsActivityResultContracts_PickVisualMedia_Companion {
+  fn as_activity_result_contracts_pick_visual_media_companion(Self) -> ActivityResultContracts_PickVisualMedia_Companion
+}
+
+pub(open) trait IsActivityResultContracts_PickVisualMedia_DefaultTab {
+  fn as_activity_result_contracts_pick_visual_media_default_tab(Self) -> ActivityResultContracts_PickVisualMedia_DefaultTab
+}
+
+pub(open) trait IsActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab {
+  fn as_activity_result_contracts_pick_visual_media_default_tab_albums_tab(Self) -> ActivityResultContracts_PickVisualMedia_DefaultTab_AlbumsTab
+}
+
+pub(open) trait IsActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab {
+  fn as_activity_result_contracts_pick_visual_media_default_tab_photos_tab(Self) -> ActivityResultContracts_PickVisualMedia_DefaultTab_PhotosTab
+}
+
+pub(open) trait IsActivityResultContracts_PickVisualMedia_ImageAndVideo {
+  fn as_activity_result_contracts_pick_visual_media_image_and_video(Self) -> ActivityResultContracts_PickVisualMedia_ImageAndVideo
+}
+
+pub(open) trait IsActivityResultContracts_PickVisualMedia_ImageOnly {
+  fn as_activity_result_contracts_pick_visual_media_image_only(Self) -> ActivityResultContracts_PickVisualMedia_ImageOnly
+}
+
+pub(open) trait IsActivityResultContracts_PickVisualMedia_MediaCapabilities {
+  fn as_activity_result_contracts_pick_visual_media_media_capabilities(Self) -> ActivityResultContracts_PickVisualMedia_MediaCapabilities
+}
+
+pub(open) trait IsActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder {
+  fn as_activity_result_contracts_pick_visual_media_media_capabilities_builder(Self) -> ActivityResultContracts_PickVisualMedia_MediaCapabilities_Builder
+}
+
+pub(open) trait IsActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion {
+  fn as_activity_result_contracts_pick_visual_media_media_capabilities_companion(Self) -> ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion
+}
+
+pub(open) trait IsActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType {
+  fn as_activity_result_contracts_pick_visual_media_media_capabilities_companion_hdr_type(Self) -> ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType
+}
+
+pub(open) trait IsActivityResultContracts_PickVisualMedia_SingleMimeType {
+  fn as_activity_result_contracts_pick_visual_media_single_mime_type(Self) -> ActivityResultContracts_PickVisualMedia_SingleMimeType
+}
+
+pub(open) trait IsActivityResultContracts_PickVisualMedia_VideoOnly {
+  fn as_activity_result_contracts_pick_visual_media_video_only(Self) -> ActivityResultContracts_PickVisualMedia_VideoOnly
+}
+
+pub(open) trait IsActivityResultContracts_PickVisualMedia_VisualMediaType {
+  fn as_activity_result_contracts_pick_visual_media_visual_media_type(Self) -> ActivityResultContracts_PickVisualMedia_VisualMediaType
+}
+
+pub(open) trait IsActivityResultContracts_RequestMultiplePermissions {
+  fn as_activity_result_contracts_request_multiple_permissions(Self) -> ActivityResultContracts_RequestMultiplePermissions
+}
+
+pub(open) trait IsActivityResultContracts_RequestMultiplePermissions_Companion {
+  fn as_activity_result_contracts_request_multiple_permissions_companion(Self) -> ActivityResultContracts_RequestMultiplePermissions_Companion
+}
+
+pub(open) trait IsActivityResultContracts_RequestPermission {
+  fn as_activity_result_contracts_request_permission(Self) -> ActivityResultContracts_RequestPermission
+}
+
+pub(open) trait IsActivityResultContracts_StartActivityForResult {
+  fn as_activity_result_contracts_start_activity_for_result(Self) -> ActivityResultContracts_StartActivityForResult
+}
+
+pub(open) trait IsActivityResultContracts_StartActivityForResult_Companion {
+  fn as_activity_result_contracts_start_activity_for_result_companion(Self) -> ActivityResultContracts_StartActivityForResult_Companion
+}
+
+pub(open) trait IsActivityResultContracts_StartIntentSenderForResult {
+  fn as_activity_result_contracts_start_intent_sender_for_result(Self) -> ActivityResultContracts_StartIntentSenderForResult
+}
+
+pub(open) trait IsActivityResultContracts_StartIntentSenderForResult_Companion {
+  fn as_activity_result_contracts_start_intent_sender_for_result_companion(Self) -> ActivityResultContracts_StartIntentSenderForResult_Companion
+}
+
+pub(open) trait IsActivityResultContracts_TakePicture {
+  fn as_activity_result_contracts_take_picture(Self) -> ActivityResultContracts_TakePicture
+}
+
+pub(open) trait IsActivityResultContracts_TakePicturePreview {
+  fn as_activity_result_contracts_take_picture_preview(Self) -> ActivityResultContracts_TakePicturePreview
+}
+
+pub(open) trait IsActivityResultContracts_TakeVideo {
+  fn as_activity_result_contracts_take_video(Self) -> ActivityResultContracts_TakeVideo
+}

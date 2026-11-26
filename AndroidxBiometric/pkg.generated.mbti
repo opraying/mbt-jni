@@ -1,0 +1,768 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxBiometric"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidAnimation",
+  "opraying/jni/AndroidApp",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidSecurityIdentity",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/AndroidView",
+  "opraying/jni/AndroidViewAnimation",
+  "opraying/jni/AndroidxActivity",
+  "opraying/jni/AndroidxActivityContextaware",
+  "opraying/jni/AndroidxActivityResult",
+  "opraying/jni/AndroidxActivityResultContract",
+  "opraying/jni/AndroidxCoreApp",
+  "opraying/jni/AndroidxFragmentApp",
+  "opraying/jni/AndroidxLifecycle",
+  "opraying/jni/AndroidxLifecycleViewmodel",
+  "opraying/jni/AndroidxLoaderApp",
+  "opraying/jni/AndroidxSavedstate",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaSecurity",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaxCrypto",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const BiometricManager_Authenticators_BIOMETRIC_STRONG : Int32 = 15
+
+pub const BiometricManager_Authenticators_BIOMETRIC_WEAK : Int32 = 255
+
+pub const BiometricManager_Authenticators_DEVICE_CREDENTIAL : Int32 = 32768
+
+pub const BiometricManager_BIOMETRIC_ERROR_HW_UNAVAILABLE : Int32 = 1
+
+pub const BiometricManager_BIOMETRIC_ERROR_NONE_ENROLLED : Int32 = 11
+
+pub const BiometricManager_BIOMETRIC_ERROR_NO_HARDWARE : Int32 = 12
+
+pub const BiometricManager_BIOMETRIC_ERROR_SECURITY_UPDATE_REQUIRED : Int32 = 15
+
+pub const BiometricManager_BIOMETRIC_ERROR_UNSUPPORTED : Int32 = -2
+
+pub const BiometricManager_BIOMETRIC_STATUS_UNKNOWN : Int32 = -1
+
+pub const BiometricManager_BIOMETRIC_SUCCESS : Int32 = 0
+
+pub const BiometricPrompt_AUTHENTICATION_RESULT_TYPE_BIOMETRIC : Int32 = 2
+
+pub const BiometricPrompt_AUTHENTICATION_RESULT_TYPE_DEVICE_CREDENTIAL : Int32 = 1
+
+pub const BiometricPrompt_AUTHENTICATION_RESULT_TYPE_UNKNOWN : Int32 = -1
+
+pub const BiometricPrompt_ERROR_CANCELED : Int32 = 5
+
+pub const BiometricPrompt_ERROR_HW_NOT_PRESENT : Int32 = 12
+
+pub const BiometricPrompt_ERROR_HW_UNAVAILABLE : Int32 = 1
+
+pub const BiometricPrompt_ERROR_LOCKOUT : Int32 = 7
+
+pub const BiometricPrompt_ERROR_LOCKOUT_PERMANENT : Int32 = 9
+
+pub const BiometricPrompt_ERROR_NEGATIVE_BUTTON : Int32 = 13
+
+pub const BiometricPrompt_ERROR_NO_BIOMETRICS : Int32 = 11
+
+pub const BiometricPrompt_ERROR_NO_DEVICE_CREDENTIAL : Int32 = 14
+
+pub const BiometricPrompt_ERROR_NO_SPACE : Int32 = 4
+
+pub const BiometricPrompt_ERROR_SECURITY_UPDATE_REQUIRED : Int32 = 15
+
+pub const BiometricPrompt_ERROR_TIMEOUT : Int32 = 3
+
+pub const BiometricPrompt_ERROR_UNABLE_TO_PROCESS : Int32 = 2
+
+pub const BiometricPrompt_ERROR_USER_CANCELED : Int32 = 10
+
+pub const BiometricPrompt_ERROR_VENDOR : Int32 = 8
+
+// Errors
+
+// Types and methods
+pub struct BiometricFragment(@JniRuntime.JObject)
+pub fn BiometricFragment::activity(Self) -> @AndroidxFragmentApp.FragmentActivity?
+pub fn[T : @AndroidxActivityContextaware.IsOnContextAvailableListener] BiometricFragment::add_on_context_available_listener(Self, T) -> Unit
+pub fn BiometricFragment::allow_enter_transition_overlap(Self) -> Bool
+pub fn BiometricFragment::allow_return_transition_overlap(Self) -> Bool
+pub fn BiometricFragment::arguments(Self) -> @AndroidOs.Bundle?
+pub fn BiometricFragment::as_activity_result_caller(Self) -> @AndroidxActivityResult.ActivityResultCaller
+pub fn BiometricFragment::as_biometric_fragment(Self) -> Self
+pub fn BiometricFragment::as_component_callbacks(Self) -> @AndroidContent.ComponentCallbacks
+pub fn BiometricFragment::as_context_aware(Self) -> @AndroidxActivityContextaware.ContextAware
+pub fn BiometricFragment::as_fragment(Self) -> @AndroidxFragmentApp.Fragment
+pub fn BiometricFragment::as_has_default_view_model_provider_factory(Self) -> @AndroidxLifecycle.HasDefaultViewModelProviderFactory
+pub fn BiometricFragment::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricFragment::as_lifecycle_owner(Self) -> @AndroidxLifecycle.LifecycleOwner
+pub fn BiometricFragment::as_object(Self) -> @JavaLang.Object
+pub fn BiometricFragment::as_saved_state_registry_owner(Self) -> @AndroidxSavedstate.SavedStateRegistryOwner
+pub fn BiometricFragment::as_view_model_store_owner(Self) -> @AndroidxLifecycle.ViewModelStoreOwner
+pub fn BiometricFragment::as_view_on_create_context_menu_listener(Self) -> @AndroidView.View_OnCreateContextMenuListener
+pub fn[T : @JniRuntime.JavaObject] BiometricFragment::cast(T) -> Self?
+pub fn BiometricFragment::child_fragment_manager(Self) -> @AndroidxFragmentApp.FragmentManager
+pub fn BiometricFragment::context(Self) -> @AndroidContent.Context?
+pub fn BiometricFragment::default_view_model_creation_extras(Self) -> @AndroidxLifecycleViewmodel.CreationExtras
+pub fn BiometricFragment::default_view_model_provider_factory(Self) -> @AndroidxLifecycle.ViewModelProvider_Factory
+pub fn[T1 : @JavaIo.IsFileDescriptor, T2 : @JavaIo.IsPrintWriter] BiometricFragment::dump(Self, String, T1?, T2, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit
+pub fn BiometricFragment::enter_transition(Self) -> @JavaLang.Object?
+pub fn BiometricFragment::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] BiometricFragment::equals(Self, T?) -> Bool
+pub fn BiometricFragment::exit_transition(Self) -> @JavaLang.Object?
+pub fn BiometricFragment::fragment_manager(Self) -> @AndroidxFragmentApp.FragmentManager?
+pub fn BiometricFragment::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidOs.IsBundle] BiometricFragment::get_layout_inflater(Self, T?) -> @AndroidView.LayoutInflater
+pub fn BiometricFragment::get_string(Self, Int32) -> String
+pub fn BiometricFragment::get_string_array_object(Self, Int32, @JniRuntime.JObjectArray[@JavaLang.Object]?) -> String
+pub fn BiometricFragment::get_text(Self, Int32) -> @JavaLang.CharSequence
+pub fn BiometricFragment::has_options_menu(Self) -> Bool
+pub fn BiometricFragment::hash(Self) -> Int32
+pub fn BiometricFragment::hash_code(Self) -> Int32
+pub fn BiometricFragment::hash_combine(Self, Hasher) -> Unit
+pub fn BiometricFragment::host(Self) -> @JavaLang.Object?
+pub fn BiometricFragment::id(Self) -> Int32
+pub fn BiometricFragment::is_added(Self) -> Bool
+pub fn BiometricFragment::is_detached(Self) -> Bool
+pub fn BiometricFragment::is_hidden(Self) -> Bool
+pub fn BiometricFragment::is_in_layout(Self) -> Bool
+pub fn BiometricFragment::is_menu_visible(Self) -> Bool
+pub fn BiometricFragment::is_removing(Self) -> Bool
+pub fn BiometricFragment::is_resumed(Self) -> Bool
+pub fn BiometricFragment::is_state_saved(Self) -> Bool
+pub fn BiometricFragment::is_visible(Self) -> Bool
+pub fn BiometricFragment::layout_inflater(Self) -> @AndroidView.LayoutInflater
+pub fn BiometricFragment::lifecycle(Self) -> @AndroidxLifecycle.Lifecycle
+pub fn BiometricFragment::loader_manager(Self) -> @AndroidxLoaderApp.LoaderManager
+pub fn BiometricFragment::new() -> Self
+pub fn BiometricFragment::not_equal(Self, Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] BiometricFragment::on_activity_created(Self, T?) -> Unit
+pub fn[T : @AndroidContent.IsIntent] BiometricFragment::on_activity_result(Self, Int32, Int32, T?) -> Unit
+pub fn[T : @AndroidApp.IsActivity] BiometricFragment::on_attach(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsContext] BiometricFragment::on_attach_context(Self, T) -> Unit
+pub fn[T : @AndroidxFragmentApp.IsFragment] BiometricFragment::on_attach_fragment(Self, T) -> Unit
+pub fn[T : @AndroidContentRes.IsConfiguration] BiometricFragment::on_configuration_changed(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMenuItem] BiometricFragment::on_context_item_selected(Self, T) -> Bool
+pub fn[T : @AndroidOs.IsBundle] BiometricFragment::on_create(Self, T?) -> Unit
+pub fn BiometricFragment::on_create_animation(Self, Int32, Bool, Int32) -> @AndroidViewAnimation.Animation?
+pub fn BiometricFragment::on_create_animator(Self, Int32, Bool, Int32) -> @AndroidAnimation.Animator?
+pub fn[T0 : @AndroidView.IsContextMenu, T1 : @AndroidView.IsView, T2 : @AndroidView.IsContextMenu_ContextMenuInfo] BiometricFragment::on_create_context_menu(Self, T0, T1, T2?) -> Unit
+pub fn[T0 : @AndroidView.IsMenu, T1 : @AndroidView.IsMenuInflater] BiometricFragment::on_create_options_menu(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidView.IsLayoutInflater, T1 : @AndroidView.IsViewGroup, T2 : @AndroidOs.IsBundle] BiometricFragment::on_create_view(Self, T0, T1?, T2?) -> @AndroidView.View?
+pub fn BiometricFragment::on_destroy(Self) -> Unit
+pub fn BiometricFragment::on_destroy_options_menu(Self) -> Unit
+pub fn BiometricFragment::on_destroy_view(Self) -> Unit
+pub fn BiometricFragment::on_detach(Self) -> Unit
+pub fn[T : @AndroidOs.IsBundle] BiometricFragment::on_get_layout_inflater(Self, T?) -> @AndroidView.LayoutInflater
+pub fn BiometricFragment::on_hidden_changed(Self, Bool) -> Unit
+pub fn[T0 : @AndroidApp.IsActivity, T1 : @AndroidUtil.IsAttributeSet, T2 : @AndroidOs.IsBundle] BiometricFragment::on_inflate(Self, T0, T1, T2?) -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet, T2 : @AndroidOs.IsBundle] BiometricFragment::on_inflate_context_attribute_set_bundle(Self, T0, T1, T2?) -> Unit
+pub fn BiometricFragment::on_low_memory(Self) -> Unit
+pub fn BiometricFragment::on_multi_window_mode_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsMenuItem] BiometricFragment::on_options_item_selected(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMenu] BiometricFragment::on_options_menu_closed(Self, T) -> Unit
+pub fn BiometricFragment::on_pause(Self) -> Unit
+pub fn BiometricFragment::on_picture_in_picture_mode_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsMenu] BiometricFragment::on_prepare_options_menu(Self, T) -> Unit
+pub fn BiometricFragment::on_primary_navigation_fragment_changed(Self, Bool) -> Unit
+pub fn BiometricFragment::on_request_permissions_result(Self, Int32, @JniRuntime.JObjectArray[@JavaLang.JString], @JniRuntime.JIntArray) -> Unit
+pub fn BiometricFragment::on_resume(Self) -> Unit
+pub fn[T : @AndroidOs.IsBundle] BiometricFragment::on_save_instance_state(Self, T) -> Unit
+pub fn BiometricFragment::on_start(Self) -> Unit
+pub fn BiometricFragment::on_stop(Self) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidOs.IsBundle] BiometricFragment::on_view_created(Self, T0, T1?) -> Unit
+pub fn[T : @AndroidOs.IsBundle] BiometricFragment::on_view_state_restored(Self, T?) -> Unit
+pub fn BiometricFragment::output(Self, &Logger) -> Unit
+pub fn BiometricFragment::parent_fragment(Self) -> @AndroidxFragmentApp.Fragment?
+pub fn BiometricFragment::parent_fragment_manager(Self) -> @AndroidxFragmentApp.FragmentManager
+pub fn BiometricFragment::peek_available_context(Self) -> @AndroidContent.Context?
+pub fn BiometricFragment::postpone_enter_transition(Self) -> Unit
+pub fn[T : @JavaUtilConcurrent.IsTimeUnit] BiometricFragment::postpone_enter_transition_long_time_unit(Self, Int64, T) -> Unit
+pub fn BiometricFragment::reenter_transition(Self) -> @JavaLang.Object?
+pub fn[I, O, T : @AndroidxActivityResult.IsActivityResultCallback] BiometricFragment::register_for_activity_result(Self, @AndroidxActivityResultContract.ActivityResultContract[I, O], T) -> @AndroidxActivityResult.ActivityResultLauncher[I]
+pub fn[I, O, T1 : @AndroidxActivityResult.IsActivityResultRegistry, T2 : @AndroidxActivityResult.IsActivityResultCallback] BiometricFragment::register_for_activity_result_activity_result_registry_activity_result_callback(Self, @AndroidxActivityResultContract.ActivityResultContract[I, O], T1, T2) -> @AndroidxActivityResult.ActivityResultLauncher[I]
+pub fn[T : @AndroidView.IsView] BiometricFragment::register_for_context_menu(Self, T) -> Unit
+pub fn[T : @AndroidxActivityContextaware.IsOnContextAvailableListener] BiometricFragment::remove_on_context_available_listener(Self, T) -> Unit
+pub fn BiometricFragment::request_permissions(Self, @JniRuntime.JObjectArray[@JavaLang.JString], Int32) -> Unit
+pub fn BiometricFragment::require_activity(Self) -> @AndroidxFragmentApp.FragmentActivity
+pub fn BiometricFragment::require_arguments(Self) -> @AndroidOs.Bundle
+pub fn BiometricFragment::require_context(Self) -> @AndroidContent.Context
+pub fn BiometricFragment::require_fragment_manager(Self) -> @AndroidxFragmentApp.FragmentManager
+pub fn BiometricFragment::require_host(Self) -> @JavaLang.Object
+pub fn BiometricFragment::require_parent_fragment(Self) -> @AndroidxFragmentApp.Fragment
+pub fn BiometricFragment::require_view(Self) -> @AndroidView.View
+pub fn BiometricFragment::resources(Self) -> @AndroidContentRes.Resources
+pub fn BiometricFragment::retain_instance(Self) -> Bool
+pub fn BiometricFragment::return_transition(Self) -> @JavaLang.Object?
+pub fn BiometricFragment::saved_state_registry(Self) -> @AndroidxSavedstate.SavedStateRegistry
+pub fn BiometricFragment::set_allow_enter_transition_overlap(Self, Bool) -> Unit
+pub fn BiometricFragment::set_allow_return_transition_overlap(Self, Bool) -> Unit
+pub fn[T : @AndroidOs.IsBundle] BiometricFragment::set_arguments(Self, T?) -> Unit
+pub fn[T : @AndroidxCoreApp.IsSharedElementCallback] BiometricFragment::set_enter_shared_element_callback(Self, T?) -> Unit
+pub fn[T : @JavaLang.IsObject] BiometricFragment::set_enter_transition(Self, T?) -> Unit
+pub fn[T : @AndroidxCoreApp.IsSharedElementCallback] BiometricFragment::set_exit_shared_element_callback(Self, T?) -> Unit
+pub fn[T : @JavaLang.IsObject] BiometricFragment::set_exit_transition(Self, T?) -> Unit
+pub fn BiometricFragment::set_has_options_menu(Self, Bool) -> Unit
+pub fn[T : @AndroidxFragmentApp.IsFragment_SavedState] BiometricFragment::set_initial_saved_state(Self, T) -> Unit
+pub fn BiometricFragment::set_menu_visibility(Self, Bool) -> Unit
+pub fn[T : @JavaLang.IsObject] BiometricFragment::set_reenter_transition(Self, T?) -> Unit
+pub fn BiometricFragment::set_retain_instance(Self, Bool) -> Unit
+pub fn[T : @JavaLang.IsObject] BiometricFragment::set_return_transition(Self, T?) -> Unit
+pub fn[T : @JavaLang.IsObject] BiometricFragment::set_shared_element_enter_transition(Self, T?) -> Unit
+pub fn[T : @JavaLang.IsObject] BiometricFragment::set_shared_element_return_transition(Self, T?) -> Unit
+pub fn[T : @AndroidxFragmentApp.IsFragment] BiometricFragment::set_target_fragment(Self, T?, Int32) -> Unit
+pub fn BiometricFragment::set_user_visible_hint(Self, Bool) -> Unit
+pub fn BiometricFragment::shared_element_enter_transition(Self) -> @JavaLang.Object?
+pub fn BiometricFragment::shared_element_return_transition(Self) -> @JavaLang.Object?
+pub fn BiometricFragment::should_show_request_permission_rationale(Self, String) -> Bool
+pub fn[T : @AndroidContent.IsIntent] BiometricFragment::start_activity(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] BiometricFragment::start_activity_bundle(Self, T0, T1?) -> Unit
+pub fn[T : @AndroidContent.IsIntent] BiometricFragment::start_activity_for_result(Self, T, Int32) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] BiometricFragment::start_activity_for_result_bundle(Self, T0, Int32, T2?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntentSender, T2 : @AndroidContent.IsIntent, T6 : @AndroidOs.IsBundle] BiometricFragment::start_intent_sender_for_result(Self, T0, Int32, T2?, Int32, Int32, Int32, T6?) -> Unit raise @JniRuntime.JniError
+pub fn BiometricFragment::start_postponed_enter_transition(Self) -> Unit
+pub fn BiometricFragment::static_class_name() -> Bytes?
+pub fn BiometricFragment::tag(Self) -> String?
+pub fn BiometricFragment::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricFragment::target_fragment(Self) -> @AndroidxFragmentApp.Fragment?
+pub fn BiometricFragment::target_request_code(Self) -> Int32
+pub fn BiometricFragment::to_repr(Self) -> @debug.Repr
+pub fn BiometricFragment::to_string(Self) -> String
+pub fn BiometricFragment::to_string_(Self) -> String
+pub fn[T : @AndroidView.IsView] BiometricFragment::unregister_for_context_menu(Self, T) -> Unit
+pub fn BiometricFragment::user_visible_hint(Self) -> Bool
+pub fn BiometricFragment::view(Self) -> @AndroidView.View?
+pub fn BiometricFragment::view_lifecycle_owner(Self) -> @AndroidxLifecycle.LifecycleOwner
+pub fn BiometricFragment::view_lifecycle_owner_live_data(Self) -> @AndroidxLifecycle.LiveData[@AndroidxLifecycle.LifecycleOwner]
+pub fn BiometricFragment::view_model_store(Self) -> @AndroidxLifecycle.ViewModelStore
+pub impl Eq for BiometricFragment
+pub impl Hash for BiometricFragment
+pub impl Show for BiometricFragment
+pub impl @debug.Debug for BiometricFragment
+pub impl @AndroidContent.IsComponentCallbacks for BiometricFragment
+pub impl @AndroidView.IsView_OnCreateContextMenuListener for BiometricFragment
+pub impl @AndroidxActivityContextaware.IsContextAware for BiometricFragment
+pub impl @AndroidxActivityResult.IsActivityResultCaller for BiometricFragment
+pub impl IsBiometricFragment for BiometricFragment
+pub impl @AndroidxFragmentApp.IsFragment for BiometricFragment
+pub impl @AndroidxLifecycle.IsHasDefaultViewModelProviderFactory for BiometricFragment
+pub impl @AndroidxLifecycle.IsLifecycleOwner for BiometricFragment
+pub impl @AndroidxLifecycle.IsViewModelStoreOwner for BiometricFragment
+pub impl @AndroidxSavedstate.IsSavedStateRegistryOwner for BiometricFragment
+pub impl @JavaLang.IsObject for BiometricFragment
+pub impl @JniRuntime.JavaObject for BiometricFragment
+
+pub struct BiometricManager(@JniRuntime.JObject)
+pub fn BiometricManager::as_biometric_manager(Self) -> Self
+pub fn BiometricManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricManager::as_object(Self) -> @JavaLang.Object
+pub fn BiometricManager::can_authenticate(Self) -> Int32
+pub fn BiometricManager::can_authenticate_int(Self, Int32) -> Int32
+pub fn[T : @JniRuntime.JavaObject] BiometricManager::cast(T) -> Self?
+pub fn BiometricManager::equal(Self, Self) -> Bool
+pub fn[T : @AndroidContent.IsContext] BiometricManager::from(T) -> Self
+pub fn BiometricManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricManager::hash(Self) -> Int32
+pub fn BiometricManager::hash_combine(Self, Hasher) -> Unit
+pub fn BiometricManager::not_equal(Self, Self) -> Bool
+pub fn BiometricManager::output(Self, &Logger) -> Unit
+pub fn BiometricManager::static_class_name() -> Bytes?
+pub fn BiometricManager::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricManager::to_repr(Self) -> @debug.Repr
+pub fn BiometricManager::to_string(Self) -> String
+pub impl Eq for BiometricManager
+pub impl Hash for BiometricManager
+pub impl Show for BiometricManager
+pub impl @debug.Debug for BiometricManager
+pub impl IsBiometricManager for BiometricManager
+pub impl @JavaLang.IsObject for BiometricManager
+pub impl @JniRuntime.JavaObject for BiometricManager
+
+pub struct BiometricManager_Authenticators(@JniRuntime.JObject)
+pub fn BiometricManager_Authenticators::as_biometric_manager_authenticators(Self) -> Self
+pub fn BiometricManager_Authenticators::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricManager_Authenticators::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BiometricManager_Authenticators::cast(T) -> Self?
+pub fn BiometricManager_Authenticators::equal(Self, Self) -> Bool
+pub fn BiometricManager_Authenticators::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricManager_Authenticators::hash(Self) -> Int32
+pub fn BiometricManager_Authenticators::hash_combine(Self, Hasher) -> Unit
+pub fn BiometricManager_Authenticators::not_equal(Self, Self) -> Bool
+pub fn BiometricManager_Authenticators::output(Self, &Logger) -> Unit
+pub fn BiometricManager_Authenticators::static_class_name() -> Bytes?
+pub fn BiometricManager_Authenticators::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricManager_Authenticators::to_repr(Self) -> @debug.Repr
+pub fn BiometricManager_Authenticators::to_string(Self) -> String
+pub impl Eq for BiometricManager_Authenticators
+pub impl Hash for BiometricManager_Authenticators
+pub impl Show for BiometricManager_Authenticators
+pub impl @debug.Debug for BiometricManager_Authenticators
+pub impl IsBiometricManager_Authenticators for BiometricManager_Authenticators
+pub impl @JavaLang.IsObject for BiometricManager_Authenticators
+pub impl @JniRuntime.JavaObject for BiometricManager_Authenticators
+
+pub struct BiometricPrompt(@JniRuntime.JObject)
+pub fn BiometricPrompt::as_biometric_prompt(Self) -> Self
+pub fn BiometricPrompt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricPrompt::as_object(Self) -> @JavaLang.Object
+pub fn[T : IsBiometricPrompt_PromptInfo] BiometricPrompt::authenticate(Self, T) -> Unit
+pub fn[T0 : IsBiometricPrompt_PromptInfo, T1 : IsBiometricPrompt_CryptoObject] BiometricPrompt::authenticate_crypto_object(Self, T0, T1) -> Unit
+pub fn BiometricPrompt::cancel_authentication(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] BiometricPrompt::cast(T) -> Self?
+pub fn BiometricPrompt::equal(Self, Self) -> Bool
+pub fn BiometricPrompt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricPrompt::hash(Self) -> Int32
+pub fn BiometricPrompt::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidxFragmentApp.IsFragment, T1 : IsBiometricPrompt_AuthenticationCallback] BiometricPrompt::new(T0, T1) -> Self
+pub fn[T0 : @AndroidxFragmentApp.IsFragment, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsBiometricPrompt_AuthenticationCallback] BiometricPrompt::new_executor_authentication_callback(T0, T1, T2) -> Self
+pub fn[T0 : @AndroidxFragmentApp.IsFragmentActivity, T1 : IsBiometricPrompt_AuthenticationCallback] BiometricPrompt::new_fragment_activity_authentication_callback(T0, T1) -> Self
+pub fn[T0 : @AndroidxFragmentApp.IsFragmentActivity, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsBiometricPrompt_AuthenticationCallback] BiometricPrompt::new_fragment_activity_executor_authentication_callback(T0, T1, T2) -> Self
+pub fn BiometricPrompt::not_equal(Self, Self) -> Bool
+pub fn BiometricPrompt::output(Self, &Logger) -> Unit
+pub fn BiometricPrompt::static_class_name() -> Bytes?
+pub fn BiometricPrompt::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricPrompt::to_repr(Self) -> @debug.Repr
+pub fn BiometricPrompt::to_string(Self) -> String
+pub impl Eq for BiometricPrompt
+pub impl Hash for BiometricPrompt
+pub impl Show for BiometricPrompt
+pub impl @debug.Debug for BiometricPrompt
+pub impl IsBiometricPrompt for BiometricPrompt
+pub impl @JavaLang.IsObject for BiometricPrompt
+pub impl @JniRuntime.JavaObject for BiometricPrompt
+
+pub struct BiometricPrompt_AuthenticationCallback(@JniRuntime.JObject)
+pub fn BiometricPrompt_AuthenticationCallback::as_biometric_prompt_authentication_callback(Self) -> Self
+pub fn BiometricPrompt_AuthenticationCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricPrompt_AuthenticationCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BiometricPrompt_AuthenticationCallback::cast(T) -> Self?
+pub fn BiometricPrompt_AuthenticationCallback::equal(Self, Self) -> Bool
+pub fn BiometricPrompt_AuthenticationCallback::from_impl(&BiometricPrompt_AuthenticationCallbackImpl) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricPrompt_AuthenticationCallback::hash(Self) -> Int32
+pub fn BiometricPrompt_AuthenticationCallback::hash_combine(Self, Hasher) -> Unit
+pub fn BiometricPrompt_AuthenticationCallback::impl_class_name() -> String
+pub fn BiometricPrompt_AuthenticationCallback::new() -> Self
+pub fn BiometricPrompt_AuthenticationCallback::not_equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.ToCharSequence] BiometricPrompt_AuthenticationCallback::on_authentication_error(Self, Int32, T) -> Unit
+pub fn BiometricPrompt_AuthenticationCallback::on_authentication_failed(Self) -> Unit
+pub fn[T : IsBiometricPrompt_AuthenticationResult] BiometricPrompt_AuthenticationCallback::on_authentication_succeeded(Self, T) -> Unit
+pub fn BiometricPrompt_AuthenticationCallback::output(Self, &Logger) -> Unit
+pub fn BiometricPrompt_AuthenticationCallback::register_impl_factory((Self) -> &BiometricPrompt_AuthenticationCallbackImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationCallback::replace_impl_factory((Self) -> &BiometricPrompt_AuthenticationCallbackImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationCallback::static_class_name() -> Bytes?
+pub fn BiometricPrompt_AuthenticationCallback::super_on_authentication_error(Self, Int32, @JavaLang.CharSequence) -> Unit raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationCallback::super_on_authentication_failed(Self) -> Unit raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationCallback::super_on_authentication_succeeded(Self, BiometricPrompt_AuthenticationResult) -> Unit raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricPrompt_AuthenticationCallback::to_repr(Self) -> @debug.Repr
+pub fn BiometricPrompt_AuthenticationCallback::to_string(Self) -> String
+pub impl Eq for BiometricPrompt_AuthenticationCallback
+pub impl Hash for BiometricPrompt_AuthenticationCallback
+pub impl Show for BiometricPrompt_AuthenticationCallback
+pub impl @debug.Debug for BiometricPrompt_AuthenticationCallback
+pub impl IsBiometricPrompt_AuthenticationCallback for BiometricPrompt_AuthenticationCallback
+pub impl @JavaLang.IsObject for BiometricPrompt_AuthenticationCallback
+pub impl @JniRuntime.JavaObject for BiometricPrompt_AuthenticationCallback
+
+pub struct BiometricPrompt_AuthenticationResult(@JniRuntime.JObject)
+pub fn BiometricPrompt_AuthenticationResult::as_biometric_prompt_authentication_result(Self) -> Self
+pub fn BiometricPrompt_AuthenticationResult::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricPrompt_AuthenticationResult::as_object(Self) -> @JavaLang.Object
+pub fn BiometricPrompt_AuthenticationResult::authentication_type(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] BiometricPrompt_AuthenticationResult::cast(T) -> Self?
+pub fn BiometricPrompt_AuthenticationResult::crypto_object(Self) -> BiometricPrompt_CryptoObject?
+pub fn BiometricPrompt_AuthenticationResult::equal(Self, Self) -> Bool
+pub fn BiometricPrompt_AuthenticationResult::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricPrompt_AuthenticationResult::hash(Self) -> Int32
+pub fn BiometricPrompt_AuthenticationResult::hash_combine(Self, Hasher) -> Unit
+pub fn BiometricPrompt_AuthenticationResult::not_equal(Self, Self) -> Bool
+pub fn BiometricPrompt_AuthenticationResult::output(Self, &Logger) -> Unit
+pub fn BiometricPrompt_AuthenticationResult::static_class_name() -> Bytes?
+pub fn BiometricPrompt_AuthenticationResult::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricPrompt_AuthenticationResult::to_repr(Self) -> @debug.Repr
+pub fn BiometricPrompt_AuthenticationResult::to_string(Self) -> String
+pub impl Eq for BiometricPrompt_AuthenticationResult
+pub impl Hash for BiometricPrompt_AuthenticationResult
+pub impl Show for BiometricPrompt_AuthenticationResult
+pub impl @debug.Debug for BiometricPrompt_AuthenticationResult
+pub impl IsBiometricPrompt_AuthenticationResult for BiometricPrompt_AuthenticationResult
+pub impl @JavaLang.IsObject for BiometricPrompt_AuthenticationResult
+pub impl @JniRuntime.JavaObject for BiometricPrompt_AuthenticationResult
+
+pub struct BiometricPrompt_CryptoObject(@JniRuntime.JObject)
+pub fn BiometricPrompt_CryptoObject::as_biometric_prompt_crypto_object(Self) -> Self
+pub fn BiometricPrompt_CryptoObject::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricPrompt_CryptoObject::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BiometricPrompt_CryptoObject::cast(T) -> Self?
+pub fn BiometricPrompt_CryptoObject::cipher(Self) -> @JavaxCrypto.Cipher?
+pub fn BiometricPrompt_CryptoObject::equal(Self, Self) -> Bool
+pub fn BiometricPrompt_CryptoObject::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricPrompt_CryptoObject::hash(Self) -> Int32
+pub fn BiometricPrompt_CryptoObject::hash_combine(Self, Hasher) -> Unit
+pub fn BiometricPrompt_CryptoObject::identity_credential(Self) -> @AndroidSecurityIdentity.IdentityCredential?
+pub fn BiometricPrompt_CryptoObject::mac(Self) -> @JavaxCrypto.Mac?
+pub fn[T : @AndroidSecurityIdentity.IsIdentityCredential] BiometricPrompt_CryptoObject::new(T) -> Self
+pub fn[T : @JavaxCrypto.IsCipher] BiometricPrompt_CryptoObject::new_cipher(T) -> Self
+pub fn[T : @JavaxCrypto.IsMac] BiometricPrompt_CryptoObject::new_mac(T) -> Self
+pub fn[T : @JavaSecurity.IsSignature] BiometricPrompt_CryptoObject::new_signature(T) -> Self
+pub fn BiometricPrompt_CryptoObject::not_equal(Self, Self) -> Bool
+pub fn BiometricPrompt_CryptoObject::output(Self, &Logger) -> Unit
+pub fn BiometricPrompt_CryptoObject::signature(Self) -> @JavaSecurity.Signature?
+pub fn BiometricPrompt_CryptoObject::static_class_name() -> Bytes?
+pub fn BiometricPrompt_CryptoObject::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricPrompt_CryptoObject::to_repr(Self) -> @debug.Repr
+pub fn BiometricPrompt_CryptoObject::to_string(Self) -> String
+pub impl Eq for BiometricPrompt_CryptoObject
+pub impl Hash for BiometricPrompt_CryptoObject
+pub impl Show for BiometricPrompt_CryptoObject
+pub impl @debug.Debug for BiometricPrompt_CryptoObject
+pub impl IsBiometricPrompt_CryptoObject for BiometricPrompt_CryptoObject
+pub impl @JavaLang.IsObject for BiometricPrompt_CryptoObject
+pub impl @JniRuntime.JavaObject for BiometricPrompt_CryptoObject
+
+pub struct BiometricPrompt_PromptInfo(@JniRuntime.JObject)
+pub fn BiometricPrompt_PromptInfo::allowed_authenticators(Self) -> Int32
+pub fn BiometricPrompt_PromptInfo::as_biometric_prompt_prompt_info(Self) -> Self
+pub fn BiometricPrompt_PromptInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricPrompt_PromptInfo::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BiometricPrompt_PromptInfo::cast(T) -> Self?
+pub fn BiometricPrompt_PromptInfo::description(Self) -> @JavaLang.CharSequence?
+pub fn BiometricPrompt_PromptInfo::equal(Self, Self) -> Bool
+pub fn BiometricPrompt_PromptInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricPrompt_PromptInfo::hash(Self) -> Int32
+pub fn BiometricPrompt_PromptInfo::hash_combine(Self, Hasher) -> Unit
+pub fn BiometricPrompt_PromptInfo::is_confirmation_required(Self) -> Bool
+pub fn BiometricPrompt_PromptInfo::is_device_credential_allowed(Self) -> Bool
+pub fn BiometricPrompt_PromptInfo::negative_button_text(Self) -> @JavaLang.CharSequence
+pub fn BiometricPrompt_PromptInfo::not_equal(Self, Self) -> Bool
+pub fn BiometricPrompt_PromptInfo::output(Self, &Logger) -> Unit
+pub fn BiometricPrompt_PromptInfo::static_class_name() -> Bytes?
+pub fn BiometricPrompt_PromptInfo::subtitle(Self) -> @JavaLang.CharSequence?
+pub fn BiometricPrompt_PromptInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricPrompt_PromptInfo::title(Self) -> @JavaLang.CharSequence
+pub fn BiometricPrompt_PromptInfo::to_repr(Self) -> @debug.Repr
+pub fn BiometricPrompt_PromptInfo::to_string(Self) -> String
+pub impl Eq for BiometricPrompt_PromptInfo
+pub impl Hash for BiometricPrompt_PromptInfo
+pub impl Show for BiometricPrompt_PromptInfo
+pub impl @debug.Debug for BiometricPrompt_PromptInfo
+pub impl IsBiometricPrompt_PromptInfo for BiometricPrompt_PromptInfo
+pub impl @JavaLang.IsObject for BiometricPrompt_PromptInfo
+pub impl @JniRuntime.JavaObject for BiometricPrompt_PromptInfo
+
+pub struct BiometricPrompt_PromptInfo_Builder(@JniRuntime.JObject)
+pub fn BiometricPrompt_PromptInfo_Builder::as_biometric_prompt_prompt_info_builder(Self) -> Self
+pub fn BiometricPrompt_PromptInfo_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricPrompt_PromptInfo_Builder::as_object(Self) -> @JavaLang.Object
+pub fn BiometricPrompt_PromptInfo_Builder::build(Self) -> BiometricPrompt_PromptInfo
+pub fn[T : @JniRuntime.JavaObject] BiometricPrompt_PromptInfo_Builder::cast(T) -> Self?
+pub fn BiometricPrompt_PromptInfo_Builder::equal(Self, Self) -> Bool
+pub fn BiometricPrompt_PromptInfo_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricPrompt_PromptInfo_Builder::hash(Self) -> Int32
+pub fn BiometricPrompt_PromptInfo_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn BiometricPrompt_PromptInfo_Builder::new() -> Self
+pub fn BiometricPrompt_PromptInfo_Builder::not_equal(Self, Self) -> Bool
+pub fn BiometricPrompt_PromptInfo_Builder::output(Self, &Logger) -> Unit
+pub fn BiometricPrompt_PromptInfo_Builder::set_allowed_authenticators(Self, Int32) -> Self
+pub fn BiometricPrompt_PromptInfo_Builder::set_confirmation_required(Self, Bool) -> Self
+pub fn[T : @JavaLang.ToCharSequence] BiometricPrompt_PromptInfo_Builder::set_description(Self, T) -> Self
+pub fn BiometricPrompt_PromptInfo_Builder::set_device_credential_allowed(Self, Bool) -> Self
+pub fn[T : @JavaLang.ToCharSequence] BiometricPrompt_PromptInfo_Builder::set_negative_button_text(Self, T) -> Self
+pub fn[T : @JavaLang.ToCharSequence] BiometricPrompt_PromptInfo_Builder::set_subtitle(Self, T) -> Self
+pub fn[T : @JavaLang.ToCharSequence] BiometricPrompt_PromptInfo_Builder::set_title(Self, T) -> Self
+pub fn BiometricPrompt_PromptInfo_Builder::static_class_name() -> Bytes?
+pub fn BiometricPrompt_PromptInfo_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricPrompt_PromptInfo_Builder::to_repr(Self) -> @debug.Repr
+pub fn BiometricPrompt_PromptInfo_Builder::to_string(Self) -> String
+pub impl Eq for BiometricPrompt_PromptInfo_Builder
+pub impl Hash for BiometricPrompt_PromptInfo_Builder
+pub impl Show for BiometricPrompt_PromptInfo_Builder
+pub impl @debug.Debug for BiometricPrompt_PromptInfo_Builder
+pub impl IsBiometricPrompt_PromptInfo_Builder for BiometricPrompt_PromptInfo_Builder
+pub impl @JavaLang.IsObject for BiometricPrompt_PromptInfo_Builder
+pub impl @JniRuntime.JavaObject for BiometricPrompt_PromptInfo_Builder
+
+pub struct BiometricViewModel(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsAutoCloseable] BiometricViewModel::add_closeable(Self, T) -> Unit
+pub fn[T : @JavaLang.IsAutoCloseable] BiometricViewModel::add_closeable_string_auto_closeable(Self, String, T) -> Unit
+pub fn BiometricViewModel::as_biometric_view_model(Self) -> Self
+pub fn BiometricViewModel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricViewModel::as_object(Self) -> @JavaLang.Object
+pub fn BiometricViewModel::as_view_model(Self) -> @AndroidxLifecycle.ViewModel
+pub fn[T : @JniRuntime.JavaObject] BiometricViewModel::cast(T) -> Self?
+pub fn BiometricViewModel::equal(Self, Self) -> Bool
+pub fn BiometricViewModel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricViewModel::get_closeable(Self, String) -> @JavaLang.AutoCloseable?
+pub fn BiometricViewModel::hash(Self) -> Int32
+pub fn BiometricViewModel::hash_combine(Self, Hasher) -> Unit
+pub fn BiometricViewModel::new() -> Self
+pub fn BiometricViewModel::not_equal(Self, Self) -> Bool
+pub fn BiometricViewModel::on_cleared(Self) -> Unit
+pub fn BiometricViewModel::output(Self, &Logger) -> Unit
+pub fn BiometricViewModel::static_class_name() -> Bytes?
+pub fn BiometricViewModel::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricViewModel::to_repr(Self) -> @debug.Repr
+pub fn BiometricViewModel::to_string(Self) -> String
+pub impl Eq for BiometricViewModel
+pub impl Hash for BiometricViewModel
+pub impl Show for BiometricViewModel
+pub impl @debug.Debug for BiometricViewModel
+pub impl IsBiometricViewModel for BiometricViewModel
+pub impl @AndroidxLifecycle.IsViewModel for BiometricViewModel
+pub impl @JavaLang.IsObject for BiometricViewModel
+pub impl @JniRuntime.JavaObject for BiometricViewModel
+
+pub struct FingerprintDialogFragment(@JniRuntime.JObject)
+pub fn FingerprintDialogFragment::activity(Self) -> @AndroidxFragmentApp.FragmentActivity?
+pub fn[T : @AndroidxActivityContextaware.IsOnContextAvailableListener] FingerprintDialogFragment::add_on_context_available_listener(Self, T) -> Unit
+pub fn FingerprintDialogFragment::allow_enter_transition_overlap(Self) -> Bool
+pub fn FingerprintDialogFragment::allow_return_transition_overlap(Self) -> Bool
+pub fn FingerprintDialogFragment::arguments(Self) -> @AndroidOs.Bundle?
+pub fn FingerprintDialogFragment::as_activity_result_caller(Self) -> @AndroidxActivityResult.ActivityResultCaller
+pub fn FingerprintDialogFragment::as_component_callbacks(Self) -> @AndroidContent.ComponentCallbacks
+pub fn FingerprintDialogFragment::as_context_aware(Self) -> @AndroidxActivityContextaware.ContextAware
+pub fn FingerprintDialogFragment::as_dialog_fragment(Self) -> @AndroidxFragmentApp.DialogFragment
+pub fn FingerprintDialogFragment::as_dialog_interface_on_cancel_listener(Self) -> @AndroidContent.DialogInterface_OnCancelListener
+pub fn FingerprintDialogFragment::as_dialog_interface_on_dismiss_listener(Self) -> @AndroidContent.DialogInterface_OnDismissListener
+pub fn FingerprintDialogFragment::as_fingerprint_dialog_fragment(Self) -> Self
+pub fn FingerprintDialogFragment::as_fragment(Self) -> @AndroidxFragmentApp.Fragment
+pub fn FingerprintDialogFragment::as_has_default_view_model_provider_factory(Self) -> @AndroidxLifecycle.HasDefaultViewModelProviderFactory
+pub fn FingerprintDialogFragment::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FingerprintDialogFragment::as_lifecycle_owner(Self) -> @AndroidxLifecycle.LifecycleOwner
+pub fn FingerprintDialogFragment::as_object(Self) -> @JavaLang.Object
+pub fn FingerprintDialogFragment::as_saved_state_registry_owner(Self) -> @AndroidxSavedstate.SavedStateRegistryOwner
+pub fn FingerprintDialogFragment::as_view_model_store_owner(Self) -> @AndroidxLifecycle.ViewModelStoreOwner
+pub fn FingerprintDialogFragment::as_view_on_create_context_menu_listener(Self) -> @AndroidView.View_OnCreateContextMenuListener
+pub fn[T : @JniRuntime.JavaObject] FingerprintDialogFragment::cast(T) -> Self?
+pub fn FingerprintDialogFragment::child_fragment_manager(Self) -> @AndroidxFragmentApp.FragmentManager
+pub fn FingerprintDialogFragment::context(Self) -> @AndroidContent.Context?
+pub fn FingerprintDialogFragment::default_view_model_creation_extras(Self) -> @AndroidxLifecycleViewmodel.CreationExtras
+pub fn FingerprintDialogFragment::default_view_model_provider_factory(Self) -> @AndroidxLifecycle.ViewModelProvider_Factory
+pub fn FingerprintDialogFragment::dialog(Self) -> @AndroidApp.Dialog?
+pub fn FingerprintDialogFragment::dismiss(Self) -> Unit
+pub fn FingerprintDialogFragment::dismiss_allowing_state_loss(Self) -> Unit
+pub fn FingerprintDialogFragment::dismiss_now(Self) -> Unit
+pub fn[T1 : @JavaIo.IsFileDescriptor, T2 : @JavaIo.IsPrintWriter] FingerprintDialogFragment::dump(Self, String, T1?, T2, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit
+pub fn FingerprintDialogFragment::enter_transition(Self) -> @JavaLang.Object?
+pub fn FingerprintDialogFragment::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] FingerprintDialogFragment::equals(Self, T?) -> Bool
+pub fn FingerprintDialogFragment::exit_transition(Self) -> @JavaLang.Object?
+pub fn FingerprintDialogFragment::fragment_manager(Self) -> @AndroidxFragmentApp.FragmentManager?
+pub fn FingerprintDialogFragment::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidOs.IsBundle] FingerprintDialogFragment::get_layout_inflater(Self, T?) -> @AndroidView.LayoutInflater
+pub fn FingerprintDialogFragment::get_string(Self, Int32) -> String
+pub fn FingerprintDialogFragment::get_string_array_object(Self, Int32, @JniRuntime.JObjectArray[@JavaLang.Object]?) -> String
+pub fn FingerprintDialogFragment::get_text(Self, Int32) -> @JavaLang.CharSequence
+pub fn FingerprintDialogFragment::has_options_menu(Self) -> Bool
+pub fn FingerprintDialogFragment::hash(Self) -> Int32
+pub fn FingerprintDialogFragment::hash_code(Self) -> Int32
+pub fn FingerprintDialogFragment::hash_combine(Self, Hasher) -> Unit
+pub fn FingerprintDialogFragment::host(Self) -> @JavaLang.Object?
+pub fn FingerprintDialogFragment::id(Self) -> Int32
+pub fn FingerprintDialogFragment::is_added(Self) -> Bool
+pub fn FingerprintDialogFragment::is_cancelable(Self) -> Bool
+pub fn FingerprintDialogFragment::is_detached(Self) -> Bool
+pub fn FingerprintDialogFragment::is_hidden(Self) -> Bool
+pub fn FingerprintDialogFragment::is_in_layout(Self) -> Bool
+pub fn FingerprintDialogFragment::is_menu_visible(Self) -> Bool
+pub fn FingerprintDialogFragment::is_removing(Self) -> Bool
+pub fn FingerprintDialogFragment::is_resumed(Self) -> Bool
+pub fn FingerprintDialogFragment::is_state_saved(Self) -> Bool
+pub fn FingerprintDialogFragment::is_visible(Self) -> Bool
+pub fn FingerprintDialogFragment::layout_inflater(Self) -> @AndroidView.LayoutInflater
+pub fn FingerprintDialogFragment::lifecycle(Self) -> @AndroidxLifecycle.Lifecycle
+pub fn FingerprintDialogFragment::loader_manager(Self) -> @AndroidxLoaderApp.LoaderManager
+pub fn FingerprintDialogFragment::new() -> Self
+pub fn FingerprintDialogFragment::not_equal(Self, Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] FingerprintDialogFragment::on_activity_created(Self, T?) -> Unit
+pub fn[T : @AndroidContent.IsIntent] FingerprintDialogFragment::on_activity_result(Self, Int32, Int32, T?) -> Unit
+pub fn[T : @AndroidApp.IsActivity] FingerprintDialogFragment::on_attach(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsContext] FingerprintDialogFragment::on_attach_context(Self, T) -> Unit
+pub fn[T : @AndroidxFragmentApp.IsFragment] FingerprintDialogFragment::on_attach_fragment(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsDialogInterface] FingerprintDialogFragment::on_cancel(Self, T) -> Unit
+pub fn[T : @AndroidContentRes.IsConfiguration] FingerprintDialogFragment::on_configuration_changed(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMenuItem] FingerprintDialogFragment::on_context_item_selected(Self, T) -> Bool
+pub fn[T : @AndroidOs.IsBundle] FingerprintDialogFragment::on_create(Self, T?) -> Unit
+pub fn FingerprintDialogFragment::on_create_animation(Self, Int32, Bool, Int32) -> @AndroidViewAnimation.Animation?
+pub fn FingerprintDialogFragment::on_create_animator(Self, Int32, Bool, Int32) -> @AndroidAnimation.Animator?
+pub fn[T0 : @AndroidView.IsContextMenu, T1 : @AndroidView.IsView, T2 : @AndroidView.IsContextMenu_ContextMenuInfo] FingerprintDialogFragment::on_create_context_menu(Self, T0, T1, T2?) -> Unit
+pub fn[T : @AndroidOs.IsBundle] FingerprintDialogFragment::on_create_dialog(Self, T?) -> @AndroidApp.Dialog
+pub fn[T0 : @AndroidView.IsMenu, T1 : @AndroidView.IsMenuInflater] FingerprintDialogFragment::on_create_options_menu(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidView.IsLayoutInflater, T1 : @AndroidView.IsViewGroup, T2 : @AndroidOs.IsBundle] FingerprintDialogFragment::on_create_view(Self, T0, T1?, T2?) -> @AndroidView.View?
+pub fn FingerprintDialogFragment::on_destroy(Self) -> Unit
+pub fn FingerprintDialogFragment::on_destroy_options_menu(Self) -> Unit
+pub fn FingerprintDialogFragment::on_destroy_view(Self) -> Unit
+pub fn FingerprintDialogFragment::on_detach(Self) -> Unit
+pub fn[T : @AndroidContent.IsDialogInterface] FingerprintDialogFragment::on_dismiss(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] FingerprintDialogFragment::on_get_layout_inflater(Self, T?) -> @AndroidView.LayoutInflater
+pub fn FingerprintDialogFragment::on_hidden_changed(Self, Bool) -> Unit
+pub fn[T0 : @AndroidApp.IsActivity, T1 : @AndroidUtil.IsAttributeSet, T2 : @AndroidOs.IsBundle] FingerprintDialogFragment::on_inflate(Self, T0, T1, T2?) -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet, T2 : @AndroidOs.IsBundle] FingerprintDialogFragment::on_inflate_context_attribute_set_bundle(Self, T0, T1, T2?) -> Unit
+pub fn FingerprintDialogFragment::on_low_memory(Self) -> Unit
+pub fn FingerprintDialogFragment::on_multi_window_mode_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsMenuItem] FingerprintDialogFragment::on_options_item_selected(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMenu] FingerprintDialogFragment::on_options_menu_closed(Self, T) -> Unit
+pub fn FingerprintDialogFragment::on_pause(Self) -> Unit
+pub fn FingerprintDialogFragment::on_picture_in_picture_mode_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsMenu] FingerprintDialogFragment::on_prepare_options_menu(Self, T) -> Unit
+pub fn FingerprintDialogFragment::on_primary_navigation_fragment_changed(Self, Bool) -> Unit
+pub fn FingerprintDialogFragment::on_request_permissions_result(Self, Int32, @JniRuntime.JObjectArray[@JavaLang.JString], @JniRuntime.JIntArray) -> Unit
+pub fn FingerprintDialogFragment::on_resume(Self) -> Unit
+pub fn[T : @AndroidOs.IsBundle] FingerprintDialogFragment::on_save_instance_state(Self, T) -> Unit
+pub fn FingerprintDialogFragment::on_start(Self) -> Unit
+pub fn FingerprintDialogFragment::on_stop(Self) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidOs.IsBundle] FingerprintDialogFragment::on_view_created(Self, T0, T1?) -> Unit
+pub fn[T : @AndroidOs.IsBundle] FingerprintDialogFragment::on_view_state_restored(Self, T?) -> Unit
+pub fn FingerprintDialogFragment::output(Self, &Logger) -> Unit
+pub fn FingerprintDialogFragment::parent_fragment(Self) -> @AndroidxFragmentApp.Fragment?
+pub fn FingerprintDialogFragment::parent_fragment_manager(Self) -> @AndroidxFragmentApp.FragmentManager
+pub fn FingerprintDialogFragment::peek_available_context(Self) -> @AndroidContent.Context?
+pub fn FingerprintDialogFragment::postpone_enter_transition(Self) -> Unit
+pub fn[T : @JavaUtilConcurrent.IsTimeUnit] FingerprintDialogFragment::postpone_enter_transition_long_time_unit(Self, Int64, T) -> Unit
+pub fn FingerprintDialogFragment::reenter_transition(Self) -> @JavaLang.Object?
+pub fn[I, O, T : @AndroidxActivityResult.IsActivityResultCallback] FingerprintDialogFragment::register_for_activity_result(Self, @AndroidxActivityResultContract.ActivityResultContract[I, O], T) -> @AndroidxActivityResult.ActivityResultLauncher[I]
+pub fn[I, O, T1 : @AndroidxActivityResult.IsActivityResultRegistry, T2 : @AndroidxActivityResult.IsActivityResultCallback] FingerprintDialogFragment::register_for_activity_result_activity_result_registry_activity_result_callback(Self, @AndroidxActivityResultContract.ActivityResultContract[I, O], T1, T2) -> @AndroidxActivityResult.ActivityResultLauncher[I]
+pub fn[T : @AndroidView.IsView] FingerprintDialogFragment::register_for_context_menu(Self, T) -> Unit
+pub fn[T : @AndroidxActivityContextaware.IsOnContextAvailableListener] FingerprintDialogFragment::remove_on_context_available_listener(Self, T) -> Unit
+pub fn FingerprintDialogFragment::request_permissions(Self, @JniRuntime.JObjectArray[@JavaLang.JString], Int32) -> Unit
+pub fn FingerprintDialogFragment::require_activity(Self) -> @AndroidxFragmentApp.FragmentActivity
+pub fn FingerprintDialogFragment::require_arguments(Self) -> @AndroidOs.Bundle
+pub fn FingerprintDialogFragment::require_component_dialog(Self) -> @AndroidxActivity.ComponentDialog
+pub fn FingerprintDialogFragment::require_context(Self) -> @AndroidContent.Context
+pub fn FingerprintDialogFragment::require_dialog(Self) -> @AndroidApp.Dialog
+pub fn FingerprintDialogFragment::require_fragment_manager(Self) -> @AndroidxFragmentApp.FragmentManager
+pub fn FingerprintDialogFragment::require_host(Self) -> @JavaLang.Object
+pub fn FingerprintDialogFragment::require_parent_fragment(Self) -> @AndroidxFragmentApp.Fragment
+pub fn FingerprintDialogFragment::require_view(Self) -> @AndroidView.View
+pub fn FingerprintDialogFragment::resources(Self) -> @AndroidContentRes.Resources
+pub fn FingerprintDialogFragment::retain_instance(Self) -> Bool
+pub fn FingerprintDialogFragment::return_transition(Self) -> @JavaLang.Object?
+pub fn FingerprintDialogFragment::saved_state_registry(Self) -> @AndroidxSavedstate.SavedStateRegistry
+pub fn FingerprintDialogFragment::set_allow_enter_transition_overlap(Self, Bool) -> Unit
+pub fn FingerprintDialogFragment::set_allow_return_transition_overlap(Self, Bool) -> Unit
+pub fn[T : @AndroidOs.IsBundle] FingerprintDialogFragment::set_arguments(Self, T?) -> Unit
+pub fn FingerprintDialogFragment::set_cancelable(Self, Bool) -> Unit
+pub fn[T : @AndroidxCoreApp.IsSharedElementCallback] FingerprintDialogFragment::set_enter_shared_element_callback(Self, T?) -> Unit
+pub fn[T : @JavaLang.IsObject] FingerprintDialogFragment::set_enter_transition(Self, T?) -> Unit
+pub fn[T : @AndroidxCoreApp.IsSharedElementCallback] FingerprintDialogFragment::set_exit_shared_element_callback(Self, T?) -> Unit
+pub fn[T : @JavaLang.IsObject] FingerprintDialogFragment::set_exit_transition(Self, T?) -> Unit
+pub fn FingerprintDialogFragment::set_has_options_menu(Self, Bool) -> Unit
+pub fn[T : @AndroidxFragmentApp.IsFragment_SavedState] FingerprintDialogFragment::set_initial_saved_state(Self, T) -> Unit
+pub fn FingerprintDialogFragment::set_menu_visibility(Self, Bool) -> Unit
+pub fn[T : @JavaLang.IsObject] FingerprintDialogFragment::set_reenter_transition(Self, T?) -> Unit
+pub fn FingerprintDialogFragment::set_retain_instance(Self, Bool) -> Unit
+pub fn[T : @JavaLang.IsObject] FingerprintDialogFragment::set_return_transition(Self, T?) -> Unit
+pub fn[T : @JavaLang.IsObject] FingerprintDialogFragment::set_shared_element_enter_transition(Self, T?) -> Unit
+pub fn[T : @JavaLang.IsObject] FingerprintDialogFragment::set_shared_element_return_transition(Self, T?) -> Unit
+pub fn FingerprintDialogFragment::set_shows_dialog(Self, Bool) -> Unit
+pub fn FingerprintDialogFragment::set_style(Self, Int32, Int32) -> Unit
+pub fn[T : @AndroidxFragmentApp.IsFragment] FingerprintDialogFragment::set_target_fragment(Self, T?, Int32) -> Unit
+pub fn FingerprintDialogFragment::set_user_visible_hint(Self, Bool) -> Unit
+pub fn[T : @AndroidApp.IsDialog] FingerprintDialogFragment::setup_dialog(Self, T, Int32) -> Unit
+pub fn FingerprintDialogFragment::shared_element_enter_transition(Self) -> @JavaLang.Object?
+pub fn FingerprintDialogFragment::shared_element_return_transition(Self) -> @JavaLang.Object?
+pub fn FingerprintDialogFragment::should_show_request_permission_rationale(Self, String) -> Bool
+pub fn[T : @AndroidxFragmentApp.IsFragmentManager] FingerprintDialogFragment::show(Self, T, String?) -> Unit
+pub fn[T : @AndroidxFragmentApp.IsFragmentTransaction] FingerprintDialogFragment::show_fragment_transaction_string(Self, T, String?) -> Int32
+pub fn[T : @AndroidxFragmentApp.IsFragmentManager] FingerprintDialogFragment::show_now(Self, T, String?) -> Unit
+pub fn FingerprintDialogFragment::shows_dialog(Self) -> Bool
+pub fn[T : @AndroidContent.IsIntent] FingerprintDialogFragment::start_activity(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] FingerprintDialogFragment::start_activity_bundle(Self, T0, T1?) -> Unit
+pub fn[T : @AndroidContent.IsIntent] FingerprintDialogFragment::start_activity_for_result(Self, T, Int32) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] FingerprintDialogFragment::start_activity_for_result_bundle(Self, T0, Int32, T2?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntentSender, T2 : @AndroidContent.IsIntent, T6 : @AndroidOs.IsBundle] FingerprintDialogFragment::start_intent_sender_for_result(Self, T0, Int32, T2?, Int32, Int32, Int32, T6?) -> Unit raise @JniRuntime.JniError
+pub fn FingerprintDialogFragment::start_postponed_enter_transition(Self) -> Unit
+pub fn FingerprintDialogFragment::static_class_name() -> Bytes?
+pub fn FingerprintDialogFragment::tag(Self) -> String?
+pub fn FingerprintDialogFragment::tap(Self, (Self) -> Unit) -> Self
+pub fn FingerprintDialogFragment::target_fragment(Self) -> @AndroidxFragmentApp.Fragment?
+pub fn FingerprintDialogFragment::target_request_code(Self) -> Int32
+pub fn FingerprintDialogFragment::theme(Self) -> Int32
+pub fn FingerprintDialogFragment::to_repr(Self) -> @debug.Repr
+pub fn FingerprintDialogFragment::to_string(Self) -> String
+pub fn FingerprintDialogFragment::to_string_(Self) -> String
+pub fn[T : @AndroidView.IsView] FingerprintDialogFragment::unregister_for_context_menu(Self, T) -> Unit
+pub fn FingerprintDialogFragment::user_visible_hint(Self) -> Bool
+pub fn FingerprintDialogFragment::view(Self) -> @AndroidView.View?
+pub fn FingerprintDialogFragment::view_lifecycle_owner(Self) -> @AndroidxLifecycle.LifecycleOwner
+pub fn FingerprintDialogFragment::view_lifecycle_owner_live_data(Self) -> @AndroidxLifecycle.LiveData[@AndroidxLifecycle.LifecycleOwner]
+pub fn FingerprintDialogFragment::view_model_store(Self) -> @AndroidxLifecycle.ViewModelStore
+pub impl Eq for FingerprintDialogFragment
+pub impl Hash for FingerprintDialogFragment
+pub impl Show for FingerprintDialogFragment
+pub impl @debug.Debug for FingerprintDialogFragment
+pub impl @AndroidContent.IsComponentCallbacks for FingerprintDialogFragment
+pub impl @AndroidContent.IsDialogInterface_OnCancelListener for FingerprintDialogFragment
+pub impl @AndroidContent.IsDialogInterface_OnDismissListener for FingerprintDialogFragment
+pub impl @AndroidView.IsView_OnCreateContextMenuListener for FingerprintDialogFragment
+pub impl @AndroidxActivityContextaware.IsContextAware for FingerprintDialogFragment
+pub impl @AndroidxActivityResult.IsActivityResultCaller for FingerprintDialogFragment
+pub impl IsFingerprintDialogFragment for FingerprintDialogFragment
+pub impl @AndroidxFragmentApp.IsDialogFragment for FingerprintDialogFragment
+pub impl @AndroidxFragmentApp.IsFragment for FingerprintDialogFragment
+pub impl @AndroidxLifecycle.IsHasDefaultViewModelProviderFactory for FingerprintDialogFragment
+pub impl @AndroidxLifecycle.IsLifecycleOwner for FingerprintDialogFragment
+pub impl @AndroidxLifecycle.IsViewModelStoreOwner for FingerprintDialogFragment
+pub impl @AndroidxSavedstate.IsSavedStateRegistryOwner for FingerprintDialogFragment
+pub impl @JavaLang.IsObject for FingerprintDialogFragment
+pub impl @JniRuntime.JavaObject for FingerprintDialogFragment
+
+// Type aliases
+
+// Traits
+pub(open) trait BiometricPrompt_AuthenticationCallbackImpl {
+  fn on_authentication_error(Self, BiometricPrompt_AuthenticationCallback, Int32, @JavaLang.CharSequence) -> Unit raise = _
+  fn on_authentication_succeeded(Self, BiometricPrompt_AuthenticationCallback, BiometricPrompt_AuthenticationResult) -> Unit raise = _
+  fn on_authentication_failed(Self, BiometricPrompt_AuthenticationCallback) -> Unit raise = _
+}
+
+pub(open) trait IsBiometricFragment {
+  fn as_biometric_fragment(Self) -> BiometricFragment
+}
+
+pub(open) trait IsBiometricManager {
+  fn as_biometric_manager(Self) -> BiometricManager
+}
+
+pub(open) trait IsBiometricManager_Authenticators {
+  fn as_biometric_manager_authenticators(Self) -> BiometricManager_Authenticators
+}
+
+pub(open) trait IsBiometricPrompt {
+  fn as_biometric_prompt(Self) -> BiometricPrompt
+}
+
+pub(open) trait IsBiometricPrompt_AuthenticationCallback {
+  fn as_biometric_prompt_authentication_callback(Self) -> BiometricPrompt_AuthenticationCallback
+}
+
+pub(open) trait IsBiometricPrompt_AuthenticationResult {
+  fn as_biometric_prompt_authentication_result(Self) -> BiometricPrompt_AuthenticationResult
+}
+
+pub(open) trait IsBiometricPrompt_CryptoObject {
+  fn as_biometric_prompt_crypto_object(Self) -> BiometricPrompt_CryptoObject
+}
+
+pub(open) trait IsBiometricPrompt_PromptInfo {
+  fn as_biometric_prompt_prompt_info(Self) -> BiometricPrompt_PromptInfo
+}
+
+pub(open) trait IsBiometricPrompt_PromptInfo_Builder {
+  fn as_biometric_prompt_prompt_info_builder(Self) -> BiometricPrompt_PromptInfo_Builder
+}
+
+pub(open) trait IsBiometricViewModel {
+  fn as_biometric_view_model(Self) -> BiometricViewModel
+}
+
+pub(open) trait IsFingerprintDialogFragment {
+  fn as_fingerprint_dialog_fragment(Self) -> FingerprintDialogFragment
+}

@@ -1,0 +1,1145 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxViewpager2Widget"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidCredentials",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/AndroidView",
+  "opraying/jni/AndroidViewAccessibility",
+  "opraying/jni/AndroidViewAutofill",
+  "opraying/jni/AndroidViewContentcapture",
+  "opraying/jni/AndroidViewDisplayhash",
+  "opraying/jni/AndroidViewTranslation",
+  "opraying/jni/AndroidWindow",
+  "opraying/jni/AndroidxCoreView",
+  "opraying/jni/AndroidxRecyclerviewWidget",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaLangAnnotation",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const ViewPager2_OFFSCREEN_PAGE_LIMIT_DEFAULT : Int32 = -1
+
+pub const ViewPager2_ORIENTATION_HORIZONTAL : Int32 = 0
+
+pub const ViewPager2_ORIENTATION_VERTICAL : Int32 = 1
+
+pub const ViewPager2_SCROLL_STATE_DRAGGING : Int32 = 1
+
+pub const ViewPager2_SCROLL_STATE_IDLE : Int32 = 0
+
+pub const ViewPager2_SCROLL_STATE_SETTLING : Int32 = 2
+
+// Errors
+
+// Types and methods
+pub struct CompositePageTransformer(@JniRuntime.JObject)
+pub fn[T : IsViewPager2_PageTransformer] CompositePageTransformer::add_transformer(Self, T) -> Unit
+pub fn CompositePageTransformer::as_composite_page_transformer(Self) -> Self
+pub fn CompositePageTransformer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CompositePageTransformer::as_object(Self) -> @JavaLang.Object
+pub fn CompositePageTransformer::as_view_pager2_page_transformer(Self) -> ViewPager2_PageTransformer
+pub fn[T : @JniRuntime.JavaObject] CompositePageTransformer::cast(T) -> Self?
+pub fn CompositePageTransformer::equal(Self, Self) -> Bool
+pub fn CompositePageTransformer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CompositePageTransformer::hash(Self) -> Int32
+pub fn CompositePageTransformer::hash_combine(Self, Hasher) -> Unit
+pub fn CompositePageTransformer::new() -> Self
+pub fn CompositePageTransformer::not_equal(Self, Self) -> Bool
+pub fn CompositePageTransformer::output(Self, &Logger) -> Unit
+pub fn[T : IsViewPager2_PageTransformer] CompositePageTransformer::remove_transformer(Self, T) -> Unit
+pub fn CompositePageTransformer::static_class_name() -> Bytes?
+pub fn CompositePageTransformer::tap(Self, (Self) -> Unit) -> Self
+pub fn CompositePageTransformer::to_repr(Self) -> @debug.Repr
+pub fn CompositePageTransformer::to_string(Self) -> String
+pub fn[T : @AndroidView.IsView] CompositePageTransformer::transform_page(Self, T, Float) -> Unit
+pub impl Eq for CompositePageTransformer
+pub impl Hash for CompositePageTransformer
+pub impl Show for CompositePageTransformer
+pub impl @debug.Debug for CompositePageTransformer
+pub impl IsCompositePageTransformer for CompositePageTransformer
+pub impl IsViewPager2_PageTransformer for CompositePageTransformer
+pub impl @JavaLang.IsObject for CompositePageTransformer
+pub impl @JniRuntime.JavaObject for CompositePageTransformer
+
+pub struct MarginPageTransformer(@JniRuntime.JObject)
+pub fn MarginPageTransformer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MarginPageTransformer::as_margin_page_transformer(Self) -> Self
+pub fn MarginPageTransformer::as_object(Self) -> @JavaLang.Object
+pub fn MarginPageTransformer::as_view_pager2_page_transformer(Self) -> ViewPager2_PageTransformer
+pub fn[T : @JniRuntime.JavaObject] MarginPageTransformer::cast(T) -> Self?
+pub fn MarginPageTransformer::equal(Self, Self) -> Bool
+pub fn MarginPageTransformer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MarginPageTransformer::hash(Self) -> Int32
+pub fn MarginPageTransformer::hash_combine(Self, Hasher) -> Unit
+pub fn MarginPageTransformer::new(Int32) -> Self
+pub fn MarginPageTransformer::not_equal(Self, Self) -> Bool
+pub fn MarginPageTransformer::output(Self, &Logger) -> Unit
+pub fn MarginPageTransformer::static_class_name() -> Bytes?
+pub fn MarginPageTransformer::tap(Self, (Self) -> Unit) -> Self
+pub fn MarginPageTransformer::to_repr(Self) -> @debug.Repr
+pub fn MarginPageTransformer::to_string(Self) -> String
+pub fn[T : @AndroidView.IsView] MarginPageTransformer::transform_page(Self, T, Float) -> Unit
+pub impl Eq for MarginPageTransformer
+pub impl Hash for MarginPageTransformer
+pub impl Show for MarginPageTransformer
+pub impl @debug.Debug for MarginPageTransformer
+pub impl IsMarginPageTransformer for MarginPageTransformer
+pub impl IsViewPager2_PageTransformer for MarginPageTransformer
+pub impl @JavaLang.IsObject for MarginPageTransformer
+pub impl @JniRuntime.JavaObject for MarginPageTransformer
+
+pub struct ViewPager2(@JniRuntime.JObject)
+pub fn ViewPager2::accessibility_class_name(Self) -> @JavaLang.CharSequence?
+pub fn ViewPager2::accessibility_delegate(Self) -> @AndroidView.View_AccessibilityDelegate? raise @JniRuntime.JniError
+pub fn ViewPager2::accessibility_live_region(Self) -> Int32
+pub fn ViewPager2::accessibility_pane_title(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn ViewPager2::accessibility_traversal_after(Self) -> Int32
+pub fn ViewPager2::accessibility_traversal_before(Self) -> Int32
+pub fn ViewPager2::adapter(Self) -> @AndroidxRecyclerviewWidget.RecyclerView_Adapter[@JniRuntime.JObject]?
+pub fn[T : @JavaUtil.IsArrayList] ViewPager2::add_children_for_accessibility(Self, T) -> Unit
+pub fn[T : @JavaUtil.IsArrayList] ViewPager2::add_focusables(Self, T, Int32) -> Unit
+pub fn[T : @JavaUtil.IsArrayList] ViewPager2::add_focusables_int(Self, T, Int32, Int32) -> Unit
+pub fn[T : @AndroidxRecyclerviewWidget.IsRecyclerView_ItemDecoration] ViewPager2::add_item_decoration(Self, T) -> Unit
+pub fn[T : @AndroidxRecyclerviewWidget.IsRecyclerView_ItemDecoration] ViewPager2::add_item_decoration_int(Self, T, Int32) -> Unit
+pub fn[T : @JavaUtil.IsCollection] ViewPager2::add_keyboard_navigation_clusters(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsView_OnAttachStateChangeListener] ViewPager2::add_on_attach_state_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLayoutChangeListener] ViewPager2::add_on_layout_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnUnhandledKeyEventListener] ViewPager2::add_on_unhandled_key_event_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::add_states_from_children(Self) -> Bool
+pub fn[T : @JavaUtil.IsArrayList] ViewPager2::add_touchables(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] ViewPager2::add_view(Self, T) -> Unit
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] ViewPager2::add_view_in_layout(Self, T0, Int32, T2) -> Bool
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] ViewPager2::add_view_in_layout_bool(Self, T0, Int32, T2, Bool) -> Bool
+pub fn[T : @AndroidView.IsView] ViewPager2::add_view_int(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] ViewPager2::add_view_int_int(Self, T, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] ViewPager2::add_view_int_layout_params(Self, T0, Int32, T2) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] ViewPager2::add_view_layout_params(Self, T0, T1) -> Unit
+pub fn ViewPager2::allowed_handwriting_delegate_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn ViewPager2::allowed_handwriting_delegator_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn ViewPager2::alpha(Self) -> Float
+pub fn ViewPager2::animate(Self) -> @AndroidView.ViewPropertyAnimator?
+pub fn ViewPager2::animation_matrix(Self) -> @AndroidGraphics.Matrix? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.ToCharSequence] ViewPager2::announce_for_accessibility(Self, T) -> Unit
+pub fn ViewPager2::application_window_token(Self) -> @AndroidOs.IBinder?
+pub fn ViewPager2::as_accessibility_event_source(Self) -> @AndroidViewAccessibility.AccessibilityEventSource
+pub fn ViewPager2::as_drawable_callback(Self) -> @AndroidGraphicsDrawable.Drawable_Callback
+pub fn ViewPager2::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ViewPager2::as_key_event_callback(Self) -> @AndroidView.KeyEvent_Callback
+pub fn ViewPager2::as_object(Self) -> @JavaLang.Object
+pub fn ViewPager2::as_view(Self) -> @AndroidView.View
+pub fn ViewPager2::as_view_group(Self) -> @AndroidView.ViewGroup
+pub fn ViewPager2::as_view_manager(Self) -> @AndroidView.ViewManager
+pub fn ViewPager2::as_view_pager2(Self) -> Self
+pub fn ViewPager2::as_view_parent(Self) -> @AndroidView.ViewParent
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] ViewPager2::attach_layout_animation_parameters(Self, T0, T1, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] ViewPager2::attach_view_to_parent(Self, T0, Int32, T2) -> Unit
+pub fn ViewPager2::attribute_source_resource_map(Self) -> @JavaUtil.Map[@JavaLang.Integer, @JavaLang.Integer] raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsSparseArray] ViewPager2::autofill(Self, T) -> Unit
+pub fn[T : @AndroidViewAutofill.IsAutofillValue] ViewPager2::autofill_autofill_value(Self, T) -> Unit
+pub fn ViewPager2::autofill_hints(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn ViewPager2::autofill_id(Self) -> @AndroidViewAutofill.AutofillId?
+pub fn ViewPager2::autofill_type(Self) -> Int32
+pub fn ViewPager2::autofill_value(Self) -> @AndroidViewAutofill.AutofillValue?
+pub fn ViewPager2::awaken_scroll_bars(Self) -> Bool
+pub fn ViewPager2::awaken_scroll_bars_int(Self, Int32) -> Bool
+pub fn ViewPager2::awaken_scroll_bars_int_bool(Self, Int32, Bool) -> Bool
+pub fn ViewPager2::background(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn ViewPager2::background_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn ViewPager2::background_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ViewPager2::background_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn ViewPager2::baseline(Self) -> Int32
+pub fn ViewPager2::begin_fake_drag(Self) -> Bool
+pub fn ViewPager2::bottom(Self) -> Int32
+pub fn ViewPager2::bottom_fading_edge_strength(Self) -> Float
+pub fn ViewPager2::bottom_padding_offset(Self) -> Int32
+pub fn[T : @AndroidView.IsView] ViewPager2::bring_child_to_front(Self, T) -> Unit
+pub fn ViewPager2::bring_to_front(Self) -> Unit
+pub fn ViewPager2::build_drawing_cache(Self) -> Unit
+pub fn ViewPager2::build_drawing_cache_bool(Self, Bool) -> Unit
+pub fn ViewPager2::build_layer(Self) -> Unit
+pub fn ViewPager2::call_on_click(Self) -> Bool
+pub fn ViewPager2::camera_distance(Self) -> Float
+pub fn ViewPager2::can_animate(Self) -> Bool
+pub fn ViewPager2::can_resolve_layout_direction(Self) -> Bool
+pub fn ViewPager2::can_resolve_text_alignment(Self) -> Bool
+pub fn ViewPager2::can_resolve_text_direction(Self) -> Bool
+pub fn ViewPager2::can_scroll_horizontally(Self, Int32) -> Bool
+pub fn ViewPager2::can_scroll_vertically(Self, Int32) -> Bool
+pub fn ViewPager2::cancel_drag_and_drop(Self) -> Unit
+pub fn ViewPager2::cancel_long_press(Self) -> Unit
+pub fn ViewPager2::cancel_pending_input_events(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] ViewPager2::cast(T) -> Self?
+pub fn[T : @AndroidView.IsView] ViewPager2::check_input_connection_proxy(Self, T) -> Bool
+pub fn[T : @AndroidView.IsViewGroup_LayoutParams] ViewPager2::check_layout_params(Self, T) -> Bool
+pub fn ViewPager2::child_count(Self) -> Int32
+pub fn[T : @AndroidView.IsView] ViewPager2::child_drawable_state_changed(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] ViewPager2::child_has_transient_state_changed(Self, T, Bool) -> Unit
+pub fn[T : @AndroidView.IsView] ViewPager2::cleanup_layout_state(Self, T) -> Unit
+pub fn ViewPager2::clear_animation(Self) -> Unit
+pub fn[T : @AndroidView.IsView] ViewPager2::clear_child_focus(Self, T) -> Unit
+pub fn ViewPager2::clear_disappearing_children(Self) -> Unit
+pub fn ViewPager2::clear_focus(Self) -> Unit
+pub fn ViewPager2::clear_pending_credential_request(Self) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::clear_view_translation_callback(Self) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::clip_bounds(Self) -> @AndroidGraphics.Rect?
+pub fn ViewPager2::clip_children(Self) -> Bool
+pub fn ViewPager2::clip_to_outline(Self) -> Bool
+pub fn ViewPager2::clip_to_padding(Self) -> Bool
+pub fn ViewPager2::compute_horizontal_scroll_extent(Self) -> Int32
+pub fn ViewPager2::compute_horizontal_scroll_offset(Self) -> Int32
+pub fn ViewPager2::compute_horizontal_scroll_range(Self) -> Int32
+pub fn ViewPager2::compute_scroll(Self) -> Unit
+pub fn[T0 : @AndroidView.IsWindowInsets, T1 : @AndroidGraphics.IsRect] ViewPager2::compute_system_window_insets(Self, T0, T1) -> @AndroidView.WindowInsets?
+pub fn ViewPager2::compute_vertical_scroll_extent(Self) -> Int32
+pub fn ViewPager2::compute_vertical_scroll_offset(Self) -> Int32
+pub fn ViewPager2::compute_vertical_scroll_range(Self) -> Int32
+pub fn ViewPager2::content_capture_session(Self) -> @AndroidViewContentcapture.ContentCaptureSession? raise @JniRuntime.JniError
+pub fn ViewPager2::content_description(Self) -> @JavaLang.CharSequence?
+pub fn ViewPager2::content_sensitivity(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ViewPager2::context(Self) -> @AndroidContent.Context
+pub fn ViewPager2::context_menu_info(Self) -> @AndroidView.ContextMenu_ContextMenuInfo?
+pub fn[T : @AndroidView.IsContextMenu] ViewPager2::create_context_menu(Self, T) -> Unit
+pub fn ViewPager2::current_item(Self) -> Int32
+pub fn ViewPager2::debug(Self, Int32) -> Unit
+pub fn ViewPager2::default_focus_highlight_enabled(Self) -> Bool
+pub fn ViewPager2::descendant_focusability(Self) -> Int32
+pub fn ViewPager2::destroy_drawing_cache(Self) -> Unit
+pub fn ViewPager2::detach_all_views_from_parent(Self) -> Unit
+pub fn[T : @AndroidView.IsView] ViewPager2::detach_view_from_parent(Self, T) -> Unit
+pub fn ViewPager2::detach_view_from_parent_int(Self, Int32) -> Unit
+pub fn ViewPager2::detach_views_from_parent(Self, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsWindowInsets] ViewPager2::dispatch_apply_window_insets(Self, T) -> @AndroidView.WindowInsets?
+pub fn[T : @AndroidView.IsMotionEvent] ViewPager2::dispatch_captured_pointer_event(Self, T) -> Bool
+pub fn[T : @AndroidContentRes.IsConfiguration] ViewPager2::dispatch_configuration_changed(Self, T) -> Unit
+pub fn[T0 : @JavaUtil.IsMap, T2 : @AndroidViewTranslation.IsTranslationCapability, T3 : @JavaUtil.IsList] ViewPager2::dispatch_create_view_translation_request(Self, T0, @JniRuntime.JIntArray, T2?, T3) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::dispatch_display_hint(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsDragEvent] ViewPager2::dispatch_drag_event(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsCanvas] ViewPager2::dispatch_draw(Self, T) -> Unit
+pub fn ViewPager2::dispatch_drawable_hotspot_changed(Self, Float, Float) -> Unit
+pub fn ViewPager2::dispatch_finish_temporary_detach(Self) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] ViewPager2::dispatch_freeze_self_only(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ViewPager2::dispatch_generic_focused_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ViewPager2::dispatch_generic_motion_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ViewPager2::dispatch_generic_pointer_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ViewPager2::dispatch_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ViewPager2::dispatch_key_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ViewPager2::dispatch_key_event_pre_ime(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ViewPager2::dispatch_key_shortcut_event(Self, T) -> Bool
+pub fn ViewPager2::dispatch_nested_fling(Self, Float, Float, Bool) -> Bool
+pub fn ViewPager2::dispatch_nested_pre_fling(Self, Float, Float) -> Bool
+pub fn[T : @AndroidOs.IsBundle] ViewPager2::dispatch_nested_pre_perform_accessibility_action(Self, Int32, T?) -> Bool
+pub fn ViewPager2::dispatch_nested_pre_scroll(Self, Int32, Int32, @JniRuntime.JIntArray?, @JniRuntime.JIntArray?) -> Bool
+pub fn ViewPager2::dispatch_nested_scroll(Self, Int32, Int32, Int32, Int32, @JniRuntime.JIntArray?) -> Bool
+pub fn ViewPager2::dispatch_pointer_capture_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] ViewPager2::dispatch_provide_autofill_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] ViewPager2::dispatch_provide_structure(Self, T) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] ViewPager2::dispatch_restore_instance_state(Self, T) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] ViewPager2::dispatch_save_instance_state(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint, T2 : @JavaUtilFunction.IsConsumer] ViewPager2::dispatch_scroll_capture_search(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::dispatch_set_activated(Self, Bool) -> Unit
+pub fn ViewPager2::dispatch_set_pressed(Self, Bool) -> Unit
+pub fn ViewPager2::dispatch_set_selected(Self, Bool) -> Unit
+pub fn ViewPager2::dispatch_start_temporary_detach(Self) -> Unit
+pub fn ViewPager2::dispatch_system_ui_visibility_changed(Self, Int32) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] ViewPager2::dispatch_thaw_self_only(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ViewPager2::dispatch_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ViewPager2::dispatch_trackball_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] ViewPager2::dispatch_unhandled_move(Self, T, Int32) -> Bool
+pub fn[T : @AndroidView.IsView] ViewPager2::dispatch_visibility_changed(Self, T, Int32) -> Unit
+pub fn ViewPager2::dispatch_window_focus_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsWindowInsetsAnimation] ViewPager2::dispatch_window_insets_animation_end(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsWindowInsetsAnimation] ViewPager2::dispatch_window_insets_animation_prepare(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsWindowInsets, T1 : @JavaUtil.IsList] ViewPager2::dispatch_window_insets_animation_progress(Self, T0, T1) -> @AndroidView.WindowInsets raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsWindowInsetsAnimation, T1 : @AndroidView.IsWindowInsetsAnimation_Bounds] ViewPager2::dispatch_window_insets_animation_start(Self, T0, T1) -> @AndroidView.WindowInsetsAnimation_Bounds raise @JniRuntime.JniError
+pub fn ViewPager2::dispatch_window_system_ui_visiblity_changed(Self, Int32) -> Unit
+pub fn ViewPager2::dispatch_window_visibility_changed(Self, Int32) -> Unit
+pub fn ViewPager2::display(Self) -> @AndroidView.Display?
+pub fn[T : @AndroidGraphics.IsCanvas] ViewPager2::draw(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidView.IsView] ViewPager2::draw_child(Self, T0, T1, Int64) -> Bool
+pub fn ViewPager2::drawable_hotspot_changed(Self, Float, Float) -> Unit
+pub fn ViewPager2::drawable_state(Self) -> @JniRuntime.JIntArray?
+pub fn ViewPager2::drawable_state_changed(Self) -> Unit
+pub fn ViewPager2::drawing_cache(Self) -> @AndroidGraphics.Bitmap?
+pub fn ViewPager2::drawing_cache_background_color(Self) -> Int32
+pub fn ViewPager2::drawing_cache_quality(Self) -> Int32
+pub fn ViewPager2::drawing_time(Self) -> Int64
+pub fn ViewPager2::elevation(Self) -> Float
+pub fn ViewPager2::end_fake_drag(Self) -> Bool
+pub fn[T : @AndroidView.IsView] ViewPager2::end_view_transition(Self, T) -> Unit
+pub fn ViewPager2::equal(Self, Self) -> Bool
+pub fn ViewPager2::explicit_style(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ViewPager2::fake_drag_by(Self, Float) -> Bool
+pub fn ViewPager2::filter_touches_when_obscured(Self) -> Bool
+pub fn ViewPager2::find_focus(Self) -> @AndroidView.View?
+pub fn ViewPager2::find_on_back_invoked_dispatcher(Self) -> @AndroidWindow.OnBackInvokedDispatcher? raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] ViewPager2::find_on_back_invoked_dispatcher_for_child(Self, T0, T1) -> @AndroidWindow.OnBackInvokedDispatcher? raise @JniRuntime.JniError
+pub fn ViewPager2::find_view_by_id(Self, Int32) -> @AndroidView.View?
+pub fn[W : @JavaLang.IsObject] ViewPager2::find_view_with_tag(Self, W) -> @AndroidView.View?
+pub fn[T0 : @JavaUtil.IsArrayList, T1 : @JavaLang.ToCharSequence] ViewPager2::find_views_with_text(Self, T0, T1, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] ViewPager2::fit_system_windows(Self, T) -> Bool
+pub fn ViewPager2::fits_system_windows(Self) -> Bool
+pub fn ViewPager2::focus_search(Self, Int32) -> @AndroidView.View?
+pub fn[T : @AndroidView.IsView] ViewPager2::focus_search_view_int(Self, T, Int32) -> @AndroidView.View?
+pub fn ViewPager2::focusable(Self) -> Int32
+pub fn[T : @AndroidView.IsView] ViewPager2::focusable_view_available(Self, T) -> Unit
+pub fn ViewPager2::focused_child(Self) -> @AndroidView.View?
+pub fn ViewPager2::force_has_overlapping_rendering(Self, Bool) -> Unit
+pub fn ViewPager2::force_layout(Self) -> Unit
+pub fn ViewPager2::foreground(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn ViewPager2::foreground_gravity(Self) -> Int32
+pub fn ViewPager2::foreground_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn ViewPager2::foreground_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ViewPager2::foreground_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn ViewPager2::frame_content_velocity(Self) -> Float raise @JniRuntime.JniError
+pub fn ViewPager2::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidGraphics.IsRegion] ViewPager2::gather_transparent_region(Self, T) -> Bool
+pub fn ViewPager2::generate_default_layout_params(Self) -> @AndroidView.ViewGroup_LayoutParams?
+pub fn[T1 : @AndroidGraphics.IsRect, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidViewDisplayhash.IsDisplayHashResultCallback] ViewPager2::generate_display_hash(Self, String, T1?, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsAttributeSet] ViewPager2::generate_layout_params(Self, T) -> @AndroidView.ViewGroup_LayoutParams?
+pub fn[T : @AndroidView.IsViewGroup_LayoutParams] ViewPager2::generate_layout_params_layout_params(Self, T) -> @AndroidView.ViewGroup_LayoutParams?
+pub fn ViewPager2::get_attribute_resolution_stack(Self, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn ViewPager2::get_child_at(Self, Int32) -> @AndroidView.View?
+pub fn ViewPager2::get_child_drawing_order(Self, Int32, Int32) -> Int32
+pub fn ViewPager2::get_child_drawing_order_ret_int(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect, T2 : @AndroidGraphics.IsPoint] ViewPager2::get_child_visible_rect(Self, T0, T1, T2) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] ViewPager2::get_clip_bounds(Self, T) -> Bool
+pub fn ViewPager2::get_drawing_cache(Self, Bool) -> @AndroidGraphics.Bitmap?
+pub fn[T : @AndroidGraphics.IsRect] ViewPager2::get_drawing_rect(Self, T) -> Unit
+pub fn ViewPager2::get_focusables(Self, Int32) -> @JavaUtil.ArrayList[@AndroidView.View]?
+pub fn[T : @AndroidGraphics.IsRect] ViewPager2::get_focused_rect(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] ViewPager2::get_global_visible_rect(Self, T) -> Bool
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint] ViewPager2::get_global_visible_rect_point(Self, T0, T1) -> Bool
+pub fn ViewPager2::get_has_overlapping_rendering(Self) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] ViewPager2::get_hit_rect(Self, T) -> Unit
+pub fn ViewPager2::get_item_decoration_at(Self, Int32) -> @AndroidxRecyclerviewWidget.RecyclerView_ItemDecoration
+pub fn[T : @AndroidGraphics.IsRect] ViewPager2::get_local_visible_rect(Self, T) -> Bool
+pub fn ViewPager2::get_location_in_surface(Self, @JniRuntime.JIntArray) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::get_location_in_window(Self, @JniRuntime.JIntArray) -> Unit
+pub fn ViewPager2::get_location_on_screen(Self, @JniRuntime.JIntArray) -> Unit
+pub fn ViewPager2::get_tag(Self, Int32) -> @JavaLang.Object?
+pub fn[T : @AndroidGraphics.IsRect] ViewPager2::get_window_visible_display_frame(Self, T) -> Unit
+pub fn ViewPager2::handler(Self) -> @AndroidOs.Handler?
+pub fn ViewPager2::handwriting_bounds_offset_bottom(Self) -> Float raise @JniRuntime.JniError
+pub fn ViewPager2::handwriting_bounds_offset_left(Self) -> Float raise @JniRuntime.JniError
+pub fn ViewPager2::handwriting_bounds_offset_right(Self) -> Float raise @JniRuntime.JniError
+pub fn ViewPager2::handwriting_bounds_offset_top(Self) -> Float raise @JniRuntime.JniError
+pub fn ViewPager2::handwriting_delegate_flags(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ViewPager2::handwriting_delegator_callback(Self) -> @JavaLang.Runnable? raise @JniRuntime.JniError
+pub fn ViewPager2::has_explicit_focusable(Self) -> Bool
+pub fn ViewPager2::has_focus(Self) -> Bool
+pub fn ViewPager2::has_focusable(Self) -> Bool
+pub fn ViewPager2::has_nested_scrolling_parent(Self) -> Bool
+pub fn ViewPager2::has_on_click_listeners(Self) -> Bool
+pub fn ViewPager2::has_on_long_click_listeners(Self) -> Bool raise @JniRuntime.JniError
+pub fn ViewPager2::has_overlapping_rendering(Self) -> Bool
+pub fn ViewPager2::has_pointer_capture(Self) -> Bool
+pub fn ViewPager2::has_transient_state(Self) -> Bool
+pub fn ViewPager2::has_window_focus(Self) -> Bool
+pub fn ViewPager2::hash(Self) -> Int32
+pub fn ViewPager2::hash_combine(Self, Hasher) -> Unit
+pub fn ViewPager2::height(Self) -> Int32
+pub fn ViewPager2::horizontal_fading_edge_length(Self) -> Int32
+pub fn ViewPager2::horizontal_scrollbar_height(Self) -> Int32
+pub fn ViewPager2::horizontal_scrollbar_thumb_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn ViewPager2::horizontal_scrollbar_track_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn ViewPager2::id(Self) -> Int32
+pub fn ViewPager2::important_for_accessibility(Self) -> Int32
+pub fn ViewPager2::important_for_autofill(Self) -> Int32
+pub fn ViewPager2::important_for_content_capture(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView] ViewPager2::index_of_child(Self, T) -> Int32
+pub fn ViewPager2::invalidate(Self) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] ViewPager2::invalidate_child(Self, T0, T1) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] ViewPager2::invalidate_child_in_parent(Self, @JniRuntime.JIntArray, T) -> @AndroidView.ViewParent?
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ViewPager2::invalidate_drawable(Self, T) -> Unit
+pub fn ViewPager2::invalidate_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ViewPager2::invalidate_item_decorations(Self) -> Unit
+pub fn ViewPager2::invalidate_outline(Self) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] ViewPager2::invalidate_rect(Self, T) -> Unit
+pub fn ViewPager2::is_accessibility_data_sensitive(Self) -> Bool raise @JniRuntime.JniError
+pub fn ViewPager2::is_accessibility_focused(Self) -> Bool
+pub fn ViewPager2::is_accessibility_heading(Self) -> Bool raise @JniRuntime.JniError
+pub fn ViewPager2::is_activated(Self) -> Bool
+pub fn ViewPager2::is_always_drawn_with_cache_enabled(Self) -> Bool
+pub fn ViewPager2::is_animation_cache_enabled(Self) -> Bool
+pub fn ViewPager2::is_attached_to_window(Self) -> Bool
+pub fn ViewPager2::is_auto_handwriting_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn ViewPager2::is_children_drawing_order_enabled(Self) -> Bool
+pub fn ViewPager2::is_children_drawn_with_cache_enabled(Self) -> Bool
+pub fn ViewPager2::is_clickable(Self) -> Bool
+pub fn ViewPager2::is_content_sensitive(Self) -> Bool raise @JniRuntime.JniError
+pub fn ViewPager2::is_context_clickable(Self) -> Bool
+pub fn ViewPager2::is_credential(Self) -> Bool raise @JniRuntime.JniError
+pub fn ViewPager2::is_dirty(Self) -> Bool
+pub fn ViewPager2::is_drawing_cache_enabled(Self) -> Bool
+pub fn ViewPager2::is_duplicate_parent_state_enabled(Self) -> Bool
+pub fn ViewPager2::is_enabled(Self) -> Bool
+pub fn ViewPager2::is_fake_dragging(Self) -> Bool
+pub fn ViewPager2::is_focusable(Self) -> Bool
+pub fn ViewPager2::is_focusable_in_touch_mode(Self) -> Bool
+pub fn ViewPager2::is_focused(Self) -> Bool
+pub fn ViewPager2::is_focused_by_default(Self) -> Bool
+pub fn ViewPager2::is_force_dark_allowed(Self) -> Bool raise @JniRuntime.JniError
+pub fn ViewPager2::is_handwriting_delegate(Self) -> Bool raise @JniRuntime.JniError
+pub fn ViewPager2::is_haptic_feedback_enabled(Self) -> Bool
+pub fn ViewPager2::is_hardware_accelerated(Self) -> Bool
+pub fn ViewPager2::is_horizontal_fading_edge_enabled(Self) -> Bool
+pub fn ViewPager2::is_horizontal_scroll_bar_enabled(Self) -> Bool
+pub fn ViewPager2::is_hovered(Self) -> Bool
+pub fn ViewPager2::is_important_for_accessibility(Self) -> Bool
+pub fn ViewPager2::is_important_for_autofill(Self) -> Bool
+pub fn ViewPager2::is_important_for_content_capture(Self) -> Bool raise @JniRuntime.JniError
+pub fn ViewPager2::is_in_edit_mode(Self) -> Bool
+pub fn ViewPager2::is_in_layout(Self) -> Bool
+pub fn ViewPager2::is_in_touch_mode(Self) -> Bool
+pub fn ViewPager2::is_keyboard_navigation_cluster(Self) -> Bool
+pub fn ViewPager2::is_laid_out(Self) -> Bool
+pub fn ViewPager2::is_layout_direction_resolved(Self) -> Bool
+pub fn ViewPager2::is_layout_requested(Self) -> Bool
+pub fn ViewPager2::is_layout_suppressed(Self) -> Bool raise @JniRuntime.JniError
+pub fn ViewPager2::is_long_clickable(Self) -> Bool
+pub fn ViewPager2::is_motion_event_splitting_enabled(Self) -> Bool
+pub fn ViewPager2::is_nested_scrolling_enabled(Self) -> Bool
+pub fn ViewPager2::is_opaque(Self) -> Bool
+pub fn ViewPager2::is_padding_offset_required(Self) -> Bool
+pub fn ViewPager2::is_padding_relative(Self) -> Bool
+pub fn ViewPager2::is_pivot_set(Self) -> Bool raise @JniRuntime.JniError
+pub fn ViewPager2::is_prefer_keep_clear(Self) -> Bool raise @JniRuntime.JniError
+pub fn ViewPager2::is_pressed(Self) -> Bool
+pub fn ViewPager2::is_save_enabled(Self) -> Bool
+pub fn ViewPager2::is_save_from_parent_enabled(Self) -> Bool
+pub fn ViewPager2::is_screen_reader_focusable(Self) -> Bool raise @JniRuntime.JniError
+pub fn ViewPager2::is_scroll_container(Self) -> Bool
+pub fn ViewPager2::is_scrollbar_fading_enabled(Self) -> Bool
+pub fn ViewPager2::is_selected(Self) -> Bool
+pub fn ViewPager2::is_showing_layout_bounds(Self) -> Bool raise @JniRuntime.JniError
+pub fn ViewPager2::is_shown(Self) -> Bool
+pub fn ViewPager2::is_sound_effects_enabled(Self) -> Bool
+pub fn ViewPager2::is_temporarily_detached(Self) -> Bool
+pub fn ViewPager2::is_text_alignment_resolved(Self) -> Bool
+pub fn ViewPager2::is_text_direction_resolved(Self) -> Bool
+pub fn ViewPager2::is_transition_group(Self) -> Bool
+pub fn ViewPager2::is_user_input_enabled(Self) -> Bool
+pub fn ViewPager2::is_vertical_fading_edge_enabled(Self) -> Bool
+pub fn ViewPager2::is_vertical_scroll_bar_enabled(Self) -> Bool
+pub fn ViewPager2::is_visible_to_user_for_autofill(Self, Int32) -> Bool raise @JniRuntime.JniError
+pub fn ViewPager2::item_decoration_count(Self) -> Int32
+pub fn ViewPager2::jump_drawables_to_current_state(Self) -> Unit
+pub fn ViewPager2::keep_screen_on(Self) -> Bool
+pub fn ViewPager2::key_dispatcher_state(Self) -> @AndroidView.KeyEvent_DispatcherState?
+pub fn[T : @AndroidView.IsView] ViewPager2::keyboard_navigation_cluster_search(Self, T, Int32) -> @AndroidView.View?
+pub fn ViewPager2::label_for(Self) -> Int32
+pub fn ViewPager2::layer_type(Self) -> Int32
+pub fn ViewPager2::layout(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ViewPager2::layout_direction(Self) -> Int32
+pub fn ViewPager2::layout_mode(Self) -> Int32
+pub fn ViewPager2::layout_params(Self) -> @AndroidView.ViewGroup_LayoutParams?
+pub fn ViewPager2::left(Self) -> Int32
+pub fn ViewPager2::left_fading_edge_strength(Self) -> Float
+pub fn ViewPager2::left_padding_offset(Self) -> Int32
+pub fn ViewPager2::matrix(Self) -> @AndroidGraphics.Matrix?
+pub fn ViewPager2::measure(Self, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] ViewPager2::measure_child(Self, T, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] ViewPager2::measure_child_with_margins(Self, T, Int32, Int32, Int32, Int32) -> Unit
+pub fn ViewPager2::measure_children(Self, Int32, Int32) -> Unit
+pub fn ViewPager2::measured_height(Self) -> Int32
+pub fn ViewPager2::measured_height_and_state(Self) -> Int32
+pub fn ViewPager2::measured_state(Self) -> Int32
+pub fn ViewPager2::measured_width(Self) -> Int32
+pub fn ViewPager2::measured_width_and_state(Self) -> Int32
+pub fn ViewPager2::minimum_height(Self) -> Int32
+pub fn ViewPager2::minimum_width(Self) -> Int32
+pub fn ViewPager2::nested_scroll_axes(Self) -> Int32
+pub fn[T : @AndroidContent.IsContext] ViewPager2::new(T) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] ViewPager2::new_attribute_set(T0, T1?) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] ViewPager2::new_attribute_set_int(T0, T1?, Int32) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] ViewPager2::new_attribute_set_int_int(T0, T1?, Int32, Int32) -> Self
+pub fn ViewPager2::next_cluster_forward_id(Self) -> Int32
+pub fn ViewPager2::next_focus_down_id(Self) -> Int32
+pub fn ViewPager2::next_focus_forward_id(Self) -> Int32
+pub fn ViewPager2::next_focus_left_id(Self) -> Int32
+pub fn ViewPager2::next_focus_right_id(Self) -> Int32
+pub fn ViewPager2::next_focus_up_id(Self) -> Int32
+pub fn ViewPager2::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] ViewPager2::notify_subtree_accessibility_state_changed(Self, T0, T1, Int32) -> Unit
+pub fn ViewPager2::offscreen_page_limit(Self) -> Int32
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] ViewPager2::offset_descendant_rect_to_my_coords(Self, T0, T1) -> Unit
+pub fn ViewPager2::offset_left_and_right(Self, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] ViewPager2::offset_rect_into_descendant_coords(Self, T0, T1) -> Unit
+pub fn ViewPager2::offset_top_and_bottom(Self, Int32) -> Unit
+pub fn ViewPager2::on_animation_end(Self) -> Unit
+pub fn ViewPager2::on_animation_start(Self) -> Unit
+pub fn[T : @AndroidView.IsWindowInsets] ViewPager2::on_apply_window_insets(Self, T) -> @AndroidView.WindowInsets?
+pub fn ViewPager2::on_attached_to_window(Self) -> Unit
+pub fn ViewPager2::on_cancel_pending_input_events(Self) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ViewPager2::on_captured_pointer_event(Self, T) -> Bool
+pub fn ViewPager2::on_check_is_text_editor(Self) -> Bool
+pub fn[T : @AndroidContentRes.IsConfiguration] ViewPager2::on_configuration_changed(Self, T) -> Unit
+pub fn[T : @AndroidView.IsContextMenu] ViewPager2::on_create_context_menu(Self, T) -> Unit
+pub fn ViewPager2::on_create_drawable_state(Self, Int32) -> @JniRuntime.JIntArray?
+pub fn[T : @JavaUtilFunction.IsConsumer] ViewPager2::on_create_view_translation_request(Self, @JniRuntime.JIntArray, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtilFunction.IsConsumer] ViewPager2::on_create_virtual_view_translation_requests(Self, @JniRuntime.JLongArray, @JniRuntime.JIntArray, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] ViewPager2::on_descendant_invalidated(Self, T0, T1) -> Unit
+pub fn ViewPager2::on_detached_from_window(Self) -> Unit
+pub fn ViewPager2::on_display_hint(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsDragEvent] ViewPager2::on_drag_event(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsCanvas] ViewPager2::on_draw(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] ViewPager2::on_draw_foreground(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] ViewPager2::on_draw_scroll_bars(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ViewPager2::on_filter_touch_event_for_security(Self, T) -> Bool
+pub fn ViewPager2::on_finish_inflate(Self) -> Unit
+pub fn ViewPager2::on_finish_temporary_detach(Self) -> Unit
+pub fn ViewPager2::on_focus_change_listener(Self) -> @AndroidView.View_OnFocusChangeListener?
+pub fn[T : @AndroidGraphics.IsRect] ViewPager2::on_focus_changed(Self, Bool, Int32, T?) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ViewPager2::on_generic_motion_event(Self, T) -> Bool
+pub fn ViewPager2::on_hover_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ViewPager2::on_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidViewAccessibility.IsAccessibilityNodeInfo] ViewPager2::on_initialize_accessibility_node_info(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ViewPager2::on_intercept_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ViewPager2::on_intercept_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ViewPager2::on_key_down(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ViewPager2::on_key_long_press(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ViewPager2::on_key_multiple(Self, Int32, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ViewPager2::on_key_pre_ime(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ViewPager2::on_key_shortcut(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ViewPager2::on_key_up(Self, Int32, T) -> Bool
+pub fn ViewPager2::on_layout(Self, Bool, Int32, Int32, Int32, Int32) -> Unit
+pub fn ViewPager2::on_measure(Self, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] ViewPager2::on_nested_fling(Self, T, Float, Float, Bool) -> Bool
+pub fn[T : @AndroidView.IsView] ViewPager2::on_nested_pre_fling(Self, T, Float, Float) -> Bool
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidOs.IsBundle] ViewPager2::on_nested_pre_perform_accessibility_action(Self, T0, Int32, T2) -> Bool
+pub fn[T : @AndroidView.IsView] ViewPager2::on_nested_pre_scroll(Self, T, Int32, Int32, @JniRuntime.JIntArray) -> Unit
+pub fn[T : @AndroidView.IsView] ViewPager2::on_nested_scroll(Self, T, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] ViewPager2::on_nested_scroll_accepted(Self, T0, T1, Int32) -> Unit
+pub fn ViewPager2::on_over_scrolled(Self, Int32, Int32, Bool, Bool) -> Unit
+pub fn ViewPager2::on_pointer_capture_change(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] ViewPager2::on_provide_autofill_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] ViewPager2::on_provide_autofill_virtual_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] ViewPager2::on_provide_content_capture_structure(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsViewStructure] ViewPager2::on_provide_structure(Self, T) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] ViewPager2::on_provide_virtual_structure(Self, T) -> Unit
+pub fn[T : @AndroidView.IsContentInfo] ViewPager2::on_receive_content(Self, T) -> @AndroidView.ContentInfo? raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsRect] ViewPager2::on_request_focus_in_descendants(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ViewPager2::on_resolve_pointer_icon(Self, T, Int32) -> @AndroidView.PointerIcon?
+pub fn[T : @AndroidOs.IsParcelable] ViewPager2::on_restore_instance_state(Self, T) -> Unit
+pub fn ViewPager2::on_rtl_properties_changed(Self, Int32) -> Unit
+pub fn ViewPager2::on_save_instance_state(Self) -> @AndroidOs.Parcelable?
+pub fn ViewPager2::on_screen_state_changed(Self, Int32) -> Unit
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint, T2 : @JavaUtilFunction.IsConsumer] ViewPager2::on_scroll_capture_search(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::on_scroll_changed(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ViewPager2::on_set_alpha(Self, Int32) -> Bool
+pub fn ViewPager2::on_size_changed(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] ViewPager2::on_start_nested_scroll(Self, T0, T1, Int32) -> Bool
+pub fn ViewPager2::on_start_temporary_detach(Self) -> Unit
+pub fn[T : @AndroidView.IsView] ViewPager2::on_stop_nested_scroll(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ViewPager2::on_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ViewPager2::on_trackball_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] ViewPager2::on_view_added(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] ViewPager2::on_view_removed(Self, T) -> Unit
+pub fn[T : @AndroidViewTranslation.IsViewTranslationResponse] ViewPager2::on_view_translation_response(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsLongSparseArray] ViewPager2::on_virtual_view_translation_responses(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::on_visibility_aggregated(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsView] ViewPager2::on_visibility_changed(Self, T, Int32) -> Unit
+pub fn ViewPager2::on_window_focus_changed(Self, Bool) -> Unit
+pub fn ViewPager2::on_window_system_ui_visibility_changed(Self, Int32) -> Unit
+pub fn ViewPager2::on_window_visibility_changed(Self, Int32) -> Unit
+pub fn ViewPager2::orientation(Self) -> Int32
+pub fn ViewPager2::outline_ambient_shadow_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ViewPager2::outline_provider(Self) -> @AndroidView.ViewOutlineProvider?
+pub fn ViewPager2::outline_spot_shadow_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ViewPager2::output(Self, &Logger) -> Unit
+pub fn ViewPager2::over_scroll_by(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bool) -> Bool
+pub fn ViewPager2::over_scroll_mode(Self) -> Int32
+pub fn ViewPager2::overlay(Self) -> @AndroidView.ViewGroupOverlay?
+pub fn ViewPager2::padding_bottom(Self) -> Int32
+pub fn ViewPager2::padding_end(Self) -> Int32
+pub fn ViewPager2::padding_left(Self) -> Int32
+pub fn ViewPager2::padding_right(Self) -> Int32
+pub fn ViewPager2::padding_start(Self) -> Int32
+pub fn ViewPager2::padding_top(Self) -> Int32
+pub fn ViewPager2::parent(Self) -> @AndroidView.ViewParent?
+pub fn ViewPager2::parent_for_accessibility(Self) -> @AndroidView.ViewParent?
+pub fn ViewPager2::pending_credential_callback(Self) -> @AndroidOs.OutcomeReceiver[@AndroidCredentials.GetCredentialResponse, @AndroidCredentials.GetCredentialException]? raise @JniRuntime.JniError
+pub fn ViewPager2::pending_credential_request(Self) -> @AndroidCredentials.GetCredentialRequest? raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] ViewPager2::perform_accessibility_action(Self, Int32, T?) -> Bool
+pub fn ViewPager2::perform_click(Self) -> Bool
+pub fn ViewPager2::perform_context_click(Self) -> Bool
+pub fn ViewPager2::perform_context_click_float_float(Self, Float, Float) -> Bool
+pub fn ViewPager2::perform_haptic_feedback(Self, Int32) -> Bool
+pub fn ViewPager2::perform_haptic_feedback_int(Self, Int32, Int32) -> Bool
+pub fn ViewPager2::perform_long_click(Self) -> Bool
+pub fn ViewPager2::perform_long_click_float_float(Self, Float, Float) -> Bool
+pub fn[T : @AndroidView.IsContentInfo] ViewPager2::perform_receive_content(Self, T) -> @AndroidView.ContentInfo? raise @JniRuntime.JniError
+pub fn ViewPager2::persistent_drawing_cache(Self) -> Int32
+pub fn ViewPager2::pivot_x(Self) -> Float
+pub fn ViewPager2::pivot_y(Self) -> Float
+pub fn ViewPager2::play_sound_effect(Self, Int32) -> Unit
+pub fn ViewPager2::pointer_icon(Self) -> @AndroidView.PointerIcon?
+pub fn[T : @JavaLang.IsRunnable] ViewPager2::post(Self, T) -> Bool
+pub fn[T : @JavaLang.IsRunnable] ViewPager2::post_delayed(Self, T, Int64) -> Bool
+pub fn ViewPager2::post_invalidate(Self) -> Unit
+pub fn ViewPager2::post_invalidate_delayed(Self, Int64) -> Unit
+pub fn ViewPager2::post_invalidate_delayed_int_int_int_int(Self, Int64, Int32, Int32, Int32, Int32) -> Unit
+pub fn ViewPager2::post_invalidate_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ViewPager2::post_invalidate_on_animation(Self) -> Unit
+pub fn ViewPager2::post_invalidate_on_animation_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T : @JavaLang.IsRunnable] ViewPager2::post_on_animation(Self, T) -> Unit
+pub fn[T : @JavaLang.IsRunnable] ViewPager2::post_on_animation_delayed(Self, T, Int64) -> Unit
+pub fn ViewPager2::prefer_keep_clear_rects(Self) -> @JavaUtil.List[@AndroidGraphics.Rect] raise @JniRuntime.JniError
+pub fn ViewPager2::receive_content_mime_types(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]? raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView] ViewPager2::recompute_view_attributes(Self, T) -> Unit
+pub fn ViewPager2::refresh_drawable_state(Self) -> Unit
+pub fn[T : IsViewPager2_OnPageChangeCallback] ViewPager2::register_on_page_change_callback(Self, T) -> Unit
+pub fn ViewPager2::release_pointer_capture(Self) -> Unit
+pub fn ViewPager2::remove_all_views(Self) -> Unit
+pub fn ViewPager2::remove_all_views_in_layout(Self) -> Unit
+pub fn[T : @JavaLang.IsRunnable] ViewPager2::remove_callbacks(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] ViewPager2::remove_detached_view(Self, T, Bool) -> Unit
+pub fn[T : @AndroidxRecyclerviewWidget.IsRecyclerView_ItemDecoration] ViewPager2::remove_item_decoration(Self, T) -> Unit
+pub fn ViewPager2::remove_item_decoration_at(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsView_OnAttachStateChangeListener] ViewPager2::remove_on_attach_state_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLayoutChangeListener] ViewPager2::remove_on_layout_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnUnhandledKeyEventListener] ViewPager2::remove_on_unhandled_key_event_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView] ViewPager2::remove_view(Self, T) -> Unit
+pub fn ViewPager2::remove_view_at(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] ViewPager2::remove_view_in_layout(Self, T) -> Unit
+pub fn ViewPager2::remove_views(Self, Int32, Int32) -> Unit
+pub fn ViewPager2::remove_views_in_layout(Self, Int32, Int32) -> Unit
+pub fn ViewPager2::request_apply_insets(Self) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] ViewPager2::request_child_focus(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] ViewPager2::request_child_rectangle_on_screen(Self, T0, T1, Bool) -> Bool
+pub fn ViewPager2::request_disallow_intercept_touch_event(Self, Bool) -> Unit
+pub fn ViewPager2::request_fit_system_windows(Self) -> Unit
+pub fn ViewPager2::request_focus(Self) -> Bool
+pub fn ViewPager2::request_focus_from_touch(Self) -> Bool
+pub fn ViewPager2::request_focus_int(Self, Int32) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] ViewPager2::request_focus_int_rect(Self, Int32, T) -> Bool
+pub fn ViewPager2::request_layout(Self) -> Unit
+pub fn ViewPager2::request_pointer_capture(Self) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] ViewPager2::request_rectangle_on_screen(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] ViewPager2::request_rectangle_on_screen_bool(Self, T, Bool) -> Bool
+pub fn ViewPager2::request_transform(Self) -> Unit
+pub fn[T : @AndroidView.IsView] ViewPager2::request_transparent_region(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ViewPager2::request_unbuffered_dispatch(Self, T) -> Unit
+pub fn ViewPager2::request_unbuffered_dispatch_int(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::requested_frame_rate(Self) -> Float raise @JniRuntime.JniError
+pub fn ViewPager2::require_view_by_id(Self, Int32) -> @AndroidView.View raise @JniRuntime.JniError
+pub fn ViewPager2::reset_pivot(Self) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::resources(Self) -> @AndroidContentRes.Resources
+pub fn ViewPager2::restore_default_focus(Self) -> Bool
+pub fn[T : @AndroidUtil.IsSparseArray] ViewPager2::restore_hierarchy_state(Self, T) -> Unit
+pub fn ViewPager2::reveal_on_focus_hint(Self) -> Bool
+pub fn ViewPager2::right(Self) -> Int32
+pub fn ViewPager2::right_fading_edge_strength(Self) -> Float
+pub fn ViewPager2::right_padding_offset(Self) -> Int32
+pub fn ViewPager2::root_surface_control(Self) -> @AndroidView.AttachedSurfaceControl? raise @JniRuntime.JniError
+pub fn ViewPager2::root_view(Self) -> @AndroidView.View?
+pub fn ViewPager2::root_window_insets(Self) -> @AndroidView.WindowInsets?
+pub fn ViewPager2::rotation(Self) -> Float
+pub fn ViewPager2::rotation_x(Self) -> Float
+pub fn ViewPager2::rotation_y(Self) -> Float
+pub fn[T0 : @AndroidContent.IsContext, T2 : @AndroidUtil.IsAttributeSet, T3 : @AndroidContentRes.IsTypedArray] ViewPager2::save_attribute_data_for_styleable(Self, T0, @JniRuntime.JIntArray, T2?, T3, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsSparseArray] ViewPager2::save_hierarchy_state(Self, T) -> Unit
+pub fn ViewPager2::scale_x(Self) -> Float
+pub fn ViewPager2::scale_y(Self) -> Float
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @JavaLang.IsRunnable] ViewPager2::schedule_drawable(Self, T0, T1, Int64) -> Unit
+pub fn ViewPager2::schedule_layout_animation(Self) -> Unit
+pub fn ViewPager2::scroll_bar_default_delay_before_fade(Self) -> Int32
+pub fn ViewPager2::scroll_bar_fade_duration(Self) -> Int32
+pub fn ViewPager2::scroll_bar_size(Self) -> Int32
+pub fn ViewPager2::scroll_bar_style(Self) -> Int32
+pub fn ViewPager2::scroll_by(Self, Int32, Int32) -> Unit
+pub fn ViewPager2::scroll_capture_hint(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ViewPager2::scroll_indicators(Self) -> Int32
+pub fn ViewPager2::scroll_state(Self) -> Int32
+pub fn ViewPager2::scroll_to(Self, Int32, Int32) -> Unit
+pub fn ViewPager2::scroll_x(Self) -> Int32
+pub fn ViewPager2::scroll_y(Self) -> Int32
+pub fn ViewPager2::send_accessibility_event(Self, Int32) -> Unit
+pub fn ViewPager2::set_accessibility_data_sensitive(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView_AccessibilityDelegate] ViewPager2::set_accessibility_delegate(Self, T?) -> Unit
+pub fn ViewPager2::set_accessibility_heading(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_accessibility_live_region(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ViewPager2::set_accessibility_pane_title(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_accessibility_traversal_after(Self, Int32) -> Unit
+pub fn ViewPager2::set_accessibility_traversal_before(Self, Int32) -> Unit
+pub fn ViewPager2::set_activated(Self, Bool) -> Unit
+pub fn[T : @AndroidxRecyclerviewWidget.IsRecyclerView_Adapter] ViewPager2::set_adapter(Self, T?) -> Unit
+pub fn ViewPager2::set_add_states_from_children(Self, Bool) -> Unit
+pub fn ViewPager2::set_allow_click_when_disabled(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_allowed_handwriting_delegate_package(Self, String?) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_allowed_handwriting_delegator_package(Self, String?) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_alpha(Self, Float) -> Unit
+pub fn ViewPager2::set_always_drawn_with_cache_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_animation_cache_enabled(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsMatrix] ViewPager2::set_animation_matrix(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_auto_handwriting_enabled(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_autofill_hints(Self, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit
+pub fn[T : @AndroidViewAutofill.IsAutofillId] ViewPager2::set_autofill_id(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ViewPager2::set_background(Self, T) -> Unit
+pub fn ViewPager2::set_background_color(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ViewPager2::set_background_drawable(Self, T) -> Unit
+pub fn ViewPager2::set_background_resource(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] ViewPager2::set_background_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] ViewPager2::set_background_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] ViewPager2::set_background_tint_mode(Self, T?) -> Unit
+pub fn ViewPager2::set_bottom(Self, Int32) -> Unit
+pub fn ViewPager2::set_camera_distance(Self, Float) -> Unit
+pub fn ViewPager2::set_children_drawing_cache_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_children_drawing_order_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_children_drawn_with_cache_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_clickable(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] ViewPager2::set_clip_bounds(Self, T) -> Unit
+pub fn ViewPager2::set_clip_children(Self, Bool) -> Unit
+pub fn ViewPager2::set_clip_to_outline(Self, Bool) -> Unit
+pub fn ViewPager2::set_clip_to_padding(Self, Bool) -> Unit
+pub fn[T : @AndroidViewContentcapture.IsContentCaptureSession] ViewPager2::set_content_capture_session(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaLang.ToCharSequence] ViewPager2::set_content_description(Self, T) -> Unit
+pub fn ViewPager2::set_content_sensitivity(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_context_clickable(Self, Bool) -> Unit
+pub fn ViewPager2::set_current_item(Self, Int32) -> Unit
+pub fn ViewPager2::set_current_item_bool(Self, Int32, Bool) -> Unit
+pub fn ViewPager2::set_default_focus_highlight_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_descendant_focusability(Self, Int32) -> Unit
+pub fn ViewPager2::set_drawing_cache_background_color(Self, Int32) -> Unit
+pub fn ViewPager2::set_drawing_cache_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_drawing_cache_quality(Self, Int32) -> Unit
+pub fn ViewPager2::set_duplicate_parent_state_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_elevation(Self, Float) -> Unit
+pub fn ViewPager2::set_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_fading_edge_length(Self, Int32) -> Unit
+pub fn ViewPager2::set_filter_touches_when_obscured(Self, Bool) -> Unit
+pub fn ViewPager2::set_fits_system_windows(Self, Bool) -> Unit
+pub fn ViewPager2::set_focusable(Self, Bool) -> Unit
+pub fn ViewPager2::set_focusable_in_touch_mode(Self, Bool) -> Unit
+pub fn ViewPager2::set_focusable_int(Self, Int32) -> Unit
+pub fn ViewPager2::set_focused_by_default(Self, Bool) -> Unit
+pub fn ViewPager2::set_force_dark_allowed(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ViewPager2::set_foreground(Self, T) -> Unit
+pub fn ViewPager2::set_foreground_gravity(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] ViewPager2::set_foreground_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] ViewPager2::set_foreground_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] ViewPager2::set_foreground_tint_mode(Self, T?) -> Unit
+pub fn ViewPager2::set_frame_content_velocity(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_handwriting_bounds_offsets(Self, Float, Float, Float, Float) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_handwriting_delegate_flags(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsRunnable] ViewPager2::set_handwriting_delegator_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_haptic_feedback_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_has_transient_state(Self, Bool) -> Unit
+pub fn ViewPager2::set_horizontal_fading_edge_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_horizontal_scroll_bar_enabled(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ViewPager2::set_horizontal_scrollbar_thumb_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ViewPager2::set_horizontal_scrollbar_track_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_hovered(Self, Bool) -> Unit
+pub fn ViewPager2::set_id(Self, Int32) -> Unit
+pub fn ViewPager2::set_important_for_accessibility(Self, Int32) -> Unit
+pub fn ViewPager2::set_important_for_autofill(Self, Int32) -> Unit
+pub fn ViewPager2::set_important_for_content_capture(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_is_credential(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_is_handwriting_delegate(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_keep_screen_on(Self, Bool) -> Unit
+pub fn ViewPager2::set_keyboard_navigation_cluster(Self, Bool) -> Unit
+pub fn ViewPager2::set_label_for(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint] ViewPager2::set_layer_paint(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint] ViewPager2::set_layer_type(Self, Int32, T?) -> Unit
+pub fn ViewPager2::set_layout_direction(Self, Int32) -> Unit
+pub fn ViewPager2::set_layout_mode(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewGroup_LayoutParams] ViewPager2::set_layout_params(Self, T) -> Unit
+pub fn ViewPager2::set_left(Self, Int32) -> Unit
+pub fn ViewPager2::set_left_top_right_bottom(Self, Int32, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_long_clickable(Self, Bool) -> Unit
+pub fn ViewPager2::set_measured_dimension(Self, Int32, Int32) -> Unit
+pub fn ViewPager2::set_minimum_height(Self, Int32) -> Unit
+pub fn ViewPager2::set_minimum_width(Self, Int32) -> Unit
+pub fn ViewPager2::set_motion_event_splitting_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_nested_scrolling_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_next_cluster_forward_id(Self, Int32) -> Unit
+pub fn ViewPager2::set_next_focus_down_id(Self, Int32) -> Unit
+pub fn ViewPager2::set_next_focus_forward_id(Self, Int32) -> Unit
+pub fn ViewPager2::set_next_focus_left_id(Self, Int32) -> Unit
+pub fn ViewPager2::set_next_focus_right_id(Self, Int32) -> Unit
+pub fn ViewPager2::set_next_focus_up_id(Self, Int32) -> Unit
+pub fn ViewPager2::set_offscreen_page_limit(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsView_OnApplyWindowInsetsListener] ViewPager2::set_on_apply_window_insets_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnCapturedPointerListener] ViewPager2::set_on_captured_pointer_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnClickListener] ViewPager2::set_on_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsView_OnContextClickListener] ViewPager2::set_on_context_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsView_OnCreateContextMenuListener] ViewPager2::set_on_create_context_menu_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnDragListener] ViewPager2::set_on_drag_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnFocusChangeListener] ViewPager2::set_on_focus_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnGenericMotionListener] ViewPager2::set_on_generic_motion_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsViewGroup_OnHierarchyChangeListener] ViewPager2::set_on_hierarchy_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnHoverListener] ViewPager2::set_on_hover_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnKeyListener] ViewPager2::set_on_key_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLongClickListener] ViewPager2::set_on_long_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsOnReceiveContentListener] ViewPager2::set_on_receive_content_listener(Self, @JniRuntime.JObjectArray[@JavaLang.JString]?, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView_OnScrollChangeListener] ViewPager2::set_on_scroll_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnSystemUiVisibilityChangeListener] ViewPager2::set_on_system_ui_visibility_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnTouchListener] ViewPager2::set_on_touch_listener(Self, T) -> Unit
+pub fn ViewPager2::set_orientation(Self, Int32) -> Unit
+pub fn ViewPager2::set_outline_ambient_shadow_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsViewOutlineProvider] ViewPager2::set_outline_provider(Self, T) -> Unit
+pub fn ViewPager2::set_outline_spot_shadow_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_over_scroll_mode(Self, Int32) -> Unit
+pub fn ViewPager2::set_padding(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ViewPager2::set_padding_relative(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T : IsViewPager2_PageTransformer] ViewPager2::set_page_transformer(Self, T?) -> Unit
+pub fn[T0 : @AndroidCredentials.IsGetCredentialRequest, T1 : @AndroidOs.IsOutcomeReceiver] ViewPager2::set_pending_credential_request(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_persistent_drawing_cache(Self, Int32) -> Unit
+pub fn ViewPager2::set_pivot_x(Self, Float) -> Unit
+pub fn ViewPager2::set_pivot_y(Self, Float) -> Unit
+pub fn[T : @AndroidView.IsPointerIcon] ViewPager2::set_pointer_icon(Self, T) -> Unit
+pub fn ViewPager2::set_prefer_keep_clear(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsList] ViewPager2::set_prefer_keep_clear_rects(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_pressed(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsRenderEffect] ViewPager2::set_render_effect(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_requested_frame_rate(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_reveal_on_focus_hint(Self, Bool) -> Unit
+pub fn ViewPager2::set_right(Self, Int32) -> Unit
+pub fn ViewPager2::set_rotation(Self, Float) -> Unit
+pub fn ViewPager2::set_rotation_x(Self, Float) -> Unit
+pub fn ViewPager2::set_rotation_y(Self, Float) -> Unit
+pub fn ViewPager2::set_save_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_save_from_parent_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_scale_x(Self, Float) -> Unit
+pub fn ViewPager2::set_scale_y(Self, Float) -> Unit
+pub fn ViewPager2::set_screen_reader_focusable(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_scroll_bar_default_delay_before_fade(Self, Int32) -> Unit
+pub fn ViewPager2::set_scroll_bar_fade_duration(Self, Int32) -> Unit
+pub fn ViewPager2::set_scroll_bar_size(Self, Int32) -> Unit
+pub fn ViewPager2::set_scroll_bar_style(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsScrollCaptureCallback] ViewPager2::set_scroll_capture_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_scroll_capture_hint(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_scroll_container(Self, Bool) -> Unit
+pub fn ViewPager2::set_scroll_indicators(Self, Int32) -> Unit
+pub fn ViewPager2::set_scroll_indicators_int(Self, Int32, Int32) -> Unit
+pub fn ViewPager2::set_scroll_x(Self, Int32) -> Unit
+pub fn ViewPager2::set_scroll_y(Self, Int32) -> Unit
+pub fn ViewPager2::set_scrollbar_fading_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_selected(Self, Bool) -> Unit
+pub fn ViewPager2::set_sound_effects_enabled(Self, Bool) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ViewPager2::set_state_description(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_static_transformations_enabled(Self, Bool) -> Unit
+pub fn[T : @JavaUtil.IsList] ViewPager2::set_system_gesture_exclusion_rects(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_system_ui_visibility(Self, Int32) -> Unit
+pub fn[T : @JavaLang.IsObject] ViewPager2::set_tag(Self, T) -> Unit
+pub fn[T : @JavaLang.IsObject] ViewPager2::set_tag_int_object(Self, Int32, T) -> Unit
+pub fn ViewPager2::set_text_alignment(Self, Int32) -> Unit
+pub fn ViewPager2::set_text_direction(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ViewPager2::set_tooltip_text(Self, T) -> Unit
+pub fn ViewPager2::set_top(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsTouchDelegate] ViewPager2::set_touch_delegate(Self, T) -> Unit
+pub fn ViewPager2::set_touchscreen_blocks_focus(Self, Bool) -> Unit
+pub fn ViewPager2::set_transition_alpha(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_transition_group(Self, Bool) -> Unit
+pub fn ViewPager2::set_transition_name(Self, String) -> Unit
+pub fn ViewPager2::set_transition_visibility(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_translation_x(Self, Float) -> Unit
+pub fn ViewPager2::set_translation_y(Self, Float) -> Unit
+pub fn ViewPager2::set_translation_z(Self, Float) -> Unit
+pub fn ViewPager2::set_user_input_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_vertical_fading_edge_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_vertical_scroll_bar_enabled(Self, Bool) -> Unit
+pub fn ViewPager2::set_vertical_scrollbar_position(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ViewPager2::set_vertical_scrollbar_thumb_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ViewPager2::set_vertical_scrollbar_track_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidViewTranslation.IsViewTranslationCallback] ViewPager2::set_view_translation_callback(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_visibility(Self, Int32) -> Unit
+pub fn ViewPager2::set_will_not_cache_drawing(Self, Bool) -> Unit
+pub fn ViewPager2::set_will_not_draw(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsWindowInsetsAnimation_Callback] ViewPager2::set_window_insets_animation_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::set_x(Self, Float) -> Unit
+pub fn ViewPager2::set_y(Self, Float) -> Unit
+pub fn ViewPager2::set_z(Self, Float) -> Unit
+pub fn ViewPager2::should_delay_child_pressed_state(Self) -> Bool
+pub fn ViewPager2::show_context_menu(Self) -> Bool
+pub fn ViewPager2::show_context_menu_float_float(Self, Float, Float) -> Bool
+pub fn[T : @AndroidView.IsView] ViewPager2::show_context_menu_for_child(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] ViewPager2::show_context_menu_for_child_float_float(Self, T, Float, Float) -> Bool
+pub fn ViewPager2::solid_color(Self) -> Int32
+pub fn ViewPager2::source_layout_res_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsActionMode_Callback] ViewPager2::start_action_mode(Self, T) -> @AndroidView.ActionMode?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsActionMode_Callback] ViewPager2::start_action_mode_for_child(Self, T0, T1) -> @AndroidView.ActionMode?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsActionMode_Callback] ViewPager2::start_action_mode_for_child_int(Self, T0, T1, Int32) -> @AndroidView.ActionMode?
+pub fn[T : @AndroidView.IsActionMode_Callback] ViewPager2::start_action_mode_int(Self, T, Int32) -> @AndroidView.ActionMode?
+pub fn[T0 : @AndroidContent.IsClipData, T1 : @AndroidView.IsView_DragShadowBuilder, T2 : @JavaLang.IsObject] ViewPager2::start_drag(Self, T0, T1, T2, Int32) -> Bool
+pub fn[T0 : @AndroidContent.IsClipData, T1 : @AndroidView.IsView_DragShadowBuilder, T2 : @JavaLang.IsObject] ViewPager2::start_drag_and_drop(Self, T0, T1, T2, Int32) -> Bool
+pub fn ViewPager2::start_layout_animation(Self) -> Unit
+pub fn ViewPager2::start_nested_scroll(Self, Int32) -> Bool
+pub fn[T : @AndroidView.IsView] ViewPager2::start_view_transition(Self, T) -> Unit
+pub fn ViewPager2::state_description(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn ViewPager2::static_class_name() -> Bytes?
+pub fn ViewPager2::stop_nested_scroll(Self) -> Unit
+pub fn ViewPager2::suggested_minimum_height(Self) -> Int32
+pub fn ViewPager2::suggested_minimum_width(Self) -> Int32
+pub fn ViewPager2::suppress_layout(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::system_gesture_exclusion_rects(Self) -> @JavaUtil.List[@AndroidGraphics.Rect] raise @JniRuntime.JniError
+pub fn ViewPager2::system_ui_visibility(Self) -> Int32
+pub fn ViewPager2::tag(Self) -> @JavaLang.Object?
+pub fn ViewPager2::tap(Self, (Self) -> Unit) -> Self
+pub fn ViewPager2::text_alignment(Self) -> Int32
+pub fn ViewPager2::text_direction(Self) -> Int32
+pub fn ViewPager2::to_repr(Self) -> @debug.Repr
+pub fn ViewPager2::to_string(Self) -> String
+pub fn ViewPager2::to_string_(Self) -> String?
+pub fn ViewPager2::tooltip_text(Self) -> @JavaLang.CharSequence?
+pub fn ViewPager2::top(Self) -> Int32
+pub fn ViewPager2::top_fading_edge_strength(Self) -> Float
+pub fn ViewPager2::top_padding_offset(Self) -> Int32
+pub fn ViewPager2::touch_delegate(Self) -> @AndroidView.TouchDelegate?
+pub fn ViewPager2::touchables(Self) -> @JavaUtil.ArrayList[@AndroidView.View]?
+pub fn ViewPager2::touchscreen_blocks_focus(Self) -> Bool
+pub fn[T : @AndroidGraphics.IsMatrix] ViewPager2::transform_matrix_to_global(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsMatrix] ViewPager2::transform_matrix_to_local(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ViewPager2::transition_alpha(Self) -> Float raise @JniRuntime.JniError
+pub fn ViewPager2::transition_name(Self) -> String?
+pub fn ViewPager2::translation_x(Self) -> Float
+pub fn ViewPager2::translation_y(Self) -> Float
+pub fn ViewPager2::translation_z(Self) -> Float
+pub fn ViewPager2::unique_drawing_id(Self) -> Int64 raise @JniRuntime.JniError
+pub fn[T : IsViewPager2_OnPageChangeCallback] ViewPager2::unregister_on_page_change_callback(Self, T) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ViewPager2::unschedule_drawable(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @JavaLang.IsRunnable] ViewPager2::unschedule_drawable_runnable(Self, T0, T1) -> Unit
+pub fn[T : @AndroidView.IsView_DragShadowBuilder] ViewPager2::update_drag_shadow(Self, T) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] ViewPager2::update_view_layout(Self, T0, T1) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ViewPager2::verify_drawable(Self, T) -> Bool
+pub fn ViewPager2::vertical_fading_edge_length(Self) -> Int32
+pub fn ViewPager2::vertical_scrollbar_position(Self) -> Int32
+pub fn ViewPager2::vertical_scrollbar_thumb_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn ViewPager2::vertical_scrollbar_track_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn ViewPager2::vertical_scrollbar_width(Self) -> Int32
+pub fn ViewPager2::view_translation_response(Self) -> @AndroidViewTranslation.ViewTranslationResponse? raise @JniRuntime.JniError
+pub fn ViewPager2::view_tree_observer(Self) -> @AndroidView.ViewTreeObserver?
+pub fn ViewPager2::visibility(Self) -> Int32
+pub fn ViewPager2::width(Self) -> Int32
+pub fn ViewPager2::will_not_cache_drawing(Self) -> Bool
+pub fn ViewPager2::will_not_draw(Self) -> Bool
+pub fn ViewPager2::window_attach_count(Self) -> Int32
+pub fn ViewPager2::window_id(Self) -> @AndroidView.WindowId?
+pub fn ViewPager2::window_insets_controller(Self) -> @AndroidView.WindowInsetsController? raise @JniRuntime.JniError
+pub fn ViewPager2::window_system_ui_visibility(Self) -> Int32
+pub fn ViewPager2::window_token(Self) -> @AndroidOs.IBinder?
+pub fn ViewPager2::window_visibility(Self) -> Int32
+pub fn ViewPager2::x(Self) -> Float
+pub fn ViewPager2::y(Self) -> Float
+pub fn ViewPager2::z(Self) -> Float
+pub impl Eq for ViewPager2
+pub impl Hash for ViewPager2
+pub impl Show for ViewPager2
+pub impl @debug.Debug for ViewPager2
+pub impl @AndroidGraphicsDrawable.IsDrawable_Callback for ViewPager2
+pub impl @AndroidView.IsKeyEvent_Callback for ViewPager2
+pub impl @AndroidView.IsView for ViewPager2
+pub impl @AndroidView.IsViewGroup for ViewPager2
+pub impl @AndroidView.IsViewManager for ViewPager2
+pub impl @AndroidView.IsViewParent for ViewPager2
+pub impl @AndroidViewAccessibility.IsAccessibilityEventSource for ViewPager2
+pub impl IsViewPager2 for ViewPager2
+pub impl @JavaLang.IsObject for ViewPager2
+pub impl @JniRuntime.JavaObject for ViewPager2
+
+pub struct ViewPager2_OffscreenPageLimit(@JniRuntime.JObject)
+pub fn ViewPager2_OffscreenPageLimit::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ViewPager2_OffscreenPageLimit::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ViewPager2_OffscreenPageLimit::as_object(Self) -> @JavaLang.Object
+pub fn ViewPager2_OffscreenPageLimit::as_view_pager2_offscreen_page_limit(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ViewPager2_OffscreenPageLimit::cast(T) -> Self?
+pub fn ViewPager2_OffscreenPageLimit::equal(Self, Self) -> Bool
+pub fn ViewPager2_OffscreenPageLimit::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ViewPager2_OffscreenPageLimit::hash(Self) -> Int32
+pub fn ViewPager2_OffscreenPageLimit::hash_combine(Self, Hasher) -> Unit
+pub fn ViewPager2_OffscreenPageLimit::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ViewPager2_OffscreenPageLimit::not_equal(Self, Self) -> Bool
+pub fn ViewPager2_OffscreenPageLimit::output(Self, &Logger) -> Unit
+pub fn ViewPager2_OffscreenPageLimit::static_class_name() -> Bytes?
+pub fn ViewPager2_OffscreenPageLimit::tap(Self, (Self) -> Unit) -> Self
+pub fn ViewPager2_OffscreenPageLimit::to_repr(Self) -> @debug.Repr
+pub fn ViewPager2_OffscreenPageLimit::to_string(Self) -> String
+pub impl Eq for ViewPager2_OffscreenPageLimit
+pub impl Hash for ViewPager2_OffscreenPageLimit
+pub impl Show for ViewPager2_OffscreenPageLimit
+pub impl @debug.Debug for ViewPager2_OffscreenPageLimit
+pub impl IsViewPager2_OffscreenPageLimit for ViewPager2_OffscreenPageLimit
+pub impl @JavaLang.IsObject for ViewPager2_OffscreenPageLimit
+pub impl @JavaLangAnnotation.IsAnnotation for ViewPager2_OffscreenPageLimit
+pub impl @JniRuntime.JavaObject for ViewPager2_OffscreenPageLimit
+
+pub struct ViewPager2_OnPageChangeCallback(@JniRuntime.JObject)
+pub fn ViewPager2_OnPageChangeCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ViewPager2_OnPageChangeCallback::as_object(Self) -> @JavaLang.Object
+pub fn ViewPager2_OnPageChangeCallback::as_view_pager2_on_page_change_callback(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ViewPager2_OnPageChangeCallback::cast(T) -> Self?
+pub fn ViewPager2_OnPageChangeCallback::equal(Self, Self) -> Bool
+pub fn ViewPager2_OnPageChangeCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ViewPager2_OnPageChangeCallback::hash(Self) -> Int32
+pub fn ViewPager2_OnPageChangeCallback::hash_combine(Self, Hasher) -> Unit
+pub fn ViewPager2_OnPageChangeCallback::new() -> Self
+pub fn ViewPager2_OnPageChangeCallback::not_equal(Self, Self) -> Bool
+pub fn ViewPager2_OnPageChangeCallback::on_page_scroll_state_changed(Self, Int32) -> Unit
+pub fn ViewPager2_OnPageChangeCallback::on_page_scrolled(Self, Int32, Float, Int32) -> Unit
+pub fn ViewPager2_OnPageChangeCallback::on_page_selected(Self, Int32) -> Unit
+pub fn ViewPager2_OnPageChangeCallback::output(Self, &Logger) -> Unit
+pub fn ViewPager2_OnPageChangeCallback::static_class_name() -> Bytes?
+pub fn ViewPager2_OnPageChangeCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn ViewPager2_OnPageChangeCallback::to_repr(Self) -> @debug.Repr
+pub fn ViewPager2_OnPageChangeCallback::to_string(Self) -> String
+pub impl Eq for ViewPager2_OnPageChangeCallback
+pub impl Hash for ViewPager2_OnPageChangeCallback
+pub impl Show for ViewPager2_OnPageChangeCallback
+pub impl @debug.Debug for ViewPager2_OnPageChangeCallback
+pub impl IsViewPager2_OnPageChangeCallback for ViewPager2_OnPageChangeCallback
+pub impl @JavaLang.IsObject for ViewPager2_OnPageChangeCallback
+pub impl @JniRuntime.JavaObject for ViewPager2_OnPageChangeCallback
+
+pub struct ViewPager2_Orientation(@JniRuntime.JObject)
+pub fn ViewPager2_Orientation::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ViewPager2_Orientation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ViewPager2_Orientation::as_object(Self) -> @JavaLang.Object
+pub fn ViewPager2_Orientation::as_view_pager2_orientation(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ViewPager2_Orientation::cast(T) -> Self?
+pub fn ViewPager2_Orientation::equal(Self, Self) -> Bool
+pub fn ViewPager2_Orientation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ViewPager2_Orientation::hash(Self) -> Int32
+pub fn ViewPager2_Orientation::hash_combine(Self, Hasher) -> Unit
+pub fn ViewPager2_Orientation::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ViewPager2_Orientation::not_equal(Self, Self) -> Bool
+pub fn ViewPager2_Orientation::output(Self, &Logger) -> Unit
+pub fn ViewPager2_Orientation::static_class_name() -> Bytes?
+pub fn ViewPager2_Orientation::tap(Self, (Self) -> Unit) -> Self
+pub fn ViewPager2_Orientation::to_repr(Self) -> @debug.Repr
+pub fn ViewPager2_Orientation::to_string(Self) -> String
+pub impl Eq for ViewPager2_Orientation
+pub impl Hash for ViewPager2_Orientation
+pub impl Show for ViewPager2_Orientation
+pub impl @debug.Debug for ViewPager2_Orientation
+pub impl IsViewPager2_Orientation for ViewPager2_Orientation
+pub impl @JavaLang.IsObject for ViewPager2_Orientation
+pub impl @JavaLangAnnotation.IsAnnotation for ViewPager2_Orientation
+pub impl @JniRuntime.JavaObject for ViewPager2_Orientation
+
+pub struct ViewPager2_PageTransformer(@JniRuntime.JObject)
+pub fn ViewPager2_PageTransformer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ViewPager2_PageTransformer::as_object(Self) -> @JavaLang.Object
+pub fn ViewPager2_PageTransformer::as_view_pager2_page_transformer(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ViewPager2_PageTransformer::cast(T) -> Self?
+pub fn ViewPager2_PageTransformer::equal(Self, Self) -> Bool
+pub fn ViewPager2_PageTransformer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ViewPager2_PageTransformer::hash(Self) -> Int32
+pub fn ViewPager2_PageTransformer::hash_combine(Self, Hasher) -> Unit
+pub fn ViewPager2_PageTransformer::implement((@AndroidView.View, Float) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn ViewPager2_PageTransformer::not_equal(Self, Self) -> Bool
+pub fn ViewPager2_PageTransformer::output(Self, &Logger) -> Unit
+pub fn ViewPager2_PageTransformer::static_class_name() -> Bytes?
+pub fn ViewPager2_PageTransformer::tap(Self, (Self) -> Unit) -> Self
+pub fn ViewPager2_PageTransformer::to_repr(Self) -> @debug.Repr
+pub fn ViewPager2_PageTransformer::to_string(Self) -> String
+pub fn[T : @AndroidView.IsView] ViewPager2_PageTransformer::transform_page(Self, T, Float) -> Unit
+pub impl Eq for ViewPager2_PageTransformer
+pub impl Hash for ViewPager2_PageTransformer
+pub impl Show for ViewPager2_PageTransformer
+pub impl @debug.Debug for ViewPager2_PageTransformer
+pub impl IsViewPager2_PageTransformer for ViewPager2_PageTransformer
+pub impl @JavaLang.IsObject for ViewPager2_PageTransformer
+pub impl @JniRuntime.JavaObject for ViewPager2_PageTransformer
+
+pub struct ViewPager2_ScrollState(@JniRuntime.JObject)
+pub fn ViewPager2_ScrollState::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ViewPager2_ScrollState::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ViewPager2_ScrollState::as_object(Self) -> @JavaLang.Object
+pub fn ViewPager2_ScrollState::as_view_pager2_scroll_state(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ViewPager2_ScrollState::cast(T) -> Self?
+pub fn ViewPager2_ScrollState::equal(Self, Self) -> Bool
+pub fn ViewPager2_ScrollState::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ViewPager2_ScrollState::hash(Self) -> Int32
+pub fn ViewPager2_ScrollState::hash_combine(Self, Hasher) -> Unit
+pub fn ViewPager2_ScrollState::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ViewPager2_ScrollState::not_equal(Self, Self) -> Bool
+pub fn ViewPager2_ScrollState::output(Self, &Logger) -> Unit
+pub fn ViewPager2_ScrollState::static_class_name() -> Bytes?
+pub fn ViewPager2_ScrollState::tap(Self, (Self) -> Unit) -> Self
+pub fn ViewPager2_ScrollState::to_repr(Self) -> @debug.Repr
+pub fn ViewPager2_ScrollState::to_string(Self) -> String
+pub impl Eq for ViewPager2_ScrollState
+pub impl Hash for ViewPager2_ScrollState
+pub impl Show for ViewPager2_ScrollState
+pub impl @debug.Debug for ViewPager2_ScrollState
+pub impl IsViewPager2_ScrollState for ViewPager2_ScrollState
+pub impl @JavaLang.IsObject for ViewPager2_ScrollState
+pub impl @JavaLangAnnotation.IsAnnotation for ViewPager2_ScrollState
+pub impl @JniRuntime.JavaObject for ViewPager2_ScrollState
+
+pub struct WindowInsetsApplier(@JniRuntime.JObject)
+pub fn WindowInsetsApplier::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WindowInsetsApplier::as_object(Self) -> @JavaLang.Object
+pub fn WindowInsetsApplier::as_on_apply_window_insets_listener(Self) -> @AndroidxCoreView.OnApplyWindowInsetsListener
+pub fn WindowInsetsApplier::as_window_insets_applier(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WindowInsetsApplier::cast(T) -> Self?
+pub fn WindowInsetsApplier::equal(Self, Self) -> Bool
+pub fn WindowInsetsApplier::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WindowInsetsApplier::hash(Self) -> Int32
+pub fn WindowInsetsApplier::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsViewPager2] WindowInsetsApplier::install(T) -> Bool
+pub fn WindowInsetsApplier::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidxCoreView.IsWindowInsetsCompat] WindowInsetsApplier::on_apply_window_insets(Self, T0, T1) -> @AndroidxCoreView.WindowInsetsCompat
+pub fn WindowInsetsApplier::output(Self, &Logger) -> Unit
+pub fn WindowInsetsApplier::static_class_name() -> Bytes?
+pub fn WindowInsetsApplier::tap(Self, (Self) -> Unit) -> Self
+pub fn WindowInsetsApplier::to_repr(Self) -> @debug.Repr
+pub fn WindowInsetsApplier::to_string(Self) -> String
+pub impl Eq for WindowInsetsApplier
+pub impl Hash for WindowInsetsApplier
+pub impl Show for WindowInsetsApplier
+pub impl @debug.Debug for WindowInsetsApplier
+pub impl @AndroidxCoreView.IsOnApplyWindowInsetsListener for WindowInsetsApplier
+pub impl IsWindowInsetsApplier for WindowInsetsApplier
+pub impl @JavaLang.IsObject for WindowInsetsApplier
+pub impl @JniRuntime.JavaObject for WindowInsetsApplier
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCompositePageTransformer {
+  fn as_composite_page_transformer(Self) -> CompositePageTransformer
+}
+
+pub(open) trait IsMarginPageTransformer {
+  fn as_margin_page_transformer(Self) -> MarginPageTransformer
+}
+
+pub(open) trait IsViewPager2 {
+  fn as_view_pager2(Self) -> ViewPager2
+}
+
+pub(open) trait IsViewPager2_OffscreenPageLimit {
+  fn as_view_pager2_offscreen_page_limit(Self) -> ViewPager2_OffscreenPageLimit
+}
+
+pub(open) trait IsViewPager2_OnPageChangeCallback {
+  fn as_view_pager2_on_page_change_callback(Self) -> ViewPager2_OnPageChangeCallback
+}
+
+pub(open) trait IsViewPager2_Orientation {
+  fn as_view_pager2_orientation(Self) -> ViewPager2_Orientation
+}
+
+pub(open) trait IsViewPager2_PageTransformer {
+  fn as_view_pager2_page_transformer(Self) -> ViewPager2_PageTransformer
+}
+
+pub(open) trait IsViewPager2_ScrollState {
+  fn as_view_pager2_scroll_state(Self) -> ViewPager2_ScrollState
+}
+
+pub(open) trait IsWindowInsetsApplier {
+  fn as_window_insets_applier(Self) -> WindowInsetsApplier
+}

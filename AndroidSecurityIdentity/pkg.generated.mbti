@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidSecurityIdentity"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct IdentityCredential(@JniRuntime.JObject)
+pub fn IdentityCredential::as_identity_credential(Self) -> Self
+pub fn IdentityCredential::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IdentityCredential::equal(Self, Self) -> Bool
+pub fn IdentityCredential::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IdentityCredential::hash(Self) -> Int32
+pub fn IdentityCredential::hash_combine(Self, Hasher) -> Unit
+pub fn IdentityCredential::not_equal(Self, Self) -> Bool
+pub fn IdentityCredential::output(Self, &Logger) -> Unit
+pub fn IdentityCredential::static_class_name() -> Bytes?
+pub fn IdentityCredential::tap(Self, (Self) -> Unit) -> Self
+pub fn IdentityCredential::to_repr(Self) -> @debug.Repr
+pub fn IdentityCredential::to_string(Self) -> String
+pub impl Eq for IdentityCredential
+pub impl Hash for IdentityCredential
+pub impl Show for IdentityCredential
+pub impl @debug.Debug for IdentityCredential
+pub impl IsIdentityCredential for IdentityCredential
+pub impl @JniRuntime.JavaObject for IdentityCredential
+
+// Type aliases
+
+// Traits
+pub(open) trait IsIdentityCredential {
+  fn as_identity_credential(Self) -> IdentityCredential
+}

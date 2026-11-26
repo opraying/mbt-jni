@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidAppwidget"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AppWidgetProviderInfo(@JniRuntime.JObject)
+pub fn AppWidgetProviderInfo::as_app_widget_provider_info(Self) -> Self
+pub fn AppWidgetProviderInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AppWidgetProviderInfo::equal(Self, Self) -> Bool
+pub fn AppWidgetProviderInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AppWidgetProviderInfo::hash(Self) -> Int32
+pub fn AppWidgetProviderInfo::hash_combine(Self, Hasher) -> Unit
+pub fn AppWidgetProviderInfo::not_equal(Self, Self) -> Bool
+pub fn AppWidgetProviderInfo::output(Self, &Logger) -> Unit
+pub fn AppWidgetProviderInfo::static_class_name() -> Bytes?
+pub fn AppWidgetProviderInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn AppWidgetProviderInfo::to_repr(Self) -> @debug.Repr
+pub fn AppWidgetProviderInfo::to_string(Self) -> String
+pub impl Eq for AppWidgetProviderInfo
+pub impl Hash for AppWidgetProviderInfo
+pub impl Show for AppWidgetProviderInfo
+pub impl @debug.Debug for AppWidgetProviderInfo
+pub impl IsAppWidgetProviderInfo for AppWidgetProviderInfo
+pub impl @JniRuntime.JavaObject for AppWidgetProviderInfo
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAppWidgetProviderInfo {
+  fn as_app_widget_provider_info(Self) -> AppWidgetProviderInfo
+}

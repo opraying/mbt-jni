@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxConcurrentFutures"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CallbackToFutureAdapter_Completer[T](@JniRuntime.JObject)
+pub fn[T] CallbackToFutureAdapter_Completer::as_callback_to_future_adapter_completer(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] CallbackToFutureAdapter_Completer::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] CallbackToFutureAdapter_Completer::equal(Self[T], Self[T]) -> Bool
+pub fn[T] CallbackToFutureAdapter_Completer::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] CallbackToFutureAdapter_Completer::hash(Self[T]) -> Int32
+pub fn[T] CallbackToFutureAdapter_Completer::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] CallbackToFutureAdapter_Completer::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] CallbackToFutureAdapter_Completer::output(Self[T], &Logger) -> Unit
+pub fn[T] CallbackToFutureAdapter_Completer::static_class_name() -> Bytes?
+pub fn[T] CallbackToFutureAdapter_Completer::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] CallbackToFutureAdapter_Completer::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] CallbackToFutureAdapter_Completer::to_string(Self[T]) -> String
+pub impl[T] Eq for CallbackToFutureAdapter_Completer[T]
+pub impl[T] Hash for CallbackToFutureAdapter_Completer[T]
+pub impl[T] Show for CallbackToFutureAdapter_Completer[T]
+pub impl[T] @debug.Debug for CallbackToFutureAdapter_Completer[T]
+pub impl[T] IsCallbackToFutureAdapter_Completer for CallbackToFutureAdapter_Completer[T]
+pub impl[T] @JniRuntime.JavaObject for CallbackToFutureAdapter_Completer[T]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCallbackToFutureAdapter_Completer {
+  fn as_callback_to_future_adapter_completer(Self) -> CallbackToFutureAdapter_Completer[@JniRuntime.JObject]
+}

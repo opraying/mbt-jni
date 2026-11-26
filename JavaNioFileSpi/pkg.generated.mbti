@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaNioFileSpi"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct FileSystemProvider(@JniRuntime.JObject)
+pub fn FileSystemProvider::as_file_system_provider(Self) -> Self
+pub fn FileSystemProvider::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileSystemProvider::equal(Self, Self) -> Bool
+pub fn FileSystemProvider::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FileSystemProvider::hash(Self) -> Int32
+pub fn FileSystemProvider::hash_combine(Self, Hasher) -> Unit
+pub fn FileSystemProvider::not_equal(Self, Self) -> Bool
+pub fn FileSystemProvider::output(Self, &Logger) -> Unit
+pub fn FileSystemProvider::static_class_name() -> Bytes?
+pub fn FileSystemProvider::tap(Self, (Self) -> Unit) -> Self
+pub fn FileSystemProvider::to_repr(Self) -> @debug.Repr
+pub fn FileSystemProvider::to_string(Self) -> String
+pub impl Eq for FileSystemProvider
+pub impl Hash for FileSystemProvider
+pub impl Show for FileSystemProvider
+pub impl @debug.Debug for FileSystemProvider
+pub impl IsFileSystemProvider for FileSystemProvider
+pub impl @JniRuntime.JavaObject for FileSystemProvider
+
+// Type aliases
+
+// Traits
+pub(open) trait IsFileSystemProvider {
+  fn as_file_system_provider(Self) -> FileSystemProvider
+}

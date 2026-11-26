@@ -1,0 +1,650 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxExifinterfaceMedia"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidLocation",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaLangAnnotation",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const ExifInterface_COLOR_SPACE_S_RGB : Int32 = 1
+
+pub const ExifInterface_COLOR_SPACE_UNCALIBRATED : Int32 = 65535
+
+pub const ExifInterface_DATA_DEFLATE_ZIP : Int32 = 8
+
+pub const ExifInterface_DATA_HUFFMAN_COMPRESSED : Int32 = 2
+
+pub const ExifInterface_DATA_JPEG : Int32 = 6
+
+pub const ExifInterface_DATA_JPEG_COMPRESSED : Int32 = 7
+
+pub const ExifInterface_DATA_LOSSY_JPEG : Int32 = 34892
+
+pub const ExifInterface_DATA_PACK_BITS_COMPRESSED : Int32 = 32773
+
+pub const ExifInterface_DATA_UNCOMPRESSED : Int32 = 1
+
+pub const ExifInterface_GPS_DIRECTION_MAGNETIC : String = "M"
+
+pub const ExifInterface_GPS_DIRECTION_TRUE : String = "T"
+
+pub const ExifInterface_GPS_DISTANCE_KILOMETERS : String = "K"
+
+pub const ExifInterface_GPS_DISTANCE_MILES : String = "M"
+
+pub const ExifInterface_GPS_DISTANCE_NAUTICAL_MILES : String = "N"
+
+pub const ExifInterface_GPS_MEASUREMENT_2D : String = "2"
+
+pub const ExifInterface_GPS_MEASUREMENT_3D : String = "3"
+
+pub const ExifInterface_GPS_MEASUREMENT_INTERRUPTED : String = "V"
+
+pub const ExifInterface_GPS_MEASUREMENT_IN_PROGRESS : String = "A"
+
+pub const ExifInterface_GPS_SPEED_KILOMETERS_PER_HOUR : String = "K"
+
+pub const ExifInterface_GPS_SPEED_KNOTS : String = "N"
+
+pub const ExifInterface_GPS_SPEED_MILES_PER_HOUR : String = "M"
+
+pub const ExifInterface_LATITUDE_NORTH : String = "N"
+
+pub const ExifInterface_LATITUDE_SOUTH : String = "S"
+
+pub const ExifInterface_LONGITUDE_EAST : String = "E"
+
+pub const ExifInterface_LONGITUDE_WEST : String = "W"
+
+pub const ExifInterface_ORIENTATION_FLIP_HORIZONTAL : Int32 = 2
+
+pub const ExifInterface_ORIENTATION_FLIP_VERTICAL : Int32 = 4
+
+pub const ExifInterface_ORIENTATION_NORMAL : Int32 = 1
+
+pub const ExifInterface_ORIENTATION_ROTATE_180 : Int32 = 3
+
+pub const ExifInterface_ORIENTATION_ROTATE_270 : Int32 = 8
+
+pub const ExifInterface_ORIENTATION_ROTATE_90 : Int32 = 6
+
+pub const ExifInterface_ORIENTATION_TRANSPOSE : Int32 = 5
+
+pub const ExifInterface_ORIENTATION_TRANSVERSE : Int32 = 7
+
+pub const ExifInterface_ORIENTATION_UNDEFINED : Int32 = 0
+
+pub const ExifInterface_ORIGINAL_RESOLUTION_IMAGE : Int32 = 0
+
+pub const ExifInterface_PHOTOMETRIC_INTERPRETATION_BLACK_IS_ZERO : Int32 = 1
+
+pub const ExifInterface_PHOTOMETRIC_INTERPRETATION_RGB : Int32 = 2
+
+pub const ExifInterface_PHOTOMETRIC_INTERPRETATION_WHITE_IS_ZERO : Int32 = 0
+
+pub const ExifInterface_PHOTOMETRIC_INTERPRETATION_YCBCR : Int32 = 6
+
+pub const ExifInterface_REDUCED_RESOLUTION_IMAGE : Int32 = 1
+
+pub const ExifInterface_STREAM_TYPE_EXIF_DATA_ONLY : Int32 = 1
+
+pub const ExifInterface_STREAM_TYPE_FULL_IMAGE_DATA : Int32 = 0
+
+pub const ExifInterface_TAG_APERTURE_VALUE : String = "ApertureValue"
+
+pub const ExifInterface_TAG_ARTIST : String = "Artist"
+
+pub const ExifInterface_TAG_BITS_PER_SAMPLE : String = "BitsPerSample"
+
+pub const ExifInterface_TAG_BODY_SERIAL_NUMBER : String = "BodySerialNumber"
+
+pub const ExifInterface_TAG_BRIGHTNESS_VALUE : String = "BrightnessValue"
+
+pub const ExifInterface_TAG_CAMARA_OWNER_NAME : String = "CameraOwnerName"
+
+pub const ExifInterface_TAG_CAMERA_OWNER_NAME : String = "CameraOwnerName"
+
+pub const ExifInterface_TAG_CFA_PATTERN : String = "CFAPattern"
+
+pub const ExifInterface_TAG_COLOR_SPACE : String = "ColorSpace"
+
+pub const ExifInterface_TAG_COMPONENTS_CONFIGURATION : String = "ComponentsConfiguration"
+
+pub const ExifInterface_TAG_COMPRESSED_BITS_PER_PIXEL : String = "CompressedBitsPerPixel"
+
+pub const ExifInterface_TAG_COMPRESSION : String = "Compression"
+
+pub const ExifInterface_TAG_CONTRAST : String = "Contrast"
+
+pub const ExifInterface_TAG_COPYRIGHT : String = "Copyright"
+
+pub const ExifInterface_TAG_CUSTOM_RENDERED : String = "CustomRendered"
+
+pub const ExifInterface_TAG_DATETIME : String = "DateTime"
+
+pub const ExifInterface_TAG_DATETIME_DIGITIZED : String = "DateTimeDigitized"
+
+pub const ExifInterface_TAG_DATETIME_ORIGINAL : String = "DateTimeOriginal"
+
+pub const ExifInterface_TAG_DEFAULT_CROP_SIZE : String = "DefaultCropSize"
+
+pub const ExifInterface_TAG_DEVICE_SETTING_DESCRIPTION : String = "DeviceSettingDescription"
+
+pub const ExifInterface_TAG_DIGITAL_ZOOM_RATIO : String = "DigitalZoomRatio"
+
+pub const ExifInterface_TAG_DNG_VERSION : String = "DNGVersion"
+
+pub const ExifInterface_TAG_EXIF_VERSION : String = "ExifVersion"
+
+pub const ExifInterface_TAG_EXPOSURE_BIAS_VALUE : String = "ExposureBiasValue"
+
+pub const ExifInterface_TAG_EXPOSURE_INDEX : String = "ExposureIndex"
+
+pub const ExifInterface_TAG_EXPOSURE_MODE : String = "ExposureMode"
+
+pub const ExifInterface_TAG_EXPOSURE_PROGRAM : String = "ExposureProgram"
+
+pub const ExifInterface_TAG_EXPOSURE_TIME : String = "ExposureTime"
+
+pub const ExifInterface_TAG_FILE_SOURCE : String = "FileSource"
+
+pub const ExifInterface_TAG_FLASH : String = "Flash"
+
+pub const ExifInterface_TAG_FLASHPIX_VERSION : String = "FlashpixVersion"
+
+pub const ExifInterface_TAG_FLASH_ENERGY : String = "FlashEnergy"
+
+pub const ExifInterface_TAG_FOCAL_LENGTH : String = "FocalLength"
+
+pub const ExifInterface_TAG_FOCAL_LENGTH_IN_35MM_FILM : String = "FocalLengthIn35mmFilm"
+
+pub const ExifInterface_TAG_FOCAL_PLANE_RESOLUTION_UNIT : String = "FocalPlaneResolutionUnit"
+
+pub const ExifInterface_TAG_FOCAL_PLANE_X_RESOLUTION : String = "FocalPlaneXResolution"
+
+pub const ExifInterface_TAG_FOCAL_PLANE_Y_RESOLUTION : String = "FocalPlaneYResolution"
+
+pub const ExifInterface_TAG_F_NUMBER : String = "FNumber"
+
+pub const ExifInterface_TAG_GAIN_CONTROL : String = "GainControl"
+
+pub const ExifInterface_TAG_GAMMA : String = "Gamma"
+
+pub const ExifInterface_TAG_GPS_ALTITUDE : String = "GPSAltitude"
+
+pub const ExifInterface_TAG_GPS_ALTITUDE_REF : String = "GPSAltitudeRef"
+
+pub const ExifInterface_TAG_GPS_AREA_INFORMATION : String = "GPSAreaInformation"
+
+pub const ExifInterface_TAG_GPS_DATESTAMP : String = "GPSDateStamp"
+
+pub const ExifInterface_TAG_GPS_DEST_BEARING : String = "GPSDestBearing"
+
+pub const ExifInterface_TAG_GPS_DEST_BEARING_REF : String = "GPSDestBearingRef"
+
+pub const ExifInterface_TAG_GPS_DEST_DISTANCE : String = "GPSDestDistance"
+
+pub const ExifInterface_TAG_GPS_DEST_DISTANCE_REF : String = "GPSDestDistanceRef"
+
+pub const ExifInterface_TAG_GPS_DEST_LATITUDE : String = "GPSDestLatitude"
+
+pub const ExifInterface_TAG_GPS_DEST_LATITUDE_REF : String = "GPSDestLatitudeRef"
+
+pub const ExifInterface_TAG_GPS_DEST_LONGITUDE : String = "GPSDestLongitude"
+
+pub const ExifInterface_TAG_GPS_DEST_LONGITUDE_REF : String = "GPSDestLongitudeRef"
+
+pub const ExifInterface_TAG_GPS_DIFFERENTIAL : String = "GPSDifferential"
+
+pub const ExifInterface_TAG_GPS_DOP : String = "GPSDOP"
+
+pub const ExifInterface_TAG_GPS_H_POSITIONING_ERROR : String = "GPSHPositioningError"
+
+pub const ExifInterface_TAG_GPS_IMG_DIRECTION : String = "GPSImgDirection"
+
+pub const ExifInterface_TAG_GPS_IMG_DIRECTION_REF : String = "GPSImgDirectionRef"
+
+pub const ExifInterface_TAG_GPS_LATITUDE : String = "GPSLatitude"
+
+pub const ExifInterface_TAG_GPS_LATITUDE_REF : String = "GPSLatitudeRef"
+
+pub const ExifInterface_TAG_GPS_LONGITUDE : String = "GPSLongitude"
+
+pub const ExifInterface_TAG_GPS_LONGITUDE_REF : String = "GPSLongitudeRef"
+
+pub const ExifInterface_TAG_GPS_MAP_DATUM : String = "GPSMapDatum"
+
+pub const ExifInterface_TAG_GPS_MEASURE_MODE : String = "GPSMeasureMode"
+
+pub const ExifInterface_TAG_GPS_PROCESSING_METHOD : String = "GPSProcessingMethod"
+
+pub const ExifInterface_TAG_GPS_SATELLITES : String = "GPSSatellites"
+
+pub const ExifInterface_TAG_GPS_SPEED : String = "GPSSpeed"
+
+pub const ExifInterface_TAG_GPS_SPEED_REF : String = "GPSSpeedRef"
+
+pub const ExifInterface_TAG_GPS_STATUS : String = "GPSStatus"
+
+pub const ExifInterface_TAG_GPS_TIMESTAMP : String = "GPSTimeStamp"
+
+pub const ExifInterface_TAG_GPS_TRACK : String = "GPSTrack"
+
+pub const ExifInterface_TAG_GPS_TRACK_REF : String = "GPSTrackRef"
+
+pub const ExifInterface_TAG_GPS_VERSION_ID : String = "GPSVersionID"
+
+pub const ExifInterface_TAG_IMAGE_DESCRIPTION : String = "ImageDescription"
+
+pub const ExifInterface_TAG_IMAGE_LENGTH : String = "ImageLength"
+
+pub const ExifInterface_TAG_IMAGE_UNIQUE_ID : String = "ImageUniqueID"
+
+pub const ExifInterface_TAG_IMAGE_WIDTH : String = "ImageWidth"
+
+pub const ExifInterface_TAG_INTEROPERABILITY_INDEX : String = "InteroperabilityIndex"
+
+pub const ExifInterface_TAG_ISO_SPEED : String = "ISOSpeed"
+
+pub const ExifInterface_TAG_ISO_SPEED_LATITUDE_YYY : String = "ISOSpeedLatitudeyyy"
+
+pub const ExifInterface_TAG_ISO_SPEED_LATITUDE_ZZZ : String = "ISOSpeedLatitudezzz"
+
+pub const ExifInterface_TAG_ISO_SPEED_RATINGS : String = "ISOSpeedRatings"
+
+pub const ExifInterface_TAG_JPEG_INTERCHANGE_FORMAT : String = "JPEGInterchangeFormat"
+
+pub const ExifInterface_TAG_JPEG_INTERCHANGE_FORMAT_LENGTH : String = "JPEGInterchangeFormatLength"
+
+pub const ExifInterface_TAG_LENS_MAKE : String = "LensMake"
+
+pub const ExifInterface_TAG_LENS_MODEL : String = "LensModel"
+
+pub const ExifInterface_TAG_LENS_SERIAL_NUMBER : String = "LensSerialNumber"
+
+pub const ExifInterface_TAG_LENS_SPECIFICATION : String = "LensSpecification"
+
+pub const ExifInterface_TAG_LIGHT_SOURCE : String = "LightSource"
+
+pub const ExifInterface_TAG_MAKE : String = "Make"
+
+pub const ExifInterface_TAG_MAKER_NOTE : String = "MakerNote"
+
+pub const ExifInterface_TAG_MAX_APERTURE_VALUE : String = "MaxApertureValue"
+
+pub const ExifInterface_TAG_METERING_MODE : String = "MeteringMode"
+
+pub const ExifInterface_TAG_MODEL : String = "Model"
+
+pub const ExifInterface_TAG_NEW_SUBFILE_TYPE : String = "NewSubfileType"
+
+pub const ExifInterface_TAG_OECF : String = "OECF"
+
+pub const ExifInterface_TAG_OFFSET_TIME : String = "OffsetTime"
+
+pub const ExifInterface_TAG_OFFSET_TIME_DIGITIZED : String = "OffsetTimeDigitized"
+
+pub const ExifInterface_TAG_OFFSET_TIME_ORIGINAL : String = "OffsetTimeOriginal"
+
+pub const ExifInterface_TAG_ORF_ASPECT_FRAME : String = "AspectFrame"
+
+pub const ExifInterface_TAG_ORF_PREVIEW_IMAGE_LENGTH : String = "PreviewImageLength"
+
+pub const ExifInterface_TAG_ORF_PREVIEW_IMAGE_START : String = "PreviewImageStart"
+
+pub const ExifInterface_TAG_ORF_THUMBNAIL_IMAGE : String = "ThumbnailImage"
+
+pub const ExifInterface_TAG_ORIENTATION : String = "Orientation"
+
+pub const ExifInterface_TAG_PHOTOGRAPHIC_SENSITIVITY : String = "PhotographicSensitivity"
+
+pub const ExifInterface_TAG_PHOTOMETRIC_INTERPRETATION : String = "PhotometricInterpretation"
+
+pub const ExifInterface_TAG_PIXEL_X_DIMENSION : String = "PixelXDimension"
+
+pub const ExifInterface_TAG_PIXEL_Y_DIMENSION : String = "PixelYDimension"
+
+pub const ExifInterface_TAG_PLANAR_CONFIGURATION : String = "PlanarConfiguration"
+
+pub const ExifInterface_TAG_PRIMARY_CHROMATICITIES : String = "PrimaryChromaticities"
+
+pub const ExifInterface_TAG_RECOMMENDED_EXPOSURE_INDEX : String = "RecommendedExposureIndex"
+
+pub const ExifInterface_TAG_REFERENCE_BLACK_WHITE : String = "ReferenceBlackWhite"
+
+pub const ExifInterface_TAG_RELATED_SOUND_FILE : String = "RelatedSoundFile"
+
+pub const ExifInterface_TAG_RESOLUTION_UNIT : String = "ResolutionUnit"
+
+pub const ExifInterface_TAG_ROWS_PER_STRIP : String = "RowsPerStrip"
+
+pub const ExifInterface_TAG_RW2_ISO : String = "ISO"
+
+pub const ExifInterface_TAG_RW2_JPG_FROM_RAW : String = "JpgFromRaw"
+
+pub const ExifInterface_TAG_RW2_SENSOR_BOTTOM_BORDER : String = "SensorBottomBorder"
+
+pub const ExifInterface_TAG_RW2_SENSOR_LEFT_BORDER : String = "SensorLeftBorder"
+
+pub const ExifInterface_TAG_RW2_SENSOR_RIGHT_BORDER : String = "SensorRightBorder"
+
+pub const ExifInterface_TAG_RW2_SENSOR_TOP_BORDER : String = "SensorTopBorder"
+
+pub const ExifInterface_TAG_SAMPLES_PER_PIXEL : String = "SamplesPerPixel"
+
+pub const ExifInterface_TAG_SATURATION : String = "Saturation"
+
+pub const ExifInterface_TAG_SCENE_CAPTURE_TYPE : String = "SceneCaptureType"
+
+pub const ExifInterface_TAG_SCENE_TYPE : String = "SceneType"
+
+pub const ExifInterface_TAG_SENSING_METHOD : String = "SensingMethod"
+
+pub const ExifInterface_TAG_SENSITIVITY_TYPE : String = "SensitivityType"
+
+pub const ExifInterface_TAG_SHARPNESS : String = "Sharpness"
+
+pub const ExifInterface_TAG_SHUTTER_SPEED_VALUE : String = "ShutterSpeedValue"
+
+pub const ExifInterface_TAG_SOFTWARE : String = "Software"
+
+pub const ExifInterface_TAG_SPATIAL_FREQUENCY_RESPONSE : String = "SpatialFrequencyResponse"
+
+pub const ExifInterface_TAG_SPECTRAL_SENSITIVITY : String = "SpectralSensitivity"
+
+pub const ExifInterface_TAG_STANDARD_OUTPUT_SENSITIVITY : String = "StandardOutputSensitivity"
+
+pub const ExifInterface_TAG_STRIP_BYTE_COUNTS : String = "StripByteCounts"
+
+pub const ExifInterface_TAG_STRIP_OFFSETS : String = "StripOffsets"
+
+pub const ExifInterface_TAG_SUBFILE_TYPE : String = "SubfileType"
+
+pub const ExifInterface_TAG_SUBJECT_AREA : String = "SubjectArea"
+
+pub const ExifInterface_TAG_SUBJECT_DISTANCE : String = "SubjectDistance"
+
+pub const ExifInterface_TAG_SUBJECT_DISTANCE_RANGE : String = "SubjectDistanceRange"
+
+pub const ExifInterface_TAG_SUBJECT_LOCATION : String = "SubjectLocation"
+
+pub const ExifInterface_TAG_SUBSEC_TIME : String = "SubSecTime"
+
+pub const ExifInterface_TAG_SUBSEC_TIME_DIGITIZED : String = "SubSecTimeDigitized"
+
+pub const ExifInterface_TAG_SUBSEC_TIME_ORIGINAL : String = "SubSecTimeOriginal"
+
+pub const ExifInterface_TAG_THUMBNAIL_IMAGE_LENGTH : String = "ThumbnailImageLength"
+
+pub const ExifInterface_TAG_THUMBNAIL_IMAGE_WIDTH : String = "ThumbnailImageWidth"
+
+pub const ExifInterface_TAG_THUMBNAIL_ORIENTATION : String = "ThumbnailOrientation"
+
+pub const ExifInterface_TAG_TRANSFER_FUNCTION : String = "TransferFunction"
+
+pub const ExifInterface_TAG_USER_COMMENT : String = "UserComment"
+
+pub const ExifInterface_TAG_WHITE_BALANCE : String = "WhiteBalance"
+
+pub const ExifInterface_TAG_WHITE_POINT : String = "WhitePoint"
+
+pub const ExifInterface_TAG_XMP : String = "Xmp"
+
+pub const ExifInterface_TAG_X_RESOLUTION : String = "XResolution"
+
+pub const ExifInterface_TAG_Y_CB_CR_COEFFICIENTS : String = "YCbCrCoefficients"
+
+pub const ExifInterface_TAG_Y_CB_CR_POSITIONING : String = "YCbCrPositioning"
+
+pub const ExifInterface_TAG_Y_CB_CR_SUB_SAMPLING : String = "YCbCrSubSampling"
+
+pub const ExifInterface_TAG_Y_RESOLUTION : String = "YResolution"
+
+pub const ExifInterface_WHITEBALANCE_AUTO : Int32 = 0
+
+pub const ExifInterface_WHITEBALANCE_MANUAL : Int32 = 1
+
+// Errors
+
+// Types and methods
+pub struct ExifInterface(@JniRuntime.JObject)
+pub fn ExifInterface::as_exif_interface(Self) -> Self
+pub fn ExifInterface::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExifInterface::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ExifInterface::cast(T) -> Self?
+pub fn ExifInterface::date_time(Self) -> @JavaLang.Long?
+pub fn ExifInterface::date_time_digitized(Self) -> @JavaLang.Long?
+pub fn ExifInterface::date_time_original(Self) -> @JavaLang.Long?
+pub fn ExifInterface::equal(Self, Self) -> Bool
+pub fn ExifInterface::flip_horizontally(Self) -> Unit
+pub fn ExifInterface::flip_vertically(Self) -> Unit
+pub fn ExifInterface::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExifInterface::get_altitude(Self, Double) -> Double
+pub fn ExifInterface::get_altitude_above_sea_level() -> Int16
+pub fn ExifInterface::get_altitude_below_sea_level() -> Int16
+pub fn ExifInterface::get_attribute(Self, String) -> String?
+pub fn ExifInterface::get_attribute_bytes(Self, String) -> @JniRuntime.JByteArray?
+pub fn ExifInterface::get_attribute_double(Self, String, Double) -> Double
+pub fn ExifInterface::get_attribute_int(Self, String, Int32) -> Int32
+pub fn ExifInterface::get_attribute_range(Self, String) -> @JniRuntime.JLongArray?
+pub fn ExifInterface::get_bits_per_sample_greyscale_1() -> @JniRuntime.JIntArray?
+pub fn ExifInterface::get_bits_per_sample_greyscale_2() -> @JniRuntime.JIntArray?
+pub fn ExifInterface::get_bits_per_sample_rgb() -> @JniRuntime.JIntArray?
+pub fn ExifInterface::get_contrast_hard() -> Int16
+pub fn ExifInterface::get_contrast_normal() -> Int16
+pub fn ExifInterface::get_contrast_soft() -> Int16
+pub fn ExifInterface::get_exposure_mode_auto() -> Int16
+pub fn ExifInterface::get_exposure_mode_auto_bracket() -> Int16
+pub fn ExifInterface::get_exposure_mode_manual() -> Int16
+pub fn ExifInterface::get_exposure_program_action() -> Int16
+pub fn ExifInterface::get_exposure_program_aperture_priority() -> Int16
+pub fn ExifInterface::get_exposure_program_creative() -> Int16
+pub fn ExifInterface::get_exposure_program_landscape_mode() -> Int16
+pub fn ExifInterface::get_exposure_program_manual() -> Int16
+pub fn ExifInterface::get_exposure_program_normal() -> Int16
+pub fn ExifInterface::get_exposure_program_not_defined() -> Int16
+pub fn ExifInterface::get_exposure_program_portrait_mode() -> Int16
+pub fn ExifInterface::get_exposure_program_shutter_priority() -> Int16
+pub fn ExifInterface::get_file_source_dsc() -> Int16
+pub fn ExifInterface::get_file_source_other() -> Int16
+pub fn ExifInterface::get_file_source_reflex_scanner() -> Int16
+pub fn ExifInterface::get_file_source_transparent_scanner() -> Int16
+pub fn ExifInterface::get_flag_flash_fired() -> Int16
+pub fn ExifInterface::get_flag_flash_mode_auto() -> Int16
+pub fn ExifInterface::get_flag_flash_mode_compulsory_firing() -> Int16
+pub fn ExifInterface::get_flag_flash_mode_compulsory_suppression() -> Int16
+pub fn ExifInterface::get_flag_flash_no_flash_function() -> Int16
+pub fn ExifInterface::get_flag_flash_red_eye_supported() -> Int16
+pub fn ExifInterface::get_flag_flash_return_light_detected() -> Int16
+pub fn ExifInterface::get_flag_flash_return_light_not_detected() -> Int16
+pub fn ExifInterface::get_format_chunky() -> Int16
+pub fn ExifInterface::get_format_planar() -> Int16
+pub fn ExifInterface::get_gain_control_high_gain_down() -> Int16
+pub fn ExifInterface::get_gain_control_high_gain_up() -> Int16
+pub fn ExifInterface::get_gain_control_low_gain_down() -> Int16
+pub fn ExifInterface::get_gain_control_low_gain_up() -> Int16
+pub fn ExifInterface::get_gain_control_none() -> Int16
+pub fn ExifInterface::get_gps_measurement_differential_corrected() -> Int16
+pub fn ExifInterface::get_gps_measurement_no_differential() -> Int16
+pub fn ExifInterface::get_lat_long(Self, @JniRuntime.JFloatArray) -> Bool
+pub fn ExifInterface::get_light_source_cloudy_weather() -> Int16
+pub fn ExifInterface::get_light_source_cool_white_fluorescent() -> Int16
+pub fn ExifInterface::get_light_source_d50() -> Int16
+pub fn ExifInterface::get_light_source_d55() -> Int16
+pub fn ExifInterface::get_light_source_d65() -> Int16
+pub fn ExifInterface::get_light_source_d75() -> Int16
+pub fn ExifInterface::get_light_source_day_white_fluorescent() -> Int16
+pub fn ExifInterface::get_light_source_daylight() -> Int16
+pub fn ExifInterface::get_light_source_daylight_fluorescent() -> Int16
+pub fn ExifInterface::get_light_source_fine_weather() -> Int16
+pub fn ExifInterface::get_light_source_flash() -> Int16
+pub fn ExifInterface::get_light_source_fluorescent() -> Int16
+pub fn ExifInterface::get_light_source_iso_studio_tungsten() -> Int16
+pub fn ExifInterface::get_light_source_other() -> Int16
+pub fn ExifInterface::get_light_source_shade() -> Int16
+pub fn ExifInterface::get_light_source_standard_light_a() -> Int16
+pub fn ExifInterface::get_light_source_standard_light_b() -> Int16
+pub fn ExifInterface::get_light_source_standard_light_c() -> Int16
+pub fn ExifInterface::get_light_source_tungsten() -> Int16
+pub fn ExifInterface::get_light_source_unknown() -> Int16
+pub fn ExifInterface::get_light_source_warm_white_fluorescent() -> Int16
+pub fn ExifInterface::get_light_source_white_fluorescent() -> Int16
+pub fn ExifInterface::get_metering_mode_average() -> Int16
+pub fn ExifInterface::get_metering_mode_center_weight_average() -> Int16
+pub fn ExifInterface::get_metering_mode_multi_spot() -> Int16
+pub fn ExifInterface::get_metering_mode_other() -> Int16
+pub fn ExifInterface::get_metering_mode_partial() -> Int16
+pub fn ExifInterface::get_metering_mode_pattern() -> Int16
+pub fn ExifInterface::get_metering_mode_spot() -> Int16
+pub fn ExifInterface::get_metering_mode_unknown() -> Int16
+pub fn ExifInterface::get_rendered_process_custom() -> Int16
+pub fn ExifInterface::get_rendered_process_normal() -> Int16
+pub fn ExifInterface::get_resolution_unit_centimeters() -> Int16
+pub fn ExifInterface::get_resolution_unit_inches() -> Int16
+pub fn ExifInterface::get_saturation_high() -> Int16
+pub fn ExifInterface::get_saturation_low() -> Int16
+pub fn ExifInterface::get_saturation_normal() -> Int16
+pub fn ExifInterface::get_scene_capture_type_landscape() -> Int16
+pub fn ExifInterface::get_scene_capture_type_night() -> Int16
+pub fn ExifInterface::get_scene_capture_type_portrait() -> Int16
+pub fn ExifInterface::get_scene_capture_type_standard() -> Int16
+pub fn ExifInterface::get_scene_type_directly_photographed() -> Int16
+pub fn ExifInterface::get_sensitivity_type_iso_speed() -> Int16
+pub fn ExifInterface::get_sensitivity_type_rei() -> Int16
+pub fn ExifInterface::get_sensitivity_type_rei_and_iso() -> Int16
+pub fn ExifInterface::get_sensitivity_type_sos() -> Int16
+pub fn ExifInterface::get_sensitivity_type_sos_and_iso() -> Int16
+pub fn ExifInterface::get_sensitivity_type_sos_and_rei() -> Int16
+pub fn ExifInterface::get_sensitivity_type_sos_and_rei_and_iso() -> Int16
+pub fn ExifInterface::get_sensitivity_type_unknown() -> Int16
+pub fn ExifInterface::get_sensor_type_color_sequential() -> Int16
+pub fn ExifInterface::get_sensor_type_color_sequential_linear() -> Int16
+pub fn ExifInterface::get_sensor_type_not_defined() -> Int16
+pub fn ExifInterface::get_sensor_type_one_chip() -> Int16
+pub fn ExifInterface::get_sensor_type_three_chip() -> Int16
+pub fn ExifInterface::get_sensor_type_trilinear() -> Int16
+pub fn ExifInterface::get_sensor_type_two_chip() -> Int16
+pub fn ExifInterface::get_sharpness_hard() -> Int16
+pub fn ExifInterface::get_sharpness_normal() -> Int16
+pub fn ExifInterface::get_sharpness_soft() -> Int16
+pub fn ExifInterface::get_subject_distance_range_close_view() -> Int16
+pub fn ExifInterface::get_subject_distance_range_distant_view() -> Int16
+pub fn ExifInterface::get_subject_distance_range_macro() -> Int16
+pub fn ExifInterface::get_subject_distance_range_unknown() -> Int16
+pub fn ExifInterface::get_white_balance_auto() -> Int16
+pub fn ExifInterface::get_white_balance_manual() -> Int16
+pub fn ExifInterface::get_y_cb_cr_positioning_centered() -> Int16
+pub fn ExifInterface::get_y_cb_cr_positioning_co_sited() -> Int16
+pub fn ExifInterface::gps_date_time(Self) -> @JavaLang.Long?
+pub fn ExifInterface::has_attribute(Self, String) -> Bool
+pub fn ExifInterface::has_thumbnail(Self) -> Bool
+pub fn ExifInterface::hash(Self) -> Int32
+pub fn ExifInterface::hash_combine(Self, Hasher) -> Unit
+pub fn ExifInterface::is_flipped(Self) -> Bool
+pub fn ExifInterface::is_supported_mime_type(String) -> Bool
+pub fn ExifInterface::is_thumbnail_compressed(Self) -> Bool
+pub fn ExifInterface::lat_long(Self) -> @JniRuntime.JDoubleArray?
+pub fn[T : @JavaIo.IsFile] ExifInterface::new(T) -> Self raise @JniRuntime.JniError
+pub fn[T : @JavaIo.IsFileDescriptor] ExifInterface::new_file_descriptor(T) -> Self raise @JniRuntime.JniError
+pub fn[T : @JavaIo.IsInputStream] ExifInterface::new_input_stream(T) -> Self raise @JniRuntime.JniError
+pub fn[T : @JavaIo.IsInputStream] ExifInterface::new_input_stream_int(T, Int32) -> Self raise @JniRuntime.JniError
+pub fn ExifInterface::new_string(String) -> Self raise @JniRuntime.JniError
+pub fn ExifInterface::not_equal(Self, Self) -> Bool
+pub fn ExifInterface::output(Self, &Logger) -> Unit
+pub fn ExifInterface::reset_orientation(Self) -> Unit
+pub fn ExifInterface::rotate(Self, Int32) -> Unit
+pub fn ExifInterface::rotation_degrees(Self) -> Int32
+pub fn ExifInterface::save_attributes(Self) -> Unit raise @JniRuntime.JniError
+pub fn ExifInterface::set_altitude(Self, Double) -> Unit
+pub fn ExifInterface::set_attribute(Self, String, String?) -> Unit
+pub fn[T : @JavaLang.IsLong] ExifInterface::set_date_time(Self, T) -> Unit
+pub fn[T : @AndroidLocation.IsLocation] ExifInterface::set_gps_info(Self, T?) -> Unit
+pub fn ExifInterface::set_lat_long(Self, Double, Double) -> Unit
+pub fn ExifInterface::static_class_name() -> Bytes?
+pub fn ExifInterface::tap(Self, (Self) -> Unit) -> Self
+pub fn ExifInterface::thumbnail(Self) -> @JniRuntime.JByteArray?
+pub fn ExifInterface::thumbnail_bitmap(Self) -> @AndroidGraphics.Bitmap?
+pub fn ExifInterface::thumbnail_bytes(Self) -> @JniRuntime.JByteArray?
+pub fn ExifInterface::thumbnail_range(Self) -> @JniRuntime.JLongArray?
+pub fn ExifInterface::to_repr(Self) -> @debug.Repr
+pub fn ExifInterface::to_string(Self) -> String
+pub impl Eq for ExifInterface
+pub impl Hash for ExifInterface
+pub impl Show for ExifInterface
+pub impl @debug.Debug for ExifInterface
+pub impl IsExifInterface for ExifInterface
+pub impl @JavaLang.IsObject for ExifInterface
+pub impl @JniRuntime.JavaObject for ExifInterface
+
+pub struct ExifInterface_ExifStreamType(@JniRuntime.JObject)
+pub fn ExifInterface_ExifStreamType::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ExifInterface_ExifStreamType::as_exif_interface_exif_stream_type(Self) -> Self
+pub fn ExifInterface_ExifStreamType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExifInterface_ExifStreamType::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ExifInterface_ExifStreamType::cast(T) -> Self?
+pub fn ExifInterface_ExifStreamType::equal(Self, Self) -> Bool
+pub fn ExifInterface_ExifStreamType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExifInterface_ExifStreamType::hash(Self) -> Int32
+pub fn ExifInterface_ExifStreamType::hash_combine(Self, Hasher) -> Unit
+pub fn ExifInterface_ExifStreamType::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ExifInterface_ExifStreamType::not_equal(Self, Self) -> Bool
+pub fn ExifInterface_ExifStreamType::output(Self, &Logger) -> Unit
+pub fn ExifInterface_ExifStreamType::static_class_name() -> Bytes?
+pub fn ExifInterface_ExifStreamType::tap(Self, (Self) -> Unit) -> Self
+pub fn ExifInterface_ExifStreamType::to_repr(Self) -> @debug.Repr
+pub fn ExifInterface_ExifStreamType::to_string(Self) -> String
+pub impl Eq for ExifInterface_ExifStreamType
+pub impl Hash for ExifInterface_ExifStreamType
+pub impl Show for ExifInterface_ExifStreamType
+pub impl @debug.Debug for ExifInterface_ExifStreamType
+pub impl IsExifInterface_ExifStreamType for ExifInterface_ExifStreamType
+pub impl @JavaLang.IsObject for ExifInterface_ExifStreamType
+pub impl @JavaLangAnnotation.IsAnnotation for ExifInterface_ExifStreamType
+pub impl @JniRuntime.JavaObject for ExifInterface_ExifStreamType
+
+pub struct ExifInterface_IfdType(@JniRuntime.JObject)
+pub fn ExifInterface_IfdType::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ExifInterface_IfdType::as_exif_interface_ifd_type(Self) -> Self
+pub fn ExifInterface_IfdType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExifInterface_IfdType::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ExifInterface_IfdType::cast(T) -> Self?
+pub fn ExifInterface_IfdType::equal(Self, Self) -> Bool
+pub fn ExifInterface_IfdType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExifInterface_IfdType::hash(Self) -> Int32
+pub fn ExifInterface_IfdType::hash_combine(Self, Hasher) -> Unit
+pub fn ExifInterface_IfdType::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ExifInterface_IfdType::not_equal(Self, Self) -> Bool
+pub fn ExifInterface_IfdType::output(Self, &Logger) -> Unit
+pub fn ExifInterface_IfdType::static_class_name() -> Bytes?
+pub fn ExifInterface_IfdType::tap(Self, (Self) -> Unit) -> Self
+pub fn ExifInterface_IfdType::to_repr(Self) -> @debug.Repr
+pub fn ExifInterface_IfdType::to_string(Self) -> String
+pub impl Eq for ExifInterface_IfdType
+pub impl Hash for ExifInterface_IfdType
+pub impl Show for ExifInterface_IfdType
+pub impl @debug.Debug for ExifInterface_IfdType
+pub impl IsExifInterface_IfdType for ExifInterface_IfdType
+pub impl @JavaLang.IsObject for ExifInterface_IfdType
+pub impl @JavaLangAnnotation.IsAnnotation for ExifInterface_IfdType
+pub impl @JniRuntime.JavaObject for ExifInterface_IfdType
+
+// Type aliases
+
+// Traits
+pub(open) trait IsExifInterface {
+  fn as_exif_interface(Self) -> ExifInterface
+}
+
+pub(open) trait IsExifInterface_ExifStreamType {
+  fn as_exif_interface_exif_stream_type(Self) -> ExifInterface_ExifStreamType
+}
+
+pub(open) trait IsExifInterface_IfdType {
+  fn as_exif_interface_ifd_type(Self) -> ExifInterface_IfdType
+}

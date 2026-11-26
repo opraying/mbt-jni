@@ -1,0 +1,324 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidGraphicsFonts"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaNio",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const FontStyle_FONT_SLANT_ITALIC : Int32 = 1
+
+pub const FontStyle_FONT_SLANT_UPRIGHT : Int32 = 0
+
+pub const FontStyle_FONT_WEIGHT_BLACK : Int32 = 900
+
+pub const FontStyle_FONT_WEIGHT_BOLD : Int32 = 700
+
+pub const FontStyle_FONT_WEIGHT_EXTRA_BOLD : Int32 = 800
+
+pub const FontStyle_FONT_WEIGHT_EXTRA_LIGHT : Int32 = 200
+
+pub const FontStyle_FONT_WEIGHT_LIGHT : Int32 = 300
+
+pub const FontStyle_FONT_WEIGHT_MAX : Int32 = 1000
+
+pub const FontStyle_FONT_WEIGHT_MEDIUM : Int32 = 500
+
+pub const FontStyle_FONT_WEIGHT_MIN : Int32 = 1
+
+pub const FontStyle_FONT_WEIGHT_NORMAL : Int32 = 400
+
+pub const FontStyle_FONT_WEIGHT_SEMI_BOLD : Int32 = 600
+
+pub const FontStyle_FONT_WEIGHT_THIN : Int32 = 100
+
+pub const FontStyle_FONT_WEIGHT_UNSPECIFIED : Int32 = -1
+
+// Errors
+
+// Types and methods
+pub struct Font(@JniRuntime.JObject)
+pub fn Font::as_font(Self) -> Self
+pub fn Font::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Font::as_object(Self) -> @JavaLang.Object
+pub fn Font::axes(Self) -> @JniRuntime.JObjectArray[FontVariationAxis]? raise @JniRuntime.JniError
+pub fn Font::axes_available() -> Bool
+pub fn Font::buffer(Self) -> @JavaNio.ByteBuffer raise @JniRuntime.JniError
+pub fn Font::buffer_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] Font::cast(T) -> Self?
+pub fn Font::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Font::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn Font::equals_available() -> Bool
+pub fn Font::file(Self) -> @JavaIo.File? raise @JniRuntime.JniError
+pub fn Font::file_available() -> Bool
+pub fn Font::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T1 : @AndroidGraphics.IsPaint, T2 : @AndroidGraphics.IsRectF] Font::get_glyph_bounds(Self, Int32, T1, T2?) -> Float raise @JniRuntime.JniError
+pub fn Font::get_glyph_bounds_available() -> Bool
+pub fn[T0 : @AndroidGraphics.IsPaint, T1 : @AndroidGraphics.IsPaint_FontMetrics] Font::get_metrics(Self, T0, T1?) -> Unit raise @JniRuntime.JniError
+pub fn Font::get_metrics_available() -> Bool
+pub fn Font::hash(Self) -> Int32
+pub fn Font::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Font::hash_code_available() -> Bool
+pub fn Font::hash_combine(Self, Hasher) -> Unit
+pub fn Font::locale_list(Self) -> @AndroidOs.LocaleList raise @JniRuntime.JniError
+pub fn Font::locale_list_available() -> Bool
+pub fn Font::not_equal(Self, Self) -> Bool
+pub fn Font::output(Self, &Logger) -> Unit
+pub fn Font::source_identifier(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Font::source_identifier_available() -> Bool
+pub fn Font::static_class_name() -> Bytes?
+pub fn Font::style(Self) -> FontStyle raise @JniRuntime.JniError
+pub fn Font::style_available() -> Bool
+pub fn Font::tap(Self, (Self) -> Unit) -> Self
+pub fn Font::to_repr(Self) -> @debug.Repr
+pub fn Font::to_string(Self) -> String
+pub fn Font::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn Font::to_string__available() -> Bool
+pub fn Font::ttc_index(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Font::ttc_index_available() -> Bool
+pub impl Eq for Font
+pub impl Hash for Font
+pub impl Show for Font
+pub impl @debug.Debug for Font
+pub impl IsFont for Font
+pub impl @JavaLang.IsObject for Font
+pub impl @JniRuntime.JavaObject for Font
+
+pub struct FontFamily(@JniRuntime.JObject)
+pub fn FontFamily::as_font_family(Self) -> Self
+pub fn FontFamily::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FontFamily::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] FontFamily::cast(T) -> Self?
+pub fn FontFamily::equal(Self, Self) -> Bool
+pub fn FontFamily::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FontFamily::get_font(Self, Int32) -> Font raise @JniRuntime.JniError
+pub fn FontFamily::get_font_available() -> Bool
+pub fn FontFamily::hash(Self) -> Int32
+pub fn FontFamily::hash_combine(Self, Hasher) -> Unit
+pub fn FontFamily::not_equal(Self, Self) -> Bool
+pub fn FontFamily::output(Self, &Logger) -> Unit
+pub fn FontFamily::size(Self) -> Int32 raise @JniRuntime.JniError
+pub fn FontFamily::size_available() -> Bool
+pub fn FontFamily::static_class_name() -> Bytes?
+pub fn FontFamily::tap(Self, (Self) -> Unit) -> Self
+pub fn FontFamily::to_repr(Self) -> @debug.Repr
+pub fn FontFamily::to_string(Self) -> String
+pub impl Eq for FontFamily
+pub impl Hash for FontFamily
+pub impl Show for FontFamily
+pub impl @debug.Debug for FontFamily
+pub impl IsFontFamily for FontFamily
+pub impl @JavaLang.IsObject for FontFamily
+pub impl @JniRuntime.JavaObject for FontFamily
+
+pub struct FontFamily_Builder(@JniRuntime.JObject)
+pub fn[T : IsFont] FontFamily_Builder::add_font(Self, T) -> Self raise @JniRuntime.JniError
+pub fn FontFamily_Builder::add_font_available() -> Bool
+pub fn FontFamily_Builder::as_font_family_builder(Self) -> Self
+pub fn FontFamily_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FontFamily_Builder::as_object(Self) -> @JavaLang.Object
+pub fn FontFamily_Builder::build(Self) -> FontFamily raise @JniRuntime.JniError
+pub fn FontFamily_Builder::build_available() -> Bool
+pub fn FontFamily_Builder::build_variable_family(Self) -> FontFamily? raise @JniRuntime.JniError
+pub fn FontFamily_Builder::build_variable_family_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] FontFamily_Builder::cast(T) -> Self?
+pub fn FontFamily_Builder::equal(Self, Self) -> Bool
+pub fn FontFamily_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FontFamily_Builder::hash(Self) -> Int32
+pub fn FontFamily_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsFont] FontFamily_Builder::new(T) -> Self raise @JniRuntime.JniError
+pub fn FontFamily_Builder::new_available() -> Bool
+pub fn FontFamily_Builder::not_equal(Self, Self) -> Bool
+pub fn FontFamily_Builder::output(Self, &Logger) -> Unit
+pub fn FontFamily_Builder::static_class_name() -> Bytes?
+pub fn FontFamily_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn FontFamily_Builder::to_repr(Self) -> @debug.Repr
+pub fn FontFamily_Builder::to_string(Self) -> String
+pub impl Eq for FontFamily_Builder
+pub impl Hash for FontFamily_Builder
+pub impl Show for FontFamily_Builder
+pub impl @debug.Debug for FontFamily_Builder
+pub impl IsFontFamily_Builder for FontFamily_Builder
+pub impl @JavaLang.IsObject for FontFamily_Builder
+pub impl @JniRuntime.JavaObject for FontFamily_Builder
+
+pub struct FontStyle(@JniRuntime.JObject)
+pub fn FontStyle::as_font_style(Self) -> Self
+pub fn FontStyle::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FontStyle::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] FontStyle::cast(T) -> Self?
+pub fn FontStyle::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] FontStyle::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn FontStyle::equals_available() -> Bool
+pub fn FontStyle::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FontStyle::hash(Self) -> Int32
+pub fn FontStyle::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn FontStyle::hash_code_available() -> Bool
+pub fn FontStyle::hash_combine(Self, Hasher) -> Unit
+pub fn FontStyle::new() -> Self raise @JniRuntime.JniError
+pub fn FontStyle::new_available() -> Bool
+pub fn FontStyle::new_int_int(Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn FontStyle::new_int_int_available() -> Bool
+pub fn FontStyle::not_equal(Self, Self) -> Bool
+pub fn FontStyle::output(Self, &Logger) -> Unit
+pub fn FontStyle::slant(Self) -> Int32 raise @JniRuntime.JniError
+pub fn FontStyle::slant_available() -> Bool
+pub fn FontStyle::static_class_name() -> Bytes?
+pub fn FontStyle::tap(Self, (Self) -> Unit) -> Self
+pub fn FontStyle::to_repr(Self) -> @debug.Repr
+pub fn FontStyle::to_string(Self) -> String
+pub fn FontStyle::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn FontStyle::to_string__available() -> Bool
+pub fn FontStyle::weight(Self) -> Int32 raise @JniRuntime.JniError
+pub fn FontStyle::weight_available() -> Bool
+pub impl Eq for FontStyle
+pub impl Hash for FontStyle
+pub impl Show for FontStyle
+pub impl @debug.Debug for FontStyle
+pub impl IsFontStyle for FontStyle
+pub impl @JavaLang.IsObject for FontStyle
+pub impl @JniRuntime.JavaObject for FontStyle
+
+pub struct FontVariationAxis(@JniRuntime.JObject)
+pub fn FontVariationAxis::as_font_variation_axis(Self) -> Self
+pub fn FontVariationAxis::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FontVariationAxis::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] FontVariationAxis::cast(T) -> Self?
+pub fn FontVariationAxis::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] FontVariationAxis::equals(Self, T?) -> Bool
+pub fn FontVariationAxis::from_font_variation_settings(String?) -> @JniRuntime.JObjectArray[Self]?
+pub fn FontVariationAxis::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FontVariationAxis::hash(Self) -> Int32
+pub fn FontVariationAxis::hash_code(Self) -> Int32
+pub fn FontVariationAxis::hash_combine(Self, Hasher) -> Unit
+pub fn FontVariationAxis::new(String, Float) -> Self
+pub fn FontVariationAxis::not_equal(Self, Self) -> Bool
+pub fn FontVariationAxis::output(Self, &Logger) -> Unit
+pub fn FontVariationAxis::static_class_name() -> Bytes?
+pub fn FontVariationAxis::style_value(Self) -> Float
+pub fn FontVariationAxis::tag(Self) -> String?
+pub fn FontVariationAxis::tap(Self, (Self) -> Unit) -> Self
+pub fn FontVariationAxis::to_font_variation_settings(@JniRuntime.JObjectArray[Self]?) -> String
+pub fn FontVariationAxis::to_repr(Self) -> @debug.Repr
+pub fn FontVariationAxis::to_string(Self) -> String
+pub fn FontVariationAxis::to_string_(Self) -> String
+pub impl Eq for FontVariationAxis
+pub impl Hash for FontVariationAxis
+pub impl Show for FontVariationAxis
+pub impl @debug.Debug for FontVariationAxis
+pub impl IsFontVariationAxis for FontVariationAxis
+pub impl @JavaLang.IsObject for FontVariationAxis
+pub impl @JniRuntime.JavaObject for FontVariationAxis
+
+pub struct Font_Builder(@JniRuntime.JObject)
+pub fn Font_Builder::as_font_builder(Self) -> Self
+pub fn Font_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Font_Builder::as_object(Self) -> @JavaLang.Object
+pub fn Font_Builder::build(Self) -> Font raise @JniRuntime.JniError
+pub fn Font_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] Font_Builder::cast(T) -> Self?
+pub fn Font_Builder::equal(Self, Self) -> Bool
+pub fn Font_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Font_Builder::hash(Self) -> Int32
+pub fn Font_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidOs.IsParcelFileDescriptor] Font_Builder::new(T) -> Self raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsAssetManager] Font_Builder::new_asset_manager_string(T, String) -> Self raise @JniRuntime.JniError
+pub fn Font_Builder::new_asset_manager_string_available() -> Bool
+pub fn Font_Builder::new_available() -> Bool
+pub fn[T : @JavaNio.IsByteBuffer] Font_Builder::new_byte_buffer(T) -> Self raise @JniRuntime.JniError
+pub fn Font_Builder::new_byte_buffer_available() -> Bool
+pub fn[T : @JavaIo.IsFile] Font_Builder::new_file(T) -> Self raise @JniRuntime.JniError
+pub fn Font_Builder::new_file_available() -> Bool
+pub fn[T : IsFont] Font_Builder::new_font(T) -> Self raise @JniRuntime.JniError
+pub fn Font_Builder::new_font_available() -> Bool
+pub fn[T : @AndroidOs.IsParcelFileDescriptor] Font_Builder::new_long_long(T, Int64, Int64) -> Self raise @JniRuntime.JniError
+pub fn Font_Builder::new_long_long_available() -> Bool
+pub fn[T : @AndroidContentRes.IsResources] Font_Builder::new_resources_int(T, Int32) -> Self raise @JniRuntime.JniError
+pub fn Font_Builder::new_resources_int_available() -> Bool
+pub fn Font_Builder::not_equal(Self, Self) -> Bool
+pub fn Font_Builder::output(Self, &Logger) -> Unit
+pub fn Font_Builder::set_font_variation_settings(Self, String?) -> Self raise @JniRuntime.JniError
+pub fn Font_Builder::set_font_variation_settings_array_font_variation_axis(Self, @JniRuntime.JObjectArray[FontVariationAxis]?) -> Self raise @JniRuntime.JniError
+pub fn Font_Builder::set_font_variation_settings_array_font_variation_axis_available() -> Bool
+pub fn Font_Builder::set_font_variation_settings_available() -> Bool
+pub fn Font_Builder::set_slant(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn Font_Builder::set_slant_available() -> Bool
+pub fn Font_Builder::set_ttc_index(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn Font_Builder::set_ttc_index_available() -> Bool
+pub fn Font_Builder::set_weight(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn Font_Builder::set_weight_available() -> Bool
+pub fn Font_Builder::static_class_name() -> Bytes?
+pub fn Font_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn Font_Builder::to_repr(Self) -> @debug.Repr
+pub fn Font_Builder::to_string(Self) -> String
+pub impl Eq for Font_Builder
+pub impl Hash for Font_Builder
+pub impl Show for Font_Builder
+pub impl @debug.Debug for Font_Builder
+pub impl IsFont_Builder for Font_Builder
+pub impl @JavaLang.IsObject for Font_Builder
+pub impl @JniRuntime.JavaObject for Font_Builder
+
+pub struct SystemFonts(@JniRuntime.JObject)
+pub fn SystemFonts::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SystemFonts::as_object(Self) -> @JavaLang.Object
+pub fn SystemFonts::as_system_fonts(Self) -> Self
+pub fn SystemFonts::available_fonts() -> @JavaUtil.Set[Font] raise @JniRuntime.JniError
+pub fn SystemFonts::available_fonts_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] SystemFonts::cast(T) -> Self?
+pub fn SystemFonts::equal(Self, Self) -> Bool
+pub fn SystemFonts::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SystemFonts::hash(Self) -> Int32
+pub fn SystemFonts::hash_combine(Self, Hasher) -> Unit
+pub fn SystemFonts::not_equal(Self, Self) -> Bool
+pub fn SystemFonts::output(Self, &Logger) -> Unit
+pub fn SystemFonts::static_class_name() -> Bytes?
+pub fn SystemFonts::tap(Self, (Self) -> Unit) -> Self
+pub fn SystemFonts::to_repr(Self) -> @debug.Repr
+pub fn SystemFonts::to_string(Self) -> String
+pub impl Eq for SystemFonts
+pub impl Hash for SystemFonts
+pub impl Show for SystemFonts
+pub impl @debug.Debug for SystemFonts
+pub impl IsSystemFonts for SystemFonts
+pub impl @JavaLang.IsObject for SystemFonts
+pub impl @JniRuntime.JavaObject for SystemFonts
+
+// Type aliases
+
+// Traits
+pub(open) trait IsFont {
+  fn as_font(Self) -> Font
+}
+
+pub(open) trait IsFontFamily {
+  fn as_font_family(Self) -> FontFamily
+}
+
+pub(open) trait IsFontFamily_Builder {
+  fn as_font_family_builder(Self) -> FontFamily_Builder
+}
+
+pub(open) trait IsFontStyle {
+  fn as_font_style(Self) -> FontStyle
+}
+
+pub(open) trait IsFontVariationAxis {
+  fn as_font_variation_axis(Self) -> FontVariationAxis
+}
+
+pub(open) trait IsFont_Builder {
+  fn as_font_builder(Self) -> Font_Builder
+}
+
+pub(open) trait IsSystemFonts {
+  fn as_system_fonts(Self) -> SystemFonts
+}

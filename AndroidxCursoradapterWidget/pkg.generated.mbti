@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxCursoradapterWidget"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CursorAdapter(@JniRuntime.JObject)
+pub fn CursorAdapter::as_cursor_adapter(Self) -> Self
+pub fn CursorAdapter::as_cursor_filter_cursor_filter_client(Self) -> CursorFilter_CursorFilterClient
+pub fn CursorAdapter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CursorAdapter::equal(Self, Self) -> Bool
+pub fn CursorAdapter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CursorAdapter::hash(Self) -> Int32
+pub fn CursorAdapter::hash_combine(Self, Hasher) -> Unit
+pub fn CursorAdapter::not_equal(Self, Self) -> Bool
+pub fn CursorAdapter::output(Self, &Logger) -> Unit
+pub fn CursorAdapter::static_class_name() -> Bytes?
+pub fn CursorAdapter::tap(Self, (Self) -> Unit) -> Self
+pub fn CursorAdapter::to_repr(Self) -> @debug.Repr
+pub fn CursorAdapter::to_string(Self) -> String
+pub impl Eq for CursorAdapter
+pub impl Hash for CursorAdapter
+pub impl Show for CursorAdapter
+pub impl @debug.Debug for CursorAdapter
+pub impl IsCursorAdapter for CursorAdapter
+pub impl IsCursorFilter_CursorFilterClient for CursorAdapter
+pub impl @JniRuntime.JavaObject for CursorAdapter
+
+pub struct CursorFilter_CursorFilterClient(@JniRuntime.JObject)
+pub fn CursorFilter_CursorFilterClient::as_cursor_filter_cursor_filter_client(Self) -> Self
+pub fn CursorFilter_CursorFilterClient::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CursorFilter_CursorFilterClient::equal(Self, Self) -> Bool
+pub fn CursorFilter_CursorFilterClient::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CursorFilter_CursorFilterClient::hash(Self) -> Int32
+pub fn CursorFilter_CursorFilterClient::hash_combine(Self, Hasher) -> Unit
+pub fn CursorFilter_CursorFilterClient::not_equal(Self, Self) -> Bool
+pub fn CursorFilter_CursorFilterClient::output(Self, &Logger) -> Unit
+pub fn CursorFilter_CursorFilterClient::static_class_name() -> Bytes?
+pub fn CursorFilter_CursorFilterClient::tap(Self, (Self) -> Unit) -> Self
+pub fn CursorFilter_CursorFilterClient::to_repr(Self) -> @debug.Repr
+pub fn CursorFilter_CursorFilterClient::to_string(Self) -> String
+pub impl Eq for CursorFilter_CursorFilterClient
+pub impl Hash for CursorFilter_CursorFilterClient
+pub impl Show for CursorFilter_CursorFilterClient
+pub impl @debug.Debug for CursorFilter_CursorFilterClient
+pub impl IsCursorFilter_CursorFilterClient for CursorFilter_CursorFilterClient
+pub impl @JniRuntime.JavaObject for CursorFilter_CursorFilterClient
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCursorAdapter {
+  fn as_cursor_adapter(Self) -> CursorAdapter
+}
+
+pub(open) trait IsCursorFilter_CursorFilterClient {
+  fn as_cursor_filter_cursor_filter_client(Self) -> CursorFilter_CursorFilterClient
+}

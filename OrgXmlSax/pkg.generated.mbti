@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/OrgXmlSax"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ContentHandler(@JniRuntime.JObject)
+pub fn ContentHandler::as_content_handler(Self) -> Self
+pub fn ContentHandler::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContentHandler::equal(Self, Self) -> Bool
+pub fn ContentHandler::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ContentHandler::hash(Self) -> Int32
+pub fn ContentHandler::hash_combine(Self, Hasher) -> Unit
+pub fn ContentHandler::not_equal(Self, Self) -> Bool
+pub fn ContentHandler::output(Self, &Logger) -> Unit
+pub fn ContentHandler::static_class_name() -> Bytes?
+pub fn ContentHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn ContentHandler::to_repr(Self) -> @debug.Repr
+pub fn ContentHandler::to_string(Self) -> String
+pub impl Eq for ContentHandler
+pub impl Hash for ContentHandler
+pub impl Show for ContentHandler
+pub impl @debug.Debug for ContentHandler
+pub impl @JniRuntime.JavaObject for ContentHandler
+pub impl IsContentHandler for ContentHandler
+
+pub struct XMLReader(@JniRuntime.JObject)
+pub fn XMLReader::as_jobject(Self) -> @JniRuntime.JObject
+pub fn XMLReader::as_xml_reader(Self) -> Self
+pub fn XMLReader::equal(Self, Self) -> Bool
+pub fn XMLReader::from_jobject(@JniRuntime.JObject) -> Self
+pub fn XMLReader::hash(Self) -> Int32
+pub fn XMLReader::hash_combine(Self, Hasher) -> Unit
+pub fn XMLReader::not_equal(Self, Self) -> Bool
+pub fn XMLReader::output(Self, &Logger) -> Unit
+pub fn XMLReader::static_class_name() -> Bytes?
+pub fn XMLReader::tap(Self, (Self) -> Unit) -> Self
+pub fn XMLReader::to_repr(Self) -> @debug.Repr
+pub fn XMLReader::to_string(Self) -> String
+pub impl Eq for XMLReader
+pub impl Hash for XMLReader
+pub impl Show for XMLReader
+pub impl @debug.Debug for XMLReader
+pub impl @JniRuntime.JavaObject for XMLReader
+pub impl IsXMLReader for XMLReader
+
+// Type aliases
+
+// Traits
+pub(open) trait IsContentHandler {
+  fn as_content_handler(Self) -> ContentHandler
+}
+
+pub(open) trait IsXMLReader {
+  fn as_xml_reader(Self) -> XMLReader
+}

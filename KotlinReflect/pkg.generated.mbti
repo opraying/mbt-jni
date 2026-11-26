@@ -1,0 +1,117 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/KotlinReflect"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct KAnnotatedElement(@JniRuntime.JObject)
+pub fn KAnnotatedElement::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KAnnotatedElement::as_k_annotated_element(Self) -> Self
+pub fn KAnnotatedElement::equal(Self, Self) -> Bool
+pub fn KAnnotatedElement::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KAnnotatedElement::hash(Self) -> Int32
+pub fn KAnnotatedElement::hash_combine(Self, Hasher) -> Unit
+pub fn KAnnotatedElement::not_equal(Self, Self) -> Bool
+pub fn KAnnotatedElement::output(Self, &Logger) -> Unit
+pub fn KAnnotatedElement::static_class_name() -> Bytes?
+pub fn KAnnotatedElement::tap(Self, (Self) -> Unit) -> Self
+pub fn KAnnotatedElement::to_repr(Self) -> @debug.Repr
+pub fn KAnnotatedElement::to_string(Self) -> String
+pub impl Eq for KAnnotatedElement
+pub impl Hash for KAnnotatedElement
+pub impl Show for KAnnotatedElement
+pub impl @debug.Debug for KAnnotatedElement
+pub impl @JniRuntime.JavaObject for KAnnotatedElement
+pub impl IsKAnnotatedElement for KAnnotatedElement
+
+pub struct KClass[T](@JniRuntime.JObject)
+pub fn[T] KClass::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] KClass::as_k_annotated_element(Self[T]) -> KAnnotatedElement
+pub fn[T] KClass::as_k_class(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] KClass::as_k_classifier(Self[T]) -> KClassifier
+pub fn[T] KClass::as_k_declaration_container(Self[T]) -> KDeclarationContainer
+pub fn[T] KClass::equal(Self[T], Self[T]) -> Bool
+pub fn[T] KClass::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] KClass::hash(Self[T]) -> Int32
+pub fn[T] KClass::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] KClass::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] KClass::output(Self[T], &Logger) -> Unit
+pub fn[T] KClass::static_class_name() -> Bytes?
+pub fn[T] KClass::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] KClass::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] KClass::to_string(Self[T]) -> String
+pub impl[T] Eq for KClass[T]
+pub impl[T] Hash for KClass[T]
+pub impl[T] Show for KClass[T]
+pub impl[T] @debug.Debug for KClass[T]
+pub impl[T] @JniRuntime.JavaObject for KClass[T]
+pub impl[T] IsKAnnotatedElement for KClass[T]
+pub impl[T] IsKClass for KClass[T]
+pub impl[T] IsKClassifier for KClass[T]
+pub impl[T] IsKDeclarationContainer for KClass[T]
+
+pub struct KClassifier(@JniRuntime.JObject)
+pub fn KClassifier::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KClassifier::as_k_classifier(Self) -> Self
+pub fn KClassifier::equal(Self, Self) -> Bool
+pub fn KClassifier::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KClassifier::hash(Self) -> Int32
+pub fn KClassifier::hash_combine(Self, Hasher) -> Unit
+pub fn KClassifier::not_equal(Self, Self) -> Bool
+pub fn KClassifier::output(Self, &Logger) -> Unit
+pub fn KClassifier::static_class_name() -> Bytes?
+pub fn KClassifier::tap(Self, (Self) -> Unit) -> Self
+pub fn KClassifier::to_repr(Self) -> @debug.Repr
+pub fn KClassifier::to_string(Self) -> String
+pub impl Eq for KClassifier
+pub impl Hash for KClassifier
+pub impl Show for KClassifier
+pub impl @debug.Debug for KClassifier
+pub impl @JniRuntime.JavaObject for KClassifier
+pub impl IsKClassifier for KClassifier
+
+pub struct KDeclarationContainer(@JniRuntime.JObject)
+pub fn KDeclarationContainer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KDeclarationContainer::as_k_declaration_container(Self) -> Self
+pub fn KDeclarationContainer::equal(Self, Self) -> Bool
+pub fn KDeclarationContainer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KDeclarationContainer::hash(Self) -> Int32
+pub fn KDeclarationContainer::hash_combine(Self, Hasher) -> Unit
+pub fn KDeclarationContainer::not_equal(Self, Self) -> Bool
+pub fn KDeclarationContainer::output(Self, &Logger) -> Unit
+pub fn KDeclarationContainer::static_class_name() -> Bytes?
+pub fn KDeclarationContainer::tap(Self, (Self) -> Unit) -> Self
+pub fn KDeclarationContainer::to_repr(Self) -> @debug.Repr
+pub fn KDeclarationContainer::to_string(Self) -> String
+pub impl Eq for KDeclarationContainer
+pub impl Hash for KDeclarationContainer
+pub impl Show for KDeclarationContainer
+pub impl @debug.Debug for KDeclarationContainer
+pub impl @JniRuntime.JavaObject for KDeclarationContainer
+pub impl IsKDeclarationContainer for KDeclarationContainer
+
+// Type aliases
+
+// Traits
+pub(open) trait IsKAnnotatedElement {
+  fn as_k_annotated_element(Self) -> KAnnotatedElement
+}
+
+pub(open) trait IsKClass {
+  fn as_k_class(Self) -> KClass[@JniRuntime.JObject]
+}
+
+pub(open) trait IsKClassifier {
+  fn as_k_classifier(Self) -> KClassifier
+}
+
+pub(open) trait IsKDeclarationContainer {
+  fn as_k_declaration_container(Self) -> KDeclarationContainer
+}

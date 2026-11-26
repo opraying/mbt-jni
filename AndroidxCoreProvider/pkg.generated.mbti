@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxCoreProvider"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct FontsContractCompat_FontInfo(@JniRuntime.JObject)
+pub fn FontsContractCompat_FontInfo::as_fonts_contract_compat_font_info(Self) -> Self
+pub fn FontsContractCompat_FontInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FontsContractCompat_FontInfo::equal(Self, Self) -> Bool
+pub fn FontsContractCompat_FontInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FontsContractCompat_FontInfo::hash(Self) -> Int32
+pub fn FontsContractCompat_FontInfo::hash_combine(Self, Hasher) -> Unit
+pub fn FontsContractCompat_FontInfo::not_equal(Self, Self) -> Bool
+pub fn FontsContractCompat_FontInfo::output(Self, &Logger) -> Unit
+pub fn FontsContractCompat_FontInfo::static_class_name() -> Bytes?
+pub fn FontsContractCompat_FontInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn FontsContractCompat_FontInfo::to_repr(Self) -> @debug.Repr
+pub fn FontsContractCompat_FontInfo::to_string(Self) -> String
+pub impl Eq for FontsContractCompat_FontInfo
+pub impl Hash for FontsContractCompat_FontInfo
+pub impl Show for FontsContractCompat_FontInfo
+pub impl @debug.Debug for FontsContractCompat_FontInfo
+pub impl IsFontsContractCompat_FontInfo for FontsContractCompat_FontInfo
+pub impl @JniRuntime.JavaObject for FontsContractCompat_FontInfo
+
+pub struct FontsContractCompat_FontRequestCallback(@JniRuntime.JObject)
+pub fn FontsContractCompat_FontRequestCallback::as_fonts_contract_compat_font_request_callback(Self) -> Self
+pub fn FontsContractCompat_FontRequestCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FontsContractCompat_FontRequestCallback::equal(Self, Self) -> Bool
+pub fn FontsContractCompat_FontRequestCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FontsContractCompat_FontRequestCallback::hash(Self) -> Int32
+pub fn FontsContractCompat_FontRequestCallback::hash_combine(Self, Hasher) -> Unit
+pub fn FontsContractCompat_FontRequestCallback::not_equal(Self, Self) -> Bool
+pub fn FontsContractCompat_FontRequestCallback::output(Self, &Logger) -> Unit
+pub fn FontsContractCompat_FontRequestCallback::static_class_name() -> Bytes?
+pub fn FontsContractCompat_FontRequestCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn FontsContractCompat_FontRequestCallback::to_repr(Self) -> @debug.Repr
+pub fn FontsContractCompat_FontRequestCallback::to_string(Self) -> String
+pub impl Eq for FontsContractCompat_FontRequestCallback
+pub impl Hash for FontsContractCompat_FontRequestCallback
+pub impl Show for FontsContractCompat_FontRequestCallback
+pub impl @debug.Debug for FontsContractCompat_FontRequestCallback
+pub impl IsFontsContractCompat_FontRequestCallback for FontsContractCompat_FontRequestCallback
+pub impl @JniRuntime.JavaObject for FontsContractCompat_FontRequestCallback
+
+// Type aliases
+
+// Traits
+pub(open) trait IsFontsContractCompat_FontInfo {
+  fn as_fonts_contract_compat_font_info(Self) -> FontsContractCompat_FontInfo
+}
+
+pub(open) trait IsFontsContractCompat_FontRequestCallback {
+  fn as_fonts_contract_compat_font_request_callback(Self) -> FontsContractCompat_FontRequestCallback
+}

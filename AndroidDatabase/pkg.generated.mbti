@@ -1,0 +1,1550 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidDatabase"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const Cursor_FIELD_TYPE_BLOB : Int32 = 4
+
+pub const Cursor_FIELD_TYPE_FLOAT : Int32 = 2
+
+pub const Cursor_FIELD_TYPE_INTEGER : Int32 = 1
+
+pub const Cursor_FIELD_TYPE_NULL : Int32 = 0
+
+pub const Cursor_FIELD_TYPE_STRING : Int32 = 3
+
+pub const DatabaseUtils_STATEMENT_ABORT : Int32 = 6
+
+pub const DatabaseUtils_STATEMENT_ATTACH : Int32 = 3
+
+pub const DatabaseUtils_STATEMENT_BEGIN : Int32 = 4
+
+pub const DatabaseUtils_STATEMENT_COMMIT : Int32 = 5
+
+pub const DatabaseUtils_STATEMENT_DDL : Int32 = 8
+
+pub const DatabaseUtils_STATEMENT_OTHER : Int32 = 99
+
+pub const DatabaseUtils_STATEMENT_PRAGMA : Int32 = 7
+
+pub const DatabaseUtils_STATEMENT_SELECT : Int32 = 1
+
+pub const DatabaseUtils_STATEMENT_UNPREPARED : Int32 = 9
+
+pub const DatabaseUtils_STATEMENT_UPDATE : Int32 = 2
+
+// Errors
+
+// Types and methods
+pub struct AbstractCursor(@JniRuntime.JObject)
+pub fn AbstractCursor::as_abstract_cursor(Self) -> Self
+pub fn AbstractCursor::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn AbstractCursor::as_closeable(Self) -> @JavaIo.Closeable
+pub fn AbstractCursor::as_cross_process_cursor(Self) -> CrossProcessCursor
+pub fn AbstractCursor::as_cursor(Self) -> Cursor
+pub fn AbstractCursor::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AbstractCursor::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AbstractCursor::cast(T) -> Self?
+pub fn AbstractCursor::check_position(Self) -> Unit
+pub fn AbstractCursor::close(Self) -> Unit
+pub fn AbstractCursor::column_count(Self) -> Int32
+pub fn AbstractCursor::column_names(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn[T : IsCharArrayBuffer] AbstractCursor::copy_string_to_buffer(Self, Int32, T) -> Unit
+pub fn AbstractCursor::count(Self) -> Int32
+pub fn AbstractCursor::deactivate(Self) -> Unit
+pub fn AbstractCursor::equal(Self, Self) -> Bool
+pub fn AbstractCursor::extras(Self) -> @AndroidOs.Bundle?
+pub fn[T : IsCursorWindow] AbstractCursor::fill_window(Self, Int32, T) -> Unit
+pub fn AbstractCursor::finalize(Self) -> Unit
+pub fn AbstractCursor::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AbstractCursor::get_blob(Self, Int32) -> @JniRuntime.JByteArray?
+pub fn AbstractCursor::get_column_index(Self, String) -> Int32
+pub fn AbstractCursor::get_column_index_or_throw(Self, String) -> Int32
+pub fn AbstractCursor::get_column_name(Self, Int32) -> String?
+pub fn AbstractCursor::get_double(Self, Int32) -> Double
+pub fn AbstractCursor::get_float(Self, Int32) -> Float
+pub fn AbstractCursor::get_int(Self, Int32) -> Int32
+pub fn AbstractCursor::get_long(Self, Int32) -> Int64
+pub fn AbstractCursor::get_m_closed(Self) -> Bool
+pub fn AbstractCursor::get_m_content_resolver(Self) -> @AndroidContent.ContentResolver?
+pub fn AbstractCursor::get_m_pos(Self) -> Int32
+pub fn AbstractCursor::get_short(Self, Int32) -> Int16
+pub fn AbstractCursor::get_string(Self, Int32) -> String?
+pub fn AbstractCursor::get_type(Self, Int32) -> Int32
+pub fn AbstractCursor::get_updated_field(Self, Int32) -> @JavaLang.Object?
+pub fn AbstractCursor::hash(Self) -> Int32
+pub fn AbstractCursor::hash_combine(Self, Hasher) -> Unit
+pub fn AbstractCursor::is_after_last(Self) -> Bool
+pub fn AbstractCursor::is_before_first(Self) -> Bool
+pub fn AbstractCursor::is_closed(Self) -> Bool
+pub fn AbstractCursor::is_field_updated(Self, Int32) -> Bool
+pub fn AbstractCursor::is_first(Self) -> Bool
+pub fn AbstractCursor::is_last(Self) -> Bool
+pub fn AbstractCursor::is_null(Self, Int32) -> Bool
+pub fn AbstractCursor::move_(Self, Int32) -> Bool
+pub fn AbstractCursor::move_to_first(Self) -> Bool
+pub fn AbstractCursor::move_to_last(Self) -> Bool
+pub fn AbstractCursor::move_to_next(Self) -> Bool
+pub fn AbstractCursor::move_to_position(Self, Int32) -> Bool
+pub fn AbstractCursor::move_to_previous(Self) -> Bool
+pub fn AbstractCursor::new() -> Self
+pub fn AbstractCursor::not_equal(Self, Self) -> Bool
+pub fn AbstractCursor::notification_uri(Self) -> @AndroidNet.Uri?
+pub fn AbstractCursor::notification_uris(Self) -> @JavaUtil.List[@AndroidNet.Uri]? raise @JniRuntime.JniError
+pub fn AbstractCursor::notification_uris_available() -> Bool
+pub fn AbstractCursor::on_change(Self, Bool) -> Unit
+pub fn AbstractCursor::on_move(Self, Int32, Int32) -> Bool
+pub fn AbstractCursor::output(Self, &Logger) -> Unit
+pub fn AbstractCursor::position(Self) -> Int32
+pub fn[T : IsContentObserver] AbstractCursor::register_content_observer(Self, T) -> Unit
+pub fn[T : IsDataSetObserver] AbstractCursor::register_data_set_observer(Self, T) -> Unit
+pub fn AbstractCursor::requery(Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] AbstractCursor::respond(Self, T) -> @AndroidOs.Bundle?
+pub fn[T : @AndroidOs.IsBundle] AbstractCursor::set_extras(Self, T) -> Unit
+pub fn AbstractCursor::set_m_closed(Self, Bool) -> Unit
+pub fn AbstractCursor::set_m_content_resolver(Self, @AndroidContent.ContentResolver) -> Unit
+pub fn AbstractCursor::set_m_pos(Self, Int32) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @AndroidNet.IsUri] AbstractCursor::set_notification_uri(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @JavaUtil.IsList] AbstractCursor::set_notification_uris(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn AbstractCursor::set_notification_uris_available() -> Bool
+pub fn AbstractCursor::static_class_name() -> Bytes?
+pub fn AbstractCursor::tap(Self, (Self) -> Unit) -> Self
+pub fn AbstractCursor::to_repr(Self) -> @debug.Repr
+pub fn AbstractCursor::to_string(Self) -> String
+pub fn[T : IsContentObserver] AbstractCursor::unregister_content_observer(Self, T) -> Unit
+pub fn[T : IsDataSetObserver] AbstractCursor::unregister_data_set_observer(Self, T) -> Unit
+pub fn AbstractCursor::wants_all_on_move_calls(Self) -> Bool
+pub fn AbstractCursor::window(Self) -> CursorWindow?
+pub impl Eq for AbstractCursor
+pub impl Hash for AbstractCursor
+pub impl Show for AbstractCursor
+pub impl @debug.Debug for AbstractCursor
+pub impl IsAbstractCursor for AbstractCursor
+pub impl IsCrossProcessCursor for AbstractCursor
+pub impl IsCursor for AbstractCursor
+pub impl @JavaIo.IsCloseable for AbstractCursor
+pub impl @JavaLang.IsAutoCloseable for AbstractCursor
+pub impl @JavaLang.IsObject for AbstractCursor
+pub impl @JniRuntime.JavaObject for AbstractCursor
+
+pub struct AbstractCursor_SelfContentObserver(@JniRuntime.JObject)
+pub fn AbstractCursor_SelfContentObserver::as_abstract_cursor_self_content_observer(Self) -> Self
+pub fn AbstractCursor_SelfContentObserver::as_content_observer(Self) -> ContentObserver
+pub fn AbstractCursor_SelfContentObserver::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AbstractCursor_SelfContentObserver::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AbstractCursor_SelfContentObserver::cast(T) -> Self?
+pub fn AbstractCursor_SelfContentObserver::deliver_self_notifications(Self) -> Bool
+pub fn AbstractCursor_SelfContentObserver::dispatch_change(Self, Bool) -> Unit
+pub fn[T : @JavaUtil.IsCollection] AbstractCursor_SelfContentObserver::dispatch_change_collection_int(Self, Bool, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] AbstractCursor_SelfContentObserver::dispatch_change_uri(Self, Bool, T?) -> Unit
+pub fn[T : @AndroidNet.IsUri] AbstractCursor_SelfContentObserver::dispatch_change_uri_int(Self, Bool, T?, Int32) -> Unit raise @JniRuntime.JniError
+pub fn AbstractCursor_SelfContentObserver::equal(Self, Self) -> Bool
+pub fn AbstractCursor_SelfContentObserver::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AbstractCursor_SelfContentObserver::hash(Self) -> Int32
+pub fn AbstractCursor_SelfContentObserver::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsAbstractCursor] AbstractCursor_SelfContentObserver::new(T) -> Self
+pub fn AbstractCursor_SelfContentObserver::not_equal(Self, Self) -> Bool
+pub fn AbstractCursor_SelfContentObserver::on_change(Self, Bool) -> Unit
+pub fn[T : @JavaUtil.IsCollection] AbstractCursor_SelfContentObserver::on_change_collection_int(Self, Bool, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] AbstractCursor_SelfContentObserver::on_change_uri(Self, Bool, T?) -> Unit
+pub fn[T : @AndroidNet.IsUri] AbstractCursor_SelfContentObserver::on_change_uri_int(Self, Bool, T?, Int32) -> Unit raise @JniRuntime.JniError
+pub fn AbstractCursor_SelfContentObserver::output(Self, &Logger) -> Unit
+pub fn AbstractCursor_SelfContentObserver::static_class_name() -> Bytes?
+pub fn AbstractCursor_SelfContentObserver::tap(Self, (Self) -> Unit) -> Self
+pub fn AbstractCursor_SelfContentObserver::to_repr(Self) -> @debug.Repr
+pub fn AbstractCursor_SelfContentObserver::to_string(Self) -> String
+pub impl Eq for AbstractCursor_SelfContentObserver
+pub impl Hash for AbstractCursor_SelfContentObserver
+pub impl Show for AbstractCursor_SelfContentObserver
+pub impl @debug.Debug for AbstractCursor_SelfContentObserver
+pub impl IsAbstractCursor_SelfContentObserver for AbstractCursor_SelfContentObserver
+pub impl IsContentObserver for AbstractCursor_SelfContentObserver
+pub impl @JavaLang.IsObject for AbstractCursor_SelfContentObserver
+pub impl @JniRuntime.JavaObject for AbstractCursor_SelfContentObserver
+
+pub struct AbstractWindowedCursor(@JniRuntime.JObject)
+pub fn AbstractWindowedCursor::as_abstract_cursor(Self) -> AbstractCursor
+pub fn AbstractWindowedCursor::as_abstract_windowed_cursor(Self) -> Self
+pub fn AbstractWindowedCursor::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn AbstractWindowedCursor::as_closeable(Self) -> @JavaIo.Closeable
+pub fn AbstractWindowedCursor::as_cross_process_cursor(Self) -> CrossProcessCursor
+pub fn AbstractWindowedCursor::as_cursor(Self) -> Cursor
+pub fn AbstractWindowedCursor::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AbstractWindowedCursor::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AbstractWindowedCursor::cast(T) -> Self?
+pub fn AbstractWindowedCursor::check_position(Self) -> Unit
+pub fn AbstractWindowedCursor::close(Self) -> Unit
+pub fn AbstractWindowedCursor::column_count(Self) -> Int32
+pub fn AbstractWindowedCursor::column_names(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn[T : IsCharArrayBuffer] AbstractWindowedCursor::copy_string_to_buffer(Self, Int32, T) -> Unit
+pub fn AbstractWindowedCursor::count(Self) -> Int32
+pub fn AbstractWindowedCursor::deactivate(Self) -> Unit
+pub fn AbstractWindowedCursor::equal(Self, Self) -> Bool
+pub fn AbstractWindowedCursor::extras(Self) -> @AndroidOs.Bundle?
+pub fn[T : IsCursorWindow] AbstractWindowedCursor::fill_window(Self, Int32, T) -> Unit
+pub fn AbstractWindowedCursor::finalize(Self) -> Unit
+pub fn AbstractWindowedCursor::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AbstractWindowedCursor::get_blob(Self, Int32) -> @JniRuntime.JByteArray?
+pub fn AbstractWindowedCursor::get_column_index(Self, String) -> Int32
+pub fn AbstractWindowedCursor::get_column_index_or_throw(Self, String) -> Int32
+pub fn AbstractWindowedCursor::get_column_name(Self, Int32) -> String?
+pub fn AbstractWindowedCursor::get_double(Self, Int32) -> Double
+pub fn AbstractWindowedCursor::get_float(Self, Int32) -> Float
+pub fn AbstractWindowedCursor::get_int(Self, Int32) -> Int32
+pub fn AbstractWindowedCursor::get_long(Self, Int32) -> Int64
+pub fn AbstractWindowedCursor::get_m_window(Self) -> CursorWindow?
+pub fn AbstractWindowedCursor::get_short(Self, Int32) -> Int16
+pub fn AbstractWindowedCursor::get_string(Self, Int32) -> String?
+pub fn AbstractWindowedCursor::get_type(Self, Int32) -> Int32
+pub fn AbstractWindowedCursor::get_updated_field(Self, Int32) -> @JavaLang.Object?
+pub fn AbstractWindowedCursor::has_window(Self) -> Bool
+pub fn AbstractWindowedCursor::hash(Self) -> Int32
+pub fn AbstractWindowedCursor::hash_combine(Self, Hasher) -> Unit
+pub fn AbstractWindowedCursor::is_after_last(Self) -> Bool
+pub fn AbstractWindowedCursor::is_before_first(Self) -> Bool
+pub fn AbstractWindowedCursor::is_blob(Self, Int32) -> Bool
+pub fn AbstractWindowedCursor::is_closed(Self) -> Bool
+pub fn AbstractWindowedCursor::is_field_updated(Self, Int32) -> Bool
+pub fn AbstractWindowedCursor::is_first(Self) -> Bool
+pub fn AbstractWindowedCursor::is_float(Self, Int32) -> Bool
+pub fn AbstractWindowedCursor::is_last(Self) -> Bool
+pub fn AbstractWindowedCursor::is_long(Self, Int32) -> Bool
+pub fn AbstractWindowedCursor::is_null(Self, Int32) -> Bool
+pub fn AbstractWindowedCursor::is_string(Self, Int32) -> Bool
+pub fn AbstractWindowedCursor::move_(Self, Int32) -> Bool
+pub fn AbstractWindowedCursor::move_to_first(Self) -> Bool
+pub fn AbstractWindowedCursor::move_to_last(Self) -> Bool
+pub fn AbstractWindowedCursor::move_to_next(Self) -> Bool
+pub fn AbstractWindowedCursor::move_to_position(Self, Int32) -> Bool
+pub fn AbstractWindowedCursor::move_to_previous(Self) -> Bool
+pub fn AbstractWindowedCursor::new() -> Self
+pub fn AbstractWindowedCursor::not_equal(Self, Self) -> Bool
+pub fn AbstractWindowedCursor::notification_uri(Self) -> @AndroidNet.Uri?
+pub fn AbstractWindowedCursor::notification_uris(Self) -> @JavaUtil.List[@AndroidNet.Uri]? raise @JniRuntime.JniError
+pub fn AbstractWindowedCursor::on_change(Self, Bool) -> Unit
+pub fn AbstractWindowedCursor::on_move(Self, Int32, Int32) -> Bool
+pub fn AbstractWindowedCursor::output(Self, &Logger) -> Unit
+pub fn AbstractWindowedCursor::position(Self) -> Int32
+pub fn[T : IsContentObserver] AbstractWindowedCursor::register_content_observer(Self, T) -> Unit
+pub fn[T : IsDataSetObserver] AbstractWindowedCursor::register_data_set_observer(Self, T) -> Unit
+pub fn AbstractWindowedCursor::requery(Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] AbstractWindowedCursor::respond(Self, T) -> @AndroidOs.Bundle?
+pub fn[T : @AndroidOs.IsBundle] AbstractWindowedCursor::set_extras(Self, T) -> Unit
+pub fn AbstractWindowedCursor::set_m_window(Self, CursorWindow) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @AndroidNet.IsUri] AbstractWindowedCursor::set_notification_uri(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @JavaUtil.IsList] AbstractWindowedCursor::set_notification_uris(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsCursorWindow] AbstractWindowedCursor::set_window(Self, T) -> Unit
+pub fn AbstractWindowedCursor::static_class_name() -> Bytes?
+pub fn AbstractWindowedCursor::tap(Self, (Self) -> Unit) -> Self
+pub fn AbstractWindowedCursor::to_repr(Self) -> @debug.Repr
+pub fn AbstractWindowedCursor::to_string(Self) -> String
+pub fn[T : IsContentObserver] AbstractWindowedCursor::unregister_content_observer(Self, T) -> Unit
+pub fn[T : IsDataSetObserver] AbstractWindowedCursor::unregister_data_set_observer(Self, T) -> Unit
+pub fn AbstractWindowedCursor::wants_all_on_move_calls(Self) -> Bool
+pub fn AbstractWindowedCursor::window(Self) -> CursorWindow?
+pub impl Eq for AbstractWindowedCursor
+pub impl Hash for AbstractWindowedCursor
+pub impl Show for AbstractWindowedCursor
+pub impl @debug.Debug for AbstractWindowedCursor
+pub impl IsAbstractCursor for AbstractWindowedCursor
+pub impl IsAbstractWindowedCursor for AbstractWindowedCursor
+pub impl IsCrossProcessCursor for AbstractWindowedCursor
+pub impl IsCursor for AbstractWindowedCursor
+pub impl @JavaIo.IsCloseable for AbstractWindowedCursor
+pub impl @JavaLang.IsAutoCloseable for AbstractWindowedCursor
+pub impl @JavaLang.IsObject for AbstractWindowedCursor
+pub impl @JniRuntime.JavaObject for AbstractWindowedCursor
+
+pub struct CharArrayBuffer(@JniRuntime.JObject)
+pub fn CharArrayBuffer::as_char_array_buffer(Self) -> Self
+pub fn CharArrayBuffer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CharArrayBuffer::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CharArrayBuffer::cast(T) -> Self?
+pub fn CharArrayBuffer::equal(Self, Self) -> Bool
+pub fn CharArrayBuffer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CharArrayBuffer::get_data(Self) -> @JniRuntime.JCharArray?
+pub fn CharArrayBuffer::get_size_copied(Self) -> Int32
+pub fn CharArrayBuffer::hash(Self) -> Int32
+pub fn CharArrayBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn CharArrayBuffer::new(@JniRuntime.JCharArray) -> Self
+pub fn CharArrayBuffer::new_int(Int32) -> Self
+pub fn CharArrayBuffer::not_equal(Self, Self) -> Bool
+pub fn CharArrayBuffer::output(Self, &Logger) -> Unit
+pub fn CharArrayBuffer::set_data(Self, @JniRuntime.JCharArray) -> Unit
+pub fn CharArrayBuffer::set_size_copied(Self, Int32) -> Unit
+pub fn CharArrayBuffer::static_class_name() -> Bytes?
+pub fn CharArrayBuffer::tap(Self, (Self) -> Unit) -> Self
+pub fn CharArrayBuffer::to_repr(Self) -> @debug.Repr
+pub fn CharArrayBuffer::to_string(Self) -> String
+pub impl Eq for CharArrayBuffer
+pub impl Hash for CharArrayBuffer
+pub impl Show for CharArrayBuffer
+pub impl @debug.Debug for CharArrayBuffer
+pub impl IsCharArrayBuffer for CharArrayBuffer
+pub impl @JavaLang.IsObject for CharArrayBuffer
+pub impl @JniRuntime.JavaObject for CharArrayBuffer
+
+pub struct ContentObservable(@JniRuntime.JObject)
+pub fn ContentObservable::as_content_observable(Self) -> Self
+pub fn ContentObservable::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContentObservable::as_object(Self) -> @JavaLang.Object
+pub fn ContentObservable::as_observable(Self) -> Observable[@JniRuntime.JObject]
+pub fn[T : @JniRuntime.JavaObject] ContentObservable::cast(T) -> Self?
+pub fn ContentObservable::dispatch_change(Self, Bool) -> Unit
+pub fn[T : @AndroidNet.IsUri] ContentObservable::dispatch_change_uri(Self, Bool, T) -> Unit
+pub fn ContentObservable::equal(Self, Self) -> Bool
+pub fn ContentObservable::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ContentObservable::hash(Self) -> Int32
+pub fn ContentObservable::hash_combine(Self, Hasher) -> Unit
+pub fn ContentObservable::new() -> Self
+pub fn ContentObservable::not_equal(Self, Self) -> Bool
+pub fn ContentObservable::notify_change(Self, Bool) -> Unit
+pub fn ContentObservable::output(Self, &Logger) -> Unit
+pub fn[T : IsContentObserver] ContentObservable::register_observer(Self, T) -> Unit
+pub fn ContentObservable::static_class_name() -> Bytes?
+pub fn ContentObservable::tap(Self, (Self) -> Unit) -> Self
+pub fn ContentObservable::to_repr(Self) -> @debug.Repr
+pub fn ContentObservable::to_string(Self) -> String
+pub fn ContentObservable::unregister_all(Self) -> Unit
+pub fn[T : IsContentObserver] ContentObservable::unregister_observer(Self, T) -> Unit
+pub impl Eq for ContentObservable
+pub impl Hash for ContentObservable
+pub impl Show for ContentObservable
+pub impl @debug.Debug for ContentObservable
+pub impl IsContentObservable for ContentObservable
+pub impl IsObservable for ContentObservable
+pub impl @JavaLang.IsObject for ContentObservable
+pub impl @JniRuntime.JavaObject for ContentObservable
+
+pub struct ContentObserver(@JniRuntime.JObject)
+pub fn ContentObserver::as_content_observer(Self) -> Self
+pub fn ContentObserver::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContentObserver::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ContentObserver::cast(T) -> Self?
+pub fn ContentObserver::deliver_self_notifications(Self) -> Bool
+pub fn ContentObserver::dispatch_change(Self, Bool) -> Unit
+pub fn[T : @JavaUtil.IsCollection] ContentObserver::dispatch_change_collection_int(Self, Bool, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ContentObserver::dispatch_change_collection_int_available() -> Bool
+pub fn[T : @AndroidNet.IsUri] ContentObserver::dispatch_change_uri(Self, Bool, T?) -> Unit
+pub fn[T : @AndroidNet.IsUri] ContentObserver::dispatch_change_uri_int(Self, Bool, T?, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ContentObserver::dispatch_change_uri_int_available() -> Bool
+pub fn ContentObserver::equal(Self, Self) -> Bool
+pub fn ContentObserver::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ContentObserver::hash(Self) -> Int32
+pub fn ContentObserver::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidOs.IsHandler] ContentObserver::new(T) -> Self
+pub fn ContentObserver::not_equal(Self, Self) -> Bool
+pub fn ContentObserver::on_change(Self, Bool) -> Unit
+pub fn[T : @JavaUtil.IsCollection] ContentObserver::on_change_collection_int(Self, Bool, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ContentObserver::on_change_collection_int_available() -> Bool
+pub fn[T : @AndroidNet.IsUri] ContentObserver::on_change_uri(Self, Bool, T?) -> Unit
+pub fn[T : @AndroidNet.IsUri] ContentObserver::on_change_uri_int(Self, Bool, T?, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ContentObserver::on_change_uri_int_available() -> Bool
+pub fn ContentObserver::output(Self, &Logger) -> Unit
+pub fn ContentObserver::static_class_name() -> Bytes?
+pub fn ContentObserver::tap(Self, (Self) -> Unit) -> Self
+pub fn ContentObserver::to_repr(Self) -> @debug.Repr
+pub fn ContentObserver::to_string(Self) -> String
+pub impl Eq for ContentObserver
+pub impl Hash for ContentObserver
+pub impl Show for ContentObserver
+pub impl @debug.Debug for ContentObserver
+pub impl IsContentObserver for ContentObserver
+pub impl @JavaLang.IsObject for ContentObserver
+pub impl @JniRuntime.JavaObject for ContentObserver
+
+pub struct CrossProcessCursor(@JniRuntime.JObject)
+pub fn CrossProcessCursor::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn CrossProcessCursor::as_closeable(Self) -> @JavaIo.Closeable
+pub fn CrossProcessCursor::as_cross_process_cursor(Self) -> Self
+pub fn CrossProcessCursor::as_cursor(Self) -> Cursor
+pub fn CrossProcessCursor::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CrossProcessCursor::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CrossProcessCursor::cast(T) -> Self?
+pub fn CrossProcessCursor::close(Self) -> Unit
+pub fn CrossProcessCursor::column_count(Self) -> Int32
+pub fn CrossProcessCursor::column_names(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn[T : IsCharArrayBuffer] CrossProcessCursor::copy_string_to_buffer(Self, Int32, T) -> Unit
+pub fn CrossProcessCursor::count(Self) -> Int32
+pub fn CrossProcessCursor::deactivate(Self) -> Unit
+pub fn CrossProcessCursor::equal(Self, Self) -> Bool
+pub fn CrossProcessCursor::extras(Self) -> @AndroidOs.Bundle?
+pub fn[T : IsCursorWindow] CrossProcessCursor::fill_window(Self, Int32, T) -> Unit
+pub fn CrossProcessCursor::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CrossProcessCursor::get_blob(Self, Int32) -> @JniRuntime.JByteArray?
+pub fn CrossProcessCursor::get_column_index(Self, String) -> Int32
+pub fn CrossProcessCursor::get_column_index_or_throw(Self, String) -> Int32
+pub fn CrossProcessCursor::get_column_name(Self, Int32) -> String?
+pub fn CrossProcessCursor::get_double(Self, Int32) -> Double
+pub fn CrossProcessCursor::get_float(Self, Int32) -> Float
+pub fn CrossProcessCursor::get_int(Self, Int32) -> Int32
+pub fn CrossProcessCursor::get_long(Self, Int32) -> Int64
+pub fn CrossProcessCursor::get_short(Self, Int32) -> Int16
+pub fn CrossProcessCursor::get_string(Self, Int32) -> String?
+pub fn CrossProcessCursor::get_type(Self, Int32) -> Int32
+pub fn CrossProcessCursor::hash(Self) -> Int32
+pub fn CrossProcessCursor::hash_combine(Self, Hasher) -> Unit
+pub fn CrossProcessCursor::is_after_last(Self) -> Bool
+pub fn CrossProcessCursor::is_before_first(Self) -> Bool
+pub fn CrossProcessCursor::is_closed(Self) -> Bool
+pub fn CrossProcessCursor::is_first(Self) -> Bool
+pub fn CrossProcessCursor::is_last(Self) -> Bool
+pub fn CrossProcessCursor::is_null(Self, Int32) -> Bool
+pub fn CrossProcessCursor::move_(Self, Int32) -> Bool
+pub fn CrossProcessCursor::move_to_first(Self) -> Bool
+pub fn CrossProcessCursor::move_to_last(Self) -> Bool
+pub fn CrossProcessCursor::move_to_next(Self) -> Bool
+pub fn CrossProcessCursor::move_to_position(Self, Int32) -> Bool
+pub fn CrossProcessCursor::move_to_previous(Self) -> Bool
+pub fn CrossProcessCursor::not_equal(Self, Self) -> Bool
+pub fn CrossProcessCursor::notification_uri(Self) -> @AndroidNet.Uri?
+pub fn CrossProcessCursor::notification_uris(Self) -> @JavaUtil.List[@AndroidNet.Uri]? raise @JniRuntime.JniError
+pub fn CrossProcessCursor::on_move(Self, Int32, Int32) -> Bool
+pub fn CrossProcessCursor::output(Self, &Logger) -> Unit
+pub fn CrossProcessCursor::position(Self) -> Int32
+pub fn[T : IsContentObserver] CrossProcessCursor::register_content_observer(Self, T) -> Unit
+pub fn[T : IsDataSetObserver] CrossProcessCursor::register_data_set_observer(Self, T) -> Unit
+pub fn CrossProcessCursor::requery(Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] CrossProcessCursor::respond(Self, T) -> @AndroidOs.Bundle?
+pub fn[T : @AndroidOs.IsBundle] CrossProcessCursor::set_extras(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @AndroidNet.IsUri] CrossProcessCursor::set_notification_uri(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @JavaUtil.IsList] CrossProcessCursor::set_notification_uris(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn CrossProcessCursor::static_class_name() -> Bytes?
+pub fn CrossProcessCursor::tap(Self, (Self) -> Unit) -> Self
+pub fn CrossProcessCursor::to_repr(Self) -> @debug.Repr
+pub fn CrossProcessCursor::to_string(Self) -> String
+pub fn[T : IsContentObserver] CrossProcessCursor::unregister_content_observer(Self, T) -> Unit
+pub fn[T : IsDataSetObserver] CrossProcessCursor::unregister_data_set_observer(Self, T) -> Unit
+pub fn CrossProcessCursor::wants_all_on_move_calls(Self) -> Bool
+pub fn CrossProcessCursor::window(Self) -> CursorWindow?
+pub impl Eq for CrossProcessCursor
+pub impl Hash for CrossProcessCursor
+pub impl Show for CrossProcessCursor
+pub impl @debug.Debug for CrossProcessCursor
+pub impl IsCrossProcessCursor for CrossProcessCursor
+pub impl IsCursor for CrossProcessCursor
+pub impl @JavaIo.IsCloseable for CrossProcessCursor
+pub impl @JavaLang.IsAutoCloseable for CrossProcessCursor
+pub impl @JavaLang.IsObject for CrossProcessCursor
+pub impl @JniRuntime.JavaObject for CrossProcessCursor
+
+pub struct CrossProcessCursorWrapper(@JniRuntime.JObject)
+pub fn CrossProcessCursorWrapper::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn CrossProcessCursorWrapper::as_closeable(Self) -> @JavaIo.Closeable
+pub fn CrossProcessCursorWrapper::as_cross_process_cursor(Self) -> CrossProcessCursor
+pub fn CrossProcessCursorWrapper::as_cross_process_cursor_wrapper(Self) -> Self
+pub fn CrossProcessCursorWrapper::as_cursor(Self) -> Cursor
+pub fn CrossProcessCursorWrapper::as_cursor_wrapper(Self) -> CursorWrapper
+pub fn CrossProcessCursorWrapper::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CrossProcessCursorWrapper::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CrossProcessCursorWrapper::cast(T) -> Self?
+pub fn CrossProcessCursorWrapper::close(Self) -> Unit
+pub fn CrossProcessCursorWrapper::column_count(Self) -> Int32
+pub fn CrossProcessCursorWrapper::column_names(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn[T : IsCharArrayBuffer] CrossProcessCursorWrapper::copy_string_to_buffer(Self, Int32, T) -> Unit
+pub fn CrossProcessCursorWrapper::count(Self) -> Int32
+pub fn CrossProcessCursorWrapper::deactivate(Self) -> Unit
+pub fn CrossProcessCursorWrapper::equal(Self, Self) -> Bool
+pub fn CrossProcessCursorWrapper::extras(Self) -> @AndroidOs.Bundle?
+pub fn[T : IsCursorWindow] CrossProcessCursorWrapper::fill_window(Self, Int32, T) -> Unit
+pub fn CrossProcessCursorWrapper::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CrossProcessCursorWrapper::get_blob(Self, Int32) -> @JniRuntime.JByteArray?
+pub fn CrossProcessCursorWrapper::get_column_index(Self, String) -> Int32
+pub fn CrossProcessCursorWrapper::get_column_index_or_throw(Self, String) -> Int32
+pub fn CrossProcessCursorWrapper::get_column_name(Self, Int32) -> String?
+pub fn CrossProcessCursorWrapper::get_double(Self, Int32) -> Double
+pub fn CrossProcessCursorWrapper::get_float(Self, Int32) -> Float
+pub fn CrossProcessCursorWrapper::get_int(Self, Int32) -> Int32
+pub fn CrossProcessCursorWrapper::get_long(Self, Int32) -> Int64
+pub fn CrossProcessCursorWrapper::get_short(Self, Int32) -> Int16
+pub fn CrossProcessCursorWrapper::get_string(Self, Int32) -> String?
+pub fn CrossProcessCursorWrapper::get_type(Self, Int32) -> Int32
+pub fn CrossProcessCursorWrapper::hash(Self) -> Int32
+pub fn CrossProcessCursorWrapper::hash_combine(Self, Hasher) -> Unit
+pub fn CrossProcessCursorWrapper::is_after_last(Self) -> Bool
+pub fn CrossProcessCursorWrapper::is_before_first(Self) -> Bool
+pub fn CrossProcessCursorWrapper::is_closed(Self) -> Bool
+pub fn CrossProcessCursorWrapper::is_first(Self) -> Bool
+pub fn CrossProcessCursorWrapper::is_last(Self) -> Bool
+pub fn CrossProcessCursorWrapper::is_null(Self, Int32) -> Bool
+pub fn CrossProcessCursorWrapper::move_(Self, Int32) -> Bool
+pub fn CrossProcessCursorWrapper::move_to_first(Self) -> Bool
+pub fn CrossProcessCursorWrapper::move_to_last(Self) -> Bool
+pub fn CrossProcessCursorWrapper::move_to_next(Self) -> Bool
+pub fn CrossProcessCursorWrapper::move_to_position(Self, Int32) -> Bool
+pub fn CrossProcessCursorWrapper::move_to_previous(Self) -> Bool
+pub fn[T : IsCursor] CrossProcessCursorWrapper::new(T) -> Self
+pub fn CrossProcessCursorWrapper::not_equal(Self, Self) -> Bool
+pub fn CrossProcessCursorWrapper::notification_uri(Self) -> @AndroidNet.Uri?
+pub fn CrossProcessCursorWrapper::notification_uris(Self) -> @JavaUtil.List[@AndroidNet.Uri]? raise @JniRuntime.JniError
+pub fn CrossProcessCursorWrapper::on_move(Self, Int32, Int32) -> Bool
+pub fn CrossProcessCursorWrapper::output(Self, &Logger) -> Unit
+pub fn CrossProcessCursorWrapper::position(Self) -> Int32
+pub fn[T : IsContentObserver] CrossProcessCursorWrapper::register_content_observer(Self, T) -> Unit
+pub fn[T : IsDataSetObserver] CrossProcessCursorWrapper::register_data_set_observer(Self, T) -> Unit
+pub fn CrossProcessCursorWrapper::requery(Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] CrossProcessCursorWrapper::respond(Self, T) -> @AndroidOs.Bundle?
+pub fn[T : @AndroidOs.IsBundle] CrossProcessCursorWrapper::set_extras(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @AndroidNet.IsUri] CrossProcessCursorWrapper::set_notification_uri(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @JavaUtil.IsList] CrossProcessCursorWrapper::set_notification_uris(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn CrossProcessCursorWrapper::static_class_name() -> Bytes?
+pub fn CrossProcessCursorWrapper::tap(Self, (Self) -> Unit) -> Self
+pub fn CrossProcessCursorWrapper::to_repr(Self) -> @debug.Repr
+pub fn CrossProcessCursorWrapper::to_string(Self) -> String
+pub fn[T : IsContentObserver] CrossProcessCursorWrapper::unregister_content_observer(Self, T) -> Unit
+pub fn[T : IsDataSetObserver] CrossProcessCursorWrapper::unregister_data_set_observer(Self, T) -> Unit
+pub fn CrossProcessCursorWrapper::wants_all_on_move_calls(Self) -> Bool
+pub fn CrossProcessCursorWrapper::window(Self) -> CursorWindow?
+pub fn CrossProcessCursorWrapper::wrapped_cursor(Self) -> Cursor?
+pub impl Eq for CrossProcessCursorWrapper
+pub impl Hash for CrossProcessCursorWrapper
+pub impl Show for CrossProcessCursorWrapper
+pub impl @debug.Debug for CrossProcessCursorWrapper
+pub impl IsCrossProcessCursor for CrossProcessCursorWrapper
+pub impl IsCrossProcessCursorWrapper for CrossProcessCursorWrapper
+pub impl IsCursor for CrossProcessCursorWrapper
+pub impl IsCursorWrapper for CrossProcessCursorWrapper
+pub impl @JavaIo.IsCloseable for CrossProcessCursorWrapper
+pub impl @JavaLang.IsAutoCloseable for CrossProcessCursorWrapper
+pub impl @JavaLang.IsObject for CrossProcessCursorWrapper
+pub impl @JniRuntime.JavaObject for CrossProcessCursorWrapper
+
+pub struct Cursor(@JniRuntime.JObject)
+pub fn Cursor::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn Cursor::as_closeable(Self) -> @JavaIo.Closeable
+pub fn Cursor::as_cursor(Self) -> Self
+pub fn Cursor::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Cursor::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Cursor::cast(T) -> Self?
+pub fn Cursor::close(Self) -> Unit
+pub fn Cursor::column_count(Self) -> Int32
+pub fn Cursor::column_names(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn[T : IsCharArrayBuffer] Cursor::copy_string_to_buffer(Self, Int32, T) -> Unit
+pub fn Cursor::count(Self) -> Int32
+pub fn Cursor::deactivate(Self) -> Unit
+pub fn Cursor::equal(Self, Self) -> Bool
+pub fn Cursor::extras(Self) -> @AndroidOs.Bundle?
+pub fn Cursor::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Cursor::get_blob(Self, Int32) -> @JniRuntime.JByteArray?
+pub fn Cursor::get_column_index(Self, String) -> Int32
+pub fn Cursor::get_column_index_or_throw(Self, String) -> Int32
+pub fn Cursor::get_column_name(Self, Int32) -> String?
+pub fn Cursor::get_double(Self, Int32) -> Double
+pub fn Cursor::get_float(Self, Int32) -> Float
+pub fn Cursor::get_int(Self, Int32) -> Int32
+pub fn Cursor::get_long(Self, Int32) -> Int64
+pub fn Cursor::get_short(Self, Int32) -> Int16
+pub fn Cursor::get_string(Self, Int32) -> String?
+pub fn Cursor::get_type(Self, Int32) -> Int32
+pub fn Cursor::hash(Self) -> Int32
+pub fn Cursor::hash_combine(Self, Hasher) -> Unit
+pub fn Cursor::is_after_last(Self) -> Bool
+pub fn Cursor::is_before_first(Self) -> Bool
+pub fn Cursor::is_closed(Self) -> Bool
+pub fn Cursor::is_first(Self) -> Bool
+pub fn Cursor::is_last(Self) -> Bool
+pub fn Cursor::is_null(Self, Int32) -> Bool
+pub fn Cursor::move_(Self, Int32) -> Bool
+pub fn Cursor::move_to_first(Self) -> Bool
+pub fn Cursor::move_to_last(Self) -> Bool
+pub fn Cursor::move_to_next(Self) -> Bool
+pub fn Cursor::move_to_position(Self, Int32) -> Bool
+pub fn Cursor::move_to_previous(Self) -> Bool
+pub fn Cursor::not_equal(Self, Self) -> Bool
+pub fn Cursor::notification_uri(Self) -> @AndroidNet.Uri?
+pub fn Cursor::notification_uris(Self) -> @JavaUtil.List[@AndroidNet.Uri]? raise @JniRuntime.JniError
+pub fn Cursor::notification_uris_available() -> Bool
+pub fn Cursor::output(Self, &Logger) -> Unit
+pub fn Cursor::position(Self) -> Int32
+pub fn[T : IsContentObserver] Cursor::register_content_observer(Self, T) -> Unit
+pub fn[T : IsDataSetObserver] Cursor::register_data_set_observer(Self, T) -> Unit
+pub fn Cursor::requery(Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] Cursor::respond(Self, T) -> @AndroidOs.Bundle?
+pub fn[T : @AndroidOs.IsBundle] Cursor::set_extras(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @AndroidNet.IsUri] Cursor::set_notification_uri(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @JavaUtil.IsList] Cursor::set_notification_uris(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn Cursor::set_notification_uris_available() -> Bool
+pub fn Cursor::static_class_name() -> Bytes?
+pub fn Cursor::tap(Self, (Self) -> Unit) -> Self
+pub fn Cursor::to_repr(Self) -> @debug.Repr
+pub fn Cursor::to_string(Self) -> String
+pub fn[T : IsContentObserver] Cursor::unregister_content_observer(Self, T) -> Unit
+pub fn[T : IsDataSetObserver] Cursor::unregister_data_set_observer(Self, T) -> Unit
+pub fn Cursor::wants_all_on_move_calls(Self) -> Bool
+pub impl Eq for Cursor
+pub impl Hash for Cursor
+pub impl Show for Cursor
+pub impl @debug.Debug for Cursor
+pub impl IsCursor for Cursor
+pub impl @JavaIo.IsCloseable for Cursor
+pub impl @JavaLang.IsAutoCloseable for Cursor
+pub impl @JavaLang.IsObject for Cursor
+pub impl @JniRuntime.JavaObject for Cursor
+
+pub struct CursorIndexOutOfBoundsException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] CursorIndexOutOfBoundsException::add_suppressed(Self, T) -> Unit
+pub fn CursorIndexOutOfBoundsException::as_cursor_index_out_of_bounds_exception(Self) -> Self
+pub fn CursorIndexOutOfBoundsException::as_exception(Self) -> @JavaLang.Exception
+pub fn CursorIndexOutOfBoundsException::as_index_out_of_bounds_exception(Self) -> @JavaLang.IndexOutOfBoundsException
+pub fn CursorIndexOutOfBoundsException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CursorIndexOutOfBoundsException::as_object(Self) -> @JavaLang.Object
+pub fn CursorIndexOutOfBoundsException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn CursorIndexOutOfBoundsException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn CursorIndexOutOfBoundsException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] CursorIndexOutOfBoundsException::cast(T) -> Self?
+pub fn CursorIndexOutOfBoundsException::cause(Self) -> @JavaLang.Throwable?
+pub fn CursorIndexOutOfBoundsException::equal(Self, Self) -> Bool
+pub fn CursorIndexOutOfBoundsException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn CursorIndexOutOfBoundsException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CursorIndexOutOfBoundsException::hash(Self) -> Int32
+pub fn CursorIndexOutOfBoundsException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] CursorIndexOutOfBoundsException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn CursorIndexOutOfBoundsException::localized_message(Self) -> String?
+pub fn CursorIndexOutOfBoundsException::message(Self) -> String?
+pub fn CursorIndexOutOfBoundsException::new(String) -> Self
+pub fn CursorIndexOutOfBoundsException::new_int_int(Int32, Int32) -> Self
+pub fn CursorIndexOutOfBoundsException::not_equal(Self, Self) -> Bool
+pub fn CursorIndexOutOfBoundsException::output(Self, &Logger) -> Unit
+pub fn CursorIndexOutOfBoundsException::print_stack_trace(Self) -> Unit
+pub fn CursorIndexOutOfBoundsException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn CursorIndexOutOfBoundsException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn CursorIndexOutOfBoundsException::static_class_name() -> Bytes?
+pub fn CursorIndexOutOfBoundsException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn CursorIndexOutOfBoundsException::tap(Self, (Self) -> Unit) -> Self
+pub fn CursorIndexOutOfBoundsException::to_repr(Self) -> @debug.Repr
+pub fn CursorIndexOutOfBoundsException::to_string(Self) -> String
+pub fn CursorIndexOutOfBoundsException::to_string_(Self) -> String
+pub impl Eq for CursorIndexOutOfBoundsException
+pub impl Hash for CursorIndexOutOfBoundsException
+pub impl Show for CursorIndexOutOfBoundsException
+pub impl @debug.Debug for CursorIndexOutOfBoundsException
+pub impl IsCursorIndexOutOfBoundsException for CursorIndexOutOfBoundsException
+pub impl @JavaIo.IsSerializable for CursorIndexOutOfBoundsException
+pub impl @JavaLang.IsException for CursorIndexOutOfBoundsException
+pub impl @JavaLang.IsIndexOutOfBoundsException for CursorIndexOutOfBoundsException
+pub impl @JavaLang.IsObject for CursorIndexOutOfBoundsException
+pub impl @JavaLang.IsRuntimeException for CursorIndexOutOfBoundsException
+pub impl @JavaLang.IsThrowable for CursorIndexOutOfBoundsException
+pub impl @JniRuntime.JavaObject for CursorIndexOutOfBoundsException
+
+pub struct CursorJoiner(@JniRuntime.JObject)
+pub fn CursorJoiner::as_cursor_joiner(Self) -> Self
+pub fn CursorJoiner::as_iterable(Self) -> @JavaLang.Iterable[@JniRuntime.JObject]
+pub fn CursorJoiner::as_iterator(Self) -> @JavaUtil.Iterator[@JniRuntime.JObject]
+pub fn CursorJoiner::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CursorJoiner::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CursorJoiner::cast(T) -> Self?
+pub fn CursorJoiner::equal(Self, Self) -> Bool
+pub fn[T : @JavaUtilFunction.IsConsumer] CursorJoiner::for_each(Self, T) -> Unit
+pub fn[T : @JavaUtilFunction.IsConsumer] CursorJoiner::for_each_remaining(Self, T) -> Unit
+pub fn CursorJoiner::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CursorJoiner::has_next(Self) -> Bool
+pub fn CursorJoiner::hash(Self) -> Int32
+pub fn CursorJoiner::hash_combine(Self, Hasher) -> Unit
+pub fn CursorJoiner::iter(Self) -> Iter[CursorJoiner_Result?]
+pub fn CursorJoiner::iterator(Self) -> @JavaUtil.Iterator[CursorJoiner_Result]?
+pub fn[T0 : IsCursor, T2 : IsCursor] CursorJoiner::new(T0, @JniRuntime.JObjectArray[@JavaLang.JString], T2, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Self
+pub fn CursorJoiner::next(Self) -> CursorJoiner_Result?
+pub fn CursorJoiner::not_equal(Self, Self) -> Bool
+pub fn CursorJoiner::output(Self, &Logger) -> Unit
+pub fn CursorJoiner::remove(Self) -> Unit
+pub fn CursorJoiner::static_class_name() -> Bytes?
+pub fn CursorJoiner::tap(Self, (Self) -> Unit) -> Self
+pub fn CursorJoiner::to_repr(Self) -> @debug.Repr
+pub fn CursorJoiner::to_string(Self) -> String
+pub impl Eq for CursorJoiner
+pub impl Hash for CursorJoiner
+pub impl Show for CursorJoiner
+pub impl @debug.Debug for CursorJoiner
+pub impl IsCursorJoiner for CursorJoiner
+pub impl @JavaLang.IsIterable for CursorJoiner
+pub impl @JavaLang.IsObject for CursorJoiner
+pub impl @JavaUtil.IsIterator for CursorJoiner
+pub impl @JniRuntime.JavaObject for CursorJoiner
+
+pub struct CursorJoiner_Result(@JniRuntime.JObject)
+pub fn CursorJoiner_Result::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn CursorJoiner_Result::as_cursor_joiner_result(Self) -> Self
+pub fn CursorJoiner_Result::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn CursorJoiner_Result::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CursorJoiner_Result::as_object(Self) -> @JavaLang.Object
+pub fn CursorJoiner_Result::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] CursorJoiner_Result::cast(T) -> Self?
+pub fn CursorJoiner_Result::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsCursorJoiner_Result] CursorJoiner_Result::compare_to(Self, T) -> Int32
+pub fn CursorJoiner_Result::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn CursorJoiner_Result::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] CursorJoiner_Result::equals(Self, T?) -> Bool
+pub fn CursorJoiner_Result::finalize(Self) -> Unit
+pub fn CursorJoiner_Result::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CursorJoiner_Result::get_both() -> Self
+pub fn CursorJoiner_Result::get_left() -> Self
+pub fn CursorJoiner_Result::get_right() -> Self
+pub fn CursorJoiner_Result::hash(Self) -> Int32
+pub fn CursorJoiner_Result::hash_code(Self) -> Int32
+pub fn CursorJoiner_Result::hash_combine(Self, Hasher) -> Unit
+pub fn CursorJoiner_Result::name(Self) -> String
+pub fn CursorJoiner_Result::not_equal(Self, Self) -> Bool
+pub fn CursorJoiner_Result::ordinal(Self) -> Int32
+pub fn CursorJoiner_Result::output(Self, &Logger) -> Unit
+pub fn CursorJoiner_Result::static_class_name() -> Bytes?
+pub fn CursorJoiner_Result::tap(Self, (Self) -> Unit) -> Self
+pub fn CursorJoiner_Result::to_repr(Self) -> @debug.Repr
+pub fn CursorJoiner_Result::to_string(Self) -> String
+pub fn CursorJoiner_Result::to_string_(Self) -> String
+pub fn CursorJoiner_Result::value_of(String) -> Self?
+pub fn CursorJoiner_Result::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for CursorJoiner_Result
+pub impl Hash for CursorJoiner_Result
+pub impl Show for CursorJoiner_Result
+pub impl @debug.Debug for CursorJoiner_Result
+pub impl IsCursorJoiner_Result for CursorJoiner_Result
+pub impl @JavaIo.IsSerializable for CursorJoiner_Result
+pub impl @JavaLang.IsComparable for CursorJoiner_Result
+pub impl @JavaLang.IsEnum for CursorJoiner_Result
+pub impl @JavaLang.IsObject for CursorJoiner_Result
+pub impl @JniRuntime.JavaObject for CursorJoiner_Result
+
+pub struct CursorWindow(@JniRuntime.JObject)
+pub fn CursorWindow::alloc_row(Self) -> Bool
+pub fn CursorWindow::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn CursorWindow::as_closeable(Self) -> @JavaIo.Closeable
+pub fn CursorWindow::as_cursor_window(Self) -> Self
+pub fn CursorWindow::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CursorWindow::as_object(Self) -> @JavaLang.Object
+pub fn CursorWindow::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn CursorWindow::as_sq_lite_closable(Self) -> @JniRuntime.JObject
+pub fn[T : @JniRuntime.JavaObject] CursorWindow::cast(T) -> Self?
+pub fn CursorWindow::clear(Self) -> Unit
+pub fn[T : IsCharArrayBuffer] CursorWindow::copy_string_to_buffer(Self, Int32, Int32, T) -> Unit
+pub fn CursorWindow::describe_contents(Self) -> Int32
+pub fn CursorWindow::equal(Self, Self) -> Bool
+pub fn CursorWindow::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn CursorWindow::free_last_row(Self) -> Unit
+pub fn CursorWindow::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CursorWindow::get_blob(Self, Int32, Int32) -> @JniRuntime.JByteArray?
+pub fn CursorWindow::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn CursorWindow::get_double(Self, Int32, Int32) -> Double
+pub fn CursorWindow::get_float(Self, Int32, Int32) -> Float
+pub fn CursorWindow::get_int(Self, Int32, Int32) -> Int32
+pub fn CursorWindow::get_long(Self, Int32, Int32) -> Int64
+pub fn CursorWindow::get_short(Self, Int32, Int32) -> Int16
+pub fn CursorWindow::get_string(Self, Int32, Int32) -> String?
+pub fn CursorWindow::get_type(Self, Int32, Int32) -> Int32
+pub fn CursorWindow::hash(Self) -> Int32
+pub fn CursorWindow::hash_combine(Self, Hasher) -> Unit
+pub fn CursorWindow::is_blob(Self, Int32, Int32) -> Bool
+pub fn CursorWindow::is_float(Self, Int32, Int32) -> Bool
+pub fn CursorWindow::is_long(Self, Int32, Int32) -> Bool
+pub fn CursorWindow::is_null(Self, Int32, Int32) -> Bool
+pub fn CursorWindow::is_string(Self, Int32, Int32) -> Bool
+pub fn CursorWindow::new(Bool) -> Self
+pub fn[T : @AndroidOs.IsParcel] CursorWindow::new_from_parcel(T) -> Self?
+pub fn CursorWindow::new_string(String) -> Self
+pub fn CursorWindow::new_string_long(String, Int64) -> Self raise @JniRuntime.JniError
+pub fn CursorWindow::new_string_long_available() -> Bool
+pub fn CursorWindow::not_equal(Self, Self) -> Bool
+pub fn CursorWindow::num_rows(Self) -> Int32
+pub fn CursorWindow::on_all_references_released(Self) -> Unit
+pub fn CursorWindow::output(Self, &Logger) -> Unit
+pub fn CursorWindow::put_blob(Self, @JniRuntime.JByteArray, Int32, Int32) -> Bool
+pub fn CursorWindow::put_double(Self, Double, Int32, Int32) -> Bool
+pub fn CursorWindow::put_long(Self, Int64, Int32, Int32) -> Bool
+pub fn CursorWindow::put_null(Self, Int32, Int32) -> Bool
+pub fn CursorWindow::put_string(Self, String, Int32, Int32) -> Bool
+pub fn CursorWindow::set_num_columns(Self, Int32) -> Bool
+pub fn CursorWindow::set_start_position(Self, Int32) -> Unit
+pub fn CursorWindow::start_position(Self) -> Int32
+pub fn CursorWindow::static_class_name() -> Bytes?
+pub fn CursorWindow::tap(Self, (Self) -> Unit) -> Self
+pub fn CursorWindow::to_repr(Self) -> @debug.Repr
+pub fn CursorWindow::to_string(Self) -> String
+pub fn CursorWindow::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] CursorWindow::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for CursorWindow
+pub impl Hash for CursorWindow
+pub impl Show for CursorWindow
+pub impl @debug.Debug for CursorWindow
+pub impl IsCursorWindow for CursorWindow
+pub impl @AndroidOs.IsParcelable for CursorWindow
+pub impl @JavaIo.IsCloseable for CursorWindow
+pub impl @JavaLang.IsAutoCloseable for CursorWindow
+pub impl @JavaLang.IsObject for CursorWindow
+pub impl @JniRuntime.JavaObject for CursorWindow
+
+pub struct CursorWindowAllocationException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] CursorWindowAllocationException::add_suppressed(Self, T) -> Unit
+pub fn CursorWindowAllocationException::as_cursor_window_allocation_exception(Self) -> Self
+pub fn CursorWindowAllocationException::as_exception(Self) -> @JavaLang.Exception
+pub fn CursorWindowAllocationException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CursorWindowAllocationException::as_object(Self) -> @JavaLang.Object
+pub fn CursorWindowAllocationException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn CursorWindowAllocationException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn CursorWindowAllocationException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] CursorWindowAllocationException::cast(T) -> Self?
+pub fn CursorWindowAllocationException::cause(Self) -> @JavaLang.Throwable?
+pub fn CursorWindowAllocationException::equal(Self, Self) -> Bool
+pub fn CursorWindowAllocationException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn CursorWindowAllocationException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CursorWindowAllocationException::hash(Self) -> Int32
+pub fn CursorWindowAllocationException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] CursorWindowAllocationException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn CursorWindowAllocationException::localized_message(Self) -> String?
+pub fn CursorWindowAllocationException::message(Self) -> String?
+pub fn CursorWindowAllocationException::new(String) -> Self raise @JniRuntime.JniError
+pub fn CursorWindowAllocationException::new_available() -> Bool
+pub fn CursorWindowAllocationException::not_equal(Self, Self) -> Bool
+pub fn CursorWindowAllocationException::output(Self, &Logger) -> Unit
+pub fn CursorWindowAllocationException::print_stack_trace(Self) -> Unit
+pub fn CursorWindowAllocationException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn CursorWindowAllocationException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn CursorWindowAllocationException::static_class_name() -> Bytes?
+pub fn CursorWindowAllocationException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn CursorWindowAllocationException::tap(Self, (Self) -> Unit) -> Self
+pub fn CursorWindowAllocationException::to_repr(Self) -> @debug.Repr
+pub fn CursorWindowAllocationException::to_string(Self) -> String
+pub fn CursorWindowAllocationException::to_string_(Self) -> String
+pub impl Eq for CursorWindowAllocationException
+pub impl Hash for CursorWindowAllocationException
+pub impl Show for CursorWindowAllocationException
+pub impl @debug.Debug for CursorWindowAllocationException
+pub impl IsCursorWindowAllocationException for CursorWindowAllocationException
+pub impl @JavaIo.IsSerializable for CursorWindowAllocationException
+pub impl @JavaLang.IsException for CursorWindowAllocationException
+pub impl @JavaLang.IsObject for CursorWindowAllocationException
+pub impl @JavaLang.IsRuntimeException for CursorWindowAllocationException
+pub impl @JavaLang.IsThrowable for CursorWindowAllocationException
+pub impl @JniRuntime.JavaObject for CursorWindowAllocationException
+
+pub struct CursorWrapper(@JniRuntime.JObject)
+pub fn CursorWrapper::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn CursorWrapper::as_closeable(Self) -> @JavaIo.Closeable
+pub fn CursorWrapper::as_cursor(Self) -> Cursor
+pub fn CursorWrapper::as_cursor_wrapper(Self) -> Self
+pub fn CursorWrapper::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CursorWrapper::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CursorWrapper::cast(T) -> Self?
+pub fn CursorWrapper::close(Self) -> Unit
+pub fn CursorWrapper::column_count(Self) -> Int32
+pub fn CursorWrapper::column_names(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn[T : IsCharArrayBuffer] CursorWrapper::copy_string_to_buffer(Self, Int32, T) -> Unit
+pub fn CursorWrapper::count(Self) -> Int32
+pub fn CursorWrapper::deactivate(Self) -> Unit
+pub fn CursorWrapper::equal(Self, Self) -> Bool
+pub fn CursorWrapper::extras(Self) -> @AndroidOs.Bundle?
+pub fn CursorWrapper::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CursorWrapper::get_blob(Self, Int32) -> @JniRuntime.JByteArray?
+pub fn CursorWrapper::get_column_index(Self, String) -> Int32
+pub fn CursorWrapper::get_column_index_or_throw(Self, String) -> Int32
+pub fn CursorWrapper::get_column_name(Self, Int32) -> String?
+pub fn CursorWrapper::get_double(Self, Int32) -> Double
+pub fn CursorWrapper::get_float(Self, Int32) -> Float
+pub fn CursorWrapper::get_int(Self, Int32) -> Int32
+pub fn CursorWrapper::get_long(Self, Int32) -> Int64
+pub fn CursorWrapper::get_short(Self, Int32) -> Int16
+pub fn CursorWrapper::get_string(Self, Int32) -> String?
+pub fn CursorWrapper::get_type(Self, Int32) -> Int32
+pub fn CursorWrapper::hash(Self) -> Int32
+pub fn CursorWrapper::hash_combine(Self, Hasher) -> Unit
+pub fn CursorWrapper::is_after_last(Self) -> Bool
+pub fn CursorWrapper::is_before_first(Self) -> Bool
+pub fn CursorWrapper::is_closed(Self) -> Bool
+pub fn CursorWrapper::is_first(Self) -> Bool
+pub fn CursorWrapper::is_last(Self) -> Bool
+pub fn CursorWrapper::is_null(Self, Int32) -> Bool
+pub fn CursorWrapper::move_(Self, Int32) -> Bool
+pub fn CursorWrapper::move_to_first(Self) -> Bool
+pub fn CursorWrapper::move_to_last(Self) -> Bool
+pub fn CursorWrapper::move_to_next(Self) -> Bool
+pub fn CursorWrapper::move_to_position(Self, Int32) -> Bool
+pub fn CursorWrapper::move_to_previous(Self) -> Bool
+pub fn[T : IsCursor] CursorWrapper::new(T) -> Self
+pub fn CursorWrapper::not_equal(Self, Self) -> Bool
+pub fn CursorWrapper::notification_uri(Self) -> @AndroidNet.Uri?
+pub fn CursorWrapper::notification_uris(Self) -> @JavaUtil.List[@AndroidNet.Uri]? raise @JniRuntime.JniError
+pub fn CursorWrapper::notification_uris_available() -> Bool
+pub fn CursorWrapper::output(Self, &Logger) -> Unit
+pub fn CursorWrapper::position(Self) -> Int32
+pub fn[T : IsContentObserver] CursorWrapper::register_content_observer(Self, T) -> Unit
+pub fn[T : IsDataSetObserver] CursorWrapper::register_data_set_observer(Self, T) -> Unit
+pub fn CursorWrapper::requery(Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] CursorWrapper::respond(Self, T) -> @AndroidOs.Bundle?
+pub fn[T : @AndroidOs.IsBundle] CursorWrapper::set_extras(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @AndroidNet.IsUri] CursorWrapper::set_notification_uri(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @JavaUtil.IsList] CursorWrapper::set_notification_uris(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn CursorWrapper::set_notification_uris_available() -> Bool
+pub fn CursorWrapper::static_class_name() -> Bytes?
+pub fn CursorWrapper::tap(Self, (Self) -> Unit) -> Self
+pub fn CursorWrapper::to_repr(Self) -> @debug.Repr
+pub fn CursorWrapper::to_string(Self) -> String
+pub fn[T : IsContentObserver] CursorWrapper::unregister_content_observer(Self, T) -> Unit
+pub fn[T : IsDataSetObserver] CursorWrapper::unregister_data_set_observer(Self, T) -> Unit
+pub fn CursorWrapper::wants_all_on_move_calls(Self) -> Bool
+pub fn CursorWrapper::wrapped_cursor(Self) -> Cursor?
+pub impl Eq for CursorWrapper
+pub impl Hash for CursorWrapper
+pub impl Show for CursorWrapper
+pub impl @debug.Debug for CursorWrapper
+pub impl IsCursor for CursorWrapper
+pub impl IsCursorWrapper for CursorWrapper
+pub impl @JavaIo.IsCloseable for CursorWrapper
+pub impl @JavaLang.IsAutoCloseable for CursorWrapper
+pub impl @JavaLang.IsObject for CursorWrapper
+pub impl @JniRuntime.JavaObject for CursorWrapper
+
+pub struct DataSetObservable(@JniRuntime.JObject)
+pub fn DataSetObservable::as_data_set_observable(Self) -> Self
+pub fn DataSetObservable::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DataSetObservable::as_object(Self) -> @JavaLang.Object
+pub fn DataSetObservable::as_observable(Self) -> Observable[@JniRuntime.JObject]
+pub fn[T : @JniRuntime.JavaObject] DataSetObservable::cast(T) -> Self?
+pub fn DataSetObservable::equal(Self, Self) -> Bool
+pub fn DataSetObservable::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DataSetObservable::hash(Self) -> Int32
+pub fn DataSetObservable::hash_combine(Self, Hasher) -> Unit
+pub fn DataSetObservable::new() -> Self
+pub fn DataSetObservable::not_equal(Self, Self) -> Bool
+pub fn DataSetObservable::notify_changed(Self) -> Unit
+pub fn DataSetObservable::notify_invalidated(Self) -> Unit
+pub fn DataSetObservable::output(Self, &Logger) -> Unit
+pub fn[T : IsDataSetObserver] DataSetObservable::register_observer(Self, T) -> Unit
+pub fn DataSetObservable::static_class_name() -> Bytes?
+pub fn DataSetObservable::tap(Self, (Self) -> Unit) -> Self
+pub fn DataSetObservable::to_repr(Self) -> @debug.Repr
+pub fn DataSetObservable::to_string(Self) -> String
+pub fn DataSetObservable::unregister_all(Self) -> Unit
+pub fn[T : IsDataSetObserver] DataSetObservable::unregister_observer(Self, T) -> Unit
+pub impl Eq for DataSetObservable
+pub impl Hash for DataSetObservable
+pub impl Show for DataSetObservable
+pub impl @debug.Debug for DataSetObservable
+pub impl IsDataSetObservable for DataSetObservable
+pub impl IsObservable for DataSetObservable
+pub impl @JavaLang.IsObject for DataSetObservable
+pub impl @JniRuntime.JavaObject for DataSetObservable
+
+pub struct DataSetObserver(@JniRuntime.JObject)
+pub fn DataSetObserver::as_data_set_observer(Self) -> Self
+pub fn DataSetObserver::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DataSetObserver::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DataSetObserver::cast(T) -> Self?
+pub fn DataSetObserver::equal(Self, Self) -> Bool
+pub fn DataSetObserver::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DataSetObserver::hash(Self) -> Int32
+pub fn DataSetObserver::hash_combine(Self, Hasher) -> Unit
+pub fn DataSetObserver::new() -> Self
+pub fn DataSetObserver::not_equal(Self, Self) -> Bool
+pub fn DataSetObserver::on_changed(Self) -> Unit
+pub fn DataSetObserver::on_invalidated(Self) -> Unit
+pub fn DataSetObserver::output(Self, &Logger) -> Unit
+pub fn DataSetObserver::static_class_name() -> Bytes?
+pub fn DataSetObserver::tap(Self, (Self) -> Unit) -> Self
+pub fn DataSetObserver::to_repr(Self) -> @debug.Repr
+pub fn DataSetObserver::to_string(Self) -> String
+pub impl Eq for DataSetObserver
+pub impl Hash for DataSetObserver
+pub impl Show for DataSetObserver
+pub impl @debug.Debug for DataSetObserver
+pub impl IsDataSetObserver for DataSetObserver
+pub impl @JavaLang.IsObject for DataSetObserver
+pub impl @JniRuntime.JavaObject for DataSetObserver
+
+pub struct DatabaseErrorHandler(@JniRuntime.JObject)
+pub fn DatabaseErrorHandler::as_database_error_handler(Self) -> Self
+pub fn DatabaseErrorHandler::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DatabaseErrorHandler::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DatabaseErrorHandler::cast(T) -> Self?
+pub fn DatabaseErrorHandler::equal(Self, Self) -> Bool
+pub fn DatabaseErrorHandler::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DatabaseErrorHandler::hash(Self) -> Int32
+pub fn DatabaseErrorHandler::hash_combine(Self, Hasher) -> Unit
+pub fn DatabaseErrorHandler::implement((@JniRuntime.JObject?) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn DatabaseErrorHandler::not_equal(Self, Self) -> Bool
+pub fn DatabaseErrorHandler::on_corruption(Self, @JniRuntime.JObject) -> Unit
+pub fn DatabaseErrorHandler::output(Self, &Logger) -> Unit
+pub fn DatabaseErrorHandler::static_class_name() -> Bytes?
+pub fn DatabaseErrorHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn DatabaseErrorHandler::to_repr(Self) -> @debug.Repr
+pub fn DatabaseErrorHandler::to_string(Self) -> String
+pub impl Eq for DatabaseErrorHandler
+pub impl Hash for DatabaseErrorHandler
+pub impl Show for DatabaseErrorHandler
+pub impl @debug.Debug for DatabaseErrorHandler
+pub impl IsDatabaseErrorHandler for DatabaseErrorHandler
+pub impl @JavaLang.IsObject for DatabaseErrorHandler
+pub impl @JniRuntime.JavaObject for DatabaseErrorHandler
+
+pub struct DatabaseUtils(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsStringBuilder] DatabaseUtils::append_escaped_sql_string(T, String) -> Unit
+pub fn DatabaseUtils::append_selection_args(@JniRuntime.JObjectArray[@JavaLang.JString], @JniRuntime.JObjectArray[@JavaLang.JString]) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn[T0 : @JavaLang.IsStringBuilder, T1 : @JavaLang.IsObject] DatabaseUtils::append_value_to_sql(T0, T1) -> Unit
+pub fn DatabaseUtils::as_database_utils(Self) -> Self
+pub fn DatabaseUtils::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DatabaseUtils::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JavaLang.IsObject] DatabaseUtils::bind_object_to_program(@JniRuntime.JObject, Int32, T) -> Unit
+pub fn DatabaseUtils::blob_file_descriptor_for_query(@JniRuntime.JObject, @JniRuntime.JObjectArray[@JavaLang.JString]) -> @AndroidOs.ParcelFileDescriptor?
+pub fn DatabaseUtils::blob_file_descriptor_for_query_sq_lite_database_string_array_string(@JniRuntime.JObject, String, @JniRuntime.JObjectArray[@JavaLang.JString]) -> @AndroidOs.ParcelFileDescriptor?
+pub fn[T : @JniRuntime.JavaObject] DatabaseUtils::cast(T) -> Self?
+pub fn DatabaseUtils::concatenate_where(String, String) -> String?
+pub fn[T : @AndroidContent.IsContext] DatabaseUtils::create_db_from_sql_statements(T, String, Int32, String) -> Unit
+pub fn[T0 : IsCursor, T2 : @AndroidContent.IsContentValues] DatabaseUtils::cursor_double_to_content_values(T0, String, T2, String) -> Unit
+pub fn[T0 : IsCursor, T1 : @AndroidContent.IsContentValues] DatabaseUtils::cursor_double_to_content_values_if_present(T0, T1, String) -> Unit
+pub fn[T0 : IsCursor, T2 : @AndroidContent.IsContentValues] DatabaseUtils::cursor_double_to_cursor_values(T0, String, T2) -> Unit
+pub fn[T0 : IsCursor, T1 : @AndroidContent.IsContentValues] DatabaseUtils::cursor_float_to_content_values_if_present(T0, T1, String) -> Unit
+pub fn[T0 : IsCursor, T2 : @AndroidContent.IsContentValues] DatabaseUtils::cursor_int_to_content_values(T0, String, T2) -> Unit
+pub fn[T0 : IsCursor, T1 : @AndroidContent.IsContentValues] DatabaseUtils::cursor_int_to_content_values_if_present(T0, T1, String) -> Unit
+pub fn[T0 : IsCursor, T2 : @AndroidContent.IsContentValues] DatabaseUtils::cursor_int_to_content_values_string(T0, String, T2, String) -> Unit
+pub fn[T0 : IsCursor, T2 : @AndroidContent.IsContentValues] DatabaseUtils::cursor_long_to_content_values(T0, String, T2) -> Unit
+pub fn[T0 : IsCursor, T1 : @AndroidContent.IsContentValues] DatabaseUtils::cursor_long_to_content_values_if_present(T0, T1, String) -> Unit
+pub fn[T0 : IsCursor, T2 : @AndroidContent.IsContentValues] DatabaseUtils::cursor_long_to_content_values_string(T0, String, T2, String) -> Unit
+pub fn[T0 : IsCursor, T1 : @AndroidContent.IsContentValues] DatabaseUtils::cursor_row_to_content_values(T0, T1) -> Unit
+pub fn[T0 : IsCursor, T1 : @AndroidContent.IsContentValues] DatabaseUtils::cursor_short_to_content_values_if_present(T0, T1, String) -> Unit
+pub fn[T0 : IsCursor, T2 : @AndroidContent.IsContentValues] DatabaseUtils::cursor_string_to_content_values(T0, String, T2) -> Unit
+pub fn[T0 : IsCursor, T1 : @AndroidContent.IsContentValues] DatabaseUtils::cursor_string_to_content_values_if_present(T0, T1, String) -> Unit
+pub fn[T0 : IsCursor, T2 : @AndroidContent.IsContentValues] DatabaseUtils::cursor_string_to_content_values_string(T0, String, T2, String) -> Unit
+pub fn[T0 : IsCursor, T2 : IsDatabaseUtils_InsertHelper] DatabaseUtils::cursor_string_to_insert_helper(T0, String, T2, Int32) -> Unit
+pub fn[T : IsCursor] DatabaseUtils::dump_current_row(T) -> Unit
+pub fn[T0 : IsCursor, T1 : @JavaIo.IsPrintStream] DatabaseUtils::dump_current_row_print_stream(T0, T1) -> Unit
+pub fn[T0 : IsCursor, T1 : @JavaLang.IsStringBuilder] DatabaseUtils::dump_current_row_string_builder(T0, T1) -> Unit
+pub fn[T : IsCursor] DatabaseUtils::dump_current_row_to_string(T) -> String?
+pub fn[T : IsCursor] DatabaseUtils::dump_cursor(T) -> Unit
+pub fn[T0 : IsCursor, T1 : @JavaIo.IsPrintStream] DatabaseUtils::dump_cursor_print_stream(T0, T1) -> Unit
+pub fn[T0 : IsCursor, T1 : @JavaLang.IsStringBuilder] DatabaseUtils::dump_cursor_string_builder(T0, T1) -> Unit
+pub fn[T : IsCursor] DatabaseUtils::dump_cursor_to_string(T) -> String?
+pub fn DatabaseUtils::equal(Self, Self) -> Bool
+pub fn DatabaseUtils::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DatabaseUtils::get_collation_key(String) -> String?
+pub fn DatabaseUtils::get_hex_collation_key(String) -> String?
+pub fn DatabaseUtils::get_sql_statement_type(String) -> Int32
+pub fn DatabaseUtils::hash(Self) -> Int32
+pub fn DatabaseUtils::hash_combine(Self, Hasher) -> Unit
+pub fn DatabaseUtils::long_for_query(@JniRuntime.JObject, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Int64
+pub fn DatabaseUtils::long_for_query_sq_lite_database_string_array_string(@JniRuntime.JObject, String, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Int64
+pub fn DatabaseUtils::new() -> Self
+pub fn DatabaseUtils::not_equal(Self, Self) -> Bool
+pub fn DatabaseUtils::output(Self, &Logger) -> Unit
+pub fn DatabaseUtils::query_num_entries(@JniRuntime.JObject, String) -> Int64
+pub fn DatabaseUtils::query_num_entries_string(@JniRuntime.JObject, String, String) -> Int64
+pub fn DatabaseUtils::query_num_entries_string_array_string(@JniRuntime.JObject, String, String, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Int64
+pub fn[T : @AndroidOs.IsParcel] DatabaseUtils::read_exception_from_parcel(T) -> Unit
+pub fn[T : @AndroidOs.IsParcel] DatabaseUtils::read_exception_with_file_not_found_exception_from_parcel(T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsParcel] DatabaseUtils::read_exception_with_operation_application_exception_from_parcel(T) -> Unit raise @JniRuntime.JniError
+pub fn DatabaseUtils::sql_escape_string(String) -> String?
+pub fn DatabaseUtils::static_class_name() -> Bytes?
+pub fn DatabaseUtils::string_for_query(@JniRuntime.JObject, @JniRuntime.JObjectArray[@JavaLang.JString]) -> String?
+pub fn DatabaseUtils::string_for_query_sq_lite_database_string_array_string(@JniRuntime.JObject, String, @JniRuntime.JObjectArray[@JavaLang.JString]) -> String?
+pub fn DatabaseUtils::tap(Self, (Self) -> Unit) -> Self
+pub fn DatabaseUtils::to_repr(Self) -> @debug.Repr
+pub fn DatabaseUtils::to_string(Self) -> String
+pub fn[T0 : @AndroidOs.IsParcel, T1 : @JavaLang.IsException] DatabaseUtils::write_exception_to_parcel(T0, T1) -> Unit
+pub impl Eq for DatabaseUtils
+pub impl Hash for DatabaseUtils
+pub impl Show for DatabaseUtils
+pub impl @debug.Debug for DatabaseUtils
+pub impl IsDatabaseUtils for DatabaseUtils
+pub impl @JavaLang.IsObject for DatabaseUtils
+pub impl @JniRuntime.JavaObject for DatabaseUtils
+
+pub struct DatabaseUtils_InsertHelper(@JniRuntime.JObject)
+pub fn DatabaseUtils_InsertHelper::as_database_utils_insert_helper(Self) -> Self
+pub fn DatabaseUtils_InsertHelper::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DatabaseUtils_InsertHelper::as_object(Self) -> @JavaLang.Object
+pub fn DatabaseUtils_InsertHelper::bind(Self, Int32, String) -> Unit
+pub fn DatabaseUtils_InsertHelper::bind_array_byte(Self, Int32, @JniRuntime.JByteArray) -> Unit
+pub fn DatabaseUtils_InsertHelper::bind_bool(Self, Int32, Bool) -> Unit
+pub fn DatabaseUtils_InsertHelper::bind_double(Self, Int32, Double) -> Unit
+pub fn DatabaseUtils_InsertHelper::bind_float(Self, Int32, Float) -> Unit
+pub fn DatabaseUtils_InsertHelper::bind_int(Self, Int32, Int32) -> Unit
+pub fn DatabaseUtils_InsertHelper::bind_long(Self, Int32, Int64) -> Unit
+pub fn DatabaseUtils_InsertHelper::bind_null(Self, Int32) -> Unit
+pub fn[T : @JniRuntime.JavaObject] DatabaseUtils_InsertHelper::cast(T) -> Self?
+pub fn DatabaseUtils_InsertHelper::close(Self) -> Unit
+pub fn DatabaseUtils_InsertHelper::equal(Self, Self) -> Bool
+pub fn DatabaseUtils_InsertHelper::execute(Self) -> Int64
+pub fn DatabaseUtils_InsertHelper::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DatabaseUtils_InsertHelper::get_column_index(Self, String) -> Int32
+pub fn DatabaseUtils_InsertHelper::hash(Self) -> Int32
+pub fn DatabaseUtils_InsertHelper::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidContent.IsContentValues] DatabaseUtils_InsertHelper::insert(Self, T) -> Int64
+pub fn DatabaseUtils_InsertHelper::new(@JniRuntime.JObject, String) -> Self
+pub fn DatabaseUtils_InsertHelper::not_equal(Self, Self) -> Bool
+pub fn DatabaseUtils_InsertHelper::output(Self, &Logger) -> Unit
+pub fn DatabaseUtils_InsertHelper::prepare_for_insert(Self) -> Unit
+pub fn DatabaseUtils_InsertHelper::prepare_for_replace(Self) -> Unit
+pub fn[T : @AndroidContent.IsContentValues] DatabaseUtils_InsertHelper::replace(Self, T) -> Int64
+pub fn DatabaseUtils_InsertHelper::static_class_name() -> Bytes?
+pub fn DatabaseUtils_InsertHelper::tap(Self, (Self) -> Unit) -> Self
+pub fn DatabaseUtils_InsertHelper::to_repr(Self) -> @debug.Repr
+pub fn DatabaseUtils_InsertHelper::to_string(Self) -> String
+pub impl Eq for DatabaseUtils_InsertHelper
+pub impl Hash for DatabaseUtils_InsertHelper
+pub impl Show for DatabaseUtils_InsertHelper
+pub impl @debug.Debug for DatabaseUtils_InsertHelper
+pub impl IsDatabaseUtils_InsertHelper for DatabaseUtils_InsertHelper
+pub impl @JavaLang.IsObject for DatabaseUtils_InsertHelper
+pub impl @JniRuntime.JavaObject for DatabaseUtils_InsertHelper
+
+pub struct DefaultDatabaseErrorHandler(@JniRuntime.JObject)
+pub fn DefaultDatabaseErrorHandler::as_database_error_handler(Self) -> DatabaseErrorHandler
+pub fn DefaultDatabaseErrorHandler::as_default_database_error_handler(Self) -> Self
+pub fn DefaultDatabaseErrorHandler::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DefaultDatabaseErrorHandler::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DefaultDatabaseErrorHandler::cast(T) -> Self?
+pub fn DefaultDatabaseErrorHandler::equal(Self, Self) -> Bool
+pub fn DefaultDatabaseErrorHandler::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DefaultDatabaseErrorHandler::hash(Self) -> Int32
+pub fn DefaultDatabaseErrorHandler::hash_combine(Self, Hasher) -> Unit
+pub fn DefaultDatabaseErrorHandler::new() -> Self
+pub fn DefaultDatabaseErrorHandler::not_equal(Self, Self) -> Bool
+pub fn DefaultDatabaseErrorHandler::on_corruption(Self, @JniRuntime.JObject) -> Unit
+pub fn DefaultDatabaseErrorHandler::output(Self, &Logger) -> Unit
+pub fn DefaultDatabaseErrorHandler::static_class_name() -> Bytes?
+pub fn DefaultDatabaseErrorHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn DefaultDatabaseErrorHandler::to_repr(Self) -> @debug.Repr
+pub fn DefaultDatabaseErrorHandler::to_string(Self) -> String
+pub impl Eq for DefaultDatabaseErrorHandler
+pub impl Hash for DefaultDatabaseErrorHandler
+pub impl Show for DefaultDatabaseErrorHandler
+pub impl @debug.Debug for DefaultDatabaseErrorHandler
+pub impl IsDatabaseErrorHandler for DefaultDatabaseErrorHandler
+pub impl IsDefaultDatabaseErrorHandler for DefaultDatabaseErrorHandler
+pub impl @JavaLang.IsObject for DefaultDatabaseErrorHandler
+pub impl @JniRuntime.JavaObject for DefaultDatabaseErrorHandler
+
+pub struct MatrixCursor(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsIterable] MatrixCursor::add_row(Self, T) -> Unit
+pub fn MatrixCursor::add_row_array_object(Self, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Unit
+pub fn MatrixCursor::as_abstract_cursor(Self) -> AbstractCursor
+pub fn MatrixCursor::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn MatrixCursor::as_closeable(Self) -> @JavaIo.Closeable
+pub fn MatrixCursor::as_cross_process_cursor(Self) -> CrossProcessCursor
+pub fn MatrixCursor::as_cursor(Self) -> Cursor
+pub fn MatrixCursor::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MatrixCursor::as_matrix_cursor(Self) -> Self
+pub fn MatrixCursor::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MatrixCursor::cast(T) -> Self?
+pub fn MatrixCursor::check_position(Self) -> Unit
+pub fn MatrixCursor::close(Self) -> Unit
+pub fn MatrixCursor::column_count(Self) -> Int32
+pub fn MatrixCursor::column_names(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn[T : IsCharArrayBuffer] MatrixCursor::copy_string_to_buffer(Self, Int32, T) -> Unit
+pub fn MatrixCursor::count(Self) -> Int32
+pub fn MatrixCursor::deactivate(Self) -> Unit
+pub fn MatrixCursor::equal(Self, Self) -> Bool
+pub fn MatrixCursor::extras(Self) -> @AndroidOs.Bundle?
+pub fn[T : IsCursorWindow] MatrixCursor::fill_window(Self, Int32, T) -> Unit
+pub fn MatrixCursor::finalize(Self) -> Unit
+pub fn MatrixCursor::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MatrixCursor::get_blob(Self, Int32) -> @JniRuntime.JByteArray?
+pub fn MatrixCursor::get_column_index(Self, String) -> Int32
+pub fn MatrixCursor::get_column_index_or_throw(Self, String) -> Int32
+pub fn MatrixCursor::get_column_name(Self, Int32) -> String?
+pub fn MatrixCursor::get_double(Self, Int32) -> Double
+pub fn MatrixCursor::get_float(Self, Int32) -> Float
+pub fn MatrixCursor::get_int(Self, Int32) -> Int32
+pub fn MatrixCursor::get_long(Self, Int32) -> Int64
+pub fn MatrixCursor::get_short(Self, Int32) -> Int16
+pub fn MatrixCursor::get_string(Self, Int32) -> String?
+pub fn MatrixCursor::get_type(Self, Int32) -> Int32
+pub fn MatrixCursor::get_updated_field(Self, Int32) -> @JavaLang.Object?
+pub fn MatrixCursor::hash(Self) -> Int32
+pub fn MatrixCursor::hash_combine(Self, Hasher) -> Unit
+pub fn MatrixCursor::is_after_last(Self) -> Bool
+pub fn MatrixCursor::is_before_first(Self) -> Bool
+pub fn MatrixCursor::is_closed(Self) -> Bool
+pub fn MatrixCursor::is_field_updated(Self, Int32) -> Bool
+pub fn MatrixCursor::is_first(Self) -> Bool
+pub fn MatrixCursor::is_last(Self) -> Bool
+pub fn MatrixCursor::is_null(Self, Int32) -> Bool
+pub fn MatrixCursor::move_(Self, Int32) -> Bool
+pub fn MatrixCursor::move_to_first(Self) -> Bool
+pub fn MatrixCursor::move_to_last(Self) -> Bool
+pub fn MatrixCursor::move_to_next(Self) -> Bool
+pub fn MatrixCursor::move_to_position(Self, Int32) -> Bool
+pub fn MatrixCursor::move_to_previous(Self) -> Bool
+pub fn MatrixCursor::new(@JniRuntime.JObjectArray[@JavaLang.JString]) -> Self
+pub fn MatrixCursor::new_int(@JniRuntime.JObjectArray[@JavaLang.JString], Int32) -> Self
+pub fn MatrixCursor::new_row(Self) -> MatrixCursor_RowBuilder?
+pub fn MatrixCursor::not_equal(Self, Self) -> Bool
+pub fn MatrixCursor::notification_uri(Self) -> @AndroidNet.Uri?
+pub fn MatrixCursor::notification_uris(Self) -> @JavaUtil.List[@AndroidNet.Uri]? raise @JniRuntime.JniError
+pub fn MatrixCursor::on_change(Self, Bool) -> Unit
+pub fn MatrixCursor::on_move(Self, Int32, Int32) -> Bool
+pub fn MatrixCursor::output(Self, &Logger) -> Unit
+pub fn MatrixCursor::position(Self) -> Int32
+pub fn[T : IsContentObserver] MatrixCursor::register_content_observer(Self, T) -> Unit
+pub fn[T : IsDataSetObserver] MatrixCursor::register_data_set_observer(Self, T) -> Unit
+pub fn MatrixCursor::requery(Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] MatrixCursor::respond(Self, T) -> @AndroidOs.Bundle?
+pub fn[T : @AndroidOs.IsBundle] MatrixCursor::set_extras(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @AndroidNet.IsUri] MatrixCursor::set_notification_uri(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @JavaUtil.IsList] MatrixCursor::set_notification_uris(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn MatrixCursor::static_class_name() -> Bytes?
+pub fn MatrixCursor::tap(Self, (Self) -> Unit) -> Self
+pub fn MatrixCursor::to_repr(Self) -> @debug.Repr
+pub fn MatrixCursor::to_string(Self) -> String
+pub fn[T : IsContentObserver] MatrixCursor::unregister_content_observer(Self, T) -> Unit
+pub fn[T : IsDataSetObserver] MatrixCursor::unregister_data_set_observer(Self, T) -> Unit
+pub fn MatrixCursor::wants_all_on_move_calls(Self) -> Bool
+pub fn MatrixCursor::window(Self) -> CursorWindow?
+pub impl Eq for MatrixCursor
+pub impl Hash for MatrixCursor
+pub impl Show for MatrixCursor
+pub impl @debug.Debug for MatrixCursor
+pub impl IsAbstractCursor for MatrixCursor
+pub impl IsCrossProcessCursor for MatrixCursor
+pub impl IsCursor for MatrixCursor
+pub impl IsMatrixCursor for MatrixCursor
+pub impl @JavaIo.IsCloseable for MatrixCursor
+pub impl @JavaLang.IsAutoCloseable for MatrixCursor
+pub impl @JavaLang.IsObject for MatrixCursor
+pub impl @JniRuntime.JavaObject for MatrixCursor
+
+pub struct MatrixCursor_RowBuilder(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsObject] MatrixCursor_RowBuilder::add(Self, T) -> Self
+pub fn[T : @JavaLang.IsObject] MatrixCursor_RowBuilder::add_string_object(Self, String, T) -> Self
+pub fn MatrixCursor_RowBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MatrixCursor_RowBuilder::as_matrix_cursor_row_builder(Self) -> Self
+pub fn MatrixCursor_RowBuilder::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MatrixCursor_RowBuilder::cast(T) -> Self?
+pub fn MatrixCursor_RowBuilder::equal(Self, Self) -> Bool
+pub fn MatrixCursor_RowBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MatrixCursor_RowBuilder::hash(Self) -> Int32
+pub fn MatrixCursor_RowBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn MatrixCursor_RowBuilder::not_equal(Self, Self) -> Bool
+pub fn MatrixCursor_RowBuilder::output(Self, &Logger) -> Unit
+pub fn MatrixCursor_RowBuilder::static_class_name() -> Bytes?
+pub fn MatrixCursor_RowBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn MatrixCursor_RowBuilder::to_repr(Self) -> @debug.Repr
+pub fn MatrixCursor_RowBuilder::to_string(Self) -> String
+pub impl Eq for MatrixCursor_RowBuilder
+pub impl Hash for MatrixCursor_RowBuilder
+pub impl Show for MatrixCursor_RowBuilder
+pub impl @debug.Debug for MatrixCursor_RowBuilder
+pub impl IsMatrixCursor_RowBuilder for MatrixCursor_RowBuilder
+pub impl @JavaLang.IsObject for MatrixCursor_RowBuilder
+pub impl @JniRuntime.JavaObject for MatrixCursor_RowBuilder
+
+pub struct MergeCursor(@JniRuntime.JObject)
+pub fn MergeCursor::as_abstract_cursor(Self) -> AbstractCursor
+pub fn MergeCursor::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn MergeCursor::as_closeable(Self) -> @JavaIo.Closeable
+pub fn MergeCursor::as_cross_process_cursor(Self) -> CrossProcessCursor
+pub fn MergeCursor::as_cursor(Self) -> Cursor
+pub fn MergeCursor::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MergeCursor::as_merge_cursor(Self) -> Self
+pub fn MergeCursor::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MergeCursor::cast(T) -> Self?
+pub fn MergeCursor::check_position(Self) -> Unit
+pub fn MergeCursor::close(Self) -> Unit
+pub fn MergeCursor::column_count(Self) -> Int32
+pub fn MergeCursor::column_names(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn[T : IsCharArrayBuffer] MergeCursor::copy_string_to_buffer(Self, Int32, T) -> Unit
+pub fn MergeCursor::count(Self) -> Int32
+pub fn MergeCursor::deactivate(Self) -> Unit
+pub fn MergeCursor::equal(Self, Self) -> Bool
+pub fn MergeCursor::extras(Self) -> @AndroidOs.Bundle?
+pub fn[T : IsCursorWindow] MergeCursor::fill_window(Self, Int32, T) -> Unit
+pub fn MergeCursor::finalize(Self) -> Unit
+pub fn MergeCursor::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MergeCursor::get_blob(Self, Int32) -> @JniRuntime.JByteArray?
+pub fn MergeCursor::get_column_index(Self, String) -> Int32
+pub fn MergeCursor::get_column_index_or_throw(Self, String) -> Int32
+pub fn MergeCursor::get_column_name(Self, Int32) -> String?
+pub fn MergeCursor::get_double(Self, Int32) -> Double
+pub fn MergeCursor::get_float(Self, Int32) -> Float
+pub fn MergeCursor::get_int(Self, Int32) -> Int32
+pub fn MergeCursor::get_long(Self, Int32) -> Int64
+pub fn MergeCursor::get_short(Self, Int32) -> Int16
+pub fn MergeCursor::get_string(Self, Int32) -> String?
+pub fn MergeCursor::get_type(Self, Int32) -> Int32
+pub fn MergeCursor::get_updated_field(Self, Int32) -> @JavaLang.Object?
+pub fn MergeCursor::hash(Self) -> Int32
+pub fn MergeCursor::hash_combine(Self, Hasher) -> Unit
+pub fn MergeCursor::is_after_last(Self) -> Bool
+pub fn MergeCursor::is_before_first(Self) -> Bool
+pub fn MergeCursor::is_closed(Self) -> Bool
+pub fn MergeCursor::is_field_updated(Self, Int32) -> Bool
+pub fn MergeCursor::is_first(Self) -> Bool
+pub fn MergeCursor::is_last(Self) -> Bool
+pub fn MergeCursor::is_null(Self, Int32) -> Bool
+pub fn MergeCursor::move_(Self, Int32) -> Bool
+pub fn MergeCursor::move_to_first(Self) -> Bool
+pub fn MergeCursor::move_to_last(Self) -> Bool
+pub fn MergeCursor::move_to_next(Self) -> Bool
+pub fn MergeCursor::move_to_position(Self, Int32) -> Bool
+pub fn MergeCursor::move_to_previous(Self) -> Bool
+pub fn MergeCursor::new(@JniRuntime.JObjectArray[Cursor]) -> Self
+pub fn MergeCursor::not_equal(Self, Self) -> Bool
+pub fn MergeCursor::notification_uri(Self) -> @AndroidNet.Uri?
+pub fn MergeCursor::notification_uris(Self) -> @JavaUtil.List[@AndroidNet.Uri]? raise @JniRuntime.JniError
+pub fn MergeCursor::on_change(Self, Bool) -> Unit
+pub fn MergeCursor::on_move(Self, Int32, Int32) -> Bool
+pub fn MergeCursor::output(Self, &Logger) -> Unit
+pub fn MergeCursor::position(Self) -> Int32
+pub fn[T : IsContentObserver] MergeCursor::register_content_observer(Self, T) -> Unit
+pub fn[T : IsDataSetObserver] MergeCursor::register_data_set_observer(Self, T) -> Unit
+pub fn MergeCursor::requery(Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] MergeCursor::respond(Self, T) -> @AndroidOs.Bundle?
+pub fn[T : @AndroidOs.IsBundle] MergeCursor::set_extras(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @AndroidNet.IsUri] MergeCursor::set_notification_uri(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @JavaUtil.IsList] MergeCursor::set_notification_uris(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn MergeCursor::static_class_name() -> Bytes?
+pub fn MergeCursor::tap(Self, (Self) -> Unit) -> Self
+pub fn MergeCursor::to_repr(Self) -> @debug.Repr
+pub fn MergeCursor::to_string(Self) -> String
+pub fn[T : IsContentObserver] MergeCursor::unregister_content_observer(Self, T) -> Unit
+pub fn[T : IsDataSetObserver] MergeCursor::unregister_data_set_observer(Self, T) -> Unit
+pub fn MergeCursor::wants_all_on_move_calls(Self) -> Bool
+pub fn MergeCursor::window(Self) -> CursorWindow?
+pub impl Eq for MergeCursor
+pub impl Hash for MergeCursor
+pub impl Show for MergeCursor
+pub impl @debug.Debug for MergeCursor
+pub impl IsAbstractCursor for MergeCursor
+pub impl IsCrossProcessCursor for MergeCursor
+pub impl IsCursor for MergeCursor
+pub impl IsMergeCursor for MergeCursor
+pub impl @JavaIo.IsCloseable for MergeCursor
+pub impl @JavaLang.IsAutoCloseable for MergeCursor
+pub impl @JavaLang.IsObject for MergeCursor
+pub impl @JniRuntime.JavaObject for MergeCursor
+
+pub struct Observable[T](@JniRuntime.JObject)
+pub fn[T] Observable::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Observable::as_object(Self[T]) -> @JavaLang.Object
+pub fn[T] Observable::as_observable(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[W : @JniRuntime.JavaObject, T] Observable::cast(W) -> Self[T]?
+pub fn[T] Observable::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Observable::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Observable::get_m_observers(Self[T]) -> @JavaUtil.ArrayList[@JniRuntime.JObject]?
+pub fn[T] Observable::hash(Self[T]) -> Int32
+pub fn[T] Observable::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Observable::new() -> Self[T]
+pub fn[T] Observable::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Observable::output(Self[T], &Logger) -> Unit
+pub fn[T : @JniRuntime.JavaObject] Observable::register_observer(Self[T], T) -> Unit
+pub fn[T] Observable::static_class_name() -> Bytes?
+pub fn[T] Observable::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Observable::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Observable::to_string(Self[T]) -> String
+pub fn[T] Observable::unregister_all(Self[T]) -> Unit
+pub fn[T : @JniRuntime.JavaObject] Observable::unregister_observer(Self[T], T) -> Unit
+pub impl[T] Eq for Observable[T]
+pub impl[T] Hash for Observable[T]
+pub impl[T] Show for Observable[T]
+pub impl[T] @debug.Debug for Observable[T]
+pub impl[T] IsObservable for Observable[T]
+pub impl[T] @JavaLang.IsObject for Observable[T]
+pub impl[T] @JniRuntime.JavaObject for Observable[T]
+
+pub struct SQLException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SQLException::add_suppressed(Self, T) -> Unit
+pub fn SQLException::as_exception(Self) -> @JavaLang.Exception
+pub fn SQLException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SQLException::as_object(Self) -> @JavaLang.Object
+pub fn SQLException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SQLException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SQLException::as_sql_exception(Self) -> Self
+pub fn SQLException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SQLException::cast(T) -> Self?
+pub fn SQLException::cause(Self) -> @JavaLang.Throwable?
+pub fn SQLException::equal(Self, Self) -> Bool
+pub fn SQLException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SQLException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SQLException::hash(Self) -> Int32
+pub fn SQLException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SQLException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SQLException::localized_message(Self) -> String?
+pub fn SQLException::message(Self) -> String?
+pub fn SQLException::new() -> Self
+pub fn SQLException::new_string(String) -> Self
+pub fn[T : @JavaLang.IsThrowable] SQLException::new_string_throwable(String, T) -> Self
+pub fn SQLException::not_equal(Self, Self) -> Bool
+pub fn SQLException::output(Self, &Logger) -> Unit
+pub fn SQLException::print_stack_trace(Self) -> Unit
+pub fn SQLException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SQLException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SQLException::static_class_name() -> Bytes?
+pub fn SQLException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SQLException::tap(Self, (Self) -> Unit) -> Self
+pub fn SQLException::to_repr(Self) -> @debug.Repr
+pub fn SQLException::to_string(Self) -> String
+pub fn SQLException::to_string_(Self) -> String
+pub impl Eq for SQLException
+pub impl Hash for SQLException
+pub impl Show for SQLException
+pub impl @debug.Debug for SQLException
+pub impl IsSQLException for SQLException
+pub impl @JavaIo.IsSerializable for SQLException
+pub impl @JavaLang.IsException for SQLException
+pub impl @JavaLang.IsObject for SQLException
+pub impl @JavaLang.IsRuntimeException for SQLException
+pub impl @JavaLang.IsThrowable for SQLException
+pub impl @JniRuntime.JavaObject for SQLException
+
+pub struct StaleDataException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] StaleDataException::add_suppressed(Self, T) -> Unit
+pub fn StaleDataException::as_exception(Self) -> @JavaLang.Exception
+pub fn StaleDataException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StaleDataException::as_object(Self) -> @JavaLang.Object
+pub fn StaleDataException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn StaleDataException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn StaleDataException::as_stale_data_exception(Self) -> Self
+pub fn StaleDataException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] StaleDataException::cast(T) -> Self?
+pub fn StaleDataException::cause(Self) -> @JavaLang.Throwable?
+pub fn StaleDataException::equal(Self, Self) -> Bool
+pub fn StaleDataException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn StaleDataException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StaleDataException::hash(Self) -> Int32
+pub fn StaleDataException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] StaleDataException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn StaleDataException::localized_message(Self) -> String?
+pub fn StaleDataException::message(Self) -> String?
+pub fn StaleDataException::new() -> Self
+pub fn StaleDataException::new_string(String) -> Self
+pub fn StaleDataException::not_equal(Self, Self) -> Bool
+pub fn StaleDataException::output(Self, &Logger) -> Unit
+pub fn StaleDataException::print_stack_trace(Self) -> Unit
+pub fn StaleDataException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn StaleDataException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn StaleDataException::static_class_name() -> Bytes?
+pub fn StaleDataException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn StaleDataException::tap(Self, (Self) -> Unit) -> Self
+pub fn StaleDataException::to_repr(Self) -> @debug.Repr
+pub fn StaleDataException::to_string(Self) -> String
+pub fn StaleDataException::to_string_(Self) -> String
+pub impl Eq for StaleDataException
+pub impl Hash for StaleDataException
+pub impl Show for StaleDataException
+pub impl @debug.Debug for StaleDataException
+pub impl IsStaleDataException for StaleDataException
+pub impl @JavaIo.IsSerializable for StaleDataException
+pub impl @JavaLang.IsException for StaleDataException
+pub impl @JavaLang.IsObject for StaleDataException
+pub impl @JavaLang.IsRuntimeException for StaleDataException
+pub impl @JavaLang.IsThrowable for StaleDataException
+pub impl @JniRuntime.JavaObject for StaleDataException
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAbstractCursor {
+  fn as_abstract_cursor(Self) -> AbstractCursor
+}
+
+pub(open) trait IsAbstractCursor_SelfContentObserver {
+  fn as_abstract_cursor_self_content_observer(Self) -> AbstractCursor_SelfContentObserver
+}
+
+pub(open) trait IsAbstractWindowedCursor {
+  fn as_abstract_windowed_cursor(Self) -> AbstractWindowedCursor
+}
+
+pub(open) trait IsCharArrayBuffer {
+  fn as_char_array_buffer(Self) -> CharArrayBuffer
+}
+
+pub(open) trait IsContentObservable {
+  fn as_content_observable(Self) -> ContentObservable
+}
+
+pub(open) trait IsContentObserver {
+  fn as_content_observer(Self) -> ContentObserver
+}
+
+pub(open) trait IsCrossProcessCursor {
+  fn as_cross_process_cursor(Self) -> CrossProcessCursor
+}
+
+pub(open) trait IsCrossProcessCursorWrapper {
+  fn as_cross_process_cursor_wrapper(Self) -> CrossProcessCursorWrapper
+}
+
+pub(open) trait IsCursor {
+  fn as_cursor(Self) -> Cursor
+}
+
+pub(open) trait IsCursorIndexOutOfBoundsException {
+  fn as_cursor_index_out_of_bounds_exception(Self) -> CursorIndexOutOfBoundsException
+}
+
+pub(open) trait IsCursorJoiner {
+  fn as_cursor_joiner(Self) -> CursorJoiner
+}
+
+pub(open) trait IsCursorJoiner_Result {
+  fn as_cursor_joiner_result(Self) -> CursorJoiner_Result
+}
+
+pub(open) trait IsCursorWindow {
+  fn as_cursor_window(Self) -> CursorWindow
+}
+
+pub(open) trait IsCursorWindowAllocationException {
+  fn as_cursor_window_allocation_exception(Self) -> CursorWindowAllocationException
+}
+
+pub(open) trait IsCursorWrapper {
+  fn as_cursor_wrapper(Self) -> CursorWrapper
+}
+
+pub(open) trait IsDataSetObservable {
+  fn as_data_set_observable(Self) -> DataSetObservable
+}
+
+pub(open) trait IsDataSetObserver {
+  fn as_data_set_observer(Self) -> DataSetObserver
+}
+
+pub(open) trait IsDatabaseErrorHandler {
+  fn as_database_error_handler(Self) -> DatabaseErrorHandler
+}
+
+pub(open) trait IsDatabaseUtils {
+  fn as_database_utils(Self) -> DatabaseUtils
+}
+
+pub(open) trait IsDatabaseUtils_InsertHelper {
+  fn as_database_utils_insert_helper(Self) -> DatabaseUtils_InsertHelper
+}
+
+pub(open) trait IsDefaultDatabaseErrorHandler {
+  fn as_default_database_error_handler(Self) -> DefaultDatabaseErrorHandler
+}
+
+pub(open) trait IsMatrixCursor {
+  fn as_matrix_cursor(Self) -> MatrixCursor
+}
+
+pub(open) trait IsMatrixCursor_RowBuilder {
+  fn as_matrix_cursor_row_builder(Self) -> MatrixCursor_RowBuilder
+}
+
+pub(open) trait IsMergeCursor {
+  fn as_merge_cursor(Self) -> MergeCursor
+}
+
+pub(open) trait IsObservable {
+  fn as_observable(Self) -> Observable[@JniRuntime.JObject]
+}
+
+pub(open) trait IsSQLException {
+  fn as_sql_exception(Self) -> SQLException
+}
+
+pub(open) trait IsStaleDataException {
+  fn as_stale_data_exception(Self) -> StaleDataException
+}

@@ -1,0 +1,2106 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaNioFile"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaNet",
+  "opraying/jni/JavaNioChannels",
+  "opraying/jni/JavaNioCharset",
+  "opraying/jni/JavaNioFileAttribute",
+  "opraying/jni/JavaNioFileSpi",
+  "opraying/jni/JavaSecurity",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JavaUtilStream",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AccessDeniedException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] AccessDeniedException::add_suppressed(Self, T) -> Unit
+pub fn AccessDeniedException::as_access_denied_exception(Self) -> Self
+pub fn AccessDeniedException::as_exception(Self) -> @JavaLang.Exception
+pub fn AccessDeniedException::as_file_system_exception(Self) -> FileSystemException
+pub fn AccessDeniedException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn AccessDeniedException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessDeniedException::as_object(Self) -> @JavaLang.Object
+pub fn AccessDeniedException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn AccessDeniedException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] AccessDeniedException::cast(T) -> Self?
+pub fn AccessDeniedException::cause(Self) -> @JavaLang.Throwable?
+pub fn AccessDeniedException::equal(Self, Self) -> Bool
+pub fn AccessDeniedException::file(Self) -> String?
+pub fn AccessDeniedException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn AccessDeniedException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessDeniedException::hash(Self) -> Int32
+pub fn AccessDeniedException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] AccessDeniedException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn AccessDeniedException::localized_message(Self) -> String?
+pub fn AccessDeniedException::message(Self) -> String?
+pub fn AccessDeniedException::new(String) -> Self
+pub fn AccessDeniedException::new_string_string(String, String, String) -> Self
+pub fn AccessDeniedException::not_equal(Self, Self) -> Bool
+pub fn AccessDeniedException::other_file(Self) -> String?
+pub fn AccessDeniedException::output(Self, &Logger) -> Unit
+pub fn AccessDeniedException::print_stack_trace(Self) -> Unit
+pub fn AccessDeniedException::reason(Self) -> String?
+pub fn AccessDeniedException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn AccessDeniedException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn AccessDeniedException::static_class_name() -> Bytes?
+pub fn AccessDeniedException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn AccessDeniedException::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessDeniedException::to_repr(Self) -> @debug.Repr
+pub fn AccessDeniedException::to_string(Self) -> String
+pub fn AccessDeniedException::to_string_(Self) -> String
+pub impl Eq for AccessDeniedException
+pub impl Hash for AccessDeniedException
+pub impl Show for AccessDeniedException
+pub impl @debug.Debug for AccessDeniedException
+pub impl @JavaIo.IsIOException for AccessDeniedException
+pub impl @JavaIo.IsSerializable for AccessDeniedException
+pub impl @JavaLang.IsException for AccessDeniedException
+pub impl @JavaLang.IsObject for AccessDeniedException
+pub impl @JavaLang.IsThrowable for AccessDeniedException
+pub impl IsAccessDeniedException for AccessDeniedException
+pub impl IsFileSystemException for AccessDeniedException
+pub impl @JniRuntime.JavaObject for AccessDeniedException
+
+pub struct AccessMode(@JniRuntime.JObject)
+pub fn AccessMode::as_access_mode(Self) -> Self
+pub fn AccessMode::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn AccessMode::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn AccessMode::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccessMode::as_object(Self) -> @JavaLang.Object
+pub fn AccessMode::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] AccessMode::cast(T) -> Self?
+pub fn AccessMode::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsAccessMode] AccessMode::compare_to(Self, T) -> Int32
+pub fn AccessMode::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn AccessMode::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] AccessMode::equals(Self, T?) -> Bool
+pub fn AccessMode::finalize(Self) -> Unit
+pub fn AccessMode::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccessMode::get_execute() -> Self
+pub fn AccessMode::get_read() -> Self
+pub fn AccessMode::get_write() -> Self
+pub fn AccessMode::hash(Self) -> Int32
+pub fn AccessMode::hash_code(Self) -> Int32
+pub fn AccessMode::hash_combine(Self, Hasher) -> Unit
+pub fn AccessMode::name(Self) -> String
+pub fn AccessMode::not_equal(Self, Self) -> Bool
+pub fn AccessMode::ordinal(Self) -> Int32
+pub fn AccessMode::output(Self, &Logger) -> Unit
+pub fn AccessMode::static_class_name() -> Bytes?
+pub fn AccessMode::tap(Self, (Self) -> Unit) -> Self
+pub fn AccessMode::to_repr(Self) -> @debug.Repr
+pub fn AccessMode::to_string(Self) -> String
+pub fn AccessMode::to_string_(Self) -> String
+pub fn AccessMode::value_of(String) -> Self?
+pub fn AccessMode::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for AccessMode
+pub impl Hash for AccessMode
+pub impl Show for AccessMode
+pub impl @debug.Debug for AccessMode
+pub impl @JavaIo.IsSerializable for AccessMode
+pub impl @JavaLang.IsComparable for AccessMode
+pub impl @JavaLang.IsEnum for AccessMode
+pub impl @JavaLang.IsObject for AccessMode
+pub impl IsAccessMode for AccessMode
+pub impl @JniRuntime.JavaObject for AccessMode
+
+pub struct AtomicMoveNotSupportedException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] AtomicMoveNotSupportedException::add_suppressed(Self, T) -> Unit
+pub fn AtomicMoveNotSupportedException::as_atomic_move_not_supported_exception(Self) -> Self
+pub fn AtomicMoveNotSupportedException::as_exception(Self) -> @JavaLang.Exception
+pub fn AtomicMoveNotSupportedException::as_file_system_exception(Self) -> FileSystemException
+pub fn AtomicMoveNotSupportedException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn AtomicMoveNotSupportedException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AtomicMoveNotSupportedException::as_object(Self) -> @JavaLang.Object
+pub fn AtomicMoveNotSupportedException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn AtomicMoveNotSupportedException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] AtomicMoveNotSupportedException::cast(T) -> Self?
+pub fn AtomicMoveNotSupportedException::cause(Self) -> @JavaLang.Throwable?
+pub fn AtomicMoveNotSupportedException::equal(Self, Self) -> Bool
+pub fn AtomicMoveNotSupportedException::file(Self) -> String?
+pub fn AtomicMoveNotSupportedException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn AtomicMoveNotSupportedException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AtomicMoveNotSupportedException::hash(Self) -> Int32
+pub fn AtomicMoveNotSupportedException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] AtomicMoveNotSupportedException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn AtomicMoveNotSupportedException::localized_message(Self) -> String?
+pub fn AtomicMoveNotSupportedException::message(Self) -> String?
+pub fn AtomicMoveNotSupportedException::new(String, String, String) -> Self
+pub fn AtomicMoveNotSupportedException::not_equal(Self, Self) -> Bool
+pub fn AtomicMoveNotSupportedException::other_file(Self) -> String?
+pub fn AtomicMoveNotSupportedException::output(Self, &Logger) -> Unit
+pub fn AtomicMoveNotSupportedException::print_stack_trace(Self) -> Unit
+pub fn AtomicMoveNotSupportedException::reason(Self) -> String?
+pub fn AtomicMoveNotSupportedException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn AtomicMoveNotSupportedException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn AtomicMoveNotSupportedException::static_class_name() -> Bytes?
+pub fn AtomicMoveNotSupportedException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn AtomicMoveNotSupportedException::tap(Self, (Self) -> Unit) -> Self
+pub fn AtomicMoveNotSupportedException::to_repr(Self) -> @debug.Repr
+pub fn AtomicMoveNotSupportedException::to_string(Self) -> String
+pub fn AtomicMoveNotSupportedException::to_string_(Self) -> String
+pub impl Eq for AtomicMoveNotSupportedException
+pub impl Hash for AtomicMoveNotSupportedException
+pub impl Show for AtomicMoveNotSupportedException
+pub impl @debug.Debug for AtomicMoveNotSupportedException
+pub impl @JavaIo.IsIOException for AtomicMoveNotSupportedException
+pub impl @JavaIo.IsSerializable for AtomicMoveNotSupportedException
+pub impl @JavaLang.IsException for AtomicMoveNotSupportedException
+pub impl @JavaLang.IsObject for AtomicMoveNotSupportedException
+pub impl @JavaLang.IsThrowable for AtomicMoveNotSupportedException
+pub impl IsAtomicMoveNotSupportedException for AtomicMoveNotSupportedException
+pub impl IsFileSystemException for AtomicMoveNotSupportedException
+pub impl @JniRuntime.JavaObject for AtomicMoveNotSupportedException
+
+pub struct ClosedDirectoryStreamException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] ClosedDirectoryStreamException::add_suppressed(Self, T) -> Unit
+pub fn ClosedDirectoryStreamException::as_closed_directory_stream_exception(Self) -> Self
+pub fn ClosedDirectoryStreamException::as_exception(Self) -> @JavaLang.Exception
+pub fn ClosedDirectoryStreamException::as_illegal_state_exception(Self) -> @JavaLang.IllegalStateException
+pub fn ClosedDirectoryStreamException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ClosedDirectoryStreamException::as_object(Self) -> @JavaLang.Object
+pub fn ClosedDirectoryStreamException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn ClosedDirectoryStreamException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn ClosedDirectoryStreamException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] ClosedDirectoryStreamException::cast(T) -> Self?
+pub fn ClosedDirectoryStreamException::cause(Self) -> @JavaLang.Throwable?
+pub fn ClosedDirectoryStreamException::equal(Self, Self) -> Bool
+pub fn ClosedDirectoryStreamException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn ClosedDirectoryStreamException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ClosedDirectoryStreamException::hash(Self) -> Int32
+pub fn ClosedDirectoryStreamException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] ClosedDirectoryStreamException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn ClosedDirectoryStreamException::localized_message(Self) -> String?
+pub fn ClosedDirectoryStreamException::message(Self) -> String?
+pub fn ClosedDirectoryStreamException::new() -> Self
+pub fn ClosedDirectoryStreamException::not_equal(Self, Self) -> Bool
+pub fn ClosedDirectoryStreamException::output(Self, &Logger) -> Unit
+pub fn ClosedDirectoryStreamException::print_stack_trace(Self) -> Unit
+pub fn ClosedDirectoryStreamException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn ClosedDirectoryStreamException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn ClosedDirectoryStreamException::static_class_name() -> Bytes?
+pub fn ClosedDirectoryStreamException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn ClosedDirectoryStreamException::tap(Self, (Self) -> Unit) -> Self
+pub fn ClosedDirectoryStreamException::to_repr(Self) -> @debug.Repr
+pub fn ClosedDirectoryStreamException::to_string(Self) -> String
+pub fn ClosedDirectoryStreamException::to_string_(Self) -> String
+pub impl Eq for ClosedDirectoryStreamException
+pub impl Hash for ClosedDirectoryStreamException
+pub impl Show for ClosedDirectoryStreamException
+pub impl @debug.Debug for ClosedDirectoryStreamException
+pub impl @JavaIo.IsSerializable for ClosedDirectoryStreamException
+pub impl @JavaLang.IsException for ClosedDirectoryStreamException
+pub impl @JavaLang.IsIllegalStateException for ClosedDirectoryStreamException
+pub impl @JavaLang.IsObject for ClosedDirectoryStreamException
+pub impl @JavaLang.IsRuntimeException for ClosedDirectoryStreamException
+pub impl @JavaLang.IsThrowable for ClosedDirectoryStreamException
+pub impl IsClosedDirectoryStreamException for ClosedDirectoryStreamException
+pub impl @JniRuntime.JavaObject for ClosedDirectoryStreamException
+
+pub struct ClosedFileSystemException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] ClosedFileSystemException::add_suppressed(Self, T) -> Unit
+pub fn ClosedFileSystemException::as_closed_file_system_exception(Self) -> Self
+pub fn ClosedFileSystemException::as_exception(Self) -> @JavaLang.Exception
+pub fn ClosedFileSystemException::as_illegal_state_exception(Self) -> @JavaLang.IllegalStateException
+pub fn ClosedFileSystemException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ClosedFileSystemException::as_object(Self) -> @JavaLang.Object
+pub fn ClosedFileSystemException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn ClosedFileSystemException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn ClosedFileSystemException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] ClosedFileSystemException::cast(T) -> Self?
+pub fn ClosedFileSystemException::cause(Self) -> @JavaLang.Throwable?
+pub fn ClosedFileSystemException::equal(Self, Self) -> Bool
+pub fn ClosedFileSystemException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn ClosedFileSystemException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ClosedFileSystemException::hash(Self) -> Int32
+pub fn ClosedFileSystemException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] ClosedFileSystemException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn ClosedFileSystemException::localized_message(Self) -> String?
+pub fn ClosedFileSystemException::message(Self) -> String?
+pub fn ClosedFileSystemException::new() -> Self
+pub fn ClosedFileSystemException::not_equal(Self, Self) -> Bool
+pub fn ClosedFileSystemException::output(Self, &Logger) -> Unit
+pub fn ClosedFileSystemException::print_stack_trace(Self) -> Unit
+pub fn ClosedFileSystemException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn ClosedFileSystemException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn ClosedFileSystemException::static_class_name() -> Bytes?
+pub fn ClosedFileSystemException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn ClosedFileSystemException::tap(Self, (Self) -> Unit) -> Self
+pub fn ClosedFileSystemException::to_repr(Self) -> @debug.Repr
+pub fn ClosedFileSystemException::to_string(Self) -> String
+pub fn ClosedFileSystemException::to_string_(Self) -> String
+pub impl Eq for ClosedFileSystemException
+pub impl Hash for ClosedFileSystemException
+pub impl Show for ClosedFileSystemException
+pub impl @debug.Debug for ClosedFileSystemException
+pub impl @JavaIo.IsSerializable for ClosedFileSystemException
+pub impl @JavaLang.IsException for ClosedFileSystemException
+pub impl @JavaLang.IsIllegalStateException for ClosedFileSystemException
+pub impl @JavaLang.IsObject for ClosedFileSystemException
+pub impl @JavaLang.IsRuntimeException for ClosedFileSystemException
+pub impl @JavaLang.IsThrowable for ClosedFileSystemException
+pub impl IsClosedFileSystemException for ClosedFileSystemException
+pub impl @JniRuntime.JavaObject for ClosedFileSystemException
+
+pub struct ClosedWatchServiceException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] ClosedWatchServiceException::add_suppressed(Self, T) -> Unit
+pub fn ClosedWatchServiceException::as_closed_watch_service_exception(Self) -> Self
+pub fn ClosedWatchServiceException::as_exception(Self) -> @JavaLang.Exception
+pub fn ClosedWatchServiceException::as_illegal_state_exception(Self) -> @JavaLang.IllegalStateException
+pub fn ClosedWatchServiceException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ClosedWatchServiceException::as_object(Self) -> @JavaLang.Object
+pub fn ClosedWatchServiceException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn ClosedWatchServiceException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn ClosedWatchServiceException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] ClosedWatchServiceException::cast(T) -> Self?
+pub fn ClosedWatchServiceException::cause(Self) -> @JavaLang.Throwable?
+pub fn ClosedWatchServiceException::equal(Self, Self) -> Bool
+pub fn ClosedWatchServiceException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn ClosedWatchServiceException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ClosedWatchServiceException::hash(Self) -> Int32
+pub fn ClosedWatchServiceException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] ClosedWatchServiceException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn ClosedWatchServiceException::localized_message(Self) -> String?
+pub fn ClosedWatchServiceException::message(Self) -> String?
+pub fn ClosedWatchServiceException::new() -> Self
+pub fn ClosedWatchServiceException::not_equal(Self, Self) -> Bool
+pub fn ClosedWatchServiceException::output(Self, &Logger) -> Unit
+pub fn ClosedWatchServiceException::print_stack_trace(Self) -> Unit
+pub fn ClosedWatchServiceException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn ClosedWatchServiceException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn ClosedWatchServiceException::static_class_name() -> Bytes?
+pub fn ClosedWatchServiceException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn ClosedWatchServiceException::tap(Self, (Self) -> Unit) -> Self
+pub fn ClosedWatchServiceException::to_repr(Self) -> @debug.Repr
+pub fn ClosedWatchServiceException::to_string(Self) -> String
+pub fn ClosedWatchServiceException::to_string_(Self) -> String
+pub impl Eq for ClosedWatchServiceException
+pub impl Hash for ClosedWatchServiceException
+pub impl Show for ClosedWatchServiceException
+pub impl @debug.Debug for ClosedWatchServiceException
+pub impl @JavaIo.IsSerializable for ClosedWatchServiceException
+pub impl @JavaLang.IsException for ClosedWatchServiceException
+pub impl @JavaLang.IsIllegalStateException for ClosedWatchServiceException
+pub impl @JavaLang.IsObject for ClosedWatchServiceException
+pub impl @JavaLang.IsRuntimeException for ClosedWatchServiceException
+pub impl @JavaLang.IsThrowable for ClosedWatchServiceException
+pub impl IsClosedWatchServiceException for ClosedWatchServiceException
+pub impl @JniRuntime.JavaObject for ClosedWatchServiceException
+
+pub struct CopyOption(@JniRuntime.JObject)
+pub fn CopyOption::as_copy_option(Self) -> Self
+pub fn CopyOption::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CopyOption::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CopyOption::cast(T) -> Self?
+pub fn CopyOption::equal(Self, Self) -> Bool
+pub fn CopyOption::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CopyOption::hash(Self) -> Int32
+pub fn CopyOption::hash_combine(Self, Hasher) -> Unit
+pub fn CopyOption::not_equal(Self, Self) -> Bool
+pub fn CopyOption::output(Self, &Logger) -> Unit
+pub fn CopyOption::static_class_name() -> Bytes?
+pub fn CopyOption::tap(Self, (Self) -> Unit) -> Self
+pub fn CopyOption::to_repr(Self) -> @debug.Repr
+pub fn CopyOption::to_string(Self) -> String
+pub impl Eq for CopyOption
+pub impl Hash for CopyOption
+pub impl Show for CopyOption
+pub impl @debug.Debug for CopyOption
+pub impl @JavaLang.IsObject for CopyOption
+pub impl IsCopyOption for CopyOption
+pub impl @JniRuntime.JavaObject for CopyOption
+
+pub struct DirectoryIteratorException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] DirectoryIteratorException::add_suppressed(Self, T) -> Unit
+pub fn DirectoryIteratorException::as_concurrent_modification_exception(Self) -> @JavaUtil.ConcurrentModificationException
+pub fn DirectoryIteratorException::as_directory_iterator_exception(Self) -> Self
+pub fn DirectoryIteratorException::as_exception(Self) -> @JavaLang.Exception
+pub fn DirectoryIteratorException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DirectoryIteratorException::as_object(Self) -> @JavaLang.Object
+pub fn DirectoryIteratorException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn DirectoryIteratorException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn DirectoryIteratorException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] DirectoryIteratorException::cast(T) -> Self?
+pub fn DirectoryIteratorException::cause(Self) -> @JavaIo.IOException?
+pub fn DirectoryIteratorException::equal(Self, Self) -> Bool
+pub fn DirectoryIteratorException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn DirectoryIteratorException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DirectoryIteratorException::hash(Self) -> Int32
+pub fn DirectoryIteratorException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] DirectoryIteratorException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn DirectoryIteratorException::localized_message(Self) -> String?
+pub fn DirectoryIteratorException::message(Self) -> String?
+pub fn[T : @JavaIo.IsIOException] DirectoryIteratorException::new(T) -> Self
+pub fn DirectoryIteratorException::not_equal(Self, Self) -> Bool
+pub fn DirectoryIteratorException::output(Self, &Logger) -> Unit
+pub fn DirectoryIteratorException::print_stack_trace(Self) -> Unit
+pub fn DirectoryIteratorException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn DirectoryIteratorException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn DirectoryIteratorException::static_class_name() -> Bytes?
+pub fn DirectoryIteratorException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn DirectoryIteratorException::tap(Self, (Self) -> Unit) -> Self
+pub fn DirectoryIteratorException::to_repr(Self) -> @debug.Repr
+pub fn DirectoryIteratorException::to_string(Self) -> String
+pub fn DirectoryIteratorException::to_string_(Self) -> String
+pub impl Eq for DirectoryIteratorException
+pub impl Hash for DirectoryIteratorException
+pub impl Show for DirectoryIteratorException
+pub impl @debug.Debug for DirectoryIteratorException
+pub impl @JavaIo.IsSerializable for DirectoryIteratorException
+pub impl @JavaLang.IsException for DirectoryIteratorException
+pub impl @JavaLang.IsObject for DirectoryIteratorException
+pub impl @JavaLang.IsRuntimeException for DirectoryIteratorException
+pub impl @JavaLang.IsThrowable for DirectoryIteratorException
+pub impl IsDirectoryIteratorException for DirectoryIteratorException
+pub impl @JavaUtil.IsConcurrentModificationException for DirectoryIteratorException
+pub impl @JniRuntime.JavaObject for DirectoryIteratorException
+
+pub struct DirectoryNotEmptyException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] DirectoryNotEmptyException::add_suppressed(Self, T) -> Unit
+pub fn DirectoryNotEmptyException::as_directory_not_empty_exception(Self) -> Self
+pub fn DirectoryNotEmptyException::as_exception(Self) -> @JavaLang.Exception
+pub fn DirectoryNotEmptyException::as_file_system_exception(Self) -> FileSystemException
+pub fn DirectoryNotEmptyException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn DirectoryNotEmptyException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DirectoryNotEmptyException::as_object(Self) -> @JavaLang.Object
+pub fn DirectoryNotEmptyException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn DirectoryNotEmptyException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] DirectoryNotEmptyException::cast(T) -> Self?
+pub fn DirectoryNotEmptyException::cause(Self) -> @JavaLang.Throwable?
+pub fn DirectoryNotEmptyException::equal(Self, Self) -> Bool
+pub fn DirectoryNotEmptyException::file(Self) -> String?
+pub fn DirectoryNotEmptyException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn DirectoryNotEmptyException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DirectoryNotEmptyException::hash(Self) -> Int32
+pub fn DirectoryNotEmptyException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] DirectoryNotEmptyException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn DirectoryNotEmptyException::localized_message(Self) -> String?
+pub fn DirectoryNotEmptyException::message(Self) -> String?
+pub fn DirectoryNotEmptyException::new(String) -> Self
+pub fn DirectoryNotEmptyException::not_equal(Self, Self) -> Bool
+pub fn DirectoryNotEmptyException::other_file(Self) -> String?
+pub fn DirectoryNotEmptyException::output(Self, &Logger) -> Unit
+pub fn DirectoryNotEmptyException::print_stack_trace(Self) -> Unit
+pub fn DirectoryNotEmptyException::reason(Self) -> String?
+pub fn DirectoryNotEmptyException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn DirectoryNotEmptyException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn DirectoryNotEmptyException::static_class_name() -> Bytes?
+pub fn DirectoryNotEmptyException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn DirectoryNotEmptyException::tap(Self, (Self) -> Unit) -> Self
+pub fn DirectoryNotEmptyException::to_repr(Self) -> @debug.Repr
+pub fn DirectoryNotEmptyException::to_string(Self) -> String
+pub fn DirectoryNotEmptyException::to_string_(Self) -> String
+pub impl Eq for DirectoryNotEmptyException
+pub impl Hash for DirectoryNotEmptyException
+pub impl Show for DirectoryNotEmptyException
+pub impl @debug.Debug for DirectoryNotEmptyException
+pub impl @JavaIo.IsIOException for DirectoryNotEmptyException
+pub impl @JavaIo.IsSerializable for DirectoryNotEmptyException
+pub impl @JavaLang.IsException for DirectoryNotEmptyException
+pub impl @JavaLang.IsObject for DirectoryNotEmptyException
+pub impl @JavaLang.IsThrowable for DirectoryNotEmptyException
+pub impl IsDirectoryNotEmptyException for DirectoryNotEmptyException
+pub impl IsFileSystemException for DirectoryNotEmptyException
+pub impl @JniRuntime.JavaObject for DirectoryNotEmptyException
+
+pub struct DirectoryStream[T](@JniRuntime.JObject)
+pub fn[T] DirectoryStream::as_auto_closeable(Self[T]) -> @JavaLang.AutoCloseable
+pub fn[T] DirectoryStream::as_closeable(Self[T]) -> @JavaIo.Closeable
+pub fn[T] DirectoryStream::as_directory_stream(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] DirectoryStream::as_iterable(Self[T]) -> @JavaLang.Iterable[@JniRuntime.JObject]
+pub fn[T] DirectoryStream::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] DirectoryStream::as_object(Self[T]) -> @JavaLang.Object
+pub fn[W : @JniRuntime.JavaObject, T] DirectoryStream::cast(W) -> Self[T]?
+pub fn[T] DirectoryStream::close(Self[T]) -> Unit raise @JniRuntime.JniError
+pub fn[T] DirectoryStream::equal(Self[T], Self[T]) -> Bool
+pub fn[T, W : @JavaUtilFunction.IsConsumer] DirectoryStream::for_each(Self[T], W) -> Unit
+pub fn[T] DirectoryStream::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] DirectoryStream::hash(Self[T]) -> Int32
+pub fn[T] DirectoryStream::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T : @JniRuntime.JavaObject] DirectoryStream::iter(Self[T]) -> Iter[T?]
+pub fn[T] DirectoryStream::iterator(Self[T]) -> @JavaUtil.Iterator[T]?
+pub fn[T] DirectoryStream::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] DirectoryStream::output(Self[T], &Logger) -> Unit
+pub fn[T] DirectoryStream::static_class_name() -> Bytes?
+pub fn[T] DirectoryStream::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] DirectoryStream::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] DirectoryStream::to_string(Self[T]) -> String
+pub impl[T] Eq for DirectoryStream[T]
+pub impl[T] Hash for DirectoryStream[T]
+pub impl[T] Show for DirectoryStream[T]
+pub impl[T] @debug.Debug for DirectoryStream[T]
+pub impl[T] @JavaIo.IsCloseable for DirectoryStream[T]
+pub impl[T] @JavaLang.IsAutoCloseable for DirectoryStream[T]
+pub impl[T] @JavaLang.IsIterable for DirectoryStream[T]
+pub impl[T] @JavaLang.IsObject for DirectoryStream[T]
+pub impl[T] IsDirectoryStream for DirectoryStream[T]
+pub impl[T] @JniRuntime.JavaObject for DirectoryStream[T]
+
+pub struct DirectoryStream_Filter[T](@JniRuntime.JObject)
+pub fn[T : @JniRuntime.JavaObject] DirectoryStream_Filter::accept(Self[T], T) -> Bool raise @JniRuntime.JniError
+pub fn[T] DirectoryStream_Filter::as_directory_stream_filter(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] DirectoryStream_Filter::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] DirectoryStream_Filter::as_object(Self[T]) -> @JavaLang.Object
+pub fn[W : @JniRuntime.JavaObject, T] DirectoryStream_Filter::cast(W) -> Self[T]?
+pub fn[T] DirectoryStream_Filter::equal(Self[T], Self[T]) -> Bool
+pub fn[T] DirectoryStream_Filter::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] DirectoryStream_Filter::hash(Self[T]) -> Int32
+pub fn[T] DirectoryStream_Filter::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T : @JniRuntime.JavaObject] DirectoryStream_Filter::implement((T?) -> Bool raise?) -> Self[T] raise @JniRuntime.JniError
+pub fn[T] DirectoryStream_Filter::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] DirectoryStream_Filter::output(Self[T], &Logger) -> Unit
+pub fn[T] DirectoryStream_Filter::static_class_name() -> Bytes?
+pub fn[T] DirectoryStream_Filter::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] DirectoryStream_Filter::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] DirectoryStream_Filter::to_string(Self[T]) -> String
+pub impl[T] Eq for DirectoryStream_Filter[T]
+pub impl[T] Hash for DirectoryStream_Filter[T]
+pub impl[T] Show for DirectoryStream_Filter[T]
+pub impl[T] @debug.Debug for DirectoryStream_Filter[T]
+pub impl[T] @JavaLang.IsObject for DirectoryStream_Filter[T]
+pub impl[T] IsDirectoryStream_Filter for DirectoryStream_Filter[T]
+pub impl[T] @JniRuntime.JavaObject for DirectoryStream_Filter[T]
+
+pub struct FileAlreadyExistsException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] FileAlreadyExistsException::add_suppressed(Self, T) -> Unit
+pub fn FileAlreadyExistsException::as_exception(Self) -> @JavaLang.Exception
+pub fn FileAlreadyExistsException::as_file_already_exists_exception(Self) -> Self
+pub fn FileAlreadyExistsException::as_file_system_exception(Self) -> FileSystemException
+pub fn FileAlreadyExistsException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn FileAlreadyExistsException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileAlreadyExistsException::as_object(Self) -> @JavaLang.Object
+pub fn FileAlreadyExistsException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn FileAlreadyExistsException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] FileAlreadyExistsException::cast(T) -> Self?
+pub fn FileAlreadyExistsException::cause(Self) -> @JavaLang.Throwable?
+pub fn FileAlreadyExistsException::equal(Self, Self) -> Bool
+pub fn FileAlreadyExistsException::file(Self) -> String?
+pub fn FileAlreadyExistsException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn FileAlreadyExistsException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FileAlreadyExistsException::hash(Self) -> Int32
+pub fn FileAlreadyExistsException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] FileAlreadyExistsException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn FileAlreadyExistsException::localized_message(Self) -> String?
+pub fn FileAlreadyExistsException::message(Self) -> String?
+pub fn FileAlreadyExistsException::new(String) -> Self
+pub fn FileAlreadyExistsException::new_string_string(String, String, String) -> Self
+pub fn FileAlreadyExistsException::not_equal(Self, Self) -> Bool
+pub fn FileAlreadyExistsException::other_file(Self) -> String?
+pub fn FileAlreadyExistsException::output(Self, &Logger) -> Unit
+pub fn FileAlreadyExistsException::print_stack_trace(Self) -> Unit
+pub fn FileAlreadyExistsException::reason(Self) -> String?
+pub fn FileAlreadyExistsException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn FileAlreadyExistsException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn FileAlreadyExistsException::static_class_name() -> Bytes?
+pub fn FileAlreadyExistsException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn FileAlreadyExistsException::tap(Self, (Self) -> Unit) -> Self
+pub fn FileAlreadyExistsException::to_repr(Self) -> @debug.Repr
+pub fn FileAlreadyExistsException::to_string(Self) -> String
+pub fn FileAlreadyExistsException::to_string_(Self) -> String
+pub impl Eq for FileAlreadyExistsException
+pub impl Hash for FileAlreadyExistsException
+pub impl Show for FileAlreadyExistsException
+pub impl @debug.Debug for FileAlreadyExistsException
+pub impl @JavaIo.IsIOException for FileAlreadyExistsException
+pub impl @JavaIo.IsSerializable for FileAlreadyExistsException
+pub impl @JavaLang.IsException for FileAlreadyExistsException
+pub impl @JavaLang.IsObject for FileAlreadyExistsException
+pub impl @JavaLang.IsThrowable for FileAlreadyExistsException
+pub impl IsFileAlreadyExistsException for FileAlreadyExistsException
+pub impl IsFileSystemException for FileAlreadyExistsException
+pub impl @JniRuntime.JavaObject for FileAlreadyExistsException
+
+pub struct FileStore(@JniRuntime.JObject)
+pub fn FileStore::as_file_store(Self) -> Self
+pub fn FileStore::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileStore::as_object(Self) -> @JavaLang.Object
+pub fn FileStore::block_size(Self) -> Int64 raise @JniRuntime.JniError
+pub fn FileStore::block_size_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] FileStore::cast(T) -> Self?
+pub fn FileStore::equal(Self, Self) -> Bool
+pub fn FileStore::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FileStore::get_attribute(Self, String) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn[V : @JniRuntime.JavaObject] FileStore::get_file_store_attribute_view(Self, @JavaLang.Class[V]) -> V?
+pub fn FileStore::hash(Self) -> Int32
+pub fn FileStore::hash_combine(Self, Hasher) -> Unit
+pub fn FileStore::is_read_only(Self) -> Bool
+pub fn FileStore::name(Self) -> String?
+pub fn FileStore::new() -> Self
+pub fn FileStore::not_equal(Self, Self) -> Bool
+pub fn FileStore::output(Self, &Logger) -> Unit
+pub fn FileStore::static_class_name() -> Bytes?
+pub fn[T : @JavaLang.IsClass] FileStore::supports_file_attribute_view(Self, T) -> Bool
+pub fn FileStore::supports_file_attribute_view_string(Self, String) -> Bool
+pub fn FileStore::tap(Self, (Self) -> Unit) -> Self
+pub fn FileStore::to_repr(Self) -> @debug.Repr
+pub fn FileStore::to_string(Self) -> String
+pub fn FileStore::total_space(Self) -> Int64 raise @JniRuntime.JniError
+pub fn FileStore::type_(Self) -> String?
+pub fn FileStore::unallocated_space(Self) -> Int64 raise @JniRuntime.JniError
+pub fn FileStore::usable_space(Self) -> Int64 raise @JniRuntime.JniError
+pub impl Eq for FileStore
+pub impl Hash for FileStore
+pub impl Show for FileStore
+pub impl @debug.Debug for FileStore
+pub impl @JavaLang.IsObject for FileStore
+pub impl IsFileStore for FileStore
+pub impl @JniRuntime.JavaObject for FileStore
+
+pub struct FileSystem(@JniRuntime.JObject)
+pub fn FileSystem::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn FileSystem::as_closeable(Self) -> @JavaIo.Closeable
+pub fn FileSystem::as_file_system(Self) -> Self
+pub fn FileSystem::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileSystem::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] FileSystem::cast(T) -> Self?
+pub fn FileSystem::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn FileSystem::equal(Self, Self) -> Bool
+pub fn FileSystem::file_stores(Self) -> @JavaLang.Iterable[FileStore]?
+pub fn FileSystem::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FileSystem::get_path(Self, String, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Path?
+pub fn FileSystem::get_path_matcher(Self, String) -> PathMatcher?
+pub fn FileSystem::hash(Self) -> Int32
+pub fn FileSystem::hash_combine(Self, Hasher) -> Unit
+pub fn FileSystem::is_open(Self) -> Bool
+pub fn FileSystem::is_read_only(Self) -> Bool
+pub fn FileSystem::new() -> Self
+pub fn FileSystem::new_watch_service(Self) -> WatchService? raise @JniRuntime.JniError
+pub fn FileSystem::not_equal(Self, Self) -> Bool
+pub fn FileSystem::output(Self, &Logger) -> Unit
+pub fn FileSystem::provider(Self) -> @JavaNioFileSpi.FileSystemProvider?
+pub fn FileSystem::root_directories(Self) -> @JavaLang.Iterable[Path]?
+pub fn FileSystem::separator(Self) -> String?
+pub fn FileSystem::static_class_name() -> Bytes?
+pub fn FileSystem::supported_file_attribute_views(Self) -> @JavaUtil.Set[@JavaLang.JString]?
+pub fn FileSystem::tap(Self, (Self) -> Unit) -> Self
+pub fn FileSystem::to_repr(Self) -> @debug.Repr
+pub fn FileSystem::to_string(Self) -> String
+pub fn FileSystem::user_principal_lookup_service(Self) -> @JavaNioFileAttribute.UserPrincipalLookupService?
+pub impl Eq for FileSystem
+pub impl Hash for FileSystem
+pub impl Show for FileSystem
+pub impl @debug.Debug for FileSystem
+pub impl @JavaIo.IsCloseable for FileSystem
+pub impl @JavaLang.IsAutoCloseable for FileSystem
+pub impl @JavaLang.IsObject for FileSystem
+pub impl IsFileSystem for FileSystem
+pub impl @JniRuntime.JavaObject for FileSystem
+
+pub struct FileSystemAlreadyExistsException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] FileSystemAlreadyExistsException::add_suppressed(Self, T) -> Unit
+pub fn FileSystemAlreadyExistsException::as_exception(Self) -> @JavaLang.Exception
+pub fn FileSystemAlreadyExistsException::as_file_system_already_exists_exception(Self) -> Self
+pub fn FileSystemAlreadyExistsException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileSystemAlreadyExistsException::as_object(Self) -> @JavaLang.Object
+pub fn FileSystemAlreadyExistsException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn FileSystemAlreadyExistsException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn FileSystemAlreadyExistsException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] FileSystemAlreadyExistsException::cast(T) -> Self?
+pub fn FileSystemAlreadyExistsException::cause(Self) -> @JavaLang.Throwable?
+pub fn FileSystemAlreadyExistsException::equal(Self, Self) -> Bool
+pub fn FileSystemAlreadyExistsException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn FileSystemAlreadyExistsException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FileSystemAlreadyExistsException::hash(Self) -> Int32
+pub fn FileSystemAlreadyExistsException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] FileSystemAlreadyExistsException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn FileSystemAlreadyExistsException::localized_message(Self) -> String?
+pub fn FileSystemAlreadyExistsException::message(Self) -> String?
+pub fn FileSystemAlreadyExistsException::new() -> Self
+pub fn FileSystemAlreadyExistsException::new_string(String) -> Self
+pub fn FileSystemAlreadyExistsException::not_equal(Self, Self) -> Bool
+pub fn FileSystemAlreadyExistsException::output(Self, &Logger) -> Unit
+pub fn FileSystemAlreadyExistsException::print_stack_trace(Self) -> Unit
+pub fn FileSystemAlreadyExistsException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn FileSystemAlreadyExistsException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn FileSystemAlreadyExistsException::static_class_name() -> Bytes?
+pub fn FileSystemAlreadyExistsException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn FileSystemAlreadyExistsException::tap(Self, (Self) -> Unit) -> Self
+pub fn FileSystemAlreadyExistsException::to_repr(Self) -> @debug.Repr
+pub fn FileSystemAlreadyExistsException::to_string(Self) -> String
+pub fn FileSystemAlreadyExistsException::to_string_(Self) -> String
+pub impl Eq for FileSystemAlreadyExistsException
+pub impl Hash for FileSystemAlreadyExistsException
+pub impl Show for FileSystemAlreadyExistsException
+pub impl @debug.Debug for FileSystemAlreadyExistsException
+pub impl @JavaIo.IsSerializable for FileSystemAlreadyExistsException
+pub impl @JavaLang.IsException for FileSystemAlreadyExistsException
+pub impl @JavaLang.IsObject for FileSystemAlreadyExistsException
+pub impl @JavaLang.IsRuntimeException for FileSystemAlreadyExistsException
+pub impl @JavaLang.IsThrowable for FileSystemAlreadyExistsException
+pub impl IsFileSystemAlreadyExistsException for FileSystemAlreadyExistsException
+pub impl @JniRuntime.JavaObject for FileSystemAlreadyExistsException
+
+pub struct FileSystemException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] FileSystemException::add_suppressed(Self, T) -> Unit
+pub fn FileSystemException::as_exception(Self) -> @JavaLang.Exception
+pub fn FileSystemException::as_file_system_exception(Self) -> Self
+pub fn FileSystemException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn FileSystemException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileSystemException::as_object(Self) -> @JavaLang.Object
+pub fn FileSystemException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn FileSystemException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] FileSystemException::cast(T) -> Self?
+pub fn FileSystemException::cause(Self) -> @JavaLang.Throwable?
+pub fn FileSystemException::equal(Self, Self) -> Bool
+pub fn FileSystemException::file(Self) -> String?
+pub fn FileSystemException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn FileSystemException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FileSystemException::hash(Self) -> Int32
+pub fn FileSystemException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] FileSystemException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn FileSystemException::localized_message(Self) -> String?
+pub fn FileSystemException::message(Self) -> String?
+pub fn FileSystemException::new(String) -> Self
+pub fn FileSystemException::new_string_string(String, String, String) -> Self
+pub fn FileSystemException::not_equal(Self, Self) -> Bool
+pub fn FileSystemException::other_file(Self) -> String?
+pub fn FileSystemException::output(Self, &Logger) -> Unit
+pub fn FileSystemException::print_stack_trace(Self) -> Unit
+pub fn FileSystemException::reason(Self) -> String?
+pub fn FileSystemException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn FileSystemException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn FileSystemException::static_class_name() -> Bytes?
+pub fn FileSystemException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn FileSystemException::tap(Self, (Self) -> Unit) -> Self
+pub fn FileSystemException::to_repr(Self) -> @debug.Repr
+pub fn FileSystemException::to_string(Self) -> String
+pub fn FileSystemException::to_string_(Self) -> String
+pub impl Eq for FileSystemException
+pub impl Hash for FileSystemException
+pub impl Show for FileSystemException
+pub impl @debug.Debug for FileSystemException
+pub impl @JavaIo.IsIOException for FileSystemException
+pub impl @JavaIo.IsSerializable for FileSystemException
+pub impl @JavaLang.IsException for FileSystemException
+pub impl @JavaLang.IsObject for FileSystemException
+pub impl @JavaLang.IsThrowable for FileSystemException
+pub impl IsFileSystemException for FileSystemException
+pub impl @JniRuntime.JavaObject for FileSystemException
+
+pub struct FileSystemLoopException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] FileSystemLoopException::add_suppressed(Self, T) -> Unit
+pub fn FileSystemLoopException::as_exception(Self) -> @JavaLang.Exception
+pub fn FileSystemLoopException::as_file_system_exception(Self) -> FileSystemException
+pub fn FileSystemLoopException::as_file_system_loop_exception(Self) -> Self
+pub fn FileSystemLoopException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn FileSystemLoopException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileSystemLoopException::as_object(Self) -> @JavaLang.Object
+pub fn FileSystemLoopException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn FileSystemLoopException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] FileSystemLoopException::cast(T) -> Self?
+pub fn FileSystemLoopException::cause(Self) -> @JavaLang.Throwable?
+pub fn FileSystemLoopException::equal(Self, Self) -> Bool
+pub fn FileSystemLoopException::file(Self) -> String?
+pub fn FileSystemLoopException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn FileSystemLoopException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FileSystemLoopException::hash(Self) -> Int32
+pub fn FileSystemLoopException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] FileSystemLoopException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn FileSystemLoopException::localized_message(Self) -> String?
+pub fn FileSystemLoopException::message(Self) -> String?
+pub fn FileSystemLoopException::new(String) -> Self
+pub fn FileSystemLoopException::not_equal(Self, Self) -> Bool
+pub fn FileSystemLoopException::other_file(Self) -> String?
+pub fn FileSystemLoopException::output(Self, &Logger) -> Unit
+pub fn FileSystemLoopException::print_stack_trace(Self) -> Unit
+pub fn FileSystemLoopException::reason(Self) -> String?
+pub fn FileSystemLoopException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn FileSystemLoopException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn FileSystemLoopException::static_class_name() -> Bytes?
+pub fn FileSystemLoopException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn FileSystemLoopException::tap(Self, (Self) -> Unit) -> Self
+pub fn FileSystemLoopException::to_repr(Self) -> @debug.Repr
+pub fn FileSystemLoopException::to_string(Self) -> String
+pub fn FileSystemLoopException::to_string_(Self) -> String
+pub impl Eq for FileSystemLoopException
+pub impl Hash for FileSystemLoopException
+pub impl Show for FileSystemLoopException
+pub impl @debug.Debug for FileSystemLoopException
+pub impl @JavaIo.IsIOException for FileSystemLoopException
+pub impl @JavaIo.IsSerializable for FileSystemLoopException
+pub impl @JavaLang.IsException for FileSystemLoopException
+pub impl @JavaLang.IsObject for FileSystemLoopException
+pub impl @JavaLang.IsThrowable for FileSystemLoopException
+pub impl IsFileSystemException for FileSystemLoopException
+pub impl IsFileSystemLoopException for FileSystemLoopException
+pub impl @JniRuntime.JavaObject for FileSystemLoopException
+
+pub struct FileSystemNotFoundException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] FileSystemNotFoundException::add_suppressed(Self, T) -> Unit
+pub fn FileSystemNotFoundException::as_exception(Self) -> @JavaLang.Exception
+pub fn FileSystemNotFoundException::as_file_system_not_found_exception(Self) -> Self
+pub fn FileSystemNotFoundException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileSystemNotFoundException::as_object(Self) -> @JavaLang.Object
+pub fn FileSystemNotFoundException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn FileSystemNotFoundException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn FileSystemNotFoundException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] FileSystemNotFoundException::cast(T) -> Self?
+pub fn FileSystemNotFoundException::cause(Self) -> @JavaLang.Throwable?
+pub fn FileSystemNotFoundException::equal(Self, Self) -> Bool
+pub fn FileSystemNotFoundException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn FileSystemNotFoundException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FileSystemNotFoundException::hash(Self) -> Int32
+pub fn FileSystemNotFoundException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] FileSystemNotFoundException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn FileSystemNotFoundException::localized_message(Self) -> String?
+pub fn FileSystemNotFoundException::message(Self) -> String?
+pub fn FileSystemNotFoundException::new() -> Self
+pub fn FileSystemNotFoundException::new_string(String) -> Self
+pub fn FileSystemNotFoundException::not_equal(Self, Self) -> Bool
+pub fn FileSystemNotFoundException::output(Self, &Logger) -> Unit
+pub fn FileSystemNotFoundException::print_stack_trace(Self) -> Unit
+pub fn FileSystemNotFoundException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn FileSystemNotFoundException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn FileSystemNotFoundException::static_class_name() -> Bytes?
+pub fn FileSystemNotFoundException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn FileSystemNotFoundException::tap(Self, (Self) -> Unit) -> Self
+pub fn FileSystemNotFoundException::to_repr(Self) -> @debug.Repr
+pub fn FileSystemNotFoundException::to_string(Self) -> String
+pub fn FileSystemNotFoundException::to_string_(Self) -> String
+pub impl Eq for FileSystemNotFoundException
+pub impl Hash for FileSystemNotFoundException
+pub impl Show for FileSystemNotFoundException
+pub impl @debug.Debug for FileSystemNotFoundException
+pub impl @JavaIo.IsSerializable for FileSystemNotFoundException
+pub impl @JavaLang.IsException for FileSystemNotFoundException
+pub impl @JavaLang.IsObject for FileSystemNotFoundException
+pub impl @JavaLang.IsRuntimeException for FileSystemNotFoundException
+pub impl @JavaLang.IsThrowable for FileSystemNotFoundException
+pub impl IsFileSystemNotFoundException for FileSystemNotFoundException
+pub impl @JniRuntime.JavaObject for FileSystemNotFoundException
+
+pub struct FileSystems(@JniRuntime.JObject)
+pub fn FileSystems::as_file_systems(Self) -> Self
+pub fn FileSystems::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileSystems::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] FileSystems::cast(T) -> Self?
+pub fn FileSystems::equal(Self, Self) -> Bool
+pub fn FileSystems::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FileSystems::get_default() -> FileSystem?
+pub fn[T : @JavaNet.IsURI] FileSystems::get_file_system(T) -> FileSystem?
+pub fn FileSystems::hash(Self) -> Int32
+pub fn FileSystems::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @JavaNet.IsURI, T1 : @JavaUtil.IsMap] FileSystems::new_file_system(T0, T1) -> FileSystem? raise @JniRuntime.JniError
+pub fn[T0 : @JavaNet.IsURI, T1 : @JavaUtil.IsMap, T2 : @JavaLang.IsClassLoader] FileSystems::new_file_system_class_loader(T0, T1, T2) -> FileSystem? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : @JavaLang.IsClassLoader] FileSystems::new_file_system_path_class_loader(T0, T1) -> FileSystem? raise @JniRuntime.JniError
+pub fn FileSystems::not_equal(Self, Self) -> Bool
+pub fn FileSystems::output(Self, &Logger) -> Unit
+pub fn FileSystems::static_class_name() -> Bytes?
+pub fn FileSystems::tap(Self, (Self) -> Unit) -> Self
+pub fn FileSystems::to_repr(Self) -> @debug.Repr
+pub fn FileSystems::to_string(Self) -> String
+pub impl Eq for FileSystems
+pub impl Hash for FileSystems
+pub impl Show for FileSystems
+pub impl @debug.Debug for FileSystems
+pub impl @JavaLang.IsObject for FileSystems
+pub impl IsFileSystems for FileSystems
+pub impl @JniRuntime.JavaObject for FileSystems
+
+pub struct FileVisitOption(@JniRuntime.JObject)
+pub fn FileVisitOption::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn FileVisitOption::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn FileVisitOption::as_file_visit_option(Self) -> Self
+pub fn FileVisitOption::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileVisitOption::as_object(Self) -> @JavaLang.Object
+pub fn FileVisitOption::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] FileVisitOption::cast(T) -> Self?
+pub fn FileVisitOption::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsFileVisitOption] FileVisitOption::compare_to(Self, T) -> Int32
+pub fn FileVisitOption::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn FileVisitOption::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] FileVisitOption::equals(Self, T?) -> Bool
+pub fn FileVisitOption::finalize(Self) -> Unit
+pub fn FileVisitOption::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FileVisitOption::get_follow_links() -> Self
+pub fn FileVisitOption::hash(Self) -> Int32
+pub fn FileVisitOption::hash_code(Self) -> Int32
+pub fn FileVisitOption::hash_combine(Self, Hasher) -> Unit
+pub fn FileVisitOption::name(Self) -> String
+pub fn FileVisitOption::not_equal(Self, Self) -> Bool
+pub fn FileVisitOption::ordinal(Self) -> Int32
+pub fn FileVisitOption::output(Self, &Logger) -> Unit
+pub fn FileVisitOption::static_class_name() -> Bytes?
+pub fn FileVisitOption::tap(Self, (Self) -> Unit) -> Self
+pub fn FileVisitOption::to_repr(Self) -> @debug.Repr
+pub fn FileVisitOption::to_string(Self) -> String
+pub fn FileVisitOption::to_string_(Self) -> String
+pub fn FileVisitOption::value_of(String) -> Self?
+pub fn FileVisitOption::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for FileVisitOption
+pub impl Hash for FileVisitOption
+pub impl Show for FileVisitOption
+pub impl @debug.Debug for FileVisitOption
+pub impl @JavaIo.IsSerializable for FileVisitOption
+pub impl @JavaLang.IsComparable for FileVisitOption
+pub impl @JavaLang.IsEnum for FileVisitOption
+pub impl @JavaLang.IsObject for FileVisitOption
+pub impl IsFileVisitOption for FileVisitOption
+pub impl @JniRuntime.JavaObject for FileVisitOption
+
+pub struct FileVisitResult(@JniRuntime.JObject)
+pub fn FileVisitResult::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn FileVisitResult::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn FileVisitResult::as_file_visit_result(Self) -> Self
+pub fn FileVisitResult::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileVisitResult::as_object(Self) -> @JavaLang.Object
+pub fn FileVisitResult::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] FileVisitResult::cast(T) -> Self?
+pub fn FileVisitResult::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsFileVisitResult] FileVisitResult::compare_to(Self, T) -> Int32
+pub fn FileVisitResult::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn FileVisitResult::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] FileVisitResult::equals(Self, T?) -> Bool
+pub fn FileVisitResult::finalize(Self) -> Unit
+pub fn FileVisitResult::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FileVisitResult::get_continue() -> Self
+pub fn FileVisitResult::get_skip_siblings() -> Self
+pub fn FileVisitResult::get_skip_subtree() -> Self
+pub fn FileVisitResult::get_terminate() -> Self
+pub fn FileVisitResult::hash(Self) -> Int32
+pub fn FileVisitResult::hash_code(Self) -> Int32
+pub fn FileVisitResult::hash_combine(Self, Hasher) -> Unit
+pub fn FileVisitResult::name(Self) -> String
+pub fn FileVisitResult::not_equal(Self, Self) -> Bool
+pub fn FileVisitResult::ordinal(Self) -> Int32
+pub fn FileVisitResult::output(Self, &Logger) -> Unit
+pub fn FileVisitResult::static_class_name() -> Bytes?
+pub fn FileVisitResult::tap(Self, (Self) -> Unit) -> Self
+pub fn FileVisitResult::to_repr(Self) -> @debug.Repr
+pub fn FileVisitResult::to_string(Self) -> String
+pub fn FileVisitResult::to_string_(Self) -> String
+pub fn FileVisitResult::value_of(String) -> Self?
+pub fn FileVisitResult::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for FileVisitResult
+pub impl Hash for FileVisitResult
+pub impl Show for FileVisitResult
+pub impl @debug.Debug for FileVisitResult
+pub impl @JavaIo.IsSerializable for FileVisitResult
+pub impl @JavaLang.IsComparable for FileVisitResult
+pub impl @JavaLang.IsEnum for FileVisitResult
+pub impl @JavaLang.IsObject for FileVisitResult
+pub impl IsFileVisitResult for FileVisitResult
+pub impl @JniRuntime.JavaObject for FileVisitResult
+
+pub struct FileVisitor[T](@JniRuntime.JObject)
+pub fn[T] FileVisitor::as_file_visitor(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] FileVisitor::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] FileVisitor::as_object(Self[T]) -> @JavaLang.Object
+pub fn[W : @JniRuntime.JavaObject, T] FileVisitor::cast(W) -> Self[T]?
+pub fn[T] FileVisitor::equal(Self[T], Self[T]) -> Bool
+pub fn[T] FileVisitor::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] FileVisitor::hash(Self[T]) -> Int32
+pub fn[T] FileVisitor::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] FileVisitor::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] FileVisitor::output(Self[T], &Logger) -> Unit
+pub fn[T : @JniRuntime.JavaObject, W : @JavaIo.IsIOException] FileVisitor::post_visit_directory(Self[T], T, W) -> FileVisitResult? raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject, W : @JavaNioFileAttribute.IsBasicFileAttributes] FileVisitor::pre_visit_directory(Self[T], T, W) -> FileVisitResult? raise @JniRuntime.JniError
+pub fn[T] FileVisitor::static_class_name() -> Bytes?
+pub fn[T] FileVisitor::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] FileVisitor::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] FileVisitor::to_string(Self[T]) -> String
+pub fn[T : @JniRuntime.JavaObject, W : @JavaNioFileAttribute.IsBasicFileAttributes] FileVisitor::visit_file(Self[T], T, W) -> FileVisitResult? raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject, W : @JavaIo.IsIOException] FileVisitor::visit_file_failed(Self[T], T, W) -> FileVisitResult? raise @JniRuntime.JniError
+pub impl[T] Eq for FileVisitor[T]
+pub impl[T] Hash for FileVisitor[T]
+pub impl[T] Show for FileVisitor[T]
+pub impl[T] @debug.Debug for FileVisitor[T]
+pub impl[T] @JavaLang.IsObject for FileVisitor[T]
+pub impl[T] IsFileVisitor for FileVisitor[T]
+pub impl[T] @JniRuntime.JavaObject for FileVisitor[T]
+
+pub struct Files(@JniRuntime.JObject)
+pub fn Files::as_files(Self) -> Self
+pub fn Files::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Files::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Files::cast(T) -> Self?
+pub fn[T0 : IsPath, T1 : @JavaIo.IsOutputStream] Files::copy(T0, T1) -> Int64 raise @JniRuntime.JniError
+pub fn[T0 : @JavaIo.IsInputStream, T1 : IsPath] Files::copy_input_stream_path_array_copy_option(T0, T1, @JniRuntime.JObjectArray[CopyOption]) -> Int64 raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : IsPath] Files::copy_path_array_copy_option(T0, T1, @JniRuntime.JObjectArray[CopyOption]) -> Path? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::create_directories(T, @JniRuntime.JObjectArray[@JavaNioFileAttribute.FileAttribute[@JniRuntime.JObject]]) -> Path? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::create_directory(T, @JniRuntime.JObjectArray[@JavaNioFileAttribute.FileAttribute[@JniRuntime.JObject]]) -> Path? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::create_file(T, @JniRuntime.JObjectArray[@JavaNioFileAttribute.FileAttribute[@JniRuntime.JObject]]) -> Path? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : IsPath] Files::create_link(T0, T1) -> Path? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : IsPath] Files::create_symbolic_link(T0, T1, @JniRuntime.JObjectArray[@JavaNioFileAttribute.FileAttribute[@JniRuntime.JObject]]) -> Path? raise @JniRuntime.JniError
+pub fn Files::create_temp_directory(String, @JniRuntime.JObjectArray[@JavaNioFileAttribute.FileAttribute[@JniRuntime.JObject]]) -> Path? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::create_temp_directory_path_string_array_file_attribute(T, String, @JniRuntime.JObjectArray[@JavaNioFileAttribute.FileAttribute[@JniRuntime.JObject]]) -> Path? raise @JniRuntime.JniError
+pub fn Files::create_temp_file(String, String, @JniRuntime.JObjectArray[@JavaNioFileAttribute.FileAttribute[@JniRuntime.JObject]]) -> Path? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::create_temp_file_path_string_string_array_file_attribute(T, String, String, @JniRuntime.JObjectArray[@JavaNioFileAttribute.FileAttribute[@JniRuntime.JObject]]) -> Path? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::delete(T) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::delete_if_exists(T) -> Bool raise @JniRuntime.JniError
+pub fn Files::equal(Self, Self) -> Bool
+pub fn[T : IsPath] Files::exists(T, @JniRuntime.JObjectArray[LinkOption]) -> Bool
+pub fn[T0 : IsPath, T2 : @JavaUtilFunction.IsBiPredicate] Files::find(T0, Int32, T2, @JniRuntime.JObjectArray[FileVisitOption]) -> @JavaUtilStream.Stream[Path]? raise @JniRuntime.JniError
+pub fn Files::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsPath] Files::get_attribute(T, String, @JniRuntime.JObjectArray[LinkOption]) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn[V : @JniRuntime.JavaObject, T : IsPath] Files::get_file_attribute_view(T, @JavaLang.Class[V], @JniRuntime.JObjectArray[LinkOption]) -> V?
+pub fn[T : IsPath] Files::get_file_store(T) -> FileStore? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::get_last_modified_time(T, @JniRuntime.JObjectArray[LinkOption]) -> @JavaNioFileAttribute.FileTime? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::get_owner(T, @JniRuntime.JObjectArray[LinkOption]) -> @JavaNioFileAttribute.UserPrincipal? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::get_posix_file_permissions(T, @JniRuntime.JObjectArray[LinkOption]) -> @JavaUtil.Set[@JavaNioFileAttribute.PosixFilePermission]? raise @JniRuntime.JniError
+pub fn Files::hash(Self) -> Int32
+pub fn Files::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsPath] Files::is_directory(T, @JniRuntime.JObjectArray[LinkOption]) -> Bool
+pub fn[T : IsPath] Files::is_executable(T) -> Bool
+pub fn[T : IsPath] Files::is_hidden(T) -> Bool raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::is_readable(T) -> Bool
+pub fn[T : IsPath] Files::is_regular_file(T, @JniRuntime.JObjectArray[LinkOption]) -> Bool
+pub fn[T0 : IsPath, T1 : IsPath] Files::is_same_file(T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::is_symbolic_link(T) -> Bool
+pub fn[T : IsPath] Files::is_writable(T) -> Bool
+pub fn[T : IsPath] Files::lines(T) -> @JavaUtilStream.Stream[@JavaLang.JString]? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : @JavaNioCharset.IsCharset] Files::lines_charset(T0, T1) -> @JavaUtilStream.Stream[@JavaLang.JString]? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::list(T) -> @JavaUtilStream.Stream[Path]? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : IsPath] Files::move_(T0, T1, @JniRuntime.JObjectArray[CopyOption]) -> Path? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::new_buffered_reader(T) -> @JavaIo.BufferedReader? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : @JavaNioCharset.IsCharset] Files::new_buffered_reader_charset(T0, T1) -> @JavaIo.BufferedReader? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::new_buffered_writer(T, @JniRuntime.JObjectArray[OpenOption]) -> @JavaIo.BufferedWriter? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : @JavaNioCharset.IsCharset] Files::new_buffered_writer_charset_array_open_option(T0, T1, @JniRuntime.JObjectArray[OpenOption]) -> @JavaIo.BufferedWriter? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::new_byte_channel(T, @JniRuntime.JObjectArray[OpenOption]) -> @JavaNioChannels.SeekableByteChannel? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : @JavaUtil.IsSet] Files::new_byte_channel_set_array_file_attribute(T0, T1, @JniRuntime.JObjectArray[@JavaNioFileAttribute.FileAttribute[@JniRuntime.JObject]]) -> @JavaNioChannels.SeekableByteChannel? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::new_directory_stream(T) -> DirectoryStream[Path]? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : IsDirectoryStream_Filter] Files::new_directory_stream_filter(T0, T1) -> DirectoryStream[Path]? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::new_directory_stream_string(T, String) -> DirectoryStream[Path]? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::new_input_stream(T, @JniRuntime.JObjectArray[OpenOption]) -> @JavaIo.InputStream? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::new_output_stream(T, @JniRuntime.JObjectArray[OpenOption]) -> @JavaIo.OutputStream? raise @JniRuntime.JniError
+pub fn Files::not_equal(Self, Self) -> Bool
+pub fn[T : IsPath] Files::not_exists(T, @JniRuntime.JObjectArray[LinkOption]) -> Bool
+pub fn Files::output(Self, &Logger) -> Unit
+pub fn[T : IsPath] Files::probe_content_type(T) -> String? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::read_all_bytes(T) -> @JniRuntime.JByteArray raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::read_all_lines(T) -> @JavaUtil.List[@JavaLang.JString]? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : @JavaNioCharset.IsCharset] Files::read_all_lines_charset(T0, T1) -> @JavaUtil.List[@JavaLang.JString]? raise @JniRuntime.JniError
+pub fn[A : @JniRuntime.JavaObject, T : IsPath] Files::read_attributes(T, @JavaLang.Class[A], @JniRuntime.JObjectArray[LinkOption]) -> A? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::read_attributes_string_array_link_option(T, String, @JniRuntime.JObjectArray[LinkOption]) -> @JavaUtil.Map[@JavaLang.JString, @JavaLang.Object]? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::read_symbolic_link(T) -> Path? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T2 : @JavaLang.IsObject] Files::set_attribute(T0, String, T2, @JniRuntime.JObjectArray[LinkOption]) -> Path? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : @JavaNioFileAttribute.IsFileTime] Files::set_last_modified_time(T0, T1) -> Path? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : @JavaNioFileAttribute.IsUserPrincipal] Files::set_owner(T0, T1) -> Path? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : @JavaUtil.IsSet] Files::set_posix_file_permissions(T0, T1) -> Path? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::size(T) -> Int64 raise @JniRuntime.JniError
+pub fn Files::static_class_name() -> Bytes?
+pub fn Files::tap(Self, (Self) -> Unit) -> Self
+pub fn Files::to_repr(Self) -> @debug.Repr
+pub fn Files::to_string(Self) -> String
+pub fn[T : IsPath] Files::walk(T, @JniRuntime.JObjectArray[FileVisitOption]) -> @JavaUtilStream.Stream[Path]? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : IsFileVisitor] Files::walk_file_tree(T0, T1) -> Path? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : @JavaUtil.IsSet, T3 : IsFileVisitor] Files::walk_file_tree_set_int_file_visitor(T0, T1, Int32, T3) -> Path? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::walk_int_array_file_visit_option(T, Int32, @JniRuntime.JObjectArray[FileVisitOption]) -> @JavaUtilStream.Stream[Path]? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : @JavaLang.IsIterable] Files::write(T0, T1, @JniRuntime.JObjectArray[OpenOption]) -> Path? raise @JniRuntime.JniError
+pub fn[T : IsPath] Files::write_array_byte_array_open_option(T, @JniRuntime.JByteArray, @JniRuntime.JObjectArray[OpenOption]) -> Path? raise @JniRuntime.JniError
+pub fn[T0 : IsPath, T1 : @JavaLang.IsIterable, T2 : @JavaNioCharset.IsCharset] Files::write_charset_array_open_option(T0, T1, T2, @JniRuntime.JObjectArray[OpenOption]) -> Path? raise @JniRuntime.JniError
+pub impl Eq for Files
+pub impl Hash for Files
+pub impl Show for Files
+pub impl @debug.Debug for Files
+pub impl @JavaLang.IsObject for Files
+pub impl IsFiles for Files
+pub impl @JniRuntime.JavaObject for Files
+
+pub struct InvalidPathException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] InvalidPathException::add_suppressed(Self, T) -> Unit
+pub fn InvalidPathException::as_exception(Self) -> @JavaLang.Exception
+pub fn InvalidPathException::as_illegal_argument_exception(Self) -> @JavaLang.IllegalArgumentException
+pub fn InvalidPathException::as_invalid_path_exception(Self) -> Self
+pub fn InvalidPathException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InvalidPathException::as_object(Self) -> @JavaLang.Object
+pub fn InvalidPathException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn InvalidPathException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn InvalidPathException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] InvalidPathException::cast(T) -> Self?
+pub fn InvalidPathException::cause(Self) -> @JavaLang.Throwable?
+pub fn InvalidPathException::equal(Self, Self) -> Bool
+pub fn InvalidPathException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn InvalidPathException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InvalidPathException::hash(Self) -> Int32
+pub fn InvalidPathException::hash_combine(Self, Hasher) -> Unit
+pub fn InvalidPathException::index(Self) -> Int32
+pub fn[T : @JavaLang.IsThrowable] InvalidPathException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn InvalidPathException::input(Self) -> String?
+pub fn InvalidPathException::localized_message(Self) -> String?
+pub fn InvalidPathException::message(Self) -> String?
+pub fn InvalidPathException::new(String, String) -> Self
+pub fn InvalidPathException::new_int(String, String, Int32) -> Self
+pub fn InvalidPathException::not_equal(Self, Self) -> Bool
+pub fn InvalidPathException::output(Self, &Logger) -> Unit
+pub fn InvalidPathException::print_stack_trace(Self) -> Unit
+pub fn InvalidPathException::reason(Self) -> String?
+pub fn InvalidPathException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn InvalidPathException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn InvalidPathException::static_class_name() -> Bytes?
+pub fn InvalidPathException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn InvalidPathException::tap(Self, (Self) -> Unit) -> Self
+pub fn InvalidPathException::to_repr(Self) -> @debug.Repr
+pub fn InvalidPathException::to_string(Self) -> String
+pub fn InvalidPathException::to_string_(Self) -> String
+pub impl Eq for InvalidPathException
+pub impl Hash for InvalidPathException
+pub impl Show for InvalidPathException
+pub impl @debug.Debug for InvalidPathException
+pub impl @JavaIo.IsSerializable for InvalidPathException
+pub impl @JavaLang.IsException for InvalidPathException
+pub impl @JavaLang.IsIllegalArgumentException for InvalidPathException
+pub impl @JavaLang.IsObject for InvalidPathException
+pub impl @JavaLang.IsRuntimeException for InvalidPathException
+pub impl @JavaLang.IsThrowable for InvalidPathException
+pub impl IsInvalidPathException for InvalidPathException
+pub impl @JniRuntime.JavaObject for InvalidPathException
+
+pub struct LinkOption(@JniRuntime.JObject)
+pub fn LinkOption::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn LinkOption::as_copy_option(Self) -> CopyOption
+pub fn LinkOption::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn LinkOption::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LinkOption::as_link_option(Self) -> Self
+pub fn LinkOption::as_object(Self) -> @JavaLang.Object
+pub fn LinkOption::as_open_option(Self) -> OpenOption
+pub fn LinkOption::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] LinkOption::cast(T) -> Self?
+pub fn LinkOption::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsLinkOption] LinkOption::compare_to(Self, T) -> Int32
+pub fn LinkOption::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn LinkOption::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] LinkOption::equals(Self, T?) -> Bool
+pub fn LinkOption::finalize(Self) -> Unit
+pub fn LinkOption::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LinkOption::get_nofollow_links() -> Self
+pub fn LinkOption::hash(Self) -> Int32
+pub fn LinkOption::hash_code(Self) -> Int32
+pub fn LinkOption::hash_combine(Self, Hasher) -> Unit
+pub fn LinkOption::name(Self) -> String
+pub fn LinkOption::not_equal(Self, Self) -> Bool
+pub fn LinkOption::ordinal(Self) -> Int32
+pub fn LinkOption::output(Self, &Logger) -> Unit
+pub fn LinkOption::static_class_name() -> Bytes?
+pub fn LinkOption::tap(Self, (Self) -> Unit) -> Self
+pub fn LinkOption::to_repr(Self) -> @debug.Repr
+pub fn LinkOption::to_string(Self) -> String
+pub fn LinkOption::to_string_(Self) -> String
+pub fn LinkOption::value_of(String) -> Self?
+pub fn LinkOption::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for LinkOption
+pub impl Hash for LinkOption
+pub impl Show for LinkOption
+pub impl @debug.Debug for LinkOption
+pub impl @JavaIo.IsSerializable for LinkOption
+pub impl @JavaLang.IsComparable for LinkOption
+pub impl @JavaLang.IsEnum for LinkOption
+pub impl @JavaLang.IsObject for LinkOption
+pub impl IsCopyOption for LinkOption
+pub impl IsLinkOption for LinkOption
+pub impl IsOpenOption for LinkOption
+pub impl @JniRuntime.JavaObject for LinkOption
+
+pub struct LinkPermission(@JniRuntime.JObject)
+pub fn LinkPermission::actions(Self) -> String?
+pub fn LinkPermission::as_basic_permission(Self) -> @JavaSecurity.BasicPermission
+pub fn LinkPermission::as_guard(Self) -> @JavaSecurity.Guard
+pub fn LinkPermission::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LinkPermission::as_link_permission(Self) -> Self
+pub fn LinkPermission::as_object(Self) -> @JavaLang.Object
+pub fn LinkPermission::as_permission(Self) -> @JavaSecurity.Permission
+pub fn LinkPermission::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] LinkPermission::cast(T) -> Self?
+pub fn LinkPermission::equal(Self, Self) -> Bool
+pub fn LinkPermission::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LinkPermission::hash(Self) -> Int32
+pub fn LinkPermission::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaSecurity.IsPermission] LinkPermission::implies(Self, T) -> Bool
+pub fn LinkPermission::name(Self) -> String?
+pub fn LinkPermission::new(String) -> Self
+pub fn LinkPermission::new_permission_collection(Self) -> @JavaSecurity.PermissionCollection?
+pub fn LinkPermission::new_string(String, String) -> Self
+pub fn LinkPermission::not_equal(Self, Self) -> Bool
+pub fn LinkPermission::output(Self, &Logger) -> Unit
+pub fn LinkPermission::static_class_name() -> Bytes?
+pub fn LinkPermission::tap(Self, (Self) -> Unit) -> Self
+pub fn LinkPermission::to_repr(Self) -> @debug.Repr
+pub fn LinkPermission::to_string(Self) -> String
+pub impl Eq for LinkPermission
+pub impl Hash for LinkPermission
+pub impl Show for LinkPermission
+pub impl @debug.Debug for LinkPermission
+pub impl @JavaIo.IsSerializable for LinkPermission
+pub impl @JavaLang.IsObject for LinkPermission
+pub impl IsLinkPermission for LinkPermission
+pub impl @JavaSecurity.IsBasicPermission for LinkPermission
+pub impl @JavaSecurity.IsGuard for LinkPermission
+pub impl @JavaSecurity.IsPermission for LinkPermission
+pub impl @JniRuntime.JavaObject for LinkPermission
+
+pub struct NoSuchFileException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] NoSuchFileException::add_suppressed(Self, T) -> Unit
+pub fn NoSuchFileException::as_exception(Self) -> @JavaLang.Exception
+pub fn NoSuchFileException::as_file_system_exception(Self) -> FileSystemException
+pub fn NoSuchFileException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn NoSuchFileException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NoSuchFileException::as_no_such_file_exception(Self) -> Self
+pub fn NoSuchFileException::as_object(Self) -> @JavaLang.Object
+pub fn NoSuchFileException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn NoSuchFileException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] NoSuchFileException::cast(T) -> Self?
+pub fn NoSuchFileException::cause(Self) -> @JavaLang.Throwable?
+pub fn NoSuchFileException::equal(Self, Self) -> Bool
+pub fn NoSuchFileException::file(Self) -> String?
+pub fn NoSuchFileException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn NoSuchFileException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NoSuchFileException::hash(Self) -> Int32
+pub fn NoSuchFileException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] NoSuchFileException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn NoSuchFileException::localized_message(Self) -> String?
+pub fn NoSuchFileException::message(Self) -> String?
+pub fn NoSuchFileException::new(String) -> Self
+pub fn NoSuchFileException::new_string_string(String, String, String) -> Self
+pub fn NoSuchFileException::not_equal(Self, Self) -> Bool
+pub fn NoSuchFileException::other_file(Self) -> String?
+pub fn NoSuchFileException::output(Self, &Logger) -> Unit
+pub fn NoSuchFileException::print_stack_trace(Self) -> Unit
+pub fn NoSuchFileException::reason(Self) -> String?
+pub fn NoSuchFileException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn NoSuchFileException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn NoSuchFileException::static_class_name() -> Bytes?
+pub fn NoSuchFileException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn NoSuchFileException::tap(Self, (Self) -> Unit) -> Self
+pub fn NoSuchFileException::to_repr(Self) -> @debug.Repr
+pub fn NoSuchFileException::to_string(Self) -> String
+pub fn NoSuchFileException::to_string_(Self) -> String
+pub impl Eq for NoSuchFileException
+pub impl Hash for NoSuchFileException
+pub impl Show for NoSuchFileException
+pub impl @debug.Debug for NoSuchFileException
+pub impl @JavaIo.IsIOException for NoSuchFileException
+pub impl @JavaIo.IsSerializable for NoSuchFileException
+pub impl @JavaLang.IsException for NoSuchFileException
+pub impl @JavaLang.IsObject for NoSuchFileException
+pub impl @JavaLang.IsThrowable for NoSuchFileException
+pub impl IsFileSystemException for NoSuchFileException
+pub impl IsNoSuchFileException for NoSuchFileException
+pub impl @JniRuntime.JavaObject for NoSuchFileException
+
+pub struct NotDirectoryException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] NotDirectoryException::add_suppressed(Self, T) -> Unit
+pub fn NotDirectoryException::as_exception(Self) -> @JavaLang.Exception
+pub fn NotDirectoryException::as_file_system_exception(Self) -> FileSystemException
+pub fn NotDirectoryException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn NotDirectoryException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NotDirectoryException::as_not_directory_exception(Self) -> Self
+pub fn NotDirectoryException::as_object(Self) -> @JavaLang.Object
+pub fn NotDirectoryException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn NotDirectoryException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] NotDirectoryException::cast(T) -> Self?
+pub fn NotDirectoryException::cause(Self) -> @JavaLang.Throwable?
+pub fn NotDirectoryException::equal(Self, Self) -> Bool
+pub fn NotDirectoryException::file(Self) -> String?
+pub fn NotDirectoryException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn NotDirectoryException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NotDirectoryException::hash(Self) -> Int32
+pub fn NotDirectoryException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] NotDirectoryException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn NotDirectoryException::localized_message(Self) -> String?
+pub fn NotDirectoryException::message(Self) -> String?
+pub fn NotDirectoryException::new(String) -> Self
+pub fn NotDirectoryException::not_equal(Self, Self) -> Bool
+pub fn NotDirectoryException::other_file(Self) -> String?
+pub fn NotDirectoryException::output(Self, &Logger) -> Unit
+pub fn NotDirectoryException::print_stack_trace(Self) -> Unit
+pub fn NotDirectoryException::reason(Self) -> String?
+pub fn NotDirectoryException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn NotDirectoryException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn NotDirectoryException::static_class_name() -> Bytes?
+pub fn NotDirectoryException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn NotDirectoryException::tap(Self, (Self) -> Unit) -> Self
+pub fn NotDirectoryException::to_repr(Self) -> @debug.Repr
+pub fn NotDirectoryException::to_string(Self) -> String
+pub fn NotDirectoryException::to_string_(Self) -> String
+pub impl Eq for NotDirectoryException
+pub impl Hash for NotDirectoryException
+pub impl Show for NotDirectoryException
+pub impl @debug.Debug for NotDirectoryException
+pub impl @JavaIo.IsIOException for NotDirectoryException
+pub impl @JavaIo.IsSerializable for NotDirectoryException
+pub impl @JavaLang.IsException for NotDirectoryException
+pub impl @JavaLang.IsObject for NotDirectoryException
+pub impl @JavaLang.IsThrowable for NotDirectoryException
+pub impl IsFileSystemException for NotDirectoryException
+pub impl IsNotDirectoryException for NotDirectoryException
+pub impl @JniRuntime.JavaObject for NotDirectoryException
+
+pub struct NotLinkException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] NotLinkException::add_suppressed(Self, T) -> Unit
+pub fn NotLinkException::as_exception(Self) -> @JavaLang.Exception
+pub fn NotLinkException::as_file_system_exception(Self) -> FileSystemException
+pub fn NotLinkException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn NotLinkException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NotLinkException::as_not_link_exception(Self) -> Self
+pub fn NotLinkException::as_object(Self) -> @JavaLang.Object
+pub fn NotLinkException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn NotLinkException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] NotLinkException::cast(T) -> Self?
+pub fn NotLinkException::cause(Self) -> @JavaLang.Throwable?
+pub fn NotLinkException::equal(Self, Self) -> Bool
+pub fn NotLinkException::file(Self) -> String?
+pub fn NotLinkException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn NotLinkException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NotLinkException::hash(Self) -> Int32
+pub fn NotLinkException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] NotLinkException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn NotLinkException::localized_message(Self) -> String?
+pub fn NotLinkException::message(Self) -> String?
+pub fn NotLinkException::new(String) -> Self
+pub fn NotLinkException::new_string_string(String, String, String) -> Self
+pub fn NotLinkException::not_equal(Self, Self) -> Bool
+pub fn NotLinkException::other_file(Self) -> String?
+pub fn NotLinkException::output(Self, &Logger) -> Unit
+pub fn NotLinkException::print_stack_trace(Self) -> Unit
+pub fn NotLinkException::reason(Self) -> String?
+pub fn NotLinkException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn NotLinkException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn NotLinkException::static_class_name() -> Bytes?
+pub fn NotLinkException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn NotLinkException::tap(Self, (Self) -> Unit) -> Self
+pub fn NotLinkException::to_repr(Self) -> @debug.Repr
+pub fn NotLinkException::to_string(Self) -> String
+pub fn NotLinkException::to_string_(Self) -> String
+pub impl Eq for NotLinkException
+pub impl Hash for NotLinkException
+pub impl Show for NotLinkException
+pub impl @debug.Debug for NotLinkException
+pub impl @JavaIo.IsIOException for NotLinkException
+pub impl @JavaIo.IsSerializable for NotLinkException
+pub impl @JavaLang.IsException for NotLinkException
+pub impl @JavaLang.IsObject for NotLinkException
+pub impl @JavaLang.IsThrowable for NotLinkException
+pub impl IsFileSystemException for NotLinkException
+pub impl IsNotLinkException for NotLinkException
+pub impl @JniRuntime.JavaObject for NotLinkException
+
+pub struct OpenOption(@JniRuntime.JObject)
+pub fn OpenOption::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OpenOption::as_object(Self) -> @JavaLang.Object
+pub fn OpenOption::as_open_option(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] OpenOption::cast(T) -> Self?
+pub fn OpenOption::equal(Self, Self) -> Bool
+pub fn OpenOption::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OpenOption::hash(Self) -> Int32
+pub fn OpenOption::hash_combine(Self, Hasher) -> Unit
+pub fn OpenOption::not_equal(Self, Self) -> Bool
+pub fn OpenOption::output(Self, &Logger) -> Unit
+pub fn OpenOption::static_class_name() -> Bytes?
+pub fn OpenOption::tap(Self, (Self) -> Unit) -> Self
+pub fn OpenOption::to_repr(Self) -> @debug.Repr
+pub fn OpenOption::to_string(Self) -> String
+pub impl Eq for OpenOption
+pub impl Hash for OpenOption
+pub impl Show for OpenOption
+pub impl @debug.Debug for OpenOption
+pub impl @JavaLang.IsObject for OpenOption
+pub impl IsOpenOption for OpenOption
+pub impl @JniRuntime.JavaObject for OpenOption
+
+pub struct Path(@JniRuntime.JObject)
+pub fn Path::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn Path::as_iterable(Self) -> @JavaLang.Iterable[@JniRuntime.JObject]
+pub fn Path::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Path::as_object(Self) -> @JavaLang.Object
+pub fn Path::as_path(Self) -> Self
+pub fn Path::as_watchable(Self) -> Watchable
+pub fn[T : @JniRuntime.JavaObject] Path::cast(T) -> Self?
+pub fn[T : IsPath] Path::compare_to(Self, T) -> Int32
+pub fn Path::ends_with(Self, String) -> Bool
+pub fn[T : IsPath] Path::ends_with_path(Self, T) -> Bool
+pub fn Path::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Path::equals(Self, T) -> Bool
+pub fn Path::file_name(Self) -> Self?
+pub fn Path::file_system(Self) -> FileSystem?
+pub fn[T : @JavaUtilFunction.IsConsumer] Path::for_each(Self, T) -> Unit
+pub fn Path::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Path::from_string(String) -> Self raise @JniRuntime.JniError
+pub fn Path::get_name(Self, Int32) -> Self?
+pub fn Path::hash(Self) -> Int32
+pub fn Path::hash_code(Self) -> Int32
+pub fn Path::hash_combine(Self, Hasher) -> Unit
+pub fn Path::is_absolute(Self) -> Bool
+pub fn Path::iter(Self) -> Iter[Self?]
+pub fn Path::iterator(Self) -> @JavaUtil.Iterator[Self]?
+pub fn Path::name_count(Self) -> Int32
+pub fn Path::normalize(Self) -> Self?
+pub fn Path::not_equal(Self, Self) -> Bool
+pub fn[T : @JavaNet.IsURI] Path::of(T) -> Self raise @JniRuntime.JniError
+pub fn Path::of_available() -> Bool
+pub fn Path::of_string_array_string(String, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Self raise @JniRuntime.JniError
+pub fn Path::of_string_array_string_available() -> Bool
+pub fn Path::output(Self, &Logger) -> Unit
+pub fn Path::parent(Self) -> Self?
+pub fn[T : IsWatchService] Path::register(Self, T, @JniRuntime.JObjectArray[WatchEvent_Kind[@JniRuntime.JObject]]) -> WatchKey? raise @JniRuntime.JniError
+pub fn[T : IsWatchService] Path::register_array_modifier(Self, T, @JniRuntime.JObjectArray[WatchEvent_Kind[@JniRuntime.JObject]], @JniRuntime.JObjectArray[WatchEvent_Modifier]) -> WatchKey? raise @JniRuntime.JniError
+pub fn[T : IsPath] Path::relativize(Self, T) -> Self?
+pub fn Path::resolve(Self, String) -> Self?
+pub fn[T : IsPath] Path::resolve_path(Self, T) -> Self?
+pub fn Path::resolve_sibling(Self, String) -> Self?
+pub fn[T : IsPath] Path::resolve_sibling_path(Self, T) -> Self?
+pub fn Path::root(Self) -> Self?
+pub fn Path::starts_with(Self, String) -> Bool
+pub fn[T : IsPath] Path::starts_with_path(Self, T) -> Bool
+pub fn Path::static_class_name() -> Bytes?
+pub fn Path::subpath(Self, Int32, Int32) -> Self?
+pub fn Path::tap(Self, (Self) -> Unit) -> Self
+pub fn Path::to_absolute_path(Self) -> Self?
+pub fn Path::to_file(Self) -> @JavaIo.File?
+pub fn Path::to_real_path(Self, @JniRuntime.JObjectArray[LinkOption]) -> Self? raise @JniRuntime.JniError
+pub fn Path::to_repr(Self) -> @debug.Repr
+pub fn Path::to_string(Self) -> String
+pub fn Path::to_string_(Self) -> String?
+pub fn Path::to_uri(Self) -> @JavaNet.URI?
+pub impl Eq for Path
+pub impl Hash for Path
+pub impl Show for Path
+pub impl @debug.Debug for Path
+pub impl @JavaLang.IsComparable for Path
+pub impl @JavaLang.IsIterable for Path
+pub impl @JavaLang.IsObject for Path
+pub impl IsPath for Path
+pub impl IsWatchable for Path
+pub impl @JniRuntime.JavaObject for Path
+
+pub struct PathMatcher(@JniRuntime.JObject)
+pub fn PathMatcher::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PathMatcher::as_object(Self) -> @JavaLang.Object
+pub fn PathMatcher::as_path_matcher(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PathMatcher::cast(T) -> Self?
+pub fn PathMatcher::equal(Self, Self) -> Bool
+pub fn PathMatcher::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PathMatcher::hash(Self) -> Int32
+pub fn PathMatcher::hash_combine(Self, Hasher) -> Unit
+pub fn PathMatcher::implement((Path?) -> Bool raise?) -> Self raise @JniRuntime.JniError
+pub fn[T : IsPath] PathMatcher::matches(Self, T) -> Bool
+pub fn PathMatcher::not_equal(Self, Self) -> Bool
+pub fn PathMatcher::output(Self, &Logger) -> Unit
+pub fn PathMatcher::static_class_name() -> Bytes?
+pub fn PathMatcher::tap(Self, (Self) -> Unit) -> Self
+pub fn PathMatcher::to_repr(Self) -> @debug.Repr
+pub fn PathMatcher::to_string(Self) -> String
+pub impl Eq for PathMatcher
+pub impl Hash for PathMatcher
+pub impl Show for PathMatcher
+pub impl @debug.Debug for PathMatcher
+pub impl @JavaLang.IsObject for PathMatcher
+pub impl IsPathMatcher for PathMatcher
+pub impl @JniRuntime.JavaObject for PathMatcher
+
+pub struct Paths(@JniRuntime.JObject)
+pub fn Paths::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Paths::as_object(Self) -> @JavaLang.Object
+pub fn Paths::as_paths(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Paths::cast(T) -> Self?
+pub fn Paths::equal(Self, Self) -> Bool
+pub fn Paths::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaNet.IsURI] Paths::get(T) -> Path
+pub fn Paths::get_string_array_string(String, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Path
+pub fn Paths::hash(Self) -> Int32
+pub fn Paths::hash_combine(Self, Hasher) -> Unit
+pub fn Paths::not_equal(Self, Self) -> Bool
+pub fn Paths::output(Self, &Logger) -> Unit
+pub fn Paths::static_class_name() -> Bytes?
+pub fn Paths::tap(Self, (Self) -> Unit) -> Self
+pub fn Paths::to_repr(Self) -> @debug.Repr
+pub fn Paths::to_string(Self) -> String
+pub impl Eq for Paths
+pub impl Hash for Paths
+pub impl Show for Paths
+pub impl @debug.Debug for Paths
+pub impl @JavaLang.IsObject for Paths
+pub impl IsPaths for Paths
+pub impl @JniRuntime.JavaObject for Paths
+
+pub struct ProviderMismatchException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] ProviderMismatchException::add_suppressed(Self, T) -> Unit
+pub fn ProviderMismatchException::as_exception(Self) -> @JavaLang.Exception
+pub fn ProviderMismatchException::as_illegal_argument_exception(Self) -> @JavaLang.IllegalArgumentException
+pub fn ProviderMismatchException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ProviderMismatchException::as_object(Self) -> @JavaLang.Object
+pub fn ProviderMismatchException::as_provider_mismatch_exception(Self) -> Self
+pub fn ProviderMismatchException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn ProviderMismatchException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn ProviderMismatchException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] ProviderMismatchException::cast(T) -> Self?
+pub fn ProviderMismatchException::cause(Self) -> @JavaLang.Throwable?
+pub fn ProviderMismatchException::equal(Self, Self) -> Bool
+pub fn ProviderMismatchException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn ProviderMismatchException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ProviderMismatchException::hash(Self) -> Int32
+pub fn ProviderMismatchException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] ProviderMismatchException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn ProviderMismatchException::localized_message(Self) -> String?
+pub fn ProviderMismatchException::message(Self) -> String?
+pub fn ProviderMismatchException::new() -> Self
+pub fn ProviderMismatchException::new_string(String) -> Self
+pub fn ProviderMismatchException::not_equal(Self, Self) -> Bool
+pub fn ProviderMismatchException::output(Self, &Logger) -> Unit
+pub fn ProviderMismatchException::print_stack_trace(Self) -> Unit
+pub fn ProviderMismatchException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn ProviderMismatchException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn ProviderMismatchException::static_class_name() -> Bytes?
+pub fn ProviderMismatchException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn ProviderMismatchException::tap(Self, (Self) -> Unit) -> Self
+pub fn ProviderMismatchException::to_repr(Self) -> @debug.Repr
+pub fn ProviderMismatchException::to_string(Self) -> String
+pub fn ProviderMismatchException::to_string_(Self) -> String
+pub impl Eq for ProviderMismatchException
+pub impl Hash for ProviderMismatchException
+pub impl Show for ProviderMismatchException
+pub impl @debug.Debug for ProviderMismatchException
+pub impl @JavaIo.IsSerializable for ProviderMismatchException
+pub impl @JavaLang.IsException for ProviderMismatchException
+pub impl @JavaLang.IsIllegalArgumentException for ProviderMismatchException
+pub impl @JavaLang.IsObject for ProviderMismatchException
+pub impl @JavaLang.IsRuntimeException for ProviderMismatchException
+pub impl @JavaLang.IsThrowable for ProviderMismatchException
+pub impl IsProviderMismatchException for ProviderMismatchException
+pub impl @JniRuntime.JavaObject for ProviderMismatchException
+
+pub struct ProviderNotFoundException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] ProviderNotFoundException::add_suppressed(Self, T) -> Unit
+pub fn ProviderNotFoundException::as_exception(Self) -> @JavaLang.Exception
+pub fn ProviderNotFoundException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ProviderNotFoundException::as_object(Self) -> @JavaLang.Object
+pub fn ProviderNotFoundException::as_provider_not_found_exception(Self) -> Self
+pub fn ProviderNotFoundException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn ProviderNotFoundException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn ProviderNotFoundException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] ProviderNotFoundException::cast(T) -> Self?
+pub fn ProviderNotFoundException::cause(Self) -> @JavaLang.Throwable?
+pub fn ProviderNotFoundException::equal(Self, Self) -> Bool
+pub fn ProviderNotFoundException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn ProviderNotFoundException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ProviderNotFoundException::hash(Self) -> Int32
+pub fn ProviderNotFoundException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] ProviderNotFoundException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn ProviderNotFoundException::localized_message(Self) -> String?
+pub fn ProviderNotFoundException::message(Self) -> String?
+pub fn ProviderNotFoundException::new() -> Self
+pub fn ProviderNotFoundException::new_string(String) -> Self
+pub fn ProviderNotFoundException::not_equal(Self, Self) -> Bool
+pub fn ProviderNotFoundException::output(Self, &Logger) -> Unit
+pub fn ProviderNotFoundException::print_stack_trace(Self) -> Unit
+pub fn ProviderNotFoundException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn ProviderNotFoundException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn ProviderNotFoundException::static_class_name() -> Bytes?
+pub fn ProviderNotFoundException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn ProviderNotFoundException::tap(Self, (Self) -> Unit) -> Self
+pub fn ProviderNotFoundException::to_repr(Self) -> @debug.Repr
+pub fn ProviderNotFoundException::to_string(Self) -> String
+pub fn ProviderNotFoundException::to_string_(Self) -> String
+pub impl Eq for ProviderNotFoundException
+pub impl Hash for ProviderNotFoundException
+pub impl Show for ProviderNotFoundException
+pub impl @debug.Debug for ProviderNotFoundException
+pub impl @JavaIo.IsSerializable for ProviderNotFoundException
+pub impl @JavaLang.IsException for ProviderNotFoundException
+pub impl @JavaLang.IsObject for ProviderNotFoundException
+pub impl @JavaLang.IsRuntimeException for ProviderNotFoundException
+pub impl @JavaLang.IsThrowable for ProviderNotFoundException
+pub impl IsProviderNotFoundException for ProviderNotFoundException
+pub impl @JniRuntime.JavaObject for ProviderNotFoundException
+
+pub struct ReadOnlyFileSystemException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] ReadOnlyFileSystemException::add_suppressed(Self, T) -> Unit
+pub fn ReadOnlyFileSystemException::as_exception(Self) -> @JavaLang.Exception
+pub fn ReadOnlyFileSystemException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ReadOnlyFileSystemException::as_object(Self) -> @JavaLang.Object
+pub fn ReadOnlyFileSystemException::as_read_only_file_system_exception(Self) -> Self
+pub fn ReadOnlyFileSystemException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn ReadOnlyFileSystemException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn ReadOnlyFileSystemException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn ReadOnlyFileSystemException::as_unsupported_operation_exception(Self) -> @JavaLang.UnsupportedOperationException
+pub fn[T : @JniRuntime.JavaObject] ReadOnlyFileSystemException::cast(T) -> Self?
+pub fn ReadOnlyFileSystemException::cause(Self) -> @JavaLang.Throwable?
+pub fn ReadOnlyFileSystemException::equal(Self, Self) -> Bool
+pub fn ReadOnlyFileSystemException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn ReadOnlyFileSystemException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ReadOnlyFileSystemException::hash(Self) -> Int32
+pub fn ReadOnlyFileSystemException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] ReadOnlyFileSystemException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn ReadOnlyFileSystemException::localized_message(Self) -> String?
+pub fn ReadOnlyFileSystemException::message(Self) -> String?
+pub fn ReadOnlyFileSystemException::new() -> Self
+pub fn ReadOnlyFileSystemException::not_equal(Self, Self) -> Bool
+pub fn ReadOnlyFileSystemException::output(Self, &Logger) -> Unit
+pub fn ReadOnlyFileSystemException::print_stack_trace(Self) -> Unit
+pub fn ReadOnlyFileSystemException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn ReadOnlyFileSystemException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn ReadOnlyFileSystemException::static_class_name() -> Bytes?
+pub fn ReadOnlyFileSystemException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn ReadOnlyFileSystemException::tap(Self, (Self) -> Unit) -> Self
+pub fn ReadOnlyFileSystemException::to_repr(Self) -> @debug.Repr
+pub fn ReadOnlyFileSystemException::to_string(Self) -> String
+pub fn ReadOnlyFileSystemException::to_string_(Self) -> String
+pub impl Eq for ReadOnlyFileSystemException
+pub impl Hash for ReadOnlyFileSystemException
+pub impl Show for ReadOnlyFileSystemException
+pub impl @debug.Debug for ReadOnlyFileSystemException
+pub impl @JavaIo.IsSerializable for ReadOnlyFileSystemException
+pub impl @JavaLang.IsException for ReadOnlyFileSystemException
+pub impl @JavaLang.IsObject for ReadOnlyFileSystemException
+pub impl @JavaLang.IsRuntimeException for ReadOnlyFileSystemException
+pub impl @JavaLang.IsThrowable for ReadOnlyFileSystemException
+pub impl @JavaLang.IsUnsupportedOperationException for ReadOnlyFileSystemException
+pub impl IsReadOnlyFileSystemException for ReadOnlyFileSystemException
+pub impl @JniRuntime.JavaObject for ReadOnlyFileSystemException
+
+pub struct SecureDirectoryStream[T](@JniRuntime.JObject)
+pub fn[T] SecureDirectoryStream::as_auto_closeable(Self[T]) -> @JavaLang.AutoCloseable
+pub fn[T] SecureDirectoryStream::as_closeable(Self[T]) -> @JavaIo.Closeable
+pub fn[T] SecureDirectoryStream::as_directory_stream(Self[T]) -> DirectoryStream[@JniRuntime.JObject]
+pub fn[T] SecureDirectoryStream::as_iterable(Self[T]) -> @JavaLang.Iterable[@JniRuntime.JObject]
+pub fn[T] SecureDirectoryStream::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] SecureDirectoryStream::as_object(Self[T]) -> @JavaLang.Object
+pub fn[T] SecureDirectoryStream::as_secure_directory_stream(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[W : @JniRuntime.JavaObject, T] SecureDirectoryStream::cast(W) -> Self[T]?
+pub fn[T] SecureDirectoryStream::close(Self[T]) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] SecureDirectoryStream::delete_directory(Self[T], T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] SecureDirectoryStream::delete_file(Self[T], T) -> Unit raise @JniRuntime.JniError
+pub fn[T] SecureDirectoryStream::equal(Self[T], Self[T]) -> Bool
+pub fn[T, W : @JavaUtilFunction.IsConsumer] SecureDirectoryStream::for_each(Self[T], W) -> Unit
+pub fn[T] SecureDirectoryStream::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T, V : @JniRuntime.JavaObject] SecureDirectoryStream::get_file_attribute_view(Self[T], @JavaLang.Class[V]) -> V?
+pub fn[T : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] SecureDirectoryStream::get_file_attribute_view_object_class_array_link_option(Self[T], T, @JavaLang.Class[V], @JniRuntime.JObjectArray[LinkOption]) -> V?
+pub fn[T] SecureDirectoryStream::hash(Self[T]) -> Int32
+pub fn[T] SecureDirectoryStream::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T : @JniRuntime.JavaObject] SecureDirectoryStream::iter(Self[T]) -> Iter[T?]
+pub fn[T] SecureDirectoryStream::iterator(Self[T]) -> @JavaUtil.Iterator[T]?
+pub fn[T : @JniRuntime.JavaObject, W : IsSecureDirectoryStream] SecureDirectoryStream::move_(Self[T], T, W, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject, W : @JavaUtil.IsSet] SecureDirectoryStream::new_byte_channel(Self[T], T, W, @JniRuntime.JObjectArray[@JavaNioFileAttribute.FileAttribute[@JniRuntime.JObject]]) -> @JavaNioChannels.SeekableByteChannel? raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] SecureDirectoryStream::new_directory_stream(Self[T], T, @JniRuntime.JObjectArray[LinkOption]) -> Self[T]? raise @JniRuntime.JniError
+pub fn[T] SecureDirectoryStream::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] SecureDirectoryStream::output(Self[T], &Logger) -> Unit
+pub fn[T] SecureDirectoryStream::static_class_name() -> Bytes?
+pub fn[T] SecureDirectoryStream::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] SecureDirectoryStream::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] SecureDirectoryStream::to_string(Self[T]) -> String
+pub impl[T] Eq for SecureDirectoryStream[T]
+pub impl[T] Hash for SecureDirectoryStream[T]
+pub impl[T] Show for SecureDirectoryStream[T]
+pub impl[T] @debug.Debug for SecureDirectoryStream[T]
+pub impl[T] @JavaIo.IsCloseable for SecureDirectoryStream[T]
+pub impl[T] @JavaLang.IsAutoCloseable for SecureDirectoryStream[T]
+pub impl[T] @JavaLang.IsIterable for SecureDirectoryStream[T]
+pub impl[T] @JavaLang.IsObject for SecureDirectoryStream[T]
+pub impl[T] IsDirectoryStream for SecureDirectoryStream[T]
+pub impl[T] IsSecureDirectoryStream for SecureDirectoryStream[T]
+pub impl[T] @JniRuntime.JavaObject for SecureDirectoryStream[T]
+
+pub struct SimpleFileVisitor[T](@JniRuntime.JObject)
+pub fn[T] SimpleFileVisitor::as_file_visitor(Self[T]) -> FileVisitor[@JniRuntime.JObject]
+pub fn[T] SimpleFileVisitor::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] SimpleFileVisitor::as_object(Self[T]) -> @JavaLang.Object
+pub fn[T] SimpleFileVisitor::as_simple_file_visitor(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[W : @JniRuntime.JavaObject, T] SimpleFileVisitor::cast(W) -> Self[T]?
+pub fn[T] SimpleFileVisitor::equal(Self[T], Self[T]) -> Bool
+pub fn[T] SimpleFileVisitor::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] SimpleFileVisitor::hash(Self[T]) -> Int32
+pub fn[T] SimpleFileVisitor::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] SimpleFileVisitor::new() -> Self[T]
+pub fn[T] SimpleFileVisitor::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] SimpleFileVisitor::output(Self[T], &Logger) -> Unit
+pub fn[T : @JniRuntime.JavaObject, W : @JavaIo.IsIOException] SimpleFileVisitor::post_visit_directory(Self[T], T, W) -> FileVisitResult? raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject, W : @JavaNioFileAttribute.IsBasicFileAttributes] SimpleFileVisitor::pre_visit_directory(Self[T], T, W) -> FileVisitResult? raise @JniRuntime.JniError
+pub fn[T] SimpleFileVisitor::static_class_name() -> Bytes?
+pub fn[T] SimpleFileVisitor::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] SimpleFileVisitor::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] SimpleFileVisitor::to_string(Self[T]) -> String
+pub fn[T : @JniRuntime.JavaObject, W : @JavaNioFileAttribute.IsBasicFileAttributes] SimpleFileVisitor::visit_file(Self[T], T, W) -> FileVisitResult? raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject, W : @JavaIo.IsIOException] SimpleFileVisitor::visit_file_failed(Self[T], T, W) -> FileVisitResult? raise @JniRuntime.JniError
+pub impl[T] Eq for SimpleFileVisitor[T]
+pub impl[T] Hash for SimpleFileVisitor[T]
+pub impl[T] Show for SimpleFileVisitor[T]
+pub impl[T] @debug.Debug for SimpleFileVisitor[T]
+pub impl[T] @JavaLang.IsObject for SimpleFileVisitor[T]
+pub impl[T] IsFileVisitor for SimpleFileVisitor[T]
+pub impl[T] IsSimpleFileVisitor for SimpleFileVisitor[T]
+pub impl[T] @JniRuntime.JavaObject for SimpleFileVisitor[T]
+
+pub struct StandardCopyOption(@JniRuntime.JObject)
+pub fn StandardCopyOption::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn StandardCopyOption::as_copy_option(Self) -> CopyOption
+pub fn StandardCopyOption::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn StandardCopyOption::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StandardCopyOption::as_object(Self) -> @JavaLang.Object
+pub fn StandardCopyOption::as_serializable(Self) -> @JavaIo.Serializable
+pub fn StandardCopyOption::as_standard_copy_option(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] StandardCopyOption::cast(T) -> Self?
+pub fn StandardCopyOption::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsStandardCopyOption] StandardCopyOption::compare_to(Self, T) -> Int32
+pub fn StandardCopyOption::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn StandardCopyOption::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] StandardCopyOption::equals(Self, T?) -> Bool
+pub fn StandardCopyOption::finalize(Self) -> Unit
+pub fn StandardCopyOption::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StandardCopyOption::get_atomic_move() -> Self
+pub fn StandardCopyOption::get_copy_attributes() -> Self
+pub fn StandardCopyOption::get_replace_existing() -> Self
+pub fn StandardCopyOption::hash(Self) -> Int32
+pub fn StandardCopyOption::hash_code(Self) -> Int32
+pub fn StandardCopyOption::hash_combine(Self, Hasher) -> Unit
+pub fn StandardCopyOption::name(Self) -> String
+pub fn StandardCopyOption::not_equal(Self, Self) -> Bool
+pub fn StandardCopyOption::ordinal(Self) -> Int32
+pub fn StandardCopyOption::output(Self, &Logger) -> Unit
+pub fn StandardCopyOption::static_class_name() -> Bytes?
+pub fn StandardCopyOption::tap(Self, (Self) -> Unit) -> Self
+pub fn StandardCopyOption::to_repr(Self) -> @debug.Repr
+pub fn StandardCopyOption::to_string(Self) -> String
+pub fn StandardCopyOption::to_string_(Self) -> String
+pub fn StandardCopyOption::value_of(String) -> Self?
+pub fn StandardCopyOption::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for StandardCopyOption
+pub impl Hash for StandardCopyOption
+pub impl Show for StandardCopyOption
+pub impl @debug.Debug for StandardCopyOption
+pub impl @JavaIo.IsSerializable for StandardCopyOption
+pub impl @JavaLang.IsComparable for StandardCopyOption
+pub impl @JavaLang.IsEnum for StandardCopyOption
+pub impl @JavaLang.IsObject for StandardCopyOption
+pub impl IsCopyOption for StandardCopyOption
+pub impl IsStandardCopyOption for StandardCopyOption
+pub impl @JniRuntime.JavaObject for StandardCopyOption
+
+pub struct StandardOpenOption(@JniRuntime.JObject)
+pub fn StandardOpenOption::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn StandardOpenOption::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn StandardOpenOption::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StandardOpenOption::as_object(Self) -> @JavaLang.Object
+pub fn StandardOpenOption::as_open_option(Self) -> OpenOption
+pub fn StandardOpenOption::as_serializable(Self) -> @JavaIo.Serializable
+pub fn StandardOpenOption::as_standard_open_option(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] StandardOpenOption::cast(T) -> Self?
+pub fn StandardOpenOption::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsStandardOpenOption] StandardOpenOption::compare_to(Self, T) -> Int32
+pub fn StandardOpenOption::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn StandardOpenOption::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] StandardOpenOption::equals(Self, T?) -> Bool
+pub fn StandardOpenOption::finalize(Self) -> Unit
+pub fn StandardOpenOption::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StandardOpenOption::get_append() -> Self
+pub fn StandardOpenOption::get_create() -> Self
+pub fn StandardOpenOption::get_create_new() -> Self
+pub fn StandardOpenOption::get_delete_on_close() -> Self
+pub fn StandardOpenOption::get_dsync() -> Self
+pub fn StandardOpenOption::get_read() -> Self
+pub fn StandardOpenOption::get_sparse() -> Self
+pub fn StandardOpenOption::get_sync() -> Self
+pub fn StandardOpenOption::get_truncate_existing() -> Self
+pub fn StandardOpenOption::get_write() -> Self
+pub fn StandardOpenOption::hash(Self) -> Int32
+pub fn StandardOpenOption::hash_code(Self) -> Int32
+pub fn StandardOpenOption::hash_combine(Self, Hasher) -> Unit
+pub fn StandardOpenOption::name(Self) -> String
+pub fn StandardOpenOption::not_equal(Self, Self) -> Bool
+pub fn StandardOpenOption::ordinal(Self) -> Int32
+pub fn StandardOpenOption::output(Self, &Logger) -> Unit
+pub fn StandardOpenOption::static_class_name() -> Bytes?
+pub fn StandardOpenOption::tap(Self, (Self) -> Unit) -> Self
+pub fn StandardOpenOption::to_repr(Self) -> @debug.Repr
+pub fn StandardOpenOption::to_string(Self) -> String
+pub fn StandardOpenOption::to_string_(Self) -> String
+pub fn StandardOpenOption::value_of(String) -> Self?
+pub fn StandardOpenOption::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for StandardOpenOption
+pub impl Hash for StandardOpenOption
+pub impl Show for StandardOpenOption
+pub impl @debug.Debug for StandardOpenOption
+pub impl @JavaIo.IsSerializable for StandardOpenOption
+pub impl @JavaLang.IsComparable for StandardOpenOption
+pub impl @JavaLang.IsEnum for StandardOpenOption
+pub impl @JavaLang.IsObject for StandardOpenOption
+pub impl IsOpenOption for StandardOpenOption
+pub impl IsStandardOpenOption for StandardOpenOption
+pub impl @JniRuntime.JavaObject for StandardOpenOption
+
+pub struct StandardWatchEventKinds(@JniRuntime.JObject)
+pub fn StandardWatchEventKinds::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StandardWatchEventKinds::as_object(Self) -> @JavaLang.Object
+pub fn StandardWatchEventKinds::as_standard_watch_event_kinds(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] StandardWatchEventKinds::cast(T) -> Self?
+pub fn StandardWatchEventKinds::equal(Self, Self) -> Bool
+pub fn StandardWatchEventKinds::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StandardWatchEventKinds::get_entry_create() -> WatchEvent_Kind[@JniRuntime.JObject]?
+pub fn StandardWatchEventKinds::get_entry_delete() -> WatchEvent_Kind[@JniRuntime.JObject]?
+pub fn StandardWatchEventKinds::get_entry_modify() -> WatchEvent_Kind[@JniRuntime.JObject]?
+pub fn StandardWatchEventKinds::get_overflow() -> WatchEvent_Kind[@JniRuntime.JObject]?
+pub fn StandardWatchEventKinds::hash(Self) -> Int32
+pub fn StandardWatchEventKinds::hash_combine(Self, Hasher) -> Unit
+pub fn StandardWatchEventKinds::not_equal(Self, Self) -> Bool
+pub fn StandardWatchEventKinds::output(Self, &Logger) -> Unit
+pub fn StandardWatchEventKinds::static_class_name() -> Bytes?
+pub fn StandardWatchEventKinds::tap(Self, (Self) -> Unit) -> Self
+pub fn StandardWatchEventKinds::to_repr(Self) -> @debug.Repr
+pub fn StandardWatchEventKinds::to_string(Self) -> String
+pub impl Eq for StandardWatchEventKinds
+pub impl Hash for StandardWatchEventKinds
+pub impl Show for StandardWatchEventKinds
+pub impl @debug.Debug for StandardWatchEventKinds
+pub impl @JavaLang.IsObject for StandardWatchEventKinds
+pub impl IsStandardWatchEventKinds for StandardWatchEventKinds
+pub impl @JniRuntime.JavaObject for StandardWatchEventKinds
+
+pub struct WatchEvent[T](@JniRuntime.JObject)
+pub fn[T] WatchEvent::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] WatchEvent::as_object(Self[T]) -> @JavaLang.Object
+pub fn[T] WatchEvent::as_watch_event(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[W : @JniRuntime.JavaObject, T] WatchEvent::cast(W) -> Self[T]?
+pub fn[T : @JniRuntime.JavaObject] WatchEvent::context(Self[T]) -> T?
+pub fn[T] WatchEvent::count(Self[T]) -> Int32
+pub fn[T] WatchEvent::equal(Self[T], Self[T]) -> Bool
+pub fn[T] WatchEvent::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] WatchEvent::hash(Self[T]) -> Int32
+pub fn[T] WatchEvent::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] WatchEvent::kind(Self[T]) -> WatchEvent_Kind[T]?
+pub fn[T] WatchEvent::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] WatchEvent::output(Self[T], &Logger) -> Unit
+pub fn[T] WatchEvent::static_class_name() -> Bytes?
+pub fn[T] WatchEvent::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] WatchEvent::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] WatchEvent::to_string(Self[T]) -> String
+pub impl[T] Eq for WatchEvent[T]
+pub impl[T] Hash for WatchEvent[T]
+pub impl[T] Show for WatchEvent[T]
+pub impl[T] @debug.Debug for WatchEvent[T]
+pub impl[T] @JavaLang.IsObject for WatchEvent[T]
+pub impl[T] IsWatchEvent for WatchEvent[T]
+pub impl[T] @JniRuntime.JavaObject for WatchEvent[T]
+
+pub struct WatchEvent_Kind[T](@JniRuntime.JObject)
+pub fn[T] WatchEvent_Kind::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] WatchEvent_Kind::as_object(Self[T]) -> @JavaLang.Object
+pub fn[T] WatchEvent_Kind::as_watch_event_kind(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[W : @JniRuntime.JavaObject, T] WatchEvent_Kind::cast(W) -> Self[T]?
+pub fn[T] WatchEvent_Kind::equal(Self[T], Self[T]) -> Bool
+pub fn[T] WatchEvent_Kind::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] WatchEvent_Kind::hash(Self[T]) -> Int32
+pub fn[T] WatchEvent_Kind::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] WatchEvent_Kind::name(Self[T]) -> String?
+pub fn[T] WatchEvent_Kind::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] WatchEvent_Kind::output(Self[T], &Logger) -> Unit
+pub fn[T] WatchEvent_Kind::static_class_name() -> Bytes?
+pub fn[T] WatchEvent_Kind::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] WatchEvent_Kind::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] WatchEvent_Kind::to_string(Self[T]) -> String
+pub fn[T] WatchEvent_Kind::type_(Self[T]) -> @JavaLang.Class[T]?
+pub impl[T] Eq for WatchEvent_Kind[T]
+pub impl[T] Hash for WatchEvent_Kind[T]
+pub impl[T] Show for WatchEvent_Kind[T]
+pub impl[T] @debug.Debug for WatchEvent_Kind[T]
+pub impl[T] @JavaLang.IsObject for WatchEvent_Kind[T]
+pub impl[T] IsWatchEvent_Kind for WatchEvent_Kind[T]
+pub impl[T] @JniRuntime.JavaObject for WatchEvent_Kind[T]
+
+pub struct WatchEvent_Modifier(@JniRuntime.JObject)
+pub fn WatchEvent_Modifier::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WatchEvent_Modifier::as_object(Self) -> @JavaLang.Object
+pub fn WatchEvent_Modifier::as_watch_event_modifier(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WatchEvent_Modifier::cast(T) -> Self?
+pub fn WatchEvent_Modifier::equal(Self, Self) -> Bool
+pub fn WatchEvent_Modifier::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WatchEvent_Modifier::hash(Self) -> Int32
+pub fn WatchEvent_Modifier::hash_combine(Self, Hasher) -> Unit
+pub fn WatchEvent_Modifier::implement(() -> String? raise?) -> Self raise @JniRuntime.JniError
+pub fn WatchEvent_Modifier::name(Self) -> String?
+pub fn WatchEvent_Modifier::not_equal(Self, Self) -> Bool
+pub fn WatchEvent_Modifier::output(Self, &Logger) -> Unit
+pub fn WatchEvent_Modifier::static_class_name() -> Bytes?
+pub fn WatchEvent_Modifier::tap(Self, (Self) -> Unit) -> Self
+pub fn WatchEvent_Modifier::to_repr(Self) -> @debug.Repr
+pub fn WatchEvent_Modifier::to_string(Self) -> String
+pub impl Eq for WatchEvent_Modifier
+pub impl Hash for WatchEvent_Modifier
+pub impl Show for WatchEvent_Modifier
+pub impl @debug.Debug for WatchEvent_Modifier
+pub impl @JavaLang.IsObject for WatchEvent_Modifier
+pub impl IsWatchEvent_Modifier for WatchEvent_Modifier
+pub impl @JniRuntime.JavaObject for WatchEvent_Modifier
+
+pub struct WatchKey(@JniRuntime.JObject)
+pub fn WatchKey::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WatchKey::as_object(Self) -> @JavaLang.Object
+pub fn WatchKey::as_watch_key(Self) -> Self
+pub fn WatchKey::cancel(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] WatchKey::cast(T) -> Self?
+pub fn WatchKey::equal(Self, Self) -> Bool
+pub fn WatchKey::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WatchKey::hash(Self) -> Int32
+pub fn WatchKey::hash_combine(Self, Hasher) -> Unit
+pub fn WatchKey::is_valid(Self) -> Bool
+pub fn WatchKey::not_equal(Self, Self) -> Bool
+pub fn WatchKey::output(Self, &Logger) -> Unit
+pub fn WatchKey::poll_events(Self) -> @JavaUtil.List[WatchEvent[@JniRuntime.JObject]]?
+pub fn WatchKey::reset(Self) -> Bool
+pub fn WatchKey::static_class_name() -> Bytes?
+pub fn WatchKey::tap(Self, (Self) -> Unit) -> Self
+pub fn WatchKey::to_repr(Self) -> @debug.Repr
+pub fn WatchKey::to_string(Self) -> String
+pub fn WatchKey::watchable(Self) -> Watchable?
+pub impl Eq for WatchKey
+pub impl Hash for WatchKey
+pub impl Show for WatchKey
+pub impl @debug.Debug for WatchKey
+pub impl @JavaLang.IsObject for WatchKey
+pub impl IsWatchKey for WatchKey
+pub impl @JniRuntime.JavaObject for WatchKey
+
+pub struct WatchService(@JniRuntime.JObject)
+pub fn WatchService::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn WatchService::as_closeable(Self) -> @JavaIo.Closeable
+pub fn WatchService::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WatchService::as_object(Self) -> @JavaLang.Object
+pub fn WatchService::as_watch_service(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WatchService::cast(T) -> Self?
+pub fn WatchService::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn WatchService::equal(Self, Self) -> Bool
+pub fn WatchService::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WatchService::hash(Self) -> Int32
+pub fn WatchService::hash_combine(Self, Hasher) -> Unit
+pub fn WatchService::not_equal(Self, Self) -> Bool
+pub fn WatchService::output(Self, &Logger) -> Unit
+pub fn WatchService::poll(Self) -> WatchKey?
+pub fn[T : @JavaUtilConcurrent.IsTimeUnit] WatchService::poll_long_time_unit(Self, Int64, T) -> WatchKey? raise @JniRuntime.JniError
+pub fn WatchService::static_class_name() -> Bytes?
+pub fn WatchService::take(Self) -> WatchKey? raise @JniRuntime.JniError
+pub fn WatchService::tap(Self, (Self) -> Unit) -> Self
+pub fn WatchService::to_repr(Self) -> @debug.Repr
+pub fn WatchService::to_string(Self) -> String
+pub impl Eq for WatchService
+pub impl Hash for WatchService
+pub impl Show for WatchService
+pub impl @debug.Debug for WatchService
+pub impl @JavaIo.IsCloseable for WatchService
+pub impl @JavaLang.IsAutoCloseable for WatchService
+pub impl @JavaLang.IsObject for WatchService
+pub impl IsWatchService for WatchService
+pub impl @JniRuntime.JavaObject for WatchService
+
+pub struct Watchable(@JniRuntime.JObject)
+pub fn Watchable::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Watchable::as_object(Self) -> @JavaLang.Object
+pub fn Watchable::as_watchable(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Watchable::cast(T) -> Self?
+pub fn Watchable::equal(Self, Self) -> Bool
+pub fn Watchable::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Watchable::hash(Self) -> Int32
+pub fn Watchable::hash_combine(Self, Hasher) -> Unit
+pub fn Watchable::not_equal(Self, Self) -> Bool
+pub fn Watchable::output(Self, &Logger) -> Unit
+pub fn[T : IsWatchService] Watchable::register(Self, T, @JniRuntime.JObjectArray[WatchEvent_Kind[@JniRuntime.JObject]]) -> WatchKey? raise @JniRuntime.JniError
+pub fn[T : IsWatchService] Watchable::register_array_modifier(Self, T, @JniRuntime.JObjectArray[WatchEvent_Kind[@JniRuntime.JObject]], @JniRuntime.JObjectArray[WatchEvent_Modifier]) -> WatchKey? raise @JniRuntime.JniError
+pub fn Watchable::static_class_name() -> Bytes?
+pub fn Watchable::tap(Self, (Self) -> Unit) -> Self
+pub fn Watchable::to_repr(Self) -> @debug.Repr
+pub fn Watchable::to_string(Self) -> String
+pub impl Eq for Watchable
+pub impl Hash for Watchable
+pub impl Show for Watchable
+pub impl @debug.Debug for Watchable
+pub impl @JavaLang.IsObject for Watchable
+pub impl IsWatchable for Watchable
+pub impl @JniRuntime.JavaObject for Watchable
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAccessDeniedException {
+  fn as_access_denied_exception(Self) -> AccessDeniedException
+}
+
+pub(open) trait IsAccessMode {
+  fn as_access_mode(Self) -> AccessMode
+}
+
+pub(open) trait IsAtomicMoveNotSupportedException {
+  fn as_atomic_move_not_supported_exception(Self) -> AtomicMoveNotSupportedException
+}
+
+pub(open) trait IsClosedDirectoryStreamException {
+  fn as_closed_directory_stream_exception(Self) -> ClosedDirectoryStreamException
+}
+
+pub(open) trait IsClosedFileSystemException {
+  fn as_closed_file_system_exception(Self) -> ClosedFileSystemException
+}
+
+pub(open) trait IsClosedWatchServiceException {
+  fn as_closed_watch_service_exception(Self) -> ClosedWatchServiceException
+}
+
+pub(open) trait IsCopyOption {
+  fn as_copy_option(Self) -> CopyOption
+}
+
+pub(open) trait IsDirectoryIteratorException {
+  fn as_directory_iterator_exception(Self) -> DirectoryIteratorException
+}
+
+pub(open) trait IsDirectoryNotEmptyException {
+  fn as_directory_not_empty_exception(Self) -> DirectoryNotEmptyException
+}
+
+pub(open) trait IsDirectoryStream {
+  fn as_directory_stream(Self) -> DirectoryStream[@JniRuntime.JObject]
+}
+
+pub(open) trait IsDirectoryStream_Filter {
+  fn as_directory_stream_filter(Self) -> DirectoryStream_Filter[@JniRuntime.JObject]
+}
+
+pub(open) trait IsFileAlreadyExistsException {
+  fn as_file_already_exists_exception(Self) -> FileAlreadyExistsException
+}
+
+pub(open) trait IsFileStore {
+  fn as_file_store(Self) -> FileStore
+}
+
+pub(open) trait IsFileSystem {
+  fn as_file_system(Self) -> FileSystem
+}
+
+pub(open) trait IsFileSystemAlreadyExistsException {
+  fn as_file_system_already_exists_exception(Self) -> FileSystemAlreadyExistsException
+}
+
+pub(open) trait IsFileSystemException {
+  fn as_file_system_exception(Self) -> FileSystemException
+}
+
+pub(open) trait IsFileSystemLoopException {
+  fn as_file_system_loop_exception(Self) -> FileSystemLoopException
+}
+
+pub(open) trait IsFileSystemNotFoundException {
+  fn as_file_system_not_found_exception(Self) -> FileSystemNotFoundException
+}
+
+pub(open) trait IsFileSystems {
+  fn as_file_systems(Self) -> FileSystems
+}
+
+pub(open) trait IsFileVisitOption {
+  fn as_file_visit_option(Self) -> FileVisitOption
+}
+
+pub(open) trait IsFileVisitResult {
+  fn as_file_visit_result(Self) -> FileVisitResult
+}
+
+pub(open) trait IsFileVisitor {
+  fn as_file_visitor(Self) -> FileVisitor[@JniRuntime.JObject]
+}
+
+pub(open) trait IsFiles {
+  fn as_files(Self) -> Files
+}
+
+pub(open) trait IsInvalidPathException {
+  fn as_invalid_path_exception(Self) -> InvalidPathException
+}
+
+pub(open) trait IsLinkOption {
+  fn as_link_option(Self) -> LinkOption
+}
+
+pub(open) trait IsLinkPermission {
+  fn as_link_permission(Self) -> LinkPermission
+}
+
+pub(open) trait IsNoSuchFileException {
+  fn as_no_such_file_exception(Self) -> NoSuchFileException
+}
+
+pub(open) trait IsNotDirectoryException {
+  fn as_not_directory_exception(Self) -> NotDirectoryException
+}
+
+pub(open) trait IsNotLinkException {
+  fn as_not_link_exception(Self) -> NotLinkException
+}
+
+pub(open) trait IsOpenOption {
+  fn as_open_option(Self) -> OpenOption
+}
+
+pub(open) trait IsPath {
+  fn as_path(Self) -> Path
+}
+
+pub(open) trait IsPathMatcher {
+  fn as_path_matcher(Self) -> PathMatcher
+}
+
+pub(open) trait IsPaths {
+  fn as_paths(Self) -> Paths
+}
+
+pub(open) trait IsProviderMismatchException {
+  fn as_provider_mismatch_exception(Self) -> ProviderMismatchException
+}
+
+pub(open) trait IsProviderNotFoundException {
+  fn as_provider_not_found_exception(Self) -> ProviderNotFoundException
+}
+
+pub(open) trait IsReadOnlyFileSystemException {
+  fn as_read_only_file_system_exception(Self) -> ReadOnlyFileSystemException
+}
+
+pub(open) trait IsSecureDirectoryStream {
+  fn as_secure_directory_stream(Self) -> SecureDirectoryStream[@JniRuntime.JObject]
+}
+
+pub(open) trait IsSimpleFileVisitor {
+  fn as_simple_file_visitor(Self) -> SimpleFileVisitor[@JniRuntime.JObject]
+}
+
+pub(open) trait IsStandardCopyOption {
+  fn as_standard_copy_option(Self) -> StandardCopyOption
+}
+
+pub(open) trait IsStandardOpenOption {
+  fn as_standard_open_option(Self) -> StandardOpenOption
+}
+
+pub(open) trait IsStandardWatchEventKinds {
+  fn as_standard_watch_event_kinds(Self) -> StandardWatchEventKinds
+}
+
+pub(open) trait IsWatchEvent {
+  fn as_watch_event(Self) -> WatchEvent[@JniRuntime.JObject]
+}
+
+pub(open) trait IsWatchEvent_Kind {
+  fn as_watch_event_kind(Self) -> WatchEvent_Kind[@JniRuntime.JObject]
+}
+
+pub(open) trait IsWatchEvent_Modifier {
+  fn as_watch_event_modifier(Self) -> WatchEvent_Modifier
+}
+
+pub(open) trait IsWatchKey {
+  fn as_watch_key(Self) -> WatchKey
+}
+
+pub(open) trait IsWatchService {
+  fn as_watch_service(Self) -> WatchService
+}
+
+pub(open) trait IsWatchable {
+  fn as_watchable(Self) -> Watchable
+}

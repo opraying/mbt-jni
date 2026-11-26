@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidCredentials"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct GetCredentialException(@JniRuntime.JObject)
+pub fn GetCredentialException::as_get_credential_exception(Self) -> Self
+pub fn GetCredentialException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GetCredentialException::equal(Self, Self) -> Bool
+pub fn GetCredentialException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GetCredentialException::hash(Self) -> Int32
+pub fn GetCredentialException::hash_combine(Self, Hasher) -> Unit
+pub fn GetCredentialException::not_equal(Self, Self) -> Bool
+pub fn GetCredentialException::output(Self, &Logger) -> Unit
+pub fn GetCredentialException::static_class_name() -> Bytes?
+pub fn GetCredentialException::tap(Self, (Self) -> Unit) -> Self
+pub fn GetCredentialException::to_repr(Self) -> @debug.Repr
+pub fn GetCredentialException::to_string(Self) -> String
+pub impl Eq for GetCredentialException
+pub impl Hash for GetCredentialException
+pub impl Show for GetCredentialException
+pub impl @debug.Debug for GetCredentialException
+pub impl IsGetCredentialException for GetCredentialException
+pub impl @JniRuntime.JavaObject for GetCredentialException
+
+pub struct GetCredentialRequest(@JniRuntime.JObject)
+pub fn GetCredentialRequest::as_get_credential_request(Self) -> Self
+pub fn GetCredentialRequest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GetCredentialRequest::equal(Self, Self) -> Bool
+pub fn GetCredentialRequest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GetCredentialRequest::hash(Self) -> Int32
+pub fn GetCredentialRequest::hash_combine(Self, Hasher) -> Unit
+pub fn GetCredentialRequest::not_equal(Self, Self) -> Bool
+pub fn GetCredentialRequest::output(Self, &Logger) -> Unit
+pub fn GetCredentialRequest::static_class_name() -> Bytes?
+pub fn GetCredentialRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn GetCredentialRequest::to_repr(Self) -> @debug.Repr
+pub fn GetCredentialRequest::to_string(Self) -> String
+pub impl Eq for GetCredentialRequest
+pub impl Hash for GetCredentialRequest
+pub impl Show for GetCredentialRequest
+pub impl @debug.Debug for GetCredentialRequest
+pub impl IsGetCredentialRequest for GetCredentialRequest
+pub impl @JniRuntime.JavaObject for GetCredentialRequest
+
+pub struct GetCredentialResponse(@JniRuntime.JObject)
+pub fn GetCredentialResponse::as_get_credential_response(Self) -> Self
+pub fn GetCredentialResponse::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GetCredentialResponse::equal(Self, Self) -> Bool
+pub fn GetCredentialResponse::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GetCredentialResponse::hash(Self) -> Int32
+pub fn GetCredentialResponse::hash_combine(Self, Hasher) -> Unit
+pub fn GetCredentialResponse::not_equal(Self, Self) -> Bool
+pub fn GetCredentialResponse::output(Self, &Logger) -> Unit
+pub fn GetCredentialResponse::static_class_name() -> Bytes?
+pub fn GetCredentialResponse::tap(Self, (Self) -> Unit) -> Self
+pub fn GetCredentialResponse::to_repr(Self) -> @debug.Repr
+pub fn GetCredentialResponse::to_string(Self) -> String
+pub impl Eq for GetCredentialResponse
+pub impl Hash for GetCredentialResponse
+pub impl Show for GetCredentialResponse
+pub impl @debug.Debug for GetCredentialResponse
+pub impl IsGetCredentialResponse for GetCredentialResponse
+pub impl @JniRuntime.JavaObject for GetCredentialResponse
+
+// Type aliases
+
+// Traits
+pub(open) trait IsGetCredentialException {
+  fn as_get_credential_exception(Self) -> GetCredentialException
+}
+
+pub(open) trait IsGetCredentialRequest {
+  fn as_get_credential_request(Self) -> GetCredentialRequest
+}
+
+pub(open) trait IsGetCredentialResponse {
+  fn as_get_credential_response(Self) -> GetCredentialResponse
+}

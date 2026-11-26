@@ -1,0 +1,567 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxActivityResult"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidApp",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidxActivityResultContract",
+  "opraying/jni/AndroidxCoreApp",
+  "opraying/jni/AndroidxLifecycle",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JniRuntime",
+  "opraying/jni/Kotlin",
+  "opraying/jni/KotlinJvmFunctions",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ActivityResult(@JniRuntime.JObject)
+pub fn ActivityResult::as_activity_result(Self) -> Self
+pub fn ActivityResult::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResult::as_object(Self) -> @JavaLang.Object
+pub fn ActivityResult::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] ActivityResult::cast(T) -> Self?
+pub fn ActivityResult::data(Self) -> @AndroidContent.Intent?
+pub fn ActivityResult::describe_contents(Self) -> Int32
+pub fn ActivityResult::equal(Self, Self) -> Bool
+pub fn ActivityResult::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResult::get_companion() -> ActivityResult_Companion
+pub fn ActivityResult::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn ActivityResult::hash(Self) -> Int32
+pub fn ActivityResult::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidOs.IsParcel] ActivityResult::new(T) -> Self
+pub fn[T : @AndroidContent.IsIntent] ActivityResult::new_int_intent(Int32, T?) -> Self
+pub fn ActivityResult::not_equal(Self, Self) -> Bool
+pub fn ActivityResult::output(Self, &Logger) -> Unit
+pub fn ActivityResult::result_code(Self) -> Int32
+pub fn ActivityResult::result_code_to_string(Int32) -> String
+pub fn ActivityResult::static_class_name() -> Bytes?
+pub fn ActivityResult::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResult::to_repr(Self) -> @debug.Repr
+pub fn ActivityResult::to_string(Self) -> String
+pub fn ActivityResult::to_string_(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] ActivityResult::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for ActivityResult
+pub impl Hash for ActivityResult
+pub impl Show for ActivityResult
+pub impl @debug.Debug for ActivityResult
+pub impl @AndroidOs.IsParcelable for ActivityResult
+pub impl IsActivityResult for ActivityResult
+pub impl @JavaLang.IsObject for ActivityResult
+pub impl @JniRuntime.JavaObject for ActivityResult
+
+pub struct ActivityResultCallback[O](@JniRuntime.JObject)
+pub fn[O] ActivityResultCallback::as_activity_result_callback(Self[O]) -> Self[@JniRuntime.JObject]
+pub fn[O] ActivityResultCallback::as_jobject(Self[O]) -> @JniRuntime.JObject
+pub fn[O] ActivityResultCallback::as_object(Self[O]) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject, O] ActivityResultCallback::cast(T) -> Self[O]?
+pub fn[O] ActivityResultCallback::equal(Self[O], Self[O]) -> Bool
+pub fn[O] ActivityResultCallback::from_jobject(@JniRuntime.JObject) -> Self[O]
+pub fn[O] ActivityResultCallback::hash(Self[O]) -> Int32
+pub fn[O] ActivityResultCallback::hash_combine(Self[O], Hasher) -> Unit
+pub fn[O : @JniRuntime.JavaObject] ActivityResultCallback::implement((O?) -> Unit raise?) -> Self[O] raise @JniRuntime.JniError
+pub fn[O] ActivityResultCallback::not_equal(Self[O], Self[O]) -> Bool
+pub fn[O : @JniRuntime.JavaObject] ActivityResultCallback::on_activity_result(Self[O], O) -> Unit
+pub fn[O] ActivityResultCallback::output(Self[O], &Logger) -> Unit
+pub fn[O] ActivityResultCallback::static_class_name() -> Bytes?
+pub fn[O] ActivityResultCallback::tap(Self[O], (Self[O]) -> Unit) -> Self[O]
+pub fn[O] ActivityResultCallback::to_repr(Self[O]) -> @debug.Repr
+pub fn[O] ActivityResultCallback::to_string(Self[O]) -> String
+pub impl[O] Eq for ActivityResultCallback[O]
+pub impl[O] Hash for ActivityResultCallback[O]
+pub impl[O] Show for ActivityResultCallback[O]
+pub impl[O] @debug.Debug for ActivityResultCallback[O]
+pub impl[O] IsActivityResultCallback for ActivityResultCallback[O]
+pub impl[O] @JavaLang.IsObject for ActivityResultCallback[O]
+pub impl[O] @JniRuntime.JavaObject for ActivityResultCallback[O]
+
+pub struct ActivityResultCaller(@JniRuntime.JObject)
+pub fn ActivityResultCaller::as_activity_result_caller(Self) -> Self
+pub fn ActivityResultCaller::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultCaller::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultCaller::cast(T) -> Self?
+pub fn ActivityResultCaller::equal(Self, Self) -> Bool
+pub fn ActivityResultCaller::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultCaller::hash(Self) -> Int32
+pub fn ActivityResultCaller::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultCaller::not_equal(Self, Self) -> Bool
+pub fn ActivityResultCaller::output(Self, &Logger) -> Unit
+pub fn[I, O, T : IsActivityResultCallback] ActivityResultCaller::register_for_activity_result(Self, @AndroidxActivityResultContract.ActivityResultContract[I, O], T) -> ActivityResultLauncher[I]
+pub fn[I, O, T1 : IsActivityResultRegistry, T2 : IsActivityResultCallback] ActivityResultCaller::register_for_activity_result_activity_result_registry_activity_result_callback(Self, @AndroidxActivityResultContract.ActivityResultContract[I, O], T1, T2) -> ActivityResultLauncher[I]
+pub fn ActivityResultCaller::static_class_name() -> Bytes?
+pub fn ActivityResultCaller::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultCaller::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultCaller::to_string(Self) -> String
+pub impl Eq for ActivityResultCaller
+pub impl Hash for ActivityResultCaller
+pub impl Show for ActivityResultCaller
+pub impl @debug.Debug for ActivityResultCaller
+pub impl IsActivityResultCaller for ActivityResultCaller
+pub impl @JavaLang.IsObject for ActivityResultCaller
+pub impl @JniRuntime.JavaObject for ActivityResultCaller
+
+pub struct ActivityResultCallerKt(@JniRuntime.JObject)
+pub fn ActivityResultCallerKt::as_activity_result_caller_kt(Self) -> Self
+pub fn ActivityResultCallerKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultCallerKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultCallerKt::cast(T) -> Self?
+pub fn ActivityResultCallerKt::equal(Self, Self) -> Bool
+pub fn ActivityResultCallerKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultCallerKt::hash(Self) -> Int32
+pub fn ActivityResultCallerKt::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultCallerKt::not_equal(Self, Self) -> Bool
+pub fn ActivityResultCallerKt::output(Self, &Logger) -> Unit
+pub fn[I : @JniRuntime.JavaObject, T0 : IsActivityResultCaller, T1 : @AndroidxActivityResultContract.IsActivityResultContract, T3 : @KotlinJvmFunctions.IsFunction1] ActivityResultCallerKt::register_for_activity_result(T0, T1, I, T3) -> ActivityResultLauncher[@Kotlin.JUnit]
+pub fn[I : @JniRuntime.JavaObject, T0 : IsActivityResultCaller, T1 : @AndroidxActivityResultContract.IsActivityResultContract, T3 : IsActivityResultRegistry, T4 : @KotlinJvmFunctions.IsFunction1] ActivityResultCallerKt::register_for_activity_result_activity_result_registry_function1(T0, T1, I, T3, T4) -> ActivityResultLauncher[@Kotlin.JUnit]
+pub fn ActivityResultCallerKt::static_class_name() -> Bytes?
+pub fn ActivityResultCallerKt::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultCallerKt::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultCallerKt::to_string(Self) -> String
+pub impl Eq for ActivityResultCallerKt
+pub impl Hash for ActivityResultCallerKt
+pub impl Show for ActivityResultCallerKt
+pub impl @debug.Debug for ActivityResultCallerKt
+pub impl IsActivityResultCallerKt for ActivityResultCallerKt
+pub impl @JavaLang.IsObject for ActivityResultCallerKt
+pub impl @JniRuntime.JavaObject for ActivityResultCallerKt
+
+pub struct ActivityResultCallerLauncher[I, O](@JniRuntime.JObject)
+pub fn[I, O] ActivityResultCallerLauncher::as_activity_result_caller_launcher(Self[I, O]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[I, O] ActivityResultCallerLauncher::as_activity_result_launcher(Self[I, O]) -> ActivityResultLauncher[@JniRuntime.JObject]
+pub fn[I, O] ActivityResultCallerLauncher::as_jobject(Self[I, O]) -> @JniRuntime.JObject
+pub fn[I, O] ActivityResultCallerLauncher::as_object(Self[I, O]) -> @JavaLang.Object
+pub fn[I, O] ActivityResultCallerLauncher::caller_contract(Self[I, O]) -> @AndroidxActivityResultContract.ActivityResultContract[I, O]
+pub fn[I : @JniRuntime.JavaObject, O] ActivityResultCallerLauncher::caller_input(Self[I, O]) -> I?
+pub fn[T : @JniRuntime.JavaObject, I, O] ActivityResultCallerLauncher::cast(T) -> Self[I, O]?
+pub fn[I, O] ActivityResultCallerLauncher::contract(Self[I, O]) -> @AndroidxActivityResultContract.ActivityResultContract[@Kotlin.JUnit, O]
+pub fn[I, O] ActivityResultCallerLauncher::equal(Self[I, O], Self[I, O]) -> Bool
+pub fn[I, O] ActivityResultCallerLauncher::from_jobject(@JniRuntime.JObject) -> Self[I, O]
+pub fn[I, O] ActivityResultCallerLauncher::hash(Self[I, O]) -> Int32
+pub fn[I, O] ActivityResultCallerLauncher::hash_combine(Self[I, O], Hasher) -> Unit
+pub fn[I, O, T : @Kotlin.IsJUnit] ActivityResultCallerLauncher::launch(Self[I, O], T) -> Unit
+pub fn[I, O, T0 : @Kotlin.IsJUnit, T1 : @AndroidxCoreApp.IsActivityOptionsCompat] ActivityResultCallerLauncher::launch_unit_activity_options_compat(Self[I, O], T0, T1?) -> Unit
+pub fn[I : @JniRuntime.JavaObject, O, T0 : IsActivityResultLauncher, T1 : @AndroidxActivityResultContract.IsActivityResultContract] ActivityResultCallerLauncher::new(T0, T1, I) -> Self[I, O]
+pub fn[I, O] ActivityResultCallerLauncher::not_equal(Self[I, O], Self[I, O]) -> Bool
+pub fn[I, O] ActivityResultCallerLauncher::output(Self[I, O], &Logger) -> Unit
+pub fn[I, O] ActivityResultCallerLauncher::static_class_name() -> Bytes?
+pub fn[I, O] ActivityResultCallerLauncher::tap(Self[I, O], (Self[I, O]) -> Unit) -> Self[I, O]
+pub fn[I, O] ActivityResultCallerLauncher::to_repr(Self[I, O]) -> @debug.Repr
+pub fn[I, O] ActivityResultCallerLauncher::to_string(Self[I, O]) -> String
+pub fn[I, O] ActivityResultCallerLauncher::unregister(Self[I, O]) -> Unit
+pub impl[I, O] Eq for ActivityResultCallerLauncher[I, O]
+pub impl[I, O] Hash for ActivityResultCallerLauncher[I, O]
+pub impl[I, O] Show for ActivityResultCallerLauncher[I, O]
+pub impl[I, O] @debug.Debug for ActivityResultCallerLauncher[I, O]
+pub impl[I, O] IsActivityResultCallerLauncher for ActivityResultCallerLauncher[I, O]
+pub impl[I, O] IsActivityResultLauncher for ActivityResultCallerLauncher[I, O]
+pub impl[I, O] @JavaLang.IsObject for ActivityResultCallerLauncher[I, O]
+pub impl[I, O] @JniRuntime.JavaObject for ActivityResultCallerLauncher[I, O]
+
+pub struct ActivityResultKt(@JniRuntime.JObject)
+pub fn ActivityResultKt::as_activity_result_kt(Self) -> Self
+pub fn ActivityResultKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultKt::cast(T) -> Self?
+pub fn[T : IsActivityResult] ActivityResultKt::component1(T) -> Int32
+pub fn[T : IsActivityResult] ActivityResultKt::component2(T) -> @AndroidContent.Intent?
+pub fn ActivityResultKt::equal(Self, Self) -> Bool
+pub fn ActivityResultKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultKt::hash(Self) -> Int32
+pub fn ActivityResultKt::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultKt::not_equal(Self, Self) -> Bool
+pub fn ActivityResultKt::output(Self, &Logger) -> Unit
+pub fn ActivityResultKt::static_class_name() -> Bytes?
+pub fn ActivityResultKt::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultKt::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultKt::to_string(Self) -> String
+pub impl Eq for ActivityResultKt
+pub impl Hash for ActivityResultKt
+pub impl Show for ActivityResultKt
+pub impl @debug.Debug for ActivityResultKt
+pub impl IsActivityResultKt for ActivityResultKt
+pub impl @JavaLang.IsObject for ActivityResultKt
+pub impl @JniRuntime.JavaObject for ActivityResultKt
+
+pub struct ActivityResultLauncher[I](@JniRuntime.JObject)
+pub fn[I] ActivityResultLauncher::as_activity_result_launcher(Self[I]) -> Self[@JniRuntime.JObject]
+pub fn[I] ActivityResultLauncher::as_jobject(Self[I]) -> @JniRuntime.JObject
+pub fn[I] ActivityResultLauncher::as_object(Self[I]) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject, I] ActivityResultLauncher::cast(T) -> Self[I]?
+pub fn[I] ActivityResultLauncher::contract(Self[I]) -> @AndroidxActivityResultContract.ActivityResultContract[I, @JniRuntime.JObject]
+pub fn[I] ActivityResultLauncher::equal(Self[I], Self[I]) -> Bool
+pub fn[I] ActivityResultLauncher::from_jobject(@JniRuntime.JObject) -> Self[I]
+pub fn[I] ActivityResultLauncher::hash(Self[I]) -> Int32
+pub fn[I] ActivityResultLauncher::hash_combine(Self[I], Hasher) -> Unit
+pub fn[I : @JniRuntime.JavaObject] ActivityResultLauncher::launch(Self[I], I) -> Unit
+pub fn[I : @JniRuntime.JavaObject, T : @AndroidxCoreApp.IsActivityOptionsCompat] ActivityResultLauncher::launch_activity_options_compat(Self[I], I, T?) -> Unit
+pub fn[I] ActivityResultLauncher::new() -> Self[I]
+pub fn[I] ActivityResultLauncher::not_equal(Self[I], Self[I]) -> Bool
+pub fn[I] ActivityResultLauncher::output(Self[I], &Logger) -> Unit
+pub fn[I] ActivityResultLauncher::static_class_name() -> Bytes?
+pub fn[I] ActivityResultLauncher::tap(Self[I], (Self[I]) -> Unit) -> Self[I]
+pub fn[I] ActivityResultLauncher::to_repr(Self[I]) -> @debug.Repr
+pub fn[I] ActivityResultLauncher::to_string(Self[I]) -> String
+pub fn[I] ActivityResultLauncher::unregister(Self[I]) -> Unit
+pub impl[I] Eq for ActivityResultLauncher[I]
+pub impl[I] Hash for ActivityResultLauncher[I]
+pub impl[I] Show for ActivityResultLauncher[I]
+pub impl[I] @debug.Debug for ActivityResultLauncher[I]
+pub impl[I] IsActivityResultLauncher for ActivityResultLauncher[I]
+pub impl[I] @JavaLang.IsObject for ActivityResultLauncher[I]
+pub impl[I] @JniRuntime.JavaObject for ActivityResultLauncher[I]
+
+pub struct ActivityResultLauncherKt(@JniRuntime.JObject)
+pub fn ActivityResultLauncherKt::as_activity_result_launcher_kt(Self) -> Self
+pub fn ActivityResultLauncherKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultLauncherKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultLauncherKt::cast(T) -> Self?
+pub fn ActivityResultLauncherKt::equal(Self, Self) -> Bool
+pub fn ActivityResultLauncherKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultLauncherKt::hash(Self) -> Int32
+pub fn ActivityResultLauncherKt::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsActivityResultLauncher, T1 : @AndroidxCoreApp.IsActivityOptionsCompat] ActivityResultLauncherKt::launch(T0, T1?) -> Unit
+pub fn[T0 : IsActivityResultLauncher, T1 : @AndroidxCoreApp.IsActivityOptionsCompat] ActivityResultLauncherKt::launch_unit(T0, T1?) -> Unit
+pub fn ActivityResultLauncherKt::not_equal(Self, Self) -> Bool
+pub fn ActivityResultLauncherKt::output(Self, &Logger) -> Unit
+pub fn ActivityResultLauncherKt::static_class_name() -> Bytes?
+pub fn ActivityResultLauncherKt::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultLauncherKt::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultLauncherKt::to_string(Self) -> String
+pub impl Eq for ActivityResultLauncherKt
+pub impl Hash for ActivityResultLauncherKt
+pub impl Show for ActivityResultLauncherKt
+pub impl @debug.Debug for ActivityResultLauncherKt
+pub impl IsActivityResultLauncherKt for ActivityResultLauncherKt
+pub impl @JavaLang.IsObject for ActivityResultLauncherKt
+pub impl @JniRuntime.JavaObject for ActivityResultLauncherKt
+
+pub struct ActivityResultRegistry(@JniRuntime.JObject)
+pub fn ActivityResultRegistry::as_activity_result_registry(Self) -> Self
+pub fn ActivityResultRegistry::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultRegistry::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultRegistry::cast(T) -> Self?
+pub fn[O : @JniRuntime.JavaObject] ActivityResultRegistry::dispatch_result(Self, Int32, O) -> Bool
+pub fn[T : @AndroidContent.IsIntent] ActivityResultRegistry::dispatch_result_int_intent(Self, Int32, Int32, T?) -> Bool
+pub fn ActivityResultRegistry::equal(Self, Self) -> Bool
+pub fn ActivityResultRegistry::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultRegistry::hash(Self) -> Int32
+pub fn ActivityResultRegistry::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultRegistry::new() -> Self
+pub fn ActivityResultRegistry::not_equal(Self, Self) -> Bool
+pub fn[I : @JniRuntime.JavaObject, T1 : @AndroidxActivityResultContract.IsActivityResultContract, T3 : @AndroidxCoreApp.IsActivityOptionsCompat] ActivityResultRegistry::on_launch(Self, Int32, T1, I, T3?) -> Unit
+pub fn[T : @AndroidOs.IsBundle] ActivityResultRegistry::on_restore_instance_state(Self, T?) -> Unit
+pub fn[T : @AndroidOs.IsBundle] ActivityResultRegistry::on_save_instance_state(Self, T) -> Unit
+pub fn ActivityResultRegistry::output(Self, &Logger) -> Unit
+pub fn[I, O, T : IsActivityResultCallback] ActivityResultRegistry::register(Self, String, @AndroidxActivityResultContract.ActivityResultContract[I, O], T) -> ActivityResultLauncher[I]
+pub fn[I, O, T1 : @AndroidxLifecycle.IsLifecycleOwner, T3 : IsActivityResultCallback] ActivityResultRegistry::register_lifecycle_owner_activity_result_contract_activity_result_callback(Self, String, T1, @AndroidxActivityResultContract.ActivityResultContract[I, O], T3) -> ActivityResultLauncher[I]
+pub fn ActivityResultRegistry::static_class_name() -> Bytes?
+pub fn ActivityResultRegistry::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultRegistry::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultRegistry::to_string(Self) -> String
+pub impl Eq for ActivityResultRegistry
+pub impl Hash for ActivityResultRegistry
+pub impl Show for ActivityResultRegistry
+pub impl @debug.Debug for ActivityResultRegistry
+pub impl IsActivityResultRegistry for ActivityResultRegistry
+pub impl @JavaLang.IsObject for ActivityResultRegistry
+pub impl @JniRuntime.JavaObject for ActivityResultRegistry
+
+pub struct ActivityResultRegistryOwner(@JniRuntime.JObject)
+pub fn ActivityResultRegistryOwner::activity_result_registry(Self) -> ActivityResultRegistry
+pub fn ActivityResultRegistryOwner::as_activity_result_registry_owner(Self) -> Self
+pub fn ActivityResultRegistryOwner::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResultRegistryOwner::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResultRegistryOwner::cast(T) -> Self?
+pub fn ActivityResultRegistryOwner::equal(Self, Self) -> Bool
+pub fn ActivityResultRegistryOwner::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResultRegistryOwner::hash(Self) -> Int32
+pub fn ActivityResultRegistryOwner::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResultRegistryOwner::implement(() -> ActivityResultRegistry raise?) -> Self raise @JniRuntime.JniError
+pub fn ActivityResultRegistryOwner::not_equal(Self, Self) -> Bool
+pub fn ActivityResultRegistryOwner::output(Self, &Logger) -> Unit
+pub fn ActivityResultRegistryOwner::static_class_name() -> Bytes?
+pub fn ActivityResultRegistryOwner::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResultRegistryOwner::to_repr(Self) -> @debug.Repr
+pub fn ActivityResultRegistryOwner::to_string(Self) -> String
+pub impl Eq for ActivityResultRegistryOwner
+pub impl Hash for ActivityResultRegistryOwner
+pub impl Show for ActivityResultRegistryOwner
+pub impl @debug.Debug for ActivityResultRegistryOwner
+pub impl IsActivityResultRegistryOwner for ActivityResultRegistryOwner
+pub impl @JavaLang.IsObject for ActivityResultRegistryOwner
+pub impl @JniRuntime.JavaObject for ActivityResultRegistryOwner
+
+pub struct ActivityResult_Companion(@JniRuntime.JObject)
+pub fn ActivityResult_Companion::as_activity_result_companion(Self) -> Self
+pub fn ActivityResult_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ActivityResult_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ActivityResult_Companion::cast(T) -> Self?
+pub fn ActivityResult_Companion::equal(Self, Self) -> Bool
+pub fn ActivityResult_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ActivityResult_Companion::hash(Self) -> Int32
+pub fn ActivityResult_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn ActivityResult_Companion::not_equal(Self, Self) -> Bool
+pub fn ActivityResult_Companion::output(Self, &Logger) -> Unit
+pub fn ActivityResult_Companion::result_code_to_string(Self, Int32) -> String
+pub fn ActivityResult_Companion::static_class_name() -> Bytes?
+pub fn ActivityResult_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn ActivityResult_Companion::to_repr(Self) -> @debug.Repr
+pub fn ActivityResult_Companion::to_string(Self) -> String
+pub impl Eq for ActivityResult_Companion
+pub impl Hash for ActivityResult_Companion
+pub impl Show for ActivityResult_Companion
+pub impl @debug.Debug for ActivityResult_Companion
+pub impl IsActivityResult_Companion for ActivityResult_Companion
+pub impl @JavaLang.IsObject for ActivityResult_Companion
+pub impl @JniRuntime.JavaObject for ActivityResult_Companion
+
+pub struct IntentSenderRequest(@JniRuntime.JObject)
+pub fn IntentSenderRequest::as_intent_sender_request(Self) -> Self
+pub fn IntentSenderRequest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntentSenderRequest::as_object(Self) -> @JavaLang.Object
+pub fn IntentSenderRequest::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] IntentSenderRequest::cast(T) -> Self?
+pub fn IntentSenderRequest::describe_contents(Self) -> Int32
+pub fn IntentSenderRequest::equal(Self, Self) -> Bool
+pub fn IntentSenderRequest::fill_in_intent(Self) -> @AndroidContent.Intent?
+pub fn IntentSenderRequest::flags_mask(Self) -> Int32
+pub fn IntentSenderRequest::flags_values(Self) -> Int32
+pub fn IntentSenderRequest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntentSenderRequest::get_companion() -> IntentSenderRequest_Companion
+pub fn IntentSenderRequest::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn IntentSenderRequest::hash(Self) -> Int32
+pub fn IntentSenderRequest::hash_combine(Self, Hasher) -> Unit
+pub fn IntentSenderRequest::intent_sender(Self) -> @AndroidContent.IntentSender
+pub fn[T : @AndroidOs.IsParcel] IntentSenderRequest::new(T) -> Self
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent] IntentSenderRequest::new_intent_sender_intent_int_int(T0, T1?, Int32, Int32) -> Self
+pub fn IntentSenderRequest::not_equal(Self, Self) -> Bool
+pub fn IntentSenderRequest::output(Self, &Logger) -> Unit
+pub fn IntentSenderRequest::static_class_name() -> Bytes?
+pub fn IntentSenderRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn IntentSenderRequest::to_repr(Self) -> @debug.Repr
+pub fn IntentSenderRequest::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] IntentSenderRequest::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for IntentSenderRequest
+pub impl Hash for IntentSenderRequest
+pub impl Show for IntentSenderRequest
+pub impl @debug.Debug for IntentSenderRequest
+pub impl @AndroidOs.IsParcelable for IntentSenderRequest
+pub impl IsIntentSenderRequest for IntentSenderRequest
+pub impl @JavaLang.IsObject for IntentSenderRequest
+pub impl @JniRuntime.JavaObject for IntentSenderRequest
+
+pub struct IntentSenderRequest_Builder(@JniRuntime.JObject)
+pub fn IntentSenderRequest_Builder::as_intent_sender_request_builder(Self) -> Self
+pub fn IntentSenderRequest_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntentSenderRequest_Builder::as_object(Self) -> @JavaLang.Object
+pub fn IntentSenderRequest_Builder::build(Self) -> IntentSenderRequest
+pub fn[T : @JniRuntime.JavaObject] IntentSenderRequest_Builder::cast(T) -> Self?
+pub fn IntentSenderRequest_Builder::equal(Self, Self) -> Bool
+pub fn IntentSenderRequest_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntentSenderRequest_Builder::hash(Self) -> Int32
+pub fn IntentSenderRequest_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidApp.IsPendingIntent] IntentSenderRequest_Builder::new(T) -> Self
+pub fn[T : @AndroidContent.IsIntentSender] IntentSenderRequest_Builder::new_intent_sender(T) -> Self
+pub fn IntentSenderRequest_Builder::not_equal(Self, Self) -> Bool
+pub fn IntentSenderRequest_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] IntentSenderRequest_Builder::set_fill_in_intent(Self, T?) -> Self
+pub fn IntentSenderRequest_Builder::set_flags(Self, Int32, Int32) -> Self
+pub fn IntentSenderRequest_Builder::static_class_name() -> Bytes?
+pub fn IntentSenderRequest_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn IntentSenderRequest_Builder::to_repr(Self) -> @debug.Repr
+pub fn IntentSenderRequest_Builder::to_string(Self) -> String
+pub impl Eq for IntentSenderRequest_Builder
+pub impl Hash for IntentSenderRequest_Builder
+pub impl Show for IntentSenderRequest_Builder
+pub impl @debug.Debug for IntentSenderRequest_Builder
+pub impl IsIntentSenderRequest_Builder for IntentSenderRequest_Builder
+pub impl @JavaLang.IsObject for IntentSenderRequest_Builder
+pub impl @JniRuntime.JavaObject for IntentSenderRequest_Builder
+
+pub struct IntentSenderRequest_Companion(@JniRuntime.JObject)
+pub fn IntentSenderRequest_Companion::as_intent_sender_request_companion(Self) -> Self
+pub fn IntentSenderRequest_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntentSenderRequest_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] IntentSenderRequest_Companion::cast(T) -> Self?
+pub fn IntentSenderRequest_Companion::equal(Self, Self) -> Bool
+pub fn IntentSenderRequest_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntentSenderRequest_Companion::hash(Self) -> Int32
+pub fn IntentSenderRequest_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn IntentSenderRequest_Companion::not_equal(Self, Self) -> Bool
+pub fn IntentSenderRequest_Companion::output(Self, &Logger) -> Unit
+pub fn IntentSenderRequest_Companion::static_class_name() -> Bytes?
+pub fn IntentSenderRequest_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn IntentSenderRequest_Companion::to_repr(Self) -> @debug.Repr
+pub fn IntentSenderRequest_Companion::to_string(Self) -> String
+pub impl Eq for IntentSenderRequest_Companion
+pub impl Hash for IntentSenderRequest_Companion
+pub impl Show for IntentSenderRequest_Companion
+pub impl @debug.Debug for IntentSenderRequest_Companion
+pub impl IsIntentSenderRequest_Companion for IntentSenderRequest_Companion
+pub impl @JavaLang.IsObject for IntentSenderRequest_Companion
+pub impl @JniRuntime.JavaObject for IntentSenderRequest_Companion
+
+pub struct PickVisualMediaRequest(@JniRuntime.JObject)
+pub fn PickVisualMediaRequest::accent_color(Self) -> Int64
+pub fn PickVisualMediaRequest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PickVisualMediaRequest::as_object(Self) -> @JavaLang.Object
+pub fn PickVisualMediaRequest::as_pick_visual_media_request(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PickVisualMediaRequest::cast(T) -> Self?
+pub fn PickVisualMediaRequest::default_tab(Self) -> @AndroidxActivityResultContract.ActivityResultContracts_PickVisualMedia_DefaultTab
+pub fn PickVisualMediaRequest::equal(Self, Self) -> Bool
+pub fn PickVisualMediaRequest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PickVisualMediaRequest::hash(Self) -> Int32
+pub fn PickVisualMediaRequest::hash_combine(Self, Hasher) -> Unit
+pub fn PickVisualMediaRequest::is_custom_accent_color_applied(Self) -> Bool
+pub fn PickVisualMediaRequest::is_ordered_selection(Self) -> Bool
+pub fn PickVisualMediaRequest::max_items(Self) -> Int32
+pub fn PickVisualMediaRequest::media_capabilities_for_transcoding(Self) -> @AndroidxActivityResultContract.ActivityResultContracts_PickVisualMedia_MediaCapabilities?
+pub fn PickVisualMediaRequest::media_type(Self) -> @AndroidxActivityResultContract.ActivityResultContracts_PickVisualMedia_VisualMediaType
+pub fn PickVisualMediaRequest::new() -> Self
+pub fn PickVisualMediaRequest::not_equal(Self, Self) -> Bool
+pub fn PickVisualMediaRequest::output(Self, &Logger) -> Unit
+pub fn PickVisualMediaRequest::static_class_name() -> Bytes?
+pub fn PickVisualMediaRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn PickVisualMediaRequest::to_repr(Self) -> @debug.Repr
+pub fn PickVisualMediaRequest::to_string(Self) -> String
+pub impl Eq for PickVisualMediaRequest
+pub impl Hash for PickVisualMediaRequest
+pub impl Show for PickVisualMediaRequest
+pub impl @debug.Debug for PickVisualMediaRequest
+pub impl IsPickVisualMediaRequest for PickVisualMediaRequest
+pub impl @JavaLang.IsObject for PickVisualMediaRequest
+pub impl @JniRuntime.JavaObject for PickVisualMediaRequest
+
+pub struct PickVisualMediaRequestKt(@JniRuntime.JObject)
+pub fn PickVisualMediaRequestKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PickVisualMediaRequestKt::as_object(Self) -> @JavaLang.Object
+pub fn PickVisualMediaRequestKt::as_pick_visual_media_request_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PickVisualMediaRequestKt::cast(T) -> Self?
+pub fn PickVisualMediaRequestKt::equal(Self, Self) -> Bool
+pub fn PickVisualMediaRequestKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PickVisualMediaRequestKt::hash(Self) -> Int32
+pub fn PickVisualMediaRequestKt::hash_combine(Self, Hasher) -> Unit
+pub fn PickVisualMediaRequestKt::not_equal(Self, Self) -> Bool
+pub fn PickVisualMediaRequestKt::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidxActivityResultContract.IsActivityResultContracts_PickVisualMedia_VisualMediaType, T3 : @AndroidxActivityResultContract.IsActivityResultContracts_PickVisualMedia_DefaultTab] PickVisualMediaRequestKt::pick_visual_media_request(T0, Int32, Bool, T3) -> PickVisualMediaRequest
+pub fn[T1 : @AndroidxActivityResultContract.IsActivityResultContracts_PickVisualMedia_VisualMediaType, T4 : @AndroidxActivityResultContract.IsActivityResultContracts_PickVisualMedia_DefaultTab] PickVisualMediaRequestKt::pick_visual_media_request_long_visual_media_type_int_bool_default_tab(Int64, T1, Int32, Bool, T4) -> PickVisualMediaRequest
+pub fn[T0 : @AndroidxActivityResultContract.IsActivityResultContracts_PickVisualMedia_MediaCapabilities, T2 : @AndroidxActivityResultContract.IsActivityResultContracts_PickVisualMedia_VisualMediaType, T5 : @AndroidxActivityResultContract.IsActivityResultContracts_PickVisualMedia_DefaultTab] PickVisualMediaRequestKt::pick_visual_media_request_media_capabilities_long_visual_media_type_int_bool_default_tab(T0?, Int64, T2, Int32, Bool, T5) -> PickVisualMediaRequest
+pub fn[T0 : @AndroidxActivityResultContract.IsActivityResultContracts_PickVisualMedia_MediaCapabilities, T1 : @AndroidxActivityResultContract.IsActivityResultContracts_PickVisualMedia_VisualMediaType, T4 : @AndroidxActivityResultContract.IsActivityResultContracts_PickVisualMedia_DefaultTab] PickVisualMediaRequestKt::pick_visual_media_request_media_capabilities_visual_media_type_int_bool_default_tab(T0?, T1, Int32, Bool, T4) -> PickVisualMediaRequest
+pub fn PickVisualMediaRequestKt::static_class_name() -> Bytes?
+pub fn PickVisualMediaRequestKt::tap(Self, (Self) -> Unit) -> Self
+pub fn PickVisualMediaRequestKt::to_repr(Self) -> @debug.Repr
+pub fn PickVisualMediaRequestKt::to_string(Self) -> String
+pub impl Eq for PickVisualMediaRequestKt
+pub impl Hash for PickVisualMediaRequestKt
+pub impl Show for PickVisualMediaRequestKt
+pub impl @debug.Debug for PickVisualMediaRequestKt
+pub impl IsPickVisualMediaRequestKt for PickVisualMediaRequestKt
+pub impl @JavaLang.IsObject for PickVisualMediaRequestKt
+pub impl @JniRuntime.JavaObject for PickVisualMediaRequestKt
+
+pub struct PickVisualMediaRequest_Builder(@JniRuntime.JObject)
+pub fn PickVisualMediaRequest_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PickVisualMediaRequest_Builder::as_object(Self) -> @JavaLang.Object
+pub fn PickVisualMediaRequest_Builder::as_pick_visual_media_request_builder(Self) -> Self
+pub fn PickVisualMediaRequest_Builder::build(Self) -> PickVisualMediaRequest
+pub fn[T : @JniRuntime.JavaObject] PickVisualMediaRequest_Builder::cast(T) -> Self?
+pub fn PickVisualMediaRequest_Builder::equal(Self, Self) -> Bool
+pub fn PickVisualMediaRequest_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PickVisualMediaRequest_Builder::hash(Self) -> Int32
+pub fn PickVisualMediaRequest_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn PickVisualMediaRequest_Builder::new() -> Self
+pub fn PickVisualMediaRequest_Builder::not_equal(Self, Self) -> Bool
+pub fn PickVisualMediaRequest_Builder::output(Self, &Logger) -> Unit
+pub fn PickVisualMediaRequest_Builder::set_accent_color(Self, Int64) -> Self
+pub fn[T : @AndroidxActivityResultContract.IsActivityResultContracts_PickVisualMedia_DefaultTab] PickVisualMediaRequest_Builder::set_default_tab(Self, T) -> Self
+pub fn PickVisualMediaRequest_Builder::set_max_items(Self, Int32) -> Self
+pub fn[T : @AndroidxActivityResultContract.IsActivityResultContracts_PickVisualMedia_MediaCapabilities] PickVisualMediaRequest_Builder::set_media_capabilities_for_transcoding(Self, T?) -> Self
+pub fn[T : @AndroidxActivityResultContract.IsActivityResultContracts_PickVisualMedia_VisualMediaType] PickVisualMediaRequest_Builder::set_media_type(Self, T) -> Self
+pub fn PickVisualMediaRequest_Builder::set_ordered_selection(Self, Bool) -> Self
+pub fn PickVisualMediaRequest_Builder::static_class_name() -> Bytes?
+pub fn PickVisualMediaRequest_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn PickVisualMediaRequest_Builder::to_repr(Self) -> @debug.Repr
+pub fn PickVisualMediaRequest_Builder::to_string(Self) -> String
+pub impl Eq for PickVisualMediaRequest_Builder
+pub impl Hash for PickVisualMediaRequest_Builder
+pub impl Show for PickVisualMediaRequest_Builder
+pub impl @debug.Debug for PickVisualMediaRequest_Builder
+pub impl IsPickVisualMediaRequest_Builder for PickVisualMediaRequest_Builder
+pub impl @JavaLang.IsObject for PickVisualMediaRequest_Builder
+pub impl @JniRuntime.JavaObject for PickVisualMediaRequest_Builder
+
+// Type aliases
+
+// Traits
+pub(open) trait IsActivityResult {
+  fn as_activity_result(Self) -> ActivityResult
+}
+
+pub(open) trait IsActivityResultCallback {
+  fn as_activity_result_callback(Self) -> ActivityResultCallback[@JniRuntime.JObject]
+}
+
+pub(open) trait IsActivityResultCaller {
+  fn as_activity_result_caller(Self) -> ActivityResultCaller
+}
+
+pub(open) trait IsActivityResultCallerKt {
+  fn as_activity_result_caller_kt(Self) -> ActivityResultCallerKt
+}
+
+pub(open) trait IsActivityResultCallerLauncher {
+  fn as_activity_result_caller_launcher(Self) -> ActivityResultCallerLauncher[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsActivityResultKt {
+  fn as_activity_result_kt(Self) -> ActivityResultKt
+}
+
+pub(open) trait IsActivityResultLauncher {
+  fn as_activity_result_launcher(Self) -> ActivityResultLauncher[@JniRuntime.JObject]
+}
+
+pub(open) trait IsActivityResultLauncherKt {
+  fn as_activity_result_launcher_kt(Self) -> ActivityResultLauncherKt
+}
+
+pub(open) trait IsActivityResultRegistry {
+  fn as_activity_result_registry(Self) -> ActivityResultRegistry
+}
+
+pub(open) trait IsActivityResultRegistryOwner {
+  fn as_activity_result_registry_owner(Self) -> ActivityResultRegistryOwner
+}
+
+pub(open) trait IsActivityResult_Companion {
+  fn as_activity_result_companion(Self) -> ActivityResult_Companion
+}
+
+pub(open) trait IsIntentSenderRequest {
+  fn as_intent_sender_request(Self) -> IntentSenderRequest
+}
+
+pub(open) trait IsIntentSenderRequest_Builder {
+  fn as_intent_sender_request_builder(Self) -> IntentSenderRequest_Builder
+}
+
+pub(open) trait IsIntentSenderRequest_Companion {
+  fn as_intent_sender_request_companion(Self) -> IntentSenderRequest_Companion
+}
+
+pub(open) trait IsPickVisualMediaRequest {
+  fn as_pick_visual_media_request(Self) -> PickVisualMediaRequest
+}
+
+pub(open) trait IsPickVisualMediaRequestKt {
+  fn as_pick_visual_media_request_kt(Self) -> PickVisualMediaRequestKt
+}
+
+pub(open) trait IsPickVisualMediaRequest_Builder {
+  fn as_pick_visual_media_request_builder(Self) -> PickVisualMediaRequest_Builder
+}

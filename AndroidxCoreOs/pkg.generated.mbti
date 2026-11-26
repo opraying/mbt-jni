@@ -1,0 +1,1165 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxCoreOs"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaLangAnnotation",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JniRuntime",
+  "opraying/jni/Kotlin",
+  "opraying/jni/KotlinJvmFunctions",
+  "opraying/jni/KotlinxCoroutinesFlow",
+}
+
+// Values
+pub const EnvironmentCompat_MEDIA_UNKNOWN : String = "unknown"
+
+// Errors
+
+// Types and methods
+pub struct BufferFillPolicy(@JniRuntime.JObject)
+pub fn BufferFillPolicy::as_buffer_fill_policy(Self) -> Self
+pub fn BufferFillPolicy::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BufferFillPolicy::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BufferFillPolicy::cast(T) -> Self?
+pub fn BufferFillPolicy::equal(Self, Self) -> Bool
+pub fn BufferFillPolicy::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BufferFillPolicy::get_companion() -> BufferFillPolicy_Companion
+pub fn BufferFillPolicy::get_discard() -> Self
+pub fn BufferFillPolicy::get_ring_buffer() -> Self
+pub fn BufferFillPolicy::hash(Self) -> Int32
+pub fn BufferFillPolicy::hash_combine(Self, Hasher) -> Unit
+pub fn BufferFillPolicy::not_equal(Self, Self) -> Bool
+pub fn BufferFillPolicy::output(Self, &Logger) -> Unit
+pub fn BufferFillPolicy::static_class_name() -> Bytes?
+pub fn BufferFillPolicy::tap(Self, (Self) -> Unit) -> Self
+pub fn BufferFillPolicy::to_repr(Self) -> @debug.Repr
+pub fn BufferFillPolicy::to_string(Self) -> String
+pub impl Eq for BufferFillPolicy
+pub impl Hash for BufferFillPolicy
+pub impl Show for BufferFillPolicy
+pub impl @debug.Debug for BufferFillPolicy
+pub impl IsBufferFillPolicy for BufferFillPolicy
+pub impl @JavaLang.IsObject for BufferFillPolicy
+pub impl @JniRuntime.JavaObject for BufferFillPolicy
+
+pub struct BufferFillPolicy_Companion(@JniRuntime.JObject)
+pub fn BufferFillPolicy_Companion::as_buffer_fill_policy_companion(Self) -> Self
+pub fn BufferFillPolicy_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BufferFillPolicy_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BufferFillPolicy_Companion::cast(T) -> Self?
+pub fn BufferFillPolicy_Companion::equal(Self, Self) -> Bool
+pub fn BufferFillPolicy_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BufferFillPolicy_Companion::hash(Self) -> Int32
+pub fn BufferFillPolicy_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn BufferFillPolicy_Companion::not_equal(Self, Self) -> Bool
+pub fn BufferFillPolicy_Companion::output(Self, &Logger) -> Unit
+pub fn BufferFillPolicy_Companion::static_class_name() -> Bytes?
+pub fn BufferFillPolicy_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn BufferFillPolicy_Companion::to_repr(Self) -> @debug.Repr
+pub fn BufferFillPolicy_Companion::to_string(Self) -> String
+pub impl Eq for BufferFillPolicy_Companion
+pub impl Hash for BufferFillPolicy_Companion
+pub impl Show for BufferFillPolicy_Companion
+pub impl @debug.Debug for BufferFillPolicy_Companion
+pub impl IsBufferFillPolicy_Companion for BufferFillPolicy_Companion
+pub impl @JavaLang.IsObject for BufferFillPolicy_Companion
+pub impl @JniRuntime.JavaObject for BufferFillPolicy_Companion
+
+pub struct BuildCompat(@JniRuntime.JObject)
+pub fn BuildCompat::as_build_compat(Self) -> Self
+pub fn BuildCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BuildCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BuildCompat::cast(T) -> Self?
+pub fn BuildCompat::equal(Self, Self) -> Bool
+pub fn BuildCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BuildCompat::get_ad_services_extension_int() -> Int32
+pub fn BuildCompat::get_instance() -> Self
+pub fn BuildCompat::get_r_extension_int() -> Int32
+pub fn BuildCompat::get_s_extension_int() -> Int32
+pub fn BuildCompat::get_t_extension_int() -> Int32
+pub fn BuildCompat::hash(Self) -> Int32
+pub fn BuildCompat::hash_combine(Self, Hasher) -> Unit
+pub fn BuildCompat::is_at_least_b() -> Bool
+pub fn BuildCompat::is_at_least_b_1() -> Bool
+pub fn BuildCompat::is_at_least_n() -> Bool
+pub fn BuildCompat::is_at_least_nmr1() -> Bool
+pub fn BuildCompat::is_at_least_o() -> Bool
+pub fn BuildCompat::is_at_least_omr1() -> Bool
+pub fn BuildCompat::is_at_least_p() -> Bool
+pub fn BuildCompat::is_at_least_pre_release_codename(String, String) -> Bool
+pub fn BuildCompat::is_at_least_q() -> Bool
+pub fn BuildCompat::is_at_least_r() -> Bool
+pub fn BuildCompat::is_at_least_s() -> Bool
+pub fn BuildCompat::is_at_least_sv2() -> Bool
+pub fn BuildCompat::is_at_least_t() -> Bool
+pub fn BuildCompat::is_at_least_u() -> Bool
+pub fn BuildCompat::is_at_least_v() -> Bool
+pub fn BuildCompat::not_equal(Self, Self) -> Bool
+pub fn BuildCompat::output(Self, &Logger) -> Unit
+pub fn BuildCompat::static_class_name() -> Bytes?
+pub fn BuildCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn BuildCompat::to_repr(Self) -> @debug.Repr
+pub fn BuildCompat::to_string(Self) -> String
+pub impl Eq for BuildCompat
+pub impl Hash for BuildCompat
+pub impl Show for BuildCompat
+pub impl @debug.Debug for BuildCompat
+pub impl IsBuildCompat for BuildCompat
+pub impl @JavaLang.IsObject for BuildCompat
+pub impl @JniRuntime.JavaObject for BuildCompat
+
+pub struct BuildCompat_PrereleaseSdkCheck(@JniRuntime.JObject)
+pub fn BuildCompat_PrereleaseSdkCheck::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn BuildCompat_PrereleaseSdkCheck::as_build_compat_prerelease_sdk_check(Self) -> Self
+pub fn BuildCompat_PrereleaseSdkCheck::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BuildCompat_PrereleaseSdkCheck::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BuildCompat_PrereleaseSdkCheck::cast(T) -> Self?
+pub fn BuildCompat_PrereleaseSdkCheck::equal(Self, Self) -> Bool
+pub fn BuildCompat_PrereleaseSdkCheck::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BuildCompat_PrereleaseSdkCheck::hash(Self) -> Int32
+pub fn BuildCompat_PrereleaseSdkCheck::hash_combine(Self, Hasher) -> Unit
+pub fn BuildCompat_PrereleaseSdkCheck::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn BuildCompat_PrereleaseSdkCheck::not_equal(Self, Self) -> Bool
+pub fn BuildCompat_PrereleaseSdkCheck::output(Self, &Logger) -> Unit
+pub fn BuildCompat_PrereleaseSdkCheck::static_class_name() -> Bytes?
+pub fn BuildCompat_PrereleaseSdkCheck::tap(Self, (Self) -> Unit) -> Self
+pub fn BuildCompat_PrereleaseSdkCheck::to_repr(Self) -> @debug.Repr
+pub fn BuildCompat_PrereleaseSdkCheck::to_string(Self) -> String
+pub impl Eq for BuildCompat_PrereleaseSdkCheck
+pub impl Hash for BuildCompat_PrereleaseSdkCheck
+pub impl Show for BuildCompat_PrereleaseSdkCheck
+pub impl @debug.Debug for BuildCompat_PrereleaseSdkCheck
+pub impl IsBuildCompat_PrereleaseSdkCheck for BuildCompat_PrereleaseSdkCheck
+pub impl @JavaLang.IsObject for BuildCompat_PrereleaseSdkCheck
+pub impl @JavaLangAnnotation.IsAnnotation for BuildCompat_PrereleaseSdkCheck
+pub impl @JniRuntime.JavaObject for BuildCompat_PrereleaseSdkCheck
+
+pub struct BundleCompat(@JniRuntime.JObject)
+pub fn BundleCompat::as_bundle_compat(Self) -> Self
+pub fn BundleCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BundleCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BundleCompat::cast(T) -> Self?
+pub fn BundleCompat::equal(Self, Self) -> Bool
+pub fn BundleCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidOs.IsBundle] BundleCompat::get_binder(T, String?) -> @AndroidOs.IBinder?
+pub fn[T : @JniRuntime.JavaObject, W : @AndroidOs.IsBundle] BundleCompat::get_parcelable(W, String?, @JavaLang.Class[T]) -> T?
+pub fn[T0 : @AndroidOs.IsBundle, T2 : @JavaLang.IsClass] BundleCompat::get_parcelable_array(T0, String?, T2) -> @JniRuntime.JObjectArray[@AndroidOs.Parcelable]?
+pub fn[T0 : @AndroidOs.IsBundle, T2 : @JavaLang.IsClass] BundleCompat::get_parcelable_array_list(T0, String?, T2) -> @JavaUtil.ArrayList[@JniRuntime.JObject]?
+pub fn[T : @JniRuntime.JavaObject, W : @AndroidOs.IsBundle] BundleCompat::get_serializable(W, String?, @JavaLang.Class[T]) -> T?
+pub fn[T0 : @AndroidOs.IsBundle, T2 : @JavaLang.IsClass] BundleCompat::get_sparse_parcelable_array(T0, String?, T2) -> @AndroidUtil.SparseArray[@JniRuntime.JObject]?
+pub fn BundleCompat::hash(Self) -> Int32
+pub fn BundleCompat::hash_combine(Self, Hasher) -> Unit
+pub fn BundleCompat::not_equal(Self, Self) -> Bool
+pub fn BundleCompat::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidOs.IsBundle, T2 : @AndroidOs.IsIBinder] BundleCompat::put_binder(T0, String?, T2?) -> Unit
+pub fn BundleCompat::static_class_name() -> Bytes?
+pub fn BundleCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn BundleCompat::to_repr(Self) -> @debug.Repr
+pub fn BundleCompat::to_string(Self) -> String
+pub impl Eq for BundleCompat
+pub impl Hash for BundleCompat
+pub impl Show for BundleCompat
+pub impl @debug.Debug for BundleCompat
+pub impl IsBundleCompat for BundleCompat
+pub impl @JavaLang.IsObject for BundleCompat
+pub impl @JniRuntime.JavaObject for BundleCompat
+
+pub struct BundleKt(@JniRuntime.JObject)
+pub fn BundleKt::as_bundle_kt(Self) -> Self
+pub fn BundleKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BundleKt::as_object(Self) -> @JavaLang.Object
+pub fn BundleKt::bundle_of() -> @AndroidOs.Bundle
+pub fn BundleKt::bundle_of_array_pair(@JniRuntime.JObjectArray[@Kotlin.Pair[@JniRuntime.JObject, @JniRuntime.JObject]]) -> @AndroidOs.Bundle
+pub fn[T : @JniRuntime.JavaObject] BundleKt::cast(T) -> Self?
+pub fn BundleKt::equal(Self, Self) -> Bool
+pub fn BundleKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BundleKt::hash(Self) -> Int32
+pub fn BundleKt::hash_combine(Self, Hasher) -> Unit
+pub fn BundleKt::not_equal(Self, Self) -> Bool
+pub fn BundleKt::output(Self, &Logger) -> Unit
+pub fn BundleKt::static_class_name() -> Bytes?
+pub fn BundleKt::tap(Self, (Self) -> Unit) -> Self
+pub fn BundleKt::to_repr(Self) -> @debug.Repr
+pub fn BundleKt::to_string(Self) -> String
+pub impl Eq for BundleKt
+pub impl Hash for BundleKt
+pub impl Show for BundleKt
+pub impl @debug.Debug for BundleKt
+pub impl IsBundleKt for BundleKt
+pub impl @JavaLang.IsObject for BundleKt
+pub impl @JniRuntime.JavaObject for BundleKt
+
+pub struct CancellationSignal(@JniRuntime.JObject)
+pub fn CancellationSignal::as_cancellation_signal(Self) -> Self
+pub fn CancellationSignal::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CancellationSignal::as_object(Self) -> @JavaLang.Object
+pub fn CancellationSignal::cancel(Self) -> Unit
+pub fn CancellationSignal::cancellation_signal_object(Self) -> @JavaLang.Object?
+pub fn[T : @JniRuntime.JavaObject] CancellationSignal::cast(T) -> Self?
+pub fn CancellationSignal::equal(Self, Self) -> Bool
+pub fn CancellationSignal::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CancellationSignal::hash(Self) -> Int32
+pub fn CancellationSignal::hash_combine(Self, Hasher) -> Unit
+pub fn CancellationSignal::is_canceled(Self) -> Bool
+pub fn CancellationSignal::new() -> Self
+pub fn CancellationSignal::not_equal(Self, Self) -> Bool
+pub fn CancellationSignal::output(Self, &Logger) -> Unit
+pub fn[T : IsCancellationSignal_OnCancelListener] CancellationSignal::set_on_cancel_listener(Self, T) -> Unit
+pub fn CancellationSignal::static_class_name() -> Bytes?
+pub fn CancellationSignal::tap(Self, (Self) -> Unit) -> Self
+pub fn CancellationSignal::throw_if_canceled(Self) -> Unit
+pub fn CancellationSignal::to_repr(Self) -> @debug.Repr
+pub fn CancellationSignal::to_string(Self) -> String
+pub impl Eq for CancellationSignal
+pub impl Hash for CancellationSignal
+pub impl Show for CancellationSignal
+pub impl @debug.Debug for CancellationSignal
+pub impl IsCancellationSignal for CancellationSignal
+pub impl @JavaLang.IsObject for CancellationSignal
+pub impl @JniRuntime.JavaObject for CancellationSignal
+
+pub struct CancellationSignal_OnCancelListener(@JniRuntime.JObject)
+pub fn CancellationSignal_OnCancelListener::as_cancellation_signal_on_cancel_listener(Self) -> Self
+pub fn CancellationSignal_OnCancelListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CancellationSignal_OnCancelListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CancellationSignal_OnCancelListener::cast(T) -> Self?
+pub fn CancellationSignal_OnCancelListener::equal(Self, Self) -> Bool
+pub fn CancellationSignal_OnCancelListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CancellationSignal_OnCancelListener::hash(Self) -> Int32
+pub fn CancellationSignal_OnCancelListener::hash_combine(Self, Hasher) -> Unit
+pub fn CancellationSignal_OnCancelListener::implement(() -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn CancellationSignal_OnCancelListener::not_equal(Self, Self) -> Bool
+pub fn CancellationSignal_OnCancelListener::on_cancel(Self) -> Unit
+pub fn CancellationSignal_OnCancelListener::output(Self, &Logger) -> Unit
+pub fn CancellationSignal_OnCancelListener::static_class_name() -> Bytes?
+pub fn CancellationSignal_OnCancelListener::tap(Self, (Self) -> Unit) -> Self
+pub fn CancellationSignal_OnCancelListener::to_repr(Self) -> @debug.Repr
+pub fn CancellationSignal_OnCancelListener::to_string(Self) -> String
+pub impl Eq for CancellationSignal_OnCancelListener
+pub impl Hash for CancellationSignal_OnCancelListener
+pub impl Show for CancellationSignal_OnCancelListener
+pub impl @debug.Debug for CancellationSignal_OnCancelListener
+pub impl IsCancellationSignal_OnCancelListener for CancellationSignal_OnCancelListener
+pub impl @JavaLang.IsObject for CancellationSignal_OnCancelListener
+pub impl @JniRuntime.JavaObject for CancellationSignal_OnCancelListener
+
+pub struct ConfigurationCompat(@JniRuntime.JObject)
+pub fn ConfigurationCompat::as_configuration_compat(Self) -> Self
+pub fn ConfigurationCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ConfigurationCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ConfigurationCompat::cast(T) -> Self?
+pub fn ConfigurationCompat::equal(Self, Self) -> Bool
+pub fn ConfigurationCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidContentRes.IsConfiguration] ConfigurationCompat::get_locales(T) -> LocaleListCompat
+pub fn ConfigurationCompat::hash(Self) -> Int32
+pub fn ConfigurationCompat::hash_combine(Self, Hasher) -> Unit
+pub fn ConfigurationCompat::not_equal(Self, Self) -> Bool
+pub fn ConfigurationCompat::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidContentRes.IsConfiguration, T1 : IsLocaleListCompat] ConfigurationCompat::set_locales(T0, T1) -> Unit
+pub fn ConfigurationCompat::static_class_name() -> Bytes?
+pub fn ConfigurationCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn ConfigurationCompat::to_repr(Self) -> @debug.Repr
+pub fn ConfigurationCompat::to_string(Self) -> String
+pub impl Eq for ConfigurationCompat
+pub impl Hash for ConfigurationCompat
+pub impl Show for ConfigurationCompat
+pub impl @debug.Debug for ConfigurationCompat
+pub impl IsConfigurationCompat for ConfigurationCompat
+pub impl @JavaLang.IsObject for ConfigurationCompat
+pub impl @JniRuntime.JavaObject for ConfigurationCompat
+
+pub struct EnvironmentCompat(@JniRuntime.JObject)
+pub fn EnvironmentCompat::as_environment_compat(Self) -> Self
+pub fn EnvironmentCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EnvironmentCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] EnvironmentCompat::cast(T) -> Self?
+pub fn EnvironmentCompat::equal(Self, Self) -> Bool
+pub fn EnvironmentCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaIo.IsFile] EnvironmentCompat::get_storage_state(T) -> String
+pub fn EnvironmentCompat::hash(Self) -> Int32
+pub fn EnvironmentCompat::hash_combine(Self, Hasher) -> Unit
+pub fn EnvironmentCompat::not_equal(Self, Self) -> Bool
+pub fn EnvironmentCompat::output(Self, &Logger) -> Unit
+pub fn EnvironmentCompat::static_class_name() -> Bytes?
+pub fn EnvironmentCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn EnvironmentCompat::to_repr(Self) -> @debug.Repr
+pub fn EnvironmentCompat::to_string(Self) -> String
+pub impl Eq for EnvironmentCompat
+pub impl Hash for EnvironmentCompat
+pub impl Show for EnvironmentCompat
+pub impl @debug.Debug for EnvironmentCompat
+pub impl IsEnvironmentCompat for EnvironmentCompat
+pub impl @JavaLang.IsObject for EnvironmentCompat
+pub impl @JniRuntime.JavaObject for EnvironmentCompat
+
+pub struct ExecutorCompat(@JniRuntime.JObject)
+pub fn ExecutorCompat::as_executor_compat(Self) -> Self
+pub fn ExecutorCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExecutorCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ExecutorCompat::cast(T) -> Self?
+pub fn[T : @AndroidOs.IsHandler] ExecutorCompat::create(T) -> @JavaUtilConcurrent.Executor
+pub fn ExecutorCompat::equal(Self, Self) -> Bool
+pub fn ExecutorCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExecutorCompat::hash(Self) -> Int32
+pub fn ExecutorCompat::hash_combine(Self, Hasher) -> Unit
+pub fn ExecutorCompat::not_equal(Self, Self) -> Bool
+pub fn ExecutorCompat::output(Self, &Logger) -> Unit
+pub fn ExecutorCompat::static_class_name() -> Bytes?
+pub fn ExecutorCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn ExecutorCompat::to_repr(Self) -> @debug.Repr
+pub fn ExecutorCompat::to_string(Self) -> String
+pub impl Eq for ExecutorCompat
+pub impl Hash for ExecutorCompat
+pub impl Show for ExecutorCompat
+pub impl @debug.Debug for ExecutorCompat
+pub impl IsExecutorCompat for ExecutorCompat
+pub impl @JavaLang.IsObject for ExecutorCompat
+pub impl @JniRuntime.JavaObject for ExecutorCompat
+
+pub struct HandlerCompat(@JniRuntime.JObject)
+pub fn HandlerCompat::as_handler_compat(Self) -> Self
+pub fn HandlerCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn HandlerCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] HandlerCompat::cast(T) -> Self?
+pub fn[T : @AndroidOs.IsLooper] HandlerCompat::create_async(T) -> @AndroidOs.Handler
+pub fn[T0 : @AndroidOs.IsLooper, T1 : @AndroidOs.IsHandler_Callback] HandlerCompat::create_async_callback(T0, T1) -> @AndroidOs.Handler
+pub fn HandlerCompat::equal(Self, Self) -> Bool
+pub fn HandlerCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidOs.IsHandler, T1 : @JavaLang.IsRunnable] HandlerCompat::has_callbacks(T0, T1) -> Bool
+pub fn HandlerCompat::hash(Self) -> Int32
+pub fn HandlerCompat::hash_combine(Self, Hasher) -> Unit
+pub fn HandlerCompat::not_equal(Self, Self) -> Bool
+pub fn HandlerCompat::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidOs.IsHandler, T1 : @JavaLang.IsRunnable, T2 : @JavaLang.IsObject] HandlerCompat::post_delayed(T0, T1, T2, Int64) -> Bool
+pub fn HandlerCompat::static_class_name() -> Bytes?
+pub fn HandlerCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn HandlerCompat::to_repr(Self) -> @debug.Repr
+pub fn HandlerCompat::to_string(Self) -> String
+pub impl Eq for HandlerCompat
+pub impl Hash for HandlerCompat
+pub impl Show for HandlerCompat
+pub impl @debug.Debug for HandlerCompat
+pub impl IsHandlerCompat for HandlerCompat
+pub impl @JavaLang.IsObject for HandlerCompat
+pub impl @JniRuntime.JavaObject for HandlerCompat
+
+pub struct HandlerKt(@JniRuntime.JObject)
+pub fn HandlerKt::as_handler_kt(Self) -> Self
+pub fn HandlerKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn HandlerKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] HandlerKt::cast(T) -> Self?
+pub fn HandlerKt::equal(Self, Self) -> Bool
+pub fn HandlerKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn HandlerKt::hash(Self) -> Int32
+pub fn HandlerKt::hash_combine(Self, Hasher) -> Unit
+pub fn HandlerKt::not_equal(Self, Self) -> Bool
+pub fn HandlerKt::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidOs.IsHandler, T2 : @JavaLang.IsObject, T3 : @KotlinJvmFunctions.IsFunction0] HandlerKt::post_at_time(T0, Int64, T2?, T3) -> @JavaLang.Runnable
+pub fn[T0 : @AndroidOs.IsHandler, T2 : @JavaLang.IsObject, T3 : @KotlinJvmFunctions.IsFunction0] HandlerKt::post_delayed(T0, Int64, T2?, T3) -> @JavaLang.Runnable
+pub fn HandlerKt::static_class_name() -> Bytes?
+pub fn HandlerKt::tap(Self, (Self) -> Unit) -> Self
+pub fn HandlerKt::to_repr(Self) -> @debug.Repr
+pub fn HandlerKt::to_string(Self) -> String
+pub impl Eq for HandlerKt
+pub impl Hash for HandlerKt
+pub impl Show for HandlerKt
+pub impl @debug.Debug for HandlerKt
+pub impl IsHandlerKt for HandlerKt
+pub impl @JavaLang.IsObject for HandlerKt
+pub impl @JniRuntime.JavaObject for HandlerKt
+
+pub struct HeapProfileRequestBuilder(@JniRuntime.JObject)
+pub fn HeapProfileRequestBuilder::as_heap_profile_request_builder(Self) -> Self
+pub fn HeapProfileRequestBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn HeapProfileRequestBuilder::as_object(Self) -> @JavaLang.Object
+pub fn HeapProfileRequestBuilder::as_profiling_request_builder(Self) -> ProfilingRequestBuilder[@JniRuntime.JObject]
+pub fn HeapProfileRequestBuilder::build(Self) -> ProfilingRequest
+pub fn[T : @JniRuntime.JavaObject] HeapProfileRequestBuilder::cast(T) -> Self?
+pub fn HeapProfileRequestBuilder::equal(Self, Self) -> Bool
+pub fn HeapProfileRequestBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn HeapProfileRequestBuilder::hash(Self) -> Int32
+pub fn HeapProfileRequestBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn HeapProfileRequestBuilder::new() -> Self
+pub fn HeapProfileRequestBuilder::not_equal(Self, Self) -> Bool
+pub fn HeapProfileRequestBuilder::output(Self, &Logger) -> Unit
+pub fn HeapProfileRequestBuilder::params(Self) -> @AndroidOs.Bundle
+pub fn HeapProfileRequestBuilder::profiling_type(Self) -> Int32
+pub fn HeapProfileRequestBuilder::set_buffer_size_kb(Self, Int32) -> Self
+pub fn[T : @AndroidOs.IsCancellationSignal] HeapProfileRequestBuilder::set_cancellation_signal(Self, T) -> Self
+pub fn HeapProfileRequestBuilder::set_duration_ms(Self, Int32) -> Self
+pub fn HeapProfileRequestBuilder::set_sampling_interval_bytes(Self, Int64) -> Self
+pub fn HeapProfileRequestBuilder::set_tag(Self, String) -> Self
+pub fn HeapProfileRequestBuilder::set_track_java_allocations(Self, Bool) -> Self
+pub fn HeapProfileRequestBuilder::static_class_name() -> Bytes?
+pub fn HeapProfileRequestBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn HeapProfileRequestBuilder::this(Self) -> Self
+pub fn HeapProfileRequestBuilder::to_repr(Self) -> @debug.Repr
+pub fn HeapProfileRequestBuilder::to_string(Self) -> String
+pub impl Eq for HeapProfileRequestBuilder
+pub impl Hash for HeapProfileRequestBuilder
+pub impl Show for HeapProfileRequestBuilder
+pub impl @debug.Debug for HeapProfileRequestBuilder
+pub impl IsHeapProfileRequestBuilder for HeapProfileRequestBuilder
+pub impl IsProfilingRequestBuilder for HeapProfileRequestBuilder
+pub impl @JavaLang.IsObject for HeapProfileRequestBuilder
+pub impl @JniRuntime.JavaObject for HeapProfileRequestBuilder
+
+pub struct JavaHeapDumpRequestBuilder(@JniRuntime.JObject)
+pub fn JavaHeapDumpRequestBuilder::as_java_heap_dump_request_builder(Self) -> Self
+pub fn JavaHeapDumpRequestBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn JavaHeapDumpRequestBuilder::as_object(Self) -> @JavaLang.Object
+pub fn JavaHeapDumpRequestBuilder::as_profiling_request_builder(Self) -> ProfilingRequestBuilder[@JniRuntime.JObject]
+pub fn JavaHeapDumpRequestBuilder::build(Self) -> ProfilingRequest
+pub fn[T : @JniRuntime.JavaObject] JavaHeapDumpRequestBuilder::cast(T) -> Self?
+pub fn JavaHeapDumpRequestBuilder::equal(Self, Self) -> Bool
+pub fn JavaHeapDumpRequestBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn JavaHeapDumpRequestBuilder::hash(Self) -> Int32
+pub fn JavaHeapDumpRequestBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn JavaHeapDumpRequestBuilder::new() -> Self
+pub fn JavaHeapDumpRequestBuilder::not_equal(Self, Self) -> Bool
+pub fn JavaHeapDumpRequestBuilder::output(Self, &Logger) -> Unit
+pub fn JavaHeapDumpRequestBuilder::params(Self) -> @AndroidOs.Bundle
+pub fn JavaHeapDumpRequestBuilder::profiling_type(Self) -> Int32
+pub fn JavaHeapDumpRequestBuilder::set_buffer_size_kb(Self, Int32) -> Self
+pub fn[T : @AndroidOs.IsCancellationSignal] JavaHeapDumpRequestBuilder::set_cancellation_signal(Self, T) -> Self
+pub fn JavaHeapDumpRequestBuilder::set_tag(Self, String) -> Self
+pub fn JavaHeapDumpRequestBuilder::static_class_name() -> Bytes?
+pub fn JavaHeapDumpRequestBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn JavaHeapDumpRequestBuilder::this(Self) -> Self
+pub fn JavaHeapDumpRequestBuilder::to_repr(Self) -> @debug.Repr
+pub fn JavaHeapDumpRequestBuilder::to_string(Self) -> String
+pub impl Eq for JavaHeapDumpRequestBuilder
+pub impl Hash for JavaHeapDumpRequestBuilder
+pub impl Show for JavaHeapDumpRequestBuilder
+pub impl @debug.Debug for JavaHeapDumpRequestBuilder
+pub impl IsJavaHeapDumpRequestBuilder for JavaHeapDumpRequestBuilder
+pub impl IsProfilingRequestBuilder for JavaHeapDumpRequestBuilder
+pub impl @JavaLang.IsObject for JavaHeapDumpRequestBuilder
+pub impl @JniRuntime.JavaObject for JavaHeapDumpRequestBuilder
+
+pub struct LocaleListCompat(@JniRuntime.JObject)
+pub fn LocaleListCompat::adjusted_default() -> Self
+pub fn LocaleListCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LocaleListCompat::as_locale_list_compat(Self) -> Self
+pub fn LocaleListCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LocaleListCompat::cast(T) -> Self?
+pub fn LocaleListCompat::create(@JniRuntime.JObjectArray[@JavaUtil.Locale]) -> Self
+pub fn LocaleListCompat::empty_locale_list() -> Self
+pub fn LocaleListCompat::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] LocaleListCompat::equals(Self, T) -> Bool
+pub fn LocaleListCompat::for_language_tags(String?) -> Self
+pub fn LocaleListCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LocaleListCompat::get(Self, Int32) -> @JavaUtil.Locale?
+pub fn LocaleListCompat::get_default() -> Self
+pub fn LocaleListCompat::get_first_match(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> @JavaUtil.Locale?
+pub fn LocaleListCompat::hash(Self) -> Int32
+pub fn LocaleListCompat::hash_code(Self) -> Int32
+pub fn LocaleListCompat::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaUtil.IsLocale] LocaleListCompat::index_of(Self, T?) -> Int32
+pub fn LocaleListCompat::is_empty(Self) -> Bool
+pub fn[T0 : @JavaUtil.IsLocale, T1 : @JavaUtil.IsLocale] LocaleListCompat::matches_language_and_script(T0, T1) -> Bool
+pub fn LocaleListCompat::not_equal(Self, Self) -> Bool
+pub fn LocaleListCompat::output(Self, &Logger) -> Unit
+pub fn LocaleListCompat::size(Self) -> Int32
+pub fn LocaleListCompat::static_class_name() -> Bytes?
+pub fn LocaleListCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn LocaleListCompat::to_language_tags(Self) -> String
+pub fn LocaleListCompat::to_repr(Self) -> @debug.Repr
+pub fn LocaleListCompat::to_string(Self) -> String
+pub fn LocaleListCompat::to_string_(Self) -> String
+pub fn LocaleListCompat::unwrap(Self) -> @JavaLang.Object?
+pub fn[T : @AndroidOs.IsLocaleList] LocaleListCompat::wrap(T) -> Self
+pub fn[T : @JavaLang.IsObject] LocaleListCompat::wrap_object(T) -> Self?
+pub impl Eq for LocaleListCompat
+pub impl Hash for LocaleListCompat
+pub impl Show for LocaleListCompat
+pub impl @debug.Debug for LocaleListCompat
+pub impl IsLocaleListCompat for LocaleListCompat
+pub impl @JavaLang.IsObject for LocaleListCompat
+pub impl @JniRuntime.JavaObject for LocaleListCompat
+
+pub struct MessageCompat(@JniRuntime.JObject)
+pub fn MessageCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MessageCompat::as_message_compat(Self) -> Self
+pub fn MessageCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MessageCompat::cast(T) -> Self?
+pub fn MessageCompat::equal(Self, Self) -> Bool
+pub fn MessageCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MessageCompat::hash(Self) -> Int32
+pub fn MessageCompat::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidOs.IsMessage] MessageCompat::is_asynchronous(T) -> Bool
+pub fn MessageCompat::not_equal(Self, Self) -> Bool
+pub fn MessageCompat::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidOs.IsMessage] MessageCompat::set_asynchronous(T, Bool) -> Unit
+pub fn MessageCompat::static_class_name() -> Bytes?
+pub fn MessageCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn MessageCompat::to_repr(Self) -> @debug.Repr
+pub fn MessageCompat::to_string(Self) -> String
+pub impl Eq for MessageCompat
+pub impl Hash for MessageCompat
+pub impl Show for MessageCompat
+pub impl @debug.Debug for MessageCompat
+pub impl IsMessageCompat for MessageCompat
+pub impl @JavaLang.IsObject for MessageCompat
+pub impl @JniRuntime.JavaObject for MessageCompat
+
+pub struct OperationCanceledException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] OperationCanceledException::add_suppressed(Self, T) -> Unit
+pub fn OperationCanceledException::as_exception(Self) -> @JavaLang.Exception
+pub fn OperationCanceledException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OperationCanceledException::as_object(Self) -> @JavaLang.Object
+pub fn OperationCanceledException::as_operation_canceled_exception(Self) -> Self
+pub fn OperationCanceledException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn OperationCanceledException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn OperationCanceledException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] OperationCanceledException::cast(T) -> Self?
+pub fn OperationCanceledException::cause(Self) -> @JavaLang.Throwable?
+pub fn OperationCanceledException::equal(Self, Self) -> Bool
+pub fn OperationCanceledException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn OperationCanceledException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OperationCanceledException::hash(Self) -> Int32
+pub fn OperationCanceledException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] OperationCanceledException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn OperationCanceledException::localized_message(Self) -> String?
+pub fn OperationCanceledException::message(Self) -> String?
+pub fn OperationCanceledException::new() -> Self
+pub fn OperationCanceledException::new_string(String?) -> Self
+pub fn OperationCanceledException::not_equal(Self, Self) -> Bool
+pub fn OperationCanceledException::output(Self, &Logger) -> Unit
+pub fn OperationCanceledException::print_stack_trace(Self) -> Unit
+pub fn OperationCanceledException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn OperationCanceledException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn OperationCanceledException::static_class_name() -> Bytes?
+pub fn OperationCanceledException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn OperationCanceledException::tap(Self, (Self) -> Unit) -> Self
+pub fn OperationCanceledException::to_repr(Self) -> @debug.Repr
+pub fn OperationCanceledException::to_string(Self) -> String
+pub fn OperationCanceledException::to_string_(Self) -> String
+pub impl Eq for OperationCanceledException
+pub impl Hash for OperationCanceledException
+pub impl Show for OperationCanceledException
+pub impl @debug.Debug for OperationCanceledException
+pub impl IsOperationCanceledException for OperationCanceledException
+pub impl @JavaIo.IsSerializable for OperationCanceledException
+pub impl @JavaLang.IsException for OperationCanceledException
+pub impl @JavaLang.IsObject for OperationCanceledException
+pub impl @JavaLang.IsRuntimeException for OperationCanceledException
+pub impl @JavaLang.IsThrowable for OperationCanceledException
+pub impl @JniRuntime.JavaObject for OperationCanceledException
+
+pub struct OutcomeReceiverCompat[R, E](@JniRuntime.JObject)
+pub fn[R, E] OutcomeReceiverCompat::as_jobject(Self[R, E]) -> @JniRuntime.JObject
+pub fn[R, E] OutcomeReceiverCompat::as_object(Self[R, E]) -> @JavaLang.Object
+pub fn[R, E] OutcomeReceiverCompat::as_outcome_receiver_compat(Self[R, E]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[T : @JniRuntime.JavaObject, R, E] OutcomeReceiverCompat::cast(T) -> Self[R, E]?
+pub fn[R, E] OutcomeReceiverCompat::equal(Self[R, E], Self[R, E]) -> Bool
+pub fn[R, E] OutcomeReceiverCompat::from_jobject(@JniRuntime.JObject) -> Self[R, E]
+pub fn[R, E] OutcomeReceiverCompat::hash(Self[R, E]) -> Int32
+pub fn[R, E] OutcomeReceiverCompat::hash_combine(Self[R, E], Hasher) -> Unit
+pub fn[R : @JniRuntime.JavaObject, E] OutcomeReceiverCompat::implement((R?) -> Unit raise?) -> Self[R, E] raise @JniRuntime.JniError
+pub fn[R, E] OutcomeReceiverCompat::not_equal(Self[R, E], Self[R, E]) -> Bool
+pub fn[R, E : @JniRuntime.JavaObject] OutcomeReceiverCompat::on_error(Self[R, E], E) -> Unit
+pub fn[R : @JniRuntime.JavaObject, E] OutcomeReceiverCompat::on_result(Self[R, E], R) -> Unit
+pub fn[R, E] OutcomeReceiverCompat::output(Self[R, E], &Logger) -> Unit
+pub fn[R, E] OutcomeReceiverCompat::static_class_name() -> Bytes?
+pub fn[R, E] OutcomeReceiverCompat::tap(Self[R, E], (Self[R, E]) -> Unit) -> Self[R, E]
+pub fn[R, E] OutcomeReceiverCompat::to_repr(Self[R, E]) -> @debug.Repr
+pub fn[R, E] OutcomeReceiverCompat::to_string(Self[R, E]) -> String
+pub impl[R, E] Eq for OutcomeReceiverCompat[R, E]
+pub impl[R, E] Hash for OutcomeReceiverCompat[R, E]
+pub impl[R, E] Show for OutcomeReceiverCompat[R, E]
+pub impl[R, E] @debug.Debug for OutcomeReceiverCompat[R, E]
+pub impl[R, E] IsOutcomeReceiverCompat for OutcomeReceiverCompat[R, E]
+pub impl[R, E] @JavaLang.IsObject for OutcomeReceiverCompat[R, E]
+pub impl[R, E] @JniRuntime.JavaObject for OutcomeReceiverCompat[R, E]
+
+pub struct OutcomeReceiverKt(@JniRuntime.JObject)
+pub fn OutcomeReceiverKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OutcomeReceiverKt::as_object(Self) -> @JavaLang.Object
+pub fn OutcomeReceiverKt::as_outcome_receiver_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] OutcomeReceiverKt::cast(T) -> Self?
+pub fn OutcomeReceiverKt::equal(Self, Self) -> Bool
+pub fn OutcomeReceiverKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OutcomeReceiverKt::hash(Self) -> Int32
+pub fn OutcomeReceiverKt::hash_combine(Self, Hasher) -> Unit
+pub fn OutcomeReceiverKt::not_equal(Self, Self) -> Bool
+pub fn OutcomeReceiverKt::output(Self, &Logger) -> Unit
+pub fn OutcomeReceiverKt::static_class_name() -> Bytes?
+pub fn OutcomeReceiverKt::tap(Self, (Self) -> Unit) -> Self
+pub fn OutcomeReceiverKt::to_repr(Self) -> @debug.Repr
+pub fn OutcomeReceiverKt::to_string(Self) -> String
+pub impl Eq for OutcomeReceiverKt
+pub impl Hash for OutcomeReceiverKt
+pub impl Show for OutcomeReceiverKt
+pub impl @debug.Debug for OutcomeReceiverKt
+pub impl IsOutcomeReceiverKt for OutcomeReceiverKt
+pub impl @JavaLang.IsObject for OutcomeReceiverKt
+pub impl @JniRuntime.JavaObject for OutcomeReceiverKt
+
+pub struct ParcelCompat(@JniRuntime.JObject)
+pub fn ParcelCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ParcelCompat::as_object(Self) -> @JavaLang.Object
+pub fn ParcelCompat::as_parcel_compat(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ParcelCompat::cast(T) -> Self?
+pub fn ParcelCompat::equal(Self, Self) -> Bool
+pub fn ParcelCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ParcelCompat::hash(Self) -> Int32
+pub fn ParcelCompat::hash_combine(Self, Hasher) -> Unit
+pub fn ParcelCompat::not_equal(Self, Self) -> Bool
+pub fn ParcelCompat::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidOs.IsParcel, T1 : @JavaLang.IsClassLoader, T2 : @JavaLang.IsClass] ParcelCompat::read_array(T0, T1, T2) -> @JniRuntime.JObjectArray[@JavaLang.Object]?
+pub fn[T0 : @AndroidOs.IsParcel, T1 : @JavaLang.IsClassLoader, T2 : @JavaLang.IsClass] ParcelCompat::read_array_list(T0, T1, T2) -> @JavaUtil.ArrayList[@JniRuntime.JObject]?
+pub fn[T : @AndroidOs.IsParcel] ParcelCompat::read_boolean(T) -> Bool
+pub fn[T0 : @AndroidOs.IsParcel, T1 : @JavaLang.IsClassLoader, T2 : @JavaLang.IsClass, T3 : @JavaLang.IsClass] ParcelCompat::read_hash_map(T0, T1, T2, T3) -> @JavaUtil.HashMap[@JniRuntime.JObject, @JniRuntime.JObject]?
+pub fn[T0 : @AndroidOs.IsParcel, T1 : @JavaUtil.IsList, T2 : @JavaLang.IsClassLoader, T3 : @JavaLang.IsClass] ParcelCompat::read_list(T0, T1, T2, T3) -> Unit
+pub fn[T0 : @AndroidOs.IsParcel, T1 : @JavaUtil.IsMap, T2 : @JavaLang.IsClassLoader, T3 : @JavaLang.IsClass, T4 : @JavaLang.IsClass] ParcelCompat::read_map(T0, T1, T2, T3, T4) -> Unit
+pub fn[T : @JniRuntime.JavaObject, T0 : @AndroidOs.IsParcel, T1 : @JavaLang.IsClassLoader] ParcelCompat::read_parcelable(T0, T1, @JavaLang.Class[T]) -> T?
+pub fn[T, T0 : @AndroidOs.IsParcel, T1 : @JavaLang.IsClassLoader] ParcelCompat::read_parcelable_array(T0, T1, @JavaLang.Class[T]) -> @JniRuntime.JObjectArray[T]?
+pub fn[T0 : @AndroidOs.IsParcel, T1 : @JavaLang.IsClassLoader, T2 : @JavaLang.IsClass] ParcelCompat::read_parcelable_array_typed(T0, T1, T2) -> @JniRuntime.JObjectArray[@AndroidOs.Parcelable]?
+pub fn[T, T0 : @AndroidOs.IsParcel, T1 : @JavaLang.IsClassLoader] ParcelCompat::read_parcelable_creator(T0, T1, @JavaLang.Class[T]) -> @AndroidOs.Parcelable_Creator[T]?
+pub fn[T, T0 : @AndroidOs.IsParcel, T2 : @JavaLang.IsClassLoader] ParcelCompat::read_parcelable_list(T0, @JavaUtil.List[T], T2, @JavaLang.Class[T]) -> @JavaUtil.List[T]?
+pub fn[T : @JniRuntime.JavaObject, T0 : @AndroidOs.IsParcel, T1 : @JavaLang.IsClassLoader] ParcelCompat::read_serializable(T0, T1, @JavaLang.Class[T]) -> T?
+pub fn[T0 : @AndroidOs.IsParcel, T1 : @JavaLang.IsClassLoader, T2 : @JavaLang.IsClass] ParcelCompat::read_sparse_array(T0, T1, T2) -> @AndroidUtil.SparseArray[@JniRuntime.JObject]?
+pub fn ParcelCompat::static_class_name() -> Bytes?
+pub fn ParcelCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn ParcelCompat::to_repr(Self) -> @debug.Repr
+pub fn ParcelCompat::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] ParcelCompat::write_boolean(T, Bool) -> Unit
+pub impl Eq for ParcelCompat
+pub impl Hash for ParcelCompat
+pub impl Show for ParcelCompat
+pub impl @debug.Debug for ParcelCompat
+pub impl IsParcelCompat for ParcelCompat
+pub impl @JavaLang.IsObject for ParcelCompat
+pub impl @JniRuntime.JavaObject for ParcelCompat
+
+pub struct ParcelKt(@JniRuntime.JObject)
+pub fn ParcelKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ParcelKt::as_object(Self) -> @JavaLang.Object
+pub fn ParcelKt::as_parcel_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ParcelKt::cast(T) -> Self?
+pub fn ParcelKt::equal(Self, Self) -> Bool
+pub fn ParcelKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ParcelKt::hash(Self) -> Int32
+pub fn ParcelKt::hash_combine(Self, Hasher) -> Unit
+pub fn ParcelKt::not_equal(Self, Self) -> Bool
+pub fn ParcelKt::output(Self, &Logger) -> Unit
+pub fn ParcelKt::static_class_name() -> Bytes?
+pub fn ParcelKt::tap(Self, (Self) -> Unit) -> Self
+pub fn ParcelKt::to_repr(Self) -> @debug.Repr
+pub fn ParcelKt::to_string(Self) -> String
+pub fn[T0 : @AndroidOs.IsParcel, T1 : @KotlinJvmFunctions.IsFunction1] ParcelKt::use_(T0, T1) -> @JavaLang.Object?
+pub impl Eq for ParcelKt
+pub impl Hash for ParcelKt
+pub impl Show for ParcelKt
+pub impl @debug.Debug for ParcelKt
+pub impl IsParcelKt for ParcelKt
+pub impl @JavaLang.IsObject for ParcelKt
+pub impl @JniRuntime.JavaObject for ParcelKt
+
+pub struct ParcelableCompat(@JniRuntime.JObject)
+pub fn ParcelableCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ParcelableCompat::as_object(Self) -> @JavaLang.Object
+pub fn ParcelableCompat::as_parcelable_compat(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ParcelableCompat::cast(T) -> Self?
+pub fn ParcelableCompat::equal(Self, Self) -> Bool
+pub fn ParcelableCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ParcelableCompat::hash(Self) -> Int32
+pub fn ParcelableCompat::hash_combine(Self, Hasher) -> Unit
+pub fn[T] ParcelableCompat::new_creator(ParcelableCompatCreatorCallbacks[T]) -> @AndroidOs.Parcelable_Creator[T]?
+pub fn ParcelableCompat::not_equal(Self, Self) -> Bool
+pub fn ParcelableCompat::output(Self, &Logger) -> Unit
+pub fn ParcelableCompat::static_class_name() -> Bytes?
+pub fn ParcelableCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn ParcelableCompat::to_repr(Self) -> @debug.Repr
+pub fn ParcelableCompat::to_string(Self) -> String
+pub impl Eq for ParcelableCompat
+pub impl Hash for ParcelableCompat
+pub impl Show for ParcelableCompat
+pub impl @debug.Debug for ParcelableCompat
+pub impl IsParcelableCompat for ParcelableCompat
+pub impl @JavaLang.IsObject for ParcelableCompat
+pub impl @JniRuntime.JavaObject for ParcelableCompat
+
+pub struct ParcelableCompatCreatorCallbacks[T](@JniRuntime.JObject)
+pub fn[T] ParcelableCompatCreatorCallbacks::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] ParcelableCompatCreatorCallbacks::as_object(Self[T]) -> @JavaLang.Object
+pub fn[T] ParcelableCompatCreatorCallbacks::as_parcelable_compat_creator_callbacks(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[W : @JniRuntime.JavaObject, T] ParcelableCompatCreatorCallbacks::cast(W) -> Self[T]?
+pub fn[T : @JniRuntime.JavaObject, T0 : @AndroidOs.IsParcel, T1 : @JavaLang.IsClassLoader] ParcelableCompatCreatorCallbacks::create_from_parcel(Self[T], T0, T1) -> T?
+pub fn[T] ParcelableCompatCreatorCallbacks::equal(Self[T], Self[T]) -> Bool
+pub fn[T] ParcelableCompatCreatorCallbacks::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] ParcelableCompatCreatorCallbacks::hash(Self[T]) -> Int32
+pub fn[T] ParcelableCompatCreatorCallbacks::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] ParcelableCompatCreatorCallbacks::new_array(Self[T], Int32) -> @JniRuntime.JObjectArray[T]?
+pub fn[T] ParcelableCompatCreatorCallbacks::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] ParcelableCompatCreatorCallbacks::output(Self[T], &Logger) -> Unit
+pub fn[T] ParcelableCompatCreatorCallbacks::static_class_name() -> Bytes?
+pub fn[T] ParcelableCompatCreatorCallbacks::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] ParcelableCompatCreatorCallbacks::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] ParcelableCompatCreatorCallbacks::to_string(Self[T]) -> String
+pub impl[T] Eq for ParcelableCompatCreatorCallbacks[T]
+pub impl[T] Hash for ParcelableCompatCreatorCallbacks[T]
+pub impl[T] Show for ParcelableCompatCreatorCallbacks[T]
+pub impl[T] @debug.Debug for ParcelableCompatCreatorCallbacks[T]
+pub impl[T] IsParcelableCompatCreatorCallbacks for ParcelableCompatCreatorCallbacks[T]
+pub impl[T] @JavaLang.IsObject for ParcelableCompatCreatorCallbacks[T]
+pub impl[T] @JniRuntime.JavaObject for ParcelableCompatCreatorCallbacks[T]
+
+pub struct PersistableBundleKt(@JniRuntime.JObject)
+pub fn PersistableBundleKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PersistableBundleKt::as_object(Self) -> @JavaLang.Object
+pub fn PersistableBundleKt::as_persistable_bundle_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PersistableBundleKt::cast(T) -> Self?
+pub fn PersistableBundleKt::equal(Self, Self) -> Bool
+pub fn PersistableBundleKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PersistableBundleKt::hash(Self) -> Int32
+pub fn PersistableBundleKt::hash_combine(Self, Hasher) -> Unit
+pub fn PersistableBundleKt::not_equal(Self, Self) -> Bool
+pub fn PersistableBundleKt::output(Self, &Logger) -> Unit
+pub fn PersistableBundleKt::persistable_bundle_of() -> @AndroidOs.PersistableBundle
+pub fn PersistableBundleKt::persistable_bundle_of_array_pair(@JniRuntime.JObjectArray[@Kotlin.Pair[@JniRuntime.JObject, @JniRuntime.JObject]]) -> @AndroidOs.PersistableBundle
+pub fn PersistableBundleKt::static_class_name() -> Bytes?
+pub fn PersistableBundleKt::tap(Self, (Self) -> Unit) -> Self
+pub fn[T : @JavaUtil.IsMap] PersistableBundleKt::to_persistable_bundle(T) -> @AndroidOs.PersistableBundle
+pub fn PersistableBundleKt::to_repr(Self) -> @debug.Repr
+pub fn PersistableBundleKt::to_string(Self) -> String
+pub impl Eq for PersistableBundleKt
+pub impl Hash for PersistableBundleKt
+pub impl Show for PersistableBundleKt
+pub impl @debug.Debug for PersistableBundleKt
+pub impl IsPersistableBundleKt for PersistableBundleKt
+pub impl @JavaLang.IsObject for PersistableBundleKt
+pub impl @JniRuntime.JavaObject for PersistableBundleKt
+
+pub struct ProcessCompat(@JniRuntime.JObject)
+pub fn ProcessCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ProcessCompat::as_object(Self) -> @JavaLang.Object
+pub fn ProcessCompat::as_process_compat(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ProcessCompat::cast(T) -> Self?
+pub fn ProcessCompat::equal(Self, Self) -> Bool
+pub fn ProcessCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ProcessCompat::hash(Self) -> Int32
+pub fn ProcessCompat::hash_combine(Self, Hasher) -> Unit
+pub fn ProcessCompat::is_application_uid(Int32) -> Bool
+pub fn ProcessCompat::not_equal(Self, Self) -> Bool
+pub fn ProcessCompat::output(Self, &Logger) -> Unit
+pub fn ProcessCompat::static_class_name() -> Bytes?
+pub fn ProcessCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn ProcessCompat::to_repr(Self) -> @debug.Repr
+pub fn ProcessCompat::to_string(Self) -> String
+pub impl Eq for ProcessCompat
+pub impl Hash for ProcessCompat
+pub impl Show for ProcessCompat
+pub impl @debug.Debug for ProcessCompat
+pub impl IsProcessCompat for ProcessCompat
+pub impl @JavaLang.IsObject for ProcessCompat
+pub impl @JniRuntime.JavaObject for ProcessCompat
+
+pub struct Profiling(@JniRuntime.JObject)
+pub fn Profiling::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Profiling::as_object(Self) -> @JavaLang.Object
+pub fn Profiling::as_profiling(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Profiling::cast(T) -> Self?
+pub fn Profiling::equal(Self, Self) -> Bool
+pub fn Profiling::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Profiling::hash(Self) -> Int32
+pub fn Profiling::hash_combine(Self, Hasher) -> Unit
+pub fn Profiling::not_equal(Self, Self) -> Bool
+pub fn Profiling::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsContext] Profiling::register_for_all_profiling_results(T) -> @KotlinxCoroutinesFlow.Flow[@AndroidOs.ProfilingResult]
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaUtilConcurrent.IsExecutor, T2 : @JavaUtilFunction.IsConsumer] Profiling::register_for_all_profiling_results_executor_consumer(T0, T1, T2) -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T1 : IsProfilingRequest, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @JavaUtilFunction.IsConsumer] Profiling::request_profiling(T0, T1, T2?, T3?) -> Unit
+pub fn Profiling::static_class_name() -> Bytes?
+pub fn Profiling::tap(Self, (Self) -> Unit) -> Self
+pub fn Profiling::to_repr(Self) -> @debug.Repr
+pub fn Profiling::to_string(Self) -> String
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaUtilFunction.IsConsumer] Profiling::unregister_for_all_profiling_results(T0, T1) -> Unit
+pub impl Eq for Profiling
+pub impl Hash for Profiling
+pub impl Show for Profiling
+pub impl @debug.Debug for Profiling
+pub impl IsProfiling for Profiling
+pub impl @JavaLang.IsObject for Profiling
+pub impl @JniRuntime.JavaObject for Profiling
+
+pub struct ProfilingRequest(@JniRuntime.JObject)
+pub fn ProfilingRequest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ProfilingRequest::as_object(Self) -> @JavaLang.Object
+pub fn ProfilingRequest::as_profiling_request(Self) -> Self
+pub fn ProfilingRequest::cancellation_signal(Self) -> @AndroidOs.CancellationSignal?
+pub fn[T : @JniRuntime.JavaObject] ProfilingRequest::cast(T) -> Self?
+pub fn ProfilingRequest::equal(Self, Self) -> Bool
+pub fn ProfilingRequest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ProfilingRequest::hash(Self) -> Int32
+pub fn ProfilingRequest::hash_combine(Self, Hasher) -> Unit
+pub fn[T1 : @AndroidOs.IsBundle, T3 : @AndroidOs.IsCancellationSignal] ProfilingRequest::new(Int32, T1, String?, T3?) -> Self
+pub fn ProfilingRequest::not_equal(Self, Self) -> Bool
+pub fn ProfilingRequest::output(Self, &Logger) -> Unit
+pub fn ProfilingRequest::params(Self) -> @AndroidOs.Bundle
+pub fn ProfilingRequest::profiling_type(Self) -> Int32
+pub fn ProfilingRequest::static_class_name() -> Bytes?
+pub fn ProfilingRequest::tag(Self) -> String?
+pub fn ProfilingRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn ProfilingRequest::to_repr(Self) -> @debug.Repr
+pub fn ProfilingRequest::to_string(Self) -> String
+pub impl Eq for ProfilingRequest
+pub impl Hash for ProfilingRequest
+pub impl Show for ProfilingRequest
+pub impl @debug.Debug for ProfilingRequest
+pub impl IsProfilingRequest for ProfilingRequest
+pub impl @JavaLang.IsObject for ProfilingRequest
+pub impl @JniRuntime.JavaObject for ProfilingRequest
+
+pub struct ProfilingRequestBuilder[T](@JniRuntime.JObject)
+pub fn[T] ProfilingRequestBuilder::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] ProfilingRequestBuilder::as_object(Self[T]) -> @JavaLang.Object
+pub fn[T] ProfilingRequestBuilder::as_profiling_request_builder(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] ProfilingRequestBuilder::build(Self[T]) -> ProfilingRequest
+pub fn[W : @JniRuntime.JavaObject, T] ProfilingRequestBuilder::cast(W) -> Self[T]?
+pub fn[T] ProfilingRequestBuilder::equal(Self[T], Self[T]) -> Bool
+pub fn[T] ProfilingRequestBuilder::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] ProfilingRequestBuilder::hash(Self[T]) -> Int32
+pub fn[T] ProfilingRequestBuilder::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] ProfilingRequestBuilder::new() -> Self[T]
+pub fn[T] ProfilingRequestBuilder::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] ProfilingRequestBuilder::output(Self[T], &Logger) -> Unit
+pub fn[T] ProfilingRequestBuilder::params(Self[T]) -> @AndroidOs.Bundle
+pub fn[T] ProfilingRequestBuilder::profiling_type(Self[T]) -> Int32
+pub fn[T : @JniRuntime.JavaObject, W : @AndroidOs.IsCancellationSignal] ProfilingRequestBuilder::set_cancellation_signal(Self[T], W) -> T
+pub fn[T : @JniRuntime.JavaObject] ProfilingRequestBuilder::set_tag(Self[T], String) -> T
+pub fn[T] ProfilingRequestBuilder::static_class_name() -> Bytes?
+pub fn[T] ProfilingRequestBuilder::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T : @JniRuntime.JavaObject] ProfilingRequestBuilder::this(Self[T]) -> T
+pub fn[T] ProfilingRequestBuilder::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] ProfilingRequestBuilder::to_string(Self[T]) -> String
+pub impl[T] Eq for ProfilingRequestBuilder[T]
+pub impl[T] Hash for ProfilingRequestBuilder[T]
+pub impl[T] Show for ProfilingRequestBuilder[T]
+pub impl[T] @debug.Debug for ProfilingRequestBuilder[T]
+pub impl[T] IsProfilingRequestBuilder for ProfilingRequestBuilder[T]
+pub impl[T] @JavaLang.IsObject for ProfilingRequestBuilder[T]
+pub impl[T] @JniRuntime.JavaObject for ProfilingRequestBuilder[T]
+
+pub struct StackSamplingRequestBuilder(@JniRuntime.JObject)
+pub fn StackSamplingRequestBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StackSamplingRequestBuilder::as_object(Self) -> @JavaLang.Object
+pub fn StackSamplingRequestBuilder::as_profiling_request_builder(Self) -> ProfilingRequestBuilder[@JniRuntime.JObject]
+pub fn StackSamplingRequestBuilder::as_stack_sampling_request_builder(Self) -> Self
+pub fn StackSamplingRequestBuilder::build(Self) -> ProfilingRequest
+pub fn[T : @JniRuntime.JavaObject] StackSamplingRequestBuilder::cast(T) -> Self?
+pub fn StackSamplingRequestBuilder::equal(Self, Self) -> Bool
+pub fn StackSamplingRequestBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StackSamplingRequestBuilder::hash(Self) -> Int32
+pub fn StackSamplingRequestBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn StackSamplingRequestBuilder::new() -> Self
+pub fn StackSamplingRequestBuilder::not_equal(Self, Self) -> Bool
+pub fn StackSamplingRequestBuilder::output(Self, &Logger) -> Unit
+pub fn StackSamplingRequestBuilder::params(Self) -> @AndroidOs.Bundle
+pub fn StackSamplingRequestBuilder::profiling_type(Self) -> Int32
+pub fn StackSamplingRequestBuilder::set_buffer_size_kb(Self, Int32) -> Self
+pub fn[T : @AndroidOs.IsCancellationSignal] StackSamplingRequestBuilder::set_cancellation_signal(Self, T) -> Self
+pub fn StackSamplingRequestBuilder::set_duration_ms(Self, Int32) -> Self
+pub fn StackSamplingRequestBuilder::set_sampling_frequency_hz(Self, Int32) -> Self
+pub fn StackSamplingRequestBuilder::set_tag(Self, String) -> Self
+pub fn StackSamplingRequestBuilder::static_class_name() -> Bytes?
+pub fn StackSamplingRequestBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn StackSamplingRequestBuilder::this(Self) -> Self
+pub fn StackSamplingRequestBuilder::to_repr(Self) -> @debug.Repr
+pub fn StackSamplingRequestBuilder::to_string(Self) -> String
+pub impl Eq for StackSamplingRequestBuilder
+pub impl Hash for StackSamplingRequestBuilder
+pub impl Show for StackSamplingRequestBuilder
+pub impl @debug.Debug for StackSamplingRequestBuilder
+pub impl IsProfilingRequestBuilder for StackSamplingRequestBuilder
+pub impl IsStackSamplingRequestBuilder for StackSamplingRequestBuilder
+pub impl @JavaLang.IsObject for StackSamplingRequestBuilder
+pub impl @JniRuntime.JavaObject for StackSamplingRequestBuilder
+
+pub struct SystemTraceRequestBuilder(@JniRuntime.JObject)
+pub fn SystemTraceRequestBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SystemTraceRequestBuilder::as_object(Self) -> @JavaLang.Object
+pub fn SystemTraceRequestBuilder::as_profiling_request_builder(Self) -> ProfilingRequestBuilder[@JniRuntime.JObject]
+pub fn SystemTraceRequestBuilder::as_system_trace_request_builder(Self) -> Self
+pub fn SystemTraceRequestBuilder::build(Self) -> ProfilingRequest
+pub fn[T : @JniRuntime.JavaObject] SystemTraceRequestBuilder::cast(T) -> Self?
+pub fn SystemTraceRequestBuilder::equal(Self, Self) -> Bool
+pub fn SystemTraceRequestBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SystemTraceRequestBuilder::hash(Self) -> Int32
+pub fn SystemTraceRequestBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn SystemTraceRequestBuilder::new() -> Self
+pub fn SystemTraceRequestBuilder::not_equal(Self, Self) -> Bool
+pub fn SystemTraceRequestBuilder::output(Self, &Logger) -> Unit
+pub fn SystemTraceRequestBuilder::params(Self) -> @AndroidOs.Bundle
+pub fn SystemTraceRequestBuilder::profiling_type(Self) -> Int32
+pub fn[T : IsBufferFillPolicy] SystemTraceRequestBuilder::set_buffer_fill_policy(Self, T) -> Self
+pub fn SystemTraceRequestBuilder::set_buffer_size_kb(Self, Int32) -> Self
+pub fn[T : @AndroidOs.IsCancellationSignal] SystemTraceRequestBuilder::set_cancellation_signal(Self, T) -> Self
+pub fn SystemTraceRequestBuilder::set_duration_ms(Self, Int32) -> Self
+pub fn SystemTraceRequestBuilder::set_tag(Self, String) -> Self
+pub fn SystemTraceRequestBuilder::static_class_name() -> Bytes?
+pub fn SystemTraceRequestBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn SystemTraceRequestBuilder::this(Self) -> Self
+pub fn SystemTraceRequestBuilder::to_repr(Self) -> @debug.Repr
+pub fn SystemTraceRequestBuilder::to_string(Self) -> String
+pub impl Eq for SystemTraceRequestBuilder
+pub impl Hash for SystemTraceRequestBuilder
+pub impl Show for SystemTraceRequestBuilder
+pub impl @debug.Debug for SystemTraceRequestBuilder
+pub impl IsProfilingRequestBuilder for SystemTraceRequestBuilder
+pub impl IsSystemTraceRequestBuilder for SystemTraceRequestBuilder
+pub impl @JavaLang.IsObject for SystemTraceRequestBuilder
+pub impl @JniRuntime.JavaObject for SystemTraceRequestBuilder
+
+pub struct TraceCompat(@JniRuntime.JObject)
+pub fn TraceCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TraceCompat::as_object(Self) -> @JavaLang.Object
+pub fn TraceCompat::as_trace_compat(Self) -> Self
+pub fn TraceCompat::begin_async_section(String, Int32) -> Unit
+pub fn TraceCompat::begin_section(String) -> Unit
+pub fn[T : @JniRuntime.JavaObject] TraceCompat::cast(T) -> Self?
+pub fn TraceCompat::end_async_section(String, Int32) -> Unit
+pub fn TraceCompat::end_section() -> Unit
+pub fn TraceCompat::equal(Self, Self) -> Bool
+pub fn TraceCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TraceCompat::hash(Self) -> Int32
+pub fn TraceCompat::hash_combine(Self, Hasher) -> Unit
+pub fn TraceCompat::is_enabled() -> Bool
+pub fn TraceCompat::not_equal(Self, Self) -> Bool
+pub fn TraceCompat::output(Self, &Logger) -> Unit
+pub fn TraceCompat::set_counter(String, Int32) -> Unit
+pub fn TraceCompat::static_class_name() -> Bytes?
+pub fn TraceCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn TraceCompat::to_repr(Self) -> @debug.Repr
+pub fn TraceCompat::to_string(Self) -> String
+pub impl Eq for TraceCompat
+pub impl Hash for TraceCompat
+pub impl Show for TraceCompat
+pub impl @debug.Debug for TraceCompat
+pub impl IsTraceCompat for TraceCompat
+pub impl @JavaLang.IsObject for TraceCompat
+pub impl @JniRuntime.JavaObject for TraceCompat
+
+pub struct TraceKt(@JniRuntime.JObject)
+pub fn TraceKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TraceKt::as_object(Self) -> @JavaLang.Object
+pub fn TraceKt::as_trace_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TraceKt::cast(T) -> Self?
+pub fn TraceKt::equal(Self, Self) -> Bool
+pub fn TraceKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TraceKt::hash(Self) -> Int32
+pub fn TraceKt::hash_combine(Self, Hasher) -> Unit
+pub fn TraceKt::not_equal(Self, Self) -> Bool
+pub fn TraceKt::output(Self, &Logger) -> Unit
+pub fn TraceKt::static_class_name() -> Bytes?
+pub fn TraceKt::tap(Self, (Self) -> Unit) -> Self
+pub fn TraceKt::to_repr(Self) -> @debug.Repr
+pub fn TraceKt::to_string(Self) -> String
+pub fn[W : @KotlinJvmFunctions.IsFunction0] TraceKt::trace(String, W) -> @JavaLang.Object?
+pub impl Eq for TraceKt
+pub impl Hash for TraceKt
+pub impl Show for TraceKt
+pub impl @debug.Debug for TraceKt
+pub impl IsTraceKt for TraceKt
+pub impl @JavaLang.IsObject for TraceKt
+pub impl @JniRuntime.JavaObject for TraceKt
+
+pub struct UserHandleCompat(@JniRuntime.JObject)
+pub fn UserHandleCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserHandleCompat::as_object(Self) -> @JavaLang.Object
+pub fn UserHandleCompat::as_user_handle_compat(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserHandleCompat::cast(T) -> Self?
+pub fn UserHandleCompat::equal(Self, Self) -> Bool
+pub fn UserHandleCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserHandleCompat::get_user_handle_for_uid(Int32) -> @AndroidOs.UserHandle
+pub fn UserHandleCompat::hash(Self) -> Int32
+pub fn UserHandleCompat::hash_combine(Self, Hasher) -> Unit
+pub fn UserHandleCompat::not_equal(Self, Self) -> Bool
+pub fn UserHandleCompat::output(Self, &Logger) -> Unit
+pub fn UserHandleCompat::static_class_name() -> Bytes?
+pub fn UserHandleCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn UserHandleCompat::to_repr(Self) -> @debug.Repr
+pub fn UserHandleCompat::to_string(Self) -> String
+pub impl Eq for UserHandleCompat
+pub impl Hash for UserHandleCompat
+pub impl Show for UserHandleCompat
+pub impl @debug.Debug for UserHandleCompat
+pub impl IsUserHandleCompat for UserHandleCompat
+pub impl @JavaLang.IsObject for UserHandleCompat
+pub impl @JniRuntime.JavaObject for UserHandleCompat
+
+pub struct UserManagerCompat(@JniRuntime.JObject)
+pub fn UserManagerCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserManagerCompat::as_object(Self) -> @JavaLang.Object
+pub fn UserManagerCompat::as_user_manager_compat(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserManagerCompat::cast(T) -> Self?
+pub fn UserManagerCompat::equal(Self, Self) -> Bool
+pub fn UserManagerCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserManagerCompat::hash(Self) -> Int32
+pub fn UserManagerCompat::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidContent.IsContext] UserManagerCompat::is_user_unlocked(T) -> Bool
+pub fn UserManagerCompat::not_equal(Self, Self) -> Bool
+pub fn UserManagerCompat::output(Self, &Logger) -> Unit
+pub fn UserManagerCompat::static_class_name() -> Bytes?
+pub fn UserManagerCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn UserManagerCompat::to_repr(Self) -> @debug.Repr
+pub fn UserManagerCompat::to_string(Self) -> String
+pub impl Eq for UserManagerCompat
+pub impl Hash for UserManagerCompat
+pub impl Show for UserManagerCompat
+pub impl @debug.Debug for UserManagerCompat
+pub impl IsUserManagerCompat for UserManagerCompat
+pub impl @JavaLang.IsObject for UserManagerCompat
+pub impl @JniRuntime.JavaObject for UserManagerCompat
+
+// Type aliases
+
+// Traits
+pub(open) trait IsBufferFillPolicy {
+  fn as_buffer_fill_policy(Self) -> BufferFillPolicy
+}
+
+pub(open) trait IsBufferFillPolicy_Companion {
+  fn as_buffer_fill_policy_companion(Self) -> BufferFillPolicy_Companion
+}
+
+pub(open) trait IsBuildCompat {
+  fn as_build_compat(Self) -> BuildCompat
+}
+
+pub(open) trait IsBuildCompat_PrereleaseSdkCheck {
+  fn as_build_compat_prerelease_sdk_check(Self) -> BuildCompat_PrereleaseSdkCheck
+}
+
+pub(open) trait IsBundleCompat {
+  fn as_bundle_compat(Self) -> BundleCompat
+}
+
+pub(open) trait IsBundleKt {
+  fn as_bundle_kt(Self) -> BundleKt
+}
+
+pub(open) trait IsCancellationSignal {
+  fn as_cancellation_signal(Self) -> CancellationSignal
+}
+
+pub(open) trait IsCancellationSignal_OnCancelListener {
+  fn as_cancellation_signal_on_cancel_listener(Self) -> CancellationSignal_OnCancelListener
+}
+
+pub(open) trait IsConfigurationCompat {
+  fn as_configuration_compat(Self) -> ConfigurationCompat
+}
+
+pub(open) trait IsEnvironmentCompat {
+  fn as_environment_compat(Self) -> EnvironmentCompat
+}
+
+pub(open) trait IsExecutorCompat {
+  fn as_executor_compat(Self) -> ExecutorCompat
+}
+
+pub(open) trait IsHandlerCompat {
+  fn as_handler_compat(Self) -> HandlerCompat
+}
+
+pub(open) trait IsHandlerKt {
+  fn as_handler_kt(Self) -> HandlerKt
+}
+
+pub(open) trait IsHeapProfileRequestBuilder {
+  fn as_heap_profile_request_builder(Self) -> HeapProfileRequestBuilder
+}
+
+pub(open) trait IsJavaHeapDumpRequestBuilder {
+  fn as_java_heap_dump_request_builder(Self) -> JavaHeapDumpRequestBuilder
+}
+
+pub(open) trait IsLocaleListCompat {
+  fn as_locale_list_compat(Self) -> LocaleListCompat
+}
+
+pub(open) trait IsMessageCompat {
+  fn as_message_compat(Self) -> MessageCompat
+}
+
+pub(open) trait IsOperationCanceledException {
+  fn as_operation_canceled_exception(Self) -> OperationCanceledException
+}
+
+pub(open) trait IsOutcomeReceiverCompat {
+  fn as_outcome_receiver_compat(Self) -> OutcomeReceiverCompat[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsOutcomeReceiverKt {
+  fn as_outcome_receiver_kt(Self) -> OutcomeReceiverKt
+}
+
+pub(open) trait IsParcelCompat {
+  fn as_parcel_compat(Self) -> ParcelCompat
+}
+
+pub(open) trait IsParcelKt {
+  fn as_parcel_kt(Self) -> ParcelKt
+}
+
+pub(open) trait IsParcelableCompat {
+  fn as_parcelable_compat(Self) -> ParcelableCompat
+}
+
+pub(open) trait IsParcelableCompatCreatorCallbacks {
+  fn as_parcelable_compat_creator_callbacks(Self) -> ParcelableCompatCreatorCallbacks[@JniRuntime.JObject]
+}
+
+pub(open) trait IsPersistableBundleKt {
+  fn as_persistable_bundle_kt(Self) -> PersistableBundleKt
+}
+
+pub(open) trait IsProcessCompat {
+  fn as_process_compat(Self) -> ProcessCompat
+}
+
+pub(open) trait IsProfiling {
+  fn as_profiling(Self) -> Profiling
+}
+
+pub(open) trait IsProfilingRequest {
+  fn as_profiling_request(Self) -> ProfilingRequest
+}
+
+pub(open) trait IsProfilingRequestBuilder {
+  fn as_profiling_request_builder(Self) -> ProfilingRequestBuilder[@JniRuntime.JObject]
+}
+
+pub(open) trait IsStackSamplingRequestBuilder {
+  fn as_stack_sampling_request_builder(Self) -> StackSamplingRequestBuilder
+}
+
+pub(open) trait IsSystemTraceRequestBuilder {
+  fn as_system_trace_request_builder(Self) -> SystemTraceRequestBuilder
+}
+
+pub(open) trait IsTraceCompat {
+  fn as_trace_compat(Self) -> TraceCompat
+}
+
+pub(open) trait IsTraceKt {
+  fn as_trace_kt(Self) -> TraceKt
+}
+
+pub(open) trait IsUserHandleCompat {
+  fn as_user_handle_compat(Self) -> UserHandleCompat
+}
+
+pub(open) trait IsUserManagerCompat {
+  fn as_user_manager_compat(Self) -> UserManagerCompat
+}

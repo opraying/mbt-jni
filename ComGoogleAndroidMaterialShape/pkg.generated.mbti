@@ -1,0 +1,261 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/ComGoogleAndroidMaterialShape"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CornerSize(@JniRuntime.JObject)
+pub fn CornerSize::as_corner_size(Self) -> Self
+pub fn CornerSize::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CornerSize::equal(Self, Self) -> Bool
+pub fn CornerSize::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CornerSize::hash(Self) -> Int32
+pub fn CornerSize::hash_combine(Self, Hasher) -> Unit
+pub fn CornerSize::not_equal(Self, Self) -> Bool
+pub fn CornerSize::output(Self, &Logger) -> Unit
+pub fn CornerSize::static_class_name() -> Bytes?
+pub fn CornerSize::tap(Self, (Self) -> Unit) -> Self
+pub fn CornerSize::to_repr(Self) -> @debug.Repr
+pub fn CornerSize::to_string(Self) -> String
+pub impl Eq for CornerSize
+pub impl Hash for CornerSize
+pub impl Show for CornerSize
+pub impl @debug.Debug for CornerSize
+pub impl IsCornerSize for CornerSize
+pub impl @JniRuntime.JavaObject for CornerSize
+
+pub struct MaterialShapeDrawable(@JniRuntime.JObject)
+pub fn MaterialShapeDrawable::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MaterialShapeDrawable::as_material_shape_drawable(Self) -> Self
+pub fn MaterialShapeDrawable::as_shapeable(Self) -> Shapeable
+pub fn MaterialShapeDrawable::equal(Self, Self) -> Bool
+pub fn MaterialShapeDrawable::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MaterialShapeDrawable::hash(Self) -> Int32
+pub fn MaterialShapeDrawable::hash_combine(Self, Hasher) -> Unit
+pub fn MaterialShapeDrawable::not_equal(Self, Self) -> Bool
+pub fn MaterialShapeDrawable::output(Self, &Logger) -> Unit
+pub fn MaterialShapeDrawable::static_class_name() -> Bytes?
+pub fn MaterialShapeDrawable::tap(Self, (Self) -> Unit) -> Self
+pub fn MaterialShapeDrawable::to_repr(Self) -> @debug.Repr
+pub fn MaterialShapeDrawable::to_string(Self) -> String
+pub impl Eq for MaterialShapeDrawable
+pub impl Hash for MaterialShapeDrawable
+pub impl Show for MaterialShapeDrawable
+pub impl @debug.Debug for MaterialShapeDrawable
+pub impl IsMaterialShapeDrawable for MaterialShapeDrawable
+pub impl IsShapeable for MaterialShapeDrawable
+pub impl @JniRuntime.JavaObject for MaterialShapeDrawable
+
+pub struct ShapeAppearance(@JniRuntime.JObject)
+pub fn ShapeAppearance::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ShapeAppearance::as_shape_appearance(Self) -> Self
+pub fn ShapeAppearance::equal(Self, Self) -> Bool
+pub fn ShapeAppearance::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ShapeAppearance::hash(Self) -> Int32
+pub fn ShapeAppearance::hash_combine(Self, Hasher) -> Unit
+pub fn ShapeAppearance::not_equal(Self, Self) -> Bool
+pub fn ShapeAppearance::output(Self, &Logger) -> Unit
+pub fn ShapeAppearance::static_class_name() -> Bytes?
+pub fn ShapeAppearance::tap(Self, (Self) -> Unit) -> Self
+pub fn ShapeAppearance::to_repr(Self) -> @debug.Repr
+pub fn ShapeAppearance::to_string(Self) -> String
+pub impl Eq for ShapeAppearance
+pub impl Hash for ShapeAppearance
+pub impl Show for ShapeAppearance
+pub impl @debug.Debug for ShapeAppearance
+pub impl IsShapeAppearance for ShapeAppearance
+pub impl @JniRuntime.JavaObject for ShapeAppearance
+
+pub struct ShapeAppearanceModel(@JniRuntime.JObject)
+pub fn ShapeAppearanceModel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ShapeAppearanceModel::as_shape_appearance(Self) -> ShapeAppearance
+pub fn ShapeAppearanceModel::as_shape_appearance_model(Self) -> Self
+pub fn ShapeAppearanceModel::equal(Self, Self) -> Bool
+pub fn ShapeAppearanceModel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ShapeAppearanceModel::hash(Self) -> Int32
+pub fn ShapeAppearanceModel::hash_combine(Self, Hasher) -> Unit
+pub fn ShapeAppearanceModel::not_equal(Self, Self) -> Bool
+pub fn ShapeAppearanceModel::output(Self, &Logger) -> Unit
+pub fn ShapeAppearanceModel::static_class_name() -> Bytes?
+pub fn ShapeAppearanceModel::tap(Self, (Self) -> Unit) -> Self
+pub fn ShapeAppearanceModel::to_repr(Self) -> @debug.Repr
+pub fn ShapeAppearanceModel::to_string(Self) -> String
+pub impl Eq for ShapeAppearanceModel
+pub impl Hash for ShapeAppearanceModel
+pub impl Show for ShapeAppearanceModel
+pub impl @debug.Debug for ShapeAppearanceModel
+pub impl IsShapeAppearance for ShapeAppearanceModel
+pub impl IsShapeAppearanceModel for ShapeAppearanceModel
+pub impl @JniRuntime.JavaObject for ShapeAppearanceModel
+
+pub struct Shapeable(@JniRuntime.JObject)
+pub fn Shapeable::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Shapeable::as_shapeable(Self) -> Self
+pub fn Shapeable::equal(Self, Self) -> Bool
+pub fn Shapeable::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Shapeable::hash(Self) -> Int32
+pub fn Shapeable::hash_combine(Self, Hasher) -> Unit
+pub fn Shapeable::not_equal(Self, Self) -> Bool
+pub fn Shapeable::output(Self, &Logger) -> Unit
+pub fn Shapeable::static_class_name() -> Bytes?
+pub fn Shapeable::tap(Self, (Self) -> Unit) -> Self
+pub fn Shapeable::to_repr(Self) -> @debug.Repr
+pub fn Shapeable::to_string(Self) -> String
+pub impl Eq for Shapeable
+pub impl Hash for Shapeable
+pub impl Show for Shapeable
+pub impl @debug.Debug for Shapeable
+pub impl IsShapeable for Shapeable
+pub impl @JniRuntime.JavaObject for Shapeable
+
+pub struct ShapeableDelegate(@JniRuntime.JObject)
+pub fn ShapeableDelegate::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ShapeableDelegate::as_shapeable_delegate(Self) -> Self
+pub fn ShapeableDelegate::equal(Self, Self) -> Bool
+pub fn ShapeableDelegate::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ShapeableDelegate::hash(Self) -> Int32
+pub fn ShapeableDelegate::hash_combine(Self, Hasher) -> Unit
+pub fn ShapeableDelegate::not_equal(Self, Self) -> Bool
+pub fn ShapeableDelegate::output(Self, &Logger) -> Unit
+pub fn ShapeableDelegate::static_class_name() -> Bytes?
+pub fn ShapeableDelegate::tap(Self, (Self) -> Unit) -> Self
+pub fn ShapeableDelegate::to_repr(Self) -> @debug.Repr
+pub fn ShapeableDelegate::to_string(Self) -> String
+pub impl Eq for ShapeableDelegate
+pub impl Hash for ShapeableDelegate
+pub impl Show for ShapeableDelegate
+pub impl @debug.Debug for ShapeableDelegate
+pub impl IsShapeableDelegate for ShapeableDelegate
+pub impl @JniRuntime.JavaObject for ShapeableDelegate
+
+pub struct StateListCornerSize(@JniRuntime.JObject)
+pub fn StateListCornerSize::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StateListCornerSize::as_state_list_corner_size(Self) -> Self
+pub fn StateListCornerSize::equal(Self, Self) -> Bool
+pub fn StateListCornerSize::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StateListCornerSize::hash(Self) -> Int32
+pub fn StateListCornerSize::hash_combine(Self, Hasher) -> Unit
+pub fn StateListCornerSize::not_equal(Self, Self) -> Bool
+pub fn StateListCornerSize::output(Self, &Logger) -> Unit
+pub fn StateListCornerSize::static_class_name() -> Bytes?
+pub fn StateListCornerSize::tap(Self, (Self) -> Unit) -> Self
+pub fn StateListCornerSize::to_repr(Self) -> @debug.Repr
+pub fn StateListCornerSize::to_string(Self) -> String
+pub impl Eq for StateListCornerSize
+pub impl Hash for StateListCornerSize
+pub impl Show for StateListCornerSize
+pub impl @debug.Debug for StateListCornerSize
+pub impl IsStateListCornerSize for StateListCornerSize
+pub impl @JniRuntime.JavaObject for StateListCornerSize
+
+pub struct StateListShapeAppearanceModel(@JniRuntime.JObject)
+pub fn StateListShapeAppearanceModel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StateListShapeAppearanceModel::as_shape_appearance(Self) -> ShapeAppearance
+pub fn StateListShapeAppearanceModel::as_state_list_shape_appearance_model(Self) -> Self
+pub fn StateListShapeAppearanceModel::equal(Self, Self) -> Bool
+pub fn StateListShapeAppearanceModel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StateListShapeAppearanceModel::hash(Self) -> Int32
+pub fn StateListShapeAppearanceModel::hash_combine(Self, Hasher) -> Unit
+pub fn StateListShapeAppearanceModel::not_equal(Self, Self) -> Bool
+pub fn StateListShapeAppearanceModel::output(Self, &Logger) -> Unit
+pub fn StateListShapeAppearanceModel::static_class_name() -> Bytes?
+pub fn StateListShapeAppearanceModel::tap(Self, (Self) -> Unit) -> Self
+pub fn StateListShapeAppearanceModel::to_repr(Self) -> @debug.Repr
+pub fn StateListShapeAppearanceModel::to_string(Self) -> String
+pub impl Eq for StateListShapeAppearanceModel
+pub impl Hash for StateListShapeAppearanceModel
+pub impl Show for StateListShapeAppearanceModel
+pub impl @debug.Debug for StateListShapeAppearanceModel
+pub impl IsShapeAppearance for StateListShapeAppearanceModel
+pub impl IsStateListShapeAppearanceModel for StateListShapeAppearanceModel
+pub impl @JniRuntime.JavaObject for StateListShapeAppearanceModel
+
+pub struct StateListShapeAppearanceModel_Builder(@JniRuntime.JObject)
+pub fn StateListShapeAppearanceModel_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StateListShapeAppearanceModel_Builder::as_state_list_shape_appearance_model_builder(Self) -> Self
+pub fn StateListShapeAppearanceModel_Builder::equal(Self, Self) -> Bool
+pub fn StateListShapeAppearanceModel_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StateListShapeAppearanceModel_Builder::hash(Self) -> Int32
+pub fn StateListShapeAppearanceModel_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn StateListShapeAppearanceModel_Builder::not_equal(Self, Self) -> Bool
+pub fn StateListShapeAppearanceModel_Builder::output(Self, &Logger) -> Unit
+pub fn StateListShapeAppearanceModel_Builder::static_class_name() -> Bytes?
+pub fn StateListShapeAppearanceModel_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn StateListShapeAppearanceModel_Builder::to_repr(Self) -> @debug.Repr
+pub fn StateListShapeAppearanceModel_Builder::to_string(Self) -> String
+pub impl Eq for StateListShapeAppearanceModel_Builder
+pub impl Hash for StateListShapeAppearanceModel_Builder
+pub impl Show for StateListShapeAppearanceModel_Builder
+pub impl @debug.Debug for StateListShapeAppearanceModel_Builder
+pub impl IsStateListShapeAppearanceModel_Builder for StateListShapeAppearanceModel_Builder
+pub impl @JniRuntime.JavaObject for StateListShapeAppearanceModel_Builder
+
+pub struct StateListSizeChange(@JniRuntime.JObject)
+pub fn StateListSizeChange::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StateListSizeChange::as_state_list_size_change(Self) -> Self
+pub fn StateListSizeChange::equal(Self, Self) -> Bool
+pub fn StateListSizeChange::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StateListSizeChange::hash(Self) -> Int32
+pub fn StateListSizeChange::hash_combine(Self, Hasher) -> Unit
+pub fn StateListSizeChange::not_equal(Self, Self) -> Bool
+pub fn StateListSizeChange::output(Self, &Logger) -> Unit
+pub fn StateListSizeChange::static_class_name() -> Bytes?
+pub fn StateListSizeChange::tap(Self, (Self) -> Unit) -> Self
+pub fn StateListSizeChange::to_repr(Self) -> @debug.Repr
+pub fn StateListSizeChange::to_string(Self) -> String
+pub impl Eq for StateListSizeChange
+pub impl Hash for StateListSizeChange
+pub impl Show for StateListSizeChange
+pub impl @debug.Debug for StateListSizeChange
+pub impl IsStateListSizeChange for StateListSizeChange
+pub impl @JniRuntime.JavaObject for StateListSizeChange
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCornerSize {
+  fn as_corner_size(Self) -> CornerSize
+}
+
+pub(open) trait IsMaterialShapeDrawable {
+  fn as_material_shape_drawable(Self) -> MaterialShapeDrawable
+}
+
+pub(open) trait IsShapeAppearance {
+  fn as_shape_appearance(Self) -> ShapeAppearance
+}
+
+pub(open) trait IsShapeAppearanceModel {
+  fn as_shape_appearance_model(Self) -> ShapeAppearanceModel
+}
+
+pub(open) trait IsShapeable {
+  fn as_shapeable(Self) -> Shapeable
+}
+
+pub(open) trait IsShapeableDelegate {
+  fn as_shapeable_delegate(Self) -> ShapeableDelegate
+}
+
+pub(open) trait IsStateListCornerSize {
+  fn as_state_list_corner_size(Self) -> StateListCornerSize
+}
+
+pub(open) trait IsStateListShapeAppearanceModel {
+  fn as_state_list_shape_appearance_model(Self) -> StateListShapeAppearanceModel
+}
+
+pub(open) trait IsStateListShapeAppearanceModel_Builder {
+  fn as_state_list_shape_appearance_model_builder(Self) -> StateListShapeAppearanceModel_Builder
+}
+
+pub(open) trait IsStateListSizeChange {
+  fn as_state_list_size_change(Self) -> StateListSizeChange
+}

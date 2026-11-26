@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaLangAnnotation"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Annotation(@JniRuntime.JObject)
+pub fn Annotation::as_annotation(Self) -> Self
+pub fn Annotation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Annotation::equal(Self, Self) -> Bool
+pub fn Annotation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Annotation::hash(Self) -> Int32
+pub fn Annotation::hash_combine(Self, Hasher) -> Unit
+pub fn Annotation::not_equal(Self, Self) -> Bool
+pub fn Annotation::output(Self, &Logger) -> Unit
+pub fn Annotation::static_class_name() -> Bytes?
+pub fn Annotation::tap(Self, (Self) -> Unit) -> Self
+pub fn Annotation::to_repr(Self) -> @debug.Repr
+pub fn Annotation::to_string(Self) -> String
+pub impl Eq for Annotation
+pub impl Hash for Annotation
+pub impl Show for Annotation
+pub impl @debug.Debug for Annotation
+pub impl IsAnnotation for Annotation
+pub impl @JniRuntime.JavaObject for Annotation
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAnnotation {
+  fn as_annotation(Self) -> Annotation
+}

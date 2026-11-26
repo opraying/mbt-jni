@@ -1,0 +1,2025 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxBrowserCustomtabs"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidApp",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/AndroidWidget",
+  "opraying/jni/AndroidxBrowserAuth",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaLangAnnotation",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const CustomTabsCallback_ACTIVITY_LAYOUT_STATE_BOTTOM_SHEET : Int32 = 1
+
+pub const CustomTabsCallback_ACTIVITY_LAYOUT_STATE_BOTTOM_SHEET_MAXIMIZED : Int32 = 2
+
+pub const CustomTabsCallback_ACTIVITY_LAYOUT_STATE_FULL_SCREEN : Int32 = 5
+
+pub const CustomTabsCallback_ACTIVITY_LAYOUT_STATE_SIDE_SHEET : Int32 = 3
+
+pub const CustomTabsCallback_ACTIVITY_LAYOUT_STATE_SIDE_SHEET_MAXIMIZED : Int32 = 4
+
+pub const CustomTabsCallback_ACTIVITY_LAYOUT_STATE_UNKNOWN : Int32 = 0
+
+pub const CustomTabsCallback_NAVIGATION_ABORTED : Int32 = 4
+
+pub const CustomTabsCallback_NAVIGATION_FAILED : Int32 = 3
+
+pub const CustomTabsCallback_NAVIGATION_FINISHED : Int32 = 2
+
+pub const CustomTabsCallback_NAVIGATION_STARTED : Int32 = 1
+
+pub const CustomTabsCallback_ONLINE_EXTRAS_KEY : String = "online"
+
+pub const CustomTabsCallback_TAB_HIDDEN : Int32 = 6
+
+pub const CustomTabsCallback_TAB_SHOWN : Int32 = 5
+
+pub const CustomTabsFeatures_ENGAGEMENT_SIGNALS : String = "ENGAGEMENT_SIGNALS"
+
+pub const CustomTabsIntent_ACTIVITY_HEIGHT_ADJUSTABLE : Int32 = 1
+
+pub const CustomTabsIntent_ACTIVITY_HEIGHT_DEFAULT : Int32 = 0
+
+pub const CustomTabsIntent_ACTIVITY_HEIGHT_FIXED : Int32 = 2
+
+pub const CustomTabsIntent_ACTIVITY_SIDE_SHEET_DECORATION_TYPE_DEFAULT : Int32 = 0
+
+pub const CustomTabsIntent_ACTIVITY_SIDE_SHEET_DECORATION_TYPE_DIVIDER : Int32 = 3
+
+pub const CustomTabsIntent_ACTIVITY_SIDE_SHEET_DECORATION_TYPE_NONE : Int32 = 1
+
+pub const CustomTabsIntent_ACTIVITY_SIDE_SHEET_DECORATION_TYPE_SHADOW : Int32 = 2
+
+pub const CustomTabsIntent_ACTIVITY_SIDE_SHEET_POSITION_DEFAULT : Int32 = 0
+
+pub const CustomTabsIntent_ACTIVITY_SIDE_SHEET_POSITION_END : Int32 = 2
+
+pub const CustomTabsIntent_ACTIVITY_SIDE_SHEET_POSITION_START : Int32 = 1
+
+pub const CustomTabsIntent_ACTIVITY_SIDE_SHEET_ROUNDED_CORNERS_POSITION_DEFAULT : Int32 = 0
+
+pub const CustomTabsIntent_ACTIVITY_SIDE_SHEET_ROUNDED_CORNERS_POSITION_NONE : Int32 = 1
+
+pub const CustomTabsIntent_ACTIVITY_SIDE_SHEET_ROUNDED_CORNERS_POSITION_TOP : Int32 = 2
+
+pub const CustomTabsIntent_CLOSE_BUTTON_POSITION_DEFAULT : Int32 = 0
+
+pub const CustomTabsIntent_CLOSE_BUTTON_POSITION_END : Int32 = 2
+
+pub const CustomTabsIntent_CLOSE_BUTTON_POSITION_START : Int32 = 1
+
+pub const CustomTabsIntent_COLOR_SCHEME_DARK : Int32 = 2
+
+pub const CustomTabsIntent_COLOR_SCHEME_LIGHT : Int32 = 1
+
+pub const CustomTabsIntent_COLOR_SCHEME_SYSTEM : Int32 = 0
+
+pub const CustomTabsIntent_CONTENT_TARGET_TYPE_IMAGE : Int32 = 1
+
+pub const CustomTabsIntent_CONTENT_TARGET_TYPE_LINK : Int32 = 2
+
+pub const CustomTabsIntent_EXTRA_ACTION_BUTTON_BUNDLE : String = "android.support.customtabs.extra.ACTION_BUTTON_BUNDLE"
+
+pub const CustomTabsIntent_EXTRA_ACTIVITY_HEIGHT_RESIZE_BEHAVIOR : String = "androidx.browser.customtabs.extra.ACTIVITY_HEIGHT_RESIZE_BEHAVIOR"
+
+pub const CustomTabsIntent_EXTRA_ACTIVITY_SIDE_SHEET_BREAKPOINT_DP : String = "androidx.browser.customtabs.extra.ACTIVITY_SIDE_SHEET_BREAKPOINT_DP"
+
+pub const CustomTabsIntent_EXTRA_ACTIVITY_SIDE_SHEET_DECORATION_TYPE : String = "androidx.browser.customtabs.extra.ACTIVITY_SIDE_SHEET_DECORATION_TYPE"
+
+pub const CustomTabsIntent_EXTRA_ACTIVITY_SIDE_SHEET_ENABLE_MAXIMIZATION : String = "androidx.browser.customtabs.extra.ACTIVITY_SIDE_SHEET_ENABLE_MAXIMIZATION"
+
+pub const CustomTabsIntent_EXTRA_ACTIVITY_SIDE_SHEET_POSITION : String = "androidx.browser.customtabs.extra.ACTIVITY_SIDE_SHEET_POSITION"
+
+pub const CustomTabsIntent_EXTRA_ACTIVITY_SIDE_SHEET_ROUNDED_CORNERS_POSITION : String = "androidx.browser.customtabs.extra.ACTIVITY_SIDE_SHEET_ROUNDED_CORNERS_POSITION"
+
+pub const CustomTabsIntent_EXTRA_CLICKED_CONTENT_TARGET_TYPE : String = "androidx.browser.customtabs.extra.CLICKED_CONTENT_TARGET_TYPE"
+
+pub const CustomTabsIntent_EXTRA_CLOSE_BUTTON_ENABLED : String = "androidx.browser.customtabs.extra.CLOSE_BUTTON_ENABLED"
+
+pub const CustomTabsIntent_EXTRA_CLOSE_BUTTON_ICON : String = "android.support.customtabs.extra.CLOSE_BUTTON_ICON"
+
+pub const CustomTabsIntent_EXTRA_CLOSE_BUTTON_POSITION : String = "androidx.browser.customtabs.extra.CLOSE_BUTTON_POSITION"
+
+pub const CustomTabsIntent_EXTRA_COLOR_SCHEME : String = "androidx.browser.customtabs.extra.COLOR_SCHEME"
+
+pub const CustomTabsIntent_EXTRA_COLOR_SCHEME_PARAMS : String = "androidx.browser.customtabs.extra.COLOR_SCHEME_PARAMS"
+
+pub const CustomTabsIntent_EXTRA_CONTEXT_IMAGE_ALT_TEXT : String = "androidx.browser.customtabs.extra.CONTEXT_IMAGE_ALT_TEXT"
+
+pub const CustomTabsIntent_EXTRA_CONTEXT_IMAGE_DATA_URI : String = "androidx.browser.customtabs.extra.CONTEXT_IMAGE_DATA_URI"
+
+pub const CustomTabsIntent_EXTRA_CONTEXT_IMAGE_URL : String = "androidx.browser.customtabs.extra.CONTEXT_IMAGE_URL"
+
+pub const CustomTabsIntent_EXTRA_CONTEXT_LINK_TEXT : String = "androidx.browser.customtabs.extra.CONTEXT_LINK_TEXT"
+
+pub const CustomTabsIntent_EXTRA_CONTEXT_LINK_URL : String = "androidx.browser.customtabs.extra.CONTEXT_LINK_URL"
+
+pub const CustomTabsIntent_EXTRA_CUSTOM_CONTENT_ACTIONS : String = "androidx.browser.customtabs.extra.CUSTOM_CONTENT_ACTIONS"
+
+pub const CustomTabsIntent_EXTRA_DEFAULT_SHARE_MENU_ITEM : String = "android.support.customtabs.extra.SHARE_MENU_ITEM"
+
+pub const CustomTabsIntent_EXTRA_DISABLE_BACKGROUND_INTERACTION : String = "androidx.browser.customtabs.extra.DISABLE_BACKGROUND_INTERACTION"
+
+pub const CustomTabsIntent_EXTRA_DISABLE_BOOKMARKS_BUTTON : String = "org.chromium.chrome.browser.customtabs.EXTRA_DISABLE_STAR_BUTTON"
+
+pub const CustomTabsIntent_EXTRA_DISABLE_DOWNLOAD_BUTTON : String = "org.chromium.chrome.browser.customtabs.EXTRA_DISABLE_DOWNLOAD_BUTTON"
+
+pub const CustomTabsIntent_EXTRA_ENABLE_EPHEMERAL_BROWSING : String = "androidx.browser.customtabs.extra.ENABLE_EPHEMERAL_BROWSING"
+
+pub const CustomTabsIntent_EXTRA_ENABLE_INSTANT_APPS : String = "android.support.customtabs.extra.EXTRA_ENABLE_INSTANT_APPS"
+
+pub const CustomTabsIntent_EXTRA_ENABLE_URLBAR_HIDING : String = "android.support.customtabs.extra.ENABLE_URLBAR_HIDING"
+
+pub const CustomTabsIntent_EXTRA_EXIT_ANIMATION_BUNDLE : String = "android.support.customtabs.extra.EXIT_ANIMATION_BUNDLE"
+
+pub const CustomTabsIntent_EXTRA_INITIAL_ACTIVITY_HEIGHT_PX : String = "androidx.browser.customtabs.extra.INITIAL_ACTIVITY_HEIGHT_PX"
+
+pub const CustomTabsIntent_EXTRA_INITIAL_ACTIVITY_WIDTH_PX : String = "androidx.browser.customtabs.extra.INITIAL_ACTIVITY_WIDTH_PX"
+
+pub const CustomTabsIntent_EXTRA_INITIAL_NAVIGATION_CAN_LEAVE_BROWSER : String = "androidx.browser.customtabs.extra.INITIAL_NAVIGATION_CAN_LEAVE_BROWSER"
+
+pub const CustomTabsIntent_EXTRA_MENU_ITEMS : String = "android.support.customtabs.extra.MENU_ITEMS"
+
+pub const CustomTabsIntent_EXTRA_NAVIGATION_BAR_COLOR : String = "androidx.browser.customtabs.extra.NAVIGATION_BAR_COLOR"
+
+pub const CustomTabsIntent_EXTRA_NAVIGATION_BAR_DIVIDER_COLOR : String = "androidx.browser.customtabs.extra.NAVIGATION_BAR_DIVIDER_COLOR"
+
+pub const CustomTabsIntent_EXTRA_NETWORK : String = "androidx.browser.customtabs.extra.NETWORK"
+
+pub const CustomTabsIntent_EXTRA_OPEN_IN_BROWSER_STATE : String = "androidx.browser.customtabs.extra.OPEN_IN_BROWSER_STATE"
+
+pub const CustomTabsIntent_EXTRA_REMOTEVIEWS : String = "android.support.customtabs.extra.EXTRA_REMOTEVIEWS"
+
+pub const CustomTabsIntent_EXTRA_REMOTEVIEWS_CLICKED_ID : String = "android.support.customtabs.extra.EXTRA_REMOTEVIEWS_CLICKED_ID"
+
+pub const CustomTabsIntent_EXTRA_REMOTEVIEWS_PENDINGINTENT : String = "android.support.customtabs.extra.EXTRA_REMOTEVIEWS_PENDINGINTENT"
+
+pub const CustomTabsIntent_EXTRA_REMOTEVIEWS_VIEW_IDS : String = "android.support.customtabs.extra.EXTRA_REMOTEVIEWS_VIEW_IDS"
+
+pub const CustomTabsIntent_EXTRA_SECONDARY_TOOLBAR_COLOR : String = "android.support.customtabs.extra.SECONDARY_TOOLBAR_COLOR"
+
+pub const CustomTabsIntent_EXTRA_SECONDARY_TOOLBAR_SWIPE_UP_GESTURE : String = "androidx.browser.customtabs.extra.SECONDARY_TOOLBAR_SWIPE_UP_GESTURE"
+
+pub const CustomTabsIntent_EXTRA_SEND_TO_EXTERNAL_DEFAULT_HANDLER : String = "android.support.customtabs.extra.SEND_TO_EXTERNAL_HANDLER"
+
+pub const CustomTabsIntent_EXTRA_SESSION : String = "android.support.customtabs.extra.SESSION"
+
+pub const CustomTabsIntent_EXTRA_SESSION_ID : String = "android.support.customtabs.extra.SESSION_ID"
+
+pub const CustomTabsIntent_EXTRA_SHARE_STATE : String = "androidx.browser.customtabs.extra.SHARE_STATE"
+
+pub const CustomTabsIntent_EXTRA_TINT_ACTION_BUTTON : String = "android.support.customtabs.extra.TINT_ACTION_BUTTON"
+
+pub const CustomTabsIntent_EXTRA_TITLE_VISIBILITY_STATE : String = "android.support.customtabs.extra.TITLE_VISIBILITY"
+
+pub const CustomTabsIntent_EXTRA_TOOLBAR_COLOR : String = "android.support.customtabs.extra.TOOLBAR_COLOR"
+
+pub const CustomTabsIntent_EXTRA_TOOLBAR_CORNER_RADIUS_DP : String = "androidx.browser.customtabs.extra.TOOLBAR_CORNER_RADIUS_DP"
+
+pub const CustomTabsIntent_EXTRA_TOOLBAR_ITEMS : String = "android.support.customtabs.extra.TOOLBAR_ITEMS"
+
+pub const CustomTabsIntent_EXTRA_TRANSLATE_LANGUAGE_TAG : String = "androidx.browser.customtabs.extra.TRANSLATE_LANGUAGE_TAG"
+
+pub const CustomTabsIntent_EXTRA_TRIGGERED_CUSTOM_CONTENT_ACTION_ID : String = "androidx.browser.customtabs.extra.TRIGGERED_CUSTOM_CONTENT_ACTION_ID"
+
+pub const CustomTabsIntent_KEY_DESCRIPTION : String = "android.support.customtabs.customaction.DESCRIPTION"
+
+pub const CustomTabsIntent_KEY_ICON : String = "android.support.customtabs.customaction.ICON"
+
+pub const CustomTabsIntent_KEY_ID : String = "android.support.customtabs.customaction.ID"
+
+pub const CustomTabsIntent_KEY_MENU_ITEM_TITLE : String = "android.support.customtabs.customaction.MENU_ITEM_TITLE"
+
+pub const CustomTabsIntent_KEY_PENDING_INTENT : String = "android.support.customtabs.customaction.PENDING_INTENT"
+
+pub const CustomTabsIntent_NO_TITLE : Int32 = 0
+
+pub const CustomTabsIntent_OPEN_IN_BROWSER_STATE_DEFAULT : Int32 = 0
+
+pub const CustomTabsIntent_OPEN_IN_BROWSER_STATE_OFF : Int32 = 2
+
+pub const CustomTabsIntent_OPEN_IN_BROWSER_STATE_ON : Int32 = 1
+
+pub const CustomTabsIntent_SHARE_STATE_DEFAULT : Int32 = 0
+
+pub const CustomTabsIntent_SHARE_STATE_OFF : Int32 = 2
+
+pub const CustomTabsIntent_SHARE_STATE_ON : Int32 = 1
+
+pub const CustomTabsIntent_SHOW_PAGE_TITLE : Int32 = 1
+
+pub const CustomTabsIntent_TOOLBAR_ACTION_BUTTON_ID : Int32 = 0
+
+pub const CustomTabsService_ACTION_CUSTOM_TABS_CONNECTION : String = "android.support.customtabs.action.CustomTabsService"
+
+pub const CustomTabsService_CATEGORY_AUTH_TAB : String = "androidx.browser.auth.category.AuthTab"
+
+pub const CustomTabsService_CATEGORY_COLOR_SCHEME_CUSTOMIZATION : String = "androidx.browser.customtabs.category.ColorSchemeCustomization"
+
+pub const CustomTabsService_CATEGORY_EPHEMERAL_BROWSING : String = "androidx.browser.customtabs.category.EphemeralBrowsing"
+
+pub const CustomTabsService_CATEGORY_NAVBAR_COLOR_CUSTOMIZATION : String = "androidx.browser.customtabs.category.NavBarColorCustomization"
+
+pub const CustomTabsService_CATEGORY_SET_NETWORK : String = "androidx.browser.customtabs.category.SetNetwork"
+
+pub const CustomTabsService_CATEGORY_TRUSTED_WEB_ACTIVITY_IMMERSIVE_MODE : String = "androidx.browser.trusted.category.ImmersiveMode"
+
+pub const CustomTabsService_CATEGORY_WEB_SHARE_TARGET_V2 : String = "androidx.browser.trusted.category.WebShareTargetV2"
+
+pub const CustomTabsService_FILE_PURPOSE_TRUSTED_WEB_ACTIVITY_SPLASH_IMAGE : Int32 = 1
+
+pub const CustomTabsService_KEY_SUCCESS : String = "androidx.browser.customtabs.SUCCESS"
+
+pub const CustomTabsService_KEY_URL : String = "android.support.customtabs.otherurls.URL"
+
+pub const CustomTabsService_RELATION_HANDLE_ALL_URLS : Int32 = 2
+
+pub const CustomTabsService_RELATION_USE_AS_ORIGIN : Int32 = 1
+
+pub const CustomTabsService_RESULT_FAILURE_DISALLOWED : Int32 = -1
+
+pub const CustomTabsService_RESULT_FAILURE_MESSAGING_ERROR : Int32 = -3
+
+pub const CustomTabsService_RESULT_FAILURE_REMOTE_ERROR : Int32 = -2
+
+pub const CustomTabsService_RESULT_SUCCESS : Int32 = 0
+
+pub const CustomTabsService_TRUSTED_WEB_ACTIVITY_CATEGORY : String = "androidx.browser.trusted.category.TrustedWebActivities"
+
+pub const TrustedWebUtils_ACTION_MANAGE_TRUSTED_WEB_ACTIVITY_DATA : String = "android.support.customtabs.action.ACTION_MANAGE_TRUSTED_WEB_ACTIVITY_DATA"
+
+pub const TrustedWebUtils_EXTRA_LAUNCH_AS_TRUSTED_WEB_ACTIVITY : String = "android.support.customtabs.extra.LAUNCH_AS_TRUSTED_WEB_ACTIVITY"
+
+// Errors
+
+// Types and methods
+pub struct ContentActionSelectedData(@JniRuntime.JObject)
+pub fn ContentActionSelectedData::as_content_action_selected_data(Self) -> Self
+pub fn ContentActionSelectedData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContentActionSelectedData::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ContentActionSelectedData::cast(T) -> Self?
+pub fn ContentActionSelectedData::clicked_content_target_type(Self) -> Int32
+pub fn ContentActionSelectedData::equal(Self, Self) -> Bool
+pub fn[T : @AndroidContent.IsIntent] ContentActionSelectedData::from_intent(T?) -> Self?
+pub fn ContentActionSelectedData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ContentActionSelectedData::hash(Self) -> Int32
+pub fn ContentActionSelectedData::hash_combine(Self, Hasher) -> Unit
+pub fn ContentActionSelectedData::image_alt_text(Self) -> String?
+pub fn ContentActionSelectedData::image_data_uri(Self) -> @AndroidNet.Uri?
+pub fn ContentActionSelectedData::image_url(Self) -> String?
+pub fn ContentActionSelectedData::intent(Self) -> @AndroidContent.Intent
+pub fn ContentActionSelectedData::link_text(Self) -> String?
+pub fn ContentActionSelectedData::link_url(Self) -> String?
+pub fn ContentActionSelectedData::not_equal(Self, Self) -> Bool
+pub fn ContentActionSelectedData::output(Self, &Logger) -> Unit
+pub fn ContentActionSelectedData::page_url(Self) -> @AndroidNet.Uri?
+pub fn ContentActionSelectedData::static_class_name() -> Bytes?
+pub fn ContentActionSelectedData::tap(Self, (Self) -> Unit) -> Self
+pub fn ContentActionSelectedData::to_repr(Self) -> @debug.Repr
+pub fn ContentActionSelectedData::to_string(Self) -> String
+pub fn ContentActionSelectedData::triggered_action_id(Self) -> Int32
+pub impl Eq for ContentActionSelectedData
+pub impl Hash for ContentActionSelectedData
+pub impl Show for ContentActionSelectedData
+pub impl @debug.Debug for ContentActionSelectedData
+pub impl IsContentActionSelectedData for ContentActionSelectedData
+pub impl @JavaLang.IsObject for ContentActionSelectedData
+pub impl @JniRuntime.JavaObject for ContentActionSelectedData
+
+pub struct CustomContentAction(@JniRuntime.JObject)
+pub fn CustomContentAction::as_custom_content_action(Self) -> Self
+pub fn CustomContentAction::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomContentAction::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomContentAction::cast(T) -> Self?
+pub fn CustomContentAction::equal(Self, Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] CustomContentAction::from_bundle(T) -> Self
+pub fn CustomContentAction::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomContentAction::hash(Self) -> Int32
+pub fn CustomContentAction::hash_combine(Self, Hasher) -> Unit
+pub fn CustomContentAction::id(Self) -> Int32
+pub fn CustomContentAction::label(Self) -> String
+pub fn CustomContentAction::not_equal(Self, Self) -> Bool
+pub fn CustomContentAction::output(Self, &Logger) -> Unit
+pub fn CustomContentAction::pending_intent(Self) -> @AndroidApp.PendingIntent
+pub fn CustomContentAction::static_class_name() -> Bytes?
+pub fn CustomContentAction::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomContentAction::target_type(Self) -> Int32
+pub fn CustomContentAction::to_repr(Self) -> @debug.Repr
+pub fn CustomContentAction::to_string(Self) -> String
+pub impl Eq for CustomContentAction
+pub impl Hash for CustomContentAction
+pub impl Show for CustomContentAction
+pub impl @debug.Debug for CustomContentAction
+pub impl IsCustomContentAction for CustomContentAction
+pub impl @JavaLang.IsObject for CustomContentAction
+pub impl @JniRuntime.JavaObject for CustomContentAction
+
+pub struct CustomContentAction_Builder(@JniRuntime.JObject)
+pub fn CustomContentAction_Builder::as_custom_content_action_builder(Self) -> Self
+pub fn CustomContentAction_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomContentAction_Builder::as_object(Self) -> @JavaLang.Object
+pub fn CustomContentAction_Builder::build(Self) -> CustomContentAction
+pub fn[T : @JniRuntime.JavaObject] CustomContentAction_Builder::cast(T) -> Self?
+pub fn CustomContentAction_Builder::equal(Self, Self) -> Bool
+pub fn CustomContentAction_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomContentAction_Builder::hash(Self) -> Int32
+pub fn CustomContentAction_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidApp.IsPendingIntent] CustomContentAction_Builder::new(Int32, String, T, Int32) -> Self
+pub fn CustomContentAction_Builder::not_equal(Self, Self) -> Bool
+pub fn CustomContentAction_Builder::output(Self, &Logger) -> Unit
+pub fn CustomContentAction_Builder::static_class_name() -> Bytes?
+pub fn CustomContentAction_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomContentAction_Builder::to_repr(Self) -> @debug.Repr
+pub fn CustomContentAction_Builder::to_string(Self) -> String
+pub impl Eq for CustomContentAction_Builder
+pub impl Hash for CustomContentAction_Builder
+pub impl Show for CustomContentAction_Builder
+pub impl @debug.Debug for CustomContentAction_Builder
+pub impl IsCustomContentAction_Builder for CustomContentAction_Builder
+pub impl @JavaLang.IsObject for CustomContentAction_Builder
+pub impl @JniRuntime.JavaObject for CustomContentAction_Builder
+
+pub struct CustomTabColorSchemeParams(@JniRuntime.JObject)
+pub fn CustomTabColorSchemeParams::as_custom_tab_color_scheme_params(Self) -> Self
+pub fn CustomTabColorSchemeParams::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabColorSchemeParams::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabColorSchemeParams::cast(T) -> Self?
+pub fn CustomTabColorSchemeParams::equal(Self, Self) -> Bool
+pub fn CustomTabColorSchemeParams::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabColorSchemeParams::get_navigation_bar_color(Self) -> @JavaLang.Integer?
+pub fn CustomTabColorSchemeParams::get_navigation_bar_divider_color(Self) -> @JavaLang.Integer?
+pub fn CustomTabColorSchemeParams::get_secondary_toolbar_color(Self) -> @JavaLang.Integer?
+pub fn CustomTabColorSchemeParams::get_toolbar_color(Self) -> @JavaLang.Integer?
+pub fn CustomTabColorSchemeParams::hash(Self) -> Int32
+pub fn CustomTabColorSchemeParams::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabColorSchemeParams::not_equal(Self, Self) -> Bool
+pub fn CustomTabColorSchemeParams::output(Self, &Logger) -> Unit
+pub fn CustomTabColorSchemeParams::static_class_name() -> Bytes?
+pub fn CustomTabColorSchemeParams::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabColorSchemeParams::to_repr(Self) -> @debug.Repr
+pub fn CustomTabColorSchemeParams::to_string(Self) -> String
+pub impl Eq for CustomTabColorSchemeParams
+pub impl Hash for CustomTabColorSchemeParams
+pub impl Show for CustomTabColorSchemeParams
+pub impl @debug.Debug for CustomTabColorSchemeParams
+pub impl IsCustomTabColorSchemeParams for CustomTabColorSchemeParams
+pub impl @JavaLang.IsObject for CustomTabColorSchemeParams
+pub impl @JniRuntime.JavaObject for CustomTabColorSchemeParams
+
+pub struct CustomTabColorSchemeParams_Builder(@JniRuntime.JObject)
+pub fn CustomTabColorSchemeParams_Builder::as_custom_tab_color_scheme_params_builder(Self) -> Self
+pub fn CustomTabColorSchemeParams_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabColorSchemeParams_Builder::as_object(Self) -> @JavaLang.Object
+pub fn CustomTabColorSchemeParams_Builder::build(Self) -> CustomTabColorSchemeParams
+pub fn[T : @JniRuntime.JavaObject] CustomTabColorSchemeParams_Builder::cast(T) -> Self?
+pub fn CustomTabColorSchemeParams_Builder::equal(Self, Self) -> Bool
+pub fn CustomTabColorSchemeParams_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabColorSchemeParams_Builder::hash(Self) -> Int32
+pub fn CustomTabColorSchemeParams_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabColorSchemeParams_Builder::new() -> Self
+pub fn CustomTabColorSchemeParams_Builder::not_equal(Self, Self) -> Bool
+pub fn CustomTabColorSchemeParams_Builder::output(Self, &Logger) -> Unit
+pub fn CustomTabColorSchemeParams_Builder::set_navigation_bar_color(Self, Int32) -> Self
+pub fn CustomTabColorSchemeParams_Builder::set_navigation_bar_divider_color(Self, Int32) -> Self
+pub fn CustomTabColorSchemeParams_Builder::set_secondary_toolbar_color(Self, Int32) -> Self
+pub fn CustomTabColorSchemeParams_Builder::set_toolbar_color(Self, Int32) -> Self
+pub fn CustomTabColorSchemeParams_Builder::static_class_name() -> Bytes?
+pub fn CustomTabColorSchemeParams_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabColorSchemeParams_Builder::to_repr(Self) -> @debug.Repr
+pub fn CustomTabColorSchemeParams_Builder::to_string(Self) -> String
+pub impl Eq for CustomTabColorSchemeParams_Builder
+pub impl Hash for CustomTabColorSchemeParams_Builder
+pub impl Show for CustomTabColorSchemeParams_Builder
+pub impl @debug.Debug for CustomTabColorSchemeParams_Builder
+pub impl IsCustomTabColorSchemeParams_Builder for CustomTabColorSchemeParams_Builder
+pub impl @JavaLang.IsObject for CustomTabColorSchemeParams_Builder
+pub impl @JniRuntime.JavaObject for CustomTabColorSchemeParams_Builder
+
+pub struct CustomTabsCallback(@JniRuntime.JObject)
+pub fn CustomTabsCallback::as_custom_tabs_callback(Self) -> Self
+pub fn CustomTabsCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsCallback::cast(T) -> Self?
+pub fn CustomTabsCallback::equal(Self, Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] CustomTabsCallback::extra_callback(Self, String, T?) -> Unit
+pub fn[T : @AndroidOs.IsBundle] CustomTabsCallback::extra_callback_with_result(Self, String, T?) -> @AndroidOs.Bundle?
+pub fn CustomTabsCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsCallback::hash(Self) -> Int32
+pub fn CustomTabsCallback::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsCallback::new() -> Self
+pub fn CustomTabsCallback::not_equal(Self, Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] CustomTabsCallback::on_activity_layout(Self, Int32, Int32, Int32, Int32, Int32, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] CustomTabsCallback::on_activity_resized(Self, Int32, Int32, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] CustomTabsCallback::on_message_channel_ready(Self, T?) -> Unit
+pub fn[T : @AndroidOs.IsBundle] CustomTabsCallback::on_minimized(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] CustomTabsCallback::on_navigation_event(Self, Int32, T?) -> Unit
+pub fn[T : @AndroidOs.IsBundle] CustomTabsCallback::on_post_message(Self, String, T?) -> Unit
+pub fn[T1 : @AndroidNet.IsUri, T3 : @AndroidOs.IsBundle] CustomTabsCallback::on_relationship_validation_result(Self, Int32, T1, Bool, T3?) -> Unit
+pub fn[T : @AndroidOs.IsBundle] CustomTabsCallback::on_unminimized(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] CustomTabsCallback::on_warmup_completed(Self, T) -> Unit
+pub fn CustomTabsCallback::output(Self, &Logger) -> Unit
+pub fn CustomTabsCallback::static_class_name() -> Bytes?
+pub fn CustomTabsCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsCallback::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsCallback::to_string(Self) -> String
+pub impl Eq for CustomTabsCallback
+pub impl Hash for CustomTabsCallback
+pub impl Show for CustomTabsCallback
+pub impl @debug.Debug for CustomTabsCallback
+pub impl IsCustomTabsCallback for CustomTabsCallback
+pub impl @JavaLang.IsObject for CustomTabsCallback
+pub impl @JniRuntime.JavaObject for CustomTabsCallback
+
+pub struct CustomTabsCallback_ActivityLayoutState(@JniRuntime.JObject)
+pub fn CustomTabsCallback_ActivityLayoutState::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn CustomTabsCallback_ActivityLayoutState::as_custom_tabs_callback_activity_layout_state(Self) -> Self
+pub fn CustomTabsCallback_ActivityLayoutState::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsCallback_ActivityLayoutState::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsCallback_ActivityLayoutState::cast(T) -> Self?
+pub fn CustomTabsCallback_ActivityLayoutState::equal(Self, Self) -> Bool
+pub fn CustomTabsCallback_ActivityLayoutState::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsCallback_ActivityLayoutState::hash(Self) -> Int32
+pub fn CustomTabsCallback_ActivityLayoutState::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsCallback_ActivityLayoutState::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn CustomTabsCallback_ActivityLayoutState::not_equal(Self, Self) -> Bool
+pub fn CustomTabsCallback_ActivityLayoutState::output(Self, &Logger) -> Unit
+pub fn CustomTabsCallback_ActivityLayoutState::static_class_name() -> Bytes?
+pub fn CustomTabsCallback_ActivityLayoutState::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsCallback_ActivityLayoutState::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsCallback_ActivityLayoutState::to_string(Self) -> String
+pub impl Eq for CustomTabsCallback_ActivityLayoutState
+pub impl Hash for CustomTabsCallback_ActivityLayoutState
+pub impl Show for CustomTabsCallback_ActivityLayoutState
+pub impl @debug.Debug for CustomTabsCallback_ActivityLayoutState
+pub impl IsCustomTabsCallback_ActivityLayoutState for CustomTabsCallback_ActivityLayoutState
+pub impl @JavaLang.IsObject for CustomTabsCallback_ActivityLayoutState
+pub impl @JavaLangAnnotation.IsAnnotation for CustomTabsCallback_ActivityLayoutState
+pub impl @JniRuntime.JavaObject for CustomTabsCallback_ActivityLayoutState
+
+pub struct CustomTabsCallback_NavigationEvent(@JniRuntime.JObject)
+pub fn CustomTabsCallback_NavigationEvent::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn CustomTabsCallback_NavigationEvent::as_custom_tabs_callback_navigation_event(Self) -> Self
+pub fn CustomTabsCallback_NavigationEvent::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsCallback_NavigationEvent::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsCallback_NavigationEvent::cast(T) -> Self?
+pub fn CustomTabsCallback_NavigationEvent::equal(Self, Self) -> Bool
+pub fn CustomTabsCallback_NavigationEvent::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsCallback_NavigationEvent::hash(Self) -> Int32
+pub fn CustomTabsCallback_NavigationEvent::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsCallback_NavigationEvent::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn CustomTabsCallback_NavigationEvent::not_equal(Self, Self) -> Bool
+pub fn CustomTabsCallback_NavigationEvent::output(Self, &Logger) -> Unit
+pub fn CustomTabsCallback_NavigationEvent::static_class_name() -> Bytes?
+pub fn CustomTabsCallback_NavigationEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsCallback_NavigationEvent::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsCallback_NavigationEvent::to_string(Self) -> String
+pub impl Eq for CustomTabsCallback_NavigationEvent
+pub impl Hash for CustomTabsCallback_NavigationEvent
+pub impl Show for CustomTabsCallback_NavigationEvent
+pub impl @debug.Debug for CustomTabsCallback_NavigationEvent
+pub impl IsCustomTabsCallback_NavigationEvent for CustomTabsCallback_NavigationEvent
+pub impl @JavaLang.IsObject for CustomTabsCallback_NavigationEvent
+pub impl @JavaLangAnnotation.IsAnnotation for CustomTabsCallback_NavigationEvent
+pub impl @JniRuntime.JavaObject for CustomTabsCallback_NavigationEvent
+
+pub struct CustomTabsClient(@JniRuntime.JObject)
+pub fn CustomTabsClient::as_custom_tabs_client(Self) -> Self
+pub fn CustomTabsClient::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsClient::as_object(Self) -> @JavaLang.Object
+pub fn[T : @AndroidxBrowserAuth.IsAuthTabSession_PendingSession] CustomTabsClient::attach_auth_tab_session(Self, T) -> @AndroidxBrowserAuth.AuthTabSession?
+pub fn[T : IsCustomTabsSession_PendingSession] CustomTabsClient::attach_session(Self, T) -> CustomTabsSession?
+pub fn[T0 : @AndroidContent.IsContext, T2 : IsCustomTabsServiceConnection] CustomTabsClient::bind_custom_tabs_service(T0, String, T2) -> Bool
+pub fn[T0 : @AndroidContent.IsContext, T2 : IsCustomTabsServiceConnection] CustomTabsClient::bind_custom_tabs_service_preserve_priority(T0, String, T2) -> Bool
+pub fn[T : @JniRuntime.JavaObject] CustomTabsClient::cast(T) -> Self?
+pub fn[T : @AndroidContent.IsContext] CustomTabsClient::connect_and_initialize(T, String) -> Bool
+pub fn[T : @AndroidContent.IsContext] CustomTabsClient::create_pending_auth_tab_session(T, Int32) -> @AndroidxBrowserAuth.AuthTabSession_PendingSession
+pub fn[T0 : @AndroidContent.IsContext, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidxBrowserAuth.IsAuthTabCallback] CustomTabsClient::create_pending_auth_tab_session_executor_auth_tab_callback(T0, Int32, T2, T3) -> @AndroidxBrowserAuth.AuthTabSession_PendingSession
+pub fn CustomTabsClient::equal(Self, Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] CustomTabsClient::extra_command(Self, String, T?) -> @AndroidOs.Bundle?
+pub fn CustomTabsClient::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaUtil.IsList] CustomTabsClient::get_package_name(T0, T1?) -> String?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaUtil.IsList] CustomTabsClient::get_package_name_bool(T0, T1?, Bool) -> String?
+pub fn CustomTabsClient::hash(Self) -> Int32
+pub fn CustomTabsClient::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidContent.IsContext] CustomTabsClient::is_auth_tab_supported(T, String) -> Bool
+pub fn[T : @AndroidContent.IsContext] CustomTabsClient::is_ephemeral_browsing_supported(T, String) -> Bool
+pub fn[T : @AndroidContent.IsContext] CustomTabsClient::is_set_network_supported(T, String) -> Bool
+pub fn[T0 : @AndroidxBrowserAuth.IsAuthTabCallback, T1 : @JavaUtilConcurrent.IsExecutor] CustomTabsClient::new_auth_tab_session(Self, T0?, T1?) -> @AndroidxBrowserAuth.AuthTabSession?
+pub fn[T0 : @AndroidxBrowserAuth.IsAuthTabCallback, T1 : @JavaUtilConcurrent.IsExecutor] CustomTabsClient::new_auth_tab_session_int(Self, T0?, T1?, Int32) -> @AndroidxBrowserAuth.AuthTabSession?
+pub fn[T0 : @AndroidContent.IsContext, T1 : IsCustomTabsCallback] CustomTabsClient::new_pending_session(T0, T1?, Int32) -> CustomTabsSession_PendingSession
+pub fn[T : IsCustomTabsCallback] CustomTabsClient::new_session(Self, T?) -> CustomTabsSession?
+pub fn[T : IsCustomTabsCallback] CustomTabsClient::new_session_int(Self, T?, Int32) -> CustomTabsSession?
+pub fn CustomTabsClient::not_equal(Self, Self) -> Bool
+pub fn CustomTabsClient::output(Self, &Logger) -> Unit
+pub fn CustomTabsClient::static_class_name() -> Bytes?
+pub fn CustomTabsClient::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsClient::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsClient::to_string(Self) -> String
+pub fn CustomTabsClient::warmup(Self, Int64) -> Bool
+pub impl Eq for CustomTabsClient
+pub impl Hash for CustomTabsClient
+pub impl Show for CustomTabsClient
+pub impl @debug.Debug for CustomTabsClient
+pub impl IsCustomTabsClient for CustomTabsClient
+pub impl @JavaLang.IsObject for CustomTabsClient
+pub impl @JniRuntime.JavaObject for CustomTabsClient
+
+pub struct CustomTabsFeatures(@JniRuntime.JObject)
+pub fn CustomTabsFeatures::as_custom_tabs_features(Self) -> Self
+pub fn CustomTabsFeatures::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsFeatures::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsFeatures::cast(T) -> Self?
+pub fn CustomTabsFeatures::equal(Self, Self) -> Bool
+pub fn CustomTabsFeatures::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsFeatures::hash(Self) -> Int32
+pub fn CustomTabsFeatures::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsFeatures::not_equal(Self, Self) -> Bool
+pub fn CustomTabsFeatures::output(Self, &Logger) -> Unit
+pub fn CustomTabsFeatures::static_class_name() -> Bytes?
+pub fn CustomTabsFeatures::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsFeatures::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsFeatures::to_string(Self) -> String
+pub impl Eq for CustomTabsFeatures
+pub impl Hash for CustomTabsFeatures
+pub impl Show for CustomTabsFeatures
+pub impl @debug.Debug for CustomTabsFeatures
+pub impl IsCustomTabsFeatures for CustomTabsFeatures
+pub impl @JavaLang.IsObject for CustomTabsFeatures
+pub impl @JniRuntime.JavaObject for CustomTabsFeatures
+
+pub struct CustomTabsFeatures_CustomTabsFeature(@JniRuntime.JObject)
+pub fn CustomTabsFeatures_CustomTabsFeature::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn CustomTabsFeatures_CustomTabsFeature::as_custom_tabs_features_custom_tabs_feature(Self) -> Self
+pub fn CustomTabsFeatures_CustomTabsFeature::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsFeatures_CustomTabsFeature::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsFeatures_CustomTabsFeature::cast(T) -> Self?
+pub fn CustomTabsFeatures_CustomTabsFeature::equal(Self, Self) -> Bool
+pub fn CustomTabsFeatures_CustomTabsFeature::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsFeatures_CustomTabsFeature::hash(Self) -> Int32
+pub fn CustomTabsFeatures_CustomTabsFeature::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsFeatures_CustomTabsFeature::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn CustomTabsFeatures_CustomTabsFeature::not_equal(Self, Self) -> Bool
+pub fn CustomTabsFeatures_CustomTabsFeature::output(Self, &Logger) -> Unit
+pub fn CustomTabsFeatures_CustomTabsFeature::static_class_name() -> Bytes?
+pub fn CustomTabsFeatures_CustomTabsFeature::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsFeatures_CustomTabsFeature::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsFeatures_CustomTabsFeature::to_string(Self) -> String
+pub impl Eq for CustomTabsFeatures_CustomTabsFeature
+pub impl Hash for CustomTabsFeatures_CustomTabsFeature
+pub impl Show for CustomTabsFeatures_CustomTabsFeature
+pub impl @debug.Debug for CustomTabsFeatures_CustomTabsFeature
+pub impl IsCustomTabsFeatures_CustomTabsFeature for CustomTabsFeatures_CustomTabsFeature
+pub impl @JavaLang.IsObject for CustomTabsFeatures_CustomTabsFeature
+pub impl @JavaLangAnnotation.IsAnnotation for CustomTabsFeatures_CustomTabsFeature
+pub impl @JniRuntime.JavaObject for CustomTabsFeatures_CustomTabsFeature
+
+pub struct CustomTabsIntent(@JniRuntime.JObject)
+pub fn CustomTabsIntent::as_custom_tabs_intent(Self) -> Self
+pub fn CustomTabsIntent::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsIntent::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsIntent::cast(T) -> Self?
+pub fn CustomTabsIntent::equal(Self, Self) -> Bool
+pub fn CustomTabsIntent::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::get_activity_resize_behavior(T) -> Int32
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::get_activity_side_sheet_breakpoint_dp(T) -> Int32
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::get_activity_side_sheet_decoration_type(T) -> Int32
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::get_activity_side_sheet_position(T) -> Int32
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::get_activity_side_sheet_rounded_corners_position(T) -> Int32
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::get_close_button_position(T) -> Int32
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::get_color_scheme_params(T, Int32) -> CustomTabColorSchemeParams
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::get_custom_content_actions(T) -> @JavaUtil.List[CustomContentAction]
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::get_initial_activity_height_px(T) -> Int32
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::get_initial_activity_width_px(T) -> Int32
+pub fn CustomTabsIntent::get_intent(Self) -> @AndroidContent.Intent?
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::get_network(T) -> @AndroidNet.Network?
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::get_open_in_browser_button_state(T) -> Int32
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::get_secondary_toolbar_swipe_up_gesture(T) -> @AndroidApp.PendingIntent?
+pub fn CustomTabsIntent::get_start_animation_bundle(Self) -> @AndroidOs.Bundle?
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::get_toolbar_corner_radius_dp(T) -> Int32
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::get_translate_locale(T) -> @JavaUtil.Locale?
+pub fn CustomTabsIntent::hash(Self) -> Int32
+pub fn CustomTabsIntent::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::is_activity_side_sheet_maximization_enabled(T) -> Bool
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::is_background_interaction_enabled(T) -> Bool
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::is_bookmarks_button_enabled(T) -> Bool
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::is_close_button_enabled(T) -> Bool
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::is_download_button_enabled(T) -> Bool
+pub fn CustomTabsIntent::is_ephemeral_browsing_enabled(Self) -> Bool
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::is_initial_navigation_allowed_to_leave_browser(T) -> Bool
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::is_send_to_external_default_handler_enabled(T) -> Bool
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] CustomTabsIntent::launch_url(Self, T0, T1) -> Unit
+pub fn CustomTabsIntent::make(toolbar_color? : Int32?, show_title? : Bool, url_bar_hiding? : Bool, share_state? : Int32?) -> Self raise @JniRuntime.JniError
+pub fn CustomTabsIntent::max_toolbar_items() -> Int32
+pub fn CustomTabsIntent::not_equal(Self, Self) -> Bool
+pub fn[C : @AndroidContent.IsContext] CustomTabsIntent::open_url(Self, C, String) -> Unit raise @JniRuntime.JniError
+pub fn CustomTabsIntent::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::set_always_use_browser_ui(T?) -> @AndroidContent.Intent
+pub fn[T : @AndroidContent.IsIntent] CustomTabsIntent::should_always_use_browser_ui(T) -> Bool
+pub fn CustomTabsIntent::static_class_name() -> Bytes?
+pub fn CustomTabsIntent::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsIntent::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsIntent::to_string(Self) -> String
+pub impl Eq for CustomTabsIntent
+pub impl Hash for CustomTabsIntent
+pub impl Show for CustomTabsIntent
+pub impl @debug.Debug for CustomTabsIntent
+pub impl IsCustomTabsIntent for CustomTabsIntent
+pub impl @JavaLang.IsObject for CustomTabsIntent
+pub impl @JniRuntime.JavaObject for CustomTabsIntent
+
+pub struct CustomTabsIntent_ActivityHeightResizeBehavior(@JniRuntime.JObject)
+pub fn CustomTabsIntent_ActivityHeightResizeBehavior::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn CustomTabsIntent_ActivityHeightResizeBehavior::as_custom_tabs_intent_activity_height_resize_behavior(Self) -> Self
+pub fn CustomTabsIntent_ActivityHeightResizeBehavior::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsIntent_ActivityHeightResizeBehavior::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsIntent_ActivityHeightResizeBehavior::cast(T) -> Self?
+pub fn CustomTabsIntent_ActivityHeightResizeBehavior::equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_ActivityHeightResizeBehavior::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsIntent_ActivityHeightResizeBehavior::hash(Self) -> Int32
+pub fn CustomTabsIntent_ActivityHeightResizeBehavior::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsIntent_ActivityHeightResizeBehavior::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn CustomTabsIntent_ActivityHeightResizeBehavior::not_equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_ActivityHeightResizeBehavior::output(Self, &Logger) -> Unit
+pub fn CustomTabsIntent_ActivityHeightResizeBehavior::static_class_name() -> Bytes?
+pub fn CustomTabsIntent_ActivityHeightResizeBehavior::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsIntent_ActivityHeightResizeBehavior::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsIntent_ActivityHeightResizeBehavior::to_string(Self) -> String
+pub impl Eq for CustomTabsIntent_ActivityHeightResizeBehavior
+pub impl Hash for CustomTabsIntent_ActivityHeightResizeBehavior
+pub impl Show for CustomTabsIntent_ActivityHeightResizeBehavior
+pub impl @debug.Debug for CustomTabsIntent_ActivityHeightResizeBehavior
+pub impl IsCustomTabsIntent_ActivityHeightResizeBehavior for CustomTabsIntent_ActivityHeightResizeBehavior
+pub impl @JavaLang.IsObject for CustomTabsIntent_ActivityHeightResizeBehavior
+pub impl @JavaLangAnnotation.IsAnnotation for CustomTabsIntent_ActivityHeightResizeBehavior
+pub impl @JniRuntime.JavaObject for CustomTabsIntent_ActivityHeightResizeBehavior
+
+pub struct CustomTabsIntent_ActivitySideSheetDecorationType(@JniRuntime.JObject)
+pub fn CustomTabsIntent_ActivitySideSheetDecorationType::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn CustomTabsIntent_ActivitySideSheetDecorationType::as_custom_tabs_intent_activity_side_sheet_decoration_type(Self) -> Self
+pub fn CustomTabsIntent_ActivitySideSheetDecorationType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsIntent_ActivitySideSheetDecorationType::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsIntent_ActivitySideSheetDecorationType::cast(T) -> Self?
+pub fn CustomTabsIntent_ActivitySideSheetDecorationType::equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_ActivitySideSheetDecorationType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsIntent_ActivitySideSheetDecorationType::hash(Self) -> Int32
+pub fn CustomTabsIntent_ActivitySideSheetDecorationType::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsIntent_ActivitySideSheetDecorationType::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn CustomTabsIntent_ActivitySideSheetDecorationType::not_equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_ActivitySideSheetDecorationType::output(Self, &Logger) -> Unit
+pub fn CustomTabsIntent_ActivitySideSheetDecorationType::static_class_name() -> Bytes?
+pub fn CustomTabsIntent_ActivitySideSheetDecorationType::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsIntent_ActivitySideSheetDecorationType::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsIntent_ActivitySideSheetDecorationType::to_string(Self) -> String
+pub impl Eq for CustomTabsIntent_ActivitySideSheetDecorationType
+pub impl Hash for CustomTabsIntent_ActivitySideSheetDecorationType
+pub impl Show for CustomTabsIntent_ActivitySideSheetDecorationType
+pub impl @debug.Debug for CustomTabsIntent_ActivitySideSheetDecorationType
+pub impl IsCustomTabsIntent_ActivitySideSheetDecorationType for CustomTabsIntent_ActivitySideSheetDecorationType
+pub impl @JavaLang.IsObject for CustomTabsIntent_ActivitySideSheetDecorationType
+pub impl @JavaLangAnnotation.IsAnnotation for CustomTabsIntent_ActivitySideSheetDecorationType
+pub impl @JniRuntime.JavaObject for CustomTabsIntent_ActivitySideSheetDecorationType
+
+pub struct CustomTabsIntent_ActivitySideSheetPosition(@JniRuntime.JObject)
+pub fn CustomTabsIntent_ActivitySideSheetPosition::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn CustomTabsIntent_ActivitySideSheetPosition::as_custom_tabs_intent_activity_side_sheet_position(Self) -> Self
+pub fn CustomTabsIntent_ActivitySideSheetPosition::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsIntent_ActivitySideSheetPosition::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsIntent_ActivitySideSheetPosition::cast(T) -> Self?
+pub fn CustomTabsIntent_ActivitySideSheetPosition::equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_ActivitySideSheetPosition::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsIntent_ActivitySideSheetPosition::hash(Self) -> Int32
+pub fn CustomTabsIntent_ActivitySideSheetPosition::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsIntent_ActivitySideSheetPosition::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn CustomTabsIntent_ActivitySideSheetPosition::not_equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_ActivitySideSheetPosition::output(Self, &Logger) -> Unit
+pub fn CustomTabsIntent_ActivitySideSheetPosition::static_class_name() -> Bytes?
+pub fn CustomTabsIntent_ActivitySideSheetPosition::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsIntent_ActivitySideSheetPosition::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsIntent_ActivitySideSheetPosition::to_string(Self) -> String
+pub impl Eq for CustomTabsIntent_ActivitySideSheetPosition
+pub impl Hash for CustomTabsIntent_ActivitySideSheetPosition
+pub impl Show for CustomTabsIntent_ActivitySideSheetPosition
+pub impl @debug.Debug for CustomTabsIntent_ActivitySideSheetPosition
+pub impl IsCustomTabsIntent_ActivitySideSheetPosition for CustomTabsIntent_ActivitySideSheetPosition
+pub impl @JavaLang.IsObject for CustomTabsIntent_ActivitySideSheetPosition
+pub impl @JavaLangAnnotation.IsAnnotation for CustomTabsIntent_ActivitySideSheetPosition
+pub impl @JniRuntime.JavaObject for CustomTabsIntent_ActivitySideSheetPosition
+
+pub struct CustomTabsIntent_ActivitySideSheetRoundedCornersPosition(@JniRuntime.JObject)
+pub fn CustomTabsIntent_ActivitySideSheetRoundedCornersPosition::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn CustomTabsIntent_ActivitySideSheetRoundedCornersPosition::as_custom_tabs_intent_activity_side_sheet_rounded_corners_position(Self) -> Self
+pub fn CustomTabsIntent_ActivitySideSheetRoundedCornersPosition::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsIntent_ActivitySideSheetRoundedCornersPosition::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsIntent_ActivitySideSheetRoundedCornersPosition::cast(T) -> Self?
+pub fn CustomTabsIntent_ActivitySideSheetRoundedCornersPosition::equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_ActivitySideSheetRoundedCornersPosition::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsIntent_ActivitySideSheetRoundedCornersPosition::hash(Self) -> Int32
+pub fn CustomTabsIntent_ActivitySideSheetRoundedCornersPosition::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsIntent_ActivitySideSheetRoundedCornersPosition::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn CustomTabsIntent_ActivitySideSheetRoundedCornersPosition::not_equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_ActivitySideSheetRoundedCornersPosition::output(Self, &Logger) -> Unit
+pub fn CustomTabsIntent_ActivitySideSheetRoundedCornersPosition::static_class_name() -> Bytes?
+pub fn CustomTabsIntent_ActivitySideSheetRoundedCornersPosition::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsIntent_ActivitySideSheetRoundedCornersPosition::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsIntent_ActivitySideSheetRoundedCornersPosition::to_string(Self) -> String
+pub impl Eq for CustomTabsIntent_ActivitySideSheetRoundedCornersPosition
+pub impl Hash for CustomTabsIntent_ActivitySideSheetRoundedCornersPosition
+pub impl Show for CustomTabsIntent_ActivitySideSheetRoundedCornersPosition
+pub impl @debug.Debug for CustomTabsIntent_ActivitySideSheetRoundedCornersPosition
+pub impl IsCustomTabsIntent_ActivitySideSheetRoundedCornersPosition for CustomTabsIntent_ActivitySideSheetRoundedCornersPosition
+pub impl @JavaLang.IsObject for CustomTabsIntent_ActivitySideSheetRoundedCornersPosition
+pub impl @JavaLangAnnotation.IsAnnotation for CustomTabsIntent_ActivitySideSheetRoundedCornersPosition
+pub impl @JniRuntime.JavaObject for CustomTabsIntent_ActivitySideSheetRoundedCornersPosition
+
+pub struct CustomTabsIntent_Builder(@JniRuntime.JObject)
+pub fn[T : IsCustomContentAction] CustomTabsIntent_Builder::add_custom_content_action(Self, T) -> Self
+pub fn CustomTabsIntent_Builder::add_default_share_menu_item(Self) -> Self
+pub fn[T : @AndroidApp.IsPendingIntent] CustomTabsIntent_Builder::add_menu_item(Self, String, T) -> Self
+pub fn[T1 : @AndroidGraphics.IsBitmap, T3 : @AndroidApp.IsPendingIntent] CustomTabsIntent_Builder::add_toolbar_item(Self, Int32, T1, String, T3) -> Self
+pub fn CustomTabsIntent_Builder::as_custom_tabs_intent_builder(Self) -> Self
+pub fn CustomTabsIntent_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsIntent_Builder::as_object(Self) -> @JavaLang.Object
+pub fn CustomTabsIntent_Builder::build(Self) -> CustomTabsIntent
+pub fn[T : @JniRuntime.JavaObject] CustomTabsIntent_Builder::cast(T) -> Self?
+pub fn CustomTabsIntent_Builder::enable_url_bar_hiding(Self) -> Self
+pub fn CustomTabsIntent_Builder::equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsIntent_Builder::hash(Self) -> Int32
+pub fn CustomTabsIntent_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsIntent_Builder::new() -> Self
+pub fn[T : IsCustomTabsSession] CustomTabsIntent_Builder::new_custom_tabs_session(T?) -> Self
+pub fn CustomTabsIntent_Builder::not_equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_Builder::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidGraphics.IsBitmap, T2 : @AndroidApp.IsPendingIntent] CustomTabsIntent_Builder::set_action_button(Self, T0, String, T2) -> Self
+pub fn[T0 : @AndroidGraphics.IsBitmap, T2 : @AndroidApp.IsPendingIntent] CustomTabsIntent_Builder::set_action_button_bool(Self, T0, String, T2, Bool) -> Self
+pub fn CustomTabsIntent_Builder::set_activity_side_sheet_breakpoint_dp(Self, Int32) -> Self
+pub fn CustomTabsIntent_Builder::set_activity_side_sheet_decoration_type(Self, Int32) -> Self
+pub fn CustomTabsIntent_Builder::set_activity_side_sheet_maximization_enabled(Self, Bool) -> Self
+pub fn CustomTabsIntent_Builder::set_activity_side_sheet_position(Self, Int32) -> Self
+pub fn CustomTabsIntent_Builder::set_activity_side_sheet_rounded_corners_position(Self, Int32) -> Self
+pub fn CustomTabsIntent_Builder::set_background_interaction_enabled(Self, Bool) -> Self
+pub fn CustomTabsIntent_Builder::set_bookmarks_button_enabled(Self, Bool) -> Self
+pub fn CustomTabsIntent_Builder::set_close_button_enabled(Self, Bool) -> Self
+pub fn[T : @AndroidGraphics.IsBitmap] CustomTabsIntent_Builder::set_close_button_icon(Self, T) -> Self
+pub fn CustomTabsIntent_Builder::set_close_button_position(Self, Int32) -> Self
+pub fn CustomTabsIntent_Builder::set_color_scheme(Self, Int32) -> Self
+pub fn[T : IsCustomTabColorSchemeParams] CustomTabsIntent_Builder::set_color_scheme_params(Self, Int32, T) -> Self
+pub fn[T : IsCustomTabColorSchemeParams] CustomTabsIntent_Builder::set_default_color_scheme_params(Self, T) -> Self
+pub fn CustomTabsIntent_Builder::set_default_share_menu_item_enabled(Self, Bool) -> Self
+pub fn CustomTabsIntent_Builder::set_download_button_enabled(Self, Bool) -> Self
+pub fn CustomTabsIntent_Builder::set_ephemeral_browsing_enabled(Self, Bool) -> Self
+pub fn[T : @AndroidContent.IsContext] CustomTabsIntent_Builder::set_exit_animations(Self, T, Int32, Int32) -> Self
+pub fn CustomTabsIntent_Builder::set_initial_activity_height_px(Self, Int32) -> Self
+pub fn CustomTabsIntent_Builder::set_initial_activity_height_px_int(Self, Int32, Int32) -> Self
+pub fn CustomTabsIntent_Builder::set_initial_activity_width_px(Self, Int32) -> Self
+pub fn CustomTabsIntent_Builder::set_initial_navigation_allowed_to_leave_browser(Self, Bool) -> Self
+pub fn CustomTabsIntent_Builder::set_instant_apps_enabled(Self, Bool) -> Self
+pub fn CustomTabsIntent_Builder::set_navigation_bar_color(Self, Int32) -> Self
+pub fn CustomTabsIntent_Builder::set_navigation_bar_divider_color(Self, Int32) -> Self
+pub fn[T : @AndroidNet.IsNetwork] CustomTabsIntent_Builder::set_network(Self, T) -> Self
+pub fn CustomTabsIntent_Builder::set_open_in_browser_button_state(Self, Int32) -> Self
+pub fn[T : IsCustomTabsSession_PendingSession] CustomTabsIntent_Builder::set_pending_session(Self, T) -> Self
+pub fn CustomTabsIntent_Builder::set_secondary_toolbar_color(Self, Int32) -> Self
+pub fn[T : @AndroidApp.IsPendingIntent] CustomTabsIntent_Builder::set_secondary_toolbar_swipe_up_gesture(Self, T?) -> Self
+pub fn[T0 : @AndroidWidget.IsRemoteViews, T2 : @AndroidApp.IsPendingIntent] CustomTabsIntent_Builder::set_secondary_toolbar_views(Self, T0, @JniRuntime.JIntArray?, T2?) -> Self
+pub fn CustomTabsIntent_Builder::set_send_to_external_default_handler_enabled(Self, Bool) -> Self
+pub fn[T : IsCustomTabsSession] CustomTabsIntent_Builder::set_session(Self, T) -> Self
+pub fn CustomTabsIntent_Builder::set_share_identity_enabled(Self, Bool) -> Self
+pub fn CustomTabsIntent_Builder::set_share_state(Self, Int32) -> Self
+pub fn CustomTabsIntent_Builder::set_show_title(Self, Bool) -> Self
+pub fn[T : @AndroidContent.IsContext] CustomTabsIntent_Builder::set_start_animations(Self, T, Int32, Int32) -> Self
+pub fn CustomTabsIntent_Builder::set_toolbar_color(Self, Int32) -> Self
+pub fn CustomTabsIntent_Builder::set_toolbar_corner_radius_dp(Self, Int32) -> Self
+pub fn[T : @JavaUtil.IsLocale] CustomTabsIntent_Builder::set_translate_locale(Self, T) -> Self
+pub fn CustomTabsIntent_Builder::set_url_bar_hiding_enabled(Self, Bool) -> Self
+pub fn CustomTabsIntent_Builder::static_class_name() -> Bytes?
+pub fn CustomTabsIntent_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsIntent_Builder::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsIntent_Builder::to_string(Self) -> String
+pub impl Eq for CustomTabsIntent_Builder
+pub impl Hash for CustomTabsIntent_Builder
+pub impl Show for CustomTabsIntent_Builder
+pub impl @debug.Debug for CustomTabsIntent_Builder
+pub impl IsCustomTabsIntent_Builder for CustomTabsIntent_Builder
+pub impl @JavaLang.IsObject for CustomTabsIntent_Builder
+pub impl @JniRuntime.JavaObject for CustomTabsIntent_Builder
+
+pub struct CustomTabsIntent_CloseButtonPosition(@JniRuntime.JObject)
+pub fn CustomTabsIntent_CloseButtonPosition::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn CustomTabsIntent_CloseButtonPosition::as_custom_tabs_intent_close_button_position(Self) -> Self
+pub fn CustomTabsIntent_CloseButtonPosition::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsIntent_CloseButtonPosition::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsIntent_CloseButtonPosition::cast(T) -> Self?
+pub fn CustomTabsIntent_CloseButtonPosition::equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_CloseButtonPosition::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsIntent_CloseButtonPosition::hash(Self) -> Int32
+pub fn CustomTabsIntent_CloseButtonPosition::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsIntent_CloseButtonPosition::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn CustomTabsIntent_CloseButtonPosition::not_equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_CloseButtonPosition::output(Self, &Logger) -> Unit
+pub fn CustomTabsIntent_CloseButtonPosition::static_class_name() -> Bytes?
+pub fn CustomTabsIntent_CloseButtonPosition::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsIntent_CloseButtonPosition::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsIntent_CloseButtonPosition::to_string(Self) -> String
+pub impl Eq for CustomTabsIntent_CloseButtonPosition
+pub impl Hash for CustomTabsIntent_CloseButtonPosition
+pub impl Show for CustomTabsIntent_CloseButtonPosition
+pub impl @debug.Debug for CustomTabsIntent_CloseButtonPosition
+pub impl IsCustomTabsIntent_CloseButtonPosition for CustomTabsIntent_CloseButtonPosition
+pub impl @JavaLang.IsObject for CustomTabsIntent_CloseButtonPosition
+pub impl @JavaLangAnnotation.IsAnnotation for CustomTabsIntent_CloseButtonPosition
+pub impl @JniRuntime.JavaObject for CustomTabsIntent_CloseButtonPosition
+
+pub struct CustomTabsIntent_ColorScheme(@JniRuntime.JObject)
+pub fn CustomTabsIntent_ColorScheme::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn CustomTabsIntent_ColorScheme::as_custom_tabs_intent_color_scheme(Self) -> Self
+pub fn CustomTabsIntent_ColorScheme::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsIntent_ColorScheme::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsIntent_ColorScheme::cast(T) -> Self?
+pub fn CustomTabsIntent_ColorScheme::equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_ColorScheme::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsIntent_ColorScheme::hash(Self) -> Int32
+pub fn CustomTabsIntent_ColorScheme::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsIntent_ColorScheme::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn CustomTabsIntent_ColorScheme::not_equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_ColorScheme::output(Self, &Logger) -> Unit
+pub fn CustomTabsIntent_ColorScheme::static_class_name() -> Bytes?
+pub fn CustomTabsIntent_ColorScheme::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsIntent_ColorScheme::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsIntent_ColorScheme::to_string(Self) -> String
+pub impl Eq for CustomTabsIntent_ColorScheme
+pub impl Hash for CustomTabsIntent_ColorScheme
+pub impl Show for CustomTabsIntent_ColorScheme
+pub impl @debug.Debug for CustomTabsIntent_ColorScheme
+pub impl IsCustomTabsIntent_ColorScheme for CustomTabsIntent_ColorScheme
+pub impl @JavaLang.IsObject for CustomTabsIntent_ColorScheme
+pub impl @JavaLangAnnotation.IsAnnotation for CustomTabsIntent_ColorScheme
+pub impl @JniRuntime.JavaObject for CustomTabsIntent_ColorScheme
+
+pub struct CustomTabsIntent_ContentTargetType(@JniRuntime.JObject)
+pub fn CustomTabsIntent_ContentTargetType::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn CustomTabsIntent_ContentTargetType::as_custom_tabs_intent_content_target_type(Self) -> Self
+pub fn CustomTabsIntent_ContentTargetType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsIntent_ContentTargetType::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsIntent_ContentTargetType::cast(T) -> Self?
+pub fn CustomTabsIntent_ContentTargetType::equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_ContentTargetType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsIntent_ContentTargetType::hash(Self) -> Int32
+pub fn CustomTabsIntent_ContentTargetType::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsIntent_ContentTargetType::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn CustomTabsIntent_ContentTargetType::not_equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_ContentTargetType::output(Self, &Logger) -> Unit
+pub fn CustomTabsIntent_ContentTargetType::static_class_name() -> Bytes?
+pub fn CustomTabsIntent_ContentTargetType::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsIntent_ContentTargetType::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsIntent_ContentTargetType::to_string(Self) -> String
+pub impl Eq for CustomTabsIntent_ContentTargetType
+pub impl Hash for CustomTabsIntent_ContentTargetType
+pub impl Show for CustomTabsIntent_ContentTargetType
+pub impl @debug.Debug for CustomTabsIntent_ContentTargetType
+pub impl IsCustomTabsIntent_ContentTargetType for CustomTabsIntent_ContentTargetType
+pub impl @JavaLang.IsObject for CustomTabsIntent_ContentTargetType
+pub impl @JavaLangAnnotation.IsAnnotation for CustomTabsIntent_ContentTargetType
+pub impl @JniRuntime.JavaObject for CustomTabsIntent_ContentTargetType
+
+pub struct CustomTabsIntent_OpenInBrowserState(@JniRuntime.JObject)
+pub fn CustomTabsIntent_OpenInBrowserState::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn CustomTabsIntent_OpenInBrowserState::as_custom_tabs_intent_open_in_browser_state(Self) -> Self
+pub fn CustomTabsIntent_OpenInBrowserState::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsIntent_OpenInBrowserState::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsIntent_OpenInBrowserState::cast(T) -> Self?
+pub fn CustomTabsIntent_OpenInBrowserState::equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_OpenInBrowserState::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsIntent_OpenInBrowserState::hash(Self) -> Int32
+pub fn CustomTabsIntent_OpenInBrowserState::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsIntent_OpenInBrowserState::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn CustomTabsIntent_OpenInBrowserState::not_equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_OpenInBrowserState::output(Self, &Logger) -> Unit
+pub fn CustomTabsIntent_OpenInBrowserState::static_class_name() -> Bytes?
+pub fn CustomTabsIntent_OpenInBrowserState::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsIntent_OpenInBrowserState::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsIntent_OpenInBrowserState::to_string(Self) -> String
+pub impl Eq for CustomTabsIntent_OpenInBrowserState
+pub impl Hash for CustomTabsIntent_OpenInBrowserState
+pub impl Show for CustomTabsIntent_OpenInBrowserState
+pub impl @debug.Debug for CustomTabsIntent_OpenInBrowserState
+pub impl IsCustomTabsIntent_OpenInBrowserState for CustomTabsIntent_OpenInBrowserState
+pub impl @JavaLang.IsObject for CustomTabsIntent_OpenInBrowserState
+pub impl @JavaLangAnnotation.IsAnnotation for CustomTabsIntent_OpenInBrowserState
+pub impl @JniRuntime.JavaObject for CustomTabsIntent_OpenInBrowserState
+
+pub struct CustomTabsIntent_ShareState(@JniRuntime.JObject)
+pub fn CustomTabsIntent_ShareState::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn CustomTabsIntent_ShareState::as_custom_tabs_intent_share_state(Self) -> Self
+pub fn CustomTabsIntent_ShareState::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsIntent_ShareState::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsIntent_ShareState::cast(T) -> Self?
+pub fn CustomTabsIntent_ShareState::equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_ShareState::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsIntent_ShareState::hash(Self) -> Int32
+pub fn CustomTabsIntent_ShareState::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsIntent_ShareState::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn CustomTabsIntent_ShareState::not_equal(Self, Self) -> Bool
+pub fn CustomTabsIntent_ShareState::output(Self, &Logger) -> Unit
+pub fn CustomTabsIntent_ShareState::static_class_name() -> Bytes?
+pub fn CustomTabsIntent_ShareState::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsIntent_ShareState::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsIntent_ShareState::to_string(Self) -> String
+pub impl Eq for CustomTabsIntent_ShareState
+pub impl Hash for CustomTabsIntent_ShareState
+pub impl Show for CustomTabsIntent_ShareState
+pub impl @debug.Debug for CustomTabsIntent_ShareState
+pub impl IsCustomTabsIntent_ShareState for CustomTabsIntent_ShareState
+pub impl @JavaLang.IsObject for CustomTabsIntent_ShareState
+pub impl @JavaLangAnnotation.IsAnnotation for CustomTabsIntent_ShareState
+pub impl @JniRuntime.JavaObject for CustomTabsIntent_ShareState
+
+pub struct CustomTabsService(@JniRuntime.JObject)
+pub fn CustomTabsService::application(Self) -> @AndroidApp.Application?
+pub fn CustomTabsService::application_context(Self) -> @AndroidContent.Context
+pub fn CustomTabsService::as_component_callbacks(Self) -> @AndroidContent.ComponentCallbacks
+pub fn CustomTabsService::as_component_callbacks2(Self) -> @AndroidContent.ComponentCallbacks2
+pub fn CustomTabsService::as_context(Self) -> @AndroidContent.Context
+pub fn CustomTabsService::as_context_wrapper(Self) -> @AndroidContent.ContextWrapper
+pub fn CustomTabsService::as_custom_tabs_service(Self) -> Self
+pub fn CustomTabsService::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsService::as_object(Self) -> @JavaLang.Object
+pub fn CustomTabsService::as_service(Self) -> @AndroidApp.Service
+pub fn CustomTabsService::assets(Self) -> @AndroidContentRes.AssetManager
+pub fn[T : @AndroidContent.IsContext] CustomTabsService::attach_base_context(Self, T) -> Unit
+pub fn CustomTabsService::attribution_source(Self) -> @AndroidContent.AttributionSource raise @JniRuntime.JniError
+pub fn CustomTabsService::attribution_tag(Self) -> String? raise @JniRuntime.JniError
+pub fn CustomTabsService::base_context(Self) -> @AndroidContent.Context?
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] CustomTabsService::bind_isolated_service(Self, T0, Int32, String, T3, T4) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] CustomTabsService::bind_isolated_service_bind_service_flags_string_executor_service_connection(Self, T0, T1, String, T3, T4) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection] CustomTabsService::bind_service(Self, T0, T1, Int32) -> Bool
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T3 : @AndroidOs.IsUserHandle] CustomTabsService::bind_service_as_user(Self, T0, T1, Int32, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags, T3 : @AndroidOs.IsUserHandle] CustomTabsService::bind_service_as_user_bind_service_flags_user_handle(Self, T0, T1, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags] CustomTabsService::bind_service_bind_service_flags(Self, T0, T1, T2) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] CustomTabsService::bind_service_bind_service_flags_executor_service_connection(Self, T0, T1, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] CustomTabsService::bind_service_int_executor_service_connection(Self, T0, Int32, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn CustomTabsService::cache_dir(Self) -> @JavaIo.File
+pub fn[T : @JniRuntime.JavaObject] CustomTabsService::cast(T) -> Self?
+pub fn CustomTabsService::check_calling_or_self_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] CustomTabsService::check_calling_or_self_uri_permission(Self, T, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] CustomTabsService::check_calling_or_self_uri_permissions(Self, T, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn CustomTabsService::check_calling_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] CustomTabsService::check_calling_uri_permission(Self, T, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] CustomTabsService::check_calling_uri_permissions(Self, T, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] CustomTabsService::check_content_uri_permission_full(Self, T, Int32, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn CustomTabsService::check_permission(Self, String, Int32, Int32) -> Int32
+pub fn CustomTabsService::check_self_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] CustomTabsService::check_uri_permission(Self, T, Int32, Int32, Int32) -> Int32
+pub fn[T : @AndroidNet.IsUri] CustomTabsService::check_uri_permission_string_string_int_int_int(Self, T?, String?, String?, Int32, Int32, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] CustomTabsService::check_uri_permissions(Self, T, Int32, Int32, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn CustomTabsService::class_loader(Self) -> @JavaLang.ClassLoader
+pub fn[T : @AndroidxBrowserAuth.IsAuthTabSessionToken] CustomTabsService::clean_up_session(Self, T) -> Bool
+pub fn[T : IsCustomTabsSessionToken] CustomTabsService::clean_up_session_custom_tabs_session_token(Self, T) -> Bool
+pub fn CustomTabsService::clear_wallpaper(Self) -> Unit raise @JniRuntime.JniError
+pub fn CustomTabsService::code_cache_dir(Self) -> @JavaIo.File?
+pub fn CustomTabsService::content_resolver(Self) -> @AndroidContent.ContentResolver
+pub fn CustomTabsService::create_attribution_context(Self, String?) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsConfiguration] CustomTabsService::create_configuration_context(Self, T) -> @AndroidContent.Context?
+pub fn[T : @AndroidContent.IsContextParams] CustomTabsService::create_context(Self, T) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn CustomTabsService::create_context_for_split(Self, String) -> @AndroidContent.Context? raise @JniRuntime.JniError
+pub fn CustomTabsService::create_device_context(Self, Int32) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn CustomTabsService::create_device_protected_storage_context(Self) -> @AndroidContent.Context?
+pub fn CustomTabsService::create_package_context(Self, String, Int32) -> @AndroidContent.Context? raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] CustomTabsService::create_window_context(Self, Int32, T?) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn CustomTabsService::data_dir(Self) -> @JavaIo.File?
+pub fn CustomTabsService::database_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn CustomTabsService::delete_database(Self, String) -> Bool
+pub fn CustomTabsService::delete_file(Self, String) -> Bool
+pub fn CustomTabsService::delete_shared_preferences(Self, String) -> Bool
+pub fn CustomTabsService::device_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @JavaIo.IsFileDescriptor, T1 : @JavaIo.IsPrintWriter] CustomTabsService::dump(Self, T0, T1, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn CustomTabsService::enforce_calling_or_self_permission(Self, String, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] CustomTabsService::enforce_calling_or_self_uri_permission(Self, T, Int32, String) -> Unit
+pub fn CustomTabsService::enforce_calling_permission(Self, String, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] CustomTabsService::enforce_calling_uri_permission(Self, T, Int32, String) -> Unit
+pub fn CustomTabsService::enforce_permission(Self, String, Int32, Int32, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] CustomTabsService::enforce_uri_permission(Self, T, Int32, Int32, Int32, String) -> Unit
+pub fn[T : @AndroidNet.IsUri] CustomTabsService::enforce_uri_permission_string_string_int_int_int_string(Self, T?, String?, String?, Int32, Int32, Int32, String?) -> Unit
+pub fn CustomTabsService::equal(Self, Self) -> Bool
+pub fn CustomTabsService::external_cache_dir(Self) -> @JavaIo.File?
+pub fn CustomTabsService::external_cache_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn CustomTabsService::external_media_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn[T : @AndroidOs.IsBundle] CustomTabsService::extra_command(Self, String, T?) -> @AndroidOs.Bundle?
+pub fn CustomTabsService::file_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn CustomTabsService::files_dir(Self) -> @JavaIo.File
+pub fn CustomTabsService::foreground_service_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn CustomTabsService::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsService::get_color(Self, Int32) -> Int32
+pub fn CustomTabsService::get_color_state_list(Self, Int32) -> @AndroidContentRes.ColorStateList
+pub fn CustomTabsService::get_database_path(Self, String) -> @JavaIo.File?
+pub fn CustomTabsService::get_dir(Self, String, Int32) -> @JavaIo.File?
+pub fn CustomTabsService::get_drawable(Self, Int32) -> @AndroidGraphicsDrawable.Drawable?
+pub fn CustomTabsService::get_external_files_dir(Self, String?) -> @JavaIo.File?
+pub fn CustomTabsService::get_external_files_dirs(Self, String) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn CustomTabsService::get_file_stream_path(Self, String) -> @JavaIo.File?
+pub fn CustomTabsService::get_shared_preferences(Self, String, Int32) -> @AndroidContent.SharedPreferences
+pub fn CustomTabsService::get_string(Self, Int32) -> String
+pub fn CustomTabsService::get_string_array_object(Self, Int32, @JniRuntime.JObjectArray[@JavaLang.Object]) -> String
+pub fn CustomTabsService::get_system_service(Self, String) -> @JavaLang.Object?
+pub fn[T : @JniRuntime.JavaObject] CustomTabsService::get_system_service_class(Self, @JavaLang.Class[T]) -> T?
+pub fn[T : @JavaLang.IsClass] CustomTabsService::get_system_service_name(Self, T) -> String?
+pub fn CustomTabsService::get_text(Self, Int32) -> @JavaLang.CharSequence
+pub fn[T : @AndroidNet.IsUri] CustomTabsService::grant_uri_permission(Self, String, T, Int32) -> Unit
+pub fn CustomTabsService::hash(Self) -> Int32
+pub fn CustomTabsService::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsService::is_device_protected_storage(Self) -> Bool
+pub fn[T0 : IsCustomTabsSessionToken, T1 : @AndroidOs.IsBundle] CustomTabsService::is_engagement_signals_api_available(Self, T0, T1) -> Bool
+pub fn CustomTabsService::is_restricted(Self) -> Bool
+pub fn CustomTabsService::is_ui_context(Self) -> Bool raise @JniRuntime.JniError
+pub fn CustomTabsService::main_executor(Self) -> @JavaUtilConcurrent.Executor? raise @JniRuntime.JniError
+pub fn CustomTabsService::main_looper(Self) -> @AndroidOs.Looper
+pub fn[T0 : IsCustomTabsSessionToken, T1 : @AndroidNet.IsUri, T2 : @AndroidOs.IsBundle, T3 : @JavaUtil.IsList] CustomTabsService::may_launch_url(Self, T0, T1?, T2?, T3?) -> Bool
+pub fn[T : @AndroidContent.IsContext] CustomTabsService::move_database_from(Self, T, String) -> Bool
+pub fn[T : @AndroidContent.IsContext] CustomTabsService::move_shared_preferences_from(Self, T, String) -> Bool
+pub fn CustomTabsService::new() -> Self
+pub fn[T : IsCustomTabsSessionToken] CustomTabsService::new_session(Self, T) -> Bool
+pub fn CustomTabsService::no_backup_files_dir(Self) -> @JavaIo.File?
+pub fn CustomTabsService::not_equal(Self, Self) -> Bool
+pub fn CustomTabsService::obb_dir(Self) -> @JavaIo.File?
+pub fn CustomTabsService::obb_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn CustomTabsService::obtain_styled_attributes(Self, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidUtil.IsAttributeSet] CustomTabsService::obtain_styled_attributes_attribute_set_array_int(Self, T?, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidUtil.IsAttributeSet] CustomTabsService::obtain_styled_attributes_attribute_set_array_int_int_int(Self, T?, @JniRuntime.JIntArray, Int32, Int32) -> @AndroidContentRes.TypedArray
+pub fn CustomTabsService::obtain_styled_attributes_int_array_int(Self, Int32, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidContent.IsIntent] CustomTabsService::on_bind(Self, T?) -> @AndroidOs.IBinder
+pub fn[T : @AndroidContentRes.IsConfiguration] CustomTabsService::on_configuration_changed(Self, T) -> Unit
+pub fn CustomTabsService::on_create(Self) -> Unit
+pub fn CustomTabsService::on_destroy(Self) -> Unit
+pub fn CustomTabsService::on_low_memory(Self) -> Unit
+pub fn[T : @AndroidContent.IsIntent] CustomTabsService::on_rebind(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsIntent] CustomTabsService::on_start(Self, T, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] CustomTabsService::on_start_command(Self, T, Int32, Int32) -> Int32
+pub fn[T : @AndroidContent.IsIntent] CustomTabsService::on_task_removed(Self, T) -> Unit
+pub fn CustomTabsService::on_timeout(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn CustomTabsService::on_timeout_int(Self, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn CustomTabsService::on_trim_memory(Self, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] CustomTabsService::on_unbind(Self, T) -> Bool
+pub fn CustomTabsService::op_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn CustomTabsService::open_file_input(Self, String) -> @JavaIo.FileInputStream? raise @JniRuntime.JniError
+pub fn CustomTabsService::open_file_output(Self, String, Int32) -> @JavaIo.FileOutputStream? raise @JniRuntime.JniError
+pub fn CustomTabsService::output(Self, &Logger) -> Unit
+pub fn CustomTabsService::package_code_path(Self) -> String?
+pub fn CustomTabsService::package_name(Self) -> String
+pub fn CustomTabsService::package_resource_path(Self) -> String?
+pub fn CustomTabsService::params(Self) -> @AndroidContent.ContextParams? raise @JniRuntime.JniError
+pub fn CustomTabsService::peek_wallpaper(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn[T0 : IsCustomTabsSessionToken, T2 : @AndroidOs.IsBundle] CustomTabsService::post_message(Self, T0, String, T2?) -> Int32
+pub fn[T0 : IsCustomTabsSessionToken, T1 : @AndroidNet.IsUri, T2 : IsPrefetchOptions] CustomTabsService::prefetch(Self, T0, T1, T2) -> Unit
+pub fn[T0 : IsCustomTabsSessionToken, T1 : @JavaUtil.IsList, T2 : IsPrefetchOptions] CustomTabsService::prefetch_list_prefetch_options(Self, T0, T1, T2) -> Unit
+pub fn[T0 : IsCustomTabsSessionToken, T1 : @AndroidNet.IsUri, T3 : @AndroidOs.IsBundle] CustomTabsService::receive_file(Self, T0, T1, Int32, T3?) -> Bool
+pub fn[T : @AndroidxBrowserAuth.IsAuthTabSessionToken] CustomTabsService::register_auth_tab_session(Self, T) -> Bool
+pub fn[T : @AndroidContent.IsComponentCallbacks] CustomTabsService::register_component_callbacks(Self, T) -> Unit
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsIntConsumer] CustomTabsService::register_device_id_change_listener(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] CustomTabsService::register_receiver(Self, T0?, T1) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] CustomTabsService::register_receiver_int(Self, T0?, T1, Int32) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] CustomTabsService::register_receiver_string_handler(Self, T0?, T1, String?, T3?) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] CustomTabsService::register_receiver_string_handler_int(Self, T0?, T1, String?, T3?, Int32) -> @AndroidContent.Intent?
+pub fn[T : @AndroidContent.IsIntent] CustomTabsService::remove_sticky_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] CustomTabsService::remove_sticky_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn[T0 : IsCustomTabsSessionToken, T1 : @AndroidNet.IsUri] CustomTabsService::request_post_message_channel(Self, T0, T1) -> Bool
+pub fn[T0 : IsCustomTabsSessionToken, T1 : @AndroidNet.IsUri, T2 : @AndroidNet.IsUri, T3 : @AndroidOs.IsBundle] CustomTabsService::request_post_message_channel_uri_bundle(Self, T0, T1, T2?, T3) -> Bool
+pub fn CustomTabsService::resources(Self) -> @AndroidContentRes.Resources
+pub fn CustomTabsService::revoke_self_permission_on_kill(Self, String) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsCollection] CustomTabsService::revoke_self_permissions_on_kill(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] CustomTabsService::revoke_uri_permission(Self, T, Int32) -> Unit
+pub fn[T : @AndroidNet.IsUri] CustomTabsService::revoke_uri_permission_string_uri_int(Self, String, T, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] CustomTabsService::send_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] CustomTabsService::send_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] CustomTabsService::send_broadcast_as_user_string(Self, T0, T1, String) -> Unit
+pub fn[T : @AndroidContent.IsIntent] CustomTabsService::send_broadcast_string(Self, T, String?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] CustomTabsService::send_broadcast_string_bundle(Self, T0, String?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] CustomTabsService::send_broadcast_with_multiple_permissions(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] CustomTabsService::send_ordered_broadcast(Self, T, String?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] CustomTabsService::send_ordered_broadcast_as_user(Self, T0, T1, String?, T3?, T4?, Int32, String?, T7?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] CustomTabsService::send_ordered_broadcast_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, T2?, T3?, Int32, String?, T6?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] CustomTabsService::send_ordered_broadcast_bundle(Self, T0, String?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] CustomTabsService::send_ordered_broadcast_bundle_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, T2?, T3?, T4?, Int32, String?, T7?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T4 : @AndroidContent.IsBroadcastReceiver, T5 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle, T8 : @AndroidOs.IsBundle] CustomTabsService::send_ordered_broadcast_int_string_string_broadcast_receiver_handler_string_bundle_bundle(Self, T0, Int32, String?, String?, T4?, T5?, String?, T7?, T8?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] CustomTabsService::send_ordered_broadcast_string_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, String?, T3?, T4?, Int32, String?, T7?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] CustomTabsService::send_sticky_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] CustomTabsService::send_sticky_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] CustomTabsService::send_sticky_broadcast_bundle(Self, T0, T1?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsBroadcastReceiver, T2 : @AndroidOs.IsHandler, T5 : @AndroidOs.IsBundle] CustomTabsService::send_sticky_ordered_broadcast(Self, T0, T1?, T2?, Int32, String?, T5?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] CustomTabsService::send_sticky_ordered_broadcast_as_user(Self, T0, T1, T2?, T3?, Int32, String?, T6?) -> Unit
+pub fn[T0 : IsCustomTabsSessionToken, T1 : IsEngagementSignalsCallback, T2 : @AndroidOs.IsBundle] CustomTabsService::set_engagement_signals_callback(Self, T0, T1, T2) -> Bool
+pub fn CustomTabsService::set_theme(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBitmap] CustomTabsService::set_wallpaper(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaIo.IsInputStream] CustomTabsService::set_wallpaper_input_stream(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn CustomTabsService::start_activities(Self, @JniRuntime.JObjectArray[@AndroidContent.Intent]) -> Unit
+pub fn[T : @AndroidOs.IsBundle] CustomTabsService::start_activities_bundle(Self, @JniRuntime.JObjectArray[@AndroidContent.Intent], T?) -> Unit
+pub fn[T : @AndroidContent.IsIntent] CustomTabsService::start_activity(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] CustomTabsService::start_activity_bundle(Self, T0, T1?) -> Unit
+pub fn[T : @AndroidApp.IsNotification] CustomTabsService::start_foreground(Self, Int32, T) -> Unit
+pub fn[T : @AndroidApp.IsNotification] CustomTabsService::start_foreground_int(Self, Int32, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] CustomTabsService::start_foreground_service(Self, T) -> @AndroidContent.ComponentName?
+pub fn[T0 : @AndroidContent.IsComponentName, T2 : @AndroidOs.IsBundle] CustomTabsService::start_instrumentation(Self, T0, String?, T2?) -> Bool
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent] CustomTabsService::start_intent_sender(Self, T0, T1?, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent, T5 : @AndroidOs.IsBundle] CustomTabsService::start_intent_sender_bundle(Self, T0, T1?, Int32, Int32, Int32, T5?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] CustomTabsService::start_service(Self, T) -> @AndroidContent.ComponentName?
+pub fn CustomTabsService::static_class_name() -> Bytes?
+pub fn CustomTabsService::stop_foreground(Self, Bool) -> Unit
+pub fn CustomTabsService::stop_foreground_int(Self, Int32) -> Unit
+pub fn CustomTabsService::stop_self(Self) -> Unit
+pub fn CustomTabsService::stop_self_int(Self, Int32) -> Unit
+pub fn CustomTabsService::stop_self_result(Self, Int32) -> Bool
+pub fn[T : @AndroidContent.IsIntent] CustomTabsService::stop_service(Self, T) -> Bool
+pub fn CustomTabsService::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsService::theme(Self) -> @AndroidContentRes.Resources_Theme
+pub fn CustomTabsService::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsService::to_string(Self) -> String
+pub fn[T : @AndroidContent.IsServiceConnection] CustomTabsService::unbind_service(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsComponentCallbacks] CustomTabsService::unregister_component_callbacks(Self, T) -> Unit
+pub fn[T : @JavaUtilFunction.IsIntConsumer] CustomTabsService::unregister_device_id_change_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsBroadcastReceiver] CustomTabsService::unregister_receiver(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsServiceConnection] CustomTabsService::update_service_group(Self, T, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : IsCustomTabsSessionToken, T1 : @AndroidOs.IsBundle] CustomTabsService::update_visuals(Self, T0, T1?) -> Bool
+pub fn[T0 : IsCustomTabsSessionToken, T2 : @AndroidNet.IsUri, T3 : @AndroidOs.IsBundle] CustomTabsService::validate_relationship(Self, T0, Int32, T2, T3?) -> Bool
+pub fn CustomTabsService::wallpaper(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn CustomTabsService::wallpaper_desired_minimum_height(Self) -> Int32
+pub fn CustomTabsService::wallpaper_desired_minimum_width(Self) -> Int32
+pub fn CustomTabsService::warmup(Self, Int64) -> Bool
+pub impl Eq for CustomTabsService
+pub impl Hash for CustomTabsService
+pub impl Show for CustomTabsService
+pub impl @debug.Debug for CustomTabsService
+pub impl @AndroidApp.IsService for CustomTabsService
+pub impl @AndroidContent.IsComponentCallbacks for CustomTabsService
+pub impl @AndroidContent.IsComponentCallbacks2 for CustomTabsService
+pub impl @AndroidContent.IsContext for CustomTabsService
+pub impl @AndroidContent.IsContextWrapper for CustomTabsService
+pub impl IsCustomTabsService for CustomTabsService
+pub impl @JavaLang.IsObject for CustomTabsService
+pub impl @JniRuntime.JavaObject for CustomTabsService
+
+pub struct CustomTabsServiceConnection(@JniRuntime.JObject)
+pub fn CustomTabsServiceConnection::as_custom_tabs_service_connection(Self) -> Self
+pub fn CustomTabsServiceConnection::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsServiceConnection::as_object(Self) -> @JavaLang.Object
+pub fn CustomTabsServiceConnection::as_service_connection(Self) -> @AndroidContent.ServiceConnection
+pub fn[T : @JniRuntime.JavaObject] CustomTabsServiceConnection::cast(T) -> Self?
+pub fn CustomTabsServiceConnection::equal(Self, Self) -> Bool
+pub fn CustomTabsServiceConnection::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsServiceConnection::hash(Self) -> Int32
+pub fn CustomTabsServiceConnection::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsServiceConnection::new() -> Self
+pub fn CustomTabsServiceConnection::not_equal(Self, Self) -> Bool
+pub fn[T : @AndroidContent.IsComponentName] CustomTabsServiceConnection::on_binding_died(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsComponentName, T1 : IsCustomTabsClient] CustomTabsServiceConnection::on_custom_tabs_service_connected(Self, T0, T1) -> Unit
+pub fn[T : @AndroidContent.IsComponentName] CustomTabsServiceConnection::on_null_binding(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsComponentName, T1 : @AndroidOs.IsIBinder] CustomTabsServiceConnection::on_service_connected(Self, T0, T1) -> Unit
+pub fn[T : @AndroidContent.IsComponentName] CustomTabsServiceConnection::on_service_disconnected(Self, T) -> Unit
+pub fn CustomTabsServiceConnection::output(Self, &Logger) -> Unit
+pub fn CustomTabsServiceConnection::static_class_name() -> Bytes?
+pub fn CustomTabsServiceConnection::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsServiceConnection::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsServiceConnection::to_string(Self) -> String
+pub impl Eq for CustomTabsServiceConnection
+pub impl Hash for CustomTabsServiceConnection
+pub impl Show for CustomTabsServiceConnection
+pub impl @debug.Debug for CustomTabsServiceConnection
+pub impl @AndroidContent.IsServiceConnection for CustomTabsServiceConnection
+pub impl IsCustomTabsServiceConnection for CustomTabsServiceConnection
+pub impl @JavaLang.IsObject for CustomTabsServiceConnection
+pub impl @JniRuntime.JavaObject for CustomTabsServiceConnection
+
+pub struct CustomTabsService_FilePurpose(@JniRuntime.JObject)
+pub fn CustomTabsService_FilePurpose::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn CustomTabsService_FilePurpose::as_custom_tabs_service_file_purpose(Self) -> Self
+pub fn CustomTabsService_FilePurpose::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsService_FilePurpose::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsService_FilePurpose::cast(T) -> Self?
+pub fn CustomTabsService_FilePurpose::equal(Self, Self) -> Bool
+pub fn CustomTabsService_FilePurpose::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsService_FilePurpose::hash(Self) -> Int32
+pub fn CustomTabsService_FilePurpose::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsService_FilePurpose::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn CustomTabsService_FilePurpose::not_equal(Self, Self) -> Bool
+pub fn CustomTabsService_FilePurpose::output(Self, &Logger) -> Unit
+pub fn CustomTabsService_FilePurpose::static_class_name() -> Bytes?
+pub fn CustomTabsService_FilePurpose::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsService_FilePurpose::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsService_FilePurpose::to_string(Self) -> String
+pub impl Eq for CustomTabsService_FilePurpose
+pub impl Hash for CustomTabsService_FilePurpose
+pub impl Show for CustomTabsService_FilePurpose
+pub impl @debug.Debug for CustomTabsService_FilePurpose
+pub impl IsCustomTabsService_FilePurpose for CustomTabsService_FilePurpose
+pub impl @JavaLang.IsObject for CustomTabsService_FilePurpose
+pub impl @JavaLangAnnotation.IsAnnotation for CustomTabsService_FilePurpose
+pub impl @JniRuntime.JavaObject for CustomTabsService_FilePurpose
+
+pub struct CustomTabsService_Relation(@JniRuntime.JObject)
+pub fn CustomTabsService_Relation::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn CustomTabsService_Relation::as_custom_tabs_service_relation(Self) -> Self
+pub fn CustomTabsService_Relation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsService_Relation::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsService_Relation::cast(T) -> Self?
+pub fn CustomTabsService_Relation::equal(Self, Self) -> Bool
+pub fn CustomTabsService_Relation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsService_Relation::hash(Self) -> Int32
+pub fn CustomTabsService_Relation::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsService_Relation::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn CustomTabsService_Relation::not_equal(Self, Self) -> Bool
+pub fn CustomTabsService_Relation::output(Self, &Logger) -> Unit
+pub fn CustomTabsService_Relation::static_class_name() -> Bytes?
+pub fn CustomTabsService_Relation::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsService_Relation::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsService_Relation::to_string(Self) -> String
+pub impl Eq for CustomTabsService_Relation
+pub impl Hash for CustomTabsService_Relation
+pub impl Show for CustomTabsService_Relation
+pub impl @debug.Debug for CustomTabsService_Relation
+pub impl IsCustomTabsService_Relation for CustomTabsService_Relation
+pub impl @JavaLang.IsObject for CustomTabsService_Relation
+pub impl @JavaLangAnnotation.IsAnnotation for CustomTabsService_Relation
+pub impl @JniRuntime.JavaObject for CustomTabsService_Relation
+
+pub struct CustomTabsService_Result(@JniRuntime.JObject)
+pub fn CustomTabsService_Result::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn CustomTabsService_Result::as_custom_tabs_service_result(Self) -> Self
+pub fn CustomTabsService_Result::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsService_Result::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsService_Result::cast(T) -> Self?
+pub fn CustomTabsService_Result::equal(Self, Self) -> Bool
+pub fn CustomTabsService_Result::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsService_Result::hash(Self) -> Int32
+pub fn CustomTabsService_Result::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsService_Result::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn CustomTabsService_Result::not_equal(Self, Self) -> Bool
+pub fn CustomTabsService_Result::output(Self, &Logger) -> Unit
+pub fn CustomTabsService_Result::static_class_name() -> Bytes?
+pub fn CustomTabsService_Result::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsService_Result::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsService_Result::to_string(Self) -> String
+pub impl Eq for CustomTabsService_Result
+pub impl Hash for CustomTabsService_Result
+pub impl Show for CustomTabsService_Result
+pub impl @debug.Debug for CustomTabsService_Result
+pub impl IsCustomTabsService_Result for CustomTabsService_Result
+pub impl @JavaLang.IsObject for CustomTabsService_Result
+pub impl @JavaLangAnnotation.IsAnnotation for CustomTabsService_Result
+pub impl @JniRuntime.JavaObject for CustomTabsService_Result
+
+pub struct CustomTabsSession(@JniRuntime.JObject)
+pub fn CustomTabsSession::as_custom_tabs_session(Self) -> Self
+pub fn CustomTabsSession::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsSession::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsSession::cast(T) -> Self?
+pub fn[T : @AndroidContent.IsComponentName] CustomTabsSession::create_mock_session_for_testing(T) -> Self
+pub fn CustomTabsSession::equal(Self, Self) -> Bool
+pub fn CustomTabsSession::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsSession::hash(Self) -> Int32
+pub fn CustomTabsSession::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidOs.IsBundle] CustomTabsSession::is_engagement_signals_api_available(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidOs.IsBundle, T2 : @JavaUtil.IsList] CustomTabsSession::may_launch_url(Self, T0?, T1?, T2?) -> Bool
+pub fn CustomTabsSession::not_equal(Self, Self) -> Bool
+pub fn CustomTabsSession::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidOs.IsBundle] CustomTabsSession::post_message(Self, String, T?) -> Int32
+pub fn[T0 : @AndroidNet.IsUri, T1 : IsPrefetchOptions] CustomTabsSession::prefetch(Self, T0, T1) -> Unit
+pub fn[T0 : @JavaUtil.IsList, T1 : IsPrefetchOptions] CustomTabsSession::prefetch_list_prefetch_options(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidNet.IsUri, T2 : @AndroidOs.IsBundle] CustomTabsSession::receive_file(Self, T0, Int32, T2?) -> Bool
+pub fn[T : @AndroidNet.IsUri] CustomTabsSession::request_post_message_channel(Self, T) -> Bool
+pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidNet.IsUri, T2 : @AndroidOs.IsBundle] CustomTabsSession::request_post_message_channel_uri_bundle(Self, T0, T1?, T2) -> Bool
+pub fn[T : @AndroidGraphics.IsBitmap] CustomTabsSession::set_action_button(Self, T, String) -> Bool
+pub fn[T0 : IsEngagementSignalsCallback, T1 : @AndroidOs.IsBundle] CustomTabsSession::set_engagement_signals_callback(Self, T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsEngagementSignalsCallback, T2 : @AndroidOs.IsBundle] CustomTabsSession::set_engagement_signals_callback_executor_engagement_signals_callback_bundle(Self, T0, T1, T2) -> Bool raise @JniRuntime.JniError
+pub fn[T : @AndroidApp.IsPendingIntent] CustomTabsSession::set_secondary_toolbar_swipe_up_gesture(Self, T?) -> Bool
+pub fn[T0 : @AndroidWidget.IsRemoteViews, T2 : @AndroidApp.IsPendingIntent] CustomTabsSession::set_secondary_toolbar_views(Self, T0?, @JniRuntime.JIntArray?, T2?) -> Bool
+pub fn[T : @AndroidGraphics.IsBitmap] CustomTabsSession::set_toolbar_item(Self, Int32, T, String) -> Bool
+pub fn CustomTabsSession::static_class_name() -> Bytes?
+pub fn CustomTabsSession::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsSession::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsSession::to_string(Self) -> String
+pub fn[T1 : @AndroidNet.IsUri, T2 : @AndroidOs.IsBundle] CustomTabsSession::validate_relationship(Self, Int32, T1, T2?) -> Bool
+pub impl Eq for CustomTabsSession
+pub impl Hash for CustomTabsSession
+pub impl Show for CustomTabsSession
+pub impl @debug.Debug for CustomTabsSession
+pub impl IsCustomTabsSession for CustomTabsSession
+pub impl @JavaLang.IsObject for CustomTabsSession
+pub impl @JniRuntime.JavaObject for CustomTabsSession
+
+pub struct CustomTabsSessionToken(@JniRuntime.JObject)
+pub fn CustomTabsSessionToken::as_custom_tabs_session_token(Self) -> Self
+pub fn CustomTabsSessionToken::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsSessionToken::as_object(Self) -> @JavaLang.Object
+pub fn CustomTabsSessionToken::callback(Self) -> CustomTabsCallback?
+pub fn[T : @JniRuntime.JavaObject] CustomTabsSessionToken::cast(T) -> Self?
+pub fn CustomTabsSessionToken::create_mock_session_token_for_testing() -> Self
+pub fn CustomTabsSessionToken::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] CustomTabsSessionToken::equals(Self, T) -> Bool
+pub fn CustomTabsSessionToken::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidContent.IsIntent] CustomTabsSessionToken::get_session_token_from_intent(T) -> Self?
+pub fn CustomTabsSessionToken::has_callback(Self) -> Bool
+pub fn CustomTabsSessionToken::has_id(Self) -> Bool
+pub fn CustomTabsSessionToken::hash(Self) -> Int32
+pub fn CustomTabsSessionToken::hash_code(Self) -> Int32
+pub fn CustomTabsSessionToken::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsCustomTabsSession] CustomTabsSessionToken::is_associated_with(Self, T) -> Bool
+pub fn CustomTabsSessionToken::not_equal(Self, Self) -> Bool
+pub fn CustomTabsSessionToken::output(Self, &Logger) -> Unit
+pub fn CustomTabsSessionToken::static_class_name() -> Bytes?
+pub fn CustomTabsSessionToken::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsSessionToken::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsSessionToken::to_string(Self) -> String
+pub impl Eq for CustomTabsSessionToken
+pub impl Hash for CustomTabsSessionToken
+pub impl Show for CustomTabsSessionToken
+pub impl @debug.Debug for CustomTabsSessionToken
+pub impl IsCustomTabsSessionToken for CustomTabsSessionToken
+pub impl @JavaLang.IsObject for CustomTabsSessionToken
+pub impl @JniRuntime.JavaObject for CustomTabsSessionToken
+
+pub struct CustomTabsSession_PendingSession(@JniRuntime.JObject)
+pub fn CustomTabsSession_PendingSession::as_custom_tabs_session_pending_session(Self) -> Self
+pub fn CustomTabsSession_PendingSession::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CustomTabsSession_PendingSession::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CustomTabsSession_PendingSession::cast(T) -> Self?
+pub fn CustomTabsSession_PendingSession::equal(Self, Self) -> Bool
+pub fn CustomTabsSession_PendingSession::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CustomTabsSession_PendingSession::hash(Self) -> Int32
+pub fn CustomTabsSession_PendingSession::hash_combine(Self, Hasher) -> Unit
+pub fn CustomTabsSession_PendingSession::not_equal(Self, Self) -> Bool
+pub fn CustomTabsSession_PendingSession::output(Self, &Logger) -> Unit
+pub fn CustomTabsSession_PendingSession::static_class_name() -> Bytes?
+pub fn CustomTabsSession_PendingSession::tap(Self, (Self) -> Unit) -> Self
+pub fn CustomTabsSession_PendingSession::to_repr(Self) -> @debug.Repr
+pub fn CustomTabsSession_PendingSession::to_string(Self) -> String
+pub impl Eq for CustomTabsSession_PendingSession
+pub impl Hash for CustomTabsSession_PendingSession
+pub impl Show for CustomTabsSession_PendingSession
+pub impl @debug.Debug for CustomTabsSession_PendingSession
+pub impl IsCustomTabsSession_PendingSession for CustomTabsSession_PendingSession
+pub impl @JavaLang.IsObject for CustomTabsSession_PendingSession
+pub impl @JniRuntime.JavaObject for CustomTabsSession_PendingSession
+
+pub struct EngagementSignalsCallback(@JniRuntime.JObject)
+pub fn EngagementSignalsCallback::as_engagement_signals_callback(Self) -> Self
+pub fn EngagementSignalsCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EngagementSignalsCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] EngagementSignalsCallback::cast(T) -> Self?
+pub fn EngagementSignalsCallback::equal(Self, Self) -> Bool
+pub fn EngagementSignalsCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EngagementSignalsCallback::hash(Self) -> Int32
+pub fn EngagementSignalsCallback::hash_combine(Self, Hasher) -> Unit
+pub fn EngagementSignalsCallback::not_equal(Self, Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] EngagementSignalsCallback::on_greatest_scroll_percentage_increased(Self, Int32, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] EngagementSignalsCallback::on_session_ended(Self, Bool, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] EngagementSignalsCallback::on_vertical_scroll_event(Self, Bool, T) -> Unit
+pub fn EngagementSignalsCallback::output(Self, &Logger) -> Unit
+pub fn EngagementSignalsCallback::static_class_name() -> Bytes?
+pub fn EngagementSignalsCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn EngagementSignalsCallback::to_repr(Self) -> @debug.Repr
+pub fn EngagementSignalsCallback::to_string(Self) -> String
+pub impl Eq for EngagementSignalsCallback
+pub impl Hash for EngagementSignalsCallback
+pub impl Show for EngagementSignalsCallback
+pub impl @debug.Debug for EngagementSignalsCallback
+pub impl IsEngagementSignalsCallback for EngagementSignalsCallback
+pub impl @JavaLang.IsObject for EngagementSignalsCallback
+pub impl @JniRuntime.JavaObject for EngagementSignalsCallback
+
+pub struct ExperimentalCustomContentAction(@JniRuntime.JObject)
+pub fn ExperimentalCustomContentAction::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ExperimentalCustomContentAction::as_experimental_custom_content_action(Self) -> Self
+pub fn ExperimentalCustomContentAction::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExperimentalCustomContentAction::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ExperimentalCustomContentAction::cast(T) -> Self?
+pub fn ExperimentalCustomContentAction::equal(Self, Self) -> Bool
+pub fn ExperimentalCustomContentAction::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExperimentalCustomContentAction::hash(Self) -> Int32
+pub fn ExperimentalCustomContentAction::hash_combine(Self, Hasher) -> Unit
+pub fn ExperimentalCustomContentAction::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ExperimentalCustomContentAction::not_equal(Self, Self) -> Bool
+pub fn ExperimentalCustomContentAction::output(Self, &Logger) -> Unit
+pub fn ExperimentalCustomContentAction::static_class_name() -> Bytes?
+pub fn ExperimentalCustomContentAction::tap(Self, (Self) -> Unit) -> Self
+pub fn ExperimentalCustomContentAction::to_repr(Self) -> @debug.Repr
+pub fn ExperimentalCustomContentAction::to_string(Self) -> String
+pub impl Eq for ExperimentalCustomContentAction
+pub impl Hash for ExperimentalCustomContentAction
+pub impl Show for ExperimentalCustomContentAction
+pub impl @debug.Debug for ExperimentalCustomContentAction
+pub impl IsExperimentalCustomContentAction for ExperimentalCustomContentAction
+pub impl @JavaLang.IsObject for ExperimentalCustomContentAction
+pub impl @JavaLangAnnotation.IsAnnotation for ExperimentalCustomContentAction
+pub impl @JniRuntime.JavaObject for ExperimentalCustomContentAction
+
+pub struct ExperimentalInitialNavigationCanLeaveBrowser(@JniRuntime.JObject)
+pub fn ExperimentalInitialNavigationCanLeaveBrowser::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ExperimentalInitialNavigationCanLeaveBrowser::as_experimental_initial_navigation_can_leave_browser(Self) -> Self
+pub fn ExperimentalInitialNavigationCanLeaveBrowser::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExperimentalInitialNavigationCanLeaveBrowser::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ExperimentalInitialNavigationCanLeaveBrowser::cast(T) -> Self?
+pub fn ExperimentalInitialNavigationCanLeaveBrowser::equal(Self, Self) -> Bool
+pub fn ExperimentalInitialNavigationCanLeaveBrowser::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExperimentalInitialNavigationCanLeaveBrowser::hash(Self) -> Int32
+pub fn ExperimentalInitialNavigationCanLeaveBrowser::hash_combine(Self, Hasher) -> Unit
+pub fn ExperimentalInitialNavigationCanLeaveBrowser::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ExperimentalInitialNavigationCanLeaveBrowser::not_equal(Self, Self) -> Bool
+pub fn ExperimentalInitialNavigationCanLeaveBrowser::output(Self, &Logger) -> Unit
+pub fn ExperimentalInitialNavigationCanLeaveBrowser::static_class_name() -> Bytes?
+pub fn ExperimentalInitialNavigationCanLeaveBrowser::tap(Self, (Self) -> Unit) -> Self
+pub fn ExperimentalInitialNavigationCanLeaveBrowser::to_repr(Self) -> @debug.Repr
+pub fn ExperimentalInitialNavigationCanLeaveBrowser::to_string(Self) -> String
+pub impl Eq for ExperimentalInitialNavigationCanLeaveBrowser
+pub impl Hash for ExperimentalInitialNavigationCanLeaveBrowser
+pub impl Show for ExperimentalInitialNavigationCanLeaveBrowser
+pub impl @debug.Debug for ExperimentalInitialNavigationCanLeaveBrowser
+pub impl IsExperimentalInitialNavigationCanLeaveBrowser for ExperimentalInitialNavigationCanLeaveBrowser
+pub impl @JavaLang.IsObject for ExperimentalInitialNavigationCanLeaveBrowser
+pub impl @JavaLangAnnotation.IsAnnotation for ExperimentalInitialNavigationCanLeaveBrowser
+pub impl @JniRuntime.JavaObject for ExperimentalInitialNavigationCanLeaveBrowser
+
+pub struct ExperimentalPendingSession(@JniRuntime.JObject)
+pub fn ExperimentalPendingSession::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ExperimentalPendingSession::as_experimental_pending_session(Self) -> Self
+pub fn ExperimentalPendingSession::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExperimentalPendingSession::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ExperimentalPendingSession::cast(T) -> Self?
+pub fn ExperimentalPendingSession::equal(Self, Self) -> Bool
+pub fn ExperimentalPendingSession::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExperimentalPendingSession::hash(Self) -> Int32
+pub fn ExperimentalPendingSession::hash_combine(Self, Hasher) -> Unit
+pub fn ExperimentalPendingSession::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ExperimentalPendingSession::not_equal(Self, Self) -> Bool
+pub fn ExperimentalPendingSession::output(Self, &Logger) -> Unit
+pub fn ExperimentalPendingSession::static_class_name() -> Bytes?
+pub fn ExperimentalPendingSession::tap(Self, (Self) -> Unit) -> Self
+pub fn ExperimentalPendingSession::to_repr(Self) -> @debug.Repr
+pub fn ExperimentalPendingSession::to_string(Self) -> String
+pub impl Eq for ExperimentalPendingSession
+pub impl Hash for ExperimentalPendingSession
+pub impl Show for ExperimentalPendingSession
+pub impl @debug.Debug for ExperimentalPendingSession
+pub impl IsExperimentalPendingSession for ExperimentalPendingSession
+pub impl @JavaLang.IsObject for ExperimentalPendingSession
+pub impl @JavaLangAnnotation.IsAnnotation for ExperimentalPendingSession
+pub impl @JniRuntime.JavaObject for ExperimentalPendingSession
+
+pub struct ExperimentalPrefetch(@JniRuntime.JObject)
+pub fn ExperimentalPrefetch::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ExperimentalPrefetch::as_experimental_prefetch(Self) -> Self
+pub fn ExperimentalPrefetch::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExperimentalPrefetch::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ExperimentalPrefetch::cast(T) -> Self?
+pub fn ExperimentalPrefetch::equal(Self, Self) -> Bool
+pub fn ExperimentalPrefetch::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExperimentalPrefetch::hash(Self) -> Int32
+pub fn ExperimentalPrefetch::hash_combine(Self, Hasher) -> Unit
+pub fn ExperimentalPrefetch::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ExperimentalPrefetch::not_equal(Self, Self) -> Bool
+pub fn ExperimentalPrefetch::output(Self, &Logger) -> Unit
+pub fn ExperimentalPrefetch::static_class_name() -> Bytes?
+pub fn ExperimentalPrefetch::tap(Self, (Self) -> Unit) -> Self
+pub fn ExperimentalPrefetch::to_repr(Self) -> @debug.Repr
+pub fn ExperimentalPrefetch::to_string(Self) -> String
+pub impl Eq for ExperimentalPrefetch
+pub impl Hash for ExperimentalPrefetch
+pub impl Show for ExperimentalPrefetch
+pub impl @debug.Debug for ExperimentalPrefetch
+pub impl IsExperimentalPrefetch for ExperimentalPrefetch
+pub impl @JavaLang.IsObject for ExperimentalPrefetch
+pub impl @JavaLangAnnotation.IsAnnotation for ExperimentalPrefetch
+pub impl @JniRuntime.JavaObject for ExperimentalPrefetch
+
+pub struct PostMessageBackend(@JniRuntime.JObject)
+pub fn PostMessageBackend::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PostMessageBackend::as_object(Self) -> @JavaLang.Object
+pub fn PostMessageBackend::as_post_message_backend(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PostMessageBackend::cast(T) -> Self?
+pub fn PostMessageBackend::equal(Self, Self) -> Bool
+pub fn PostMessageBackend::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PostMessageBackend::hash(Self) -> Int32
+pub fn PostMessageBackend::hash_combine(Self, Hasher) -> Unit
+pub fn PostMessageBackend::not_equal(Self, Self) -> Bool
+pub fn[T : @AndroidContent.IsContext] PostMessageBackend::on_disconnect_channel(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] PostMessageBackend::on_notify_message_channel_ready(Self, T?) -> Bool
+pub fn[T : @AndroidOs.IsBundle] PostMessageBackend::on_post_message(Self, String, T?) -> Bool
+pub fn PostMessageBackend::output(Self, &Logger) -> Unit
+pub fn PostMessageBackend::static_class_name() -> Bytes?
+pub fn PostMessageBackend::tap(Self, (Self) -> Unit) -> Self
+pub fn PostMessageBackend::to_repr(Self) -> @debug.Repr
+pub fn PostMessageBackend::to_string(Self) -> String
+pub impl Eq for PostMessageBackend
+pub impl Hash for PostMessageBackend
+pub impl Show for PostMessageBackend
+pub impl @debug.Debug for PostMessageBackend
+pub impl IsPostMessageBackend for PostMessageBackend
+pub impl @JavaLang.IsObject for PostMessageBackend
+pub impl @JniRuntime.JavaObject for PostMessageBackend
+
+pub struct PostMessageService(@JniRuntime.JObject)
+pub fn PostMessageService::application(Self) -> @AndroidApp.Application?
+pub fn PostMessageService::application_context(Self) -> @AndroidContent.Context
+pub fn PostMessageService::as_component_callbacks(Self) -> @AndroidContent.ComponentCallbacks
+pub fn PostMessageService::as_component_callbacks2(Self) -> @AndroidContent.ComponentCallbacks2
+pub fn PostMessageService::as_context(Self) -> @AndroidContent.Context
+pub fn PostMessageService::as_context_wrapper(Self) -> @AndroidContent.ContextWrapper
+pub fn PostMessageService::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PostMessageService::as_object(Self) -> @JavaLang.Object
+pub fn PostMessageService::as_post_message_service(Self) -> Self
+pub fn PostMessageService::as_service(Self) -> @AndroidApp.Service
+pub fn PostMessageService::assets(Self) -> @AndroidContentRes.AssetManager
+pub fn[T : @AndroidContent.IsContext] PostMessageService::attach_base_context(Self, T) -> Unit
+pub fn PostMessageService::attribution_source(Self) -> @AndroidContent.AttributionSource raise @JniRuntime.JniError
+pub fn PostMessageService::attribution_tag(Self) -> String? raise @JniRuntime.JniError
+pub fn PostMessageService::base_context(Self) -> @AndroidContent.Context?
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] PostMessageService::bind_isolated_service(Self, T0, Int32, String, T3, T4) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] PostMessageService::bind_isolated_service_bind_service_flags_string_executor_service_connection(Self, T0, T1, String, T3, T4) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection] PostMessageService::bind_service(Self, T0, T1, Int32) -> Bool
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T3 : @AndroidOs.IsUserHandle] PostMessageService::bind_service_as_user(Self, T0, T1, Int32, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags, T3 : @AndroidOs.IsUserHandle] PostMessageService::bind_service_as_user_bind_service_flags_user_handle(Self, T0, T1, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags] PostMessageService::bind_service_bind_service_flags(Self, T0, T1, T2) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] PostMessageService::bind_service_bind_service_flags_executor_service_connection(Self, T0, T1, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] PostMessageService::bind_service_int_executor_service_connection(Self, T0, Int32, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn PostMessageService::cache_dir(Self) -> @JavaIo.File
+pub fn[T : @JniRuntime.JavaObject] PostMessageService::cast(T) -> Self?
+pub fn PostMessageService::check_calling_or_self_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] PostMessageService::check_calling_or_self_uri_permission(Self, T, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] PostMessageService::check_calling_or_self_uri_permissions(Self, T, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn PostMessageService::check_calling_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] PostMessageService::check_calling_uri_permission(Self, T, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] PostMessageService::check_calling_uri_permissions(Self, T, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] PostMessageService::check_content_uri_permission_full(Self, T, Int32, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn PostMessageService::check_permission(Self, String, Int32, Int32) -> Int32
+pub fn PostMessageService::check_self_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] PostMessageService::check_uri_permission(Self, T, Int32, Int32, Int32) -> Int32
+pub fn[T : @AndroidNet.IsUri] PostMessageService::check_uri_permission_string_string_int_int_int(Self, T?, String?, String?, Int32, Int32, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] PostMessageService::check_uri_permissions(Self, T, Int32, Int32, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn PostMessageService::class_loader(Self) -> @JavaLang.ClassLoader
+pub fn PostMessageService::clear_wallpaper(Self) -> Unit raise @JniRuntime.JniError
+pub fn PostMessageService::code_cache_dir(Self) -> @JavaIo.File?
+pub fn PostMessageService::content_resolver(Self) -> @AndroidContent.ContentResolver
+pub fn PostMessageService::create_attribution_context(Self, String?) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsConfiguration] PostMessageService::create_configuration_context(Self, T) -> @AndroidContent.Context?
+pub fn[T : @AndroidContent.IsContextParams] PostMessageService::create_context(Self, T) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn PostMessageService::create_context_for_split(Self, String) -> @AndroidContent.Context? raise @JniRuntime.JniError
+pub fn PostMessageService::create_device_context(Self, Int32) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn PostMessageService::create_device_protected_storage_context(Self) -> @AndroidContent.Context?
+pub fn PostMessageService::create_package_context(Self, String, Int32) -> @AndroidContent.Context? raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] PostMessageService::create_window_context(Self, Int32, T?) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn PostMessageService::data_dir(Self) -> @JavaIo.File?
+pub fn PostMessageService::database_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn PostMessageService::delete_database(Self, String) -> Bool
+pub fn PostMessageService::delete_file(Self, String) -> Bool
+pub fn PostMessageService::delete_shared_preferences(Self, String) -> Bool
+pub fn PostMessageService::device_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @JavaIo.IsFileDescriptor, T1 : @JavaIo.IsPrintWriter] PostMessageService::dump(Self, T0, T1, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn PostMessageService::enforce_calling_or_self_permission(Self, String, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] PostMessageService::enforce_calling_or_self_uri_permission(Self, T, Int32, String) -> Unit
+pub fn PostMessageService::enforce_calling_permission(Self, String, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] PostMessageService::enforce_calling_uri_permission(Self, T, Int32, String) -> Unit
+pub fn PostMessageService::enforce_permission(Self, String, Int32, Int32, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] PostMessageService::enforce_uri_permission(Self, T, Int32, Int32, Int32, String) -> Unit
+pub fn[T : @AndroidNet.IsUri] PostMessageService::enforce_uri_permission_string_string_int_int_int_string(Self, T?, String?, String?, Int32, Int32, Int32, String?) -> Unit
+pub fn PostMessageService::equal(Self, Self) -> Bool
+pub fn PostMessageService::external_cache_dir(Self) -> @JavaIo.File?
+pub fn PostMessageService::external_cache_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn PostMessageService::external_media_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn PostMessageService::file_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn PostMessageService::files_dir(Self) -> @JavaIo.File
+pub fn PostMessageService::foreground_service_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn PostMessageService::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PostMessageService::get_color(Self, Int32) -> Int32
+pub fn PostMessageService::get_color_state_list(Self, Int32) -> @AndroidContentRes.ColorStateList
+pub fn PostMessageService::get_database_path(Self, String) -> @JavaIo.File?
+pub fn PostMessageService::get_dir(Self, String, Int32) -> @JavaIo.File?
+pub fn PostMessageService::get_drawable(Self, Int32) -> @AndroidGraphicsDrawable.Drawable?
+pub fn PostMessageService::get_external_files_dir(Self, String?) -> @JavaIo.File?
+pub fn PostMessageService::get_external_files_dirs(Self, String) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn PostMessageService::get_file_stream_path(Self, String) -> @JavaIo.File?
+pub fn PostMessageService::get_shared_preferences(Self, String, Int32) -> @AndroidContent.SharedPreferences
+pub fn PostMessageService::get_string(Self, Int32) -> String
+pub fn PostMessageService::get_string_array_object(Self, Int32, @JniRuntime.JObjectArray[@JavaLang.Object]) -> String
+pub fn PostMessageService::get_system_service(Self, String) -> @JavaLang.Object?
+pub fn[T : @JniRuntime.JavaObject] PostMessageService::get_system_service_class(Self, @JavaLang.Class[T]) -> T?
+pub fn[T : @JavaLang.IsClass] PostMessageService::get_system_service_name(Self, T) -> String?
+pub fn PostMessageService::get_text(Self, Int32) -> @JavaLang.CharSequence
+pub fn[T : @AndroidNet.IsUri] PostMessageService::grant_uri_permission(Self, String, T, Int32) -> Unit
+pub fn PostMessageService::hash(Self) -> Int32
+pub fn PostMessageService::hash_combine(Self, Hasher) -> Unit
+pub fn PostMessageService::is_device_protected_storage(Self) -> Bool
+pub fn PostMessageService::is_restricted(Self) -> Bool
+pub fn PostMessageService::is_ui_context(Self) -> Bool raise @JniRuntime.JniError
+pub fn PostMessageService::main_executor(Self) -> @JavaUtilConcurrent.Executor? raise @JniRuntime.JniError
+pub fn PostMessageService::main_looper(Self) -> @AndroidOs.Looper
+pub fn[T : @AndroidContent.IsContext] PostMessageService::move_database_from(Self, T, String) -> Bool
+pub fn[T : @AndroidContent.IsContext] PostMessageService::move_shared_preferences_from(Self, T, String) -> Bool
+pub fn PostMessageService::new() -> Self
+pub fn PostMessageService::no_backup_files_dir(Self) -> @JavaIo.File?
+pub fn PostMessageService::not_equal(Self, Self) -> Bool
+pub fn PostMessageService::obb_dir(Self) -> @JavaIo.File?
+pub fn PostMessageService::obb_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn PostMessageService::obtain_styled_attributes(Self, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidUtil.IsAttributeSet] PostMessageService::obtain_styled_attributes_attribute_set_array_int(Self, T?, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidUtil.IsAttributeSet] PostMessageService::obtain_styled_attributes_attribute_set_array_int_int_int(Self, T?, @JniRuntime.JIntArray, Int32, Int32) -> @AndroidContentRes.TypedArray
+pub fn PostMessageService::obtain_styled_attributes_int_array_int(Self, Int32, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidContent.IsIntent] PostMessageService::on_bind(Self, T?) -> @AndroidOs.IBinder
+pub fn[T : @AndroidContentRes.IsConfiguration] PostMessageService::on_configuration_changed(Self, T) -> Unit
+pub fn PostMessageService::on_create(Self) -> Unit
+pub fn PostMessageService::on_destroy(Self) -> Unit
+pub fn PostMessageService::on_low_memory(Self) -> Unit
+pub fn[T : @AndroidContent.IsIntent] PostMessageService::on_rebind(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsIntent] PostMessageService::on_start(Self, T, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] PostMessageService::on_start_command(Self, T, Int32, Int32) -> Int32
+pub fn[T : @AndroidContent.IsIntent] PostMessageService::on_task_removed(Self, T) -> Unit
+pub fn PostMessageService::on_timeout(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn PostMessageService::on_timeout_int(Self, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn PostMessageService::on_trim_memory(Self, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] PostMessageService::on_unbind(Self, T) -> Bool
+pub fn PostMessageService::op_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn PostMessageService::open_file_input(Self, String) -> @JavaIo.FileInputStream? raise @JniRuntime.JniError
+pub fn PostMessageService::open_file_output(Self, String, Int32) -> @JavaIo.FileOutputStream? raise @JniRuntime.JniError
+pub fn PostMessageService::output(Self, &Logger) -> Unit
+pub fn PostMessageService::package_code_path(Self) -> String?
+pub fn PostMessageService::package_name(Self) -> String
+pub fn PostMessageService::package_resource_path(Self) -> String?
+pub fn PostMessageService::params(Self) -> @AndroidContent.ContextParams? raise @JniRuntime.JniError
+pub fn PostMessageService::peek_wallpaper(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn[T : @AndroidContent.IsComponentCallbacks] PostMessageService::register_component_callbacks(Self, T) -> Unit
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsIntConsumer] PostMessageService::register_device_id_change_listener(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] PostMessageService::register_receiver(Self, T0?, T1) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] PostMessageService::register_receiver_int(Self, T0?, T1, Int32) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] PostMessageService::register_receiver_string_handler(Self, T0?, T1, String?, T3?) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] PostMessageService::register_receiver_string_handler_int(Self, T0?, T1, String?, T3?, Int32) -> @AndroidContent.Intent?
+pub fn[T : @AndroidContent.IsIntent] PostMessageService::remove_sticky_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] PostMessageService::remove_sticky_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn PostMessageService::resources(Self) -> @AndroidContentRes.Resources
+pub fn PostMessageService::revoke_self_permission_on_kill(Self, String) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsCollection] PostMessageService::revoke_self_permissions_on_kill(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] PostMessageService::revoke_uri_permission(Self, T, Int32) -> Unit
+pub fn[T : @AndroidNet.IsUri] PostMessageService::revoke_uri_permission_string_uri_int(Self, String, T, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] PostMessageService::send_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] PostMessageService::send_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] PostMessageService::send_broadcast_as_user_string(Self, T0, T1, String) -> Unit
+pub fn[T : @AndroidContent.IsIntent] PostMessageService::send_broadcast_string(Self, T, String?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] PostMessageService::send_broadcast_string_bundle(Self, T0, String?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] PostMessageService::send_broadcast_with_multiple_permissions(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] PostMessageService::send_ordered_broadcast(Self, T, String?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] PostMessageService::send_ordered_broadcast_as_user(Self, T0, T1, String?, T3?, T4?, Int32, String?, T7?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] PostMessageService::send_ordered_broadcast_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, T2?, T3?, Int32, String?, T6?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] PostMessageService::send_ordered_broadcast_bundle(Self, T0, String?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] PostMessageService::send_ordered_broadcast_bundle_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, T2?, T3?, T4?, Int32, String?, T7?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T4 : @AndroidContent.IsBroadcastReceiver, T5 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle, T8 : @AndroidOs.IsBundle] PostMessageService::send_ordered_broadcast_int_string_string_broadcast_receiver_handler_string_bundle_bundle(Self, T0, Int32, String?, String?, T4?, T5?, String?, T7?, T8?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] PostMessageService::send_ordered_broadcast_string_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, String?, T3?, T4?, Int32, String?, T7?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] PostMessageService::send_sticky_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] PostMessageService::send_sticky_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] PostMessageService::send_sticky_broadcast_bundle(Self, T0, T1?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsBroadcastReceiver, T2 : @AndroidOs.IsHandler, T5 : @AndroidOs.IsBundle] PostMessageService::send_sticky_ordered_broadcast(Self, T0, T1?, T2?, Int32, String?, T5?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] PostMessageService::send_sticky_ordered_broadcast_as_user(Self, T0, T1, T2?, T3?, Int32, String?, T6?) -> Unit
+pub fn PostMessageService::set_theme(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBitmap] PostMessageService::set_wallpaper(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaIo.IsInputStream] PostMessageService::set_wallpaper_input_stream(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn PostMessageService::start_activities(Self, @JniRuntime.JObjectArray[@AndroidContent.Intent]) -> Unit
+pub fn[T : @AndroidOs.IsBundle] PostMessageService::start_activities_bundle(Self, @JniRuntime.JObjectArray[@AndroidContent.Intent], T?) -> Unit
+pub fn[T : @AndroidContent.IsIntent] PostMessageService::start_activity(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] PostMessageService::start_activity_bundle(Self, T0, T1?) -> Unit
+pub fn[T : @AndroidApp.IsNotification] PostMessageService::start_foreground(Self, Int32, T) -> Unit
+pub fn[T : @AndroidApp.IsNotification] PostMessageService::start_foreground_int(Self, Int32, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] PostMessageService::start_foreground_service(Self, T) -> @AndroidContent.ComponentName?
+pub fn[T0 : @AndroidContent.IsComponentName, T2 : @AndroidOs.IsBundle] PostMessageService::start_instrumentation(Self, T0, String?, T2?) -> Bool
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent] PostMessageService::start_intent_sender(Self, T0, T1?, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent, T5 : @AndroidOs.IsBundle] PostMessageService::start_intent_sender_bundle(Self, T0, T1?, Int32, Int32, Int32, T5?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] PostMessageService::start_service(Self, T) -> @AndroidContent.ComponentName?
+pub fn PostMessageService::static_class_name() -> Bytes?
+pub fn PostMessageService::stop_foreground(Self, Bool) -> Unit
+pub fn PostMessageService::stop_foreground_int(Self, Int32) -> Unit
+pub fn PostMessageService::stop_self(Self) -> Unit
+pub fn PostMessageService::stop_self_int(Self, Int32) -> Unit
+pub fn PostMessageService::stop_self_result(Self, Int32) -> Bool
+pub fn[T : @AndroidContent.IsIntent] PostMessageService::stop_service(Self, T) -> Bool
+pub fn PostMessageService::tap(Self, (Self) -> Unit) -> Self
+pub fn PostMessageService::theme(Self) -> @AndroidContentRes.Resources_Theme
+pub fn PostMessageService::to_repr(Self) -> @debug.Repr
+pub fn PostMessageService::to_string(Self) -> String
+pub fn[T : @AndroidContent.IsServiceConnection] PostMessageService::unbind_service(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsComponentCallbacks] PostMessageService::unregister_component_callbacks(Self, T) -> Unit
+pub fn[T : @JavaUtilFunction.IsIntConsumer] PostMessageService::unregister_device_id_change_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsBroadcastReceiver] PostMessageService::unregister_receiver(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsServiceConnection] PostMessageService::update_service_group(Self, T, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn PostMessageService::wallpaper(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn PostMessageService::wallpaper_desired_minimum_height(Self) -> Int32
+pub fn PostMessageService::wallpaper_desired_minimum_width(Self) -> Int32
+pub impl Eq for PostMessageService
+pub impl Hash for PostMessageService
+pub impl Show for PostMessageService
+pub impl @debug.Debug for PostMessageService
+pub impl @AndroidApp.IsService for PostMessageService
+pub impl @AndroidContent.IsComponentCallbacks for PostMessageService
+pub impl @AndroidContent.IsComponentCallbacks2 for PostMessageService
+pub impl @AndroidContent.IsContext for PostMessageService
+pub impl @AndroidContent.IsContextWrapper for PostMessageService
+pub impl IsPostMessageService for PostMessageService
+pub impl @JavaLang.IsObject for PostMessageService
+pub impl @JniRuntime.JavaObject for PostMessageService
+
+pub struct PostMessageServiceConnection(@JniRuntime.JObject)
+pub fn PostMessageServiceConnection::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PostMessageServiceConnection::as_object(Self) -> @JavaLang.Object
+pub fn PostMessageServiceConnection::as_post_message_backend(Self) -> PostMessageBackend
+pub fn PostMessageServiceConnection::as_post_message_service_connection(Self) -> Self
+pub fn PostMessageServiceConnection::as_service_connection(Self) -> @AndroidContent.ServiceConnection
+pub fn[T : @AndroidContent.IsContext] PostMessageServiceConnection::bind_session_to_post_message_service(Self, T) -> Bool
+pub fn[T : @AndroidContent.IsContext] PostMessageServiceConnection::bind_session_to_post_message_service_string(Self, T, String) -> Bool
+pub fn[T : @JniRuntime.JavaObject] PostMessageServiceConnection::cast(T) -> Self?
+pub fn[T : @AndroidContent.IsContext] PostMessageServiceConnection::cleanup(Self, T) -> Unit
+pub fn PostMessageServiceConnection::equal(Self, Self) -> Bool
+pub fn PostMessageServiceConnection::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PostMessageServiceConnection::hash(Self) -> Int32
+pub fn PostMessageServiceConnection::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsCustomTabsSessionToken] PostMessageServiceConnection::new(T) -> Self
+pub fn PostMessageServiceConnection::not_equal(Self, Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] PostMessageServiceConnection::notify_message_channel_ready(Self, T?) -> Bool
+pub fn[T : @AndroidContent.IsComponentName] PostMessageServiceConnection::on_binding_died(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsContext] PostMessageServiceConnection::on_disconnect_channel(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] PostMessageServiceConnection::on_notify_message_channel_ready(Self, T?) -> Bool
+pub fn[T : @AndroidContent.IsComponentName] PostMessageServiceConnection::on_null_binding(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] PostMessageServiceConnection::on_post_message(Self, String, T?) -> Bool
+pub fn PostMessageServiceConnection::on_post_message_service_connected(Self) -> Unit
+pub fn PostMessageServiceConnection::on_post_message_service_disconnected(Self) -> Unit
+pub fn[T0 : @AndroidContent.IsComponentName, T1 : @AndroidOs.IsIBinder] PostMessageServiceConnection::on_service_connected(Self, T0, T1) -> Unit
+pub fn[T : @AndroidContent.IsComponentName] PostMessageServiceConnection::on_service_disconnected(Self, T) -> Unit
+pub fn PostMessageServiceConnection::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidOs.IsBundle] PostMessageServiceConnection::post_message(Self, String, T?) -> Bool
+pub fn PostMessageServiceConnection::set_package_name(Self, String) -> Unit
+pub fn PostMessageServiceConnection::static_class_name() -> Bytes?
+pub fn PostMessageServiceConnection::tap(Self, (Self) -> Unit) -> Self
+pub fn PostMessageServiceConnection::to_repr(Self) -> @debug.Repr
+pub fn PostMessageServiceConnection::to_string(Self) -> String
+pub fn[T : @AndroidContent.IsContext] PostMessageServiceConnection::unbind_from_context(Self, T) -> Unit
+pub impl Eq for PostMessageServiceConnection
+pub impl Hash for PostMessageServiceConnection
+pub impl Show for PostMessageServiceConnection
+pub impl @debug.Debug for PostMessageServiceConnection
+pub impl @AndroidContent.IsServiceConnection for PostMessageServiceConnection
+pub impl IsPostMessageBackend for PostMessageServiceConnection
+pub impl IsPostMessageServiceConnection for PostMessageServiceConnection
+pub impl @JavaLang.IsObject for PostMessageServiceConnection
+pub impl @JniRuntime.JavaObject for PostMessageServiceConnection
+
+pub struct PrefetchOptions(@JniRuntime.JObject)
+pub fn PrefetchOptions::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PrefetchOptions::as_object(Self) -> @JavaLang.Object
+pub fn PrefetchOptions::as_prefetch_options(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PrefetchOptions::cast(T) -> Self?
+pub fn PrefetchOptions::equal(Self, Self) -> Bool
+pub fn PrefetchOptions::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PrefetchOptions::get_requires_anonymous_ip_when_cross_origin(Self) -> Bool
+pub fn PrefetchOptions::get_source_origin(Self) -> @AndroidNet.Uri?
+pub fn PrefetchOptions::hash(Self) -> Int32
+pub fn PrefetchOptions::hash_combine(Self, Hasher) -> Unit
+pub fn PrefetchOptions::not_equal(Self, Self) -> Bool
+pub fn PrefetchOptions::output(Self, &Logger) -> Unit
+pub fn PrefetchOptions::static_class_name() -> Bytes?
+pub fn PrefetchOptions::tap(Self, (Self) -> Unit) -> Self
+pub fn PrefetchOptions::to_repr(Self) -> @debug.Repr
+pub fn PrefetchOptions::to_string(Self) -> String
+pub impl Eq for PrefetchOptions
+pub impl Hash for PrefetchOptions
+pub impl Show for PrefetchOptions
+pub impl @debug.Debug for PrefetchOptions
+pub impl IsPrefetchOptions for PrefetchOptions
+pub impl @JavaLang.IsObject for PrefetchOptions
+pub impl @JniRuntime.JavaObject for PrefetchOptions
+
+pub struct PrefetchOptions_Builder(@JniRuntime.JObject)
+pub fn PrefetchOptions_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PrefetchOptions_Builder::as_object(Self) -> @JavaLang.Object
+pub fn PrefetchOptions_Builder::as_prefetch_options_builder(Self) -> Self
+pub fn PrefetchOptions_Builder::build(Self) -> PrefetchOptions
+pub fn[T : @JniRuntime.JavaObject] PrefetchOptions_Builder::cast(T) -> Self?
+pub fn PrefetchOptions_Builder::equal(Self, Self) -> Bool
+pub fn PrefetchOptions_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PrefetchOptions_Builder::hash(Self) -> Int32
+pub fn PrefetchOptions_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn PrefetchOptions_Builder::new() -> Self
+pub fn PrefetchOptions_Builder::not_equal(Self, Self) -> Bool
+pub fn PrefetchOptions_Builder::output(Self, &Logger) -> Unit
+pub fn PrefetchOptions_Builder::set_requires_anonymous_ip_when_cross_origin(Self, Bool) -> Self
+pub fn[T : @AndroidNet.IsUri] PrefetchOptions_Builder::set_source_origin(Self, T) -> Self
+pub fn PrefetchOptions_Builder::static_class_name() -> Bytes?
+pub fn PrefetchOptions_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn PrefetchOptions_Builder::to_repr(Self) -> @debug.Repr
+pub fn PrefetchOptions_Builder::to_string(Self) -> String
+pub impl Eq for PrefetchOptions_Builder
+pub impl Hash for PrefetchOptions_Builder
+pub impl Show for PrefetchOptions_Builder
+pub impl @debug.Debug for PrefetchOptions_Builder
+pub impl IsPrefetchOptions_Builder for PrefetchOptions_Builder
+pub impl @JavaLang.IsObject for PrefetchOptions_Builder
+pub impl @JniRuntime.JavaObject for PrefetchOptions_Builder
+
+pub struct TrustedWebUtils(@JniRuntime.JObject)
+pub fn[T : @AndroidContent.IsContext] TrustedWebUtils::are_splash_screens_supported(T, String, String) -> Bool
+pub fn TrustedWebUtils::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustedWebUtils::as_object(Self) -> @JavaLang.Object
+pub fn TrustedWebUtils::as_trusted_web_utils(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TrustedWebUtils::cast(T) -> Self?
+pub fn TrustedWebUtils::equal(Self, Self) -> Bool
+pub fn TrustedWebUtils::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustedWebUtils::hash(Self) -> Int32
+pub fn TrustedWebUtils::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T1 : IsCustomTabsIntent, T2 : @AndroidNet.IsUri] TrustedWebUtils::launch_as_trusted_web_activity(T0, T1, T2) -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T1 : IsCustomTabsSession, T2 : @AndroidNet.IsUri] TrustedWebUtils::launch_browser_site_settings(T0, T1, T2) -> Unit
+pub fn TrustedWebUtils::not_equal(Self, Self) -> Bool
+pub fn TrustedWebUtils::output(Self, &Logger) -> Unit
+pub fn TrustedWebUtils::static_class_name() -> Bytes?
+pub fn TrustedWebUtils::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustedWebUtils::to_repr(Self) -> @debug.Repr
+pub fn TrustedWebUtils::to_string(Self) -> String
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaIo.IsFile, T4 : IsCustomTabsSession] TrustedWebUtils::transfer_splash_image(T0, T1, String, String, T4) -> Bool
+pub impl Eq for TrustedWebUtils
+pub impl Hash for TrustedWebUtils
+pub impl Show for TrustedWebUtils
+pub impl @debug.Debug for TrustedWebUtils
+pub impl IsTrustedWebUtils for TrustedWebUtils
+pub impl @JavaLang.IsObject for TrustedWebUtils
+pub impl @JniRuntime.JavaObject for TrustedWebUtils
+
+// Type aliases
+
+// Traits
+pub(open) trait IsContentActionSelectedData {
+  fn as_content_action_selected_data(Self) -> ContentActionSelectedData
+}
+
+pub(open) trait IsCustomContentAction {
+  fn as_custom_content_action(Self) -> CustomContentAction
+}
+
+pub(open) trait IsCustomContentAction_Builder {
+  fn as_custom_content_action_builder(Self) -> CustomContentAction_Builder
+}
+
+pub(open) trait IsCustomTabColorSchemeParams {
+  fn as_custom_tab_color_scheme_params(Self) -> CustomTabColorSchemeParams
+}
+
+pub(open) trait IsCustomTabColorSchemeParams_Builder {
+  fn as_custom_tab_color_scheme_params_builder(Self) -> CustomTabColorSchemeParams_Builder
+}
+
+pub(open) trait IsCustomTabsCallback {
+  fn as_custom_tabs_callback(Self) -> CustomTabsCallback
+}
+
+pub(open) trait IsCustomTabsCallback_ActivityLayoutState {
+  fn as_custom_tabs_callback_activity_layout_state(Self) -> CustomTabsCallback_ActivityLayoutState
+}
+
+pub(open) trait IsCustomTabsCallback_NavigationEvent {
+  fn as_custom_tabs_callback_navigation_event(Self) -> CustomTabsCallback_NavigationEvent
+}
+
+pub(open) trait IsCustomTabsClient {
+  fn as_custom_tabs_client(Self) -> CustomTabsClient
+}
+
+pub(open) trait IsCustomTabsFeatures {
+  fn as_custom_tabs_features(Self) -> CustomTabsFeatures
+}
+
+pub(open) trait IsCustomTabsFeatures_CustomTabsFeature {
+  fn as_custom_tabs_features_custom_tabs_feature(Self) -> CustomTabsFeatures_CustomTabsFeature
+}
+
+pub(open) trait IsCustomTabsIntent {
+  fn as_custom_tabs_intent(Self) -> CustomTabsIntent
+}
+
+pub(open) trait IsCustomTabsIntent_ActivityHeightResizeBehavior {
+  fn as_custom_tabs_intent_activity_height_resize_behavior(Self) -> CustomTabsIntent_ActivityHeightResizeBehavior
+}
+
+pub(open) trait IsCustomTabsIntent_ActivitySideSheetDecorationType {
+  fn as_custom_tabs_intent_activity_side_sheet_decoration_type(Self) -> CustomTabsIntent_ActivitySideSheetDecorationType
+}
+
+pub(open) trait IsCustomTabsIntent_ActivitySideSheetPosition {
+  fn as_custom_tabs_intent_activity_side_sheet_position(Self) -> CustomTabsIntent_ActivitySideSheetPosition
+}
+
+pub(open) trait IsCustomTabsIntent_ActivitySideSheetRoundedCornersPosition {
+  fn as_custom_tabs_intent_activity_side_sheet_rounded_corners_position(Self) -> CustomTabsIntent_ActivitySideSheetRoundedCornersPosition
+}
+
+pub(open) trait IsCustomTabsIntent_Builder {
+  fn as_custom_tabs_intent_builder(Self) -> CustomTabsIntent_Builder
+}
+
+pub(open) trait IsCustomTabsIntent_CloseButtonPosition {
+  fn as_custom_tabs_intent_close_button_position(Self) -> CustomTabsIntent_CloseButtonPosition
+}
+
+pub(open) trait IsCustomTabsIntent_ColorScheme {
+  fn as_custom_tabs_intent_color_scheme(Self) -> CustomTabsIntent_ColorScheme
+}
+
+pub(open) trait IsCustomTabsIntent_ContentTargetType {
+  fn as_custom_tabs_intent_content_target_type(Self) -> CustomTabsIntent_ContentTargetType
+}
+
+pub(open) trait IsCustomTabsIntent_OpenInBrowserState {
+  fn as_custom_tabs_intent_open_in_browser_state(Self) -> CustomTabsIntent_OpenInBrowserState
+}
+
+pub(open) trait IsCustomTabsIntent_ShareState {
+  fn as_custom_tabs_intent_share_state(Self) -> CustomTabsIntent_ShareState
+}
+
+pub(open) trait IsCustomTabsService {
+  fn as_custom_tabs_service(Self) -> CustomTabsService
+}
+
+pub(open) trait IsCustomTabsServiceConnection {
+  fn as_custom_tabs_service_connection(Self) -> CustomTabsServiceConnection
+}
+
+pub(open) trait IsCustomTabsService_FilePurpose {
+  fn as_custom_tabs_service_file_purpose(Self) -> CustomTabsService_FilePurpose
+}
+
+pub(open) trait IsCustomTabsService_Relation {
+  fn as_custom_tabs_service_relation(Self) -> CustomTabsService_Relation
+}
+
+pub(open) trait IsCustomTabsService_Result {
+  fn as_custom_tabs_service_result(Self) -> CustomTabsService_Result
+}
+
+pub(open) trait IsCustomTabsSession {
+  fn as_custom_tabs_session(Self) -> CustomTabsSession
+}
+
+pub(open) trait IsCustomTabsSessionToken {
+  fn as_custom_tabs_session_token(Self) -> CustomTabsSessionToken
+}
+
+pub(open) trait IsCustomTabsSession_PendingSession {
+  fn as_custom_tabs_session_pending_session(Self) -> CustomTabsSession_PendingSession
+}
+
+pub(open) trait IsEngagementSignalsCallback {
+  fn as_engagement_signals_callback(Self) -> EngagementSignalsCallback
+}
+
+pub(open) trait IsExperimentalCustomContentAction {
+  fn as_experimental_custom_content_action(Self) -> ExperimentalCustomContentAction
+}
+
+pub(open) trait IsExperimentalInitialNavigationCanLeaveBrowser {
+  fn as_experimental_initial_navigation_can_leave_browser(Self) -> ExperimentalInitialNavigationCanLeaveBrowser
+}
+
+pub(open) trait IsExperimentalPendingSession {
+  fn as_experimental_pending_session(Self) -> ExperimentalPendingSession
+}
+
+pub(open) trait IsExperimentalPrefetch {
+  fn as_experimental_prefetch(Self) -> ExperimentalPrefetch
+}
+
+pub(open) trait IsPostMessageBackend {
+  fn as_post_message_backend(Self) -> PostMessageBackend
+}
+
+pub(open) trait IsPostMessageService {
+  fn as_post_message_service(Self) -> PostMessageService
+}
+
+pub(open) trait IsPostMessageServiceConnection {
+  fn as_post_message_service_connection(Self) -> PostMessageServiceConnection
+}
+
+pub(open) trait IsPrefetchOptions {
+  fn as_prefetch_options(Self) -> PrefetchOptions
+}
+
+pub(open) trait IsPrefetchOptions_Builder {
+  fn as_prefetch_options_builder(Self) -> PrefetchOptions_Builder
+}
+
+pub(open) trait IsTrustedWebUtils {
+  fn as_trusted_web_utils(Self) -> TrustedWebUtils
+}

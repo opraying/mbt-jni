@@ -1,0 +1,119 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxTransition"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Fade(@JniRuntime.JObject)
+pub fn Fade::as_fade(Self) -> Self
+pub fn Fade::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Fade::as_transition(Self) -> Transition
+pub fn Fade::as_visibility(Self) -> Visibility
+pub fn Fade::equal(Self, Self) -> Bool
+pub fn Fade::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Fade::hash(Self) -> Int32
+pub fn Fade::hash_combine(Self, Hasher) -> Unit
+pub fn Fade::not_equal(Self, Self) -> Bool
+pub fn Fade::output(Self, &Logger) -> Unit
+pub fn Fade::static_class_name() -> Bytes?
+pub fn Fade::tap(Self, (Self) -> Unit) -> Self
+pub fn Fade::to_repr(Self) -> @debug.Repr
+pub fn Fade::to_string(Self) -> String
+pub impl Eq for Fade
+pub impl Hash for Fade
+pub impl Show for Fade
+pub impl @debug.Debug for Fade
+pub impl IsFade for Fade
+pub impl IsTransition for Fade
+pub impl IsVisibility for Fade
+pub impl @JniRuntime.JavaObject for Fade
+
+pub struct Transition(@JniRuntime.JObject)
+pub fn Transition::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Transition::as_transition(Self) -> Self
+pub fn Transition::equal(Self, Self) -> Bool
+pub fn Transition::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Transition::hash(Self) -> Int32
+pub fn Transition::hash_combine(Self, Hasher) -> Unit
+pub fn Transition::not_equal(Self, Self) -> Bool
+pub fn Transition::output(Self, &Logger) -> Unit
+pub fn Transition::static_class_name() -> Bytes?
+pub fn Transition::tap(Self, (Self) -> Unit) -> Self
+pub fn Transition::to_repr(Self) -> @debug.Repr
+pub fn Transition::to_string(Self) -> String
+pub impl Eq for Transition
+pub impl Hash for Transition
+pub impl Show for Transition
+pub impl @debug.Debug for Transition
+pub impl IsTransition for Transition
+pub impl @JniRuntime.JavaObject for Transition
+
+pub struct TransitionSet(@JniRuntime.JObject)
+pub fn TransitionSet::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TransitionSet::as_transition(Self) -> Transition
+pub fn TransitionSet::as_transition_set(Self) -> Self
+pub fn TransitionSet::equal(Self, Self) -> Bool
+pub fn TransitionSet::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TransitionSet::hash(Self) -> Int32
+pub fn TransitionSet::hash_combine(Self, Hasher) -> Unit
+pub fn TransitionSet::not_equal(Self, Self) -> Bool
+pub fn TransitionSet::output(Self, &Logger) -> Unit
+pub fn TransitionSet::static_class_name() -> Bytes?
+pub fn TransitionSet::tap(Self, (Self) -> Unit) -> Self
+pub fn TransitionSet::to_repr(Self) -> @debug.Repr
+pub fn TransitionSet::to_string(Self) -> String
+pub impl Eq for TransitionSet
+pub impl Hash for TransitionSet
+pub impl Show for TransitionSet
+pub impl @debug.Debug for TransitionSet
+pub impl IsTransition for TransitionSet
+pub impl IsTransitionSet for TransitionSet
+pub impl @JniRuntime.JavaObject for TransitionSet
+
+pub struct Visibility(@JniRuntime.JObject)
+pub fn Visibility::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Visibility::as_transition(Self) -> Transition
+pub fn Visibility::as_visibility(Self) -> Self
+pub fn Visibility::equal(Self, Self) -> Bool
+pub fn Visibility::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Visibility::hash(Self) -> Int32
+pub fn Visibility::hash_combine(Self, Hasher) -> Unit
+pub fn Visibility::not_equal(Self, Self) -> Bool
+pub fn Visibility::output(Self, &Logger) -> Unit
+pub fn Visibility::static_class_name() -> Bytes?
+pub fn Visibility::tap(Self, (Self) -> Unit) -> Self
+pub fn Visibility::to_repr(Self) -> @debug.Repr
+pub fn Visibility::to_string(Self) -> String
+pub impl Eq for Visibility
+pub impl Hash for Visibility
+pub impl Show for Visibility
+pub impl @debug.Debug for Visibility
+pub impl IsTransition for Visibility
+pub impl IsVisibility for Visibility
+pub impl @JniRuntime.JavaObject for Visibility
+
+// Type aliases
+
+// Traits
+pub(open) trait IsFade {
+  fn as_fade(Self) -> Fade
+}
+
+pub(open) trait IsTransition {
+  fn as_transition(Self) -> Transition
+}
+
+pub(open) trait IsTransitionSet {
+  fn as_transition_set(Self) -> TransitionSet
+}
+
+pub(open) trait IsVisibility {
+  fn as_visibility(Self) -> Visibility
+}

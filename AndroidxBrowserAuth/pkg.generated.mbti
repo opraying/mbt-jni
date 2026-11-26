@@ -1,0 +1,111 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxBrowserAuth"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AuthTabCallback(@JniRuntime.JObject)
+pub fn AuthTabCallback::as_auth_tab_callback(Self) -> Self
+pub fn AuthTabCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AuthTabCallback::equal(Self, Self) -> Bool
+pub fn AuthTabCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AuthTabCallback::hash(Self) -> Int32
+pub fn AuthTabCallback::hash_combine(Self, Hasher) -> Unit
+pub fn AuthTabCallback::not_equal(Self, Self) -> Bool
+pub fn AuthTabCallback::output(Self, &Logger) -> Unit
+pub fn AuthTabCallback::static_class_name() -> Bytes?
+pub fn AuthTabCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn AuthTabCallback::to_repr(Self) -> @debug.Repr
+pub fn AuthTabCallback::to_string(Self) -> String
+pub impl Eq for AuthTabCallback
+pub impl Hash for AuthTabCallback
+pub impl Show for AuthTabCallback
+pub impl @debug.Debug for AuthTabCallback
+pub impl IsAuthTabCallback for AuthTabCallback
+pub impl @JniRuntime.JavaObject for AuthTabCallback
+
+pub struct AuthTabSession(@JniRuntime.JObject)
+pub fn AuthTabSession::as_auth_tab_session(Self) -> Self
+pub fn AuthTabSession::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AuthTabSession::equal(Self, Self) -> Bool
+pub fn AuthTabSession::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AuthTabSession::hash(Self) -> Int32
+pub fn AuthTabSession::hash_combine(Self, Hasher) -> Unit
+pub fn AuthTabSession::not_equal(Self, Self) -> Bool
+pub fn AuthTabSession::output(Self, &Logger) -> Unit
+pub fn AuthTabSession::static_class_name() -> Bytes?
+pub fn AuthTabSession::tap(Self, (Self) -> Unit) -> Self
+pub fn AuthTabSession::to_repr(Self) -> @debug.Repr
+pub fn AuthTabSession::to_string(Self) -> String
+pub impl Eq for AuthTabSession
+pub impl Hash for AuthTabSession
+pub impl Show for AuthTabSession
+pub impl @debug.Debug for AuthTabSession
+pub impl IsAuthTabSession for AuthTabSession
+pub impl @JniRuntime.JavaObject for AuthTabSession
+
+pub struct AuthTabSessionToken(@JniRuntime.JObject)
+pub fn AuthTabSessionToken::as_auth_tab_session_token(Self) -> Self
+pub fn AuthTabSessionToken::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AuthTabSessionToken::equal(Self, Self) -> Bool
+pub fn AuthTabSessionToken::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AuthTabSessionToken::hash(Self) -> Int32
+pub fn AuthTabSessionToken::hash_combine(Self, Hasher) -> Unit
+pub fn AuthTabSessionToken::not_equal(Self, Self) -> Bool
+pub fn AuthTabSessionToken::output(Self, &Logger) -> Unit
+pub fn AuthTabSessionToken::static_class_name() -> Bytes?
+pub fn AuthTabSessionToken::tap(Self, (Self) -> Unit) -> Self
+pub fn AuthTabSessionToken::to_repr(Self) -> @debug.Repr
+pub fn AuthTabSessionToken::to_string(Self) -> String
+pub impl Eq for AuthTabSessionToken
+pub impl Hash for AuthTabSessionToken
+pub impl Show for AuthTabSessionToken
+pub impl @debug.Debug for AuthTabSessionToken
+pub impl IsAuthTabSessionToken for AuthTabSessionToken
+pub impl @JniRuntime.JavaObject for AuthTabSessionToken
+
+pub struct AuthTabSession_PendingSession(@JniRuntime.JObject)
+pub fn AuthTabSession_PendingSession::as_auth_tab_session_pending_session(Self) -> Self
+pub fn AuthTabSession_PendingSession::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AuthTabSession_PendingSession::equal(Self, Self) -> Bool
+pub fn AuthTabSession_PendingSession::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AuthTabSession_PendingSession::hash(Self) -> Int32
+pub fn AuthTabSession_PendingSession::hash_combine(Self, Hasher) -> Unit
+pub fn AuthTabSession_PendingSession::not_equal(Self, Self) -> Bool
+pub fn AuthTabSession_PendingSession::output(Self, &Logger) -> Unit
+pub fn AuthTabSession_PendingSession::static_class_name() -> Bytes?
+pub fn AuthTabSession_PendingSession::tap(Self, (Self) -> Unit) -> Self
+pub fn AuthTabSession_PendingSession::to_repr(Self) -> @debug.Repr
+pub fn AuthTabSession_PendingSession::to_string(Self) -> String
+pub impl Eq for AuthTabSession_PendingSession
+pub impl Hash for AuthTabSession_PendingSession
+pub impl Show for AuthTabSession_PendingSession
+pub impl @debug.Debug for AuthTabSession_PendingSession
+pub impl IsAuthTabSession_PendingSession for AuthTabSession_PendingSession
+pub impl @JniRuntime.JavaObject for AuthTabSession_PendingSession
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAuthTabCallback {
+  fn as_auth_tab_callback(Self) -> AuthTabCallback
+}
+
+pub(open) trait IsAuthTabSession {
+  fn as_auth_tab_session(Self) -> AuthTabSession
+}
+
+pub(open) trait IsAuthTabSessionToken {
+  fn as_auth_tab_session_token(Self) -> AuthTabSessionToken
+}
+
+pub(open) trait IsAuthTabSession_PendingSession {
+  fn as_auth_tab_session_pending_session(Self) -> AuthTabSession_PendingSession
+}

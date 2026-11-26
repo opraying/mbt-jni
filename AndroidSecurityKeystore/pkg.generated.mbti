@@ -1,0 +1,926 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidSecurityKeystore"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaMath",
+  "opraying/jni/JavaSecurity",
+  "opraying/jni/JavaSecuritySpec",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaxSecurityAuthX500",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const KeyProperties_AUTH_BIOMETRIC_STRONG : Int32 = 2
+
+pub const KeyProperties_AUTH_DEVICE_CREDENTIAL : Int32 = 1
+
+pub const KeyProperties_BLOCK_MODE_CBC : String = "CBC"
+
+pub const KeyProperties_BLOCK_MODE_CTR : String = "CTR"
+
+pub const KeyProperties_BLOCK_MODE_ECB : String = "ECB"
+
+pub const KeyProperties_BLOCK_MODE_GCM : String = "GCM"
+
+pub const KeyProperties_DIGEST_MD5 : String = "MD5"
+
+pub const KeyProperties_DIGEST_NONE : String = "NONE"
+
+pub const KeyProperties_DIGEST_SHA1 : String = "SHA-1"
+
+pub const KeyProperties_DIGEST_SHA224 : String = "SHA-224"
+
+pub const KeyProperties_DIGEST_SHA256 : String = "SHA-256"
+
+pub const KeyProperties_DIGEST_SHA384 : String = "SHA-384"
+
+pub const KeyProperties_DIGEST_SHA512 : String = "SHA-512"
+
+pub const KeyProperties_ENCRYPTION_PADDING_NONE : String = "NoPadding"
+
+pub const KeyProperties_ENCRYPTION_PADDING_PKCS7 : String = "PKCS7Padding"
+
+pub const KeyProperties_ENCRYPTION_PADDING_RSA_OAEP : String = "OAEPPadding"
+
+pub const KeyProperties_ENCRYPTION_PADDING_RSA_PKCS1 : String = "PKCS1Padding"
+
+pub const KeyProperties_KEY_ALGORITHM_3DES : String = "DESede"
+
+pub const KeyProperties_KEY_ALGORITHM_AES : String = "AES"
+
+pub const KeyProperties_KEY_ALGORITHM_EC : String = "EC"
+
+pub const KeyProperties_KEY_ALGORITHM_HMAC_SHA1 : String = "HmacSHA1"
+
+pub const KeyProperties_KEY_ALGORITHM_HMAC_SHA224 : String = "HmacSHA224"
+
+pub const KeyProperties_KEY_ALGORITHM_HMAC_SHA256 : String = "HmacSHA256"
+
+pub const KeyProperties_KEY_ALGORITHM_HMAC_SHA384 : String = "HmacSHA384"
+
+pub const KeyProperties_KEY_ALGORITHM_HMAC_SHA512 : String = "HmacSHA512"
+
+pub const KeyProperties_KEY_ALGORITHM_RSA : String = "RSA"
+
+pub const KeyProperties_ORIGIN_GENERATED : Int32 = 1
+
+pub const KeyProperties_ORIGIN_IMPORTED : Int32 = 2
+
+pub const KeyProperties_ORIGIN_SECURELY_IMPORTED : Int32 = 8
+
+pub const KeyProperties_ORIGIN_UNKNOWN : Int32 = 4
+
+pub const KeyProperties_PURPOSE_AGREE_KEY : Int32 = 64
+
+pub const KeyProperties_PURPOSE_ATTEST_KEY : Int32 = 128
+
+pub const KeyProperties_PURPOSE_DECRYPT : Int32 = 2
+
+pub const KeyProperties_PURPOSE_ENCRYPT : Int32 = 1
+
+pub const KeyProperties_PURPOSE_SIGN : Int32 = 4
+
+pub const KeyProperties_PURPOSE_VERIFY : Int32 = 8
+
+pub const KeyProperties_PURPOSE_WRAP_KEY : Int32 = 32
+
+pub const KeyProperties_SECURITY_LEVEL_SOFTWARE : Int32 = 0
+
+pub const KeyProperties_SECURITY_LEVEL_STRONGBOX : Int32 = 2
+
+pub const KeyProperties_SECURITY_LEVEL_TRUSTED_ENVIRONMENT : Int32 = 1
+
+pub const KeyProperties_SECURITY_LEVEL_UNKNOWN : Int32 = -2
+
+pub const KeyProperties_SECURITY_LEVEL_UNKNOWN_SECURE : Int32 = -1
+
+pub const KeyProperties_SIGNATURE_PADDING_RSA_PKCS1 : String = "PKCS1"
+
+pub const KeyProperties_SIGNATURE_PADDING_RSA_PSS : String = "PSS"
+
+pub const KeyProperties_UNRESTRICTED_USAGE_COUNT : Int32 = -1
+
+pub fn aes256_gcm_decrypt(String, Bytes) -> Bytes raise @JniRuntime.JniError
+
+pub fn aes256_gcm_encrypt(String, Bytes) -> Bytes raise @JniRuntime.JniError
+
+pub fn generate_aes256_gcm_key(String, require_user_auth? : Bool) -> @JavaSecurity.Key raise @JniRuntime.JniError
+
+// Errors
+
+// Types and methods
+pub struct BackendBusyException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] BackendBusyException::add_suppressed(Self, T) -> Unit
+pub fn BackendBusyException::as_backend_busy_exception(Self) -> Self
+pub fn BackendBusyException::as_exception(Self) -> @JavaLang.Exception
+pub fn BackendBusyException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BackendBusyException::as_object(Self) -> @JavaLang.Object
+pub fn BackendBusyException::as_provider_exception(Self) -> @JavaSecurity.ProviderException
+pub fn BackendBusyException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn BackendBusyException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn BackendBusyException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn BackendBusyException::back_off_hint_millis(Self) -> Int64 raise @JniRuntime.JniError
+pub fn BackendBusyException::back_off_hint_millis_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] BackendBusyException::cast(T) -> Self?
+pub fn BackendBusyException::cause(Self) -> @JavaLang.Throwable?
+pub fn BackendBusyException::equal(Self, Self) -> Bool
+pub fn BackendBusyException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn BackendBusyException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BackendBusyException::hash(Self) -> Int32
+pub fn BackendBusyException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] BackendBusyException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn BackendBusyException::localized_message(Self) -> String?
+pub fn BackendBusyException::message(Self) -> String?
+pub fn BackendBusyException::new(Int64) -> Self raise @JniRuntime.JniError
+pub fn BackendBusyException::new_available() -> Bool
+pub fn BackendBusyException::new_string(Int64, String) -> Self raise @JniRuntime.JniError
+pub fn BackendBusyException::new_string_available() -> Bool
+pub fn[T : @JavaLang.IsThrowable] BackendBusyException::new_string_throwable(Int64, String, T) -> Self raise @JniRuntime.JniError
+pub fn BackendBusyException::new_string_throwable_available() -> Bool
+pub fn BackendBusyException::not_equal(Self, Self) -> Bool
+pub fn BackendBusyException::output(Self, &Logger) -> Unit
+pub fn BackendBusyException::print_stack_trace(Self) -> Unit
+pub fn BackendBusyException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn BackendBusyException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn BackendBusyException::static_class_name() -> Bytes?
+pub fn BackendBusyException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn BackendBusyException::tap(Self, (Self) -> Unit) -> Self
+pub fn BackendBusyException::to_repr(Self) -> @debug.Repr
+pub fn BackendBusyException::to_string(Self) -> String
+pub fn BackendBusyException::to_string_(Self) -> String
+pub impl Eq for BackendBusyException
+pub impl Hash for BackendBusyException
+pub impl Show for BackendBusyException
+pub impl @debug.Debug for BackendBusyException
+pub impl IsBackendBusyException for BackendBusyException
+pub impl @JavaIo.IsSerializable for BackendBusyException
+pub impl @JavaLang.IsException for BackendBusyException
+pub impl @JavaLang.IsObject for BackendBusyException
+pub impl @JavaLang.IsRuntimeException for BackendBusyException
+pub impl @JavaLang.IsThrowable for BackendBusyException
+pub impl @JavaSecurity.IsProviderException for BackendBusyException
+pub impl @JniRuntime.JavaObject for BackendBusyException
+
+pub struct KeyExpiredException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] KeyExpiredException::add_suppressed(Self, T) -> Unit
+pub fn KeyExpiredException::as_exception(Self) -> @JavaLang.Exception
+pub fn KeyExpiredException::as_general_security_exception(Self) -> @JavaSecurity.GeneralSecurityException
+pub fn KeyExpiredException::as_invalid_key_exception(Self) -> @JavaSecurity.InvalidKeyException
+pub fn KeyExpiredException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyExpiredException::as_key_exception(Self) -> @JavaSecurity.KeyException
+pub fn KeyExpiredException::as_key_expired_exception(Self) -> Self
+pub fn KeyExpiredException::as_object(Self) -> @JavaLang.Object
+pub fn KeyExpiredException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn KeyExpiredException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] KeyExpiredException::cast(T) -> Self?
+pub fn KeyExpiredException::cause(Self) -> @JavaLang.Throwable?
+pub fn KeyExpiredException::equal(Self, Self) -> Bool
+pub fn KeyExpiredException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn KeyExpiredException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyExpiredException::hash(Self) -> Int32
+pub fn KeyExpiredException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] KeyExpiredException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn KeyExpiredException::localized_message(Self) -> String?
+pub fn KeyExpiredException::message(Self) -> String?
+pub fn KeyExpiredException::new() -> Self
+pub fn KeyExpiredException::new_string(String) -> Self
+pub fn[T : @JavaLang.IsThrowable] KeyExpiredException::new_string_throwable(String, T) -> Self
+pub fn KeyExpiredException::not_equal(Self, Self) -> Bool
+pub fn KeyExpiredException::output(Self, &Logger) -> Unit
+pub fn KeyExpiredException::print_stack_trace(Self) -> Unit
+pub fn KeyExpiredException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn KeyExpiredException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn KeyExpiredException::static_class_name() -> Bytes?
+pub fn KeyExpiredException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn KeyExpiredException::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyExpiredException::to_repr(Self) -> @debug.Repr
+pub fn KeyExpiredException::to_string(Self) -> String
+pub fn KeyExpiredException::to_string_(Self) -> String
+pub impl Eq for KeyExpiredException
+pub impl Hash for KeyExpiredException
+pub impl Show for KeyExpiredException
+pub impl @debug.Debug for KeyExpiredException
+pub impl IsKeyExpiredException for KeyExpiredException
+pub impl @JavaIo.IsSerializable for KeyExpiredException
+pub impl @JavaLang.IsException for KeyExpiredException
+pub impl @JavaLang.IsObject for KeyExpiredException
+pub impl @JavaLang.IsThrowable for KeyExpiredException
+pub impl @JavaSecurity.IsGeneralSecurityException for KeyExpiredException
+pub impl @JavaSecurity.IsInvalidKeyException for KeyExpiredException
+pub impl @JavaSecurity.IsKeyException for KeyExpiredException
+pub impl @JniRuntime.JavaObject for KeyExpiredException
+
+pub struct KeyGenParameterSpec(@JniRuntime.JObject)
+pub fn KeyGenParameterSpec::algorithm_parameter_spec(Self) -> @JavaSecuritySpec.AlgorithmParameterSpec?
+pub fn KeyGenParameterSpec::as_algorithm_parameter_spec(Self) -> @JavaSecuritySpec.AlgorithmParameterSpec
+pub fn KeyGenParameterSpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyGenParameterSpec::as_key_gen_parameter_spec(Self) -> Self
+pub fn KeyGenParameterSpec::as_object(Self) -> @JavaLang.Object
+pub fn KeyGenParameterSpec::attest_key_alias(Self) -> String? raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec::attest_key_alias_available() -> Bool
+pub fn KeyGenParameterSpec::attestation_challenge(Self) -> @JniRuntime.JByteArray?
+pub fn KeyGenParameterSpec::block_modes(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]
+pub fn[T : @JniRuntime.JavaObject] KeyGenParameterSpec::cast(T) -> Self?
+pub fn KeyGenParameterSpec::certificate_not_after(Self) -> @JavaUtil.Date
+pub fn KeyGenParameterSpec::certificate_not_before(Self) -> @JavaUtil.Date
+pub fn KeyGenParameterSpec::certificate_serial_number(Self) -> @JavaMath.BigInteger
+pub fn KeyGenParameterSpec::certificate_subject(Self) -> @JavaxSecurityAuthX500.X500Principal
+pub fn KeyGenParameterSpec::digests(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]
+pub fn KeyGenParameterSpec::encryption_paddings(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]
+pub fn KeyGenParameterSpec::equal(Self, Self) -> Bool
+pub fn KeyGenParameterSpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyGenParameterSpec::hash(Self) -> Int32
+pub fn KeyGenParameterSpec::hash_combine(Self, Hasher) -> Unit
+pub fn KeyGenParameterSpec::is_device_properties_attestation_included(Self) -> Bool raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec::is_device_properties_attestation_included_available() -> Bool
+pub fn KeyGenParameterSpec::is_digests_specified(Self) -> Bool
+pub fn KeyGenParameterSpec::is_invalidated_by_biometric_enrollment(Self) -> Bool
+pub fn KeyGenParameterSpec::is_mgf1digests_specified(Self) -> Bool raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec::is_mgf1digests_specified_available() -> Bool
+pub fn KeyGenParameterSpec::is_randomized_encryption_required(Self) -> Bool
+pub fn KeyGenParameterSpec::is_strong_box_backed(Self) -> Bool raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec::is_strong_box_backed_available() -> Bool
+pub fn KeyGenParameterSpec::is_unlocked_device_required(Self) -> Bool raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec::is_unlocked_device_required_available() -> Bool
+pub fn KeyGenParameterSpec::is_user_authentication_required(Self) -> Bool
+pub fn KeyGenParameterSpec::is_user_authentication_valid_while_on_body(Self) -> Bool
+pub fn KeyGenParameterSpec::is_user_confirmation_required(Self) -> Bool raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec::is_user_confirmation_required_available() -> Bool
+pub fn KeyGenParameterSpec::is_user_presence_required(Self) -> Bool raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec::is_user_presence_required_available() -> Bool
+pub fn KeyGenParameterSpec::key_size(Self) -> Int32
+pub fn KeyGenParameterSpec::key_validity_for_consumption_end(Self) -> @JavaUtil.Date?
+pub fn KeyGenParameterSpec::key_validity_for_origination_end(Self) -> @JavaUtil.Date?
+pub fn KeyGenParameterSpec::key_validity_start(Self) -> @JavaUtil.Date?
+pub fn KeyGenParameterSpec::keystore_alias(Self) -> String
+pub fn KeyGenParameterSpec::max_usage_count(Self) -> Int32 raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec::max_usage_count_available() -> Bool
+pub fn KeyGenParameterSpec::mgf1digests(Self) -> @JavaUtil.Set[@JavaLang.JString] raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec::mgf1digests_available() -> Bool
+pub fn KeyGenParameterSpec::not_equal(Self, Self) -> Bool
+pub fn KeyGenParameterSpec::output(Self, &Logger) -> Unit
+pub fn KeyGenParameterSpec::purposes(Self) -> Int32
+pub fn KeyGenParameterSpec::signature_paddings(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]
+pub fn KeyGenParameterSpec::static_class_name() -> Bytes?
+pub fn KeyGenParameterSpec::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyGenParameterSpec::to_repr(Self) -> @debug.Repr
+pub fn KeyGenParameterSpec::to_string(Self) -> String
+pub fn KeyGenParameterSpec::user_authentication_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec::user_authentication_type_available() -> Bool
+pub fn KeyGenParameterSpec::user_authentication_validity_duration_seconds(Self) -> Int32
+pub impl Eq for KeyGenParameterSpec
+pub impl Hash for KeyGenParameterSpec
+pub impl Show for KeyGenParameterSpec
+pub impl @debug.Debug for KeyGenParameterSpec
+pub impl IsKeyGenParameterSpec for KeyGenParameterSpec
+pub impl @JavaLang.IsObject for KeyGenParameterSpec
+pub impl @JavaSecuritySpec.IsAlgorithmParameterSpec for KeyGenParameterSpec
+pub impl @JniRuntime.JavaObject for KeyGenParameterSpec
+
+pub struct KeyGenParameterSpec_Builder(@JniRuntime.JObject)
+pub fn KeyGenParameterSpec_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyGenParameterSpec_Builder::as_key_gen_parameter_spec_builder(Self) -> Self
+pub fn KeyGenParameterSpec_Builder::as_object(Self) -> @JavaLang.Object
+pub fn KeyGenParameterSpec_Builder::build(Self) -> KeyGenParameterSpec
+pub fn[T : @JniRuntime.JavaObject] KeyGenParameterSpec_Builder::cast(T) -> Self?
+pub fn KeyGenParameterSpec_Builder::equal(Self, Self) -> Bool
+pub fn KeyGenParameterSpec_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyGenParameterSpec_Builder::hash(Self) -> Int32
+pub fn KeyGenParameterSpec_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn KeyGenParameterSpec_Builder::new(String, Int32) -> Self
+pub fn KeyGenParameterSpec_Builder::not_equal(Self, Self) -> Bool
+pub fn KeyGenParameterSpec_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @JavaSecuritySpec.IsAlgorithmParameterSpec] KeyGenParameterSpec_Builder::set_algorithm_parameter_spec(Self, T) -> Self
+pub fn KeyGenParameterSpec_Builder::set_attest_key_alias(Self, String?) -> Self raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec_Builder::set_attest_key_alias_available() -> Bool
+pub fn KeyGenParameterSpec_Builder::set_attestation_challenge(Self, @JniRuntime.JByteArray) -> Self
+pub fn KeyGenParameterSpec_Builder::set_block_modes(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Self
+pub fn[T : @JavaUtil.IsDate] KeyGenParameterSpec_Builder::set_certificate_not_after(Self, T) -> Self
+pub fn[T : @JavaUtil.IsDate] KeyGenParameterSpec_Builder::set_certificate_not_before(Self, T) -> Self
+pub fn[T : @JavaMath.IsBigInteger] KeyGenParameterSpec_Builder::set_certificate_serial_number(Self, T) -> Self
+pub fn[T : @JavaxSecurityAuthX500.IsX500Principal] KeyGenParameterSpec_Builder::set_certificate_subject(Self, T) -> Self
+pub fn KeyGenParameterSpec_Builder::set_device_properties_attestation_included(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec_Builder::set_device_properties_attestation_included_available() -> Bool
+pub fn KeyGenParameterSpec_Builder::set_digests(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Self
+pub fn KeyGenParameterSpec_Builder::set_encryption_paddings(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Self
+pub fn KeyGenParameterSpec_Builder::set_invalidated_by_biometric_enrollment(Self, Bool) -> Self
+pub fn KeyGenParameterSpec_Builder::set_is_strong_box_backed(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec_Builder::set_is_strong_box_backed_available() -> Bool
+pub fn KeyGenParameterSpec_Builder::set_key_size(Self, Int32) -> Self
+pub fn[T : @JavaUtil.IsDate] KeyGenParameterSpec_Builder::set_key_validity_end(Self, T) -> Self
+pub fn[T : @JavaUtil.IsDate] KeyGenParameterSpec_Builder::set_key_validity_for_consumption_end(Self, T) -> Self
+pub fn[T : @JavaUtil.IsDate] KeyGenParameterSpec_Builder::set_key_validity_for_origination_end(Self, T) -> Self
+pub fn[T : @JavaUtil.IsDate] KeyGenParameterSpec_Builder::set_key_validity_start(Self, T) -> Self
+pub fn KeyGenParameterSpec_Builder::set_max_usage_count(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec_Builder::set_max_usage_count_available() -> Bool
+pub fn KeyGenParameterSpec_Builder::set_mgf1digests(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Self raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec_Builder::set_mgf1digests_available() -> Bool
+pub fn KeyGenParameterSpec_Builder::set_randomized_encryption_required(Self, Bool) -> Self
+pub fn KeyGenParameterSpec_Builder::set_signature_paddings(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Self
+pub fn KeyGenParameterSpec_Builder::set_unlocked_device_required(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec_Builder::set_unlocked_device_required_available() -> Bool
+pub fn KeyGenParameterSpec_Builder::set_user_authentication_parameters(Self, Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec_Builder::set_user_authentication_parameters_available() -> Bool
+pub fn KeyGenParameterSpec_Builder::set_user_authentication_required(Self, Bool) -> Self
+pub fn KeyGenParameterSpec_Builder::set_user_authentication_valid_while_on_body(Self, Bool) -> Self
+pub fn KeyGenParameterSpec_Builder::set_user_authentication_validity_duration_seconds(Self, Int32) -> Self
+pub fn KeyGenParameterSpec_Builder::set_user_confirmation_required(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec_Builder::set_user_confirmation_required_available() -> Bool
+pub fn KeyGenParameterSpec_Builder::set_user_presence_required(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn KeyGenParameterSpec_Builder::set_user_presence_required_available() -> Bool
+pub fn KeyGenParameterSpec_Builder::static_class_name() -> Bytes?
+pub fn KeyGenParameterSpec_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyGenParameterSpec_Builder::to_repr(Self) -> @debug.Repr
+pub fn KeyGenParameterSpec_Builder::to_string(Self) -> String
+pub impl Eq for KeyGenParameterSpec_Builder
+pub impl Hash for KeyGenParameterSpec_Builder
+pub impl Show for KeyGenParameterSpec_Builder
+pub impl @debug.Debug for KeyGenParameterSpec_Builder
+pub impl IsKeyGenParameterSpec_Builder for KeyGenParameterSpec_Builder
+pub impl @JavaLang.IsObject for KeyGenParameterSpec_Builder
+pub impl @JniRuntime.JavaObject for KeyGenParameterSpec_Builder
+
+pub struct KeyInfo(@JniRuntime.JObject)
+pub fn KeyInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyInfo::as_key_info(Self) -> Self
+pub fn KeyInfo::as_key_spec(Self) -> @JavaSecuritySpec.KeySpec
+pub fn KeyInfo::as_object(Self) -> @JavaLang.Object
+pub fn KeyInfo::block_modes(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]
+pub fn[T : @JniRuntime.JavaObject] KeyInfo::cast(T) -> Self?
+pub fn KeyInfo::digests(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]
+pub fn KeyInfo::encryption_paddings(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]
+pub fn KeyInfo::equal(Self, Self) -> Bool
+pub fn KeyInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyInfo::hash(Self) -> Int32
+pub fn KeyInfo::hash_combine(Self, Hasher) -> Unit
+pub fn KeyInfo::is_inside_secure_hardware(Self) -> Bool
+pub fn KeyInfo::is_invalidated_by_biometric_enrollment(Self) -> Bool
+pub fn KeyInfo::is_trusted_user_presence_required(Self) -> Bool raise @JniRuntime.JniError
+pub fn KeyInfo::is_trusted_user_presence_required_available() -> Bool
+pub fn KeyInfo::is_user_authentication_required(Self) -> Bool
+pub fn KeyInfo::is_user_authentication_requirement_enforced_by_secure_hardware(Self) -> Bool
+pub fn KeyInfo::is_user_authentication_valid_while_on_body(Self) -> Bool
+pub fn KeyInfo::is_user_confirmation_required(Self) -> Bool raise @JniRuntime.JniError
+pub fn KeyInfo::is_user_confirmation_required_available() -> Bool
+pub fn KeyInfo::key_size(Self) -> Int32
+pub fn KeyInfo::key_validity_for_consumption_end(Self) -> @JavaUtil.Date?
+pub fn KeyInfo::key_validity_for_origination_end(Self) -> @JavaUtil.Date?
+pub fn KeyInfo::key_validity_start(Self) -> @JavaUtil.Date?
+pub fn KeyInfo::keystore_alias(Self) -> String?
+pub fn KeyInfo::not_equal(Self, Self) -> Bool
+pub fn KeyInfo::origin(Self) -> Int32
+pub fn KeyInfo::output(Self, &Logger) -> Unit
+pub fn KeyInfo::purposes(Self) -> Int32
+pub fn KeyInfo::remaining_usage_count(Self) -> Int32 raise @JniRuntime.JniError
+pub fn KeyInfo::remaining_usage_count_available() -> Bool
+pub fn KeyInfo::security_level(Self) -> Int32 raise @JniRuntime.JniError
+pub fn KeyInfo::security_level_available() -> Bool
+pub fn KeyInfo::signature_paddings(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]
+pub fn KeyInfo::static_class_name() -> Bytes?
+pub fn KeyInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyInfo::to_repr(Self) -> @debug.Repr
+pub fn KeyInfo::to_string(Self) -> String
+pub fn KeyInfo::user_authentication_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn KeyInfo::user_authentication_type_available() -> Bool
+pub fn KeyInfo::user_authentication_validity_duration_seconds(Self) -> Int32
+pub impl Eq for KeyInfo
+pub impl Hash for KeyInfo
+pub impl Show for KeyInfo
+pub impl @debug.Debug for KeyInfo
+pub impl IsKeyInfo for KeyInfo
+pub impl @JavaLang.IsObject for KeyInfo
+pub impl @JavaSecuritySpec.IsKeySpec for KeyInfo
+pub impl @JniRuntime.JavaObject for KeyInfo
+
+pub struct KeyNotYetValidException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] KeyNotYetValidException::add_suppressed(Self, T) -> Unit
+pub fn KeyNotYetValidException::as_exception(Self) -> @JavaLang.Exception
+pub fn KeyNotYetValidException::as_general_security_exception(Self) -> @JavaSecurity.GeneralSecurityException
+pub fn KeyNotYetValidException::as_invalid_key_exception(Self) -> @JavaSecurity.InvalidKeyException
+pub fn KeyNotYetValidException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyNotYetValidException::as_key_exception(Self) -> @JavaSecurity.KeyException
+pub fn KeyNotYetValidException::as_key_not_yet_valid_exception(Self) -> Self
+pub fn KeyNotYetValidException::as_object(Self) -> @JavaLang.Object
+pub fn KeyNotYetValidException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn KeyNotYetValidException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] KeyNotYetValidException::cast(T) -> Self?
+pub fn KeyNotYetValidException::cause(Self) -> @JavaLang.Throwable?
+pub fn KeyNotYetValidException::equal(Self, Self) -> Bool
+pub fn KeyNotYetValidException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn KeyNotYetValidException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyNotYetValidException::hash(Self) -> Int32
+pub fn KeyNotYetValidException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] KeyNotYetValidException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn KeyNotYetValidException::localized_message(Self) -> String?
+pub fn KeyNotYetValidException::message(Self) -> String?
+pub fn KeyNotYetValidException::new() -> Self
+pub fn KeyNotYetValidException::new_string(String) -> Self
+pub fn[T : @JavaLang.IsThrowable] KeyNotYetValidException::new_string_throwable(String, T) -> Self
+pub fn KeyNotYetValidException::not_equal(Self, Self) -> Bool
+pub fn KeyNotYetValidException::output(Self, &Logger) -> Unit
+pub fn KeyNotYetValidException::print_stack_trace(Self) -> Unit
+pub fn KeyNotYetValidException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn KeyNotYetValidException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn KeyNotYetValidException::static_class_name() -> Bytes?
+pub fn KeyNotYetValidException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn KeyNotYetValidException::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyNotYetValidException::to_repr(Self) -> @debug.Repr
+pub fn KeyNotYetValidException::to_string(Self) -> String
+pub fn KeyNotYetValidException::to_string_(Self) -> String
+pub impl Eq for KeyNotYetValidException
+pub impl Hash for KeyNotYetValidException
+pub impl Show for KeyNotYetValidException
+pub impl @debug.Debug for KeyNotYetValidException
+pub impl IsKeyNotYetValidException for KeyNotYetValidException
+pub impl @JavaIo.IsSerializable for KeyNotYetValidException
+pub impl @JavaLang.IsException for KeyNotYetValidException
+pub impl @JavaLang.IsObject for KeyNotYetValidException
+pub impl @JavaLang.IsThrowable for KeyNotYetValidException
+pub impl @JavaSecurity.IsGeneralSecurityException for KeyNotYetValidException
+pub impl @JavaSecurity.IsInvalidKeyException for KeyNotYetValidException
+pub impl @JavaSecurity.IsKeyException for KeyNotYetValidException
+pub impl @JniRuntime.JavaObject for KeyNotYetValidException
+
+pub struct KeyPermanentlyInvalidatedException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] KeyPermanentlyInvalidatedException::add_suppressed(Self, T) -> Unit
+pub fn KeyPermanentlyInvalidatedException::as_exception(Self) -> @JavaLang.Exception
+pub fn KeyPermanentlyInvalidatedException::as_general_security_exception(Self) -> @JavaSecurity.GeneralSecurityException
+pub fn KeyPermanentlyInvalidatedException::as_invalid_key_exception(Self) -> @JavaSecurity.InvalidKeyException
+pub fn KeyPermanentlyInvalidatedException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyPermanentlyInvalidatedException::as_key_exception(Self) -> @JavaSecurity.KeyException
+pub fn KeyPermanentlyInvalidatedException::as_key_permanently_invalidated_exception(Self) -> Self
+pub fn KeyPermanentlyInvalidatedException::as_object(Self) -> @JavaLang.Object
+pub fn KeyPermanentlyInvalidatedException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn KeyPermanentlyInvalidatedException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] KeyPermanentlyInvalidatedException::cast(T) -> Self?
+pub fn KeyPermanentlyInvalidatedException::cause(Self) -> @JavaLang.Throwable?
+pub fn KeyPermanentlyInvalidatedException::equal(Self, Self) -> Bool
+pub fn KeyPermanentlyInvalidatedException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn KeyPermanentlyInvalidatedException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyPermanentlyInvalidatedException::hash(Self) -> Int32
+pub fn KeyPermanentlyInvalidatedException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] KeyPermanentlyInvalidatedException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn KeyPermanentlyInvalidatedException::localized_message(Self) -> String?
+pub fn KeyPermanentlyInvalidatedException::message(Self) -> String?
+pub fn KeyPermanentlyInvalidatedException::new() -> Self
+pub fn KeyPermanentlyInvalidatedException::new_string(String) -> Self
+pub fn[T : @JavaLang.IsThrowable] KeyPermanentlyInvalidatedException::new_string_throwable(String, T) -> Self
+pub fn KeyPermanentlyInvalidatedException::not_equal(Self, Self) -> Bool
+pub fn KeyPermanentlyInvalidatedException::output(Self, &Logger) -> Unit
+pub fn KeyPermanentlyInvalidatedException::print_stack_trace(Self) -> Unit
+pub fn KeyPermanentlyInvalidatedException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn KeyPermanentlyInvalidatedException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn KeyPermanentlyInvalidatedException::static_class_name() -> Bytes?
+pub fn KeyPermanentlyInvalidatedException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn KeyPermanentlyInvalidatedException::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyPermanentlyInvalidatedException::to_repr(Self) -> @debug.Repr
+pub fn KeyPermanentlyInvalidatedException::to_string(Self) -> String
+pub fn KeyPermanentlyInvalidatedException::to_string_(Self) -> String
+pub impl Eq for KeyPermanentlyInvalidatedException
+pub impl Hash for KeyPermanentlyInvalidatedException
+pub impl Show for KeyPermanentlyInvalidatedException
+pub impl @debug.Debug for KeyPermanentlyInvalidatedException
+pub impl IsKeyPermanentlyInvalidatedException for KeyPermanentlyInvalidatedException
+pub impl @JavaIo.IsSerializable for KeyPermanentlyInvalidatedException
+pub impl @JavaLang.IsException for KeyPermanentlyInvalidatedException
+pub impl @JavaLang.IsObject for KeyPermanentlyInvalidatedException
+pub impl @JavaLang.IsThrowable for KeyPermanentlyInvalidatedException
+pub impl @JavaSecurity.IsGeneralSecurityException for KeyPermanentlyInvalidatedException
+pub impl @JavaSecurity.IsInvalidKeyException for KeyPermanentlyInvalidatedException
+pub impl @JavaSecurity.IsKeyException for KeyPermanentlyInvalidatedException
+pub impl @JniRuntime.JavaObject for KeyPermanentlyInvalidatedException
+
+pub struct KeyProperties(@JniRuntime.JObject)
+pub fn KeyProperties::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyProperties::as_key_properties(Self) -> Self
+pub fn KeyProperties::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] KeyProperties::cast(T) -> Self?
+pub fn KeyProperties::equal(Self, Self) -> Bool
+pub fn KeyProperties::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyProperties::hash(Self) -> Int32
+pub fn KeyProperties::hash_combine(Self, Hasher) -> Unit
+pub fn KeyProperties::not_equal(Self, Self) -> Bool
+pub fn KeyProperties::output(Self, &Logger) -> Unit
+pub fn KeyProperties::static_class_name() -> Bytes?
+pub fn KeyProperties::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyProperties::to_repr(Self) -> @debug.Repr
+pub fn KeyProperties::to_string(Self) -> String
+pub impl Eq for KeyProperties
+pub impl Hash for KeyProperties
+pub impl Show for KeyProperties
+pub impl @debug.Debug for KeyProperties
+pub impl IsKeyProperties for KeyProperties
+pub impl @JavaLang.IsObject for KeyProperties
+pub impl @JniRuntime.JavaObject for KeyProperties
+
+pub struct KeyProtection(@JniRuntime.JObject)
+pub fn KeyProtection::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyProtection::as_key_protection(Self) -> Self
+pub fn KeyProtection::as_key_store_protection_parameter(Self) -> @JavaSecurity.KeyStore_ProtectionParameter
+pub fn KeyProtection::as_object(Self) -> @JavaLang.Object
+pub fn KeyProtection::block_modes(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]
+pub fn[T : @JniRuntime.JavaObject] KeyProtection::cast(T) -> Self?
+pub fn KeyProtection::digests(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]
+pub fn KeyProtection::encryption_paddings(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]
+pub fn KeyProtection::equal(Self, Self) -> Bool
+pub fn KeyProtection::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyProtection::hash(Self) -> Int32
+pub fn KeyProtection::hash_combine(Self, Hasher) -> Unit
+pub fn KeyProtection::is_digests_specified(Self) -> Bool
+pub fn KeyProtection::is_invalidated_by_biometric_enrollment(Self) -> Bool
+pub fn KeyProtection::is_mgf1digests_specified(Self) -> Bool raise @JniRuntime.JniError
+pub fn KeyProtection::is_mgf1digests_specified_available() -> Bool
+pub fn KeyProtection::is_randomized_encryption_required(Self) -> Bool
+pub fn KeyProtection::is_unlocked_device_required(Self) -> Bool raise @JniRuntime.JniError
+pub fn KeyProtection::is_unlocked_device_required_available() -> Bool
+pub fn KeyProtection::is_user_authentication_required(Self) -> Bool
+pub fn KeyProtection::is_user_authentication_valid_while_on_body(Self) -> Bool
+pub fn KeyProtection::is_user_confirmation_required(Self) -> Bool raise @JniRuntime.JniError
+pub fn KeyProtection::is_user_confirmation_required_available() -> Bool
+pub fn KeyProtection::is_user_presence_required(Self) -> Bool raise @JniRuntime.JniError
+pub fn KeyProtection::is_user_presence_required_available() -> Bool
+pub fn KeyProtection::key_validity_for_consumption_end(Self) -> @JavaUtil.Date?
+pub fn KeyProtection::key_validity_for_origination_end(Self) -> @JavaUtil.Date?
+pub fn KeyProtection::key_validity_start(Self) -> @JavaUtil.Date?
+pub fn KeyProtection::max_usage_count(Self) -> Int32 raise @JniRuntime.JniError
+pub fn KeyProtection::max_usage_count_available() -> Bool
+pub fn KeyProtection::mgf1digests(Self) -> @JavaUtil.Set[@JavaLang.JString] raise @JniRuntime.JniError
+pub fn KeyProtection::mgf1digests_available() -> Bool
+pub fn KeyProtection::not_equal(Self, Self) -> Bool
+pub fn KeyProtection::output(Self, &Logger) -> Unit
+pub fn KeyProtection::purposes(Self) -> Int32
+pub fn KeyProtection::signature_paddings(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]
+pub fn KeyProtection::static_class_name() -> Bytes?
+pub fn KeyProtection::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyProtection::to_repr(Self) -> @debug.Repr
+pub fn KeyProtection::to_string(Self) -> String
+pub fn KeyProtection::user_authentication_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn KeyProtection::user_authentication_type_available() -> Bool
+pub fn KeyProtection::user_authentication_validity_duration_seconds(Self) -> Int32
+pub impl Eq for KeyProtection
+pub impl Hash for KeyProtection
+pub impl Show for KeyProtection
+pub impl @debug.Debug for KeyProtection
+pub impl IsKeyProtection for KeyProtection
+pub impl @JavaLang.IsObject for KeyProtection
+pub impl @JavaSecurity.IsKeyStore_ProtectionParameter for KeyProtection
+pub impl @JniRuntime.JavaObject for KeyProtection
+
+pub struct KeyProtection_Builder(@JniRuntime.JObject)
+pub fn KeyProtection_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyProtection_Builder::as_key_protection_builder(Self) -> Self
+pub fn KeyProtection_Builder::as_object(Self) -> @JavaLang.Object
+pub fn KeyProtection_Builder::build(Self) -> KeyProtection
+pub fn[T : @JniRuntime.JavaObject] KeyProtection_Builder::cast(T) -> Self?
+pub fn KeyProtection_Builder::equal(Self, Self) -> Bool
+pub fn KeyProtection_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyProtection_Builder::hash(Self) -> Int32
+pub fn KeyProtection_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn KeyProtection_Builder::new(Int32) -> Self
+pub fn KeyProtection_Builder::not_equal(Self, Self) -> Bool
+pub fn KeyProtection_Builder::output(Self, &Logger) -> Unit
+pub fn KeyProtection_Builder::set_block_modes(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Self
+pub fn KeyProtection_Builder::set_digests(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Self
+pub fn KeyProtection_Builder::set_encryption_paddings(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Self
+pub fn KeyProtection_Builder::set_invalidated_by_biometric_enrollment(Self, Bool) -> Self
+pub fn KeyProtection_Builder::set_is_strong_box_backed(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn KeyProtection_Builder::set_is_strong_box_backed_available() -> Bool
+pub fn[T : @JavaUtil.IsDate] KeyProtection_Builder::set_key_validity_end(Self, T) -> Self
+pub fn[T : @JavaUtil.IsDate] KeyProtection_Builder::set_key_validity_for_consumption_end(Self, T) -> Self
+pub fn[T : @JavaUtil.IsDate] KeyProtection_Builder::set_key_validity_for_origination_end(Self, T) -> Self
+pub fn[T : @JavaUtil.IsDate] KeyProtection_Builder::set_key_validity_start(Self, T) -> Self
+pub fn KeyProtection_Builder::set_max_usage_count(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn KeyProtection_Builder::set_max_usage_count_available() -> Bool
+pub fn KeyProtection_Builder::set_mgf1digests(Self, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Self raise @JniRuntime.JniError
+pub fn KeyProtection_Builder::set_mgf1digests_available() -> Bool
+pub fn KeyProtection_Builder::set_randomized_encryption_required(Self, Bool) -> Self
+pub fn KeyProtection_Builder::set_signature_paddings(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Self
+pub fn KeyProtection_Builder::set_unlocked_device_required(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn KeyProtection_Builder::set_unlocked_device_required_available() -> Bool
+pub fn KeyProtection_Builder::set_user_authentication_parameters(Self, Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn KeyProtection_Builder::set_user_authentication_parameters_available() -> Bool
+pub fn KeyProtection_Builder::set_user_authentication_required(Self, Bool) -> Self
+pub fn KeyProtection_Builder::set_user_authentication_valid_while_on_body(Self, Bool) -> Self
+pub fn KeyProtection_Builder::set_user_authentication_validity_duration_seconds(Self, Int32) -> Self
+pub fn KeyProtection_Builder::set_user_confirmation_required(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn KeyProtection_Builder::set_user_confirmation_required_available() -> Bool
+pub fn KeyProtection_Builder::set_user_presence_required(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn KeyProtection_Builder::set_user_presence_required_available() -> Bool
+pub fn KeyProtection_Builder::static_class_name() -> Bytes?
+pub fn KeyProtection_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyProtection_Builder::to_repr(Self) -> @debug.Repr
+pub fn KeyProtection_Builder::to_string(Self) -> String
+pub impl Eq for KeyProtection_Builder
+pub impl Hash for KeyProtection_Builder
+pub impl Show for KeyProtection_Builder
+pub impl @debug.Debug for KeyProtection_Builder
+pub impl IsKeyProtection_Builder for KeyProtection_Builder
+pub impl @JavaLang.IsObject for KeyProtection_Builder
+pub impl @JniRuntime.JavaObject for KeyProtection_Builder
+
+pub struct SecureKeyImportUnavailableException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SecureKeyImportUnavailableException::add_suppressed(Self, T) -> Unit
+pub fn SecureKeyImportUnavailableException::as_exception(Self) -> @JavaLang.Exception
+pub fn SecureKeyImportUnavailableException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SecureKeyImportUnavailableException::as_object(Self) -> @JavaLang.Object
+pub fn SecureKeyImportUnavailableException::as_provider_exception(Self) -> @JavaSecurity.ProviderException
+pub fn SecureKeyImportUnavailableException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn SecureKeyImportUnavailableException::as_secure_key_import_unavailable_exception(Self) -> Self
+pub fn SecureKeyImportUnavailableException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SecureKeyImportUnavailableException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SecureKeyImportUnavailableException::cast(T) -> Self?
+pub fn SecureKeyImportUnavailableException::cause(Self) -> @JavaLang.Throwable?
+pub fn SecureKeyImportUnavailableException::equal(Self, Self) -> Bool
+pub fn SecureKeyImportUnavailableException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SecureKeyImportUnavailableException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SecureKeyImportUnavailableException::hash(Self) -> Int32
+pub fn SecureKeyImportUnavailableException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SecureKeyImportUnavailableException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SecureKeyImportUnavailableException::localized_message(Self) -> String?
+pub fn SecureKeyImportUnavailableException::message(Self) -> String?
+pub fn SecureKeyImportUnavailableException::new() -> Self raise @JniRuntime.JniError
+pub fn SecureKeyImportUnavailableException::new_available() -> Bool
+pub fn SecureKeyImportUnavailableException::new_string(String) -> Self raise @JniRuntime.JniError
+pub fn SecureKeyImportUnavailableException::new_string_available() -> Bool
+pub fn[T : @JavaLang.IsThrowable] SecureKeyImportUnavailableException::new_string_throwable(String, T) -> Self raise @JniRuntime.JniError
+pub fn SecureKeyImportUnavailableException::new_string_throwable_available() -> Bool
+pub fn[T : @JavaLang.IsThrowable] SecureKeyImportUnavailableException::new_throwable(T) -> Self raise @JniRuntime.JniError
+pub fn SecureKeyImportUnavailableException::new_throwable_available() -> Bool
+pub fn SecureKeyImportUnavailableException::not_equal(Self, Self) -> Bool
+pub fn SecureKeyImportUnavailableException::output(Self, &Logger) -> Unit
+pub fn SecureKeyImportUnavailableException::print_stack_trace(Self) -> Unit
+pub fn SecureKeyImportUnavailableException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SecureKeyImportUnavailableException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SecureKeyImportUnavailableException::static_class_name() -> Bytes?
+pub fn SecureKeyImportUnavailableException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SecureKeyImportUnavailableException::tap(Self, (Self) -> Unit) -> Self
+pub fn SecureKeyImportUnavailableException::to_repr(Self) -> @debug.Repr
+pub fn SecureKeyImportUnavailableException::to_string(Self) -> String
+pub fn SecureKeyImportUnavailableException::to_string_(Self) -> String
+pub impl Eq for SecureKeyImportUnavailableException
+pub impl Hash for SecureKeyImportUnavailableException
+pub impl Show for SecureKeyImportUnavailableException
+pub impl @debug.Debug for SecureKeyImportUnavailableException
+pub impl IsSecureKeyImportUnavailableException for SecureKeyImportUnavailableException
+pub impl @JavaIo.IsSerializable for SecureKeyImportUnavailableException
+pub impl @JavaLang.IsException for SecureKeyImportUnavailableException
+pub impl @JavaLang.IsObject for SecureKeyImportUnavailableException
+pub impl @JavaLang.IsRuntimeException for SecureKeyImportUnavailableException
+pub impl @JavaLang.IsThrowable for SecureKeyImportUnavailableException
+pub impl @JavaSecurity.IsProviderException for SecureKeyImportUnavailableException
+pub impl @JniRuntime.JavaObject for SecureKeyImportUnavailableException
+
+pub struct StrongBoxUnavailableException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] StrongBoxUnavailableException::add_suppressed(Self, T) -> Unit
+pub fn StrongBoxUnavailableException::as_exception(Self) -> @JavaLang.Exception
+pub fn StrongBoxUnavailableException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StrongBoxUnavailableException::as_object(Self) -> @JavaLang.Object
+pub fn StrongBoxUnavailableException::as_provider_exception(Self) -> @JavaSecurity.ProviderException
+pub fn StrongBoxUnavailableException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn StrongBoxUnavailableException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn StrongBoxUnavailableException::as_strong_box_unavailable_exception(Self) -> Self
+pub fn StrongBoxUnavailableException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] StrongBoxUnavailableException::cast(T) -> Self?
+pub fn StrongBoxUnavailableException::cause(Self) -> @JavaLang.Throwable?
+pub fn StrongBoxUnavailableException::equal(Self, Self) -> Bool
+pub fn StrongBoxUnavailableException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn StrongBoxUnavailableException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StrongBoxUnavailableException::hash(Self) -> Int32
+pub fn StrongBoxUnavailableException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] StrongBoxUnavailableException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn StrongBoxUnavailableException::localized_message(Self) -> String?
+pub fn StrongBoxUnavailableException::message(Self) -> String?
+pub fn StrongBoxUnavailableException::new() -> Self raise @JniRuntime.JniError
+pub fn StrongBoxUnavailableException::new_available() -> Bool
+pub fn StrongBoxUnavailableException::new_string(String) -> Self raise @JniRuntime.JniError
+pub fn StrongBoxUnavailableException::new_string_available() -> Bool
+pub fn[T : @JavaLang.IsThrowable] StrongBoxUnavailableException::new_string_throwable(String, T) -> Self raise @JniRuntime.JniError
+pub fn StrongBoxUnavailableException::new_string_throwable_available() -> Bool
+pub fn[T : @JavaLang.IsThrowable] StrongBoxUnavailableException::new_throwable(T) -> Self raise @JniRuntime.JniError
+pub fn StrongBoxUnavailableException::new_throwable_available() -> Bool
+pub fn StrongBoxUnavailableException::not_equal(Self, Self) -> Bool
+pub fn StrongBoxUnavailableException::output(Self, &Logger) -> Unit
+pub fn StrongBoxUnavailableException::print_stack_trace(Self) -> Unit
+pub fn StrongBoxUnavailableException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn StrongBoxUnavailableException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn StrongBoxUnavailableException::static_class_name() -> Bytes?
+pub fn StrongBoxUnavailableException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn StrongBoxUnavailableException::tap(Self, (Self) -> Unit) -> Self
+pub fn StrongBoxUnavailableException::to_repr(Self) -> @debug.Repr
+pub fn StrongBoxUnavailableException::to_string(Self) -> String
+pub fn StrongBoxUnavailableException::to_string_(Self) -> String
+pub impl Eq for StrongBoxUnavailableException
+pub impl Hash for StrongBoxUnavailableException
+pub impl Show for StrongBoxUnavailableException
+pub impl @debug.Debug for StrongBoxUnavailableException
+pub impl IsStrongBoxUnavailableException for StrongBoxUnavailableException
+pub impl @JavaIo.IsSerializable for StrongBoxUnavailableException
+pub impl @JavaLang.IsException for StrongBoxUnavailableException
+pub impl @JavaLang.IsObject for StrongBoxUnavailableException
+pub impl @JavaLang.IsRuntimeException for StrongBoxUnavailableException
+pub impl @JavaLang.IsThrowable for StrongBoxUnavailableException
+pub impl @JavaSecurity.IsProviderException for StrongBoxUnavailableException
+pub impl @JniRuntime.JavaObject for StrongBoxUnavailableException
+
+pub struct UserNotAuthenticatedException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] UserNotAuthenticatedException::add_suppressed(Self, T) -> Unit
+pub fn UserNotAuthenticatedException::as_exception(Self) -> @JavaLang.Exception
+pub fn UserNotAuthenticatedException::as_general_security_exception(Self) -> @JavaSecurity.GeneralSecurityException
+pub fn UserNotAuthenticatedException::as_invalid_key_exception(Self) -> @JavaSecurity.InvalidKeyException
+pub fn UserNotAuthenticatedException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserNotAuthenticatedException::as_key_exception(Self) -> @JavaSecurity.KeyException
+pub fn UserNotAuthenticatedException::as_object(Self) -> @JavaLang.Object
+pub fn UserNotAuthenticatedException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn UserNotAuthenticatedException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn UserNotAuthenticatedException::as_user_not_authenticated_exception(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserNotAuthenticatedException::cast(T) -> Self?
+pub fn UserNotAuthenticatedException::cause(Self) -> @JavaLang.Throwable?
+pub fn UserNotAuthenticatedException::equal(Self, Self) -> Bool
+pub fn UserNotAuthenticatedException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn UserNotAuthenticatedException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserNotAuthenticatedException::hash(Self) -> Int32
+pub fn UserNotAuthenticatedException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] UserNotAuthenticatedException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn UserNotAuthenticatedException::localized_message(Self) -> String?
+pub fn UserNotAuthenticatedException::message(Self) -> String?
+pub fn UserNotAuthenticatedException::new() -> Self
+pub fn UserNotAuthenticatedException::new_string(String) -> Self
+pub fn[T : @JavaLang.IsThrowable] UserNotAuthenticatedException::new_string_throwable(String, T) -> Self
+pub fn UserNotAuthenticatedException::not_equal(Self, Self) -> Bool
+pub fn UserNotAuthenticatedException::output(Self, &Logger) -> Unit
+pub fn UserNotAuthenticatedException::print_stack_trace(Self) -> Unit
+pub fn UserNotAuthenticatedException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn UserNotAuthenticatedException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn UserNotAuthenticatedException::static_class_name() -> Bytes?
+pub fn UserNotAuthenticatedException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn UserNotAuthenticatedException::tap(Self, (Self) -> Unit) -> Self
+pub fn UserNotAuthenticatedException::to_repr(Self) -> @debug.Repr
+pub fn UserNotAuthenticatedException::to_string(Self) -> String
+pub fn UserNotAuthenticatedException::to_string_(Self) -> String
+pub impl Eq for UserNotAuthenticatedException
+pub impl Hash for UserNotAuthenticatedException
+pub impl Show for UserNotAuthenticatedException
+pub impl @debug.Debug for UserNotAuthenticatedException
+pub impl IsUserNotAuthenticatedException for UserNotAuthenticatedException
+pub impl @JavaIo.IsSerializable for UserNotAuthenticatedException
+pub impl @JavaLang.IsException for UserNotAuthenticatedException
+pub impl @JavaLang.IsObject for UserNotAuthenticatedException
+pub impl @JavaLang.IsThrowable for UserNotAuthenticatedException
+pub impl @JavaSecurity.IsGeneralSecurityException for UserNotAuthenticatedException
+pub impl @JavaSecurity.IsInvalidKeyException for UserNotAuthenticatedException
+pub impl @JavaSecurity.IsKeyException for UserNotAuthenticatedException
+pub impl @JniRuntime.JavaObject for UserNotAuthenticatedException
+
+pub struct UserPresenceUnavailableException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] UserPresenceUnavailableException::add_suppressed(Self, T) -> Unit
+pub fn UserPresenceUnavailableException::as_exception(Self) -> @JavaLang.Exception
+pub fn UserPresenceUnavailableException::as_general_security_exception(Self) -> @JavaSecurity.GeneralSecurityException
+pub fn UserPresenceUnavailableException::as_invalid_key_exception(Self) -> @JavaSecurity.InvalidKeyException
+pub fn UserPresenceUnavailableException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserPresenceUnavailableException::as_key_exception(Self) -> @JavaSecurity.KeyException
+pub fn UserPresenceUnavailableException::as_object(Self) -> @JavaLang.Object
+pub fn UserPresenceUnavailableException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn UserPresenceUnavailableException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn UserPresenceUnavailableException::as_user_presence_unavailable_exception(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserPresenceUnavailableException::cast(T) -> Self?
+pub fn UserPresenceUnavailableException::cause(Self) -> @JavaLang.Throwable?
+pub fn UserPresenceUnavailableException::equal(Self, Self) -> Bool
+pub fn UserPresenceUnavailableException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn UserPresenceUnavailableException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserPresenceUnavailableException::hash(Self) -> Int32
+pub fn UserPresenceUnavailableException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] UserPresenceUnavailableException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn UserPresenceUnavailableException::localized_message(Self) -> String?
+pub fn UserPresenceUnavailableException::message(Self) -> String?
+pub fn UserPresenceUnavailableException::new() -> Self raise @JniRuntime.JniError
+pub fn UserPresenceUnavailableException::new_available() -> Bool
+pub fn UserPresenceUnavailableException::new_string(String) -> Self raise @JniRuntime.JniError
+pub fn UserPresenceUnavailableException::new_string_available() -> Bool
+pub fn[T : @JavaLang.IsThrowable] UserPresenceUnavailableException::new_string_throwable(String, T) -> Self raise @JniRuntime.JniError
+pub fn UserPresenceUnavailableException::new_string_throwable_available() -> Bool
+pub fn UserPresenceUnavailableException::not_equal(Self, Self) -> Bool
+pub fn UserPresenceUnavailableException::output(Self, &Logger) -> Unit
+pub fn UserPresenceUnavailableException::print_stack_trace(Self) -> Unit
+pub fn UserPresenceUnavailableException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn UserPresenceUnavailableException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn UserPresenceUnavailableException::static_class_name() -> Bytes?
+pub fn UserPresenceUnavailableException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn UserPresenceUnavailableException::tap(Self, (Self) -> Unit) -> Self
+pub fn UserPresenceUnavailableException::to_repr(Self) -> @debug.Repr
+pub fn UserPresenceUnavailableException::to_string(Self) -> String
+pub fn UserPresenceUnavailableException::to_string_(Self) -> String
+pub impl Eq for UserPresenceUnavailableException
+pub impl Hash for UserPresenceUnavailableException
+pub impl Show for UserPresenceUnavailableException
+pub impl @debug.Debug for UserPresenceUnavailableException
+pub impl IsUserPresenceUnavailableException for UserPresenceUnavailableException
+pub impl @JavaIo.IsSerializable for UserPresenceUnavailableException
+pub impl @JavaLang.IsException for UserPresenceUnavailableException
+pub impl @JavaLang.IsObject for UserPresenceUnavailableException
+pub impl @JavaLang.IsThrowable for UserPresenceUnavailableException
+pub impl @JavaSecurity.IsGeneralSecurityException for UserPresenceUnavailableException
+pub impl @JavaSecurity.IsInvalidKeyException for UserPresenceUnavailableException
+pub impl @JavaSecurity.IsKeyException for UserPresenceUnavailableException
+pub impl @JniRuntime.JavaObject for UserPresenceUnavailableException
+
+pub struct WrappedKeyEntry(@JniRuntime.JObject)
+pub fn WrappedKeyEntry::algorithm_parameter_spec(Self) -> @JavaSecuritySpec.AlgorithmParameterSpec? raise @JniRuntime.JniError
+pub fn WrappedKeyEntry::algorithm_parameter_spec_available() -> Bool
+pub fn WrappedKeyEntry::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WrappedKeyEntry::as_key_store_entry(Self) -> @JavaSecurity.KeyStore_Entry
+pub fn WrappedKeyEntry::as_object(Self) -> @JavaLang.Object
+pub fn WrappedKeyEntry::as_wrapped_key_entry(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WrappedKeyEntry::cast(T) -> Self?
+pub fn WrappedKeyEntry::equal(Self, Self) -> Bool
+pub fn WrappedKeyEntry::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WrappedKeyEntry::hash(Self) -> Int32
+pub fn WrappedKeyEntry::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaSecuritySpec.IsAlgorithmParameterSpec] WrappedKeyEntry::new(@JniRuntime.JByteArray, String, String, T) -> Self raise @JniRuntime.JniError
+pub fn WrappedKeyEntry::new_available() -> Bool
+pub fn WrappedKeyEntry::not_equal(Self, Self) -> Bool
+pub fn WrappedKeyEntry::output(Self, &Logger) -> Unit
+pub fn WrappedKeyEntry::static_class_name() -> Bytes?
+pub fn WrappedKeyEntry::tap(Self, (Self) -> Unit) -> Self
+pub fn WrappedKeyEntry::to_repr(Self) -> @debug.Repr
+pub fn WrappedKeyEntry::to_string(Self) -> String
+pub fn WrappedKeyEntry::transformation(Self) -> String? raise @JniRuntime.JniError
+pub fn WrappedKeyEntry::transformation_available() -> Bool
+pub fn WrappedKeyEntry::wrapped_key_bytes(Self) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn WrappedKeyEntry::wrapped_key_bytes_available() -> Bool
+pub fn WrappedKeyEntry::wrapping_key_alias(Self) -> String? raise @JniRuntime.JniError
+pub fn WrappedKeyEntry::wrapping_key_alias_available() -> Bool
+pub impl Eq for WrappedKeyEntry
+pub impl Hash for WrappedKeyEntry
+pub impl Show for WrappedKeyEntry
+pub impl @debug.Debug for WrappedKeyEntry
+pub impl IsWrappedKeyEntry for WrappedKeyEntry
+pub impl @JavaLang.IsObject for WrappedKeyEntry
+pub impl @JavaSecurity.IsKeyStore_Entry for WrappedKeyEntry
+pub impl @JniRuntime.JavaObject for WrappedKeyEntry
+
+// Type aliases
+
+// Traits
+pub(open) trait IsBackendBusyException {
+  fn as_backend_busy_exception(Self) -> BackendBusyException
+}
+
+pub(open) trait IsKeyExpiredException {
+  fn as_key_expired_exception(Self) -> KeyExpiredException
+}
+
+pub(open) trait IsKeyGenParameterSpec {
+  fn as_key_gen_parameter_spec(Self) -> KeyGenParameterSpec
+}
+
+pub(open) trait IsKeyGenParameterSpec_Builder {
+  fn as_key_gen_parameter_spec_builder(Self) -> KeyGenParameterSpec_Builder
+}
+
+pub(open) trait IsKeyInfo {
+  fn as_key_info(Self) -> KeyInfo
+}
+
+pub(open) trait IsKeyNotYetValidException {
+  fn as_key_not_yet_valid_exception(Self) -> KeyNotYetValidException
+}
+
+pub(open) trait IsKeyPermanentlyInvalidatedException {
+  fn as_key_permanently_invalidated_exception(Self) -> KeyPermanentlyInvalidatedException
+}
+
+pub(open) trait IsKeyProperties {
+  fn as_key_properties(Self) -> KeyProperties
+}
+
+pub(open) trait IsKeyProtection {
+  fn as_key_protection(Self) -> KeyProtection
+}
+
+pub(open) trait IsKeyProtection_Builder {
+  fn as_key_protection_builder(Self) -> KeyProtection_Builder
+}
+
+pub(open) trait IsSecureKeyImportUnavailableException {
+  fn as_secure_key_import_unavailable_exception(Self) -> SecureKeyImportUnavailableException
+}
+
+pub(open) trait IsStrongBoxUnavailableException {
+  fn as_strong_box_unavailable_exception(Self) -> StrongBoxUnavailableException
+}
+
+pub(open) trait IsUserNotAuthenticatedException {
+  fn as_user_not_authenticated_exception(Self) -> UserNotAuthenticatedException
+}
+
+pub(open) trait IsUserPresenceUnavailableException {
+  fn as_user_presence_unavailable_exception(Self) -> UserPresenceUnavailableException
+}
+
+pub(open) trait IsWrappedKeyEntry {
+  fn as_wrapped_key_entry(Self) -> WrappedKeyEntry
+}

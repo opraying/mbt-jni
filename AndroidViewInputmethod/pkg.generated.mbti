@@ -1,0 +1,2775 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidViewInputmethod"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentPm",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidIcuUtil",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidText",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/AndroidView",
+  "opraying/jni/AndroidWidgetInline",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const ConnectionlessHandwritingCallback_CONNECTIONLESS_HANDWRITING_ERROR_NO_TEXT_RECOGNIZED : Int32 = 0
+
+pub const ConnectionlessHandwritingCallback_CONNECTIONLESS_HANDWRITING_ERROR_OTHER : Int32 = 2
+
+pub const ConnectionlessHandwritingCallback_CONNECTIONLESS_HANDWRITING_ERROR_UNSUPPORTED : Int32 = 1
+
+pub const CursorAnchorInfo_FLAG_HAS_INVISIBLE_REGION : Int32 = 2
+
+pub const CursorAnchorInfo_FLAG_HAS_VISIBLE_REGION : Int32 = 1
+
+pub const CursorAnchorInfo_FLAG_IS_RTL : Int32 = 4
+
+pub const EditorInfo_IME_ACTION_DONE : Int32 = 6
+
+pub const EditorInfo_IME_ACTION_GO : Int32 = 2
+
+pub const EditorInfo_IME_ACTION_NEXT : Int32 = 5
+
+pub const EditorInfo_IME_ACTION_NONE : Int32 = 1
+
+pub const EditorInfo_IME_ACTION_PREVIOUS : Int32 = 7
+
+pub const EditorInfo_IME_ACTION_SEARCH : Int32 = 3
+
+pub const EditorInfo_IME_ACTION_SEND : Int32 = 4
+
+pub const EditorInfo_IME_ACTION_UNSPECIFIED : Int32 = 0
+
+pub const EditorInfo_IME_FLAG_FORCE_ASCII : Int32 = -2147483648
+
+pub const EditorInfo_IME_FLAG_NAVIGATE_NEXT : Int32 = 134217728
+
+pub const EditorInfo_IME_FLAG_NAVIGATE_PREVIOUS : Int32 = 67108864
+
+pub const EditorInfo_IME_FLAG_NO_ACCESSORY_ACTION : Int32 = 536870912
+
+pub const EditorInfo_IME_FLAG_NO_ENTER_ACTION : Int32 = 1073741824
+
+pub const EditorInfo_IME_FLAG_NO_EXTRACT_UI : Int32 = 268435456
+
+pub const EditorInfo_IME_FLAG_NO_FULLSCREEN : Int32 = 33554432
+
+pub const EditorInfo_IME_FLAG_NO_PERSONALIZED_LEARNING : Int32 = 16777216
+
+pub const EditorInfo_IME_MASK_ACTION : Int32 = 255
+
+pub const EditorInfo_IME_NULL : Int32 = 0
+
+pub const ExtractedText_FLAG_SELECTING : Int32 = 2
+
+pub const ExtractedText_FLAG_SINGLE_LINE : Int32 = 1
+
+pub const HandwritingGesture_GRANULARITY_CHARACTER : Int32 = 2
+
+pub const HandwritingGesture_GRANULARITY_WORD : Int32 = 1
+
+pub const InlineSuggestionInfo_SOURCE_AUTOFILL : String = "android:autofill"
+
+pub const InlineSuggestionInfo_SOURCE_PLATFORM : String = "android:platform"
+
+pub const InlineSuggestionInfo_TYPE_ACTION : String = "android:autofill:action"
+
+pub const InlineSuggestionInfo_TYPE_SUGGESTION : String = "android:autofill:suggestion"
+
+pub const InlineSuggestionsRequest_SUGGESTION_COUNT_UNLIMITED : Int32 = 2147483647
+
+pub const InputConnection_CURSOR_UPDATE_FILTER_CHARACTER_BOUNDS : Int32 = 8
+
+pub const InputConnection_CURSOR_UPDATE_FILTER_EDITOR_BOUNDS : Int32 = 4
+
+pub const InputConnection_CURSOR_UPDATE_FILTER_INSERTION_MARKER : Int32 = 16
+
+pub const InputConnection_CURSOR_UPDATE_FILTER_TEXT_APPEARANCE : Int32 = 64
+
+pub const InputConnection_CURSOR_UPDATE_FILTER_VISIBLE_LINE_BOUNDS : Int32 = 32
+
+pub const InputConnection_CURSOR_UPDATE_IMMEDIATE : Int32 = 1
+
+pub const InputConnection_CURSOR_UPDATE_MONITOR : Int32 = 2
+
+pub const InputConnection_GET_EXTRACTED_TEXT_MONITOR : Int32 = 1
+
+pub const InputConnection_GET_TEXT_WITH_STYLES : Int32 = 1
+
+pub const InputConnection_HANDWRITING_GESTURE_RESULT_CANCELLED : Int32 = 4
+
+pub const InputConnection_HANDWRITING_GESTURE_RESULT_FAILED : Int32 = 3
+
+pub const InputConnection_HANDWRITING_GESTURE_RESULT_FALLBACK : Int32 = 5
+
+pub const InputConnection_HANDWRITING_GESTURE_RESULT_SUCCESS : Int32 = 1
+
+pub const InputConnection_HANDWRITING_GESTURE_RESULT_UNKNOWN : Int32 = 0
+
+pub const InputConnection_HANDWRITING_GESTURE_RESULT_UNSUPPORTED : Int32 = 2
+
+pub const InputConnection_INPUT_CONTENT_GRANT_READ_URI_PERMISSION : Int32 = 1
+
+pub const InputMethodInfo_ACTION_STYLUS_HANDWRITING_SETTINGS : String = "android.view.inputmethod.action.STYLUS_HANDWRITING_SETTINGS"
+
+pub const InputMethodManager_HANDWRITING_DELEGATE_FLAG_HOME_DELEGATOR_ALLOWED : Int32 = 1
+
+pub const InputMethodManager_HIDE_IMPLICIT_ONLY : Int32 = 1
+
+pub const InputMethodManager_HIDE_NOT_ALWAYS : Int32 = 2
+
+pub const InputMethodManager_RESULT_HIDDEN : Int32 = 3
+
+pub const InputMethodManager_RESULT_SHOWN : Int32 = 2
+
+pub const InputMethodManager_RESULT_UNCHANGED_HIDDEN : Int32 = 1
+
+pub const InputMethodManager_RESULT_UNCHANGED_SHOWN : Int32 = 0
+
+pub const InputMethodManager_SHOW_FORCED : Int32 = 2
+
+pub const InputMethodManager_SHOW_IMPLICIT : Int32 = 1
+
+pub const InputMethod_SERVICE_INTERFACE : String = "android.view.InputMethod"
+
+pub const InputMethod_SERVICE_META_DATA : String = "android.view.im"
+
+pub const InputMethod_SHOW_EXPLICIT : Int32 = 1
+
+pub const InputMethod_SHOW_FORCED : Int32 = 2
+
+pub const TextBoundsInfoResult_CODE_CANCELLED : Int32 = 3
+
+pub const TextBoundsInfoResult_CODE_FAILED : Int32 = 2
+
+pub const TextBoundsInfoResult_CODE_SUCCESS : Int32 = 1
+
+pub const TextBoundsInfoResult_CODE_UNSUPPORTED : Int32 = 0
+
+pub const TextBoundsInfo_FLAG_CHARACTER_LINEFEED : Int32 = 2
+
+pub const TextBoundsInfo_FLAG_CHARACTER_PUNCTUATION : Int32 = 4
+
+pub const TextBoundsInfo_FLAG_CHARACTER_WHITESPACE : Int32 = 1
+
+pub const TextBoundsInfo_FLAG_LINE_IS_RTL : Int32 = 8
+
+// Errors
+
+// Types and methods
+pub struct BaseInputConnection(@JniRuntime.JObject)
+pub fn BaseInputConnection::as_base_input_connection(Self) -> Self
+pub fn BaseInputConnection::as_input_connection(Self) -> InputConnection
+pub fn BaseInputConnection::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BaseInputConnection::as_object(Self) -> @JavaLang.Object
+pub fn BaseInputConnection::begin_batch_edit(Self) -> Bool
+pub fn[T : @JniRuntime.JavaObject] BaseInputConnection::cast(T) -> Self?
+pub fn BaseInputConnection::clear_meta_key_states(Self, Int32) -> Bool
+pub fn BaseInputConnection::close_connection(Self) -> Unit
+pub fn[T : IsCompletionInfo] BaseInputConnection::commit_completion(Self, T) -> Bool
+pub fn[T0 : IsInputContentInfo, T2 : @AndroidOs.IsBundle] BaseInputConnection::commit_content(Self, T0, Int32, T2) -> Bool
+pub fn[T : IsCorrectionInfo] BaseInputConnection::commit_correction(Self, T) -> Bool
+pub fn[T : @JavaLang.ToCharSequence] BaseInputConnection::commit_text(Self, T, Int32) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T2 : IsTextAttribute] BaseInputConnection::commit_text_text_attribute(Self, T0, Int32, T2?) -> Bool raise @JniRuntime.JniError
+pub fn BaseInputConnection::delete_surrounding_text(Self, Int32, Int32) -> Bool
+pub fn BaseInputConnection::delete_surrounding_text_in_code_points(Self, Int32, Int32) -> Bool
+pub fn BaseInputConnection::editable(Self) -> @AndroidText.Editable?
+pub fn BaseInputConnection::end_batch_edit(Self) -> Bool
+pub fn BaseInputConnection::equal(Self, Self) -> Bool
+pub fn BaseInputConnection::finish_composing_text(Self) -> Bool
+pub fn BaseInputConnection::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidText.IsSpannable] BaseInputConnection::get_composing_span_end(T) -> Int32
+pub fn[T : @AndroidText.IsSpannable] BaseInputConnection::get_composing_span_start(T) -> Int32
+pub fn BaseInputConnection::get_cursor_caps_mode(Self, Int32) -> Int32
+pub fn[T : IsExtractedTextRequest] BaseInputConnection::get_extracted_text(Self, T, Int32) -> ExtractedText?
+pub fn BaseInputConnection::get_selected_text(Self, Int32) -> @JavaLang.CharSequence?
+pub fn BaseInputConnection::get_surrounding_text(Self, Int32, Int32, Int32) -> SurroundingText? raise @JniRuntime.JniError
+pub fn BaseInputConnection::get_surrounding_text_available() -> Bool
+pub fn BaseInputConnection::get_text_after_cursor(Self, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn BaseInputConnection::get_text_before_cursor(Self, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn BaseInputConnection::handler(Self) -> @AndroidOs.Handler?
+pub fn BaseInputConnection::hash(Self) -> Int32
+pub fn BaseInputConnection::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidView.IsView] BaseInputConnection::new(T, Bool) -> Self
+pub fn BaseInputConnection::not_equal(Self, Self) -> Bool
+pub fn BaseInputConnection::output(Self, &Logger) -> Unit
+pub fn BaseInputConnection::perform_context_menu_action(Self, Int32) -> Bool
+pub fn BaseInputConnection::perform_editor_action(Self, Int32) -> Bool
+pub fn[T0 : IsHandwritingGesture, T1 : @JavaUtilConcurrent.IsExecutor, T2 : @JavaUtilFunction.IsIntConsumer] BaseInputConnection::perform_handwriting_gesture(Self, T0, T1?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] BaseInputConnection::perform_private_command(Self, String, T) -> Bool
+pub fn BaseInputConnection::perform_spell_check(Self) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : IsPreviewableHandwritingGesture, T1 : @AndroidOs.IsCancellationSignal] BaseInputConnection::preview_handwriting_gesture(Self, T0, T1?) -> Bool raise @JniRuntime.JniError
+pub fn[T : @AndroidText.IsSpannable] BaseInputConnection::remove_composing_spans(T) -> Unit
+pub fn[T2 : @JavaLang.ToCharSequence, T4 : IsTextAttribute] BaseInputConnection::replace_text(Self, Int32, Int32, T2, Int32, T4?) -> Bool raise @JniRuntime.JniError
+pub fn BaseInputConnection::replace_text_available() -> Bool
+pub fn BaseInputConnection::report_fullscreen_mode(Self, Bool) -> Bool
+pub fn BaseInputConnection::request_cursor_updates(Self, Int32) -> Bool
+pub fn BaseInputConnection::request_cursor_updates_int(Self, Int32, Int32) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : @JavaUtilConcurrent.IsExecutor, T2 : @JavaUtilFunction.IsConsumer] BaseInputConnection::request_text_bounds_info(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsKeyEvent] BaseInputConnection::send_key_event(Self, T) -> Bool
+pub fn BaseInputConnection::set_composing_region(Self, Int32, Int32) -> Bool
+pub fn[T : IsTextAttribute] BaseInputConnection::set_composing_region_text_attribute(Self, Int32, Int32, T?) -> Bool raise @JniRuntime.JniError
+pub fn[T : @AndroidText.IsSpannable] BaseInputConnection::set_composing_spans(T) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] BaseInputConnection::set_composing_text(Self, T, Int32) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T2 : IsTextAttribute] BaseInputConnection::set_composing_text_text_attribute(Self, T0, Int32, T2?) -> Bool raise @JniRuntime.JniError
+pub fn BaseInputConnection::set_ime_consumes_input(Self, Bool) -> Bool raise @JniRuntime.JniError
+pub fn BaseInputConnection::set_selection(Self, Int32, Int32) -> Bool
+pub fn BaseInputConnection::static_class_name() -> Bytes?
+pub fn BaseInputConnection::take_snapshot(Self) -> TextSnapshot? raise @JniRuntime.JniError
+pub fn BaseInputConnection::take_snapshot_available() -> Bool
+pub fn BaseInputConnection::tap(Self, (Self) -> Unit) -> Self
+pub fn BaseInputConnection::to_repr(Self) -> @debug.Repr
+pub fn BaseInputConnection::to_string(Self) -> String
+pub impl Eq for BaseInputConnection
+pub impl Hash for BaseInputConnection
+pub impl Show for BaseInputConnection
+pub impl @debug.Debug for BaseInputConnection
+pub impl IsBaseInputConnection for BaseInputConnection
+pub impl IsInputConnection for BaseInputConnection
+pub impl @JavaLang.IsObject for BaseInputConnection
+pub impl @JniRuntime.JavaObject for BaseInputConnection
+
+pub struct CompletionInfo(@JniRuntime.JObject)
+pub fn CompletionInfo::as_completion_info(Self) -> Self
+pub fn CompletionInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CompletionInfo::as_object(Self) -> @JavaLang.Object
+pub fn CompletionInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] CompletionInfo::cast(T) -> Self?
+pub fn CompletionInfo::describe_contents(Self) -> Int32
+pub fn CompletionInfo::equal(Self, Self) -> Bool
+pub fn CompletionInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CompletionInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn CompletionInfo::hash(Self) -> Int32
+pub fn CompletionInfo::hash_combine(Self, Hasher) -> Unit
+pub fn CompletionInfo::id(Self) -> Int64
+pub fn CompletionInfo::label(Self) -> @JavaLang.CharSequence?
+pub fn[T : @JavaLang.ToCharSequence] CompletionInfo::new(Int64, Int32, T) -> Self
+pub fn[T2 : @JavaLang.ToCharSequence, T3 : @JavaLang.ToCharSequence] CompletionInfo::new_char_sequence(Int64, Int32, T2, T3) -> Self
+pub fn CompletionInfo::not_equal(Self, Self) -> Bool
+pub fn CompletionInfo::output(Self, &Logger) -> Unit
+pub fn CompletionInfo::position(Self) -> Int32
+pub fn CompletionInfo::static_class_name() -> Bytes?
+pub fn CompletionInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn CompletionInfo::text(Self) -> @JavaLang.CharSequence?
+pub fn CompletionInfo::to_repr(Self) -> @debug.Repr
+pub fn CompletionInfo::to_string(Self) -> String
+pub fn CompletionInfo::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] CompletionInfo::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for CompletionInfo
+pub impl Hash for CompletionInfo
+pub impl Show for CompletionInfo
+pub impl @debug.Debug for CompletionInfo
+pub impl @AndroidOs.IsParcelable for CompletionInfo
+pub impl IsCompletionInfo for CompletionInfo
+pub impl @JavaLang.IsObject for CompletionInfo
+pub impl @JniRuntime.JavaObject for CompletionInfo
+
+pub struct ConnectionlessHandwritingCallback(@JniRuntime.JObject)
+pub fn ConnectionlessHandwritingCallback::as_connectionless_handwriting_callback(Self) -> Self
+pub fn ConnectionlessHandwritingCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ConnectionlessHandwritingCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ConnectionlessHandwritingCallback::cast(T) -> Self?
+pub fn ConnectionlessHandwritingCallback::equal(Self, Self) -> Bool
+pub fn ConnectionlessHandwritingCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ConnectionlessHandwritingCallback::hash(Self) -> Int32
+pub fn ConnectionlessHandwritingCallback::hash_combine(Self, Hasher) -> Unit
+pub fn ConnectionlessHandwritingCallback::not_equal(Self, Self) -> Bool
+pub fn ConnectionlessHandwritingCallback::on_error(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ConnectionlessHandwritingCallback::on_error_available() -> Bool
+pub fn[T : @JavaLang.ToCharSequence] ConnectionlessHandwritingCallback::on_result(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ConnectionlessHandwritingCallback::on_result_available() -> Bool
+pub fn ConnectionlessHandwritingCallback::output(Self, &Logger) -> Unit
+pub fn ConnectionlessHandwritingCallback::static_class_name() -> Bytes?
+pub fn ConnectionlessHandwritingCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn ConnectionlessHandwritingCallback::to_repr(Self) -> @debug.Repr
+pub fn ConnectionlessHandwritingCallback::to_string(Self) -> String
+pub impl Eq for ConnectionlessHandwritingCallback
+pub impl Hash for ConnectionlessHandwritingCallback
+pub impl Show for ConnectionlessHandwritingCallback
+pub impl @debug.Debug for ConnectionlessHandwritingCallback
+pub impl IsConnectionlessHandwritingCallback for ConnectionlessHandwritingCallback
+pub impl @JavaLang.IsObject for ConnectionlessHandwritingCallback
+pub impl @JniRuntime.JavaObject for ConnectionlessHandwritingCallback
+
+pub struct CorrectionInfo(@JniRuntime.JObject)
+pub fn CorrectionInfo::as_correction_info(Self) -> Self
+pub fn CorrectionInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CorrectionInfo::as_object(Self) -> @JavaLang.Object
+pub fn CorrectionInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] CorrectionInfo::cast(T) -> Self?
+pub fn CorrectionInfo::describe_contents(Self) -> Int32
+pub fn CorrectionInfo::equal(Self, Self) -> Bool
+pub fn CorrectionInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CorrectionInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn CorrectionInfo::hash(Self) -> Int32
+pub fn CorrectionInfo::hash_combine(Self, Hasher) -> Unit
+pub fn[T1 : @JavaLang.ToCharSequence, T2 : @JavaLang.ToCharSequence] CorrectionInfo::new(Int32, T1, T2) -> Self
+pub fn CorrectionInfo::new_text(Self) -> @JavaLang.CharSequence?
+pub fn CorrectionInfo::not_equal(Self, Self) -> Bool
+pub fn CorrectionInfo::offset(Self) -> Int32
+pub fn CorrectionInfo::old_text(Self) -> @JavaLang.CharSequence?
+pub fn CorrectionInfo::output(Self, &Logger) -> Unit
+pub fn CorrectionInfo::static_class_name() -> Bytes?
+pub fn CorrectionInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn CorrectionInfo::to_repr(Self) -> @debug.Repr
+pub fn CorrectionInfo::to_string(Self) -> String
+pub fn CorrectionInfo::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] CorrectionInfo::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for CorrectionInfo
+pub impl Hash for CorrectionInfo
+pub impl Show for CorrectionInfo
+pub impl @debug.Debug for CorrectionInfo
+pub impl @AndroidOs.IsParcelable for CorrectionInfo
+pub impl IsCorrectionInfo for CorrectionInfo
+pub impl @JavaLang.IsObject for CorrectionInfo
+pub impl @JniRuntime.JavaObject for CorrectionInfo
+
+pub struct CursorAnchorInfo(@JniRuntime.JObject)
+pub fn CursorAnchorInfo::as_cursor_anchor_info(Self) -> Self
+pub fn CursorAnchorInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CursorAnchorInfo::as_object(Self) -> @JavaLang.Object
+pub fn CursorAnchorInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] CursorAnchorInfo::cast(T) -> Self?
+pub fn CursorAnchorInfo::composing_text(Self) -> @JavaLang.CharSequence?
+pub fn CursorAnchorInfo::composing_text_start(Self) -> Int32
+pub fn CursorAnchorInfo::describe_contents(Self) -> Int32
+pub fn CursorAnchorInfo::editor_bounds_info(Self) -> EditorBoundsInfo? raise @JniRuntime.JniError
+pub fn CursorAnchorInfo::editor_bounds_info_available() -> Bool
+pub fn CursorAnchorInfo::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] CursorAnchorInfo::equals(Self, T?) -> Bool
+pub fn CursorAnchorInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CursorAnchorInfo::get_character_bounds(Self, Int32) -> @AndroidGraphics.RectF?
+pub fn CursorAnchorInfo::get_character_bounds_flags(Self, Int32) -> Int32
+pub fn CursorAnchorInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn CursorAnchorInfo::hash(Self) -> Int32
+pub fn CursorAnchorInfo::hash_code(Self) -> Int32
+pub fn CursorAnchorInfo::hash_combine(Self, Hasher) -> Unit
+pub fn CursorAnchorInfo::insertion_marker_baseline(Self) -> Float
+pub fn CursorAnchorInfo::insertion_marker_bottom(Self) -> Float
+pub fn CursorAnchorInfo::insertion_marker_flags(Self) -> Int32
+pub fn CursorAnchorInfo::insertion_marker_horizontal(Self) -> Float
+pub fn CursorAnchorInfo::insertion_marker_top(Self) -> Float
+pub fn CursorAnchorInfo::matrix(Self) -> @AndroidGraphics.Matrix?
+pub fn[T : @AndroidOs.IsParcel] CursorAnchorInfo::new(T) -> Self
+pub fn CursorAnchorInfo::not_equal(Self, Self) -> Bool
+pub fn CursorAnchorInfo::output(Self, &Logger) -> Unit
+pub fn CursorAnchorInfo::selection_end(Self) -> Int32
+pub fn CursorAnchorInfo::selection_start(Self) -> Int32
+pub fn CursorAnchorInfo::static_class_name() -> Bytes?
+pub fn CursorAnchorInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn CursorAnchorInfo::text_appearance_info(Self) -> TextAppearanceInfo? raise @JniRuntime.JniError
+pub fn CursorAnchorInfo::text_appearance_info_available() -> Bool
+pub fn CursorAnchorInfo::to_repr(Self) -> @debug.Repr
+pub fn CursorAnchorInfo::to_string(Self) -> String
+pub fn CursorAnchorInfo::to_string_(Self) -> String?
+pub fn CursorAnchorInfo::visible_line_bounds(Self) -> @JavaUtil.List[@AndroidGraphics.RectF] raise @JniRuntime.JniError
+pub fn CursorAnchorInfo::visible_line_bounds_available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] CursorAnchorInfo::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for CursorAnchorInfo
+pub impl Hash for CursorAnchorInfo
+pub impl Show for CursorAnchorInfo
+pub impl @debug.Debug for CursorAnchorInfo
+pub impl @AndroidOs.IsParcelable for CursorAnchorInfo
+pub impl IsCursorAnchorInfo for CursorAnchorInfo
+pub impl @JavaLang.IsObject for CursorAnchorInfo
+pub impl @JniRuntime.JavaObject for CursorAnchorInfo
+
+pub struct CursorAnchorInfo_Builder(@JniRuntime.JObject)
+pub fn CursorAnchorInfo_Builder::add_character_bounds(Self, Int32, Float, Float, Float, Float, Int32) -> Self
+pub fn CursorAnchorInfo_Builder::add_visible_line_bounds(Self, Float, Float, Float, Float) -> Self raise @JniRuntime.JniError
+pub fn CursorAnchorInfo_Builder::add_visible_line_bounds_available() -> Bool
+pub fn CursorAnchorInfo_Builder::as_cursor_anchor_info_builder(Self) -> Self
+pub fn CursorAnchorInfo_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CursorAnchorInfo_Builder::as_object(Self) -> @JavaLang.Object
+pub fn CursorAnchorInfo_Builder::build(Self) -> CursorAnchorInfo?
+pub fn[T : @JniRuntime.JavaObject] CursorAnchorInfo_Builder::cast(T) -> Self?
+pub fn CursorAnchorInfo_Builder::clear_visible_line_bounds(Self) -> Self raise @JniRuntime.JniError
+pub fn CursorAnchorInfo_Builder::clear_visible_line_bounds_available() -> Bool
+pub fn CursorAnchorInfo_Builder::equal(Self, Self) -> Bool
+pub fn CursorAnchorInfo_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CursorAnchorInfo_Builder::hash(Self) -> Int32
+pub fn CursorAnchorInfo_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn CursorAnchorInfo_Builder::new() -> Self
+pub fn CursorAnchorInfo_Builder::not_equal(Self, Self) -> Bool
+pub fn CursorAnchorInfo_Builder::output(Self, &Logger) -> Unit
+pub fn CursorAnchorInfo_Builder::reset(Self) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] CursorAnchorInfo_Builder::set_composing_text(Self, Int32, T) -> Self
+pub fn[T : IsEditorBoundsInfo] CursorAnchorInfo_Builder::set_editor_bounds_info(Self, T?) -> Self raise @JniRuntime.JniError
+pub fn CursorAnchorInfo_Builder::set_editor_bounds_info_available() -> Bool
+pub fn CursorAnchorInfo_Builder::set_insertion_marker_location(Self, Float, Float, Float, Float, Int32) -> Self
+pub fn[T : @AndroidGraphics.IsMatrix] CursorAnchorInfo_Builder::set_matrix(Self, T) -> Self
+pub fn CursorAnchorInfo_Builder::set_selection_range(Self, Int32, Int32) -> Self
+pub fn[T : IsTextAppearanceInfo] CursorAnchorInfo_Builder::set_text_appearance_info(Self, T?) -> Self raise @JniRuntime.JniError
+pub fn CursorAnchorInfo_Builder::set_text_appearance_info_available() -> Bool
+pub fn CursorAnchorInfo_Builder::static_class_name() -> Bytes?
+pub fn CursorAnchorInfo_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn CursorAnchorInfo_Builder::to_repr(Self) -> @debug.Repr
+pub fn CursorAnchorInfo_Builder::to_string(Self) -> String
+pub impl Eq for CursorAnchorInfo_Builder
+pub impl Hash for CursorAnchorInfo_Builder
+pub impl Show for CursorAnchorInfo_Builder
+pub impl @debug.Debug for CursorAnchorInfo_Builder
+pub impl IsCursorAnchorInfo_Builder for CursorAnchorInfo_Builder
+pub impl @JavaLang.IsObject for CursorAnchorInfo_Builder
+pub impl @JniRuntime.JavaObject for CursorAnchorInfo_Builder
+
+pub struct DeleteGesture(@JniRuntime.JObject)
+pub fn DeleteGesture::as_delete_gesture(Self) -> Self
+pub fn DeleteGesture::as_handwriting_gesture(Self) -> HandwritingGesture
+pub fn DeleteGesture::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DeleteGesture::as_object(Self) -> @JavaLang.Object
+pub fn DeleteGesture::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn DeleteGesture::as_previewable_handwriting_gesture(Self) -> PreviewableHandwritingGesture
+pub fn[T : @JniRuntime.JavaObject] DeleteGesture::cast(T) -> Self?
+pub fn DeleteGesture::creator_available() -> Bool
+pub fn DeleteGesture::deletion_area(Self) -> @AndroidGraphics.RectF raise @JniRuntime.JniError
+pub fn DeleteGesture::deletion_area_available() -> Bool
+pub fn DeleteGesture::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn DeleteGesture::describe_contents_available() -> Bool
+pub fn DeleteGesture::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] DeleteGesture::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn DeleteGesture::equals_available() -> Bool
+pub fn DeleteGesture::fallback_text(Self) -> String? raise @JniRuntime.JniError
+pub fn DeleteGesture::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DeleteGesture::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn DeleteGesture::granularity(Self) -> Int32 raise @JniRuntime.JniError
+pub fn DeleteGesture::granularity_available() -> Bool
+pub fn DeleteGesture::hash(Self) -> Int32
+pub fn DeleteGesture::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn DeleteGesture::hash_code_available() -> Bool
+pub fn DeleteGesture::hash_combine(Self, Hasher) -> Unit
+pub fn DeleteGesture::not_equal(Self, Self) -> Bool
+pub fn DeleteGesture::output(Self, &Logger) -> Unit
+pub fn DeleteGesture::static_class_name() -> Bytes?
+pub fn DeleteGesture::tap(Self, (Self) -> Unit) -> Self
+pub fn DeleteGesture::to_repr(Self) -> @debug.Repr
+pub fn DeleteGesture::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] DeleteGesture::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn DeleteGesture::write_to_parcel_available() -> Bool
+pub impl Eq for DeleteGesture
+pub impl Hash for DeleteGesture
+pub impl Show for DeleteGesture
+pub impl @debug.Debug for DeleteGesture
+pub impl @AndroidOs.IsParcelable for DeleteGesture
+pub impl IsDeleteGesture for DeleteGesture
+pub impl IsHandwritingGesture for DeleteGesture
+pub impl IsPreviewableHandwritingGesture for DeleteGesture
+pub impl @JavaLang.IsObject for DeleteGesture
+pub impl @JniRuntime.JavaObject for DeleteGesture
+
+pub struct DeleteGesture_Builder(@JniRuntime.JObject)
+pub fn DeleteGesture_Builder::as_delete_gesture_builder(Self) -> Self
+pub fn DeleteGesture_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DeleteGesture_Builder::as_object(Self) -> @JavaLang.Object
+pub fn DeleteGesture_Builder::build(Self) -> DeleteGesture raise @JniRuntime.JniError
+pub fn DeleteGesture_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] DeleteGesture_Builder::cast(T) -> Self?
+pub fn DeleteGesture_Builder::equal(Self, Self) -> Bool
+pub fn DeleteGesture_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DeleteGesture_Builder::hash(Self) -> Int32
+pub fn DeleteGesture_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn DeleteGesture_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn DeleteGesture_Builder::new_available() -> Bool
+pub fn DeleteGesture_Builder::not_equal(Self, Self) -> Bool
+pub fn DeleteGesture_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidGraphics.IsRectF] DeleteGesture_Builder::set_deletion_area(Self, T) -> Self raise @JniRuntime.JniError
+pub fn DeleteGesture_Builder::set_deletion_area_available() -> Bool
+pub fn DeleteGesture_Builder::set_fallback_text(Self, String?) -> Self raise @JniRuntime.JniError
+pub fn DeleteGesture_Builder::set_fallback_text_available() -> Bool
+pub fn DeleteGesture_Builder::set_granularity(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn DeleteGesture_Builder::set_granularity_available() -> Bool
+pub fn DeleteGesture_Builder::static_class_name() -> Bytes?
+pub fn DeleteGesture_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn DeleteGesture_Builder::to_repr(Self) -> @debug.Repr
+pub fn DeleteGesture_Builder::to_string(Self) -> String
+pub impl Eq for DeleteGesture_Builder
+pub impl Hash for DeleteGesture_Builder
+pub impl Show for DeleteGesture_Builder
+pub impl @debug.Debug for DeleteGesture_Builder
+pub impl IsDeleteGesture_Builder for DeleteGesture_Builder
+pub impl @JavaLang.IsObject for DeleteGesture_Builder
+pub impl @JniRuntime.JavaObject for DeleteGesture_Builder
+
+pub struct DeleteRangeGesture(@JniRuntime.JObject)
+pub fn DeleteRangeGesture::as_delete_range_gesture(Self) -> Self
+pub fn DeleteRangeGesture::as_handwriting_gesture(Self) -> HandwritingGesture
+pub fn DeleteRangeGesture::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DeleteRangeGesture::as_object(Self) -> @JavaLang.Object
+pub fn DeleteRangeGesture::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn DeleteRangeGesture::as_previewable_handwriting_gesture(Self) -> PreviewableHandwritingGesture
+pub fn[T : @JniRuntime.JavaObject] DeleteRangeGesture::cast(T) -> Self?
+pub fn DeleteRangeGesture::creator_available() -> Bool
+pub fn DeleteRangeGesture::deletion_end_area(Self) -> @AndroidGraphics.RectF raise @JniRuntime.JniError
+pub fn DeleteRangeGesture::deletion_end_area_available() -> Bool
+pub fn DeleteRangeGesture::deletion_start_area(Self) -> @AndroidGraphics.RectF raise @JniRuntime.JniError
+pub fn DeleteRangeGesture::deletion_start_area_available() -> Bool
+pub fn DeleteRangeGesture::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn DeleteRangeGesture::describe_contents_available() -> Bool
+pub fn DeleteRangeGesture::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] DeleteRangeGesture::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn DeleteRangeGesture::equals_available() -> Bool
+pub fn DeleteRangeGesture::fallback_text(Self) -> String? raise @JniRuntime.JniError
+pub fn DeleteRangeGesture::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DeleteRangeGesture::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn DeleteRangeGesture::granularity(Self) -> Int32 raise @JniRuntime.JniError
+pub fn DeleteRangeGesture::granularity_available() -> Bool
+pub fn DeleteRangeGesture::hash(Self) -> Int32
+pub fn DeleteRangeGesture::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn DeleteRangeGesture::hash_code_available() -> Bool
+pub fn DeleteRangeGesture::hash_combine(Self, Hasher) -> Unit
+pub fn DeleteRangeGesture::not_equal(Self, Self) -> Bool
+pub fn DeleteRangeGesture::output(Self, &Logger) -> Unit
+pub fn DeleteRangeGesture::static_class_name() -> Bytes?
+pub fn DeleteRangeGesture::tap(Self, (Self) -> Unit) -> Self
+pub fn DeleteRangeGesture::to_repr(Self) -> @debug.Repr
+pub fn DeleteRangeGesture::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] DeleteRangeGesture::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn DeleteRangeGesture::write_to_parcel_available() -> Bool
+pub impl Eq for DeleteRangeGesture
+pub impl Hash for DeleteRangeGesture
+pub impl Show for DeleteRangeGesture
+pub impl @debug.Debug for DeleteRangeGesture
+pub impl @AndroidOs.IsParcelable for DeleteRangeGesture
+pub impl IsDeleteRangeGesture for DeleteRangeGesture
+pub impl IsHandwritingGesture for DeleteRangeGesture
+pub impl IsPreviewableHandwritingGesture for DeleteRangeGesture
+pub impl @JavaLang.IsObject for DeleteRangeGesture
+pub impl @JniRuntime.JavaObject for DeleteRangeGesture
+
+pub struct DeleteRangeGesture_Builder(@JniRuntime.JObject)
+pub fn DeleteRangeGesture_Builder::as_delete_range_gesture_builder(Self) -> Self
+pub fn DeleteRangeGesture_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DeleteRangeGesture_Builder::as_object(Self) -> @JavaLang.Object
+pub fn DeleteRangeGesture_Builder::build(Self) -> DeleteRangeGesture raise @JniRuntime.JniError
+pub fn DeleteRangeGesture_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] DeleteRangeGesture_Builder::cast(T) -> Self?
+pub fn DeleteRangeGesture_Builder::equal(Self, Self) -> Bool
+pub fn DeleteRangeGesture_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DeleteRangeGesture_Builder::hash(Self) -> Int32
+pub fn DeleteRangeGesture_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn DeleteRangeGesture_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn DeleteRangeGesture_Builder::new_available() -> Bool
+pub fn DeleteRangeGesture_Builder::not_equal(Self, Self) -> Bool
+pub fn DeleteRangeGesture_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidGraphics.IsRectF] DeleteRangeGesture_Builder::set_deletion_end_area(Self, T) -> Self raise @JniRuntime.JniError
+pub fn DeleteRangeGesture_Builder::set_deletion_end_area_available() -> Bool
+pub fn[T : @AndroidGraphics.IsRectF] DeleteRangeGesture_Builder::set_deletion_start_area(Self, T) -> Self raise @JniRuntime.JniError
+pub fn DeleteRangeGesture_Builder::set_deletion_start_area_available() -> Bool
+pub fn DeleteRangeGesture_Builder::set_fallback_text(Self, String?) -> Self raise @JniRuntime.JniError
+pub fn DeleteRangeGesture_Builder::set_fallback_text_available() -> Bool
+pub fn DeleteRangeGesture_Builder::set_granularity(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn DeleteRangeGesture_Builder::set_granularity_available() -> Bool
+pub fn DeleteRangeGesture_Builder::static_class_name() -> Bytes?
+pub fn DeleteRangeGesture_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn DeleteRangeGesture_Builder::to_repr(Self) -> @debug.Repr
+pub fn DeleteRangeGesture_Builder::to_string(Self) -> String
+pub impl Eq for DeleteRangeGesture_Builder
+pub impl Hash for DeleteRangeGesture_Builder
+pub impl Show for DeleteRangeGesture_Builder
+pub impl @debug.Debug for DeleteRangeGesture_Builder
+pub impl IsDeleteRangeGesture_Builder for DeleteRangeGesture_Builder
+pub impl @JavaLang.IsObject for DeleteRangeGesture_Builder
+pub impl @JniRuntime.JavaObject for DeleteRangeGesture_Builder
+
+pub struct EditorBoundsInfo(@JniRuntime.JObject)
+pub fn EditorBoundsInfo::as_editor_bounds_info(Self) -> Self
+pub fn EditorBoundsInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EditorBoundsInfo::as_object(Self) -> @JavaLang.Object
+pub fn EditorBoundsInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] EditorBoundsInfo::cast(T) -> Self?
+pub fn EditorBoundsInfo::creator_available() -> Bool
+pub fn EditorBoundsInfo::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn EditorBoundsInfo::describe_contents_available() -> Bool
+pub fn EditorBoundsInfo::editor_bounds(Self) -> @AndroidGraphics.RectF? raise @JniRuntime.JniError
+pub fn EditorBoundsInfo::editor_bounds_available() -> Bool
+pub fn EditorBoundsInfo::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] EditorBoundsInfo::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn EditorBoundsInfo::equals_available() -> Bool
+pub fn EditorBoundsInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EditorBoundsInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn EditorBoundsInfo::handwriting_bounds(Self) -> @AndroidGraphics.RectF? raise @JniRuntime.JniError
+pub fn EditorBoundsInfo::handwriting_bounds_available() -> Bool
+pub fn EditorBoundsInfo::hash(Self) -> Int32
+pub fn EditorBoundsInfo::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn EditorBoundsInfo::hash_code_available() -> Bool
+pub fn EditorBoundsInfo::hash_combine(Self, Hasher) -> Unit
+pub fn EditorBoundsInfo::not_equal(Self, Self) -> Bool
+pub fn EditorBoundsInfo::output(Self, &Logger) -> Unit
+pub fn EditorBoundsInfo::static_class_name() -> Bytes?
+pub fn EditorBoundsInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn EditorBoundsInfo::to_repr(Self) -> @debug.Repr
+pub fn EditorBoundsInfo::to_string(Self) -> String
+pub fn EditorBoundsInfo::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn EditorBoundsInfo::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] EditorBoundsInfo::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn EditorBoundsInfo::write_to_parcel_available() -> Bool
+pub impl Eq for EditorBoundsInfo
+pub impl Hash for EditorBoundsInfo
+pub impl Show for EditorBoundsInfo
+pub impl @debug.Debug for EditorBoundsInfo
+pub impl @AndroidOs.IsParcelable for EditorBoundsInfo
+pub impl IsEditorBoundsInfo for EditorBoundsInfo
+pub impl @JavaLang.IsObject for EditorBoundsInfo
+pub impl @JniRuntime.JavaObject for EditorBoundsInfo
+
+pub struct EditorBoundsInfo_Builder(@JniRuntime.JObject)
+pub fn EditorBoundsInfo_Builder::as_editor_bounds_info_builder(Self) -> Self
+pub fn EditorBoundsInfo_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EditorBoundsInfo_Builder::as_object(Self) -> @JavaLang.Object
+pub fn EditorBoundsInfo_Builder::build(Self) -> EditorBoundsInfo raise @JniRuntime.JniError
+pub fn EditorBoundsInfo_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] EditorBoundsInfo_Builder::cast(T) -> Self?
+pub fn EditorBoundsInfo_Builder::equal(Self, Self) -> Bool
+pub fn EditorBoundsInfo_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EditorBoundsInfo_Builder::hash(Self) -> Int32
+pub fn EditorBoundsInfo_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn EditorBoundsInfo_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn EditorBoundsInfo_Builder::new_available() -> Bool
+pub fn EditorBoundsInfo_Builder::not_equal(Self, Self) -> Bool
+pub fn EditorBoundsInfo_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidGraphics.IsRectF] EditorBoundsInfo_Builder::set_editor_bounds(Self, T?) -> Self raise @JniRuntime.JniError
+pub fn EditorBoundsInfo_Builder::set_editor_bounds_available() -> Bool
+pub fn[T : @AndroidGraphics.IsRectF] EditorBoundsInfo_Builder::set_handwriting_bounds(Self, T?) -> Self raise @JniRuntime.JniError
+pub fn EditorBoundsInfo_Builder::set_handwriting_bounds_available() -> Bool
+pub fn EditorBoundsInfo_Builder::static_class_name() -> Bytes?
+pub fn EditorBoundsInfo_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn EditorBoundsInfo_Builder::to_repr(Self) -> @debug.Repr
+pub fn EditorBoundsInfo_Builder::to_string(Self) -> String
+pub impl Eq for EditorBoundsInfo_Builder
+pub impl Hash for EditorBoundsInfo_Builder
+pub impl Show for EditorBoundsInfo_Builder
+pub impl @debug.Debug for EditorBoundsInfo_Builder
+pub impl IsEditorBoundsInfo_Builder for EditorBoundsInfo_Builder
+pub impl @JavaLang.IsObject for EditorBoundsInfo_Builder
+pub impl @JniRuntime.JavaObject for EditorBoundsInfo_Builder
+
+pub struct EditorInfo(@JniRuntime.JObject)
+pub fn EditorInfo::as_editor_info(Self) -> Self
+pub fn EditorInfo::as_input_type(Self) -> @AndroidText.InputType
+pub fn EditorInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EditorInfo::as_object(Self) -> @JavaLang.Object
+pub fn EditorInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] EditorInfo::cast(T) -> Self?
+pub fn EditorInfo::describe_contents(Self) -> Int32
+pub fn[T : @AndroidUtil.IsPrinter] EditorInfo::dump(Self, T, String) -> Unit
+pub fn EditorInfo::equal(Self, Self) -> Bool
+pub fn EditorInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EditorInfo::get_action_id(Self) -> Int32
+pub fn EditorInfo::get_action_label(Self) -> @JavaLang.CharSequence?
+pub fn EditorInfo::get_content_mime_types(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn EditorInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn EditorInfo::get_extras(Self) -> @AndroidOs.Bundle?
+pub fn EditorInfo::get_field_id(Self) -> Int32
+pub fn EditorInfo::get_field_name(Self) -> String?
+pub fn EditorInfo::get_hint_locales(Self) -> @AndroidOs.LocaleList?
+pub fn EditorInfo::get_hint_text(Self) -> @JavaLang.CharSequence?
+pub fn EditorInfo::get_ime_options(Self) -> Int32
+pub fn EditorInfo::get_initial_caps_mode(Self) -> Int32
+pub fn EditorInfo::get_initial_sel_end(Self) -> Int32
+pub fn EditorInfo::get_initial_sel_start(Self) -> Int32
+pub fn EditorInfo::get_initial_selected_text(Self, Int32) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn EditorInfo::get_initial_selected_text_available() -> Bool
+pub fn EditorInfo::get_initial_surrounding_text(Self, Int32, Int32, Int32) -> SurroundingText? raise @JniRuntime.JniError
+pub fn EditorInfo::get_initial_surrounding_text_available() -> Bool
+pub fn EditorInfo::get_initial_text_after_cursor(Self, Int32, Int32) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn EditorInfo::get_initial_text_after_cursor_available() -> Bool
+pub fn EditorInfo::get_initial_text_before_cursor(Self, Int32, Int32) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn EditorInfo::get_initial_text_before_cursor_available() -> Bool
+pub fn EditorInfo::get_input_type(Self) -> Int32
+pub fn EditorInfo::get_label(Self) -> @JavaLang.CharSequence?
+pub fn EditorInfo::get_package_name(Self) -> String?
+pub fn EditorInfo::get_private_ime_options(Self) -> String?
+pub fn EditorInfo::hash(Self) -> Int32
+pub fn EditorInfo::hash_combine(Self, Hasher) -> Unit
+pub fn EditorInfo::initial_tool_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn EditorInfo::initial_tool_type_available() -> Bool
+pub fn EditorInfo::is_stylus_handwriting_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn EditorInfo::is_stylus_handwriting_enabled_available() -> Bool
+pub fn EditorInfo::make_compatible(Self, Int32) -> Unit
+pub fn EditorInfo::new() -> Self
+pub fn EditorInfo::not_equal(Self, Self) -> Bool
+pub fn EditorInfo::output(Self, &Logger) -> Unit
+pub fn EditorInfo::set_action_id(Self, Int32) -> Unit
+pub fn EditorInfo::set_action_label(Self, String) -> Unit
+pub fn EditorInfo::set_content_mime_types(Self, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit
+pub fn EditorInfo::set_extras(Self, @AndroidOs.Bundle) -> Unit
+pub fn EditorInfo::set_field_id(Self, Int32) -> Unit
+pub fn EditorInfo::set_field_name(Self, String) -> Unit
+pub fn EditorInfo::set_hint_locales(Self, @AndroidOs.LocaleList?) -> Unit
+pub fn EditorInfo::set_hint_text(Self, String) -> Unit
+pub fn EditorInfo::set_ime_options(Self, Int32) -> Unit
+pub fn EditorInfo::set_initial_caps_mode(Self, Int32) -> Unit
+pub fn EditorInfo::set_initial_sel_end(Self, Int32) -> Unit
+pub fn EditorInfo::set_initial_sel_start(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] EditorInfo::set_initial_surrounding_sub_text(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn EditorInfo::set_initial_surrounding_sub_text_available() -> Bool
+pub fn[T : @JavaLang.ToCharSequence] EditorInfo::set_initial_surrounding_text(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn EditorInfo::set_initial_surrounding_text_available() -> Bool
+pub fn EditorInfo::set_initial_tool_type(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn EditorInfo::set_initial_tool_type_available() -> Bool
+pub fn EditorInfo::set_input_type(Self, Int32) -> Unit
+pub fn EditorInfo::set_label(Self, String) -> Unit
+pub fn EditorInfo::set_package_name(Self, String) -> Unit
+pub fn EditorInfo::set_private_ime_options(Self, String) -> Unit
+pub fn EditorInfo::set_stylus_handwriting_enabled(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn EditorInfo::set_stylus_handwriting_enabled_available() -> Bool
+pub fn[T : @JavaUtil.IsSet] EditorInfo::set_supported_handwriting_gesture_previews(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn EditorInfo::set_supported_handwriting_gesture_previews_available() -> Bool
+pub fn[T : @JavaUtil.IsList] EditorInfo::set_supported_handwriting_gestures(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn EditorInfo::set_supported_handwriting_gestures_available() -> Bool
+pub fn EditorInfo::static_class_name() -> Bytes?
+pub fn EditorInfo::supported_handwriting_gesture_previews(Self) -> @JavaUtil.Set[@JavaLang.Class[PreviewableHandwritingGesture]] raise @JniRuntime.JniError
+pub fn EditorInfo::supported_handwriting_gesture_previews_available() -> Bool
+pub fn EditorInfo::supported_handwriting_gestures(Self) -> @JavaUtil.List[@JavaLang.Class[HandwritingGesture]] raise @JniRuntime.JniError
+pub fn EditorInfo::supported_handwriting_gestures_available() -> Bool
+pub fn EditorInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn EditorInfo::to_repr(Self) -> @debug.Repr
+pub fn EditorInfo::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] EditorInfo::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for EditorInfo
+pub impl Hash for EditorInfo
+pub impl Show for EditorInfo
+pub impl @debug.Debug for EditorInfo
+pub impl @AndroidOs.IsParcelable for EditorInfo
+pub impl @AndroidText.IsInputType for EditorInfo
+pub impl IsEditorInfo for EditorInfo
+pub impl @JavaLang.IsObject for EditorInfo
+pub impl @JniRuntime.JavaObject for EditorInfo
+
+pub struct ExtractedText(@JniRuntime.JObject)
+pub fn ExtractedText::as_extracted_text(Self) -> Self
+pub fn ExtractedText::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExtractedText::as_object(Self) -> @JavaLang.Object
+pub fn ExtractedText::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] ExtractedText::cast(T) -> Self?
+pub fn ExtractedText::describe_contents(Self) -> Int32
+pub fn ExtractedText::equal(Self, Self) -> Bool
+pub fn ExtractedText::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExtractedText::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn ExtractedText::get_flags(Self) -> Int32
+pub fn ExtractedText::get_hint(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn ExtractedText::get_partial_end_offset(Self) -> Int32
+pub fn ExtractedText::get_partial_start_offset(Self) -> Int32
+pub fn ExtractedText::get_selection_end(Self) -> Int32
+pub fn ExtractedText::get_selection_start(Self) -> Int32
+pub fn ExtractedText::get_start_offset(Self) -> Int32
+pub fn ExtractedText::get_text(Self) -> @JavaLang.CharSequence?
+pub fn ExtractedText::hash(Self) -> Int32
+pub fn ExtractedText::hash_combine(Self, Hasher) -> Unit
+pub fn ExtractedText::hint_available() -> Bool
+pub fn ExtractedText::new() -> Self
+pub fn ExtractedText::not_equal(Self, Self) -> Bool
+pub fn ExtractedText::output(Self, &Logger) -> Unit
+pub fn ExtractedText::set_flags(Self, Int32) -> Unit
+pub fn ExtractedText::set_hint(Self, String) -> Unit raise @JniRuntime.JniError
+pub fn ExtractedText::set_partial_end_offset(Self, Int32) -> Unit
+pub fn ExtractedText::set_partial_start_offset(Self, Int32) -> Unit
+pub fn ExtractedText::set_selection_end(Self, Int32) -> Unit
+pub fn ExtractedText::set_selection_start(Self, Int32) -> Unit
+pub fn ExtractedText::set_start_offset(Self, Int32) -> Unit
+pub fn ExtractedText::set_text(Self, String) -> Unit
+pub fn ExtractedText::static_class_name() -> Bytes?
+pub fn ExtractedText::tap(Self, (Self) -> Unit) -> Self
+pub fn ExtractedText::to_repr(Self) -> @debug.Repr
+pub fn ExtractedText::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] ExtractedText::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for ExtractedText
+pub impl Hash for ExtractedText
+pub impl Show for ExtractedText
+pub impl @debug.Debug for ExtractedText
+pub impl @AndroidOs.IsParcelable for ExtractedText
+pub impl IsExtractedText for ExtractedText
+pub impl @JavaLang.IsObject for ExtractedText
+pub impl @JniRuntime.JavaObject for ExtractedText
+
+pub struct ExtractedTextRequest(@JniRuntime.JObject)
+pub fn ExtractedTextRequest::as_extracted_text_request(Self) -> Self
+pub fn ExtractedTextRequest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExtractedTextRequest::as_object(Self) -> @JavaLang.Object
+pub fn ExtractedTextRequest::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] ExtractedTextRequest::cast(T) -> Self?
+pub fn ExtractedTextRequest::describe_contents(Self) -> Int32
+pub fn ExtractedTextRequest::equal(Self, Self) -> Bool
+pub fn ExtractedTextRequest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExtractedTextRequest::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn ExtractedTextRequest::get_flags(Self) -> Int32
+pub fn ExtractedTextRequest::get_hint_max_chars(Self) -> Int32
+pub fn ExtractedTextRequest::get_hint_max_lines(Self) -> Int32
+pub fn ExtractedTextRequest::get_token(Self) -> Int32
+pub fn ExtractedTextRequest::hash(Self) -> Int32
+pub fn ExtractedTextRequest::hash_combine(Self, Hasher) -> Unit
+pub fn ExtractedTextRequest::new() -> Self
+pub fn ExtractedTextRequest::not_equal(Self, Self) -> Bool
+pub fn ExtractedTextRequest::output(Self, &Logger) -> Unit
+pub fn ExtractedTextRequest::set_flags(Self, Int32) -> Unit
+pub fn ExtractedTextRequest::set_hint_max_chars(Self, Int32) -> Unit
+pub fn ExtractedTextRequest::set_hint_max_lines(Self, Int32) -> Unit
+pub fn ExtractedTextRequest::set_token(Self, Int32) -> Unit
+pub fn ExtractedTextRequest::static_class_name() -> Bytes?
+pub fn ExtractedTextRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn ExtractedTextRequest::to_repr(Self) -> @debug.Repr
+pub fn ExtractedTextRequest::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] ExtractedTextRequest::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for ExtractedTextRequest
+pub impl Hash for ExtractedTextRequest
+pub impl Show for ExtractedTextRequest
+pub impl @debug.Debug for ExtractedTextRequest
+pub impl @AndroidOs.IsParcelable for ExtractedTextRequest
+pub impl IsExtractedTextRequest for ExtractedTextRequest
+pub impl @JavaLang.IsObject for ExtractedTextRequest
+pub impl @JniRuntime.JavaObject for ExtractedTextRequest
+
+pub struct HandwritingGesture(@JniRuntime.JObject)
+pub fn HandwritingGesture::as_handwriting_gesture(Self) -> Self
+pub fn HandwritingGesture::as_jobject(Self) -> @JniRuntime.JObject
+pub fn HandwritingGesture::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] HandwritingGesture::cast(T) -> Self?
+pub fn HandwritingGesture::equal(Self, Self) -> Bool
+pub fn HandwritingGesture::fallback_text(Self) -> String? raise @JniRuntime.JniError
+pub fn HandwritingGesture::fallback_text_available() -> Bool
+pub fn HandwritingGesture::from_jobject(@JniRuntime.JObject) -> Self
+pub fn HandwritingGesture::hash(Self) -> Int32
+pub fn HandwritingGesture::hash_combine(Self, Hasher) -> Unit
+pub fn HandwritingGesture::not_equal(Self, Self) -> Bool
+pub fn HandwritingGesture::output(Self, &Logger) -> Unit
+pub fn HandwritingGesture::static_class_name() -> Bytes?
+pub fn HandwritingGesture::tap(Self, (Self) -> Unit) -> Self
+pub fn HandwritingGesture::to_repr(Self) -> @debug.Repr
+pub fn HandwritingGesture::to_string(Self) -> String
+pub impl Eq for HandwritingGesture
+pub impl Hash for HandwritingGesture
+pub impl Show for HandwritingGesture
+pub impl @debug.Debug for HandwritingGesture
+pub impl IsHandwritingGesture for HandwritingGesture
+pub impl @JavaLang.IsObject for HandwritingGesture
+pub impl @JniRuntime.JavaObject for HandwritingGesture
+
+pub struct InlineSuggestion(@JniRuntime.JObject)
+pub fn InlineSuggestion::as_inline_suggestion(Self) -> Self
+pub fn InlineSuggestion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InlineSuggestion::as_object(Self) -> @JavaLang.Object
+pub fn InlineSuggestion::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] InlineSuggestion::cast(T) -> Self?
+pub fn InlineSuggestion::creator_available() -> Bool
+pub fn InlineSuggestion::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn InlineSuggestion::describe_contents_available() -> Bool
+pub fn InlineSuggestion::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] InlineSuggestion::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn InlineSuggestion::equals_available() -> Bool
+pub fn InlineSuggestion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InlineSuggestion::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn InlineSuggestion::hash(Self) -> Int32
+pub fn InlineSuggestion::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn InlineSuggestion::hash_code_available() -> Bool
+pub fn InlineSuggestion::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsSize, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @JavaUtilFunction.IsConsumer] InlineSuggestion::inflate(Self, T0, T1, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn InlineSuggestion::inflate_available() -> Bool
+pub fn InlineSuggestion::info(Self) -> InlineSuggestionInfo raise @JniRuntime.JniError
+pub fn InlineSuggestion::info_available() -> Bool
+pub fn InlineSuggestion::not_equal(Self, Self) -> Bool
+pub fn InlineSuggestion::output(Self, &Logger) -> Unit
+pub fn InlineSuggestion::static_class_name() -> Bytes?
+pub fn InlineSuggestion::tap(Self, (Self) -> Unit) -> Self
+pub fn InlineSuggestion::to_repr(Self) -> @debug.Repr
+pub fn InlineSuggestion::to_string(Self) -> String
+pub fn InlineSuggestion::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn InlineSuggestion::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] InlineSuggestion::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn InlineSuggestion::write_to_parcel_available() -> Bool
+pub impl Eq for InlineSuggestion
+pub impl Hash for InlineSuggestion
+pub impl Show for InlineSuggestion
+pub impl @debug.Debug for InlineSuggestion
+pub impl @AndroidOs.IsParcelable for InlineSuggestion
+pub impl IsInlineSuggestion for InlineSuggestion
+pub impl @JavaLang.IsObject for InlineSuggestion
+pub impl @JniRuntime.JavaObject for InlineSuggestion
+
+pub struct InlineSuggestionInfo(@JniRuntime.JObject)
+pub fn InlineSuggestionInfo::as_inline_suggestion_info(Self) -> Self
+pub fn InlineSuggestionInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InlineSuggestionInfo::as_object(Self) -> @JavaLang.Object
+pub fn InlineSuggestionInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn InlineSuggestionInfo::autofill_hints(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]? raise @JniRuntime.JniError
+pub fn InlineSuggestionInfo::autofill_hints_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] InlineSuggestionInfo::cast(T) -> Self?
+pub fn InlineSuggestionInfo::creator_available() -> Bool
+pub fn InlineSuggestionInfo::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn InlineSuggestionInfo::describe_contents_available() -> Bool
+pub fn InlineSuggestionInfo::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] InlineSuggestionInfo::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn InlineSuggestionInfo::equals_available() -> Bool
+pub fn InlineSuggestionInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InlineSuggestionInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn InlineSuggestionInfo::get_type(Self) -> String raise @JniRuntime.JniError
+pub fn InlineSuggestionInfo::get_type_available() -> Bool
+pub fn InlineSuggestionInfo::hash(Self) -> Int32
+pub fn InlineSuggestionInfo::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn InlineSuggestionInfo::hash_code_available() -> Bool
+pub fn InlineSuggestionInfo::hash_combine(Self, Hasher) -> Unit
+pub fn InlineSuggestionInfo::inline_presentation_spec(Self) -> @AndroidWidgetInline.InlinePresentationSpec raise @JniRuntime.JniError
+pub fn InlineSuggestionInfo::inline_presentation_spec_available() -> Bool
+pub fn InlineSuggestionInfo::is_pinned(Self) -> Bool raise @JniRuntime.JniError
+pub fn InlineSuggestionInfo::is_pinned_available() -> Bool
+pub fn InlineSuggestionInfo::not_equal(Self, Self) -> Bool
+pub fn InlineSuggestionInfo::output(Self, &Logger) -> Unit
+pub fn InlineSuggestionInfo::source(Self) -> String raise @JniRuntime.JniError
+pub fn InlineSuggestionInfo::source_available() -> Bool
+pub fn InlineSuggestionInfo::static_class_name() -> Bytes?
+pub fn InlineSuggestionInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn InlineSuggestionInfo::to_repr(Self) -> @debug.Repr
+pub fn InlineSuggestionInfo::to_string(Self) -> String
+pub fn InlineSuggestionInfo::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn InlineSuggestionInfo::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] InlineSuggestionInfo::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn InlineSuggestionInfo::write_to_parcel_available() -> Bool
+pub impl Eq for InlineSuggestionInfo
+pub impl Hash for InlineSuggestionInfo
+pub impl Show for InlineSuggestionInfo
+pub impl @debug.Debug for InlineSuggestionInfo
+pub impl @AndroidOs.IsParcelable for InlineSuggestionInfo
+pub impl IsInlineSuggestionInfo for InlineSuggestionInfo
+pub impl @JavaLang.IsObject for InlineSuggestionInfo
+pub impl @JniRuntime.JavaObject for InlineSuggestionInfo
+
+pub struct InlineSuggestionsRequest(@JniRuntime.JObject)
+pub fn InlineSuggestionsRequest::as_inline_suggestions_request(Self) -> Self
+pub fn InlineSuggestionsRequest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InlineSuggestionsRequest::as_object(Self) -> @JavaLang.Object
+pub fn InlineSuggestionsRequest::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] InlineSuggestionsRequest::cast(T) -> Self?
+pub fn InlineSuggestionsRequest::creator_available() -> Bool
+pub fn InlineSuggestionsRequest::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest::describe_contents_available() -> Bool
+pub fn InlineSuggestionsRequest::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] InlineSuggestionsRequest::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest::equals_available() -> Bool
+pub fn InlineSuggestionsRequest::extras(Self) -> @AndroidOs.Bundle raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest::extras_available() -> Bool
+pub fn InlineSuggestionsRequest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InlineSuggestionsRequest::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest::hash(Self) -> Int32
+pub fn InlineSuggestionsRequest::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest::hash_code_available() -> Bool
+pub fn InlineSuggestionsRequest::hash_combine(Self, Hasher) -> Unit
+pub fn InlineSuggestionsRequest::host_package_name(Self) -> String raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest::host_package_name_available() -> Bool
+pub fn InlineSuggestionsRequest::inline_presentation_specs(Self) -> @JavaUtil.List[@AndroidWidgetInline.InlinePresentationSpec] raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest::inline_presentation_specs_available() -> Bool
+pub fn InlineSuggestionsRequest::inline_tooltip_presentation_spec(Self) -> @AndroidWidgetInline.InlinePresentationSpec? raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest::inline_tooltip_presentation_spec_available() -> Bool
+pub fn InlineSuggestionsRequest::max_suggestion_count(Self) -> Int32 raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest::max_suggestion_count_available() -> Bool
+pub fn InlineSuggestionsRequest::not_equal(Self, Self) -> Bool
+pub fn InlineSuggestionsRequest::output(Self, &Logger) -> Unit
+pub fn InlineSuggestionsRequest::static_class_name() -> Bytes?
+pub fn InlineSuggestionsRequest::supported_locales(Self) -> @AndroidOs.LocaleList raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest::supported_locales_available() -> Bool
+pub fn InlineSuggestionsRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn InlineSuggestionsRequest::to_repr(Self) -> @debug.Repr
+pub fn InlineSuggestionsRequest::to_string(Self) -> String
+pub fn InlineSuggestionsRequest::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] InlineSuggestionsRequest::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest::write_to_parcel_available() -> Bool
+pub impl Eq for InlineSuggestionsRequest
+pub impl Hash for InlineSuggestionsRequest
+pub impl Show for InlineSuggestionsRequest
+pub impl @debug.Debug for InlineSuggestionsRequest
+pub impl @AndroidOs.IsParcelable for InlineSuggestionsRequest
+pub impl IsInlineSuggestionsRequest for InlineSuggestionsRequest
+pub impl @JavaLang.IsObject for InlineSuggestionsRequest
+pub impl @JniRuntime.JavaObject for InlineSuggestionsRequest
+
+pub struct InlineSuggestionsRequest_Builder(@JniRuntime.JObject)
+pub fn[T : @AndroidWidgetInline.IsInlinePresentationSpec] InlineSuggestionsRequest_Builder::add_inline_presentation_specs(Self, T) -> Self raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest_Builder::add_inline_presentation_specs_available() -> Bool
+pub fn InlineSuggestionsRequest_Builder::as_inline_suggestions_request_builder(Self) -> Self
+pub fn InlineSuggestionsRequest_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InlineSuggestionsRequest_Builder::as_object(Self) -> @JavaLang.Object
+pub fn InlineSuggestionsRequest_Builder::build(Self) -> InlineSuggestionsRequest raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] InlineSuggestionsRequest_Builder::cast(T) -> Self?
+pub fn InlineSuggestionsRequest_Builder::equal(Self, Self) -> Bool
+pub fn InlineSuggestionsRequest_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InlineSuggestionsRequest_Builder::hash(Self) -> Int32
+pub fn InlineSuggestionsRequest_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaUtil.IsList] InlineSuggestionsRequest_Builder::new(T) -> Self raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest_Builder::new_available() -> Bool
+pub fn InlineSuggestionsRequest_Builder::not_equal(Self, Self) -> Bool
+pub fn InlineSuggestionsRequest_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidOs.IsBundle] InlineSuggestionsRequest_Builder::set_extras(Self, T) -> Self raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest_Builder::set_extras_available() -> Bool
+pub fn[T : @JavaUtil.IsList] InlineSuggestionsRequest_Builder::set_inline_presentation_specs(Self, T) -> Self raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest_Builder::set_inline_presentation_specs_available() -> Bool
+pub fn[T : @AndroidWidgetInline.IsInlinePresentationSpec] InlineSuggestionsRequest_Builder::set_inline_tooltip_presentation_spec(Self, T) -> Self raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest_Builder::set_inline_tooltip_presentation_spec_available() -> Bool
+pub fn InlineSuggestionsRequest_Builder::set_max_suggestion_count(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest_Builder::set_max_suggestion_count_available() -> Bool
+pub fn[T : @AndroidOs.IsLocaleList] InlineSuggestionsRequest_Builder::set_supported_locales(Self, T) -> Self raise @JniRuntime.JniError
+pub fn InlineSuggestionsRequest_Builder::set_supported_locales_available() -> Bool
+pub fn InlineSuggestionsRequest_Builder::static_class_name() -> Bytes?
+pub fn InlineSuggestionsRequest_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn InlineSuggestionsRequest_Builder::to_repr(Self) -> @debug.Repr
+pub fn InlineSuggestionsRequest_Builder::to_string(Self) -> String
+pub impl Eq for InlineSuggestionsRequest_Builder
+pub impl Hash for InlineSuggestionsRequest_Builder
+pub impl Show for InlineSuggestionsRequest_Builder
+pub impl @debug.Debug for InlineSuggestionsRequest_Builder
+pub impl IsInlineSuggestionsRequest_Builder for InlineSuggestionsRequest_Builder
+pub impl @JavaLang.IsObject for InlineSuggestionsRequest_Builder
+pub impl @JniRuntime.JavaObject for InlineSuggestionsRequest_Builder
+
+pub struct InlineSuggestionsResponse(@JniRuntime.JObject)
+pub fn InlineSuggestionsResponse::as_inline_suggestions_response(Self) -> Self
+pub fn InlineSuggestionsResponse::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InlineSuggestionsResponse::as_object(Self) -> @JavaLang.Object
+pub fn InlineSuggestionsResponse::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] InlineSuggestionsResponse::cast(T) -> Self?
+pub fn InlineSuggestionsResponse::creator_available() -> Bool
+pub fn InlineSuggestionsResponse::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn InlineSuggestionsResponse::describe_contents_available() -> Bool
+pub fn InlineSuggestionsResponse::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] InlineSuggestionsResponse::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn InlineSuggestionsResponse::equals_available() -> Bool
+pub fn InlineSuggestionsResponse::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InlineSuggestionsResponse::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn InlineSuggestionsResponse::hash(Self) -> Int32
+pub fn InlineSuggestionsResponse::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn InlineSuggestionsResponse::hash_code_available() -> Bool
+pub fn InlineSuggestionsResponse::hash_combine(Self, Hasher) -> Unit
+pub fn InlineSuggestionsResponse::inline_suggestions(Self) -> @JavaUtil.List[InlineSuggestion] raise @JniRuntime.JniError
+pub fn InlineSuggestionsResponse::inline_suggestions_available() -> Bool
+pub fn InlineSuggestionsResponse::not_equal(Self, Self) -> Bool
+pub fn InlineSuggestionsResponse::output(Self, &Logger) -> Unit
+pub fn InlineSuggestionsResponse::static_class_name() -> Bytes?
+pub fn InlineSuggestionsResponse::tap(Self, (Self) -> Unit) -> Self
+pub fn InlineSuggestionsResponse::to_repr(Self) -> @debug.Repr
+pub fn InlineSuggestionsResponse::to_string(Self) -> String
+pub fn InlineSuggestionsResponse::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn InlineSuggestionsResponse::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] InlineSuggestionsResponse::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn InlineSuggestionsResponse::write_to_parcel_available() -> Bool
+pub impl Eq for InlineSuggestionsResponse
+pub impl Hash for InlineSuggestionsResponse
+pub impl Show for InlineSuggestionsResponse
+pub impl @debug.Debug for InlineSuggestionsResponse
+pub impl @AndroidOs.IsParcelable for InlineSuggestionsResponse
+pub impl IsInlineSuggestionsResponse for InlineSuggestionsResponse
+pub impl @JavaLang.IsObject for InlineSuggestionsResponse
+pub impl @JniRuntime.JavaObject for InlineSuggestionsResponse
+
+pub struct InputBinding(@JniRuntime.JObject)
+pub fn InputBinding::as_input_binding(Self) -> Self
+pub fn InputBinding::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputBinding::as_object(Self) -> @JavaLang.Object
+pub fn InputBinding::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] InputBinding::cast(T) -> Self?
+pub fn InputBinding::connection(Self) -> InputConnection?
+pub fn InputBinding::connection_token(Self) -> @AndroidOs.IBinder?
+pub fn InputBinding::describe_contents(Self) -> Int32
+pub fn InputBinding::equal(Self, Self) -> Bool
+pub fn InputBinding::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputBinding::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn InputBinding::hash(Self) -> Int32
+pub fn InputBinding::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsInputConnection, T1 : IsInputBinding] InputBinding::new(T0, T1) -> Self
+pub fn[T0 : IsInputConnection, T1 : @AndroidOs.IsIBinder] InputBinding::new_i_binder_int_int(T0, T1, Int32, Int32) -> Self
+pub fn InputBinding::not_equal(Self, Self) -> Bool
+pub fn InputBinding::output(Self, &Logger) -> Unit
+pub fn InputBinding::pid(Self) -> Int32
+pub fn InputBinding::static_class_name() -> Bytes?
+pub fn InputBinding::tap(Self, (Self) -> Unit) -> Self
+pub fn InputBinding::to_repr(Self) -> @debug.Repr
+pub fn InputBinding::to_string(Self) -> String
+pub fn InputBinding::to_string_(Self) -> String?
+pub fn InputBinding::uid(Self) -> Int32
+pub fn[T : @AndroidOs.IsParcel] InputBinding::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for InputBinding
+pub impl Hash for InputBinding
+pub impl Show for InputBinding
+pub impl @debug.Debug for InputBinding
+pub impl @AndroidOs.IsParcelable for InputBinding
+pub impl IsInputBinding for InputBinding
+pub impl @JavaLang.IsObject for InputBinding
+pub impl @JniRuntime.JavaObject for InputBinding
+
+pub struct InputConnection(@JniRuntime.JObject)
+pub fn InputConnection::as_input_connection(Self) -> Self
+pub fn InputConnection::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputConnection::as_object(Self) -> @JavaLang.Object
+pub fn InputConnection::begin_batch_edit(Self) -> Bool
+pub fn[T : @JniRuntime.JavaObject] InputConnection::cast(T) -> Self?
+pub fn InputConnection::clear_meta_key_states(Self, Int32) -> Bool
+pub fn InputConnection::close_connection(Self) -> Unit
+pub fn[T : IsCompletionInfo] InputConnection::commit_completion(Self, T) -> Bool
+pub fn[T0 : IsInputContentInfo, T2 : @AndroidOs.IsBundle] InputConnection::commit_content(Self, T0, Int32, T2?) -> Bool
+pub fn[T : IsCorrectionInfo] InputConnection::commit_correction(Self, T) -> Bool
+pub fn[T : @JavaLang.ToCharSequence] InputConnection::commit_text(Self, T, Int32) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T2 : IsTextAttribute] InputConnection::commit_text_text_attribute(Self, T0, Int32, T2?) -> Bool raise @JniRuntime.JniError
+pub fn InputConnection::commit_text_text_attribute_available() -> Bool
+pub fn InputConnection::delete_surrounding_text(Self, Int32, Int32) -> Bool
+pub fn InputConnection::delete_surrounding_text_in_code_points(Self, Int32, Int32) -> Bool
+pub fn InputConnection::end_batch_edit(Self) -> Bool
+pub fn InputConnection::equal(Self, Self) -> Bool
+pub fn InputConnection::finish_composing_text(Self) -> Bool
+pub fn InputConnection::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputConnection::get_cursor_caps_mode(Self, Int32) -> Int32
+pub fn[T : IsExtractedTextRequest] InputConnection::get_extracted_text(Self, T, Int32) -> ExtractedText?
+pub fn InputConnection::get_selected_text(Self, Int32) -> @JavaLang.CharSequence?
+pub fn InputConnection::get_surrounding_text(Self, Int32, Int32, Int32) -> SurroundingText? raise @JniRuntime.JniError
+pub fn InputConnection::get_surrounding_text_available() -> Bool
+pub fn InputConnection::get_text_after_cursor(Self, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn InputConnection::get_text_before_cursor(Self, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn InputConnection::handler(Self) -> @AndroidOs.Handler?
+pub fn InputConnection::hash(Self) -> Int32
+pub fn InputConnection::hash_combine(Self, Hasher) -> Unit
+pub fn InputConnection::not_equal(Self, Self) -> Bool
+pub fn InputConnection::output(Self, &Logger) -> Unit
+pub fn InputConnection::perform_context_menu_action(Self, Int32) -> Bool
+pub fn InputConnection::perform_editor_action(Self, Int32) -> Bool
+pub fn[T0 : IsHandwritingGesture, T1 : @JavaUtilConcurrent.IsExecutor, T2 : @JavaUtilFunction.IsIntConsumer] InputConnection::perform_handwriting_gesture(Self, T0, T1?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn InputConnection::perform_handwriting_gesture_available() -> Bool
+pub fn[T : @AndroidOs.IsBundle] InputConnection::perform_private_command(Self, String, T) -> Bool
+pub fn InputConnection::perform_spell_check(Self) -> Bool raise @JniRuntime.JniError
+pub fn InputConnection::perform_spell_check_available() -> Bool
+pub fn[T0 : IsPreviewableHandwritingGesture, T1 : @AndroidOs.IsCancellationSignal] InputConnection::preview_handwriting_gesture(Self, T0, T1?) -> Bool raise @JniRuntime.JniError
+pub fn InputConnection::preview_handwriting_gesture_available() -> Bool
+pub fn[T2 : @JavaLang.ToCharSequence, T4 : IsTextAttribute] InputConnection::replace_text(Self, Int32, Int32, T2, Int32, T4?) -> Bool raise @JniRuntime.JniError
+pub fn InputConnection::replace_text_available() -> Bool
+pub fn InputConnection::report_fullscreen_mode(Self, Bool) -> Bool
+pub fn InputConnection::request_cursor_updates(Self, Int32) -> Bool
+pub fn InputConnection::request_cursor_updates_int(Self, Int32, Int32) -> Bool raise @JniRuntime.JniError
+pub fn InputConnection::request_cursor_updates_int_available() -> Bool
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : @JavaUtilConcurrent.IsExecutor, T2 : @JavaUtilFunction.IsConsumer] InputConnection::request_text_bounds_info(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn InputConnection::request_text_bounds_info_available() -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] InputConnection::send_key_event(Self, T) -> Bool
+pub fn InputConnection::set_composing_region(Self, Int32, Int32) -> Bool
+pub fn[T : IsTextAttribute] InputConnection::set_composing_region_text_attribute(Self, Int32, Int32, T?) -> Bool raise @JniRuntime.JniError
+pub fn InputConnection::set_composing_region_text_attribute_available() -> Bool
+pub fn[T : @JavaLang.ToCharSequence] InputConnection::set_composing_text(Self, T, Int32) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T2 : IsTextAttribute] InputConnection::set_composing_text_text_attribute(Self, T0, Int32, T2?) -> Bool raise @JniRuntime.JniError
+pub fn InputConnection::set_composing_text_text_attribute_available() -> Bool
+pub fn InputConnection::set_ime_consumes_input(Self, Bool) -> Bool raise @JniRuntime.JniError
+pub fn InputConnection::set_ime_consumes_input_available() -> Bool
+pub fn InputConnection::set_selection(Self, Int32, Int32) -> Bool
+pub fn InputConnection::static_class_name() -> Bytes?
+pub fn InputConnection::take_snapshot(Self) -> TextSnapshot? raise @JniRuntime.JniError
+pub fn InputConnection::take_snapshot_available() -> Bool
+pub fn InputConnection::tap(Self, (Self) -> Unit) -> Self
+pub fn InputConnection::to_repr(Self) -> @debug.Repr
+pub fn InputConnection::to_string(Self) -> String
+pub impl Eq for InputConnection
+pub impl Hash for InputConnection
+pub impl Show for InputConnection
+pub impl @debug.Debug for InputConnection
+pub impl IsInputConnection for InputConnection
+pub impl @JavaLang.IsObject for InputConnection
+pub impl @JniRuntime.JavaObject for InputConnection
+
+pub struct InputConnectionWrapper(@JniRuntime.JObject)
+pub fn InputConnectionWrapper::as_input_connection(Self) -> InputConnection
+pub fn InputConnectionWrapper::as_input_connection_wrapper(Self) -> Self
+pub fn InputConnectionWrapper::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputConnectionWrapper::as_object(Self) -> @JavaLang.Object
+pub fn InputConnectionWrapper::begin_batch_edit(Self) -> Bool
+pub fn[T : @JniRuntime.JavaObject] InputConnectionWrapper::cast(T) -> Self?
+pub fn InputConnectionWrapper::clear_meta_key_states(Self, Int32) -> Bool
+pub fn InputConnectionWrapper::close_connection(Self) -> Unit
+pub fn[T : IsCompletionInfo] InputConnectionWrapper::commit_completion(Self, T) -> Bool
+pub fn[T0 : IsInputContentInfo, T2 : @AndroidOs.IsBundle] InputConnectionWrapper::commit_content(Self, T0, Int32, T2) -> Bool
+pub fn[T : IsCorrectionInfo] InputConnectionWrapper::commit_correction(Self, T) -> Bool
+pub fn[T : @JavaLang.ToCharSequence] InputConnectionWrapper::commit_text(Self, T, Int32) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T2 : IsTextAttribute] InputConnectionWrapper::commit_text_text_attribute(Self, T0, Int32, T2?) -> Bool raise @JniRuntime.JniError
+pub fn InputConnectionWrapper::commit_text_text_attribute_available() -> Bool
+pub fn InputConnectionWrapper::delete_surrounding_text(Self, Int32, Int32) -> Bool
+pub fn InputConnectionWrapper::delete_surrounding_text_in_code_points(Self, Int32, Int32) -> Bool
+pub fn InputConnectionWrapper::end_batch_edit(Self) -> Bool
+pub fn InputConnectionWrapper::equal(Self, Self) -> Bool
+pub fn InputConnectionWrapper::finish_composing_text(Self) -> Bool
+pub fn InputConnectionWrapper::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputConnectionWrapper::get_cursor_caps_mode(Self, Int32) -> Int32
+pub fn[T : IsExtractedTextRequest] InputConnectionWrapper::get_extracted_text(Self, T, Int32) -> ExtractedText?
+pub fn InputConnectionWrapper::get_selected_text(Self, Int32) -> @JavaLang.CharSequence?
+pub fn InputConnectionWrapper::get_surrounding_text(Self, Int32, Int32, Int32) -> SurroundingText? raise @JniRuntime.JniError
+pub fn InputConnectionWrapper::get_surrounding_text_available() -> Bool
+pub fn InputConnectionWrapper::get_text_after_cursor(Self, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn InputConnectionWrapper::get_text_before_cursor(Self, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn InputConnectionWrapper::handler(Self) -> @AndroidOs.Handler?
+pub fn InputConnectionWrapper::hash(Self) -> Int32
+pub fn InputConnectionWrapper::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsInputConnection] InputConnectionWrapper::new(T, Bool) -> Self
+pub fn InputConnectionWrapper::not_equal(Self, Self) -> Bool
+pub fn InputConnectionWrapper::output(Self, &Logger) -> Unit
+pub fn InputConnectionWrapper::perform_context_menu_action(Self, Int32) -> Bool
+pub fn InputConnectionWrapper::perform_editor_action(Self, Int32) -> Bool
+pub fn[T0 : IsHandwritingGesture, T1 : @JavaUtilConcurrent.IsExecutor, T2 : @JavaUtilFunction.IsIntConsumer] InputConnectionWrapper::perform_handwriting_gesture(Self, T0, T1?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn InputConnectionWrapper::perform_handwriting_gesture_available() -> Bool
+pub fn[T : @AndroidOs.IsBundle] InputConnectionWrapper::perform_private_command(Self, String, T) -> Bool
+pub fn InputConnectionWrapper::perform_spell_check(Self) -> Bool raise @JniRuntime.JniError
+pub fn InputConnectionWrapper::perform_spell_check_available() -> Bool
+pub fn[T0 : IsPreviewableHandwritingGesture, T1 : @AndroidOs.IsCancellationSignal] InputConnectionWrapper::preview_handwriting_gesture(Self, T0, T1?) -> Bool raise @JniRuntime.JniError
+pub fn InputConnectionWrapper::preview_handwriting_gesture_available() -> Bool
+pub fn[T2 : @JavaLang.ToCharSequence, T4 : IsTextAttribute] InputConnectionWrapper::replace_text(Self, Int32, Int32, T2, Int32, T4?) -> Bool raise @JniRuntime.JniError
+pub fn InputConnectionWrapper::replace_text_available() -> Bool
+pub fn InputConnectionWrapper::report_fullscreen_mode(Self, Bool) -> Bool
+pub fn InputConnectionWrapper::request_cursor_updates(Self, Int32) -> Bool
+pub fn InputConnectionWrapper::request_cursor_updates_int(Self, Int32, Int32) -> Bool raise @JniRuntime.JniError
+pub fn InputConnectionWrapper::request_cursor_updates_int_available() -> Bool
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : @JavaUtilConcurrent.IsExecutor, T2 : @JavaUtilFunction.IsConsumer] InputConnectionWrapper::request_text_bounds_info(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn InputConnectionWrapper::request_text_bounds_info_available() -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] InputConnectionWrapper::send_key_event(Self, T) -> Bool
+pub fn InputConnectionWrapper::set_composing_region(Self, Int32, Int32) -> Bool
+pub fn[T : IsTextAttribute] InputConnectionWrapper::set_composing_region_text_attribute(Self, Int32, Int32, T?) -> Bool raise @JniRuntime.JniError
+pub fn InputConnectionWrapper::set_composing_region_text_attribute_available() -> Bool
+pub fn[T : @JavaLang.ToCharSequence] InputConnectionWrapper::set_composing_text(Self, T, Int32) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T2 : IsTextAttribute] InputConnectionWrapper::set_composing_text_text_attribute(Self, T0, Int32, T2?) -> Bool raise @JniRuntime.JniError
+pub fn InputConnectionWrapper::set_composing_text_text_attribute_available() -> Bool
+pub fn InputConnectionWrapper::set_ime_consumes_input(Self, Bool) -> Bool raise @JniRuntime.JniError
+pub fn InputConnectionWrapper::set_ime_consumes_input_available() -> Bool
+pub fn InputConnectionWrapper::set_selection(Self, Int32, Int32) -> Bool
+pub fn[T : IsInputConnection] InputConnectionWrapper::set_target(Self, T) -> Unit
+pub fn InputConnectionWrapper::static_class_name() -> Bytes?
+pub fn InputConnectionWrapper::take_snapshot(Self) -> TextSnapshot? raise @JniRuntime.JniError
+pub fn InputConnectionWrapper::take_snapshot_available() -> Bool
+pub fn InputConnectionWrapper::tap(Self, (Self) -> Unit) -> Self
+pub fn InputConnectionWrapper::to_repr(Self) -> @debug.Repr
+pub fn InputConnectionWrapper::to_string(Self) -> String
+pub impl Eq for InputConnectionWrapper
+pub impl Hash for InputConnectionWrapper
+pub impl Show for InputConnectionWrapper
+pub impl @debug.Debug for InputConnectionWrapper
+pub impl IsInputConnection for InputConnectionWrapper
+pub impl IsInputConnectionWrapper for InputConnectionWrapper
+pub impl @JavaLang.IsObject for InputConnectionWrapper
+pub impl @JniRuntime.JavaObject for InputConnectionWrapper
+
+pub struct InputContentInfo(@JniRuntime.JObject)
+pub fn InputContentInfo::as_input_content_info(Self) -> Self
+pub fn InputContentInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputContentInfo::as_object(Self) -> @JavaLang.Object
+pub fn InputContentInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] InputContentInfo::cast(T) -> Self?
+pub fn InputContentInfo::content_uri(Self) -> @AndroidNet.Uri
+pub fn InputContentInfo::describe_contents(Self) -> Int32
+pub fn InputContentInfo::description(Self) -> @AndroidContent.ClipDescription
+pub fn InputContentInfo::equal(Self, Self) -> Bool
+pub fn InputContentInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputContentInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn InputContentInfo::hash(Self) -> Int32
+pub fn InputContentInfo::hash_combine(Self, Hasher) -> Unit
+pub fn InputContentInfo::link_uri(Self) -> @AndroidNet.Uri?
+pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidContent.IsClipDescription] InputContentInfo::new(T0, T1) -> Self
+pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidContent.IsClipDescription, T2 : @AndroidNet.IsUri] InputContentInfo::new_uri(T0, T1, T2?) -> Self
+pub fn InputContentInfo::not_equal(Self, Self) -> Bool
+pub fn InputContentInfo::output(Self, &Logger) -> Unit
+pub fn InputContentInfo::release_permission(Self) -> Unit
+pub fn InputContentInfo::request_permission(Self) -> Unit
+pub fn InputContentInfo::static_class_name() -> Bytes?
+pub fn InputContentInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn InputContentInfo::to_repr(Self) -> @debug.Repr
+pub fn InputContentInfo::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] InputContentInfo::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for InputContentInfo
+pub impl Hash for InputContentInfo
+pub impl Show for InputContentInfo
+pub impl @debug.Debug for InputContentInfo
+pub impl @AndroidOs.IsParcelable for InputContentInfo
+pub impl IsInputContentInfo for InputContentInfo
+pub impl @JavaLang.IsObject for InputContentInfo
+pub impl @JniRuntime.JavaObject for InputContentInfo
+
+pub struct InputMethod(@JniRuntime.JObject)
+pub fn InputMethod::as_input_method(Self) -> Self
+pub fn InputMethod::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputMethod::as_object(Self) -> @JavaLang.Object
+pub fn[T : @AndroidOs.IsIBinder] InputMethod::attach_token(Self, T) -> Unit
+pub fn[T : IsInputBinding] InputMethod::bind_input(Self, T) -> Unit
+pub fn[T : @JniRuntime.JavaObject] InputMethod::cast(T) -> Self?
+pub fn[T : IsInputMethodSubtype] InputMethod::change_input_method_subtype(Self, T) -> Unit
+pub fn[T : IsInputMethod_SessionCallback] InputMethod::create_session(Self, T) -> Unit
+pub fn InputMethod::equal(Self, Self) -> Bool
+pub fn InputMethod::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputMethod::hash(Self) -> Int32
+pub fn InputMethod::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidOs.IsResultReceiver] InputMethod::hide_soft_input(Self, Int32, T) -> Unit
+pub fn InputMethod::not_equal(Self, Self) -> Bool
+pub fn InputMethod::output(Self, &Logger) -> Unit
+pub fn[T0 : IsInputConnection, T1 : IsEditorInfo] InputMethod::restart_input(Self, T0, T1) -> Unit
+pub fn[T : IsInputMethodSession] InputMethod::revoke_session(Self, T) -> Unit
+pub fn[T : IsInputMethodSession] InputMethod::set_session_enabled(Self, T, Bool) -> Unit
+pub fn[T : @AndroidOs.IsResultReceiver] InputMethod::show_soft_input(Self, Int32, T) -> Unit
+pub fn[T0 : IsInputConnection, T1 : IsEditorInfo] InputMethod::start_input(Self, T0, T1) -> Unit
+pub fn InputMethod::static_class_name() -> Bytes?
+pub fn InputMethod::tap(Self, (Self) -> Unit) -> Self
+pub fn InputMethod::to_repr(Self) -> @debug.Repr
+pub fn InputMethod::to_string(Self) -> String
+pub fn InputMethod::unbind_input(Self) -> Unit
+pub impl Eq for InputMethod
+pub impl Hash for InputMethod
+pub impl Show for InputMethod
+pub impl @debug.Debug for InputMethod
+pub impl IsInputMethod for InputMethod
+pub impl @JavaLang.IsObject for InputMethod
+pub impl @JniRuntime.JavaObject for InputMethod
+
+pub struct InputMethodInfo(@JniRuntime.JObject)
+pub fn InputMethodInfo::as_input_method_info(Self) -> Self
+pub fn InputMethodInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputMethodInfo::as_object(Self) -> @JavaLang.Object
+pub fn InputMethodInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] InputMethodInfo::cast(T) -> Self?
+pub fn InputMethodInfo::component(Self) -> @AndroidContent.ComponentName?
+pub fn InputMethodInfo::config_changes(Self) -> Int32 raise @JniRuntime.JniError
+pub fn InputMethodInfo::config_changes_available() -> Bool
+pub fn InputMethodInfo::create_stylus_handwriting_settings_activity_intent(Self) -> @AndroidContent.Intent? raise @JniRuntime.JniError
+pub fn InputMethodInfo::create_stylus_handwriting_settings_activity_intent_available() -> Bool
+pub fn InputMethodInfo::describe_contents(Self) -> Int32
+pub fn[T : @AndroidUtil.IsPrinter] InputMethodInfo::dump(Self, T, String) -> Unit
+pub fn InputMethodInfo::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] InputMethodInfo::equals(Self, T?) -> Bool
+pub fn InputMethodInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputMethodInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn InputMethodInfo::get_is_default_resource_id(Self) -> Int32
+pub fn InputMethodInfo::get_subtype_at(Self, Int32) -> InputMethodSubtype?
+pub fn InputMethodInfo::hash(Self) -> Int32
+pub fn InputMethodInfo::hash_code(Self) -> Int32
+pub fn InputMethodInfo::hash_combine(Self, Hasher) -> Unit
+pub fn InputMethodInfo::id(Self) -> String?
+pub fn[T : @AndroidContentPm.IsPackageManager] InputMethodInfo::load_icon(Self, T) -> @AndroidGraphicsDrawable.Drawable?
+pub fn[T : @AndroidContentPm.IsPackageManager] InputMethodInfo::load_label(Self, T) -> @JavaLang.CharSequence?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContentPm.IsResolveInfo] InputMethodInfo::new(T0, T1) -> Self raise @JniRuntime.JniError
+pub fn[T : @JavaLang.ToCharSequence] InputMethodInfo::new_string_string_char_sequence_string(String, String, T, String) -> Self
+pub fn InputMethodInfo::not_equal(Self, Self) -> Bool
+pub fn InputMethodInfo::output(Self, &Logger) -> Unit
+pub fn InputMethodInfo::package_name(Self) -> String?
+pub fn InputMethodInfo::service_info(Self) -> @AndroidContentPm.ServiceInfo?
+pub fn InputMethodInfo::service_name(Self) -> String?
+pub fn InputMethodInfo::settings_activity(Self) -> String?
+pub fn InputMethodInfo::should_show_in_input_method_picker(Self) -> Bool raise @JniRuntime.JniError
+pub fn InputMethodInfo::should_show_in_input_method_picker_available() -> Bool
+pub fn InputMethodInfo::static_class_name() -> Bytes?
+pub fn InputMethodInfo::subtype_count(Self) -> Int32
+pub fn InputMethodInfo::supports_connectionless_stylus_handwriting(Self) -> Bool raise @JniRuntime.JniError
+pub fn InputMethodInfo::supports_connectionless_stylus_handwriting_available() -> Bool
+pub fn InputMethodInfo::supports_stylus_handwriting(Self) -> Bool raise @JniRuntime.JniError
+pub fn InputMethodInfo::supports_stylus_handwriting_available() -> Bool
+pub fn InputMethodInfo::suppresses_spell_checker(Self) -> Bool raise @JniRuntime.JniError
+pub fn InputMethodInfo::suppresses_spell_checker_available() -> Bool
+pub fn InputMethodInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn InputMethodInfo::to_repr(Self) -> @debug.Repr
+pub fn InputMethodInfo::to_string(Self) -> String
+pub fn InputMethodInfo::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] InputMethodInfo::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for InputMethodInfo
+pub impl Hash for InputMethodInfo
+pub impl Show for InputMethodInfo
+pub impl @debug.Debug for InputMethodInfo
+pub impl @AndroidOs.IsParcelable for InputMethodInfo
+pub impl IsInputMethodInfo for InputMethodInfo
+pub impl @JavaLang.IsObject for InputMethodInfo
+pub impl @JniRuntime.JavaObject for InputMethodInfo
+
+pub struct InputMethodManager(@JniRuntime.JObject)
+pub fn[T : @AndroidView.IsView] InputMethodManager::accept_stylus_handwriting_delegation(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn InputMethodManager::accept_stylus_handwriting_delegation_available() -> Bool
+pub fn[T : @AndroidView.IsView] InputMethodManager::accept_stylus_handwriting_delegation_string(Self, T, String) -> Bool raise @JniRuntime.JniError
+pub fn InputMethodManager::accept_stylus_handwriting_delegation_string_available() -> Bool
+pub fn[T0 : @AndroidView.IsView, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @JavaUtilFunction.IsConsumer] InputMethodManager::accept_stylus_handwriting_delegation_string_executor_consumer(Self, T0, String, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn InputMethodManager::accept_stylus_handwriting_delegation_string_executor_consumer_available() -> Bool
+pub fn[T0 : @AndroidView.IsView, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @JavaUtilFunction.IsConsumer] InputMethodManager::accept_stylus_handwriting_delegation_string_int_executor_consumer(Self, T0, String, Int32, T3, T4) -> Unit raise @JniRuntime.JniError
+pub fn InputMethodManager::accept_stylus_handwriting_delegation_string_int_executor_consumer_available() -> Bool
+pub fn InputMethodManager::as_input_method_manager(Self) -> Self
+pub fn InputMethodManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputMethodManager::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] InputMethodManager::cast(T) -> Self?
+pub fn InputMethodManager::current_input_method_info(Self) -> InputMethodInfo? raise @JniRuntime.JniError
+pub fn InputMethodManager::current_input_method_info_available() -> Bool
+pub fn InputMethodManager::current_input_method_subtype(Self) -> InputMethodSubtype?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsKeyEvent] InputMethodManager::dispatch_key_event_from_input_method(Self, T0?, T1) -> Unit
+pub fn[T : @AndroidView.IsView] InputMethodManager::display_completions(Self, T, @JniRuntime.JObjectArray[CompletionInfo]) -> Unit
+pub fn InputMethodManager::enabled_input_method_list(Self) -> @JavaUtil.List[InputMethodInfo]
+pub fn InputMethodManager::equal(Self, Self) -> Bool
+pub fn InputMethodManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsInputMethodInfo] InputMethodManager::get_enabled_input_method_subtype_list(Self, T?, Bool) -> @JavaUtil.List[InputMethodSubtype]
+pub fn InputMethodManager::hash(Self) -> Int32
+pub fn InputMethodManager::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidOs.IsIBinder] InputMethodManager::hide_soft_input_from_input_method(Self, T, Int32) -> Unit
+pub fn[T : @AndroidOs.IsIBinder] InputMethodManager::hide_soft_input_from_window(Self, T, Int32) -> Bool
+pub fn[T0 : @AndroidOs.IsIBinder, T2 : @AndroidOs.IsResultReceiver] InputMethodManager::hide_soft_input_from_window_result_receiver(Self, T0, Int32, T2) -> Bool
+pub fn[T : @AndroidOs.IsIBinder] InputMethodManager::hide_status_icon(Self, T) -> Unit
+pub fn InputMethodManager::input_method_list(Self) -> @JavaUtil.List[InputMethodInfo]
+pub fn[T : @AndroidView.IsView] InputMethodManager::invalidate_input(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn InputMethodManager::invalidate_input_available() -> Bool
+pub fn InputMethodManager::is_accepting_text(Self) -> Bool
+pub fn InputMethodManager::is_active(Self) -> Bool
+pub fn[T : @AndroidView.IsView] InputMethodManager::is_active_view(Self, T) -> Bool
+pub fn InputMethodManager::is_connectionless_stylus_handwriting_available(Self) -> Bool raise @JniRuntime.JniError
+pub fn InputMethodManager::is_connectionless_stylus_handwriting_available_available() -> Bool
+pub fn InputMethodManager::is_fullscreen_mode(Self) -> Bool
+pub fn InputMethodManager::is_input_method_suppressing_spell_checker(Self) -> Bool raise @JniRuntime.JniError
+pub fn InputMethodManager::is_input_method_suppressing_spell_checker_available() -> Bool
+pub fn InputMethodManager::is_stylus_handwriting_available(Self) -> Bool raise @JniRuntime.JniError
+pub fn InputMethodManager::is_stylus_handwriting_available_available() -> Bool
+pub fn[T : @AndroidView.IsView] InputMethodManager::is_watching_cursor(Self, T) -> Bool
+pub fn InputMethodManager::last_input_method_subtype(Self) -> InputMethodSubtype?
+pub fn InputMethodManager::not_equal(Self, Self) -> Bool
+pub fn InputMethodManager::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidView.IsView] InputMethodManager::prepare_stylus_handwriting_delegation(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn InputMethodManager::prepare_stylus_handwriting_delegation_available() -> Bool
+pub fn[T : @AndroidView.IsView] InputMethodManager::prepare_stylus_handwriting_delegation_string(Self, T, String) -> Unit raise @JniRuntime.JniError
+pub fn InputMethodManager::prepare_stylus_handwriting_delegation_string_available() -> Bool
+pub fn[T : @AndroidView.IsView] InputMethodManager::restart_input(Self, T) -> Unit
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidOs.IsBundle] InputMethodManager::send_app_private_command(Self, T0, String, T2) -> Unit
+pub fn InputMethodManager::set_additional_input_method_subtypes(Self, String, @JniRuntime.JObjectArray[InputMethodSubtype]) -> Unit
+pub fn[T : IsInputMethodSubtype] InputMethodManager::set_current_input_method_subtype(Self, T) -> Bool
+pub fn InputMethodManager::set_explicitly_enabled_input_method_subtypes(Self, String, @JniRuntime.JIntArray) -> Unit raise @JniRuntime.JniError
+pub fn InputMethodManager::set_explicitly_enabled_input_method_subtypes_available() -> Bool
+pub fn[T : @AndroidOs.IsIBinder] InputMethodManager::set_input_method(Self, T, String) -> Unit
+pub fn[T0 : @AndroidOs.IsIBinder, T2 : IsInputMethodSubtype] InputMethodManager::set_input_method_and_subtype(Self, T0, String, T2) -> Unit
+pub fn InputMethodManager::shortcut_input_methods_and_subtypes(Self) -> @JavaUtil.Map[InputMethodInfo, @JavaUtil.List[InputMethodSubtype]]?
+pub fn[T : @AndroidOs.IsIBinder] InputMethodManager::should_offer_switching_to_next_input_method(Self, T) -> Bool
+pub fn InputMethodManager::show_input_method_and_subtype_enabler(Self, String?) -> Unit
+pub fn InputMethodManager::show_input_method_picker(Self) -> Unit
+pub fn[T : @AndroidView.IsView] InputMethodManager::show_soft_input(Self, T, Int32) -> Bool
+pub fn[T : @AndroidOs.IsIBinder] InputMethodManager::show_soft_input_from_input_method(Self, T, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidOs.IsResultReceiver] InputMethodManager::show_soft_input_result_receiver(Self, T0, Int32, T2) -> Bool
+pub fn[T : @AndroidOs.IsIBinder] InputMethodManager::show_status_icon(Self, T, String, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : IsCursorAnchorInfo, T2 : @JavaUtilConcurrent.IsExecutor, T3 : IsConnectionlessHandwritingCallback] InputMethodManager::start_connectionless_stylus_handwriting(Self, T0, T1?, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn InputMethodManager::start_connectionless_stylus_handwriting_available() -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : IsCursorAnchorInfo, T2 : @JavaUtilConcurrent.IsExecutor, T3 : IsConnectionlessHandwritingCallback] InputMethodManager::start_connectionless_stylus_handwriting_for_delegation(Self, T0, T1?, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn InputMethodManager::start_connectionless_stylus_handwriting_for_delegation_available() -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : IsCursorAnchorInfo, T3 : @JavaUtilConcurrent.IsExecutor, T4 : IsConnectionlessHandwritingCallback] InputMethodManager::start_connectionless_stylus_handwriting_for_delegation_string_executor_connectionless_handwriting_callback(Self, T0, T1?, String, T3, T4) -> Unit raise @JniRuntime.JniError
+pub fn InputMethodManager::start_connectionless_stylus_handwriting_for_delegation_string_executor_connectionless_handwriting_callback_available() -> Bool
+pub fn[T : @AndroidView.IsView] InputMethodManager::start_stylus_handwriting(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn InputMethodManager::start_stylus_handwriting_available() -> Bool
+pub fn InputMethodManager::static_class_name() -> Bytes?
+pub fn[T : @AndroidOs.IsIBinder] InputMethodManager::switch_to_last_input_method(Self, T) -> Bool
+pub fn[T : @AndroidOs.IsIBinder] InputMethodManager::switch_to_next_input_method(Self, T, Bool) -> Bool
+pub fn InputMethodManager::tap(Self, (Self) -> Unit) -> Self
+pub fn InputMethodManager::to_repr(Self) -> @debug.Repr
+pub fn InputMethodManager::to_string(Self) -> String
+pub fn InputMethodManager::toggle_soft_input(Self, Int32, Int32) -> Unit
+pub fn[T : @AndroidOs.IsIBinder] InputMethodManager::toggle_soft_input_from_window(Self, T, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] InputMethodManager::update_cursor(Self, T, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : IsCursorAnchorInfo] InputMethodManager::update_cursor_anchor_info(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidView.IsView, T2 : IsExtractedText] InputMethodManager::update_extracted_text(Self, T0, Int32, T2) -> Unit
+pub fn[T : @AndroidView.IsView] InputMethodManager::update_selection(Self, T, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] InputMethodManager::view_clicked(Self, T) -> Unit
+pub impl Eq for InputMethodManager
+pub impl Hash for InputMethodManager
+pub impl Show for InputMethodManager
+pub impl @debug.Debug for InputMethodManager
+pub impl IsInputMethodManager for InputMethodManager
+pub impl @JavaLang.IsObject for InputMethodManager
+pub impl @JniRuntime.JavaObject for InputMethodManager
+
+pub struct InputMethodSession(@JniRuntime.JObject)
+pub fn[T : @AndroidOs.IsBundle] InputMethodSession::app_private_command(Self, String, T) -> Unit
+pub fn InputMethodSession::as_input_method_session(Self) -> Self
+pub fn InputMethodSession::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputMethodSession::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] InputMethodSession::cast(T) -> Self?
+pub fn[T1 : @AndroidView.IsMotionEvent, T2 : IsInputMethodSession_EventCallback] InputMethodSession::dispatch_generic_motion_event(Self, Int32, T1, T2) -> Unit
+pub fn[T1 : @AndroidView.IsKeyEvent, T2 : IsInputMethodSession_EventCallback] InputMethodSession::dispatch_key_event(Self, Int32, T1, T2) -> Unit
+pub fn[T1 : @AndroidView.IsMotionEvent, T2 : IsInputMethodSession_EventCallback] InputMethodSession::dispatch_trackball_event(Self, Int32, T1, T2) -> Unit
+pub fn InputMethodSession::display_completions(Self, @JniRuntime.JObjectArray[CompletionInfo]) -> Unit
+pub fn InputMethodSession::equal(Self, Self) -> Bool
+pub fn InputMethodSession::finish_input(Self) -> Unit
+pub fn InputMethodSession::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputMethodSession::hash(Self) -> Int32
+pub fn InputMethodSession::hash_combine(Self, Hasher) -> Unit
+pub fn InputMethodSession::not_equal(Self, Self) -> Bool
+pub fn InputMethodSession::output(Self, &Logger) -> Unit
+pub fn InputMethodSession::static_class_name() -> Bytes?
+pub fn InputMethodSession::tap(Self, (Self) -> Unit) -> Self
+pub fn InputMethodSession::to_repr(Self) -> @debug.Repr
+pub fn InputMethodSession::to_string(Self) -> String
+pub fn InputMethodSession::toggle_soft_input(Self, Int32, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] InputMethodSession::update_cursor(Self, T) -> Unit
+pub fn[T : IsCursorAnchorInfo] InputMethodSession::update_cursor_anchor_info(Self, T) -> Unit
+pub fn[T : IsExtractedText] InputMethodSession::update_extracted_text(Self, Int32, T) -> Unit
+pub fn InputMethodSession::update_selection(Self, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+pub fn InputMethodSession::view_clicked(Self, Bool) -> Unit
+pub impl Eq for InputMethodSession
+pub impl Hash for InputMethodSession
+pub impl Show for InputMethodSession
+pub impl @debug.Debug for InputMethodSession
+pub impl IsInputMethodSession for InputMethodSession
+pub impl @JavaLang.IsObject for InputMethodSession
+pub impl @JniRuntime.JavaObject for InputMethodSession
+
+pub struct InputMethodSession_EventCallback(@JniRuntime.JObject)
+pub fn InputMethodSession_EventCallback::as_input_method_session_event_callback(Self) -> Self
+pub fn InputMethodSession_EventCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputMethodSession_EventCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] InputMethodSession_EventCallback::cast(T) -> Self?
+pub fn InputMethodSession_EventCallback::equal(Self, Self) -> Bool
+pub fn InputMethodSession_EventCallback::finished_event(Self, Int32, Bool) -> Unit
+pub fn InputMethodSession_EventCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputMethodSession_EventCallback::hash(Self) -> Int32
+pub fn InputMethodSession_EventCallback::hash_combine(Self, Hasher) -> Unit
+pub fn InputMethodSession_EventCallback::implement((Int32, Bool) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn InputMethodSession_EventCallback::not_equal(Self, Self) -> Bool
+pub fn InputMethodSession_EventCallback::output(Self, &Logger) -> Unit
+pub fn InputMethodSession_EventCallback::static_class_name() -> Bytes?
+pub fn InputMethodSession_EventCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn InputMethodSession_EventCallback::to_repr(Self) -> @debug.Repr
+pub fn InputMethodSession_EventCallback::to_string(Self) -> String
+pub impl Eq for InputMethodSession_EventCallback
+pub impl Hash for InputMethodSession_EventCallback
+pub impl Show for InputMethodSession_EventCallback
+pub impl @debug.Debug for InputMethodSession_EventCallback
+pub impl IsInputMethodSession_EventCallback for InputMethodSession_EventCallback
+pub impl @JavaLang.IsObject for InputMethodSession_EventCallback
+pub impl @JniRuntime.JavaObject for InputMethodSession_EventCallback
+
+pub struct InputMethodSubtype(@JniRuntime.JObject)
+pub fn InputMethodSubtype::as_input_method_subtype(Self) -> Self
+pub fn InputMethodSubtype::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputMethodSubtype::as_object(Self) -> @JavaLang.Object
+pub fn InputMethodSubtype::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] InputMethodSubtype::cast(T) -> Self?
+pub fn InputMethodSubtype::contains_extra_value_key(Self, String) -> Bool
+pub fn InputMethodSubtype::describe_contents(Self) -> Int32
+pub fn InputMethodSubtype::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] InputMethodSubtype::equals(Self, T?) -> Bool
+pub fn InputMethodSubtype::extra_value(Self) -> String?
+pub fn InputMethodSubtype::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputMethodSubtype::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn[T0 : @AndroidContent.IsContext, T2 : @AndroidContentPm.IsApplicationInfo] InputMethodSubtype::get_display_name(Self, T0, String, T2) -> @JavaLang.CharSequence
+pub fn InputMethodSubtype::get_extra_value_of(Self, String) -> String?
+pub fn InputMethodSubtype::hash(Self) -> Int32
+pub fn InputMethodSubtype::hash_code(Self) -> Int32
+pub fn InputMethodSubtype::hash_combine(Self, Hasher) -> Unit
+pub fn InputMethodSubtype::icon_res_id(Self) -> Int32
+pub fn InputMethodSubtype::is_ascii_capable(Self) -> Bool
+pub fn InputMethodSubtype::is_auxiliary(Self) -> Bool
+pub fn InputMethodSubtype::language_tag(Self) -> String
+pub fn InputMethodSubtype::locale(Self) -> String
+pub fn InputMethodSubtype::mode(Self) -> String?
+pub fn InputMethodSubtype::name_override(Self) -> @JavaLang.CharSequence raise @JniRuntime.JniError
+pub fn InputMethodSubtype::name_override_available() -> Bool
+pub fn InputMethodSubtype::name_res_id(Self) -> Int32
+pub fn InputMethodSubtype::new(Int32, Int32, String, String, String, Bool, Bool) -> Self
+pub fn InputMethodSubtype::new_int(Int32, Int32, String, String, String, Bool, Bool, Int32) -> Self
+pub fn InputMethodSubtype::not_equal(Self, Self) -> Bool
+pub fn InputMethodSubtype::output(Self, &Logger) -> Unit
+pub fn InputMethodSubtype::overrides_implicitly_enabled_subtype(Self) -> Bool
+pub fn InputMethodSubtype::physical_keyboard_hint_language_tag(Self) -> @AndroidIcuUtil.ULocale? raise @JniRuntime.JniError
+pub fn InputMethodSubtype::physical_keyboard_hint_language_tag_available() -> Bool
+pub fn InputMethodSubtype::physical_keyboard_hint_layout_type(Self) -> String raise @JniRuntime.JniError
+pub fn InputMethodSubtype::physical_keyboard_hint_layout_type_available() -> Bool
+pub fn InputMethodSubtype::static_class_name() -> Bytes?
+pub fn InputMethodSubtype::tap(Self, (Self) -> Unit) -> Self
+pub fn InputMethodSubtype::to_repr(Self) -> @debug.Repr
+pub fn InputMethodSubtype::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] InputMethodSubtype::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for InputMethodSubtype
+pub impl Hash for InputMethodSubtype
+pub impl Show for InputMethodSubtype
+pub impl @debug.Debug for InputMethodSubtype
+pub impl @AndroidOs.IsParcelable for InputMethodSubtype
+pub impl IsInputMethodSubtype for InputMethodSubtype
+pub impl @JavaLang.IsObject for InputMethodSubtype
+pub impl @JniRuntime.JavaObject for InputMethodSubtype
+
+pub struct InputMethodSubtype_InputMethodSubtypeBuilder(@JniRuntime.JObject)
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::as_input_method_subtype_input_method_subtype_builder(Self) -> Self
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::as_object(Self) -> @JavaLang.Object
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::build(Self) -> InputMethodSubtype?
+pub fn[T : @JniRuntime.JavaObject] InputMethodSubtype_InputMethodSubtypeBuilder::cast(T) -> Self?
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::equal(Self, Self) -> Bool
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::hash(Self) -> Int32
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::new() -> Self
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::not_equal(Self, Self) -> Bool
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::output(Self, &Logger) -> Unit
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::set_is_ascii_capable(Self, Bool) -> Self
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::set_is_auxiliary(Self, Bool) -> Self
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::set_language_tag(Self, String) -> Self
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::set_overrides_implicitly_enabled_subtype(Self, Bool) -> Self
+pub fn[T : @AndroidIcuUtil.IsULocale] InputMethodSubtype_InputMethodSubtypeBuilder::set_physical_keyboard_hint(Self, T?, String) -> Self raise @JniRuntime.JniError
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::set_physical_keyboard_hint_available() -> Bool
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::set_subtype_extra_value(Self, String) -> Self
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::set_subtype_icon_res_id(Self, Int32) -> Self
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::set_subtype_id(Self, Int32) -> Self
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::set_subtype_locale(Self, String) -> Self
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::set_subtype_mode(Self, String) -> Self
+pub fn[T : @JavaLang.ToCharSequence] InputMethodSubtype_InputMethodSubtypeBuilder::set_subtype_name_override(Self, T) -> Self raise @JniRuntime.JniError
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::set_subtype_name_override_available() -> Bool
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::set_subtype_name_res_id(Self, Int32) -> Self
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::static_class_name() -> Bytes?
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::to_repr(Self) -> @debug.Repr
+pub fn InputMethodSubtype_InputMethodSubtypeBuilder::to_string(Self) -> String
+pub impl Eq for InputMethodSubtype_InputMethodSubtypeBuilder
+pub impl Hash for InputMethodSubtype_InputMethodSubtypeBuilder
+pub impl Show for InputMethodSubtype_InputMethodSubtypeBuilder
+pub impl @debug.Debug for InputMethodSubtype_InputMethodSubtypeBuilder
+pub impl IsInputMethodSubtype_InputMethodSubtypeBuilder for InputMethodSubtype_InputMethodSubtypeBuilder
+pub impl @JavaLang.IsObject for InputMethodSubtype_InputMethodSubtypeBuilder
+pub impl @JniRuntime.JavaObject for InputMethodSubtype_InputMethodSubtypeBuilder
+
+pub struct InputMethod_SessionCallback(@JniRuntime.JObject)
+pub fn InputMethod_SessionCallback::as_input_method_session_callback(Self) -> Self
+pub fn InputMethod_SessionCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputMethod_SessionCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] InputMethod_SessionCallback::cast(T) -> Self?
+pub fn InputMethod_SessionCallback::equal(Self, Self) -> Bool
+pub fn InputMethod_SessionCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputMethod_SessionCallback::hash(Self) -> Int32
+pub fn InputMethod_SessionCallback::hash_combine(Self, Hasher) -> Unit
+pub fn InputMethod_SessionCallback::implement((InputMethodSession?) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn InputMethod_SessionCallback::not_equal(Self, Self) -> Bool
+pub fn InputMethod_SessionCallback::output(Self, &Logger) -> Unit
+pub fn[T : IsInputMethodSession] InputMethod_SessionCallback::session_created(Self, T) -> Unit
+pub fn InputMethod_SessionCallback::static_class_name() -> Bytes?
+pub fn InputMethod_SessionCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn InputMethod_SessionCallback::to_repr(Self) -> @debug.Repr
+pub fn InputMethod_SessionCallback::to_string(Self) -> String
+pub impl Eq for InputMethod_SessionCallback
+pub impl Hash for InputMethod_SessionCallback
+pub impl Show for InputMethod_SessionCallback
+pub impl @debug.Debug for InputMethod_SessionCallback
+pub impl IsInputMethod_SessionCallback for InputMethod_SessionCallback
+pub impl @JavaLang.IsObject for InputMethod_SessionCallback
+pub impl @JniRuntime.JavaObject for InputMethod_SessionCallback
+
+pub struct InsertGesture(@JniRuntime.JObject)
+pub fn InsertGesture::as_handwriting_gesture(Self) -> HandwritingGesture
+pub fn InsertGesture::as_insert_gesture(Self) -> Self
+pub fn InsertGesture::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InsertGesture::as_object(Self) -> @JavaLang.Object
+pub fn InsertGesture::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] InsertGesture::cast(T) -> Self?
+pub fn InsertGesture::creator_available() -> Bool
+pub fn InsertGesture::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn InsertGesture::describe_contents_available() -> Bool
+pub fn InsertGesture::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] InsertGesture::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn InsertGesture::equals_available() -> Bool
+pub fn InsertGesture::fallback_text(Self) -> String? raise @JniRuntime.JniError
+pub fn InsertGesture::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InsertGesture::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn InsertGesture::hash(Self) -> Int32
+pub fn InsertGesture::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn InsertGesture::hash_code_available() -> Bool
+pub fn InsertGesture::hash_combine(Self, Hasher) -> Unit
+pub fn InsertGesture::insertion_point(Self) -> @AndroidGraphics.PointF raise @JniRuntime.JniError
+pub fn InsertGesture::insertion_point_available() -> Bool
+pub fn InsertGesture::not_equal(Self, Self) -> Bool
+pub fn InsertGesture::output(Self, &Logger) -> Unit
+pub fn InsertGesture::static_class_name() -> Bytes?
+pub fn InsertGesture::tap(Self, (Self) -> Unit) -> Self
+pub fn InsertGesture::text_to_insert(Self) -> String raise @JniRuntime.JniError
+pub fn InsertGesture::text_to_insert_available() -> Bool
+pub fn InsertGesture::to_repr(Self) -> @debug.Repr
+pub fn InsertGesture::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] InsertGesture::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn InsertGesture::write_to_parcel_available() -> Bool
+pub impl Eq for InsertGesture
+pub impl Hash for InsertGesture
+pub impl Show for InsertGesture
+pub impl @debug.Debug for InsertGesture
+pub impl @AndroidOs.IsParcelable for InsertGesture
+pub impl IsHandwritingGesture for InsertGesture
+pub impl IsInsertGesture for InsertGesture
+pub impl @JavaLang.IsObject for InsertGesture
+pub impl @JniRuntime.JavaObject for InsertGesture
+
+pub struct InsertGesture_Builder(@JniRuntime.JObject)
+pub fn InsertGesture_Builder::as_insert_gesture_builder(Self) -> Self
+pub fn InsertGesture_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InsertGesture_Builder::as_object(Self) -> @JavaLang.Object
+pub fn InsertGesture_Builder::build(Self) -> InsertGesture raise @JniRuntime.JniError
+pub fn InsertGesture_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] InsertGesture_Builder::cast(T) -> Self?
+pub fn InsertGesture_Builder::equal(Self, Self) -> Bool
+pub fn InsertGesture_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InsertGesture_Builder::hash(Self) -> Int32
+pub fn InsertGesture_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn InsertGesture_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn InsertGesture_Builder::new_available() -> Bool
+pub fn InsertGesture_Builder::not_equal(Self, Self) -> Bool
+pub fn InsertGesture_Builder::output(Self, &Logger) -> Unit
+pub fn InsertGesture_Builder::set_fallback_text(Self, String?) -> Self raise @JniRuntime.JniError
+pub fn InsertGesture_Builder::set_fallback_text_available() -> Bool
+pub fn[T : @AndroidGraphics.IsPointF] InsertGesture_Builder::set_insertion_point(Self, T) -> Self raise @JniRuntime.JniError
+pub fn InsertGesture_Builder::set_insertion_point_available() -> Bool
+pub fn InsertGesture_Builder::set_text_to_insert(Self, String) -> Self raise @JniRuntime.JniError
+pub fn InsertGesture_Builder::set_text_to_insert_available() -> Bool
+pub fn InsertGesture_Builder::static_class_name() -> Bytes?
+pub fn InsertGesture_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn InsertGesture_Builder::to_repr(Self) -> @debug.Repr
+pub fn InsertGesture_Builder::to_string(Self) -> String
+pub impl Eq for InsertGesture_Builder
+pub impl Hash for InsertGesture_Builder
+pub impl Show for InsertGesture_Builder
+pub impl @debug.Debug for InsertGesture_Builder
+pub impl IsInsertGesture_Builder for InsertGesture_Builder
+pub impl @JavaLang.IsObject for InsertGesture_Builder
+pub impl @JniRuntime.JavaObject for InsertGesture_Builder
+
+pub struct InsertModeGesture(@JniRuntime.JObject)
+pub fn InsertModeGesture::as_handwriting_gesture(Self) -> HandwritingGesture
+pub fn InsertModeGesture::as_insert_mode_gesture(Self) -> Self
+pub fn InsertModeGesture::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InsertModeGesture::as_object(Self) -> @JavaLang.Object
+pub fn InsertModeGesture::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn InsertModeGesture::cancellation_signal(Self) -> @AndroidOs.CancellationSignal raise @JniRuntime.JniError
+pub fn InsertModeGesture::cancellation_signal_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] InsertModeGesture::cast(T) -> Self?
+pub fn InsertModeGesture::creator_available() -> Bool
+pub fn InsertModeGesture::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn InsertModeGesture::describe_contents_available() -> Bool
+pub fn InsertModeGesture::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] InsertModeGesture::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn InsertModeGesture::equals_available() -> Bool
+pub fn InsertModeGesture::fallback_text(Self) -> String? raise @JniRuntime.JniError
+pub fn InsertModeGesture::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InsertModeGesture::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn InsertModeGesture::hash(Self) -> Int32
+pub fn InsertModeGesture::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn InsertModeGesture::hash_code_available() -> Bool
+pub fn InsertModeGesture::hash_combine(Self, Hasher) -> Unit
+pub fn InsertModeGesture::insertion_point(Self) -> @AndroidGraphics.PointF raise @JniRuntime.JniError
+pub fn InsertModeGesture::insertion_point_available() -> Bool
+pub fn InsertModeGesture::not_equal(Self, Self) -> Bool
+pub fn InsertModeGesture::output(Self, &Logger) -> Unit
+pub fn InsertModeGesture::static_class_name() -> Bytes?
+pub fn InsertModeGesture::tap(Self, (Self) -> Unit) -> Self
+pub fn InsertModeGesture::to_repr(Self) -> @debug.Repr
+pub fn InsertModeGesture::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] InsertModeGesture::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn InsertModeGesture::write_to_parcel_available() -> Bool
+pub impl Eq for InsertModeGesture
+pub impl Hash for InsertModeGesture
+pub impl Show for InsertModeGesture
+pub impl @debug.Debug for InsertModeGesture
+pub impl @AndroidOs.IsParcelable for InsertModeGesture
+pub impl IsHandwritingGesture for InsertModeGesture
+pub impl IsInsertModeGesture for InsertModeGesture
+pub impl @JavaLang.IsObject for InsertModeGesture
+pub impl @JniRuntime.JavaObject for InsertModeGesture
+
+pub struct InsertModeGesture_Builder(@JniRuntime.JObject)
+pub fn InsertModeGesture_Builder::as_insert_mode_gesture_builder(Self) -> Self
+pub fn InsertModeGesture_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InsertModeGesture_Builder::as_object(Self) -> @JavaLang.Object
+pub fn InsertModeGesture_Builder::build(Self) -> InsertModeGesture raise @JniRuntime.JniError
+pub fn InsertModeGesture_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] InsertModeGesture_Builder::cast(T) -> Self?
+pub fn InsertModeGesture_Builder::equal(Self, Self) -> Bool
+pub fn InsertModeGesture_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InsertModeGesture_Builder::hash(Self) -> Int32
+pub fn InsertModeGesture_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn InsertModeGesture_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn InsertModeGesture_Builder::new_available() -> Bool
+pub fn InsertModeGesture_Builder::not_equal(Self, Self) -> Bool
+pub fn InsertModeGesture_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidOs.IsCancellationSignal] InsertModeGesture_Builder::set_cancellation_signal(Self, T) -> Self raise @JniRuntime.JniError
+pub fn InsertModeGesture_Builder::set_cancellation_signal_available() -> Bool
+pub fn InsertModeGesture_Builder::set_fallback_text(Self, String?) -> Self raise @JniRuntime.JniError
+pub fn InsertModeGesture_Builder::set_fallback_text_available() -> Bool
+pub fn[T : @AndroidGraphics.IsPointF] InsertModeGesture_Builder::set_insertion_point(Self, T) -> Self raise @JniRuntime.JniError
+pub fn InsertModeGesture_Builder::set_insertion_point_available() -> Bool
+pub fn InsertModeGesture_Builder::static_class_name() -> Bytes?
+pub fn InsertModeGesture_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn InsertModeGesture_Builder::to_repr(Self) -> @debug.Repr
+pub fn InsertModeGesture_Builder::to_string(Self) -> String
+pub impl Eq for InsertModeGesture_Builder
+pub impl Hash for InsertModeGesture_Builder
+pub impl Show for InsertModeGesture_Builder
+pub impl @debug.Debug for InsertModeGesture_Builder
+pub impl IsInsertModeGesture_Builder for InsertModeGesture_Builder
+pub impl @JavaLang.IsObject for InsertModeGesture_Builder
+pub impl @JniRuntime.JavaObject for InsertModeGesture_Builder
+
+pub struct JoinOrSplitGesture(@JniRuntime.JObject)
+pub fn JoinOrSplitGesture::as_handwriting_gesture(Self) -> HandwritingGesture
+pub fn JoinOrSplitGesture::as_jobject(Self) -> @JniRuntime.JObject
+pub fn JoinOrSplitGesture::as_join_or_split_gesture(Self) -> Self
+pub fn JoinOrSplitGesture::as_object(Self) -> @JavaLang.Object
+pub fn JoinOrSplitGesture::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] JoinOrSplitGesture::cast(T) -> Self?
+pub fn JoinOrSplitGesture::creator_available() -> Bool
+pub fn JoinOrSplitGesture::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn JoinOrSplitGesture::describe_contents_available() -> Bool
+pub fn JoinOrSplitGesture::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] JoinOrSplitGesture::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn JoinOrSplitGesture::equals_available() -> Bool
+pub fn JoinOrSplitGesture::fallback_text(Self) -> String? raise @JniRuntime.JniError
+pub fn JoinOrSplitGesture::from_jobject(@JniRuntime.JObject) -> Self
+pub fn JoinOrSplitGesture::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn JoinOrSplitGesture::hash(Self) -> Int32
+pub fn JoinOrSplitGesture::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn JoinOrSplitGesture::hash_code_available() -> Bool
+pub fn JoinOrSplitGesture::hash_combine(Self, Hasher) -> Unit
+pub fn JoinOrSplitGesture::join_or_split_point(Self) -> @AndroidGraphics.PointF raise @JniRuntime.JniError
+pub fn JoinOrSplitGesture::join_or_split_point_available() -> Bool
+pub fn JoinOrSplitGesture::not_equal(Self, Self) -> Bool
+pub fn JoinOrSplitGesture::output(Self, &Logger) -> Unit
+pub fn JoinOrSplitGesture::static_class_name() -> Bytes?
+pub fn JoinOrSplitGesture::tap(Self, (Self) -> Unit) -> Self
+pub fn JoinOrSplitGesture::to_repr(Self) -> @debug.Repr
+pub fn JoinOrSplitGesture::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] JoinOrSplitGesture::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn JoinOrSplitGesture::write_to_parcel_available() -> Bool
+pub impl Eq for JoinOrSplitGesture
+pub impl Hash for JoinOrSplitGesture
+pub impl Show for JoinOrSplitGesture
+pub impl @debug.Debug for JoinOrSplitGesture
+pub impl @AndroidOs.IsParcelable for JoinOrSplitGesture
+pub impl IsHandwritingGesture for JoinOrSplitGesture
+pub impl IsJoinOrSplitGesture for JoinOrSplitGesture
+pub impl @JavaLang.IsObject for JoinOrSplitGesture
+pub impl @JniRuntime.JavaObject for JoinOrSplitGesture
+
+pub struct JoinOrSplitGesture_Builder(@JniRuntime.JObject)
+pub fn JoinOrSplitGesture_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn JoinOrSplitGesture_Builder::as_join_or_split_gesture_builder(Self) -> Self
+pub fn JoinOrSplitGesture_Builder::as_object(Self) -> @JavaLang.Object
+pub fn JoinOrSplitGesture_Builder::build(Self) -> JoinOrSplitGesture raise @JniRuntime.JniError
+pub fn JoinOrSplitGesture_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] JoinOrSplitGesture_Builder::cast(T) -> Self?
+pub fn JoinOrSplitGesture_Builder::equal(Self, Self) -> Bool
+pub fn JoinOrSplitGesture_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn JoinOrSplitGesture_Builder::hash(Self) -> Int32
+pub fn JoinOrSplitGesture_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn JoinOrSplitGesture_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn JoinOrSplitGesture_Builder::new_available() -> Bool
+pub fn JoinOrSplitGesture_Builder::not_equal(Self, Self) -> Bool
+pub fn JoinOrSplitGesture_Builder::output(Self, &Logger) -> Unit
+pub fn JoinOrSplitGesture_Builder::set_fallback_text(Self, String?) -> Self raise @JniRuntime.JniError
+pub fn JoinOrSplitGesture_Builder::set_fallback_text_available() -> Bool
+pub fn[T : @AndroidGraphics.IsPointF] JoinOrSplitGesture_Builder::set_join_or_split_point(Self, T) -> Self raise @JniRuntime.JniError
+pub fn JoinOrSplitGesture_Builder::set_join_or_split_point_available() -> Bool
+pub fn JoinOrSplitGesture_Builder::static_class_name() -> Bytes?
+pub fn JoinOrSplitGesture_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn JoinOrSplitGesture_Builder::to_repr(Self) -> @debug.Repr
+pub fn JoinOrSplitGesture_Builder::to_string(Self) -> String
+pub impl Eq for JoinOrSplitGesture_Builder
+pub impl Hash for JoinOrSplitGesture_Builder
+pub impl Show for JoinOrSplitGesture_Builder
+pub impl @debug.Debug for JoinOrSplitGesture_Builder
+pub impl IsJoinOrSplitGesture_Builder for JoinOrSplitGesture_Builder
+pub impl @JavaLang.IsObject for JoinOrSplitGesture_Builder
+pub impl @JniRuntime.JavaObject for JoinOrSplitGesture_Builder
+
+pub struct PreviewableHandwritingGesture(@JniRuntime.JObject)
+pub fn PreviewableHandwritingGesture::as_handwriting_gesture(Self) -> HandwritingGesture
+pub fn PreviewableHandwritingGesture::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PreviewableHandwritingGesture::as_object(Self) -> @JavaLang.Object
+pub fn PreviewableHandwritingGesture::as_previewable_handwriting_gesture(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PreviewableHandwritingGesture::cast(T) -> Self?
+pub fn PreviewableHandwritingGesture::equal(Self, Self) -> Bool
+pub fn PreviewableHandwritingGesture::fallback_text(Self) -> String? raise @JniRuntime.JniError
+pub fn PreviewableHandwritingGesture::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PreviewableHandwritingGesture::hash(Self) -> Int32
+pub fn PreviewableHandwritingGesture::hash_combine(Self, Hasher) -> Unit
+pub fn PreviewableHandwritingGesture::not_equal(Self, Self) -> Bool
+pub fn PreviewableHandwritingGesture::output(Self, &Logger) -> Unit
+pub fn PreviewableHandwritingGesture::static_class_name() -> Bytes?
+pub fn PreviewableHandwritingGesture::tap(Self, (Self) -> Unit) -> Self
+pub fn PreviewableHandwritingGesture::to_repr(Self) -> @debug.Repr
+pub fn PreviewableHandwritingGesture::to_string(Self) -> String
+pub impl Eq for PreviewableHandwritingGesture
+pub impl Hash for PreviewableHandwritingGesture
+pub impl Show for PreviewableHandwritingGesture
+pub impl @debug.Debug for PreviewableHandwritingGesture
+pub impl IsHandwritingGesture for PreviewableHandwritingGesture
+pub impl IsPreviewableHandwritingGesture for PreviewableHandwritingGesture
+pub impl @JavaLang.IsObject for PreviewableHandwritingGesture
+pub impl @JniRuntime.JavaObject for PreviewableHandwritingGesture
+
+pub struct RemoveSpaceGesture(@JniRuntime.JObject)
+pub fn RemoveSpaceGesture::as_handwriting_gesture(Self) -> HandwritingGesture
+pub fn RemoveSpaceGesture::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RemoveSpaceGesture::as_object(Self) -> @JavaLang.Object
+pub fn RemoveSpaceGesture::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn RemoveSpaceGesture::as_remove_space_gesture(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] RemoveSpaceGesture::cast(T) -> Self?
+pub fn RemoveSpaceGesture::creator_available() -> Bool
+pub fn RemoveSpaceGesture::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn RemoveSpaceGesture::describe_contents_available() -> Bool
+pub fn RemoveSpaceGesture::end_point(Self) -> @AndroidGraphics.PointF raise @JniRuntime.JniError
+pub fn RemoveSpaceGesture::end_point_available() -> Bool
+pub fn RemoveSpaceGesture::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] RemoveSpaceGesture::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn RemoveSpaceGesture::equals_available() -> Bool
+pub fn RemoveSpaceGesture::fallback_text(Self) -> String? raise @JniRuntime.JniError
+pub fn RemoveSpaceGesture::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RemoveSpaceGesture::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn RemoveSpaceGesture::hash(Self) -> Int32
+pub fn RemoveSpaceGesture::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn RemoveSpaceGesture::hash_code_available() -> Bool
+pub fn RemoveSpaceGesture::hash_combine(Self, Hasher) -> Unit
+pub fn RemoveSpaceGesture::not_equal(Self, Self) -> Bool
+pub fn RemoveSpaceGesture::output(Self, &Logger) -> Unit
+pub fn RemoveSpaceGesture::start_point(Self) -> @AndroidGraphics.PointF raise @JniRuntime.JniError
+pub fn RemoveSpaceGesture::start_point_available() -> Bool
+pub fn RemoveSpaceGesture::static_class_name() -> Bytes?
+pub fn RemoveSpaceGesture::tap(Self, (Self) -> Unit) -> Self
+pub fn RemoveSpaceGesture::to_repr(Self) -> @debug.Repr
+pub fn RemoveSpaceGesture::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] RemoveSpaceGesture::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn RemoveSpaceGesture::write_to_parcel_available() -> Bool
+pub impl Eq for RemoveSpaceGesture
+pub impl Hash for RemoveSpaceGesture
+pub impl Show for RemoveSpaceGesture
+pub impl @debug.Debug for RemoveSpaceGesture
+pub impl @AndroidOs.IsParcelable for RemoveSpaceGesture
+pub impl IsHandwritingGesture for RemoveSpaceGesture
+pub impl IsRemoveSpaceGesture for RemoveSpaceGesture
+pub impl @JavaLang.IsObject for RemoveSpaceGesture
+pub impl @JniRuntime.JavaObject for RemoveSpaceGesture
+
+pub struct RemoveSpaceGesture_Builder(@JniRuntime.JObject)
+pub fn RemoveSpaceGesture_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RemoveSpaceGesture_Builder::as_object(Self) -> @JavaLang.Object
+pub fn RemoveSpaceGesture_Builder::as_remove_space_gesture_builder(Self) -> Self
+pub fn RemoveSpaceGesture_Builder::build(Self) -> RemoveSpaceGesture raise @JniRuntime.JniError
+pub fn RemoveSpaceGesture_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] RemoveSpaceGesture_Builder::cast(T) -> Self?
+pub fn RemoveSpaceGesture_Builder::equal(Self, Self) -> Bool
+pub fn RemoveSpaceGesture_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RemoveSpaceGesture_Builder::hash(Self) -> Int32
+pub fn RemoveSpaceGesture_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn RemoveSpaceGesture_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn RemoveSpaceGesture_Builder::new_available() -> Bool
+pub fn RemoveSpaceGesture_Builder::not_equal(Self, Self) -> Bool
+pub fn RemoveSpaceGesture_Builder::output(Self, &Logger) -> Unit
+pub fn RemoveSpaceGesture_Builder::set_fallback_text(Self, String?) -> Self raise @JniRuntime.JniError
+pub fn RemoveSpaceGesture_Builder::set_fallback_text_available() -> Bool
+pub fn[T0 : @AndroidGraphics.IsPointF, T1 : @AndroidGraphics.IsPointF] RemoveSpaceGesture_Builder::set_points(Self, T0, T1) -> Self raise @JniRuntime.JniError
+pub fn RemoveSpaceGesture_Builder::set_points_available() -> Bool
+pub fn RemoveSpaceGesture_Builder::static_class_name() -> Bytes?
+pub fn RemoveSpaceGesture_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn RemoveSpaceGesture_Builder::to_repr(Self) -> @debug.Repr
+pub fn RemoveSpaceGesture_Builder::to_string(Self) -> String
+pub impl Eq for RemoveSpaceGesture_Builder
+pub impl Hash for RemoveSpaceGesture_Builder
+pub impl Show for RemoveSpaceGesture_Builder
+pub impl @debug.Debug for RemoveSpaceGesture_Builder
+pub impl IsRemoveSpaceGesture_Builder for RemoveSpaceGesture_Builder
+pub impl @JavaLang.IsObject for RemoveSpaceGesture_Builder
+pub impl @JniRuntime.JavaObject for RemoveSpaceGesture_Builder
+
+pub struct SelectGesture(@JniRuntime.JObject)
+pub fn SelectGesture::as_handwriting_gesture(Self) -> HandwritingGesture
+pub fn SelectGesture::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SelectGesture::as_object(Self) -> @JavaLang.Object
+pub fn SelectGesture::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn SelectGesture::as_previewable_handwriting_gesture(Self) -> PreviewableHandwritingGesture
+pub fn SelectGesture::as_select_gesture(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SelectGesture::cast(T) -> Self?
+pub fn SelectGesture::creator_available() -> Bool
+pub fn SelectGesture::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SelectGesture::describe_contents_available() -> Bool
+pub fn SelectGesture::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] SelectGesture::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn SelectGesture::equals_available() -> Bool
+pub fn SelectGesture::fallback_text(Self) -> String? raise @JniRuntime.JniError
+pub fn SelectGesture::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SelectGesture::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn SelectGesture::granularity(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SelectGesture::granularity_available() -> Bool
+pub fn SelectGesture::hash(Self) -> Int32
+pub fn SelectGesture::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SelectGesture::hash_code_available() -> Bool
+pub fn SelectGesture::hash_combine(Self, Hasher) -> Unit
+pub fn SelectGesture::not_equal(Self, Self) -> Bool
+pub fn SelectGesture::output(Self, &Logger) -> Unit
+pub fn SelectGesture::selection_area(Self) -> @AndroidGraphics.RectF raise @JniRuntime.JniError
+pub fn SelectGesture::selection_area_available() -> Bool
+pub fn SelectGesture::static_class_name() -> Bytes?
+pub fn SelectGesture::tap(Self, (Self) -> Unit) -> Self
+pub fn SelectGesture::to_repr(Self) -> @debug.Repr
+pub fn SelectGesture::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] SelectGesture::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SelectGesture::write_to_parcel_available() -> Bool
+pub impl Eq for SelectGesture
+pub impl Hash for SelectGesture
+pub impl Show for SelectGesture
+pub impl @debug.Debug for SelectGesture
+pub impl @AndroidOs.IsParcelable for SelectGesture
+pub impl IsHandwritingGesture for SelectGesture
+pub impl IsPreviewableHandwritingGesture for SelectGesture
+pub impl IsSelectGesture for SelectGesture
+pub impl @JavaLang.IsObject for SelectGesture
+pub impl @JniRuntime.JavaObject for SelectGesture
+
+pub struct SelectGesture_Builder(@JniRuntime.JObject)
+pub fn SelectGesture_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SelectGesture_Builder::as_object(Self) -> @JavaLang.Object
+pub fn SelectGesture_Builder::as_select_gesture_builder(Self) -> Self
+pub fn SelectGesture_Builder::build(Self) -> SelectGesture raise @JniRuntime.JniError
+pub fn SelectGesture_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] SelectGesture_Builder::cast(T) -> Self?
+pub fn SelectGesture_Builder::equal(Self, Self) -> Bool
+pub fn SelectGesture_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SelectGesture_Builder::hash(Self) -> Int32
+pub fn SelectGesture_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn SelectGesture_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn SelectGesture_Builder::new_available() -> Bool
+pub fn SelectGesture_Builder::not_equal(Self, Self) -> Bool
+pub fn SelectGesture_Builder::output(Self, &Logger) -> Unit
+pub fn SelectGesture_Builder::set_fallback_text(Self, String?) -> Self raise @JniRuntime.JniError
+pub fn SelectGesture_Builder::set_fallback_text_available() -> Bool
+pub fn SelectGesture_Builder::set_granularity(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn SelectGesture_Builder::set_granularity_available() -> Bool
+pub fn[T : @AndroidGraphics.IsRectF] SelectGesture_Builder::set_selection_area(Self, T) -> Self raise @JniRuntime.JniError
+pub fn SelectGesture_Builder::set_selection_area_available() -> Bool
+pub fn SelectGesture_Builder::static_class_name() -> Bytes?
+pub fn SelectGesture_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn SelectGesture_Builder::to_repr(Self) -> @debug.Repr
+pub fn SelectGesture_Builder::to_string(Self) -> String
+pub impl Eq for SelectGesture_Builder
+pub impl Hash for SelectGesture_Builder
+pub impl Show for SelectGesture_Builder
+pub impl @debug.Debug for SelectGesture_Builder
+pub impl IsSelectGesture_Builder for SelectGesture_Builder
+pub impl @JavaLang.IsObject for SelectGesture_Builder
+pub impl @JniRuntime.JavaObject for SelectGesture_Builder
+
+pub struct SelectRangeGesture(@JniRuntime.JObject)
+pub fn SelectRangeGesture::as_handwriting_gesture(Self) -> HandwritingGesture
+pub fn SelectRangeGesture::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SelectRangeGesture::as_object(Self) -> @JavaLang.Object
+pub fn SelectRangeGesture::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn SelectRangeGesture::as_previewable_handwriting_gesture(Self) -> PreviewableHandwritingGesture
+pub fn SelectRangeGesture::as_select_range_gesture(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SelectRangeGesture::cast(T) -> Self?
+pub fn SelectRangeGesture::creator_available() -> Bool
+pub fn SelectRangeGesture::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SelectRangeGesture::describe_contents_available() -> Bool
+pub fn SelectRangeGesture::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] SelectRangeGesture::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn SelectRangeGesture::equals_available() -> Bool
+pub fn SelectRangeGesture::fallback_text(Self) -> String? raise @JniRuntime.JniError
+pub fn SelectRangeGesture::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SelectRangeGesture::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn SelectRangeGesture::granularity(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SelectRangeGesture::granularity_available() -> Bool
+pub fn SelectRangeGesture::hash(Self) -> Int32
+pub fn SelectRangeGesture::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SelectRangeGesture::hash_code_available() -> Bool
+pub fn SelectRangeGesture::hash_combine(Self, Hasher) -> Unit
+pub fn SelectRangeGesture::not_equal(Self, Self) -> Bool
+pub fn SelectRangeGesture::output(Self, &Logger) -> Unit
+pub fn SelectRangeGesture::selection_end_area(Self) -> @AndroidGraphics.RectF raise @JniRuntime.JniError
+pub fn SelectRangeGesture::selection_end_area_available() -> Bool
+pub fn SelectRangeGesture::selection_start_area(Self) -> @AndroidGraphics.RectF raise @JniRuntime.JniError
+pub fn SelectRangeGesture::selection_start_area_available() -> Bool
+pub fn SelectRangeGesture::static_class_name() -> Bytes?
+pub fn SelectRangeGesture::tap(Self, (Self) -> Unit) -> Self
+pub fn SelectRangeGesture::to_repr(Self) -> @debug.Repr
+pub fn SelectRangeGesture::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] SelectRangeGesture::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SelectRangeGesture::write_to_parcel_available() -> Bool
+pub impl Eq for SelectRangeGesture
+pub impl Hash for SelectRangeGesture
+pub impl Show for SelectRangeGesture
+pub impl @debug.Debug for SelectRangeGesture
+pub impl @AndroidOs.IsParcelable for SelectRangeGesture
+pub impl IsHandwritingGesture for SelectRangeGesture
+pub impl IsPreviewableHandwritingGesture for SelectRangeGesture
+pub impl IsSelectRangeGesture for SelectRangeGesture
+pub impl @JavaLang.IsObject for SelectRangeGesture
+pub impl @JniRuntime.JavaObject for SelectRangeGesture
+
+pub struct SelectRangeGesture_Builder(@JniRuntime.JObject)
+pub fn SelectRangeGesture_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SelectRangeGesture_Builder::as_object(Self) -> @JavaLang.Object
+pub fn SelectRangeGesture_Builder::as_select_range_gesture_builder(Self) -> Self
+pub fn SelectRangeGesture_Builder::build(Self) -> SelectRangeGesture raise @JniRuntime.JniError
+pub fn SelectRangeGesture_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] SelectRangeGesture_Builder::cast(T) -> Self?
+pub fn SelectRangeGesture_Builder::equal(Self, Self) -> Bool
+pub fn SelectRangeGesture_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SelectRangeGesture_Builder::hash(Self) -> Int32
+pub fn SelectRangeGesture_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn SelectRangeGesture_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn SelectRangeGesture_Builder::new_available() -> Bool
+pub fn SelectRangeGesture_Builder::not_equal(Self, Self) -> Bool
+pub fn SelectRangeGesture_Builder::output(Self, &Logger) -> Unit
+pub fn SelectRangeGesture_Builder::set_fallback_text(Self, String?) -> Self raise @JniRuntime.JniError
+pub fn SelectRangeGesture_Builder::set_fallback_text_available() -> Bool
+pub fn SelectRangeGesture_Builder::set_granularity(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn SelectRangeGesture_Builder::set_granularity_available() -> Bool
+pub fn[T : @AndroidGraphics.IsRectF] SelectRangeGesture_Builder::set_selection_end_area(Self, T) -> Self raise @JniRuntime.JniError
+pub fn SelectRangeGesture_Builder::set_selection_end_area_available() -> Bool
+pub fn[T : @AndroidGraphics.IsRectF] SelectRangeGesture_Builder::set_selection_start_area(Self, T) -> Self raise @JniRuntime.JniError
+pub fn SelectRangeGesture_Builder::set_selection_start_area_available() -> Bool
+pub fn SelectRangeGesture_Builder::static_class_name() -> Bytes?
+pub fn SelectRangeGesture_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn SelectRangeGesture_Builder::to_repr(Self) -> @debug.Repr
+pub fn SelectRangeGesture_Builder::to_string(Self) -> String
+pub impl Eq for SelectRangeGesture_Builder
+pub impl Hash for SelectRangeGesture_Builder
+pub impl Show for SelectRangeGesture_Builder
+pub impl @debug.Debug for SelectRangeGesture_Builder
+pub impl IsSelectRangeGesture_Builder for SelectRangeGesture_Builder
+pub impl @JavaLang.IsObject for SelectRangeGesture_Builder
+pub impl @JniRuntime.JavaObject for SelectRangeGesture_Builder
+
+pub struct SurroundingText(@JniRuntime.JObject)
+pub fn SurroundingText::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SurroundingText::as_object(Self) -> @JavaLang.Object
+pub fn SurroundingText::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn SurroundingText::as_surrounding_text(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SurroundingText::cast(T) -> Self?
+pub fn SurroundingText::creator_available() -> Bool
+pub fn SurroundingText::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SurroundingText::describe_contents_available() -> Bool
+pub fn SurroundingText::equal(Self, Self) -> Bool
+pub fn SurroundingText::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SurroundingText::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn SurroundingText::hash(Self) -> Int32
+pub fn SurroundingText::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] SurroundingText::new(T, Int32, Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn SurroundingText::new_available() -> Bool
+pub fn SurroundingText::not_equal(Self, Self) -> Bool
+pub fn SurroundingText::offset(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SurroundingText::offset_available() -> Bool
+pub fn SurroundingText::output(Self, &Logger) -> Unit
+pub fn SurroundingText::selection_end(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SurroundingText::selection_end_available() -> Bool
+pub fn SurroundingText::selection_start(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SurroundingText::selection_start_available() -> Bool
+pub fn SurroundingText::static_class_name() -> Bytes?
+pub fn SurroundingText::tap(Self, (Self) -> Unit) -> Self
+pub fn SurroundingText::text(Self) -> @JavaLang.CharSequence raise @JniRuntime.JniError
+pub fn SurroundingText::text_available() -> Bool
+pub fn SurroundingText::to_repr(Self) -> @debug.Repr
+pub fn SurroundingText::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] SurroundingText::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SurroundingText::write_to_parcel_available() -> Bool
+pub impl Eq for SurroundingText
+pub impl Hash for SurroundingText
+pub impl Show for SurroundingText
+pub impl @debug.Debug for SurroundingText
+pub impl @AndroidOs.IsParcelable for SurroundingText
+pub impl IsSurroundingText for SurroundingText
+pub impl @JavaLang.IsObject for SurroundingText
+pub impl @JniRuntime.JavaObject for SurroundingText
+
+pub struct TextAppearanceInfo(@JniRuntime.JObject)
+pub fn TextAppearanceInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextAppearanceInfo::as_object(Self) -> @JavaLang.Object
+pub fn TextAppearanceInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn TextAppearanceInfo::as_text_appearance_info(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextAppearanceInfo::cast(T) -> Self?
+pub fn TextAppearanceInfo::creator_available() -> Bool
+pub fn TextAppearanceInfo::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::describe_contents_available() -> Bool
+pub fn TextAppearanceInfo::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] TextAppearanceInfo::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::equals_available() -> Bool
+pub fn TextAppearanceInfo::font_feature_settings(Self) -> String? raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::font_feature_settings_available() -> Bool
+pub fn TextAppearanceInfo::font_variation_settings(Self) -> String? raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::font_variation_settings_available() -> Bool
+pub fn TextAppearanceInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextAppearanceInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::hash(Self) -> Int32
+pub fn TextAppearanceInfo::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::hash_code_available() -> Bool
+pub fn TextAppearanceInfo::hash_combine(Self, Hasher) -> Unit
+pub fn TextAppearanceInfo::highlight_text_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::highlight_text_color_available() -> Bool
+pub fn TextAppearanceInfo::hint_text_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::hint_text_color_available() -> Bool
+pub fn TextAppearanceInfo::is_all_caps(Self) -> Bool raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::is_all_caps_available() -> Bool
+pub fn TextAppearanceInfo::is_elegant_text_height(Self) -> Bool raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::is_elegant_text_height_available() -> Bool
+pub fn TextAppearanceInfo::is_fallback_line_spacing(Self) -> Bool raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::is_fallback_line_spacing_available() -> Bool
+pub fn TextAppearanceInfo::letter_spacing(Self) -> Float raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::letter_spacing_available() -> Bool
+pub fn TextAppearanceInfo::line_break_style(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::line_break_style_available() -> Bool
+pub fn TextAppearanceInfo::line_break_word_style(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::line_break_word_style_available() -> Bool
+pub fn TextAppearanceInfo::link_text_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::link_text_color_available() -> Bool
+pub fn TextAppearanceInfo::not_equal(Self, Self) -> Bool
+pub fn TextAppearanceInfo::output(Self, &Logger) -> Unit
+pub fn TextAppearanceInfo::shadow_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::shadow_color_available() -> Bool
+pub fn TextAppearanceInfo::shadow_dx(Self) -> Float raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::shadow_dx_available() -> Bool
+pub fn TextAppearanceInfo::shadow_dy(Self) -> Float raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::shadow_dy_available() -> Bool
+pub fn TextAppearanceInfo::shadow_radius(Self) -> Float raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::shadow_radius_available() -> Bool
+pub fn TextAppearanceInfo::static_class_name() -> Bytes?
+pub fn TextAppearanceInfo::system_font_family_name(Self) -> String? raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::system_font_family_name_available() -> Bool
+pub fn TextAppearanceInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn TextAppearanceInfo::text_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::text_color_available() -> Bool
+pub fn TextAppearanceInfo::text_font_weight(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::text_font_weight_available() -> Bool
+pub fn TextAppearanceInfo::text_locales(Self) -> @AndroidOs.LocaleList raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::text_locales_available() -> Bool
+pub fn TextAppearanceInfo::text_scale_x(Self) -> Float raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::text_scale_x_available() -> Bool
+pub fn TextAppearanceInfo::text_size(Self) -> Float raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::text_size_available() -> Bool
+pub fn TextAppearanceInfo::text_style(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::text_style_available() -> Bool
+pub fn TextAppearanceInfo::to_repr(Self) -> @debug.Repr
+pub fn TextAppearanceInfo::to_string(Self) -> String
+pub fn TextAppearanceInfo::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] TextAppearanceInfo::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn TextAppearanceInfo::write_to_parcel_available() -> Bool
+pub impl Eq for TextAppearanceInfo
+pub impl Hash for TextAppearanceInfo
+pub impl Show for TextAppearanceInfo
+pub impl @debug.Debug for TextAppearanceInfo
+pub impl @AndroidOs.IsParcelable for TextAppearanceInfo
+pub impl IsTextAppearanceInfo for TextAppearanceInfo
+pub impl @JavaLang.IsObject for TextAppearanceInfo
+pub impl @JniRuntime.JavaObject for TextAppearanceInfo
+
+pub struct TextAppearanceInfo_Builder(@JniRuntime.JObject)
+pub fn TextAppearanceInfo_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextAppearanceInfo_Builder::as_object(Self) -> @JavaLang.Object
+pub fn TextAppearanceInfo_Builder::as_text_appearance_info_builder(Self) -> Self
+pub fn TextAppearanceInfo_Builder::build(Self) -> TextAppearanceInfo raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] TextAppearanceInfo_Builder::cast(T) -> Self?
+pub fn TextAppearanceInfo_Builder::equal(Self, Self) -> Bool
+pub fn TextAppearanceInfo_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextAppearanceInfo_Builder::hash(Self) -> Int32
+pub fn TextAppearanceInfo_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn TextAppearanceInfo_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::new_available() -> Bool
+pub fn TextAppearanceInfo_Builder::not_equal(Self, Self) -> Bool
+pub fn TextAppearanceInfo_Builder::output(Self, &Logger) -> Unit
+pub fn TextAppearanceInfo_Builder::set_all_caps(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_all_caps_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_elegant_text_height(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_elegant_text_height_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_fallback_line_spacing(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_fallback_line_spacing_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_font_feature_settings(Self, String?) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_font_feature_settings_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_font_variation_settings(Self, String?) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_font_variation_settings_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_highlight_text_color(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_highlight_text_color_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_hint_text_color(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_hint_text_color_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_letter_spacing(Self, Float) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_letter_spacing_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_line_break_style(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_line_break_style_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_line_break_word_style(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_line_break_word_style_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_link_text_color(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_link_text_color_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_shadow_color(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_shadow_color_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_shadow_dx(Self, Float) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_shadow_dx_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_shadow_dy(Self, Float) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_shadow_dy_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_shadow_radius(Self, Float) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_shadow_radius_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_system_font_family_name(Self, String?) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_system_font_family_name_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_text_color(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_text_color_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_text_font_weight(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_text_font_weight_available() -> Bool
+pub fn[T : @AndroidOs.IsLocaleList] TextAppearanceInfo_Builder::set_text_locales(Self, T) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_text_locales_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_text_scale_x(Self, Float) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_text_scale_x_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_text_size(Self, Float) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_text_size_available() -> Bool
+pub fn TextAppearanceInfo_Builder::set_text_style(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn TextAppearanceInfo_Builder::set_text_style_available() -> Bool
+pub fn TextAppearanceInfo_Builder::static_class_name() -> Bytes?
+pub fn TextAppearanceInfo_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn TextAppearanceInfo_Builder::to_repr(Self) -> @debug.Repr
+pub fn TextAppearanceInfo_Builder::to_string(Self) -> String
+pub impl Eq for TextAppearanceInfo_Builder
+pub impl Hash for TextAppearanceInfo_Builder
+pub impl Show for TextAppearanceInfo_Builder
+pub impl @debug.Debug for TextAppearanceInfo_Builder
+pub impl IsTextAppearanceInfo_Builder for TextAppearanceInfo_Builder
+pub impl @JavaLang.IsObject for TextAppearanceInfo_Builder
+pub impl @JniRuntime.JavaObject for TextAppearanceInfo_Builder
+
+pub struct TextAttribute(@JniRuntime.JObject)
+pub fn TextAttribute::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextAttribute::as_object(Self) -> @JavaLang.Object
+pub fn TextAttribute::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn TextAttribute::as_text_attribute(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextAttribute::cast(T) -> Self?
+pub fn TextAttribute::creator_available() -> Bool
+pub fn TextAttribute::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextAttribute::describe_contents_available() -> Bool
+pub fn TextAttribute::equal(Self, Self) -> Bool
+pub fn TextAttribute::extras(Self) -> @AndroidOs.PersistableBundle raise @JniRuntime.JniError
+pub fn TextAttribute::extras_available() -> Bool
+pub fn TextAttribute::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextAttribute::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn TextAttribute::hash(Self) -> Int32
+pub fn TextAttribute::hash_combine(Self, Hasher) -> Unit
+pub fn TextAttribute::not_equal(Self, Self) -> Bool
+pub fn TextAttribute::output(Self, &Logger) -> Unit
+pub fn TextAttribute::static_class_name() -> Bytes?
+pub fn TextAttribute::tap(Self, (Self) -> Unit) -> Self
+pub fn TextAttribute::text_conversion_suggestions(Self) -> @JavaUtil.List[@JavaLang.JString] raise @JniRuntime.JniError
+pub fn TextAttribute::text_conversion_suggestions_available() -> Bool
+pub fn TextAttribute::to_repr(Self) -> @debug.Repr
+pub fn TextAttribute::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] TextAttribute::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn TextAttribute::write_to_parcel_available() -> Bool
+pub impl Eq for TextAttribute
+pub impl Hash for TextAttribute
+pub impl Show for TextAttribute
+pub impl @debug.Debug for TextAttribute
+pub impl @AndroidOs.IsParcelable for TextAttribute
+pub impl IsTextAttribute for TextAttribute
+pub impl @JavaLang.IsObject for TextAttribute
+pub impl @JniRuntime.JavaObject for TextAttribute
+
+pub struct TextAttribute_Builder(@JniRuntime.JObject)
+pub fn TextAttribute_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextAttribute_Builder::as_object(Self) -> @JavaLang.Object
+pub fn TextAttribute_Builder::as_text_attribute_builder(Self) -> Self
+pub fn TextAttribute_Builder::build(Self) -> TextAttribute raise @JniRuntime.JniError
+pub fn TextAttribute_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] TextAttribute_Builder::cast(T) -> Self?
+pub fn TextAttribute_Builder::equal(Self, Self) -> Bool
+pub fn TextAttribute_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextAttribute_Builder::hash(Self) -> Int32
+pub fn TextAttribute_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn TextAttribute_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn TextAttribute_Builder::new_available() -> Bool
+pub fn TextAttribute_Builder::not_equal(Self, Self) -> Bool
+pub fn TextAttribute_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidOs.IsPersistableBundle] TextAttribute_Builder::set_extras(Self, T) -> Self raise @JniRuntime.JniError
+pub fn TextAttribute_Builder::set_extras_available() -> Bool
+pub fn[T : @JavaUtil.IsList] TextAttribute_Builder::set_text_conversion_suggestions(Self, T) -> Self raise @JniRuntime.JniError
+pub fn TextAttribute_Builder::set_text_conversion_suggestions_available() -> Bool
+pub fn TextAttribute_Builder::static_class_name() -> Bytes?
+pub fn TextAttribute_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn TextAttribute_Builder::to_repr(Self) -> @debug.Repr
+pub fn TextAttribute_Builder::to_string(Self) -> String
+pub impl Eq for TextAttribute_Builder
+pub impl Hash for TextAttribute_Builder
+pub impl Show for TextAttribute_Builder
+pub impl @debug.Debug for TextAttribute_Builder
+pub impl IsTextAttribute_Builder for TextAttribute_Builder
+pub impl @JavaLang.IsObject for TextAttribute_Builder
+pub impl @JniRuntime.JavaObject for TextAttribute_Builder
+
+pub struct TextBoundsInfo(@JniRuntime.JObject)
+pub fn TextBoundsInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextBoundsInfo::as_object(Self) -> @JavaLang.Object
+pub fn TextBoundsInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn TextBoundsInfo::as_text_bounds_info(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextBoundsInfo::cast(T) -> Self?
+pub fn TextBoundsInfo::creator_available() -> Bool
+pub fn TextBoundsInfo::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextBoundsInfo::describe_contents_available() -> Bool
+pub fn TextBoundsInfo::end_index(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextBoundsInfo::end_index_available() -> Bool
+pub fn TextBoundsInfo::equal(Self, Self) -> Bool
+pub fn TextBoundsInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextBoundsInfo::get_character_bidi_level(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn TextBoundsInfo::get_character_bidi_level_available() -> Bool
+pub fn[T : @AndroidGraphics.IsRectF] TextBoundsInfo::get_character_bounds(Self, Int32, T) -> Unit raise @JniRuntime.JniError
+pub fn TextBoundsInfo::get_character_bounds_available() -> Bool
+pub fn TextBoundsInfo::get_character_flags(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn TextBoundsInfo::get_character_flags_available() -> Bool
+pub fn TextBoundsInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsMatrix] TextBoundsInfo::get_matrix(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn TextBoundsInfo::get_matrix_available() -> Bool
+pub fn TextBoundsInfo::get_offset_for_position(Self, Float, Float) -> Int32 raise @JniRuntime.JniError
+pub fn TextBoundsInfo::get_offset_for_position_available() -> Bool
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : @AndroidText.IsSegmentFinder, T2 : @AndroidText.IsLayout_TextInclusionStrategy] TextBoundsInfo::get_range_for_rect(Self, T0, T1, T2) -> @JniRuntime.JIntArray? raise @JniRuntime.JniError
+pub fn TextBoundsInfo::get_range_for_rect_available() -> Bool
+pub fn TextBoundsInfo::grapheme_segment_finder(Self) -> @AndroidText.SegmentFinder raise @JniRuntime.JniError
+pub fn TextBoundsInfo::grapheme_segment_finder_available() -> Bool
+pub fn TextBoundsInfo::hash(Self) -> Int32
+pub fn TextBoundsInfo::hash_combine(Self, Hasher) -> Unit
+pub fn TextBoundsInfo::line_segment_finder(Self) -> @AndroidText.SegmentFinder raise @JniRuntime.JniError
+pub fn TextBoundsInfo::line_segment_finder_available() -> Bool
+pub fn TextBoundsInfo::not_equal(Self, Self) -> Bool
+pub fn TextBoundsInfo::output(Self, &Logger) -> Unit
+pub fn TextBoundsInfo::start_index(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextBoundsInfo::start_index_available() -> Bool
+pub fn TextBoundsInfo::static_class_name() -> Bytes?
+pub fn TextBoundsInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn TextBoundsInfo::to_repr(Self) -> @debug.Repr
+pub fn TextBoundsInfo::to_string(Self) -> String
+pub fn TextBoundsInfo::word_segment_finder(Self) -> @AndroidText.SegmentFinder raise @JniRuntime.JniError
+pub fn TextBoundsInfo::word_segment_finder_available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] TextBoundsInfo::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn TextBoundsInfo::write_to_parcel_available() -> Bool
+pub impl Eq for TextBoundsInfo
+pub impl Hash for TextBoundsInfo
+pub impl Show for TextBoundsInfo
+pub impl @debug.Debug for TextBoundsInfo
+pub impl @AndroidOs.IsParcelable for TextBoundsInfo
+pub impl IsTextBoundsInfo for TextBoundsInfo
+pub impl @JavaLang.IsObject for TextBoundsInfo
+pub impl @JniRuntime.JavaObject for TextBoundsInfo
+
+pub struct TextBoundsInfoResult(@JniRuntime.JObject)
+pub fn TextBoundsInfoResult::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextBoundsInfoResult::as_object(Self) -> @JavaLang.Object
+pub fn TextBoundsInfoResult::as_text_bounds_info_result(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextBoundsInfoResult::cast(T) -> Self?
+pub fn TextBoundsInfoResult::equal(Self, Self) -> Bool
+pub fn TextBoundsInfoResult::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextBoundsInfoResult::hash(Self) -> Int32
+pub fn TextBoundsInfoResult::hash_combine(Self, Hasher) -> Unit
+pub fn TextBoundsInfoResult::new(Int32) -> Self raise @JniRuntime.JniError
+pub fn TextBoundsInfoResult::new_available() -> Bool
+pub fn[T : IsTextBoundsInfo] TextBoundsInfoResult::new_text_bounds_info(Int32, T?) -> Self raise @JniRuntime.JniError
+pub fn TextBoundsInfoResult::new_text_bounds_info_available() -> Bool
+pub fn TextBoundsInfoResult::not_equal(Self, Self) -> Bool
+pub fn TextBoundsInfoResult::output(Self, &Logger) -> Unit
+pub fn TextBoundsInfoResult::result_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextBoundsInfoResult::result_code_available() -> Bool
+pub fn TextBoundsInfoResult::static_class_name() -> Bytes?
+pub fn TextBoundsInfoResult::tap(Self, (Self) -> Unit) -> Self
+pub fn TextBoundsInfoResult::text_bounds_info(Self) -> TextBoundsInfo? raise @JniRuntime.JniError
+pub fn TextBoundsInfoResult::text_bounds_info_available() -> Bool
+pub fn TextBoundsInfoResult::to_repr(Self) -> @debug.Repr
+pub fn TextBoundsInfoResult::to_string(Self) -> String
+pub impl Eq for TextBoundsInfoResult
+pub impl Hash for TextBoundsInfoResult
+pub impl Show for TextBoundsInfoResult
+pub impl @debug.Debug for TextBoundsInfoResult
+pub impl IsTextBoundsInfoResult for TextBoundsInfoResult
+pub impl @JavaLang.IsObject for TextBoundsInfoResult
+pub impl @JniRuntime.JavaObject for TextBoundsInfoResult
+
+pub struct TextBoundsInfo_Builder(@JniRuntime.JObject)
+pub fn TextBoundsInfo_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextBoundsInfo_Builder::as_object(Self) -> @JavaLang.Object
+pub fn TextBoundsInfo_Builder::as_text_bounds_info_builder(Self) -> Self
+pub fn TextBoundsInfo_Builder::build(Self) -> TextBoundsInfo raise @JniRuntime.JniError
+pub fn TextBoundsInfo_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] TextBoundsInfo_Builder::cast(T) -> Self?
+pub fn TextBoundsInfo_Builder::clear(Self) -> Self raise @JniRuntime.JniError
+pub fn TextBoundsInfo_Builder::clear_available() -> Bool
+pub fn TextBoundsInfo_Builder::equal(Self, Self) -> Bool
+pub fn TextBoundsInfo_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextBoundsInfo_Builder::hash(Self) -> Int32
+pub fn TextBoundsInfo_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn TextBoundsInfo_Builder::new(Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn TextBoundsInfo_Builder::new_available() -> Bool
+pub fn TextBoundsInfo_Builder::not_equal(Self, Self) -> Bool
+pub fn TextBoundsInfo_Builder::output(Self, &Logger) -> Unit
+pub fn TextBoundsInfo_Builder::set_character_bidi_level(Self, @JniRuntime.JIntArray) -> Self raise @JniRuntime.JniError
+pub fn TextBoundsInfo_Builder::set_character_bidi_level_available() -> Bool
+pub fn TextBoundsInfo_Builder::set_character_bounds(Self, @JniRuntime.JFloatArray) -> Self raise @JniRuntime.JniError
+pub fn TextBoundsInfo_Builder::set_character_bounds_available() -> Bool
+pub fn TextBoundsInfo_Builder::set_character_flags(Self, @JniRuntime.JIntArray) -> Self raise @JniRuntime.JniError
+pub fn TextBoundsInfo_Builder::set_character_flags_available() -> Bool
+pub fn[T : @AndroidText.IsSegmentFinder] TextBoundsInfo_Builder::set_grapheme_segment_finder(Self, T) -> Self raise @JniRuntime.JniError
+pub fn TextBoundsInfo_Builder::set_grapheme_segment_finder_available() -> Bool
+pub fn[T : @AndroidText.IsSegmentFinder] TextBoundsInfo_Builder::set_line_segment_finder(Self, T) -> Self raise @JniRuntime.JniError
+pub fn TextBoundsInfo_Builder::set_line_segment_finder_available() -> Bool
+pub fn[T : @AndroidGraphics.IsMatrix] TextBoundsInfo_Builder::set_matrix(Self, T) -> Self raise @JniRuntime.JniError
+pub fn TextBoundsInfo_Builder::set_matrix_available() -> Bool
+pub fn TextBoundsInfo_Builder::set_start_and_end(Self, Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn TextBoundsInfo_Builder::set_start_and_end_available() -> Bool
+pub fn[T : @AndroidText.IsSegmentFinder] TextBoundsInfo_Builder::set_word_segment_finder(Self, T) -> Self raise @JniRuntime.JniError
+pub fn TextBoundsInfo_Builder::set_word_segment_finder_available() -> Bool
+pub fn TextBoundsInfo_Builder::static_class_name() -> Bytes?
+pub fn TextBoundsInfo_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn TextBoundsInfo_Builder::to_repr(Self) -> @debug.Repr
+pub fn TextBoundsInfo_Builder::to_string(Self) -> String
+pub impl Eq for TextBoundsInfo_Builder
+pub impl Hash for TextBoundsInfo_Builder
+pub impl Show for TextBoundsInfo_Builder
+pub impl @debug.Debug for TextBoundsInfo_Builder
+pub impl IsTextBoundsInfo_Builder for TextBoundsInfo_Builder
+pub impl @JavaLang.IsObject for TextBoundsInfo_Builder
+pub impl @JniRuntime.JavaObject for TextBoundsInfo_Builder
+
+pub struct TextSnapshot(@JniRuntime.JObject)
+pub fn TextSnapshot::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextSnapshot::as_object(Self) -> @JavaLang.Object
+pub fn TextSnapshot::as_text_snapshot(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextSnapshot::cast(T) -> Self?
+pub fn TextSnapshot::composition_end(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextSnapshot::composition_end_available() -> Bool
+pub fn TextSnapshot::composition_start(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextSnapshot::composition_start_available() -> Bool
+pub fn TextSnapshot::cursor_caps_mode(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextSnapshot::cursor_caps_mode_available() -> Bool
+pub fn TextSnapshot::equal(Self, Self) -> Bool
+pub fn TextSnapshot::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextSnapshot::hash(Self) -> Int32
+pub fn TextSnapshot::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsSurroundingText] TextSnapshot::new(T, Int32, Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn TextSnapshot::new_available() -> Bool
+pub fn TextSnapshot::not_equal(Self, Self) -> Bool
+pub fn TextSnapshot::output(Self, &Logger) -> Unit
+pub fn TextSnapshot::selection_end(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextSnapshot::selection_end_available() -> Bool
+pub fn TextSnapshot::selection_start(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextSnapshot::selection_start_available() -> Bool
+pub fn TextSnapshot::static_class_name() -> Bytes?
+pub fn TextSnapshot::surrounding_text(Self) -> SurroundingText raise @JniRuntime.JniError
+pub fn TextSnapshot::surrounding_text_available() -> Bool
+pub fn TextSnapshot::tap(Self, (Self) -> Unit) -> Self
+pub fn TextSnapshot::to_repr(Self) -> @debug.Repr
+pub fn TextSnapshot::to_string(Self) -> String
+pub impl Eq for TextSnapshot
+pub impl Hash for TextSnapshot
+pub impl Show for TextSnapshot
+pub impl @debug.Debug for TextSnapshot
+pub impl IsTextSnapshot for TextSnapshot
+pub impl @JavaLang.IsObject for TextSnapshot
+pub impl @JniRuntime.JavaObject for TextSnapshot
+
+// Type aliases
+
+// Traits
+pub(open) trait IsBaseInputConnection {
+  fn as_base_input_connection(Self) -> BaseInputConnection
+}
+
+pub(open) trait IsCompletionInfo {
+  fn as_completion_info(Self) -> CompletionInfo
+}
+
+pub(open) trait IsConnectionlessHandwritingCallback {
+  fn as_connectionless_handwriting_callback(Self) -> ConnectionlessHandwritingCallback
+}
+
+pub(open) trait IsCorrectionInfo {
+  fn as_correction_info(Self) -> CorrectionInfo
+}
+
+pub(open) trait IsCursorAnchorInfo {
+  fn as_cursor_anchor_info(Self) -> CursorAnchorInfo
+}
+
+pub(open) trait IsCursorAnchorInfo_Builder {
+  fn as_cursor_anchor_info_builder(Self) -> CursorAnchorInfo_Builder
+}
+
+pub(open) trait IsDeleteGesture {
+  fn as_delete_gesture(Self) -> DeleteGesture
+}
+
+pub(open) trait IsDeleteGesture_Builder {
+  fn as_delete_gesture_builder(Self) -> DeleteGesture_Builder
+}
+
+pub(open) trait IsDeleteRangeGesture {
+  fn as_delete_range_gesture(Self) -> DeleteRangeGesture
+}
+
+pub(open) trait IsDeleteRangeGesture_Builder {
+  fn as_delete_range_gesture_builder(Self) -> DeleteRangeGesture_Builder
+}
+
+pub(open) trait IsEditorBoundsInfo {
+  fn as_editor_bounds_info(Self) -> EditorBoundsInfo
+}
+
+pub(open) trait IsEditorBoundsInfo_Builder {
+  fn as_editor_bounds_info_builder(Self) -> EditorBoundsInfo_Builder
+}
+
+pub(open) trait IsEditorInfo {
+  fn as_editor_info(Self) -> EditorInfo
+}
+
+pub(open) trait IsExtractedText {
+  fn as_extracted_text(Self) -> ExtractedText
+}
+
+pub(open) trait IsExtractedTextRequest {
+  fn as_extracted_text_request(Self) -> ExtractedTextRequest
+}
+
+pub(open) trait IsHandwritingGesture {
+  fn as_handwriting_gesture(Self) -> HandwritingGesture
+}
+
+pub(open) trait IsInlineSuggestion {
+  fn as_inline_suggestion(Self) -> InlineSuggestion
+}
+
+pub(open) trait IsInlineSuggestionInfo {
+  fn as_inline_suggestion_info(Self) -> InlineSuggestionInfo
+}
+
+pub(open) trait IsInlineSuggestionsRequest {
+  fn as_inline_suggestions_request(Self) -> InlineSuggestionsRequest
+}
+
+pub(open) trait IsInlineSuggestionsRequest_Builder {
+  fn as_inline_suggestions_request_builder(Self) -> InlineSuggestionsRequest_Builder
+}
+
+pub(open) trait IsInlineSuggestionsResponse {
+  fn as_inline_suggestions_response(Self) -> InlineSuggestionsResponse
+}
+
+pub(open) trait IsInputBinding {
+  fn as_input_binding(Self) -> InputBinding
+}
+
+pub(open) trait IsInputConnection {
+  fn as_input_connection(Self) -> InputConnection
+}
+
+pub(open) trait IsInputConnectionWrapper {
+  fn as_input_connection_wrapper(Self) -> InputConnectionWrapper
+}
+
+pub(open) trait IsInputContentInfo {
+  fn as_input_content_info(Self) -> InputContentInfo
+}
+
+pub(open) trait IsInputMethod {
+  fn as_input_method(Self) -> InputMethod
+}
+
+pub(open) trait IsInputMethodInfo {
+  fn as_input_method_info(Self) -> InputMethodInfo
+}
+
+pub(open) trait IsInputMethodManager {
+  fn as_input_method_manager(Self) -> InputMethodManager
+}
+
+pub(open) trait IsInputMethodSession {
+  fn as_input_method_session(Self) -> InputMethodSession
+}
+
+pub(open) trait IsInputMethodSession_EventCallback {
+  fn as_input_method_session_event_callback(Self) -> InputMethodSession_EventCallback
+}
+
+pub(open) trait IsInputMethodSubtype {
+  fn as_input_method_subtype(Self) -> InputMethodSubtype
+}
+
+pub(open) trait IsInputMethodSubtype_InputMethodSubtypeBuilder {
+  fn as_input_method_subtype_input_method_subtype_builder(Self) -> InputMethodSubtype_InputMethodSubtypeBuilder
+}
+
+pub(open) trait IsInputMethod_SessionCallback {
+  fn as_input_method_session_callback(Self) -> InputMethod_SessionCallback
+}
+
+pub(open) trait IsInsertGesture {
+  fn as_insert_gesture(Self) -> InsertGesture
+}
+
+pub(open) trait IsInsertGesture_Builder {
+  fn as_insert_gesture_builder(Self) -> InsertGesture_Builder
+}
+
+pub(open) trait IsInsertModeGesture {
+  fn as_insert_mode_gesture(Self) -> InsertModeGesture
+}
+
+pub(open) trait IsInsertModeGesture_Builder {
+  fn as_insert_mode_gesture_builder(Self) -> InsertModeGesture_Builder
+}
+
+pub(open) trait IsJoinOrSplitGesture {
+  fn as_join_or_split_gesture(Self) -> JoinOrSplitGesture
+}
+
+pub(open) trait IsJoinOrSplitGesture_Builder {
+  fn as_join_or_split_gesture_builder(Self) -> JoinOrSplitGesture_Builder
+}
+
+pub(open) trait IsPreviewableHandwritingGesture {
+  fn as_previewable_handwriting_gesture(Self) -> PreviewableHandwritingGesture
+}
+
+pub(open) trait IsRemoveSpaceGesture {
+  fn as_remove_space_gesture(Self) -> RemoveSpaceGesture
+}
+
+pub(open) trait IsRemoveSpaceGesture_Builder {
+  fn as_remove_space_gesture_builder(Self) -> RemoveSpaceGesture_Builder
+}
+
+pub(open) trait IsSelectGesture {
+  fn as_select_gesture(Self) -> SelectGesture
+}
+
+pub(open) trait IsSelectGesture_Builder {
+  fn as_select_gesture_builder(Self) -> SelectGesture_Builder
+}
+
+pub(open) trait IsSelectRangeGesture {
+  fn as_select_range_gesture(Self) -> SelectRangeGesture
+}
+
+pub(open) trait IsSelectRangeGesture_Builder {
+  fn as_select_range_gesture_builder(Self) -> SelectRangeGesture_Builder
+}
+
+pub(open) trait IsSurroundingText {
+  fn as_surrounding_text(Self) -> SurroundingText
+}
+
+pub(open) trait IsTextAppearanceInfo {
+  fn as_text_appearance_info(Self) -> TextAppearanceInfo
+}
+
+pub(open) trait IsTextAppearanceInfo_Builder {
+  fn as_text_appearance_info_builder(Self) -> TextAppearanceInfo_Builder
+}
+
+pub(open) trait IsTextAttribute {
+  fn as_text_attribute(Self) -> TextAttribute
+}
+
+pub(open) trait IsTextAttribute_Builder {
+  fn as_text_attribute_builder(Self) -> TextAttribute_Builder
+}
+
+pub(open) trait IsTextBoundsInfo {
+  fn as_text_bounds_info(Self) -> TextBoundsInfo
+}
+
+pub(open) trait IsTextBoundsInfoResult {
+  fn as_text_bounds_info_result(Self) -> TextBoundsInfoResult
+}
+
+pub(open) trait IsTextBoundsInfo_Builder {
+  fn as_text_bounds_info_builder(Self) -> TextBoundsInfo_Builder
+}
+
+pub(open) trait IsTextSnapshot {
+  fn as_text_snapshot(Self) -> TextSnapshot
+}

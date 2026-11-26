@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxArchCoreUtil"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Function[I, O](@JniRuntime.JObject)
+pub fn[I, O] Function::as_function(Self[I, O]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[I, O] Function::as_jobject(Self[I, O]) -> @JniRuntime.JObject
+pub fn[I, O] Function::equal(Self[I, O], Self[I, O]) -> Bool
+pub fn[I, O] Function::from_jobject(@JniRuntime.JObject) -> Self[I, O]
+pub fn[I, O] Function::hash(Self[I, O]) -> Int32
+pub fn[I, O] Function::hash_combine(Self[I, O], Hasher) -> Unit
+pub fn[I, O] Function::not_equal(Self[I, O], Self[I, O]) -> Bool
+pub fn[I, O] Function::output(Self[I, O], &Logger) -> Unit
+pub fn[I, O] Function::static_class_name() -> Bytes?
+pub fn[I, O] Function::tap(Self[I, O], (Self[I, O]) -> Unit) -> Self[I, O]
+pub fn[I, O] Function::to_repr(Self[I, O]) -> @debug.Repr
+pub fn[I, O] Function::to_string(Self[I, O]) -> String
+pub impl[I, O] Eq for Function[I, O]
+pub impl[I, O] Hash for Function[I, O]
+pub impl[I, O] Show for Function[I, O]
+pub impl[I, O] @debug.Debug for Function[I, O]
+pub impl[I, O] IsFunction for Function[I, O]
+pub impl[I, O] @JniRuntime.JavaObject for Function[I, O]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsFunction {
+  fn as_function(Self) -> Function[@JniRuntime.JObject, @JniRuntime.JObject]
+}

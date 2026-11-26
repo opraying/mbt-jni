@@ -1,0 +1,3129 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaNet"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaNioChannels",
+  "opraying/jni/JavaNioCharset",
+  "opraying/jni/JavaSecurity",
+  "opraying/jni/JavaSecurityCert",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilJar",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const HttpURLConnection_HTTP_ACCEPTED : Int32 = 202
+
+pub const HttpURLConnection_HTTP_BAD_GATEWAY : Int32 = 502
+
+pub const HttpURLConnection_HTTP_BAD_METHOD : Int32 = 405
+
+pub const HttpURLConnection_HTTP_BAD_REQUEST : Int32 = 400
+
+pub const HttpURLConnection_HTTP_CLIENT_TIMEOUT : Int32 = 408
+
+pub const HttpURLConnection_HTTP_CONFLICT : Int32 = 409
+
+pub const HttpURLConnection_HTTP_CREATED : Int32 = 201
+
+pub const HttpURLConnection_HTTP_ENTITY_TOO_LARGE : Int32 = 413
+
+pub const HttpURLConnection_HTTP_FORBIDDEN : Int32 = 403
+
+pub const HttpURLConnection_HTTP_GATEWAY_TIMEOUT : Int32 = 504
+
+pub const HttpURLConnection_HTTP_GONE : Int32 = 410
+
+pub const HttpURLConnection_HTTP_INTERNAL_ERROR : Int32 = 500
+
+pub const HttpURLConnection_HTTP_LENGTH_REQUIRED : Int32 = 411
+
+pub const HttpURLConnection_HTTP_MOVED_PERM : Int32 = 301
+
+pub const HttpURLConnection_HTTP_MOVED_TEMP : Int32 = 302
+
+pub const HttpURLConnection_HTTP_MULT_CHOICE : Int32 = 300
+
+pub const HttpURLConnection_HTTP_NOT_ACCEPTABLE : Int32 = 406
+
+pub const HttpURLConnection_HTTP_NOT_AUTHORITATIVE : Int32 = 203
+
+pub const HttpURLConnection_HTTP_NOT_FOUND : Int32 = 404
+
+pub const HttpURLConnection_HTTP_NOT_IMPLEMENTED : Int32 = 501
+
+pub const HttpURLConnection_HTTP_NOT_MODIFIED : Int32 = 304
+
+pub const HttpURLConnection_HTTP_NO_CONTENT : Int32 = 204
+
+pub const HttpURLConnection_HTTP_OK : Int32 = 200
+
+pub const HttpURLConnection_HTTP_PARTIAL : Int32 = 206
+
+pub const HttpURLConnection_HTTP_PAYMENT_REQUIRED : Int32 = 402
+
+pub const HttpURLConnection_HTTP_PRECON_FAILED : Int32 = 412
+
+pub const HttpURLConnection_HTTP_PROXY_AUTH : Int32 = 407
+
+pub const HttpURLConnection_HTTP_REQ_TOO_LONG : Int32 = 414
+
+pub const HttpURLConnection_HTTP_RESET : Int32 = 205
+
+pub const HttpURLConnection_HTTP_SEE_OTHER : Int32 = 303
+
+pub const HttpURLConnection_HTTP_SERVER_ERROR : Int32 = 500
+
+pub const HttpURLConnection_HTTP_UNAUTHORIZED : Int32 = 401
+
+pub const HttpURLConnection_HTTP_UNAVAILABLE : Int32 = 503
+
+pub const HttpURLConnection_HTTP_UNSUPPORTED_TYPE : Int32 = 415
+
+pub const HttpURLConnection_HTTP_USE_PROXY : Int32 = 305
+
+pub const HttpURLConnection_HTTP_VERSION : Int32 = 505
+
+pub const IDN_ALLOW_UNASSIGNED : Int32 = 1
+
+pub const IDN_USE_STD3_ASCII_RULES : Int32 = 2
+
+pub const SocketOptions_IP_MULTICAST_IF : Int32 = 16
+
+pub const SocketOptions_IP_MULTICAST_IF2 : Int32 = 31
+
+pub const SocketOptions_IP_MULTICAST_LOOP : Int32 = 18
+
+pub const SocketOptions_IP_TOS : Int32 = 3
+
+pub const SocketOptions_SO_BINDADDR : Int32 = 15
+
+pub const SocketOptions_SO_BROADCAST : Int32 = 32
+
+pub const SocketOptions_SO_KEEPALIVE : Int32 = 8
+
+pub const SocketOptions_SO_LINGER : Int32 = 128
+
+pub const SocketOptions_SO_OOBINLINE : Int32 = 4099
+
+pub const SocketOptions_SO_RCVBUF : Int32 = 4098
+
+pub const SocketOptions_SO_REUSEADDR : Int32 = 4
+
+pub const SocketOptions_SO_REUSEPORT : Int32 = 14
+
+pub const SocketOptions_SO_SNDBUF : Int32 = 4097
+
+pub const SocketOptions_SO_TIMEOUT : Int32 = 4102
+
+pub const SocketOptions_TCP_NODELAY : Int32 = 1
+
+pub fn connect_websocket(String, protocols? : ArrayView[String], headers? : ArrayView[(String, String)], connect_timeout_ms? : Int32, read_timeout_ms? : Int32) -> WebSocketClient raise @JniRuntime.JniError
+
+pub fn http_request_bytes(String, method_? : String, headers? : ArrayView[(String, String)], body? : Bytes?) -> (Int32, Array[(String, String)], Bytes) raise @JniRuntime.JniError
+
+pub fn open_http_stream(String, method_? : String, headers? : ArrayView[(String, String)], body? : Bytes?, connect_timeout_ms? : Int32, read_timeout_ms? : Int32) -> HttpStream raise @JniRuntime.JniError
+
+pub fn ws_accept_key(String) -> String
+
+// Errors
+
+// Types and methods
+pub struct Authenticator(@JniRuntime.JObject)
+pub fn Authenticator::as_authenticator(Self) -> Self
+pub fn Authenticator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Authenticator::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Authenticator::cast(T) -> Self?
+pub fn Authenticator::equal(Self, Self) -> Bool
+pub fn Authenticator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Authenticator::hash(Self) -> Int32
+pub fn Authenticator::hash_combine(Self, Hasher) -> Unit
+pub fn Authenticator::new() -> Self
+pub fn Authenticator::not_equal(Self, Self) -> Bool
+pub fn Authenticator::output(Self, &Logger) -> Unit
+pub fn Authenticator::password_authentication(Self) -> PasswordAuthentication?
+pub fn[T : IsInetAddress] Authenticator::request_password_authentication(T, Int32, String, String, String) -> PasswordAuthentication?
+pub fn[T : IsInetAddress] Authenticator::request_password_authentication_string_inet_address_int_string_string_string(String, T, Int32, String, String, String) -> PasswordAuthentication?
+pub fn[T1 : IsInetAddress, T6 : IsURL, T7 : IsAuthenticator_RequestorType] Authenticator::request_password_authentication_string_inet_address_int_string_string_string_url_requestor_type(String, T1, Int32, String, String, String, T6, T7) -> PasswordAuthentication?
+pub fn Authenticator::requesting_host(Self) -> String?
+pub fn Authenticator::requesting_port(Self) -> Int32
+pub fn Authenticator::requesting_prompt(Self) -> String?
+pub fn Authenticator::requesting_protocol(Self) -> String?
+pub fn Authenticator::requesting_scheme(Self) -> String?
+pub fn Authenticator::requesting_site(Self) -> InetAddress?
+pub fn Authenticator::requesting_url(Self) -> URL?
+pub fn Authenticator::requestor_type(Self) -> Authenticator_RequestorType?
+pub fn[T : IsAuthenticator] Authenticator::set_default(T) -> Unit
+pub fn Authenticator::static_class_name() -> Bytes?
+pub fn Authenticator::tap(Self, (Self) -> Unit) -> Self
+pub fn Authenticator::to_repr(Self) -> @debug.Repr
+pub fn Authenticator::to_string(Self) -> String
+pub impl Eq for Authenticator
+pub impl Hash for Authenticator
+pub impl Show for Authenticator
+pub impl @debug.Debug for Authenticator
+pub impl @JavaLang.IsObject for Authenticator
+pub impl IsAuthenticator for Authenticator
+pub impl @JniRuntime.JavaObject for Authenticator
+
+pub struct Authenticator_RequestorType(@JniRuntime.JObject)
+pub fn Authenticator_RequestorType::as_authenticator_requestor_type(Self) -> Self
+pub fn Authenticator_RequestorType::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn Authenticator_RequestorType::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn Authenticator_RequestorType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Authenticator_RequestorType::as_object(Self) -> @JavaLang.Object
+pub fn Authenticator_RequestorType::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] Authenticator_RequestorType::cast(T) -> Self?
+pub fn Authenticator_RequestorType::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsAuthenticator_RequestorType] Authenticator_RequestorType::compare_to(Self, T) -> Int32
+pub fn Authenticator_RequestorType::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn Authenticator_RequestorType::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Authenticator_RequestorType::equals(Self, T?) -> Bool
+pub fn Authenticator_RequestorType::finalize(Self) -> Unit
+pub fn Authenticator_RequestorType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Authenticator_RequestorType::get_proxy() -> Self
+pub fn Authenticator_RequestorType::get_server() -> Self
+pub fn Authenticator_RequestorType::hash(Self) -> Int32
+pub fn Authenticator_RequestorType::hash_code(Self) -> Int32
+pub fn Authenticator_RequestorType::hash_combine(Self, Hasher) -> Unit
+pub fn Authenticator_RequestorType::name(Self) -> String
+pub fn Authenticator_RequestorType::not_equal(Self, Self) -> Bool
+pub fn Authenticator_RequestorType::ordinal(Self) -> Int32
+pub fn Authenticator_RequestorType::output(Self, &Logger) -> Unit
+pub fn Authenticator_RequestorType::static_class_name() -> Bytes?
+pub fn Authenticator_RequestorType::tap(Self, (Self) -> Unit) -> Self
+pub fn Authenticator_RequestorType::to_repr(Self) -> @debug.Repr
+pub fn Authenticator_RequestorType::to_string(Self) -> String
+pub fn Authenticator_RequestorType::to_string_(Self) -> String
+pub fn Authenticator_RequestorType::value_of(String) -> Self?
+pub fn Authenticator_RequestorType::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for Authenticator_RequestorType
+pub impl Hash for Authenticator_RequestorType
+pub impl Show for Authenticator_RequestorType
+pub impl @debug.Debug for Authenticator_RequestorType
+pub impl @JavaIo.IsSerializable for Authenticator_RequestorType
+pub impl @JavaLang.IsComparable for Authenticator_RequestorType
+pub impl @JavaLang.IsEnum for Authenticator_RequestorType
+pub impl @JavaLang.IsObject for Authenticator_RequestorType
+pub impl IsAuthenticator_RequestorType for Authenticator_RequestorType
+pub impl @JniRuntime.JavaObject for Authenticator_RequestorType
+
+pub struct BindException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] BindException::add_suppressed(Self, T) -> Unit
+pub fn BindException::as_bind_exception(Self) -> Self
+pub fn BindException::as_exception(Self) -> @JavaLang.Exception
+pub fn BindException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn BindException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BindException::as_object(Self) -> @JavaLang.Object
+pub fn BindException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn BindException::as_socket_exception(Self) -> SocketException
+pub fn BindException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] BindException::cast(T) -> Self?
+pub fn BindException::cause(Self) -> @JavaLang.Throwable?
+pub fn BindException::equal(Self, Self) -> Bool
+pub fn BindException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn BindException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BindException::hash(Self) -> Int32
+pub fn BindException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] BindException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn BindException::localized_message(Self) -> String?
+pub fn BindException::message(Self) -> String?
+pub fn BindException::new() -> Self
+pub fn BindException::new_string(String) -> Self
+pub fn BindException::not_equal(Self, Self) -> Bool
+pub fn BindException::output(Self, &Logger) -> Unit
+pub fn BindException::print_stack_trace(Self) -> Unit
+pub fn BindException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn BindException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn BindException::static_class_name() -> Bytes?
+pub fn BindException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn BindException::tap(Self, (Self) -> Unit) -> Self
+pub fn BindException::to_repr(Self) -> @debug.Repr
+pub fn BindException::to_string(Self) -> String
+pub fn BindException::to_string_(Self) -> String
+pub impl Eq for BindException
+pub impl Hash for BindException
+pub impl Show for BindException
+pub impl @debug.Debug for BindException
+pub impl @JavaIo.IsIOException for BindException
+pub impl @JavaIo.IsSerializable for BindException
+pub impl @JavaLang.IsException for BindException
+pub impl @JavaLang.IsObject for BindException
+pub impl @JavaLang.IsThrowable for BindException
+pub impl IsBindException for BindException
+pub impl IsSocketException for BindException
+pub impl @JniRuntime.JavaObject for BindException
+
+pub struct CacheRequest(@JniRuntime.JObject)
+pub fn CacheRequest::abort(Self) -> Unit
+pub fn CacheRequest::as_cache_request(Self) -> Self
+pub fn CacheRequest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CacheRequest::as_object(Self) -> @JavaLang.Object
+pub fn CacheRequest::body(Self) -> @JavaIo.OutputStream? raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] CacheRequest::cast(T) -> Self?
+pub fn CacheRequest::equal(Self, Self) -> Bool
+pub fn CacheRequest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CacheRequest::hash(Self) -> Int32
+pub fn CacheRequest::hash_combine(Self, Hasher) -> Unit
+pub fn CacheRequest::new() -> Self
+pub fn CacheRequest::not_equal(Self, Self) -> Bool
+pub fn CacheRequest::output(Self, &Logger) -> Unit
+pub fn CacheRequest::static_class_name() -> Bytes?
+pub fn CacheRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn CacheRequest::to_repr(Self) -> @debug.Repr
+pub fn CacheRequest::to_string(Self) -> String
+pub impl Eq for CacheRequest
+pub impl Hash for CacheRequest
+pub impl Show for CacheRequest
+pub impl @debug.Debug for CacheRequest
+pub impl @JavaLang.IsObject for CacheRequest
+pub impl IsCacheRequest for CacheRequest
+pub impl @JniRuntime.JavaObject for CacheRequest
+
+pub struct CacheResponse(@JniRuntime.JObject)
+pub fn CacheResponse::as_cache_response(Self) -> Self
+pub fn CacheResponse::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CacheResponse::as_object(Self) -> @JavaLang.Object
+pub fn CacheResponse::body(Self) -> @JavaIo.InputStream? raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] CacheResponse::cast(T) -> Self?
+pub fn CacheResponse::equal(Self, Self) -> Bool
+pub fn CacheResponse::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CacheResponse::hash(Self) -> Int32
+pub fn CacheResponse::hash_combine(Self, Hasher) -> Unit
+pub fn CacheResponse::headers(Self) -> @JavaUtil.Map[@JavaLang.JString, @JavaUtil.List[@JavaLang.JString]]? raise @JniRuntime.JniError
+pub fn CacheResponse::new() -> Self
+pub fn CacheResponse::not_equal(Self, Self) -> Bool
+pub fn CacheResponse::output(Self, &Logger) -> Unit
+pub fn CacheResponse::static_class_name() -> Bytes?
+pub fn CacheResponse::tap(Self, (Self) -> Unit) -> Self
+pub fn CacheResponse::to_repr(Self) -> @debug.Repr
+pub fn CacheResponse::to_string(Self) -> String
+pub impl Eq for CacheResponse
+pub impl Hash for CacheResponse
+pub impl Show for CacheResponse
+pub impl @debug.Debug for CacheResponse
+pub impl @JavaLang.IsObject for CacheResponse
+pub impl IsCacheResponse for CacheResponse
+pub impl @JniRuntime.JavaObject for CacheResponse
+
+pub struct ConnectException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] ConnectException::add_suppressed(Self, T) -> Unit
+pub fn ConnectException::as_connect_exception(Self) -> Self
+pub fn ConnectException::as_exception(Self) -> @JavaLang.Exception
+pub fn ConnectException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn ConnectException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ConnectException::as_object(Self) -> @JavaLang.Object
+pub fn ConnectException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn ConnectException::as_socket_exception(Self) -> SocketException
+pub fn ConnectException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] ConnectException::cast(T) -> Self?
+pub fn ConnectException::cause(Self) -> @JavaLang.Throwable?
+pub fn ConnectException::equal(Self, Self) -> Bool
+pub fn ConnectException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn ConnectException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ConnectException::hash(Self) -> Int32
+pub fn ConnectException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] ConnectException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn ConnectException::localized_message(Self) -> String?
+pub fn ConnectException::message(Self) -> String?
+pub fn ConnectException::new() -> Self
+pub fn ConnectException::new_string(String) -> Self
+pub fn ConnectException::not_equal(Self, Self) -> Bool
+pub fn ConnectException::output(Self, &Logger) -> Unit
+pub fn ConnectException::print_stack_trace(Self) -> Unit
+pub fn ConnectException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn ConnectException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn ConnectException::static_class_name() -> Bytes?
+pub fn ConnectException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn ConnectException::tap(Self, (Self) -> Unit) -> Self
+pub fn ConnectException::to_repr(Self) -> @debug.Repr
+pub fn ConnectException::to_string(Self) -> String
+pub fn ConnectException::to_string_(Self) -> String
+pub impl Eq for ConnectException
+pub impl Hash for ConnectException
+pub impl Show for ConnectException
+pub impl @debug.Debug for ConnectException
+pub impl @JavaIo.IsIOException for ConnectException
+pub impl @JavaIo.IsSerializable for ConnectException
+pub impl @JavaLang.IsException for ConnectException
+pub impl @JavaLang.IsObject for ConnectException
+pub impl @JavaLang.IsThrowable for ConnectException
+pub impl IsConnectException for ConnectException
+pub impl IsSocketException for ConnectException
+pub impl @JniRuntime.JavaObject for ConnectException
+
+pub struct ContentHandler(@JniRuntime.JObject)
+pub fn ContentHandler::as_content_handler(Self) -> Self
+pub fn ContentHandler::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContentHandler::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ContentHandler::cast(T) -> Self?
+pub fn ContentHandler::equal(Self, Self) -> Bool
+pub fn ContentHandler::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsURLConnection] ContentHandler::get_content(Self, T) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn[T : IsURLConnection] ContentHandler::get_content_array_class(Self, T, @JniRuntime.JObjectArray[@JavaLang.Class[@JniRuntime.JObject]]) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn ContentHandler::hash(Self) -> Int32
+pub fn ContentHandler::hash_combine(Self, Hasher) -> Unit
+pub fn ContentHandler::new() -> Self
+pub fn ContentHandler::not_equal(Self, Self) -> Bool
+pub fn ContentHandler::output(Self, &Logger) -> Unit
+pub fn ContentHandler::static_class_name() -> Bytes?
+pub fn ContentHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn ContentHandler::to_repr(Self) -> @debug.Repr
+pub fn ContentHandler::to_string(Self) -> String
+pub impl Eq for ContentHandler
+pub impl Hash for ContentHandler
+pub impl Show for ContentHandler
+pub impl @debug.Debug for ContentHandler
+pub impl @JavaLang.IsObject for ContentHandler
+pub impl IsContentHandler for ContentHandler
+pub impl @JniRuntime.JavaObject for ContentHandler
+
+pub struct ContentHandlerFactory(@JniRuntime.JObject)
+pub fn ContentHandlerFactory::as_content_handler_factory(Self) -> Self
+pub fn ContentHandlerFactory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContentHandlerFactory::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ContentHandlerFactory::cast(T) -> Self?
+pub fn ContentHandlerFactory::create_content_handler(Self, String) -> ContentHandler?
+pub fn ContentHandlerFactory::equal(Self, Self) -> Bool
+pub fn ContentHandlerFactory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ContentHandlerFactory::hash(Self) -> Int32
+pub fn ContentHandlerFactory::hash_combine(Self, Hasher) -> Unit
+pub fn ContentHandlerFactory::implement((String?) -> ContentHandler? raise?) -> Self raise @JniRuntime.JniError
+pub fn ContentHandlerFactory::not_equal(Self, Self) -> Bool
+pub fn ContentHandlerFactory::output(Self, &Logger) -> Unit
+pub fn ContentHandlerFactory::static_class_name() -> Bytes?
+pub fn ContentHandlerFactory::tap(Self, (Self) -> Unit) -> Self
+pub fn ContentHandlerFactory::to_repr(Self) -> @debug.Repr
+pub fn ContentHandlerFactory::to_string(Self) -> String
+pub impl Eq for ContentHandlerFactory
+pub impl Hash for ContentHandlerFactory
+pub impl Show for ContentHandlerFactory
+pub impl @debug.Debug for ContentHandlerFactory
+pub impl @JavaLang.IsObject for ContentHandlerFactory
+pub impl IsContentHandlerFactory for ContentHandlerFactory
+pub impl @JniRuntime.JavaObject for ContentHandlerFactory
+
+pub struct CookieHandler(@JniRuntime.JObject)
+pub fn CookieHandler::as_cookie_handler(Self) -> Self
+pub fn CookieHandler::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CookieHandler::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CookieHandler::cast(T) -> Self?
+pub fn CookieHandler::equal(Self, Self) -> Bool
+pub fn CookieHandler::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : IsURI, T1 : @JavaUtil.IsMap] CookieHandler::get(Self, T0, T1) -> @JavaUtil.Map[@JavaLang.JString, @JavaUtil.List[@JavaLang.JString]]? raise @JniRuntime.JniError
+pub fn CookieHandler::get_default() -> Self?
+pub fn CookieHandler::hash(Self) -> Int32
+pub fn CookieHandler::hash_combine(Self, Hasher) -> Unit
+pub fn CookieHandler::new() -> Self
+pub fn CookieHandler::not_equal(Self, Self) -> Bool
+pub fn CookieHandler::output(Self, &Logger) -> Unit
+pub fn[T0 : IsURI, T1 : @JavaUtil.IsMap] CookieHandler::put(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsCookieHandler] CookieHandler::set_default(T) -> Unit
+pub fn CookieHandler::static_class_name() -> Bytes?
+pub fn CookieHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn CookieHandler::to_repr(Self) -> @debug.Repr
+pub fn CookieHandler::to_string(Self) -> String
+pub impl Eq for CookieHandler
+pub impl Hash for CookieHandler
+pub impl Show for CookieHandler
+pub impl @debug.Debug for CookieHandler
+pub impl @JavaLang.IsObject for CookieHandler
+pub impl IsCookieHandler for CookieHandler
+pub impl @JniRuntime.JavaObject for CookieHandler
+
+pub struct CookieManager(@JniRuntime.JObject)
+pub fn CookieManager::as_cookie_handler(Self) -> CookieHandler
+pub fn CookieManager::as_cookie_manager(Self) -> Self
+pub fn CookieManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CookieManager::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CookieManager::cast(T) -> Self?
+pub fn CookieManager::cookie_store(Self) -> CookieStore?
+pub fn CookieManager::equal(Self, Self) -> Bool
+pub fn CookieManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : IsURI, T1 : @JavaUtil.IsMap] CookieManager::get(Self, T0, T1) -> @JavaUtil.Map[@JavaLang.JString, @JavaUtil.List[@JavaLang.JString]]? raise @JniRuntime.JniError
+pub fn CookieManager::hash(Self) -> Int32
+pub fn CookieManager::hash_combine(Self, Hasher) -> Unit
+pub fn CookieManager::new() -> Self
+pub fn[T0 : IsCookieStore, T1 : IsCookiePolicy] CookieManager::new_cookie_store_cookie_policy(T0, T1) -> Self
+pub fn CookieManager::not_equal(Self, Self) -> Bool
+pub fn CookieManager::output(Self, &Logger) -> Unit
+pub fn[T0 : IsURI, T1 : @JavaUtil.IsMap] CookieManager::put(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsCookiePolicy] CookieManager::set_cookie_policy(Self, T) -> Unit
+pub fn CookieManager::static_class_name() -> Bytes?
+pub fn CookieManager::tap(Self, (Self) -> Unit) -> Self
+pub fn CookieManager::to_repr(Self) -> @debug.Repr
+pub fn CookieManager::to_string(Self) -> String
+pub impl Eq for CookieManager
+pub impl Hash for CookieManager
+pub impl Show for CookieManager
+pub impl @debug.Debug for CookieManager
+pub impl @JavaLang.IsObject for CookieManager
+pub impl IsCookieHandler for CookieManager
+pub impl IsCookieManager for CookieManager
+pub impl @JniRuntime.JavaObject for CookieManager
+
+pub struct CookiePolicy(@JniRuntime.JObject)
+pub fn CookiePolicy::as_cookie_policy(Self) -> Self
+pub fn CookiePolicy::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CookiePolicy::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CookiePolicy::cast(T) -> Self?
+pub fn CookiePolicy::equal(Self, Self) -> Bool
+pub fn CookiePolicy::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CookiePolicy::get_accept_all() -> Self?
+pub fn CookiePolicy::get_accept_none() -> Self?
+pub fn CookiePolicy::get_accept_original_server() -> Self?
+pub fn CookiePolicy::hash(Self) -> Int32
+pub fn CookiePolicy::hash_combine(Self, Hasher) -> Unit
+pub fn CookiePolicy::implement((URI?, HttpCookie?) -> Bool raise?) -> Self raise @JniRuntime.JniError
+pub fn CookiePolicy::not_equal(Self, Self) -> Bool
+pub fn CookiePolicy::output(Self, &Logger) -> Unit
+pub fn[T0 : IsURI, T1 : IsHttpCookie] CookiePolicy::should_accept(Self, T0, T1) -> Bool
+pub fn CookiePolicy::static_class_name() -> Bytes?
+pub fn CookiePolicy::tap(Self, (Self) -> Unit) -> Self
+pub fn CookiePolicy::to_repr(Self) -> @debug.Repr
+pub fn CookiePolicy::to_string(Self) -> String
+pub impl Eq for CookiePolicy
+pub impl Hash for CookiePolicy
+pub impl Show for CookiePolicy
+pub impl @debug.Debug for CookiePolicy
+pub impl @JavaLang.IsObject for CookiePolicy
+pub impl IsCookiePolicy for CookiePolicy
+pub impl @JniRuntime.JavaObject for CookiePolicy
+
+pub struct CookieStore(@JniRuntime.JObject)
+pub fn[T0 : IsURI, T1 : IsHttpCookie] CookieStore::add(Self, T0, T1) -> Unit
+pub fn CookieStore::as_cookie_store(Self) -> Self
+pub fn CookieStore::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CookieStore::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CookieStore::cast(T) -> Self?
+pub fn CookieStore::cookies(Self) -> @JavaUtil.List[HttpCookie]?
+pub fn CookieStore::equal(Self, Self) -> Bool
+pub fn CookieStore::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsURI] CookieStore::get(Self, T) -> @JavaUtil.List[HttpCookie]?
+pub fn CookieStore::hash(Self) -> Int32
+pub fn CookieStore::hash_combine(Self, Hasher) -> Unit
+pub fn CookieStore::not_equal(Self, Self) -> Bool
+pub fn CookieStore::output(Self, &Logger) -> Unit
+pub fn[T0 : IsURI, T1 : IsHttpCookie] CookieStore::remove(Self, T0, T1) -> Bool
+pub fn CookieStore::remove_all(Self) -> Bool
+pub fn CookieStore::static_class_name() -> Bytes?
+pub fn CookieStore::tap(Self, (Self) -> Unit) -> Self
+pub fn CookieStore::to_repr(Self) -> @debug.Repr
+pub fn CookieStore::to_string(Self) -> String
+pub fn CookieStore::ur_is(Self) -> @JavaUtil.List[URI]?
+pub impl Eq for CookieStore
+pub impl Hash for CookieStore
+pub impl Show for CookieStore
+pub impl @debug.Debug for CookieStore
+pub impl @JavaLang.IsObject for CookieStore
+pub impl IsCookieStore for CookieStore
+pub impl @JniRuntime.JavaObject for CookieStore
+
+pub struct DatagramPacket(@JniRuntime.JObject)
+pub fn DatagramPacket::address(Self) -> InetAddress?
+pub fn DatagramPacket::as_datagram_packet(Self) -> Self
+pub fn DatagramPacket::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DatagramPacket::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DatagramPacket::cast(T) -> Self?
+pub fn DatagramPacket::data(Self) -> @JniRuntime.JByteArray?
+pub fn DatagramPacket::equal(Self, Self) -> Bool
+pub fn DatagramPacket::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DatagramPacket::hash(Self) -> Int32
+pub fn DatagramPacket::hash_combine(Self, Hasher) -> Unit
+pub fn DatagramPacket::length(Self) -> Int32
+pub fn DatagramPacket::new(@JniRuntime.JByteArray, Int32) -> Self
+pub fn[T : IsInetAddress] DatagramPacket::new_inet_address_int(@JniRuntime.JByteArray, Int32, T, Int32) -> Self
+pub fn DatagramPacket::new_int(@JniRuntime.JByteArray, Int32, Int32) -> Self
+pub fn[T : IsInetAddress] DatagramPacket::new_int_inet_address_int(@JniRuntime.JByteArray, Int32, Int32, T, Int32) -> Self
+pub fn[T : IsSocketAddress] DatagramPacket::new_int_socket_address(@JniRuntime.JByteArray, Int32, Int32, T) -> Self
+pub fn[T : IsSocketAddress] DatagramPacket::new_socket_address(@JniRuntime.JByteArray, Int32, T) -> Self
+pub fn DatagramPacket::not_equal(Self, Self) -> Bool
+pub fn DatagramPacket::offset(Self) -> Int32
+pub fn DatagramPacket::output(Self, &Logger) -> Unit
+pub fn DatagramPacket::port(Self) -> Int32
+pub fn[T : IsInetAddress] DatagramPacket::set_address(Self, T) -> Unit
+pub fn DatagramPacket::set_data(Self, @JniRuntime.JByteArray) -> Unit
+pub fn DatagramPacket::set_data_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Unit
+pub fn DatagramPacket::set_length(Self, Int32) -> Unit
+pub fn DatagramPacket::set_port(Self, Int32) -> Unit
+pub fn[T : IsSocketAddress] DatagramPacket::set_socket_address(Self, T) -> Unit
+pub fn DatagramPacket::socket_address(Self) -> SocketAddress?
+pub fn DatagramPacket::static_class_name() -> Bytes?
+pub fn DatagramPacket::tap(Self, (Self) -> Unit) -> Self
+pub fn DatagramPacket::to_repr(Self) -> @debug.Repr
+pub fn DatagramPacket::to_string(Self) -> String
+pub impl Eq for DatagramPacket
+pub impl Hash for DatagramPacket
+pub impl Show for DatagramPacket
+pub impl @debug.Debug for DatagramPacket
+pub impl @JavaLang.IsObject for DatagramPacket
+pub impl IsDatagramPacket for DatagramPacket
+pub impl @JniRuntime.JavaObject for DatagramPacket
+
+pub struct DatagramSocket(@JniRuntime.JObject)
+pub fn DatagramSocket::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn DatagramSocket::as_closeable(Self) -> @JavaIo.Closeable
+pub fn DatagramSocket::as_datagram_socket(Self) -> Self
+pub fn DatagramSocket::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DatagramSocket::as_object(Self) -> @JavaLang.Object
+pub fn[T : IsSocketAddress] DatagramSocket::bind(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn DatagramSocket::broadcast(Self) -> Bool raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] DatagramSocket::cast(T) -> Self?
+pub fn DatagramSocket::channel(Self) -> @JavaNioChannels.DatagramChannel?
+pub fn DatagramSocket::close(Self) -> Unit
+pub fn[T : IsSocketAddress] DatagramSocket::connect(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsInetAddress] DatagramSocket::connect_inet_address_int(Self, T, Int32) -> Unit
+pub fn DatagramSocket::disconnect(Self) -> Unit
+pub fn DatagramSocket::equal(Self, Self) -> Bool
+pub fn DatagramSocket::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JniRuntime.JavaObject] DatagramSocket::get_option(Self, SocketOption[T]) -> T? raise @JniRuntime.JniError
+pub fn DatagramSocket::get_option_available() -> Bool
+pub fn DatagramSocket::hash(Self) -> Int32
+pub fn DatagramSocket::hash_combine(Self, Hasher) -> Unit
+pub fn DatagramSocket::inet_address(Self) -> InetAddress?
+pub fn DatagramSocket::is_bound(Self) -> Bool
+pub fn DatagramSocket::is_closed(Self) -> Bool
+pub fn DatagramSocket::is_connected(Self) -> Bool
+pub fn DatagramSocket::local_address(Self) -> InetAddress?
+pub fn DatagramSocket::local_port(Self) -> Int32
+pub fn DatagramSocket::local_socket_address(Self) -> SocketAddress?
+pub fn DatagramSocket::new() -> Self raise @JniRuntime.JniError
+pub fn[T : IsDatagramSocketImpl] DatagramSocket::new_datagram_socket_impl(T) -> Self
+pub fn DatagramSocket::new_int(Int32) -> Self raise @JniRuntime.JniError
+pub fn[T : IsInetAddress] DatagramSocket::new_int_inet_address(Int32, T) -> Self raise @JniRuntime.JniError
+pub fn[T : IsSocketAddress] DatagramSocket::new_socket_address(T) -> Self raise @JniRuntime.JniError
+pub fn DatagramSocket::not_equal(Self, Self) -> Bool
+pub fn DatagramSocket::output(Self, &Logger) -> Unit
+pub fn DatagramSocket::port(Self) -> Int32
+pub fn[T : IsDatagramPacket] DatagramSocket::receive(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn DatagramSocket::receive_buffer_size(Self) -> Int32 raise @JniRuntime.JniError
+pub fn DatagramSocket::remote_socket_address(Self) -> SocketAddress?
+pub fn DatagramSocket::reuse_address(Self) -> Bool raise @JniRuntime.JniError
+pub fn[T : IsDatagramPacket] DatagramSocket::send(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn DatagramSocket::send_buffer_size(Self) -> Int32 raise @JniRuntime.JniError
+pub fn DatagramSocket::set_broadcast(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsDatagramSocketImplFactory] DatagramSocket::set_datagram_socket_impl_factory(T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject, W : IsSocketOption] DatagramSocket::set_option(Self, W, T) -> Self? raise @JniRuntime.JniError
+pub fn DatagramSocket::set_option_available() -> Bool
+pub fn DatagramSocket::set_receive_buffer_size(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn DatagramSocket::set_reuse_address(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn DatagramSocket::set_send_buffer_size(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn DatagramSocket::set_so_timeout(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn DatagramSocket::set_traffic_class(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn DatagramSocket::so_timeout(Self) -> Int32 raise @JniRuntime.JniError
+pub fn DatagramSocket::static_class_name() -> Bytes?
+pub fn DatagramSocket::supported_options(Self) -> @JavaUtil.Set[SocketOption[@JniRuntime.JObject]]? raise @JniRuntime.JniError
+pub fn DatagramSocket::supported_options_available() -> Bool
+pub fn DatagramSocket::tap(Self, (Self) -> Unit) -> Self
+pub fn DatagramSocket::to_repr(Self) -> @debug.Repr
+pub fn DatagramSocket::to_string(Self) -> String
+pub fn DatagramSocket::traffic_class(Self) -> Int32 raise @JniRuntime.JniError
+pub impl Eq for DatagramSocket
+pub impl Hash for DatagramSocket
+pub impl Show for DatagramSocket
+pub impl @debug.Debug for DatagramSocket
+pub impl @JavaIo.IsCloseable for DatagramSocket
+pub impl @JavaLang.IsAutoCloseable for DatagramSocket
+pub impl @JavaLang.IsObject for DatagramSocket
+pub impl IsDatagramSocket for DatagramSocket
+pub impl @JniRuntime.JavaObject for DatagramSocket
+
+pub struct DatagramSocketImpl(@JniRuntime.JObject)
+pub fn DatagramSocketImpl::as_datagram_socket_impl(Self) -> Self
+pub fn DatagramSocketImpl::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DatagramSocketImpl::as_object(Self) -> @JavaLang.Object
+pub fn DatagramSocketImpl::as_socket_options(Self) -> SocketOptions
+pub fn[T : IsInetAddress] DatagramSocketImpl::bind(Self, Int32, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] DatagramSocketImpl::cast(T) -> Self?
+pub fn DatagramSocketImpl::close(Self) -> Unit
+pub fn[T : IsInetAddress] DatagramSocketImpl::connect(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn DatagramSocketImpl::create(Self) -> Unit raise @JniRuntime.JniError
+pub fn DatagramSocketImpl::disconnect(Self) -> Unit
+pub fn DatagramSocketImpl::equal(Self, Self) -> Bool
+pub fn DatagramSocketImpl::file_descriptor(Self) -> @JavaIo.FileDescriptor?
+pub fn DatagramSocketImpl::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DatagramSocketImpl::get_fd(Self) -> @JavaIo.FileDescriptor?
+pub fn DatagramSocketImpl::get_local_port(Self) -> Int32
+pub fn DatagramSocketImpl::get_option(Self, Int32) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] DatagramSocketImpl::get_option_socket_option(Self, SocketOption[T]) -> T? raise @JniRuntime.JniError
+pub fn DatagramSocketImpl::get_option_socket_option_available() -> Bool
+pub fn DatagramSocketImpl::hash(Self) -> Int32
+pub fn DatagramSocketImpl::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsInetAddress] DatagramSocketImpl::join(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : IsSocketAddress, T1 : IsNetworkInterface] DatagramSocketImpl::join_group(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsInetAddress] DatagramSocketImpl::leave(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : IsSocketAddress, T1 : IsNetworkInterface] DatagramSocketImpl::leave_group(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn DatagramSocketImpl::local_port(Self) -> Int32
+pub fn DatagramSocketImpl::new() -> Self
+pub fn DatagramSocketImpl::not_equal(Self, Self) -> Bool
+pub fn DatagramSocketImpl::output(Self, &Logger) -> Unit
+pub fn[T : IsInetAddress] DatagramSocketImpl::peek(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn[T : IsDatagramPacket] DatagramSocketImpl::peek_data(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn[T : IsDatagramPacket] DatagramSocketImpl::receive(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsDatagramPacket] DatagramSocketImpl::send(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn DatagramSocketImpl::set_fd(Self, @JavaIo.FileDescriptor) -> Unit
+pub fn DatagramSocketImpl::set_local_port(Self, Int32) -> Unit
+pub fn[T : @JavaLang.IsObject] DatagramSocketImpl::set_option(Self, Int32, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject, W : IsSocketOption] DatagramSocketImpl::set_option_socket_option_object(Self, W, T) -> Unit raise @JniRuntime.JniError
+pub fn DatagramSocketImpl::set_option_socket_option_object_available() -> Bool
+pub fn DatagramSocketImpl::set_time_to_live(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn DatagramSocketImpl::set_ttl(Self, Byte) -> Unit raise @JniRuntime.JniError
+pub fn DatagramSocketImpl::static_class_name() -> Bytes?
+pub fn DatagramSocketImpl::supported_options(Self) -> @JavaUtil.Set[SocketOption[@JniRuntime.JObject]]? raise @JniRuntime.JniError
+pub fn DatagramSocketImpl::supported_options_available() -> Bool
+pub fn DatagramSocketImpl::tap(Self, (Self) -> Unit) -> Self
+pub fn DatagramSocketImpl::time_to_live(Self) -> Int32 raise @JniRuntime.JniError
+pub fn DatagramSocketImpl::to_repr(Self) -> @debug.Repr
+pub fn DatagramSocketImpl::to_string(Self) -> String
+pub fn DatagramSocketImpl::ttl(Self) -> Byte raise @JniRuntime.JniError
+pub impl Eq for DatagramSocketImpl
+pub impl Hash for DatagramSocketImpl
+pub impl Show for DatagramSocketImpl
+pub impl @debug.Debug for DatagramSocketImpl
+pub impl @JavaLang.IsObject for DatagramSocketImpl
+pub impl IsDatagramSocketImpl for DatagramSocketImpl
+pub impl IsSocketOptions for DatagramSocketImpl
+pub impl @JniRuntime.JavaObject for DatagramSocketImpl
+
+pub struct DatagramSocketImplFactory(@JniRuntime.JObject)
+pub fn DatagramSocketImplFactory::as_datagram_socket_impl_factory(Self) -> Self
+pub fn DatagramSocketImplFactory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DatagramSocketImplFactory::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DatagramSocketImplFactory::cast(T) -> Self?
+pub fn DatagramSocketImplFactory::create_datagram_socket_impl(Self) -> DatagramSocketImpl?
+pub fn DatagramSocketImplFactory::equal(Self, Self) -> Bool
+pub fn DatagramSocketImplFactory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DatagramSocketImplFactory::hash(Self) -> Int32
+pub fn DatagramSocketImplFactory::hash_combine(Self, Hasher) -> Unit
+pub fn DatagramSocketImplFactory::implement(() -> DatagramSocketImpl? raise?) -> Self raise @JniRuntime.JniError
+pub fn DatagramSocketImplFactory::not_equal(Self, Self) -> Bool
+pub fn DatagramSocketImplFactory::output(Self, &Logger) -> Unit
+pub fn DatagramSocketImplFactory::static_class_name() -> Bytes?
+pub fn DatagramSocketImplFactory::tap(Self, (Self) -> Unit) -> Self
+pub fn DatagramSocketImplFactory::to_repr(Self) -> @debug.Repr
+pub fn DatagramSocketImplFactory::to_string(Self) -> String
+pub impl Eq for DatagramSocketImplFactory
+pub impl Hash for DatagramSocketImplFactory
+pub impl Show for DatagramSocketImplFactory
+pub impl @debug.Debug for DatagramSocketImplFactory
+pub impl @JavaLang.IsObject for DatagramSocketImplFactory
+pub impl IsDatagramSocketImplFactory for DatagramSocketImplFactory
+pub impl @JniRuntime.JavaObject for DatagramSocketImplFactory
+
+pub struct FileNameMap(@JniRuntime.JObject)
+pub fn FileNameMap::as_file_name_map(Self) -> Self
+pub fn FileNameMap::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileNameMap::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] FileNameMap::cast(T) -> Self?
+pub fn FileNameMap::equal(Self, Self) -> Bool
+pub fn FileNameMap::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FileNameMap::get_content_type_for(Self, String) -> String?
+pub fn FileNameMap::hash(Self) -> Int32
+pub fn FileNameMap::hash_combine(Self, Hasher) -> Unit
+pub fn FileNameMap::implement((String?) -> String? raise?) -> Self raise @JniRuntime.JniError
+pub fn FileNameMap::not_equal(Self, Self) -> Bool
+pub fn FileNameMap::output(Self, &Logger) -> Unit
+pub fn FileNameMap::static_class_name() -> Bytes?
+pub fn FileNameMap::tap(Self, (Self) -> Unit) -> Self
+pub fn FileNameMap::to_repr(Self) -> @debug.Repr
+pub fn FileNameMap::to_string(Self) -> String
+pub impl Eq for FileNameMap
+pub impl Hash for FileNameMap
+pub impl Show for FileNameMap
+pub impl @debug.Debug for FileNameMap
+pub impl @JavaLang.IsObject for FileNameMap
+pub impl IsFileNameMap for FileNameMap
+pub impl @JniRuntime.JavaObject for FileNameMap
+
+pub struct HttpCookie(@JniRuntime.JObject)
+pub fn HttpCookie::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn HttpCookie::as_http_cookie(Self) -> Self
+pub fn HttpCookie::as_jobject(Self) -> @JniRuntime.JObject
+pub fn HttpCookie::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] HttpCookie::cast(T) -> Self?
+pub fn HttpCookie::clone(Self) -> @JavaLang.Object?
+pub fn HttpCookie::comment(Self) -> String?
+pub fn HttpCookie::comment_url(Self) -> String?
+pub fn HttpCookie::discard(Self) -> Bool
+pub fn HttpCookie::domain(Self) -> String?
+pub fn HttpCookie::domain_matches(String, String) -> Bool
+pub fn HttpCookie::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] HttpCookie::equals(Self, T) -> Bool
+pub fn HttpCookie::from_jobject(@JniRuntime.JObject) -> Self
+pub fn HttpCookie::has_expired(Self) -> Bool
+pub fn HttpCookie::hash(Self) -> Int32
+pub fn HttpCookie::hash_code(Self) -> Int32
+pub fn HttpCookie::hash_combine(Self, Hasher) -> Unit
+pub fn HttpCookie::is_http_only(Self) -> Bool
+pub fn HttpCookie::max_age(Self) -> Int64
+pub fn HttpCookie::name(Self) -> String?
+pub fn HttpCookie::new(String, String) -> Self
+pub fn HttpCookie::not_equal(Self, Self) -> Bool
+pub fn HttpCookie::output(Self, &Logger) -> Unit
+pub fn HttpCookie::parse(String) -> @JavaUtil.List[Self]?
+pub fn HttpCookie::path(Self) -> String?
+pub fn HttpCookie::portlist(Self) -> String?
+pub fn HttpCookie::secure(Self) -> Bool
+pub fn HttpCookie::set_comment(Self, String) -> Unit
+pub fn HttpCookie::set_comment_url(Self, String) -> Unit
+pub fn HttpCookie::set_discard(Self, Bool) -> Unit
+pub fn HttpCookie::set_domain(Self, String) -> Unit
+pub fn HttpCookie::set_http_only(Self, Bool) -> Unit
+pub fn HttpCookie::set_max_age(Self, Int64) -> Unit
+pub fn HttpCookie::set_path(Self, String) -> Unit
+pub fn HttpCookie::set_portlist(Self, String) -> Unit
+pub fn HttpCookie::set_secure(Self, Bool) -> Unit
+pub fn HttpCookie::set_value(Self, String) -> Unit
+pub fn HttpCookie::set_version(Self, Int32) -> Unit
+pub fn HttpCookie::static_class_name() -> Bytes?
+pub fn HttpCookie::tap(Self, (Self) -> Unit) -> Self
+pub fn HttpCookie::to_repr(Self) -> @debug.Repr
+pub fn HttpCookie::to_string(Self) -> String
+pub fn HttpCookie::to_string_(Self) -> String?
+pub fn HttpCookie::value(Self) -> String?
+pub fn HttpCookie::version(Self) -> Int32
+pub impl Eq for HttpCookie
+pub impl Hash for HttpCookie
+pub impl Show for HttpCookie
+pub impl @debug.Debug for HttpCookie
+pub impl @JavaLang.IsCloneable for HttpCookie
+pub impl @JavaLang.IsObject for HttpCookie
+pub impl IsHttpCookie for HttpCookie
+pub impl @JniRuntime.JavaObject for HttpCookie
+
+pub struct HttpRetryException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] HttpRetryException::add_suppressed(Self, T) -> Unit
+pub fn HttpRetryException::as_exception(Self) -> @JavaLang.Exception
+pub fn HttpRetryException::as_http_retry_exception(Self) -> Self
+pub fn HttpRetryException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn HttpRetryException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn HttpRetryException::as_object(Self) -> @JavaLang.Object
+pub fn HttpRetryException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn HttpRetryException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] HttpRetryException::cast(T) -> Self?
+pub fn HttpRetryException::cause(Self) -> @JavaLang.Throwable?
+pub fn HttpRetryException::equal(Self, Self) -> Bool
+pub fn HttpRetryException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn HttpRetryException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn HttpRetryException::hash(Self) -> Int32
+pub fn HttpRetryException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] HttpRetryException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn HttpRetryException::localized_message(Self) -> String?
+pub fn HttpRetryException::location(Self) -> String?
+pub fn HttpRetryException::message(Self) -> String?
+pub fn HttpRetryException::new(String, Int32) -> Self
+pub fn HttpRetryException::new_string(String, Int32, String) -> Self
+pub fn HttpRetryException::not_equal(Self, Self) -> Bool
+pub fn HttpRetryException::output(Self, &Logger) -> Unit
+pub fn HttpRetryException::print_stack_trace(Self) -> Unit
+pub fn HttpRetryException::reason(Self) -> String?
+pub fn HttpRetryException::response_code(Self) -> Int32
+pub fn HttpRetryException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn HttpRetryException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn HttpRetryException::static_class_name() -> Bytes?
+pub fn HttpRetryException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn HttpRetryException::tap(Self, (Self) -> Unit) -> Self
+pub fn HttpRetryException::to_repr(Self) -> @debug.Repr
+pub fn HttpRetryException::to_string(Self) -> String
+pub fn HttpRetryException::to_string_(Self) -> String
+pub impl Eq for HttpRetryException
+pub impl Hash for HttpRetryException
+pub impl Show for HttpRetryException
+pub impl @debug.Debug for HttpRetryException
+pub impl @JavaIo.IsIOException for HttpRetryException
+pub impl @JavaIo.IsSerializable for HttpRetryException
+pub impl @JavaLang.IsException for HttpRetryException
+pub impl @JavaLang.IsObject for HttpRetryException
+pub impl @JavaLang.IsThrowable for HttpRetryException
+pub impl IsHttpRetryException for HttpRetryException
+pub impl @JniRuntime.JavaObject for HttpRetryException
+
+pub struct HttpStream {
+  // private fields
+}
+pub fn HttpStream::close(Self) -> Unit
+pub fn HttpStream::content_type(Self) -> String?
+pub fn HttpStream::headers(Self) -> Array[(String, String)]
+pub fn HttpStream::read_chunk(Self, max_bytes? : Int32) -> Bytes raise @JniRuntime.JniError
+pub fn HttpStream::status_code(Self) -> Int32
+
+pub struct HttpURLConnection(@JniRuntime.JObject)
+pub fn HttpURLConnection::add_request_property(Self, String, String) -> Unit
+pub fn HttpURLConnection::allow_user_interaction(Self) -> Bool
+pub fn HttpURLConnection::as_http_url_connection(Self) -> Self
+pub fn HttpURLConnection::as_jobject(Self) -> @JniRuntime.JObject
+pub fn HttpURLConnection::as_object(Self) -> @JavaLang.Object
+pub fn HttpURLConnection::as_url_connection(Self) -> URLConnection
+pub fn[T : @JniRuntime.JavaObject] HttpURLConnection::cast(T) -> Self?
+pub fn HttpURLConnection::connect(Self) -> Unit raise @JniRuntime.JniError
+pub fn HttpURLConnection::connect_timeout(Self) -> Int32
+pub fn HttpURLConnection::content(Self) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn HttpURLConnection::content_encoding(Self) -> String?
+pub fn HttpURLConnection::content_length(Self) -> Int32
+pub fn HttpURLConnection::content_length_long(Self) -> Int64
+pub fn HttpURLConnection::content_type(Self) -> String?
+pub fn HttpURLConnection::date(Self) -> Int64
+pub fn HttpURLConnection::default_use_caches(Self) -> Bool
+pub fn HttpURLConnection::disconnect(Self) -> Unit
+pub fn HttpURLConnection::do_input(Self) -> Bool
+pub fn HttpURLConnection::do_output(Self) -> Bool
+pub fn HttpURLConnection::equal(Self, Self) -> Bool
+pub fn HttpURLConnection::error_stream(Self) -> @JavaIo.InputStream?
+pub fn HttpURLConnection::expiration(Self) -> Int64
+pub fn HttpURLConnection::follow_redirects() -> Bool
+pub fn HttpURLConnection::from_jobject(@JniRuntime.JObject) -> Self
+pub fn HttpURLConnection::get_chunk_length(Self) -> Int32
+pub fn HttpURLConnection::get_content(Self, @JniRuntime.JObjectArray[@JavaLang.Class[@JniRuntime.JObject]]) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn HttpURLConnection::get_fixed_content_length(Self) -> Int32
+pub fn HttpURLConnection::get_fixed_content_length_long(Self) -> Int64
+pub fn HttpURLConnection::get_header_field(Self, String) -> String?
+pub fn HttpURLConnection::get_header_field_date(Self, String, Int64) -> Int64
+pub fn HttpURLConnection::get_header_field_int(Self, Int32) -> String?
+pub fn HttpURLConnection::get_header_field_int_int(Self, String, Int32) -> Int32
+pub fn HttpURLConnection::get_header_field_key(Self, Int32) -> String?
+pub fn HttpURLConnection::get_header_field_long(Self, String, Int64) -> Int64
+pub fn HttpURLConnection::get_instance_follow_redirects(Self) -> Bool
+pub fn HttpURLConnection::get_method(Self) -> String?
+pub fn HttpURLConnection::get_request_property(Self, String) -> String?
+pub fn HttpURLConnection::get_response_code(Self) -> Int32
+pub fn HttpURLConnection::get_response_message(Self) -> String?
+pub fn HttpURLConnection::hash(Self) -> Int32
+pub fn HttpURLConnection::hash_combine(Self, Hasher) -> Unit
+pub fn HttpURLConnection::header_fields(Self) -> @JavaUtil.Map[@JavaLang.JString, @JavaUtil.List[@JavaLang.JString]]?
+pub fn HttpURLConnection::if_modified_since(Self) -> Int64
+pub fn HttpURLConnection::input_stream(Self) -> @JavaIo.InputStream raise @JniRuntime.JniError
+pub fn HttpURLConnection::instance_follow_redirects(Self) -> Bool
+pub fn HttpURLConnection::last_modified(Self) -> Int64
+pub fn[T : IsURL] HttpURLConnection::new(T) -> Self
+pub fn HttpURLConnection::not_equal(Self, Self) -> Bool
+pub fn HttpURLConnection::output(Self, &Logger) -> Unit
+pub fn HttpURLConnection::output_stream(Self) -> @JavaIo.OutputStream raise @JniRuntime.JniError
+pub fn HttpURLConnection::permission(Self) -> @JavaSecurity.Permission? raise @JniRuntime.JniError
+pub fn HttpURLConnection::read_timeout(Self) -> Int32
+pub fn HttpURLConnection::request_method(Self) -> String?
+pub fn HttpURLConnection::request_properties(Self) -> @JavaUtil.Map[@JavaLang.JString, @JavaUtil.List[@JavaLang.JString]]?
+pub fn HttpURLConnection::response_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn HttpURLConnection::response_message(Self) -> String? raise @JniRuntime.JniError
+pub fn HttpURLConnection::set_allow_user_interaction(Self, Bool) -> Unit
+pub fn HttpURLConnection::set_chunk_length(Self, Int32) -> Unit
+pub fn HttpURLConnection::set_chunked_streaming_mode(Self, Int32) -> Unit
+pub fn HttpURLConnection::set_connect_timeout(Self, Int32) -> Unit
+pub fn HttpURLConnection::set_default_use_caches(Self, Bool) -> Unit
+pub fn HttpURLConnection::set_do_input(Self, Bool) -> Unit
+pub fn HttpURLConnection::set_do_output(Self, Bool) -> Unit
+pub fn HttpURLConnection::set_fixed_content_length(Self, Int32) -> Unit
+pub fn HttpURLConnection::set_fixed_content_length_long(Self, Int64) -> Unit
+pub fn HttpURLConnection::set_fixed_length_streaming_mode(Self, Int32) -> Unit
+pub fn HttpURLConnection::set_fixed_length_streaming_mode_long(Self, Int64) -> Unit
+pub fn HttpURLConnection::set_follow_redirects(Bool) -> Unit
+pub fn HttpURLConnection::set_if_modified_since(Self, Int64) -> Unit
+pub fn HttpURLConnection::set_instance_follow_redirects(Self, Bool) -> Unit
+pub fn HttpURLConnection::set_instance_follow_redirects_field(Self, Bool) -> Unit
+pub fn HttpURLConnection::set_method(Self, String) -> Unit
+pub fn HttpURLConnection::set_read_timeout(Self, Int32) -> Unit
+pub fn HttpURLConnection::set_request_method(Self, String) -> Unit raise @JniRuntime.JniError
+pub fn HttpURLConnection::set_request_property(Self, String, String) -> Unit
+pub fn HttpURLConnection::set_response_code(Self, Int32) -> Unit
+pub fn HttpURLConnection::set_response_message(Self, String) -> Unit
+pub fn HttpURLConnection::set_use_caches(Self, Bool) -> Unit
+pub fn HttpURLConnection::static_class_name() -> Bytes?
+pub fn HttpURLConnection::tap(Self, (Self) -> Unit) -> Self
+pub fn HttpURLConnection::to_repr(Self) -> @debug.Repr
+pub fn HttpURLConnection::to_string(Self) -> String
+pub fn HttpURLConnection::to_string_(Self) -> String?
+pub fn HttpURLConnection::url(Self) -> URL?
+pub fn HttpURLConnection::use_caches(Self) -> Bool
+pub fn HttpURLConnection::using_proxy(Self) -> Bool
+pub impl Eq for HttpURLConnection
+pub impl Hash for HttpURLConnection
+pub impl Show for HttpURLConnection
+pub impl @debug.Debug for HttpURLConnection
+pub impl @JavaLang.IsObject for HttpURLConnection
+pub impl IsHttpURLConnection for HttpURLConnection
+pub impl IsURLConnection for HttpURLConnection
+pub impl @JniRuntime.JavaObject for HttpURLConnection
+
+pub struct IDN(@JniRuntime.JObject)
+pub fn IDN::as_idn(Self) -> Self
+pub fn IDN::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IDN::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] IDN::cast(T) -> Self?
+pub fn IDN::equal(Self, Self) -> Bool
+pub fn IDN::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IDN::hash(Self) -> Int32
+pub fn IDN::hash_combine(Self, Hasher) -> Unit
+pub fn IDN::not_equal(Self, Self) -> Bool
+pub fn IDN::output(Self, &Logger) -> Unit
+pub fn IDN::static_class_name() -> Bytes?
+pub fn IDN::tap(Self, (Self) -> Unit) -> Self
+pub fn IDN::to_ascii(String) -> String?
+pub fn IDN::to_ascii_int(String, Int32) -> String?
+pub fn IDN::to_repr(Self) -> @debug.Repr
+pub fn IDN::to_string(Self) -> String
+pub fn IDN::to_unicode(String) -> String?
+pub fn IDN::to_unicode_int(String, Int32) -> String?
+pub impl Eq for IDN
+pub impl Hash for IDN
+pub impl Show for IDN
+pub impl @debug.Debug for IDN
+pub impl @JavaLang.IsObject for IDN
+pub impl IsIDN for IDN
+pub impl @JniRuntime.JavaObject for IDN
+
+pub struct Inet4Address(@JniRuntime.JObject)
+pub fn Inet4Address::address(Self) -> @JniRuntime.JByteArray?
+pub fn Inet4Address::as_inet4address(Self) -> Self
+pub fn Inet4Address::as_inet_address(Self) -> InetAddress
+pub fn Inet4Address::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Inet4Address::as_object(Self) -> @JavaLang.Object
+pub fn Inet4Address::as_serializable(Self) -> @JavaIo.Serializable
+pub fn Inet4Address::canonical_host_name(Self) -> String
+pub fn[T : @JniRuntime.JavaObject] Inet4Address::cast(T) -> Self?
+pub fn Inet4Address::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Inet4Address::equals(Self, T) -> Bool
+pub fn Inet4Address::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Inet4Address::hash(Self) -> Int32
+pub fn Inet4Address::hash_code(Self) -> Int32
+pub fn Inet4Address::hash_combine(Self, Hasher) -> Unit
+pub fn Inet4Address::host_address(Self) -> String?
+pub fn Inet4Address::host_name(Self) -> String
+pub fn Inet4Address::is_any_local_address(Self) -> Bool
+pub fn Inet4Address::is_link_local_address(Self) -> Bool
+pub fn Inet4Address::is_loopback_address(Self) -> Bool
+pub fn Inet4Address::is_mc_global(Self) -> Bool
+pub fn Inet4Address::is_mc_link_local(Self) -> Bool
+pub fn Inet4Address::is_mc_node_local(Self) -> Bool
+pub fn Inet4Address::is_mc_org_local(Self) -> Bool
+pub fn Inet4Address::is_mc_site_local(Self) -> Bool
+pub fn Inet4Address::is_multicast_address(Self) -> Bool
+pub fn Inet4Address::is_reachable(Self, Int32) -> Bool raise @JniRuntime.JniError
+pub fn[T : IsNetworkInterface] Inet4Address::is_reachable_network_interface_int_int(Self, T?, Int32, Int32) -> Bool raise @JniRuntime.JniError
+pub fn Inet4Address::is_site_local_address(Self) -> Bool
+pub fn Inet4Address::not_equal(Self, Self) -> Bool
+pub fn Inet4Address::output(Self, &Logger) -> Unit
+pub fn Inet4Address::static_class_name() -> Bytes?
+pub fn Inet4Address::tap(Self, (Self) -> Unit) -> Self
+pub fn Inet4Address::to_repr(Self) -> @debug.Repr
+pub fn Inet4Address::to_string(Self) -> String
+pub fn Inet4Address::to_string_(Self) -> String
+pub impl Eq for Inet4Address
+pub impl Hash for Inet4Address
+pub impl Show for Inet4Address
+pub impl @debug.Debug for Inet4Address
+pub impl @JavaIo.IsSerializable for Inet4Address
+pub impl @JavaLang.IsObject for Inet4Address
+pub impl IsInet4Address for Inet4Address
+pub impl IsInetAddress for Inet4Address
+pub impl @JniRuntime.JavaObject for Inet4Address
+
+pub struct Inet6Address(@JniRuntime.JObject)
+pub fn Inet6Address::address(Self) -> @JniRuntime.JByteArray?
+pub fn Inet6Address::as_inet6address(Self) -> Self
+pub fn Inet6Address::as_inet_address(Self) -> InetAddress
+pub fn Inet6Address::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Inet6Address::as_object(Self) -> @JavaLang.Object
+pub fn Inet6Address::as_serializable(Self) -> @JavaIo.Serializable
+pub fn Inet6Address::canonical_host_name(Self) -> String
+pub fn[T : @JniRuntime.JavaObject] Inet6Address::cast(T) -> Self?
+pub fn Inet6Address::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Inet6Address::equals(Self, T) -> Bool
+pub fn Inet6Address::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsNetworkInterface] Inet6Address::get_by_address(String, @JniRuntime.JByteArray, T) -> Self? raise @JniRuntime.JniError
+pub fn Inet6Address::get_by_address_int(String, @JniRuntime.JByteArray, Int32) -> Self? raise @JniRuntime.JniError
+pub fn Inet6Address::hash(Self) -> Int32
+pub fn Inet6Address::hash_code(Self) -> Int32
+pub fn Inet6Address::hash_combine(Self, Hasher) -> Unit
+pub fn Inet6Address::host_address(Self) -> String?
+pub fn Inet6Address::host_name(Self) -> String
+pub fn Inet6Address::is_any_local_address(Self) -> Bool
+pub fn Inet6Address::is_i_pv4compatible_address(Self) -> Bool
+pub fn Inet6Address::is_link_local_address(Self) -> Bool
+pub fn Inet6Address::is_loopback_address(Self) -> Bool
+pub fn Inet6Address::is_mc_global(Self) -> Bool
+pub fn Inet6Address::is_mc_link_local(Self) -> Bool
+pub fn Inet6Address::is_mc_node_local(Self) -> Bool
+pub fn Inet6Address::is_mc_org_local(Self) -> Bool
+pub fn Inet6Address::is_mc_site_local(Self) -> Bool
+pub fn Inet6Address::is_multicast_address(Self) -> Bool
+pub fn Inet6Address::is_reachable(Self, Int32) -> Bool raise @JniRuntime.JniError
+pub fn[T : IsNetworkInterface] Inet6Address::is_reachable_network_interface_int_int(Self, T?, Int32, Int32) -> Bool raise @JniRuntime.JniError
+pub fn Inet6Address::is_site_local_address(Self) -> Bool
+pub fn Inet6Address::not_equal(Self, Self) -> Bool
+pub fn Inet6Address::output(Self, &Logger) -> Unit
+pub fn Inet6Address::scope_id(Self) -> Int32
+pub fn Inet6Address::scoped_interface(Self) -> NetworkInterface?
+pub fn Inet6Address::static_class_name() -> Bytes?
+pub fn Inet6Address::tap(Self, (Self) -> Unit) -> Self
+pub fn Inet6Address::to_repr(Self) -> @debug.Repr
+pub fn Inet6Address::to_string(Self) -> String
+pub fn Inet6Address::to_string_(Self) -> String
+pub impl Eq for Inet6Address
+pub impl Hash for Inet6Address
+pub impl Show for Inet6Address
+pub impl @debug.Debug for Inet6Address
+pub impl @JavaIo.IsSerializable for Inet6Address
+pub impl @JavaLang.IsObject for Inet6Address
+pub impl IsInet6Address for Inet6Address
+pub impl IsInetAddress for Inet6Address
+pub impl @JniRuntime.JavaObject for Inet6Address
+
+pub struct InetAddress(@JniRuntime.JObject)
+pub fn InetAddress::address(Self) -> @JniRuntime.JByteArray?
+pub fn InetAddress::as_inet_address(Self) -> Self
+pub fn InetAddress::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InetAddress::as_object(Self) -> @JavaLang.Object
+pub fn InetAddress::as_serializable(Self) -> @JavaIo.Serializable
+pub fn InetAddress::canonical_host_name(Self) -> String
+pub fn[T : @JniRuntime.JavaObject] InetAddress::cast(T) -> Self?
+pub fn InetAddress::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] InetAddress::equals(Self, T?) -> Bool
+pub fn InetAddress::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InetAddress::get_all_by_name(String?) -> @JniRuntime.JObjectArray[Self]? raise @JniRuntime.JniError
+pub fn InetAddress::get_by_address(@JniRuntime.JByteArray) -> Self raise @JniRuntime.JniError
+pub fn InetAddress::get_by_address_string_array_byte(String?, @JniRuntime.JByteArray) -> Self raise @JniRuntime.JniError
+pub fn InetAddress::get_by_name(String?) -> Self raise @JniRuntime.JniError
+pub fn InetAddress::hash(Self) -> Int32
+pub fn InetAddress::hash_code(Self) -> Int32
+pub fn InetAddress::hash_combine(Self, Hasher) -> Unit
+pub fn InetAddress::host_address(Self) -> String?
+pub fn InetAddress::host_name(Self) -> String
+pub fn InetAddress::is_any_local_address(Self) -> Bool
+pub fn InetAddress::is_link_local_address(Self) -> Bool
+pub fn InetAddress::is_loopback_address(Self) -> Bool
+pub fn InetAddress::is_mc_global(Self) -> Bool
+pub fn InetAddress::is_mc_link_local(Self) -> Bool
+pub fn InetAddress::is_mc_node_local(Self) -> Bool
+pub fn InetAddress::is_mc_org_local(Self) -> Bool
+pub fn InetAddress::is_mc_site_local(Self) -> Bool
+pub fn InetAddress::is_multicast_address(Self) -> Bool
+pub fn InetAddress::is_reachable(Self, Int32) -> Bool raise @JniRuntime.JniError
+pub fn[T : IsNetworkInterface] InetAddress::is_reachable_network_interface_int_int(Self, T?, Int32, Int32) -> Bool raise @JniRuntime.JniError
+pub fn InetAddress::is_site_local_address(Self) -> Bool
+pub fn InetAddress::local_host() -> Self raise @JniRuntime.JniError
+pub fn InetAddress::loopback_address() -> Self
+pub fn InetAddress::not_equal(Self, Self) -> Bool
+pub fn InetAddress::output(Self, &Logger) -> Unit
+pub fn InetAddress::static_class_name() -> Bytes?
+pub fn InetAddress::tap(Self, (Self) -> Unit) -> Self
+pub fn InetAddress::to_repr(Self) -> @debug.Repr
+pub fn InetAddress::to_string(Self) -> String
+pub fn InetAddress::to_string_(Self) -> String
+pub impl Eq for InetAddress
+pub impl Hash for InetAddress
+pub impl Show for InetAddress
+pub impl @debug.Debug for InetAddress
+pub impl @JavaIo.IsSerializable for InetAddress
+pub impl @JavaLang.IsObject for InetAddress
+pub impl IsInetAddress for InetAddress
+pub impl @JniRuntime.JavaObject for InetAddress
+
+pub struct InetSocketAddress(@JniRuntime.JObject)
+pub fn InetSocketAddress::address(Self) -> InetAddress?
+pub fn InetSocketAddress::as_inet_socket_address(Self) -> Self
+pub fn InetSocketAddress::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InetSocketAddress::as_object(Self) -> @JavaLang.Object
+pub fn InetSocketAddress::as_serializable(Self) -> @JavaIo.Serializable
+pub fn InetSocketAddress::as_socket_address(Self) -> SocketAddress
+pub fn[T : @JniRuntime.JavaObject] InetSocketAddress::cast(T) -> Self?
+pub fn InetSocketAddress::create_unresolved(String, Int32) -> Self?
+pub fn InetSocketAddress::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] InetSocketAddress::equals(Self, T) -> Bool
+pub fn InetSocketAddress::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InetSocketAddress::hash(Self) -> Int32
+pub fn InetSocketAddress::hash_code(Self) -> Int32
+pub fn InetSocketAddress::hash_combine(Self, Hasher) -> Unit
+pub fn InetSocketAddress::host_name(Self) -> String?
+pub fn InetSocketAddress::host_string(Self) -> String?
+pub fn InetSocketAddress::is_unresolved(Self) -> Bool
+pub fn InetSocketAddress::new(Int32) -> Self
+pub fn[T : IsInetAddress] InetSocketAddress::new_inet_address_int(T, Int32) -> Self
+pub fn InetSocketAddress::new_string_int(String, Int32) -> Self
+pub fn InetSocketAddress::not_equal(Self, Self) -> Bool
+pub fn InetSocketAddress::output(Self, &Logger) -> Unit
+pub fn InetSocketAddress::port(Self) -> Int32
+pub fn InetSocketAddress::static_class_name() -> Bytes?
+pub fn InetSocketAddress::tap(Self, (Self) -> Unit) -> Self
+pub fn InetSocketAddress::to_repr(Self) -> @debug.Repr
+pub fn InetSocketAddress::to_string(Self) -> String
+pub fn InetSocketAddress::to_string_(Self) -> String?
+pub impl Eq for InetSocketAddress
+pub impl Hash for InetSocketAddress
+pub impl Show for InetSocketAddress
+pub impl @debug.Debug for InetSocketAddress
+pub impl @JavaIo.IsSerializable for InetSocketAddress
+pub impl @JavaLang.IsObject for InetSocketAddress
+pub impl IsInetSocketAddress for InetSocketAddress
+pub impl IsSocketAddress for InetSocketAddress
+pub impl @JniRuntime.JavaObject for InetSocketAddress
+
+pub struct InterfaceAddress(@JniRuntime.JObject)
+pub fn InterfaceAddress::address(Self) -> InetAddress?
+pub fn InterfaceAddress::as_interface_address(Self) -> Self
+pub fn InterfaceAddress::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InterfaceAddress::as_object(Self) -> @JavaLang.Object
+pub fn InterfaceAddress::broadcast(Self) -> InetAddress?
+pub fn[T : @JniRuntime.JavaObject] InterfaceAddress::cast(T) -> Self?
+pub fn InterfaceAddress::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] InterfaceAddress::equals(Self, T) -> Bool
+pub fn InterfaceAddress::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InterfaceAddress::hash(Self) -> Int32
+pub fn InterfaceAddress::hash_code(Self) -> Int32
+pub fn InterfaceAddress::hash_combine(Self, Hasher) -> Unit
+pub fn InterfaceAddress::network_prefix_length(Self) -> Int16
+pub fn InterfaceAddress::not_equal(Self, Self) -> Bool
+pub fn InterfaceAddress::output(Self, &Logger) -> Unit
+pub fn InterfaceAddress::static_class_name() -> Bytes?
+pub fn InterfaceAddress::tap(Self, (Self) -> Unit) -> Self
+pub fn InterfaceAddress::to_repr(Self) -> @debug.Repr
+pub fn InterfaceAddress::to_string(Self) -> String
+pub fn InterfaceAddress::to_string_(Self) -> String?
+pub impl Eq for InterfaceAddress
+pub impl Hash for InterfaceAddress
+pub impl Show for InterfaceAddress
+pub impl @debug.Debug for InterfaceAddress
+pub impl @JavaLang.IsObject for InterfaceAddress
+pub impl IsInterfaceAddress for InterfaceAddress
+pub impl @JniRuntime.JavaObject for InterfaceAddress
+
+pub struct JarURLConnection(@JniRuntime.JObject)
+pub fn JarURLConnection::add_request_property(Self, String, String) -> Unit
+pub fn JarURLConnection::allow_user_interaction(Self) -> Bool
+pub fn JarURLConnection::as_jar_url_connection(Self) -> Self
+pub fn JarURLConnection::as_jobject(Self) -> @JniRuntime.JObject
+pub fn JarURLConnection::as_object(Self) -> @JavaLang.Object
+pub fn JarURLConnection::as_url_connection(Self) -> URLConnection
+pub fn JarURLConnection::attributes(Self) -> @JavaUtilJar.Attributes? raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] JarURLConnection::cast(T) -> Self?
+pub fn JarURLConnection::certificates(Self) -> @JniRuntime.JObjectArray[@JavaSecurityCert.Certificate]? raise @JniRuntime.JniError
+pub fn JarURLConnection::connect(Self) -> Unit raise @JniRuntime.JniError
+pub fn JarURLConnection::connect_timeout(Self) -> Int32
+pub fn JarURLConnection::content(Self) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn JarURLConnection::content_encoding(Self) -> String?
+pub fn JarURLConnection::content_length(Self) -> Int32
+pub fn JarURLConnection::content_length_long(Self) -> Int64
+pub fn JarURLConnection::content_type(Self) -> String?
+pub fn JarURLConnection::date(Self) -> Int64
+pub fn JarURLConnection::default_use_caches(Self) -> Bool
+pub fn JarURLConnection::do_input(Self) -> Bool
+pub fn JarURLConnection::do_output(Self) -> Bool
+pub fn JarURLConnection::entry_name(Self) -> String?
+pub fn JarURLConnection::equal(Self, Self) -> Bool
+pub fn JarURLConnection::expiration(Self) -> Int64
+pub fn JarURLConnection::from_jobject(@JniRuntime.JObject) -> Self
+pub fn JarURLConnection::get_content(Self, @JniRuntime.JObjectArray[@JavaLang.Class[@JniRuntime.JObject]]) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn JarURLConnection::get_header_field(Self, String) -> String?
+pub fn JarURLConnection::get_header_field_date(Self, String, Int64) -> Int64
+pub fn JarURLConnection::get_header_field_int(Self, Int32) -> String?
+pub fn JarURLConnection::get_header_field_int_int(Self, String, Int32) -> Int32
+pub fn JarURLConnection::get_header_field_key(Self, Int32) -> String?
+pub fn JarURLConnection::get_header_field_long(Self, String, Int64) -> Int64
+pub fn JarURLConnection::get_jar_file_url_connection(Self) -> URLConnection?
+pub fn JarURLConnection::get_request_property(Self, String) -> String?
+pub fn JarURLConnection::hash(Self) -> Int32
+pub fn JarURLConnection::hash_combine(Self, Hasher) -> Unit
+pub fn JarURLConnection::header_fields(Self) -> @JavaUtil.Map[@JavaLang.JString, @JavaUtil.List[@JavaLang.JString]]?
+pub fn JarURLConnection::if_modified_since(Self) -> Int64
+pub fn JarURLConnection::input_stream(Self) -> @JavaIo.InputStream raise @JniRuntime.JniError
+pub fn JarURLConnection::jar_entry(Self) -> @JavaUtilJar.JarEntry? raise @JniRuntime.JniError
+pub fn JarURLConnection::jar_file(Self) -> @JavaUtilJar.JarFile? raise @JniRuntime.JniError
+pub fn JarURLConnection::jar_file_url(Self) -> URL?
+pub fn JarURLConnection::last_modified(Self) -> Int64
+pub fn JarURLConnection::main_attributes(Self) -> @JavaUtilJar.Attributes? raise @JniRuntime.JniError
+pub fn JarURLConnection::manifest(Self) -> @JavaUtilJar.Manifest? raise @JniRuntime.JniError
+pub fn[T : IsURL] JarURLConnection::new(T) -> Self raise @JniRuntime.JniError
+pub fn JarURLConnection::not_equal(Self, Self) -> Bool
+pub fn JarURLConnection::output(Self, &Logger) -> Unit
+pub fn JarURLConnection::output_stream(Self) -> @JavaIo.OutputStream raise @JniRuntime.JniError
+pub fn JarURLConnection::permission(Self) -> @JavaSecurity.Permission? raise @JniRuntime.JniError
+pub fn JarURLConnection::read_timeout(Self) -> Int32
+pub fn JarURLConnection::request_properties(Self) -> @JavaUtil.Map[@JavaLang.JString, @JavaUtil.List[@JavaLang.JString]]?
+pub fn JarURLConnection::set_allow_user_interaction(Self, Bool) -> Unit
+pub fn JarURLConnection::set_connect_timeout(Self, Int32) -> Unit
+pub fn JarURLConnection::set_default_use_caches(Self, Bool) -> Unit
+pub fn JarURLConnection::set_do_input(Self, Bool) -> Unit
+pub fn JarURLConnection::set_do_output(Self, Bool) -> Unit
+pub fn JarURLConnection::set_if_modified_since(Self, Int64) -> Unit
+pub fn JarURLConnection::set_jar_file_url_connection(Self, URLConnection) -> Unit
+pub fn JarURLConnection::set_read_timeout(Self, Int32) -> Unit
+pub fn JarURLConnection::set_request_property(Self, String, String) -> Unit
+pub fn JarURLConnection::set_use_caches(Self, Bool) -> Unit
+pub fn JarURLConnection::static_class_name() -> Bytes?
+pub fn JarURLConnection::tap(Self, (Self) -> Unit) -> Self
+pub fn JarURLConnection::to_repr(Self) -> @debug.Repr
+pub fn JarURLConnection::to_string(Self) -> String
+pub fn JarURLConnection::to_string_(Self) -> String?
+pub fn JarURLConnection::url(Self) -> URL?
+pub fn JarURLConnection::use_caches(Self) -> Bool
+pub impl Eq for JarURLConnection
+pub impl Hash for JarURLConnection
+pub impl Show for JarURLConnection
+pub impl @debug.Debug for JarURLConnection
+pub impl @JavaLang.IsObject for JarURLConnection
+pub impl IsJarURLConnection for JarURLConnection
+pub impl IsURLConnection for JarURLConnection
+pub impl @JniRuntime.JavaObject for JarURLConnection
+
+pub struct MalformedURLException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] MalformedURLException::add_suppressed(Self, T) -> Unit
+pub fn MalformedURLException::as_exception(Self) -> @JavaLang.Exception
+pub fn MalformedURLException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn MalformedURLException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MalformedURLException::as_malformed_url_exception(Self) -> Self
+pub fn MalformedURLException::as_object(Self) -> @JavaLang.Object
+pub fn MalformedURLException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn MalformedURLException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] MalformedURLException::cast(T) -> Self?
+pub fn MalformedURLException::cause(Self) -> @JavaLang.Throwable?
+pub fn MalformedURLException::equal(Self, Self) -> Bool
+pub fn MalformedURLException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn MalformedURLException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MalformedURLException::hash(Self) -> Int32
+pub fn MalformedURLException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] MalformedURLException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn MalformedURLException::localized_message(Self) -> String?
+pub fn MalformedURLException::message(Self) -> String?
+pub fn MalformedURLException::new() -> Self
+pub fn MalformedURLException::new_string(String) -> Self
+pub fn MalformedURLException::not_equal(Self, Self) -> Bool
+pub fn MalformedURLException::output(Self, &Logger) -> Unit
+pub fn MalformedURLException::print_stack_trace(Self) -> Unit
+pub fn MalformedURLException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn MalformedURLException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn MalformedURLException::static_class_name() -> Bytes?
+pub fn MalformedURLException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn MalformedURLException::tap(Self, (Self) -> Unit) -> Self
+pub fn MalformedURLException::to_repr(Self) -> @debug.Repr
+pub fn MalformedURLException::to_string(Self) -> String
+pub fn MalformedURLException::to_string_(Self) -> String
+pub impl Eq for MalformedURLException
+pub impl Hash for MalformedURLException
+pub impl Show for MalformedURLException
+pub impl @debug.Debug for MalformedURLException
+pub impl @JavaIo.IsIOException for MalformedURLException
+pub impl @JavaIo.IsSerializable for MalformedURLException
+pub impl @JavaLang.IsException for MalformedURLException
+pub impl @JavaLang.IsObject for MalformedURLException
+pub impl @JavaLang.IsThrowable for MalformedURLException
+pub impl IsMalformedURLException for MalformedURLException
+pub impl @JniRuntime.JavaObject for MalformedURLException
+
+pub struct MulticastSocket(@JniRuntime.JObject)
+pub fn MulticastSocket::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn MulticastSocket::as_closeable(Self) -> @JavaIo.Closeable
+pub fn MulticastSocket::as_datagram_socket(Self) -> DatagramSocket
+pub fn MulticastSocket::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MulticastSocket::as_multicast_socket(Self) -> Self
+pub fn MulticastSocket::as_object(Self) -> @JavaLang.Object
+pub fn[T : IsSocketAddress] MulticastSocket::bind(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn MulticastSocket::broadcast(Self) -> Bool raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] MulticastSocket::cast(T) -> Self?
+pub fn MulticastSocket::channel(Self) -> @JavaNioChannels.DatagramChannel?
+pub fn MulticastSocket::close(Self) -> Unit
+pub fn[T : IsSocketAddress] MulticastSocket::connect(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsInetAddress] MulticastSocket::connect_inet_address_int(Self, T, Int32) -> Unit
+pub fn MulticastSocket::disconnect(Self) -> Unit
+pub fn MulticastSocket::equal(Self, Self) -> Bool
+pub fn MulticastSocket::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JniRuntime.JavaObject] MulticastSocket::get_option(Self, SocketOption[T]) -> T? raise @JniRuntime.JniError
+pub fn MulticastSocket::hash(Self) -> Int32
+pub fn MulticastSocket::hash_combine(Self, Hasher) -> Unit
+pub fn MulticastSocket::inet_address(Self) -> InetAddress?
+pub fn MulticastSocket::interface(Self) -> InetAddress? raise @JniRuntime.JniError
+pub fn MulticastSocket::is_bound(Self) -> Bool
+pub fn MulticastSocket::is_closed(Self) -> Bool
+pub fn MulticastSocket::is_connected(Self) -> Bool
+pub fn[T : IsInetAddress] MulticastSocket::join_group(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : IsSocketAddress, T1 : IsNetworkInterface] MulticastSocket::join_group_socket_address_network_interface(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsInetAddress] MulticastSocket::leave_group(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : IsSocketAddress, T1 : IsNetworkInterface] MulticastSocket::leave_group_socket_address_network_interface(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn MulticastSocket::local_address(Self) -> InetAddress?
+pub fn MulticastSocket::local_port(Self) -> Int32
+pub fn MulticastSocket::local_socket_address(Self) -> SocketAddress?
+pub fn MulticastSocket::loopback_mode(Self) -> Bool raise @JniRuntime.JniError
+pub fn MulticastSocket::network_interface(Self) -> NetworkInterface? raise @JniRuntime.JniError
+pub fn MulticastSocket::new() -> Self raise @JniRuntime.JniError
+pub fn MulticastSocket::new_int(Int32) -> Self raise @JniRuntime.JniError
+pub fn[T : IsSocketAddress] MulticastSocket::new_socket_address(T) -> Self raise @JniRuntime.JniError
+pub fn MulticastSocket::not_equal(Self, Self) -> Bool
+pub fn MulticastSocket::output(Self, &Logger) -> Unit
+pub fn MulticastSocket::port(Self) -> Int32
+pub fn[T : IsDatagramPacket] MulticastSocket::receive(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn MulticastSocket::receive_buffer_size(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MulticastSocket::remote_socket_address(Self) -> SocketAddress?
+pub fn MulticastSocket::reuse_address(Self) -> Bool raise @JniRuntime.JniError
+pub fn[T : IsDatagramPacket] MulticastSocket::send(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn MulticastSocket::send_buffer_size(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : IsDatagramPacket] MulticastSocket::send_byte(Self, T, Byte) -> Unit raise @JniRuntime.JniError
+pub fn MulticastSocket::set_broadcast(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsInetAddress] MulticastSocket::set_interface(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn MulticastSocket::set_loopback_mode(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsNetworkInterface] MulticastSocket::set_network_interface(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject, W : IsSocketOption] MulticastSocket::set_option(Self, W, T) -> DatagramSocket? raise @JniRuntime.JniError
+pub fn MulticastSocket::set_receive_buffer_size(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn MulticastSocket::set_reuse_address(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn MulticastSocket::set_send_buffer_size(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn MulticastSocket::set_so_timeout(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn MulticastSocket::set_time_to_live(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn MulticastSocket::set_traffic_class(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn MulticastSocket::set_ttl(Self, Byte) -> Unit raise @JniRuntime.JniError
+pub fn MulticastSocket::so_timeout(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MulticastSocket::static_class_name() -> Bytes?
+pub fn MulticastSocket::supported_options(Self) -> @JavaUtil.Set[SocketOption[@JniRuntime.JObject]]? raise @JniRuntime.JniError
+pub fn MulticastSocket::supported_options_available() -> Bool
+pub fn MulticastSocket::tap(Self, (Self) -> Unit) -> Self
+pub fn MulticastSocket::time_to_live(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MulticastSocket::to_repr(Self) -> @debug.Repr
+pub fn MulticastSocket::to_string(Self) -> String
+pub fn MulticastSocket::traffic_class(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MulticastSocket::ttl(Self) -> Byte raise @JniRuntime.JniError
+pub impl Eq for MulticastSocket
+pub impl Hash for MulticastSocket
+pub impl Show for MulticastSocket
+pub impl @debug.Debug for MulticastSocket
+pub impl @JavaIo.IsCloseable for MulticastSocket
+pub impl @JavaLang.IsAutoCloseable for MulticastSocket
+pub impl @JavaLang.IsObject for MulticastSocket
+pub impl IsDatagramSocket for MulticastSocket
+pub impl IsMulticastSocket for MulticastSocket
+pub impl @JniRuntime.JavaObject for MulticastSocket
+
+pub struct NetPermission(@JniRuntime.JObject)
+pub fn NetPermission::actions(Self) -> String?
+pub fn NetPermission::as_basic_permission(Self) -> @JavaSecurity.BasicPermission
+pub fn NetPermission::as_guard(Self) -> @JavaSecurity.Guard
+pub fn NetPermission::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NetPermission::as_net_permission(Self) -> Self
+pub fn NetPermission::as_object(Self) -> @JavaLang.Object
+pub fn NetPermission::as_permission(Self) -> @JavaSecurity.Permission
+pub fn NetPermission::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] NetPermission::cast(T) -> Self?
+pub fn NetPermission::equal(Self, Self) -> Bool
+pub fn NetPermission::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NetPermission::hash(Self) -> Int32
+pub fn NetPermission::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaSecurity.IsPermission] NetPermission::implies(Self, T) -> Bool
+pub fn NetPermission::name(Self) -> String?
+pub fn NetPermission::new(String) -> Self
+pub fn NetPermission::new_permission_collection(Self) -> @JavaSecurity.PermissionCollection?
+pub fn NetPermission::new_string(String, String) -> Self
+pub fn NetPermission::not_equal(Self, Self) -> Bool
+pub fn NetPermission::output(Self, &Logger) -> Unit
+pub fn NetPermission::static_class_name() -> Bytes?
+pub fn NetPermission::tap(Self, (Self) -> Unit) -> Self
+pub fn NetPermission::to_repr(Self) -> @debug.Repr
+pub fn NetPermission::to_string(Self) -> String
+pub impl Eq for NetPermission
+pub impl Hash for NetPermission
+pub impl Show for NetPermission
+pub impl @debug.Debug for NetPermission
+pub impl @JavaIo.IsSerializable for NetPermission
+pub impl @JavaLang.IsObject for NetPermission
+pub impl IsNetPermission for NetPermission
+pub impl @JavaSecurity.IsBasicPermission for NetPermission
+pub impl @JavaSecurity.IsGuard for NetPermission
+pub impl @JavaSecurity.IsPermission for NetPermission
+pub impl @JniRuntime.JavaObject for NetPermission
+
+pub struct NetworkInterface(@JniRuntime.JObject)
+pub fn NetworkInterface::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NetworkInterface::as_network_interface(Self) -> Self
+pub fn NetworkInterface::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NetworkInterface::cast(T) -> Self?
+pub fn NetworkInterface::display_name(Self) -> String?
+pub fn NetworkInterface::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] NetworkInterface::equals(Self, T) -> Bool
+pub fn NetworkInterface::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NetworkInterface::get_by_index(Int32) -> Self? raise @JniRuntime.JniError
+pub fn[T : IsInetAddress] NetworkInterface::get_by_inet_address(T) -> Self? raise @JniRuntime.JniError
+pub fn NetworkInterface::get_by_name(String) -> Self? raise @JniRuntime.JniError
+pub fn NetworkInterface::hardware_address(Self) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn NetworkInterface::hash(Self) -> Int32
+pub fn NetworkInterface::hash_code(Self) -> Int32
+pub fn NetworkInterface::hash_combine(Self, Hasher) -> Unit
+pub fn NetworkInterface::index(Self) -> Int32
+pub fn NetworkInterface::inet_addresses(Self) -> @JavaUtil.Enumeration[InetAddress]?
+pub fn NetworkInterface::interface_addresses(Self) -> @JavaUtil.List[InterfaceAddress]?
+pub fn NetworkInterface::is_loopback(Self) -> Bool raise @JniRuntime.JniError
+pub fn NetworkInterface::is_point_to_point(Self) -> Bool raise @JniRuntime.JniError
+pub fn NetworkInterface::is_up(Self) -> Bool raise @JniRuntime.JniError
+pub fn NetworkInterface::is_virtual(Self) -> Bool
+pub fn NetworkInterface::mtu(Self) -> Int32 raise @JniRuntime.JniError
+pub fn NetworkInterface::name(Self) -> String?
+pub fn NetworkInterface::network_interfaces() -> @JavaUtil.Enumeration[Self]? raise @JniRuntime.JniError
+pub fn NetworkInterface::not_equal(Self, Self) -> Bool
+pub fn NetworkInterface::output(Self, &Logger) -> Unit
+pub fn NetworkInterface::parent(Self) -> Self?
+pub fn NetworkInterface::static_class_name() -> Bytes?
+pub fn NetworkInterface::sub_interfaces(Self) -> @JavaUtil.Enumeration[Self]?
+pub fn NetworkInterface::supports_multicast(Self) -> Bool raise @JniRuntime.JniError
+pub fn NetworkInterface::tap(Self, (Self) -> Unit) -> Self
+pub fn NetworkInterface::to_repr(Self) -> @debug.Repr
+pub fn NetworkInterface::to_string(Self) -> String
+pub fn NetworkInterface::to_string_(Self) -> String?
+pub impl Eq for NetworkInterface
+pub impl Hash for NetworkInterface
+pub impl Show for NetworkInterface
+pub impl @debug.Debug for NetworkInterface
+pub impl @JavaLang.IsObject for NetworkInterface
+pub impl IsNetworkInterface for NetworkInterface
+pub impl @JniRuntime.JavaObject for NetworkInterface
+
+pub struct NoRouteToHostException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] NoRouteToHostException::add_suppressed(Self, T) -> Unit
+pub fn NoRouteToHostException::as_exception(Self) -> @JavaLang.Exception
+pub fn NoRouteToHostException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn NoRouteToHostException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NoRouteToHostException::as_no_route_to_host_exception(Self) -> Self
+pub fn NoRouteToHostException::as_object(Self) -> @JavaLang.Object
+pub fn NoRouteToHostException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn NoRouteToHostException::as_socket_exception(Self) -> SocketException
+pub fn NoRouteToHostException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] NoRouteToHostException::cast(T) -> Self?
+pub fn NoRouteToHostException::cause(Self) -> @JavaLang.Throwable?
+pub fn NoRouteToHostException::equal(Self, Self) -> Bool
+pub fn NoRouteToHostException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn NoRouteToHostException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NoRouteToHostException::hash(Self) -> Int32
+pub fn NoRouteToHostException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] NoRouteToHostException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn NoRouteToHostException::localized_message(Self) -> String?
+pub fn NoRouteToHostException::message(Self) -> String?
+pub fn NoRouteToHostException::new() -> Self
+pub fn NoRouteToHostException::new_string(String) -> Self
+pub fn NoRouteToHostException::not_equal(Self, Self) -> Bool
+pub fn NoRouteToHostException::output(Self, &Logger) -> Unit
+pub fn NoRouteToHostException::print_stack_trace(Self) -> Unit
+pub fn NoRouteToHostException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn NoRouteToHostException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn NoRouteToHostException::static_class_name() -> Bytes?
+pub fn NoRouteToHostException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn NoRouteToHostException::tap(Self, (Self) -> Unit) -> Self
+pub fn NoRouteToHostException::to_repr(Self) -> @debug.Repr
+pub fn NoRouteToHostException::to_string(Self) -> String
+pub fn NoRouteToHostException::to_string_(Self) -> String
+pub impl Eq for NoRouteToHostException
+pub impl Hash for NoRouteToHostException
+pub impl Show for NoRouteToHostException
+pub impl @debug.Debug for NoRouteToHostException
+pub impl @JavaIo.IsIOException for NoRouteToHostException
+pub impl @JavaIo.IsSerializable for NoRouteToHostException
+pub impl @JavaLang.IsException for NoRouteToHostException
+pub impl @JavaLang.IsObject for NoRouteToHostException
+pub impl @JavaLang.IsThrowable for NoRouteToHostException
+pub impl IsNoRouteToHostException for NoRouteToHostException
+pub impl IsSocketException for NoRouteToHostException
+pub impl @JniRuntime.JavaObject for NoRouteToHostException
+
+pub struct PasswordAuthentication(@JniRuntime.JObject)
+pub fn PasswordAuthentication::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PasswordAuthentication::as_object(Self) -> @JavaLang.Object
+pub fn PasswordAuthentication::as_password_authentication(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PasswordAuthentication::cast(T) -> Self?
+pub fn PasswordAuthentication::equal(Self, Self) -> Bool
+pub fn PasswordAuthentication::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PasswordAuthentication::hash(Self) -> Int32
+pub fn PasswordAuthentication::hash_combine(Self, Hasher) -> Unit
+pub fn PasswordAuthentication::new(String, @JniRuntime.JCharArray) -> Self
+pub fn PasswordAuthentication::not_equal(Self, Self) -> Bool
+pub fn PasswordAuthentication::output(Self, &Logger) -> Unit
+pub fn PasswordAuthentication::password(Self) -> @JniRuntime.JCharArray?
+pub fn PasswordAuthentication::static_class_name() -> Bytes?
+pub fn PasswordAuthentication::tap(Self, (Self) -> Unit) -> Self
+pub fn PasswordAuthentication::to_repr(Self) -> @debug.Repr
+pub fn PasswordAuthentication::to_string(Self) -> String
+pub fn PasswordAuthentication::user_name(Self) -> String?
+pub impl Eq for PasswordAuthentication
+pub impl Hash for PasswordAuthentication
+pub impl Show for PasswordAuthentication
+pub impl @debug.Debug for PasswordAuthentication
+pub impl @JavaLang.IsObject for PasswordAuthentication
+pub impl IsPasswordAuthentication for PasswordAuthentication
+pub impl @JniRuntime.JavaObject for PasswordAuthentication
+
+pub struct PortUnreachableException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] PortUnreachableException::add_suppressed(Self, T) -> Unit
+pub fn PortUnreachableException::as_exception(Self) -> @JavaLang.Exception
+pub fn PortUnreachableException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn PortUnreachableException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PortUnreachableException::as_object(Self) -> @JavaLang.Object
+pub fn PortUnreachableException::as_port_unreachable_exception(Self) -> Self
+pub fn PortUnreachableException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn PortUnreachableException::as_socket_exception(Self) -> SocketException
+pub fn PortUnreachableException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] PortUnreachableException::cast(T) -> Self?
+pub fn PortUnreachableException::cause(Self) -> @JavaLang.Throwable?
+pub fn PortUnreachableException::equal(Self, Self) -> Bool
+pub fn PortUnreachableException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn PortUnreachableException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PortUnreachableException::hash(Self) -> Int32
+pub fn PortUnreachableException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] PortUnreachableException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn PortUnreachableException::localized_message(Self) -> String?
+pub fn PortUnreachableException::message(Self) -> String?
+pub fn PortUnreachableException::new() -> Self
+pub fn PortUnreachableException::new_string(String) -> Self
+pub fn PortUnreachableException::not_equal(Self, Self) -> Bool
+pub fn PortUnreachableException::output(Self, &Logger) -> Unit
+pub fn PortUnreachableException::print_stack_trace(Self) -> Unit
+pub fn PortUnreachableException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn PortUnreachableException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn PortUnreachableException::static_class_name() -> Bytes?
+pub fn PortUnreachableException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn PortUnreachableException::tap(Self, (Self) -> Unit) -> Self
+pub fn PortUnreachableException::to_repr(Self) -> @debug.Repr
+pub fn PortUnreachableException::to_string(Self) -> String
+pub fn PortUnreachableException::to_string_(Self) -> String
+pub impl Eq for PortUnreachableException
+pub impl Hash for PortUnreachableException
+pub impl Show for PortUnreachableException
+pub impl @debug.Debug for PortUnreachableException
+pub impl @JavaIo.IsIOException for PortUnreachableException
+pub impl @JavaIo.IsSerializable for PortUnreachableException
+pub impl @JavaLang.IsException for PortUnreachableException
+pub impl @JavaLang.IsObject for PortUnreachableException
+pub impl @JavaLang.IsThrowable for PortUnreachableException
+pub impl IsPortUnreachableException for PortUnreachableException
+pub impl IsSocketException for PortUnreachableException
+pub impl @JniRuntime.JavaObject for PortUnreachableException
+
+pub struct ProtocolException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] ProtocolException::add_suppressed(Self, T) -> Unit
+pub fn ProtocolException::as_exception(Self) -> @JavaLang.Exception
+pub fn ProtocolException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn ProtocolException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ProtocolException::as_object(Self) -> @JavaLang.Object
+pub fn ProtocolException::as_protocol_exception(Self) -> Self
+pub fn ProtocolException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn ProtocolException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] ProtocolException::cast(T) -> Self?
+pub fn ProtocolException::cause(Self) -> @JavaLang.Throwable?
+pub fn ProtocolException::equal(Self, Self) -> Bool
+pub fn ProtocolException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn ProtocolException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ProtocolException::hash(Self) -> Int32
+pub fn ProtocolException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] ProtocolException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn ProtocolException::localized_message(Self) -> String?
+pub fn ProtocolException::message(Self) -> String?
+pub fn ProtocolException::new() -> Self
+pub fn ProtocolException::new_string(String) -> Self
+pub fn ProtocolException::not_equal(Self, Self) -> Bool
+pub fn ProtocolException::output(Self, &Logger) -> Unit
+pub fn ProtocolException::print_stack_trace(Self) -> Unit
+pub fn ProtocolException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn ProtocolException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn ProtocolException::static_class_name() -> Bytes?
+pub fn ProtocolException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn ProtocolException::tap(Self, (Self) -> Unit) -> Self
+pub fn ProtocolException::to_repr(Self) -> @debug.Repr
+pub fn ProtocolException::to_string(Self) -> String
+pub fn ProtocolException::to_string_(Self) -> String
+pub impl Eq for ProtocolException
+pub impl Hash for ProtocolException
+pub impl Show for ProtocolException
+pub impl @debug.Debug for ProtocolException
+pub impl @JavaIo.IsIOException for ProtocolException
+pub impl @JavaIo.IsSerializable for ProtocolException
+pub impl @JavaLang.IsException for ProtocolException
+pub impl @JavaLang.IsObject for ProtocolException
+pub impl @JavaLang.IsThrowable for ProtocolException
+pub impl IsProtocolException for ProtocolException
+pub impl @JniRuntime.JavaObject for ProtocolException
+
+pub struct ProtocolFamily(@JniRuntime.JObject)
+pub fn ProtocolFamily::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ProtocolFamily::as_object(Self) -> @JavaLang.Object
+pub fn ProtocolFamily::as_protocol_family(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ProtocolFamily::cast(T) -> Self?
+pub fn ProtocolFamily::equal(Self, Self) -> Bool
+pub fn ProtocolFamily::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ProtocolFamily::hash(Self) -> Int32
+pub fn ProtocolFamily::hash_combine(Self, Hasher) -> Unit
+pub fn ProtocolFamily::implement(() -> String? raise?) -> Self raise @JniRuntime.JniError
+pub fn ProtocolFamily::name(Self) -> String?
+pub fn ProtocolFamily::not_equal(Self, Self) -> Bool
+pub fn ProtocolFamily::output(Self, &Logger) -> Unit
+pub fn ProtocolFamily::static_class_name() -> Bytes?
+pub fn ProtocolFamily::tap(Self, (Self) -> Unit) -> Self
+pub fn ProtocolFamily::to_repr(Self) -> @debug.Repr
+pub fn ProtocolFamily::to_string(Self) -> String
+pub impl Eq for ProtocolFamily
+pub impl Hash for ProtocolFamily
+pub impl Show for ProtocolFamily
+pub impl @debug.Debug for ProtocolFamily
+pub impl @JavaLang.IsObject for ProtocolFamily
+pub impl IsProtocolFamily for ProtocolFamily
+pub impl @JniRuntime.JavaObject for ProtocolFamily
+
+pub struct Proxy(@JniRuntime.JObject)
+pub fn Proxy::address(Self) -> SocketAddress?
+pub fn Proxy::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Proxy::as_object(Self) -> @JavaLang.Object
+pub fn Proxy::as_proxy(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Proxy::cast(T) -> Self?
+pub fn Proxy::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Proxy::equals(Self, T) -> Bool
+pub fn Proxy::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Proxy::get_no_proxy() -> Self?
+pub fn Proxy::hash(Self) -> Int32
+pub fn Proxy::hash_code(Self) -> Int32
+pub fn Proxy::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsProxy_Type, T1 : IsSocketAddress] Proxy::new(T0, T1) -> Self
+pub fn Proxy::not_equal(Self, Self) -> Bool
+pub fn Proxy::output(Self, &Logger) -> Unit
+pub fn Proxy::static_class_name() -> Bytes?
+pub fn Proxy::tap(Self, (Self) -> Unit) -> Self
+pub fn Proxy::to_repr(Self) -> @debug.Repr
+pub fn Proxy::to_string(Self) -> String
+pub fn Proxy::to_string_(Self) -> String?
+pub fn Proxy::type_(Self) -> Proxy_Type?
+pub impl Eq for Proxy
+pub impl Hash for Proxy
+pub impl Show for Proxy
+pub impl @debug.Debug for Proxy
+pub impl @JavaLang.IsObject for Proxy
+pub impl IsProxy for Proxy
+pub impl @JniRuntime.JavaObject for Proxy
+
+pub struct ProxySelector(@JniRuntime.JObject)
+pub fn ProxySelector::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ProxySelector::as_object(Self) -> @JavaLang.Object
+pub fn ProxySelector::as_proxy_selector(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ProxySelector::cast(T) -> Self?
+pub fn[T0 : IsURI, T1 : IsSocketAddress, T2 : @JavaIo.IsIOException] ProxySelector::connect_failed(Self, T0, T1, T2) -> Unit
+pub fn ProxySelector::equal(Self, Self) -> Bool
+pub fn ProxySelector::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ProxySelector::get_default() -> Self?
+pub fn ProxySelector::hash(Self) -> Int32
+pub fn ProxySelector::hash_combine(Self, Hasher) -> Unit
+pub fn ProxySelector::new() -> Self
+pub fn ProxySelector::not_equal(Self, Self) -> Bool
+pub fn ProxySelector::output(Self, &Logger) -> Unit
+pub fn[T : IsURI] ProxySelector::select(Self, T) -> @JavaUtil.List[Proxy]?
+pub fn[T : IsProxySelector] ProxySelector::set_default(T) -> Unit
+pub fn ProxySelector::static_class_name() -> Bytes?
+pub fn ProxySelector::tap(Self, (Self) -> Unit) -> Self
+pub fn ProxySelector::to_repr(Self) -> @debug.Repr
+pub fn ProxySelector::to_string(Self) -> String
+pub impl Eq for ProxySelector
+pub impl Hash for ProxySelector
+pub impl Show for ProxySelector
+pub impl @debug.Debug for ProxySelector
+pub impl @JavaLang.IsObject for ProxySelector
+pub impl IsProxySelector for ProxySelector
+pub impl @JniRuntime.JavaObject for ProxySelector
+
+pub struct Proxy_Type(@JniRuntime.JObject)
+pub fn Proxy_Type::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn Proxy_Type::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn Proxy_Type::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Proxy_Type::as_object(Self) -> @JavaLang.Object
+pub fn Proxy_Type::as_proxy_type(Self) -> Self
+pub fn Proxy_Type::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] Proxy_Type::cast(T) -> Self?
+pub fn Proxy_Type::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsProxy_Type] Proxy_Type::compare_to(Self, T) -> Int32
+pub fn Proxy_Type::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn Proxy_Type::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Proxy_Type::equals(Self, T?) -> Bool
+pub fn Proxy_Type::finalize(Self) -> Unit
+pub fn Proxy_Type::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Proxy_Type::get_direct() -> Self
+pub fn Proxy_Type::get_http() -> Self
+pub fn Proxy_Type::get_socks() -> Self
+pub fn Proxy_Type::hash(Self) -> Int32
+pub fn Proxy_Type::hash_code(Self) -> Int32
+pub fn Proxy_Type::hash_combine(Self, Hasher) -> Unit
+pub fn Proxy_Type::name(Self) -> String
+pub fn Proxy_Type::not_equal(Self, Self) -> Bool
+pub fn Proxy_Type::ordinal(Self) -> Int32
+pub fn Proxy_Type::output(Self, &Logger) -> Unit
+pub fn Proxy_Type::static_class_name() -> Bytes?
+pub fn Proxy_Type::tap(Self, (Self) -> Unit) -> Self
+pub fn Proxy_Type::to_repr(Self) -> @debug.Repr
+pub fn Proxy_Type::to_string(Self) -> String
+pub fn Proxy_Type::to_string_(Self) -> String
+pub fn Proxy_Type::value_of(String) -> Self?
+pub fn Proxy_Type::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for Proxy_Type
+pub impl Hash for Proxy_Type
+pub impl Show for Proxy_Type
+pub impl @debug.Debug for Proxy_Type
+pub impl @JavaIo.IsSerializable for Proxy_Type
+pub impl @JavaLang.IsComparable for Proxy_Type
+pub impl @JavaLang.IsEnum for Proxy_Type
+pub impl @JavaLang.IsObject for Proxy_Type
+pub impl IsProxy_Type for Proxy_Type
+pub impl @JniRuntime.JavaObject for Proxy_Type
+
+pub struct ResponseCache(@JniRuntime.JObject)
+pub fn ResponseCache::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ResponseCache::as_object(Self) -> @JavaLang.Object
+pub fn ResponseCache::as_response_cache(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ResponseCache::cast(T) -> Self?
+pub fn ResponseCache::equal(Self, Self) -> Bool
+pub fn ResponseCache::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : IsURI, T2 : @JavaUtil.IsMap] ResponseCache::get(Self, T0, String, T2) -> CacheResponse? raise @JniRuntime.JniError
+pub fn ResponseCache::get_default() -> Self?
+pub fn ResponseCache::hash(Self) -> Int32
+pub fn ResponseCache::hash_combine(Self, Hasher) -> Unit
+pub fn ResponseCache::new() -> Self
+pub fn ResponseCache::not_equal(Self, Self) -> Bool
+pub fn ResponseCache::output(Self, &Logger) -> Unit
+pub fn[T0 : IsURI, T1 : IsURLConnection] ResponseCache::put(Self, T0, T1) -> CacheRequest? raise @JniRuntime.JniError
+pub fn[T : IsResponseCache] ResponseCache::set_default(T) -> Unit
+pub fn ResponseCache::static_class_name() -> Bytes?
+pub fn ResponseCache::tap(Self, (Self) -> Unit) -> Self
+pub fn ResponseCache::to_repr(Self) -> @debug.Repr
+pub fn ResponseCache::to_string(Self) -> String
+pub impl Eq for ResponseCache
+pub impl Hash for ResponseCache
+pub impl Show for ResponseCache
+pub impl @debug.Debug for ResponseCache
+pub impl @JavaLang.IsObject for ResponseCache
+pub impl IsResponseCache for ResponseCache
+pub impl @JniRuntime.JavaObject for ResponseCache
+
+pub struct SecureCacheResponse(@JniRuntime.JObject)
+pub fn SecureCacheResponse::as_cache_response(Self) -> CacheResponse
+pub fn SecureCacheResponse::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SecureCacheResponse::as_object(Self) -> @JavaLang.Object
+pub fn SecureCacheResponse::as_secure_cache_response(Self) -> Self
+pub fn SecureCacheResponse::body(Self) -> @JavaIo.InputStream? raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] SecureCacheResponse::cast(T) -> Self?
+pub fn SecureCacheResponse::cipher_suite(Self) -> String?
+pub fn SecureCacheResponse::equal(Self, Self) -> Bool
+pub fn SecureCacheResponse::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SecureCacheResponse::hash(Self) -> Int32
+pub fn SecureCacheResponse::hash_combine(Self, Hasher) -> Unit
+pub fn SecureCacheResponse::headers(Self) -> @JavaUtil.Map[@JavaLang.JString, @JavaUtil.List[@JavaLang.JString]]? raise @JniRuntime.JniError
+pub fn SecureCacheResponse::local_certificate_chain(Self) -> @JavaUtil.List[@JavaSecurityCert.Certificate]?
+pub fn SecureCacheResponse::local_principal(Self) -> @JavaSecurity.Principal?
+pub fn SecureCacheResponse::new() -> Self
+pub fn SecureCacheResponse::not_equal(Self, Self) -> Bool
+pub fn SecureCacheResponse::output(Self, &Logger) -> Unit
+pub fn SecureCacheResponse::peer_principal(Self) -> @JavaSecurity.Principal? raise @JniRuntime.JniError
+pub fn SecureCacheResponse::server_certificate_chain(Self) -> @JavaUtil.List[@JavaSecurityCert.Certificate]? raise @JniRuntime.JniError
+pub fn SecureCacheResponse::static_class_name() -> Bytes?
+pub fn SecureCacheResponse::tap(Self, (Self) -> Unit) -> Self
+pub fn SecureCacheResponse::to_repr(Self) -> @debug.Repr
+pub fn SecureCacheResponse::to_string(Self) -> String
+pub impl Eq for SecureCacheResponse
+pub impl Hash for SecureCacheResponse
+pub impl Show for SecureCacheResponse
+pub impl @debug.Debug for SecureCacheResponse
+pub impl @JavaLang.IsObject for SecureCacheResponse
+pub impl IsCacheResponse for SecureCacheResponse
+pub impl IsSecureCacheResponse for SecureCacheResponse
+pub impl @JniRuntime.JavaObject for SecureCacheResponse
+
+pub struct ServerSocket(@JniRuntime.JObject)
+pub fn ServerSocket::accept(Self) -> Socket? raise @JniRuntime.JniError
+pub fn ServerSocket::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn ServerSocket::as_closeable(Self) -> @JavaIo.Closeable
+pub fn ServerSocket::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ServerSocket::as_object(Self) -> @JavaLang.Object
+pub fn ServerSocket::as_server_socket(Self) -> Self
+pub fn[T : IsSocketAddress] ServerSocket::bind(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsSocketAddress] ServerSocket::bind_int(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] ServerSocket::cast(T) -> Self?
+pub fn ServerSocket::channel(Self) -> @JavaNioChannels.ServerSocketChannel?
+pub fn ServerSocket::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn ServerSocket::equal(Self, Self) -> Bool
+pub fn ServerSocket::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JniRuntime.JavaObject] ServerSocket::get_option(Self, SocketOption[T]) -> T? raise @JniRuntime.JniError
+pub fn ServerSocket::get_option_available() -> Bool
+pub fn ServerSocket::hash(Self) -> Int32
+pub fn ServerSocket::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsSocket] ServerSocket::impl_accept(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ServerSocket::inet_address(Self) -> InetAddress?
+pub fn ServerSocket::is_bound(Self) -> Bool
+pub fn ServerSocket::is_closed(Self) -> Bool
+pub fn ServerSocket::local_port(Self) -> Int32
+pub fn ServerSocket::local_socket_address(Self) -> SocketAddress?
+pub fn ServerSocket::new() -> Self raise @JniRuntime.JniError
+pub fn ServerSocket::new_int(Int32) -> Self raise @JniRuntime.JniError
+pub fn ServerSocket::new_int_int(Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn[T : IsInetAddress] ServerSocket::new_int_int_inet_address(Int32, Int32, T) -> Self raise @JniRuntime.JniError
+pub fn ServerSocket::not_equal(Self, Self) -> Bool
+pub fn ServerSocket::output(Self, &Logger) -> Unit
+pub fn ServerSocket::receive_buffer_size(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ServerSocket::reuse_address(Self) -> Bool raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject, W : IsSocketOption] ServerSocket::set_option(Self, W, T) -> Self? raise @JniRuntime.JniError
+pub fn ServerSocket::set_option_available() -> Bool
+pub fn ServerSocket::set_performance_preferences(Self, Int32, Int32, Int32) -> Unit
+pub fn ServerSocket::set_receive_buffer_size(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ServerSocket::set_reuse_address(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ServerSocket::set_so_timeout(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsSocketImplFactory] ServerSocket::set_socket_factory(T) -> Unit raise @JniRuntime.JniError
+pub fn ServerSocket::so_timeout(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ServerSocket::static_class_name() -> Bytes?
+pub fn ServerSocket::supported_options(Self) -> @JavaUtil.Set[SocketOption[@JniRuntime.JObject]]? raise @JniRuntime.JniError
+pub fn ServerSocket::supported_options_available() -> Bool
+pub fn ServerSocket::tap(Self, (Self) -> Unit) -> Self
+pub fn ServerSocket::to_repr(Self) -> @debug.Repr
+pub fn ServerSocket::to_string(Self) -> String
+pub fn ServerSocket::to_string_(Self) -> String?
+pub impl Eq for ServerSocket
+pub impl Hash for ServerSocket
+pub impl Show for ServerSocket
+pub impl @debug.Debug for ServerSocket
+pub impl @JavaIo.IsCloseable for ServerSocket
+pub impl @JavaLang.IsAutoCloseable for ServerSocket
+pub impl @JavaLang.IsObject for ServerSocket
+pub impl IsServerSocket for ServerSocket
+pub impl @JniRuntime.JavaObject for ServerSocket
+
+pub struct Socket(@JniRuntime.JObject)
+pub fn Socket::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn Socket::as_closeable(Self) -> @JavaIo.Closeable
+pub fn Socket::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Socket::as_object(Self) -> @JavaLang.Object
+pub fn Socket::as_socket(Self) -> Self
+pub fn[T : IsSocketAddress] Socket::bind(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] Socket::cast(T) -> Self?
+pub fn Socket::channel(Self) -> @JavaNioChannels.SocketChannel?
+pub fn Socket::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsSocketAddress] Socket::connect(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsSocketAddress] Socket::connect_int(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn Socket::equal(Self, Self) -> Bool
+pub fn Socket::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JniRuntime.JavaObject] Socket::get_option(Self, SocketOption[T]) -> T? raise @JniRuntime.JniError
+pub fn Socket::get_option_available() -> Bool
+pub fn Socket::hash(Self) -> Int32
+pub fn Socket::hash_combine(Self, Hasher) -> Unit
+pub fn Socket::inet_address(Self) -> InetAddress?
+pub fn Socket::input_stream(Self) -> @JavaIo.InputStream? raise @JniRuntime.JniError
+pub fn Socket::is_bound(Self) -> Bool
+pub fn Socket::is_closed(Self) -> Bool
+pub fn Socket::is_connected(Self) -> Bool
+pub fn Socket::is_input_shutdown(Self) -> Bool
+pub fn Socket::is_output_shutdown(Self) -> Bool
+pub fn Socket::keep_alive(Self) -> Bool raise @JniRuntime.JniError
+pub fn Socket::local_address(Self) -> InetAddress?
+pub fn Socket::local_port(Self) -> Int32
+pub fn Socket::local_socket_address(Self) -> SocketAddress?
+pub fn Socket::new() -> Self
+pub fn[T : IsInetAddress] Socket::new_inet_address_int(T, Int32) -> Self raise @JniRuntime.JniError
+pub fn[T : IsInetAddress] Socket::new_inet_address_int_bool(T, Int32, Bool) -> Self raise @JniRuntime.JniError
+pub fn[T0 : IsInetAddress, T2 : IsInetAddress] Socket::new_inet_address_int_inet_address_int(T0, Int32, T2, Int32) -> Self raise @JniRuntime.JniError
+pub fn[T : IsProxy] Socket::new_proxy(T) -> Self
+pub fn[T : IsSocketImpl] Socket::new_socket_impl(T) -> Self raise @JniRuntime.JniError
+pub fn Socket::new_string_int(String, Int32) -> Self raise @JniRuntime.JniError
+pub fn Socket::new_string_int_bool(String, Int32, Bool) -> Self raise @JniRuntime.JniError
+pub fn[T : IsInetAddress] Socket::new_string_int_inet_address_int(String, Int32, T, Int32) -> Self raise @JniRuntime.JniError
+pub fn Socket::not_equal(Self, Self) -> Bool
+pub fn Socket::oob_inline(Self) -> Bool raise @JniRuntime.JniError
+pub fn Socket::output(Self, &Logger) -> Unit
+pub fn Socket::output_stream(Self) -> @JavaIo.OutputStream? raise @JniRuntime.JniError
+pub fn Socket::port(Self) -> Int32
+pub fn Socket::receive_buffer_size(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Socket::remote_socket_address(Self) -> SocketAddress?
+pub fn Socket::reuse_address(Self) -> Bool raise @JniRuntime.JniError
+pub fn Socket::send_buffer_size(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Socket::send_urgent_data(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn Socket::set_keep_alive(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn Socket::set_oob_inline(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject, W : IsSocketOption] Socket::set_option(Self, W, T) -> Self? raise @JniRuntime.JniError
+pub fn Socket::set_option_available() -> Bool
+pub fn Socket::set_performance_preferences(Self, Int32, Int32, Int32) -> Unit
+pub fn Socket::set_receive_buffer_size(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn Socket::set_reuse_address(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn Socket::set_send_buffer_size(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn Socket::set_so_linger(Self, Bool, Int32) -> Unit raise @JniRuntime.JniError
+pub fn Socket::set_so_timeout(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsSocketImplFactory] Socket::set_socket_impl_factory(T) -> Unit raise @JniRuntime.JniError
+pub fn Socket::set_tcp_no_delay(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn Socket::set_traffic_class(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn Socket::shutdown_input(Self) -> Unit raise @JniRuntime.JniError
+pub fn Socket::shutdown_output(Self) -> Unit raise @JniRuntime.JniError
+pub fn Socket::so_linger(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Socket::so_timeout(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Socket::static_class_name() -> Bytes?
+pub fn Socket::supported_options(Self) -> @JavaUtil.Set[SocketOption[@JniRuntime.JObject]]? raise @JniRuntime.JniError
+pub fn Socket::supported_options_available() -> Bool
+pub fn Socket::tap(Self, (Self) -> Unit) -> Self
+pub fn Socket::tcp_no_delay(Self) -> Bool raise @JniRuntime.JniError
+pub fn Socket::to_repr(Self) -> @debug.Repr
+pub fn Socket::to_string(Self) -> String
+pub fn Socket::to_string_(Self) -> String?
+pub fn Socket::traffic_class(Self) -> Int32 raise @JniRuntime.JniError
+pub impl Eq for Socket
+pub impl Hash for Socket
+pub impl Show for Socket
+pub impl @debug.Debug for Socket
+pub impl @JavaIo.IsCloseable for Socket
+pub impl @JavaLang.IsAutoCloseable for Socket
+pub impl @JavaLang.IsObject for Socket
+pub impl IsSocket for Socket
+pub impl @JniRuntime.JavaObject for Socket
+
+pub struct SocketAddress(@JniRuntime.JObject)
+pub fn SocketAddress::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SocketAddress::as_object(Self) -> @JavaLang.Object
+pub fn SocketAddress::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SocketAddress::as_socket_address(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SocketAddress::cast(T) -> Self?
+pub fn SocketAddress::equal(Self, Self) -> Bool
+pub fn SocketAddress::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SocketAddress::hash(Self) -> Int32
+pub fn SocketAddress::hash_combine(Self, Hasher) -> Unit
+pub fn SocketAddress::new() -> Self
+pub fn SocketAddress::not_equal(Self, Self) -> Bool
+pub fn SocketAddress::output(Self, &Logger) -> Unit
+pub fn SocketAddress::static_class_name() -> Bytes?
+pub fn SocketAddress::tap(Self, (Self) -> Unit) -> Self
+pub fn SocketAddress::to_repr(Self) -> @debug.Repr
+pub fn SocketAddress::to_string(Self) -> String
+pub impl Eq for SocketAddress
+pub impl Hash for SocketAddress
+pub impl Show for SocketAddress
+pub impl @debug.Debug for SocketAddress
+pub impl @JavaIo.IsSerializable for SocketAddress
+pub impl @JavaLang.IsObject for SocketAddress
+pub impl IsSocketAddress for SocketAddress
+pub impl @JniRuntime.JavaObject for SocketAddress
+
+pub struct SocketException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SocketException::add_suppressed(Self, T) -> Unit
+pub fn SocketException::as_exception(Self) -> @JavaLang.Exception
+pub fn SocketException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn SocketException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SocketException::as_object(Self) -> @JavaLang.Object
+pub fn SocketException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SocketException::as_socket_exception(Self) -> Self
+pub fn SocketException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SocketException::cast(T) -> Self?
+pub fn SocketException::cause(Self) -> @JavaLang.Throwable?
+pub fn SocketException::equal(Self, Self) -> Bool
+pub fn SocketException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SocketException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SocketException::hash(Self) -> Int32
+pub fn SocketException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SocketException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SocketException::localized_message(Self) -> String?
+pub fn SocketException::message(Self) -> String?
+pub fn SocketException::new() -> Self
+pub fn SocketException::new_string(String) -> Self
+pub fn SocketException::not_equal(Self, Self) -> Bool
+pub fn SocketException::output(Self, &Logger) -> Unit
+pub fn SocketException::print_stack_trace(Self) -> Unit
+pub fn SocketException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SocketException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SocketException::static_class_name() -> Bytes?
+pub fn SocketException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SocketException::tap(Self, (Self) -> Unit) -> Self
+pub fn SocketException::to_repr(Self) -> @debug.Repr
+pub fn SocketException::to_string(Self) -> String
+pub fn SocketException::to_string_(Self) -> String
+pub impl Eq for SocketException
+pub impl Hash for SocketException
+pub impl Show for SocketException
+pub impl @debug.Debug for SocketException
+pub impl @JavaIo.IsIOException for SocketException
+pub impl @JavaIo.IsSerializable for SocketException
+pub impl @JavaLang.IsException for SocketException
+pub impl @JavaLang.IsObject for SocketException
+pub impl @JavaLang.IsThrowable for SocketException
+pub impl IsSocketException for SocketException
+pub impl @JniRuntime.JavaObject for SocketException
+
+pub struct SocketImpl(@JniRuntime.JObject)
+pub fn[T : IsSocketImpl] SocketImpl::accept(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SocketImpl::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SocketImpl::as_object(Self) -> @JavaLang.Object
+pub fn SocketImpl::as_socket_impl(Self) -> Self
+pub fn SocketImpl::as_socket_options(Self) -> SocketOptions
+pub fn SocketImpl::available(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : IsInetAddress] SocketImpl::bind(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] SocketImpl::cast(T) -> Self?
+pub fn SocketImpl::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn SocketImpl::connect(Self, String, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsInetAddress] SocketImpl::connect_inet_address_int(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsSocketAddress] SocketImpl::connect_socket_address_int(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SocketImpl::create(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn SocketImpl::equal(Self, Self) -> Bool
+pub fn SocketImpl::file_descriptor(Self) -> @JavaIo.FileDescriptor?
+pub fn SocketImpl::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SocketImpl::get_address(Self) -> InetAddress?
+pub fn SocketImpl::get_fd(Self) -> @JavaIo.FileDescriptor?
+pub fn SocketImpl::get_localport(Self) -> Int32
+pub fn SocketImpl::get_option(Self, Int32) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] SocketImpl::get_option_socket_option(Self, SocketOption[T]) -> T? raise @JniRuntime.JniError
+pub fn SocketImpl::get_option_socket_option_available() -> Bool
+pub fn SocketImpl::get_port(Self) -> Int32
+pub fn SocketImpl::hash(Self) -> Int32
+pub fn SocketImpl::hash_combine(Self, Hasher) -> Unit
+pub fn SocketImpl::inet_address(Self) -> InetAddress?
+pub fn SocketImpl::input_stream(Self) -> @JavaIo.InputStream? raise @JniRuntime.JniError
+pub fn SocketImpl::listen(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SocketImpl::local_port(Self) -> Int32
+pub fn SocketImpl::new() -> Self
+pub fn SocketImpl::not_equal(Self, Self) -> Bool
+pub fn SocketImpl::output(Self, &Logger) -> Unit
+pub fn SocketImpl::output_stream(Self) -> @JavaIo.OutputStream? raise @JniRuntime.JniError
+pub fn SocketImpl::port(Self) -> Int32
+pub fn SocketImpl::send_urgent_data(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SocketImpl::set_address(Self, InetAddress) -> Unit
+pub fn SocketImpl::set_fd(Self, @JavaIo.FileDescriptor) -> Unit
+pub fn SocketImpl::set_localport(Self, Int32) -> Unit
+pub fn[T : @JavaLang.IsObject] SocketImpl::set_option(Self, Int32, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject, W : IsSocketOption] SocketImpl::set_option_socket_option_object(Self, W, T) -> Unit raise @JniRuntime.JniError
+pub fn SocketImpl::set_option_socket_option_object_available() -> Bool
+pub fn SocketImpl::set_performance_preferences(Self, Int32, Int32, Int32) -> Unit
+pub fn SocketImpl::set_port(Self, Int32) -> Unit
+pub fn SocketImpl::shutdown_input(Self) -> Unit raise @JniRuntime.JniError
+pub fn SocketImpl::shutdown_output(Self) -> Unit raise @JniRuntime.JniError
+pub fn SocketImpl::static_class_name() -> Bytes?
+pub fn SocketImpl::supported_options(Self) -> @JavaUtil.Set[SocketOption[@JniRuntime.JObject]]? raise @JniRuntime.JniError
+pub fn SocketImpl::supported_options_available() -> Bool
+pub fn SocketImpl::supports_urgent_data(Self) -> Bool
+pub fn SocketImpl::tap(Self, (Self) -> Unit) -> Self
+pub fn SocketImpl::to_repr(Self) -> @debug.Repr
+pub fn SocketImpl::to_string(Self) -> String
+pub fn SocketImpl::to_string_(Self) -> String?
+pub impl Eq for SocketImpl
+pub impl Hash for SocketImpl
+pub impl Show for SocketImpl
+pub impl @debug.Debug for SocketImpl
+pub impl @JavaLang.IsObject for SocketImpl
+pub impl IsSocketImpl for SocketImpl
+pub impl IsSocketOptions for SocketImpl
+pub impl @JniRuntime.JavaObject for SocketImpl
+
+pub struct SocketImplFactory(@JniRuntime.JObject)
+pub fn SocketImplFactory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SocketImplFactory::as_object(Self) -> @JavaLang.Object
+pub fn SocketImplFactory::as_socket_impl_factory(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SocketImplFactory::cast(T) -> Self?
+pub fn SocketImplFactory::create_socket_impl(Self) -> SocketImpl?
+pub fn SocketImplFactory::equal(Self, Self) -> Bool
+pub fn SocketImplFactory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SocketImplFactory::hash(Self) -> Int32
+pub fn SocketImplFactory::hash_combine(Self, Hasher) -> Unit
+pub fn SocketImplFactory::implement(() -> SocketImpl? raise?) -> Self raise @JniRuntime.JniError
+pub fn SocketImplFactory::not_equal(Self, Self) -> Bool
+pub fn SocketImplFactory::output(Self, &Logger) -> Unit
+pub fn SocketImplFactory::static_class_name() -> Bytes?
+pub fn SocketImplFactory::tap(Self, (Self) -> Unit) -> Self
+pub fn SocketImplFactory::to_repr(Self) -> @debug.Repr
+pub fn SocketImplFactory::to_string(Self) -> String
+pub impl Eq for SocketImplFactory
+pub impl Hash for SocketImplFactory
+pub impl Show for SocketImplFactory
+pub impl @debug.Debug for SocketImplFactory
+pub impl @JavaLang.IsObject for SocketImplFactory
+pub impl IsSocketImplFactory for SocketImplFactory
+pub impl @JniRuntime.JavaObject for SocketImplFactory
+
+pub struct SocketOption[T](@JniRuntime.JObject)
+pub fn[T] SocketOption::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] SocketOption::as_object(Self[T]) -> @JavaLang.Object
+pub fn[T] SocketOption::as_socket_option(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[W : @JniRuntime.JavaObject, T] SocketOption::cast(W) -> Self[T]?
+pub fn[T] SocketOption::equal(Self[T], Self[T]) -> Bool
+pub fn[T] SocketOption::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] SocketOption::hash(Self[T]) -> Int32
+pub fn[T] SocketOption::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] SocketOption::name(Self[T]) -> String?
+pub fn[T] SocketOption::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] SocketOption::output(Self[T], &Logger) -> Unit
+pub fn[T] SocketOption::static_class_name() -> Bytes?
+pub fn[T] SocketOption::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] SocketOption::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] SocketOption::to_string(Self[T]) -> String
+pub fn[T] SocketOption::type_(Self[T]) -> @JavaLang.Class[T]?
+pub impl[T] Eq for SocketOption[T]
+pub impl[T] Hash for SocketOption[T]
+pub impl[T] Show for SocketOption[T]
+pub impl[T] @debug.Debug for SocketOption[T]
+pub impl[T] @JavaLang.IsObject for SocketOption[T]
+pub impl[T] IsSocketOption for SocketOption[T]
+pub impl[T] @JniRuntime.JavaObject for SocketOption[T]
+
+pub struct SocketOptions(@JniRuntime.JObject)
+pub fn SocketOptions::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SocketOptions::as_object(Self) -> @JavaLang.Object
+pub fn SocketOptions::as_socket_options(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SocketOptions::cast(T) -> Self?
+pub fn SocketOptions::equal(Self, Self) -> Bool
+pub fn SocketOptions::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SocketOptions::get_option(Self, Int32) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn SocketOptions::hash(Self) -> Int32
+pub fn SocketOptions::hash_combine(Self, Hasher) -> Unit
+pub fn SocketOptions::not_equal(Self, Self) -> Bool
+pub fn SocketOptions::output(Self, &Logger) -> Unit
+pub fn[T : @JavaLang.IsObject] SocketOptions::set_option(Self, Int32, T) -> Unit raise @JniRuntime.JniError
+pub fn SocketOptions::static_class_name() -> Bytes?
+pub fn SocketOptions::tap(Self, (Self) -> Unit) -> Self
+pub fn SocketOptions::to_repr(Self) -> @debug.Repr
+pub fn SocketOptions::to_string(Self) -> String
+pub impl Eq for SocketOptions
+pub impl Hash for SocketOptions
+pub impl Show for SocketOptions
+pub impl @debug.Debug for SocketOptions
+pub impl @JavaLang.IsObject for SocketOptions
+pub impl IsSocketOptions for SocketOptions
+pub impl @JniRuntime.JavaObject for SocketOptions
+
+pub struct SocketPermission(@JniRuntime.JObject)
+pub fn SocketPermission::actions(Self) -> String?
+pub fn SocketPermission::as_guard(Self) -> @JavaSecurity.Guard
+pub fn SocketPermission::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SocketPermission::as_object(Self) -> @JavaLang.Object
+pub fn SocketPermission::as_permission(Self) -> @JavaSecurity.Permission
+pub fn SocketPermission::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SocketPermission::as_socket_permission(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SocketPermission::cast(T) -> Self?
+pub fn SocketPermission::equal(Self, Self) -> Bool
+pub fn SocketPermission::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SocketPermission::hash(Self) -> Int32
+pub fn SocketPermission::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaSecurity.IsPermission] SocketPermission::implies(Self, T) -> Bool
+pub fn SocketPermission::name(Self) -> String?
+pub fn SocketPermission::new(String, String) -> Self
+pub fn SocketPermission::new_permission_collection(Self) -> @JavaSecurity.PermissionCollection?
+pub fn SocketPermission::not_equal(Self, Self) -> Bool
+pub fn SocketPermission::output(Self, &Logger) -> Unit
+pub fn SocketPermission::static_class_name() -> Bytes?
+pub fn SocketPermission::tap(Self, (Self) -> Unit) -> Self
+pub fn SocketPermission::to_repr(Self) -> @debug.Repr
+pub fn SocketPermission::to_string(Self) -> String
+pub impl Eq for SocketPermission
+pub impl Hash for SocketPermission
+pub impl Show for SocketPermission
+pub impl @debug.Debug for SocketPermission
+pub impl @JavaIo.IsSerializable for SocketPermission
+pub impl @JavaLang.IsObject for SocketPermission
+pub impl IsSocketPermission for SocketPermission
+pub impl @JavaSecurity.IsGuard for SocketPermission
+pub impl @JavaSecurity.IsPermission for SocketPermission
+pub impl @JniRuntime.JavaObject for SocketPermission
+
+pub struct SocketTimeoutException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SocketTimeoutException::add_suppressed(Self, T) -> Unit
+pub fn SocketTimeoutException::as_exception(Self) -> @JavaLang.Exception
+pub fn SocketTimeoutException::as_interrupted_io_exception(Self) -> @JavaIo.InterruptedIOException
+pub fn SocketTimeoutException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn SocketTimeoutException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SocketTimeoutException::as_object(Self) -> @JavaLang.Object
+pub fn SocketTimeoutException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SocketTimeoutException::as_socket_timeout_exception(Self) -> Self
+pub fn SocketTimeoutException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SocketTimeoutException::cast(T) -> Self?
+pub fn SocketTimeoutException::cause(Self) -> @JavaLang.Throwable?
+pub fn SocketTimeoutException::equal(Self, Self) -> Bool
+pub fn SocketTimeoutException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SocketTimeoutException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SocketTimeoutException::hash(Self) -> Int32
+pub fn SocketTimeoutException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SocketTimeoutException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SocketTimeoutException::localized_message(Self) -> String?
+pub fn SocketTimeoutException::message(Self) -> String?
+pub fn SocketTimeoutException::new() -> Self
+pub fn SocketTimeoutException::new_string(String) -> Self
+pub fn SocketTimeoutException::not_equal(Self, Self) -> Bool
+pub fn SocketTimeoutException::output(Self, &Logger) -> Unit
+pub fn SocketTimeoutException::print_stack_trace(Self) -> Unit
+pub fn SocketTimeoutException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SocketTimeoutException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SocketTimeoutException::static_class_name() -> Bytes?
+pub fn SocketTimeoutException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SocketTimeoutException::tap(Self, (Self) -> Unit) -> Self
+pub fn SocketTimeoutException::to_repr(Self) -> @debug.Repr
+pub fn SocketTimeoutException::to_string(Self) -> String
+pub fn SocketTimeoutException::to_string_(Self) -> String
+pub impl Eq for SocketTimeoutException
+pub impl Hash for SocketTimeoutException
+pub impl Show for SocketTimeoutException
+pub impl @debug.Debug for SocketTimeoutException
+pub impl @JavaIo.IsIOException for SocketTimeoutException
+pub impl @JavaIo.IsInterruptedIOException for SocketTimeoutException
+pub impl @JavaIo.IsSerializable for SocketTimeoutException
+pub impl @JavaLang.IsException for SocketTimeoutException
+pub impl @JavaLang.IsObject for SocketTimeoutException
+pub impl @JavaLang.IsThrowable for SocketTimeoutException
+pub impl IsSocketTimeoutException for SocketTimeoutException
+pub impl @JniRuntime.JavaObject for SocketTimeoutException
+
+pub struct StandardProtocolFamily(@JniRuntime.JObject)
+pub fn StandardProtocolFamily::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn StandardProtocolFamily::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn StandardProtocolFamily::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StandardProtocolFamily::as_object(Self) -> @JavaLang.Object
+pub fn StandardProtocolFamily::as_protocol_family(Self) -> ProtocolFamily
+pub fn StandardProtocolFamily::as_serializable(Self) -> @JavaIo.Serializable
+pub fn StandardProtocolFamily::as_standard_protocol_family(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] StandardProtocolFamily::cast(T) -> Self?
+pub fn StandardProtocolFamily::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsStandardProtocolFamily] StandardProtocolFamily::compare_to(Self, T) -> Int32
+pub fn StandardProtocolFamily::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn StandardProtocolFamily::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] StandardProtocolFamily::equals(Self, T?) -> Bool
+pub fn StandardProtocolFamily::finalize(Self) -> Unit
+pub fn StandardProtocolFamily::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StandardProtocolFamily::get_inet() -> Self
+pub fn StandardProtocolFamily::get_inet6() -> Self
+pub fn StandardProtocolFamily::get_unix() -> Self raise @JniRuntime.JniError
+pub fn StandardProtocolFamily::hash(Self) -> Int32
+pub fn StandardProtocolFamily::hash_code(Self) -> Int32
+pub fn StandardProtocolFamily::hash_combine(Self, Hasher) -> Unit
+pub fn StandardProtocolFamily::name(Self) -> String
+pub fn StandardProtocolFamily::not_equal(Self, Self) -> Bool
+pub fn StandardProtocolFamily::ordinal(Self) -> Int32
+pub fn StandardProtocolFamily::output(Self, &Logger) -> Unit
+pub fn StandardProtocolFamily::static_class_name() -> Bytes?
+pub fn StandardProtocolFamily::tap(Self, (Self) -> Unit) -> Self
+pub fn StandardProtocolFamily::to_repr(Self) -> @debug.Repr
+pub fn StandardProtocolFamily::to_string(Self) -> String
+pub fn StandardProtocolFamily::to_string_(Self) -> String
+pub fn StandardProtocolFamily::unix_available() -> Bool
+pub fn StandardProtocolFamily::value_of(String) -> Self?
+pub fn StandardProtocolFamily::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for StandardProtocolFamily
+pub impl Hash for StandardProtocolFamily
+pub impl Show for StandardProtocolFamily
+pub impl @debug.Debug for StandardProtocolFamily
+pub impl @JavaIo.IsSerializable for StandardProtocolFamily
+pub impl @JavaLang.IsComparable for StandardProtocolFamily
+pub impl @JavaLang.IsEnum for StandardProtocolFamily
+pub impl @JavaLang.IsObject for StandardProtocolFamily
+pub impl IsProtocolFamily for StandardProtocolFamily
+pub impl IsStandardProtocolFamily for StandardProtocolFamily
+pub impl @JniRuntime.JavaObject for StandardProtocolFamily
+
+pub struct StandardSocketOptions(@JniRuntime.JObject)
+pub fn StandardSocketOptions::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StandardSocketOptions::as_object(Self) -> @JavaLang.Object
+pub fn StandardSocketOptions::as_standard_socket_options(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] StandardSocketOptions::cast(T) -> Self?
+pub fn StandardSocketOptions::equal(Self, Self) -> Bool
+pub fn StandardSocketOptions::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StandardSocketOptions::get_ip_multicast_if() -> SocketOption[@JniRuntime.JObject]?
+pub fn StandardSocketOptions::get_ip_multicast_loop() -> SocketOption[@JniRuntime.JObject]?
+pub fn StandardSocketOptions::get_ip_multicast_ttl() -> SocketOption[@JniRuntime.JObject]?
+pub fn StandardSocketOptions::get_ip_tos() -> SocketOption[@JniRuntime.JObject]?
+pub fn StandardSocketOptions::get_so_broadcast() -> SocketOption[@JniRuntime.JObject]?
+pub fn StandardSocketOptions::get_so_keepalive() -> SocketOption[@JniRuntime.JObject]?
+pub fn StandardSocketOptions::get_so_linger() -> SocketOption[@JniRuntime.JObject]?
+pub fn StandardSocketOptions::get_so_rcvbuf() -> SocketOption[@JniRuntime.JObject]?
+pub fn StandardSocketOptions::get_so_reuseaddr() -> SocketOption[@JniRuntime.JObject]?
+pub fn StandardSocketOptions::get_so_reuseport() -> SocketOption[@JniRuntime.JObject]? raise @JniRuntime.JniError
+pub fn StandardSocketOptions::get_so_sndbuf() -> SocketOption[@JniRuntime.JObject]?
+pub fn StandardSocketOptions::get_tcp_nodelay() -> SocketOption[@JniRuntime.JObject]?
+pub fn StandardSocketOptions::hash(Self) -> Int32
+pub fn StandardSocketOptions::hash_combine(Self, Hasher) -> Unit
+pub fn StandardSocketOptions::not_equal(Self, Self) -> Bool
+pub fn StandardSocketOptions::output(Self, &Logger) -> Unit
+pub fn StandardSocketOptions::so_reuseport_available() -> Bool
+pub fn StandardSocketOptions::static_class_name() -> Bytes?
+pub fn StandardSocketOptions::tap(Self, (Self) -> Unit) -> Self
+pub fn StandardSocketOptions::to_repr(Self) -> @debug.Repr
+pub fn StandardSocketOptions::to_string(Self) -> String
+pub impl Eq for StandardSocketOptions
+pub impl Hash for StandardSocketOptions
+pub impl Show for StandardSocketOptions
+pub impl @debug.Debug for StandardSocketOptions
+pub impl @JavaLang.IsObject for StandardSocketOptions
+pub impl IsStandardSocketOptions for StandardSocketOptions
+pub impl @JniRuntime.JavaObject for StandardSocketOptions
+
+pub struct URI(@JniRuntime.JObject)
+pub fn URI::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn URI::as_jobject(Self) -> @JniRuntime.JObject
+pub fn URI::as_object(Self) -> @JavaLang.Object
+pub fn URI::as_serializable(Self) -> @JavaIo.Serializable
+pub fn URI::as_uri(Self) -> Self
+pub fn URI::authority(Self) -> String?
+pub fn[T : @JniRuntime.JavaObject] URI::cast(T) -> Self?
+pub fn[T : IsURI] URI::compare_to(Self, T) -> Int32
+pub fn URI::create(String) -> Self?
+pub fn URI::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] URI::equals(Self, T) -> Bool
+pub fn URI::fragment(Self) -> String?
+pub fn URI::from_jobject(@JniRuntime.JObject) -> Self
+pub fn URI::hash(Self) -> Int32
+pub fn URI::hash_code(Self) -> Int32
+pub fn URI::hash_combine(Self, Hasher) -> Unit
+pub fn URI::host(Self) -> String?
+pub fn URI::is_absolute(Self) -> Bool
+pub fn URI::is_opaque(Self) -> Bool
+pub fn URI::new(String) -> Self raise @JniRuntime.JniError
+pub fn URI::new_string_string(String, String, String) -> Self raise @JniRuntime.JniError
+pub fn URI::new_string_string_int_string_string_string(String, String, String, Int32, String, String, String) -> Self raise @JniRuntime.JniError
+pub fn URI::new_string_string_string(String, String, String, String) -> Self raise @JniRuntime.JniError
+pub fn URI::new_string_string_string_string(String, String, String, String, String) -> Self raise @JniRuntime.JniError
+pub fn URI::normalize(Self) -> Self?
+pub fn URI::not_equal(Self, Self) -> Bool
+pub fn URI::output(Self, &Logger) -> Unit
+pub fn URI::parse_server_authority(Self) -> Self? raise @JniRuntime.JniError
+pub fn URI::path(Self) -> String?
+pub fn URI::port(Self) -> Int32
+pub fn URI::query(Self) -> String?
+pub fn URI::raw_authority(Self) -> String?
+pub fn URI::raw_fragment(Self) -> String?
+pub fn URI::raw_path(Self) -> String?
+pub fn URI::raw_query(Self) -> String?
+pub fn URI::raw_scheme_specific_part(Self) -> String?
+pub fn URI::raw_user_info(Self) -> String?
+pub fn[T : IsURI] URI::relativize(Self, T) -> Self?
+pub fn URI::resolve(Self, String) -> Self?
+pub fn[T : IsURI] URI::resolve_uri(Self, T) -> Self?
+pub fn URI::scheme(Self) -> String?
+pub fn URI::scheme_specific_part(Self) -> String?
+pub fn URI::static_class_name() -> Bytes?
+pub fn URI::tap(Self, (Self) -> Unit) -> Self
+pub fn URI::to_ascii_string(Self) -> String?
+pub fn URI::to_repr(Self) -> @debug.Repr
+pub fn URI::to_string(Self) -> String
+pub fn URI::to_string_(Self) -> String?
+pub fn URI::to_url(Self) -> URL? raise @JniRuntime.JniError
+pub fn URI::user_info(Self) -> String?
+pub impl Eq for URI
+pub impl Hash for URI
+pub impl Show for URI
+pub impl @debug.Debug for URI
+pub impl @JavaIo.IsSerializable for URI
+pub impl @JavaLang.IsComparable for URI
+pub impl @JavaLang.IsObject for URI
+pub impl IsURI for URI
+pub impl @JniRuntime.JavaObject for URI
+
+pub struct URISyntaxException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] URISyntaxException::add_suppressed(Self, T) -> Unit
+pub fn URISyntaxException::as_exception(Self) -> @JavaLang.Exception
+pub fn URISyntaxException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn URISyntaxException::as_object(Self) -> @JavaLang.Object
+pub fn URISyntaxException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn URISyntaxException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn URISyntaxException::as_uri_syntax_exception(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] URISyntaxException::cast(T) -> Self?
+pub fn URISyntaxException::cause(Self) -> @JavaLang.Throwable?
+pub fn URISyntaxException::equal(Self, Self) -> Bool
+pub fn URISyntaxException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn URISyntaxException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn URISyntaxException::hash(Self) -> Int32
+pub fn URISyntaxException::hash_combine(Self, Hasher) -> Unit
+pub fn URISyntaxException::index(Self) -> Int32
+pub fn[T : @JavaLang.IsThrowable] URISyntaxException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn URISyntaxException::input(Self) -> String?
+pub fn URISyntaxException::localized_message(Self) -> String?
+pub fn URISyntaxException::message(Self) -> String?
+pub fn URISyntaxException::new(String, String) -> Self
+pub fn URISyntaxException::new_int(String, String, Int32) -> Self
+pub fn URISyntaxException::not_equal(Self, Self) -> Bool
+pub fn URISyntaxException::output(Self, &Logger) -> Unit
+pub fn URISyntaxException::print_stack_trace(Self) -> Unit
+pub fn URISyntaxException::reason(Self) -> String?
+pub fn URISyntaxException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn URISyntaxException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn URISyntaxException::static_class_name() -> Bytes?
+pub fn URISyntaxException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn URISyntaxException::tap(Self, (Self) -> Unit) -> Self
+pub fn URISyntaxException::to_repr(Self) -> @debug.Repr
+pub fn URISyntaxException::to_string(Self) -> String
+pub fn URISyntaxException::to_string_(Self) -> String
+pub impl Eq for URISyntaxException
+pub impl Hash for URISyntaxException
+pub impl Show for URISyntaxException
+pub impl @debug.Debug for URISyntaxException
+pub impl @JavaIo.IsSerializable for URISyntaxException
+pub impl @JavaLang.IsException for URISyntaxException
+pub impl @JavaLang.IsObject for URISyntaxException
+pub impl @JavaLang.IsThrowable for URISyntaxException
+pub impl IsURISyntaxException for URISyntaxException
+pub impl @JniRuntime.JavaObject for URISyntaxException
+
+pub struct URL(@JniRuntime.JObject)
+pub fn URL::as_jobject(Self) -> @JniRuntime.JObject
+pub fn URL::as_object(Self) -> @JavaLang.Object
+pub fn URL::as_serializable(Self) -> @JavaIo.Serializable
+pub fn URL::as_url(Self) -> Self
+pub fn URL::authority(Self) -> String?
+pub fn[T : @JniRuntime.JavaObject] URL::cast(T) -> Self?
+pub fn URL::content(Self) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn URL::default_port(Self) -> Int32
+pub fn URL::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] URL::equals(Self, T) -> Bool
+pub fn URL::file(Self) -> String?
+pub fn URL::from_jobject(@JniRuntime.JObject) -> Self
+pub fn URL::get_content(Self, @JniRuntime.JObjectArray[@JavaLang.Class[@JniRuntime.JObject]]) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn URL::get_ref(Self) -> String?
+pub fn URL::hash(Self) -> Int32
+pub fn URL::hash_code(Self) -> Int32
+pub fn URL::hash_combine(Self, Hasher) -> Unit
+pub fn URL::host(Self) -> String?
+pub fn URL::new(String) -> Self raise @JniRuntime.JniError
+pub fn URL::new_string_int_string(String, String, Int32, String) -> Self raise @JniRuntime.JniError
+pub fn[T : IsURLStreamHandler] URL::new_string_int_string_url_stream_handler(String, String, Int32, String, T) -> Self raise @JniRuntime.JniError
+pub fn URL::new_string_string(String, String, String) -> Self raise @JniRuntime.JniError
+pub fn[T : IsURL] URL::new_url_string(T, String) -> Self raise @JniRuntime.JniError
+pub fn[T0 : IsURL, T2 : IsURLStreamHandler] URL::new_url_string_url_stream_handler(T0, String, T2) -> Self raise @JniRuntime.JniError
+pub fn URL::not_equal(Self, Self) -> Bool
+pub fn URL::open_connection(Self) -> URLConnection raise @JniRuntime.JniError
+pub fn[T : IsProxy] URL::open_connection_proxy(Self, T) -> URLConnection? raise @JniRuntime.JniError
+pub fn URL::open_stream(Self) -> @JavaIo.InputStream raise @JniRuntime.JniError
+pub fn URL::output(Self, &Logger) -> Unit
+pub fn URL::path(Self) -> String?
+pub fn URL::port(Self) -> Int32
+pub fn URL::protocol(Self) -> String?
+pub fn URL::query(Self) -> String?
+pub fn[T : IsURL] URL::same_file(Self, T) -> Bool
+pub fn[T : IsURLStreamHandlerFactory] URL::set_url_stream_handler_factory(T) -> Unit
+pub fn URL::static_class_name() -> Bytes?
+pub fn URL::tap(Self, (Self) -> Unit) -> Self
+pub fn URL::to_external_form(Self) -> String?
+pub fn URL::to_repr(Self) -> @debug.Repr
+pub fn URL::to_string(Self) -> String
+pub fn URL::to_string_(Self) -> String?
+pub fn URL::to_uri(Self) -> URI? raise @JniRuntime.JniError
+pub fn URL::user_info(Self) -> String?
+pub impl Eq for URL
+pub impl Hash for URL
+pub impl Show for URL
+pub impl @debug.Debug for URL
+pub impl @JavaIo.IsSerializable for URL
+pub impl @JavaLang.IsObject for URL
+pub impl IsURL for URL
+pub impl @JniRuntime.JavaObject for URL
+
+pub struct URLClassLoader(@JniRuntime.JObject)
+pub fn[T : IsURL] URLClassLoader::add_url(Self, T) -> Unit
+pub fn URLClassLoader::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn URLClassLoader::as_class_loader(Self) -> @JavaLang.ClassLoader
+pub fn URLClassLoader::as_closeable(Self) -> @JavaIo.Closeable
+pub fn URLClassLoader::as_jobject(Self) -> @JniRuntime.JObject
+pub fn URLClassLoader::as_object(Self) -> @JavaLang.Object
+pub fn URLClassLoader::as_secure_class_loader(Self) -> @JavaSecurity.SecureClassLoader
+pub fn URLClassLoader::as_url_class_loader(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] URLClassLoader::cast(T) -> Self?
+pub fn URLClassLoader::clear_assertion_status(Self) -> Unit
+pub fn URLClassLoader::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn URLClassLoader::define_class_array_byte_int_int(Self, String, @JniRuntime.JByteArray, Int32, Int32) -> @JavaLang.Class[@JniRuntime.JObject]?
+pub fn URLClassLoader::define_class_array_byte_int_int_class(Self, @JniRuntime.JByteArray, Int32, Int32) -> @JavaLang.Class[@JniRuntime.JObject]?
+pub fn[T : @JavaSecurity.IsProtectionDomain] URLClassLoader::define_class_array_byte_int_int_protection_domain(Self, String, @JniRuntime.JByteArray, Int32, Int32, T) -> @JavaLang.Class[@JniRuntime.JObject]?
+pub fn[T1 : @JavaUtilJar.IsManifest, T2 : IsURL] URLClassLoader::define_package(Self, String, T1, T2) -> @JavaLang.Package?
+pub fn URLClassLoader::equal(Self, Self) -> Bool
+pub fn URLClassLoader::find_class(Self, String) -> @JavaLang.Class[@JniRuntime.JObject]? raise @JniRuntime.JniError
+pub fn URLClassLoader::find_library(Self, String) -> String?
+pub fn URLClassLoader::find_loaded_class(Self, String) -> @JavaLang.Class[@JniRuntime.JObject]?
+pub fn URLClassLoader::find_resource(Self, String) -> URL?
+pub fn URLClassLoader::find_resources(Self, String) -> @JavaUtil.Enumeration[URL]? raise @JniRuntime.JniError
+pub fn URLClassLoader::find_system_class(Self, String) -> @JavaLang.Class[@JniRuntime.JObject]? raise @JniRuntime.JniError
+pub fn URLClassLoader::from_jobject(@JniRuntime.JObject) -> Self
+pub fn URLClassLoader::get_package(Self, String) -> @JavaLang.Package?
+pub fn[T : @JavaSecurity.IsCodeSource] URLClassLoader::get_permissions(Self, T) -> @JavaSecurity.PermissionCollection?
+pub fn URLClassLoader::get_resource_as_stream(Self, String) -> @JavaIo.InputStream?
+pub fn URLClassLoader::hash(Self) -> Int32
+pub fn URLClassLoader::hash_combine(Self, Hasher) -> Unit
+pub fn URLClassLoader::load_class(Self, String) -> @JavaLang.Class[@JniRuntime.JObject]? raise @JniRuntime.JniError
+pub fn URLClassLoader::load_class_bool(Self, String, Bool) -> @JavaLang.Class[@JniRuntime.JObject]? raise @JniRuntime.JniError
+pub fn URLClassLoader::new(@JniRuntime.JObjectArray[URL]) -> Self
+pub fn[T : @JavaLang.IsClassLoader] URLClassLoader::new_class_loader(@JniRuntime.JObjectArray[URL], T) -> Self
+pub fn[T1 : @JavaLang.IsClassLoader, T2 : IsURLStreamHandlerFactory] URLClassLoader::new_class_loader_url_stream_handler_factory(@JniRuntime.JObjectArray[URL], T1, T2) -> Self
+pub fn URLClassLoader::new_instance(@JniRuntime.JObjectArray[URL]) -> Self?
+pub fn[T : @JavaLang.IsClassLoader] URLClassLoader::new_instance_class_loader(@JniRuntime.JObjectArray[URL], T) -> Self?
+pub fn URLClassLoader::not_equal(Self, Self) -> Bool
+pub fn URLClassLoader::output(Self, &Logger) -> Unit
+pub fn URLClassLoader::packages(Self) -> @JniRuntime.JObjectArray[@JavaLang.Package]?
+pub fn URLClassLoader::parent(Self) -> @JavaLang.ClassLoader?
+pub fn[T : @JavaLang.IsClass] URLClassLoader::resolve_class(Self, T) -> Unit
+pub fn URLClassLoader::set_class_assertion_status(Self, String, Bool) -> Unit
+pub fn URLClassLoader::set_default_assertion_status(Self, Bool) -> Unit
+pub fn URLClassLoader::set_package_assertion_status(Self, String, Bool) -> Unit
+pub fn[T : @JavaLang.IsClass] URLClassLoader::set_signers(Self, T, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Unit
+pub fn URLClassLoader::static_class_name() -> Bytes?
+pub fn URLClassLoader::tap(Self, (Self) -> Unit) -> Self
+pub fn URLClassLoader::to_repr(Self) -> @debug.Repr
+pub fn URLClassLoader::to_string(Self) -> String
+pub fn URLClassLoader::ur_ls(Self) -> @JniRuntime.JObjectArray[URL]?
+pub impl Eq for URLClassLoader
+pub impl Hash for URLClassLoader
+pub impl Show for URLClassLoader
+pub impl @debug.Debug for URLClassLoader
+pub impl @JavaIo.IsCloseable for URLClassLoader
+pub impl @JavaLang.IsAutoCloseable for URLClassLoader
+pub impl @JavaLang.IsClassLoader for URLClassLoader
+pub impl @JavaLang.IsObject for URLClassLoader
+pub impl IsURLClassLoader for URLClassLoader
+pub impl @JavaSecurity.IsSecureClassLoader for URLClassLoader
+pub impl @JniRuntime.JavaObject for URLClassLoader
+
+pub struct URLConnection(@JniRuntime.JObject)
+pub fn URLConnection::add_request_property(Self, String, String) -> Unit
+pub fn URLConnection::allow_user_interaction(Self) -> Bool
+pub fn URLConnection::as_jobject(Self) -> @JniRuntime.JObject
+pub fn URLConnection::as_object(Self) -> @JavaLang.Object
+pub fn URLConnection::as_url_connection(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] URLConnection::cast(T) -> Self?
+pub fn URLConnection::connect(Self) -> Unit raise @JniRuntime.JniError
+pub fn URLConnection::connect_timeout(Self) -> Int32
+pub fn URLConnection::content(Self) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn URLConnection::content_encoding(Self) -> String?
+pub fn URLConnection::content_length(Self) -> Int32
+pub fn URLConnection::content_length_long(Self) -> Int64
+pub fn URLConnection::content_type(Self) -> String?
+pub fn URLConnection::date(Self) -> Int64
+pub fn URLConnection::default_allow_user_interaction() -> Bool
+pub fn URLConnection::default_use_caches(Self) -> Bool
+pub fn URLConnection::do_input(Self) -> Bool
+pub fn URLConnection::do_output(Self) -> Bool
+pub fn URLConnection::equal(Self, Self) -> Bool
+pub fn URLConnection::expiration(Self) -> Int64
+pub fn URLConnection::file_name_map() -> FileNameMap?
+pub fn URLConnection::from_jobject(@JniRuntime.JObject) -> Self
+pub fn URLConnection::get_allow_user_interaction(Self) -> Bool
+pub fn URLConnection::get_connected(Self) -> Bool
+pub fn URLConnection::get_content(Self, @JniRuntime.JObjectArray[@JavaLang.Class[@JniRuntime.JObject]]) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn URLConnection::get_default_request_property(String) -> String?
+pub fn URLConnection::get_do_input(Self) -> Bool
+pub fn URLConnection::get_do_output(Self) -> Bool
+pub fn URLConnection::get_header_field(Self, String) -> String?
+pub fn URLConnection::get_header_field_date(Self, String, Int64) -> Int64
+pub fn URLConnection::get_header_field_int(Self, Int32) -> String?
+pub fn URLConnection::get_header_field_int_int(Self, String, Int32) -> Int32
+pub fn URLConnection::get_header_field_key(Self, Int32) -> String?
+pub fn URLConnection::get_header_field_long(Self, String, Int64) -> Int64
+pub fn URLConnection::get_if_modified_since(Self) -> Int64
+pub fn URLConnection::get_request_property(Self, String) -> String?
+pub fn URLConnection::get_url(Self) -> URL?
+pub fn URLConnection::get_use_caches(Self) -> Bool
+pub fn URLConnection::guess_content_type_from_name(String) -> String?
+pub fn[T : @JavaIo.IsInputStream] URLConnection::guess_content_type_from_stream(T) -> String? raise @JniRuntime.JniError
+pub fn URLConnection::hash(Self) -> Int32
+pub fn URLConnection::hash_combine(Self, Hasher) -> Unit
+pub fn URLConnection::header_fields(Self) -> @JavaUtil.Map[@JavaLang.JString, @JavaUtil.List[@JavaLang.JString]]?
+pub fn URLConnection::if_modified_since(Self) -> Int64
+pub fn URLConnection::input_stream(Self) -> @JavaIo.InputStream raise @JniRuntime.JniError
+pub fn URLConnection::last_modified(Self) -> Int64
+pub fn[T : IsURL] URLConnection::new(T) -> Self
+pub fn URLConnection::not_equal(Self, Self) -> Bool
+pub fn URLConnection::output(Self, &Logger) -> Unit
+pub fn URLConnection::output_stream(Self) -> @JavaIo.OutputStream raise @JniRuntime.JniError
+pub fn URLConnection::permission(Self) -> @JavaSecurity.Permission? raise @JniRuntime.JniError
+pub fn URLConnection::read_timeout(Self) -> Int32
+pub fn URLConnection::request_properties(Self) -> @JavaUtil.Map[@JavaLang.JString, @JavaUtil.List[@JavaLang.JString]]?
+pub fn URLConnection::set_allow_user_interaction(Self, Bool) -> Unit
+pub fn URLConnection::set_allow_user_interaction_field(Self, Bool) -> Unit
+pub fn URLConnection::set_connect_timeout(Self, Int32) -> Unit
+pub fn URLConnection::set_connected(Self, Bool) -> Unit
+pub fn[T : IsContentHandlerFactory] URLConnection::set_content_handler_factory(T) -> Unit
+pub fn URLConnection::set_default_allow_user_interaction(Bool) -> Unit
+pub fn URLConnection::set_default_request_property(String, String) -> Unit
+pub fn URLConnection::set_default_use_caches(Self, Bool) -> Unit
+pub fn URLConnection::set_do_input(Self, Bool) -> Unit
+pub fn URLConnection::set_do_input_field(Self, Bool) -> Unit
+pub fn URLConnection::set_do_output(Self, Bool) -> Unit
+pub fn URLConnection::set_do_output_field(Self, Bool) -> Unit
+pub fn[T : IsFileNameMap] URLConnection::set_file_name_map(T) -> Unit
+pub fn URLConnection::set_if_modified_since(Self, Int64) -> Unit
+pub fn URLConnection::set_if_modified_since_field(Self, Int64) -> Unit
+pub fn URLConnection::set_read_timeout(Self, Int32) -> Unit
+pub fn URLConnection::set_request_property(Self, String, String) -> Unit
+pub fn URLConnection::set_url(Self, URL) -> Unit
+pub fn URLConnection::set_use_caches(Self, Bool) -> Unit
+pub fn URLConnection::set_use_caches_field(Self, Bool) -> Unit
+pub fn URLConnection::static_class_name() -> Bytes?
+pub fn URLConnection::tap(Self, (Self) -> Unit) -> Self
+pub fn URLConnection::to_repr(Self) -> @debug.Repr
+pub fn URLConnection::to_string(Self) -> String
+pub fn URLConnection::to_string_(Self) -> String?
+pub fn URLConnection::url(Self) -> URL?
+pub fn URLConnection::use_caches(Self) -> Bool
+pub impl Eq for URLConnection
+pub impl Hash for URLConnection
+pub impl Show for URLConnection
+pub impl @debug.Debug for URLConnection
+pub impl @JavaLang.IsObject for URLConnection
+pub impl IsURLConnection for URLConnection
+pub impl @JniRuntime.JavaObject for URLConnection
+
+pub struct URLDecoder(@JniRuntime.JObject)
+pub fn URLDecoder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn URLDecoder::as_object(Self) -> @JavaLang.Object
+pub fn URLDecoder::as_url_decoder(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] URLDecoder::cast(T) -> Self?
+pub fn URLDecoder::decode(String) -> String?
+pub fn[T : @JavaNioCharset.IsCharset] URLDecoder::decode_charset(String, T) -> String? raise @JniRuntime.JniError
+pub fn URLDecoder::decode_charset_available() -> Bool
+pub fn URLDecoder::decode_string(String, String) -> String? raise @JniRuntime.JniError
+pub fn URLDecoder::equal(Self, Self) -> Bool
+pub fn URLDecoder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn URLDecoder::hash(Self) -> Int32
+pub fn URLDecoder::hash_combine(Self, Hasher) -> Unit
+pub fn URLDecoder::new() -> Self
+pub fn URLDecoder::not_equal(Self, Self) -> Bool
+pub fn URLDecoder::output(Self, &Logger) -> Unit
+pub fn URLDecoder::static_class_name() -> Bytes?
+pub fn URLDecoder::tap(Self, (Self) -> Unit) -> Self
+pub fn URLDecoder::to_repr(Self) -> @debug.Repr
+pub fn URLDecoder::to_string(Self) -> String
+pub impl Eq for URLDecoder
+pub impl Hash for URLDecoder
+pub impl Show for URLDecoder
+pub impl @debug.Debug for URLDecoder
+pub impl @JavaLang.IsObject for URLDecoder
+pub impl IsURLDecoder for URLDecoder
+pub impl @JniRuntime.JavaObject for URLDecoder
+
+pub struct URLEncoder(@JniRuntime.JObject)
+pub fn URLEncoder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn URLEncoder::as_object(Self) -> @JavaLang.Object
+pub fn URLEncoder::as_url_encoder(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] URLEncoder::cast(T) -> Self?
+pub fn URLEncoder::encode(String) -> String?
+pub fn[T : @JavaNioCharset.IsCharset] URLEncoder::encode_charset(String, T) -> String? raise @JniRuntime.JniError
+pub fn URLEncoder::encode_charset_available() -> Bool
+pub fn URLEncoder::encode_string(String, String) -> String? raise @JniRuntime.JniError
+pub fn URLEncoder::equal(Self, Self) -> Bool
+pub fn URLEncoder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn URLEncoder::hash(Self) -> Int32
+pub fn URLEncoder::hash_combine(Self, Hasher) -> Unit
+pub fn URLEncoder::not_equal(Self, Self) -> Bool
+pub fn URLEncoder::output(Self, &Logger) -> Unit
+pub fn URLEncoder::static_class_name() -> Bytes?
+pub fn URLEncoder::tap(Self, (Self) -> Unit) -> Self
+pub fn URLEncoder::to_repr(Self) -> @debug.Repr
+pub fn URLEncoder::to_string(Self) -> String
+pub impl Eq for URLEncoder
+pub impl Hash for URLEncoder
+pub impl Show for URLEncoder
+pub impl @debug.Debug for URLEncoder
+pub impl @JavaLang.IsObject for URLEncoder
+pub impl IsURLEncoder for URLEncoder
+pub impl @JniRuntime.JavaObject for URLEncoder
+
+pub struct URLStreamHandler(@JniRuntime.JObject)
+pub fn URLStreamHandler::as_jobject(Self) -> @JniRuntime.JObject
+pub fn URLStreamHandler::as_object(Self) -> @JavaLang.Object
+pub fn URLStreamHandler::as_url_stream_handler(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] URLStreamHandler::cast(T) -> Self?
+pub fn URLStreamHandler::default_port(Self) -> Int32
+pub fn URLStreamHandler::equal(Self, Self) -> Bool
+pub fn[T0 : IsURL, T1 : IsURL] URLStreamHandler::equals(Self, T0, T1) -> Bool
+pub fn URLStreamHandler::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsURL] URLStreamHandler::get_host_address(Self, T) -> InetAddress?
+pub fn URLStreamHandler::hash(Self) -> Int32
+pub fn[T : IsURL] URLStreamHandler::hash_code(Self, T) -> Int32
+pub fn URLStreamHandler::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsURL, T1 : IsURL] URLStreamHandler::hosts_equal(Self, T0, T1) -> Bool
+pub fn URLStreamHandler::new() -> Self
+pub fn URLStreamHandler::not_equal(Self, Self) -> Bool
+pub fn[T : IsURL] URLStreamHandler::open_connection(Self, T) -> URLConnection? raise @JniRuntime.JniError
+pub fn[T0 : IsURL, T1 : IsProxy] URLStreamHandler::open_connection_proxy(Self, T0, T1) -> URLConnection? raise @JniRuntime.JniError
+pub fn URLStreamHandler::output(Self, &Logger) -> Unit
+pub fn[T : IsURL] URLStreamHandler::parse_url(Self, T, String, Int32, Int32) -> Unit
+pub fn[T0 : IsURL, T1 : IsURL] URLStreamHandler::same_file(Self, T0, T1) -> Bool
+pub fn[T : IsURL] URLStreamHandler::set_url(Self, T, String, String, Int32, String, String) -> Unit
+pub fn[T : IsURL] URLStreamHandler::set_url_string_string_string(Self, T, String, String, Int32, String, String, String, String, String) -> Unit
+pub fn URLStreamHandler::static_class_name() -> Bytes?
+pub fn URLStreamHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn[T : IsURL] URLStreamHandler::to_external_form(Self, T) -> String?
+pub fn URLStreamHandler::to_repr(Self) -> @debug.Repr
+pub fn URLStreamHandler::to_string(Self) -> String
+pub impl Eq for URLStreamHandler
+pub impl Hash for URLStreamHandler
+pub impl Show for URLStreamHandler
+pub impl @debug.Debug for URLStreamHandler
+pub impl @JavaLang.IsObject for URLStreamHandler
+pub impl IsURLStreamHandler for URLStreamHandler
+pub impl @JniRuntime.JavaObject for URLStreamHandler
+
+pub struct URLStreamHandlerFactory(@JniRuntime.JObject)
+pub fn URLStreamHandlerFactory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn URLStreamHandlerFactory::as_object(Self) -> @JavaLang.Object
+pub fn URLStreamHandlerFactory::as_url_stream_handler_factory(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] URLStreamHandlerFactory::cast(T) -> Self?
+pub fn URLStreamHandlerFactory::create_url_stream_handler(Self, String) -> URLStreamHandler?
+pub fn URLStreamHandlerFactory::equal(Self, Self) -> Bool
+pub fn URLStreamHandlerFactory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn URLStreamHandlerFactory::hash(Self) -> Int32
+pub fn URLStreamHandlerFactory::hash_combine(Self, Hasher) -> Unit
+pub fn URLStreamHandlerFactory::implement((String?) -> URLStreamHandler? raise?) -> Self raise @JniRuntime.JniError
+pub fn URLStreamHandlerFactory::not_equal(Self, Self) -> Bool
+pub fn URLStreamHandlerFactory::output(Self, &Logger) -> Unit
+pub fn URLStreamHandlerFactory::static_class_name() -> Bytes?
+pub fn URLStreamHandlerFactory::tap(Self, (Self) -> Unit) -> Self
+pub fn URLStreamHandlerFactory::to_repr(Self) -> @debug.Repr
+pub fn URLStreamHandlerFactory::to_string(Self) -> String
+pub impl Eq for URLStreamHandlerFactory
+pub impl Hash for URLStreamHandlerFactory
+pub impl Show for URLStreamHandlerFactory
+pub impl @debug.Debug for URLStreamHandlerFactory
+pub impl @JavaLang.IsObject for URLStreamHandlerFactory
+pub impl IsURLStreamHandlerFactory for URLStreamHandlerFactory
+pub impl @JniRuntime.JavaObject for URLStreamHandlerFactory
+
+pub struct UnknownHostException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] UnknownHostException::add_suppressed(Self, T) -> Unit
+pub fn UnknownHostException::as_exception(Self) -> @JavaLang.Exception
+pub fn UnknownHostException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn UnknownHostException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UnknownHostException::as_object(Self) -> @JavaLang.Object
+pub fn UnknownHostException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn UnknownHostException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn UnknownHostException::as_unknown_host_exception(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UnknownHostException::cast(T) -> Self?
+pub fn UnknownHostException::cause(Self) -> @JavaLang.Throwable?
+pub fn UnknownHostException::equal(Self, Self) -> Bool
+pub fn UnknownHostException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn UnknownHostException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UnknownHostException::hash(Self) -> Int32
+pub fn UnknownHostException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] UnknownHostException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn UnknownHostException::localized_message(Self) -> String?
+pub fn UnknownHostException::message(Self) -> String?
+pub fn UnknownHostException::new() -> Self
+pub fn UnknownHostException::new_string(String) -> Self
+pub fn UnknownHostException::not_equal(Self, Self) -> Bool
+pub fn UnknownHostException::output(Self, &Logger) -> Unit
+pub fn UnknownHostException::print_stack_trace(Self) -> Unit
+pub fn UnknownHostException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn UnknownHostException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn UnknownHostException::static_class_name() -> Bytes?
+pub fn UnknownHostException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn UnknownHostException::tap(Self, (Self) -> Unit) -> Self
+pub fn UnknownHostException::to_repr(Self) -> @debug.Repr
+pub fn UnknownHostException::to_string(Self) -> String
+pub fn UnknownHostException::to_string_(Self) -> String
+pub impl Eq for UnknownHostException
+pub impl Hash for UnknownHostException
+pub impl Show for UnknownHostException
+pub impl @debug.Debug for UnknownHostException
+pub impl @JavaIo.IsIOException for UnknownHostException
+pub impl @JavaIo.IsSerializable for UnknownHostException
+pub impl @JavaLang.IsException for UnknownHostException
+pub impl @JavaLang.IsObject for UnknownHostException
+pub impl @JavaLang.IsThrowable for UnknownHostException
+pub impl IsUnknownHostException for UnknownHostException
+pub impl @JniRuntime.JavaObject for UnknownHostException
+
+pub struct UnknownServiceException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] UnknownServiceException::add_suppressed(Self, T) -> Unit
+pub fn UnknownServiceException::as_exception(Self) -> @JavaLang.Exception
+pub fn UnknownServiceException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn UnknownServiceException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UnknownServiceException::as_object(Self) -> @JavaLang.Object
+pub fn UnknownServiceException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn UnknownServiceException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn UnknownServiceException::as_unknown_service_exception(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UnknownServiceException::cast(T) -> Self?
+pub fn UnknownServiceException::cause(Self) -> @JavaLang.Throwable?
+pub fn UnknownServiceException::equal(Self, Self) -> Bool
+pub fn UnknownServiceException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn UnknownServiceException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UnknownServiceException::hash(Self) -> Int32
+pub fn UnknownServiceException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] UnknownServiceException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn UnknownServiceException::localized_message(Self) -> String?
+pub fn UnknownServiceException::message(Self) -> String?
+pub fn UnknownServiceException::new() -> Self
+pub fn UnknownServiceException::new_string(String) -> Self
+pub fn UnknownServiceException::not_equal(Self, Self) -> Bool
+pub fn UnknownServiceException::output(Self, &Logger) -> Unit
+pub fn UnknownServiceException::print_stack_trace(Self) -> Unit
+pub fn UnknownServiceException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn UnknownServiceException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn UnknownServiceException::static_class_name() -> Bytes?
+pub fn UnknownServiceException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn UnknownServiceException::tap(Self, (Self) -> Unit) -> Self
+pub fn UnknownServiceException::to_repr(Self) -> @debug.Repr
+pub fn UnknownServiceException::to_string(Self) -> String
+pub fn UnknownServiceException::to_string_(Self) -> String
+pub impl Eq for UnknownServiceException
+pub impl Hash for UnknownServiceException
+pub impl Show for UnknownServiceException
+pub impl @debug.Debug for UnknownServiceException
+pub impl @JavaIo.IsIOException for UnknownServiceException
+pub impl @JavaIo.IsSerializable for UnknownServiceException
+pub impl @JavaLang.IsException for UnknownServiceException
+pub impl @JavaLang.IsObject for UnknownServiceException
+pub impl @JavaLang.IsThrowable for UnknownServiceException
+pub impl IsUnknownServiceException for UnknownServiceException
+pub impl @JniRuntime.JavaObject for UnknownServiceException
+
+pub struct WebSocketClient {
+  // private fields
+}
+pub fn WebSocketClient::close(Self, code? : Int32, reason? : String) -> Unit raise @JniRuntime.JniError
+pub fn WebSocketClient::is_closed(Self) -> Bool
+pub fn WebSocketClient::ping(Self, data? : Bytes) -> Unit raise @JniRuntime.JniError
+pub fn WebSocketClient::receive(Self) -> WsFrame raise @JniRuntime.JniError
+pub fn WebSocketClient::send_binary(Self, Bytes) -> Unit raise @JniRuntime.JniError
+pub fn WebSocketClient::send_text(Self, String) -> Unit raise @JniRuntime.JniError
+pub fn WebSocketClient::subprotocol(Self) -> String?
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WsFrame {
+  Text(String)
+  Binary(Bytes)
+  Close(Int32, String)
+}
+pub fn WsFrame::equal(Self, Self) -> Bool
+pub fn WsFrame::not_equal(Self, Self) -> Bool
+pub fn WsFrame::output(Self, &Logger) -> Unit
+pub fn WsFrame::to_repr(Self) -> @debug.Repr
+pub fn WsFrame::to_string(Self) -> String
+pub impl Show for WsFrame
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAuthenticator {
+  fn as_authenticator(Self) -> Authenticator
+}
+
+pub(open) trait IsAuthenticator_RequestorType {
+  fn as_authenticator_requestor_type(Self) -> Authenticator_RequestorType
+}
+
+pub(open) trait IsBindException {
+  fn as_bind_exception(Self) -> BindException
+}
+
+pub(open) trait IsCacheRequest {
+  fn as_cache_request(Self) -> CacheRequest
+}
+
+pub(open) trait IsCacheResponse {
+  fn as_cache_response(Self) -> CacheResponse
+}
+
+pub(open) trait IsConnectException {
+  fn as_connect_exception(Self) -> ConnectException
+}
+
+pub(open) trait IsContentHandler {
+  fn as_content_handler(Self) -> ContentHandler
+}
+
+pub(open) trait IsContentHandlerFactory {
+  fn as_content_handler_factory(Self) -> ContentHandlerFactory
+}
+
+pub(open) trait IsCookieHandler {
+  fn as_cookie_handler(Self) -> CookieHandler
+}
+
+pub(open) trait IsCookieManager {
+  fn as_cookie_manager(Self) -> CookieManager
+}
+
+pub(open) trait IsCookiePolicy {
+  fn as_cookie_policy(Self) -> CookiePolicy
+}
+
+pub(open) trait IsCookieStore {
+  fn as_cookie_store(Self) -> CookieStore
+}
+
+pub(open) trait IsDatagramPacket {
+  fn as_datagram_packet(Self) -> DatagramPacket
+}
+
+pub(open) trait IsDatagramSocket {
+  fn as_datagram_socket(Self) -> DatagramSocket
+}
+
+pub(open) trait IsDatagramSocketImpl {
+  fn as_datagram_socket_impl(Self) -> DatagramSocketImpl
+}
+
+pub(open) trait IsDatagramSocketImplFactory {
+  fn as_datagram_socket_impl_factory(Self) -> DatagramSocketImplFactory
+}
+
+pub(open) trait IsFileNameMap {
+  fn as_file_name_map(Self) -> FileNameMap
+}
+
+pub(open) trait IsHttpCookie {
+  fn as_http_cookie(Self) -> HttpCookie
+}
+
+pub(open) trait IsHttpRetryException {
+  fn as_http_retry_exception(Self) -> HttpRetryException
+}
+
+pub(open) trait IsHttpURLConnection {
+  fn as_http_url_connection(Self) -> HttpURLConnection
+}
+
+pub(open) trait IsIDN {
+  fn as_idn(Self) -> IDN
+}
+
+pub(open) trait IsInet4Address {
+  fn as_inet4address(Self) -> Inet4Address
+}
+
+pub(open) trait IsInet6Address {
+  fn as_inet6address(Self) -> Inet6Address
+}
+
+pub(open) trait IsInetAddress {
+  fn as_inet_address(Self) -> InetAddress
+}
+
+pub(open) trait IsInetSocketAddress {
+  fn as_inet_socket_address(Self) -> InetSocketAddress
+}
+
+pub(open) trait IsInterfaceAddress {
+  fn as_interface_address(Self) -> InterfaceAddress
+}
+
+pub(open) trait IsJarURLConnection {
+  fn as_jar_url_connection(Self) -> JarURLConnection
+}
+
+pub(open) trait IsMalformedURLException {
+  fn as_malformed_url_exception(Self) -> MalformedURLException
+}
+
+pub(open) trait IsMulticastSocket {
+  fn as_multicast_socket(Self) -> MulticastSocket
+}
+
+pub(open) trait IsNetPermission {
+  fn as_net_permission(Self) -> NetPermission
+}
+
+pub(open) trait IsNetworkInterface {
+  fn as_network_interface(Self) -> NetworkInterface
+}
+
+pub(open) trait IsNoRouteToHostException {
+  fn as_no_route_to_host_exception(Self) -> NoRouteToHostException
+}
+
+pub(open) trait IsPasswordAuthentication {
+  fn as_password_authentication(Self) -> PasswordAuthentication
+}
+
+pub(open) trait IsPortUnreachableException {
+  fn as_port_unreachable_exception(Self) -> PortUnreachableException
+}
+
+pub(open) trait IsProtocolException {
+  fn as_protocol_exception(Self) -> ProtocolException
+}
+
+pub(open) trait IsProtocolFamily {
+  fn as_protocol_family(Self) -> ProtocolFamily
+}
+
+pub(open) trait IsProxy {
+  fn as_proxy(Self) -> Proxy
+}
+
+pub(open) trait IsProxySelector {
+  fn as_proxy_selector(Self) -> ProxySelector
+}
+
+pub(open) trait IsProxy_Type {
+  fn as_proxy_type(Self) -> Proxy_Type
+}
+
+pub(open) trait IsResponseCache {
+  fn as_response_cache(Self) -> ResponseCache
+}
+
+pub(open) trait IsSecureCacheResponse {
+  fn as_secure_cache_response(Self) -> SecureCacheResponse
+}
+
+pub(open) trait IsServerSocket {
+  fn as_server_socket(Self) -> ServerSocket
+}
+
+pub(open) trait IsSocket {
+  fn as_socket(Self) -> Socket
+}
+
+pub(open) trait IsSocketAddress {
+  fn as_socket_address(Self) -> SocketAddress
+}
+
+pub(open) trait IsSocketException {
+  fn as_socket_exception(Self) -> SocketException
+}
+
+pub(open) trait IsSocketImpl {
+  fn as_socket_impl(Self) -> SocketImpl
+}
+
+pub(open) trait IsSocketImplFactory {
+  fn as_socket_impl_factory(Self) -> SocketImplFactory
+}
+
+pub(open) trait IsSocketOption {
+  fn as_socket_option(Self) -> SocketOption[@JniRuntime.JObject]
+}
+
+pub(open) trait IsSocketOptions {
+  fn as_socket_options(Self) -> SocketOptions
+}
+
+pub(open) trait IsSocketPermission {
+  fn as_socket_permission(Self) -> SocketPermission
+}
+
+pub(open) trait IsSocketTimeoutException {
+  fn as_socket_timeout_exception(Self) -> SocketTimeoutException
+}
+
+pub(open) trait IsStandardProtocolFamily {
+  fn as_standard_protocol_family(Self) -> StandardProtocolFamily
+}
+
+pub(open) trait IsStandardSocketOptions {
+  fn as_standard_socket_options(Self) -> StandardSocketOptions
+}
+
+pub(open) trait IsURI {
+  fn as_uri(Self) -> URI
+}
+
+pub(open) trait IsURISyntaxException {
+  fn as_uri_syntax_exception(Self) -> URISyntaxException
+}
+
+pub(open) trait IsURL {
+  fn as_url(Self) -> URL
+}
+
+pub(open) trait IsURLClassLoader {
+  fn as_url_class_loader(Self) -> URLClassLoader
+}
+
+pub(open) trait IsURLConnection {
+  fn as_url_connection(Self) -> URLConnection
+}
+
+pub(open) trait IsURLDecoder {
+  fn as_url_decoder(Self) -> URLDecoder
+}
+
+pub(open) trait IsURLEncoder {
+  fn as_url_encoder(Self) -> URLEncoder
+}
+
+pub(open) trait IsURLStreamHandler {
+  fn as_url_stream_handler(Self) -> URLStreamHandler
+}
+
+pub(open) trait IsURLStreamHandlerFactory {
+  fn as_url_stream_handler_factory(Self) -> URLStreamHandlerFactory
+}
+
+pub(open) trait IsUnknownHostException {
+  fn as_unknown_host_exception(Self) -> UnknownHostException
+}
+
+pub(open) trait IsUnknownServiceException {
+  fn as_unknown_service_exception(Self) -> UnknownServiceException
+}

@@ -1,0 +1,2189 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/ComGoogleAndroidMaterialFloatingactionbutton"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidAnimation",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidCredentials",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidText",
+  "opraying/jni/AndroidTextStyle",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/AndroidView",
+  "opraying/jni/AndroidViewAccessibility",
+  "opraying/jni/AndroidViewAutofill",
+  "opraying/jni/AndroidViewContentcapture",
+  "opraying/jni/AndroidViewDisplayhash",
+  "opraying/jni/AndroidViewInputmethod",
+  "opraying/jni/AndroidViewTextclassifier",
+  "opraying/jni/AndroidViewTranslation",
+  "opraying/jni/AndroidWidget",
+  "opraying/jni/AndroidWindow",
+  "opraying/jni/AndroidxAppcompatWidget",
+  "opraying/jni/AndroidxCoordinatorlayoutWidget",
+  "opraying/jni/AndroidxCoreView",
+  "opraying/jni/AndroidxCoreWidget",
+  "opraying/jni/AndroidxDynamicanimationAnimation",
+  "opraying/jni/ComGoogleAndroidMaterialAnimation",
+  "opraying/jni/ComGoogleAndroidMaterialButton",
+  "opraying/jni/ComGoogleAndroidMaterialExpandable",
+  "opraying/jni/ComGoogleAndroidMaterialInternal",
+  "opraying/jni/ComGoogleAndroidMaterialShape",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaLangAnnotation",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const FloatingActionButton_NO_CUSTOM_SIZE : Int32 = 0
+
+pub const FloatingActionButton_SIZE_AUTO : Int32 = -1
+
+pub const FloatingActionButton_SIZE_MINI : Int32 = 1
+
+pub const FloatingActionButton_SIZE_NORMAL : Int32 = 0
+
+// Errors
+
+// Types and methods
+pub struct ExtendedFloatingActionButton(@JniRuntime.JObject)
+pub fn ExtendedFloatingActionButton::accessibility_class_name(Self) -> @JavaLang.CharSequence?
+pub fn ExtendedFloatingActionButton::accessibility_delegate(Self) -> @AndroidView.View_AccessibilityDelegate? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::accessibility_live_region(Self) -> Int32
+pub fn ExtendedFloatingActionButton::accessibility_pane_title(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::accessibility_traversal_after(Self) -> Int32
+pub fn ExtendedFloatingActionButton::accessibility_traversal_before(Self) -> Int32
+pub fn[T : @JavaUtil.IsArrayList] ExtendedFloatingActionButton::add_children_for_accessibility(Self, T) -> Unit
+pub fn[T0 : @AndroidViewAccessibility.IsAccessibilityNodeInfo, T2 : @AndroidOs.IsBundle] ExtendedFloatingActionButton::add_extra_data_to_accessibility_node_info(Self, T0, String, T2) -> Unit
+pub fn[T : @JavaUtil.IsArrayList] ExtendedFloatingActionButton::add_focusables(Self, T, Int32) -> Unit
+pub fn[T : @JavaUtil.IsArrayList] ExtendedFloatingActionButton::add_focusables_int(Self, T, Int32, Int32) -> Unit
+pub fn[T : @JavaUtil.IsCollection] ExtendedFloatingActionButton::add_keyboard_navigation_clusters(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsView_OnAttachStateChangeListener] ExtendedFloatingActionButton::add_on_attach_state_change_listener(Self, T) -> Unit
+pub fn[T : @ComGoogleAndroidMaterialButton.IsMaterialButton_OnCheckedChangeListener] ExtendedFloatingActionButton::add_on_checked_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidAnimation.IsAnimator_AnimatorListener] ExtendedFloatingActionButton::add_on_extend_animation_listener(Self, T) -> Unit
+pub fn[T : @AndroidAnimation.IsAnimator_AnimatorListener] ExtendedFloatingActionButton::add_on_hide_animation_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLayoutChangeListener] ExtendedFloatingActionButton::add_on_layout_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidAnimation.IsAnimator_AnimatorListener] ExtendedFloatingActionButton::add_on_show_animation_listener(Self, T) -> Unit
+pub fn[T : @AndroidAnimation.IsAnimator_AnimatorListener] ExtendedFloatingActionButton::add_on_shrink_animation_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnUnhandledKeyEventListener] ExtendedFloatingActionButton::add_on_unhandled_key_event_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidText.IsTextWatcher] ExtendedFloatingActionButton::add_text_changed_listener(Self, T) -> Unit
+pub fn[T : @JavaUtil.IsArrayList] ExtendedFloatingActionButton::add_touchables(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::allowed_handwriting_delegate_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::allowed_handwriting_delegator_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::alpha(Self) -> Float
+pub fn ExtendedFloatingActionButton::animate(Self) -> @AndroidView.ViewPropertyAnimator?
+pub fn ExtendedFloatingActionButton::animation_matrix(Self) -> @AndroidGraphics.Matrix? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.ToCharSequence] ExtendedFloatingActionButton::announce_for_accessibility(Self, T) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ExtendedFloatingActionButton::append(Self, T) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ExtendedFloatingActionButton::append_int_int(Self, T, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::application_window_token(Self) -> @AndroidOs.IBinder?
+pub fn ExtendedFloatingActionButton::as_accessibility_event_source(Self) -> @AndroidViewAccessibility.AccessibilityEventSource
+pub fn ExtendedFloatingActionButton::as_app_compat_button(Self) -> @AndroidxAppcompatWidget.AppCompatButton
+pub fn ExtendedFloatingActionButton::as_auto_sizeable_text_view(Self) -> @AndroidxCoreWidget.AutoSizeableTextView
+pub fn ExtendedFloatingActionButton::as_button(Self) -> @AndroidWidget.Button
+pub fn ExtendedFloatingActionButton::as_checkable(Self) -> @AndroidWidget.Checkable
+pub fn ExtendedFloatingActionButton::as_coordinator_layout_attached_behavior(Self) -> @AndroidxCoordinatorlayoutWidget.CoordinatorLayout_AttachedBehavior
+pub fn ExtendedFloatingActionButton::as_drawable_callback(Self) -> @AndroidGraphicsDrawable.Drawable_Callback
+pub fn ExtendedFloatingActionButton::as_emoji_compat_configuration_view(Self) -> @AndroidxAppcompatWidget.EmojiCompatConfigurationView
+pub fn ExtendedFloatingActionButton::as_extended_floating_action_button(Self) -> Self
+pub fn ExtendedFloatingActionButton::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExtendedFloatingActionButton::as_key_event_callback(Self) -> @AndroidView.KeyEvent_Callback
+pub fn ExtendedFloatingActionButton::as_material_button(Self) -> @ComGoogleAndroidMaterialButton.MaterialButton
+pub fn ExtendedFloatingActionButton::as_object(Self) -> @JavaLang.Object
+pub fn ExtendedFloatingActionButton::as_shapeable(Self) -> @ComGoogleAndroidMaterialShape.Shapeable
+pub fn ExtendedFloatingActionButton::as_text_view(Self) -> @AndroidWidget.TextView
+pub fn ExtendedFloatingActionButton::as_tintable_background_view(Self) -> @AndroidxCoreView.TintableBackgroundView
+pub fn ExtendedFloatingActionButton::as_tintable_compound_drawables_view(Self) -> @AndroidxCoreWidget.TintableCompoundDrawablesView
+pub fn ExtendedFloatingActionButton::as_view(Self) -> @AndroidView.View
+pub fn ExtendedFloatingActionButton::as_view_tree_observer_on_pre_draw_listener(Self) -> @AndroidView.ViewTreeObserver_OnPreDrawListener
+pub fn ExtendedFloatingActionButton::attribute_source_resource_map(Self) -> @JavaUtil.Map[@JavaLang.Integer, @JavaLang.Integer] raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::auto_link_mask(Self) -> Int32
+pub fn ExtendedFloatingActionButton::auto_size_max_text_size(Self) -> Int32
+pub fn ExtendedFloatingActionButton::auto_size_min_text_size(Self) -> Int32
+pub fn ExtendedFloatingActionButton::auto_size_step_granularity(Self) -> Int32
+pub fn ExtendedFloatingActionButton::auto_size_text_available_sizes(Self) -> @JniRuntime.JIntArray?
+pub fn ExtendedFloatingActionButton::auto_size_text_type(Self) -> Int32
+pub fn[T : @AndroidUtil.IsSparseArray] ExtendedFloatingActionButton::autofill(Self, T) -> Unit
+pub fn[T : @AndroidViewAutofill.IsAutofillValue] ExtendedFloatingActionButton::autofill_autofill_value(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::autofill_hints(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn ExtendedFloatingActionButton::autofill_id(Self) -> @AndroidViewAutofill.AutofillId?
+pub fn ExtendedFloatingActionButton::autofill_type(Self) -> Int32
+pub fn ExtendedFloatingActionButton::autofill_value(Self) -> @AndroidViewAutofill.AutofillValue?
+pub fn ExtendedFloatingActionButton::awaken_scroll_bars(Self) -> Bool
+pub fn ExtendedFloatingActionButton::awaken_scroll_bars_int(Self, Int32) -> Bool
+pub fn ExtendedFloatingActionButton::awaken_scroll_bars_int_bool(Self, Int32, Bool) -> Bool
+pub fn ExtendedFloatingActionButton::background(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn ExtendedFloatingActionButton::background_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::background_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ExtendedFloatingActionButton::background_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn ExtendedFloatingActionButton::baseline(Self) -> Int32
+pub fn ExtendedFloatingActionButton::begin_batch_edit(Self) -> Unit
+pub fn ExtendedFloatingActionButton::behavior(Self) -> @AndroidxCoordinatorlayoutWidget.CoordinatorLayout_Behavior[Self]
+pub fn ExtendedFloatingActionButton::bottom(Self) -> Int32
+pub fn ExtendedFloatingActionButton::bottom_fading_edge_strength(Self) -> Float
+pub fn ExtendedFloatingActionButton::bottom_padding_offset(Self) -> Int32
+pub fn ExtendedFloatingActionButton::break_strategy(Self) -> Int32
+pub fn ExtendedFloatingActionButton::bring_point_into_view(Self, Int32) -> Bool
+pub fn ExtendedFloatingActionButton::bring_point_into_view_bool(Self, Int32, Bool) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::bring_to_front(Self) -> Unit
+pub fn ExtendedFloatingActionButton::build_drawing_cache(Self) -> Unit
+pub fn ExtendedFloatingActionButton::build_drawing_cache_bool(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::build_layer(Self) -> Unit
+pub fn ExtendedFloatingActionButton::call_on_click(Self) -> Bool
+pub fn ExtendedFloatingActionButton::camera_distance(Self) -> Float
+pub fn ExtendedFloatingActionButton::can_resolve_layout_direction(Self) -> Bool
+pub fn ExtendedFloatingActionButton::can_resolve_text_alignment(Self) -> Bool
+pub fn ExtendedFloatingActionButton::can_resolve_text_direction(Self) -> Bool
+pub fn ExtendedFloatingActionButton::can_scroll_horizontally(Self, Int32) -> Bool
+pub fn ExtendedFloatingActionButton::can_scroll_vertically(Self, Int32) -> Bool
+pub fn ExtendedFloatingActionButton::cancel_drag_and_drop(Self) -> Unit
+pub fn ExtendedFloatingActionButton::cancel_long_press(Self) -> Unit
+pub fn ExtendedFloatingActionButton::cancel_pending_input_events(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] ExtendedFloatingActionButton::cast(T) -> Self?
+pub fn[T : @AndroidView.IsView] ExtendedFloatingActionButton::check_input_connection_proxy(Self, T) -> Bool
+pub fn ExtendedFloatingActionButton::clear_animation(Self) -> Unit
+pub fn ExtendedFloatingActionButton::clear_composing_text(Self) -> Unit
+pub fn ExtendedFloatingActionButton::clear_focus(Self) -> Unit
+pub fn ExtendedFloatingActionButton::clear_on_checked_change_listeners(Self) -> Unit
+pub fn ExtendedFloatingActionButton::clear_pending_credential_request(Self) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::clear_view_translation_callback(Self) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::clip_bounds(Self) -> @AndroidGraphics.Rect?
+pub fn ExtendedFloatingActionButton::clip_to_outline(Self) -> Bool
+pub fn ExtendedFloatingActionButton::collapsed_size(Self) -> Int32
+pub fn ExtendedFloatingActionButton::compound_drawable_padding(Self) -> Int32
+pub fn ExtendedFloatingActionButton::compound_drawable_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::compound_drawable_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ExtendedFloatingActionButton::compound_drawable_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn ExtendedFloatingActionButton::compound_drawables(Self) -> @JniRuntime.JObjectArray[@AndroidGraphicsDrawable.Drawable]
+pub fn ExtendedFloatingActionButton::compound_drawables_relative(Self) -> @JniRuntime.JObjectArray[@AndroidGraphicsDrawable.Drawable]
+pub fn ExtendedFloatingActionButton::compound_padding_bottom(Self) -> Int32
+pub fn ExtendedFloatingActionButton::compound_padding_end(Self) -> Int32
+pub fn ExtendedFloatingActionButton::compound_padding_left(Self) -> Int32
+pub fn ExtendedFloatingActionButton::compound_padding_right(Self) -> Int32
+pub fn ExtendedFloatingActionButton::compound_padding_start(Self) -> Int32
+pub fn ExtendedFloatingActionButton::compound_padding_top(Self) -> Int32
+pub fn ExtendedFloatingActionButton::compute_horizontal_scroll_extent(Self) -> Int32
+pub fn ExtendedFloatingActionButton::compute_horizontal_scroll_offset(Self) -> Int32
+pub fn ExtendedFloatingActionButton::compute_horizontal_scroll_range(Self) -> Int32
+pub fn ExtendedFloatingActionButton::compute_scroll(Self) -> Unit
+pub fn[T0 : @AndroidView.IsWindowInsets, T1 : @AndroidGraphics.IsRect] ExtendedFloatingActionButton::compute_system_window_insets(Self, T0, T1) -> @AndroidView.WindowInsets?
+pub fn ExtendedFloatingActionButton::compute_vertical_scroll_extent(Self) -> Int32
+pub fn ExtendedFloatingActionButton::compute_vertical_scroll_offset(Self) -> Int32
+pub fn ExtendedFloatingActionButton::compute_vertical_scroll_range(Self) -> Int32
+pub fn ExtendedFloatingActionButton::content_capture_session(Self) -> @AndroidViewContentcapture.ContentCaptureSession? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::content_description(Self) -> @JavaLang.CharSequence?
+pub fn ExtendedFloatingActionButton::content_sensitivity(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::context(Self) -> @AndroidContent.Context
+pub fn ExtendedFloatingActionButton::context_menu_info(Self) -> @AndroidView.ContextMenu_ContextMenuInfo?
+pub fn ExtendedFloatingActionButton::corner_radius(Self) -> Int32
+pub fn ExtendedFloatingActionButton::corner_spring_force(Self) -> @AndroidxDynamicanimationAnimation.SpringForce?
+pub fn[T : @AndroidView.IsContextMenu] ExtendedFloatingActionButton::create_context_menu(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::current_hint_text_color(Self) -> Int32
+pub fn ExtendedFloatingActionButton::current_text_color(Self) -> Int32
+pub fn ExtendedFloatingActionButton::custom_insertion_action_mode_callback(Self) -> @AndroidView.ActionMode_Callback?
+pub fn ExtendedFloatingActionButton::custom_selection_action_mode_callback(Self) -> @AndroidView.ActionMode_Callback?
+pub fn ExtendedFloatingActionButton::debug(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::default_editable(Self) -> Bool
+pub fn ExtendedFloatingActionButton::default_focus_highlight_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::destroy_drawing_cache(Self) -> Unit
+pub fn ExtendedFloatingActionButton::did_touch_focus_select(Self) -> Bool
+pub fn[T : @AndroidView.IsWindowInsets] ExtendedFloatingActionButton::dispatch_apply_window_insets(Self, T) -> @AndroidView.WindowInsets?
+pub fn[T : @AndroidView.IsMotionEvent] ExtendedFloatingActionButton::dispatch_captured_pointer_event(Self, T) -> Bool
+pub fn[T : @AndroidContentRes.IsConfiguration] ExtendedFloatingActionButton::dispatch_configuration_changed(Self, T) -> Unit
+pub fn[T0 : @JavaUtil.IsMap, T2 : @AndroidViewTranslation.IsTranslationCapability, T3 : @JavaUtil.IsList] ExtendedFloatingActionButton::dispatch_create_view_translation_request(Self, T0, @JniRuntime.JIntArray, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::dispatch_display_hint(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsDragEvent] ExtendedFloatingActionButton::dispatch_drag_event(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsCanvas] ExtendedFloatingActionButton::dispatch_draw(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::dispatch_drawable_hotspot_changed(Self, Float, Float) -> Unit
+pub fn ExtendedFloatingActionButton::dispatch_finish_temporary_detach(Self) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ExtendedFloatingActionButton::dispatch_generic_focused_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ExtendedFloatingActionButton::dispatch_generic_motion_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ExtendedFloatingActionButton::dispatch_generic_pointer_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ExtendedFloatingActionButton::dispatch_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ExtendedFloatingActionButton::dispatch_key_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ExtendedFloatingActionButton::dispatch_key_event_pre_ime(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ExtendedFloatingActionButton::dispatch_key_shortcut_event(Self, T) -> Bool
+pub fn ExtendedFloatingActionButton::dispatch_nested_fling(Self, Float, Float, Bool) -> Bool
+pub fn ExtendedFloatingActionButton::dispatch_nested_pre_fling(Self, Float, Float) -> Bool
+pub fn[T : @AndroidOs.IsBundle] ExtendedFloatingActionButton::dispatch_nested_pre_perform_accessibility_action(Self, Int32, T?) -> Bool
+pub fn ExtendedFloatingActionButton::dispatch_nested_pre_scroll(Self, Int32, Int32, @JniRuntime.JIntArray?, @JniRuntime.JIntArray?) -> Bool
+pub fn ExtendedFloatingActionButton::dispatch_nested_scroll(Self, Int32, Int32, Int32, Int32, @JniRuntime.JIntArray?) -> Bool
+pub fn ExtendedFloatingActionButton::dispatch_pointer_capture_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] ExtendedFloatingActionButton::dispatch_provide_autofill_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] ExtendedFloatingActionButton::dispatch_provide_structure(Self, T) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] ExtendedFloatingActionButton::dispatch_restore_instance_state(Self, T) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] ExtendedFloatingActionButton::dispatch_save_instance_state(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint, T2 : @JavaUtilFunction.IsConsumer] ExtendedFloatingActionButton::dispatch_scroll_capture_search(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::dispatch_set_activated(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::dispatch_set_pressed(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::dispatch_set_selected(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::dispatch_start_temporary_detach(Self) -> Unit
+pub fn ExtendedFloatingActionButton::dispatch_system_ui_visibility_changed(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ExtendedFloatingActionButton::dispatch_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ExtendedFloatingActionButton::dispatch_trackball_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] ExtendedFloatingActionButton::dispatch_unhandled_move(Self, T, Int32) -> Bool
+pub fn[T : @AndroidView.IsView] ExtendedFloatingActionButton::dispatch_visibility_changed(Self, T, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::dispatch_window_focus_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsWindowInsetsAnimation] ExtendedFloatingActionButton::dispatch_window_insets_animation_end(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsWindowInsetsAnimation] ExtendedFloatingActionButton::dispatch_window_insets_animation_prepare(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsWindowInsets, T1 : @JavaUtil.IsList] ExtendedFloatingActionButton::dispatch_window_insets_animation_progress(Self, T0, T1) -> @AndroidView.WindowInsets raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsWindowInsetsAnimation, T1 : @AndroidView.IsWindowInsetsAnimation_Bounds] ExtendedFloatingActionButton::dispatch_window_insets_animation_start(Self, T0, T1) -> @AndroidView.WindowInsetsAnimation_Bounds raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::dispatch_window_system_ui_visiblity_changed(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::dispatch_window_visibility_changed(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::display(Self) -> @AndroidView.Display?
+pub fn[T : @AndroidGraphics.IsCanvas] ExtendedFloatingActionButton::draw(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::drawable_hotspot_changed(Self, Float, Float) -> Unit
+pub fn ExtendedFloatingActionButton::drawable_state(Self) -> @JniRuntime.JIntArray?
+pub fn ExtendedFloatingActionButton::drawable_state_changed(Self) -> Unit
+pub fn ExtendedFloatingActionButton::drawing_cache(Self) -> @AndroidGraphics.Bitmap?
+pub fn ExtendedFloatingActionButton::drawing_cache_background_color(Self) -> Int32
+pub fn ExtendedFloatingActionButton::drawing_cache_quality(Self) -> Int32
+pub fn ExtendedFloatingActionButton::drawing_time(Self) -> Int64
+pub fn ExtendedFloatingActionButton::editable_text(Self) -> @AndroidText.Editable?
+pub fn ExtendedFloatingActionButton::elevation(Self) -> Float
+pub fn ExtendedFloatingActionButton::ellipsize(Self) -> @AndroidText.TextUtils_TruncateAt?
+pub fn ExtendedFloatingActionButton::end_batch_edit(Self) -> Unit
+pub fn ExtendedFloatingActionButton::equal(Self, Self) -> Bool
+pub fn ExtendedFloatingActionButton::error(Self) -> @JavaLang.CharSequence?
+pub fn ExtendedFloatingActionButton::explicit_style(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::extend_(Self) -> Unit
+pub fn ExtendedFloatingActionButton::extend_motion_spec(Self) -> @ComGoogleAndroidMaterialAnimation.MotionSpec?
+pub fn[T : IsExtendedFloatingActionButton_OnChangedCallback] ExtendedFloatingActionButton::extend_on_changed_callback(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::extended_padding_bottom(Self) -> Int32
+pub fn ExtendedFloatingActionButton::extended_padding_top(Self) -> Int32
+pub fn[T0 : @AndroidViewInputmethod.IsExtractedTextRequest, T1 : @AndroidViewInputmethod.IsExtractedText] ExtendedFloatingActionButton::extract_text(Self, T0, T1) -> Bool
+pub fn ExtendedFloatingActionButton::filter_touches_when_obscured(Self) -> Bool
+pub fn ExtendedFloatingActionButton::filters(Self) -> @JniRuntime.JObjectArray[@AndroidText.InputFilter]?
+pub fn ExtendedFloatingActionButton::find_focus(Self) -> @AndroidView.View?
+pub fn ExtendedFloatingActionButton::find_on_back_invoked_dispatcher(Self) -> @AndroidWindow.OnBackInvokedDispatcher? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::find_view_by_id(Self, Int32) -> @AndroidView.View?
+pub fn[W : @JavaLang.IsObject] ExtendedFloatingActionButton::find_view_with_tag(Self, W) -> @AndroidView.View?
+pub fn[T0 : @JavaUtil.IsArrayList, T1 : @JavaLang.ToCharSequence] ExtendedFloatingActionButton::find_views_with_text(Self, T0, T1, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::first_baseline_to_top_height(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsRect] ExtendedFloatingActionButton::fit_system_windows(Self, T) -> Bool
+pub fn ExtendedFloatingActionButton::fits_system_windows(Self) -> Bool
+pub fn ExtendedFloatingActionButton::focus_search(Self, Int32) -> @AndroidView.View?
+pub fn ExtendedFloatingActionButton::focusable(Self) -> Int32
+pub fn ExtendedFloatingActionButton::focused_search_result_highlight_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::focused_search_result_index(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::font_feature_settings(Self) -> String?
+pub fn ExtendedFloatingActionButton::font_variation_settings(Self) -> String?
+pub fn ExtendedFloatingActionButton::force_has_overlapping_rendering(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::force_layout(Self) -> Unit
+pub fn ExtendedFloatingActionButton::foreground(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn ExtendedFloatingActionButton::foreground_gravity(Self) -> Int32
+pub fn ExtendedFloatingActionButton::foreground_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::foreground_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ExtendedFloatingActionButton::foreground_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn ExtendedFloatingActionButton::frame_content_velocity(Self) -> Float raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::freezes_text(Self) -> Bool
+pub fn ExtendedFloatingActionButton::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidGraphics.IsRegion] ExtendedFloatingActionButton::gather_transparent_region(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn[T1 : @AndroidGraphics.IsRect, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidViewDisplayhash.IsDisplayHashResultCallback] ExtendedFloatingActionButton::generate_display_hash(Self, String, T1?, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::get_attribute_resolution_stack(Self, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsRect] ExtendedFloatingActionButton::get_clip_bounds(Self, T) -> Bool
+pub fn ExtendedFloatingActionButton::get_drawing_cache(Self, Bool) -> @AndroidGraphics.Bitmap?
+pub fn[T : @AndroidGraphics.IsRect] ExtendedFloatingActionButton::get_drawing_rect(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::get_focusables(Self, Int32) -> @JavaUtil.ArrayList[@AndroidView.View]?
+pub fn[T : @AndroidGraphics.IsRect] ExtendedFloatingActionButton::get_focused_rect(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] ExtendedFloatingActionButton::get_global_visible_rect(Self, T) -> Bool
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint] ExtendedFloatingActionButton::get_global_visible_rect_point(Self, T0, T1) -> Bool
+pub fn ExtendedFloatingActionButton::get_has_overlapping_rendering(Self) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] ExtendedFloatingActionButton::get_hit_rect(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::get_input_extras(Self, Bool) -> @AndroidOs.Bundle?
+pub fn ExtendedFloatingActionButton::get_layout(Self) -> @AndroidText.Layout?
+pub fn[T : @AndroidGraphics.IsRect] ExtendedFloatingActionButton::get_line_bounds(Self, Int32, T) -> Int32
+pub fn[T : @AndroidGraphics.IsRect] ExtendedFloatingActionButton::get_local_visible_rect(Self, T) -> Bool
+pub fn ExtendedFloatingActionButton::get_location_in_surface(Self, @JniRuntime.JIntArray) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::get_location_in_window(Self, @JniRuntime.JIntArray) -> Unit
+pub fn ExtendedFloatingActionButton::get_location_on_screen(Self, @JniRuntime.JIntArray) -> Unit
+pub fn ExtendedFloatingActionButton::get_offset_for_position(Self, Float, Float) -> Int32
+pub fn ExtendedFloatingActionButton::get_original_text_csl(Self) -> @AndroidContentRes.ColorStateList
+pub fn ExtendedFloatingActionButton::get_tag(Self, Int32) -> @JavaLang.Object?
+pub fn[T : @AndroidGraphics.IsRect] ExtendedFloatingActionButton::get_window_visible_display_frame(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::gravity(Self) -> Int32
+pub fn ExtendedFloatingActionButton::handler(Self) -> @AndroidOs.Handler?
+pub fn ExtendedFloatingActionButton::handwriting_bounds_offset_bottom(Self) -> Float raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::handwriting_bounds_offset_left(Self) -> Float raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::handwriting_bounds_offset_right(Self) -> Float raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::handwriting_bounds_offset_top(Self) -> Float raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::handwriting_delegate_flags(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::handwriting_delegator_callback(Self) -> @JavaLang.Runnable? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::has_explicit_focusable(Self) -> Bool
+pub fn ExtendedFloatingActionButton::has_focus(Self) -> Bool
+pub fn ExtendedFloatingActionButton::has_focusable(Self) -> Bool
+pub fn ExtendedFloatingActionButton::has_nested_scrolling_parent(Self) -> Bool
+pub fn ExtendedFloatingActionButton::has_on_click_listeners(Self) -> Bool
+pub fn ExtendedFloatingActionButton::has_on_long_click_listeners(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::has_overlapping_rendering(Self) -> Bool
+pub fn ExtendedFloatingActionButton::has_pointer_capture(Self) -> Bool
+pub fn ExtendedFloatingActionButton::has_selection(Self) -> Bool
+pub fn ExtendedFloatingActionButton::has_transient_state(Self) -> Bool
+pub fn ExtendedFloatingActionButton::has_window_focus(Self) -> Bool
+pub fn ExtendedFloatingActionButton::hash(Self) -> Int32
+pub fn ExtendedFloatingActionButton::hash_combine(Self, Hasher) -> Unit
+pub fn ExtendedFloatingActionButton::height(Self) -> Int32
+pub fn ExtendedFloatingActionButton::hide(Self) -> Unit
+pub fn ExtendedFloatingActionButton::hide_motion_spec(Self) -> @ComGoogleAndroidMaterialAnimation.MotionSpec?
+pub fn[T : IsExtendedFloatingActionButton_OnChangedCallback] ExtendedFloatingActionButton::hide_on_changed_callback(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::highlight_color(Self) -> Int32
+pub fn ExtendedFloatingActionButton::highlights(Self) -> @AndroidText.Highlights? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::hint(Self) -> @JavaLang.CharSequence?
+pub fn ExtendedFloatingActionButton::hint_text_colors(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ExtendedFloatingActionButton::horizontal_fading_edge_length(Self) -> Int32
+pub fn ExtendedFloatingActionButton::horizontal_scrollbar_height(Self) -> Int32
+pub fn ExtendedFloatingActionButton::horizontal_scrollbar_thumb_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::horizontal_scrollbar_track_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::hyphenation_frequency(Self) -> Int32
+pub fn ExtendedFloatingActionButton::icon(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn ExtendedFloatingActionButton::icon_gravity(Self) -> Int32
+pub fn ExtendedFloatingActionButton::icon_padding(Self) -> Int32
+pub fn ExtendedFloatingActionButton::icon_size(Self) -> Int32
+pub fn ExtendedFloatingActionButton::icon_tint(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ExtendedFloatingActionButton::icon_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn ExtendedFloatingActionButton::id(Self) -> Int32
+pub fn ExtendedFloatingActionButton::ime_action_id(Self) -> Int32
+pub fn ExtendedFloatingActionButton::ime_action_label(Self) -> @JavaLang.CharSequence?
+pub fn ExtendedFloatingActionButton::ime_hint_locales(Self) -> @AndroidOs.LocaleList?
+pub fn ExtendedFloatingActionButton::ime_options(Self) -> Int32
+pub fn ExtendedFloatingActionButton::important_for_accessibility(Self) -> Int32
+pub fn ExtendedFloatingActionButton::important_for_autofill(Self) -> Int32
+pub fn ExtendedFloatingActionButton::important_for_content_capture(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::include_font_padding(Self) -> Bool
+pub fn ExtendedFloatingActionButton::input_type(Self) -> Int32
+pub fn ExtendedFloatingActionButton::inset_bottom(Self) -> Int32
+pub fn ExtendedFloatingActionButton::inset_left(Self) -> Int32
+pub fn ExtendedFloatingActionButton::inset_right(Self) -> Int32
+pub fn ExtendedFloatingActionButton::inset_top(Self) -> Int32
+pub fn ExtendedFloatingActionButton::invalidate(Self) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::invalidate_drawable(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::invalidate_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::invalidate_outline(Self) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] ExtendedFloatingActionButton::invalidate_rect(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::is_accessibility_data_sensitive(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_accessibility_focused(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_accessibility_heading(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_activated(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_all_caps(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_animation_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_attached_to_window(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_auto_handwriting_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_checkable(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_checked(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_clickable(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_content_sensitive(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_context_clickable(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_credential(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_cursor_visible(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_dirty(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_drawing_cache_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_duplicate_parent_state_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_elegant_text_height(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_emoji_compat_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_extended(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_fallback_line_spacing(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_focusable(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_focusable_in_touch_mode(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_focused(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_focused_by_default(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_force_dark_allowed(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_handwriting_delegate(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_haptic_feedback_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_hardware_accelerated(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_horizontal_fading_edge_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_horizontal_scroll_bar_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_horizontally_scrollable(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_hovered(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_important_for_accessibility(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_important_for_autofill(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_important_for_content_capture(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_in_edit_mode(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_in_layout(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_in_touch_mode(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_input_method_target(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_keyboard_navigation_cluster(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_laid_out(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_layout_direction_resolved(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_layout_requested(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_locale_preferred_line_height_for_minimum_used(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_long_clickable(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_nested_scrolling_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_opaque(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_optical_center_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_padding_offset_required(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_padding_relative(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_pivot_set(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_prefer_keep_clear(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_pressed(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_save_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_save_from_parent_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_screen_reader_focusable(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_scroll_container(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_scrollbar_fading_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_selected(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_showing_layout_bounds(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_shown(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_single_line(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::is_sound_effects_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_suggestions_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_temporarily_detached(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_text_alignment_resolved(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_text_direction_resolved(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_text_selectable(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_toggle_checked_state_on_click(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_vertical_fading_edge_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_vertical_scroll_bar_enabled(Self) -> Bool
+pub fn ExtendedFloatingActionButton::is_visible_to_user_for_autofill(Self, Int32) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::jump_drawables_to_current_state(Self) -> Unit
+pub fn ExtendedFloatingActionButton::justification_mode(Self) -> Int32
+pub fn ExtendedFloatingActionButton::keep_screen_on(Self) -> Bool
+pub fn ExtendedFloatingActionButton::key_dispatcher_state(Self) -> @AndroidView.KeyEvent_DispatcherState?
+pub fn[T : @AndroidView.IsView] ExtendedFloatingActionButton::keyboard_navigation_cluster_search(Self, T, Int32) -> @AndroidView.View?
+pub fn ExtendedFloatingActionButton::label_for(Self) -> Int32
+pub fn ExtendedFloatingActionButton::last_baseline_to_bottom_height(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::layer_type(Self) -> Int32
+pub fn ExtendedFloatingActionButton::layout(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::layout_direction(Self) -> Int32
+pub fn ExtendedFloatingActionButton::layout_params(Self) -> @AndroidView.ViewGroup_LayoutParams?
+pub fn ExtendedFloatingActionButton::left(Self) -> Int32
+pub fn ExtendedFloatingActionButton::left_fading_edge_strength(Self) -> Float
+pub fn ExtendedFloatingActionButton::left_padding_offset(Self) -> Int32
+pub fn ExtendedFloatingActionButton::length(Self) -> Int32
+pub fn ExtendedFloatingActionButton::letter_spacing(Self) -> Float
+pub fn ExtendedFloatingActionButton::line_break_style(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::line_break_word_style(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::line_count(Self) -> Int32
+pub fn ExtendedFloatingActionButton::line_height(Self) -> Int32
+pub fn ExtendedFloatingActionButton::line_spacing_extra(Self) -> Float
+pub fn ExtendedFloatingActionButton::line_spacing_multiplier(Self) -> Float
+pub fn ExtendedFloatingActionButton::link_text_colors(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ExtendedFloatingActionButton::links_clickable(Self) -> Bool
+pub fn ExtendedFloatingActionButton::marquee_repeat_limit(Self) -> Int32
+pub fn ExtendedFloatingActionButton::matrix(Self) -> @AndroidGraphics.Matrix?
+pub fn ExtendedFloatingActionButton::max_ems(Self) -> Int32
+pub fn ExtendedFloatingActionButton::max_height(Self) -> Int32
+pub fn ExtendedFloatingActionButton::max_lines(Self) -> Int32
+pub fn ExtendedFloatingActionButton::max_width(Self) -> Int32
+pub fn ExtendedFloatingActionButton::measure(Self, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::measured_height(Self) -> Int32
+pub fn ExtendedFloatingActionButton::measured_height_and_state(Self) -> Int32
+pub fn ExtendedFloatingActionButton::measured_state(Self) -> Int32
+pub fn ExtendedFloatingActionButton::measured_width(Self) -> Int32
+pub fn ExtendedFloatingActionButton::measured_width_and_state(Self) -> Int32
+pub fn ExtendedFloatingActionButton::min_ems(Self) -> Int32
+pub fn ExtendedFloatingActionButton::min_height(Self) -> Int32
+pub fn ExtendedFloatingActionButton::min_lines(Self) -> Int32
+pub fn ExtendedFloatingActionButton::min_width(Self) -> Int32
+pub fn ExtendedFloatingActionButton::minimum_font_metrics(Self) -> @AndroidGraphics.Paint_FontMetrics? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::minimum_height(Self) -> Int32
+pub fn ExtendedFloatingActionButton::minimum_width(Self) -> Int32
+pub fn ExtendedFloatingActionButton::move_cursor_to_visible_offset(Self) -> Bool
+pub fn[T : @AndroidContent.IsContext] ExtendedFloatingActionButton::new(T) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] ExtendedFloatingActionButton::new_attribute_set(T0, T1?) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] ExtendedFloatingActionButton::new_attribute_set_int(T0, T1?, Int32) -> Self
+pub fn ExtendedFloatingActionButton::next_cluster_forward_id(Self) -> Int32
+pub fn ExtendedFloatingActionButton::next_focus_down_id(Self) -> Int32
+pub fn ExtendedFloatingActionButton::next_focus_forward_id(Self) -> Int32
+pub fn ExtendedFloatingActionButton::next_focus_left_id(Self) -> Int32
+pub fn ExtendedFloatingActionButton::next_focus_right_id(Self) -> Int32
+pub fn ExtendedFloatingActionButton::next_focus_up_id(Self) -> Int32
+pub fn ExtendedFloatingActionButton::not_equal(Self, Self) -> Bool
+pub fn ExtendedFloatingActionButton::offset_left_and_right(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::offset_top_and_bottom(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::on_animation_end(Self) -> Unit
+pub fn ExtendedFloatingActionButton::on_animation_start(Self) -> Unit
+pub fn[T : @AndroidView.IsWindowInsets] ExtendedFloatingActionButton::on_apply_window_insets(Self, T) -> @AndroidView.WindowInsets?
+pub fn ExtendedFloatingActionButton::on_attached_to_window(Self) -> Unit
+pub fn ExtendedFloatingActionButton::on_begin_batch_edit(Self) -> Unit
+pub fn ExtendedFloatingActionButton::on_cancel_pending_input_events(Self) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ExtendedFloatingActionButton::on_captured_pointer_event(Self, T) -> Bool
+pub fn ExtendedFloatingActionButton::on_check_is_text_editor(Self) -> Bool
+pub fn[T : @AndroidViewInputmethod.IsCompletionInfo] ExtendedFloatingActionButton::on_commit_completion(Self, T) -> Unit
+pub fn[T : @AndroidViewInputmethod.IsCorrectionInfo] ExtendedFloatingActionButton::on_commit_correction(Self, T) -> Unit
+pub fn[T : @AndroidContentRes.IsConfiguration] ExtendedFloatingActionButton::on_configuration_changed(Self, T) -> Unit
+pub fn[T : @AndroidView.IsContextMenu] ExtendedFloatingActionButton::on_create_context_menu(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::on_create_drawable_state(Self, Int32) -> @JniRuntime.JIntArray?
+pub fn[T : @AndroidViewInputmethod.IsEditorInfo] ExtendedFloatingActionButton::on_create_input_connection(Self, T) -> @AndroidViewInputmethod.InputConnection?
+pub fn[T : @JavaUtilFunction.IsConsumer] ExtendedFloatingActionButton::on_create_view_translation_request(Self, @JniRuntime.JIntArray, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtilFunction.IsConsumer] ExtendedFloatingActionButton::on_create_virtual_view_translation_requests(Self, @JniRuntime.JLongArray, @JniRuntime.JIntArray, T) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::on_detached_from_window(Self) -> Unit
+pub fn ExtendedFloatingActionButton::on_display_hint(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsDragEvent] ExtendedFloatingActionButton::on_drag_event(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsCanvas] ExtendedFloatingActionButton::on_draw(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] ExtendedFloatingActionButton::on_draw_foreground(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] ExtendedFloatingActionButton::on_draw_scroll_bars(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::on_editor_action(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::on_end_batch_edit(Self) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ExtendedFloatingActionButton::on_filter_touch_event_for_security(Self, T) -> Bool
+pub fn ExtendedFloatingActionButton::on_finish_inflate(Self) -> Unit
+pub fn ExtendedFloatingActionButton::on_finish_temporary_detach(Self) -> Unit
+pub fn ExtendedFloatingActionButton::on_focus_change_listener(Self) -> @AndroidView.View_OnFocusChangeListener?
+pub fn[T : @AndroidGraphics.IsRect] ExtendedFloatingActionButton::on_focus_changed(Self, Bool, Int32, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ExtendedFloatingActionButton::on_generic_motion_event(Self, T) -> Bool
+pub fn ExtendedFloatingActionButton::on_hover_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ExtendedFloatingActionButton::on_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidViewAccessibility.IsAccessibilityEvent] ExtendedFloatingActionButton::on_initialize_accessibility_event(Self, T) -> Unit
+pub fn[T : @AndroidViewAccessibility.IsAccessibilityNodeInfo] ExtendedFloatingActionButton::on_initialize_accessibility_node_info(Self, T) -> Unit
+pub fn[T : @AndroidView.IsKeyEvent] ExtendedFloatingActionButton::on_key_down(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ExtendedFloatingActionButton::on_key_long_press(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ExtendedFloatingActionButton::on_key_multiple(Self, Int32, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ExtendedFloatingActionButton::on_key_pre_ime(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ExtendedFloatingActionButton::on_key_shortcut(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ExtendedFloatingActionButton::on_key_up(Self, Int32, T) -> Bool
+pub fn ExtendedFloatingActionButton::on_layout(Self, Bool, Int32, Int32, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::on_measure(Self, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::on_over_scrolled(Self, Int32, Int32, Bool, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::on_pointer_capture_change(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::on_pre_draw(Self) -> Bool
+pub fn[T : @AndroidOs.IsBundle] ExtendedFloatingActionButton::on_private_ime_command(Self, String, T) -> Bool
+pub fn[T : @AndroidView.IsViewStructure] ExtendedFloatingActionButton::on_provide_autofill_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] ExtendedFloatingActionButton::on_provide_autofill_virtual_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] ExtendedFloatingActionButton::on_provide_content_capture_structure(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsViewStructure] ExtendedFloatingActionButton::on_provide_structure(Self, T) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] ExtendedFloatingActionButton::on_provide_virtual_structure(Self, T) -> Unit
+pub fn[T : @AndroidView.IsContentInfo] ExtendedFloatingActionButton::on_receive_content(Self, T) -> @AndroidView.ContentInfo? raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsMotionEvent] ExtendedFloatingActionButton::on_resolve_pointer_icon(Self, T, Int32) -> @AndroidView.PointerIcon?
+pub fn[T : @AndroidOs.IsParcelable] ExtendedFloatingActionButton::on_restore_instance_state(Self, T?) -> Unit
+pub fn ExtendedFloatingActionButton::on_rtl_properties_changed(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::on_save_instance_state(Self) -> @AndroidOs.Parcelable
+pub fn ExtendedFloatingActionButton::on_screen_state_changed(Self, Int32) -> Unit
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint, T2 : @JavaUtilFunction.IsConsumer] ExtendedFloatingActionButton::on_scroll_capture_search(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::on_scroll_changed(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::on_selection_changed(Self, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::on_set_alpha(Self, Int32) -> Bool
+pub fn ExtendedFloatingActionButton::on_size_changed(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::on_start_temporary_detach(Self) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ExtendedFloatingActionButton::on_text_changed(Self, T, Int32, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::on_text_context_menu_item(Self, Int32) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ExtendedFloatingActionButton::on_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ExtendedFloatingActionButton::on_trackball_event(Self, T) -> Bool
+pub fn[T : @AndroidViewTranslation.IsViewTranslationResponse] ExtendedFloatingActionButton::on_view_translation_response(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsLongSparseArray] ExtendedFloatingActionButton::on_virtual_view_translation_responses(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::on_visibility_aggregated(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsView] ExtendedFloatingActionButton::on_visibility_changed(Self, T, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::on_window_focus_changed(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::on_window_system_ui_visibility_changed(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::on_window_visibility_changed(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::outline_ambient_shadow_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::outline_provider(Self) -> @AndroidView.ViewOutlineProvider?
+pub fn ExtendedFloatingActionButton::outline_spot_shadow_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::output(Self, &Logger) -> Unit
+pub fn ExtendedFloatingActionButton::over_scroll_by(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bool) -> Bool
+pub fn ExtendedFloatingActionButton::over_scroll_mode(Self) -> Int32
+pub fn ExtendedFloatingActionButton::overlay(Self) -> @AndroidView.ViewOverlay?
+pub fn ExtendedFloatingActionButton::padding_bottom(Self) -> Int32
+pub fn ExtendedFloatingActionButton::padding_end(Self) -> Int32
+pub fn ExtendedFloatingActionButton::padding_left(Self) -> Int32
+pub fn ExtendedFloatingActionButton::padding_right(Self) -> Int32
+pub fn ExtendedFloatingActionButton::padding_start(Self) -> Int32
+pub fn ExtendedFloatingActionButton::padding_top(Self) -> Int32
+pub fn ExtendedFloatingActionButton::paint(Self) -> @AndroidText.TextPaint?
+pub fn ExtendedFloatingActionButton::paint_flags(Self) -> Int32
+pub fn ExtendedFloatingActionButton::parent(Self) -> @AndroidView.ViewParent?
+pub fn ExtendedFloatingActionButton::parent_for_accessibility(Self) -> @AndroidView.ViewParent?
+pub fn ExtendedFloatingActionButton::pending_credential_callback(Self) -> @AndroidOs.OutcomeReceiver[@AndroidCredentials.GetCredentialResponse, @AndroidCredentials.GetCredentialException]? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::pending_credential_request(Self) -> @AndroidCredentials.GetCredentialRequest? raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] ExtendedFloatingActionButton::perform_accessibility_action(Self, Int32, T?) -> Bool
+pub fn ExtendedFloatingActionButton::perform_click(Self) -> Bool
+pub fn ExtendedFloatingActionButton::perform_context_click(Self) -> Bool
+pub fn ExtendedFloatingActionButton::perform_context_click_float_float(Self, Float, Float) -> Bool
+pub fn ExtendedFloatingActionButton::perform_haptic_feedback(Self, Int32) -> Bool
+pub fn ExtendedFloatingActionButton::perform_haptic_feedback_int(Self, Int32, Int32) -> Bool
+pub fn ExtendedFloatingActionButton::perform_long_click(Self) -> Bool
+pub fn ExtendedFloatingActionButton::perform_long_click_float_float(Self, Float, Float) -> Bool
+pub fn[T : @AndroidView.IsContentInfo] ExtendedFloatingActionButton::perform_receive_content(Self, T) -> @AndroidView.ContentInfo? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::pivot_x(Self) -> Float
+pub fn ExtendedFloatingActionButton::pivot_y(Self) -> Float
+pub fn ExtendedFloatingActionButton::play_sound_effect(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::pointer_icon(Self) -> @AndroidView.PointerIcon?
+pub fn[T : @JavaLang.IsRunnable] ExtendedFloatingActionButton::post(Self, T) -> Bool
+pub fn[T : @JavaLang.IsRunnable] ExtendedFloatingActionButton::post_delayed(Self, T, Int64) -> Bool
+pub fn ExtendedFloatingActionButton::post_invalidate(Self) -> Unit
+pub fn ExtendedFloatingActionButton::post_invalidate_delayed(Self, Int64) -> Unit
+pub fn ExtendedFloatingActionButton::post_invalidate_delayed_int_int_int_int(Self, Int64, Int32, Int32, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::post_invalidate_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::post_invalidate_on_animation(Self) -> Unit
+pub fn ExtendedFloatingActionButton::post_invalidate_on_animation_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T : @JavaLang.IsRunnable] ExtendedFloatingActionButton::post_on_animation(Self, T) -> Unit
+pub fn[T : @JavaLang.IsRunnable] ExtendedFloatingActionButton::post_on_animation_delayed(Self, T, Int64) -> Unit
+pub fn ExtendedFloatingActionButton::prefer_keep_clear_rects(Self) -> @JavaUtil.List[@AndroidGraphics.Rect] raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::private_ime_options(Self) -> String?
+pub fn ExtendedFloatingActionButton::receive_content_mime_types(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::refresh_drawable_state(Self) -> Unit
+pub fn ExtendedFloatingActionButton::release_pointer_capture(Self) -> Unit
+pub fn[T : @JavaLang.IsRunnable] ExtendedFloatingActionButton::remove_callbacks(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView_OnAttachStateChangeListener] ExtendedFloatingActionButton::remove_on_attach_state_change_listener(Self, T) -> Unit
+pub fn[T : @ComGoogleAndroidMaterialButton.IsMaterialButton_OnCheckedChangeListener] ExtendedFloatingActionButton::remove_on_checked_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidAnimation.IsAnimator_AnimatorListener] ExtendedFloatingActionButton::remove_on_extend_animation_listener(Self, T) -> Unit
+pub fn[T : @AndroidAnimation.IsAnimator_AnimatorListener] ExtendedFloatingActionButton::remove_on_hide_animation_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLayoutChangeListener] ExtendedFloatingActionButton::remove_on_layout_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidAnimation.IsAnimator_AnimatorListener] ExtendedFloatingActionButton::remove_on_show_animation_listener(Self, T) -> Unit
+pub fn[T : @AndroidAnimation.IsAnimator_AnimatorListener] ExtendedFloatingActionButton::remove_on_shrink_animation_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnUnhandledKeyEventListener] ExtendedFloatingActionButton::remove_on_unhandled_key_event_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidText.IsTextWatcher] ExtendedFloatingActionButton::remove_text_changed_listener(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::request_apply_insets(Self) -> Unit
+pub fn ExtendedFloatingActionButton::request_fit_system_windows(Self) -> Unit
+pub fn ExtendedFloatingActionButton::request_focus(Self) -> Bool
+pub fn ExtendedFloatingActionButton::request_focus_from_touch(Self) -> Bool
+pub fn ExtendedFloatingActionButton::request_focus_int(Self, Int32) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] ExtendedFloatingActionButton::request_focus_int_rect(Self, Int32, T) -> Bool
+pub fn ExtendedFloatingActionButton::request_layout(Self) -> Unit
+pub fn ExtendedFloatingActionButton::request_pointer_capture(Self) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] ExtendedFloatingActionButton::request_rectangle_on_screen(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] ExtendedFloatingActionButton::request_rectangle_on_screen_bool(Self, T, Bool) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ExtendedFloatingActionButton::request_unbuffered_dispatch(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::request_unbuffered_dispatch_int(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::requested_frame_rate(Self) -> Float raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::require_view_by_id(Self, Int32) -> @AndroidView.View raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::reset_pivot(Self) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::resources(Self) -> @AndroidContentRes.Resources
+pub fn ExtendedFloatingActionButton::restore_default_focus(Self) -> Bool
+pub fn[T : @AndroidUtil.IsSparseArray] ExtendedFloatingActionButton::restore_hierarchy_state(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::reveal_on_focus_hint(Self) -> Bool
+pub fn ExtendedFloatingActionButton::right(Self) -> Int32
+pub fn ExtendedFloatingActionButton::right_fading_edge_strength(Self) -> Float
+pub fn ExtendedFloatingActionButton::right_padding_offset(Self) -> Int32
+pub fn ExtendedFloatingActionButton::ripple_color(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ExtendedFloatingActionButton::root_surface_control(Self) -> @AndroidView.AttachedSurfaceControl? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::root_view(Self) -> @AndroidView.View?
+pub fn ExtendedFloatingActionButton::root_window_insets(Self) -> @AndroidView.WindowInsets?
+pub fn ExtendedFloatingActionButton::rotation(Self) -> Float
+pub fn ExtendedFloatingActionButton::rotation_x(Self) -> Float
+pub fn ExtendedFloatingActionButton::rotation_y(Self) -> Float
+pub fn[T0 : @AndroidContent.IsContext, T2 : @AndroidUtil.IsAttributeSet, T3 : @AndroidContentRes.IsTypedArray] ExtendedFloatingActionButton::save_attribute_data_for_styleable(Self, T0, @JniRuntime.JIntArray, T2?, T3, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsSparseArray] ExtendedFloatingActionButton::save_hierarchy_state(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::scale_x(Self) -> Float
+pub fn ExtendedFloatingActionButton::scale_y(Self) -> Float
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @JavaLang.IsRunnable] ExtendedFloatingActionButton::schedule_drawable(Self, T0, T1, Int64) -> Unit
+pub fn ExtendedFloatingActionButton::scroll_bar_default_delay_before_fade(Self) -> Int32
+pub fn ExtendedFloatingActionButton::scroll_bar_fade_duration(Self) -> Int32
+pub fn ExtendedFloatingActionButton::scroll_bar_size(Self) -> Int32
+pub fn ExtendedFloatingActionButton::scroll_bar_style(Self) -> Int32
+pub fn ExtendedFloatingActionButton::scroll_by(Self, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::scroll_capture_hint(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::scroll_indicators(Self) -> Int32
+pub fn ExtendedFloatingActionButton::scroll_to(Self, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::scroll_x(Self) -> Int32
+pub fn ExtendedFloatingActionButton::scroll_y(Self) -> Int32
+pub fn ExtendedFloatingActionButton::search_result_highlight_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::search_result_highlights(Self) -> @JniRuntime.JIntArray? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::secondary_icon(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn ExtendedFloatingActionButton::secondary_icon_gravity(Self) -> Int32
+pub fn ExtendedFloatingActionButton::secondary_icon_tint(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ExtendedFloatingActionButton::secondary_icon_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn ExtendedFloatingActionButton::selection_end(Self) -> Int32
+pub fn ExtendedFloatingActionButton::selection_start(Self) -> Int32
+pub fn ExtendedFloatingActionButton::send_accessibility_event(Self, Int32) -> Unit
+pub fn[T : @AndroidViewAccessibility.IsAccessibilityEvent] ExtendedFloatingActionButton::send_accessibility_event_unchecked(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_a11y_class_name(Self, String?) -> Unit
+pub fn ExtendedFloatingActionButton::set_accessibility_data_sensitive(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView_AccessibilityDelegate] ExtendedFloatingActionButton::set_accessibility_delegate(Self, T?) -> Unit
+pub fn ExtendedFloatingActionButton::set_accessibility_heading(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_accessibility_live_region(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ExtendedFloatingActionButton::set_accessibility_pane_title(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_accessibility_traversal_after(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_accessibility_traversal_before(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_activated(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_all_caps(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_allow_click_when_disabled(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_allowed_handwriting_delegate_package(Self, String?) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_allowed_handwriting_delegator_package(Self, String?) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_alpha(Self, Float) -> Unit
+pub fn ExtendedFloatingActionButton::set_animate_show_before_layout(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_animation_enabled(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsMatrix] ExtendedFloatingActionButton::set_animation_matrix(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_auto_handwriting_enabled(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_auto_link_mask(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_auto_size_text_type_uniform_with_configuration(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_auto_size_text_type_uniform_with_preset_sizes(Self, @JniRuntime.JIntArray, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_auto_size_text_type_with_defaults(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_autofill_hints(Self, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit
+pub fn[T : @AndroidViewAutofill.IsAutofillId] ExtendedFloatingActionButton::set_autofill_id(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_background(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_background_color(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_background_drawable(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_background_resource(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] ExtendedFloatingActionButton::set_background_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] ExtendedFloatingActionButton::set_background_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] ExtendedFloatingActionButton::set_background_tint_mode(Self, T?) -> Unit
+pub fn ExtendedFloatingActionButton::set_bottom(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_break_strategy(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_camera_distance(Self, Float) -> Unit
+pub fn ExtendedFloatingActionButton::set_checkable(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_checked(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_clickable(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] ExtendedFloatingActionButton::set_clip_bounds(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_clip_to_outline(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_collapsed_size(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_compound_drawable_padding(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] ExtendedFloatingActionButton::set_compound_drawable_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] ExtendedFloatingActionButton::set_compound_drawable_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] ExtendedFloatingActionButton::set_compound_drawable_tint_mode(Self, T?) -> Unit
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @AndroidGraphicsDrawable.IsDrawable, T2 : @AndroidGraphicsDrawable.IsDrawable, T3 : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_compound_drawables(Self, T0?, T1?, T2?, T3?) -> Unit
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @AndroidGraphicsDrawable.IsDrawable, T2 : @AndroidGraphicsDrawable.IsDrawable, T3 : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_compound_drawables_relative(Self, T0?, T1?, T2?, T3?) -> Unit
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @AndroidGraphicsDrawable.IsDrawable, T2 : @AndroidGraphicsDrawable.IsDrawable, T3 : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_compound_drawables_relative_with_intrinsic_bounds(Self, T0?, T1?, T2?, T3?) -> Unit
+pub fn ExtendedFloatingActionButton::set_compound_drawables_relative_with_intrinsic_bounds_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @AndroidGraphicsDrawable.IsDrawable, T2 : @AndroidGraphicsDrawable.IsDrawable, T3 : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_compound_drawables_with_intrinsic_bounds(Self, T0?, T1?, T2?, T3?) -> Unit
+pub fn ExtendedFloatingActionButton::set_compound_drawables_with_intrinsic_bounds_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T : @AndroidViewContentcapture.IsContentCaptureSession] ExtendedFloatingActionButton::set_content_capture_session(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaLang.ToCharSequence] ExtendedFloatingActionButton::set_content_description(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_content_sensitivity(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_context_clickable(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_corner_radius(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_corner_radius_resource(Self, Int32) -> Unit
+pub fn[T : @AndroidxDynamicanimationAnimation.IsSpringForce] ExtendedFloatingActionButton::set_corner_spring_force(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_cursor_visible(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsActionMode_Callback] ExtendedFloatingActionButton::set_custom_insertion_action_mode_callback(Self, T) -> Unit
+pub fn[T : @AndroidView.IsActionMode_Callback] ExtendedFloatingActionButton::set_custom_selection_action_mode_callback(Self, T?) -> Unit
+pub fn ExtendedFloatingActionButton::set_default_focus_highlight_enabled(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_drawing_cache_background_color(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_drawing_cache_enabled(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_drawing_cache_quality(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_duplicate_parent_state_enabled(Self, Bool) -> Unit
+pub fn[T : @AndroidText.IsEditable_Factory] ExtendedFloatingActionButton::set_editable_factory(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_elegant_text_height(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_elevation(Self, Float) -> Unit
+pub fn[T : @AndroidText.IsTextUtils_TruncateAt] ExtendedFloatingActionButton::set_ellipsize(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_emoji_compat_enabled(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_ems(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_enabled(Self, Bool) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ExtendedFloatingActionButton::set_error(Self, T) -> Unit
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_error_drawable(Self, T0, T1) -> Unit
+pub fn[T : @ComGoogleAndroidMaterialAnimation.IsMotionSpec] ExtendedFloatingActionButton::set_extend_motion_spec(Self, T?) -> Unit
+pub fn ExtendedFloatingActionButton::set_extend_motion_spec_resource(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_extended(Self, Bool) -> Unit
+pub fn[T : @AndroidViewInputmethod.IsExtractedText] ExtendedFloatingActionButton::set_extracted_text(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_fading_edge_length(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_fallback_line_spacing(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_filter_touches_when_obscured(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_filters(Self, @JniRuntime.JObjectArray[@AndroidText.InputFilter]) -> Unit
+pub fn ExtendedFloatingActionButton::set_first_baseline_to_top_height(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_fits_system_windows(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_focusable(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_focusable_in_touch_mode(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_focusable_int(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_focused_by_default(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_focused_search_result_highlight_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_focused_search_result_index(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_font_feature_settings(Self, String?) -> Unit
+pub fn ExtendedFloatingActionButton::set_font_variation_settings(Self, String?) -> Bool
+pub fn ExtendedFloatingActionButton::set_force_dark_allowed(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_foreground(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_foreground_gravity(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] ExtendedFloatingActionButton::set_foreground_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] ExtendedFloatingActionButton::set_foreground_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] ExtendedFloatingActionButton::set_foreground_tint_mode(Self, T?) -> Unit
+pub fn ExtendedFloatingActionButton::set_frame(Self, Int32, Int32, Int32, Int32) -> Bool
+pub fn ExtendedFloatingActionButton::set_frame_content_velocity(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_freezes_text(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_gravity(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_handwriting_bounds_offsets(Self, Float, Float, Float, Float) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_handwriting_delegate_flags(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsRunnable] ExtendedFloatingActionButton::set_handwriting_delegator_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_haptic_feedback_enabled(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_has_transient_state(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_height(Self, Int32) -> Unit
+pub fn[T : @ComGoogleAndroidMaterialAnimation.IsMotionSpec] ExtendedFloatingActionButton::set_hide_motion_spec(Self, T?) -> Unit
+pub fn ExtendedFloatingActionButton::set_hide_motion_spec_resource(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_highlight_color(Self, Int32) -> Unit
+pub fn[T : @AndroidText.IsHighlights] ExtendedFloatingActionButton::set_highlights(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaLang.ToCharSequence] ExtendedFloatingActionButton::set_hint(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_hint_int(Self, Int32) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] ExtendedFloatingActionButton::set_hint_text_color(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_hint_text_color_int(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_horizontal_fading_edge_enabled(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_horizontal_scroll_bar_enabled(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_horizontal_scrollbar_thumb_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_horizontal_scrollbar_track_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_horizontally_scrolling(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_hovered(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_hyphenation_frequency(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_icon(Self, T?) -> Unit
+pub fn ExtendedFloatingActionButton::set_icon_gravity(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_icon_padding(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_icon_resource(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_icon_size(Self, Int32) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] ExtendedFloatingActionButton::set_icon_tint(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] ExtendedFloatingActionButton::set_icon_tint_mode(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_icon_tint_resource(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_id(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ExtendedFloatingActionButton::set_ime_action_label(Self, T, Int32) -> Unit
+pub fn[T : @AndroidOs.IsLocaleList] ExtendedFloatingActionButton::set_ime_hint_locales(Self, T?) -> Unit
+pub fn ExtendedFloatingActionButton::set_ime_options(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_important_for_accessibility(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_important_for_autofill(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_important_for_content_capture(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_include_font_padding(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_input_extras(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_input_type(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_inset_bottom(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_inset_left(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_inset_right(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_inset_top(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_is_credential(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_is_handwriting_delegate(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_justification_mode(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_keep_screen_on(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_keyboard_navigation_cluster(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_label_for(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_last_baseline_to_bottom_height(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsPaint] ExtendedFloatingActionButton::set_layer_paint(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint] ExtendedFloatingActionButton::set_layer_type(Self, Int32, T?) -> Unit
+pub fn ExtendedFloatingActionButton::set_layout_direction(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewGroup_LayoutParams] ExtendedFloatingActionButton::set_layout_params(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_left(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_left_top_right_bottom(Self, Int32, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_letter_spacing(Self, Float) -> Unit
+pub fn ExtendedFloatingActionButton::set_line_break_style(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_line_break_word_style(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_line_height(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_line_height_float(Self, Int32, Float) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_line_spacing(Self, Float, Float) -> Unit
+pub fn ExtendedFloatingActionButton::set_lines(Self, Int32) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] ExtendedFloatingActionButton::set_link_text_color(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_link_text_color_int(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_links_clickable(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_locale_preferred_line_height_for_minimum_used(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_long_clickable(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_marquee_repeat_limit(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_max_ems(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_max_height(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_max_lines(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_max_width(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_measured_dimension(Self, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_min_ems(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_min_height(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_min_lines(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_min_width(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint_FontMetrics] ExtendedFloatingActionButton::set_minimum_font_metrics(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_minimum_height(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_minimum_width(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_nested_scrolling_enabled(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_next_cluster_forward_id(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_next_focus_down_id(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_next_focus_forward_id(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_next_focus_left_id(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_next_focus_right_id(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_next_focus_up_id(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsView_OnApplyWindowInsetsListener] ExtendedFloatingActionButton::set_on_apply_window_insets_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnCapturedPointerListener] ExtendedFloatingActionButton::set_on_captured_pointer_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnClickListener] ExtendedFloatingActionButton::set_on_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsView_OnContextClickListener] ExtendedFloatingActionButton::set_on_context_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsView_OnCreateContextMenuListener] ExtendedFloatingActionButton::set_on_create_context_menu_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnDragListener] ExtendedFloatingActionButton::set_on_drag_listener(Self, T) -> Unit
+pub fn[T : @AndroidWidget.IsTextView_OnEditorActionListener] ExtendedFloatingActionButton::set_on_editor_action_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnFocusChangeListener] ExtendedFloatingActionButton::set_on_focus_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnGenericMotionListener] ExtendedFloatingActionButton::set_on_generic_motion_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnHoverListener] ExtendedFloatingActionButton::set_on_hover_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnKeyListener] ExtendedFloatingActionButton::set_on_key_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLongClickListener] ExtendedFloatingActionButton::set_on_long_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsOnReceiveContentListener] ExtendedFloatingActionButton::set_on_receive_content_listener(Self, @JniRuntime.JObjectArray[@JavaLang.JString]?, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView_OnScrollChangeListener] ExtendedFloatingActionButton::set_on_scroll_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnSystemUiVisibilityChangeListener] ExtendedFloatingActionButton::set_on_system_ui_visibility_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnTouchListener] ExtendedFloatingActionButton::set_on_touch_listener(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_optical_center_enabled(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_original_text_csl(Self, @AndroidContentRes.ColorStateList) -> Unit
+pub fn ExtendedFloatingActionButton::set_outline_ambient_shadow_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsViewOutlineProvider] ExtendedFloatingActionButton::set_outline_provider(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_outline_spot_shadow_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_over_scroll_mode(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_padding(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_padding_relative(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_paint_flags(Self, Int32) -> Unit
+pub fn[T0 : @AndroidCredentials.IsGetCredentialRequest, T1 : @AndroidOs.IsOutcomeReceiver] ExtendedFloatingActionButton::set_pending_credential_request(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_pivot_x(Self, Float) -> Unit
+pub fn ExtendedFloatingActionButton::set_pivot_y(Self, Float) -> Unit
+pub fn[T : @AndroidView.IsPointerIcon] ExtendedFloatingActionButton::set_pointer_icon(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_prefer_keep_clear(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsList] ExtendedFloatingActionButton::set_prefer_keep_clear_rects(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_pressed(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_private_ime_options(Self, String) -> Unit
+pub fn ExtendedFloatingActionButton::set_raw_input_type(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsRenderEffect] ExtendedFloatingActionButton::set_render_effect(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_requested_frame_rate(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_reveal_on_focus_hint(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_right(Self, Int32) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] ExtendedFloatingActionButton::set_ripple_color(Self, T?) -> Unit
+pub fn ExtendedFloatingActionButton::set_ripple_color_resource(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_rotation(Self, Float) -> Unit
+pub fn ExtendedFloatingActionButton::set_rotation_x(Self, Float) -> Unit
+pub fn ExtendedFloatingActionButton::set_rotation_y(Self, Float) -> Unit
+pub fn ExtendedFloatingActionButton::set_save_enabled(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_save_from_parent_enabled(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_scale_x(Self, Float) -> Unit
+pub fn ExtendedFloatingActionButton::set_scale_y(Self, Float) -> Unit
+pub fn ExtendedFloatingActionButton::set_screen_reader_focusable(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_scroll_bar_default_delay_before_fade(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_scroll_bar_fade_duration(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_scroll_bar_size(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_scroll_bar_style(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsScrollCaptureCallback] ExtendedFloatingActionButton::set_scroll_capture_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_scroll_capture_hint(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_scroll_container(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_scroll_indicators(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_scroll_indicators_int(Self, Int32, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_scroll_x(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_scroll_y(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_scrollbar_fading_enabled(Self, Bool) -> Unit
+pub fn[T : @AndroidWidget.IsScroller] ExtendedFloatingActionButton::set_scroller(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_search_result_highlight_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_search_result_highlights(Self, @JniRuntime.JIntArray?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_secondary_icon(Self, T?) -> Unit
+pub fn ExtendedFloatingActionButton::set_secondary_icon_gravity(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_secondary_icon_resource(Self, Int32) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] ExtendedFloatingActionButton::set_secondary_icon_tint(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] ExtendedFloatingActionButton::set_secondary_icon_tint_mode(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_secondary_icon_tint_resource(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_select_all_on_focus(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_selected(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_shadow_layer(Self, Float, Float, Float, Int32) -> Unit
+pub fn[T : @ComGoogleAndroidMaterialShape.IsShapeAppearance] ExtendedFloatingActionButton::set_shape_appearance(Self, T) -> Unit
+pub fn[T : @ComGoogleAndroidMaterialShape.IsShapeAppearanceModel] ExtendedFloatingActionButton::set_shape_appearance_model(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_shift_drawing_offset_for_start_overhang(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : @ComGoogleAndroidMaterialAnimation.IsMotionSpec] ExtendedFloatingActionButton::set_show_motion_spec(Self, T?) -> Unit
+pub fn ExtendedFloatingActionButton::set_show_motion_spec_resource(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_show_soft_input_on_focus(Self, Bool) -> Unit
+pub fn[T : @ComGoogleAndroidMaterialAnimation.IsMotionSpec] ExtendedFloatingActionButton::set_shrink_motion_spec(Self, T?) -> Unit
+pub fn ExtendedFloatingActionButton::set_shrink_motion_spec_resource(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_single_line(Self) -> Unit
+pub fn ExtendedFloatingActionButton::set_single_line_bool(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_sound_effects_enabled(Self, Bool) -> Unit
+pub fn[T : @AndroidText.IsSpannable_Factory] ExtendedFloatingActionButton::set_spannable_factory(Self, T) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ExtendedFloatingActionButton::set_state_description(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] ExtendedFloatingActionButton::set_stroke_color(Self, T?) -> Unit
+pub fn ExtendedFloatingActionButton::set_stroke_color_resource(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_stroke_width(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_stroke_width_resource(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_support_all_caps(Self, Bool) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] ExtendedFloatingActionButton::set_support_background_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] ExtendedFloatingActionButton::set_support_background_tint_mode(Self, T?) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] ExtendedFloatingActionButton::set_support_compound_drawables_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] ExtendedFloatingActionButton::set_support_compound_drawables_tint_mode(Self, T?) -> Unit
+pub fn[T : @JavaUtil.IsList] ExtendedFloatingActionButton::set_system_gesture_exclusion_rects(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_system_ui_visibility(Self, Int32) -> Unit
+pub fn[T : @JavaLang.IsObject] ExtendedFloatingActionButton::set_tag(Self, T) -> Unit
+pub fn[T : @JavaLang.IsObject] ExtendedFloatingActionButton::set_tag_int_object(Self, Int32, T) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ExtendedFloatingActionButton::set_text(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_text_alignment(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_text_appearance(Self, Int32) -> Unit
+pub fn[T : @AndroidContent.IsContext] ExtendedFloatingActionButton::set_text_appearance_context_int(Self, T, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_text_array_char_int_int(Self, @JniRuntime.JCharArray, Int32, Int32) -> Unit
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidWidget.IsTextView_BufferType] ExtendedFloatingActionButton::set_text_buffer_type(Self, T0, T1) -> Unit
+pub fn[T : @AndroidViewTextclassifier.IsTextClassifier] ExtendedFloatingActionButton::set_text_classifier(Self, T?) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] ExtendedFloatingActionButton::set_text_color(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_text_color_int(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_text_cursor_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_text_cursor_drawable_int(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_text_direction(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_text_int(Self, Int32) -> Unit
+pub fn[T : @AndroidWidget.IsTextView_BufferType] ExtendedFloatingActionButton::set_text_int_buffer_type(Self, Int32, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_text_is_selectable(Self, Bool) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ExtendedFloatingActionButton::set_text_keep_state(Self, T) -> Unit
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidWidget.IsTextView_BufferType] ExtendedFloatingActionButton::set_text_keep_state_buffer_type(Self, T0, T1) -> Unit
+pub fn[T : @JavaUtil.IsLocale] ExtendedFloatingActionButton::set_text_locale(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsLocaleList] ExtendedFloatingActionButton::set_text_locales(Self, T) -> Unit
+pub fn[T : @AndroidText.IsPrecomputedText_Params] ExtendedFloatingActionButton::set_text_metrics_params(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_text_scale_x(Self, Float) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_text_select_handle(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_text_select_handle_int(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_text_select_handle_left(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_text_select_handle_left_int(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_text_select_handle_right(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_text_select_handle_right_int(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_text_size(Self, Float) -> Unit
+pub fn ExtendedFloatingActionButton::set_text_size_int_float(Self, Int32, Float) -> Unit
+pub fn ExtendedFloatingActionButton::set_toggle_checked_state_on_click(Self, Bool) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ExtendedFloatingActionButton::set_tooltip_text(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_top(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsTouchDelegate] ExtendedFloatingActionButton::set_touch_delegate(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::set_transition_alpha(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_transition_name(Self, String) -> Unit
+pub fn ExtendedFloatingActionButton::set_transition_visibility(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_translation_x(Self, Float) -> Unit
+pub fn ExtendedFloatingActionButton::set_translation_y(Self, Float) -> Unit
+pub fn ExtendedFloatingActionButton::set_translation_z(Self, Float) -> Unit
+pub fn[T : @AndroidGraphics.IsTypeface] ExtendedFloatingActionButton::set_typeface_int(Self, T?, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsTypeface] ExtendedFloatingActionButton::set_typeface_ret_void(Self, T?) -> Unit
+pub fn ExtendedFloatingActionButton::set_use_bounds_for_width(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_vertical_fading_edge_enabled(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_vertical_scroll_bar_enabled(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_vertical_scrollbar_position(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_vertical_scrollbar_thumb_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::set_vertical_scrollbar_track_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidViewTranslation.IsViewTranslationCallback] ExtendedFloatingActionButton::set_view_translation_callback(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_visibility(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_width(Self, Int32) -> Unit
+pub fn ExtendedFloatingActionButton::set_will_not_cache_drawing(Self, Bool) -> Unit
+pub fn ExtendedFloatingActionButton::set_will_not_draw(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsWindowInsetsAnimation_Callback] ExtendedFloatingActionButton::set_window_insets_animation_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::set_x(Self, Float) -> Unit
+pub fn ExtendedFloatingActionButton::set_y(Self, Float) -> Unit
+pub fn ExtendedFloatingActionButton::set_z(Self, Float) -> Unit
+pub fn ExtendedFloatingActionButton::shadow_color(Self) -> Int32
+pub fn ExtendedFloatingActionButton::shadow_dx(Self) -> Float
+pub fn ExtendedFloatingActionButton::shadow_dy(Self) -> Float
+pub fn ExtendedFloatingActionButton::shadow_radius(Self) -> Float
+pub fn ExtendedFloatingActionButton::shape_appearance(Self) -> @ComGoogleAndroidMaterialShape.ShapeAppearance
+pub fn ExtendedFloatingActionButton::shape_appearance_model(Self) -> @ComGoogleAndroidMaterialShape.ShapeAppearanceModel
+pub fn ExtendedFloatingActionButton::shift_drawing_offset_for_start_overhang(Self) -> Bool raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::show(Self) -> Unit
+pub fn ExtendedFloatingActionButton::show_context_menu(Self) -> Bool
+pub fn ExtendedFloatingActionButton::show_context_menu_float_float(Self, Float, Float) -> Bool
+pub fn ExtendedFloatingActionButton::show_motion_spec(Self) -> @ComGoogleAndroidMaterialAnimation.MotionSpec?
+pub fn[T : IsExtendedFloatingActionButton_OnChangedCallback] ExtendedFloatingActionButton::show_on_changed_callback(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::show_soft_input_on_focus(Self) -> Bool
+pub fn ExtendedFloatingActionButton::shrink(Self) -> Unit
+pub fn ExtendedFloatingActionButton::shrink_motion_spec(Self) -> @ComGoogleAndroidMaterialAnimation.MotionSpec?
+pub fn[T : IsExtendedFloatingActionButton_OnChangedCallback] ExtendedFloatingActionButton::shrink_on_changed_callback(Self, T) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] ExtendedFloatingActionButton::silently_update_text_color(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::solid_color(Self) -> Int32
+pub fn ExtendedFloatingActionButton::source_layout_res_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsActionMode_Callback] ExtendedFloatingActionButton::start_action_mode(Self, T) -> @AndroidView.ActionMode?
+pub fn[T : @AndroidView.IsActionMode_Callback] ExtendedFloatingActionButton::start_action_mode_int(Self, T, Int32) -> @AndroidView.ActionMode?
+pub fn[T0 : @AndroidContent.IsClipData, T1 : @AndroidView.IsView_DragShadowBuilder, T2 : @JavaLang.IsObject] ExtendedFloatingActionButton::start_drag(Self, T0, T1, T2, Int32) -> Bool
+pub fn[T0 : @AndroidContent.IsClipData, T1 : @AndroidView.IsView_DragShadowBuilder, T2 : @JavaLang.IsObject] ExtendedFloatingActionButton::start_drag_and_drop(Self, T0, T1, T2, Int32) -> Bool
+pub fn ExtendedFloatingActionButton::start_nested_scroll(Self, Int32) -> Bool
+pub fn ExtendedFloatingActionButton::state_description(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::static_class_name() -> Bytes?
+pub fn ExtendedFloatingActionButton::stop_nested_scroll(Self) -> Unit
+pub fn ExtendedFloatingActionButton::stroke_color(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ExtendedFloatingActionButton::stroke_width(Self) -> Int32
+pub fn ExtendedFloatingActionButton::suggested_minimum_height(Self) -> Int32
+pub fn ExtendedFloatingActionButton::suggested_minimum_width(Self) -> Int32
+pub fn ExtendedFloatingActionButton::support_background_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ExtendedFloatingActionButton::support_background_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn ExtendedFloatingActionButton::support_compound_drawables_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ExtendedFloatingActionButton::support_compound_drawables_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn ExtendedFloatingActionButton::system_gesture_exclusion_rects(Self) -> @JavaUtil.List[@AndroidGraphics.Rect] raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::system_ui_visibility(Self) -> Int32
+pub fn ExtendedFloatingActionButton::tag(Self) -> @JavaLang.Object?
+pub fn ExtendedFloatingActionButton::tap(Self, (Self) -> Unit) -> Self
+pub fn ExtendedFloatingActionButton::text(Self) -> @JavaLang.CharSequence?
+pub fn ExtendedFloatingActionButton::text_alignment(Self) -> Int32
+pub fn ExtendedFloatingActionButton::text_classifier(Self) -> @AndroidViewTextclassifier.TextClassifier
+pub fn ExtendedFloatingActionButton::text_colors(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ExtendedFloatingActionButton::text_cursor_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::text_direction(Self) -> Int32
+pub fn ExtendedFloatingActionButton::text_direction_heuristic(Self) -> @AndroidText.TextDirectionHeuristic raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::text_locale(Self) -> @JavaUtil.Locale
+pub fn ExtendedFloatingActionButton::text_locales(Self) -> @AndroidOs.LocaleList
+pub fn ExtendedFloatingActionButton::text_metrics_params(Self) -> @AndroidText.PrecomputedText_Params raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::text_scale_x(Self) -> Float
+pub fn ExtendedFloatingActionButton::text_select_handle(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::text_select_handle_left(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::text_select_handle_right(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::text_size(Self) -> Float
+pub fn ExtendedFloatingActionButton::text_size_unit(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::to_repr(Self) -> @debug.Repr
+pub fn ExtendedFloatingActionButton::to_string(Self) -> String
+pub fn ExtendedFloatingActionButton::to_string_(Self) -> String?
+pub fn ExtendedFloatingActionButton::toggle(Self) -> Unit
+pub fn ExtendedFloatingActionButton::tooltip_text(Self) -> @JavaLang.CharSequence?
+pub fn ExtendedFloatingActionButton::top(Self) -> Int32
+pub fn ExtendedFloatingActionButton::top_fading_edge_strength(Self) -> Float
+pub fn ExtendedFloatingActionButton::top_padding_offset(Self) -> Int32
+pub fn ExtendedFloatingActionButton::total_padding_bottom(Self) -> Int32
+pub fn ExtendedFloatingActionButton::total_padding_end(Self) -> Int32
+pub fn ExtendedFloatingActionButton::total_padding_left(Self) -> Int32
+pub fn ExtendedFloatingActionButton::total_padding_right(Self) -> Int32
+pub fn ExtendedFloatingActionButton::total_padding_start(Self) -> Int32
+pub fn ExtendedFloatingActionButton::total_padding_top(Self) -> Int32
+pub fn ExtendedFloatingActionButton::touch_delegate(Self) -> @AndroidView.TouchDelegate?
+pub fn ExtendedFloatingActionButton::touchables(Self) -> @JavaUtil.ArrayList[@AndroidView.View]?
+pub fn[T : @AndroidGraphics.IsMatrix] ExtendedFloatingActionButton::transform_matrix_to_global(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsMatrix] ExtendedFloatingActionButton::transform_matrix_to_local(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::transition_alpha(Self) -> Float raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::transition_name(Self) -> String?
+pub fn ExtendedFloatingActionButton::translation_x(Self) -> Float
+pub fn ExtendedFloatingActionButton::translation_y(Self) -> Float
+pub fn ExtendedFloatingActionButton::translation_z(Self) -> Float
+pub fn ExtendedFloatingActionButton::typeface(Self) -> @AndroidGraphics.Typeface?
+pub fn ExtendedFloatingActionButton::unique_drawing_id(Self) -> Int64 raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::unschedule_drawable(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @JavaLang.IsRunnable] ExtendedFloatingActionButton::unschedule_drawable_runnable(Self, T0, T1) -> Unit
+pub fn[T : @AndroidView.IsView_DragShadowBuilder] ExtendedFloatingActionButton::update_drag_shadow(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton::urls(Self) -> @JniRuntime.JObjectArray[@AndroidTextStyle.URLSpan]?
+pub fn ExtendedFloatingActionButton::use_bounds_for_width(Self) -> Bool raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ExtendedFloatingActionButton::verify_drawable(Self, T) -> Bool
+pub fn ExtendedFloatingActionButton::vertical_fading_edge_length(Self) -> Int32
+pub fn ExtendedFloatingActionButton::vertical_scrollbar_position(Self) -> Int32
+pub fn ExtendedFloatingActionButton::vertical_scrollbar_thumb_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::vertical_scrollbar_track_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::vertical_scrollbar_width(Self) -> Int32
+pub fn ExtendedFloatingActionButton::view_translation_response(Self) -> @AndroidViewTranslation.ViewTranslationResponse? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::view_tree_observer(Self) -> @AndroidView.ViewTreeObserver?
+pub fn ExtendedFloatingActionButton::visibility(Self) -> Int32
+pub fn ExtendedFloatingActionButton::width(Self) -> Int32
+pub fn ExtendedFloatingActionButton::will_not_cache_drawing(Self) -> Bool
+pub fn ExtendedFloatingActionButton::will_not_draw(Self) -> Bool
+pub fn ExtendedFloatingActionButton::window_attach_count(Self) -> Int32
+pub fn ExtendedFloatingActionButton::window_id(Self) -> @AndroidView.WindowId?
+pub fn ExtendedFloatingActionButton::window_insets_controller(Self) -> @AndroidView.WindowInsetsController? raise @JniRuntime.JniError
+pub fn ExtendedFloatingActionButton::window_system_ui_visibility(Self) -> Int32
+pub fn ExtendedFloatingActionButton::window_token(Self) -> @AndroidOs.IBinder?
+pub fn ExtendedFloatingActionButton::window_visibility(Self) -> Int32
+pub fn ExtendedFloatingActionButton::x(Self) -> Float
+pub fn ExtendedFloatingActionButton::y(Self) -> Float
+pub fn ExtendedFloatingActionButton::z(Self) -> Float
+pub impl Eq for ExtendedFloatingActionButton
+pub impl Hash for ExtendedFloatingActionButton
+pub impl Show for ExtendedFloatingActionButton
+pub impl @debug.Debug for ExtendedFloatingActionButton
+pub impl @AndroidGraphicsDrawable.IsDrawable_Callback for ExtendedFloatingActionButton
+pub impl @AndroidView.IsKeyEvent_Callback for ExtendedFloatingActionButton
+pub impl @AndroidView.IsView for ExtendedFloatingActionButton
+pub impl @AndroidView.IsViewTreeObserver_OnPreDrawListener for ExtendedFloatingActionButton
+pub impl @AndroidViewAccessibility.IsAccessibilityEventSource for ExtendedFloatingActionButton
+pub impl @AndroidWidget.IsButton for ExtendedFloatingActionButton
+pub impl @AndroidWidget.IsCheckable for ExtendedFloatingActionButton
+pub impl @AndroidWidget.IsTextView for ExtendedFloatingActionButton
+pub impl @AndroidxAppcompatWidget.IsAppCompatButton for ExtendedFloatingActionButton
+pub impl @AndroidxAppcompatWidget.IsEmojiCompatConfigurationView for ExtendedFloatingActionButton
+pub impl @AndroidxCoordinatorlayoutWidget.IsCoordinatorLayout_AttachedBehavior for ExtendedFloatingActionButton
+pub impl @AndroidxCoreView.IsTintableBackgroundView for ExtendedFloatingActionButton
+pub impl @AndroidxCoreWidget.IsAutoSizeableTextView for ExtendedFloatingActionButton
+pub impl @AndroidxCoreWidget.IsTintableCompoundDrawablesView for ExtendedFloatingActionButton
+pub impl @ComGoogleAndroidMaterialButton.IsMaterialButton for ExtendedFloatingActionButton
+pub impl IsExtendedFloatingActionButton for ExtendedFloatingActionButton
+pub impl @ComGoogleAndroidMaterialShape.IsShapeable for ExtendedFloatingActionButton
+pub impl @JavaLang.IsObject for ExtendedFloatingActionButton
+pub impl @JniRuntime.JavaObject for ExtendedFloatingActionButton
+
+pub struct ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior[T](@JniRuntime.JObject)
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::as_coordinator_layout_behavior(Self[T]) -> @AndroidxCoordinatorlayoutWidget.CoordinatorLayout_Behavior[@JniRuntime.JObject]
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::as_extended_floating_action_button_extended_floating_action_button_behavior(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::as_object(Self[T]) -> @JavaLang.Object
+pub fn[W : @JniRuntime.JavaObject, T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::cast(W) -> Self[T]?
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::equal(Self[T], Self[T]) -> Bool
+pub fn[T, W : IsExtendedFloatingActionButton] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::extend_or_show(Self[T], W) -> Unit
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T, T0 : @AndroidxCoordinatorlayoutWidget.IsCoordinatorLayout, T1 : IsExtendedFloatingActionButton, T2 : @AndroidGraphics.IsRect] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::get_inset_dodge_rect(Self[T], T0, T1, T2) -> Bool
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::hash(Self[T]) -> Int32
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::is_auto_hide_enabled(Self[T]) -> Bool
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::is_auto_shrink_enabled(Self[T]) -> Bool
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::new() -> Self[T]
+pub fn[T, T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::new_context_attribute_set(T0, T1?) -> Self[T]
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T, W : @AndroidxCoordinatorlayoutWidget.IsCoordinatorLayout_LayoutParams] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::on_attached_to_layout_params(Self[T], W) -> Unit
+pub fn[T, T0 : @AndroidxCoordinatorlayoutWidget.IsCoordinatorLayout, T1 : IsExtendedFloatingActionButton, T2 : @AndroidView.IsView] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::on_dependent_view_changed(Self[T], T0, T1, T2) -> Bool
+pub fn[T, T0 : @AndroidxCoordinatorlayoutWidget.IsCoordinatorLayout, T1 : IsExtendedFloatingActionButton] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::on_layout_child(Self[T], T0, T1, Int32) -> Bool
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::output(Self[T], &Logger) -> Unit
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::set_auto_hide_enabled(Self[T], Bool) -> Unit
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::set_auto_shrink_enabled(Self[T], Bool) -> Unit
+pub fn[T, W : IsExtendedFloatingActionButton] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::shrink_or_hide(Self[T], W) -> Unit
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::static_class_name() -> Bytes?
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior::to_string(Self[T]) -> String
+pub impl[T] Eq for ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior[T]
+pub impl[T] Hash for ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior[T]
+pub impl[T] Show for ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior[T]
+pub impl[T] @debug.Debug for ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior[T]
+pub impl[T] @AndroidxCoordinatorlayoutWidget.IsCoordinatorLayout_Behavior for ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior[T]
+pub impl[T] IsExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior for ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior[T]
+pub impl[T] @JavaLang.IsObject for ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior[T]
+pub impl[T] @JniRuntime.JavaObject for ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior[T]
+
+pub struct ExtendedFloatingActionButton_OnChangedCallback(@JniRuntime.JObject)
+pub fn ExtendedFloatingActionButton_OnChangedCallback::as_extended_floating_action_button_on_changed_callback(Self) -> Self
+pub fn ExtendedFloatingActionButton_OnChangedCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExtendedFloatingActionButton_OnChangedCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ExtendedFloatingActionButton_OnChangedCallback::cast(T) -> Self?
+pub fn ExtendedFloatingActionButton_OnChangedCallback::equal(Self, Self) -> Bool
+pub fn ExtendedFloatingActionButton_OnChangedCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExtendedFloatingActionButton_OnChangedCallback::hash(Self) -> Int32
+pub fn ExtendedFloatingActionButton_OnChangedCallback::hash_combine(Self, Hasher) -> Unit
+pub fn ExtendedFloatingActionButton_OnChangedCallback::new() -> Self
+pub fn ExtendedFloatingActionButton_OnChangedCallback::not_equal(Self, Self) -> Bool
+pub fn[T : IsExtendedFloatingActionButton] ExtendedFloatingActionButton_OnChangedCallback::on_extended(Self, T) -> Unit
+pub fn[T : IsExtendedFloatingActionButton] ExtendedFloatingActionButton_OnChangedCallback::on_hidden(Self, T) -> Unit
+pub fn[T : IsExtendedFloatingActionButton] ExtendedFloatingActionButton_OnChangedCallback::on_shown(Self, T) -> Unit
+pub fn[T : IsExtendedFloatingActionButton] ExtendedFloatingActionButton_OnChangedCallback::on_shrunken(Self, T) -> Unit
+pub fn ExtendedFloatingActionButton_OnChangedCallback::output(Self, &Logger) -> Unit
+pub fn ExtendedFloatingActionButton_OnChangedCallback::static_class_name() -> Bytes?
+pub fn ExtendedFloatingActionButton_OnChangedCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn ExtendedFloatingActionButton_OnChangedCallback::to_repr(Self) -> @debug.Repr
+pub fn ExtendedFloatingActionButton_OnChangedCallback::to_string(Self) -> String
+pub impl Eq for ExtendedFloatingActionButton_OnChangedCallback
+pub impl Hash for ExtendedFloatingActionButton_OnChangedCallback
+pub impl Show for ExtendedFloatingActionButton_OnChangedCallback
+pub impl @debug.Debug for ExtendedFloatingActionButton_OnChangedCallback
+pub impl IsExtendedFloatingActionButton_OnChangedCallback for ExtendedFloatingActionButton_OnChangedCallback
+pub impl @JavaLang.IsObject for ExtendedFloatingActionButton_OnChangedCallback
+pub impl @JniRuntime.JavaObject for ExtendedFloatingActionButton_OnChangedCallback
+
+pub struct FloatingActionButton(@JniRuntime.JObject)
+pub fn FloatingActionButton::accessibility_class_name(Self) -> @JavaLang.CharSequence?
+pub fn FloatingActionButton::accessibility_delegate(Self) -> @AndroidView.View_AccessibilityDelegate? raise @JniRuntime.JniError
+pub fn FloatingActionButton::accessibility_live_region(Self) -> Int32
+pub fn FloatingActionButton::accessibility_pane_title(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn FloatingActionButton::accessibility_traversal_after(Self) -> Int32
+pub fn FloatingActionButton::accessibility_traversal_before(Self) -> Int32
+pub fn[T : @JavaUtil.IsArrayList] FloatingActionButton::add_children_for_accessibility(Self, T) -> Unit
+pub fn[T : @JavaUtil.IsArrayList] FloatingActionButton::add_focusables(Self, T, Int32) -> Unit
+pub fn[T : @JavaUtil.IsArrayList] FloatingActionButton::add_focusables_int(Self, T, Int32, Int32) -> Unit
+pub fn[T : @JavaUtil.IsCollection] FloatingActionButton::add_keyboard_navigation_clusters(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsView_OnAttachStateChangeListener] FloatingActionButton::add_on_attach_state_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidAnimation.IsAnimator_AnimatorListener] FloatingActionButton::add_on_hide_animation_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLayoutChangeListener] FloatingActionButton::add_on_layout_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidAnimation.IsAnimator_AnimatorListener] FloatingActionButton::add_on_show_animation_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnUnhandledKeyEventListener] FloatingActionButton::add_on_unhandled_key_event_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsArrayList] FloatingActionButton::add_touchables(Self, T) -> Unit
+pub fn[T : @ComGoogleAndroidMaterialAnimation.IsTransformationCallback] FloatingActionButton::add_transformation_callback(Self, T) -> Unit
+pub fn FloatingActionButton::adjust_view_bounds(Self) -> Bool
+pub fn FloatingActionButton::allowed_handwriting_delegate_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn FloatingActionButton::allowed_handwriting_delegator_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn FloatingActionButton::alpha(Self) -> Float
+pub fn FloatingActionButton::animate(Self) -> @AndroidView.ViewPropertyAnimator?
+pub fn[T : @AndroidGraphics.IsMatrix] FloatingActionButton::animate_transform(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::animation_matrix(Self) -> @AndroidGraphics.Matrix? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.ToCharSequence] FloatingActionButton::announce_for_accessibility(Self, T) -> Unit
+pub fn FloatingActionButton::application_window_token(Self) -> @AndroidOs.IBinder?
+pub fn FloatingActionButton::as_accessibility_event_source(Self) -> @AndroidViewAccessibility.AccessibilityEventSource
+pub fn FloatingActionButton::as_coordinator_layout_attached_behavior(Self) -> @AndroidxCoordinatorlayoutWidget.CoordinatorLayout_AttachedBehavior
+pub fn FloatingActionButton::as_drawable_callback(Self) -> @AndroidGraphicsDrawable.Drawable_Callback
+pub fn FloatingActionButton::as_expandable_transformation_widget(Self) -> @ComGoogleAndroidMaterialExpandable.ExpandableTransformationWidget
+pub fn FloatingActionButton::as_expandable_widget(Self) -> @ComGoogleAndroidMaterialExpandable.ExpandableWidget
+pub fn FloatingActionButton::as_floating_action_button(Self) -> Self
+pub fn FloatingActionButton::as_image_button(Self) -> @AndroidWidget.ImageButton
+pub fn FloatingActionButton::as_image_view(Self) -> @AndroidWidget.ImageView
+pub fn FloatingActionButton::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FloatingActionButton::as_key_event_callback(Self) -> @AndroidView.KeyEvent_Callback
+pub fn FloatingActionButton::as_object(Self) -> @JavaLang.Object
+pub fn FloatingActionButton::as_shapeable(Self) -> @ComGoogleAndroidMaterialShape.Shapeable
+pub fn FloatingActionButton::as_tintable_background_view(Self) -> @AndroidxCoreView.TintableBackgroundView
+pub fn FloatingActionButton::as_tintable_image_source_view(Self) -> @AndroidxCoreWidget.TintableImageSourceView
+pub fn FloatingActionButton::as_view(Self) -> @AndroidView.View
+pub fn FloatingActionButton::as_visibility_aware_image_button(Self) -> @ComGoogleAndroidMaterialInternal.VisibilityAwareImageButton
+pub fn FloatingActionButton::attribute_source_resource_map(Self) -> @JavaUtil.Map[@JavaLang.Integer, @JavaLang.Integer] raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsSparseArray] FloatingActionButton::autofill(Self, T) -> Unit
+pub fn[T : @AndroidViewAutofill.IsAutofillValue] FloatingActionButton::autofill_autofill_value(Self, T) -> Unit
+pub fn FloatingActionButton::autofill_hints(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn FloatingActionButton::autofill_id(Self) -> @AndroidViewAutofill.AutofillId?
+pub fn FloatingActionButton::autofill_type(Self) -> Int32
+pub fn FloatingActionButton::autofill_value(Self) -> @AndroidViewAutofill.AutofillValue?
+pub fn FloatingActionButton::awaken_scroll_bars(Self) -> Bool
+pub fn FloatingActionButton::awaken_scroll_bars_int(Self, Int32) -> Bool
+pub fn FloatingActionButton::awaken_scroll_bars_int_bool(Self, Int32, Bool) -> Bool
+pub fn FloatingActionButton::background(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn FloatingActionButton::background_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn FloatingActionButton::background_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn FloatingActionButton::background_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn FloatingActionButton::baseline(Self) -> Int32
+pub fn FloatingActionButton::baseline_align_bottom(Self) -> Bool
+pub fn FloatingActionButton::behavior(Self) -> @AndroidxCoordinatorlayoutWidget.CoordinatorLayout_Behavior[Self]
+pub fn FloatingActionButton::bottom(Self) -> Int32
+pub fn FloatingActionButton::bottom_fading_edge_strength(Self) -> Float
+pub fn FloatingActionButton::bottom_padding_offset(Self) -> Int32
+pub fn FloatingActionButton::bring_to_front(Self) -> Unit
+pub fn FloatingActionButton::build_drawing_cache(Self) -> Unit
+pub fn FloatingActionButton::build_drawing_cache_bool(Self, Bool) -> Unit
+pub fn FloatingActionButton::build_layer(Self) -> Unit
+pub fn FloatingActionButton::call_on_click(Self) -> Bool
+pub fn FloatingActionButton::camera_distance(Self) -> Float
+pub fn FloatingActionButton::can_resolve_layout_direction(Self) -> Bool
+pub fn FloatingActionButton::can_resolve_text_alignment(Self) -> Bool
+pub fn FloatingActionButton::can_resolve_text_direction(Self) -> Bool
+pub fn FloatingActionButton::can_scroll_horizontally(Self, Int32) -> Bool
+pub fn FloatingActionButton::can_scroll_vertically(Self, Int32) -> Bool
+pub fn FloatingActionButton::cancel_drag_and_drop(Self) -> Unit
+pub fn FloatingActionButton::cancel_long_press(Self) -> Unit
+pub fn FloatingActionButton::cancel_pending_input_events(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] FloatingActionButton::cast(T) -> Self?
+pub fn[T : @AndroidView.IsView] FloatingActionButton::check_input_connection_proxy(Self, T) -> Bool
+pub fn FloatingActionButton::clear_animation(Self) -> Unit
+pub fn FloatingActionButton::clear_color_filter(Self) -> Unit
+pub fn FloatingActionButton::clear_custom_size(Self) -> Unit
+pub fn FloatingActionButton::clear_focus(Self) -> Unit
+pub fn FloatingActionButton::clear_pending_credential_request(Self) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::clear_view_translation_callback(Self) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::clip_bounds(Self) -> @AndroidGraphics.Rect?
+pub fn FloatingActionButton::clip_to_outline(Self) -> Bool
+pub fn FloatingActionButton::color_filter(Self) -> @AndroidGraphics.ColorFilter?
+pub fn FloatingActionButton::compat_elevation(Self) -> Float
+pub fn FloatingActionButton::compat_hovered_focused_translation_z(Self) -> Float
+pub fn FloatingActionButton::compat_pressed_translation_z(Self) -> Float
+pub fn FloatingActionButton::compute_horizontal_scroll_extent(Self) -> Int32
+pub fn FloatingActionButton::compute_horizontal_scroll_offset(Self) -> Int32
+pub fn FloatingActionButton::compute_horizontal_scroll_range(Self) -> Int32
+pub fn FloatingActionButton::compute_scroll(Self) -> Unit
+pub fn[T0 : @AndroidView.IsWindowInsets, T1 : @AndroidGraphics.IsRect] FloatingActionButton::compute_system_window_insets(Self, T0, T1) -> @AndroidView.WindowInsets?
+pub fn FloatingActionButton::compute_vertical_scroll_extent(Self) -> Int32
+pub fn FloatingActionButton::compute_vertical_scroll_offset(Self) -> Int32
+pub fn FloatingActionButton::compute_vertical_scroll_range(Self) -> Int32
+pub fn FloatingActionButton::content_background(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn FloatingActionButton::content_capture_session(Self) -> @AndroidViewContentcapture.ContentCaptureSession? raise @JniRuntime.JniError
+pub fn FloatingActionButton::content_description(Self) -> @JavaLang.CharSequence?
+pub fn FloatingActionButton::content_sensitivity(Self) -> Int32 raise @JniRuntime.JniError
+pub fn FloatingActionButton::context(Self) -> @AndroidContent.Context
+pub fn FloatingActionButton::context_menu_info(Self) -> @AndroidView.ContextMenu_ContextMenuInfo?
+pub fn[T : @AndroidView.IsContextMenu] FloatingActionButton::create_context_menu(Self, T) -> Unit
+pub fn FloatingActionButton::crop_to_padding(Self) -> Bool
+pub fn FloatingActionButton::custom_size(Self) -> Int32
+pub fn FloatingActionButton::default_focus_highlight_enabled(Self) -> Bool
+pub fn FloatingActionButton::destroy_drawing_cache(Self) -> Unit
+pub fn[T : @AndroidView.IsWindowInsets] FloatingActionButton::dispatch_apply_window_insets(Self, T) -> @AndroidView.WindowInsets?
+pub fn[T : @AndroidView.IsMotionEvent] FloatingActionButton::dispatch_captured_pointer_event(Self, T) -> Bool
+pub fn[T : @AndroidContentRes.IsConfiguration] FloatingActionButton::dispatch_configuration_changed(Self, T) -> Unit
+pub fn[T0 : @JavaUtil.IsMap, T2 : @AndroidViewTranslation.IsTranslationCapability, T3 : @JavaUtil.IsList] FloatingActionButton::dispatch_create_view_translation_request(Self, T0, @JniRuntime.JIntArray, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::dispatch_display_hint(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsDragEvent] FloatingActionButton::dispatch_drag_event(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsCanvas] FloatingActionButton::dispatch_draw(Self, T) -> Unit
+pub fn FloatingActionButton::dispatch_drawable_hotspot_changed(Self, Float, Float) -> Unit
+pub fn FloatingActionButton::dispatch_finish_temporary_detach(Self) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] FloatingActionButton::dispatch_generic_focused_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] FloatingActionButton::dispatch_generic_motion_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] FloatingActionButton::dispatch_generic_pointer_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] FloatingActionButton::dispatch_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] FloatingActionButton::dispatch_key_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] FloatingActionButton::dispatch_key_event_pre_ime(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] FloatingActionButton::dispatch_key_shortcut_event(Self, T) -> Bool
+pub fn FloatingActionButton::dispatch_nested_fling(Self, Float, Float, Bool) -> Bool
+pub fn FloatingActionButton::dispatch_nested_pre_fling(Self, Float, Float) -> Bool
+pub fn[T : @AndroidOs.IsBundle] FloatingActionButton::dispatch_nested_pre_perform_accessibility_action(Self, Int32, T?) -> Bool
+pub fn FloatingActionButton::dispatch_nested_pre_scroll(Self, Int32, Int32, @JniRuntime.JIntArray?, @JniRuntime.JIntArray?) -> Bool
+pub fn FloatingActionButton::dispatch_nested_scroll(Self, Int32, Int32, Int32, Int32, @JniRuntime.JIntArray?) -> Bool
+pub fn FloatingActionButton::dispatch_pointer_capture_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] FloatingActionButton::dispatch_provide_autofill_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] FloatingActionButton::dispatch_provide_structure(Self, T) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] FloatingActionButton::dispatch_restore_instance_state(Self, T) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] FloatingActionButton::dispatch_save_instance_state(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint, T2 : @JavaUtilFunction.IsConsumer] FloatingActionButton::dispatch_scroll_capture_search(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::dispatch_set_activated(Self, Bool) -> Unit
+pub fn FloatingActionButton::dispatch_set_pressed(Self, Bool) -> Unit
+pub fn FloatingActionButton::dispatch_set_selected(Self, Bool) -> Unit
+pub fn FloatingActionButton::dispatch_start_temporary_detach(Self) -> Unit
+pub fn FloatingActionButton::dispatch_system_ui_visibility_changed(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] FloatingActionButton::dispatch_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] FloatingActionButton::dispatch_trackball_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] FloatingActionButton::dispatch_unhandled_move(Self, T, Int32) -> Bool
+pub fn[T : @AndroidView.IsView] FloatingActionButton::dispatch_visibility_changed(Self, T, Int32) -> Unit
+pub fn FloatingActionButton::dispatch_window_focus_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsWindowInsetsAnimation] FloatingActionButton::dispatch_window_insets_animation_end(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsWindowInsetsAnimation] FloatingActionButton::dispatch_window_insets_animation_prepare(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsWindowInsets, T1 : @JavaUtil.IsList] FloatingActionButton::dispatch_window_insets_animation_progress(Self, T0, T1) -> @AndroidView.WindowInsets raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsWindowInsetsAnimation, T1 : @AndroidView.IsWindowInsetsAnimation_Bounds] FloatingActionButton::dispatch_window_insets_animation_start(Self, T0, T1) -> @AndroidView.WindowInsetsAnimation_Bounds raise @JniRuntime.JniError
+pub fn FloatingActionButton::dispatch_window_system_ui_visiblity_changed(Self, Int32) -> Unit
+pub fn FloatingActionButton::dispatch_window_visibility_changed(Self, Int32) -> Unit
+pub fn FloatingActionButton::display(Self) -> @AndroidView.Display?
+pub fn[T : @AndroidGraphics.IsCanvas] FloatingActionButton::draw(Self, T) -> Unit
+pub fn FloatingActionButton::drawable(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn FloatingActionButton::drawable_hotspot_changed(Self, Float, Float) -> Unit
+pub fn FloatingActionButton::drawable_state(Self) -> @JniRuntime.JIntArray?
+pub fn FloatingActionButton::drawable_state_changed(Self) -> Unit
+pub fn FloatingActionButton::drawing_cache(Self) -> @AndroidGraphics.Bitmap?
+pub fn FloatingActionButton::drawing_cache_background_color(Self) -> Int32
+pub fn FloatingActionButton::drawing_cache_quality(Self) -> Int32
+pub fn FloatingActionButton::drawing_time(Self) -> Int64
+pub fn FloatingActionButton::elevation(Self) -> Float
+pub fn FloatingActionButton::equal(Self, Self) -> Bool
+pub fn FloatingActionButton::expanded_component_id_hint(Self) -> Int32
+pub fn FloatingActionButton::explicit_style(Self) -> Int32 raise @JniRuntime.JniError
+pub fn FloatingActionButton::filter_touches_when_obscured(Self) -> Bool
+pub fn FloatingActionButton::find_focus(Self) -> @AndroidView.View?
+pub fn FloatingActionButton::find_on_back_invoked_dispatcher(Self) -> @AndroidWindow.OnBackInvokedDispatcher? raise @JniRuntime.JniError
+pub fn FloatingActionButton::find_view_by_id(Self, Int32) -> @AndroidView.View?
+pub fn[W : @JavaLang.IsObject] FloatingActionButton::find_view_with_tag(Self, W) -> @AndroidView.View?
+pub fn[T0 : @JavaUtil.IsArrayList, T1 : @JavaLang.ToCharSequence] FloatingActionButton::find_views_with_text(Self, T0, T1, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] FloatingActionButton::fit_system_windows(Self, T) -> Bool
+pub fn FloatingActionButton::fits_system_windows(Self) -> Bool
+pub fn FloatingActionButton::focus_search(Self, Int32) -> @AndroidView.View?
+pub fn FloatingActionButton::focusable(Self) -> Int32
+pub fn FloatingActionButton::force_has_overlapping_rendering(Self, Bool) -> Unit
+pub fn FloatingActionButton::force_layout(Self) -> Unit
+pub fn FloatingActionButton::foreground(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn FloatingActionButton::foreground_gravity(Self) -> Int32
+pub fn FloatingActionButton::foreground_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn FloatingActionButton::foreground_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn FloatingActionButton::foreground_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn FloatingActionButton::frame_content_velocity(Self) -> Float raise @JniRuntime.JniError
+pub fn FloatingActionButton::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidGraphics.IsRegion] FloatingActionButton::gather_transparent_region(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn[T1 : @AndroidGraphics.IsRect, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidViewDisplayhash.IsDisplayHashResultCallback] FloatingActionButton::generate_display_hash(Self, String, T1?, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::get_attribute_resolution_stack(Self, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsRect] FloatingActionButton::get_clip_bounds(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] FloatingActionButton::get_content_rect(Self, T) -> Bool
+pub fn FloatingActionButton::get_drawing_cache(Self, Bool) -> @AndroidGraphics.Bitmap?
+pub fn[T : @AndroidGraphics.IsRect] FloatingActionButton::get_drawing_rect(Self, T) -> Unit
+pub fn FloatingActionButton::get_focusables(Self, Int32) -> @JavaUtil.ArrayList[@AndroidView.View]?
+pub fn[T : @AndroidGraphics.IsRect] FloatingActionButton::get_focused_rect(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] FloatingActionButton::get_global_visible_rect(Self, T) -> Bool
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint] FloatingActionButton::get_global_visible_rect_point(Self, T0, T1) -> Bool
+pub fn FloatingActionButton::get_has_overlapping_rendering(Self) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] FloatingActionButton::get_hit_rect(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] FloatingActionButton::get_local_visible_rect(Self, T) -> Bool
+pub fn FloatingActionButton::get_location_in_surface(Self, @JniRuntime.JIntArray) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::get_location_in_window(Self, @JniRuntime.JIntArray) -> Unit
+pub fn FloatingActionButton::get_location_on_screen(Self, @JniRuntime.JIntArray) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] FloatingActionButton::get_measured_content_rect(Self, T) -> Unit
+pub fn FloatingActionButton::get_tag(Self, Int32) -> @JavaLang.Object?
+pub fn[T : @AndroidGraphics.IsRect] FloatingActionButton::get_window_visible_display_frame(Self, T) -> Unit
+pub fn FloatingActionButton::handler(Self) -> @AndroidOs.Handler?
+pub fn FloatingActionButton::handwriting_bounds_offset_bottom(Self) -> Float raise @JniRuntime.JniError
+pub fn FloatingActionButton::handwriting_bounds_offset_left(Self) -> Float raise @JniRuntime.JniError
+pub fn FloatingActionButton::handwriting_bounds_offset_right(Self) -> Float raise @JniRuntime.JniError
+pub fn FloatingActionButton::handwriting_bounds_offset_top(Self) -> Float raise @JniRuntime.JniError
+pub fn FloatingActionButton::handwriting_delegate_flags(Self) -> Int32 raise @JniRuntime.JniError
+pub fn FloatingActionButton::handwriting_delegator_callback(Self) -> @JavaLang.Runnable? raise @JniRuntime.JniError
+pub fn FloatingActionButton::has_explicit_focusable(Self) -> Bool
+pub fn FloatingActionButton::has_focus(Self) -> Bool
+pub fn FloatingActionButton::has_focusable(Self) -> Bool
+pub fn FloatingActionButton::has_nested_scrolling_parent(Self) -> Bool
+pub fn FloatingActionButton::has_on_click_listeners(Self) -> Bool
+pub fn FloatingActionButton::has_on_long_click_listeners(Self) -> Bool raise @JniRuntime.JniError
+pub fn FloatingActionButton::has_overlapping_rendering(Self) -> Bool
+pub fn FloatingActionButton::has_pointer_capture(Self) -> Bool
+pub fn FloatingActionButton::has_transient_state(Self) -> Bool
+pub fn FloatingActionButton::has_window_focus(Self) -> Bool
+pub fn FloatingActionButton::hash(Self) -> Int32
+pub fn FloatingActionButton::hash_combine(Self, Hasher) -> Unit
+pub fn FloatingActionButton::height(Self) -> Int32
+pub fn FloatingActionButton::hide(Self) -> Unit
+pub fn FloatingActionButton::hide_motion_spec(Self) -> @ComGoogleAndroidMaterialAnimation.MotionSpec?
+pub fn[T : IsFloatingActionButton_OnVisibilityChangedListener] FloatingActionButton::hide_on_visibility_changed_listener(Self, T?) -> Unit
+pub fn FloatingActionButton::horizontal_fading_edge_length(Self) -> Int32
+pub fn FloatingActionButton::horizontal_scrollbar_height(Self) -> Int32
+pub fn FloatingActionButton::horizontal_scrollbar_thumb_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn FloatingActionButton::horizontal_scrollbar_track_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn FloatingActionButton::id(Self) -> Int32
+pub fn FloatingActionButton::image_alpha(Self) -> Int32
+pub fn FloatingActionButton::image_matrix(Self) -> @AndroidGraphics.Matrix?
+pub fn FloatingActionButton::image_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn FloatingActionButton::image_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn FloatingActionButton::image_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn FloatingActionButton::important_for_accessibility(Self) -> Int32
+pub fn FloatingActionButton::important_for_autofill(Self) -> Int32
+pub fn FloatingActionButton::important_for_content_capture(Self) -> Int32 raise @JniRuntime.JniError
+pub fn FloatingActionButton::invalidate(Self) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] FloatingActionButton::invalidate_drawable(Self, T) -> Unit
+pub fn FloatingActionButton::invalidate_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn FloatingActionButton::invalidate_outline(Self) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] FloatingActionButton::invalidate_rect(Self, T) -> Unit
+pub fn FloatingActionButton::is_accessibility_data_sensitive(Self) -> Bool raise @JniRuntime.JniError
+pub fn FloatingActionButton::is_accessibility_focused(Self) -> Bool
+pub fn FloatingActionButton::is_accessibility_heading(Self) -> Bool raise @JniRuntime.JniError
+pub fn FloatingActionButton::is_activated(Self) -> Bool
+pub fn FloatingActionButton::is_attached_to_window(Self) -> Bool
+pub fn FloatingActionButton::is_auto_handwriting_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn FloatingActionButton::is_clickable(Self) -> Bool
+pub fn FloatingActionButton::is_content_sensitive(Self) -> Bool raise @JniRuntime.JniError
+pub fn FloatingActionButton::is_context_clickable(Self) -> Bool
+pub fn FloatingActionButton::is_credential(Self) -> Bool raise @JniRuntime.JniError
+pub fn FloatingActionButton::is_dirty(Self) -> Bool
+pub fn FloatingActionButton::is_drawing_cache_enabled(Self) -> Bool
+pub fn FloatingActionButton::is_duplicate_parent_state_enabled(Self) -> Bool
+pub fn FloatingActionButton::is_enabled(Self) -> Bool
+pub fn FloatingActionButton::is_expanded(Self) -> Bool
+pub fn FloatingActionButton::is_focusable(Self) -> Bool
+pub fn FloatingActionButton::is_focusable_in_touch_mode(Self) -> Bool
+pub fn FloatingActionButton::is_focused(Self) -> Bool
+pub fn FloatingActionButton::is_focused_by_default(Self) -> Bool
+pub fn FloatingActionButton::is_force_dark_allowed(Self) -> Bool raise @JniRuntime.JniError
+pub fn FloatingActionButton::is_handwriting_delegate(Self) -> Bool raise @JniRuntime.JniError
+pub fn FloatingActionButton::is_haptic_feedback_enabled(Self) -> Bool
+pub fn FloatingActionButton::is_hardware_accelerated(Self) -> Bool
+pub fn FloatingActionButton::is_horizontal_fading_edge_enabled(Self) -> Bool
+pub fn FloatingActionButton::is_horizontal_scroll_bar_enabled(Self) -> Bool
+pub fn FloatingActionButton::is_hovered(Self) -> Bool
+pub fn FloatingActionButton::is_important_for_accessibility(Self) -> Bool
+pub fn FloatingActionButton::is_important_for_autofill(Self) -> Bool
+pub fn FloatingActionButton::is_important_for_content_capture(Self) -> Bool raise @JniRuntime.JniError
+pub fn FloatingActionButton::is_in_edit_mode(Self) -> Bool
+pub fn FloatingActionButton::is_in_layout(Self) -> Bool
+pub fn FloatingActionButton::is_in_touch_mode(Self) -> Bool
+pub fn FloatingActionButton::is_keyboard_navigation_cluster(Self) -> Bool
+pub fn FloatingActionButton::is_laid_out(Self) -> Bool
+pub fn FloatingActionButton::is_layout_direction_resolved(Self) -> Bool
+pub fn FloatingActionButton::is_layout_requested(Self) -> Bool
+pub fn FloatingActionButton::is_long_clickable(Self) -> Bool
+pub fn FloatingActionButton::is_nested_scrolling_enabled(Self) -> Bool
+pub fn FloatingActionButton::is_opaque(Self) -> Bool
+pub fn FloatingActionButton::is_or_will_be_hidden(Self) -> Bool
+pub fn FloatingActionButton::is_or_will_be_shown(Self) -> Bool
+pub fn FloatingActionButton::is_padding_offset_required(Self) -> Bool
+pub fn FloatingActionButton::is_padding_relative(Self) -> Bool
+pub fn FloatingActionButton::is_pivot_set(Self) -> Bool raise @JniRuntime.JniError
+pub fn FloatingActionButton::is_prefer_keep_clear(Self) -> Bool raise @JniRuntime.JniError
+pub fn FloatingActionButton::is_pressed(Self) -> Bool
+pub fn FloatingActionButton::is_save_enabled(Self) -> Bool
+pub fn FloatingActionButton::is_save_from_parent_enabled(Self) -> Bool
+pub fn FloatingActionButton::is_screen_reader_focusable(Self) -> Bool raise @JniRuntime.JniError
+pub fn FloatingActionButton::is_scroll_container(Self) -> Bool
+pub fn FloatingActionButton::is_scrollbar_fading_enabled(Self) -> Bool
+pub fn FloatingActionButton::is_selected(Self) -> Bool
+pub fn FloatingActionButton::is_showing_layout_bounds(Self) -> Bool raise @JniRuntime.JniError
+pub fn FloatingActionButton::is_shown(Self) -> Bool
+pub fn FloatingActionButton::is_sound_effects_enabled(Self) -> Bool
+pub fn FloatingActionButton::is_temporarily_detached(Self) -> Bool
+pub fn FloatingActionButton::is_text_alignment_resolved(Self) -> Bool
+pub fn FloatingActionButton::is_text_direction_resolved(Self) -> Bool
+pub fn FloatingActionButton::is_vertical_fading_edge_enabled(Self) -> Bool
+pub fn FloatingActionButton::is_vertical_scroll_bar_enabled(Self) -> Bool
+pub fn FloatingActionButton::is_visible_to_user_for_autofill(Self, Int32) -> Bool raise @JniRuntime.JniError
+pub fn FloatingActionButton::jump_drawables_to_current_state(Self) -> Unit
+pub fn FloatingActionButton::keep_screen_on(Self) -> Bool
+pub fn FloatingActionButton::key_dispatcher_state(Self) -> @AndroidView.KeyEvent_DispatcherState?
+pub fn[T : @AndroidView.IsView] FloatingActionButton::keyboard_navigation_cluster_search(Self, T, Int32) -> @AndroidView.View?
+pub fn FloatingActionButton::label_for(Self) -> Int32
+pub fn FloatingActionButton::layer_type(Self) -> Int32
+pub fn FloatingActionButton::layout(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn FloatingActionButton::layout_direction(Self) -> Int32
+pub fn FloatingActionButton::layout_params(Self) -> @AndroidView.ViewGroup_LayoutParams?
+pub fn FloatingActionButton::left(Self) -> Int32
+pub fn FloatingActionButton::left_fading_edge_strength(Self) -> Float
+pub fn FloatingActionButton::left_padding_offset(Self) -> Int32
+pub fn FloatingActionButton::matrix(Self) -> @AndroidGraphics.Matrix?
+pub fn FloatingActionButton::max_height(Self) -> Int32
+pub fn FloatingActionButton::max_width(Self) -> Int32
+pub fn FloatingActionButton::measure(Self, Int32, Int32) -> Unit
+pub fn FloatingActionButton::measured_height(Self) -> Int32
+pub fn FloatingActionButton::measured_height_and_state(Self) -> Int32
+pub fn FloatingActionButton::measured_state(Self) -> Int32
+pub fn FloatingActionButton::measured_width(Self) -> Int32
+pub fn FloatingActionButton::measured_width_and_state(Self) -> Int32
+pub fn FloatingActionButton::minimum_height(Self) -> Int32
+pub fn FloatingActionButton::minimum_width(Self) -> Int32
+pub fn[T : @AndroidContent.IsContext] FloatingActionButton::new(T) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] FloatingActionButton::new_attribute_set(T0, T1?) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] FloatingActionButton::new_attribute_set_int(T0, T1?, Int32) -> Self
+pub fn FloatingActionButton::next_cluster_forward_id(Self) -> Int32
+pub fn FloatingActionButton::next_focus_down_id(Self) -> Int32
+pub fn FloatingActionButton::next_focus_forward_id(Self) -> Int32
+pub fn FloatingActionButton::next_focus_left_id(Self) -> Int32
+pub fn FloatingActionButton::next_focus_right_id(Self) -> Int32
+pub fn FloatingActionButton::next_focus_up_id(Self) -> Int32
+pub fn FloatingActionButton::not_equal(Self, Self) -> Bool
+pub fn FloatingActionButton::offset_left_and_right(Self, Int32) -> Unit
+pub fn FloatingActionButton::offset_top_and_bottom(Self, Int32) -> Unit
+pub fn FloatingActionButton::on_animation_end(Self) -> Unit
+pub fn FloatingActionButton::on_animation_start(Self) -> Unit
+pub fn[T : @AndroidView.IsWindowInsets] FloatingActionButton::on_apply_window_insets(Self, T) -> @AndroidView.WindowInsets?
+pub fn FloatingActionButton::on_attached_to_window(Self) -> Unit
+pub fn FloatingActionButton::on_cancel_pending_input_events(Self) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] FloatingActionButton::on_captured_pointer_event(Self, T) -> Bool
+pub fn FloatingActionButton::on_check_is_text_editor(Self) -> Bool
+pub fn[T : @AndroidContentRes.IsConfiguration] FloatingActionButton::on_configuration_changed(Self, T) -> Unit
+pub fn[T : @AndroidView.IsContextMenu] FloatingActionButton::on_create_context_menu(Self, T) -> Unit
+pub fn FloatingActionButton::on_create_drawable_state(Self, Int32) -> @JniRuntime.JIntArray?
+pub fn[T : @JavaUtilFunction.IsConsumer] FloatingActionButton::on_create_view_translation_request(Self, @JniRuntime.JIntArray, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtilFunction.IsConsumer] FloatingActionButton::on_create_virtual_view_translation_requests(Self, @JniRuntime.JLongArray, @JniRuntime.JIntArray, T) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::on_detached_from_window(Self) -> Unit
+pub fn FloatingActionButton::on_display_hint(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsDragEvent] FloatingActionButton::on_drag_event(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsCanvas] FloatingActionButton::on_draw(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] FloatingActionButton::on_draw_foreground(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] FloatingActionButton::on_draw_scroll_bars(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] FloatingActionButton::on_filter_touch_event_for_security(Self, T) -> Bool
+pub fn FloatingActionButton::on_finish_inflate(Self) -> Unit
+pub fn FloatingActionButton::on_finish_temporary_detach(Self) -> Unit
+pub fn FloatingActionButton::on_focus_change_listener(Self) -> @AndroidView.View_OnFocusChangeListener?
+pub fn[T : @AndroidGraphics.IsRect] FloatingActionButton::on_focus_changed(Self, Bool, Int32, T?) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] FloatingActionButton::on_generic_motion_event(Self, T) -> Bool
+pub fn FloatingActionButton::on_hover_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] FloatingActionButton::on_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] FloatingActionButton::on_key_down(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] FloatingActionButton::on_key_long_press(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] FloatingActionButton::on_key_multiple(Self, Int32, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] FloatingActionButton::on_key_pre_ime(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] FloatingActionButton::on_key_shortcut(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] FloatingActionButton::on_key_up(Self, Int32, T) -> Bool
+pub fn FloatingActionButton::on_layout(Self, Bool, Int32, Int32, Int32, Int32) -> Unit
+pub fn FloatingActionButton::on_measure(Self, Int32, Int32) -> Unit
+pub fn FloatingActionButton::on_over_scrolled(Self, Int32, Int32, Bool, Bool) -> Unit
+pub fn FloatingActionButton::on_pointer_capture_change(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] FloatingActionButton::on_provide_autofill_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] FloatingActionButton::on_provide_autofill_virtual_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] FloatingActionButton::on_provide_content_capture_structure(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsViewStructure] FloatingActionButton::on_provide_structure(Self, T) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] FloatingActionButton::on_provide_virtual_structure(Self, T) -> Unit
+pub fn[T : @AndroidView.IsContentInfo] FloatingActionButton::on_receive_content(Self, T) -> @AndroidView.ContentInfo? raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsMotionEvent] FloatingActionButton::on_resolve_pointer_icon(Self, T, Int32) -> @AndroidView.PointerIcon?
+pub fn[T : @AndroidOs.IsParcelable] FloatingActionButton::on_restore_instance_state(Self, T) -> Unit
+pub fn FloatingActionButton::on_rtl_properties_changed(Self, Int32) -> Unit
+pub fn FloatingActionButton::on_save_instance_state(Self) -> @AndroidOs.Parcelable?
+pub fn FloatingActionButton::on_screen_state_changed(Self, Int32) -> Unit
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint, T2 : @JavaUtilFunction.IsConsumer] FloatingActionButton::on_scroll_capture_search(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::on_scroll_changed(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn FloatingActionButton::on_set_alpha(Self, Int32) -> Bool
+pub fn FloatingActionButton::on_size_changed(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn FloatingActionButton::on_start_temporary_detach(Self) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] FloatingActionButton::on_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] FloatingActionButton::on_trackball_event(Self, T) -> Bool
+pub fn[T : @AndroidViewTranslation.IsViewTranslationResponse] FloatingActionButton::on_view_translation_response(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsLongSparseArray] FloatingActionButton::on_virtual_view_translation_responses(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::on_visibility_aggregated(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsView] FloatingActionButton::on_visibility_changed(Self, T, Int32) -> Unit
+pub fn FloatingActionButton::on_window_focus_changed(Self, Bool) -> Unit
+pub fn FloatingActionButton::on_window_system_ui_visibility_changed(Self, Int32) -> Unit
+pub fn FloatingActionButton::on_window_visibility_changed(Self, Int32) -> Unit
+pub fn FloatingActionButton::outline_ambient_shadow_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn FloatingActionButton::outline_provider(Self) -> @AndroidView.ViewOutlineProvider?
+pub fn FloatingActionButton::outline_spot_shadow_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn FloatingActionButton::output(Self, &Logger) -> Unit
+pub fn FloatingActionButton::over_scroll_by(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bool) -> Bool
+pub fn FloatingActionButton::over_scroll_mode(Self) -> Int32
+pub fn FloatingActionButton::overlay(Self) -> @AndroidView.ViewOverlay?
+pub fn FloatingActionButton::padding_bottom(Self) -> Int32
+pub fn FloatingActionButton::padding_end(Self) -> Int32
+pub fn FloatingActionButton::padding_left(Self) -> Int32
+pub fn FloatingActionButton::padding_right(Self) -> Int32
+pub fn FloatingActionButton::padding_start(Self) -> Int32
+pub fn FloatingActionButton::padding_top(Self) -> Int32
+pub fn FloatingActionButton::parent(Self) -> @AndroidView.ViewParent?
+pub fn FloatingActionButton::parent_for_accessibility(Self) -> @AndroidView.ViewParent?
+pub fn FloatingActionButton::pending_credential_callback(Self) -> @AndroidOs.OutcomeReceiver[@AndroidCredentials.GetCredentialResponse, @AndroidCredentials.GetCredentialException]? raise @JniRuntime.JniError
+pub fn FloatingActionButton::pending_credential_request(Self) -> @AndroidCredentials.GetCredentialRequest? raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] FloatingActionButton::perform_accessibility_action(Self, Int32, T?) -> Bool
+pub fn FloatingActionButton::perform_click(Self) -> Bool
+pub fn FloatingActionButton::perform_context_click(Self) -> Bool
+pub fn FloatingActionButton::perform_context_click_float_float(Self, Float, Float) -> Bool
+pub fn FloatingActionButton::perform_haptic_feedback(Self, Int32) -> Bool
+pub fn FloatingActionButton::perform_haptic_feedback_int(Self, Int32, Int32) -> Bool
+pub fn FloatingActionButton::perform_long_click(Self) -> Bool
+pub fn FloatingActionButton::perform_long_click_float_float(Self, Float, Float) -> Bool
+pub fn[T : @AndroidView.IsContentInfo] FloatingActionButton::perform_receive_content(Self, T) -> @AndroidView.ContentInfo? raise @JniRuntime.JniError
+pub fn FloatingActionButton::pivot_x(Self) -> Float
+pub fn FloatingActionButton::pivot_y(Self) -> Float
+pub fn FloatingActionButton::play_sound_effect(Self, Int32) -> Unit
+pub fn FloatingActionButton::pointer_icon(Self) -> @AndroidView.PointerIcon?
+pub fn[T : @JavaLang.IsRunnable] FloatingActionButton::post(Self, T) -> Bool
+pub fn[T : @JavaLang.IsRunnable] FloatingActionButton::post_delayed(Self, T, Int64) -> Bool
+pub fn FloatingActionButton::post_invalidate(Self) -> Unit
+pub fn FloatingActionButton::post_invalidate_delayed(Self, Int64) -> Unit
+pub fn FloatingActionButton::post_invalidate_delayed_int_int_int_int(Self, Int64, Int32, Int32, Int32, Int32) -> Unit
+pub fn FloatingActionButton::post_invalidate_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn FloatingActionButton::post_invalidate_on_animation(Self) -> Unit
+pub fn FloatingActionButton::post_invalidate_on_animation_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T : @JavaLang.IsRunnable] FloatingActionButton::post_on_animation(Self, T) -> Unit
+pub fn[T : @JavaLang.IsRunnable] FloatingActionButton::post_on_animation_delayed(Self, T, Int64) -> Unit
+pub fn FloatingActionButton::prefer_keep_clear_rects(Self) -> @JavaUtil.List[@AndroidGraphics.Rect] raise @JniRuntime.JniError
+pub fn FloatingActionButton::receive_content_mime_types(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]? raise @JniRuntime.JniError
+pub fn FloatingActionButton::refresh_drawable_state(Self) -> Unit
+pub fn FloatingActionButton::release_pointer_capture(Self) -> Unit
+pub fn[T : @JavaLang.IsRunnable] FloatingActionButton::remove_callbacks(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView_OnAttachStateChangeListener] FloatingActionButton::remove_on_attach_state_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidAnimation.IsAnimator_AnimatorListener] FloatingActionButton::remove_on_hide_animation_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLayoutChangeListener] FloatingActionButton::remove_on_layout_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidAnimation.IsAnimator_AnimatorListener] FloatingActionButton::remove_on_show_animation_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnUnhandledKeyEventListener] FloatingActionButton::remove_on_unhandled_key_event_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @ComGoogleAndroidMaterialAnimation.IsTransformationCallback] FloatingActionButton::remove_transformation_callback(Self, T) -> Unit
+pub fn FloatingActionButton::request_apply_insets(Self) -> Unit
+pub fn FloatingActionButton::request_fit_system_windows(Self) -> Unit
+pub fn FloatingActionButton::request_focus(Self) -> Bool
+pub fn FloatingActionButton::request_focus_from_touch(Self) -> Bool
+pub fn FloatingActionButton::request_focus_int(Self, Int32) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] FloatingActionButton::request_focus_int_rect(Self, Int32, T) -> Bool
+pub fn FloatingActionButton::request_layout(Self) -> Unit
+pub fn FloatingActionButton::request_pointer_capture(Self) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] FloatingActionButton::request_rectangle_on_screen(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] FloatingActionButton::request_rectangle_on_screen_bool(Self, T, Bool) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] FloatingActionButton::request_unbuffered_dispatch(Self, T) -> Unit
+pub fn FloatingActionButton::request_unbuffered_dispatch_int(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::requested_frame_rate(Self) -> Float raise @JniRuntime.JniError
+pub fn FloatingActionButton::require_view_by_id(Self, Int32) -> @AndroidView.View raise @JniRuntime.JniError
+pub fn FloatingActionButton::reset_pivot(Self) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::resources(Self) -> @AndroidContentRes.Resources
+pub fn FloatingActionButton::restore_default_focus(Self) -> Bool
+pub fn[T : @AndroidUtil.IsSparseArray] FloatingActionButton::restore_hierarchy_state(Self, T) -> Unit
+pub fn FloatingActionButton::reveal_on_focus_hint(Self) -> Bool
+pub fn FloatingActionButton::right(Self) -> Int32
+pub fn FloatingActionButton::right_fading_edge_strength(Self) -> Float
+pub fn FloatingActionButton::right_padding_offset(Self) -> Int32
+pub fn FloatingActionButton::ripple_color(Self) -> Int32
+pub fn FloatingActionButton::ripple_color_state_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn FloatingActionButton::root_surface_control(Self) -> @AndroidView.AttachedSurfaceControl? raise @JniRuntime.JniError
+pub fn FloatingActionButton::root_view(Self) -> @AndroidView.View?
+pub fn FloatingActionButton::root_window_insets(Self) -> @AndroidView.WindowInsets?
+pub fn FloatingActionButton::rotation(Self) -> Float
+pub fn FloatingActionButton::rotation_x(Self) -> Float
+pub fn FloatingActionButton::rotation_y(Self) -> Float
+pub fn[T0 : @AndroidContent.IsContext, T2 : @AndroidUtil.IsAttributeSet, T3 : @AndroidContentRes.IsTypedArray] FloatingActionButton::save_attribute_data_for_styleable(Self, T0, @JniRuntime.JIntArray, T2?, T3, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsSparseArray] FloatingActionButton::save_hierarchy_state(Self, T) -> Unit
+pub fn FloatingActionButton::scale_type(Self) -> @AndroidWidget.ImageView_ScaleType?
+pub fn FloatingActionButton::scale_x(Self) -> Float
+pub fn FloatingActionButton::scale_y(Self) -> Float
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @JavaLang.IsRunnable] FloatingActionButton::schedule_drawable(Self, T0, T1, Int64) -> Unit
+pub fn FloatingActionButton::scroll_bar_default_delay_before_fade(Self) -> Int32
+pub fn FloatingActionButton::scroll_bar_fade_duration(Self) -> Int32
+pub fn FloatingActionButton::scroll_bar_size(Self) -> Int32
+pub fn FloatingActionButton::scroll_bar_style(Self) -> Int32
+pub fn FloatingActionButton::scroll_by(Self, Int32, Int32) -> Unit
+pub fn FloatingActionButton::scroll_capture_hint(Self) -> Int32 raise @JniRuntime.JniError
+pub fn FloatingActionButton::scroll_indicators(Self) -> Int32
+pub fn FloatingActionButton::scroll_to(Self, Int32, Int32) -> Unit
+pub fn FloatingActionButton::scroll_x(Self) -> Int32
+pub fn FloatingActionButton::scroll_y(Self) -> Int32
+pub fn FloatingActionButton::send_accessibility_event(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_accessibility_data_sensitive(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView_AccessibilityDelegate] FloatingActionButton::set_accessibility_delegate(Self, T?) -> Unit
+pub fn FloatingActionButton::set_accessibility_heading(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_accessibility_live_region(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] FloatingActionButton::set_accessibility_pane_title(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_accessibility_traversal_after(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_accessibility_traversal_before(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_activated(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_adjust_view_bounds(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_allow_click_when_disabled(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_allowed_handwriting_delegate_package(Self, String?) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_allowed_handwriting_delegator_package(Self, String?) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_alpha(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsMatrix] FloatingActionButton::set_animation_matrix(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_auto_handwriting_enabled(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_autofill_hints(Self, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit
+pub fn[T : @AndroidViewAutofill.IsAutofillId] FloatingActionButton::set_autofill_id(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] FloatingActionButton::set_background(Self, T) -> Unit
+pub fn FloatingActionButton::set_background_color(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] FloatingActionButton::set_background_drawable(Self, T) -> Unit
+pub fn FloatingActionButton::set_background_resource(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] FloatingActionButton::set_background_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] FloatingActionButton::set_background_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] FloatingActionButton::set_background_tint_mode(Self, T?) -> Unit
+pub fn FloatingActionButton::set_baseline(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_baseline_align_bottom(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_bottom(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_camera_distance(Self, Float) -> Unit
+pub fn FloatingActionButton::set_clickable(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] FloatingActionButton::set_clip_bounds(Self, T) -> Unit
+pub fn FloatingActionButton::set_clip_to_outline(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsColorFilter] FloatingActionButton::set_color_filter(Self, T) -> Unit
+pub fn FloatingActionButton::set_color_filter_int(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] FloatingActionButton::set_color_filter_int_mode(Self, Int32, T) -> Unit
+pub fn FloatingActionButton::set_compat_elevation(Self, Float) -> Unit
+pub fn FloatingActionButton::set_compat_elevation_resource(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_compat_hovered_focused_translation_z(Self, Float) -> Unit
+pub fn FloatingActionButton::set_compat_hovered_focused_translation_z_resource(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_compat_pressed_translation_z(Self, Float) -> Unit
+pub fn FloatingActionButton::set_compat_pressed_translation_z_resource(Self, Int32) -> Unit
+pub fn[T : @AndroidViewContentcapture.IsContentCaptureSession] FloatingActionButton::set_content_capture_session(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaLang.ToCharSequence] FloatingActionButton::set_content_description(Self, T) -> Unit
+pub fn FloatingActionButton::set_content_sensitivity(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_context_clickable(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_crop_to_padding(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_custom_size(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_default_focus_highlight_enabled(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_drawing_cache_background_color(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_drawing_cache_enabled(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_drawing_cache_quality(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_duplicate_parent_state_enabled(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_elevation(Self, Float) -> Unit
+pub fn FloatingActionButton::set_enabled(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_ensure_min_touch_target_size(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_expanded(Self, Bool) -> Bool
+pub fn FloatingActionButton::set_expanded_component_id_hint(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_fading_edge_length(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_filter_touches_when_obscured(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_fits_system_windows(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_focusable(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_focusable_in_touch_mode(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_focusable_int(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_focused_by_default(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_force_dark_allowed(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] FloatingActionButton::set_foreground(Self, T) -> Unit
+pub fn FloatingActionButton::set_foreground_gravity(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] FloatingActionButton::set_foreground_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] FloatingActionButton::set_foreground_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] FloatingActionButton::set_foreground_tint_mode(Self, T?) -> Unit
+pub fn FloatingActionButton::set_frame(Self, Int32, Int32, Int32, Int32) -> Bool
+pub fn FloatingActionButton::set_frame_content_velocity(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_handwriting_bounds_offsets(Self, Float, Float, Float, Float) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_handwriting_delegate_flags(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsRunnable] FloatingActionButton::set_handwriting_delegator_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_haptic_feedback_enabled(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_has_transient_state(Self, Bool) -> Unit
+pub fn[T : @ComGoogleAndroidMaterialAnimation.IsMotionSpec] FloatingActionButton::set_hide_motion_spec(Self, T?) -> Unit
+pub fn FloatingActionButton::set_hide_motion_spec_resource(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_horizontal_fading_edge_enabled(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_horizontal_scroll_bar_enabled(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] FloatingActionButton::set_horizontal_scrollbar_thumb_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] FloatingActionButton::set_horizontal_scrollbar_track_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_hovered(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_id(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_image_alpha(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBitmap] FloatingActionButton::set_image_bitmap(Self, T) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] FloatingActionButton::set_image_drawable(Self, T?) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsIcon] FloatingActionButton::set_image_icon(Self, T?) -> Unit
+pub fn FloatingActionButton::set_image_level(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsMatrix] FloatingActionButton::set_image_matrix(Self, T) -> Unit
+pub fn FloatingActionButton::set_image_resource(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_image_state(Self, @JniRuntime.JIntArray, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] FloatingActionButton::set_image_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] FloatingActionButton::set_image_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] FloatingActionButton::set_image_tint_mode(Self, T?) -> Unit
+pub fn[T : @AndroidNet.IsUri] FloatingActionButton::set_image_uri(Self, T?) -> Unit
+pub fn FloatingActionButton::set_important_for_accessibility(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_important_for_autofill(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_important_for_content_capture(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_is_credential(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_is_handwriting_delegate(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_keep_screen_on(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_keyboard_navigation_cluster(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_label_for(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint] FloatingActionButton::set_layer_paint(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint] FloatingActionButton::set_layer_type(Self, Int32, T?) -> Unit
+pub fn FloatingActionButton::set_layout_direction(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewGroup_LayoutParams] FloatingActionButton::set_layout_params(Self, T) -> Unit
+pub fn FloatingActionButton::set_left(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_left_top_right_bottom(Self, Int32, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_long_clickable(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_max_height(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_max_image_size(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_max_width(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_measured_dimension(Self, Int32, Int32) -> Unit
+pub fn FloatingActionButton::set_minimum_height(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_minimum_width(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_nested_scrolling_enabled(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_next_cluster_forward_id(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_next_focus_down_id(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_next_focus_forward_id(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_next_focus_left_id(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_next_focus_right_id(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_next_focus_up_id(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsView_OnApplyWindowInsetsListener] FloatingActionButton::set_on_apply_window_insets_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnCapturedPointerListener] FloatingActionButton::set_on_captured_pointer_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnClickListener] FloatingActionButton::set_on_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsView_OnContextClickListener] FloatingActionButton::set_on_context_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsView_OnCreateContextMenuListener] FloatingActionButton::set_on_create_context_menu_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnDragListener] FloatingActionButton::set_on_drag_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnFocusChangeListener] FloatingActionButton::set_on_focus_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnGenericMotionListener] FloatingActionButton::set_on_generic_motion_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnHoverListener] FloatingActionButton::set_on_hover_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnKeyListener] FloatingActionButton::set_on_key_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLongClickListener] FloatingActionButton::set_on_long_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsOnReceiveContentListener] FloatingActionButton::set_on_receive_content_listener(Self, @JniRuntime.JObjectArray[@JavaLang.JString]?, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView_OnScrollChangeListener] FloatingActionButton::set_on_scroll_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnSystemUiVisibilityChangeListener] FloatingActionButton::set_on_system_ui_visibility_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnTouchListener] FloatingActionButton::set_on_touch_listener(Self, T) -> Unit
+pub fn FloatingActionButton::set_outline_ambient_shadow_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsViewOutlineProvider] FloatingActionButton::set_outline_provider(Self, T) -> Unit
+pub fn FloatingActionButton::set_outline_spot_shadow_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_over_scroll_mode(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_padding(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn FloatingActionButton::set_padding_relative(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidCredentials.IsGetCredentialRequest, T1 : @AndroidOs.IsOutcomeReceiver] FloatingActionButton::set_pending_credential_request(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_pivot_x(Self, Float) -> Unit
+pub fn FloatingActionButton::set_pivot_y(Self, Float) -> Unit
+pub fn[T : @AndroidView.IsPointerIcon] FloatingActionButton::set_pointer_icon(Self, T) -> Unit
+pub fn FloatingActionButton::set_prefer_keep_clear(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsList] FloatingActionButton::set_prefer_keep_clear_rects(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_pressed(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsRenderEffect] FloatingActionButton::set_render_effect(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_requested_frame_rate(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_reveal_on_focus_hint(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_right(Self, Int32) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] FloatingActionButton::set_ripple_color(Self, T?) -> Unit
+pub fn FloatingActionButton::set_ripple_color_int(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_rotation(Self, Float) -> Unit
+pub fn FloatingActionButton::set_rotation_x(Self, Float) -> Unit
+pub fn FloatingActionButton::set_rotation_y(Self, Float) -> Unit
+pub fn FloatingActionButton::set_save_enabled(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_save_from_parent_enabled(Self, Bool) -> Unit
+pub fn[T : @AndroidWidget.IsImageView_ScaleType] FloatingActionButton::set_scale_type(Self, T) -> Unit
+pub fn FloatingActionButton::set_scale_x(Self, Float) -> Unit
+pub fn FloatingActionButton::set_scale_y(Self, Float) -> Unit
+pub fn FloatingActionButton::set_screen_reader_focusable(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_scroll_bar_default_delay_before_fade(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_scroll_bar_fade_duration(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_scroll_bar_size(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_scroll_bar_style(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsScrollCaptureCallback] FloatingActionButton::set_scroll_capture_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_scroll_capture_hint(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_scroll_container(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_scroll_indicators(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_scroll_indicators_int(Self, Int32, Int32) -> Unit
+pub fn FloatingActionButton::set_scroll_x(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_scroll_y(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_scrollbar_fading_enabled(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_selected(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_shadow_padding_enabled(Self, Bool) -> Unit
+pub fn[T : @ComGoogleAndroidMaterialShape.IsShapeAppearanceModel] FloatingActionButton::set_shape_appearance_model(Self, T) -> Unit
+pub fn[T : @ComGoogleAndroidMaterialAnimation.IsMotionSpec] FloatingActionButton::set_show_motion_spec(Self, T?) -> Unit
+pub fn FloatingActionButton::set_show_motion_spec_resource(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_size(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_sound_effects_enabled(Self, Bool) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] FloatingActionButton::set_state_description(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] FloatingActionButton::set_support_background_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] FloatingActionButton::set_support_background_tint_mode(Self, T?) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] FloatingActionButton::set_support_image_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] FloatingActionButton::set_support_image_tint_mode(Self, T?) -> Unit
+pub fn[T : @JavaUtil.IsList] FloatingActionButton::set_system_gesture_exclusion_rects(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_system_ui_visibility(Self, Int32) -> Unit
+pub fn[T : @JavaLang.IsObject] FloatingActionButton::set_tag(Self, T) -> Unit
+pub fn[T : @JavaLang.IsObject] FloatingActionButton::set_tag_int_object(Self, Int32, T) -> Unit
+pub fn FloatingActionButton::set_text_alignment(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_text_direction(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] FloatingActionButton::set_tooltip_text(Self, T) -> Unit
+pub fn FloatingActionButton::set_top(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsTouchDelegate] FloatingActionButton::set_touch_delegate(Self, T) -> Unit
+pub fn FloatingActionButton::set_transition_alpha(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_transition_name(Self, String) -> Unit
+pub fn FloatingActionButton::set_transition_visibility(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_translation_x(Self, Float) -> Unit
+pub fn FloatingActionButton::set_translation_y(Self, Float) -> Unit
+pub fn FloatingActionButton::set_translation_z(Self, Float) -> Unit
+pub fn FloatingActionButton::set_use_compat_padding(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_vertical_fading_edge_enabled(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_vertical_scroll_bar_enabled(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_vertical_scrollbar_position(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] FloatingActionButton::set_vertical_scrollbar_thumb_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] FloatingActionButton::set_vertical_scrollbar_track_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidViewTranslation.IsViewTranslationCallback] FloatingActionButton::set_view_translation_callback(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_visibility(Self, Int32) -> Unit
+pub fn FloatingActionButton::set_will_not_cache_drawing(Self, Bool) -> Unit
+pub fn FloatingActionButton::set_will_not_draw(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsWindowInsetsAnimation_Callback] FloatingActionButton::set_window_insets_animation_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::set_x(Self, Float) -> Unit
+pub fn FloatingActionButton::set_y(Self, Float) -> Unit
+pub fn FloatingActionButton::set_z(Self, Float) -> Unit
+pub fn FloatingActionButton::shape_appearance_model(Self) -> @ComGoogleAndroidMaterialShape.ShapeAppearanceModel
+pub fn FloatingActionButton::should_ensure_min_touch_target_size(Self) -> Bool
+pub fn FloatingActionButton::show(Self) -> Unit
+pub fn FloatingActionButton::show_context_menu(Self) -> Bool
+pub fn FloatingActionButton::show_context_menu_float_float(Self, Float, Float) -> Bool
+pub fn FloatingActionButton::show_motion_spec(Self) -> @ComGoogleAndroidMaterialAnimation.MotionSpec?
+pub fn[T : IsFloatingActionButton_OnVisibilityChangedListener] FloatingActionButton::show_on_visibility_changed_listener(Self, T?) -> Unit
+pub fn FloatingActionButton::size(Self) -> Int32
+pub fn FloatingActionButton::solid_color(Self) -> Int32
+pub fn FloatingActionButton::source_layout_res_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsActionMode_Callback] FloatingActionButton::start_action_mode(Self, T) -> @AndroidView.ActionMode?
+pub fn[T : @AndroidView.IsActionMode_Callback] FloatingActionButton::start_action_mode_int(Self, T, Int32) -> @AndroidView.ActionMode?
+pub fn[T0 : @AndroidContent.IsClipData, T1 : @AndroidView.IsView_DragShadowBuilder, T2 : @JavaLang.IsObject] FloatingActionButton::start_drag(Self, T0, T1, T2, Int32) -> Bool
+pub fn[T0 : @AndroidContent.IsClipData, T1 : @AndroidView.IsView_DragShadowBuilder, T2 : @JavaLang.IsObject] FloatingActionButton::start_drag_and_drop(Self, T0, T1, T2, Int32) -> Bool
+pub fn FloatingActionButton::start_nested_scroll(Self, Int32) -> Bool
+pub fn FloatingActionButton::state_description(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn FloatingActionButton::static_class_name() -> Bytes?
+pub fn FloatingActionButton::stop_nested_scroll(Self) -> Unit
+pub fn FloatingActionButton::suggested_minimum_height(Self) -> Int32
+pub fn FloatingActionButton::suggested_minimum_width(Self) -> Int32
+pub fn FloatingActionButton::support_background_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn FloatingActionButton::support_background_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn FloatingActionButton::support_image_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn FloatingActionButton::support_image_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn FloatingActionButton::system_gesture_exclusion_rects(Self) -> @JavaUtil.List[@AndroidGraphics.Rect] raise @JniRuntime.JniError
+pub fn FloatingActionButton::system_ui_visibility(Self) -> Int32
+pub fn FloatingActionButton::tag(Self) -> @JavaLang.Object?
+pub fn FloatingActionButton::tap(Self, (Self) -> Unit) -> Self
+pub fn FloatingActionButton::text_alignment(Self) -> Int32
+pub fn FloatingActionButton::text_direction(Self) -> Int32
+pub fn FloatingActionButton::to_repr(Self) -> @debug.Repr
+pub fn FloatingActionButton::to_string(Self) -> String
+pub fn FloatingActionButton::to_string_(Self) -> String?
+pub fn FloatingActionButton::tooltip_text(Self) -> @JavaLang.CharSequence?
+pub fn FloatingActionButton::top(Self) -> Int32
+pub fn FloatingActionButton::top_fading_edge_strength(Self) -> Float
+pub fn FloatingActionButton::top_padding_offset(Self) -> Int32
+pub fn FloatingActionButton::touch_delegate(Self) -> @AndroidView.TouchDelegate?
+pub fn FloatingActionButton::touchables(Self) -> @JavaUtil.ArrayList[@AndroidView.View]?
+pub fn[T : @AndroidGraphics.IsMatrix] FloatingActionButton::transform_matrix_to_global(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsMatrix] FloatingActionButton::transform_matrix_to_local(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn FloatingActionButton::transition_alpha(Self) -> Float raise @JniRuntime.JniError
+pub fn FloatingActionButton::transition_name(Self) -> String?
+pub fn FloatingActionButton::translation_x(Self) -> Float
+pub fn FloatingActionButton::translation_y(Self) -> Float
+pub fn FloatingActionButton::translation_z(Self) -> Float
+pub fn FloatingActionButton::unique_drawing_id(Self) -> Int64 raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] FloatingActionButton::unschedule_drawable(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @JavaLang.IsRunnable] FloatingActionButton::unschedule_drawable_runnable(Self, T0, T1) -> Unit
+pub fn[T : @AndroidView.IsView_DragShadowBuilder] FloatingActionButton::update_drag_shadow(Self, T) -> Unit
+pub fn FloatingActionButton::use_compat_padding(Self) -> Bool
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] FloatingActionButton::verify_drawable(Self, T) -> Bool
+pub fn FloatingActionButton::vertical_fading_edge_length(Self) -> Int32
+pub fn FloatingActionButton::vertical_scrollbar_position(Self) -> Int32
+pub fn FloatingActionButton::vertical_scrollbar_thumb_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn FloatingActionButton::vertical_scrollbar_track_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn FloatingActionButton::vertical_scrollbar_width(Self) -> Int32
+pub fn FloatingActionButton::view_translation_response(Self) -> @AndroidViewTranslation.ViewTranslationResponse? raise @JniRuntime.JniError
+pub fn FloatingActionButton::view_tree_observer(Self) -> @AndroidView.ViewTreeObserver?
+pub fn FloatingActionButton::visibility(Self) -> Int32
+pub fn FloatingActionButton::width(Self) -> Int32
+pub fn FloatingActionButton::will_not_cache_drawing(Self) -> Bool
+pub fn FloatingActionButton::will_not_draw(Self) -> Bool
+pub fn FloatingActionButton::window_attach_count(Self) -> Int32
+pub fn FloatingActionButton::window_id(Self) -> @AndroidView.WindowId?
+pub fn FloatingActionButton::window_insets_controller(Self) -> @AndroidView.WindowInsetsController? raise @JniRuntime.JniError
+pub fn FloatingActionButton::window_system_ui_visibility(Self) -> Int32
+pub fn FloatingActionButton::window_token(Self) -> @AndroidOs.IBinder?
+pub fn FloatingActionButton::window_visibility(Self) -> Int32
+pub fn FloatingActionButton::x(Self) -> Float
+pub fn FloatingActionButton::y(Self) -> Float
+pub fn FloatingActionButton::z(Self) -> Float
+pub impl Eq for FloatingActionButton
+pub impl Hash for FloatingActionButton
+pub impl Show for FloatingActionButton
+pub impl @debug.Debug for FloatingActionButton
+pub impl @AndroidGraphicsDrawable.IsDrawable_Callback for FloatingActionButton
+pub impl @AndroidView.IsKeyEvent_Callback for FloatingActionButton
+pub impl @AndroidView.IsView for FloatingActionButton
+pub impl @AndroidViewAccessibility.IsAccessibilityEventSource for FloatingActionButton
+pub impl @AndroidWidget.IsImageButton for FloatingActionButton
+pub impl @AndroidWidget.IsImageView for FloatingActionButton
+pub impl @AndroidxCoordinatorlayoutWidget.IsCoordinatorLayout_AttachedBehavior for FloatingActionButton
+pub impl @AndroidxCoreView.IsTintableBackgroundView for FloatingActionButton
+pub impl @AndroidxCoreWidget.IsTintableImageSourceView for FloatingActionButton
+pub impl @ComGoogleAndroidMaterialExpandable.IsExpandableTransformationWidget for FloatingActionButton
+pub impl @ComGoogleAndroidMaterialExpandable.IsExpandableWidget for FloatingActionButton
+pub impl IsFloatingActionButton for FloatingActionButton
+pub impl @ComGoogleAndroidMaterialInternal.IsVisibilityAwareImageButton for FloatingActionButton
+pub impl @ComGoogleAndroidMaterialShape.IsShapeable for FloatingActionButton
+pub impl @JavaLang.IsObject for FloatingActionButton
+pub impl @JniRuntime.JavaObject for FloatingActionButton
+
+pub struct FloatingActionButton_BaseBehavior[T](@JniRuntime.JObject)
+pub fn[T] FloatingActionButton_BaseBehavior::as_coordinator_layout_behavior(Self[T]) -> @AndroidxCoordinatorlayoutWidget.CoordinatorLayout_Behavior[@JniRuntime.JObject]
+pub fn[T] FloatingActionButton_BaseBehavior::as_floating_action_button_base_behavior(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] FloatingActionButton_BaseBehavior::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] FloatingActionButton_BaseBehavior::as_object(Self[T]) -> @JavaLang.Object
+pub fn[W : @JniRuntime.JavaObject, T] FloatingActionButton_BaseBehavior::cast(W) -> Self[T]?
+pub fn[T] FloatingActionButton_BaseBehavior::equal(Self[T], Self[T]) -> Bool
+pub fn[T] FloatingActionButton_BaseBehavior::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T, T0 : @AndroidxCoordinatorlayoutWidget.IsCoordinatorLayout, T1 : IsFloatingActionButton, T2 : @AndroidGraphics.IsRect] FloatingActionButton_BaseBehavior::get_inset_dodge_rect(Self[T], T0, T1, T2) -> Bool
+pub fn[T] FloatingActionButton_BaseBehavior::hash(Self[T]) -> Int32
+pub fn[T] FloatingActionButton_BaseBehavior::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] FloatingActionButton_BaseBehavior::is_auto_hide_enabled(Self[T]) -> Bool
+pub fn[T] FloatingActionButton_BaseBehavior::new() -> Self[T]
+pub fn[T, T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] FloatingActionButton_BaseBehavior::new_context_attribute_set(T0, T1) -> Self[T]
+pub fn[T] FloatingActionButton_BaseBehavior::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T, W : @AndroidxCoordinatorlayoutWidget.IsCoordinatorLayout_LayoutParams] FloatingActionButton_BaseBehavior::on_attached_to_layout_params(Self[T], W) -> Unit
+pub fn[T, T0 : @AndroidxCoordinatorlayoutWidget.IsCoordinatorLayout, T1 : IsFloatingActionButton, T2 : @AndroidView.IsView] FloatingActionButton_BaseBehavior::on_dependent_view_changed(Self[T], T0, T1, T2) -> Bool
+pub fn[T, T0 : @AndroidxCoordinatorlayoutWidget.IsCoordinatorLayout, T1 : IsFloatingActionButton] FloatingActionButton_BaseBehavior::on_layout_child(Self[T], T0, T1, Int32) -> Bool
+pub fn[T] FloatingActionButton_BaseBehavior::output(Self[T], &Logger) -> Unit
+pub fn[T] FloatingActionButton_BaseBehavior::set_auto_hide_enabled(Self[T], Bool) -> Unit
+pub fn[T, W : IsFloatingActionButton_OnVisibilityChangedListener] FloatingActionButton_BaseBehavior::set_internal_auto_hide_listener(Self[T], W) -> Unit
+pub fn[T] FloatingActionButton_BaseBehavior::static_class_name() -> Bytes?
+pub fn[T] FloatingActionButton_BaseBehavior::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] FloatingActionButton_BaseBehavior::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] FloatingActionButton_BaseBehavior::to_string(Self[T]) -> String
+pub impl[T] Eq for FloatingActionButton_BaseBehavior[T]
+pub impl[T] Hash for FloatingActionButton_BaseBehavior[T]
+pub impl[T] Show for FloatingActionButton_BaseBehavior[T]
+pub impl[T] @debug.Debug for FloatingActionButton_BaseBehavior[T]
+pub impl[T] @AndroidxCoordinatorlayoutWidget.IsCoordinatorLayout_Behavior for FloatingActionButton_BaseBehavior[T]
+pub impl[T] IsFloatingActionButton_BaseBehavior for FloatingActionButton_BaseBehavior[T]
+pub impl[T] @JavaLang.IsObject for FloatingActionButton_BaseBehavior[T]
+pub impl[T] @JniRuntime.JavaObject for FloatingActionButton_BaseBehavior[T]
+
+pub struct FloatingActionButton_Behavior(@JniRuntime.JObject)
+pub fn FloatingActionButton_Behavior::as_coordinator_layout_behavior(Self) -> @AndroidxCoordinatorlayoutWidget.CoordinatorLayout_Behavior[@JniRuntime.JObject]
+pub fn FloatingActionButton_Behavior::as_floating_action_button_base_behavior(Self) -> FloatingActionButton_BaseBehavior[@JniRuntime.JObject]
+pub fn FloatingActionButton_Behavior::as_floating_action_button_behavior(Self) -> Self
+pub fn FloatingActionButton_Behavior::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FloatingActionButton_Behavior::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] FloatingActionButton_Behavior::cast(T) -> Self?
+pub fn FloatingActionButton_Behavior::equal(Self, Self) -> Bool
+pub fn FloatingActionButton_Behavior::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FloatingActionButton_Behavior::hash(Self) -> Int32
+pub fn FloatingActionButton_Behavior::hash_combine(Self, Hasher) -> Unit
+pub fn FloatingActionButton_Behavior::new() -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] FloatingActionButton_Behavior::new_context_attribute_set(T0, T1) -> Self
+pub fn FloatingActionButton_Behavior::not_equal(Self, Self) -> Bool
+pub fn FloatingActionButton_Behavior::output(Self, &Logger) -> Unit
+pub fn FloatingActionButton_Behavior::static_class_name() -> Bytes?
+pub fn FloatingActionButton_Behavior::tap(Self, (Self) -> Unit) -> Self
+pub fn FloatingActionButton_Behavior::to_repr(Self) -> @debug.Repr
+pub fn FloatingActionButton_Behavior::to_string(Self) -> String
+pub impl Eq for FloatingActionButton_Behavior
+pub impl Hash for FloatingActionButton_Behavior
+pub impl Show for FloatingActionButton_Behavior
+pub impl @debug.Debug for FloatingActionButton_Behavior
+pub impl @AndroidxCoordinatorlayoutWidget.IsCoordinatorLayout_Behavior for FloatingActionButton_Behavior
+pub impl IsFloatingActionButton_BaseBehavior for FloatingActionButton_Behavior
+pub impl IsFloatingActionButton_Behavior for FloatingActionButton_Behavior
+pub impl @JavaLang.IsObject for FloatingActionButton_Behavior
+pub impl @JniRuntime.JavaObject for FloatingActionButton_Behavior
+
+pub struct FloatingActionButton_OnVisibilityChangedListener(@JniRuntime.JObject)
+pub fn FloatingActionButton_OnVisibilityChangedListener::as_floating_action_button_on_visibility_changed_listener(Self) -> Self
+pub fn FloatingActionButton_OnVisibilityChangedListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FloatingActionButton_OnVisibilityChangedListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] FloatingActionButton_OnVisibilityChangedListener::cast(T) -> Self?
+pub fn FloatingActionButton_OnVisibilityChangedListener::equal(Self, Self) -> Bool
+pub fn FloatingActionButton_OnVisibilityChangedListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FloatingActionButton_OnVisibilityChangedListener::hash(Self) -> Int32
+pub fn FloatingActionButton_OnVisibilityChangedListener::hash_combine(Self, Hasher) -> Unit
+pub fn FloatingActionButton_OnVisibilityChangedListener::new() -> Self
+pub fn FloatingActionButton_OnVisibilityChangedListener::not_equal(Self, Self) -> Bool
+pub fn[T : IsFloatingActionButton] FloatingActionButton_OnVisibilityChangedListener::on_hidden(Self, T) -> Unit
+pub fn[T : IsFloatingActionButton] FloatingActionButton_OnVisibilityChangedListener::on_shown(Self, T) -> Unit
+pub fn FloatingActionButton_OnVisibilityChangedListener::output(Self, &Logger) -> Unit
+pub fn FloatingActionButton_OnVisibilityChangedListener::static_class_name() -> Bytes?
+pub fn FloatingActionButton_OnVisibilityChangedListener::tap(Self, (Self) -> Unit) -> Self
+pub fn FloatingActionButton_OnVisibilityChangedListener::to_repr(Self) -> @debug.Repr
+pub fn FloatingActionButton_OnVisibilityChangedListener::to_string(Self) -> String
+pub impl Eq for FloatingActionButton_OnVisibilityChangedListener
+pub impl Hash for FloatingActionButton_OnVisibilityChangedListener
+pub impl Show for FloatingActionButton_OnVisibilityChangedListener
+pub impl @debug.Debug for FloatingActionButton_OnVisibilityChangedListener
+pub impl IsFloatingActionButton_OnVisibilityChangedListener for FloatingActionButton_OnVisibilityChangedListener
+pub impl @JavaLang.IsObject for FloatingActionButton_OnVisibilityChangedListener
+pub impl @JniRuntime.JavaObject for FloatingActionButton_OnVisibilityChangedListener
+
+pub struct FloatingActionButton_Size(@JniRuntime.JObject)
+pub fn FloatingActionButton_Size::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn FloatingActionButton_Size::as_floating_action_button_size(Self) -> Self
+pub fn FloatingActionButton_Size::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FloatingActionButton_Size::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] FloatingActionButton_Size::cast(T) -> Self?
+pub fn FloatingActionButton_Size::equal(Self, Self) -> Bool
+pub fn FloatingActionButton_Size::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FloatingActionButton_Size::hash(Self) -> Int32
+pub fn FloatingActionButton_Size::hash_combine(Self, Hasher) -> Unit
+pub fn FloatingActionButton_Size::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn FloatingActionButton_Size::not_equal(Self, Self) -> Bool
+pub fn FloatingActionButton_Size::output(Self, &Logger) -> Unit
+pub fn FloatingActionButton_Size::static_class_name() -> Bytes?
+pub fn FloatingActionButton_Size::tap(Self, (Self) -> Unit) -> Self
+pub fn FloatingActionButton_Size::to_repr(Self) -> @debug.Repr
+pub fn FloatingActionButton_Size::to_string(Self) -> String
+pub impl Eq for FloatingActionButton_Size
+pub impl Hash for FloatingActionButton_Size
+pub impl Show for FloatingActionButton_Size
+pub impl @debug.Debug for FloatingActionButton_Size
+pub impl IsFloatingActionButton_Size for FloatingActionButton_Size
+pub impl @JavaLang.IsObject for FloatingActionButton_Size
+pub impl @JavaLangAnnotation.IsAnnotation for FloatingActionButton_Size
+pub impl @JniRuntime.JavaObject for FloatingActionButton_Size
+
+// Type aliases
+
+// Traits
+pub(open) trait IsExtendedFloatingActionButton {
+  fn as_extended_floating_action_button(Self) -> ExtendedFloatingActionButton
+}
+
+pub(open) trait IsExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior {
+  fn as_extended_floating_action_button_extended_floating_action_button_behavior(Self) -> ExtendedFloatingActionButton_ExtendedFloatingActionButtonBehavior[@JniRuntime.JObject]
+}
+
+pub(open) trait IsExtendedFloatingActionButton_OnChangedCallback {
+  fn as_extended_floating_action_button_on_changed_callback(Self) -> ExtendedFloatingActionButton_OnChangedCallback
+}
+
+pub(open) trait IsFloatingActionButton {
+  fn as_floating_action_button(Self) -> FloatingActionButton
+}
+
+pub(open) trait IsFloatingActionButton_BaseBehavior {
+  fn as_floating_action_button_base_behavior(Self) -> FloatingActionButton_BaseBehavior[@JniRuntime.JObject]
+}
+
+pub(open) trait IsFloatingActionButton_Behavior {
+  fn as_floating_action_button_behavior(Self) -> FloatingActionButton_Behavior
+}
+
+pub(open) trait IsFloatingActionButton_OnVisibilityChangedListener {
+  fn as_floating_action_button_on_visibility_changed_listener(Self) -> FloatingActionButton_OnVisibilityChangedListener
+}
+
+pub(open) trait IsFloatingActionButton_Size {
+  fn as_floating_action_button_size(Self) -> FloatingActionButton_Size
+}

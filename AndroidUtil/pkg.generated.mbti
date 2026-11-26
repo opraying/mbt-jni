@@ -1,0 +1,2879 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidUtil"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaTime",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JavaUtilRegex",
+  "opraying/jni/JavaUtilStream",
+  "opraying/jni/JniRuntime",
+  "opraying/jni/OrgXmlSax",
+  "opraying/jni/OrgXmlpullV1",
+}
+
+// Values
+pub const Base64_CRLF : Int32 = 4
+
+pub const Base64_DEFAULT : Int32 = 0
+
+pub const Base64_NO_CLOSE : Int32 = 16
+
+pub const Base64_NO_PADDING : Int32 = 1
+
+pub const Base64_NO_WRAP : Int32 = 2
+
+pub const Base64_URL_SAFE : Int32 = 8
+
+pub const Config_DEBUG : Bool = false
+
+pub const Config_LOGD : Bool = true
+
+pub const Config_LOGV : Bool = false
+
+pub const Config_PROFILE : Bool = false
+
+pub const Config_RELEASE : Bool = true
+
+pub const DisplayMetrics_DENSITY_140 : Int32 = 140
+
+pub const DisplayMetrics_DENSITY_180 : Int32 = 180
+
+pub const DisplayMetrics_DENSITY_200 : Int32 = 200
+
+pub const DisplayMetrics_DENSITY_220 : Int32 = 220
+
+pub const DisplayMetrics_DENSITY_260 : Int32 = 260
+
+pub const DisplayMetrics_DENSITY_280 : Int32 = 280
+
+pub const DisplayMetrics_DENSITY_300 : Int32 = 300
+
+pub const DisplayMetrics_DENSITY_340 : Int32 = 340
+
+pub const DisplayMetrics_DENSITY_360 : Int32 = 360
+
+pub const DisplayMetrics_DENSITY_390 : Int32 = 390
+
+pub const DisplayMetrics_DENSITY_400 : Int32 = 400
+
+pub const DisplayMetrics_DENSITY_420 : Int32 = 420
+
+pub const DisplayMetrics_DENSITY_440 : Int32 = 440
+
+pub const DisplayMetrics_DENSITY_450 : Int32 = 450
+
+pub const DisplayMetrics_DENSITY_520 : Int32 = 520
+
+pub const DisplayMetrics_DENSITY_560 : Int32 = 560
+
+pub const DisplayMetrics_DENSITY_600 : Int32 = 600
+
+pub const DisplayMetrics_DENSITY_DEFAULT : Int32 = 160
+
+pub const DisplayMetrics_DENSITY_HIGH : Int32 = 240
+
+pub const DisplayMetrics_DENSITY_LOW : Int32 = 120
+
+pub const DisplayMetrics_DENSITY_MEDIUM : Int32 = 160
+
+pub const DisplayMetrics_DENSITY_TV : Int32 = 213
+
+pub const DisplayMetrics_DENSITY_XHIGH : Int32 = 320
+
+pub const DisplayMetrics_DENSITY_XXHIGH : Int32 = 480
+
+pub const DisplayMetrics_DENSITY_XXXHIGH : Int32 = 640
+
+pub const Half_MAX_EXPONENT : Int32 = 15
+
+pub const Half_MIN_EXPONENT : Int32 = -14
+
+pub const Half_SIZE : Int32 = 16
+
+pub const LayoutDirection_INHERIT : Int32 = 2
+
+pub const LayoutDirection_LOCALE : Int32 = 3
+
+pub const LayoutDirection_LTR : Int32 = 0
+
+pub const LayoutDirection_RTL : Int32 = 1
+
+pub const Log_ASSERT : Int32 = 7
+
+pub const Log_DEBUG : Int32 = 3
+
+pub const Log_ERROR : Int32 = 6
+
+pub const Log_INFO : Int32 = 4
+
+pub const Log_VERBOSE : Int32 = 2
+
+pub const Log_WARN : Int32 = 5
+
+pub const Patterns_GOOD_IRI_CHAR : String = "a-zA-Z0-9 -퟿豈-﷏ﷰ-￯"
+
+pub const Patterns_TOP_LEVEL_DOMAIN_STR : String = "((aero|arpa|asia|a[cdefgilmnoqrstuwxz])|(biz|b[abdefghijmnorstvwyz])|(cat|com|coop|c[acdfghiklmnoruvxyz])|d[ejkmoz]|(edu|e[cegrstu])|f[ijkmor]|(gov|g[abdefghilmnpqrstuwy])|h[kmnrtu]|(info|int|i[delmnoqrst])|(jobs|j[emop])|k[eghimnprwyz]|l[abcikrstuvy]|(mil|mobi|museum|m[acdeghklmnopqrstuvwxyz])|(name|net|n[acefgilopruz])|(org|om)|(pro|p[aefghklmnrstwy])|qa|r[eosuw]|s[abcdeghijklmnortuvyz]|(tel|travel|t[cdfghjklmnoprtvwz])|u[agksyz]|v[aceginu]|w[fs]|(δοκιμή|испытание|рф|срб|טעסט|آزمایشی|إختبار|الاردن|الجزائر|السعودية|المغرب|امارات|بھارت|تونس|سورية|فلسطين|قطر|مصر|परीक्षा|भारत|ভারত|ਭਾਰਤ|ભારત|இந்தியா|இலங்கை|சிங்கப்பூர்|பரிட்சை|భారత్|ලංකා|ไทย|テスト|中国|中國|台湾|台灣|新加坡|测试|測試|香港|테스트|한국|xn\\-\\-0zwm56d|xn\\-\\-11b5bs3a9aj6g|xn\\-\\-3e0b707e|xn\\-\\-45brj9c|xn\\-\\-80akhbyknj4f|xn\\-\\-90a3ac|xn\\-\\-9t4b11yi5a|xn\\-\\-clchc0ea0b2g2a9gcd|xn\\-\\-deba0ad|xn\\-\\-fiqs8s|xn\\-\\-fiqz9s|xn\\-\\-fpcrj9c3d|xn\\-\\-fzc2c9e2c|xn\\-\\-g6w251d|xn\\-\\-gecrj9c|xn\\-\\-h2brj9c|xn\\-\\-hgbk6aj7f53bba|xn\\-\\-hlcj6aya9esc7a|xn\\-\\-j6w193g|xn\\-\\-jxalpdlp|xn\\-\\-kgbechtv|xn\\-\\-kprw13d|xn\\-\\-kpry57d|xn\\-\\-lgbbat1ad8j|xn\\-\\-mgbaam7a8h|xn\\-\\-mgbayh7gpa|xn\\-\\-mgbbh1a71e|xn\\-\\-mgbc0a9azcg|xn\\-\\-mgberp4a5d4ar|xn\\-\\-o3cw4h|xn\\-\\-ogbpf8fl|xn\\-\\-p1ai|xn\\-\\-pgbs0dh|xn\\-\\-s9brj9c|xn\\-\\-wgbh1c|xn\\-\\-wgbl6a|xn\\-\\-xkc2al3hye2a|xn\\-\\-xkc2dl3a5ee0h|xn\\-\\-yfro4i67o|xn\\-\\-ygbi2ammx|xn\\-\\-zckzah|xxx)|y[et]|z[amw])"
+
+pub const Patterns_TOP_LEVEL_DOMAIN_STR_FOR_WEB_URL : String = "(?:(?:aero|arpa|asia|a[cdefgilmnoqrstuwxz])|(?:biz|b[abdefghijmnorstvwyz])|(?:cat|com|coop|c[acdfghiklmnoruvxyz])|d[ejkmoz]|(?:edu|e[cegrstu])|f[ijkmor]|(?:gov|g[abdefghilmnpqrstuwy])|h[kmnrtu]|(?:info|int|i[delmnoqrst])|(?:jobs|j[emop])|k[eghimnprwyz]|l[abcikrstuvy]|(?:mil|mobi|museum|m[acdeghklmnopqrstuvwxyz])|(?:name|net|n[acefgilopruz])|(?:org|om)|(?:pro|p[aefghklmnrstwy])|qa|r[eosuw]|s[abcdeghijklmnortuvyz]|(?:tel|travel|t[cdfghjklmnoprtvwz])|u[agksyz]|v[aceginu]|w[fs]|(?:δοκιμή|испытание|рф|срб|טעסט|آزمایشی|إختبار|الاردن|الجزائر|السعودية|المغرب|امارات|بھارت|تونس|سورية|فلسطين|قطر|مصر|परीक्षा|भारत|ভারত|ਭਾਰਤ|ભારત|இந்தியா|இலங்கை|சிங்கப்பூர்|பரிட்சை|భారత్|ලංකා|ไทย|テスト|中国|中國|台湾|台灣|新加坡|测试|測試|香港|테스트|한국|xn\\-\\-0zwm56d|xn\\-\\-11b5bs3a9aj6g|xn\\-\\-3e0b707e|xn\\-\\-45brj9c|xn\\-\\-80akhbyknj4f|xn\\-\\-90a3ac|xn\\-\\-9t4b11yi5a|xn\\-\\-clchc0ea0b2g2a9gcd|xn\\-\\-deba0ad|xn\\-\\-fiqs8s|xn\\-\\-fiqz9s|xn\\-\\-fpcrj9c3d|xn\\-\\-fzc2c9e2c|xn\\-\\-g6w251d|xn\\-\\-gecrj9c|xn\\-\\-h2brj9c|xn\\-\\-hgbk6aj7f53bba|xn\\-\\-hlcj6aya9esc7a|xn\\-\\-j6w193g|xn\\-\\-jxalpdlp|xn\\-\\-kgbechtv|xn\\-\\-kprw13d|xn\\-\\-kpry57d|xn\\-\\-lgbbat1ad8j|xn\\-\\-mgbaam7a8h|xn\\-\\-mgbayh7gpa|xn\\-\\-mgbbh1a71e|xn\\-\\-mgbc0a9azcg|xn\\-\\-mgberp4a5d4ar|xn\\-\\-o3cw4h|xn\\-\\-ogbpf8fl|xn\\-\\-p1ai|xn\\-\\-pgbs0dh|xn\\-\\-s9brj9c|xn\\-\\-wgbh1c|xn\\-\\-wgbl6a|xn\\-\\-xkc2al3hye2a|xn\\-\\-xkc2dl3a5ee0h|xn\\-\\-yfro4i67o|xn\\-\\-ygbi2ammx|xn\\-\\-zckzah|xxx)|y[et]|z[amw]))"
+
+pub const TypedValue_COMPLEX_MANTISSA_MASK : Int32 = 16777215
+
+pub const TypedValue_COMPLEX_MANTISSA_SHIFT : Int32 = 8
+
+pub const TypedValue_COMPLEX_RADIX_0p23 : Int32 = 3
+
+pub const TypedValue_COMPLEX_RADIX_16p7 : Int32 = 1
+
+pub const TypedValue_COMPLEX_RADIX_23p0 : Int32 = 0
+
+pub const TypedValue_COMPLEX_RADIX_8p15 : Int32 = 2
+
+pub const TypedValue_COMPLEX_RADIX_MASK : Int32 = 3
+
+pub const TypedValue_COMPLEX_RADIX_SHIFT : Int32 = 4
+
+pub const TypedValue_COMPLEX_UNIT_DIP : Int32 = 1
+
+pub const TypedValue_COMPLEX_UNIT_FRACTION : Int32 = 0
+
+pub const TypedValue_COMPLEX_UNIT_FRACTION_PARENT : Int32 = 1
+
+pub const TypedValue_COMPLEX_UNIT_IN : Int32 = 4
+
+pub const TypedValue_COMPLEX_UNIT_MASK : Int32 = 15
+
+pub const TypedValue_COMPLEX_UNIT_MM : Int32 = 5
+
+pub const TypedValue_COMPLEX_UNIT_PT : Int32 = 3
+
+pub const TypedValue_COMPLEX_UNIT_PX : Int32 = 0
+
+pub const TypedValue_COMPLEX_UNIT_SHIFT : Int32 = 0
+
+pub const TypedValue_COMPLEX_UNIT_SP : Int32 = 2
+
+pub const TypedValue_DATA_NULL_EMPTY : Int32 = 1
+
+pub const TypedValue_DATA_NULL_UNDEFINED : Int32 = 0
+
+pub const TypedValue_DENSITY_DEFAULT : Int32 = 0
+
+pub const TypedValue_DENSITY_NONE : Int32 = 65535
+
+pub const TypedValue_TYPE_ATTRIBUTE : Int32 = 2
+
+pub const TypedValue_TYPE_DIMENSION : Int32 = 5
+
+pub const TypedValue_TYPE_FIRST_COLOR_INT : Int32 = 28
+
+pub const TypedValue_TYPE_FIRST_INT : Int32 = 16
+
+pub const TypedValue_TYPE_FLOAT : Int32 = 4
+
+pub const TypedValue_TYPE_FRACTION : Int32 = 6
+
+pub const TypedValue_TYPE_INT_BOOLEAN : Int32 = 18
+
+pub const TypedValue_TYPE_INT_COLOR_ARGB4 : Int32 = 30
+
+pub const TypedValue_TYPE_INT_COLOR_ARGB8 : Int32 = 28
+
+pub const TypedValue_TYPE_INT_COLOR_RGB4 : Int32 = 31
+
+pub const TypedValue_TYPE_INT_COLOR_RGB8 : Int32 = 29
+
+pub const TypedValue_TYPE_INT_DEC : Int32 = 16
+
+pub const TypedValue_TYPE_INT_HEX : Int32 = 17
+
+pub const TypedValue_TYPE_LAST_COLOR_INT : Int32 = 31
+
+pub const TypedValue_TYPE_LAST_INT : Int32 = 31
+
+pub const TypedValue_TYPE_NULL : Int32 = 0
+
+pub const TypedValue_TYPE_REFERENCE : Int32 = 1
+
+pub const TypedValue_TYPE_STRING : Int32 = 3
+
+// Errors
+
+// Types and methods
+pub struct AndroidException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] AndroidException::add_suppressed(Self, T) -> Unit
+pub fn AndroidException::as_android_exception(Self) -> Self
+pub fn AndroidException::as_exception(Self) -> @JavaLang.Exception
+pub fn AndroidException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AndroidException::as_object(Self) -> @JavaLang.Object
+pub fn AndroidException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn AndroidException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] AndroidException::cast(T) -> Self?
+pub fn AndroidException::cause(Self) -> @JavaLang.Throwable?
+pub fn AndroidException::equal(Self, Self) -> Bool
+pub fn AndroidException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn AndroidException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AndroidException::hash(Self) -> Int32
+pub fn AndroidException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] AndroidException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn AndroidException::localized_message(Self) -> String?
+pub fn AndroidException::message(Self) -> String?
+pub fn AndroidException::new() -> Self
+pub fn[T : @JavaLang.IsException] AndroidException::new_exception(T) -> Self
+pub fn AndroidException::new_string(String) -> Self
+pub fn[T : @JavaLang.IsThrowable] AndroidException::new_string_throwable(String, T) -> Self
+pub fn AndroidException::not_equal(Self, Self) -> Bool
+pub fn AndroidException::output(Self, &Logger) -> Unit
+pub fn AndroidException::print_stack_trace(Self) -> Unit
+pub fn AndroidException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn AndroidException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn AndroidException::static_class_name() -> Bytes?
+pub fn AndroidException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn AndroidException::tap(Self, (Self) -> Unit) -> Self
+pub fn AndroidException::to_repr(Self) -> @debug.Repr
+pub fn AndroidException::to_string(Self) -> String
+pub fn AndroidException::to_string_(Self) -> String
+pub impl Eq for AndroidException
+pub impl Hash for AndroidException
+pub impl Show for AndroidException
+pub impl @debug.Debug for AndroidException
+pub impl IsAndroidException for AndroidException
+pub impl @JavaIo.IsSerializable for AndroidException
+pub impl @JavaLang.IsException for AndroidException
+pub impl @JavaLang.IsObject for AndroidException
+pub impl @JavaLang.IsThrowable for AndroidException
+pub impl @JniRuntime.JavaObject for AndroidException
+
+pub struct AndroidRuntimeException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] AndroidRuntimeException::add_suppressed(Self, T) -> Unit
+pub fn AndroidRuntimeException::as_android_runtime_exception(Self) -> Self
+pub fn AndroidRuntimeException::as_exception(Self) -> @JavaLang.Exception
+pub fn AndroidRuntimeException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AndroidRuntimeException::as_object(Self) -> @JavaLang.Object
+pub fn AndroidRuntimeException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn AndroidRuntimeException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn AndroidRuntimeException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] AndroidRuntimeException::cast(T) -> Self?
+pub fn AndroidRuntimeException::cause(Self) -> @JavaLang.Throwable?
+pub fn AndroidRuntimeException::equal(Self, Self) -> Bool
+pub fn AndroidRuntimeException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn AndroidRuntimeException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AndroidRuntimeException::hash(Self) -> Int32
+pub fn AndroidRuntimeException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] AndroidRuntimeException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn AndroidRuntimeException::localized_message(Self) -> String?
+pub fn AndroidRuntimeException::message(Self) -> String?
+pub fn AndroidRuntimeException::new() -> Self
+pub fn[T : @JavaLang.IsException] AndroidRuntimeException::new_exception(T) -> Self
+pub fn AndroidRuntimeException::new_string(String) -> Self
+pub fn[T : @JavaLang.IsThrowable] AndroidRuntimeException::new_string_throwable(String, T) -> Self
+pub fn AndroidRuntimeException::not_equal(Self, Self) -> Bool
+pub fn AndroidRuntimeException::output(Self, &Logger) -> Unit
+pub fn AndroidRuntimeException::print_stack_trace(Self) -> Unit
+pub fn AndroidRuntimeException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn AndroidRuntimeException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn AndroidRuntimeException::static_class_name() -> Bytes?
+pub fn AndroidRuntimeException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn AndroidRuntimeException::tap(Self, (Self) -> Unit) -> Self
+pub fn AndroidRuntimeException::to_repr(Self) -> @debug.Repr
+pub fn AndroidRuntimeException::to_string(Self) -> String
+pub fn AndroidRuntimeException::to_string_(Self) -> String
+pub impl Eq for AndroidRuntimeException
+pub impl Hash for AndroidRuntimeException
+pub impl Show for AndroidRuntimeException
+pub impl @debug.Debug for AndroidRuntimeException
+pub impl IsAndroidRuntimeException for AndroidRuntimeException
+pub impl @JavaIo.IsSerializable for AndroidRuntimeException
+pub impl @JavaLang.IsException for AndroidRuntimeException
+pub impl @JavaLang.IsObject for AndroidRuntimeException
+pub impl @JavaLang.IsRuntimeException for AndroidRuntimeException
+pub impl @JavaLang.IsThrowable for AndroidRuntimeException
+pub impl @JniRuntime.JavaObject for AndroidRuntimeException
+
+pub struct ArrayMap[K, V](@JniRuntime.JObject)
+pub fn[K, V] ArrayMap::as_array_map(Self[K, V]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[K, V] ArrayMap::as_jobject(Self[K, V]) -> @JniRuntime.JObject
+pub fn[K, V] ArrayMap::as_map(Self[K, V]) -> @JavaUtil.Map[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[K, V] ArrayMap::as_object(Self[K, V]) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject, K, V] ArrayMap::cast(T) -> Self[K, V]?
+pub fn[K, V] ArrayMap::clear(Self[K, V]) -> Unit
+pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject, T : @JavaUtilFunction.IsBiFunction] ArrayMap::compute(Self[K, V], K, T) -> V?
+pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject, T : @JavaUtilFunction.IsFunction] ArrayMap::compute_if_absent(Self[K, V], K, T) -> V?
+pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject, T : @JavaUtilFunction.IsBiFunction] ArrayMap::compute_if_present(Self[K, V], K, T) -> V?
+pub fn[K, V, T : @JavaUtil.IsCollection] ArrayMap::contains_all(Self[K, V], T) -> Bool
+pub fn[K, V, T : @JavaLang.IsObject] ArrayMap::contains_key(Self[K, V], T) -> Bool
+pub fn[K, V, T : @JavaLang.IsObject] ArrayMap::contains_value(Self[K, V], T) -> Bool
+pub fn[K, V] ArrayMap::ensure_capacity(Self[K, V], Int32) -> Unit
+pub fn[K, V] ArrayMap::entry_set(Self[K, V]) -> @JavaUtil.Set[@JavaUtil.Map_Entry[K, V]]?
+pub fn[K, V] ArrayMap::equal(Self[K, V], Self[K, V]) -> Bool
+pub fn[K, V, T : @JavaLang.IsObject] ArrayMap::equals(Self[K, V], T?) -> Bool
+pub fn[K, V, T : @JavaUtilFunction.IsBiConsumer] ArrayMap::for_each(Self[K, V], T) -> Unit
+pub fn[K, V] ArrayMap::from_jobject(@JniRuntime.JObject) -> Self[K, V]
+pub fn[K, V : @JniRuntime.JavaObject, T : @JavaLang.IsObject] ArrayMap::get(Self[K, V], T) -> V?
+pub fn[K, V : @JniRuntime.JavaObject, T : @JavaLang.IsObject] ArrayMap::get_or_default(Self[K, V], T?, V?) -> V?
+pub fn[K, V] ArrayMap::hash(Self[K, V]) -> Int32
+pub fn[K, V] ArrayMap::hash_code(Self[K, V]) -> Int32
+pub fn[K, V] ArrayMap::hash_combine(Self[K, V], Hasher) -> Unit
+pub fn[K, V, T : @JavaLang.IsObject] ArrayMap::index_of_key(Self[K, V], T) -> Int32
+pub fn[K, V, T : @JavaLang.IsObject] ArrayMap::index_of_value(Self[K, V], T) -> Int32 raise @JniRuntime.JniError
+pub fn ArrayMap::index_of_value_available() -> Bool
+pub fn[K, V] ArrayMap::is_empty(Self[K, V]) -> Bool
+pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] ArrayMap::iter2(Self[K, V]) -> Iter2[K?, V?]
+pub fn[K : @JniRuntime.JavaObject, V] ArrayMap::key_at(Self[K, V], Int32) -> K?
+pub fn[K, V] ArrayMap::key_set(Self[K, V]) -> @JavaUtil.Set[K]?
+pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject, T : @JavaUtilFunction.IsBiFunction] ArrayMap::merge(Self[K, V], K, V, T) -> V?
+pub fn[K, V] ArrayMap::new() -> Self[K, V]
+pub fn[K, V, T : IsArrayMap] ArrayMap::new_array_map(T) -> Self[K, V]
+pub fn[K, V] ArrayMap::new_int(Int32) -> Self[K, V]
+pub fn[K, V] ArrayMap::not_equal(Self[K, V], Self[K, V]) -> Bool
+pub fn[K, V] ArrayMap::output(Self[K, V], &Logger) -> Unit
+pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] ArrayMap::put(Self[K, V], K, V) -> V?
+pub fn[K, V, T : IsArrayMap] ArrayMap::put_all(Self[K, V], T) -> Unit
+pub fn[K, V, T : @JavaUtil.IsMap] ArrayMap::put_all_map(Self[K, V], T) -> Unit
+pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] ArrayMap::put_if_absent(Self[K, V], K, V) -> V?
+pub fn[K, V : @JniRuntime.JavaObject, T : @JavaLang.IsObject] ArrayMap::remove(Self[K, V], T) -> V?
+pub fn[K, V, T : @JavaUtil.IsCollection] ArrayMap::remove_all(Self[K, V], T) -> Bool
+pub fn[K, V : @JniRuntime.JavaObject] ArrayMap::remove_at(Self[K, V], Int32) -> V?
+pub fn[K, V, T0 : @JavaLang.IsObject, T1 : @JavaLang.IsObject] ArrayMap::remove_object(Self[K, V], T0?, T1?) -> Bool
+pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] ArrayMap::replace(Self[K, V], K, V) -> V?
+pub fn[K, V, T : @JavaUtilFunction.IsBiFunction] ArrayMap::replace_all(Self[K, V], T) -> Unit
+pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] ArrayMap::replace_object(Self[K, V], K, V?, V) -> Bool
+pub fn[K, V, T : @JavaUtil.IsCollection] ArrayMap::retain_all(Self[K, V], T) -> Bool
+pub fn[K, V : @JniRuntime.JavaObject] ArrayMap::set_value_at(Self[K, V], Int32, V) -> V?
+pub fn[K, V] ArrayMap::size(Self[K, V]) -> Int32
+pub fn[K, V] ArrayMap::static_class_name() -> Bytes?
+pub fn[K, V] ArrayMap::tap(Self[K, V], (Self[K, V]) -> Unit) -> Self[K, V]
+pub fn[K, V] ArrayMap::to_repr(Self[K, V]) -> @debug.Repr
+pub fn[K, V] ArrayMap::to_string(Self[K, V]) -> String
+pub fn[K, V] ArrayMap::to_string_(Self[K, V]) -> String?
+pub fn[K, V : @JniRuntime.JavaObject] ArrayMap::value_at(Self[K, V], Int32) -> V?
+pub fn[K, V] ArrayMap::values(Self[K, V]) -> @JavaUtil.Collection[V]?
+pub impl[K, V] Eq for ArrayMap[K, V]
+pub impl[K, V] Hash for ArrayMap[K, V]
+pub impl[K, V] Show for ArrayMap[K, V]
+pub impl[K, V] @debug.Debug for ArrayMap[K, V]
+pub impl[K, V] IsArrayMap for ArrayMap[K, V]
+pub impl[K, V] @JavaLang.IsObject for ArrayMap[K, V]
+pub impl[K, V] @JavaUtil.IsMap for ArrayMap[K, V]
+pub impl[K, V] @JniRuntime.JavaObject for ArrayMap[K, V]
+
+pub struct ArraySet[E](@JniRuntime.JObject)
+pub fn[E : @JniRuntime.JavaObject] ArraySet::add(Self[E], E) -> Bool
+pub fn[E, T : IsArraySet] ArraySet::add_all(Self[E], T) -> Unit
+pub fn[E, T : @JavaUtil.IsCollection] ArraySet::add_all_collection(Self[E], T) -> Bool
+pub fn[E] ArraySet::as_array_set(Self[E]) -> Self[@JniRuntime.JObject]
+pub fn[E] ArraySet::as_collection(Self[E]) -> @JavaUtil.Collection[@JniRuntime.JObject]
+pub fn[E] ArraySet::as_iterable(Self[E]) -> @JavaLang.Iterable[@JniRuntime.JObject]
+pub fn[E] ArraySet::as_jobject(Self[E]) -> @JniRuntime.JObject
+pub fn[E] ArraySet::as_object(Self[E]) -> @JavaLang.Object
+pub fn[E] ArraySet::as_set(Self[E]) -> @JavaUtil.Set[@JniRuntime.JObject]
+pub fn[T : @JniRuntime.JavaObject, E] ArraySet::cast(T) -> Self[E]?
+pub fn[E] ArraySet::clear(Self[E]) -> Unit
+pub fn[E, T : @JavaLang.IsObject] ArraySet::contains(Self[E], T) -> Bool
+pub fn[E, T : @JavaUtil.IsCollection] ArraySet::contains_all(Self[E], T) -> Bool
+pub fn[E] ArraySet::ensure_capacity(Self[E], Int32) -> Unit
+pub fn[E] ArraySet::equal(Self[E], Self[E]) -> Bool
+pub fn[E, T : @JavaLang.IsObject] ArraySet::equals(Self[E], T?) -> Bool
+pub fn[E, T : @JavaUtilFunction.IsConsumer] ArraySet::for_each(Self[E], T) -> Unit
+pub fn[E] ArraySet::from_jobject(@JniRuntime.JObject) -> Self[E]
+pub fn[E] ArraySet::hash(Self[E]) -> Int32
+pub fn[E] ArraySet::hash_code(Self[E]) -> Int32
+pub fn[E] ArraySet::hash_combine(Self[E], Hasher) -> Unit
+pub fn[E, T : @JavaLang.IsObject] ArraySet::index_of(Self[E], T) -> Int32
+pub fn[E] ArraySet::is_empty(Self[E]) -> Bool
+pub fn[E : @JniRuntime.JavaObject] ArraySet::iter(Self[E]) -> Iter[E?]
+pub fn[E] ArraySet::iterator(Self[E]) -> @JavaUtil.Iterator[E]?
+pub fn[E] ArraySet::new() -> Self[E]
+pub fn[E] ArraySet::new_array_object(@JniRuntime.JObjectArray[@JavaLang.Object]?) -> Self[E] raise @JniRuntime.JniError
+pub fn ArraySet::new_array_object_available() -> Bool
+pub fn[E, T : IsArraySet] ArraySet::new_array_set(T) -> Self[E]
+pub fn[E, T : @JavaUtil.IsCollection] ArraySet::new_collection(T) -> Self[E] raise @JniRuntime.JniError
+pub fn ArraySet::new_collection_available() -> Bool
+pub fn[E] ArraySet::new_int(Int32) -> Self[E]
+pub fn[E] ArraySet::not_equal(Self[E], Self[E]) -> Bool
+pub fn[E] ArraySet::output(Self[E], &Logger) -> Unit
+pub fn[E] ArraySet::parallel_stream(Self[E]) -> @JavaUtilStream.Stream[E]
+pub fn[E, T : @JavaLang.IsObject] ArraySet::remove(Self[E], T) -> Bool
+pub fn[E, T : IsArraySet] ArraySet::remove_all(Self[E], T) -> Bool
+pub fn[E, T : @JavaUtil.IsCollection] ArraySet::remove_all_collection(Self[E], T) -> Bool
+pub fn[E : @JniRuntime.JavaObject] ArraySet::remove_at(Self[E], Int32) -> E?
+pub fn[E, T : @JavaUtilFunction.IsPredicate] ArraySet::remove_if(Self[E], T) -> Bool
+pub fn[E, T : @JavaUtil.IsCollection] ArraySet::retain_all(Self[E], T) -> Bool
+pub fn[E] ArraySet::size(Self[E]) -> Int32
+pub fn[E] ArraySet::spliterator(Self[E]) -> @JavaUtil.Spliterator[E]
+pub fn[E] ArraySet::static_class_name() -> Bytes?
+pub fn[E] ArraySet::stream(Self[E]) -> @JavaUtilStream.Stream[E]
+pub fn[E] ArraySet::tap(Self[E], (Self[E]) -> Unit) -> Self[E]
+pub fn[E] ArraySet::to_array(Self[E]) -> @JniRuntime.JObjectArray[@JavaLang.Object]?
+pub fn[E] ArraySet::to_array_array_object(Self[E], @JniRuntime.JObjectArray[@JavaLang.Object]) -> @JniRuntime.JObjectArray[@JavaLang.Object]?
+pub fn[E] ArraySet::to_array_int_function(Self[E], @JavaUtilFunction.IntFunction[@JniRuntime.JObject]) -> @JniRuntime.JObjectArray[@JavaLang.Object] raise @JniRuntime.JniError
+pub fn[E] ArraySet::to_repr(Self[E]) -> @debug.Repr
+pub fn[E] ArraySet::to_string(Self[E]) -> String
+pub fn[E] ArraySet::to_string_(Self[E]) -> String?
+pub fn[E : @JniRuntime.JavaObject] ArraySet::value_at(Self[E], Int32) -> E?
+pub impl[E] Eq for ArraySet[E]
+pub impl[E] Hash for ArraySet[E]
+pub impl[E] Show for ArraySet[E]
+pub impl[E] @debug.Debug for ArraySet[E]
+pub impl[E] IsArraySet for ArraySet[E]
+pub impl[E] @JavaLang.IsIterable for ArraySet[E]
+pub impl[E] @JavaLang.IsObject for ArraySet[E]
+pub impl[E] @JavaUtil.IsCollection for ArraySet[E]
+pub impl[E] @JavaUtil.IsSet for ArraySet[E]
+pub impl[E] @JniRuntime.JavaObject for ArraySet[E]
+
+pub struct AtomicFile(@JniRuntime.JObject)
+pub fn AtomicFile::as_atomic_file(Self) -> Self
+pub fn AtomicFile::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AtomicFile::as_object(Self) -> @JavaLang.Object
+pub fn AtomicFile::base_file(Self) -> @JavaIo.File?
+pub fn[T : @JniRuntime.JavaObject] AtomicFile::cast(T) -> Self?
+pub fn AtomicFile::delete(Self) -> Unit
+pub fn AtomicFile::equal(Self, Self) -> Bool
+pub fn[T : @JavaIo.IsFileOutputStream] AtomicFile::fail_write(Self, T) -> Unit
+pub fn[T : @JavaIo.IsFileOutputStream] AtomicFile::finish_write(Self, T) -> Unit
+pub fn AtomicFile::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AtomicFile::hash(Self) -> Int32
+pub fn AtomicFile::hash_combine(Self, Hasher) -> Unit
+pub fn AtomicFile::last_modified_time(Self) -> Int64 raise @JniRuntime.JniError
+pub fn AtomicFile::last_modified_time_available() -> Bool
+pub fn[T : @JavaIo.IsFile] AtomicFile::new(T) -> Self
+pub fn AtomicFile::not_equal(Self, Self) -> Bool
+pub fn AtomicFile::open_read(Self) -> @JavaIo.FileInputStream? raise @JniRuntime.JniError
+pub fn AtomicFile::output(Self, &Logger) -> Unit
+pub fn AtomicFile::read_fully(Self) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn AtomicFile::start_write(Self) -> @JavaIo.FileOutputStream? raise @JniRuntime.JniError
+pub fn AtomicFile::static_class_name() -> Bytes?
+pub fn AtomicFile::tap(Self, (Self) -> Unit) -> Self
+pub fn AtomicFile::to_repr(Self) -> @debug.Repr
+pub fn AtomicFile::to_string(Self) -> String
+pub fn AtomicFile::to_string_(Self) -> String?
+pub impl Eq for AtomicFile
+pub impl Hash for AtomicFile
+pub impl Show for AtomicFile
+pub impl @debug.Debug for AtomicFile
+pub impl IsAtomicFile for AtomicFile
+pub impl @JavaLang.IsObject for AtomicFile
+pub impl @JniRuntime.JavaObject for AtomicFile
+
+pub struct AttributeSet(@JniRuntime.JObject)
+pub fn AttributeSet::as_attribute_set(Self) -> Self
+pub fn AttributeSet::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AttributeSet::as_object(Self) -> @JavaLang.Object
+pub fn AttributeSet::attribute_count(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] AttributeSet::cast(T) -> Self?
+pub fn AttributeSet::class_attribute(Self) -> String?
+pub fn AttributeSet::equal(Self, Self) -> Bool
+pub fn AttributeSet::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AttributeSet::get_attribute_boolean_value(Self, Int32, Bool) -> Bool
+pub fn AttributeSet::get_attribute_boolean_value_string_string_bool(Self, String, String, Bool) -> Bool
+pub fn AttributeSet::get_attribute_float_value(Self, Int32, Float) -> Float
+pub fn AttributeSet::get_attribute_float_value_string_string_float(Self, String, String, Float) -> Float
+pub fn AttributeSet::get_attribute_int_value(Self, Int32, Int32) -> Int32
+pub fn AttributeSet::get_attribute_int_value_string_string_int(Self, String, String, Int32) -> Int32
+pub fn AttributeSet::get_attribute_list_value(Self, Int32, @JniRuntime.JObjectArray[@JavaLang.JString], Int32) -> Int32
+pub fn AttributeSet::get_attribute_list_value_string_string_array_string_int(Self, String, String, @JniRuntime.JObjectArray[@JavaLang.JString], Int32) -> Int32
+pub fn AttributeSet::get_attribute_name(Self, Int32) -> String?
+pub fn AttributeSet::get_attribute_name_resource(Self, Int32) -> Int32
+pub fn AttributeSet::get_attribute_namespace(Self, Int32) -> String? raise @JniRuntime.JniError
+pub fn AttributeSet::get_attribute_namespace_available() -> Bool
+pub fn AttributeSet::get_attribute_resource_value(Self, Int32, Int32) -> Int32
+pub fn AttributeSet::get_attribute_resource_value_string_string_int(Self, String, String, Int32) -> Int32
+pub fn AttributeSet::get_attribute_unsigned_int_value(Self, Int32, Int32) -> Int32
+pub fn AttributeSet::get_attribute_unsigned_int_value_string_string_int(Self, String, String, Int32) -> Int32
+pub fn AttributeSet::get_attribute_value(Self, Int32) -> String?
+pub fn AttributeSet::get_attribute_value_string_string(Self, String, String) -> String?
+pub fn AttributeSet::get_id_attribute_resource_value(Self, Int32) -> Int32
+pub fn AttributeSet::hash(Self) -> Int32
+pub fn AttributeSet::hash_combine(Self, Hasher) -> Unit
+pub fn AttributeSet::id_attribute(Self) -> String?
+pub fn AttributeSet::not_equal(Self, Self) -> Bool
+pub fn AttributeSet::output(Self, &Logger) -> Unit
+pub fn AttributeSet::position_description(Self) -> String?
+pub fn AttributeSet::static_class_name() -> Bytes?
+pub fn AttributeSet::style_attribute(Self) -> Int32
+pub fn AttributeSet::tap(Self, (Self) -> Unit) -> Self
+pub fn AttributeSet::to_repr(Self) -> @debug.Repr
+pub fn AttributeSet::to_string(Self) -> String
+pub impl Eq for AttributeSet
+pub impl Hash for AttributeSet
+pub impl Show for AttributeSet
+pub impl @debug.Debug for AttributeSet
+pub impl IsAttributeSet for AttributeSet
+pub impl @JavaLang.IsObject for AttributeSet
+pub impl @JniRuntime.JavaObject for AttributeSet
+
+pub struct Base64(@JniRuntime.JObject)
+pub fn Base64::as_base64(Self) -> Self
+pub fn Base64::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Base64::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Base64::cast(T) -> Self?
+pub fn Base64::decode(String, Int32) -> @JniRuntime.JByteArray?
+pub fn Base64::decode_array_byte_int(@JniRuntime.JByteArray, Int32) -> @JniRuntime.JByteArray?
+pub fn Base64::decode_array_byte_int_int_int(@JniRuntime.JByteArray, Int32, Int32, Int32) -> @JniRuntime.JByteArray?
+pub fn Base64::encode(@JniRuntime.JByteArray, Int32) -> @JniRuntime.JByteArray?
+pub fn Base64::encode_int_int(@JniRuntime.JByteArray, Int32, Int32, Int32) -> @JniRuntime.JByteArray?
+pub fn Base64::encode_to_string(@JniRuntime.JByteArray, Int32) -> String?
+pub fn Base64::encode_to_string_int_int(@JniRuntime.JByteArray, Int32, Int32, Int32) -> String?
+pub fn Base64::equal(Self, Self) -> Bool
+pub fn Base64::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Base64::hash(Self) -> Int32
+pub fn Base64::hash_combine(Self, Hasher) -> Unit
+pub fn Base64::not_equal(Self, Self) -> Bool
+pub fn Base64::output(Self, &Logger) -> Unit
+pub fn Base64::static_class_name() -> Bytes?
+pub fn Base64::tap(Self, (Self) -> Unit) -> Self
+pub fn Base64::to_repr(Self) -> @debug.Repr
+pub fn Base64::to_string(Self) -> String
+pub impl Eq for Base64
+pub impl Hash for Base64
+pub impl Show for Base64
+pub impl @debug.Debug for Base64
+pub impl IsBase64 for Base64
+pub impl @JavaLang.IsObject for Base64
+pub impl @JniRuntime.JavaObject for Base64
+
+pub struct Base64DataException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] Base64DataException::add_suppressed(Self, T) -> Unit
+pub fn Base64DataException::as_base64data_exception(Self) -> Self
+pub fn Base64DataException::as_exception(Self) -> @JavaLang.Exception
+pub fn Base64DataException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn Base64DataException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Base64DataException::as_object(Self) -> @JavaLang.Object
+pub fn Base64DataException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn Base64DataException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] Base64DataException::cast(T) -> Self?
+pub fn Base64DataException::cause(Self) -> @JavaLang.Throwable?
+pub fn Base64DataException::equal(Self, Self) -> Bool
+pub fn Base64DataException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn Base64DataException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Base64DataException::hash(Self) -> Int32
+pub fn Base64DataException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] Base64DataException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn Base64DataException::localized_message(Self) -> String?
+pub fn Base64DataException::message(Self) -> String?
+pub fn Base64DataException::new(String) -> Self
+pub fn Base64DataException::not_equal(Self, Self) -> Bool
+pub fn Base64DataException::output(Self, &Logger) -> Unit
+pub fn Base64DataException::print_stack_trace(Self) -> Unit
+pub fn Base64DataException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn Base64DataException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn Base64DataException::static_class_name() -> Bytes?
+pub fn Base64DataException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn Base64DataException::tap(Self, (Self) -> Unit) -> Self
+pub fn Base64DataException::to_repr(Self) -> @debug.Repr
+pub fn Base64DataException::to_string(Self) -> String
+pub fn Base64DataException::to_string_(Self) -> String
+pub impl Eq for Base64DataException
+pub impl Hash for Base64DataException
+pub impl Show for Base64DataException
+pub impl @debug.Debug for Base64DataException
+pub impl IsBase64DataException for Base64DataException
+pub impl @JavaIo.IsIOException for Base64DataException
+pub impl @JavaIo.IsSerializable for Base64DataException
+pub impl @JavaLang.IsException for Base64DataException
+pub impl @JavaLang.IsObject for Base64DataException
+pub impl @JavaLang.IsThrowable for Base64DataException
+pub impl @JniRuntime.JavaObject for Base64DataException
+
+pub struct Base64InputStream(@JniRuntime.JObject)
+pub fn Base64InputStream::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn Base64InputStream::as_base64input_stream(Self) -> Self
+pub fn Base64InputStream::as_closeable(Self) -> @JavaIo.Closeable
+pub fn Base64InputStream::as_filter_input_stream(Self) -> @JavaIo.FilterInputStream
+pub fn Base64InputStream::as_input_stream(Self) -> @JavaIo.InputStream
+pub fn Base64InputStream::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Base64InputStream::as_object(Self) -> @JavaLang.Object
+pub fn Base64InputStream::available(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] Base64InputStream::cast(T) -> Self?
+pub fn Base64InputStream::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn Base64InputStream::equal(Self, Self) -> Bool
+pub fn Base64InputStream::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Base64InputStream::hash(Self) -> Int32
+pub fn Base64InputStream::hash_combine(Self, Hasher) -> Unit
+pub fn Base64InputStream::mark(Self, Int32) -> Unit
+pub fn Base64InputStream::mark_supported(Self) -> Bool
+pub fn[T : @JavaIo.IsInputStream] Base64InputStream::new(T, Int32) -> Self
+pub fn Base64InputStream::not_equal(Self, Self) -> Bool
+pub fn Base64InputStream::output(Self, &Logger) -> Unit
+pub fn Base64InputStream::read_all_bytes(Self) -> @JniRuntime.JByteArray raise @JniRuntime.JniError
+pub fn Base64InputStream::read_array_byte(Self, @JniRuntime.JByteArray) -> Int32 raise @JniRuntime.JniError
+pub fn Base64InputStream::read_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn Base64InputStream::read_n_bytes(Self, Int32) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn Base64InputStream::read_n_bytes_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn Base64InputStream::read_noargs(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Base64InputStream::reset(Self) -> Unit
+pub fn Base64InputStream::skip(Self, Int64) -> Int64 raise @JniRuntime.JniError
+pub fn Base64InputStream::skip_n_bytes(Self, Int64) -> Unit raise @JniRuntime.JniError
+pub fn Base64InputStream::static_class_name() -> Bytes?
+pub fn Base64InputStream::tap(Self, (Self) -> Unit) -> Self
+pub fn Base64InputStream::to_repr(Self) -> @debug.Repr
+pub fn Base64InputStream::to_string(Self) -> String
+pub fn[T : @JavaIo.IsOutputStream] Base64InputStream::transfer_to(Self, T) -> Int64 raise @JniRuntime.JniError
+pub impl Eq for Base64InputStream
+pub impl Hash for Base64InputStream
+pub impl Show for Base64InputStream
+pub impl @debug.Debug for Base64InputStream
+pub impl IsBase64InputStream for Base64InputStream
+pub impl @JavaIo.IsCloseable for Base64InputStream
+pub impl @JavaIo.IsFilterInputStream for Base64InputStream
+pub impl @JavaIo.IsInputStream for Base64InputStream
+pub impl @JavaLang.IsAutoCloseable for Base64InputStream
+pub impl @JavaLang.IsObject for Base64InputStream
+pub impl @JniRuntime.JavaObject for Base64InputStream
+
+pub struct Base64OutputStream(@JniRuntime.JObject)
+pub fn Base64OutputStream::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn Base64OutputStream::as_base64output_stream(Self) -> Self
+pub fn Base64OutputStream::as_closeable(Self) -> @JavaIo.Closeable
+pub fn Base64OutputStream::as_filter_output_stream(Self) -> @JavaIo.FilterOutputStream
+pub fn Base64OutputStream::as_flushable(Self) -> @JavaIo.Flushable
+pub fn Base64OutputStream::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Base64OutputStream::as_object(Self) -> @JavaLang.Object
+pub fn Base64OutputStream::as_output_stream(Self) -> @JavaIo.OutputStream
+pub fn[T : @JniRuntime.JavaObject] Base64OutputStream::cast(T) -> Self?
+pub fn Base64OutputStream::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn Base64OutputStream::equal(Self, Self) -> Bool
+pub fn Base64OutputStream::flush(Self) -> Unit raise @JniRuntime.JniError
+pub fn Base64OutputStream::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Base64OutputStream::hash(Self) -> Int32
+pub fn Base64OutputStream::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaIo.IsOutputStream] Base64OutputStream::new(T, Int32) -> Self
+pub fn Base64OutputStream::not_equal(Self, Self) -> Bool
+pub fn Base64OutputStream::output(Self, &Logger) -> Unit
+pub fn Base64OutputStream::static_class_name() -> Bytes?
+pub fn Base64OutputStream::tap(Self, (Self) -> Unit) -> Self
+pub fn Base64OutputStream::to_repr(Self) -> @debug.Repr
+pub fn Base64OutputStream::to_string(Self) -> String
+pub fn Base64OutputStream::write(Self, @JniRuntime.JByteArray) -> Unit raise @JniRuntime.JniError
+pub fn Base64OutputStream::write_int(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn Base64OutputStream::write_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub impl Eq for Base64OutputStream
+pub impl Hash for Base64OutputStream
+pub impl Show for Base64OutputStream
+pub impl @debug.Debug for Base64OutputStream
+pub impl IsBase64OutputStream for Base64OutputStream
+pub impl @JavaIo.IsCloseable for Base64OutputStream
+pub impl @JavaIo.IsFilterOutputStream for Base64OutputStream
+pub impl @JavaIo.IsFlushable for Base64OutputStream
+pub impl @JavaIo.IsOutputStream for Base64OutputStream
+pub impl @JavaLang.IsAutoCloseable for Base64OutputStream
+pub impl @JavaLang.IsObject for Base64OutputStream
+pub impl @JniRuntime.JavaObject for Base64OutputStream
+
+pub struct CloseGuard(@JniRuntime.JObject)
+pub fn CloseGuard::as_close_guard(Self) -> Self
+pub fn CloseGuard::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CloseGuard::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CloseGuard::cast(T) -> Self?
+pub fn CloseGuard::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn CloseGuard::close_available() -> Bool
+pub fn CloseGuard::equal(Self, Self) -> Bool
+pub fn CloseGuard::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CloseGuard::hash(Self) -> Int32
+pub fn CloseGuard::hash_combine(Self, Hasher) -> Unit
+pub fn CloseGuard::new() -> Self raise @JniRuntime.JniError
+pub fn CloseGuard::new_available() -> Bool
+pub fn CloseGuard::not_equal(Self, Self) -> Bool
+pub fn CloseGuard::open(Self, String) -> Unit raise @JniRuntime.JniError
+pub fn CloseGuard::open_available() -> Bool
+pub fn CloseGuard::output(Self, &Logger) -> Unit
+pub fn CloseGuard::static_class_name() -> Bytes?
+pub fn CloseGuard::tap(Self, (Self) -> Unit) -> Self
+pub fn CloseGuard::to_repr(Self) -> @debug.Repr
+pub fn CloseGuard::to_string(Self) -> String
+pub fn CloseGuard::warn_if_open(Self) -> Unit raise @JniRuntime.JniError
+pub fn CloseGuard::warn_if_open_available() -> Bool
+pub impl Eq for CloseGuard
+pub impl Hash for CloseGuard
+pub impl Show for CloseGuard
+pub impl @debug.Debug for CloseGuard
+pub impl IsCloseGuard for CloseGuard
+pub impl @JavaLang.IsObject for CloseGuard
+pub impl @JniRuntime.JavaObject for CloseGuard
+
+pub struct Config(@JniRuntime.JObject)
+pub fn Config::as_config(Self) -> Self
+pub fn Config::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Config::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Config::cast(T) -> Self?
+pub fn Config::equal(Self, Self) -> Bool
+pub fn Config::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Config::hash(Self) -> Int32
+pub fn Config::hash_combine(Self, Hasher) -> Unit
+pub fn Config::not_equal(Self, Self) -> Bool
+pub fn Config::output(Self, &Logger) -> Unit
+pub fn Config::static_class_name() -> Bytes?
+pub fn Config::tap(Self, (Self) -> Unit) -> Self
+pub fn Config::to_repr(Self) -> @debug.Repr
+pub fn Config::to_string(Self) -> String
+pub impl Eq for Config
+pub impl Hash for Config
+pub impl Show for Config
+pub impl @debug.Debug for Config
+pub impl IsConfig for Config
+pub impl @JavaLang.IsObject for Config
+pub impl @JniRuntime.JavaObject for Config
+
+pub struct DebugUtils(@JniRuntime.JObject)
+pub fn DebugUtils::as_debug_utils(Self) -> Self
+pub fn DebugUtils::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DebugUtils::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DebugUtils::cast(T) -> Self?
+pub fn DebugUtils::equal(Self, Self) -> Bool
+pub fn DebugUtils::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DebugUtils::hash(Self) -> Int32
+pub fn DebugUtils::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsObject] DebugUtils::is_object_selected(T) -> Bool
+pub fn DebugUtils::not_equal(Self, Self) -> Bool
+pub fn DebugUtils::output(Self, &Logger) -> Unit
+pub fn DebugUtils::static_class_name() -> Bytes?
+pub fn DebugUtils::tap(Self, (Self) -> Unit) -> Self
+pub fn DebugUtils::to_repr(Self) -> @debug.Repr
+pub fn DebugUtils::to_string(Self) -> String
+pub impl Eq for DebugUtils
+pub impl Hash for DebugUtils
+pub impl Show for DebugUtils
+pub impl @debug.Debug for DebugUtils
+pub impl IsDebugUtils for DebugUtils
+pub impl @JavaLang.IsObject for DebugUtils
+pub impl @JniRuntime.JavaObject for DebugUtils
+
+pub struct DisplayMetrics(@JniRuntime.JObject)
+pub fn DisplayMetrics::as_display_metrics(Self) -> Self
+pub fn DisplayMetrics::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DisplayMetrics::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DisplayMetrics::cast(T) -> Self?
+pub fn DisplayMetrics::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] DisplayMetrics::equals(Self, T?) -> Bool
+pub fn[T : IsDisplayMetrics] DisplayMetrics::equals_display_metrics(Self, T) -> Bool
+pub fn DisplayMetrics::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DisplayMetrics::get_density(Self) -> Float
+pub fn DisplayMetrics::get_density_device_stable() -> Int32
+pub fn DisplayMetrics::get_density_dpi(Self) -> Int32
+pub fn DisplayMetrics::get_height_pixels(Self) -> Int32
+pub fn DisplayMetrics::get_scaled_density(Self) -> Float
+pub fn DisplayMetrics::get_width_pixels(Self) -> Int32
+pub fn DisplayMetrics::get_xdpi(Self) -> Float
+pub fn DisplayMetrics::get_ydpi(Self) -> Float
+pub fn DisplayMetrics::hash(Self) -> Int32
+pub fn DisplayMetrics::hash_code(Self) -> Int32
+pub fn DisplayMetrics::hash_combine(Self, Hasher) -> Unit
+pub fn DisplayMetrics::new() -> Self
+pub fn DisplayMetrics::not_equal(Self, Self) -> Bool
+pub fn DisplayMetrics::output(Self, &Logger) -> Unit
+pub fn DisplayMetrics::set_density(Self, Float) -> Unit
+pub fn DisplayMetrics::set_density_dpi(Self, Int32) -> Unit
+pub fn DisplayMetrics::set_height_pixels(Self, Int32) -> Unit
+pub fn DisplayMetrics::set_scaled_density(Self, Float) -> Unit
+pub fn[T : IsDisplayMetrics] DisplayMetrics::set_to(Self, T) -> Unit
+pub fn DisplayMetrics::set_to_defaults(Self) -> Unit
+pub fn DisplayMetrics::set_width_pixels(Self, Int32) -> Unit
+pub fn DisplayMetrics::set_xdpi(Self, Float) -> Unit
+pub fn DisplayMetrics::set_ydpi(Self, Float) -> Unit
+pub fn DisplayMetrics::static_class_name() -> Bytes?
+pub fn DisplayMetrics::tap(Self, (Self) -> Unit) -> Self
+pub fn DisplayMetrics::to_repr(Self) -> @debug.Repr
+pub fn DisplayMetrics::to_string(Self) -> String
+pub fn DisplayMetrics::to_string_(Self) -> String?
+pub impl Eq for DisplayMetrics
+pub impl Hash for DisplayMetrics
+pub impl Show for DisplayMetrics
+pub impl @debug.Debug for DisplayMetrics
+pub impl IsDisplayMetrics for DisplayMetrics
+pub impl @JavaLang.IsObject for DisplayMetrics
+pub impl @JniRuntime.JavaObject for DisplayMetrics
+
+pub struct Dumpable(@JniRuntime.JObject)
+pub fn Dumpable::as_dumpable(Self) -> Self
+pub fn Dumpable::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Dumpable::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Dumpable::cast(T) -> Self?
+pub fn[T : @JavaIo.IsPrintWriter] Dumpable::dump(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit raise @JniRuntime.JniError
+pub fn Dumpable::dump_available() -> Bool
+pub fn Dumpable::dumpable_name(Self) -> String raise @JniRuntime.JniError
+pub fn Dumpable::dumpable_name_available() -> Bool
+pub fn Dumpable::equal(Self, Self) -> Bool
+pub fn Dumpable::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Dumpable::hash(Self) -> Int32
+pub fn Dumpable::hash_combine(Self, Hasher) -> Unit
+pub fn Dumpable::implement((@JavaIo.PrintWriter, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn Dumpable::not_equal(Self, Self) -> Bool
+pub fn Dumpable::output(Self, &Logger) -> Unit
+pub fn Dumpable::static_class_name() -> Bytes?
+pub fn Dumpable::tap(Self, (Self) -> Unit) -> Self
+pub fn Dumpable::to_repr(Self) -> @debug.Repr
+pub fn Dumpable::to_string(Self) -> String
+pub impl Eq for Dumpable
+pub impl Hash for Dumpable
+pub impl Show for Dumpable
+pub impl @debug.Debug for Dumpable
+pub impl IsDumpable for Dumpable
+pub impl @JavaLang.IsObject for Dumpable
+pub impl @JniRuntime.JavaObject for Dumpable
+
+pub struct DumpableContainer(@JniRuntime.JObject)
+pub fn[T : IsDumpable] DumpableContainer::add_dumpable(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn DumpableContainer::add_dumpable_available() -> Bool
+pub fn DumpableContainer::as_dumpable_container(Self) -> Self
+pub fn DumpableContainer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DumpableContainer::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DumpableContainer::cast(T) -> Self?
+pub fn DumpableContainer::equal(Self, Self) -> Bool
+pub fn DumpableContainer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DumpableContainer::hash(Self) -> Int32
+pub fn DumpableContainer::hash_combine(Self, Hasher) -> Unit
+pub fn DumpableContainer::not_equal(Self, Self) -> Bool
+pub fn DumpableContainer::output(Self, &Logger) -> Unit
+pub fn[T : IsDumpable] DumpableContainer::remove_dumpable(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn DumpableContainer::remove_dumpable_available() -> Bool
+pub fn DumpableContainer::static_class_name() -> Bytes?
+pub fn DumpableContainer::tap(Self, (Self) -> Unit) -> Self
+pub fn DumpableContainer::to_repr(Self) -> @debug.Repr
+pub fn DumpableContainer::to_string(Self) -> String
+pub impl Eq for DumpableContainer
+pub impl Hash for DumpableContainer
+pub impl Show for DumpableContainer
+pub impl @debug.Debug for DumpableContainer
+pub impl IsDumpableContainer for DumpableContainer
+pub impl @JavaLang.IsObject for DumpableContainer
+pub impl @JniRuntime.JavaObject for DumpableContainer
+
+pub struct EventLog(@JniRuntime.JObject)
+pub fn EventLog::as_event_log(Self) -> Self
+pub fn EventLog::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EventLog::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] EventLog::cast(T) -> Self?
+pub fn EventLog::equal(Self, Self) -> Bool
+pub fn EventLog::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EventLog::get_tag_code(String) -> Int32
+pub fn EventLog::get_tag_name(Int32) -> String?
+pub fn EventLog::hash(Self) -> Int32
+pub fn EventLog::hash_combine(Self, Hasher) -> Unit
+pub fn EventLog::not_equal(Self, Self) -> Bool
+pub fn EventLog::output(Self, &Logger) -> Unit
+pub fn[T : @JavaUtil.IsCollection] EventLog::read_events(@JniRuntime.JIntArray, T) -> Unit raise @JniRuntime.JniError
+pub fn EventLog::static_class_name() -> Bytes?
+pub fn EventLog::tap(Self, (Self) -> Unit) -> Self
+pub fn EventLog::to_repr(Self) -> @debug.Repr
+pub fn EventLog::to_string(Self) -> String
+pub fn EventLog::write_event(Int32, String) -> Int32
+pub fn EventLog::write_event_array_object(Int32, @JniRuntime.JObjectArray[@JavaLang.Object]) -> Int32
+pub fn EventLog::write_event_float(Int32, Float) -> Int32
+pub fn EventLog::write_event_int(Int32, Int32) -> Int32
+pub fn EventLog::write_event_long(Int32, Int64) -> Int32
+pub impl Eq for EventLog
+pub impl Hash for EventLog
+pub impl Show for EventLog
+pub impl @debug.Debug for EventLog
+pub impl IsEventLog for EventLog
+pub impl @JavaLang.IsObject for EventLog
+pub impl @JniRuntime.JavaObject for EventLog
+
+pub struct EventLogTags(@JniRuntime.JObject)
+pub fn EventLogTags::as_event_log_tags(Self) -> Self
+pub fn EventLogTags::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EventLogTags::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] EventLogTags::cast(T) -> Self?
+pub fn EventLogTags::equal(Self, Self) -> Bool
+pub fn EventLogTags::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EventLogTags::get(Self, String) -> EventLogTags_Description?
+pub fn EventLogTags::get_int(Self, Int32) -> EventLogTags_Description?
+pub fn EventLogTags::hash(Self) -> Int32
+pub fn EventLogTags::hash_combine(Self, Hasher) -> Unit
+pub fn EventLogTags::new() -> Self raise @JniRuntime.JniError
+pub fn[T : @JavaIo.IsBufferedReader] EventLogTags::new_buffered_reader(T) -> Self raise @JniRuntime.JniError
+pub fn EventLogTags::not_equal(Self, Self) -> Bool
+pub fn EventLogTags::output(Self, &Logger) -> Unit
+pub fn EventLogTags::static_class_name() -> Bytes?
+pub fn EventLogTags::tap(Self, (Self) -> Unit) -> Self
+pub fn EventLogTags::to_repr(Self) -> @debug.Repr
+pub fn EventLogTags::to_string(Self) -> String
+pub impl Eq for EventLogTags
+pub impl Hash for EventLogTags
+pub impl Show for EventLogTags
+pub impl @debug.Debug for EventLogTags
+pub impl IsEventLogTags for EventLogTags
+pub impl @JavaLang.IsObject for EventLogTags
+pub impl @JniRuntime.JavaObject for EventLogTags
+
+pub struct EventLogTags_Description(@JniRuntime.JObject)
+pub fn EventLogTags_Description::as_event_log_tags_description(Self) -> Self
+pub fn EventLogTags_Description::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EventLogTags_Description::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] EventLogTags_Description::cast(T) -> Self?
+pub fn EventLogTags_Description::equal(Self, Self) -> Bool
+pub fn EventLogTags_Description::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EventLogTags_Description::get_m_name(Self) -> String?
+pub fn EventLogTags_Description::get_m_tag(Self) -> Int32
+pub fn EventLogTags_Description::hash(Self) -> Int32
+pub fn EventLogTags_Description::hash_combine(Self, Hasher) -> Unit
+pub fn EventLogTags_Description::not_equal(Self, Self) -> Bool
+pub fn EventLogTags_Description::output(Self, &Logger) -> Unit
+pub fn EventLogTags_Description::static_class_name() -> Bytes?
+pub fn EventLogTags_Description::tap(Self, (Self) -> Unit) -> Self
+pub fn EventLogTags_Description::to_repr(Self) -> @debug.Repr
+pub fn EventLogTags_Description::to_string(Self) -> String
+pub impl Eq for EventLogTags_Description
+pub impl Hash for EventLogTags_Description
+pub impl Show for EventLogTags_Description
+pub impl @debug.Debug for EventLogTags_Description
+pub impl IsEventLogTags_Description for EventLogTags_Description
+pub impl @JavaLang.IsObject for EventLogTags_Description
+pub impl @JniRuntime.JavaObject for EventLogTags_Description
+
+pub struct EventLog_Event(@JniRuntime.JObject)
+pub fn EventLog_Event::as_event_log_event(Self) -> Self
+pub fn EventLog_Event::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EventLog_Event::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] EventLog_Event::cast(T) -> Self?
+pub fn EventLog_Event::data(Self) -> @JavaLang.Object?
+pub fn EventLog_Event::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] EventLog_Event::equals(Self, T?) -> Bool
+pub fn EventLog_Event::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EventLog_Event::hash(Self) -> Int32
+pub fn EventLog_Event::hash_code(Self) -> Int32
+pub fn EventLog_Event::hash_combine(Self, Hasher) -> Unit
+pub fn EventLog_Event::not_equal(Self, Self) -> Bool
+pub fn EventLog_Event::output(Self, &Logger) -> Unit
+pub fn EventLog_Event::process_id(Self) -> Int32
+pub fn EventLog_Event::static_class_name() -> Bytes?
+pub fn EventLog_Event::tag(Self) -> Int32
+pub fn EventLog_Event::tap(Self, (Self) -> Unit) -> Self
+pub fn EventLog_Event::thread_id(Self) -> Int32
+pub fn EventLog_Event::time_nanos(Self) -> Int64
+pub fn EventLog_Event::to_repr(Self) -> @debug.Repr
+pub fn EventLog_Event::to_string(Self) -> String
+pub impl Eq for EventLog_Event
+pub impl Hash for EventLog_Event
+pub impl Show for EventLog_Event
+pub impl @debug.Debug for EventLog_Event
+pub impl IsEventLog_Event for EventLog_Event
+pub impl @JavaLang.IsObject for EventLog_Event
+pub impl @JniRuntime.JavaObject for EventLog_Event
+
+pub struct FloatMath(@JniRuntime.JObject)
+pub fn FloatMath::as_float_math(Self) -> Self
+pub fn FloatMath::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FloatMath::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] FloatMath::cast(T) -> Self?
+pub fn FloatMath::equal(Self, Self) -> Bool
+pub fn FloatMath::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FloatMath::hash(Self) -> Int32
+pub fn FloatMath::hash_combine(Self, Hasher) -> Unit
+pub fn FloatMath::not_equal(Self, Self) -> Bool
+pub fn FloatMath::output(Self, &Logger) -> Unit
+pub fn FloatMath::static_class_name() -> Bytes?
+pub fn FloatMath::tap(Self, (Self) -> Unit) -> Self
+pub fn FloatMath::to_repr(Self) -> @debug.Repr
+pub fn FloatMath::to_string(Self) -> String
+pub impl Eq for FloatMath
+pub impl Hash for FloatMath
+pub impl Show for FloatMath
+pub impl @debug.Debug for FloatMath
+pub impl IsFloatMath for FloatMath
+pub impl @JavaLang.IsObject for FloatMath
+pub impl @JniRuntime.JavaObject for FloatMath
+
+pub struct FloatProperty[T](@JniRuntime.JObject)
+pub fn[T] FloatProperty::as_float_property(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] FloatProperty::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] FloatProperty::as_object(Self[T]) -> @JavaLang.Object
+pub fn[T] FloatProperty::as_property(Self[T]) -> Property[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[W : @JniRuntime.JavaObject, T] FloatProperty::cast(W) -> Self[T]?
+pub fn[T] FloatProperty::equal(Self[T], Self[T]) -> Bool
+pub fn[T] FloatProperty::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T : @JniRuntime.JavaObject] FloatProperty::get(Self[T], T) -> @JavaLang.JFloat?
+pub fn[T] FloatProperty::get_type(Self[T]) -> @JavaLang.Class[@JavaLang.JFloat]?
+pub fn[T] FloatProperty::hash(Self[T]) -> Int32
+pub fn[T] FloatProperty::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] FloatProperty::is_read_only(Self[T]) -> Bool
+pub fn[T] FloatProperty::name(Self[T]) -> String?
+pub fn[T] FloatProperty::new(String) -> Self[T]
+pub fn[T] FloatProperty::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] FloatProperty::output(Self[T], &Logger) -> Unit
+pub fn[T : @JniRuntime.JavaObject, W : @JavaLang.IsJFloat] FloatProperty::set(Self[T], T, W) -> Unit
+pub fn[T : @JniRuntime.JavaObject] FloatProperty::set_value(Self[T], T, Float) -> Unit
+pub fn[T] FloatProperty::static_class_name() -> Bytes?
+pub fn[T] FloatProperty::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] FloatProperty::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] FloatProperty::to_string(Self[T]) -> String
+pub impl[T] Eq for FloatProperty[T]
+pub impl[T] Hash for FloatProperty[T]
+pub impl[T] Show for FloatProperty[T]
+pub impl[T] @debug.Debug for FloatProperty[T]
+pub impl[T] IsFloatProperty for FloatProperty[T]
+pub impl[T] IsProperty for FloatProperty[T]
+pub impl[T] @JavaLang.IsObject for FloatProperty[T]
+pub impl[T] @JniRuntime.JavaObject for FloatProperty[T]
+
+pub struct Half(@JniRuntime.JObject)
+pub fn Half::abs(Int16) -> Int16
+pub fn Half::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn Half::as_half(Self) -> Self
+pub fn Half::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Half::as_number(Self) -> @JavaLang.Number
+pub fn Half::as_object(Self) -> @JavaLang.Object
+pub fn Half::as_serializable(Self) -> @JavaIo.Serializable
+pub fn Half::byte_value(Self) -> Byte
+pub fn[T : @JniRuntime.JavaObject] Half::cast(T) -> Self?
+pub fn Half::ceil(Int16) -> Int16
+pub fn Half::compare(Int16, Int16) -> Int32
+pub fn[T : IsHalf] Half::compare_to(Self, T) -> Int32
+pub fn Half::copy_sign(Int16, Int16) -> Int16
+pub fn Half::double_value(Self) -> Double
+pub fn Half::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Half::equals(Self, T?) -> Bool
+pub fn Half::equals_short_short(Int16, Int16) -> Bool
+pub fn Half::float_value(Self) -> Float
+pub fn Half::floor(Int16) -> Int16
+pub fn Half::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Half::get_epsilon() -> Int16
+pub fn Half::get_exponent(Int16) -> Int32
+pub fn Half::get_lowest_value() -> Int16
+pub fn Half::get_max_value() -> Int16
+pub fn Half::get_min_normal() -> Int16
+pub fn Half::get_min_value() -> Int16
+pub fn Half::get_na_n() -> Int16
+pub fn Half::get_negative_infinity() -> Int16
+pub fn Half::get_negative_zero() -> Int16
+pub fn Half::get_positive_infinity() -> Int16
+pub fn Half::get_positive_zero() -> Int16
+pub fn Half::get_sign(Int16) -> Int32
+pub fn Half::get_significand(Int16) -> Int32
+pub fn Half::greater(Int16, Int16) -> Bool
+pub fn Half::greater_equals(Int16, Int16) -> Bool
+pub fn Half::half_to_int_bits(Int16) -> Int32
+pub fn Half::half_to_raw_int_bits(Int16) -> Int32
+pub fn Half::half_to_short_bits(Int16) -> Int16
+pub fn Half::half_value(Self) -> Int16
+pub fn Half::hash(Self) -> Int32
+pub fn Half::hash_code(Self) -> Int32
+pub fn Half::hash_code_short(Int16) -> Int32
+pub fn Half::hash_combine(Self, Hasher) -> Unit
+pub fn Half::int_bits_to_half(Int32) -> Int16
+pub fn Half::int_value(Self) -> Int32
+pub fn Half::is_infinite(Int16) -> Bool
+pub fn Half::is_na_n(Self) -> Bool
+pub fn Half::is_na_n_short(Int16) -> Bool
+pub fn Half::is_normalized(Int16) -> Bool
+pub fn Half::less(Int16, Int16) -> Bool
+pub fn Half::less_equals(Int16, Int16) -> Bool
+pub fn Half::long_value(Self) -> Int64
+pub fn Half::max(Int16, Int16) -> Int16
+pub fn Half::min(Int16, Int16) -> Int16
+pub fn Half::new(String) -> Self
+pub fn Half::new_double(Double) -> Self
+pub fn Half::new_float(Float) -> Self
+pub fn Half::new_short(Int16) -> Self
+pub fn Half::not_equal(Self, Self) -> Bool
+pub fn Half::output(Self, &Logger) -> Unit
+pub fn Half::parse_half(String) -> Int16
+pub fn Half::round(Int16) -> Int16
+pub fn Half::short_value(Self) -> Int16
+pub fn Half::static_class_name() -> Bytes?
+pub fn Half::tap(Self, (Self) -> Unit) -> Self
+pub fn Half::to_float(Int16) -> Float
+pub fn Half::to_half(Float) -> Int16
+pub fn Half::to_hex_string(Int16) -> String
+pub fn Half::to_repr(Self) -> @debug.Repr
+pub fn Half::to_string(Self) -> String
+pub fn Half::to_string_(Self) -> String
+pub fn Half::to_string_short(Int16) -> String
+pub fn Half::trunc(Int16) -> Int16
+pub fn Half::value_of(String) -> Self
+pub fn Half::value_of_float(Float) -> Self
+pub fn Half::value_of_short(Int16) -> Self
+pub impl Eq for Half
+pub impl Hash for Half
+pub impl Show for Half
+pub impl @debug.Debug for Half
+pub impl IsHalf for Half
+pub impl @JavaIo.IsSerializable for Half
+pub impl @JavaLang.IsComparable for Half
+pub impl @JavaLang.IsNumber for Half
+pub impl @JavaLang.IsObject for Half
+pub impl @JniRuntime.JavaObject for Half
+
+pub struct IntProperty[T](@JniRuntime.JObject)
+pub fn[T] IntProperty::as_int_property(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] IntProperty::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] IntProperty::as_object(Self[T]) -> @JavaLang.Object
+pub fn[T] IntProperty::as_property(Self[T]) -> Property[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[W : @JniRuntime.JavaObject, T] IntProperty::cast(W) -> Self[T]?
+pub fn[T] IntProperty::equal(Self[T], Self[T]) -> Bool
+pub fn[T] IntProperty::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T : @JniRuntime.JavaObject] IntProperty::get(Self[T], T) -> @JavaLang.Integer?
+pub fn[T] IntProperty::get_type(Self[T]) -> @JavaLang.Class[@JavaLang.Integer]?
+pub fn[T] IntProperty::hash(Self[T]) -> Int32
+pub fn[T] IntProperty::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] IntProperty::is_read_only(Self[T]) -> Bool
+pub fn[T] IntProperty::name(Self[T]) -> String?
+pub fn[T] IntProperty::new(String) -> Self[T]
+pub fn[T] IntProperty::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] IntProperty::output(Self[T], &Logger) -> Unit
+pub fn[T : @JniRuntime.JavaObject, W : @JavaLang.IsInteger] IntProperty::set(Self[T], T, W) -> Unit
+pub fn[T : @JniRuntime.JavaObject] IntProperty::set_value(Self[T], T, Int32) -> Unit
+pub fn[T] IntProperty::static_class_name() -> Bytes?
+pub fn[T] IntProperty::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] IntProperty::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] IntProperty::to_string(Self[T]) -> String
+pub impl[T] Eq for IntProperty[T]
+pub impl[T] Hash for IntProperty[T]
+pub impl[T] Show for IntProperty[T]
+pub impl[T] @debug.Debug for IntProperty[T]
+pub impl[T] IsIntProperty for IntProperty[T]
+pub impl[T] IsProperty for IntProperty[T]
+pub impl[T] @JavaLang.IsObject for IntProperty[T]
+pub impl[T] @JniRuntime.JavaObject for IntProperty[T]
+
+pub struct JsonReader(@JniRuntime.JObject)
+pub fn JsonReader::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn JsonReader::as_closeable(Self) -> @JavaIo.Closeable
+pub fn JsonReader::as_jobject(Self) -> @JniRuntime.JObject
+pub fn JsonReader::as_json_reader(Self) -> Self
+pub fn JsonReader::as_object(Self) -> @JavaLang.Object
+pub fn JsonReader::begin_array(Self) -> Unit raise @JniRuntime.JniError
+pub fn JsonReader::begin_object(Self) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] JsonReader::cast(T) -> Self?
+pub fn JsonReader::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn JsonReader::end_array(Self) -> Unit raise @JniRuntime.JniError
+pub fn JsonReader::end_object(Self) -> Unit raise @JniRuntime.JniError
+pub fn JsonReader::equal(Self, Self) -> Bool
+pub fn JsonReader::from_jobject(@JniRuntime.JObject) -> Self
+pub fn JsonReader::has_next(Self) -> Bool raise @JniRuntime.JniError
+pub fn JsonReader::hash(Self) -> Int32
+pub fn JsonReader::hash_combine(Self, Hasher) -> Unit
+pub fn JsonReader::is_lenient(Self) -> Bool
+pub fn[T : @JavaIo.IsReader] JsonReader::new(T) -> Self
+pub fn JsonReader::next_boolean(Self) -> Bool raise @JniRuntime.JniError
+pub fn JsonReader::next_double(Self) -> Double raise @JniRuntime.JniError
+pub fn JsonReader::next_int(Self) -> Int32 raise @JniRuntime.JniError
+pub fn JsonReader::next_long(Self) -> Int64 raise @JniRuntime.JniError
+pub fn JsonReader::next_name(Self) -> String? raise @JniRuntime.JniError
+pub fn JsonReader::next_null(Self) -> Unit raise @JniRuntime.JniError
+pub fn JsonReader::next_string(Self) -> String? raise @JniRuntime.JniError
+pub fn JsonReader::not_equal(Self, Self) -> Bool
+pub fn JsonReader::output(Self, &Logger) -> Unit
+pub fn JsonReader::peek(Self) -> JsonToken? raise @JniRuntime.JniError
+pub fn JsonReader::set_lenient(Self, Bool) -> Unit
+pub fn JsonReader::skip_value(Self) -> Unit raise @JniRuntime.JniError
+pub fn JsonReader::static_class_name() -> Bytes?
+pub fn JsonReader::tap(Self, (Self) -> Unit) -> Self
+pub fn JsonReader::to_repr(Self) -> @debug.Repr
+pub fn JsonReader::to_string(Self) -> String
+pub fn JsonReader::to_string_(Self) -> String?
+pub impl Eq for JsonReader
+pub impl Hash for JsonReader
+pub impl Show for JsonReader
+pub impl @debug.Debug for JsonReader
+pub impl IsJsonReader for JsonReader
+pub impl @JavaIo.IsCloseable for JsonReader
+pub impl @JavaLang.IsAutoCloseable for JsonReader
+pub impl @JavaLang.IsObject for JsonReader
+pub impl @JniRuntime.JavaObject for JsonReader
+
+pub struct JsonToken(@JniRuntime.JObject)
+pub fn JsonToken::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn JsonToken::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn JsonToken::as_jobject(Self) -> @JniRuntime.JObject
+pub fn JsonToken::as_json_token(Self) -> Self
+pub fn JsonToken::as_object(Self) -> @JavaLang.Object
+pub fn JsonToken::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] JsonToken::cast(T) -> Self?
+pub fn JsonToken::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsJsonToken] JsonToken::compare_to(Self, T) -> Int32
+pub fn JsonToken::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn JsonToken::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] JsonToken::equals(Self, T?) -> Bool
+pub fn JsonToken::finalize(Self) -> Unit
+pub fn JsonToken::from_jobject(@JniRuntime.JObject) -> Self
+pub fn JsonToken::get_begin_array() -> Self
+pub fn JsonToken::get_begin_object() -> Self
+pub fn JsonToken::get_boolean() -> Self
+pub fn JsonToken::get_end_array() -> Self
+pub fn JsonToken::get_end_document() -> Self
+pub fn JsonToken::get_end_object() -> Self
+pub fn JsonToken::get_name() -> Self
+pub fn JsonToken::get_null() -> Self
+pub fn JsonToken::get_number() -> Self
+pub fn JsonToken::get_string() -> Self
+pub fn JsonToken::hash(Self) -> Int32
+pub fn JsonToken::hash_code(Self) -> Int32
+pub fn JsonToken::hash_combine(Self, Hasher) -> Unit
+pub fn JsonToken::name(Self) -> String
+pub fn JsonToken::not_equal(Self, Self) -> Bool
+pub fn JsonToken::ordinal(Self) -> Int32
+pub fn JsonToken::output(Self, &Logger) -> Unit
+pub fn JsonToken::static_class_name() -> Bytes?
+pub fn JsonToken::tap(Self, (Self) -> Unit) -> Self
+pub fn JsonToken::to_repr(Self) -> @debug.Repr
+pub fn JsonToken::to_string(Self) -> String
+pub fn JsonToken::to_string_(Self) -> String
+pub fn JsonToken::value_of(String) -> Self?
+pub fn JsonToken::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for JsonToken
+pub impl Hash for JsonToken
+pub impl Show for JsonToken
+pub impl @debug.Debug for JsonToken
+pub impl IsJsonToken for JsonToken
+pub impl @JavaIo.IsSerializable for JsonToken
+pub impl @JavaLang.IsComparable for JsonToken
+pub impl @JavaLang.IsEnum for JsonToken
+pub impl @JavaLang.IsObject for JsonToken
+pub impl @JniRuntime.JavaObject for JsonToken
+
+pub struct JsonWriter(@JniRuntime.JObject)
+pub fn JsonWriter::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn JsonWriter::as_closeable(Self) -> @JavaIo.Closeable
+pub fn JsonWriter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn JsonWriter::as_json_writer(Self) -> Self
+pub fn JsonWriter::as_object(Self) -> @JavaLang.Object
+pub fn JsonWriter::begin_array(Self) -> Self? raise @JniRuntime.JniError
+pub fn JsonWriter::begin_object(Self) -> Self? raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] JsonWriter::cast(T) -> Self?
+pub fn JsonWriter::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn JsonWriter::end_array(Self) -> Self? raise @JniRuntime.JniError
+pub fn JsonWriter::end_object(Self) -> Self? raise @JniRuntime.JniError
+pub fn JsonWriter::equal(Self, Self) -> Bool
+pub fn JsonWriter::flush(Self) -> Unit raise @JniRuntime.JniError
+pub fn JsonWriter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn JsonWriter::hash(Self) -> Int32
+pub fn JsonWriter::hash_combine(Self, Hasher) -> Unit
+pub fn JsonWriter::is_lenient(Self) -> Bool
+pub fn JsonWriter::name(Self, String) -> Self? raise @JniRuntime.JniError
+pub fn[T : @JavaIo.IsWriter] JsonWriter::new(T) -> Self
+pub fn JsonWriter::not_equal(Self, Self) -> Bool
+pub fn JsonWriter::null_value(Self) -> Self? raise @JniRuntime.JniError
+pub fn JsonWriter::output(Self, &Logger) -> Unit
+pub fn JsonWriter::set_indent(Self, String) -> Unit
+pub fn JsonWriter::set_lenient(Self, Bool) -> Unit
+pub fn JsonWriter::static_class_name() -> Bytes?
+pub fn JsonWriter::tap(Self, (Self) -> Unit) -> Self
+pub fn JsonWriter::to_repr(Self) -> @debug.Repr
+pub fn JsonWriter::to_string(Self) -> String
+pub fn[T : @JavaLang.IsNumber] JsonWriter::value(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn JsonWriter::value_bool(Self, Bool) -> Self? raise @JniRuntime.JniError
+pub fn JsonWriter::value_double(Self, Double) -> Self? raise @JniRuntime.JniError
+pub fn JsonWriter::value_long(Self, Int64) -> Self? raise @JniRuntime.JniError
+pub fn JsonWriter::value_string(Self, String) -> Self? raise @JniRuntime.JniError
+pub impl Eq for JsonWriter
+pub impl Hash for JsonWriter
+pub impl Show for JsonWriter
+pub impl @debug.Debug for JsonWriter
+pub impl IsJsonWriter for JsonWriter
+pub impl @JavaIo.IsCloseable for JsonWriter
+pub impl @JavaLang.IsAutoCloseable for JsonWriter
+pub impl @JavaLang.IsObject for JsonWriter
+pub impl @JniRuntime.JavaObject for JsonWriter
+
+pub struct LayoutDirection(@JniRuntime.JObject)
+pub fn LayoutDirection::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LayoutDirection::as_layout_direction(Self) -> Self
+pub fn LayoutDirection::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LayoutDirection::cast(T) -> Self?
+pub fn LayoutDirection::equal(Self, Self) -> Bool
+pub fn LayoutDirection::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LayoutDirection::hash(Self) -> Int32
+pub fn LayoutDirection::hash_combine(Self, Hasher) -> Unit
+pub fn LayoutDirection::not_equal(Self, Self) -> Bool
+pub fn LayoutDirection::output(Self, &Logger) -> Unit
+pub fn LayoutDirection::static_class_name() -> Bytes?
+pub fn LayoutDirection::tap(Self, (Self) -> Unit) -> Self
+pub fn LayoutDirection::to_repr(Self) -> @debug.Repr
+pub fn LayoutDirection::to_string(Self) -> String
+pub impl Eq for LayoutDirection
+pub impl Hash for LayoutDirection
+pub impl Show for LayoutDirection
+pub impl @debug.Debug for LayoutDirection
+pub impl IsLayoutDirection for LayoutDirection
+pub impl @JavaLang.IsObject for LayoutDirection
+pub impl @JniRuntime.JavaObject for LayoutDirection
+
+pub struct Log(@JniRuntime.JObject)
+pub fn Log::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Log::as_log(Self) -> Self
+pub fn Log::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Log::cast(T) -> Self?
+pub fn Log::d(String?, String) -> Int32
+pub fn[T : @JavaLang.IsThrowable] Log::d_throwable(String?, String?, T?) -> Int32
+pub fn Log::e(String?, String) -> Int32
+pub fn[T : @JavaLang.IsThrowable] Log::e_throwable(String?, String?, T?) -> Int32
+pub fn Log::equal(Self, Self) -> Bool
+pub fn Log::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaLang.IsThrowable] Log::get_stack_trace_string(T?) -> String
+pub fn Log::hash(Self) -> Int32
+pub fn Log::hash_combine(Self, Hasher) -> Unit
+pub fn Log::i(String?, String) -> Int32
+pub fn[T : @JavaLang.IsThrowable] Log::i_throwable(String?, String?, T?) -> Int32
+pub fn Log::is_loggable(String?, Int32) -> Bool
+pub fn Log::not_equal(Self, Self) -> Bool
+pub fn Log::output(Self, &Logger) -> Unit
+pub fn Log::println(Int32, String?, String) -> Int32
+pub fn Log::static_class_name() -> Bytes?
+pub fn Log::tap(Self, (Self) -> Unit) -> Self
+pub fn Log::to_repr(Self) -> @debug.Repr
+pub fn Log::to_string(Self) -> String
+pub fn Log::v(String?, String) -> Int32
+pub fn[T : @JavaLang.IsThrowable] Log::v_throwable(String?, String?, T?) -> Int32
+pub fn Log::w(String?, String) -> Int32
+pub fn[T : @JavaLang.IsThrowable] Log::w_throwable(String?, String?, T?) -> Int32
+pub fn[T : @JavaLang.IsThrowable] Log::w_throwable_int(String?, T?) -> Int32
+pub fn Log::wtf(String?, String?) -> Int32
+pub fn[T : @JavaLang.IsThrowable] Log::wtf_throwable(String?, String?, T?) -> Int32
+pub fn[T : @JavaLang.IsThrowable] Log::wtf_throwable_int(String?, T) -> Int32
+pub impl Eq for Log
+pub impl Hash for Log
+pub impl Show for Log
+pub impl @debug.Debug for Log
+pub impl IsLog for Log
+pub impl @JavaLang.IsObject for Log
+pub impl @JniRuntime.JavaObject for Log
+
+pub struct LogPrinter(@JniRuntime.JObject)
+pub fn LogPrinter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LogPrinter::as_log_printer(Self) -> Self
+pub fn LogPrinter::as_object(Self) -> @JavaLang.Object
+pub fn LogPrinter::as_printer(Self) -> Printer
+pub fn[T : @JniRuntime.JavaObject] LogPrinter::cast(T) -> Self?
+pub fn LogPrinter::equal(Self, Self) -> Bool
+pub fn LogPrinter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LogPrinter::hash(Self) -> Int32
+pub fn LogPrinter::hash_combine(Self, Hasher) -> Unit
+pub fn LogPrinter::new(Int32, String) -> Self
+pub fn LogPrinter::not_equal(Self, Self) -> Bool
+pub fn LogPrinter::output(Self, &Logger) -> Unit
+pub fn LogPrinter::println(Self, String) -> Unit
+pub fn LogPrinter::static_class_name() -> Bytes?
+pub fn LogPrinter::tap(Self, (Self) -> Unit) -> Self
+pub fn LogPrinter::to_repr(Self) -> @debug.Repr
+pub fn LogPrinter::to_string(Self) -> String
+pub impl Eq for LogPrinter
+pub impl Hash for LogPrinter
+pub impl Show for LogPrinter
+pub impl @debug.Debug for LogPrinter
+pub impl IsLogPrinter for LogPrinter
+pub impl IsPrinter for LogPrinter
+pub impl @JavaLang.IsObject for LogPrinter
+pub impl @JniRuntime.JavaObject for LogPrinter
+
+pub struct LongSparseArray[E](@JniRuntime.JObject)
+pub fn[E : @JniRuntime.JavaObject] LongSparseArray::append(Self[E], Int64, E) -> Unit
+pub fn[E] LongSparseArray::as_cloneable(Self[E]) -> @JavaLang.Cloneable
+pub fn[E] LongSparseArray::as_jobject(Self[E]) -> @JniRuntime.JObject
+pub fn[E] LongSparseArray::as_long_sparse_array(Self[E]) -> Self[@JniRuntime.JObject]
+pub fn[E] LongSparseArray::as_object(Self[E]) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject, E] LongSparseArray::cast(T) -> Self[E]?
+pub fn[E] LongSparseArray::clear(Self[E]) -> Unit
+pub fn[E] LongSparseArray::clone(Self[E]) -> Self[E]?
+pub fn[E] LongSparseArray::delete(Self[E], Int64) -> Unit
+pub fn[E] LongSparseArray::equal(Self[E], Self[E]) -> Bool
+pub fn[E] LongSparseArray::from_jobject(@JniRuntime.JObject) -> Self[E]
+pub fn[E : @JniRuntime.JavaObject] LongSparseArray::get(Self[E], Int64) -> E?
+pub fn[E : @JniRuntime.JavaObject] LongSparseArray::get_object(Self[E], Int64, E) -> E?
+pub fn[E] LongSparseArray::hash(Self[E]) -> Int32
+pub fn[E] LongSparseArray::hash_combine(Self[E], Hasher) -> Unit
+pub fn[E] LongSparseArray::index_of_key(Self[E], Int64) -> Int32
+pub fn[E : @JniRuntime.JavaObject] LongSparseArray::index_of_value(Self[E], E) -> Int32
+pub fn[E] LongSparseArray::key_at(Self[E], Int32) -> Int64
+pub fn[E] LongSparseArray::new() -> Self[E]
+pub fn[E] LongSparseArray::new_int(Int32) -> Self[E]
+pub fn[E] LongSparseArray::not_equal(Self[E], Self[E]) -> Bool
+pub fn[E] LongSparseArray::output(Self[E], &Logger) -> Unit
+pub fn[E : @JniRuntime.JavaObject] LongSparseArray::put(Self[E], Int64, E) -> Unit
+pub fn[E] LongSparseArray::remove(Self[E], Int64) -> Unit
+pub fn[E] LongSparseArray::remove_at(Self[E], Int32) -> Unit
+pub fn[E : @JniRuntime.JavaObject] LongSparseArray::set_value_at(Self[E], Int32, E) -> Unit
+pub fn[E] LongSparseArray::size(Self[E]) -> Int32
+pub fn[E] LongSparseArray::static_class_name() -> Bytes?
+pub fn[E] LongSparseArray::tap(Self[E], (Self[E]) -> Unit) -> Self[E]
+pub fn[E] LongSparseArray::to_repr(Self[E]) -> @debug.Repr
+pub fn[E] LongSparseArray::to_string(Self[E]) -> String
+pub fn[E] LongSparseArray::to_string_(Self[E]) -> String?
+pub fn[E : @JniRuntime.JavaObject] LongSparseArray::value_at(Self[E], Int32) -> E?
+pub impl[E] Eq for LongSparseArray[E]
+pub impl[E] Hash for LongSparseArray[E]
+pub impl[E] Show for LongSparseArray[E]
+pub impl[E] @debug.Debug for LongSparseArray[E]
+pub impl[E] IsLongSparseArray for LongSparseArray[E]
+pub impl[E] @JavaLang.IsCloneable for LongSparseArray[E]
+pub impl[E] @JavaLang.IsObject for LongSparseArray[E]
+pub impl[E] @JniRuntime.JavaObject for LongSparseArray[E]
+
+pub struct LruCache[K, V](@JniRuntime.JObject)
+pub fn[K, V] LruCache::as_jobject(Self[K, V]) -> @JniRuntime.JObject
+pub fn[K, V] LruCache::as_lru_cache(Self[K, V]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[K, V] LruCache::as_object(Self[K, V]) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject, K, V] LruCache::cast(T) -> Self[K, V]?
+pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] LruCache::create(Self[K, V], K) -> V?
+pub fn[K, V] LruCache::create_count(Self[K, V]) -> Int32
+pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] LruCache::entry_removed(Self[K, V], Bool, K, V, V) -> Unit
+pub fn[K, V] LruCache::equal(Self[K, V], Self[K, V]) -> Bool
+pub fn[K, V] LruCache::evict_all(Self[K, V]) -> Unit
+pub fn[K, V] LruCache::eviction_count(Self[K, V]) -> Int32
+pub fn[K, V] LruCache::from_jobject(@JniRuntime.JObject) -> Self[K, V]
+pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] LruCache::get(Self[K, V], K) -> V?
+pub fn[K, V] LruCache::hash(Self[K, V]) -> Int32
+pub fn[K, V] LruCache::hash_combine(Self[K, V], Hasher) -> Unit
+pub fn[K, V] LruCache::hit_count(Self[K, V]) -> Int32
+pub fn[K, V] LruCache::max_size(Self[K, V]) -> Int32
+pub fn[K, V] LruCache::miss_count(Self[K, V]) -> Int32
+pub fn[K, V] LruCache::new(Int32) -> Self[K, V]
+pub fn[K, V] LruCache::not_equal(Self[K, V], Self[K, V]) -> Bool
+pub fn[K, V] LruCache::output(Self[K, V], &Logger) -> Unit
+pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] LruCache::put(Self[K, V], K, V) -> V?
+pub fn[K, V] LruCache::put_count(Self[K, V]) -> Int32
+pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] LruCache::remove(Self[K, V], K) -> V?
+pub fn[K, V] LruCache::resize(Self[K, V], Int32) -> Unit
+pub fn[K, V] LruCache::size(Self[K, V]) -> Int32
+pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] LruCache::size_of(Self[K, V], K, V) -> Int32
+pub fn[K, V] LruCache::snapshot(Self[K, V]) -> @JavaUtil.Map[K, V]?
+pub fn[K, V] LruCache::static_class_name() -> Bytes?
+pub fn[K, V] LruCache::tap(Self[K, V], (Self[K, V]) -> Unit) -> Self[K, V]
+pub fn[K, V] LruCache::to_repr(Self[K, V]) -> @debug.Repr
+pub fn[K, V] LruCache::to_string(Self[K, V]) -> String
+pub fn[K, V] LruCache::to_string_(Self[K, V]) -> String?
+pub fn[K, V] LruCache::trim_to_size(Self[K, V], Int32) -> Unit
+pub impl[K, V] Eq for LruCache[K, V]
+pub impl[K, V] Hash for LruCache[K, V]
+pub impl[K, V] Show for LruCache[K, V]
+pub impl[K, V] @debug.Debug for LruCache[K, V]
+pub impl[K, V] IsLruCache for LruCache[K, V]
+pub impl[K, V] @JavaLang.IsObject for LruCache[K, V]
+pub impl[K, V] @JniRuntime.JavaObject for LruCache[K, V]
+
+pub struct MalformedJsonException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] MalformedJsonException::add_suppressed(Self, T) -> Unit
+pub fn MalformedJsonException::as_exception(Self) -> @JavaLang.Exception
+pub fn MalformedJsonException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn MalformedJsonException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MalformedJsonException::as_malformed_json_exception(Self) -> Self
+pub fn MalformedJsonException::as_object(Self) -> @JavaLang.Object
+pub fn MalformedJsonException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn MalformedJsonException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] MalformedJsonException::cast(T) -> Self?
+pub fn MalformedJsonException::cause(Self) -> @JavaLang.Throwable?
+pub fn MalformedJsonException::equal(Self, Self) -> Bool
+pub fn MalformedJsonException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn MalformedJsonException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MalformedJsonException::hash(Self) -> Int32
+pub fn MalformedJsonException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] MalformedJsonException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn MalformedJsonException::localized_message(Self) -> String?
+pub fn MalformedJsonException::message(Self) -> String?
+pub fn MalformedJsonException::new(String) -> Self
+pub fn MalformedJsonException::not_equal(Self, Self) -> Bool
+pub fn MalformedJsonException::output(Self, &Logger) -> Unit
+pub fn MalformedJsonException::print_stack_trace(Self) -> Unit
+pub fn MalformedJsonException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn MalformedJsonException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn MalformedJsonException::static_class_name() -> Bytes?
+pub fn MalformedJsonException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn MalformedJsonException::tap(Self, (Self) -> Unit) -> Self
+pub fn MalformedJsonException::to_repr(Self) -> @debug.Repr
+pub fn MalformedJsonException::to_string(Self) -> String
+pub fn MalformedJsonException::to_string_(Self) -> String
+pub impl Eq for MalformedJsonException
+pub impl Hash for MalformedJsonException
+pub impl Show for MalformedJsonException
+pub impl @debug.Debug for MalformedJsonException
+pub impl IsMalformedJsonException for MalformedJsonException
+pub impl @JavaIo.IsIOException for MalformedJsonException
+pub impl @JavaIo.IsSerializable for MalformedJsonException
+pub impl @JavaLang.IsException for MalformedJsonException
+pub impl @JavaLang.IsObject for MalformedJsonException
+pub impl @JavaLang.IsThrowable for MalformedJsonException
+pub impl @JniRuntime.JavaObject for MalformedJsonException
+
+pub struct MonthDisplayHelper(@JniRuntime.JObject)
+pub fn MonthDisplayHelper::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MonthDisplayHelper::as_month_display_helper(Self) -> Self
+pub fn MonthDisplayHelper::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MonthDisplayHelper::cast(T) -> Self?
+pub fn MonthDisplayHelper::equal(Self, Self) -> Bool
+pub fn MonthDisplayHelper::first_day_of_month(Self) -> Int32
+pub fn MonthDisplayHelper::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MonthDisplayHelper::get_column_of(Self, Int32) -> Int32
+pub fn MonthDisplayHelper::get_day_at(Self, Int32, Int32) -> Int32
+pub fn MonthDisplayHelper::get_digits_for_row(Self, Int32) -> @JniRuntime.JIntArray?
+pub fn MonthDisplayHelper::get_row_of(Self, Int32) -> Int32
+pub fn MonthDisplayHelper::hash(Self) -> Int32
+pub fn MonthDisplayHelper::hash_combine(Self, Hasher) -> Unit
+pub fn MonthDisplayHelper::is_within_current_month(Self, Int32, Int32) -> Bool
+pub fn MonthDisplayHelper::month(Self) -> Int32
+pub fn MonthDisplayHelper::new(Int32, Int32) -> Self
+pub fn MonthDisplayHelper::new_int(Int32, Int32, Int32) -> Self
+pub fn MonthDisplayHelper::next_month(Self) -> Unit
+pub fn MonthDisplayHelper::not_equal(Self, Self) -> Bool
+pub fn MonthDisplayHelper::number_of_days_in_month(Self) -> Int32
+pub fn MonthDisplayHelper::offset(Self) -> Int32
+pub fn MonthDisplayHelper::output(Self, &Logger) -> Unit
+pub fn MonthDisplayHelper::previous_month(Self) -> Unit
+pub fn MonthDisplayHelper::static_class_name() -> Bytes?
+pub fn MonthDisplayHelper::tap(Self, (Self) -> Unit) -> Self
+pub fn MonthDisplayHelper::to_repr(Self) -> @debug.Repr
+pub fn MonthDisplayHelper::to_string(Self) -> String
+pub fn MonthDisplayHelper::week_start_day(Self) -> Int32
+pub fn MonthDisplayHelper::year(Self) -> Int32
+pub impl Eq for MonthDisplayHelper
+pub impl Hash for MonthDisplayHelper
+pub impl Show for MonthDisplayHelper
+pub impl @debug.Debug for MonthDisplayHelper
+pub impl IsMonthDisplayHelper for MonthDisplayHelper
+pub impl @JavaLang.IsObject for MonthDisplayHelper
+pub impl @JniRuntime.JavaObject for MonthDisplayHelper
+
+pub struct MutableBoolean(@JniRuntime.JObject)
+pub fn MutableBoolean::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MutableBoolean::as_mutable_boolean(Self) -> Self
+pub fn MutableBoolean::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MutableBoolean::cast(T) -> Self?
+pub fn MutableBoolean::equal(Self, Self) -> Bool
+pub fn MutableBoolean::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MutableBoolean::get_value(Self) -> Bool
+pub fn MutableBoolean::hash(Self) -> Int32
+pub fn MutableBoolean::hash_combine(Self, Hasher) -> Unit
+pub fn MutableBoolean::new(Bool) -> Self
+pub fn MutableBoolean::not_equal(Self, Self) -> Bool
+pub fn MutableBoolean::output(Self, &Logger) -> Unit
+pub fn MutableBoolean::set_value(Self, Bool) -> Unit
+pub fn MutableBoolean::static_class_name() -> Bytes?
+pub fn MutableBoolean::tap(Self, (Self) -> Unit) -> Self
+pub fn MutableBoolean::to_repr(Self) -> @debug.Repr
+pub fn MutableBoolean::to_string(Self) -> String
+pub impl Eq for MutableBoolean
+pub impl Hash for MutableBoolean
+pub impl Show for MutableBoolean
+pub impl @debug.Debug for MutableBoolean
+pub impl IsMutableBoolean for MutableBoolean
+pub impl @JavaLang.IsObject for MutableBoolean
+pub impl @JniRuntime.JavaObject for MutableBoolean
+
+pub struct MutableByte(@JniRuntime.JObject)
+pub fn MutableByte::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MutableByte::as_mutable_byte(Self) -> Self
+pub fn MutableByte::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MutableByte::cast(T) -> Self?
+pub fn MutableByte::equal(Self, Self) -> Bool
+pub fn MutableByte::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MutableByte::get_value(Self) -> Byte
+pub fn MutableByte::hash(Self) -> Int32
+pub fn MutableByte::hash_combine(Self, Hasher) -> Unit
+pub fn MutableByte::new(Byte) -> Self
+pub fn MutableByte::not_equal(Self, Self) -> Bool
+pub fn MutableByte::output(Self, &Logger) -> Unit
+pub fn MutableByte::set_value(Self, Byte) -> Unit
+pub fn MutableByte::static_class_name() -> Bytes?
+pub fn MutableByte::tap(Self, (Self) -> Unit) -> Self
+pub fn MutableByte::to_repr(Self) -> @debug.Repr
+pub fn MutableByte::to_string(Self) -> String
+pub impl Eq for MutableByte
+pub impl Hash for MutableByte
+pub impl Show for MutableByte
+pub impl @debug.Debug for MutableByte
+pub impl IsMutableByte for MutableByte
+pub impl @JavaLang.IsObject for MutableByte
+pub impl @JniRuntime.JavaObject for MutableByte
+
+pub struct MutableChar(@JniRuntime.JObject)
+pub fn MutableChar::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MutableChar::as_mutable_char(Self) -> Self
+pub fn MutableChar::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MutableChar::cast(T) -> Self?
+pub fn MutableChar::equal(Self, Self) -> Bool
+pub fn MutableChar::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MutableChar::get_value(Self) -> UInt16
+pub fn MutableChar::hash(Self) -> Int32
+pub fn MutableChar::hash_combine(Self, Hasher) -> Unit
+pub fn MutableChar::new(UInt16) -> Self
+pub fn MutableChar::not_equal(Self, Self) -> Bool
+pub fn MutableChar::output(Self, &Logger) -> Unit
+pub fn MutableChar::set_value(Self, UInt16) -> Unit
+pub fn MutableChar::static_class_name() -> Bytes?
+pub fn MutableChar::tap(Self, (Self) -> Unit) -> Self
+pub fn MutableChar::to_repr(Self) -> @debug.Repr
+pub fn MutableChar::to_string(Self) -> String
+pub impl Eq for MutableChar
+pub impl Hash for MutableChar
+pub impl Show for MutableChar
+pub impl @debug.Debug for MutableChar
+pub impl IsMutableChar for MutableChar
+pub impl @JavaLang.IsObject for MutableChar
+pub impl @JniRuntime.JavaObject for MutableChar
+
+pub struct MutableDouble(@JniRuntime.JObject)
+pub fn MutableDouble::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MutableDouble::as_mutable_double(Self) -> Self
+pub fn MutableDouble::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MutableDouble::cast(T) -> Self?
+pub fn MutableDouble::equal(Self, Self) -> Bool
+pub fn MutableDouble::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MutableDouble::get_value(Self) -> Double
+pub fn MutableDouble::hash(Self) -> Int32
+pub fn MutableDouble::hash_combine(Self, Hasher) -> Unit
+pub fn MutableDouble::new(Double) -> Self
+pub fn MutableDouble::not_equal(Self, Self) -> Bool
+pub fn MutableDouble::output(Self, &Logger) -> Unit
+pub fn MutableDouble::set_value(Self, Double) -> Unit
+pub fn MutableDouble::static_class_name() -> Bytes?
+pub fn MutableDouble::tap(Self, (Self) -> Unit) -> Self
+pub fn MutableDouble::to_repr(Self) -> @debug.Repr
+pub fn MutableDouble::to_string(Self) -> String
+pub impl Eq for MutableDouble
+pub impl Hash for MutableDouble
+pub impl Show for MutableDouble
+pub impl @debug.Debug for MutableDouble
+pub impl IsMutableDouble for MutableDouble
+pub impl @JavaLang.IsObject for MutableDouble
+pub impl @JniRuntime.JavaObject for MutableDouble
+
+pub struct MutableFloat(@JniRuntime.JObject)
+pub fn MutableFloat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MutableFloat::as_mutable_float(Self) -> Self
+pub fn MutableFloat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MutableFloat::cast(T) -> Self?
+pub fn MutableFloat::equal(Self, Self) -> Bool
+pub fn MutableFloat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MutableFloat::get_value(Self) -> Float
+pub fn MutableFloat::hash(Self) -> Int32
+pub fn MutableFloat::hash_combine(Self, Hasher) -> Unit
+pub fn MutableFloat::new(Float) -> Self
+pub fn MutableFloat::not_equal(Self, Self) -> Bool
+pub fn MutableFloat::output(Self, &Logger) -> Unit
+pub fn MutableFloat::set_value(Self, Float) -> Unit
+pub fn MutableFloat::static_class_name() -> Bytes?
+pub fn MutableFloat::tap(Self, (Self) -> Unit) -> Self
+pub fn MutableFloat::to_repr(Self) -> @debug.Repr
+pub fn MutableFloat::to_string(Self) -> String
+pub impl Eq for MutableFloat
+pub impl Hash for MutableFloat
+pub impl Show for MutableFloat
+pub impl @debug.Debug for MutableFloat
+pub impl IsMutableFloat for MutableFloat
+pub impl @JavaLang.IsObject for MutableFloat
+pub impl @JniRuntime.JavaObject for MutableFloat
+
+pub struct MutableInt(@JniRuntime.JObject)
+pub fn MutableInt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MutableInt::as_mutable_int(Self) -> Self
+pub fn MutableInt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MutableInt::cast(T) -> Self?
+pub fn MutableInt::equal(Self, Self) -> Bool
+pub fn MutableInt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MutableInt::get_value(Self) -> Int32
+pub fn MutableInt::hash(Self) -> Int32
+pub fn MutableInt::hash_combine(Self, Hasher) -> Unit
+pub fn MutableInt::new(Int32) -> Self
+pub fn MutableInt::not_equal(Self, Self) -> Bool
+pub fn MutableInt::output(Self, &Logger) -> Unit
+pub fn MutableInt::set_value(Self, Int32) -> Unit
+pub fn MutableInt::static_class_name() -> Bytes?
+pub fn MutableInt::tap(Self, (Self) -> Unit) -> Self
+pub fn MutableInt::to_repr(Self) -> @debug.Repr
+pub fn MutableInt::to_string(Self) -> String
+pub impl Eq for MutableInt
+pub impl Hash for MutableInt
+pub impl Show for MutableInt
+pub impl @debug.Debug for MutableInt
+pub impl IsMutableInt for MutableInt
+pub impl @JavaLang.IsObject for MutableInt
+pub impl @JniRuntime.JavaObject for MutableInt
+
+pub struct MutableLong(@JniRuntime.JObject)
+pub fn MutableLong::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MutableLong::as_mutable_long(Self) -> Self
+pub fn MutableLong::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MutableLong::cast(T) -> Self?
+pub fn MutableLong::equal(Self, Self) -> Bool
+pub fn MutableLong::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MutableLong::get_value(Self) -> Int64
+pub fn MutableLong::hash(Self) -> Int32
+pub fn MutableLong::hash_combine(Self, Hasher) -> Unit
+pub fn MutableLong::new(Int64) -> Self
+pub fn MutableLong::not_equal(Self, Self) -> Bool
+pub fn MutableLong::output(Self, &Logger) -> Unit
+pub fn MutableLong::set_value(Self, Int64) -> Unit
+pub fn MutableLong::static_class_name() -> Bytes?
+pub fn MutableLong::tap(Self, (Self) -> Unit) -> Self
+pub fn MutableLong::to_repr(Self) -> @debug.Repr
+pub fn MutableLong::to_string(Self) -> String
+pub impl Eq for MutableLong
+pub impl Hash for MutableLong
+pub impl Show for MutableLong
+pub impl @debug.Debug for MutableLong
+pub impl IsMutableLong for MutableLong
+pub impl @JavaLang.IsObject for MutableLong
+pub impl @JniRuntime.JavaObject for MutableLong
+
+pub struct MutableShort(@JniRuntime.JObject)
+pub fn MutableShort::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MutableShort::as_mutable_short(Self) -> Self
+pub fn MutableShort::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MutableShort::cast(T) -> Self?
+pub fn MutableShort::equal(Self, Self) -> Bool
+pub fn MutableShort::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MutableShort::get_value(Self) -> Int16
+pub fn MutableShort::hash(Self) -> Int32
+pub fn MutableShort::hash_combine(Self, Hasher) -> Unit
+pub fn MutableShort::new(Int16) -> Self
+pub fn MutableShort::not_equal(Self, Self) -> Bool
+pub fn MutableShort::output(Self, &Logger) -> Unit
+pub fn MutableShort::set_value(Self, Int16) -> Unit
+pub fn MutableShort::static_class_name() -> Bytes?
+pub fn MutableShort::tap(Self, (Self) -> Unit) -> Self
+pub fn MutableShort::to_repr(Self) -> @debug.Repr
+pub fn MutableShort::to_string(Self) -> String
+pub impl Eq for MutableShort
+pub impl Hash for MutableShort
+pub impl Show for MutableShort
+pub impl @debug.Debug for MutableShort
+pub impl IsMutableShort for MutableShort
+pub impl @JavaLang.IsObject for MutableShort
+pub impl @JniRuntime.JavaObject for MutableShort
+
+pub struct NoSuchPropertyException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] NoSuchPropertyException::add_suppressed(Self, T) -> Unit
+pub fn NoSuchPropertyException::as_exception(Self) -> @JavaLang.Exception
+pub fn NoSuchPropertyException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NoSuchPropertyException::as_no_such_property_exception(Self) -> Self
+pub fn NoSuchPropertyException::as_object(Self) -> @JavaLang.Object
+pub fn NoSuchPropertyException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn NoSuchPropertyException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn NoSuchPropertyException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] NoSuchPropertyException::cast(T) -> Self?
+pub fn NoSuchPropertyException::cause(Self) -> @JavaLang.Throwable?
+pub fn NoSuchPropertyException::equal(Self, Self) -> Bool
+pub fn NoSuchPropertyException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn NoSuchPropertyException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NoSuchPropertyException::hash(Self) -> Int32
+pub fn NoSuchPropertyException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] NoSuchPropertyException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn NoSuchPropertyException::localized_message(Self) -> String?
+pub fn NoSuchPropertyException::message(Self) -> String?
+pub fn NoSuchPropertyException::new(String) -> Self
+pub fn NoSuchPropertyException::not_equal(Self, Self) -> Bool
+pub fn NoSuchPropertyException::output(Self, &Logger) -> Unit
+pub fn NoSuchPropertyException::print_stack_trace(Self) -> Unit
+pub fn NoSuchPropertyException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn NoSuchPropertyException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn NoSuchPropertyException::static_class_name() -> Bytes?
+pub fn NoSuchPropertyException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn NoSuchPropertyException::tap(Self, (Self) -> Unit) -> Self
+pub fn NoSuchPropertyException::to_repr(Self) -> @debug.Repr
+pub fn NoSuchPropertyException::to_string(Self) -> String
+pub fn NoSuchPropertyException::to_string_(Self) -> String
+pub impl Eq for NoSuchPropertyException
+pub impl Hash for NoSuchPropertyException
+pub impl Show for NoSuchPropertyException
+pub impl @debug.Debug for NoSuchPropertyException
+pub impl IsNoSuchPropertyException for NoSuchPropertyException
+pub impl @JavaIo.IsSerializable for NoSuchPropertyException
+pub impl @JavaLang.IsException for NoSuchPropertyException
+pub impl @JavaLang.IsObject for NoSuchPropertyException
+pub impl @JavaLang.IsRuntimeException for NoSuchPropertyException
+pub impl @JavaLang.IsThrowable for NoSuchPropertyException
+pub impl @JniRuntime.JavaObject for NoSuchPropertyException
+
+pub struct Pair[F, S](@JniRuntime.JObject)
+pub fn[F, S] Pair::as_jobject(Self[F, S]) -> @JniRuntime.JObject
+pub fn[F, S] Pair::as_object(Self[F, S]) -> @JavaLang.Object
+pub fn[F, S] Pair::as_pair(Self[F, S]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[T : @JniRuntime.JavaObject, F, S] Pair::cast(T) -> Self[F, S]?
+pub fn[A : @JniRuntime.JavaObject, B : @JniRuntime.JavaObject] Pair::create(A, B) -> Self[A, B]?
+pub fn[F, S] Pair::equal(Self[F, S], Self[F, S]) -> Bool
+pub fn[F, S, T : @JavaLang.IsObject] Pair::equals(Self[F, S], T?) -> Bool
+pub fn[F, S] Pair::from_jobject(@JniRuntime.JObject) -> Self[F, S]
+pub fn[F, S] Pair::get_first(Self[F, S]) -> @JavaLang.Object?
+pub fn[F, S] Pair::get_second(Self[F, S]) -> @JavaLang.Object?
+pub fn[F, S] Pair::hash(Self[F, S]) -> Int32
+pub fn[F, S] Pair::hash_code(Self[F, S]) -> Int32
+pub fn[F, S] Pair::hash_combine(Self[F, S], Hasher) -> Unit
+pub fn[F : @JniRuntime.JavaObject, S : @JniRuntime.JavaObject] Pair::new(F, S) -> Self[F, S]
+pub fn[F, S] Pair::not_equal(Self[F, S], Self[F, S]) -> Bool
+pub fn[F, S] Pair::output(Self[F, S], &Logger) -> Unit
+pub fn[F, S] Pair::static_class_name() -> Bytes?
+pub fn[F, S] Pair::tap(Self[F, S], (Self[F, S]) -> Unit) -> Self[F, S]
+pub fn[F, S] Pair::to_repr(Self[F, S]) -> @debug.Repr
+pub fn[F, S] Pair::to_string(Self[F, S]) -> String
+pub fn[F, S] Pair::to_string_(Self[F, S]) -> String?
+pub impl[F, S] Eq for Pair[F, S]
+pub impl[F, S] Hash for Pair[F, S]
+pub impl[F, S] Show for Pair[F, S]
+pub impl[F, S] @debug.Debug for Pair[F, S]
+pub impl[F, S] IsPair for Pair[F, S]
+pub impl[F, S] @JavaLang.IsObject for Pair[F, S]
+pub impl[F, S] @JniRuntime.JavaObject for Pair[F, S]
+
+pub struct Patterns(@JniRuntime.JObject)
+pub fn Patterns::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Patterns::as_object(Self) -> @JavaLang.Object
+pub fn Patterns::as_patterns(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Patterns::cast(T) -> Self?
+pub fn[T : @JavaUtilRegex.IsMatcher] Patterns::concat_groups(T) -> String?
+pub fn[T : @JavaUtilRegex.IsMatcher] Patterns::digits_and_plus_only(T) -> String?
+pub fn Patterns::equal(Self, Self) -> Bool
+pub fn Patterns::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Patterns::get_domain_name() -> @JavaUtilRegex.Pattern?
+pub fn Patterns::get_email_address() -> @JavaUtilRegex.Pattern?
+pub fn Patterns::get_ip_address() -> @JavaUtilRegex.Pattern?
+pub fn Patterns::get_phone() -> @JavaUtilRegex.Pattern?
+pub fn Patterns::get_top_level_domain() -> @JavaUtilRegex.Pattern?
+pub fn Patterns::get_web_url() -> @JavaUtilRegex.Pattern?
+pub fn Patterns::hash(Self) -> Int32
+pub fn Patterns::hash_combine(Self, Hasher) -> Unit
+pub fn Patterns::not_equal(Self, Self) -> Bool
+pub fn Patterns::output(Self, &Logger) -> Unit
+pub fn Patterns::static_class_name() -> Bytes?
+pub fn Patterns::tap(Self, (Self) -> Unit) -> Self
+pub fn Patterns::to_repr(Self) -> @debug.Repr
+pub fn Patterns::to_string(Self) -> String
+pub impl Eq for Patterns
+pub impl Hash for Patterns
+pub impl Show for Patterns
+pub impl @debug.Debug for Patterns
+pub impl IsPatterns for Patterns
+pub impl @JavaLang.IsObject for Patterns
+pub impl @JniRuntime.JavaObject for Patterns
+
+pub struct PrintStreamPrinter(@JniRuntime.JObject)
+pub fn PrintStreamPrinter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PrintStreamPrinter::as_object(Self) -> @JavaLang.Object
+pub fn PrintStreamPrinter::as_print_stream_printer(Self) -> Self
+pub fn PrintStreamPrinter::as_printer(Self) -> Printer
+pub fn[T : @JniRuntime.JavaObject] PrintStreamPrinter::cast(T) -> Self?
+pub fn PrintStreamPrinter::equal(Self, Self) -> Bool
+pub fn PrintStreamPrinter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PrintStreamPrinter::hash(Self) -> Int32
+pub fn PrintStreamPrinter::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaIo.IsPrintStream] PrintStreamPrinter::new(T) -> Self
+pub fn PrintStreamPrinter::not_equal(Self, Self) -> Bool
+pub fn PrintStreamPrinter::output(Self, &Logger) -> Unit
+pub fn PrintStreamPrinter::println(Self, String) -> Unit
+pub fn PrintStreamPrinter::static_class_name() -> Bytes?
+pub fn PrintStreamPrinter::tap(Self, (Self) -> Unit) -> Self
+pub fn PrintStreamPrinter::to_repr(Self) -> @debug.Repr
+pub fn PrintStreamPrinter::to_string(Self) -> String
+pub impl Eq for PrintStreamPrinter
+pub impl Hash for PrintStreamPrinter
+pub impl Show for PrintStreamPrinter
+pub impl @debug.Debug for PrintStreamPrinter
+pub impl IsPrintStreamPrinter for PrintStreamPrinter
+pub impl IsPrinter for PrintStreamPrinter
+pub impl @JavaLang.IsObject for PrintStreamPrinter
+pub impl @JniRuntime.JavaObject for PrintStreamPrinter
+
+pub struct PrintWriterPrinter(@JniRuntime.JObject)
+pub fn PrintWriterPrinter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PrintWriterPrinter::as_object(Self) -> @JavaLang.Object
+pub fn PrintWriterPrinter::as_print_writer_printer(Self) -> Self
+pub fn PrintWriterPrinter::as_printer(Self) -> Printer
+pub fn[T : @JniRuntime.JavaObject] PrintWriterPrinter::cast(T) -> Self?
+pub fn PrintWriterPrinter::equal(Self, Self) -> Bool
+pub fn PrintWriterPrinter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PrintWriterPrinter::hash(Self) -> Int32
+pub fn PrintWriterPrinter::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaIo.IsPrintWriter] PrintWriterPrinter::new(T) -> Self
+pub fn PrintWriterPrinter::not_equal(Self, Self) -> Bool
+pub fn PrintWriterPrinter::output(Self, &Logger) -> Unit
+pub fn PrintWriterPrinter::println(Self, String) -> Unit
+pub fn PrintWriterPrinter::static_class_name() -> Bytes?
+pub fn PrintWriterPrinter::tap(Self, (Self) -> Unit) -> Self
+pub fn PrintWriterPrinter::to_repr(Self) -> @debug.Repr
+pub fn PrintWriterPrinter::to_string(Self) -> String
+pub impl Eq for PrintWriterPrinter
+pub impl Hash for PrintWriterPrinter
+pub impl Show for PrintWriterPrinter
+pub impl @debug.Debug for PrintWriterPrinter
+pub impl IsPrintWriterPrinter for PrintWriterPrinter
+pub impl IsPrinter for PrintWriterPrinter
+pub impl @JavaLang.IsObject for PrintWriterPrinter
+pub impl @JniRuntime.JavaObject for PrintWriterPrinter
+
+pub struct Printer(@JniRuntime.JObject)
+pub fn Printer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Printer::as_object(Self) -> @JavaLang.Object
+pub fn Printer::as_printer(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Printer::cast(T) -> Self?
+pub fn Printer::equal(Self, Self) -> Bool
+pub fn Printer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Printer::hash(Self) -> Int32
+pub fn Printer::hash_combine(Self, Hasher) -> Unit
+pub fn Printer::implement((String?) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn Printer::not_equal(Self, Self) -> Bool
+pub fn Printer::output(Self, &Logger) -> Unit
+pub fn Printer::println(Self, String) -> Unit
+pub fn Printer::static_class_name() -> Bytes?
+pub fn Printer::tap(Self, (Self) -> Unit) -> Self
+pub fn Printer::to_repr(Self) -> @debug.Repr
+pub fn Printer::to_string(Self) -> String
+pub impl Eq for Printer
+pub impl Hash for Printer
+pub impl Show for Printer
+pub impl @debug.Debug for Printer
+pub impl IsPrinter for Printer
+pub impl @JavaLang.IsObject for Printer
+pub impl @JniRuntime.JavaObject for Printer
+
+pub struct Property[T, V](@JniRuntime.JObject)
+pub fn[T, V] Property::as_jobject(Self[T, V]) -> @JniRuntime.JObject
+pub fn[T, V] Property::as_object(Self[T, V]) -> @JavaLang.Object
+pub fn[T, V] Property::as_property(Self[T, V]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[W : @JniRuntime.JavaObject, T, V] Property::cast(W) -> Self[T, V]?
+pub fn[T, V] Property::equal(Self[T, V], Self[T, V]) -> Bool
+pub fn[T, V] Property::from_jobject(@JniRuntime.JObject) -> Self[T, V]
+pub fn[T : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] Property::get(Self[T, V], T) -> V?
+pub fn[T, V] Property::get_type(Self[T, V]) -> @JavaLang.Class[V]?
+pub fn[T, V] Property::hash(Self[T, V]) -> Int32
+pub fn[T, V] Property::hash_combine(Self[T, V], Hasher) -> Unit
+pub fn[T, V] Property::is_read_only(Self[T, V]) -> Bool
+pub fn[T, V] Property::name(Self[T, V]) -> String?
+pub fn[T, V, W : @JavaLang.IsClass] Property::new(W, String) -> Self[T, V]
+pub fn[T, V] Property::not_equal(Self[T, V], Self[T, V]) -> Bool
+pub fn[T, V] Property::of(@JavaLang.Class[T], @JavaLang.Class[V], String) -> Self[T, V]?
+pub fn[T, V] Property::output(Self[T, V], &Logger) -> Unit
+pub fn[T : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] Property::set(Self[T, V], T, V) -> Unit
+pub fn[T, V] Property::static_class_name() -> Bytes?
+pub fn[T, V] Property::tap(Self[T, V], (Self[T, V]) -> Unit) -> Self[T, V]
+pub fn[T, V] Property::to_repr(Self[T, V]) -> @debug.Repr
+pub fn[T, V] Property::to_string(Self[T, V]) -> String
+pub impl[T, V] Eq for Property[T, V]
+pub impl[T, V] Hash for Property[T, V]
+pub impl[T, V] Show for Property[T, V]
+pub impl[T, V] @debug.Debug for Property[T, V]
+pub impl[T, V] IsProperty for Property[T, V]
+pub impl[T, V] @JavaLang.IsObject for Property[T, V]
+pub impl[T, V] @JniRuntime.JavaObject for Property[T, V]
+
+pub struct Range[T](@JniRuntime.JObject)
+pub fn[T] Range::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Range::as_object(Self[T]) -> @JavaLang.Object
+pub fn[T] Range::as_range(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[W : @JniRuntime.JavaObject, T] Range::cast(W) -> Self[T]?
+pub fn[T : @JniRuntime.JavaObject] Range::clamp(Self[T], T) -> T?
+pub fn[T, W : IsRange] Range::contains(Self[T], W) -> Bool
+pub fn[T : @JniRuntime.JavaObject] Range::contains_comparable(Self[T], T) -> Bool
+pub fn[T : @JniRuntime.JavaObject] Range::create(T, T) -> Self[T]?
+pub fn[T] Range::equal(Self[T], Self[T]) -> Bool
+pub fn[T, W : @JavaLang.IsObject] Range::equals(Self[T], W?) -> Bool
+pub fn[T, W : IsRange] Range::extend_(Self[T], W) -> Self[T]?
+pub fn[T : @JniRuntime.JavaObject] Range::extend_comparable(Self[T], T) -> Self[T]?
+pub fn[T : @JniRuntime.JavaObject] Range::extend_comparable_comparable(Self[T], T, T) -> Self[T]?
+pub fn[T] Range::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Range::hash(Self[T]) -> Int32
+pub fn[T] Range::hash_code(Self[T]) -> Int32
+pub fn[T] Range::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T, W : IsRange] Range::intersect(Self[T], W) -> Self[T]?
+pub fn[T : @JniRuntime.JavaObject] Range::intersect_comparable_comparable(Self[T], T, T) -> Self[T]?
+pub fn[T : @JniRuntime.JavaObject] Range::lower(Self[T]) -> T?
+pub fn[T : @JniRuntime.JavaObject] Range::new(T, T) -> Self[T]
+pub fn[T] Range::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Range::output(Self[T], &Logger) -> Unit
+pub fn[T] Range::static_class_name() -> Bytes?
+pub fn[T] Range::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Range::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Range::to_string(Self[T]) -> String
+pub fn[T] Range::to_string_(Self[T]) -> String?
+pub fn[T : @JniRuntime.JavaObject] Range::upper(Self[T]) -> T?
+pub impl[T] Eq for Range[T]
+pub impl[T] Hash for Range[T]
+pub impl[T] Show for Range[T]
+pub impl[T] @debug.Debug for Range[T]
+pub impl[T] IsRange for Range[T]
+pub impl[T] @JavaLang.IsObject for Range[T]
+pub impl[T] @JniRuntime.JavaObject for Range[T]
+
+pub struct Rational(@JniRuntime.JObject)
+pub fn Rational::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn Rational::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Rational::as_number(Self) -> @JavaLang.Number
+pub fn Rational::as_object(Self) -> @JavaLang.Object
+pub fn Rational::as_rational(Self) -> Self
+pub fn Rational::as_serializable(Self) -> @JavaIo.Serializable
+pub fn Rational::byte_value(Self) -> Byte
+pub fn[T : @JniRuntime.JavaObject] Rational::cast(T) -> Self?
+pub fn[T : IsRational] Rational::compare_to(Self, T) -> Int32
+pub fn Rational::denominator(Self) -> Int32
+pub fn Rational::double_value(Self) -> Double
+pub fn Rational::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Rational::equals(Self, T?) -> Bool
+pub fn Rational::float_value(Self) -> Float
+pub fn Rational::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Rational::get_na_n() -> Self?
+pub fn Rational::get_negative_infinity() -> Self?
+pub fn Rational::get_positive_infinity() -> Self?
+pub fn Rational::get_zero() -> Self?
+pub fn Rational::hash(Self) -> Int32
+pub fn Rational::hash_code(Self) -> Int32
+pub fn Rational::hash_combine(Self, Hasher) -> Unit
+pub fn Rational::int_value(Self) -> Int32
+pub fn Rational::is_finite(Self) -> Bool
+pub fn Rational::is_infinite(Self) -> Bool
+pub fn Rational::is_na_n(Self) -> Bool
+pub fn Rational::is_zero(Self) -> Bool
+pub fn Rational::long_value(Self) -> Int64
+pub fn Rational::new(Int32, Int32) -> Self
+pub fn Rational::not_equal(Self, Self) -> Bool
+pub fn Rational::numerator(Self) -> Int32
+pub fn Rational::output(Self, &Logger) -> Unit
+pub fn Rational::parse_rational(String) -> Self?
+pub fn Rational::short_value(Self) -> Int16
+pub fn Rational::static_class_name() -> Bytes?
+pub fn Rational::tap(Self, (Self) -> Unit) -> Self
+pub fn Rational::to_repr(Self) -> @debug.Repr
+pub fn Rational::to_string(Self) -> String
+pub fn Rational::to_string_(Self) -> String?
+pub impl Eq for Rational
+pub impl Hash for Rational
+pub impl Show for Rational
+pub impl @debug.Debug for Rational
+pub impl IsRational for Rational
+pub impl @JavaIo.IsSerializable for Rational
+pub impl @JavaLang.IsComparable for Rational
+pub impl @JavaLang.IsNumber for Rational
+pub impl @JavaLang.IsObject for Rational
+pub impl @JniRuntime.JavaObject for Rational
+
+pub struct Size(@JniRuntime.JObject)
+pub fn Size::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Size::as_object(Self) -> @JavaLang.Object
+pub fn Size::as_size(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Size::cast(T) -> Self?
+pub fn Size::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Size::equals(Self, T) -> Bool
+pub fn Size::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Size::hash(Self) -> Int32
+pub fn Size::hash_code(Self) -> Int32
+pub fn Size::hash_combine(Self, Hasher) -> Unit
+pub fn Size::height(Self) -> Int32
+pub fn Size::new(Int32, Int32) -> Self
+pub fn Size::not_equal(Self, Self) -> Bool
+pub fn Size::output(Self, &Logger) -> Unit
+pub fn Size::parse_size(String) -> Self?
+pub fn Size::static_class_name() -> Bytes?
+pub fn Size::tap(Self, (Self) -> Unit) -> Self
+pub fn Size::to_repr(Self) -> @debug.Repr
+pub fn Size::to_string(Self) -> String
+pub fn Size::to_string_(Self) -> String?
+pub fn Size::width(Self) -> Int32
+pub impl Eq for Size
+pub impl Hash for Size
+pub impl Show for Size
+pub impl @debug.Debug for Size
+pub impl IsSize for Size
+pub impl @JavaLang.IsObject for Size
+pub impl @JniRuntime.JavaObject for Size
+
+pub struct SizeF(@JniRuntime.JObject)
+pub fn SizeF::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SizeF::as_object(Self) -> @JavaLang.Object
+pub fn SizeF::as_parcelable(Self) -> @JniRuntime.JObject
+pub fn SizeF::as_size_f(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SizeF::cast(T) -> Self?
+pub fn SizeF::creator_available() -> Bool
+pub fn SizeF::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SizeF::describe_contents_available() -> Bool
+pub fn SizeF::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] SizeF::equals(Self, T) -> Bool
+pub fn SizeF::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SizeF::get_creator() -> @JniRuntime.JObject raise @JniRuntime.JniError
+pub fn SizeF::hash(Self) -> Int32
+pub fn SizeF::hash_code(Self) -> Int32
+pub fn SizeF::hash_combine(Self, Hasher) -> Unit
+pub fn SizeF::height(Self) -> Float
+pub fn SizeF::new(Float, Float) -> Self
+pub fn SizeF::not_equal(Self, Self) -> Bool
+pub fn SizeF::output(Self, &Logger) -> Unit
+pub fn SizeF::parse_size_f(String) -> Self?
+pub fn SizeF::static_class_name() -> Bytes?
+pub fn SizeF::tap(Self, (Self) -> Unit) -> Self
+pub fn SizeF::to_repr(Self) -> @debug.Repr
+pub fn SizeF::to_string(Self) -> String
+pub fn SizeF::to_string_(Self) -> String?
+pub fn SizeF::width(Self) -> Float
+pub fn SizeF::write_to_parcel(Self, @JniRuntime.JObject, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SizeF::write_to_parcel_available() -> Bool
+pub impl Eq for SizeF
+pub impl Hash for SizeF
+pub impl Show for SizeF
+pub impl @debug.Debug for SizeF
+pub impl IsSizeF for SizeF
+pub impl @JavaLang.IsObject for SizeF
+pub impl @JniRuntime.JavaObject for SizeF
+
+pub struct SparseArray[E](@JniRuntime.JObject)
+pub fn[E : @JniRuntime.JavaObject] SparseArray::append(Self[E], Int32, E) -> Unit
+pub fn[E] SparseArray::as_cloneable(Self[E]) -> @JavaLang.Cloneable
+pub fn[E] SparseArray::as_jobject(Self[E]) -> @JniRuntime.JObject
+pub fn[E] SparseArray::as_object(Self[E]) -> @JavaLang.Object
+pub fn[E] SparseArray::as_sparse_array(Self[E]) -> Self[@JniRuntime.JObject]
+pub fn[T : @JniRuntime.JavaObject, E] SparseArray::cast(T) -> Self[E]?
+pub fn[E] SparseArray::clear(Self[E]) -> Unit
+pub fn[E] SparseArray::clone(Self[E]) -> Self[E]?
+pub fn[E] SparseArray::contains(Self[E], Int32) -> Bool raise @JniRuntime.JniError
+pub fn SparseArray::contains_available() -> Bool
+pub fn[E, T : IsSparseArray] SparseArray::content_equals(Self[E], T?) -> Bool raise @JniRuntime.JniError
+pub fn SparseArray::content_equals_available() -> Bool
+pub fn[E] SparseArray::content_hash_code(Self[E]) -> Int32 raise @JniRuntime.JniError
+pub fn SparseArray::content_hash_code_available() -> Bool
+pub fn[E] SparseArray::delete(Self[E], Int32) -> Unit
+pub fn[E] SparseArray::equal(Self[E], Self[E]) -> Bool
+pub fn[E] SparseArray::from_jobject(@JniRuntime.JObject) -> Self[E]
+pub fn[E : @JniRuntime.JavaObject] SparseArray::get(Self[E], Int32) -> E?
+pub fn[E : @JniRuntime.JavaObject] SparseArray::get_object(Self[E], Int32, E) -> E?
+pub fn[E] SparseArray::hash(Self[E]) -> Int32
+pub fn[E] SparseArray::hash_combine(Self[E], Hasher) -> Unit
+pub fn[E] SparseArray::index_of_key(Self[E], Int32) -> Int32
+pub fn[E : @JniRuntime.JavaObject] SparseArray::index_of_value(Self[E], E) -> Int32
+pub fn[E] SparseArray::key_at(Self[E], Int32) -> Int32
+pub fn[E] SparseArray::new() -> Self[E]
+pub fn[E] SparseArray::new_int(Int32) -> Self[E]
+pub fn[E] SparseArray::not_equal(Self[E], Self[E]) -> Bool
+pub fn[E] SparseArray::output(Self[E], &Logger) -> Unit
+pub fn[E : @JniRuntime.JavaObject] SparseArray::put(Self[E], Int32, E) -> Unit
+pub fn[E] SparseArray::remove(Self[E], Int32) -> Unit
+pub fn[E] SparseArray::remove_at(Self[E], Int32) -> Unit
+pub fn[E] SparseArray::remove_at_range(Self[E], Int32, Int32) -> Unit
+pub fn[E : @JniRuntime.JavaObject] SparseArray::set(Self[E], Int32, E) -> Unit raise @JniRuntime.JniError
+pub fn SparseArray::set_available() -> Bool
+pub fn[E : @JniRuntime.JavaObject] SparseArray::set_value_at(Self[E], Int32, E) -> Unit
+pub fn[E] SparseArray::size(Self[E]) -> Int32
+pub fn[E] SparseArray::static_class_name() -> Bytes?
+pub fn[E] SparseArray::tap(Self[E], (Self[E]) -> Unit) -> Self[E]
+pub fn[E] SparseArray::to_repr(Self[E]) -> @debug.Repr
+pub fn[E] SparseArray::to_string(Self[E]) -> String
+pub fn[E] SparseArray::to_string_(Self[E]) -> String?
+pub fn[E : @JniRuntime.JavaObject] SparseArray::value_at(Self[E], Int32) -> E?
+pub impl[E] Eq for SparseArray[E]
+pub impl[E] Hash for SparseArray[E]
+pub impl[E] Show for SparseArray[E]
+pub impl[E] @debug.Debug for SparseArray[E]
+pub impl[E] IsSparseArray for SparseArray[E]
+pub impl[E] @JavaLang.IsCloneable for SparseArray[E]
+pub impl[E] @JavaLang.IsObject for SparseArray[E]
+pub impl[E] @JniRuntime.JavaObject for SparseArray[E]
+
+pub struct SparseBooleanArray(@JniRuntime.JObject)
+pub fn SparseBooleanArray::append(Self, Int32, Bool) -> Unit
+pub fn SparseBooleanArray::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn SparseBooleanArray::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SparseBooleanArray::as_object(Self) -> @JavaLang.Object
+pub fn SparseBooleanArray::as_sparse_boolean_array(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SparseBooleanArray::cast(T) -> Self?
+pub fn SparseBooleanArray::clear(Self) -> Unit
+pub fn SparseBooleanArray::clone(Self) -> Self?
+pub fn SparseBooleanArray::delete(Self, Int32) -> Unit
+pub fn SparseBooleanArray::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] SparseBooleanArray::equals(Self, T?) -> Bool
+pub fn SparseBooleanArray::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SparseBooleanArray::get(Self, Int32) -> Bool
+pub fn SparseBooleanArray::get_bool(Self, Int32, Bool) -> Bool
+pub fn SparseBooleanArray::hash(Self) -> Int32
+pub fn SparseBooleanArray::hash_code(Self) -> Int32
+pub fn SparseBooleanArray::hash_combine(Self, Hasher) -> Unit
+pub fn SparseBooleanArray::index_of_key(Self, Int32) -> Int32
+pub fn SparseBooleanArray::index_of_value(Self, Bool) -> Int32
+pub fn SparseBooleanArray::key_at(Self, Int32) -> Int32
+pub fn SparseBooleanArray::new() -> Self
+pub fn SparseBooleanArray::new_int(Int32) -> Self
+pub fn SparseBooleanArray::not_equal(Self, Self) -> Bool
+pub fn SparseBooleanArray::output(Self, &Logger) -> Unit
+pub fn SparseBooleanArray::put(Self, Int32, Bool) -> Unit
+pub fn SparseBooleanArray::remove_at(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SparseBooleanArray::remove_at_available() -> Bool
+pub fn SparseBooleanArray::set_value_at(Self, Int32, Bool) -> Unit raise @JniRuntime.JniError
+pub fn SparseBooleanArray::set_value_at_available() -> Bool
+pub fn SparseBooleanArray::size(Self) -> Int32
+pub fn SparseBooleanArray::static_class_name() -> Bytes?
+pub fn SparseBooleanArray::tap(Self, (Self) -> Unit) -> Self
+pub fn SparseBooleanArray::to_repr(Self) -> @debug.Repr
+pub fn SparseBooleanArray::to_string(Self) -> String
+pub fn SparseBooleanArray::to_string_(Self) -> String?
+pub fn SparseBooleanArray::value_at(Self, Int32) -> Bool
+pub impl Eq for SparseBooleanArray
+pub impl Hash for SparseBooleanArray
+pub impl Show for SparseBooleanArray
+pub impl @debug.Debug for SparseBooleanArray
+pub impl IsSparseBooleanArray for SparseBooleanArray
+pub impl @JavaLang.IsCloneable for SparseBooleanArray
+pub impl @JavaLang.IsObject for SparseBooleanArray
+pub impl @JniRuntime.JavaObject for SparseBooleanArray
+
+pub struct SparseIntArray(@JniRuntime.JObject)
+pub fn SparseIntArray::append(Self, Int32, Int32) -> Unit
+pub fn SparseIntArray::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn SparseIntArray::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SparseIntArray::as_object(Self) -> @JavaLang.Object
+pub fn SparseIntArray::as_sparse_int_array(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SparseIntArray::cast(T) -> Self?
+pub fn SparseIntArray::clear(Self) -> Unit
+pub fn SparseIntArray::clone(Self) -> Self?
+pub fn SparseIntArray::delete(Self, Int32) -> Unit
+pub fn SparseIntArray::equal(Self, Self) -> Bool
+pub fn SparseIntArray::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SparseIntArray::get(Self, Int32) -> Int32
+pub fn SparseIntArray::get_int(Self, Int32, Int32) -> Int32
+pub fn SparseIntArray::hash(Self) -> Int32
+pub fn SparseIntArray::hash_combine(Self, Hasher) -> Unit
+pub fn SparseIntArray::index_of_key(Self, Int32) -> Int32
+pub fn SparseIntArray::index_of_value(Self, Int32) -> Int32
+pub fn SparseIntArray::key_at(Self, Int32) -> Int32
+pub fn SparseIntArray::new() -> Self
+pub fn SparseIntArray::new_int(Int32) -> Self
+pub fn SparseIntArray::not_equal(Self, Self) -> Bool
+pub fn SparseIntArray::output(Self, &Logger) -> Unit
+pub fn SparseIntArray::put(Self, Int32, Int32) -> Unit
+pub fn SparseIntArray::remove_at(Self, Int32) -> Unit
+pub fn SparseIntArray::set_value_at(Self, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SparseIntArray::set_value_at_available() -> Bool
+pub fn SparseIntArray::size(Self) -> Int32
+pub fn SparseIntArray::static_class_name() -> Bytes?
+pub fn SparseIntArray::tap(Self, (Self) -> Unit) -> Self
+pub fn SparseIntArray::to_repr(Self) -> @debug.Repr
+pub fn SparseIntArray::to_string(Self) -> String
+pub fn SparseIntArray::to_string_(Self) -> String?
+pub fn SparseIntArray::value_at(Self, Int32) -> Int32
+pub impl Eq for SparseIntArray
+pub impl Hash for SparseIntArray
+pub impl Show for SparseIntArray
+pub impl @debug.Debug for SparseIntArray
+pub impl IsSparseIntArray for SparseIntArray
+pub impl @JavaLang.IsCloneable for SparseIntArray
+pub impl @JavaLang.IsObject for SparseIntArray
+pub impl @JniRuntime.JavaObject for SparseIntArray
+
+pub struct SparseLongArray(@JniRuntime.JObject)
+pub fn SparseLongArray::append(Self, Int32, Int64) -> Unit
+pub fn SparseLongArray::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn SparseLongArray::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SparseLongArray::as_object(Self) -> @JavaLang.Object
+pub fn SparseLongArray::as_sparse_long_array(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SparseLongArray::cast(T) -> Self?
+pub fn SparseLongArray::clear(Self) -> Unit
+pub fn SparseLongArray::clone(Self) -> Self?
+pub fn SparseLongArray::delete(Self, Int32) -> Unit
+pub fn SparseLongArray::equal(Self, Self) -> Bool
+pub fn SparseLongArray::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SparseLongArray::get(Self, Int32) -> Int64
+pub fn SparseLongArray::get_long(Self, Int32, Int64) -> Int64
+pub fn SparseLongArray::hash(Self) -> Int32
+pub fn SparseLongArray::hash_combine(Self, Hasher) -> Unit
+pub fn SparseLongArray::index_of_key(Self, Int32) -> Int32
+pub fn SparseLongArray::index_of_value(Self, Int64) -> Int32
+pub fn SparseLongArray::key_at(Self, Int32) -> Int32
+pub fn SparseLongArray::new() -> Self
+pub fn SparseLongArray::new_int(Int32) -> Self
+pub fn SparseLongArray::not_equal(Self, Self) -> Bool
+pub fn SparseLongArray::output(Self, &Logger) -> Unit
+pub fn SparseLongArray::put(Self, Int32, Int64) -> Unit
+pub fn SparseLongArray::remove_at(Self, Int32) -> Unit
+pub fn SparseLongArray::size(Self) -> Int32
+pub fn SparseLongArray::static_class_name() -> Bytes?
+pub fn SparseLongArray::tap(Self, (Self) -> Unit) -> Self
+pub fn SparseLongArray::to_repr(Self) -> @debug.Repr
+pub fn SparseLongArray::to_string(Self) -> String
+pub fn SparseLongArray::to_string_(Self) -> String?
+pub fn SparseLongArray::value_at(Self, Int32) -> Int64
+pub impl Eq for SparseLongArray
+pub impl Hash for SparseLongArray
+pub impl Show for SparseLongArray
+pub impl @debug.Debug for SparseLongArray
+pub impl IsSparseLongArray for SparseLongArray
+pub impl @JavaLang.IsCloneable for SparseLongArray
+pub impl @JavaLang.IsObject for SparseLongArray
+pub impl @JniRuntime.JavaObject for SparseLongArray
+
+pub struct StateSet(@JniRuntime.JObject)
+pub fn StateSet::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StateSet::as_object(Self) -> @JavaLang.Object
+pub fn StateSet::as_state_set(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] StateSet::cast(T) -> Self?
+pub fn StateSet::dump(@JniRuntime.JIntArray) -> String?
+pub fn StateSet::equal(Self, Self) -> Bool
+pub fn StateSet::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StateSet::get_nothing() -> @JniRuntime.JIntArray?
+pub fn StateSet::get_wild_card() -> @JniRuntime.JIntArray?
+pub fn StateSet::hash(Self) -> Int32
+pub fn StateSet::hash_combine(Self, Hasher) -> Unit
+pub fn StateSet::is_wild_card(@JniRuntime.JIntArray) -> Bool
+pub fn StateSet::not_equal(Self, Self) -> Bool
+pub fn StateSet::output(Self, &Logger) -> Unit
+pub fn StateSet::state_set_matches(@JniRuntime.JIntArray, @JniRuntime.JIntArray) -> Bool
+pub fn StateSet::state_set_matches_int(@JniRuntime.JIntArray, Int32) -> Bool
+pub fn StateSet::static_class_name() -> Bytes?
+pub fn StateSet::tap(Self, (Self) -> Unit) -> Self
+pub fn StateSet::to_repr(Self) -> @debug.Repr
+pub fn StateSet::to_string(Self) -> String
+pub fn StateSet::trim_state_set(@JniRuntime.JIntArray, Int32) -> @JniRuntime.JIntArray?
+pub impl Eq for StateSet
+pub impl Hash for StateSet
+pub impl Show for StateSet
+pub impl @debug.Debug for StateSet
+pub impl IsStateSet for StateSet
+pub impl @JavaLang.IsObject for StateSet
+pub impl @JniRuntime.JavaObject for StateSet
+
+pub struct StatsLog(@JniRuntime.JObject)
+pub fn StatsLog::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StatsLog::as_object(Self) -> @JavaLang.Object
+pub fn StatsLog::as_stats_log(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] StatsLog::cast(T) -> Self?
+pub fn StatsLog::equal(Self, Self) -> Bool
+pub fn StatsLog::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StatsLog::hash(Self) -> Int32
+pub fn StatsLog::hash_combine(Self, Hasher) -> Unit
+pub fn StatsLog::log_binary_push_state_changed(String, Int64, Int32, Int32, @JniRuntime.JLongArray) -> Bool raise @JniRuntime.JniError
+pub fn StatsLog::log_binary_push_state_changed_available() -> Bool
+pub fn StatsLog::log_event(Int32) -> Bool raise @JniRuntime.JniError
+pub fn StatsLog::log_event_available() -> Bool
+pub fn StatsLog::log_start(Int32) -> Bool raise @JniRuntime.JniError
+pub fn StatsLog::log_start_available() -> Bool
+pub fn StatsLog::log_stop(Int32) -> Bool raise @JniRuntime.JniError
+pub fn StatsLog::log_stop_available() -> Bool
+pub fn StatsLog::not_equal(Self, Self) -> Bool
+pub fn StatsLog::output(Self, &Logger) -> Unit
+pub fn StatsLog::static_class_name() -> Bytes?
+pub fn StatsLog::tap(Self, (Self) -> Unit) -> Self
+pub fn StatsLog::to_repr(Self) -> @debug.Repr
+pub fn StatsLog::to_string(Self) -> String
+pub impl Eq for StatsLog
+pub impl Hash for StatsLog
+pub impl Show for StatsLog
+pub impl @debug.Debug for StatsLog
+pub impl IsStatsLog for StatsLog
+pub impl @JavaLang.IsObject for StatsLog
+pub impl @JniRuntime.JavaObject for StatsLog
+
+pub struct StringBuilderPrinter(@JniRuntime.JObject)
+pub fn StringBuilderPrinter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StringBuilderPrinter::as_object(Self) -> @JavaLang.Object
+pub fn StringBuilderPrinter::as_printer(Self) -> Printer
+pub fn StringBuilderPrinter::as_string_builder_printer(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] StringBuilderPrinter::cast(T) -> Self?
+pub fn StringBuilderPrinter::equal(Self, Self) -> Bool
+pub fn StringBuilderPrinter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StringBuilderPrinter::hash(Self) -> Int32
+pub fn StringBuilderPrinter::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsStringBuilder] StringBuilderPrinter::new(T) -> Self
+pub fn StringBuilderPrinter::not_equal(Self, Self) -> Bool
+pub fn StringBuilderPrinter::output(Self, &Logger) -> Unit
+pub fn StringBuilderPrinter::println(Self, String) -> Unit
+pub fn StringBuilderPrinter::static_class_name() -> Bytes?
+pub fn StringBuilderPrinter::tap(Self, (Self) -> Unit) -> Self
+pub fn StringBuilderPrinter::to_repr(Self) -> @debug.Repr
+pub fn StringBuilderPrinter::to_string(Self) -> String
+pub impl Eq for StringBuilderPrinter
+pub impl Hash for StringBuilderPrinter
+pub impl Show for StringBuilderPrinter
+pub impl @debug.Debug for StringBuilderPrinter
+pub impl IsPrinter for StringBuilderPrinter
+pub impl IsStringBuilderPrinter for StringBuilderPrinter
+pub impl @JavaLang.IsObject for StringBuilderPrinter
+pub impl @JniRuntime.JavaObject for StringBuilderPrinter
+
+pub struct TimeFormatException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] TimeFormatException::add_suppressed(Self, T) -> Unit
+pub fn TimeFormatException::as_exception(Self) -> @JavaLang.Exception
+pub fn TimeFormatException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeFormatException::as_object(Self) -> @JavaLang.Object
+pub fn TimeFormatException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn TimeFormatException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn TimeFormatException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn TimeFormatException::as_time_format_exception(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TimeFormatException::cast(T) -> Self?
+pub fn TimeFormatException::cause(Self) -> @JavaLang.Throwable?
+pub fn TimeFormatException::equal(Self, Self) -> Bool
+pub fn TimeFormatException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn TimeFormatException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimeFormatException::hash(Self) -> Int32
+pub fn TimeFormatException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] TimeFormatException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn TimeFormatException::localized_message(Self) -> String?
+pub fn TimeFormatException::message(Self) -> String?
+pub fn TimeFormatException::not_equal(Self, Self) -> Bool
+pub fn TimeFormatException::output(Self, &Logger) -> Unit
+pub fn TimeFormatException::print_stack_trace(Self) -> Unit
+pub fn TimeFormatException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn TimeFormatException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn TimeFormatException::static_class_name() -> Bytes?
+pub fn TimeFormatException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn TimeFormatException::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeFormatException::to_repr(Self) -> @debug.Repr
+pub fn TimeFormatException::to_string(Self) -> String
+pub fn TimeFormatException::to_string_(Self) -> String
+pub impl Eq for TimeFormatException
+pub impl Hash for TimeFormatException
+pub impl Show for TimeFormatException
+pub impl @debug.Debug for TimeFormatException
+pub impl IsTimeFormatException for TimeFormatException
+pub impl @JavaIo.IsSerializable for TimeFormatException
+pub impl @JavaLang.IsException for TimeFormatException
+pub impl @JavaLang.IsObject for TimeFormatException
+pub impl @JavaLang.IsRuntimeException for TimeFormatException
+pub impl @JavaLang.IsThrowable for TimeFormatException
+pub impl @JniRuntime.JavaObject for TimeFormatException
+
+pub struct TimeUtils(@JniRuntime.JObject)
+pub fn TimeUtils::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeUtils::as_object(Self) -> @JavaLang.Object
+pub fn TimeUtils::as_time_utils(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TimeUtils::cast(T) -> Self?
+pub fn TimeUtils::equal(Self, Self) -> Bool
+pub fn TimeUtils::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimeUtils::get_time_zone(Int32, Bool, Int64, String) -> @JavaUtil.TimeZone?
+pub fn TimeUtils::get_time_zone_ids_for_country_code(String) -> @JavaUtil.List[@JavaLang.JString]? raise @JniRuntime.JniError
+pub fn TimeUtils::get_time_zone_ids_for_country_code_available() -> Bool
+pub fn TimeUtils::hash(Self) -> Int32
+pub fn TimeUtils::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @JavaTime.IsLocalTime, T1 : @JavaTime.IsLocalTime, T2 : @JavaTime.IsLocalTime] TimeUtils::is_time_between(T0, T1, T2) -> Bool raise @JniRuntime.JniError
+pub fn TimeUtils::is_time_between_available() -> Bool
+pub fn TimeUtils::not_equal(Self, Self) -> Bool
+pub fn TimeUtils::output(Self, &Logger) -> Unit
+pub fn TimeUtils::static_class_name() -> Bytes?
+pub fn TimeUtils::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeUtils::time_zone_database_version() -> String?
+pub fn TimeUtils::to_repr(Self) -> @debug.Repr
+pub fn TimeUtils::to_string(Self) -> String
+pub impl Eq for TimeUtils
+pub impl Hash for TimeUtils
+pub impl Show for TimeUtils
+pub impl @debug.Debug for TimeUtils
+pub impl IsTimeUtils for TimeUtils
+pub impl @JavaLang.IsObject for TimeUtils
+pub impl @JniRuntime.JavaObject for TimeUtils
+
+pub struct TimingLogger(@JniRuntime.JObject)
+pub fn TimingLogger::add_split(Self, String) -> Unit
+pub fn TimingLogger::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimingLogger::as_object(Self) -> @JavaLang.Object
+pub fn TimingLogger::as_timing_logger(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TimingLogger::cast(T) -> Self?
+pub fn TimingLogger::dump_to_log(Self) -> Unit
+pub fn TimingLogger::equal(Self, Self) -> Bool
+pub fn TimingLogger::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimingLogger::hash(Self) -> Int32
+pub fn TimingLogger::hash_combine(Self, Hasher) -> Unit
+pub fn TimingLogger::new(String, String) -> Self
+pub fn TimingLogger::not_equal(Self, Self) -> Bool
+pub fn TimingLogger::output(Self, &Logger) -> Unit
+pub fn TimingLogger::reset(Self) -> Unit
+pub fn TimingLogger::reset_string_string(Self, String, String) -> Unit
+pub fn TimingLogger::static_class_name() -> Bytes?
+pub fn TimingLogger::tap(Self, (Self) -> Unit) -> Self
+pub fn TimingLogger::to_repr(Self) -> @debug.Repr
+pub fn TimingLogger::to_string(Self) -> String
+pub impl Eq for TimingLogger
+pub impl Hash for TimingLogger
+pub impl Show for TimingLogger
+pub impl @debug.Debug for TimingLogger
+pub impl IsTimingLogger for TimingLogger
+pub impl @JavaLang.IsObject for TimingLogger
+pub impl @JniRuntime.JavaObject for TimingLogger
+
+pub struct TypedValue(@JniRuntime.JObject)
+pub fn[T : IsDisplayMetrics] TypedValue::apply_dimension(Int32, Float, T) -> Float
+pub fn TypedValue::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TypedValue::as_object(Self) -> @JavaLang.Object
+pub fn TypedValue::as_typed_value(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TypedValue::cast(T) -> Self?
+pub fn TypedValue::coerce_to_string(Self) -> @JavaLang.CharSequence?
+pub fn TypedValue::coerce_to_string_int_int(Int32, Int32) -> String?
+pub fn[T : IsDisplayMetrics] TypedValue::complex_to_dimension(Int32, T) -> Float
+pub fn[T : IsDisplayMetrics] TypedValue::complex_to_dimension_pixel_offset(Int32, T) -> Int32
+pub fn[T : IsDisplayMetrics] TypedValue::complex_to_dimension_pixel_size(Int32, T) -> Int32
+pub fn TypedValue::complex_to_float(Int32) -> Float
+pub fn TypedValue::complex_to_fraction(Int32, Float, Float) -> Float
+pub fn TypedValue::complex_unit(Self) -> Int32
+pub fn[T : IsDisplayMetrics] TypedValue::convert_dimension_to_pixels(Int32, Float, T) -> Float raise @JniRuntime.JniError
+pub fn TypedValue::convert_dimension_to_pixels_available() -> Bool
+pub fn[T : IsDisplayMetrics] TypedValue::convert_pixels_to_dimension(Int32, Float, T) -> Float raise @JniRuntime.JniError
+pub fn TypedValue::convert_pixels_to_dimension_available() -> Bool
+pub fn[T : IsDisplayMetrics] TypedValue::derive_dimension(Int32, Float, T) -> Float raise @JniRuntime.JniError
+pub fn TypedValue::derive_dimension_available() -> Bool
+pub fn TypedValue::equal(Self, Self) -> Bool
+pub fn TypedValue::float(Self) -> Float
+pub fn TypedValue::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TypedValue::get_asset_cookie(Self) -> Int32
+pub fn TypedValue::get_changing_configurations(Self) -> Int32
+pub fn TypedValue::get_data(Self) -> Int32
+pub fn TypedValue::get_density(Self) -> Int32
+pub fn[T : IsDisplayMetrics] TypedValue::get_dimension(Self, T) -> Float
+pub fn TypedValue::get_fraction(Self, Float, Float) -> Float
+pub fn TypedValue::get_resource_id(Self) -> Int32
+pub fn TypedValue::get_source_resource_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TypedValue::get_string(Self) -> @JavaLang.CharSequence?
+pub fn TypedValue::get_type(Self) -> Int32
+pub fn TypedValue::hash(Self) -> Int32
+pub fn TypedValue::hash_combine(Self, Hasher) -> Unit
+pub fn TypedValue::is_color_type(Self) -> Bool raise @JniRuntime.JniError
+pub fn TypedValue::is_color_type_available() -> Bool
+pub fn TypedValue::new() -> Self
+pub fn TypedValue::not_equal(Self, Self) -> Bool
+pub fn TypedValue::output(Self, &Logger) -> Unit
+pub fn TypedValue::set_asset_cookie(Self, Int32) -> Unit
+pub fn TypedValue::set_changing_configurations(Self, Int32) -> Unit
+pub fn TypedValue::set_data(Self, Int32) -> Unit
+pub fn TypedValue::set_density(Self, Int32) -> Unit
+pub fn TypedValue::set_resource_id(Self, Int32) -> Unit
+pub fn TypedValue::set_source_resource_id(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn TypedValue::set_string(Self, String) -> Unit
+pub fn[T : IsTypedValue] TypedValue::set_to(Self, T) -> Unit
+pub fn TypedValue::set_type(Self, Int32) -> Unit
+pub fn TypedValue::source_resource_id_available() -> Bool
+pub fn TypedValue::static_class_name() -> Bytes?
+pub fn TypedValue::tap(Self, (Self) -> Unit) -> Self
+pub fn TypedValue::to_repr(Self) -> @debug.Repr
+pub fn TypedValue::to_string(Self) -> String
+pub fn TypedValue::to_string_(Self) -> String?
+pub impl Eq for TypedValue
+pub impl Hash for TypedValue
+pub impl Show for TypedValue
+pub impl @debug.Debug for TypedValue
+pub impl IsTypedValue for TypedValue
+pub impl @JavaLang.IsObject for TypedValue
+pub impl @JniRuntime.JavaObject for TypedValue
+
+pub struct Xml(@JniRuntime.JObject)
+pub fn[T : @OrgXmlpullV1.IsXmlPullParser] Xml::as_attribute_set(T) -> AttributeSet?
+pub fn Xml::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Xml::as_object(Self) -> @JavaLang.Object
+pub fn Xml::as_xml(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Xml::cast(T) -> Self?
+pub fn Xml::equal(Self, Self) -> Bool
+pub fn Xml::find_encoding_by_name(String) -> Xml_Encoding? raise @JniRuntime.JniError
+pub fn Xml::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Xml::get_feature_relaxed() -> String?
+pub fn Xml::hash(Self) -> Int32
+pub fn Xml::hash_combine(Self, Hasher) -> Unit
+pub fn Xml::new_pull_parser() -> @OrgXmlpullV1.XmlPullParser?
+pub fn Xml::new_serializer() -> @OrgXmlpullV1.XmlSerializer?
+pub fn Xml::not_equal(Self, Self) -> Bool
+pub fn Xml::output(Self, &Logger) -> Unit
+pub fn[T0 : @JavaIo.IsReader, T1 : @OrgXmlSax.IsContentHandler] Xml::parse(T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @JavaIo.IsInputStream, T1 : IsXml_Encoding, T2 : @OrgXmlSax.IsContentHandler] Xml::parse_input_stream_encoding_content_handler(T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn[T : @OrgXmlSax.IsContentHandler] Xml::parse_string_content_handler(String, T) -> Unit raise @JniRuntime.JniError
+pub fn Xml::set_feature_relaxed(String) -> Unit
+pub fn Xml::static_class_name() -> Bytes?
+pub fn Xml::tap(Self, (Self) -> Unit) -> Self
+pub fn Xml::to_repr(Self) -> @debug.Repr
+pub fn Xml::to_string(Self) -> String
+pub impl Eq for Xml
+pub impl Hash for Xml
+pub impl Show for Xml
+pub impl @debug.Debug for Xml
+pub impl IsXml for Xml
+pub impl @JavaLang.IsObject for Xml
+pub impl @JniRuntime.JavaObject for Xml
+
+pub struct Xml_Encoding(@JniRuntime.JObject)
+pub fn Xml_Encoding::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn Xml_Encoding::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn Xml_Encoding::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Xml_Encoding::as_object(Self) -> @JavaLang.Object
+pub fn Xml_Encoding::as_serializable(Self) -> @JavaIo.Serializable
+pub fn Xml_Encoding::as_xml_encoding(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Xml_Encoding::cast(T) -> Self?
+pub fn Xml_Encoding::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsXml_Encoding] Xml_Encoding::compare_to(Self, T) -> Int32
+pub fn Xml_Encoding::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn Xml_Encoding::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Xml_Encoding::equals(Self, T?) -> Bool
+pub fn Xml_Encoding::finalize(Self) -> Unit
+pub fn Xml_Encoding::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Xml_Encoding::get_iso_8859_1() -> Self
+pub fn Xml_Encoding::get_us_ascii() -> Self
+pub fn Xml_Encoding::get_utf_16() -> Self
+pub fn Xml_Encoding::get_utf_8() -> Self
+pub fn Xml_Encoding::hash(Self) -> Int32
+pub fn Xml_Encoding::hash_code(Self) -> Int32
+pub fn Xml_Encoding::hash_combine(Self, Hasher) -> Unit
+pub fn Xml_Encoding::name(Self) -> String
+pub fn Xml_Encoding::not_equal(Self, Self) -> Bool
+pub fn Xml_Encoding::ordinal(Self) -> Int32
+pub fn Xml_Encoding::output(Self, &Logger) -> Unit
+pub fn Xml_Encoding::static_class_name() -> Bytes?
+pub fn Xml_Encoding::tap(Self, (Self) -> Unit) -> Self
+pub fn Xml_Encoding::to_repr(Self) -> @debug.Repr
+pub fn Xml_Encoding::to_string(Self) -> String
+pub fn Xml_Encoding::to_string_(Self) -> String
+pub fn Xml_Encoding::value_of(String) -> Self?
+pub fn Xml_Encoding::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for Xml_Encoding
+pub impl Hash for Xml_Encoding
+pub impl Show for Xml_Encoding
+pub impl @debug.Debug for Xml_Encoding
+pub impl IsXml_Encoding for Xml_Encoding
+pub impl @JavaIo.IsSerializable for Xml_Encoding
+pub impl @JavaLang.IsComparable for Xml_Encoding
+pub impl @JavaLang.IsEnum for Xml_Encoding
+pub impl @JavaLang.IsObject for Xml_Encoding
+pub impl @JniRuntime.JavaObject for Xml_Encoding
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAndroidException {
+  fn as_android_exception(Self) -> AndroidException
+}
+
+pub(open) trait IsAndroidRuntimeException {
+  fn as_android_runtime_exception(Self) -> AndroidRuntimeException
+}
+
+pub(open) trait IsArrayMap {
+  fn as_array_map(Self) -> ArrayMap[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsArraySet {
+  fn as_array_set(Self) -> ArraySet[@JniRuntime.JObject]
+}
+
+pub(open) trait IsAtomicFile {
+  fn as_atomic_file(Self) -> AtomicFile
+}
+
+pub(open) trait IsAttributeSet {
+  fn as_attribute_set(Self) -> AttributeSet
+}
+
+pub(open) trait IsBase64 {
+  fn as_base64(Self) -> Base64
+}
+
+pub(open) trait IsBase64DataException {
+  fn as_base64data_exception(Self) -> Base64DataException
+}
+
+pub(open) trait IsBase64InputStream {
+  fn as_base64input_stream(Self) -> Base64InputStream
+}
+
+pub(open) trait IsBase64OutputStream {
+  fn as_base64output_stream(Self) -> Base64OutputStream
+}
+
+pub(open) trait IsCloseGuard {
+  fn as_close_guard(Self) -> CloseGuard
+}
+
+pub(open) trait IsConfig {
+  fn as_config(Self) -> Config
+}
+
+pub(open) trait IsDebugUtils {
+  fn as_debug_utils(Self) -> DebugUtils
+}
+
+pub(open) trait IsDisplayMetrics {
+  fn as_display_metrics(Self) -> DisplayMetrics
+}
+
+pub(open) trait IsDumpable {
+  fn as_dumpable(Self) -> Dumpable
+}
+
+pub(open) trait IsDumpableContainer {
+  fn as_dumpable_container(Self) -> DumpableContainer
+}
+
+pub(open) trait IsEventLog {
+  fn as_event_log(Self) -> EventLog
+}
+
+pub(open) trait IsEventLogTags {
+  fn as_event_log_tags(Self) -> EventLogTags
+}
+
+pub(open) trait IsEventLogTags_Description {
+  fn as_event_log_tags_description(Self) -> EventLogTags_Description
+}
+
+pub(open) trait IsEventLog_Event {
+  fn as_event_log_event(Self) -> EventLog_Event
+}
+
+pub(open) trait IsFloatMath {
+  fn as_float_math(Self) -> FloatMath
+}
+
+pub(open) trait IsFloatProperty {
+  fn as_float_property(Self) -> FloatProperty[@JniRuntime.JObject]
+}
+
+pub(open) trait IsHalf {
+  fn as_half(Self) -> Half
+}
+
+pub(open) trait IsIntProperty {
+  fn as_int_property(Self) -> IntProperty[@JniRuntime.JObject]
+}
+
+pub(open) trait IsJsonReader {
+  fn as_json_reader(Self) -> JsonReader
+}
+
+pub(open) trait IsJsonToken {
+  fn as_json_token(Self) -> JsonToken
+}
+
+pub(open) trait IsJsonWriter {
+  fn as_json_writer(Self) -> JsonWriter
+}
+
+pub(open) trait IsLayoutDirection {
+  fn as_layout_direction(Self) -> LayoutDirection
+}
+
+pub(open) trait IsLog {
+  fn as_log(Self) -> Log
+}
+
+pub(open) trait IsLogPrinter {
+  fn as_log_printer(Self) -> LogPrinter
+}
+
+pub(open) trait IsLongSparseArray {
+  fn as_long_sparse_array(Self) -> LongSparseArray[@JniRuntime.JObject]
+}
+
+pub(open) trait IsLruCache {
+  fn as_lru_cache(Self) -> LruCache[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsMalformedJsonException {
+  fn as_malformed_json_exception(Self) -> MalformedJsonException
+}
+
+pub(open) trait IsMonthDisplayHelper {
+  fn as_month_display_helper(Self) -> MonthDisplayHelper
+}
+
+pub(open) trait IsMutableBoolean {
+  fn as_mutable_boolean(Self) -> MutableBoolean
+}
+
+pub(open) trait IsMutableByte {
+  fn as_mutable_byte(Self) -> MutableByte
+}
+
+pub(open) trait IsMutableChar {
+  fn as_mutable_char(Self) -> MutableChar
+}
+
+pub(open) trait IsMutableDouble {
+  fn as_mutable_double(Self) -> MutableDouble
+}
+
+pub(open) trait IsMutableFloat {
+  fn as_mutable_float(Self) -> MutableFloat
+}
+
+pub(open) trait IsMutableInt {
+  fn as_mutable_int(Self) -> MutableInt
+}
+
+pub(open) trait IsMutableLong {
+  fn as_mutable_long(Self) -> MutableLong
+}
+
+pub(open) trait IsMutableShort {
+  fn as_mutable_short(Self) -> MutableShort
+}
+
+pub(open) trait IsNoSuchPropertyException {
+  fn as_no_such_property_exception(Self) -> NoSuchPropertyException
+}
+
+pub(open) trait IsPair {
+  fn as_pair(Self) -> Pair[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsPatterns {
+  fn as_patterns(Self) -> Patterns
+}
+
+pub(open) trait IsPrintStreamPrinter {
+  fn as_print_stream_printer(Self) -> PrintStreamPrinter
+}
+
+pub(open) trait IsPrintWriterPrinter {
+  fn as_print_writer_printer(Self) -> PrintWriterPrinter
+}
+
+pub(open) trait IsPrinter {
+  fn as_printer(Self) -> Printer
+}
+
+pub(open) trait IsProperty {
+  fn as_property(Self) -> Property[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsRange {
+  fn as_range(Self) -> Range[@JniRuntime.JObject]
+}
+
+pub(open) trait IsRational {
+  fn as_rational(Self) -> Rational
+}
+
+pub(open) trait IsSize {
+  fn as_size(Self) -> Size
+}
+
+pub(open) trait IsSizeF {
+  fn as_size_f(Self) -> SizeF
+}
+
+pub(open) trait IsSparseArray {
+  fn as_sparse_array(Self) -> SparseArray[@JniRuntime.JObject]
+}
+
+pub(open) trait IsSparseBooleanArray {
+  fn as_sparse_boolean_array(Self) -> SparseBooleanArray
+}
+
+pub(open) trait IsSparseIntArray {
+  fn as_sparse_int_array(Self) -> SparseIntArray
+}
+
+pub(open) trait IsSparseLongArray {
+  fn as_sparse_long_array(Self) -> SparseLongArray
+}
+
+pub(open) trait IsStateSet {
+  fn as_state_set(Self) -> StateSet
+}
+
+pub(open) trait IsStatsLog {
+  fn as_stats_log(Self) -> StatsLog
+}
+
+pub(open) trait IsStringBuilderPrinter {
+  fn as_string_builder_printer(Self) -> StringBuilderPrinter
+}
+
+pub(open) trait IsTimeFormatException {
+  fn as_time_format_exception(Self) -> TimeFormatException
+}
+
+pub(open) trait IsTimeUtils {
+  fn as_time_utils(Self) -> TimeUtils
+}
+
+pub(open) trait IsTimingLogger {
+  fn as_timing_logger(Self) -> TimingLogger
+}
+
+pub(open) trait IsTypedValue {
+  fn as_typed_value(Self) -> TypedValue
+}
+
+pub(open) trait IsXml {
+  fn as_xml(Self) -> Xml
+}
+
+pub(open) trait IsXml_Encoding {
+  fn as_xml_encoding(Self) -> Xml_Encoding
+}

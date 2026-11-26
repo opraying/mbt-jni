@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidMediaProjection"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MediaProjection(@JniRuntime.JObject)
+pub fn MediaProjection::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MediaProjection::as_media_projection(Self) -> Self
+pub fn MediaProjection::equal(Self, Self) -> Bool
+pub fn MediaProjection::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MediaProjection::hash(Self) -> Int32
+pub fn MediaProjection::hash_combine(Self, Hasher) -> Unit
+pub fn MediaProjection::not_equal(Self, Self) -> Bool
+pub fn MediaProjection::output(Self, &Logger) -> Unit
+pub fn MediaProjection::static_class_name() -> Bytes?
+pub fn MediaProjection::tap(Self, (Self) -> Unit) -> Self
+pub fn MediaProjection::to_repr(Self) -> @debug.Repr
+pub fn MediaProjection::to_string(Self) -> String
+pub impl Eq for MediaProjection
+pub impl Hash for MediaProjection
+pub impl Show for MediaProjection
+pub impl @debug.Debug for MediaProjection
+pub impl IsMediaProjection for MediaProjection
+pub impl @JniRuntime.JavaObject for MediaProjection
+
+// Type aliases
+
+// Traits
+pub(open) trait IsMediaProjection {
+  fn as_media_projection(Self) -> MediaProjection
+}

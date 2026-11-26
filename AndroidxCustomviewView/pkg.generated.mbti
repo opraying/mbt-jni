@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxCustomviewView"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AbsSavedState(@JniRuntime.JObject)
+pub fn AbsSavedState::as_abs_saved_state(Self) -> Self
+pub fn AbsSavedState::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AbsSavedState::equal(Self, Self) -> Bool
+pub fn AbsSavedState::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AbsSavedState::hash(Self) -> Int32
+pub fn AbsSavedState::hash_combine(Self, Hasher) -> Unit
+pub fn AbsSavedState::not_equal(Self, Self) -> Bool
+pub fn AbsSavedState::output(Self, &Logger) -> Unit
+pub fn AbsSavedState::static_class_name() -> Bytes?
+pub fn AbsSavedState::tap(Self, (Self) -> Unit) -> Self
+pub fn AbsSavedState::to_repr(Self) -> @debug.Repr
+pub fn AbsSavedState::to_string(Self) -> String
+pub impl Eq for AbsSavedState
+pub impl Hash for AbsSavedState
+pub impl Show for AbsSavedState
+pub impl @debug.Debug for AbsSavedState
+pub impl IsAbsSavedState for AbsSavedState
+pub impl @JniRuntime.JavaObject for AbsSavedState
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAbsSavedState {
+  fn as_abs_saved_state(Self) -> AbsSavedState
+}

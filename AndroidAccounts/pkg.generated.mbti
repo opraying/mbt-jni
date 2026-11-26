@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidAccounts"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Account(@JniRuntime.JObject)
+pub fn Account::as_account(Self) -> Self
+pub fn Account::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Account::equal(Self, Self) -> Bool
+pub fn Account::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Account::hash(Self) -> Int32
+pub fn Account::hash_combine(Self, Hasher) -> Unit
+pub fn Account::not_equal(Self, Self) -> Bool
+pub fn Account::output(Self, &Logger) -> Unit
+pub fn Account::static_class_name() -> Bytes?
+pub fn Account::tap(Self, (Self) -> Unit) -> Self
+pub fn Account::to_repr(Self) -> @debug.Repr
+pub fn Account::to_string(Self) -> String
+pub impl Eq for Account
+pub impl Hash for Account
+pub impl Show for Account
+pub impl @debug.Debug for Account
+pub impl IsAccount for Account
+pub impl @JniRuntime.JavaObject for Account
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAccount {
+  fn as_account(Self) -> Account
+}

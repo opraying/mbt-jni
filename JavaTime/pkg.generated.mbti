@@ -1,0 +1,209 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaTime"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Clock(@JniRuntime.JObject)
+pub fn Clock::as_clock(Self) -> Self
+pub fn Clock::as_instant_source(Self) -> InstantSource
+pub fn Clock::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Clock::equal(Self, Self) -> Bool
+pub fn Clock::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Clock::hash(Self) -> Int32
+pub fn Clock::hash_combine(Self, Hasher) -> Unit
+pub fn Clock::not_equal(Self, Self) -> Bool
+pub fn Clock::output(Self, &Logger) -> Unit
+pub fn Clock::static_class_name() -> Bytes?
+pub fn Clock::tap(Self, (Self) -> Unit) -> Self
+pub fn Clock::to_repr(Self) -> @debug.Repr
+pub fn Clock::to_string(Self) -> String
+pub impl Eq for Clock
+pub impl Hash for Clock
+pub impl Show for Clock
+pub impl @debug.Debug for Clock
+pub impl IsClock for Clock
+pub impl IsInstantSource for Clock
+pub impl @JniRuntime.JavaObject for Clock
+
+pub struct Duration(@JniRuntime.JObject)
+pub fn Duration::as_duration(Self) -> Self
+pub fn Duration::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Duration::equal(Self, Self) -> Bool
+pub fn Duration::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Duration::hash(Self) -> Int32
+pub fn Duration::hash_combine(Self, Hasher) -> Unit
+pub fn Duration::not_equal(Self, Self) -> Bool
+pub fn Duration::output(Self, &Logger) -> Unit
+pub fn Duration::static_class_name() -> Bytes?
+pub fn Duration::tap(Self, (Self) -> Unit) -> Self
+pub fn Duration::to_repr(Self) -> @debug.Repr
+pub fn Duration::to_string(Self) -> String
+pub impl Eq for Duration
+pub impl Hash for Duration
+pub impl Show for Duration
+pub impl @debug.Debug for Duration
+pub impl IsDuration for Duration
+pub impl @JniRuntime.JavaObject for Duration
+
+pub struct Instant(@JniRuntime.JObject)
+pub fn Instant::as_instant(Self) -> Self
+pub fn Instant::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Instant::equal(Self, Self) -> Bool
+pub fn Instant::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Instant::hash(Self) -> Int32
+pub fn Instant::hash_combine(Self, Hasher) -> Unit
+pub fn Instant::not_equal(Self, Self) -> Bool
+pub fn Instant::output(Self, &Logger) -> Unit
+pub fn Instant::static_class_name() -> Bytes?
+pub fn Instant::tap(Self, (Self) -> Unit) -> Self
+pub fn Instant::to_repr(Self) -> @debug.Repr
+pub fn Instant::to_string(Self) -> String
+pub impl Eq for Instant
+pub impl Hash for Instant
+pub impl Show for Instant
+pub impl @debug.Debug for Instant
+pub impl IsInstant for Instant
+pub impl @JniRuntime.JavaObject for Instant
+
+pub struct InstantSource(@JniRuntime.JObject)
+pub fn InstantSource::as_instant_source(Self) -> Self
+pub fn InstantSource::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InstantSource::equal(Self, Self) -> Bool
+pub fn InstantSource::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InstantSource::hash(Self) -> Int32
+pub fn InstantSource::hash_combine(Self, Hasher) -> Unit
+pub fn InstantSource::not_equal(Self, Self) -> Bool
+pub fn InstantSource::output(Self, &Logger) -> Unit
+pub fn InstantSource::static_class_name() -> Bytes?
+pub fn InstantSource::tap(Self, (Self) -> Unit) -> Self
+pub fn InstantSource::to_repr(Self) -> @debug.Repr
+pub fn InstantSource::to_string(Self) -> String
+pub impl Eq for InstantSource
+pub impl Hash for InstantSource
+pub impl Show for InstantSource
+pub impl @debug.Debug for InstantSource
+pub impl IsInstantSource for InstantSource
+pub impl @JniRuntime.JavaObject for InstantSource
+
+pub struct LocalDate(@JniRuntime.JObject)
+pub fn LocalDate::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LocalDate::as_local_date(Self) -> Self
+pub fn LocalDate::equal(Self, Self) -> Bool
+pub fn LocalDate::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LocalDate::hash(Self) -> Int32
+pub fn LocalDate::hash_combine(Self, Hasher) -> Unit
+pub fn LocalDate::not_equal(Self, Self) -> Bool
+pub fn LocalDate::output(Self, &Logger) -> Unit
+pub fn LocalDate::static_class_name() -> Bytes?
+pub fn LocalDate::tap(Self, (Self) -> Unit) -> Self
+pub fn LocalDate::to_repr(Self) -> @debug.Repr
+pub fn LocalDate::to_string(Self) -> String
+pub impl Eq for LocalDate
+pub impl Hash for LocalDate
+pub impl Show for LocalDate
+pub impl @debug.Debug for LocalDate
+pub impl IsLocalDate for LocalDate
+pub impl @JniRuntime.JavaObject for LocalDate
+
+pub struct LocalTime(@JniRuntime.JObject)
+pub fn LocalTime::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LocalTime::as_local_time(Self) -> Self
+pub fn LocalTime::equal(Self, Self) -> Bool
+pub fn LocalTime::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LocalTime::hash(Self) -> Int32
+pub fn LocalTime::hash_combine(Self, Hasher) -> Unit
+pub fn LocalTime::not_equal(Self, Self) -> Bool
+pub fn LocalTime::output(Self, &Logger) -> Unit
+pub fn LocalTime::static_class_name() -> Bytes?
+pub fn LocalTime::tap(Self, (Self) -> Unit) -> Self
+pub fn LocalTime::to_repr(Self) -> @debug.Repr
+pub fn LocalTime::to_string(Self) -> String
+pub impl Eq for LocalTime
+pub impl Hash for LocalTime
+pub impl Show for LocalTime
+pub impl @debug.Debug for LocalTime
+pub impl IsLocalTime for LocalTime
+pub impl @JniRuntime.JavaObject for LocalTime
+
+pub struct ZoneId(@JniRuntime.JObject)
+pub fn ZoneId::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ZoneId::as_zone_id(Self) -> Self
+pub fn ZoneId::equal(Self, Self) -> Bool
+pub fn ZoneId::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ZoneId::hash(Self) -> Int32
+pub fn ZoneId::hash_combine(Self, Hasher) -> Unit
+pub fn ZoneId::not_equal(Self, Self) -> Bool
+pub fn ZoneId::output(Self, &Logger) -> Unit
+pub fn ZoneId::static_class_name() -> Bytes?
+pub fn ZoneId::tap(Self, (Self) -> Unit) -> Self
+pub fn ZoneId::to_repr(Self) -> @debug.Repr
+pub fn ZoneId::to_string(Self) -> String
+pub impl Eq for ZoneId
+pub impl Hash for ZoneId
+pub impl Show for ZoneId
+pub impl @debug.Debug for ZoneId
+pub impl IsZoneId for ZoneId
+pub impl @JniRuntime.JavaObject for ZoneId
+
+pub struct ZonedDateTime(@JniRuntime.JObject)
+pub fn ZonedDateTime::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ZonedDateTime::as_zoned_date_time(Self) -> Self
+pub fn ZonedDateTime::equal(Self, Self) -> Bool
+pub fn ZonedDateTime::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ZonedDateTime::hash(Self) -> Int32
+pub fn ZonedDateTime::hash_combine(Self, Hasher) -> Unit
+pub fn ZonedDateTime::not_equal(Self, Self) -> Bool
+pub fn ZonedDateTime::output(Self, &Logger) -> Unit
+pub fn ZonedDateTime::static_class_name() -> Bytes?
+pub fn ZonedDateTime::tap(Self, (Self) -> Unit) -> Self
+pub fn ZonedDateTime::to_repr(Self) -> @debug.Repr
+pub fn ZonedDateTime::to_string(Self) -> String
+pub impl Eq for ZonedDateTime
+pub impl Hash for ZonedDateTime
+pub impl Show for ZonedDateTime
+pub impl @debug.Debug for ZonedDateTime
+pub impl IsZonedDateTime for ZonedDateTime
+pub impl @JniRuntime.JavaObject for ZonedDateTime
+
+// Type aliases
+
+// Traits
+pub(open) trait IsClock {
+  fn as_clock(Self) -> Clock
+}
+
+pub(open) trait IsDuration {
+  fn as_duration(Self) -> Duration
+}
+
+pub(open) trait IsInstant {
+  fn as_instant(Self) -> Instant
+}
+
+pub(open) trait IsInstantSource {
+  fn as_instant_source(Self) -> InstantSource
+}
+
+pub(open) trait IsLocalDate {
+  fn as_local_date(Self) -> LocalDate
+}
+
+pub(open) trait IsLocalTime {
+  fn as_local_time(Self) -> LocalTime
+}
+
+pub(open) trait IsZoneId {
+  fn as_zone_id(Self) -> ZoneId
+}
+
+pub(open) trait IsZonedDateTime {
+  fn as_zoned_date_time(Self) -> ZonedDateTime
+}

@@ -1,0 +1,113 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/ComGoogleAndroidMaterialMotion"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MaterialBackAnimationHelper[V](@JniRuntime.JObject)
+pub fn[V] MaterialBackAnimationHelper::as_jobject(Self[V]) -> @JniRuntime.JObject
+pub fn[V] MaterialBackAnimationHelper::as_material_back_animation_helper(Self[V]) -> Self[@JniRuntime.JObject]
+pub fn[V] MaterialBackAnimationHelper::equal(Self[V], Self[V]) -> Bool
+pub fn[V] MaterialBackAnimationHelper::from_jobject(@JniRuntime.JObject) -> Self[V]
+pub fn[V] MaterialBackAnimationHelper::hash(Self[V]) -> Int32
+pub fn[V] MaterialBackAnimationHelper::hash_combine(Self[V], Hasher) -> Unit
+pub fn[V] MaterialBackAnimationHelper::not_equal(Self[V], Self[V]) -> Bool
+pub fn[V] MaterialBackAnimationHelper::output(Self[V], &Logger) -> Unit
+pub fn[V] MaterialBackAnimationHelper::static_class_name() -> Bytes?
+pub fn[V] MaterialBackAnimationHelper::tap(Self[V], (Self[V]) -> Unit) -> Self[V]
+pub fn[V] MaterialBackAnimationHelper::to_repr(Self[V]) -> @debug.Repr
+pub fn[V] MaterialBackAnimationHelper::to_string(Self[V]) -> String
+pub impl[V] Eq for MaterialBackAnimationHelper[V]
+pub impl[V] Hash for MaterialBackAnimationHelper[V]
+pub impl[V] Show for MaterialBackAnimationHelper[V]
+pub impl[V] @debug.Debug for MaterialBackAnimationHelper[V]
+pub impl[V] IsMaterialBackAnimationHelper for MaterialBackAnimationHelper[V]
+pub impl[V] @JniRuntime.JavaObject for MaterialBackAnimationHelper[V]
+
+pub struct MaterialBackHandler(@JniRuntime.JObject)
+pub fn MaterialBackHandler::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MaterialBackHandler::as_material_back_handler(Self) -> Self
+pub fn MaterialBackHandler::equal(Self, Self) -> Bool
+pub fn MaterialBackHandler::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MaterialBackHandler::hash(Self) -> Int32
+pub fn MaterialBackHandler::hash_combine(Self, Hasher) -> Unit
+pub fn MaterialBackHandler::not_equal(Self, Self) -> Bool
+pub fn MaterialBackHandler::output(Self, &Logger) -> Unit
+pub fn MaterialBackHandler::static_class_name() -> Bytes?
+pub fn MaterialBackHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn MaterialBackHandler::to_repr(Self) -> @debug.Repr
+pub fn MaterialBackHandler::to_string(Self) -> String
+pub impl Eq for MaterialBackHandler
+pub impl Hash for MaterialBackHandler
+pub impl Show for MaterialBackHandler
+pub impl @debug.Debug for MaterialBackHandler
+pub impl IsMaterialBackHandler for MaterialBackHandler
+pub impl @JniRuntime.JavaObject for MaterialBackHandler
+
+pub struct MaterialBackOrchestrator(@JniRuntime.JObject)
+pub fn MaterialBackOrchestrator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MaterialBackOrchestrator::as_material_back_orchestrator(Self) -> Self
+pub fn MaterialBackOrchestrator::equal(Self, Self) -> Bool
+pub fn MaterialBackOrchestrator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MaterialBackOrchestrator::hash(Self) -> Int32
+pub fn MaterialBackOrchestrator::hash_combine(Self, Hasher) -> Unit
+pub fn MaterialBackOrchestrator::not_equal(Self, Self) -> Bool
+pub fn MaterialBackOrchestrator::output(Self, &Logger) -> Unit
+pub fn MaterialBackOrchestrator::static_class_name() -> Bytes?
+pub fn MaterialBackOrchestrator::tap(Self, (Self) -> Unit) -> Self
+pub fn MaterialBackOrchestrator::to_repr(Self) -> @debug.Repr
+pub fn MaterialBackOrchestrator::to_string(Self) -> String
+pub impl Eq for MaterialBackOrchestrator
+pub impl Hash for MaterialBackOrchestrator
+pub impl Show for MaterialBackOrchestrator
+pub impl @debug.Debug for MaterialBackOrchestrator
+pub impl IsMaterialBackOrchestrator for MaterialBackOrchestrator
+pub impl @JniRuntime.JavaObject for MaterialBackOrchestrator
+
+pub struct MaterialSideContainerBackHelper(@JniRuntime.JObject)
+pub fn MaterialSideContainerBackHelper::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MaterialSideContainerBackHelper::as_material_back_animation_helper(Self) -> MaterialBackAnimationHelper[@JniRuntime.JObject]
+pub fn MaterialSideContainerBackHelper::as_material_side_container_back_helper(Self) -> Self
+pub fn MaterialSideContainerBackHelper::equal(Self, Self) -> Bool
+pub fn MaterialSideContainerBackHelper::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MaterialSideContainerBackHelper::hash(Self) -> Int32
+pub fn MaterialSideContainerBackHelper::hash_combine(Self, Hasher) -> Unit
+pub fn MaterialSideContainerBackHelper::not_equal(Self, Self) -> Bool
+pub fn MaterialSideContainerBackHelper::output(Self, &Logger) -> Unit
+pub fn MaterialSideContainerBackHelper::static_class_name() -> Bytes?
+pub fn MaterialSideContainerBackHelper::tap(Self, (Self) -> Unit) -> Self
+pub fn MaterialSideContainerBackHelper::to_repr(Self) -> @debug.Repr
+pub fn MaterialSideContainerBackHelper::to_string(Self) -> String
+pub impl Eq for MaterialSideContainerBackHelper
+pub impl Hash for MaterialSideContainerBackHelper
+pub impl Show for MaterialSideContainerBackHelper
+pub impl @debug.Debug for MaterialSideContainerBackHelper
+pub impl IsMaterialBackAnimationHelper for MaterialSideContainerBackHelper
+pub impl IsMaterialSideContainerBackHelper for MaterialSideContainerBackHelper
+pub impl @JniRuntime.JavaObject for MaterialSideContainerBackHelper
+
+// Type aliases
+
+// Traits
+pub(open) trait IsMaterialBackAnimationHelper {
+  fn as_material_back_animation_helper(Self) -> MaterialBackAnimationHelper[@JniRuntime.JObject]
+}
+
+pub(open) trait IsMaterialBackHandler {
+  fn as_material_back_handler(Self) -> MaterialBackHandler
+}
+
+pub(open) trait IsMaterialBackOrchestrator {
+  fn as_material_back_orchestrator(Self) -> MaterialBackOrchestrator
+}
+
+pub(open) trait IsMaterialSideContainerBackHelper {
+  fn as_material_side_container_back_helper(Self) -> MaterialSideContainerBackHelper
+}

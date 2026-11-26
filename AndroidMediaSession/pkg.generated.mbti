@@ -1,0 +1,111 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidMediaSession"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MediaController(@JniRuntime.JObject)
+pub fn MediaController::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MediaController::as_media_controller(Self) -> Self
+pub fn MediaController::equal(Self, Self) -> Bool
+pub fn MediaController::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MediaController::hash(Self) -> Int32
+pub fn MediaController::hash_combine(Self, Hasher) -> Unit
+pub fn MediaController::not_equal(Self, Self) -> Bool
+pub fn MediaController::output(Self, &Logger) -> Unit
+pub fn MediaController::static_class_name() -> Bytes?
+pub fn MediaController::tap(Self, (Self) -> Unit) -> Self
+pub fn MediaController::to_repr(Self) -> @debug.Repr
+pub fn MediaController::to_string(Self) -> String
+pub impl Eq for MediaController
+pub impl Hash for MediaController
+pub impl Show for MediaController
+pub impl @debug.Debug for MediaController
+pub impl IsMediaController for MediaController
+pub impl @JniRuntime.JavaObject for MediaController
+
+pub struct MediaSession(@JniRuntime.JObject)
+pub fn MediaSession::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MediaSession::as_media_session(Self) -> Self
+pub fn MediaSession::equal(Self, Self) -> Bool
+pub fn MediaSession::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MediaSession::hash(Self) -> Int32
+pub fn MediaSession::hash_combine(Self, Hasher) -> Unit
+pub fn MediaSession::not_equal(Self, Self) -> Bool
+pub fn MediaSession::output(Self, &Logger) -> Unit
+pub fn MediaSession::static_class_name() -> Bytes?
+pub fn MediaSession::tap(Self, (Self) -> Unit) -> Self
+pub fn MediaSession::to_repr(Self) -> @debug.Repr
+pub fn MediaSession::to_string(Self) -> String
+pub impl Eq for MediaSession
+pub impl Hash for MediaSession
+pub impl Show for MediaSession
+pub impl @debug.Debug for MediaSession
+pub impl IsMediaSession for MediaSession
+pub impl @JniRuntime.JavaObject for MediaSession
+
+pub struct MediaSessionManager_RemoteUserInfo(@JniRuntime.JObject)
+pub fn MediaSessionManager_RemoteUserInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MediaSessionManager_RemoteUserInfo::as_media_session_manager_remote_user_info(Self) -> Self
+pub fn MediaSessionManager_RemoteUserInfo::equal(Self, Self) -> Bool
+pub fn MediaSessionManager_RemoteUserInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MediaSessionManager_RemoteUserInfo::hash(Self) -> Int32
+pub fn MediaSessionManager_RemoteUserInfo::hash_combine(Self, Hasher) -> Unit
+pub fn MediaSessionManager_RemoteUserInfo::not_equal(Self, Self) -> Bool
+pub fn MediaSessionManager_RemoteUserInfo::output(Self, &Logger) -> Unit
+pub fn MediaSessionManager_RemoteUserInfo::static_class_name() -> Bytes?
+pub fn MediaSessionManager_RemoteUserInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn MediaSessionManager_RemoteUserInfo::to_repr(Self) -> @debug.Repr
+pub fn MediaSessionManager_RemoteUserInfo::to_string(Self) -> String
+pub impl Eq for MediaSessionManager_RemoteUserInfo
+pub impl Hash for MediaSessionManager_RemoteUserInfo
+pub impl Show for MediaSessionManager_RemoteUserInfo
+pub impl @debug.Debug for MediaSessionManager_RemoteUserInfo
+pub impl IsMediaSessionManager_RemoteUserInfo for MediaSessionManager_RemoteUserInfo
+pub impl @JniRuntime.JavaObject for MediaSessionManager_RemoteUserInfo
+
+pub struct MediaSession_Token(@JniRuntime.JObject)
+pub fn MediaSession_Token::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MediaSession_Token::as_media_session_token(Self) -> Self
+pub fn MediaSession_Token::equal(Self, Self) -> Bool
+pub fn MediaSession_Token::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MediaSession_Token::hash(Self) -> Int32
+pub fn MediaSession_Token::hash_combine(Self, Hasher) -> Unit
+pub fn MediaSession_Token::not_equal(Self, Self) -> Bool
+pub fn MediaSession_Token::output(Self, &Logger) -> Unit
+pub fn MediaSession_Token::static_class_name() -> Bytes?
+pub fn MediaSession_Token::tap(Self, (Self) -> Unit) -> Self
+pub fn MediaSession_Token::to_repr(Self) -> @debug.Repr
+pub fn MediaSession_Token::to_string(Self) -> String
+pub impl Eq for MediaSession_Token
+pub impl Hash for MediaSession_Token
+pub impl Show for MediaSession_Token
+pub impl @debug.Debug for MediaSession_Token
+pub impl IsMediaSession_Token for MediaSession_Token
+pub impl @JniRuntime.JavaObject for MediaSession_Token
+
+// Type aliases
+
+// Traits
+pub(open) trait IsMediaController {
+  fn as_media_controller(Self) -> MediaController
+}
+
+pub(open) trait IsMediaSession {
+  fn as_media_session(Self) -> MediaSession
+}
+
+pub(open) trait IsMediaSessionManager_RemoteUserInfo {
+  fn as_media_session_manager_remote_user_info(Self) -> MediaSessionManager_RemoteUserInfo
+}
+
+pub(open) trait IsMediaSession_Token {
+  fn as_media_session_token(Self) -> MediaSession_Token
+}

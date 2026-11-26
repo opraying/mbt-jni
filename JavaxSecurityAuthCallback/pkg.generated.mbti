@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaxSecurityAuthCallback"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CallbackHandler(@JniRuntime.JObject)
+pub fn CallbackHandler::as_callback_handler(Self) -> Self
+pub fn CallbackHandler::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CallbackHandler::equal(Self, Self) -> Bool
+pub fn CallbackHandler::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CallbackHandler::hash(Self) -> Int32
+pub fn CallbackHandler::hash_combine(Self, Hasher) -> Unit
+pub fn CallbackHandler::not_equal(Self, Self) -> Bool
+pub fn CallbackHandler::output(Self, &Logger) -> Unit
+pub fn CallbackHandler::static_class_name() -> Bytes?
+pub fn CallbackHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn CallbackHandler::to_repr(Self) -> @debug.Repr
+pub fn CallbackHandler::to_string(Self) -> String
+pub impl Eq for CallbackHandler
+pub impl Hash for CallbackHandler
+pub impl Show for CallbackHandler
+pub impl @debug.Debug for CallbackHandler
+pub impl IsCallbackHandler for CallbackHandler
+pub impl @JniRuntime.JavaObject for CallbackHandler
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCallbackHandler {
+  fn as_callback_handler(Self) -> CallbackHandler
+}

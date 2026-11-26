@@ -1,0 +1,183 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidHardware"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BatteryState(@JniRuntime.JObject)
+pub fn BatteryState::as_battery_state(Self) -> Self
+pub fn BatteryState::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BatteryState::equal(Self, Self) -> Bool
+pub fn BatteryState::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BatteryState::hash(Self) -> Int32
+pub fn BatteryState::hash_combine(Self, Hasher) -> Unit
+pub fn BatteryState::not_equal(Self, Self) -> Bool
+pub fn BatteryState::output(Self, &Logger) -> Unit
+pub fn BatteryState::static_class_name() -> Bytes?
+pub fn BatteryState::tap(Self, (Self) -> Unit) -> Self
+pub fn BatteryState::to_repr(Self) -> @debug.Repr
+pub fn BatteryState::to_string(Self) -> String
+pub impl Eq for BatteryState
+pub impl Hash for BatteryState
+pub impl Show for BatteryState
+pub impl @debug.Debug for BatteryState
+pub impl IsBatteryState for BatteryState
+pub impl @JniRuntime.JavaObject for BatteryState
+
+pub struct Camera(@JniRuntime.JObject)
+pub fn Camera::as_camera(Self) -> Self
+pub fn Camera::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Camera::equal(Self, Self) -> Bool
+pub fn Camera::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Camera::hash(Self) -> Int32
+pub fn Camera::hash_combine(Self, Hasher) -> Unit
+pub fn Camera::not_equal(Self, Self) -> Bool
+pub fn Camera::output(Self, &Logger) -> Unit
+pub fn Camera::static_class_name() -> Bytes?
+pub fn Camera::tap(Self, (Self) -> Unit) -> Self
+pub fn Camera::to_repr(Self) -> @debug.Repr
+pub fn Camera::to_string(Self) -> String
+pub impl Eq for Camera
+pub impl Hash for Camera
+pub impl Show for Camera
+pub impl @debug.Debug for Camera
+pub impl IsCamera for Camera
+pub impl @JniRuntime.JavaObject for Camera
+
+pub struct HardwareBuffer(@JniRuntime.JObject)
+pub fn HardwareBuffer::as_hardware_buffer(Self) -> Self
+pub fn HardwareBuffer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn HardwareBuffer::equal(Self, Self) -> Bool
+pub fn HardwareBuffer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn HardwareBuffer::hash(Self) -> Int32
+pub fn HardwareBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn HardwareBuffer::not_equal(Self, Self) -> Bool
+pub fn HardwareBuffer::output(Self, &Logger) -> Unit
+pub fn HardwareBuffer::static_class_name() -> Bytes?
+pub fn HardwareBuffer::tap(Self, (Self) -> Unit) -> Self
+pub fn HardwareBuffer::to_repr(Self) -> @debug.Repr
+pub fn HardwareBuffer::to_string(Self) -> String
+pub impl Eq for HardwareBuffer
+pub impl Hash for HardwareBuffer
+pub impl Show for HardwareBuffer
+pub impl @debug.Debug for HardwareBuffer
+pub impl IsHardwareBuffer for HardwareBuffer
+pub impl @JniRuntime.JavaObject for HardwareBuffer
+
+pub struct OverlayProperties(@JniRuntime.JObject)
+pub fn OverlayProperties::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OverlayProperties::as_overlay_properties(Self) -> Self
+pub fn OverlayProperties::equal(Self, Self) -> Bool
+pub fn OverlayProperties::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OverlayProperties::hash(Self) -> Int32
+pub fn OverlayProperties::hash_combine(Self, Hasher) -> Unit
+pub fn OverlayProperties::not_equal(Self, Self) -> Bool
+pub fn OverlayProperties::output(Self, &Logger) -> Unit
+pub fn OverlayProperties::static_class_name() -> Bytes?
+pub fn OverlayProperties::tap(Self, (Self) -> Unit) -> Self
+pub fn OverlayProperties::to_repr(Self) -> @debug.Repr
+pub fn OverlayProperties::to_string(Self) -> String
+pub impl Eq for OverlayProperties
+pub impl Hash for OverlayProperties
+pub impl Show for OverlayProperties
+pub impl @debug.Debug for OverlayProperties
+pub impl IsOverlayProperties for OverlayProperties
+pub impl @JniRuntime.JavaObject for OverlayProperties
+
+pub struct SensorListener(@JniRuntime.JObject)
+pub fn SensorListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SensorListener::as_sensor_listener(Self) -> Self
+pub fn SensorListener::equal(Self, Self) -> Bool
+pub fn SensorListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SensorListener::hash(Self) -> Int32
+pub fn SensorListener::hash_combine(Self, Hasher) -> Unit
+pub fn SensorListener::not_equal(Self, Self) -> Bool
+pub fn SensorListener::output(Self, &Logger) -> Unit
+pub fn SensorListener::static_class_name() -> Bytes?
+pub fn SensorListener::tap(Self, (Self) -> Unit) -> Self
+pub fn SensorListener::to_repr(Self) -> @debug.Repr
+pub fn SensorListener::to_string(Self) -> String
+pub impl Eq for SensorListener
+pub impl Hash for SensorListener
+pub impl Show for SensorListener
+pub impl @debug.Debug for SensorListener
+pub impl IsSensorListener for SensorListener
+pub impl @JniRuntime.JavaObject for SensorListener
+
+pub struct SensorManager(@JniRuntime.JObject)
+pub fn SensorManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SensorManager::as_sensor_manager(Self) -> Self
+pub fn SensorManager::equal(Self, Self) -> Bool
+pub fn SensorManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SensorManager::hash(Self) -> Int32
+pub fn SensorManager::hash_combine(Self, Hasher) -> Unit
+pub fn SensorManager::not_equal(Self, Self) -> Bool
+pub fn SensorManager::output(Self, &Logger) -> Unit
+pub fn SensorManager::static_class_name() -> Bytes?
+pub fn SensorManager::tap(Self, (Self) -> Unit) -> Self
+pub fn SensorManager::to_repr(Self) -> @debug.Repr
+pub fn SensorManager::to_string(Self) -> String
+pub impl Eq for SensorManager
+pub impl Hash for SensorManager
+pub impl Show for SensorManager
+pub impl @debug.Debug for SensorManager
+pub impl IsSensorManager for SensorManager
+pub impl @JniRuntime.JavaObject for SensorManager
+
+pub struct SyncFence(@JniRuntime.JObject)
+pub fn SyncFence::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SyncFence::as_sync_fence(Self) -> Self
+pub fn SyncFence::equal(Self, Self) -> Bool
+pub fn SyncFence::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SyncFence::hash(Self) -> Int32
+pub fn SyncFence::hash_combine(Self, Hasher) -> Unit
+pub fn SyncFence::not_equal(Self, Self) -> Bool
+pub fn SyncFence::output(Self, &Logger) -> Unit
+pub fn SyncFence::static_class_name() -> Bytes?
+pub fn SyncFence::tap(Self, (Self) -> Unit) -> Self
+pub fn SyncFence::to_repr(Self) -> @debug.Repr
+pub fn SyncFence::to_string(Self) -> String
+pub impl Eq for SyncFence
+pub impl Hash for SyncFence
+pub impl Show for SyncFence
+pub impl @debug.Debug for SyncFence
+pub impl IsSyncFence for SyncFence
+pub impl @JniRuntime.JavaObject for SyncFence
+
+// Type aliases
+
+// Traits
+pub(open) trait IsBatteryState {
+  fn as_battery_state(Self) -> BatteryState
+}
+
+pub(open) trait IsCamera {
+  fn as_camera(Self) -> Camera
+}
+
+pub(open) trait IsHardwareBuffer {
+  fn as_hardware_buffer(Self) -> HardwareBuffer
+}
+
+pub(open) trait IsOverlayProperties {
+  fn as_overlay_properties(Self) -> OverlayProperties
+}
+
+pub(open) trait IsSensorListener {
+  fn as_sensor_listener(Self) -> SensorListener
+}
+
+pub(open) trait IsSensorManager {
+  fn as_sensor_manager(Self) -> SensorManager
+}
+
+pub(open) trait IsSyncFence {
+  fn as_sync_fence(Self) -> SyncFence
+}

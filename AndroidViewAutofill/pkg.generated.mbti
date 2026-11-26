@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidViewAutofill"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AutofillId(@JniRuntime.JObject)
+pub fn AutofillId::as_autofill_id(Self) -> Self
+pub fn AutofillId::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AutofillId::equal(Self, Self) -> Bool
+pub fn AutofillId::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AutofillId::hash(Self) -> Int32
+pub fn AutofillId::hash_combine(Self, Hasher) -> Unit
+pub fn AutofillId::not_equal(Self, Self) -> Bool
+pub fn AutofillId::output(Self, &Logger) -> Unit
+pub fn AutofillId::static_class_name() -> Bytes?
+pub fn AutofillId::tap(Self, (Self) -> Unit) -> Self
+pub fn AutofillId::to_repr(Self) -> @debug.Repr
+pub fn AutofillId::to_string(Self) -> String
+pub impl Eq for AutofillId
+pub impl Hash for AutofillId
+pub impl Show for AutofillId
+pub impl @debug.Debug for AutofillId
+pub impl IsAutofillId for AutofillId
+pub impl @JniRuntime.JavaObject for AutofillId
+
+pub struct AutofillValue(@JniRuntime.JObject)
+pub fn AutofillValue::as_autofill_value(Self) -> Self
+pub fn AutofillValue::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AutofillValue::equal(Self, Self) -> Bool
+pub fn AutofillValue::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AutofillValue::hash(Self) -> Int32
+pub fn AutofillValue::hash_combine(Self, Hasher) -> Unit
+pub fn AutofillValue::not_equal(Self, Self) -> Bool
+pub fn AutofillValue::output(Self, &Logger) -> Unit
+pub fn AutofillValue::static_class_name() -> Bytes?
+pub fn AutofillValue::tap(Self, (Self) -> Unit) -> Self
+pub fn AutofillValue::to_repr(Self) -> @debug.Repr
+pub fn AutofillValue::to_string(Self) -> String
+pub impl Eq for AutofillValue
+pub impl Hash for AutofillValue
+pub impl Show for AutofillValue
+pub impl @debug.Debug for AutofillValue
+pub impl IsAutofillValue for AutofillValue
+pub impl @JniRuntime.JavaObject for AutofillValue
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAutofillId {
+  fn as_autofill_id(Self) -> AutofillId
+}
+
+pub(open) trait IsAutofillValue {
+  fn as_autofill_value(Self) -> AutofillValue
+}

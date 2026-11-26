@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidIcuMath"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BigDecimal(@JniRuntime.JObject)
+pub fn BigDecimal::as_big_decimal(Self) -> Self
+pub fn BigDecimal::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BigDecimal::equal(Self, Self) -> Bool
+pub fn BigDecimal::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BigDecimal::hash(Self) -> Int32
+pub fn BigDecimal::hash_combine(Self, Hasher) -> Unit
+pub fn BigDecimal::not_equal(Self, Self) -> Bool
+pub fn BigDecimal::output(Self, &Logger) -> Unit
+pub fn BigDecimal::static_class_name() -> Bytes?
+pub fn BigDecimal::tap(Self, (Self) -> Unit) -> Self
+pub fn BigDecimal::to_repr(Self) -> @debug.Repr
+pub fn BigDecimal::to_string(Self) -> String
+pub impl Eq for BigDecimal
+pub impl Hash for BigDecimal
+pub impl Show for BigDecimal
+pub impl @debug.Debug for BigDecimal
+pub impl IsBigDecimal for BigDecimal
+pub impl @JniRuntime.JavaObject for BigDecimal
+
+pub struct MathContext(@JniRuntime.JObject)
+pub fn MathContext::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MathContext::as_math_context(Self) -> Self
+pub fn MathContext::equal(Self, Self) -> Bool
+pub fn MathContext::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MathContext::hash(Self) -> Int32
+pub fn MathContext::hash_combine(Self, Hasher) -> Unit
+pub fn MathContext::not_equal(Self, Self) -> Bool
+pub fn MathContext::output(Self, &Logger) -> Unit
+pub fn MathContext::static_class_name() -> Bytes?
+pub fn MathContext::tap(Self, (Self) -> Unit) -> Self
+pub fn MathContext::to_repr(Self) -> @debug.Repr
+pub fn MathContext::to_string(Self) -> String
+pub impl Eq for MathContext
+pub impl Hash for MathContext
+pub impl Show for MathContext
+pub impl @debug.Debug for MathContext
+pub impl IsMathContext for MathContext
+pub impl @JniRuntime.JavaObject for MathContext
+
+// Type aliases
+
+// Traits
+pub(open) trait IsBigDecimal {
+  fn as_big_decimal(Self) -> BigDecimal
+}
+
+pub(open) trait IsMathContext {
+  fn as_math_context(Self) -> MathContext
+}

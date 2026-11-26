@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/KotlinJvmInternal"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DefaultConstructorMarker(@JniRuntime.JObject)
+pub fn DefaultConstructorMarker::as_default_constructor_marker(Self) -> Self
+pub fn DefaultConstructorMarker::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DefaultConstructorMarker::equal(Self, Self) -> Bool
+pub fn DefaultConstructorMarker::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DefaultConstructorMarker::hash(Self) -> Int32
+pub fn DefaultConstructorMarker::hash_combine(Self, Hasher) -> Unit
+pub fn DefaultConstructorMarker::not_equal(Self, Self) -> Bool
+pub fn DefaultConstructorMarker::output(Self, &Logger) -> Unit
+pub fn DefaultConstructorMarker::static_class_name() -> Bytes?
+pub fn DefaultConstructorMarker::tap(Self, (Self) -> Unit) -> Self
+pub fn DefaultConstructorMarker::to_repr(Self) -> @debug.Repr
+pub fn DefaultConstructorMarker::to_string(Self) -> String
+pub impl Eq for DefaultConstructorMarker
+pub impl Hash for DefaultConstructorMarker
+pub impl Show for DefaultConstructorMarker
+pub impl @debug.Debug for DefaultConstructorMarker
+pub impl @JniRuntime.JavaObject for DefaultConstructorMarker
+pub impl IsDefaultConstructorMarker for DefaultConstructorMarker
+
+// Type aliases
+
+// Traits
+pub(open) trait IsDefaultConstructorMarker {
+  fn as_default_constructor_marker(Self) -> DefaultConstructorMarker
+}

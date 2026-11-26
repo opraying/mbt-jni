@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidHardwareBiometrics"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BiometricManager(@JniRuntime.JObject)
+pub fn BiometricManager::as_biometric_manager(Self) -> Self
+pub fn BiometricManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricManager::equal(Self, Self) -> Bool
+pub fn BiometricManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricManager::hash(Self) -> Int32
+pub fn BiometricManager::hash_combine(Self, Hasher) -> Unit
+pub fn BiometricManager::not_equal(Self, Self) -> Bool
+pub fn BiometricManager::output(Self, &Logger) -> Unit
+pub fn BiometricManager::static_class_name() -> Bytes?
+pub fn BiometricManager::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricManager::to_repr(Self) -> @debug.Repr
+pub fn BiometricManager::to_string(Self) -> String
+pub impl Eq for BiometricManager
+pub impl Hash for BiometricManager
+pub impl Show for BiometricManager
+pub impl @debug.Debug for BiometricManager
+pub impl IsBiometricManager for BiometricManager
+pub impl @JniRuntime.JavaObject for BiometricManager
+
+pub struct BiometricPrompt(@JniRuntime.JObject)
+pub fn BiometricPrompt::as_biometric_prompt(Self) -> Self
+pub fn BiometricPrompt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricPrompt::equal(Self, Self) -> Bool
+pub fn BiometricPrompt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricPrompt::hash(Self) -> Int32
+pub fn BiometricPrompt::hash_combine(Self, Hasher) -> Unit
+pub fn BiometricPrompt::not_equal(Self, Self) -> Bool
+pub fn BiometricPrompt::output(Self, &Logger) -> Unit
+pub fn BiometricPrompt::static_class_name() -> Bytes?
+pub fn BiometricPrompt::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricPrompt::to_repr(Self) -> @debug.Repr
+pub fn BiometricPrompt::to_string(Self) -> String
+pub impl Eq for BiometricPrompt
+pub impl Hash for BiometricPrompt
+pub impl Show for BiometricPrompt
+pub impl @debug.Debug for BiometricPrompt
+pub impl IsBiometricPrompt for BiometricPrompt
+pub impl @JniRuntime.JavaObject for BiometricPrompt
+
+// Type aliases
+
+// Traits
+pub(open) trait IsBiometricManager {
+  fn as_biometric_manager(Self) -> BiometricManager
+}
+
+pub(open) trait IsBiometricPrompt {
+  fn as_biometric_prompt(Self) -> BiometricPrompt
+}

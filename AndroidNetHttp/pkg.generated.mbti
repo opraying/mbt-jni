@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidNetHttp"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SslCertificate(@JniRuntime.JObject)
+pub fn SslCertificate::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SslCertificate::as_ssl_certificate(Self) -> Self
+pub fn SslCertificate::equal(Self, Self) -> Bool
+pub fn SslCertificate::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SslCertificate::hash(Self) -> Int32
+pub fn SslCertificate::hash_combine(Self, Hasher) -> Unit
+pub fn SslCertificate::not_equal(Self, Self) -> Bool
+pub fn SslCertificate::output(Self, &Logger) -> Unit
+pub fn SslCertificate::static_class_name() -> Bytes?
+pub fn SslCertificate::tap(Self, (Self) -> Unit) -> Self
+pub fn SslCertificate::to_repr(Self) -> @debug.Repr
+pub fn SslCertificate::to_string(Self) -> String
+pub impl Eq for SslCertificate
+pub impl Hash for SslCertificate
+pub impl Show for SslCertificate
+pub impl @debug.Debug for SslCertificate
+pub impl IsSslCertificate for SslCertificate
+pub impl @JniRuntime.JavaObject for SslCertificate
+
+pub struct SslError(@JniRuntime.JObject)
+pub fn SslError::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SslError::as_ssl_error(Self) -> Self
+pub fn SslError::equal(Self, Self) -> Bool
+pub fn SslError::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SslError::hash(Self) -> Int32
+pub fn SslError::hash_combine(Self, Hasher) -> Unit
+pub fn SslError::not_equal(Self, Self) -> Bool
+pub fn SslError::output(Self, &Logger) -> Unit
+pub fn SslError::static_class_name() -> Bytes?
+pub fn SslError::tap(Self, (Self) -> Unit) -> Self
+pub fn SslError::to_repr(Self) -> @debug.Repr
+pub fn SslError::to_string(Self) -> String
+pub impl Eq for SslError
+pub impl Hash for SslError
+pub impl Show for SslError
+pub impl @debug.Debug for SslError
+pub impl IsSslError for SslError
+pub impl @JniRuntime.JavaObject for SslError
+
+// Type aliases
+
+// Traits
+pub(open) trait IsSslCertificate {
+  fn as_ssl_certificate(Self) -> SslCertificate
+}
+
+pub(open) trait IsSslError {
+  fn as_ssl_error(Self) -> SslError
+}

@@ -1,0 +1,111 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidServiceNotification"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Condition(@JniRuntime.JObject)
+pub fn Condition::as_condition(Self) -> Self
+pub fn Condition::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Condition::equal(Self, Self) -> Bool
+pub fn Condition::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Condition::hash(Self) -> Int32
+pub fn Condition::hash_combine(Self, Hasher) -> Unit
+pub fn Condition::not_equal(Self, Self) -> Bool
+pub fn Condition::output(Self, &Logger) -> Unit
+pub fn Condition::static_class_name() -> Bytes?
+pub fn Condition::tap(Self, (Self) -> Unit) -> Self
+pub fn Condition::to_repr(Self) -> @debug.Repr
+pub fn Condition::to_string(Self) -> String
+pub impl Eq for Condition
+pub impl Hash for Condition
+pub impl Show for Condition
+pub impl @debug.Debug for Condition
+pub impl IsCondition for Condition
+pub impl @JniRuntime.JavaObject for Condition
+
+pub struct StatusBarNotification(@JniRuntime.JObject)
+pub fn StatusBarNotification::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StatusBarNotification::as_status_bar_notification(Self) -> Self
+pub fn StatusBarNotification::equal(Self, Self) -> Bool
+pub fn StatusBarNotification::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StatusBarNotification::hash(Self) -> Int32
+pub fn StatusBarNotification::hash_combine(Self, Hasher) -> Unit
+pub fn StatusBarNotification::not_equal(Self, Self) -> Bool
+pub fn StatusBarNotification::output(Self, &Logger) -> Unit
+pub fn StatusBarNotification::static_class_name() -> Bytes?
+pub fn StatusBarNotification::tap(Self, (Self) -> Unit) -> Self
+pub fn StatusBarNotification::to_repr(Self) -> @debug.Repr
+pub fn StatusBarNotification::to_string(Self) -> String
+pub impl Eq for StatusBarNotification
+pub impl Hash for StatusBarNotification
+pub impl Show for StatusBarNotification
+pub impl @debug.Debug for StatusBarNotification
+pub impl IsStatusBarNotification for StatusBarNotification
+pub impl @JniRuntime.JavaObject for StatusBarNotification
+
+pub struct ZenDeviceEffects(@JniRuntime.JObject)
+pub fn ZenDeviceEffects::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ZenDeviceEffects::as_zen_device_effects(Self) -> Self
+pub fn ZenDeviceEffects::equal(Self, Self) -> Bool
+pub fn ZenDeviceEffects::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ZenDeviceEffects::hash(Self) -> Int32
+pub fn ZenDeviceEffects::hash_combine(Self, Hasher) -> Unit
+pub fn ZenDeviceEffects::not_equal(Self, Self) -> Bool
+pub fn ZenDeviceEffects::output(Self, &Logger) -> Unit
+pub fn ZenDeviceEffects::static_class_name() -> Bytes?
+pub fn ZenDeviceEffects::tap(Self, (Self) -> Unit) -> Self
+pub fn ZenDeviceEffects::to_repr(Self) -> @debug.Repr
+pub fn ZenDeviceEffects::to_string(Self) -> String
+pub impl Eq for ZenDeviceEffects
+pub impl Hash for ZenDeviceEffects
+pub impl Show for ZenDeviceEffects
+pub impl @debug.Debug for ZenDeviceEffects
+pub impl IsZenDeviceEffects for ZenDeviceEffects
+pub impl @JniRuntime.JavaObject for ZenDeviceEffects
+
+pub struct ZenPolicy(@JniRuntime.JObject)
+pub fn ZenPolicy::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ZenPolicy::as_zen_policy(Self) -> Self
+pub fn ZenPolicy::equal(Self, Self) -> Bool
+pub fn ZenPolicy::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ZenPolicy::hash(Self) -> Int32
+pub fn ZenPolicy::hash_combine(Self, Hasher) -> Unit
+pub fn ZenPolicy::not_equal(Self, Self) -> Bool
+pub fn ZenPolicy::output(Self, &Logger) -> Unit
+pub fn ZenPolicy::static_class_name() -> Bytes?
+pub fn ZenPolicy::tap(Self, (Self) -> Unit) -> Self
+pub fn ZenPolicy::to_repr(Self) -> @debug.Repr
+pub fn ZenPolicy::to_string(Self) -> String
+pub impl Eq for ZenPolicy
+pub impl Hash for ZenPolicy
+pub impl Show for ZenPolicy
+pub impl @debug.Debug for ZenPolicy
+pub impl IsZenPolicy for ZenPolicy
+pub impl @JniRuntime.JavaObject for ZenPolicy
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCondition {
+  fn as_condition(Self) -> Condition
+}
+
+pub(open) trait IsStatusBarNotification {
+  fn as_status_bar_notification(Self) -> StatusBarNotification
+}
+
+pub(open) trait IsZenDeviceEffects {
+  fn as_zen_device_effects(Self) -> ZenDeviceEffects
+}
+
+pub(open) trait IsZenPolicy {
+  fn as_zen_policy(Self) -> ZenPolicy
+}

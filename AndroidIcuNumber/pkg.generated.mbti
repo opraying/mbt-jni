@@ -1,0 +1,1298 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidIcuNumber"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidIcuText",
+  "opraying/jni/AndroidIcuUtil",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaMath",
+  "opraying/jni/JavaText",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilStream",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CompactNotation(@JniRuntime.JObject)
+pub fn CompactNotation::as_compact_notation(Self) -> Self
+pub fn CompactNotation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CompactNotation::as_notation(Self) -> Notation
+pub fn CompactNotation::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CompactNotation::cast(T) -> Self?
+pub fn CompactNotation::equal(Self, Self) -> Bool
+pub fn CompactNotation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CompactNotation::hash(Self) -> Int32
+pub fn CompactNotation::hash_combine(Self, Hasher) -> Unit
+pub fn CompactNotation::not_equal(Self, Self) -> Bool
+pub fn CompactNotation::output(Self, &Logger) -> Unit
+pub fn CompactNotation::static_class_name() -> Bytes?
+pub fn CompactNotation::tap(Self, (Self) -> Unit) -> Self
+pub fn CompactNotation::to_repr(Self) -> @debug.Repr
+pub fn CompactNotation::to_string(Self) -> String
+pub impl Eq for CompactNotation
+pub impl Hash for CompactNotation
+pub impl Show for CompactNotation
+pub impl @debug.Debug for CompactNotation
+pub impl IsCompactNotation for CompactNotation
+pub impl IsNotation for CompactNotation
+pub impl @JavaLang.IsObject for CompactNotation
+pub impl @JniRuntime.JavaObject for CompactNotation
+
+pub struct CurrencyPrecision(@JniRuntime.JObject)
+pub fn CurrencyPrecision::as_currency_precision(Self) -> Self
+pub fn CurrencyPrecision::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CurrencyPrecision::as_object(Self) -> @JavaLang.Object
+pub fn CurrencyPrecision::as_precision(Self) -> Precision
+pub fn[T : @JniRuntime.JavaObject] CurrencyPrecision::cast(T) -> Self?
+pub fn CurrencyPrecision::equal(Self, Self) -> Bool
+pub fn CurrencyPrecision::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CurrencyPrecision::hash(Self) -> Int32
+pub fn CurrencyPrecision::hash_combine(Self, Hasher) -> Unit
+pub fn CurrencyPrecision::not_equal(Self, Self) -> Bool
+pub fn CurrencyPrecision::output(Self, &Logger) -> Unit
+pub fn CurrencyPrecision::static_class_name() -> Bytes?
+pub fn CurrencyPrecision::tap(Self, (Self) -> Unit) -> Self
+pub fn CurrencyPrecision::to_repr(Self) -> @debug.Repr
+pub fn CurrencyPrecision::to_string(Self) -> String
+pub fn[T : IsNumberFormatter_TrailingZeroDisplay] CurrencyPrecision::trailing_zero_display(Self, T) -> Precision? raise @JniRuntime.JniError
+pub fn[T : @AndroidIcuUtil.IsCurrency] CurrencyPrecision::with_currency(Self, T) -> Precision? raise @JniRuntime.JniError
+pub fn CurrencyPrecision::with_currency_available() -> Bool
+pub impl Eq for CurrencyPrecision
+pub impl Hash for CurrencyPrecision
+pub impl Show for CurrencyPrecision
+pub impl @debug.Debug for CurrencyPrecision
+pub impl IsCurrencyPrecision for CurrencyPrecision
+pub impl IsPrecision for CurrencyPrecision
+pub impl @JavaLang.IsObject for CurrencyPrecision
+pub impl @JniRuntime.JavaObject for CurrencyPrecision
+
+pub struct FormattedNumber(@JniRuntime.JObject)
+pub fn[A : @JniRuntime.JavaObject] FormattedNumber::append_to(Self, A) -> A? raise @JniRuntime.JniError
+pub fn FormattedNumber::append_to_available() -> Bool
+pub fn FormattedNumber::as_char_sequence(Self) -> @JavaLang.CharSequence
+pub fn FormattedNumber::as_formatted_number(Self) -> Self
+pub fn FormattedNumber::as_formatted_value(Self) -> @AndroidIcuText.FormattedValue
+pub fn FormattedNumber::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FormattedNumber::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] FormattedNumber::cast(T) -> Self?
+pub fn FormattedNumber::char_at(Self, Int32) -> UInt16 raise @JniRuntime.JniError
+pub fn FormattedNumber::char_at_available() -> Bool
+pub fn FormattedNumber::chars(Self) -> @JavaUtilStream.IntStream
+pub fn FormattedNumber::code_points(Self) -> @JavaUtilStream.IntStream
+pub fn FormattedNumber::equal(Self, Self) -> Bool
+pub fn FormattedNumber::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FormattedNumber::hash(Self) -> Int32
+pub fn FormattedNumber::hash_combine(Self, Hasher) -> Unit
+pub fn FormattedNumber::is_empty(Self) -> Bool raise @JniRuntime.JniError
+pub fn FormattedNumber::length(Self) -> Int32 raise @JniRuntime.JniError
+pub fn FormattedNumber::length_available() -> Bool
+pub fn[T : @AndroidIcuText.IsConstrainedFieldPosition] FormattedNumber::next_position(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn FormattedNumber::next_position_available() -> Bool
+pub fn FormattedNumber::not_equal(Self, Self) -> Bool
+pub fn FormattedNumber::noun_class(Self) -> @AndroidIcuText.DisplayOptions_NounClass? raise @JniRuntime.JniError
+pub fn FormattedNumber::noun_class_available() -> Bool
+pub fn FormattedNumber::output(Self, &Logger) -> Unit
+pub fn FormattedNumber::output_unit(Self) -> @AndroidIcuUtil.MeasureUnit? raise @JniRuntime.JniError
+pub fn FormattedNumber::output_unit_available() -> Bool
+pub fn FormattedNumber::static_class_name() -> Bytes?
+pub fn FormattedNumber::sub_sequence(Self, Int32, Int32) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn FormattedNumber::sub_sequence_available() -> Bool
+pub fn FormattedNumber::tap(Self, (Self) -> Unit) -> Self
+pub fn FormattedNumber::to_big_decimal(Self) -> @JavaMath.BigDecimal? raise @JniRuntime.JniError
+pub fn FormattedNumber::to_big_decimal_available() -> Bool
+pub fn FormattedNumber::to_character_iterator(Self) -> @JavaText.AttributedCharacterIterator? raise @JniRuntime.JniError
+pub fn FormattedNumber::to_character_iterator_available() -> Bool
+pub fn FormattedNumber::to_repr(Self) -> @debug.Repr
+pub fn FormattedNumber::to_string(Self) -> String
+pub fn FormattedNumber::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn FormattedNumber::to_string__available() -> Bool
+pub impl Eq for FormattedNumber
+pub impl Hash for FormattedNumber
+pub impl Show for FormattedNumber
+pub impl @debug.Debug for FormattedNumber
+pub impl IsFormattedNumber for FormattedNumber
+pub impl @AndroidIcuText.IsFormattedValue for FormattedNumber
+pub impl @JavaLang.IsCharSequence for FormattedNumber
+pub impl @JavaLang.IsObject for FormattedNumber
+pub impl @JniRuntime.JavaObject for FormattedNumber
+
+pub struct FormattedNumberRange(@JniRuntime.JObject)
+pub fn[A : @JniRuntime.JavaObject] FormattedNumberRange::append_to(Self, A) -> A? raise @JniRuntime.JniError
+pub fn FormattedNumberRange::append_to_available() -> Bool
+pub fn FormattedNumberRange::as_char_sequence(Self) -> @JavaLang.CharSequence
+pub fn FormattedNumberRange::as_formatted_number_range(Self) -> Self
+pub fn FormattedNumberRange::as_formatted_value(Self) -> @AndroidIcuText.FormattedValue
+pub fn FormattedNumberRange::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FormattedNumberRange::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] FormattedNumberRange::cast(T) -> Self?
+pub fn FormattedNumberRange::char_at(Self, Int32) -> UInt16 raise @JniRuntime.JniError
+pub fn FormattedNumberRange::char_at_available() -> Bool
+pub fn FormattedNumberRange::chars(Self) -> @JavaUtilStream.IntStream
+pub fn FormattedNumberRange::code_points(Self) -> @JavaUtilStream.IntStream
+pub fn FormattedNumberRange::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] FormattedNumberRange::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn FormattedNumberRange::equals_available() -> Bool
+pub fn FormattedNumberRange::first_big_decimal(Self) -> @JavaMath.BigDecimal? raise @JniRuntime.JniError
+pub fn FormattedNumberRange::first_big_decimal_available() -> Bool
+pub fn FormattedNumberRange::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FormattedNumberRange::hash(Self) -> Int32
+pub fn FormattedNumberRange::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn FormattedNumberRange::hash_code_available() -> Bool
+pub fn FormattedNumberRange::hash_combine(Self, Hasher) -> Unit
+pub fn FormattedNumberRange::identity_result(Self) -> NumberRangeFormatter_RangeIdentityResult? raise @JniRuntime.JniError
+pub fn FormattedNumberRange::identity_result_available() -> Bool
+pub fn FormattedNumberRange::is_empty(Self) -> Bool raise @JniRuntime.JniError
+pub fn FormattedNumberRange::length(Self) -> Int32 raise @JniRuntime.JniError
+pub fn FormattedNumberRange::length_available() -> Bool
+pub fn[T : @AndroidIcuText.IsConstrainedFieldPosition] FormattedNumberRange::next_position(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn FormattedNumberRange::next_position_available() -> Bool
+pub fn FormattedNumberRange::not_equal(Self, Self) -> Bool
+pub fn FormattedNumberRange::output(Self, &Logger) -> Unit
+pub fn FormattedNumberRange::second_big_decimal(Self) -> @JavaMath.BigDecimal? raise @JniRuntime.JniError
+pub fn FormattedNumberRange::second_big_decimal_available() -> Bool
+pub fn FormattedNumberRange::static_class_name() -> Bytes?
+pub fn FormattedNumberRange::sub_sequence(Self, Int32, Int32) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn FormattedNumberRange::sub_sequence_available() -> Bool
+pub fn FormattedNumberRange::tap(Self, (Self) -> Unit) -> Self
+pub fn FormattedNumberRange::to_character_iterator(Self) -> @JavaText.AttributedCharacterIterator? raise @JniRuntime.JniError
+pub fn FormattedNumberRange::to_character_iterator_available() -> Bool
+pub fn FormattedNumberRange::to_repr(Self) -> @debug.Repr
+pub fn FormattedNumberRange::to_string(Self) -> String
+pub fn FormattedNumberRange::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn FormattedNumberRange::to_string__available() -> Bool
+pub impl Eq for FormattedNumberRange
+pub impl Hash for FormattedNumberRange
+pub impl Show for FormattedNumberRange
+pub impl @debug.Debug for FormattedNumberRange
+pub impl IsFormattedNumberRange for FormattedNumberRange
+pub impl @AndroidIcuText.IsFormattedValue for FormattedNumberRange
+pub impl @JavaLang.IsCharSequence for FormattedNumberRange
+pub impl @JavaLang.IsObject for FormattedNumberRange
+pub impl @JniRuntime.JavaObject for FormattedNumberRange
+
+pub struct FractionPrecision(@JniRuntime.JObject)
+pub fn FractionPrecision::as_fraction_precision(Self) -> Self
+pub fn FractionPrecision::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FractionPrecision::as_object(Self) -> @JavaLang.Object
+pub fn FractionPrecision::as_precision(Self) -> Precision
+pub fn[T : @JniRuntime.JavaObject] FractionPrecision::cast(T) -> Self?
+pub fn FractionPrecision::equal(Self, Self) -> Bool
+pub fn FractionPrecision::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FractionPrecision::hash(Self) -> Int32
+pub fn FractionPrecision::hash_combine(Self, Hasher) -> Unit
+pub fn FractionPrecision::not_equal(Self, Self) -> Bool
+pub fn FractionPrecision::output(Self, &Logger) -> Unit
+pub fn FractionPrecision::static_class_name() -> Bytes?
+pub fn FractionPrecision::tap(Self, (Self) -> Unit) -> Self
+pub fn FractionPrecision::to_repr(Self) -> @debug.Repr
+pub fn FractionPrecision::to_string(Self) -> String
+pub fn[T : IsNumberFormatter_TrailingZeroDisplay] FractionPrecision::trailing_zero_display(Self, T) -> Precision? raise @JniRuntime.JniError
+pub fn FractionPrecision::with_max_digits(Self, Int32) -> Precision? raise @JniRuntime.JniError
+pub fn FractionPrecision::with_max_digits_available() -> Bool
+pub fn FractionPrecision::with_min_digits(Self, Int32) -> Precision? raise @JniRuntime.JniError
+pub fn FractionPrecision::with_min_digits_available() -> Bool
+pub fn[T : IsNumberFormatter_RoundingPriority] FractionPrecision::with_significant_digits(Self, Int32, Int32, T) -> Precision? raise @JniRuntime.JniError
+pub fn FractionPrecision::with_significant_digits_available() -> Bool
+pub impl Eq for FractionPrecision
+pub impl Hash for FractionPrecision
+pub impl Show for FractionPrecision
+pub impl @debug.Debug for FractionPrecision
+pub impl IsFractionPrecision for FractionPrecision
+pub impl IsPrecision for FractionPrecision
+pub impl @JavaLang.IsObject for FractionPrecision
+pub impl @JniRuntime.JavaObject for FractionPrecision
+
+pub struct IntegerWidth(@JniRuntime.JObject)
+pub fn IntegerWidth::as_integer_width(Self) -> Self
+pub fn IntegerWidth::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntegerWidth::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] IntegerWidth::cast(T) -> Self?
+pub fn IntegerWidth::equal(Self, Self) -> Bool
+pub fn IntegerWidth::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntegerWidth::hash(Self) -> Int32
+pub fn IntegerWidth::hash_combine(Self, Hasher) -> Unit
+pub fn IntegerWidth::not_equal(Self, Self) -> Bool
+pub fn IntegerWidth::output(Self, &Logger) -> Unit
+pub fn IntegerWidth::static_class_name() -> Bytes?
+pub fn IntegerWidth::tap(Self, (Self) -> Unit) -> Self
+pub fn IntegerWidth::to_repr(Self) -> @debug.Repr
+pub fn IntegerWidth::to_string(Self) -> String
+pub fn IntegerWidth::truncate_at(Self, Int32) -> Self? raise @JniRuntime.JniError
+pub fn IntegerWidth::truncate_at_available() -> Bool
+pub fn IntegerWidth::zero_fill_to(Int32) -> Self? raise @JniRuntime.JniError
+pub fn IntegerWidth::zero_fill_to_available() -> Bool
+pub impl Eq for IntegerWidth
+pub impl Hash for IntegerWidth
+pub impl Show for IntegerWidth
+pub impl @debug.Debug for IntegerWidth
+pub impl IsIntegerWidth for IntegerWidth
+pub impl @JavaLang.IsObject for IntegerWidth
+pub impl @JniRuntime.JavaObject for IntegerWidth
+
+pub struct LocalizedNumberFormatter(@JniRuntime.JObject)
+pub fn LocalizedNumberFormatter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LocalizedNumberFormatter::as_localized_number_formatter(Self) -> Self
+pub fn LocalizedNumberFormatter::as_number_formatter_settings(Self) -> NumberFormatterSettings[@JniRuntime.JObject]
+pub fn LocalizedNumberFormatter::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LocalizedNumberFormatter::cast(T) -> Self?
+pub fn[T : IsNumberFormatter_DecimalSeparatorDisplay] LocalizedNumberFormatter::decimal(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : @AndroidIcuText.IsDisplayOptions] LocalizedNumberFormatter::display_options(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn LocalizedNumberFormatter::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] LocalizedNumberFormatter::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn[T : @AndroidIcuUtil.IsMeasure] LocalizedNumberFormatter::format(Self, T) -> FormattedNumber? raise @JniRuntime.JniError
+pub fn LocalizedNumberFormatter::format_available() -> Bool
+pub fn LocalizedNumberFormatter::format_double(Self, Double) -> FormattedNumber? raise @JniRuntime.JniError
+pub fn LocalizedNumberFormatter::format_double_available() -> Bool
+pub fn LocalizedNumberFormatter::format_long(Self, Int64) -> FormattedNumber? raise @JniRuntime.JniError
+pub fn LocalizedNumberFormatter::format_long_available() -> Bool
+pub fn[T : @JavaLang.IsNumber] LocalizedNumberFormatter::format_number(Self, T) -> FormattedNumber? raise @JniRuntime.JniError
+pub fn LocalizedNumberFormatter::format_number_available() -> Bool
+pub fn LocalizedNumberFormatter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsNumberFormatter_GroupingStrategy] LocalizedNumberFormatter::grouping(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn LocalizedNumberFormatter::hash(Self) -> Int32
+pub fn LocalizedNumberFormatter::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn LocalizedNumberFormatter::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsIntegerWidth] LocalizedNumberFormatter::integer_width(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn LocalizedNumberFormatter::not_equal(Self, Self) -> Bool
+pub fn[T : IsNotation] LocalizedNumberFormatter::notation(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn LocalizedNumberFormatter::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidIcuUtil.IsMeasureUnit] LocalizedNumberFormatter::per_unit(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : IsPrecision] LocalizedNumberFormatter::precision(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : @JavaMath.IsRoundingMode] LocalizedNumberFormatter::rounding_mode(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : IsScale] LocalizedNumberFormatter::scale(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : IsNumberFormatter_SignDisplay] LocalizedNumberFormatter::sign(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn LocalizedNumberFormatter::static_class_name() -> Bytes?
+pub fn[T : @AndroidIcuText.IsDecimalFormatSymbols] LocalizedNumberFormatter::symbols(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : @AndroidIcuText.IsNumberingSystem] LocalizedNumberFormatter::symbols_numbering_system(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn LocalizedNumberFormatter::tap(Self, (Self) -> Unit) -> Self
+pub fn LocalizedNumberFormatter::to_format(Self) -> @JavaText.Format? raise @JniRuntime.JniError
+pub fn LocalizedNumberFormatter::to_format_available() -> Bool
+pub fn LocalizedNumberFormatter::to_repr(Self) -> @debug.Repr
+pub fn LocalizedNumberFormatter::to_string(Self) -> String
+pub fn[T : @AndroidIcuUtil.IsMeasureUnit] LocalizedNumberFormatter::unit(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : IsNumberFormatter_UnitWidth] LocalizedNumberFormatter::unit_width(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn LocalizedNumberFormatter::usage(Self, String) -> Self? raise @JniRuntime.JniError
+pub impl Eq for LocalizedNumberFormatter
+pub impl Hash for LocalizedNumberFormatter
+pub impl Show for LocalizedNumberFormatter
+pub impl @debug.Debug for LocalizedNumberFormatter
+pub impl IsLocalizedNumberFormatter for LocalizedNumberFormatter
+pub impl IsNumberFormatterSettings for LocalizedNumberFormatter
+pub impl @JavaLang.IsObject for LocalizedNumberFormatter
+pub impl @JniRuntime.JavaObject for LocalizedNumberFormatter
+
+pub struct LocalizedNumberRangeFormatter(@JniRuntime.JObject)
+pub fn LocalizedNumberRangeFormatter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LocalizedNumberRangeFormatter::as_localized_number_range_formatter(Self) -> Self
+pub fn LocalizedNumberRangeFormatter::as_number_range_formatter_settings(Self) -> NumberRangeFormatterSettings[@JniRuntime.JObject]
+pub fn LocalizedNumberRangeFormatter::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LocalizedNumberRangeFormatter::cast(T) -> Self?
+pub fn[T : IsNumberRangeFormatter_RangeCollapse] LocalizedNumberRangeFormatter::collapse(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn LocalizedNumberRangeFormatter::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] LocalizedNumberRangeFormatter::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @JavaLang.IsNumber, T1 : @JavaLang.IsNumber] LocalizedNumberRangeFormatter::format_range(Self, T0, T1) -> FormattedNumberRange? raise @JniRuntime.JniError
+pub fn LocalizedNumberRangeFormatter::format_range_available() -> Bool
+pub fn LocalizedNumberRangeFormatter::format_range_double_double(Self, Double, Double) -> FormattedNumberRange? raise @JniRuntime.JniError
+pub fn LocalizedNumberRangeFormatter::format_range_double_double_available() -> Bool
+pub fn LocalizedNumberRangeFormatter::format_range_int_int(Self, Int32, Int32) -> FormattedNumberRange? raise @JniRuntime.JniError
+pub fn LocalizedNumberRangeFormatter::format_range_int_int_available() -> Bool
+pub fn LocalizedNumberRangeFormatter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LocalizedNumberRangeFormatter::hash(Self) -> Int32
+pub fn LocalizedNumberRangeFormatter::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn LocalizedNumberRangeFormatter::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsNumberRangeFormatter_RangeIdentityFallback] LocalizedNumberRangeFormatter::identity_fallback(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn LocalizedNumberRangeFormatter::not_equal(Self, Self) -> Bool
+pub fn[T : IsUnlocalizedNumberFormatter] LocalizedNumberRangeFormatter::number_formatter_both(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : IsUnlocalizedNumberFormatter] LocalizedNumberRangeFormatter::number_formatter_first(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : IsUnlocalizedNumberFormatter] LocalizedNumberRangeFormatter::number_formatter_second(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn LocalizedNumberRangeFormatter::output(Self, &Logger) -> Unit
+pub fn LocalizedNumberRangeFormatter::static_class_name() -> Bytes?
+pub fn LocalizedNumberRangeFormatter::tap(Self, (Self) -> Unit) -> Self
+pub fn LocalizedNumberRangeFormatter::to_repr(Self) -> @debug.Repr
+pub fn LocalizedNumberRangeFormatter::to_string(Self) -> String
+pub impl Eq for LocalizedNumberRangeFormatter
+pub impl Hash for LocalizedNumberRangeFormatter
+pub impl Show for LocalizedNumberRangeFormatter
+pub impl @debug.Debug for LocalizedNumberRangeFormatter
+pub impl IsLocalizedNumberRangeFormatter for LocalizedNumberRangeFormatter
+pub impl IsNumberRangeFormatterSettings for LocalizedNumberRangeFormatter
+pub impl @JavaLang.IsObject for LocalizedNumberRangeFormatter
+pub impl @JniRuntime.JavaObject for LocalizedNumberRangeFormatter
+
+pub struct Notation(@JniRuntime.JObject)
+pub fn Notation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Notation::as_notation(Self) -> Self
+pub fn Notation::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Notation::cast(T) -> Self?
+pub fn Notation::compact_long() -> CompactNotation? raise @JniRuntime.JniError
+pub fn Notation::compact_long_available() -> Bool
+pub fn Notation::compact_short() -> CompactNotation? raise @JniRuntime.JniError
+pub fn Notation::compact_short_available() -> Bool
+pub fn Notation::engineering() -> ScientificNotation? raise @JniRuntime.JniError
+pub fn Notation::engineering_available() -> Bool
+pub fn Notation::equal(Self, Self) -> Bool
+pub fn Notation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Notation::hash(Self) -> Int32
+pub fn Notation::hash_combine(Self, Hasher) -> Unit
+pub fn Notation::not_equal(Self, Self) -> Bool
+pub fn Notation::output(Self, &Logger) -> Unit
+pub fn Notation::scientific() -> ScientificNotation? raise @JniRuntime.JniError
+pub fn Notation::scientific_available() -> Bool
+pub fn Notation::simple() -> SimpleNotation? raise @JniRuntime.JniError
+pub fn Notation::simple_available() -> Bool
+pub fn Notation::static_class_name() -> Bytes?
+pub fn Notation::tap(Self, (Self) -> Unit) -> Self
+pub fn Notation::to_repr(Self) -> @debug.Repr
+pub fn Notation::to_string(Self) -> String
+pub impl Eq for Notation
+pub impl Hash for Notation
+pub impl Show for Notation
+pub impl @debug.Debug for Notation
+pub impl IsNotation for Notation
+pub impl @JavaLang.IsObject for Notation
+pub impl @JniRuntime.JavaObject for Notation
+
+pub struct NumberFormatter(@JniRuntime.JObject)
+pub fn NumberFormatter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NumberFormatter::as_number_formatter(Self) -> Self
+pub fn NumberFormatter::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NumberFormatter::cast(T) -> Self?
+pub fn NumberFormatter::equal(Self, Self) -> Bool
+pub fn NumberFormatter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NumberFormatter::hash(Self) -> Int32
+pub fn NumberFormatter::hash_combine(Self, Hasher) -> Unit
+pub fn NumberFormatter::not_equal(Self, Self) -> Bool
+pub fn NumberFormatter::output(Self, &Logger) -> Unit
+pub fn NumberFormatter::static_class_name() -> Bytes?
+pub fn NumberFormatter::tap(Self, (Self) -> Unit) -> Self
+pub fn NumberFormatter::to_repr(Self) -> @debug.Repr
+pub fn NumberFormatter::to_string(Self) -> String
+pub fn NumberFormatter::with_() -> UnlocalizedNumberFormatter? raise @JniRuntime.JniError
+pub fn NumberFormatter::with__available() -> Bool
+pub fn[T : @AndroidIcuUtil.IsULocale] NumberFormatter::with_locale(T) -> LocalizedNumberFormatter? raise @JniRuntime.JniError
+pub fn NumberFormatter::with_locale_available() -> Bool
+pub fn[T : @JavaUtil.IsLocale] NumberFormatter::with_locale_locale(T) -> LocalizedNumberFormatter? raise @JniRuntime.JniError
+pub fn NumberFormatter::with_locale_locale_available() -> Bool
+pub impl Eq for NumberFormatter
+pub impl Hash for NumberFormatter
+pub impl Show for NumberFormatter
+pub impl @debug.Debug for NumberFormatter
+pub impl IsNumberFormatter for NumberFormatter
+pub impl @JavaLang.IsObject for NumberFormatter
+pub impl @JniRuntime.JavaObject for NumberFormatter
+
+pub struct NumberFormatterSettings[T](@JniRuntime.JObject)
+pub fn[T] NumberFormatterSettings::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] NumberFormatterSettings::as_number_formatter_settings(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] NumberFormatterSettings::as_object(Self[T]) -> @JavaLang.Object
+pub fn[W : @JniRuntime.JavaObject, T] NumberFormatterSettings::cast(W) -> Self[T]?
+pub fn[T : @JniRuntime.JavaObject, W : IsNumberFormatter_DecimalSeparatorDisplay] NumberFormatterSettings::decimal(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberFormatterSettings::decimal_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject, W : @AndroidIcuText.IsDisplayOptions] NumberFormatterSettings::display_options(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberFormatterSettings::display_options_available() -> Bool
+pub fn[T] NumberFormatterSettings::equal(Self[T], Self[T]) -> Bool
+pub fn[T, W : @JavaLang.IsObject] NumberFormatterSettings::equals(Self[T], W) -> Bool raise @JniRuntime.JniError
+pub fn NumberFormatterSettings::equals_available() -> Bool
+pub fn[T] NumberFormatterSettings::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T : @JniRuntime.JavaObject, W : IsNumberFormatter_GroupingStrategy] NumberFormatterSettings::grouping(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberFormatterSettings::grouping_available() -> Bool
+pub fn[T] NumberFormatterSettings::hash(Self[T]) -> Int32
+pub fn[T] NumberFormatterSettings::hash_code(Self[T]) -> Int32 raise @JniRuntime.JniError
+pub fn NumberFormatterSettings::hash_code_available() -> Bool
+pub fn[T] NumberFormatterSettings::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T : @JniRuntime.JavaObject, W : IsIntegerWidth] NumberFormatterSettings::integer_width(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberFormatterSettings::integer_width_available() -> Bool
+pub fn[T] NumberFormatterSettings::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T : @JniRuntime.JavaObject, W : IsNotation] NumberFormatterSettings::notation(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberFormatterSettings::notation_available() -> Bool
+pub fn[T] NumberFormatterSettings::output(Self[T], &Logger) -> Unit
+pub fn[T : @JniRuntime.JavaObject, W : @AndroidIcuUtil.IsMeasureUnit] NumberFormatterSettings::per_unit(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberFormatterSettings::per_unit_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject, W : IsPrecision] NumberFormatterSettings::precision(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberFormatterSettings::precision_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject, W : @JavaMath.IsRoundingMode] NumberFormatterSettings::rounding_mode(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberFormatterSettings::rounding_mode_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject, W : IsScale] NumberFormatterSettings::scale(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberFormatterSettings::scale_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject, W : IsNumberFormatter_SignDisplay] NumberFormatterSettings::sign(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberFormatterSettings::sign_available() -> Bool
+pub fn[T] NumberFormatterSettings::static_class_name() -> Bytes?
+pub fn[T : @JniRuntime.JavaObject, W : @AndroidIcuText.IsDecimalFormatSymbols] NumberFormatterSettings::symbols(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberFormatterSettings::symbols_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject, W : @AndroidIcuText.IsNumberingSystem] NumberFormatterSettings::symbols_numbering_system(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberFormatterSettings::symbols_numbering_system_available() -> Bool
+pub fn[T] NumberFormatterSettings::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] NumberFormatterSettings::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] NumberFormatterSettings::to_string(Self[T]) -> String
+pub fn[T : @JniRuntime.JavaObject, W : @AndroidIcuUtil.IsMeasureUnit] NumberFormatterSettings::unit(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberFormatterSettings::unit_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject, W : IsNumberFormatter_UnitWidth] NumberFormatterSettings::unit_width(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberFormatterSettings::unit_width_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] NumberFormatterSettings::usage(Self[T], String) -> T? raise @JniRuntime.JniError
+pub fn NumberFormatterSettings::usage_available() -> Bool
+pub impl[T] Eq for NumberFormatterSettings[T]
+pub impl[T] Hash for NumberFormatterSettings[T]
+pub impl[T] Show for NumberFormatterSettings[T]
+pub impl[T] @debug.Debug for NumberFormatterSettings[T]
+pub impl[T] IsNumberFormatterSettings for NumberFormatterSettings[T]
+pub impl[T] @JavaLang.IsObject for NumberFormatterSettings[T]
+pub impl[T] @JniRuntime.JavaObject for NumberFormatterSettings[T]
+
+pub struct NumberFormatter_DecimalSeparatorDisplay(@JniRuntime.JObject)
+pub fn NumberFormatter_DecimalSeparatorDisplay::always_available() -> Bool
+pub fn NumberFormatter_DecimalSeparatorDisplay::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn NumberFormatter_DecimalSeparatorDisplay::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn NumberFormatter_DecimalSeparatorDisplay::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NumberFormatter_DecimalSeparatorDisplay::as_number_formatter_decimal_separator_display(Self) -> Self
+pub fn NumberFormatter_DecimalSeparatorDisplay::as_object(Self) -> @JavaLang.Object
+pub fn NumberFormatter_DecimalSeparatorDisplay::as_serializable(Self) -> @JavaIo.Serializable
+pub fn NumberFormatter_DecimalSeparatorDisplay::auto_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] NumberFormatter_DecimalSeparatorDisplay::cast(T) -> Self?
+pub fn NumberFormatter_DecimalSeparatorDisplay::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsNumberFormatter_DecimalSeparatorDisplay] NumberFormatter_DecimalSeparatorDisplay::compare_to(Self, T) -> Int32
+pub fn NumberFormatter_DecimalSeparatorDisplay::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn NumberFormatter_DecimalSeparatorDisplay::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] NumberFormatter_DecimalSeparatorDisplay::equals(Self, T?) -> Bool
+pub fn NumberFormatter_DecimalSeparatorDisplay::finalize(Self) -> Unit
+pub fn NumberFormatter_DecimalSeparatorDisplay::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NumberFormatter_DecimalSeparatorDisplay::get_always() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_DecimalSeparatorDisplay::get_auto() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_DecimalSeparatorDisplay::hash(Self) -> Int32
+pub fn NumberFormatter_DecimalSeparatorDisplay::hash_code(Self) -> Int32
+pub fn NumberFormatter_DecimalSeparatorDisplay::hash_combine(Self, Hasher) -> Unit
+pub fn NumberFormatter_DecimalSeparatorDisplay::name(Self) -> String
+pub fn NumberFormatter_DecimalSeparatorDisplay::not_equal(Self, Self) -> Bool
+pub fn NumberFormatter_DecimalSeparatorDisplay::ordinal(Self) -> Int32
+pub fn NumberFormatter_DecimalSeparatorDisplay::output(Self, &Logger) -> Unit
+pub fn NumberFormatter_DecimalSeparatorDisplay::static_class_name() -> Bytes?
+pub fn NumberFormatter_DecimalSeparatorDisplay::tap(Self, (Self) -> Unit) -> Self
+pub fn NumberFormatter_DecimalSeparatorDisplay::to_repr(Self) -> @debug.Repr
+pub fn NumberFormatter_DecimalSeparatorDisplay::to_string(Self) -> String
+pub fn NumberFormatter_DecimalSeparatorDisplay::to_string_(Self) -> String
+pub fn NumberFormatter_DecimalSeparatorDisplay::value_of(String) -> Self? raise @JniRuntime.JniError
+pub fn NumberFormatter_DecimalSeparatorDisplay::value_of_available() -> Bool
+pub fn NumberFormatter_DecimalSeparatorDisplay::values() -> @JniRuntime.JObjectArray[Self]? raise @JniRuntime.JniError
+pub fn NumberFormatter_DecimalSeparatorDisplay::values_available() -> Bool
+pub impl Eq for NumberFormatter_DecimalSeparatorDisplay
+pub impl Hash for NumberFormatter_DecimalSeparatorDisplay
+pub impl Show for NumberFormatter_DecimalSeparatorDisplay
+pub impl @debug.Debug for NumberFormatter_DecimalSeparatorDisplay
+pub impl IsNumberFormatter_DecimalSeparatorDisplay for NumberFormatter_DecimalSeparatorDisplay
+pub impl @JavaIo.IsSerializable for NumberFormatter_DecimalSeparatorDisplay
+pub impl @JavaLang.IsComparable for NumberFormatter_DecimalSeparatorDisplay
+pub impl @JavaLang.IsEnum for NumberFormatter_DecimalSeparatorDisplay
+pub impl @JavaLang.IsObject for NumberFormatter_DecimalSeparatorDisplay
+pub impl @JniRuntime.JavaObject for NumberFormatter_DecimalSeparatorDisplay
+
+pub struct NumberFormatter_GroupingStrategy(@JniRuntime.JObject)
+pub fn NumberFormatter_GroupingStrategy::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn NumberFormatter_GroupingStrategy::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn NumberFormatter_GroupingStrategy::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NumberFormatter_GroupingStrategy::as_number_formatter_grouping_strategy(Self) -> Self
+pub fn NumberFormatter_GroupingStrategy::as_object(Self) -> @JavaLang.Object
+pub fn NumberFormatter_GroupingStrategy::as_serializable(Self) -> @JavaIo.Serializable
+pub fn NumberFormatter_GroupingStrategy::auto_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] NumberFormatter_GroupingStrategy::cast(T) -> Self?
+pub fn NumberFormatter_GroupingStrategy::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsNumberFormatter_GroupingStrategy] NumberFormatter_GroupingStrategy::compare_to(Self, T) -> Int32
+pub fn NumberFormatter_GroupingStrategy::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn NumberFormatter_GroupingStrategy::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] NumberFormatter_GroupingStrategy::equals(Self, T?) -> Bool
+pub fn NumberFormatter_GroupingStrategy::finalize(Self) -> Unit
+pub fn NumberFormatter_GroupingStrategy::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NumberFormatter_GroupingStrategy::get_auto() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_GroupingStrategy::get_min2() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_GroupingStrategy::get_off() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_GroupingStrategy::get_on_aligned() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_GroupingStrategy::get_thousands() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_GroupingStrategy::hash(Self) -> Int32
+pub fn NumberFormatter_GroupingStrategy::hash_code(Self) -> Int32
+pub fn NumberFormatter_GroupingStrategy::hash_combine(Self, Hasher) -> Unit
+pub fn NumberFormatter_GroupingStrategy::min2_available() -> Bool
+pub fn NumberFormatter_GroupingStrategy::name(Self) -> String
+pub fn NumberFormatter_GroupingStrategy::not_equal(Self, Self) -> Bool
+pub fn NumberFormatter_GroupingStrategy::off_available() -> Bool
+pub fn NumberFormatter_GroupingStrategy::on_aligned_available() -> Bool
+pub fn NumberFormatter_GroupingStrategy::ordinal(Self) -> Int32
+pub fn NumberFormatter_GroupingStrategy::output(Self, &Logger) -> Unit
+pub fn NumberFormatter_GroupingStrategy::static_class_name() -> Bytes?
+pub fn NumberFormatter_GroupingStrategy::tap(Self, (Self) -> Unit) -> Self
+pub fn NumberFormatter_GroupingStrategy::thousands_available() -> Bool
+pub fn NumberFormatter_GroupingStrategy::to_repr(Self) -> @debug.Repr
+pub fn NumberFormatter_GroupingStrategy::to_string(Self) -> String
+pub fn NumberFormatter_GroupingStrategy::to_string_(Self) -> String
+pub fn NumberFormatter_GroupingStrategy::value_of(String) -> Self? raise @JniRuntime.JniError
+pub fn NumberFormatter_GroupingStrategy::value_of_available() -> Bool
+pub fn NumberFormatter_GroupingStrategy::values() -> @JniRuntime.JObjectArray[Self]? raise @JniRuntime.JniError
+pub fn NumberFormatter_GroupingStrategy::values_available() -> Bool
+pub impl Eq for NumberFormatter_GroupingStrategy
+pub impl Hash for NumberFormatter_GroupingStrategy
+pub impl Show for NumberFormatter_GroupingStrategy
+pub impl @debug.Debug for NumberFormatter_GroupingStrategy
+pub impl IsNumberFormatter_GroupingStrategy for NumberFormatter_GroupingStrategy
+pub impl @JavaIo.IsSerializable for NumberFormatter_GroupingStrategy
+pub impl @JavaLang.IsComparable for NumberFormatter_GroupingStrategy
+pub impl @JavaLang.IsEnum for NumberFormatter_GroupingStrategy
+pub impl @JavaLang.IsObject for NumberFormatter_GroupingStrategy
+pub impl @JniRuntime.JavaObject for NumberFormatter_GroupingStrategy
+
+pub struct NumberFormatter_RoundingPriority(@JniRuntime.JObject)
+pub fn NumberFormatter_RoundingPriority::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn NumberFormatter_RoundingPriority::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn NumberFormatter_RoundingPriority::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NumberFormatter_RoundingPriority::as_number_formatter_rounding_priority(Self) -> Self
+pub fn NumberFormatter_RoundingPriority::as_object(Self) -> @JavaLang.Object
+pub fn NumberFormatter_RoundingPriority::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] NumberFormatter_RoundingPriority::cast(T) -> Self?
+pub fn NumberFormatter_RoundingPriority::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsNumberFormatter_RoundingPriority] NumberFormatter_RoundingPriority::compare_to(Self, T) -> Int32
+pub fn NumberFormatter_RoundingPriority::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn NumberFormatter_RoundingPriority::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] NumberFormatter_RoundingPriority::equals(Self, T?) -> Bool
+pub fn NumberFormatter_RoundingPriority::finalize(Self) -> Unit
+pub fn NumberFormatter_RoundingPriority::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NumberFormatter_RoundingPriority::get_relaxed() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_RoundingPriority::get_strict() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_RoundingPriority::hash(Self) -> Int32
+pub fn NumberFormatter_RoundingPriority::hash_code(Self) -> Int32
+pub fn NumberFormatter_RoundingPriority::hash_combine(Self, Hasher) -> Unit
+pub fn NumberFormatter_RoundingPriority::name(Self) -> String
+pub fn NumberFormatter_RoundingPriority::not_equal(Self, Self) -> Bool
+pub fn NumberFormatter_RoundingPriority::ordinal(Self) -> Int32
+pub fn NumberFormatter_RoundingPriority::output(Self, &Logger) -> Unit
+pub fn NumberFormatter_RoundingPriority::relaxed_available() -> Bool
+pub fn NumberFormatter_RoundingPriority::static_class_name() -> Bytes?
+pub fn NumberFormatter_RoundingPriority::strict_available() -> Bool
+pub fn NumberFormatter_RoundingPriority::tap(Self, (Self) -> Unit) -> Self
+pub fn NumberFormatter_RoundingPriority::to_repr(Self) -> @debug.Repr
+pub fn NumberFormatter_RoundingPriority::to_string(Self) -> String
+pub fn NumberFormatter_RoundingPriority::to_string_(Self) -> String
+pub fn NumberFormatter_RoundingPriority::value_of(String) -> Self? raise @JniRuntime.JniError
+pub fn NumberFormatter_RoundingPriority::value_of_available() -> Bool
+pub fn NumberFormatter_RoundingPriority::values() -> @JniRuntime.JObjectArray[Self]? raise @JniRuntime.JniError
+pub fn NumberFormatter_RoundingPriority::values_available() -> Bool
+pub impl Eq for NumberFormatter_RoundingPriority
+pub impl Hash for NumberFormatter_RoundingPriority
+pub impl Show for NumberFormatter_RoundingPriority
+pub impl @debug.Debug for NumberFormatter_RoundingPriority
+pub impl IsNumberFormatter_RoundingPriority for NumberFormatter_RoundingPriority
+pub impl @JavaIo.IsSerializable for NumberFormatter_RoundingPriority
+pub impl @JavaLang.IsComparable for NumberFormatter_RoundingPriority
+pub impl @JavaLang.IsEnum for NumberFormatter_RoundingPriority
+pub impl @JavaLang.IsObject for NumberFormatter_RoundingPriority
+pub impl @JniRuntime.JavaObject for NumberFormatter_RoundingPriority
+
+pub struct NumberFormatter_SignDisplay(@JniRuntime.JObject)
+pub fn NumberFormatter_SignDisplay::accounting_always_available() -> Bool
+pub fn NumberFormatter_SignDisplay::accounting_available() -> Bool
+pub fn NumberFormatter_SignDisplay::accounting_except_zero_available() -> Bool
+pub fn NumberFormatter_SignDisplay::accounting_negative_available() -> Bool
+pub fn NumberFormatter_SignDisplay::always_available() -> Bool
+pub fn NumberFormatter_SignDisplay::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn NumberFormatter_SignDisplay::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn NumberFormatter_SignDisplay::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NumberFormatter_SignDisplay::as_number_formatter_sign_display(Self) -> Self
+pub fn NumberFormatter_SignDisplay::as_object(Self) -> @JavaLang.Object
+pub fn NumberFormatter_SignDisplay::as_serializable(Self) -> @JavaIo.Serializable
+pub fn NumberFormatter_SignDisplay::auto_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] NumberFormatter_SignDisplay::cast(T) -> Self?
+pub fn NumberFormatter_SignDisplay::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsNumberFormatter_SignDisplay] NumberFormatter_SignDisplay::compare_to(Self, T) -> Int32
+pub fn NumberFormatter_SignDisplay::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn NumberFormatter_SignDisplay::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] NumberFormatter_SignDisplay::equals(Self, T?) -> Bool
+pub fn NumberFormatter_SignDisplay::except_zero_available() -> Bool
+pub fn NumberFormatter_SignDisplay::finalize(Self) -> Unit
+pub fn NumberFormatter_SignDisplay::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NumberFormatter_SignDisplay::get_accounting() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_SignDisplay::get_accounting_always() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_SignDisplay::get_accounting_except_zero() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_SignDisplay::get_accounting_negative() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_SignDisplay::get_always() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_SignDisplay::get_auto() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_SignDisplay::get_except_zero() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_SignDisplay::get_negative() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_SignDisplay::get_never() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_SignDisplay::hash(Self) -> Int32
+pub fn NumberFormatter_SignDisplay::hash_code(Self) -> Int32
+pub fn NumberFormatter_SignDisplay::hash_combine(Self, Hasher) -> Unit
+pub fn NumberFormatter_SignDisplay::name(Self) -> String
+pub fn NumberFormatter_SignDisplay::negative_available() -> Bool
+pub fn NumberFormatter_SignDisplay::never_available() -> Bool
+pub fn NumberFormatter_SignDisplay::not_equal(Self, Self) -> Bool
+pub fn NumberFormatter_SignDisplay::ordinal(Self) -> Int32
+pub fn NumberFormatter_SignDisplay::output(Self, &Logger) -> Unit
+pub fn NumberFormatter_SignDisplay::static_class_name() -> Bytes?
+pub fn NumberFormatter_SignDisplay::tap(Self, (Self) -> Unit) -> Self
+pub fn NumberFormatter_SignDisplay::to_repr(Self) -> @debug.Repr
+pub fn NumberFormatter_SignDisplay::to_string(Self) -> String
+pub fn NumberFormatter_SignDisplay::to_string_(Self) -> String
+pub fn NumberFormatter_SignDisplay::value_of(String) -> Self? raise @JniRuntime.JniError
+pub fn NumberFormatter_SignDisplay::value_of_available() -> Bool
+pub fn NumberFormatter_SignDisplay::values() -> @JniRuntime.JObjectArray[Self]? raise @JniRuntime.JniError
+pub fn NumberFormatter_SignDisplay::values_available() -> Bool
+pub impl Eq for NumberFormatter_SignDisplay
+pub impl Hash for NumberFormatter_SignDisplay
+pub impl Show for NumberFormatter_SignDisplay
+pub impl @debug.Debug for NumberFormatter_SignDisplay
+pub impl IsNumberFormatter_SignDisplay for NumberFormatter_SignDisplay
+pub impl @JavaIo.IsSerializable for NumberFormatter_SignDisplay
+pub impl @JavaLang.IsComparable for NumberFormatter_SignDisplay
+pub impl @JavaLang.IsEnum for NumberFormatter_SignDisplay
+pub impl @JavaLang.IsObject for NumberFormatter_SignDisplay
+pub impl @JniRuntime.JavaObject for NumberFormatter_SignDisplay
+
+pub struct NumberFormatter_TrailingZeroDisplay(@JniRuntime.JObject)
+pub fn NumberFormatter_TrailingZeroDisplay::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn NumberFormatter_TrailingZeroDisplay::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn NumberFormatter_TrailingZeroDisplay::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NumberFormatter_TrailingZeroDisplay::as_number_formatter_trailing_zero_display(Self) -> Self
+pub fn NumberFormatter_TrailingZeroDisplay::as_object(Self) -> @JavaLang.Object
+pub fn NumberFormatter_TrailingZeroDisplay::as_serializable(Self) -> @JavaIo.Serializable
+pub fn NumberFormatter_TrailingZeroDisplay::auto_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] NumberFormatter_TrailingZeroDisplay::cast(T) -> Self?
+pub fn NumberFormatter_TrailingZeroDisplay::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsNumberFormatter_TrailingZeroDisplay] NumberFormatter_TrailingZeroDisplay::compare_to(Self, T) -> Int32
+pub fn NumberFormatter_TrailingZeroDisplay::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn NumberFormatter_TrailingZeroDisplay::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] NumberFormatter_TrailingZeroDisplay::equals(Self, T?) -> Bool
+pub fn NumberFormatter_TrailingZeroDisplay::finalize(Self) -> Unit
+pub fn NumberFormatter_TrailingZeroDisplay::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NumberFormatter_TrailingZeroDisplay::get_auto() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_TrailingZeroDisplay::get_hide_if_whole() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_TrailingZeroDisplay::hash(Self) -> Int32
+pub fn NumberFormatter_TrailingZeroDisplay::hash_code(Self) -> Int32
+pub fn NumberFormatter_TrailingZeroDisplay::hash_combine(Self, Hasher) -> Unit
+pub fn NumberFormatter_TrailingZeroDisplay::hide_if_whole_available() -> Bool
+pub fn NumberFormatter_TrailingZeroDisplay::name(Self) -> String
+pub fn NumberFormatter_TrailingZeroDisplay::not_equal(Self, Self) -> Bool
+pub fn NumberFormatter_TrailingZeroDisplay::ordinal(Self) -> Int32
+pub fn NumberFormatter_TrailingZeroDisplay::output(Self, &Logger) -> Unit
+pub fn NumberFormatter_TrailingZeroDisplay::static_class_name() -> Bytes?
+pub fn NumberFormatter_TrailingZeroDisplay::tap(Self, (Self) -> Unit) -> Self
+pub fn NumberFormatter_TrailingZeroDisplay::to_repr(Self) -> @debug.Repr
+pub fn NumberFormatter_TrailingZeroDisplay::to_string(Self) -> String
+pub fn NumberFormatter_TrailingZeroDisplay::to_string_(Self) -> String
+pub fn NumberFormatter_TrailingZeroDisplay::value_of(String) -> Self? raise @JniRuntime.JniError
+pub fn NumberFormatter_TrailingZeroDisplay::value_of_available() -> Bool
+pub fn NumberFormatter_TrailingZeroDisplay::values() -> @JniRuntime.JObjectArray[Self]? raise @JniRuntime.JniError
+pub fn NumberFormatter_TrailingZeroDisplay::values_available() -> Bool
+pub impl Eq for NumberFormatter_TrailingZeroDisplay
+pub impl Hash for NumberFormatter_TrailingZeroDisplay
+pub impl Show for NumberFormatter_TrailingZeroDisplay
+pub impl @debug.Debug for NumberFormatter_TrailingZeroDisplay
+pub impl IsNumberFormatter_TrailingZeroDisplay for NumberFormatter_TrailingZeroDisplay
+pub impl @JavaIo.IsSerializable for NumberFormatter_TrailingZeroDisplay
+pub impl @JavaLang.IsComparable for NumberFormatter_TrailingZeroDisplay
+pub impl @JavaLang.IsEnum for NumberFormatter_TrailingZeroDisplay
+pub impl @JavaLang.IsObject for NumberFormatter_TrailingZeroDisplay
+pub impl @JniRuntime.JavaObject for NumberFormatter_TrailingZeroDisplay
+
+pub struct NumberFormatter_UnitWidth(@JniRuntime.JObject)
+pub fn NumberFormatter_UnitWidth::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn NumberFormatter_UnitWidth::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn NumberFormatter_UnitWidth::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NumberFormatter_UnitWidth::as_number_formatter_unit_width(Self) -> Self
+pub fn NumberFormatter_UnitWidth::as_object(Self) -> @JavaLang.Object
+pub fn NumberFormatter_UnitWidth::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] NumberFormatter_UnitWidth::cast(T) -> Self?
+pub fn NumberFormatter_UnitWidth::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsNumberFormatter_UnitWidth] NumberFormatter_UnitWidth::compare_to(Self, T) -> Int32
+pub fn NumberFormatter_UnitWidth::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn NumberFormatter_UnitWidth::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] NumberFormatter_UnitWidth::equals(Self, T?) -> Bool
+pub fn NumberFormatter_UnitWidth::finalize(Self) -> Unit
+pub fn NumberFormatter_UnitWidth::formal_available() -> Bool
+pub fn NumberFormatter_UnitWidth::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NumberFormatter_UnitWidth::full_name_available() -> Bool
+pub fn NumberFormatter_UnitWidth::get_formal() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_UnitWidth::get_full_name() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_UnitWidth::get_hidden() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_UnitWidth::get_iso_code() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_UnitWidth::get_narrow() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_UnitWidth::get_short() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_UnitWidth::get_variant() -> Self raise @JniRuntime.JniError
+pub fn NumberFormatter_UnitWidth::hash(Self) -> Int32
+pub fn NumberFormatter_UnitWidth::hash_code(Self) -> Int32
+pub fn NumberFormatter_UnitWidth::hash_combine(Self, Hasher) -> Unit
+pub fn NumberFormatter_UnitWidth::hidden_available() -> Bool
+pub fn NumberFormatter_UnitWidth::iso_code_available() -> Bool
+pub fn NumberFormatter_UnitWidth::name(Self) -> String
+pub fn NumberFormatter_UnitWidth::narrow_available() -> Bool
+pub fn NumberFormatter_UnitWidth::not_equal(Self, Self) -> Bool
+pub fn NumberFormatter_UnitWidth::ordinal(Self) -> Int32
+pub fn NumberFormatter_UnitWidth::output(Self, &Logger) -> Unit
+pub fn NumberFormatter_UnitWidth::short_available() -> Bool
+pub fn NumberFormatter_UnitWidth::static_class_name() -> Bytes?
+pub fn NumberFormatter_UnitWidth::tap(Self, (Self) -> Unit) -> Self
+pub fn NumberFormatter_UnitWidth::to_repr(Self) -> @debug.Repr
+pub fn NumberFormatter_UnitWidth::to_string(Self) -> String
+pub fn NumberFormatter_UnitWidth::to_string_(Self) -> String
+pub fn NumberFormatter_UnitWidth::value_of(String) -> Self? raise @JniRuntime.JniError
+pub fn NumberFormatter_UnitWidth::value_of_available() -> Bool
+pub fn NumberFormatter_UnitWidth::values() -> @JniRuntime.JObjectArray[Self]? raise @JniRuntime.JniError
+pub fn NumberFormatter_UnitWidth::values_available() -> Bool
+pub fn NumberFormatter_UnitWidth::variant_available() -> Bool
+pub impl Eq for NumberFormatter_UnitWidth
+pub impl Hash for NumberFormatter_UnitWidth
+pub impl Show for NumberFormatter_UnitWidth
+pub impl @debug.Debug for NumberFormatter_UnitWidth
+pub impl IsNumberFormatter_UnitWidth for NumberFormatter_UnitWidth
+pub impl @JavaIo.IsSerializable for NumberFormatter_UnitWidth
+pub impl @JavaLang.IsComparable for NumberFormatter_UnitWidth
+pub impl @JavaLang.IsEnum for NumberFormatter_UnitWidth
+pub impl @JavaLang.IsObject for NumberFormatter_UnitWidth
+pub impl @JniRuntime.JavaObject for NumberFormatter_UnitWidth
+
+pub struct NumberRangeFormatter(@JniRuntime.JObject)
+pub fn NumberRangeFormatter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NumberRangeFormatter::as_number_range_formatter(Self) -> Self
+pub fn NumberRangeFormatter::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NumberRangeFormatter::cast(T) -> Self?
+pub fn NumberRangeFormatter::equal(Self, Self) -> Bool
+pub fn NumberRangeFormatter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NumberRangeFormatter::hash(Self) -> Int32
+pub fn NumberRangeFormatter::hash_combine(Self, Hasher) -> Unit
+pub fn NumberRangeFormatter::not_equal(Self, Self) -> Bool
+pub fn NumberRangeFormatter::output(Self, &Logger) -> Unit
+pub fn NumberRangeFormatter::static_class_name() -> Bytes?
+pub fn NumberRangeFormatter::tap(Self, (Self) -> Unit) -> Self
+pub fn NumberRangeFormatter::to_repr(Self) -> @debug.Repr
+pub fn NumberRangeFormatter::to_string(Self) -> String
+pub fn NumberRangeFormatter::with_() -> UnlocalizedNumberRangeFormatter? raise @JniRuntime.JniError
+pub fn NumberRangeFormatter::with__available() -> Bool
+pub fn[T : @AndroidIcuUtil.IsULocale] NumberRangeFormatter::with_locale(T) -> LocalizedNumberRangeFormatter? raise @JniRuntime.JniError
+pub fn NumberRangeFormatter::with_locale_available() -> Bool
+pub fn[T : @JavaUtil.IsLocale] NumberRangeFormatter::with_locale_locale(T) -> LocalizedNumberRangeFormatter? raise @JniRuntime.JniError
+pub fn NumberRangeFormatter::with_locale_locale_available() -> Bool
+pub impl Eq for NumberRangeFormatter
+pub impl Hash for NumberRangeFormatter
+pub impl Show for NumberRangeFormatter
+pub impl @debug.Debug for NumberRangeFormatter
+pub impl IsNumberRangeFormatter for NumberRangeFormatter
+pub impl @JavaLang.IsObject for NumberRangeFormatter
+pub impl @JniRuntime.JavaObject for NumberRangeFormatter
+
+pub struct NumberRangeFormatterSettings[T](@JniRuntime.JObject)
+pub fn[T] NumberRangeFormatterSettings::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] NumberRangeFormatterSettings::as_number_range_formatter_settings(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] NumberRangeFormatterSettings::as_object(Self[T]) -> @JavaLang.Object
+pub fn[W : @JniRuntime.JavaObject, T] NumberRangeFormatterSettings::cast(W) -> Self[T]?
+pub fn[T : @JniRuntime.JavaObject, W : IsNumberRangeFormatter_RangeCollapse] NumberRangeFormatterSettings::collapse(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberRangeFormatterSettings::collapse_available() -> Bool
+pub fn[T] NumberRangeFormatterSettings::equal(Self[T], Self[T]) -> Bool
+pub fn[T, W : @JavaLang.IsObject] NumberRangeFormatterSettings::equals(Self[T], W) -> Bool raise @JniRuntime.JniError
+pub fn NumberRangeFormatterSettings::equals_available() -> Bool
+pub fn[T] NumberRangeFormatterSettings::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] NumberRangeFormatterSettings::hash(Self[T]) -> Int32
+pub fn[T] NumberRangeFormatterSettings::hash_code(Self[T]) -> Int32 raise @JniRuntime.JniError
+pub fn NumberRangeFormatterSettings::hash_code_available() -> Bool
+pub fn[T] NumberRangeFormatterSettings::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T : @JniRuntime.JavaObject, W : IsNumberRangeFormatter_RangeIdentityFallback] NumberRangeFormatterSettings::identity_fallback(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberRangeFormatterSettings::identity_fallback_available() -> Bool
+pub fn[T] NumberRangeFormatterSettings::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T : @JniRuntime.JavaObject, W : IsUnlocalizedNumberFormatter] NumberRangeFormatterSettings::number_formatter_both(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberRangeFormatterSettings::number_formatter_both_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject, W : IsUnlocalizedNumberFormatter] NumberRangeFormatterSettings::number_formatter_first(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberRangeFormatterSettings::number_formatter_first_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject, W : IsUnlocalizedNumberFormatter] NumberRangeFormatterSettings::number_formatter_second(Self[T], W) -> T? raise @JniRuntime.JniError
+pub fn NumberRangeFormatterSettings::number_formatter_second_available() -> Bool
+pub fn[T] NumberRangeFormatterSettings::output(Self[T], &Logger) -> Unit
+pub fn[T] NumberRangeFormatterSettings::static_class_name() -> Bytes?
+pub fn[T] NumberRangeFormatterSettings::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] NumberRangeFormatterSettings::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] NumberRangeFormatterSettings::to_string(Self[T]) -> String
+pub impl[T] Eq for NumberRangeFormatterSettings[T]
+pub impl[T] Hash for NumberRangeFormatterSettings[T]
+pub impl[T] Show for NumberRangeFormatterSettings[T]
+pub impl[T] @debug.Debug for NumberRangeFormatterSettings[T]
+pub impl[T] IsNumberRangeFormatterSettings for NumberRangeFormatterSettings[T]
+pub impl[T] @JavaLang.IsObject for NumberRangeFormatterSettings[T]
+pub impl[T] @JniRuntime.JavaObject for NumberRangeFormatterSettings[T]
+
+pub struct NumberRangeFormatter_RangeCollapse(@JniRuntime.JObject)
+pub fn NumberRangeFormatter_RangeCollapse::all_available() -> Bool
+pub fn NumberRangeFormatter_RangeCollapse::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn NumberRangeFormatter_RangeCollapse::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn NumberRangeFormatter_RangeCollapse::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NumberRangeFormatter_RangeCollapse::as_number_range_formatter_range_collapse(Self) -> Self
+pub fn NumberRangeFormatter_RangeCollapse::as_object(Self) -> @JavaLang.Object
+pub fn NumberRangeFormatter_RangeCollapse::as_serializable(Self) -> @JavaIo.Serializable
+pub fn NumberRangeFormatter_RangeCollapse::auto_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] NumberRangeFormatter_RangeCollapse::cast(T) -> Self?
+pub fn NumberRangeFormatter_RangeCollapse::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsNumberRangeFormatter_RangeCollapse] NumberRangeFormatter_RangeCollapse::compare_to(Self, T) -> Int32
+pub fn NumberRangeFormatter_RangeCollapse::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn NumberRangeFormatter_RangeCollapse::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] NumberRangeFormatter_RangeCollapse::equals(Self, T?) -> Bool
+pub fn NumberRangeFormatter_RangeCollapse::finalize(Self) -> Unit
+pub fn NumberRangeFormatter_RangeCollapse::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NumberRangeFormatter_RangeCollapse::get_all() -> Self raise @JniRuntime.JniError
+pub fn NumberRangeFormatter_RangeCollapse::get_auto() -> Self raise @JniRuntime.JniError
+pub fn NumberRangeFormatter_RangeCollapse::get_none() -> Self raise @JniRuntime.JniError
+pub fn NumberRangeFormatter_RangeCollapse::get_unit() -> Self raise @JniRuntime.JniError
+pub fn NumberRangeFormatter_RangeCollapse::hash(Self) -> Int32
+pub fn NumberRangeFormatter_RangeCollapse::hash_code(Self) -> Int32
+pub fn NumberRangeFormatter_RangeCollapse::hash_combine(Self, Hasher) -> Unit
+pub fn NumberRangeFormatter_RangeCollapse::name(Self) -> String
+pub fn NumberRangeFormatter_RangeCollapse::none_available() -> Bool
+pub fn NumberRangeFormatter_RangeCollapse::not_equal(Self, Self) -> Bool
+pub fn NumberRangeFormatter_RangeCollapse::ordinal(Self) -> Int32
+pub fn NumberRangeFormatter_RangeCollapse::output(Self, &Logger) -> Unit
+pub fn NumberRangeFormatter_RangeCollapse::static_class_name() -> Bytes?
+pub fn NumberRangeFormatter_RangeCollapse::tap(Self, (Self) -> Unit) -> Self
+pub fn NumberRangeFormatter_RangeCollapse::to_repr(Self) -> @debug.Repr
+pub fn NumberRangeFormatter_RangeCollapse::to_string(Self) -> String
+pub fn NumberRangeFormatter_RangeCollapse::to_string_(Self) -> String
+pub fn NumberRangeFormatter_RangeCollapse::unit_available() -> Bool
+pub fn NumberRangeFormatter_RangeCollapse::value_of(String) -> Self? raise @JniRuntime.JniError
+pub fn NumberRangeFormatter_RangeCollapse::value_of_available() -> Bool
+pub fn NumberRangeFormatter_RangeCollapse::values() -> @JniRuntime.JObjectArray[Self]? raise @JniRuntime.JniError
+pub fn NumberRangeFormatter_RangeCollapse::values_available() -> Bool
+pub impl Eq for NumberRangeFormatter_RangeCollapse
+pub impl Hash for NumberRangeFormatter_RangeCollapse
+pub impl Show for NumberRangeFormatter_RangeCollapse
+pub impl @debug.Debug for NumberRangeFormatter_RangeCollapse
+pub impl IsNumberRangeFormatter_RangeCollapse for NumberRangeFormatter_RangeCollapse
+pub impl @JavaIo.IsSerializable for NumberRangeFormatter_RangeCollapse
+pub impl @JavaLang.IsComparable for NumberRangeFormatter_RangeCollapse
+pub impl @JavaLang.IsEnum for NumberRangeFormatter_RangeCollapse
+pub impl @JavaLang.IsObject for NumberRangeFormatter_RangeCollapse
+pub impl @JniRuntime.JavaObject for NumberRangeFormatter_RangeCollapse
+
+pub struct NumberRangeFormatter_RangeIdentityFallback(@JniRuntime.JObject)
+pub fn NumberRangeFormatter_RangeIdentityFallback::approximately_available() -> Bool
+pub fn NumberRangeFormatter_RangeIdentityFallback::approximately_or_single_value_available() -> Bool
+pub fn NumberRangeFormatter_RangeIdentityFallback::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn NumberRangeFormatter_RangeIdentityFallback::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn NumberRangeFormatter_RangeIdentityFallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NumberRangeFormatter_RangeIdentityFallback::as_number_range_formatter_range_identity_fallback(Self) -> Self
+pub fn NumberRangeFormatter_RangeIdentityFallback::as_object(Self) -> @JavaLang.Object
+pub fn NumberRangeFormatter_RangeIdentityFallback::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] NumberRangeFormatter_RangeIdentityFallback::cast(T) -> Self?
+pub fn NumberRangeFormatter_RangeIdentityFallback::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsNumberRangeFormatter_RangeIdentityFallback] NumberRangeFormatter_RangeIdentityFallback::compare_to(Self, T) -> Int32
+pub fn NumberRangeFormatter_RangeIdentityFallback::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn NumberRangeFormatter_RangeIdentityFallback::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] NumberRangeFormatter_RangeIdentityFallback::equals(Self, T?) -> Bool
+pub fn NumberRangeFormatter_RangeIdentityFallback::finalize(Self) -> Unit
+pub fn NumberRangeFormatter_RangeIdentityFallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NumberRangeFormatter_RangeIdentityFallback::get_approximately() -> Self raise @JniRuntime.JniError
+pub fn NumberRangeFormatter_RangeIdentityFallback::get_approximately_or_single_value() -> Self raise @JniRuntime.JniError
+pub fn NumberRangeFormatter_RangeIdentityFallback::get_range() -> Self raise @JniRuntime.JniError
+pub fn NumberRangeFormatter_RangeIdentityFallback::get_single_value() -> Self raise @JniRuntime.JniError
+pub fn NumberRangeFormatter_RangeIdentityFallback::hash(Self) -> Int32
+pub fn NumberRangeFormatter_RangeIdentityFallback::hash_code(Self) -> Int32
+pub fn NumberRangeFormatter_RangeIdentityFallback::hash_combine(Self, Hasher) -> Unit
+pub fn NumberRangeFormatter_RangeIdentityFallback::name(Self) -> String
+pub fn NumberRangeFormatter_RangeIdentityFallback::not_equal(Self, Self) -> Bool
+pub fn NumberRangeFormatter_RangeIdentityFallback::ordinal(Self) -> Int32
+pub fn NumberRangeFormatter_RangeIdentityFallback::output(Self, &Logger) -> Unit
+pub fn NumberRangeFormatter_RangeIdentityFallback::range_available() -> Bool
+pub fn NumberRangeFormatter_RangeIdentityFallback::single_value_available() -> Bool
+pub fn NumberRangeFormatter_RangeIdentityFallback::static_class_name() -> Bytes?
+pub fn NumberRangeFormatter_RangeIdentityFallback::tap(Self, (Self) -> Unit) -> Self
+pub fn NumberRangeFormatter_RangeIdentityFallback::to_repr(Self) -> @debug.Repr
+pub fn NumberRangeFormatter_RangeIdentityFallback::to_string(Self) -> String
+pub fn NumberRangeFormatter_RangeIdentityFallback::to_string_(Self) -> String
+pub fn NumberRangeFormatter_RangeIdentityFallback::value_of(String) -> Self? raise @JniRuntime.JniError
+pub fn NumberRangeFormatter_RangeIdentityFallback::value_of_available() -> Bool
+pub fn NumberRangeFormatter_RangeIdentityFallback::values() -> @JniRuntime.JObjectArray[Self]? raise @JniRuntime.JniError
+pub fn NumberRangeFormatter_RangeIdentityFallback::values_available() -> Bool
+pub impl Eq for NumberRangeFormatter_RangeIdentityFallback
+pub impl Hash for NumberRangeFormatter_RangeIdentityFallback
+pub impl Show for NumberRangeFormatter_RangeIdentityFallback
+pub impl @debug.Debug for NumberRangeFormatter_RangeIdentityFallback
+pub impl IsNumberRangeFormatter_RangeIdentityFallback for NumberRangeFormatter_RangeIdentityFallback
+pub impl @JavaIo.IsSerializable for NumberRangeFormatter_RangeIdentityFallback
+pub impl @JavaLang.IsComparable for NumberRangeFormatter_RangeIdentityFallback
+pub impl @JavaLang.IsEnum for NumberRangeFormatter_RangeIdentityFallback
+pub impl @JavaLang.IsObject for NumberRangeFormatter_RangeIdentityFallback
+pub impl @JniRuntime.JavaObject for NumberRangeFormatter_RangeIdentityFallback
+
+pub struct NumberRangeFormatter_RangeIdentityResult(@JniRuntime.JObject)
+pub fn NumberRangeFormatter_RangeIdentityResult::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn NumberRangeFormatter_RangeIdentityResult::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn NumberRangeFormatter_RangeIdentityResult::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NumberRangeFormatter_RangeIdentityResult::as_number_range_formatter_range_identity_result(Self) -> Self
+pub fn NumberRangeFormatter_RangeIdentityResult::as_object(Self) -> @JavaLang.Object
+pub fn NumberRangeFormatter_RangeIdentityResult::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] NumberRangeFormatter_RangeIdentityResult::cast(T) -> Self?
+pub fn NumberRangeFormatter_RangeIdentityResult::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsNumberRangeFormatter_RangeIdentityResult] NumberRangeFormatter_RangeIdentityResult::compare_to(Self, T) -> Int32
+pub fn NumberRangeFormatter_RangeIdentityResult::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn NumberRangeFormatter_RangeIdentityResult::equal(Self, Self) -> Bool
+pub fn NumberRangeFormatter_RangeIdentityResult::equal_after_rounding_available() -> Bool
+pub fn NumberRangeFormatter_RangeIdentityResult::equal_before_rounding_available() -> Bool
+pub fn[T : @JavaLang.IsObject] NumberRangeFormatter_RangeIdentityResult::equals(Self, T?) -> Bool
+pub fn NumberRangeFormatter_RangeIdentityResult::finalize(Self) -> Unit
+pub fn NumberRangeFormatter_RangeIdentityResult::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NumberRangeFormatter_RangeIdentityResult::get_equal_after_rounding() -> Self raise @JniRuntime.JniError
+pub fn NumberRangeFormatter_RangeIdentityResult::get_equal_before_rounding() -> Self raise @JniRuntime.JniError
+pub fn NumberRangeFormatter_RangeIdentityResult::get_not_equal() -> Self raise @JniRuntime.JniError
+pub fn NumberRangeFormatter_RangeIdentityResult::hash(Self) -> Int32
+pub fn NumberRangeFormatter_RangeIdentityResult::hash_code(Self) -> Int32
+pub fn NumberRangeFormatter_RangeIdentityResult::hash_combine(Self, Hasher) -> Unit
+pub fn NumberRangeFormatter_RangeIdentityResult::name(Self) -> String
+pub fn NumberRangeFormatter_RangeIdentityResult::not_equal(Self, Self) -> Bool
+pub fn NumberRangeFormatter_RangeIdentityResult::not_equal_available() -> Bool
+pub fn NumberRangeFormatter_RangeIdentityResult::ordinal(Self) -> Int32
+pub fn NumberRangeFormatter_RangeIdentityResult::output(Self, &Logger) -> Unit
+pub fn NumberRangeFormatter_RangeIdentityResult::static_class_name() -> Bytes?
+pub fn NumberRangeFormatter_RangeIdentityResult::tap(Self, (Self) -> Unit) -> Self
+pub fn NumberRangeFormatter_RangeIdentityResult::to_repr(Self) -> @debug.Repr
+pub fn NumberRangeFormatter_RangeIdentityResult::to_string(Self) -> String
+pub fn NumberRangeFormatter_RangeIdentityResult::to_string_(Self) -> String
+pub fn NumberRangeFormatter_RangeIdentityResult::value_of(String) -> Self? raise @JniRuntime.JniError
+pub fn NumberRangeFormatter_RangeIdentityResult::value_of_available() -> Bool
+pub fn NumberRangeFormatter_RangeIdentityResult::values() -> @JniRuntime.JObjectArray[Self]? raise @JniRuntime.JniError
+pub fn NumberRangeFormatter_RangeIdentityResult::values_available() -> Bool
+pub impl Eq for NumberRangeFormatter_RangeIdentityResult
+pub impl Hash for NumberRangeFormatter_RangeIdentityResult
+pub impl Show for NumberRangeFormatter_RangeIdentityResult
+pub impl @debug.Debug for NumberRangeFormatter_RangeIdentityResult
+pub impl IsNumberRangeFormatter_RangeIdentityResult for NumberRangeFormatter_RangeIdentityResult
+pub impl @JavaIo.IsSerializable for NumberRangeFormatter_RangeIdentityResult
+pub impl @JavaLang.IsComparable for NumberRangeFormatter_RangeIdentityResult
+pub impl @JavaLang.IsEnum for NumberRangeFormatter_RangeIdentityResult
+pub impl @JavaLang.IsObject for NumberRangeFormatter_RangeIdentityResult
+pub impl @JniRuntime.JavaObject for NumberRangeFormatter_RangeIdentityResult
+
+pub struct Precision(@JniRuntime.JObject)
+pub fn Precision::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Precision::as_object(Self) -> @JavaLang.Object
+pub fn Precision::as_precision(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Precision::cast(T) -> Self?
+pub fn[T : @AndroidIcuUtil.IsCurrency_CurrencyUsage] Precision::currency(T) -> CurrencyPrecision? raise @JniRuntime.JniError
+pub fn Precision::currency_available() -> Bool
+pub fn Precision::equal(Self, Self) -> Bool
+pub fn Precision::fixed_fraction(Int32) -> FractionPrecision? raise @JniRuntime.JniError
+pub fn Precision::fixed_fraction_available() -> Bool
+pub fn Precision::fixed_significant_digits(Int32) -> Self? raise @JniRuntime.JniError
+pub fn Precision::fixed_significant_digits_available() -> Bool
+pub fn Precision::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Precision::hash(Self) -> Int32
+pub fn Precision::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaMath.IsBigDecimal] Precision::increment(T) -> Self? raise @JniRuntime.JniError
+pub fn Precision::increment_available() -> Bool
+pub fn Precision::integer() -> FractionPrecision? raise @JniRuntime.JniError
+pub fn Precision::integer_available() -> Bool
+pub fn Precision::max_fraction(Int32) -> FractionPrecision? raise @JniRuntime.JniError
+pub fn Precision::max_fraction_available() -> Bool
+pub fn Precision::max_significant_digits(Int32) -> Self? raise @JniRuntime.JniError
+pub fn Precision::max_significant_digits_available() -> Bool
+pub fn Precision::min_fraction(Int32) -> FractionPrecision? raise @JniRuntime.JniError
+pub fn Precision::min_fraction_available() -> Bool
+pub fn Precision::min_max_fraction(Int32, Int32) -> FractionPrecision? raise @JniRuntime.JniError
+pub fn Precision::min_max_fraction_available() -> Bool
+pub fn Precision::min_max_significant_digits(Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn Precision::min_max_significant_digits_available() -> Bool
+pub fn Precision::min_significant_digits(Int32) -> Self? raise @JniRuntime.JniError
+pub fn Precision::min_significant_digits_available() -> Bool
+pub fn Precision::not_equal(Self, Self) -> Bool
+pub fn Precision::output(Self, &Logger) -> Unit
+pub fn Precision::static_class_name() -> Bytes?
+pub fn Precision::tap(Self, (Self) -> Unit) -> Self
+pub fn Precision::to_repr(Self) -> @debug.Repr
+pub fn Precision::to_string(Self) -> String
+pub fn[T : IsNumberFormatter_TrailingZeroDisplay] Precision::trailing_zero_display(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn Precision::trailing_zero_display_available() -> Bool
+pub fn Precision::unlimited() -> Self? raise @JniRuntime.JniError
+pub fn Precision::unlimited_available() -> Bool
+pub impl Eq for Precision
+pub impl Hash for Precision
+pub impl Show for Precision
+pub impl @debug.Debug for Precision
+pub impl IsPrecision for Precision
+pub impl @JavaLang.IsObject for Precision
+pub impl @JniRuntime.JavaObject for Precision
+
+pub struct Scale(@JniRuntime.JObject)
+pub fn Scale::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Scale::as_object(Self) -> @JavaLang.Object
+pub fn Scale::as_scale(Self) -> Self
+pub fn[T : @JavaMath.IsBigDecimal] Scale::by_big_decimal(T) -> Self? raise @JniRuntime.JniError
+pub fn Scale::by_big_decimal_available() -> Bool
+pub fn Scale::by_double(Double) -> Self? raise @JniRuntime.JniError
+pub fn Scale::by_double_and_power_of_ten(Double, Int32) -> Self? raise @JniRuntime.JniError
+pub fn Scale::by_double_and_power_of_ten_available() -> Bool
+pub fn Scale::by_double_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] Scale::cast(T) -> Self?
+pub fn Scale::equal(Self, Self) -> Bool
+pub fn Scale::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Scale::hash(Self) -> Int32
+pub fn Scale::hash_combine(Self, Hasher) -> Unit
+pub fn Scale::none() -> Self? raise @JniRuntime.JniError
+pub fn Scale::none_available() -> Bool
+pub fn Scale::not_equal(Self, Self) -> Bool
+pub fn Scale::output(Self, &Logger) -> Unit
+pub fn Scale::power_of_ten(Int32) -> Self? raise @JniRuntime.JniError
+pub fn Scale::power_of_ten_available() -> Bool
+pub fn Scale::static_class_name() -> Bytes?
+pub fn Scale::tap(Self, (Self) -> Unit) -> Self
+pub fn Scale::to_repr(Self) -> @debug.Repr
+pub fn Scale::to_string(Self) -> String
+pub impl Eq for Scale
+pub impl Hash for Scale
+pub impl Show for Scale
+pub impl @debug.Debug for Scale
+pub impl IsScale for Scale
+pub impl @JavaLang.IsObject for Scale
+pub impl @JniRuntime.JavaObject for Scale
+
+pub struct ScientificNotation(@JniRuntime.JObject)
+pub fn ScientificNotation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ScientificNotation::as_notation(Self) -> Notation
+pub fn ScientificNotation::as_object(Self) -> @JavaLang.Object
+pub fn ScientificNotation::as_scientific_notation(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ScientificNotation::cast(T) -> Self?
+pub fn ScientificNotation::equal(Self, Self) -> Bool
+pub fn ScientificNotation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ScientificNotation::hash(Self) -> Int32
+pub fn ScientificNotation::hash_combine(Self, Hasher) -> Unit
+pub fn ScientificNotation::not_equal(Self, Self) -> Bool
+pub fn ScientificNotation::output(Self, &Logger) -> Unit
+pub fn ScientificNotation::static_class_name() -> Bytes?
+pub fn ScientificNotation::tap(Self, (Self) -> Unit) -> Self
+pub fn ScientificNotation::to_repr(Self) -> @debug.Repr
+pub fn ScientificNotation::to_string(Self) -> String
+pub fn[T : IsNumberFormatter_SignDisplay] ScientificNotation::with_exponent_sign_display(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn ScientificNotation::with_exponent_sign_display_available() -> Bool
+pub fn ScientificNotation::with_min_exponent_digits(Self, Int32) -> Self? raise @JniRuntime.JniError
+pub fn ScientificNotation::with_min_exponent_digits_available() -> Bool
+pub impl Eq for ScientificNotation
+pub impl Hash for ScientificNotation
+pub impl Show for ScientificNotation
+pub impl @debug.Debug for ScientificNotation
+pub impl IsNotation for ScientificNotation
+pub impl IsScientificNotation for ScientificNotation
+pub impl @JavaLang.IsObject for ScientificNotation
+pub impl @JniRuntime.JavaObject for ScientificNotation
+
+pub struct SimpleNotation(@JniRuntime.JObject)
+pub fn SimpleNotation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SimpleNotation::as_notation(Self) -> Notation
+pub fn SimpleNotation::as_object(Self) -> @JavaLang.Object
+pub fn SimpleNotation::as_simple_notation(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SimpleNotation::cast(T) -> Self?
+pub fn SimpleNotation::equal(Self, Self) -> Bool
+pub fn SimpleNotation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SimpleNotation::hash(Self) -> Int32
+pub fn SimpleNotation::hash_combine(Self, Hasher) -> Unit
+pub fn SimpleNotation::not_equal(Self, Self) -> Bool
+pub fn SimpleNotation::output(Self, &Logger) -> Unit
+pub fn SimpleNotation::static_class_name() -> Bytes?
+pub fn SimpleNotation::tap(Self, (Self) -> Unit) -> Self
+pub fn SimpleNotation::to_repr(Self) -> @debug.Repr
+pub fn SimpleNotation::to_string(Self) -> String
+pub impl Eq for SimpleNotation
+pub impl Hash for SimpleNotation
+pub impl Show for SimpleNotation
+pub impl @debug.Debug for SimpleNotation
+pub impl IsNotation for SimpleNotation
+pub impl IsSimpleNotation for SimpleNotation
+pub impl @JavaLang.IsObject for SimpleNotation
+pub impl @JniRuntime.JavaObject for SimpleNotation
+
+pub struct UnlocalizedNumberFormatter(@JniRuntime.JObject)
+pub fn UnlocalizedNumberFormatter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UnlocalizedNumberFormatter::as_number_formatter_settings(Self) -> NumberFormatterSettings[@JniRuntime.JObject]
+pub fn UnlocalizedNumberFormatter::as_object(Self) -> @JavaLang.Object
+pub fn UnlocalizedNumberFormatter::as_unlocalized_number_formatter(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UnlocalizedNumberFormatter::cast(T) -> Self?
+pub fn[T : IsNumberFormatter_DecimalSeparatorDisplay] UnlocalizedNumberFormatter::decimal(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : @AndroidIcuText.IsDisplayOptions] UnlocalizedNumberFormatter::display_options(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn UnlocalizedNumberFormatter::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UnlocalizedNumberFormatter::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn UnlocalizedNumberFormatter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsNumberFormatter_GroupingStrategy] UnlocalizedNumberFormatter::grouping(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn UnlocalizedNumberFormatter::hash(Self) -> Int32
+pub fn UnlocalizedNumberFormatter::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn UnlocalizedNumberFormatter::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsIntegerWidth] UnlocalizedNumberFormatter::integer_width(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : @AndroidIcuUtil.IsULocale] UnlocalizedNumberFormatter::locale(Self, T) -> LocalizedNumberFormatter? raise @JniRuntime.JniError
+pub fn UnlocalizedNumberFormatter::locale_available() -> Bool
+pub fn[T : @JavaUtil.IsLocale] UnlocalizedNumberFormatter::locale_locale(Self, T) -> LocalizedNumberFormatter? raise @JniRuntime.JniError
+pub fn UnlocalizedNumberFormatter::locale_locale_available() -> Bool
+pub fn UnlocalizedNumberFormatter::not_equal(Self, Self) -> Bool
+pub fn[T : IsNotation] UnlocalizedNumberFormatter::notation(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn UnlocalizedNumberFormatter::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidIcuUtil.IsMeasureUnit] UnlocalizedNumberFormatter::per_unit(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : IsPrecision] UnlocalizedNumberFormatter::precision(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : @JavaMath.IsRoundingMode] UnlocalizedNumberFormatter::rounding_mode(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : IsScale] UnlocalizedNumberFormatter::scale(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : IsNumberFormatter_SignDisplay] UnlocalizedNumberFormatter::sign(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn UnlocalizedNumberFormatter::static_class_name() -> Bytes?
+pub fn[T : @AndroidIcuText.IsDecimalFormatSymbols] UnlocalizedNumberFormatter::symbols(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : @AndroidIcuText.IsNumberingSystem] UnlocalizedNumberFormatter::symbols_numbering_system(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn UnlocalizedNumberFormatter::tap(Self, (Self) -> Unit) -> Self
+pub fn UnlocalizedNumberFormatter::to_repr(Self) -> @debug.Repr
+pub fn UnlocalizedNumberFormatter::to_string(Self) -> String
+pub fn[T : @AndroidIcuUtil.IsMeasureUnit] UnlocalizedNumberFormatter::unit(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : IsNumberFormatter_UnitWidth] UnlocalizedNumberFormatter::unit_width(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn UnlocalizedNumberFormatter::usage(Self, String) -> Self? raise @JniRuntime.JniError
+pub impl Eq for UnlocalizedNumberFormatter
+pub impl Hash for UnlocalizedNumberFormatter
+pub impl Show for UnlocalizedNumberFormatter
+pub impl @debug.Debug for UnlocalizedNumberFormatter
+pub impl IsNumberFormatterSettings for UnlocalizedNumberFormatter
+pub impl IsUnlocalizedNumberFormatter for UnlocalizedNumberFormatter
+pub impl @JavaLang.IsObject for UnlocalizedNumberFormatter
+pub impl @JniRuntime.JavaObject for UnlocalizedNumberFormatter
+
+pub struct UnlocalizedNumberRangeFormatter(@JniRuntime.JObject)
+pub fn UnlocalizedNumberRangeFormatter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UnlocalizedNumberRangeFormatter::as_number_range_formatter_settings(Self) -> NumberRangeFormatterSettings[@JniRuntime.JObject]
+pub fn UnlocalizedNumberRangeFormatter::as_object(Self) -> @JavaLang.Object
+pub fn UnlocalizedNumberRangeFormatter::as_unlocalized_number_range_formatter(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UnlocalizedNumberRangeFormatter::cast(T) -> Self?
+pub fn[T : IsNumberRangeFormatter_RangeCollapse] UnlocalizedNumberRangeFormatter::collapse(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn UnlocalizedNumberRangeFormatter::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UnlocalizedNumberRangeFormatter::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn UnlocalizedNumberRangeFormatter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UnlocalizedNumberRangeFormatter::hash(Self) -> Int32
+pub fn UnlocalizedNumberRangeFormatter::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn UnlocalizedNumberRangeFormatter::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsNumberRangeFormatter_RangeIdentityFallback] UnlocalizedNumberRangeFormatter::identity_fallback(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : @AndroidIcuUtil.IsULocale] UnlocalizedNumberRangeFormatter::locale(Self, T) -> LocalizedNumberRangeFormatter? raise @JniRuntime.JniError
+pub fn UnlocalizedNumberRangeFormatter::locale_available() -> Bool
+pub fn[T : @JavaUtil.IsLocale] UnlocalizedNumberRangeFormatter::locale_locale(Self, T) -> LocalizedNumberRangeFormatter? raise @JniRuntime.JniError
+pub fn UnlocalizedNumberRangeFormatter::locale_locale_available() -> Bool
+pub fn UnlocalizedNumberRangeFormatter::not_equal(Self, Self) -> Bool
+pub fn[T : IsUnlocalizedNumberFormatter] UnlocalizedNumberRangeFormatter::number_formatter_both(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : IsUnlocalizedNumberFormatter] UnlocalizedNumberRangeFormatter::number_formatter_first(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn[T : IsUnlocalizedNumberFormatter] UnlocalizedNumberRangeFormatter::number_formatter_second(Self, T) -> Self? raise @JniRuntime.JniError
+pub fn UnlocalizedNumberRangeFormatter::output(Self, &Logger) -> Unit
+pub fn UnlocalizedNumberRangeFormatter::static_class_name() -> Bytes?
+pub fn UnlocalizedNumberRangeFormatter::tap(Self, (Self) -> Unit) -> Self
+pub fn UnlocalizedNumberRangeFormatter::to_repr(Self) -> @debug.Repr
+pub fn UnlocalizedNumberRangeFormatter::to_string(Self) -> String
+pub impl Eq for UnlocalizedNumberRangeFormatter
+pub impl Hash for UnlocalizedNumberRangeFormatter
+pub impl Show for UnlocalizedNumberRangeFormatter
+pub impl @debug.Debug for UnlocalizedNumberRangeFormatter
+pub impl IsNumberRangeFormatterSettings for UnlocalizedNumberRangeFormatter
+pub impl IsUnlocalizedNumberRangeFormatter for UnlocalizedNumberRangeFormatter
+pub impl @JavaLang.IsObject for UnlocalizedNumberRangeFormatter
+pub impl @JniRuntime.JavaObject for UnlocalizedNumberRangeFormatter
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCompactNotation {
+  fn as_compact_notation(Self) -> CompactNotation
+}
+
+pub(open) trait IsCurrencyPrecision {
+  fn as_currency_precision(Self) -> CurrencyPrecision
+}
+
+pub(open) trait IsFormattedNumber {
+  fn as_formatted_number(Self) -> FormattedNumber
+}
+
+pub(open) trait IsFormattedNumberRange {
+  fn as_formatted_number_range(Self) -> FormattedNumberRange
+}
+
+pub(open) trait IsFractionPrecision {
+  fn as_fraction_precision(Self) -> FractionPrecision
+}
+
+pub(open) trait IsIntegerWidth {
+  fn as_integer_width(Self) -> IntegerWidth
+}
+
+pub(open) trait IsLocalizedNumberFormatter {
+  fn as_localized_number_formatter(Self) -> LocalizedNumberFormatter
+}
+
+pub(open) trait IsLocalizedNumberRangeFormatter {
+  fn as_localized_number_range_formatter(Self) -> LocalizedNumberRangeFormatter
+}
+
+pub(open) trait IsNotation {
+  fn as_notation(Self) -> Notation
+}
+
+pub(open) trait IsNumberFormatter {
+  fn as_number_formatter(Self) -> NumberFormatter
+}
+
+pub(open) trait IsNumberFormatterSettings {
+  fn as_number_formatter_settings(Self) -> NumberFormatterSettings[@JniRuntime.JObject]
+}
+
+pub(open) trait IsNumberFormatter_DecimalSeparatorDisplay {
+  fn as_number_formatter_decimal_separator_display(Self) -> NumberFormatter_DecimalSeparatorDisplay
+}
+
+pub(open) trait IsNumberFormatter_GroupingStrategy {
+  fn as_number_formatter_grouping_strategy(Self) -> NumberFormatter_GroupingStrategy
+}
+
+pub(open) trait IsNumberFormatter_RoundingPriority {
+  fn as_number_formatter_rounding_priority(Self) -> NumberFormatter_RoundingPriority
+}
+
+pub(open) trait IsNumberFormatter_SignDisplay {
+  fn as_number_formatter_sign_display(Self) -> NumberFormatter_SignDisplay
+}
+
+pub(open) trait IsNumberFormatter_TrailingZeroDisplay {
+  fn as_number_formatter_trailing_zero_display(Self) -> NumberFormatter_TrailingZeroDisplay
+}
+
+pub(open) trait IsNumberFormatter_UnitWidth {
+  fn as_number_formatter_unit_width(Self) -> NumberFormatter_UnitWidth
+}
+
+pub(open) trait IsNumberRangeFormatter {
+  fn as_number_range_formatter(Self) -> NumberRangeFormatter
+}
+
+pub(open) trait IsNumberRangeFormatterSettings {
+  fn as_number_range_formatter_settings(Self) -> NumberRangeFormatterSettings[@JniRuntime.JObject]
+}
+
+pub(open) trait IsNumberRangeFormatter_RangeCollapse {
+  fn as_number_range_formatter_range_collapse(Self) -> NumberRangeFormatter_RangeCollapse
+}
+
+pub(open) trait IsNumberRangeFormatter_RangeIdentityFallback {
+  fn as_number_range_formatter_range_identity_fallback(Self) -> NumberRangeFormatter_RangeIdentityFallback
+}
+
+pub(open) trait IsNumberRangeFormatter_RangeIdentityResult {
+  fn as_number_range_formatter_range_identity_result(Self) -> NumberRangeFormatter_RangeIdentityResult
+}
+
+pub(open) trait IsPrecision {
+  fn as_precision(Self) -> Precision
+}
+
+pub(open) trait IsScale {
+  fn as_scale(Self) -> Scale
+}
+
+pub(open) trait IsScientificNotation {
+  fn as_scientific_notation(Self) -> ScientificNotation
+}
+
+pub(open) trait IsSimpleNotation {
+  fn as_simple_notation(Self) -> SimpleNotation
+}
+
+pub(open) trait IsUnlocalizedNumberFormatter {
+  fn as_unlocalized_number_formatter(Self) -> UnlocalizedNumberFormatter
+}
+
+pub(open) trait IsUnlocalizedNumberRangeFormatter {
+  fn as_unlocalized_number_range_formatter(Self) -> UnlocalizedNumberRangeFormatter
+}

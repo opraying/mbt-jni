@@ -1,0 +1,1337 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidViewAnimation"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidAnimation",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/AndroidView",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const Animation_ABSOLUTE : Int32 = 0
+
+pub const Animation_INFINITE : Int32 = -1
+
+pub const Animation_RELATIVE_TO_PARENT : Int32 = 2
+
+pub const Animation_RELATIVE_TO_SELF : Int32 = 1
+
+pub const Animation_RESTART : Int32 = 1
+
+pub const Animation_REVERSE : Int32 = 2
+
+pub const Animation_START_ON_FIRST_FRAME : Int32 = -1
+
+pub const Animation_ZORDER_BOTTOM : Int32 = -1
+
+pub const Animation_ZORDER_NORMAL : Int32 = 0
+
+pub const Animation_ZORDER_TOP : Int32 = 1
+
+pub const GridLayoutAnimationController_DIRECTION_BOTTOM_TO_TOP : Int32 = 2
+
+pub const GridLayoutAnimationController_DIRECTION_HORIZONTAL_MASK : Int32 = 1
+
+pub const GridLayoutAnimationController_DIRECTION_LEFT_TO_RIGHT : Int32 = 0
+
+pub const GridLayoutAnimationController_DIRECTION_RIGHT_TO_LEFT : Int32 = 1
+
+pub const GridLayoutAnimationController_DIRECTION_TOP_TO_BOTTOM : Int32 = 0
+
+pub const GridLayoutAnimationController_DIRECTION_VERTICAL_MASK : Int32 = 2
+
+pub const GridLayoutAnimationController_PRIORITY_COLUMN : Int32 = 1
+
+pub const GridLayoutAnimationController_PRIORITY_NONE : Int32 = 0
+
+pub const GridLayoutAnimationController_PRIORITY_ROW : Int32 = 2
+
+pub const LayoutAnimationController_ORDER_NORMAL : Int32 = 0
+
+pub const LayoutAnimationController_ORDER_RANDOM : Int32 = 2
+
+pub const LayoutAnimationController_ORDER_REVERSE : Int32 = 1
+
+pub const Transformation_TYPE_ALPHA : Int32 = 1
+
+pub const Transformation_TYPE_BOTH : Int32 = 3
+
+pub const Transformation_TYPE_IDENTITY : Int32 = 0
+
+pub const Transformation_TYPE_MATRIX : Int32 = 2
+
+// Errors
+
+// Types and methods
+pub struct AccelerateDecelerateInterpolator(@JniRuntime.JObject)
+pub fn AccelerateDecelerateInterpolator::as_accelerate_decelerate_interpolator(Self) -> Self
+pub fn AccelerateDecelerateInterpolator::as_base_interpolator(Self) -> BaseInterpolator
+pub fn AccelerateDecelerateInterpolator::as_interpolator(Self) -> Interpolator
+pub fn AccelerateDecelerateInterpolator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccelerateDecelerateInterpolator::as_object(Self) -> @JavaLang.Object
+pub fn AccelerateDecelerateInterpolator::as_time_interpolator(Self) -> @AndroidAnimation.TimeInterpolator
+pub fn[T : @JniRuntime.JavaObject] AccelerateDecelerateInterpolator::cast(T) -> Self?
+pub fn AccelerateDecelerateInterpolator::equal(Self, Self) -> Bool
+pub fn AccelerateDecelerateInterpolator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccelerateDecelerateInterpolator::get_interpolation(Self, Float) -> Float
+pub fn AccelerateDecelerateInterpolator::hash(Self) -> Int32
+pub fn AccelerateDecelerateInterpolator::hash_combine(Self, Hasher) -> Unit
+pub fn AccelerateDecelerateInterpolator::new() -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AccelerateDecelerateInterpolator::new_context_attribute_set(T0, T1) -> Self
+pub fn AccelerateDecelerateInterpolator::not_equal(Self, Self) -> Bool
+pub fn AccelerateDecelerateInterpolator::output(Self, &Logger) -> Unit
+pub fn AccelerateDecelerateInterpolator::static_class_name() -> Bytes?
+pub fn AccelerateDecelerateInterpolator::tap(Self, (Self) -> Unit) -> Self
+pub fn AccelerateDecelerateInterpolator::to_repr(Self) -> @debug.Repr
+pub fn AccelerateDecelerateInterpolator::to_string(Self) -> String
+pub impl Eq for AccelerateDecelerateInterpolator
+pub impl Hash for AccelerateDecelerateInterpolator
+pub impl Show for AccelerateDecelerateInterpolator
+pub impl @debug.Debug for AccelerateDecelerateInterpolator
+pub impl @AndroidAnimation.IsTimeInterpolator for AccelerateDecelerateInterpolator
+pub impl IsAccelerateDecelerateInterpolator for AccelerateDecelerateInterpolator
+pub impl IsBaseInterpolator for AccelerateDecelerateInterpolator
+pub impl IsInterpolator for AccelerateDecelerateInterpolator
+pub impl @JavaLang.IsObject for AccelerateDecelerateInterpolator
+pub impl @JniRuntime.JavaObject for AccelerateDecelerateInterpolator
+
+pub struct AccelerateInterpolator(@JniRuntime.JObject)
+pub fn AccelerateInterpolator::as_accelerate_interpolator(Self) -> Self
+pub fn AccelerateInterpolator::as_base_interpolator(Self) -> BaseInterpolator
+pub fn AccelerateInterpolator::as_interpolator(Self) -> Interpolator
+pub fn AccelerateInterpolator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AccelerateInterpolator::as_object(Self) -> @JavaLang.Object
+pub fn AccelerateInterpolator::as_time_interpolator(Self) -> @AndroidAnimation.TimeInterpolator
+pub fn[T : @JniRuntime.JavaObject] AccelerateInterpolator::cast(T) -> Self?
+pub fn AccelerateInterpolator::equal(Self, Self) -> Bool
+pub fn AccelerateInterpolator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AccelerateInterpolator::get_interpolation(Self, Float) -> Float
+pub fn AccelerateInterpolator::hash(Self) -> Int32
+pub fn AccelerateInterpolator::hash_combine(Self, Hasher) -> Unit
+pub fn AccelerateInterpolator::new() -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AccelerateInterpolator::new_context_attribute_set(T0, T1) -> Self
+pub fn AccelerateInterpolator::new_float(Float) -> Self
+pub fn AccelerateInterpolator::not_equal(Self, Self) -> Bool
+pub fn AccelerateInterpolator::output(Self, &Logger) -> Unit
+pub fn AccelerateInterpolator::static_class_name() -> Bytes?
+pub fn AccelerateInterpolator::tap(Self, (Self) -> Unit) -> Self
+pub fn AccelerateInterpolator::to_repr(Self) -> @debug.Repr
+pub fn AccelerateInterpolator::to_string(Self) -> String
+pub impl Eq for AccelerateInterpolator
+pub impl Hash for AccelerateInterpolator
+pub impl Show for AccelerateInterpolator
+pub impl @debug.Debug for AccelerateInterpolator
+pub impl @AndroidAnimation.IsTimeInterpolator for AccelerateInterpolator
+pub impl IsAccelerateInterpolator for AccelerateInterpolator
+pub impl IsBaseInterpolator for AccelerateInterpolator
+pub impl IsInterpolator for AccelerateInterpolator
+pub impl @JavaLang.IsObject for AccelerateInterpolator
+pub impl @JniRuntime.JavaObject for AccelerateInterpolator
+
+pub struct AlphaAnimation(@JniRuntime.JObject)
+pub fn[T : IsTransformation] AlphaAnimation::apply_transformation(Self, Float, T) -> Unit
+pub fn AlphaAnimation::as_alpha_animation(Self) -> Self
+pub fn AlphaAnimation::as_animation(Self) -> Animation
+pub fn AlphaAnimation::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn AlphaAnimation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AlphaAnimation::as_object(Self) -> @JavaLang.Object
+pub fn AlphaAnimation::backdrop_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AlphaAnimation::background_color(Self) -> Int32
+pub fn AlphaAnimation::cancel(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] AlphaAnimation::cast(T) -> Self?
+pub fn AlphaAnimation::clone(Self) -> Animation? raise @JniRuntime.JniError
+pub fn AlphaAnimation::compute_duration_hint(Self) -> Int64
+pub fn AlphaAnimation::detach_wallpaper(Self) -> Bool
+pub fn AlphaAnimation::duration(Self) -> Int64
+pub fn AlphaAnimation::ensure_interpolator(Self) -> Unit
+pub fn AlphaAnimation::equal(Self, Self) -> Bool
+pub fn AlphaAnimation::fill_after(Self) -> Bool
+pub fn AlphaAnimation::fill_before(Self) -> Bool
+pub fn AlphaAnimation::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn AlphaAnimation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsTransformation] AlphaAnimation::get_transformation(Self, Int64, T) -> Bool
+pub fn[T : IsTransformation] AlphaAnimation::get_transformation_float(Self, Int64, T, Float) -> Bool
+pub fn AlphaAnimation::has_ended(Self) -> Bool
+pub fn AlphaAnimation::has_started(Self) -> Bool
+pub fn AlphaAnimation::hash(Self) -> Int32
+pub fn AlphaAnimation::hash_combine(Self, Hasher) -> Unit
+pub fn AlphaAnimation::initialize(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn AlphaAnimation::interpolator(Self) -> Interpolator?
+pub fn AlphaAnimation::is_fill_enabled(Self) -> Bool
+pub fn AlphaAnimation::is_initialized(Self) -> Bool
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AlphaAnimation::new(T0, T1) -> Self
+pub fn AlphaAnimation::new_float_float(Float, Float) -> Self
+pub fn AlphaAnimation::not_equal(Self, Self) -> Bool
+pub fn AlphaAnimation::output(Self, &Logger) -> Unit
+pub fn AlphaAnimation::repeat_count(Self) -> Int32
+pub fn AlphaAnimation::repeat_mode(Self) -> Int32
+pub fn AlphaAnimation::reset(Self) -> Unit
+pub fn AlphaAnimation::resolve_size(Self, Int32, Float, Int32, Int32) -> Float
+pub fn AlphaAnimation::restrict_duration(Self, Int64) -> Unit
+pub fn AlphaAnimation::scale_current_duration(Self, Float) -> Unit
+pub fn AlphaAnimation::scale_factor(Self) -> Float
+pub fn[T : IsAnimation_AnimationListener] AlphaAnimation::set_animation_listener(Self, T) -> Unit
+pub fn AlphaAnimation::set_backdrop_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn AlphaAnimation::set_background_color(Self, Int32) -> Unit
+pub fn AlphaAnimation::set_detach_wallpaper(Self, Bool) -> Unit
+pub fn AlphaAnimation::set_duration(Self, Int64) -> Unit
+pub fn AlphaAnimation::set_fill_after(Self, Bool) -> Unit
+pub fn AlphaAnimation::set_fill_before(Self, Bool) -> Unit
+pub fn AlphaAnimation::set_fill_enabled(Self, Bool) -> Unit
+pub fn[T : IsInterpolator] AlphaAnimation::set_interpolator(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsContext] AlphaAnimation::set_interpolator_context_int(Self, T, Int32) -> Unit
+pub fn AlphaAnimation::set_repeat_count(Self, Int32) -> Unit
+pub fn AlphaAnimation::set_repeat_mode(Self, Int32) -> Unit
+pub fn AlphaAnimation::set_show_backdrop(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn AlphaAnimation::set_start_offset(Self, Int64) -> Unit
+pub fn AlphaAnimation::set_start_time(Self, Int64) -> Unit
+pub fn AlphaAnimation::set_z_adjustment(Self, Int32) -> Unit
+pub fn AlphaAnimation::show_backdrop(Self) -> Bool raise @JniRuntime.JniError
+pub fn AlphaAnimation::start(Self) -> Unit
+pub fn AlphaAnimation::start_now(Self) -> Unit
+pub fn AlphaAnimation::start_offset(Self) -> Int64
+pub fn AlphaAnimation::start_time(Self) -> Int64
+pub fn AlphaAnimation::static_class_name() -> Bytes?
+pub fn AlphaAnimation::tap(Self, (Self) -> Unit) -> Self
+pub fn AlphaAnimation::to_repr(Self) -> @debug.Repr
+pub fn AlphaAnimation::to_string(Self) -> String
+pub fn AlphaAnimation::will_change_bounds(Self) -> Bool
+pub fn AlphaAnimation::will_change_transformation_matrix(Self) -> Bool
+pub fn AlphaAnimation::z_adjustment(Self) -> Int32
+pub impl Eq for AlphaAnimation
+pub impl Hash for AlphaAnimation
+pub impl Show for AlphaAnimation
+pub impl @debug.Debug for AlphaAnimation
+pub impl IsAlphaAnimation for AlphaAnimation
+pub impl IsAnimation for AlphaAnimation
+pub impl @JavaLang.IsCloneable for AlphaAnimation
+pub impl @JavaLang.IsObject for AlphaAnimation
+pub impl @JniRuntime.JavaObject for AlphaAnimation
+
+pub struct Animation(@JniRuntime.JObject)
+pub fn[T : IsTransformation] Animation::apply_transformation(Self, Float, T) -> Unit
+pub fn Animation::as_animation(Self) -> Self
+pub fn Animation::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn Animation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Animation::as_object(Self) -> @JavaLang.Object
+pub fn Animation::backdrop_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Animation::backdrop_color_available() -> Bool
+pub fn Animation::background_color(Self) -> Int32
+pub fn Animation::cancel(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] Animation::cast(T) -> Self?
+pub fn Animation::clone(Self) -> Self? raise @JniRuntime.JniError
+pub fn Animation::compute_duration_hint(Self) -> Int64
+pub fn Animation::detach_wallpaper(Self) -> Bool
+pub fn Animation::duration(Self) -> Int64
+pub fn Animation::ensure_interpolator(Self) -> Unit
+pub fn Animation::equal(Self, Self) -> Bool
+pub fn Animation::fill_after(Self) -> Bool
+pub fn Animation::fill_before(Self) -> Bool
+pub fn Animation::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn Animation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsTransformation] Animation::get_transformation(Self, Int64, T) -> Bool
+pub fn[T : IsTransformation] Animation::get_transformation_float(Self, Int64, T, Float) -> Bool
+pub fn Animation::has_ended(Self) -> Bool
+pub fn Animation::has_started(Self) -> Bool
+pub fn Animation::hash(Self) -> Int32
+pub fn Animation::hash_combine(Self, Hasher) -> Unit
+pub fn Animation::initialize(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn Animation::interpolator(Self) -> Interpolator?
+pub fn Animation::is_fill_enabled(Self) -> Bool
+pub fn Animation::is_initialized(Self) -> Bool
+pub fn Animation::new() -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] Animation::new_context_attribute_set(T0, T1) -> Self
+pub fn Animation::not_equal(Self, Self) -> Bool
+pub fn Animation::output(Self, &Logger) -> Unit
+pub fn Animation::repeat_count(Self) -> Int32
+pub fn Animation::repeat_mode(Self) -> Int32
+pub fn Animation::reset(Self) -> Unit
+pub fn Animation::resolve_size(Self, Int32, Float, Int32, Int32) -> Float
+pub fn Animation::restrict_duration(Self, Int64) -> Unit
+pub fn Animation::scale_current_duration(Self, Float) -> Unit
+pub fn Animation::scale_factor(Self) -> Float
+pub fn[T : IsAnimation_AnimationListener] Animation::set_animation_listener(Self, T) -> Unit
+pub fn Animation::set_backdrop_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn Animation::set_backdrop_color_available() -> Bool
+pub fn Animation::set_background_color(Self, Int32) -> Unit
+pub fn Animation::set_detach_wallpaper(Self, Bool) -> Unit
+pub fn Animation::set_duration(Self, Int64) -> Unit
+pub fn Animation::set_fill_after(Self, Bool) -> Unit
+pub fn Animation::set_fill_before(Self, Bool) -> Unit
+pub fn Animation::set_fill_enabled(Self, Bool) -> Unit
+pub fn[T : IsInterpolator] Animation::set_interpolator(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsContext] Animation::set_interpolator_context_int(Self, T, Int32) -> Unit
+pub fn Animation::set_repeat_count(Self, Int32) -> Unit
+pub fn Animation::set_repeat_mode(Self, Int32) -> Unit
+pub fn Animation::set_show_backdrop(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn Animation::set_show_backdrop_available() -> Bool
+pub fn Animation::set_start_offset(Self, Int64) -> Unit
+pub fn Animation::set_start_time(Self, Int64) -> Unit
+pub fn Animation::set_z_adjustment(Self, Int32) -> Unit
+pub fn Animation::show_backdrop(Self) -> Bool raise @JniRuntime.JniError
+pub fn Animation::show_backdrop_available() -> Bool
+pub fn Animation::start(Self) -> Unit
+pub fn Animation::start_now(Self) -> Unit
+pub fn Animation::start_offset(Self) -> Int64
+pub fn Animation::start_time(Self) -> Int64
+pub fn Animation::static_class_name() -> Bytes?
+pub fn Animation::tap(Self, (Self) -> Unit) -> Self
+pub fn Animation::to_repr(Self) -> @debug.Repr
+pub fn Animation::to_string(Self) -> String
+pub fn Animation::will_change_bounds(Self) -> Bool
+pub fn Animation::will_change_transformation_matrix(Self) -> Bool
+pub fn Animation::z_adjustment(Self) -> Int32
+pub impl Eq for Animation
+pub impl Hash for Animation
+pub impl Show for Animation
+pub impl @debug.Debug for Animation
+pub impl IsAnimation for Animation
+pub impl @JavaLang.IsCloneable for Animation
+pub impl @JavaLang.IsObject for Animation
+pub impl @JniRuntime.JavaObject for Animation
+
+pub struct AnimationSet(@JniRuntime.JObject)
+pub fn[T : IsAnimation] AnimationSet::add_animation(Self, T) -> Unit
+pub fn AnimationSet::animations(Self) -> @JavaUtil.List[Animation]?
+pub fn[T : IsTransformation] AnimationSet::apply_transformation(Self, Float, T) -> Unit
+pub fn AnimationSet::as_animation(Self) -> Animation
+pub fn AnimationSet::as_animation_set(Self) -> Self
+pub fn AnimationSet::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn AnimationSet::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AnimationSet::as_object(Self) -> @JavaLang.Object
+pub fn AnimationSet::backdrop_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AnimationSet::background_color(Self) -> Int32
+pub fn AnimationSet::cancel(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] AnimationSet::cast(T) -> Self?
+pub fn AnimationSet::clone(Self) -> Self? raise @JniRuntime.JniError
+pub fn AnimationSet::compute_duration_hint(Self) -> Int64
+pub fn AnimationSet::detach_wallpaper(Self) -> Bool
+pub fn AnimationSet::duration(Self) -> Int64
+pub fn AnimationSet::ensure_interpolator(Self) -> Unit
+pub fn AnimationSet::equal(Self, Self) -> Bool
+pub fn AnimationSet::fill_after(Self) -> Bool
+pub fn AnimationSet::fill_before(Self) -> Bool
+pub fn AnimationSet::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn AnimationSet::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsTransformation] AnimationSet::get_transformation(Self, Int64, T) -> Bool
+pub fn[T : IsTransformation] AnimationSet::get_transformation_float(Self, Int64, T, Float) -> Bool
+pub fn AnimationSet::has_ended(Self) -> Bool
+pub fn AnimationSet::has_started(Self) -> Bool
+pub fn AnimationSet::hash(Self) -> Int32
+pub fn AnimationSet::hash_combine(Self, Hasher) -> Unit
+pub fn AnimationSet::initialize(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn AnimationSet::interpolator(Self) -> Interpolator?
+pub fn AnimationSet::is_fill_enabled(Self) -> Bool
+pub fn AnimationSet::is_initialized(Self) -> Bool
+pub fn AnimationSet::new(Bool) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AnimationSet::new_context_attribute_set(T0, T1) -> Self
+pub fn AnimationSet::not_equal(Self, Self) -> Bool
+pub fn AnimationSet::output(Self, &Logger) -> Unit
+pub fn AnimationSet::repeat_count(Self) -> Int32
+pub fn AnimationSet::repeat_mode(Self) -> Int32
+pub fn AnimationSet::reset(Self) -> Unit
+pub fn AnimationSet::resolve_size(Self, Int32, Float, Int32, Int32) -> Float
+pub fn AnimationSet::restrict_duration(Self, Int64) -> Unit
+pub fn AnimationSet::scale_current_duration(Self, Float) -> Unit
+pub fn AnimationSet::scale_factor(Self) -> Float
+pub fn[T : IsAnimation_AnimationListener] AnimationSet::set_animation_listener(Self, T) -> Unit
+pub fn AnimationSet::set_backdrop_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn AnimationSet::set_background_color(Self, Int32) -> Unit
+pub fn AnimationSet::set_detach_wallpaper(Self, Bool) -> Unit
+pub fn AnimationSet::set_duration(Self, Int64) -> Unit
+pub fn AnimationSet::set_fill_after(Self, Bool) -> Unit
+pub fn AnimationSet::set_fill_before(Self, Bool) -> Unit
+pub fn AnimationSet::set_fill_enabled(Self, Bool) -> Unit
+pub fn[T : IsInterpolator] AnimationSet::set_interpolator(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsContext] AnimationSet::set_interpolator_context_int(Self, T, Int32) -> Unit
+pub fn AnimationSet::set_repeat_count(Self, Int32) -> Unit
+pub fn AnimationSet::set_repeat_mode(Self, Int32) -> Unit
+pub fn AnimationSet::set_show_backdrop(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn AnimationSet::set_start_offset(Self, Int64) -> Unit
+pub fn AnimationSet::set_start_time(Self, Int64) -> Unit
+pub fn AnimationSet::set_z_adjustment(Self, Int32) -> Unit
+pub fn AnimationSet::show_backdrop(Self) -> Bool raise @JniRuntime.JniError
+pub fn AnimationSet::start(Self) -> Unit
+pub fn AnimationSet::start_now(Self) -> Unit
+pub fn AnimationSet::start_offset(Self) -> Int64
+pub fn AnimationSet::start_time(Self) -> Int64
+pub fn AnimationSet::static_class_name() -> Bytes?
+pub fn AnimationSet::tap(Self, (Self) -> Unit) -> Self
+pub fn AnimationSet::to_repr(Self) -> @debug.Repr
+pub fn AnimationSet::to_string(Self) -> String
+pub fn AnimationSet::will_change_bounds(Self) -> Bool
+pub fn AnimationSet::will_change_transformation_matrix(Self) -> Bool
+pub fn AnimationSet::z_adjustment(Self) -> Int32
+pub impl Eq for AnimationSet
+pub impl Hash for AnimationSet
+pub impl Show for AnimationSet
+pub impl @debug.Debug for AnimationSet
+pub impl IsAnimation for AnimationSet
+pub impl IsAnimationSet for AnimationSet
+pub impl @JavaLang.IsCloneable for AnimationSet
+pub impl @JavaLang.IsObject for AnimationSet
+pub impl @JniRuntime.JavaObject for AnimationSet
+
+pub struct AnimationUtils(@JniRuntime.JObject)
+pub fn AnimationUtils::as_animation_utils(Self) -> Self
+pub fn AnimationUtils::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AnimationUtils::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AnimationUtils::cast(T) -> Self?
+pub fn AnimationUtils::current_animation_time_millis() -> Int64
+pub fn AnimationUtils::equal(Self, Self) -> Bool
+pub fn AnimationUtils::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AnimationUtils::hash(Self) -> Int32
+pub fn AnimationUtils::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidContent.IsContext] AnimationUtils::load_animation(T, Int32) -> Animation?
+pub fn[T : @AndroidContent.IsContext] AnimationUtils::load_interpolator(T, Int32) -> Interpolator?
+pub fn[T : @AndroidContent.IsContext] AnimationUtils::load_layout_animation(T, Int32) -> LayoutAnimationController?
+pub fn[T : @AndroidContent.IsContext] AnimationUtils::make_in_animation(T, Bool) -> Animation?
+pub fn[T : @AndroidContent.IsContext] AnimationUtils::make_in_child_bottom_animation(T) -> Animation?
+pub fn[T : @AndroidContent.IsContext] AnimationUtils::make_out_animation(T, Bool) -> Animation?
+pub fn AnimationUtils::new() -> Self
+pub fn AnimationUtils::not_equal(Self, Self) -> Bool
+pub fn AnimationUtils::output(Self, &Logger) -> Unit
+pub fn AnimationUtils::static_class_name() -> Bytes?
+pub fn AnimationUtils::tap(Self, (Self) -> Unit) -> Self
+pub fn AnimationUtils::to_repr(Self) -> @debug.Repr
+pub fn AnimationUtils::to_string(Self) -> String
+pub impl Eq for AnimationUtils
+pub impl Hash for AnimationUtils
+pub impl Show for AnimationUtils
+pub impl @debug.Debug for AnimationUtils
+pub impl IsAnimationUtils for AnimationUtils
+pub impl @JavaLang.IsObject for AnimationUtils
+pub impl @JniRuntime.JavaObject for AnimationUtils
+
+pub struct Animation_AnimationListener(@JniRuntime.JObject)
+pub fn Animation_AnimationListener::as_animation_animation_listener(Self) -> Self
+pub fn Animation_AnimationListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Animation_AnimationListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Animation_AnimationListener::cast(T) -> Self?
+pub fn Animation_AnimationListener::equal(Self, Self) -> Bool
+pub fn Animation_AnimationListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Animation_AnimationListener::hash(Self) -> Int32
+pub fn Animation_AnimationListener::hash_combine(Self, Hasher) -> Unit
+pub fn Animation_AnimationListener::not_equal(Self, Self) -> Bool
+pub fn[T : IsAnimation] Animation_AnimationListener::on_animation_end(Self, T) -> Unit
+pub fn[T : IsAnimation] Animation_AnimationListener::on_animation_repeat(Self, T) -> Unit
+pub fn[T : IsAnimation] Animation_AnimationListener::on_animation_start(Self, T) -> Unit
+pub fn Animation_AnimationListener::output(Self, &Logger) -> Unit
+pub fn Animation_AnimationListener::static_class_name() -> Bytes?
+pub fn Animation_AnimationListener::tap(Self, (Self) -> Unit) -> Self
+pub fn Animation_AnimationListener::to_repr(Self) -> @debug.Repr
+pub fn Animation_AnimationListener::to_string(Self) -> String
+pub impl Eq for Animation_AnimationListener
+pub impl Hash for Animation_AnimationListener
+pub impl Show for Animation_AnimationListener
+pub impl @debug.Debug for Animation_AnimationListener
+pub impl IsAnimation_AnimationListener for Animation_AnimationListener
+pub impl @JavaLang.IsObject for Animation_AnimationListener
+pub impl @JniRuntime.JavaObject for Animation_AnimationListener
+
+pub struct Animation_Description(@JniRuntime.JObject)
+pub fn Animation_Description::as_animation_description(Self) -> Self
+pub fn Animation_Description::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Animation_Description::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Animation_Description::cast(T) -> Self?
+pub fn Animation_Description::equal(Self, Self) -> Bool
+pub fn Animation_Description::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Animation_Description::get_type(Self) -> Int32
+pub fn Animation_Description::get_value(Self) -> Float
+pub fn Animation_Description::hash(Self) -> Int32
+pub fn Animation_Description::hash_combine(Self, Hasher) -> Unit
+pub fn Animation_Description::new() -> Self
+pub fn Animation_Description::not_equal(Self, Self) -> Bool
+pub fn Animation_Description::output(Self, &Logger) -> Unit
+pub fn Animation_Description::set_type(Self, Int32) -> Unit
+pub fn Animation_Description::set_value(Self, Float) -> Unit
+pub fn Animation_Description::static_class_name() -> Bytes?
+pub fn Animation_Description::tap(Self, (Self) -> Unit) -> Self
+pub fn Animation_Description::to_repr(Self) -> @debug.Repr
+pub fn Animation_Description::to_string(Self) -> String
+pub impl Eq for Animation_Description
+pub impl Hash for Animation_Description
+pub impl Show for Animation_Description
+pub impl @debug.Debug for Animation_Description
+pub impl IsAnimation_Description for Animation_Description
+pub impl @JavaLang.IsObject for Animation_Description
+pub impl @JniRuntime.JavaObject for Animation_Description
+
+pub struct AnticipateInterpolator(@JniRuntime.JObject)
+pub fn AnticipateInterpolator::as_anticipate_interpolator(Self) -> Self
+pub fn AnticipateInterpolator::as_base_interpolator(Self) -> BaseInterpolator
+pub fn AnticipateInterpolator::as_interpolator(Self) -> Interpolator
+pub fn AnticipateInterpolator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AnticipateInterpolator::as_object(Self) -> @JavaLang.Object
+pub fn AnticipateInterpolator::as_time_interpolator(Self) -> @AndroidAnimation.TimeInterpolator
+pub fn[T : @JniRuntime.JavaObject] AnticipateInterpolator::cast(T) -> Self?
+pub fn AnticipateInterpolator::equal(Self, Self) -> Bool
+pub fn AnticipateInterpolator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AnticipateInterpolator::get_interpolation(Self, Float) -> Float
+pub fn AnticipateInterpolator::hash(Self) -> Int32
+pub fn AnticipateInterpolator::hash_combine(Self, Hasher) -> Unit
+pub fn AnticipateInterpolator::new() -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AnticipateInterpolator::new_context_attribute_set(T0, T1) -> Self
+pub fn AnticipateInterpolator::new_float(Float) -> Self
+pub fn AnticipateInterpolator::not_equal(Self, Self) -> Bool
+pub fn AnticipateInterpolator::output(Self, &Logger) -> Unit
+pub fn AnticipateInterpolator::static_class_name() -> Bytes?
+pub fn AnticipateInterpolator::tap(Self, (Self) -> Unit) -> Self
+pub fn AnticipateInterpolator::to_repr(Self) -> @debug.Repr
+pub fn AnticipateInterpolator::to_string(Self) -> String
+pub impl Eq for AnticipateInterpolator
+pub impl Hash for AnticipateInterpolator
+pub impl Show for AnticipateInterpolator
+pub impl @debug.Debug for AnticipateInterpolator
+pub impl @AndroidAnimation.IsTimeInterpolator for AnticipateInterpolator
+pub impl IsAnticipateInterpolator for AnticipateInterpolator
+pub impl IsBaseInterpolator for AnticipateInterpolator
+pub impl IsInterpolator for AnticipateInterpolator
+pub impl @JavaLang.IsObject for AnticipateInterpolator
+pub impl @JniRuntime.JavaObject for AnticipateInterpolator
+
+pub struct AnticipateOvershootInterpolator(@JniRuntime.JObject)
+pub fn AnticipateOvershootInterpolator::as_anticipate_overshoot_interpolator(Self) -> Self
+pub fn AnticipateOvershootInterpolator::as_base_interpolator(Self) -> BaseInterpolator
+pub fn AnticipateOvershootInterpolator::as_interpolator(Self) -> Interpolator
+pub fn AnticipateOvershootInterpolator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AnticipateOvershootInterpolator::as_object(Self) -> @JavaLang.Object
+pub fn AnticipateOvershootInterpolator::as_time_interpolator(Self) -> @AndroidAnimation.TimeInterpolator
+pub fn[T : @JniRuntime.JavaObject] AnticipateOvershootInterpolator::cast(T) -> Self?
+pub fn AnticipateOvershootInterpolator::equal(Self, Self) -> Bool
+pub fn AnticipateOvershootInterpolator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AnticipateOvershootInterpolator::get_interpolation(Self, Float) -> Float
+pub fn AnticipateOvershootInterpolator::hash(Self) -> Int32
+pub fn AnticipateOvershootInterpolator::hash_combine(Self, Hasher) -> Unit
+pub fn AnticipateOvershootInterpolator::new() -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] AnticipateOvershootInterpolator::new_context_attribute_set(T0, T1) -> Self
+pub fn AnticipateOvershootInterpolator::new_float(Float) -> Self
+pub fn AnticipateOvershootInterpolator::new_float_float(Float, Float) -> Self
+pub fn AnticipateOvershootInterpolator::not_equal(Self, Self) -> Bool
+pub fn AnticipateOvershootInterpolator::output(Self, &Logger) -> Unit
+pub fn AnticipateOvershootInterpolator::static_class_name() -> Bytes?
+pub fn AnticipateOvershootInterpolator::tap(Self, (Self) -> Unit) -> Self
+pub fn AnticipateOvershootInterpolator::to_repr(Self) -> @debug.Repr
+pub fn AnticipateOvershootInterpolator::to_string(Self) -> String
+pub impl Eq for AnticipateOvershootInterpolator
+pub impl Hash for AnticipateOvershootInterpolator
+pub impl Show for AnticipateOvershootInterpolator
+pub impl @debug.Debug for AnticipateOvershootInterpolator
+pub impl @AndroidAnimation.IsTimeInterpolator for AnticipateOvershootInterpolator
+pub impl IsAnticipateOvershootInterpolator for AnticipateOvershootInterpolator
+pub impl IsBaseInterpolator for AnticipateOvershootInterpolator
+pub impl IsInterpolator for AnticipateOvershootInterpolator
+pub impl @JavaLang.IsObject for AnticipateOvershootInterpolator
+pub impl @JniRuntime.JavaObject for AnticipateOvershootInterpolator
+
+pub struct BaseInterpolator(@JniRuntime.JObject)
+pub fn BaseInterpolator::as_base_interpolator(Self) -> Self
+pub fn BaseInterpolator::as_interpolator(Self) -> Interpolator
+pub fn BaseInterpolator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BaseInterpolator::as_object(Self) -> @JavaLang.Object
+pub fn BaseInterpolator::as_time_interpolator(Self) -> @AndroidAnimation.TimeInterpolator
+pub fn[T : @JniRuntime.JavaObject] BaseInterpolator::cast(T) -> Self?
+pub fn BaseInterpolator::equal(Self, Self) -> Bool
+pub fn BaseInterpolator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BaseInterpolator::get_interpolation(Self, Float) -> Float
+pub fn BaseInterpolator::hash(Self) -> Int32
+pub fn BaseInterpolator::hash_combine(Self, Hasher) -> Unit
+pub fn BaseInterpolator::new() -> Self
+pub fn BaseInterpolator::not_equal(Self, Self) -> Bool
+pub fn BaseInterpolator::output(Self, &Logger) -> Unit
+pub fn BaseInterpolator::static_class_name() -> Bytes?
+pub fn BaseInterpolator::tap(Self, (Self) -> Unit) -> Self
+pub fn BaseInterpolator::to_repr(Self) -> @debug.Repr
+pub fn BaseInterpolator::to_string(Self) -> String
+pub impl Eq for BaseInterpolator
+pub impl Hash for BaseInterpolator
+pub impl Show for BaseInterpolator
+pub impl @debug.Debug for BaseInterpolator
+pub impl @AndroidAnimation.IsTimeInterpolator for BaseInterpolator
+pub impl IsBaseInterpolator for BaseInterpolator
+pub impl IsInterpolator for BaseInterpolator
+pub impl @JavaLang.IsObject for BaseInterpolator
+pub impl @JniRuntime.JavaObject for BaseInterpolator
+
+pub struct BounceInterpolator(@JniRuntime.JObject)
+pub fn BounceInterpolator::as_base_interpolator(Self) -> BaseInterpolator
+pub fn BounceInterpolator::as_bounce_interpolator(Self) -> Self
+pub fn BounceInterpolator::as_interpolator(Self) -> Interpolator
+pub fn BounceInterpolator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BounceInterpolator::as_object(Self) -> @JavaLang.Object
+pub fn BounceInterpolator::as_time_interpolator(Self) -> @AndroidAnimation.TimeInterpolator
+pub fn[T : @JniRuntime.JavaObject] BounceInterpolator::cast(T) -> Self?
+pub fn BounceInterpolator::equal(Self, Self) -> Bool
+pub fn BounceInterpolator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BounceInterpolator::get_interpolation(Self, Float) -> Float
+pub fn BounceInterpolator::hash(Self) -> Int32
+pub fn BounceInterpolator::hash_combine(Self, Hasher) -> Unit
+pub fn BounceInterpolator::new() -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] BounceInterpolator::new_context_attribute_set(T0, T1) -> Self
+pub fn BounceInterpolator::not_equal(Self, Self) -> Bool
+pub fn BounceInterpolator::output(Self, &Logger) -> Unit
+pub fn BounceInterpolator::static_class_name() -> Bytes?
+pub fn BounceInterpolator::tap(Self, (Self) -> Unit) -> Self
+pub fn BounceInterpolator::to_repr(Self) -> @debug.Repr
+pub fn BounceInterpolator::to_string(Self) -> String
+pub impl Eq for BounceInterpolator
+pub impl Hash for BounceInterpolator
+pub impl Show for BounceInterpolator
+pub impl @debug.Debug for BounceInterpolator
+pub impl @AndroidAnimation.IsTimeInterpolator for BounceInterpolator
+pub impl IsBaseInterpolator for BounceInterpolator
+pub impl IsBounceInterpolator for BounceInterpolator
+pub impl IsInterpolator for BounceInterpolator
+pub impl @JavaLang.IsObject for BounceInterpolator
+pub impl @JniRuntime.JavaObject for BounceInterpolator
+
+pub struct CycleInterpolator(@JniRuntime.JObject)
+pub fn CycleInterpolator::as_base_interpolator(Self) -> BaseInterpolator
+pub fn CycleInterpolator::as_cycle_interpolator(Self) -> Self
+pub fn CycleInterpolator::as_interpolator(Self) -> Interpolator
+pub fn CycleInterpolator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CycleInterpolator::as_object(Self) -> @JavaLang.Object
+pub fn CycleInterpolator::as_time_interpolator(Self) -> @AndroidAnimation.TimeInterpolator
+pub fn[T : @JniRuntime.JavaObject] CycleInterpolator::cast(T) -> Self?
+pub fn CycleInterpolator::equal(Self, Self) -> Bool
+pub fn CycleInterpolator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CycleInterpolator::get_interpolation(Self, Float) -> Float
+pub fn CycleInterpolator::hash(Self) -> Int32
+pub fn CycleInterpolator::hash_combine(Self, Hasher) -> Unit
+pub fn CycleInterpolator::new(Float) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] CycleInterpolator::new_context_attribute_set(T0, T1) -> Self
+pub fn CycleInterpolator::not_equal(Self, Self) -> Bool
+pub fn CycleInterpolator::output(Self, &Logger) -> Unit
+pub fn CycleInterpolator::static_class_name() -> Bytes?
+pub fn CycleInterpolator::tap(Self, (Self) -> Unit) -> Self
+pub fn CycleInterpolator::to_repr(Self) -> @debug.Repr
+pub fn CycleInterpolator::to_string(Self) -> String
+pub impl Eq for CycleInterpolator
+pub impl Hash for CycleInterpolator
+pub impl Show for CycleInterpolator
+pub impl @debug.Debug for CycleInterpolator
+pub impl @AndroidAnimation.IsTimeInterpolator for CycleInterpolator
+pub impl IsBaseInterpolator for CycleInterpolator
+pub impl IsCycleInterpolator for CycleInterpolator
+pub impl IsInterpolator for CycleInterpolator
+pub impl @JavaLang.IsObject for CycleInterpolator
+pub impl @JniRuntime.JavaObject for CycleInterpolator
+
+pub struct DecelerateInterpolator(@JniRuntime.JObject)
+pub fn DecelerateInterpolator::as_base_interpolator(Self) -> BaseInterpolator
+pub fn DecelerateInterpolator::as_decelerate_interpolator(Self) -> Self
+pub fn DecelerateInterpolator::as_interpolator(Self) -> Interpolator
+pub fn DecelerateInterpolator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DecelerateInterpolator::as_object(Self) -> @JavaLang.Object
+pub fn DecelerateInterpolator::as_time_interpolator(Self) -> @AndroidAnimation.TimeInterpolator
+pub fn[T : @JniRuntime.JavaObject] DecelerateInterpolator::cast(T) -> Self?
+pub fn DecelerateInterpolator::equal(Self, Self) -> Bool
+pub fn DecelerateInterpolator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DecelerateInterpolator::get_interpolation(Self, Float) -> Float
+pub fn DecelerateInterpolator::hash(Self) -> Int32
+pub fn DecelerateInterpolator::hash_combine(Self, Hasher) -> Unit
+pub fn DecelerateInterpolator::new() -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] DecelerateInterpolator::new_context_attribute_set(T0, T1) -> Self
+pub fn DecelerateInterpolator::new_float(Float) -> Self
+pub fn DecelerateInterpolator::not_equal(Self, Self) -> Bool
+pub fn DecelerateInterpolator::output(Self, &Logger) -> Unit
+pub fn DecelerateInterpolator::static_class_name() -> Bytes?
+pub fn DecelerateInterpolator::tap(Self, (Self) -> Unit) -> Self
+pub fn DecelerateInterpolator::to_repr(Self) -> @debug.Repr
+pub fn DecelerateInterpolator::to_string(Self) -> String
+pub impl Eq for DecelerateInterpolator
+pub impl Hash for DecelerateInterpolator
+pub impl Show for DecelerateInterpolator
+pub impl @debug.Debug for DecelerateInterpolator
+pub impl @AndroidAnimation.IsTimeInterpolator for DecelerateInterpolator
+pub impl IsBaseInterpolator for DecelerateInterpolator
+pub impl IsDecelerateInterpolator for DecelerateInterpolator
+pub impl IsInterpolator for DecelerateInterpolator
+pub impl @JavaLang.IsObject for DecelerateInterpolator
+pub impl @JniRuntime.JavaObject for DecelerateInterpolator
+
+pub struct GridLayoutAnimationController(@JniRuntime.JObject)
+pub fn GridLayoutAnimationController::animation(Self) -> Animation?
+pub fn GridLayoutAnimationController::as_grid_layout_animation_controller(Self) -> Self
+pub fn GridLayoutAnimationController::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GridLayoutAnimationController::as_layout_animation_controller(Self) -> LayoutAnimationController
+pub fn GridLayoutAnimationController::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] GridLayoutAnimationController::cast(T) -> Self?
+pub fn GridLayoutAnimationController::column_delay(Self) -> Float
+pub fn GridLayoutAnimationController::delay(Self) -> Float
+pub fn GridLayoutAnimationController::direction(Self) -> Int32
+pub fn GridLayoutAnimationController::direction_priority(Self) -> Int32
+pub fn GridLayoutAnimationController::equal(Self, Self) -> Bool
+pub fn GridLayoutAnimationController::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidView.IsView] GridLayoutAnimationController::get_animation_for_view(Self, T) -> Animation?
+pub fn[T : @AndroidView.IsView] GridLayoutAnimationController::get_delay_for_view(Self, T) -> Int64
+pub fn[T : IsLayoutAnimationController_AnimationParameters] GridLayoutAnimationController::get_transformed_index(Self, T) -> Int32
+pub fn GridLayoutAnimationController::hash(Self) -> Int32
+pub fn GridLayoutAnimationController::hash_combine(Self, Hasher) -> Unit
+pub fn GridLayoutAnimationController::interpolator(Self) -> Interpolator?
+pub fn GridLayoutAnimationController::is_done(Self) -> Bool
+pub fn[T : IsAnimation] GridLayoutAnimationController::new(T) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] GridLayoutAnimationController::new_context_attribute_set(T0, T1) -> Self
+pub fn[T : IsAnimation] GridLayoutAnimationController::new_float_float(T, Float, Float) -> Self
+pub fn GridLayoutAnimationController::not_equal(Self, Self) -> Bool
+pub fn GridLayoutAnimationController::order(Self) -> Int32
+pub fn GridLayoutAnimationController::output(Self, &Logger) -> Unit
+pub fn GridLayoutAnimationController::row_delay(Self) -> Float
+pub fn[T : IsAnimation] GridLayoutAnimationController::set_animation(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsContext] GridLayoutAnimationController::set_animation_context_int(Self, T, Int32) -> Unit
+pub fn GridLayoutAnimationController::set_column_delay(Self, Float) -> Unit
+pub fn GridLayoutAnimationController::set_delay(Self, Float) -> Unit
+pub fn GridLayoutAnimationController::set_direction(Self, Int32) -> Unit
+pub fn GridLayoutAnimationController::set_direction_priority(Self, Int32) -> Unit
+pub fn[T : IsInterpolator] GridLayoutAnimationController::set_interpolator(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsContext] GridLayoutAnimationController::set_interpolator_context_int(Self, T, Int32) -> Unit
+pub fn GridLayoutAnimationController::set_order(Self, Int32) -> Unit
+pub fn GridLayoutAnimationController::set_row_delay(Self, Float) -> Unit
+pub fn GridLayoutAnimationController::start(Self) -> Unit
+pub fn GridLayoutAnimationController::static_class_name() -> Bytes?
+pub fn GridLayoutAnimationController::tap(Self, (Self) -> Unit) -> Self
+pub fn GridLayoutAnimationController::to_repr(Self) -> @debug.Repr
+pub fn GridLayoutAnimationController::to_string(Self) -> String
+pub fn GridLayoutAnimationController::will_overlap(Self) -> Bool
+pub impl Eq for GridLayoutAnimationController
+pub impl Hash for GridLayoutAnimationController
+pub impl Show for GridLayoutAnimationController
+pub impl @debug.Debug for GridLayoutAnimationController
+pub impl IsGridLayoutAnimationController for GridLayoutAnimationController
+pub impl IsLayoutAnimationController for GridLayoutAnimationController
+pub impl @JavaLang.IsObject for GridLayoutAnimationController
+pub impl @JniRuntime.JavaObject for GridLayoutAnimationController
+
+pub struct GridLayoutAnimationController_AnimationParameters(@JniRuntime.JObject)
+pub fn GridLayoutAnimationController_AnimationParameters::as_grid_layout_animation_controller_animation_parameters(Self) -> Self
+pub fn GridLayoutAnimationController_AnimationParameters::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GridLayoutAnimationController_AnimationParameters::as_layout_animation_controller_animation_parameters(Self) -> LayoutAnimationController_AnimationParameters
+pub fn GridLayoutAnimationController_AnimationParameters::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] GridLayoutAnimationController_AnimationParameters::cast(T) -> Self?
+pub fn GridLayoutAnimationController_AnimationParameters::equal(Self, Self) -> Bool
+pub fn GridLayoutAnimationController_AnimationParameters::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GridLayoutAnimationController_AnimationParameters::get_column(Self) -> Int32
+pub fn GridLayoutAnimationController_AnimationParameters::get_columns_count(Self) -> Int32
+pub fn GridLayoutAnimationController_AnimationParameters::get_row(Self) -> Int32
+pub fn GridLayoutAnimationController_AnimationParameters::get_rows_count(Self) -> Int32
+pub fn GridLayoutAnimationController_AnimationParameters::hash(Self) -> Int32
+pub fn GridLayoutAnimationController_AnimationParameters::hash_combine(Self, Hasher) -> Unit
+pub fn GridLayoutAnimationController_AnimationParameters::new() -> Self
+pub fn GridLayoutAnimationController_AnimationParameters::not_equal(Self, Self) -> Bool
+pub fn GridLayoutAnimationController_AnimationParameters::output(Self, &Logger) -> Unit
+pub fn GridLayoutAnimationController_AnimationParameters::set_column(Self, Int32) -> Unit
+pub fn GridLayoutAnimationController_AnimationParameters::set_columns_count(Self, Int32) -> Unit
+pub fn GridLayoutAnimationController_AnimationParameters::set_row(Self, Int32) -> Unit
+pub fn GridLayoutAnimationController_AnimationParameters::set_rows_count(Self, Int32) -> Unit
+pub fn GridLayoutAnimationController_AnimationParameters::static_class_name() -> Bytes?
+pub fn GridLayoutAnimationController_AnimationParameters::tap(Self, (Self) -> Unit) -> Self
+pub fn GridLayoutAnimationController_AnimationParameters::to_repr(Self) -> @debug.Repr
+pub fn GridLayoutAnimationController_AnimationParameters::to_string(Self) -> String
+pub impl Eq for GridLayoutAnimationController_AnimationParameters
+pub impl Hash for GridLayoutAnimationController_AnimationParameters
+pub impl Show for GridLayoutAnimationController_AnimationParameters
+pub impl @debug.Debug for GridLayoutAnimationController_AnimationParameters
+pub impl IsGridLayoutAnimationController_AnimationParameters for GridLayoutAnimationController_AnimationParameters
+pub impl IsLayoutAnimationController_AnimationParameters for GridLayoutAnimationController_AnimationParameters
+pub impl @JavaLang.IsObject for GridLayoutAnimationController_AnimationParameters
+pub impl @JniRuntime.JavaObject for GridLayoutAnimationController_AnimationParameters
+
+pub struct Interpolator(@JniRuntime.JObject)
+pub fn Interpolator::as_interpolator(Self) -> Self
+pub fn Interpolator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Interpolator::as_object(Self) -> @JavaLang.Object
+pub fn Interpolator::as_time_interpolator(Self) -> @AndroidAnimation.TimeInterpolator
+pub fn[T : @JniRuntime.JavaObject] Interpolator::cast(T) -> Self?
+pub fn Interpolator::equal(Self, Self) -> Bool
+pub fn Interpolator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Interpolator::get_interpolation(Self, Float) -> Float
+pub fn Interpolator::hash(Self) -> Int32
+pub fn Interpolator::hash_combine(Self, Hasher) -> Unit
+pub fn Interpolator::implement((Float) -> Float raise?) -> Self raise @JniRuntime.JniError
+pub fn Interpolator::not_equal(Self, Self) -> Bool
+pub fn Interpolator::output(Self, &Logger) -> Unit
+pub fn Interpolator::static_class_name() -> Bytes?
+pub fn Interpolator::tap(Self, (Self) -> Unit) -> Self
+pub fn Interpolator::to_repr(Self) -> @debug.Repr
+pub fn Interpolator::to_string(Self) -> String
+pub impl Eq for Interpolator
+pub impl Hash for Interpolator
+pub impl Show for Interpolator
+pub impl @debug.Debug for Interpolator
+pub impl @AndroidAnimation.IsTimeInterpolator for Interpolator
+pub impl IsInterpolator for Interpolator
+pub impl @JavaLang.IsObject for Interpolator
+pub impl @JniRuntime.JavaObject for Interpolator
+
+pub struct LayoutAnimationController(@JniRuntime.JObject)
+pub fn LayoutAnimationController::animation(Self) -> Animation?
+pub fn LayoutAnimationController::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LayoutAnimationController::as_layout_animation_controller(Self) -> Self
+pub fn LayoutAnimationController::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LayoutAnimationController::cast(T) -> Self?
+pub fn LayoutAnimationController::delay(Self) -> Float
+pub fn LayoutAnimationController::equal(Self, Self) -> Bool
+pub fn LayoutAnimationController::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidView.IsView] LayoutAnimationController::get_animation_for_view(Self, T) -> Animation?
+pub fn[T : @AndroidView.IsView] LayoutAnimationController::get_delay_for_view(Self, T) -> Int64
+pub fn LayoutAnimationController::get_m_animation(Self) -> Animation?
+pub fn LayoutAnimationController::get_m_interpolator(Self) -> Interpolator?
+pub fn LayoutAnimationController::get_m_randomizer(Self) -> @JavaUtil.Random?
+pub fn[T : IsLayoutAnimationController_AnimationParameters] LayoutAnimationController::get_transformed_index(Self, T) -> Int32
+pub fn LayoutAnimationController::hash(Self) -> Int32
+pub fn LayoutAnimationController::hash_combine(Self, Hasher) -> Unit
+pub fn LayoutAnimationController::interpolator(Self) -> Interpolator?
+pub fn LayoutAnimationController::is_done(Self) -> Bool
+pub fn[T : IsAnimation] LayoutAnimationController::new(T) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] LayoutAnimationController::new_context_attribute_set(T0, T1) -> Self
+pub fn[T : IsAnimation] LayoutAnimationController::new_float(T, Float) -> Self
+pub fn LayoutAnimationController::not_equal(Self, Self) -> Bool
+pub fn LayoutAnimationController::order(Self) -> Int32
+pub fn LayoutAnimationController::output(Self, &Logger) -> Unit
+pub fn[T : IsAnimation] LayoutAnimationController::set_animation(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsContext] LayoutAnimationController::set_animation_context_int(Self, T, Int32) -> Unit
+pub fn LayoutAnimationController::set_delay(Self, Float) -> Unit
+pub fn[T : IsInterpolator] LayoutAnimationController::set_interpolator(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsContext] LayoutAnimationController::set_interpolator_context_int(Self, T, Int32) -> Unit
+pub fn LayoutAnimationController::set_m_animation(Self, Animation) -> Unit
+pub fn LayoutAnimationController::set_m_interpolator(Self, Interpolator) -> Unit
+pub fn LayoutAnimationController::set_m_randomizer(Self, @JavaUtil.Random) -> Unit
+pub fn LayoutAnimationController::set_order(Self, Int32) -> Unit
+pub fn LayoutAnimationController::start(Self) -> Unit
+pub fn LayoutAnimationController::static_class_name() -> Bytes?
+pub fn LayoutAnimationController::tap(Self, (Self) -> Unit) -> Self
+pub fn LayoutAnimationController::to_repr(Self) -> @debug.Repr
+pub fn LayoutAnimationController::to_string(Self) -> String
+pub fn LayoutAnimationController::will_overlap(Self) -> Bool
+pub impl Eq for LayoutAnimationController
+pub impl Hash for LayoutAnimationController
+pub impl Show for LayoutAnimationController
+pub impl @debug.Debug for LayoutAnimationController
+pub impl IsLayoutAnimationController for LayoutAnimationController
+pub impl @JavaLang.IsObject for LayoutAnimationController
+pub impl @JniRuntime.JavaObject for LayoutAnimationController
+
+pub struct LayoutAnimationController_AnimationParameters(@JniRuntime.JObject)
+pub fn LayoutAnimationController_AnimationParameters::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LayoutAnimationController_AnimationParameters::as_layout_animation_controller_animation_parameters(Self) -> Self
+pub fn LayoutAnimationController_AnimationParameters::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LayoutAnimationController_AnimationParameters::cast(T) -> Self?
+pub fn LayoutAnimationController_AnimationParameters::equal(Self, Self) -> Bool
+pub fn LayoutAnimationController_AnimationParameters::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LayoutAnimationController_AnimationParameters::get_count(Self) -> Int32
+pub fn LayoutAnimationController_AnimationParameters::get_index(Self) -> Int32
+pub fn LayoutAnimationController_AnimationParameters::hash(Self) -> Int32
+pub fn LayoutAnimationController_AnimationParameters::hash_combine(Self, Hasher) -> Unit
+pub fn LayoutAnimationController_AnimationParameters::new() -> Self
+pub fn LayoutAnimationController_AnimationParameters::not_equal(Self, Self) -> Bool
+pub fn LayoutAnimationController_AnimationParameters::output(Self, &Logger) -> Unit
+pub fn LayoutAnimationController_AnimationParameters::set_count(Self, Int32) -> Unit
+pub fn LayoutAnimationController_AnimationParameters::set_index(Self, Int32) -> Unit
+pub fn LayoutAnimationController_AnimationParameters::static_class_name() -> Bytes?
+pub fn LayoutAnimationController_AnimationParameters::tap(Self, (Self) -> Unit) -> Self
+pub fn LayoutAnimationController_AnimationParameters::to_repr(Self) -> @debug.Repr
+pub fn LayoutAnimationController_AnimationParameters::to_string(Self) -> String
+pub impl Eq for LayoutAnimationController_AnimationParameters
+pub impl Hash for LayoutAnimationController_AnimationParameters
+pub impl Show for LayoutAnimationController_AnimationParameters
+pub impl @debug.Debug for LayoutAnimationController_AnimationParameters
+pub impl IsLayoutAnimationController_AnimationParameters for LayoutAnimationController_AnimationParameters
+pub impl @JavaLang.IsObject for LayoutAnimationController_AnimationParameters
+pub impl @JniRuntime.JavaObject for LayoutAnimationController_AnimationParameters
+
+pub struct LinearInterpolator(@JniRuntime.JObject)
+pub fn LinearInterpolator::as_base_interpolator(Self) -> BaseInterpolator
+pub fn LinearInterpolator::as_interpolator(Self) -> Interpolator
+pub fn LinearInterpolator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LinearInterpolator::as_linear_interpolator(Self) -> Self
+pub fn LinearInterpolator::as_object(Self) -> @JavaLang.Object
+pub fn LinearInterpolator::as_time_interpolator(Self) -> @AndroidAnimation.TimeInterpolator
+pub fn[T : @JniRuntime.JavaObject] LinearInterpolator::cast(T) -> Self?
+pub fn LinearInterpolator::equal(Self, Self) -> Bool
+pub fn LinearInterpolator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LinearInterpolator::get_interpolation(Self, Float) -> Float
+pub fn LinearInterpolator::hash(Self) -> Int32
+pub fn LinearInterpolator::hash_combine(Self, Hasher) -> Unit
+pub fn LinearInterpolator::new() -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] LinearInterpolator::new_context_attribute_set(T0, T1) -> Self
+pub fn LinearInterpolator::not_equal(Self, Self) -> Bool
+pub fn LinearInterpolator::output(Self, &Logger) -> Unit
+pub fn LinearInterpolator::static_class_name() -> Bytes?
+pub fn LinearInterpolator::tap(Self, (Self) -> Unit) -> Self
+pub fn LinearInterpolator::to_repr(Self) -> @debug.Repr
+pub fn LinearInterpolator::to_string(Self) -> String
+pub impl Eq for LinearInterpolator
+pub impl Hash for LinearInterpolator
+pub impl Show for LinearInterpolator
+pub impl @debug.Debug for LinearInterpolator
+pub impl @AndroidAnimation.IsTimeInterpolator for LinearInterpolator
+pub impl IsBaseInterpolator for LinearInterpolator
+pub impl IsInterpolator for LinearInterpolator
+pub impl IsLinearInterpolator for LinearInterpolator
+pub impl @JavaLang.IsObject for LinearInterpolator
+pub impl @JniRuntime.JavaObject for LinearInterpolator
+
+pub struct OvershootInterpolator(@JniRuntime.JObject)
+pub fn OvershootInterpolator::as_base_interpolator(Self) -> BaseInterpolator
+pub fn OvershootInterpolator::as_interpolator(Self) -> Interpolator
+pub fn OvershootInterpolator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OvershootInterpolator::as_object(Self) -> @JavaLang.Object
+pub fn OvershootInterpolator::as_overshoot_interpolator(Self) -> Self
+pub fn OvershootInterpolator::as_time_interpolator(Self) -> @AndroidAnimation.TimeInterpolator
+pub fn[T : @JniRuntime.JavaObject] OvershootInterpolator::cast(T) -> Self?
+pub fn OvershootInterpolator::equal(Self, Self) -> Bool
+pub fn OvershootInterpolator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OvershootInterpolator::get_interpolation(Self, Float) -> Float
+pub fn OvershootInterpolator::hash(Self) -> Int32
+pub fn OvershootInterpolator::hash_combine(Self, Hasher) -> Unit
+pub fn OvershootInterpolator::new() -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] OvershootInterpolator::new_context_attribute_set(T0, T1) -> Self
+pub fn OvershootInterpolator::new_float(Float) -> Self
+pub fn OvershootInterpolator::not_equal(Self, Self) -> Bool
+pub fn OvershootInterpolator::output(Self, &Logger) -> Unit
+pub fn OvershootInterpolator::static_class_name() -> Bytes?
+pub fn OvershootInterpolator::tap(Self, (Self) -> Unit) -> Self
+pub fn OvershootInterpolator::to_repr(Self) -> @debug.Repr
+pub fn OvershootInterpolator::to_string(Self) -> String
+pub impl Eq for OvershootInterpolator
+pub impl Hash for OvershootInterpolator
+pub impl Show for OvershootInterpolator
+pub impl @debug.Debug for OvershootInterpolator
+pub impl @AndroidAnimation.IsTimeInterpolator for OvershootInterpolator
+pub impl IsBaseInterpolator for OvershootInterpolator
+pub impl IsInterpolator for OvershootInterpolator
+pub impl IsOvershootInterpolator for OvershootInterpolator
+pub impl @JavaLang.IsObject for OvershootInterpolator
+pub impl @JniRuntime.JavaObject for OvershootInterpolator
+
+pub struct PathInterpolator(@JniRuntime.JObject)
+pub fn PathInterpolator::as_base_interpolator(Self) -> BaseInterpolator
+pub fn PathInterpolator::as_interpolator(Self) -> Interpolator
+pub fn PathInterpolator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PathInterpolator::as_object(Self) -> @JavaLang.Object
+pub fn PathInterpolator::as_path_interpolator(Self) -> Self
+pub fn PathInterpolator::as_time_interpolator(Self) -> @AndroidAnimation.TimeInterpolator
+pub fn[T : @JniRuntime.JavaObject] PathInterpolator::cast(T) -> Self?
+pub fn PathInterpolator::equal(Self, Self) -> Bool
+pub fn PathInterpolator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PathInterpolator::get_interpolation(Self, Float) -> Float
+pub fn PathInterpolator::hash(Self) -> Int32
+pub fn PathInterpolator::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidGraphics.IsPath] PathInterpolator::new(T) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] PathInterpolator::new_context_attribute_set(T0, T1) -> Self
+pub fn PathInterpolator::new_float_float(Float, Float) -> Self
+pub fn PathInterpolator::new_float_float_float_float(Float, Float, Float, Float) -> Self
+pub fn PathInterpolator::not_equal(Self, Self) -> Bool
+pub fn PathInterpolator::output(Self, &Logger) -> Unit
+pub fn PathInterpolator::static_class_name() -> Bytes?
+pub fn PathInterpolator::tap(Self, (Self) -> Unit) -> Self
+pub fn PathInterpolator::to_repr(Self) -> @debug.Repr
+pub fn PathInterpolator::to_string(Self) -> String
+pub impl Eq for PathInterpolator
+pub impl Hash for PathInterpolator
+pub impl Show for PathInterpolator
+pub impl @debug.Debug for PathInterpolator
+pub impl @AndroidAnimation.IsTimeInterpolator for PathInterpolator
+pub impl IsBaseInterpolator for PathInterpolator
+pub impl IsInterpolator for PathInterpolator
+pub impl IsPathInterpolator for PathInterpolator
+pub impl @JavaLang.IsObject for PathInterpolator
+pub impl @JniRuntime.JavaObject for PathInterpolator
+
+pub struct RotateAnimation(@JniRuntime.JObject)
+pub fn[T : IsTransformation] RotateAnimation::apply_transformation(Self, Float, T) -> Unit
+pub fn RotateAnimation::as_animation(Self) -> Animation
+pub fn RotateAnimation::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn RotateAnimation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RotateAnimation::as_object(Self) -> @JavaLang.Object
+pub fn RotateAnimation::as_rotate_animation(Self) -> Self
+pub fn RotateAnimation::backdrop_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn RotateAnimation::background_color(Self) -> Int32
+pub fn RotateAnimation::cancel(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] RotateAnimation::cast(T) -> Self?
+pub fn RotateAnimation::clone(Self) -> Animation? raise @JniRuntime.JniError
+pub fn RotateAnimation::compute_duration_hint(Self) -> Int64
+pub fn RotateAnimation::detach_wallpaper(Self) -> Bool
+pub fn RotateAnimation::duration(Self) -> Int64
+pub fn RotateAnimation::ensure_interpolator(Self) -> Unit
+pub fn RotateAnimation::equal(Self, Self) -> Bool
+pub fn RotateAnimation::fill_after(Self) -> Bool
+pub fn RotateAnimation::fill_before(Self) -> Bool
+pub fn RotateAnimation::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn RotateAnimation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsTransformation] RotateAnimation::get_transformation(Self, Int64, T) -> Bool
+pub fn[T : IsTransformation] RotateAnimation::get_transformation_float(Self, Int64, T, Float) -> Bool
+pub fn RotateAnimation::has_ended(Self) -> Bool
+pub fn RotateAnimation::has_started(Self) -> Bool
+pub fn RotateAnimation::hash(Self) -> Int32
+pub fn RotateAnimation::hash_combine(Self, Hasher) -> Unit
+pub fn RotateAnimation::initialize(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn RotateAnimation::interpolator(Self) -> Interpolator?
+pub fn RotateAnimation::is_fill_enabled(Self) -> Bool
+pub fn RotateAnimation::is_initialized(Self) -> Bool
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] RotateAnimation::new(T0, T1) -> Self
+pub fn RotateAnimation::new_float_float(Float, Float) -> Self
+pub fn RotateAnimation::new_float_float_float_float(Float, Float, Float, Float) -> Self
+pub fn RotateAnimation::new_float_float_int_float_int_float(Float, Float, Int32, Float, Int32, Float) -> Self
+pub fn RotateAnimation::not_equal(Self, Self) -> Bool
+pub fn RotateAnimation::output(Self, &Logger) -> Unit
+pub fn RotateAnimation::repeat_count(Self) -> Int32
+pub fn RotateAnimation::repeat_mode(Self) -> Int32
+pub fn RotateAnimation::reset(Self) -> Unit
+pub fn RotateAnimation::resolve_size(Self, Int32, Float, Int32, Int32) -> Float
+pub fn RotateAnimation::restrict_duration(Self, Int64) -> Unit
+pub fn RotateAnimation::scale_current_duration(Self, Float) -> Unit
+pub fn RotateAnimation::scale_factor(Self) -> Float
+pub fn[T : IsAnimation_AnimationListener] RotateAnimation::set_animation_listener(Self, T) -> Unit
+pub fn RotateAnimation::set_backdrop_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn RotateAnimation::set_background_color(Self, Int32) -> Unit
+pub fn RotateAnimation::set_detach_wallpaper(Self, Bool) -> Unit
+pub fn RotateAnimation::set_duration(Self, Int64) -> Unit
+pub fn RotateAnimation::set_fill_after(Self, Bool) -> Unit
+pub fn RotateAnimation::set_fill_before(Self, Bool) -> Unit
+pub fn RotateAnimation::set_fill_enabled(Self, Bool) -> Unit
+pub fn[T : IsInterpolator] RotateAnimation::set_interpolator(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsContext] RotateAnimation::set_interpolator_context_int(Self, T, Int32) -> Unit
+pub fn RotateAnimation::set_repeat_count(Self, Int32) -> Unit
+pub fn RotateAnimation::set_repeat_mode(Self, Int32) -> Unit
+pub fn RotateAnimation::set_show_backdrop(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn RotateAnimation::set_start_offset(Self, Int64) -> Unit
+pub fn RotateAnimation::set_start_time(Self, Int64) -> Unit
+pub fn RotateAnimation::set_z_adjustment(Self, Int32) -> Unit
+pub fn RotateAnimation::show_backdrop(Self) -> Bool raise @JniRuntime.JniError
+pub fn RotateAnimation::start(Self) -> Unit
+pub fn RotateAnimation::start_now(Self) -> Unit
+pub fn RotateAnimation::start_offset(Self) -> Int64
+pub fn RotateAnimation::start_time(Self) -> Int64
+pub fn RotateAnimation::static_class_name() -> Bytes?
+pub fn RotateAnimation::tap(Self, (Self) -> Unit) -> Self
+pub fn RotateAnimation::to_repr(Self) -> @debug.Repr
+pub fn RotateAnimation::to_string(Self) -> String
+pub fn RotateAnimation::will_change_bounds(Self) -> Bool
+pub fn RotateAnimation::will_change_transformation_matrix(Self) -> Bool
+pub fn RotateAnimation::z_adjustment(Self) -> Int32
+pub impl Eq for RotateAnimation
+pub impl Hash for RotateAnimation
+pub impl Show for RotateAnimation
+pub impl @debug.Debug for RotateAnimation
+pub impl IsAnimation for RotateAnimation
+pub impl IsRotateAnimation for RotateAnimation
+pub impl @JavaLang.IsCloneable for RotateAnimation
+pub impl @JavaLang.IsObject for RotateAnimation
+pub impl @JniRuntime.JavaObject for RotateAnimation
+
+pub struct ScaleAnimation(@JniRuntime.JObject)
+pub fn[T : IsTransformation] ScaleAnimation::apply_transformation(Self, Float, T) -> Unit
+pub fn ScaleAnimation::as_animation(Self) -> Animation
+pub fn ScaleAnimation::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn ScaleAnimation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ScaleAnimation::as_object(Self) -> @JavaLang.Object
+pub fn ScaleAnimation::as_scale_animation(Self) -> Self
+pub fn ScaleAnimation::backdrop_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ScaleAnimation::background_color(Self) -> Int32
+pub fn ScaleAnimation::cancel(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] ScaleAnimation::cast(T) -> Self?
+pub fn ScaleAnimation::clone(Self) -> Animation? raise @JniRuntime.JniError
+pub fn ScaleAnimation::compute_duration_hint(Self) -> Int64
+pub fn ScaleAnimation::detach_wallpaper(Self) -> Bool
+pub fn ScaleAnimation::duration(Self) -> Int64
+pub fn ScaleAnimation::ensure_interpolator(Self) -> Unit
+pub fn ScaleAnimation::equal(Self, Self) -> Bool
+pub fn ScaleAnimation::fill_after(Self) -> Bool
+pub fn ScaleAnimation::fill_before(Self) -> Bool
+pub fn ScaleAnimation::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn ScaleAnimation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsTransformation] ScaleAnimation::get_transformation(Self, Int64, T) -> Bool
+pub fn[T : IsTransformation] ScaleAnimation::get_transformation_float(Self, Int64, T, Float) -> Bool
+pub fn ScaleAnimation::has_ended(Self) -> Bool
+pub fn ScaleAnimation::has_started(Self) -> Bool
+pub fn ScaleAnimation::hash(Self) -> Int32
+pub fn ScaleAnimation::hash_combine(Self, Hasher) -> Unit
+pub fn ScaleAnimation::initialize(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ScaleAnimation::interpolator(Self) -> Interpolator?
+pub fn ScaleAnimation::is_fill_enabled(Self) -> Bool
+pub fn ScaleAnimation::is_initialized(Self) -> Bool
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] ScaleAnimation::new(T0, T1) -> Self
+pub fn ScaleAnimation::new_float_float_float_float(Float, Float, Float, Float) -> Self
+pub fn ScaleAnimation::new_float_float_float_float_float_float(Float, Float, Float, Float, Float, Float) -> Self
+pub fn ScaleAnimation::new_float_float_float_float_int_float_int_float(Float, Float, Float, Float, Int32, Float, Int32, Float) -> Self
+pub fn ScaleAnimation::not_equal(Self, Self) -> Bool
+pub fn ScaleAnimation::output(Self, &Logger) -> Unit
+pub fn ScaleAnimation::repeat_count(Self) -> Int32
+pub fn ScaleAnimation::repeat_mode(Self) -> Int32
+pub fn ScaleAnimation::reset(Self) -> Unit
+pub fn ScaleAnimation::resolve_size(Self, Int32, Float, Int32, Int32) -> Float
+pub fn ScaleAnimation::restrict_duration(Self, Int64) -> Unit
+pub fn ScaleAnimation::scale_current_duration(Self, Float) -> Unit
+pub fn ScaleAnimation::scale_factor(Self) -> Float
+pub fn[T : IsAnimation_AnimationListener] ScaleAnimation::set_animation_listener(Self, T) -> Unit
+pub fn ScaleAnimation::set_backdrop_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ScaleAnimation::set_background_color(Self, Int32) -> Unit
+pub fn ScaleAnimation::set_detach_wallpaper(Self, Bool) -> Unit
+pub fn ScaleAnimation::set_duration(Self, Int64) -> Unit
+pub fn ScaleAnimation::set_fill_after(Self, Bool) -> Unit
+pub fn ScaleAnimation::set_fill_before(Self, Bool) -> Unit
+pub fn ScaleAnimation::set_fill_enabled(Self, Bool) -> Unit
+pub fn[T : IsInterpolator] ScaleAnimation::set_interpolator(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsContext] ScaleAnimation::set_interpolator_context_int(Self, T, Int32) -> Unit
+pub fn ScaleAnimation::set_repeat_count(Self, Int32) -> Unit
+pub fn ScaleAnimation::set_repeat_mode(Self, Int32) -> Unit
+pub fn ScaleAnimation::set_show_backdrop(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ScaleAnimation::set_start_offset(Self, Int64) -> Unit
+pub fn ScaleAnimation::set_start_time(Self, Int64) -> Unit
+pub fn ScaleAnimation::set_z_adjustment(Self, Int32) -> Unit
+pub fn ScaleAnimation::show_backdrop(Self) -> Bool raise @JniRuntime.JniError
+pub fn ScaleAnimation::start(Self) -> Unit
+pub fn ScaleAnimation::start_now(Self) -> Unit
+pub fn ScaleAnimation::start_offset(Self) -> Int64
+pub fn ScaleAnimation::start_time(Self) -> Int64
+pub fn ScaleAnimation::static_class_name() -> Bytes?
+pub fn ScaleAnimation::tap(Self, (Self) -> Unit) -> Self
+pub fn ScaleAnimation::to_repr(Self) -> @debug.Repr
+pub fn ScaleAnimation::to_string(Self) -> String
+pub fn ScaleAnimation::will_change_bounds(Self) -> Bool
+pub fn ScaleAnimation::will_change_transformation_matrix(Self) -> Bool
+pub fn ScaleAnimation::z_adjustment(Self) -> Int32
+pub impl Eq for ScaleAnimation
+pub impl Hash for ScaleAnimation
+pub impl Show for ScaleAnimation
+pub impl @debug.Debug for ScaleAnimation
+pub impl IsAnimation for ScaleAnimation
+pub impl IsScaleAnimation for ScaleAnimation
+pub impl @JavaLang.IsCloneable for ScaleAnimation
+pub impl @JavaLang.IsObject for ScaleAnimation
+pub impl @JniRuntime.JavaObject for ScaleAnimation
+
+pub struct Transformation(@JniRuntime.JObject)
+pub fn Transformation::alpha(Self) -> Float
+pub fn Transformation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Transformation::as_object(Self) -> @JavaLang.Object
+pub fn Transformation::as_transformation(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Transformation::cast(T) -> Self?
+pub fn Transformation::clear(Self) -> Unit
+pub fn[T : IsTransformation] Transformation::compose(Self, T) -> Unit
+pub fn Transformation::equal(Self, Self) -> Bool
+pub fn Transformation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Transformation::get_m_alpha(Self) -> Float
+pub fn Transformation::get_m_matrix(Self) -> @AndroidGraphics.Matrix?
+pub fn Transformation::get_m_transformation_type(Self) -> Int32
+pub fn Transformation::hash(Self) -> Int32
+pub fn Transformation::hash_combine(Self, Hasher) -> Unit
+pub fn Transformation::matrix(Self) -> @AndroidGraphics.Matrix?
+pub fn Transformation::new() -> Self
+pub fn Transformation::not_equal(Self, Self) -> Bool
+pub fn Transformation::output(Self, &Logger) -> Unit
+pub fn[T : IsTransformation] Transformation::set(Self, T) -> Unit
+pub fn Transformation::set_alpha(Self, Float) -> Unit
+pub fn Transformation::set_m_alpha(Self, Float) -> Unit
+pub fn Transformation::set_m_matrix(Self, @AndroidGraphics.Matrix) -> Unit
+pub fn Transformation::set_m_transformation_type(Self, Int32) -> Unit
+pub fn Transformation::set_transformation_type(Self, Int32) -> Unit
+pub fn Transformation::static_class_name() -> Bytes?
+pub fn Transformation::tap(Self, (Self) -> Unit) -> Self
+pub fn Transformation::to_repr(Self) -> @debug.Repr
+pub fn Transformation::to_short_string(Self) -> String?
+pub fn Transformation::to_string(Self) -> String
+pub fn Transformation::to_string_(Self) -> String?
+pub fn Transformation::transformation_type(Self) -> Int32
+pub impl Eq for Transformation
+pub impl Hash for Transformation
+pub impl Show for Transformation
+pub impl @debug.Debug for Transformation
+pub impl IsTransformation for Transformation
+pub impl @JavaLang.IsObject for Transformation
+pub impl @JniRuntime.JavaObject for Transformation
+
+pub struct TranslateAnimation(@JniRuntime.JObject)
+pub fn[T : IsTransformation] TranslateAnimation::apply_transformation(Self, Float, T) -> Unit
+pub fn TranslateAnimation::as_animation(Self) -> Animation
+pub fn TranslateAnimation::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn TranslateAnimation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TranslateAnimation::as_object(Self) -> @JavaLang.Object
+pub fn TranslateAnimation::as_translate_animation(Self) -> Self
+pub fn TranslateAnimation::backdrop_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TranslateAnimation::background_color(Self) -> Int32
+pub fn TranslateAnimation::cancel(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] TranslateAnimation::cast(T) -> Self?
+pub fn TranslateAnimation::clone(Self) -> Animation? raise @JniRuntime.JniError
+pub fn TranslateAnimation::compute_duration_hint(Self) -> Int64
+pub fn TranslateAnimation::detach_wallpaper(Self) -> Bool
+pub fn TranslateAnimation::duration(Self) -> Int64
+pub fn TranslateAnimation::ensure_interpolator(Self) -> Unit
+pub fn TranslateAnimation::equal(Self, Self) -> Bool
+pub fn TranslateAnimation::fill_after(Self) -> Bool
+pub fn TranslateAnimation::fill_before(Self) -> Bool
+pub fn TranslateAnimation::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn TranslateAnimation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsTransformation] TranslateAnimation::get_transformation(Self, Int64, T) -> Bool
+pub fn[T : IsTransformation] TranslateAnimation::get_transformation_float(Self, Int64, T, Float) -> Bool
+pub fn TranslateAnimation::has_ended(Self) -> Bool
+pub fn TranslateAnimation::has_started(Self) -> Bool
+pub fn TranslateAnimation::hash(Self) -> Int32
+pub fn TranslateAnimation::hash_combine(Self, Hasher) -> Unit
+pub fn TranslateAnimation::initialize(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn TranslateAnimation::interpolator(Self) -> Interpolator?
+pub fn TranslateAnimation::is_fill_enabled(Self) -> Bool
+pub fn TranslateAnimation::is_initialized(Self) -> Bool
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] TranslateAnimation::new(T0, T1) -> Self
+pub fn TranslateAnimation::new_float_float_float_float(Float, Float, Float, Float) -> Self
+pub fn TranslateAnimation::new_int_float_int_float_int_float_int_float(Int32, Float, Int32, Float, Int32, Float, Int32, Float) -> Self
+pub fn TranslateAnimation::not_equal(Self, Self) -> Bool
+pub fn TranslateAnimation::output(Self, &Logger) -> Unit
+pub fn TranslateAnimation::repeat_count(Self) -> Int32
+pub fn TranslateAnimation::repeat_mode(Self) -> Int32
+pub fn TranslateAnimation::reset(Self) -> Unit
+pub fn TranslateAnimation::resolve_size(Self, Int32, Float, Int32, Int32) -> Float
+pub fn TranslateAnimation::restrict_duration(Self, Int64) -> Unit
+pub fn TranslateAnimation::scale_current_duration(Self, Float) -> Unit
+pub fn TranslateAnimation::scale_factor(Self) -> Float
+pub fn[T : IsAnimation_AnimationListener] TranslateAnimation::set_animation_listener(Self, T) -> Unit
+pub fn TranslateAnimation::set_backdrop_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn TranslateAnimation::set_background_color(Self, Int32) -> Unit
+pub fn TranslateAnimation::set_detach_wallpaper(Self, Bool) -> Unit
+pub fn TranslateAnimation::set_duration(Self, Int64) -> Unit
+pub fn TranslateAnimation::set_fill_after(Self, Bool) -> Unit
+pub fn TranslateAnimation::set_fill_before(Self, Bool) -> Unit
+pub fn TranslateAnimation::set_fill_enabled(Self, Bool) -> Unit
+pub fn[T : IsInterpolator] TranslateAnimation::set_interpolator(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsContext] TranslateAnimation::set_interpolator_context_int(Self, T, Int32) -> Unit
+pub fn TranslateAnimation::set_repeat_count(Self, Int32) -> Unit
+pub fn TranslateAnimation::set_repeat_mode(Self, Int32) -> Unit
+pub fn TranslateAnimation::set_show_backdrop(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn TranslateAnimation::set_start_offset(Self, Int64) -> Unit
+pub fn TranslateAnimation::set_start_time(Self, Int64) -> Unit
+pub fn TranslateAnimation::set_z_adjustment(Self, Int32) -> Unit
+pub fn TranslateAnimation::show_backdrop(Self) -> Bool raise @JniRuntime.JniError
+pub fn TranslateAnimation::start(Self) -> Unit
+pub fn TranslateAnimation::start_now(Self) -> Unit
+pub fn TranslateAnimation::start_offset(Self) -> Int64
+pub fn TranslateAnimation::start_time(Self) -> Int64
+pub fn TranslateAnimation::static_class_name() -> Bytes?
+pub fn TranslateAnimation::tap(Self, (Self) -> Unit) -> Self
+pub fn TranslateAnimation::to_repr(Self) -> @debug.Repr
+pub fn TranslateAnimation::to_string(Self) -> String
+pub fn TranslateAnimation::will_change_bounds(Self) -> Bool
+pub fn TranslateAnimation::will_change_transformation_matrix(Self) -> Bool
+pub fn TranslateAnimation::z_adjustment(Self) -> Int32
+pub impl Eq for TranslateAnimation
+pub impl Hash for TranslateAnimation
+pub impl Show for TranslateAnimation
+pub impl @debug.Debug for TranslateAnimation
+pub impl IsAnimation for TranslateAnimation
+pub impl IsTranslateAnimation for TranslateAnimation
+pub impl @JavaLang.IsCloneable for TranslateAnimation
+pub impl @JavaLang.IsObject for TranslateAnimation
+pub impl @JniRuntime.JavaObject for TranslateAnimation
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAccelerateDecelerateInterpolator {
+  fn as_accelerate_decelerate_interpolator(Self) -> AccelerateDecelerateInterpolator
+}
+
+pub(open) trait IsAccelerateInterpolator {
+  fn as_accelerate_interpolator(Self) -> AccelerateInterpolator
+}
+
+pub(open) trait IsAlphaAnimation {
+  fn as_alpha_animation(Self) -> AlphaAnimation
+}
+
+pub(open) trait IsAnimation {
+  fn as_animation(Self) -> Animation
+}
+
+pub(open) trait IsAnimationSet {
+  fn as_animation_set(Self) -> AnimationSet
+}
+
+pub(open) trait IsAnimationUtils {
+  fn as_animation_utils(Self) -> AnimationUtils
+}
+
+pub(open) trait IsAnimation_AnimationListener {
+  fn as_animation_animation_listener(Self) -> Animation_AnimationListener
+}
+
+pub(open) trait IsAnimation_Description {
+  fn as_animation_description(Self) -> Animation_Description
+}
+
+pub(open) trait IsAnticipateInterpolator {
+  fn as_anticipate_interpolator(Self) -> AnticipateInterpolator
+}
+
+pub(open) trait IsAnticipateOvershootInterpolator {
+  fn as_anticipate_overshoot_interpolator(Self) -> AnticipateOvershootInterpolator
+}
+
+pub(open) trait IsBaseInterpolator {
+  fn as_base_interpolator(Self) -> BaseInterpolator
+}
+
+pub(open) trait IsBounceInterpolator {
+  fn as_bounce_interpolator(Self) -> BounceInterpolator
+}
+
+pub(open) trait IsCycleInterpolator {
+  fn as_cycle_interpolator(Self) -> CycleInterpolator
+}
+
+pub(open) trait IsDecelerateInterpolator {
+  fn as_decelerate_interpolator(Self) -> DecelerateInterpolator
+}
+
+pub(open) trait IsGridLayoutAnimationController {
+  fn as_grid_layout_animation_controller(Self) -> GridLayoutAnimationController
+}
+
+pub(open) trait IsGridLayoutAnimationController_AnimationParameters {
+  fn as_grid_layout_animation_controller_animation_parameters(Self) -> GridLayoutAnimationController_AnimationParameters
+}
+
+pub(open) trait IsInterpolator {
+  fn as_interpolator(Self) -> Interpolator
+}
+
+pub(open) trait IsLayoutAnimationController {
+  fn as_layout_animation_controller(Self) -> LayoutAnimationController
+}
+
+pub(open) trait IsLayoutAnimationController_AnimationParameters {
+  fn as_layout_animation_controller_animation_parameters(Self) -> LayoutAnimationController_AnimationParameters
+}
+
+pub(open) trait IsLinearInterpolator {
+  fn as_linear_interpolator(Self) -> LinearInterpolator
+}
+
+pub(open) trait IsOvershootInterpolator {
+  fn as_overshoot_interpolator(Self) -> OvershootInterpolator
+}
+
+pub(open) trait IsPathInterpolator {
+  fn as_path_interpolator(Self) -> PathInterpolator
+}
+
+pub(open) trait IsRotateAnimation {
+  fn as_rotate_animation(Self) -> RotateAnimation
+}
+
+pub(open) trait IsScaleAnimation {
+  fn as_scale_animation(Self) -> ScaleAnimation
+}
+
+pub(open) trait IsTransformation {
+  fn as_transformation(Self) -> Transformation
+}
+
+pub(open) trait IsTranslateAnimation {
+  fn as_translate_animation(Self) -> TranslateAnimation
+}

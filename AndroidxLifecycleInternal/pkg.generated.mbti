@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxLifecycleInternal"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SavedStateHandleImpl(@JniRuntime.JObject)
+pub fn SavedStateHandleImpl::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SavedStateHandleImpl::as_saved_state_handle_impl(Self) -> Self
+pub fn SavedStateHandleImpl::equal(Self, Self) -> Bool
+pub fn SavedStateHandleImpl::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SavedStateHandleImpl::hash(Self) -> Int32
+pub fn SavedStateHandleImpl::hash_combine(Self, Hasher) -> Unit
+pub fn SavedStateHandleImpl::not_equal(Self, Self) -> Bool
+pub fn SavedStateHandleImpl::output(Self, &Logger) -> Unit
+pub fn SavedStateHandleImpl::static_class_name() -> Bytes?
+pub fn SavedStateHandleImpl::tap(Self, (Self) -> Unit) -> Self
+pub fn SavedStateHandleImpl::to_repr(Self) -> @debug.Repr
+pub fn SavedStateHandleImpl::to_string(Self) -> String
+pub impl Eq for SavedStateHandleImpl
+pub impl Hash for SavedStateHandleImpl
+pub impl Show for SavedStateHandleImpl
+pub impl @debug.Debug for SavedStateHandleImpl
+pub impl IsSavedStateHandleImpl for SavedStateHandleImpl
+pub impl @JniRuntime.JavaObject for SavedStateHandleImpl
+
+// Type aliases
+
+// Traits
+pub(open) trait IsSavedStateHandleImpl {
+  fn as_saved_state_handle_impl(Self) -> SavedStateHandleImpl
+}

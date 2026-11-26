@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidGraphicsText"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct LineBreakConfig(@JniRuntime.JObject)
+pub fn LineBreakConfig::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LineBreakConfig::as_line_break_config(Self) -> Self
+pub fn LineBreakConfig::equal(Self, Self) -> Bool
+pub fn LineBreakConfig::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LineBreakConfig::hash(Self) -> Int32
+pub fn LineBreakConfig::hash_combine(Self, Hasher) -> Unit
+pub fn LineBreakConfig::not_equal(Self, Self) -> Bool
+pub fn LineBreakConfig::output(Self, &Logger) -> Unit
+pub fn LineBreakConfig::static_class_name() -> Bytes?
+pub fn LineBreakConfig::tap(Self, (Self) -> Unit) -> Self
+pub fn LineBreakConfig::to_repr(Self) -> @debug.Repr
+pub fn LineBreakConfig::to_string(Self) -> String
+pub impl Eq for LineBreakConfig
+pub impl Hash for LineBreakConfig
+pub impl Show for LineBreakConfig
+pub impl @debug.Debug for LineBreakConfig
+pub impl IsLineBreakConfig for LineBreakConfig
+pub impl @JniRuntime.JavaObject for LineBreakConfig
+
+pub struct MeasuredText(@JniRuntime.JObject)
+pub fn MeasuredText::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MeasuredText::as_measured_text(Self) -> Self
+pub fn MeasuredText::equal(Self, Self) -> Bool
+pub fn MeasuredText::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MeasuredText::hash(Self) -> Int32
+pub fn MeasuredText::hash_combine(Self, Hasher) -> Unit
+pub fn MeasuredText::not_equal(Self, Self) -> Bool
+pub fn MeasuredText::output(Self, &Logger) -> Unit
+pub fn MeasuredText::static_class_name() -> Bytes?
+pub fn MeasuredText::tap(Self, (Self) -> Unit) -> Self
+pub fn MeasuredText::to_repr(Self) -> @debug.Repr
+pub fn MeasuredText::to_string(Self) -> String
+pub impl Eq for MeasuredText
+pub impl Hash for MeasuredText
+pub impl Show for MeasuredText
+pub impl @debug.Debug for MeasuredText
+pub impl IsMeasuredText for MeasuredText
+pub impl @JniRuntime.JavaObject for MeasuredText
+
+pub struct PositionedGlyphs(@JniRuntime.JObject)
+pub fn PositionedGlyphs::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PositionedGlyphs::as_positioned_glyphs(Self) -> Self
+pub fn PositionedGlyphs::equal(Self, Self) -> Bool
+pub fn PositionedGlyphs::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PositionedGlyphs::hash(Self) -> Int32
+pub fn PositionedGlyphs::hash_combine(Self, Hasher) -> Unit
+pub fn PositionedGlyphs::not_equal(Self, Self) -> Bool
+pub fn PositionedGlyphs::output(Self, &Logger) -> Unit
+pub fn PositionedGlyphs::static_class_name() -> Bytes?
+pub fn PositionedGlyphs::tap(Self, (Self) -> Unit) -> Self
+pub fn PositionedGlyphs::to_repr(Self) -> @debug.Repr
+pub fn PositionedGlyphs::to_string(Self) -> String
+pub impl Eq for PositionedGlyphs
+pub impl Hash for PositionedGlyphs
+pub impl Show for PositionedGlyphs
+pub impl @debug.Debug for PositionedGlyphs
+pub impl IsPositionedGlyphs for PositionedGlyphs
+pub impl @JniRuntime.JavaObject for PositionedGlyphs
+
+// Type aliases
+
+// Traits
+pub(open) trait IsLineBreakConfig {
+  fn as_line_break_config(Self) -> LineBreakConfig
+}
+
+pub(open) trait IsMeasuredText {
+  fn as_measured_text(Self) -> MeasuredText
+}
+
+pub(open) trait IsPositionedGlyphs {
+  fn as_positioned_glyphs(Self) -> PositionedGlyphs
+}

@@ -1,0 +1,643 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaUtilFunction"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BiConsumer[T, U](@JniRuntime.JObject)
+pub fn[T, U] BiConsumer::as_bi_consumer(Self[T, U]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[T, U] BiConsumer::as_jobject(Self[T, U]) -> @JniRuntime.JObject
+pub fn[T, U] BiConsumer::equal(Self[T, U], Self[T, U]) -> Bool
+pub fn[T, U] BiConsumer::from_jobject(@JniRuntime.JObject) -> Self[T, U]
+pub fn[T, U] BiConsumer::hash(Self[T, U]) -> Int32
+pub fn[T, U] BiConsumer::hash_combine(Self[T, U], Hasher) -> Unit
+pub fn[T, U] BiConsumer::not_equal(Self[T, U], Self[T, U]) -> Bool
+pub fn[T, U] BiConsumer::output(Self[T, U], &Logger) -> Unit
+pub fn[T, U] BiConsumer::static_class_name() -> Bytes?
+pub fn[T, U] BiConsumer::tap(Self[T, U], (Self[T, U]) -> Unit) -> Self[T, U]
+pub fn[T, U] BiConsumer::to_repr(Self[T, U]) -> @debug.Repr
+pub fn[T, U] BiConsumer::to_string(Self[T, U]) -> String
+pub impl[T, U] Eq for BiConsumer[T, U]
+pub impl[T, U] Hash for BiConsumer[T, U]
+pub impl[T, U] Show for BiConsumer[T, U]
+pub impl[T, U] @debug.Debug for BiConsumer[T, U]
+pub impl[T, U] IsBiConsumer for BiConsumer[T, U]
+pub impl[T, U] @JniRuntime.JavaObject for BiConsumer[T, U]
+
+pub struct BiFunction[T, U, R](@JniRuntime.JObject)
+pub fn[T, U, R] BiFunction::as_bi_function(Self[T, U, R]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[T, U, R] BiFunction::as_jobject(Self[T, U, R]) -> @JniRuntime.JObject
+pub fn[T, U, R] BiFunction::equal(Self[T, U, R], Self[T, U, R]) -> Bool
+pub fn[T, U, R] BiFunction::from_jobject(@JniRuntime.JObject) -> Self[T, U, R]
+pub fn[T, U, R] BiFunction::hash(Self[T, U, R]) -> Int32
+pub fn[T, U, R] BiFunction::hash_combine(Self[T, U, R], Hasher) -> Unit
+pub fn[T, U, R] BiFunction::not_equal(Self[T, U, R], Self[T, U, R]) -> Bool
+pub fn[T, U, R] BiFunction::output(Self[T, U, R], &Logger) -> Unit
+pub fn[T, U, R] BiFunction::static_class_name() -> Bytes?
+pub fn[T, U, R] BiFunction::tap(Self[T, U, R], (Self[T, U, R]) -> Unit) -> Self[T, U, R]
+pub fn[T, U, R] BiFunction::to_repr(Self[T, U, R]) -> @debug.Repr
+pub fn[T, U, R] BiFunction::to_string(Self[T, U, R]) -> String
+pub impl[T, U, R] Eq for BiFunction[T, U, R]
+pub impl[T, U, R] Hash for BiFunction[T, U, R]
+pub impl[T, U, R] Show for BiFunction[T, U, R]
+pub impl[T, U, R] @debug.Debug for BiFunction[T, U, R]
+pub impl[T, U, R] IsBiFunction for BiFunction[T, U, R]
+pub impl[T, U, R] @JniRuntime.JavaObject for BiFunction[T, U, R]
+
+pub struct BiPredicate[T, U](@JniRuntime.JObject)
+pub fn[T, U] BiPredicate::as_bi_predicate(Self[T, U]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[T, U] BiPredicate::as_jobject(Self[T, U]) -> @JniRuntime.JObject
+pub fn[T, U] BiPredicate::equal(Self[T, U], Self[T, U]) -> Bool
+pub fn[T, U] BiPredicate::from_jobject(@JniRuntime.JObject) -> Self[T, U]
+pub fn[T, U] BiPredicate::hash(Self[T, U]) -> Int32
+pub fn[T, U] BiPredicate::hash_combine(Self[T, U], Hasher) -> Unit
+pub fn[T, U] BiPredicate::not_equal(Self[T, U], Self[T, U]) -> Bool
+pub fn[T, U] BiPredicate::output(Self[T, U], &Logger) -> Unit
+pub fn[T, U] BiPredicate::static_class_name() -> Bytes?
+pub fn[T, U] BiPredicate::tap(Self[T, U], (Self[T, U]) -> Unit) -> Self[T, U]
+pub fn[T, U] BiPredicate::to_repr(Self[T, U]) -> @debug.Repr
+pub fn[T, U] BiPredicate::to_string(Self[T, U]) -> String
+pub impl[T, U] Eq for BiPredicate[T, U]
+pub impl[T, U] Hash for BiPredicate[T, U]
+pub impl[T, U] Show for BiPredicate[T, U]
+pub impl[T, U] @debug.Debug for BiPredicate[T, U]
+pub impl[T, U] IsBiPredicate for BiPredicate[T, U]
+pub impl[T, U] @JniRuntime.JavaObject for BiPredicate[T, U]
+
+pub struct BinaryOperator[T](@JniRuntime.JObject)
+pub fn[T] BinaryOperator::as_bi_function(Self[T]) -> BiFunction[@JniRuntime.JObject, @JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[T] BinaryOperator::as_binary_operator(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] BinaryOperator::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] BinaryOperator::equal(Self[T], Self[T]) -> Bool
+pub fn[T] BinaryOperator::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] BinaryOperator::hash(Self[T]) -> Int32
+pub fn[T] BinaryOperator::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] BinaryOperator::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] BinaryOperator::output(Self[T], &Logger) -> Unit
+pub fn[T] BinaryOperator::static_class_name() -> Bytes?
+pub fn[T] BinaryOperator::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] BinaryOperator::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] BinaryOperator::to_string(Self[T]) -> String
+pub impl[T] Eq for BinaryOperator[T]
+pub impl[T] Hash for BinaryOperator[T]
+pub impl[T] Show for BinaryOperator[T]
+pub impl[T] @debug.Debug for BinaryOperator[T]
+pub impl[T] IsBiFunction for BinaryOperator[T]
+pub impl[T] IsBinaryOperator for BinaryOperator[T]
+pub impl[T] @JniRuntime.JavaObject for BinaryOperator[T]
+
+pub struct Consumer[T](@JniRuntime.JObject)
+pub fn[T] Consumer::as_consumer(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] Consumer::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Consumer::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Consumer::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Consumer::hash(Self[T]) -> Int32
+pub fn[T] Consumer::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Consumer::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Consumer::output(Self[T], &Logger) -> Unit
+pub fn[T] Consumer::static_class_name() -> Bytes?
+pub fn[T] Consumer::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Consumer::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Consumer::to_string(Self[T]) -> String
+pub impl[T] Eq for Consumer[T]
+pub impl[T] Hash for Consumer[T]
+pub impl[T] Show for Consumer[T]
+pub impl[T] @debug.Debug for Consumer[T]
+pub impl[T] IsConsumer for Consumer[T]
+pub impl[T] @JniRuntime.JavaObject for Consumer[T]
+
+pub struct DoubleBinaryOperator(@JniRuntime.JObject)
+pub fn DoubleBinaryOperator::as_double_binary_operator(Self) -> Self
+pub fn DoubleBinaryOperator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DoubleBinaryOperator::equal(Self, Self) -> Bool
+pub fn DoubleBinaryOperator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DoubleBinaryOperator::hash(Self) -> Int32
+pub fn DoubleBinaryOperator::hash_combine(Self, Hasher) -> Unit
+pub fn DoubleBinaryOperator::not_equal(Self, Self) -> Bool
+pub fn DoubleBinaryOperator::output(Self, &Logger) -> Unit
+pub fn DoubleBinaryOperator::static_class_name() -> Bytes?
+pub fn DoubleBinaryOperator::tap(Self, (Self) -> Unit) -> Self
+pub fn DoubleBinaryOperator::to_repr(Self) -> @debug.Repr
+pub fn DoubleBinaryOperator::to_string(Self) -> String
+pub impl Eq for DoubleBinaryOperator
+pub impl Hash for DoubleBinaryOperator
+pub impl Show for DoubleBinaryOperator
+pub impl @debug.Debug for DoubleBinaryOperator
+pub impl IsDoubleBinaryOperator for DoubleBinaryOperator
+pub impl @JniRuntime.JavaObject for DoubleBinaryOperator
+
+pub struct DoubleConsumer(@JniRuntime.JObject)
+pub fn DoubleConsumer::as_double_consumer(Self) -> Self
+pub fn DoubleConsumer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DoubleConsumer::equal(Self, Self) -> Bool
+pub fn DoubleConsumer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DoubleConsumer::hash(Self) -> Int32
+pub fn DoubleConsumer::hash_combine(Self, Hasher) -> Unit
+pub fn DoubleConsumer::not_equal(Self, Self) -> Bool
+pub fn DoubleConsumer::output(Self, &Logger) -> Unit
+pub fn DoubleConsumer::static_class_name() -> Bytes?
+pub fn DoubleConsumer::tap(Self, (Self) -> Unit) -> Self
+pub fn DoubleConsumer::to_repr(Self) -> @debug.Repr
+pub fn DoubleConsumer::to_string(Self) -> String
+pub impl Eq for DoubleConsumer
+pub impl Hash for DoubleConsumer
+pub impl Show for DoubleConsumer
+pub impl @debug.Debug for DoubleConsumer
+pub impl IsDoubleConsumer for DoubleConsumer
+pub impl @JniRuntime.JavaObject for DoubleConsumer
+
+pub struct DoubleSupplier(@JniRuntime.JObject)
+pub fn DoubleSupplier::as_double_supplier(Self) -> Self
+pub fn DoubleSupplier::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DoubleSupplier::equal(Self, Self) -> Bool
+pub fn DoubleSupplier::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DoubleSupplier::hash(Self) -> Int32
+pub fn DoubleSupplier::hash_combine(Self, Hasher) -> Unit
+pub fn DoubleSupplier::not_equal(Self, Self) -> Bool
+pub fn DoubleSupplier::output(Self, &Logger) -> Unit
+pub fn DoubleSupplier::static_class_name() -> Bytes?
+pub fn DoubleSupplier::tap(Self, (Self) -> Unit) -> Self
+pub fn DoubleSupplier::to_repr(Self) -> @debug.Repr
+pub fn DoubleSupplier::to_string(Self) -> String
+pub impl Eq for DoubleSupplier
+pub impl Hash for DoubleSupplier
+pub impl Show for DoubleSupplier
+pub impl @debug.Debug for DoubleSupplier
+pub impl IsDoubleSupplier for DoubleSupplier
+pub impl @JniRuntime.JavaObject for DoubleSupplier
+
+pub struct DoubleUnaryOperator(@JniRuntime.JObject)
+pub fn DoubleUnaryOperator::as_double_unary_operator(Self) -> Self
+pub fn DoubleUnaryOperator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DoubleUnaryOperator::equal(Self, Self) -> Bool
+pub fn DoubleUnaryOperator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DoubleUnaryOperator::hash(Self) -> Int32
+pub fn DoubleUnaryOperator::hash_combine(Self, Hasher) -> Unit
+pub fn DoubleUnaryOperator::not_equal(Self, Self) -> Bool
+pub fn DoubleUnaryOperator::output(Self, &Logger) -> Unit
+pub fn DoubleUnaryOperator::static_class_name() -> Bytes?
+pub fn DoubleUnaryOperator::tap(Self, (Self) -> Unit) -> Self
+pub fn DoubleUnaryOperator::to_repr(Self) -> @debug.Repr
+pub fn DoubleUnaryOperator::to_string(Self) -> String
+pub impl Eq for DoubleUnaryOperator
+pub impl Hash for DoubleUnaryOperator
+pub impl Show for DoubleUnaryOperator
+pub impl @debug.Debug for DoubleUnaryOperator
+pub impl IsDoubleUnaryOperator for DoubleUnaryOperator
+pub impl @JniRuntime.JavaObject for DoubleUnaryOperator
+
+pub struct Function[T, R](@JniRuntime.JObject)
+pub fn[T, R] Function::as_function(Self[T, R]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[T, R] Function::as_jobject(Self[T, R]) -> @JniRuntime.JObject
+pub fn[T, R] Function::equal(Self[T, R], Self[T, R]) -> Bool
+pub fn[T, R] Function::from_jobject(@JniRuntime.JObject) -> Self[T, R]
+pub fn[T, R] Function::hash(Self[T, R]) -> Int32
+pub fn[T, R] Function::hash_combine(Self[T, R], Hasher) -> Unit
+pub fn[T, R] Function::not_equal(Self[T, R], Self[T, R]) -> Bool
+pub fn[T, R] Function::output(Self[T, R], &Logger) -> Unit
+pub fn[T, R] Function::static_class_name() -> Bytes?
+pub fn[T, R] Function::tap(Self[T, R], (Self[T, R]) -> Unit) -> Self[T, R]
+pub fn[T, R] Function::to_repr(Self[T, R]) -> @debug.Repr
+pub fn[T, R] Function::to_string(Self[T, R]) -> String
+pub impl[T, R] Eq for Function[T, R]
+pub impl[T, R] Hash for Function[T, R]
+pub impl[T, R] Show for Function[T, R]
+pub impl[T, R] @debug.Debug for Function[T, R]
+pub impl[T, R] IsFunction for Function[T, R]
+pub impl[T, R] @JniRuntime.JavaObject for Function[T, R]
+
+pub struct IntBinaryOperator(@JniRuntime.JObject)
+pub fn IntBinaryOperator::as_int_binary_operator(Self) -> Self
+pub fn IntBinaryOperator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntBinaryOperator::equal(Self, Self) -> Bool
+pub fn IntBinaryOperator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntBinaryOperator::hash(Self) -> Int32
+pub fn IntBinaryOperator::hash_combine(Self, Hasher) -> Unit
+pub fn IntBinaryOperator::not_equal(Self, Self) -> Bool
+pub fn IntBinaryOperator::output(Self, &Logger) -> Unit
+pub fn IntBinaryOperator::static_class_name() -> Bytes?
+pub fn IntBinaryOperator::tap(Self, (Self) -> Unit) -> Self
+pub fn IntBinaryOperator::to_repr(Self) -> @debug.Repr
+pub fn IntBinaryOperator::to_string(Self) -> String
+pub impl Eq for IntBinaryOperator
+pub impl Hash for IntBinaryOperator
+pub impl Show for IntBinaryOperator
+pub impl @debug.Debug for IntBinaryOperator
+pub impl IsIntBinaryOperator for IntBinaryOperator
+pub impl @JniRuntime.JavaObject for IntBinaryOperator
+
+pub struct IntConsumer(@JniRuntime.JObject)
+pub fn IntConsumer::as_int_consumer(Self) -> Self
+pub fn IntConsumer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntConsumer::equal(Self, Self) -> Bool
+pub fn IntConsumer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntConsumer::hash(Self) -> Int32
+pub fn IntConsumer::hash_combine(Self, Hasher) -> Unit
+pub fn IntConsumer::not_equal(Self, Self) -> Bool
+pub fn IntConsumer::output(Self, &Logger) -> Unit
+pub fn IntConsumer::static_class_name() -> Bytes?
+pub fn IntConsumer::tap(Self, (Self) -> Unit) -> Self
+pub fn IntConsumer::to_repr(Self) -> @debug.Repr
+pub fn IntConsumer::to_string(Self) -> String
+pub impl Eq for IntConsumer
+pub impl Hash for IntConsumer
+pub impl Show for IntConsumer
+pub impl @debug.Debug for IntConsumer
+pub impl IsIntConsumer for IntConsumer
+pub impl @JniRuntime.JavaObject for IntConsumer
+
+pub struct IntFunction[R](@JniRuntime.JObject)
+pub fn[R] IntFunction::as_int_function(Self[R]) -> Self[@JniRuntime.JObject]
+pub fn[R] IntFunction::as_jobject(Self[R]) -> @JniRuntime.JObject
+pub fn[R] IntFunction::equal(Self[R], Self[R]) -> Bool
+pub fn[R] IntFunction::from_jobject(@JniRuntime.JObject) -> Self[R]
+pub fn[R] IntFunction::hash(Self[R]) -> Int32
+pub fn[R] IntFunction::hash_combine(Self[R], Hasher) -> Unit
+pub fn[R] IntFunction::not_equal(Self[R], Self[R]) -> Bool
+pub fn[R] IntFunction::output(Self[R], &Logger) -> Unit
+pub fn[R] IntFunction::static_class_name() -> Bytes?
+pub fn[R] IntFunction::tap(Self[R], (Self[R]) -> Unit) -> Self[R]
+pub fn[R] IntFunction::to_repr(Self[R]) -> @debug.Repr
+pub fn[R] IntFunction::to_string(Self[R]) -> String
+pub impl[R] Eq for IntFunction[R]
+pub impl[R] Hash for IntFunction[R]
+pub impl[R] Show for IntFunction[R]
+pub impl[R] @debug.Debug for IntFunction[R]
+pub impl[R] IsIntFunction for IntFunction[R]
+pub impl[R] @JniRuntime.JavaObject for IntFunction[R]
+
+pub struct IntSupplier(@JniRuntime.JObject)
+pub fn IntSupplier::as_int_supplier(Self) -> Self
+pub fn IntSupplier::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntSupplier::equal(Self, Self) -> Bool
+pub fn IntSupplier::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntSupplier::hash(Self) -> Int32
+pub fn IntSupplier::hash_combine(Self, Hasher) -> Unit
+pub fn IntSupplier::not_equal(Self, Self) -> Bool
+pub fn IntSupplier::output(Self, &Logger) -> Unit
+pub fn IntSupplier::static_class_name() -> Bytes?
+pub fn IntSupplier::tap(Self, (Self) -> Unit) -> Self
+pub fn IntSupplier::to_repr(Self) -> @debug.Repr
+pub fn IntSupplier::to_string(Self) -> String
+pub impl Eq for IntSupplier
+pub impl Hash for IntSupplier
+pub impl Show for IntSupplier
+pub impl @debug.Debug for IntSupplier
+pub impl IsIntSupplier for IntSupplier
+pub impl @JniRuntime.JavaObject for IntSupplier
+
+pub struct IntToDoubleFunction(@JniRuntime.JObject)
+pub fn IntToDoubleFunction::as_int_to_double_function(Self) -> Self
+pub fn IntToDoubleFunction::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntToDoubleFunction::equal(Self, Self) -> Bool
+pub fn IntToDoubleFunction::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntToDoubleFunction::hash(Self) -> Int32
+pub fn IntToDoubleFunction::hash_combine(Self, Hasher) -> Unit
+pub fn IntToDoubleFunction::not_equal(Self, Self) -> Bool
+pub fn IntToDoubleFunction::output(Self, &Logger) -> Unit
+pub fn IntToDoubleFunction::static_class_name() -> Bytes?
+pub fn IntToDoubleFunction::tap(Self, (Self) -> Unit) -> Self
+pub fn IntToDoubleFunction::to_repr(Self) -> @debug.Repr
+pub fn IntToDoubleFunction::to_string(Self) -> String
+pub impl Eq for IntToDoubleFunction
+pub impl Hash for IntToDoubleFunction
+pub impl Show for IntToDoubleFunction
+pub impl @debug.Debug for IntToDoubleFunction
+pub impl IsIntToDoubleFunction for IntToDoubleFunction
+pub impl @JniRuntime.JavaObject for IntToDoubleFunction
+
+pub struct IntToLongFunction(@JniRuntime.JObject)
+pub fn IntToLongFunction::as_int_to_long_function(Self) -> Self
+pub fn IntToLongFunction::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntToLongFunction::equal(Self, Self) -> Bool
+pub fn IntToLongFunction::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntToLongFunction::hash(Self) -> Int32
+pub fn IntToLongFunction::hash_combine(Self, Hasher) -> Unit
+pub fn IntToLongFunction::not_equal(Self, Self) -> Bool
+pub fn IntToLongFunction::output(Self, &Logger) -> Unit
+pub fn IntToLongFunction::static_class_name() -> Bytes?
+pub fn IntToLongFunction::tap(Self, (Self) -> Unit) -> Self
+pub fn IntToLongFunction::to_repr(Self) -> @debug.Repr
+pub fn IntToLongFunction::to_string(Self) -> String
+pub impl Eq for IntToLongFunction
+pub impl Hash for IntToLongFunction
+pub impl Show for IntToLongFunction
+pub impl @debug.Debug for IntToLongFunction
+pub impl IsIntToLongFunction for IntToLongFunction
+pub impl @JniRuntime.JavaObject for IntToLongFunction
+
+pub struct IntUnaryOperator(@JniRuntime.JObject)
+pub fn IntUnaryOperator::as_int_unary_operator(Self) -> Self
+pub fn IntUnaryOperator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntUnaryOperator::equal(Self, Self) -> Bool
+pub fn IntUnaryOperator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntUnaryOperator::hash(Self) -> Int32
+pub fn IntUnaryOperator::hash_combine(Self, Hasher) -> Unit
+pub fn IntUnaryOperator::not_equal(Self, Self) -> Bool
+pub fn IntUnaryOperator::output(Self, &Logger) -> Unit
+pub fn IntUnaryOperator::static_class_name() -> Bytes?
+pub fn IntUnaryOperator::tap(Self, (Self) -> Unit) -> Self
+pub fn IntUnaryOperator::to_repr(Self) -> @debug.Repr
+pub fn IntUnaryOperator::to_string(Self) -> String
+pub impl Eq for IntUnaryOperator
+pub impl Hash for IntUnaryOperator
+pub impl Show for IntUnaryOperator
+pub impl @debug.Debug for IntUnaryOperator
+pub impl IsIntUnaryOperator for IntUnaryOperator
+pub impl @JniRuntime.JavaObject for IntUnaryOperator
+
+pub struct LongBinaryOperator(@JniRuntime.JObject)
+pub fn LongBinaryOperator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LongBinaryOperator::as_long_binary_operator(Self) -> Self
+pub fn LongBinaryOperator::equal(Self, Self) -> Bool
+pub fn LongBinaryOperator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LongBinaryOperator::hash(Self) -> Int32
+pub fn LongBinaryOperator::hash_combine(Self, Hasher) -> Unit
+pub fn LongBinaryOperator::not_equal(Self, Self) -> Bool
+pub fn LongBinaryOperator::output(Self, &Logger) -> Unit
+pub fn LongBinaryOperator::static_class_name() -> Bytes?
+pub fn LongBinaryOperator::tap(Self, (Self) -> Unit) -> Self
+pub fn LongBinaryOperator::to_repr(Self) -> @debug.Repr
+pub fn LongBinaryOperator::to_string(Self) -> String
+pub impl Eq for LongBinaryOperator
+pub impl Hash for LongBinaryOperator
+pub impl Show for LongBinaryOperator
+pub impl @debug.Debug for LongBinaryOperator
+pub impl IsLongBinaryOperator for LongBinaryOperator
+pub impl @JniRuntime.JavaObject for LongBinaryOperator
+
+pub struct LongConsumer(@JniRuntime.JObject)
+pub fn LongConsumer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LongConsumer::as_long_consumer(Self) -> Self
+pub fn LongConsumer::equal(Self, Self) -> Bool
+pub fn LongConsumer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LongConsumer::hash(Self) -> Int32
+pub fn LongConsumer::hash_combine(Self, Hasher) -> Unit
+pub fn LongConsumer::not_equal(Self, Self) -> Bool
+pub fn LongConsumer::output(Self, &Logger) -> Unit
+pub fn LongConsumer::static_class_name() -> Bytes?
+pub fn LongConsumer::tap(Self, (Self) -> Unit) -> Self
+pub fn LongConsumer::to_repr(Self) -> @debug.Repr
+pub fn LongConsumer::to_string(Self) -> String
+pub impl Eq for LongConsumer
+pub impl Hash for LongConsumer
+pub impl Show for LongConsumer
+pub impl @debug.Debug for LongConsumer
+pub impl IsLongConsumer for LongConsumer
+pub impl @JniRuntime.JavaObject for LongConsumer
+
+pub struct LongSupplier(@JniRuntime.JObject)
+pub fn LongSupplier::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LongSupplier::as_long_supplier(Self) -> Self
+pub fn LongSupplier::equal(Self, Self) -> Bool
+pub fn LongSupplier::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LongSupplier::hash(Self) -> Int32
+pub fn LongSupplier::hash_combine(Self, Hasher) -> Unit
+pub fn LongSupplier::not_equal(Self, Self) -> Bool
+pub fn LongSupplier::output(Self, &Logger) -> Unit
+pub fn LongSupplier::static_class_name() -> Bytes?
+pub fn LongSupplier::tap(Self, (Self) -> Unit) -> Self
+pub fn LongSupplier::to_repr(Self) -> @debug.Repr
+pub fn LongSupplier::to_string(Self) -> String
+pub impl Eq for LongSupplier
+pub impl Hash for LongSupplier
+pub impl Show for LongSupplier
+pub impl @debug.Debug for LongSupplier
+pub impl IsLongSupplier for LongSupplier
+pub impl @JniRuntime.JavaObject for LongSupplier
+
+pub struct Predicate[T](@JniRuntime.JObject)
+pub fn[T] Predicate::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Predicate::as_predicate(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] Predicate::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Predicate::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Predicate::hash(Self[T]) -> Int32
+pub fn[T] Predicate::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Predicate::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Predicate::output(Self[T], &Logger) -> Unit
+pub fn[T] Predicate::static_class_name() -> Bytes?
+pub fn[T] Predicate::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Predicate::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Predicate::to_string(Self[T]) -> String
+pub impl[T] Eq for Predicate[T]
+pub impl[T] Hash for Predicate[T]
+pub impl[T] Show for Predicate[T]
+pub impl[T] @debug.Debug for Predicate[T]
+pub impl[T] IsPredicate for Predicate[T]
+pub impl[T] @JniRuntime.JavaObject for Predicate[T]
+
+pub struct Supplier[T](@JniRuntime.JObject)
+pub fn[T] Supplier::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Supplier::as_supplier(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] Supplier::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Supplier::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Supplier::hash(Self[T]) -> Int32
+pub fn[T] Supplier::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Supplier::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Supplier::output(Self[T], &Logger) -> Unit
+pub fn[T] Supplier::static_class_name() -> Bytes?
+pub fn[T] Supplier::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Supplier::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Supplier::to_string(Self[T]) -> String
+pub impl[T] Eq for Supplier[T]
+pub impl[T] Hash for Supplier[T]
+pub impl[T] Show for Supplier[T]
+pub impl[T] @debug.Debug for Supplier[T]
+pub impl[T] IsSupplier for Supplier[T]
+pub impl[T] @JniRuntime.JavaObject for Supplier[T]
+
+pub struct ToDoubleFunction[T](@JniRuntime.JObject)
+pub fn[T] ToDoubleFunction::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] ToDoubleFunction::as_to_double_function(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] ToDoubleFunction::equal(Self[T], Self[T]) -> Bool
+pub fn[T] ToDoubleFunction::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] ToDoubleFunction::hash(Self[T]) -> Int32
+pub fn[T] ToDoubleFunction::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] ToDoubleFunction::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] ToDoubleFunction::output(Self[T], &Logger) -> Unit
+pub fn[T] ToDoubleFunction::static_class_name() -> Bytes?
+pub fn[T] ToDoubleFunction::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] ToDoubleFunction::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] ToDoubleFunction::to_string(Self[T]) -> String
+pub impl[T] Eq for ToDoubleFunction[T]
+pub impl[T] Hash for ToDoubleFunction[T]
+pub impl[T] Show for ToDoubleFunction[T]
+pub impl[T] @debug.Debug for ToDoubleFunction[T]
+pub impl[T] IsToDoubleFunction for ToDoubleFunction[T]
+pub impl[T] @JniRuntime.JavaObject for ToDoubleFunction[T]
+
+pub struct ToIntFunction[T](@JniRuntime.JObject)
+pub fn[T] ToIntFunction::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] ToIntFunction::as_to_int_function(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] ToIntFunction::equal(Self[T], Self[T]) -> Bool
+pub fn[T] ToIntFunction::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] ToIntFunction::hash(Self[T]) -> Int32
+pub fn[T] ToIntFunction::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] ToIntFunction::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] ToIntFunction::output(Self[T], &Logger) -> Unit
+pub fn[T] ToIntFunction::static_class_name() -> Bytes?
+pub fn[T] ToIntFunction::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] ToIntFunction::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] ToIntFunction::to_string(Self[T]) -> String
+pub impl[T] Eq for ToIntFunction[T]
+pub impl[T] Hash for ToIntFunction[T]
+pub impl[T] Show for ToIntFunction[T]
+pub impl[T] @debug.Debug for ToIntFunction[T]
+pub impl[T] IsToIntFunction for ToIntFunction[T]
+pub impl[T] @JniRuntime.JavaObject for ToIntFunction[T]
+
+pub struct ToLongFunction[T](@JniRuntime.JObject)
+pub fn[T] ToLongFunction::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] ToLongFunction::as_to_long_function(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] ToLongFunction::equal(Self[T], Self[T]) -> Bool
+pub fn[T] ToLongFunction::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] ToLongFunction::hash(Self[T]) -> Int32
+pub fn[T] ToLongFunction::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] ToLongFunction::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] ToLongFunction::output(Self[T], &Logger) -> Unit
+pub fn[T] ToLongFunction::static_class_name() -> Bytes?
+pub fn[T] ToLongFunction::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] ToLongFunction::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] ToLongFunction::to_string(Self[T]) -> String
+pub impl[T] Eq for ToLongFunction[T]
+pub impl[T] Hash for ToLongFunction[T]
+pub impl[T] Show for ToLongFunction[T]
+pub impl[T] @debug.Debug for ToLongFunction[T]
+pub impl[T] IsToLongFunction for ToLongFunction[T]
+pub impl[T] @JniRuntime.JavaObject for ToLongFunction[T]
+
+pub struct UnaryOperator[T](@JniRuntime.JObject)
+pub fn[T] UnaryOperator::as_function(Self[T]) -> Function[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[T] UnaryOperator::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] UnaryOperator::as_unary_operator(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] UnaryOperator::equal(Self[T], Self[T]) -> Bool
+pub fn[T] UnaryOperator::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] UnaryOperator::hash(Self[T]) -> Int32
+pub fn[T] UnaryOperator::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] UnaryOperator::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] UnaryOperator::output(Self[T], &Logger) -> Unit
+pub fn[T] UnaryOperator::static_class_name() -> Bytes?
+pub fn[T] UnaryOperator::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] UnaryOperator::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] UnaryOperator::to_string(Self[T]) -> String
+pub impl[T] Eq for UnaryOperator[T]
+pub impl[T] Hash for UnaryOperator[T]
+pub impl[T] Show for UnaryOperator[T]
+pub impl[T] @debug.Debug for UnaryOperator[T]
+pub impl[T] IsFunction for UnaryOperator[T]
+pub impl[T] IsUnaryOperator for UnaryOperator[T]
+pub impl[T] @JniRuntime.JavaObject for UnaryOperator[T]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsBiConsumer {
+  fn as_bi_consumer(Self) -> BiConsumer[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsBiFunction {
+  fn as_bi_function(Self) -> BiFunction[@JniRuntime.JObject, @JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsBiPredicate {
+  fn as_bi_predicate(Self) -> BiPredicate[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsBinaryOperator {
+  fn as_binary_operator(Self) -> BinaryOperator[@JniRuntime.JObject]
+}
+
+pub(open) trait IsConsumer {
+  fn as_consumer(Self) -> Consumer[@JniRuntime.JObject]
+}
+
+pub(open) trait IsDoubleBinaryOperator {
+  fn as_double_binary_operator(Self) -> DoubleBinaryOperator
+}
+
+pub(open) trait IsDoubleConsumer {
+  fn as_double_consumer(Self) -> DoubleConsumer
+}
+
+pub(open) trait IsDoubleSupplier {
+  fn as_double_supplier(Self) -> DoubleSupplier
+}
+
+pub(open) trait IsDoubleUnaryOperator {
+  fn as_double_unary_operator(Self) -> DoubleUnaryOperator
+}
+
+pub(open) trait IsFunction {
+  fn as_function(Self) -> Function[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsIntBinaryOperator {
+  fn as_int_binary_operator(Self) -> IntBinaryOperator
+}
+
+pub(open) trait IsIntConsumer {
+  fn as_int_consumer(Self) -> IntConsumer
+}
+
+pub(open) trait IsIntFunction {
+  fn as_int_function(Self) -> IntFunction[@JniRuntime.JObject]
+}
+
+pub(open) trait IsIntSupplier {
+  fn as_int_supplier(Self) -> IntSupplier
+}
+
+pub(open) trait IsIntToDoubleFunction {
+  fn as_int_to_double_function(Self) -> IntToDoubleFunction
+}
+
+pub(open) trait IsIntToLongFunction {
+  fn as_int_to_long_function(Self) -> IntToLongFunction
+}
+
+pub(open) trait IsIntUnaryOperator {
+  fn as_int_unary_operator(Self) -> IntUnaryOperator
+}
+
+pub(open) trait IsLongBinaryOperator {
+  fn as_long_binary_operator(Self) -> LongBinaryOperator
+}
+
+pub(open) trait IsLongConsumer {
+  fn as_long_consumer(Self) -> LongConsumer
+}
+
+pub(open) trait IsLongSupplier {
+  fn as_long_supplier(Self) -> LongSupplier
+}
+
+pub(open) trait IsPredicate {
+  fn as_predicate(Self) -> Predicate[@JniRuntime.JObject]
+}
+
+pub(open) trait IsSupplier {
+  fn as_supplier(Self) -> Supplier[@JniRuntime.JObject]
+}
+
+pub(open) trait IsToDoubleFunction {
+  fn as_to_double_function(Self) -> ToDoubleFunction[@JniRuntime.JObject]
+}
+
+pub(open) trait IsToIntFunction {
+  fn as_to_int_function(Self) -> ToIntFunction[@JniRuntime.JObject]
+}
+
+pub(open) trait IsToLongFunction {
+  fn as_to_long_function(Self) -> ToLongFunction[@JniRuntime.JObject]
+}
+
+pub(open) trait IsUnaryOperator {
+  fn as_unary_operator(Self) -> UnaryOperator[@JniRuntime.JObject]
+}

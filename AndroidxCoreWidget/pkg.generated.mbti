@@ -1,0 +1,2422 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxCoreWidget"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidCredentials",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidText",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/AndroidView",
+  "opraying/jni/AndroidViewAccessibility",
+  "opraying/jni/AndroidViewAnimation",
+  "opraying/jni/AndroidViewAutofill",
+  "opraying/jni/AndroidViewContentcapture",
+  "opraying/jni/AndroidViewDisplayhash",
+  "opraying/jni/AndroidViewTranslation",
+  "opraying/jni/AndroidWidget",
+  "opraying/jni/AndroidWindow",
+  "opraying/jni/AndroidxCoreText",
+  "opraying/jni/AndroidxCoreView",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaLangAnnotation",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JniRuntime",
+  "opraying/jni/KotlinJvmFunctions",
+}
+
+// Values
+pub const AutoScrollHelper_EDGE_TYPE_INSIDE : Int32 = 0
+
+pub const AutoScrollHelper_EDGE_TYPE_INSIDE_EXTEND : Int32 = 1
+
+pub const AutoScrollHelper_EDGE_TYPE_OUTSIDE : Int32 = 2
+
+pub const TextViewCompat_AUTO_SIZE_TEXT_TYPE_NONE : Int32 = 0
+
+pub const TextViewCompat_AUTO_SIZE_TEXT_TYPE_UNIFORM : Int32 = 1
+
+// Errors
+
+// Types and methods
+pub struct AutoScrollHelper(@JniRuntime.JObject)
+pub fn AutoScrollHelper::as_auto_scroll_helper(Self) -> Self
+pub fn AutoScrollHelper::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AutoScrollHelper::as_object(Self) -> @JavaLang.Object
+pub fn AutoScrollHelper::as_view_on_touch_listener(Self) -> @AndroidView.View_OnTouchListener
+pub fn AutoScrollHelper::can_target_scroll_horizontally(Self, Int32) -> Bool
+pub fn AutoScrollHelper::can_target_scroll_vertically(Self, Int32) -> Bool
+pub fn[T : @JniRuntime.JavaObject] AutoScrollHelper::cast(T) -> Self?
+pub fn AutoScrollHelper::equal(Self, Self) -> Bool
+pub fn AutoScrollHelper::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AutoScrollHelper::get_no_max() -> Float
+pub fn AutoScrollHelper::get_no_min() -> Float
+pub fn AutoScrollHelper::get_relative_unspecified() -> Float
+pub fn AutoScrollHelper::hash(Self) -> Int32
+pub fn AutoScrollHelper::hash_combine(Self, Hasher) -> Unit
+pub fn AutoScrollHelper::is_enabled(Self) -> Bool
+pub fn AutoScrollHelper::is_exclusive(Self) -> Bool
+pub fn[T : @AndroidView.IsView] AutoScrollHelper::new(T) -> Self
+pub fn AutoScrollHelper::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsMotionEvent] AutoScrollHelper::on_touch(Self, T0, T1) -> Bool
+pub fn AutoScrollHelper::output(Self, &Logger) -> Unit
+pub fn AutoScrollHelper::scroll_target_by(Self, Int32, Int32) -> Unit
+pub fn AutoScrollHelper::set_activation_delay(Self, Int32) -> Self
+pub fn AutoScrollHelper::set_edge_type(Self, Int32) -> Self
+pub fn AutoScrollHelper::set_enabled(Self, Bool) -> Self?
+pub fn AutoScrollHelper::set_exclusive(Self, Bool) -> Self?
+pub fn AutoScrollHelper::set_maximum_edges(Self, Float, Float) -> Self
+pub fn AutoScrollHelper::set_maximum_velocity(Self, Float, Float) -> Self
+pub fn AutoScrollHelper::set_minimum_velocity(Self, Float, Float) -> Self
+pub fn AutoScrollHelper::set_ramp_down_duration(Self, Int32) -> Self
+pub fn AutoScrollHelper::set_ramp_up_duration(Self, Int32) -> Self
+pub fn AutoScrollHelper::set_relative_edges(Self, Float, Float) -> Self
+pub fn AutoScrollHelper::set_relative_velocity(Self, Float, Float) -> Self
+pub fn AutoScrollHelper::static_class_name() -> Bytes?
+pub fn AutoScrollHelper::tap(Self, (Self) -> Unit) -> Self
+pub fn AutoScrollHelper::to_repr(Self) -> @debug.Repr
+pub fn AutoScrollHelper::to_string(Self) -> String
+pub impl Eq for AutoScrollHelper
+pub impl Hash for AutoScrollHelper
+pub impl Show for AutoScrollHelper
+pub impl @debug.Debug for AutoScrollHelper
+pub impl @AndroidView.IsView_OnTouchListener for AutoScrollHelper
+pub impl IsAutoScrollHelper for AutoScrollHelper
+pub impl @JavaLang.IsObject for AutoScrollHelper
+pub impl @JniRuntime.JavaObject for AutoScrollHelper
+
+pub struct AutoSizeableTextView(@JniRuntime.JObject)
+pub fn AutoSizeableTextView::as_auto_sizeable_text_view(Self) -> Self
+pub fn AutoSizeableTextView::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AutoSizeableTextView::as_object(Self) -> @JavaLang.Object
+pub fn AutoSizeableTextView::auto_size_max_text_size(Self) -> Int32
+pub fn AutoSizeableTextView::auto_size_min_text_size(Self) -> Int32
+pub fn AutoSizeableTextView::auto_size_step_granularity(Self) -> Int32
+pub fn AutoSizeableTextView::auto_size_text_available_sizes(Self) -> @JniRuntime.JIntArray?
+pub fn AutoSizeableTextView::auto_size_text_type(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] AutoSizeableTextView::cast(T) -> Self?
+pub fn AutoSizeableTextView::equal(Self, Self) -> Bool
+pub fn AutoSizeableTextView::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AutoSizeableTextView::get_platform_supports_autosize() -> Bool
+pub fn AutoSizeableTextView::hash(Self) -> Int32
+pub fn AutoSizeableTextView::hash_combine(Self, Hasher) -> Unit
+pub fn AutoSizeableTextView::not_equal(Self, Self) -> Bool
+pub fn AutoSizeableTextView::output(Self, &Logger) -> Unit
+pub fn AutoSizeableTextView::set_auto_size_text_type_uniform_with_configuration(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn AutoSizeableTextView::set_auto_size_text_type_uniform_with_preset_sizes(Self, @JniRuntime.JIntArray, Int32) -> Unit
+pub fn AutoSizeableTextView::set_auto_size_text_type_with_defaults(Self, Int32) -> Unit
+pub fn AutoSizeableTextView::static_class_name() -> Bytes?
+pub fn AutoSizeableTextView::tap(Self, (Self) -> Unit) -> Self
+pub fn AutoSizeableTextView::to_repr(Self) -> @debug.Repr
+pub fn AutoSizeableTextView::to_string(Self) -> String
+pub impl Eq for AutoSizeableTextView
+pub impl Hash for AutoSizeableTextView
+pub impl Show for AutoSizeableTextView
+pub impl @debug.Debug for AutoSizeableTextView
+pub impl IsAutoSizeableTextView for AutoSizeableTextView
+pub impl @JavaLang.IsObject for AutoSizeableTextView
+pub impl @JniRuntime.JavaObject for AutoSizeableTextView
+
+pub struct CheckedTextViewCompat(@JniRuntime.JObject)
+pub fn CheckedTextViewCompat::as_checked_text_view_compat(Self) -> Self
+pub fn CheckedTextViewCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CheckedTextViewCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CheckedTextViewCompat::cast(T) -> Self?
+pub fn CheckedTextViewCompat::equal(Self, Self) -> Bool
+pub fn CheckedTextViewCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidWidget.IsCheckedTextView] CheckedTextViewCompat::get_check_mark_drawable(T) -> @AndroidGraphicsDrawable.Drawable?
+pub fn[T : @AndroidWidget.IsCheckedTextView] CheckedTextViewCompat::get_check_mark_tint_list(T) -> @AndroidContentRes.ColorStateList?
+pub fn[T : @AndroidWidget.IsCheckedTextView] CheckedTextViewCompat::get_check_mark_tint_mode(T) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn CheckedTextViewCompat::hash(Self) -> Int32
+pub fn CheckedTextViewCompat::hash_combine(Self, Hasher) -> Unit
+pub fn CheckedTextViewCompat::not_equal(Self, Self) -> Bool
+pub fn CheckedTextViewCompat::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidWidget.IsCheckedTextView, T1 : @AndroidContentRes.IsColorStateList] CheckedTextViewCompat::set_check_mark_tint_list(T0, T1?) -> Unit
+pub fn[T0 : @AndroidWidget.IsCheckedTextView, T1 : @AndroidGraphics.IsPorterDuff_Mode] CheckedTextViewCompat::set_check_mark_tint_mode(T0, T1?) -> Unit
+pub fn CheckedTextViewCompat::static_class_name() -> Bytes?
+pub fn CheckedTextViewCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn CheckedTextViewCompat::to_repr(Self) -> @debug.Repr
+pub fn CheckedTextViewCompat::to_string(Self) -> String
+pub impl Eq for CheckedTextViewCompat
+pub impl Hash for CheckedTextViewCompat
+pub impl Show for CheckedTextViewCompat
+pub impl @debug.Debug for CheckedTextViewCompat
+pub impl IsCheckedTextViewCompat for CheckedTextViewCompat
+pub impl @JavaLang.IsObject for CheckedTextViewCompat
+pub impl @JniRuntime.JavaObject for CheckedTextViewCompat
+
+pub struct CompoundButtonCompat(@JniRuntime.JObject)
+pub fn CompoundButtonCompat::as_compound_button_compat(Self) -> Self
+pub fn CompoundButtonCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CompoundButtonCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CompoundButtonCompat::cast(T) -> Self?
+pub fn CompoundButtonCompat::equal(Self, Self) -> Bool
+pub fn CompoundButtonCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidWidget.IsCompoundButton] CompoundButtonCompat::get_button_drawable(T) -> @AndroidGraphicsDrawable.Drawable?
+pub fn[T : @AndroidWidget.IsCompoundButton] CompoundButtonCompat::get_button_tint_list(T) -> @AndroidContentRes.ColorStateList?
+pub fn[T : @AndroidWidget.IsCompoundButton] CompoundButtonCompat::get_button_tint_mode(T) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn CompoundButtonCompat::hash(Self) -> Int32
+pub fn CompoundButtonCompat::hash_combine(Self, Hasher) -> Unit
+pub fn CompoundButtonCompat::not_equal(Self, Self) -> Bool
+pub fn CompoundButtonCompat::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidWidget.IsCompoundButton, T1 : @AndroidContentRes.IsColorStateList] CompoundButtonCompat::set_button_tint_list(T0, T1?) -> Unit
+pub fn[T0 : @AndroidWidget.IsCompoundButton, T1 : @AndroidGraphics.IsPorterDuff_Mode] CompoundButtonCompat::set_button_tint_mode(T0, T1?) -> Unit
+pub fn CompoundButtonCompat::static_class_name() -> Bytes?
+pub fn CompoundButtonCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn CompoundButtonCompat::to_repr(Self) -> @debug.Repr
+pub fn CompoundButtonCompat::to_string(Self) -> String
+pub impl Eq for CompoundButtonCompat
+pub impl Hash for CompoundButtonCompat
+pub impl Show for CompoundButtonCompat
+pub impl @debug.Debug for CompoundButtonCompat
+pub impl IsCompoundButtonCompat for CompoundButtonCompat
+pub impl @JavaLang.IsObject for CompoundButtonCompat
+pub impl @JniRuntime.JavaObject for CompoundButtonCompat
+
+pub struct ContentLoadingProgressBar(@JniRuntime.JObject)
+pub fn ContentLoadingProgressBar::accessibility_class_name(Self) -> @JavaLang.CharSequence?
+pub fn ContentLoadingProgressBar::accessibility_delegate(Self) -> @AndroidView.View_AccessibilityDelegate? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::accessibility_live_region(Self) -> Int32
+pub fn ContentLoadingProgressBar::accessibility_pane_title(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::accessibility_traversal_after(Self) -> Int32
+pub fn ContentLoadingProgressBar::accessibility_traversal_before(Self) -> Int32
+pub fn[T : @JavaUtil.IsArrayList] ContentLoadingProgressBar::add_children_for_accessibility(Self, T) -> Unit
+pub fn[T : @JavaUtil.IsArrayList] ContentLoadingProgressBar::add_focusables(Self, T, Int32) -> Unit
+pub fn[T : @JavaUtil.IsArrayList] ContentLoadingProgressBar::add_focusables_int(Self, T, Int32, Int32) -> Unit
+pub fn[T : @JavaUtil.IsCollection] ContentLoadingProgressBar::add_keyboard_navigation_clusters(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsView_OnAttachStateChangeListener] ContentLoadingProgressBar::add_on_attach_state_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLayoutChangeListener] ContentLoadingProgressBar::add_on_layout_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnUnhandledKeyEventListener] ContentLoadingProgressBar::add_on_unhandled_key_event_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsArrayList] ContentLoadingProgressBar::add_touchables(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::allowed_handwriting_delegate_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::allowed_handwriting_delegator_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::alpha(Self) -> Float
+pub fn ContentLoadingProgressBar::animate(Self) -> @AndroidView.ViewPropertyAnimator?
+pub fn ContentLoadingProgressBar::animation_matrix(Self) -> @AndroidGraphics.Matrix? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.ToCharSequence] ContentLoadingProgressBar::announce_for_accessibility(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::application_window_token(Self) -> @AndroidOs.IBinder?
+pub fn ContentLoadingProgressBar::as_accessibility_event_source(Self) -> @AndroidViewAccessibility.AccessibilityEventSource
+pub fn ContentLoadingProgressBar::as_content_loading_progress_bar(Self) -> Self
+pub fn ContentLoadingProgressBar::as_drawable_callback(Self) -> @AndroidGraphicsDrawable.Drawable_Callback
+pub fn ContentLoadingProgressBar::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContentLoadingProgressBar::as_key_event_callback(Self) -> @AndroidView.KeyEvent_Callback
+pub fn ContentLoadingProgressBar::as_object(Self) -> @JavaLang.Object
+pub fn ContentLoadingProgressBar::as_progress_bar(Self) -> @AndroidWidget.ProgressBar
+pub fn ContentLoadingProgressBar::as_view(Self) -> @AndroidView.View
+pub fn ContentLoadingProgressBar::attribute_source_resource_map(Self) -> @JavaUtil.Map[@JavaLang.Integer, @JavaLang.Integer] raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsSparseArray] ContentLoadingProgressBar::autofill(Self, T) -> Unit
+pub fn[T : @AndroidViewAutofill.IsAutofillValue] ContentLoadingProgressBar::autofill_autofill_value(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::autofill_hints(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn ContentLoadingProgressBar::autofill_id(Self) -> @AndroidViewAutofill.AutofillId?
+pub fn ContentLoadingProgressBar::autofill_type(Self) -> Int32
+pub fn ContentLoadingProgressBar::autofill_value(Self) -> @AndroidViewAutofill.AutofillValue?
+pub fn ContentLoadingProgressBar::awaken_scroll_bars(Self) -> Bool
+pub fn ContentLoadingProgressBar::awaken_scroll_bars_int(Self, Int32) -> Bool
+pub fn ContentLoadingProgressBar::awaken_scroll_bars_int_bool(Self, Int32, Bool) -> Bool
+pub fn ContentLoadingProgressBar::background(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn ContentLoadingProgressBar::background_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::background_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ContentLoadingProgressBar::background_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn ContentLoadingProgressBar::baseline(Self) -> Int32
+pub fn ContentLoadingProgressBar::bottom(Self) -> Int32
+pub fn ContentLoadingProgressBar::bottom_fading_edge_strength(Self) -> Float
+pub fn ContentLoadingProgressBar::bottom_padding_offset(Self) -> Int32
+pub fn ContentLoadingProgressBar::bring_to_front(Self) -> Unit
+pub fn ContentLoadingProgressBar::build_drawing_cache(Self) -> Unit
+pub fn ContentLoadingProgressBar::build_drawing_cache_bool(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::build_layer(Self) -> Unit
+pub fn ContentLoadingProgressBar::call_on_click(Self) -> Bool
+pub fn ContentLoadingProgressBar::camera_distance(Self) -> Float
+pub fn ContentLoadingProgressBar::can_resolve_layout_direction(Self) -> Bool
+pub fn ContentLoadingProgressBar::can_resolve_text_alignment(Self) -> Bool
+pub fn ContentLoadingProgressBar::can_resolve_text_direction(Self) -> Bool
+pub fn ContentLoadingProgressBar::can_scroll_horizontally(Self, Int32) -> Bool
+pub fn ContentLoadingProgressBar::can_scroll_vertically(Self, Int32) -> Bool
+pub fn ContentLoadingProgressBar::cancel_drag_and_drop(Self) -> Unit
+pub fn ContentLoadingProgressBar::cancel_long_press(Self) -> Unit
+pub fn ContentLoadingProgressBar::cancel_pending_input_events(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] ContentLoadingProgressBar::cast(T) -> Self?
+pub fn[T : @AndroidView.IsView] ContentLoadingProgressBar::check_input_connection_proxy(Self, T) -> Bool
+pub fn ContentLoadingProgressBar::clear_animation(Self) -> Unit
+pub fn ContentLoadingProgressBar::clear_focus(Self) -> Unit
+pub fn ContentLoadingProgressBar::clear_pending_credential_request(Self) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::clear_view_translation_callback(Self) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::clip_bounds(Self) -> @AndroidGraphics.Rect?
+pub fn ContentLoadingProgressBar::clip_to_outline(Self) -> Bool
+pub fn ContentLoadingProgressBar::compute_horizontal_scroll_extent(Self) -> Int32
+pub fn ContentLoadingProgressBar::compute_horizontal_scroll_offset(Self) -> Int32
+pub fn ContentLoadingProgressBar::compute_horizontal_scroll_range(Self) -> Int32
+pub fn ContentLoadingProgressBar::compute_scroll(Self) -> Unit
+pub fn[T0 : @AndroidView.IsWindowInsets, T1 : @AndroidGraphics.IsRect] ContentLoadingProgressBar::compute_system_window_insets(Self, T0, T1) -> @AndroidView.WindowInsets?
+pub fn ContentLoadingProgressBar::compute_vertical_scroll_extent(Self) -> Int32
+pub fn ContentLoadingProgressBar::compute_vertical_scroll_offset(Self) -> Int32
+pub fn ContentLoadingProgressBar::compute_vertical_scroll_range(Self) -> Int32
+pub fn ContentLoadingProgressBar::content_capture_session(Self) -> @AndroidViewContentcapture.ContentCaptureSession? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::content_description(Self) -> @JavaLang.CharSequence?
+pub fn ContentLoadingProgressBar::content_sensitivity(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::context(Self) -> @AndroidContent.Context
+pub fn ContentLoadingProgressBar::context_menu_info(Self) -> @AndroidView.ContextMenu_ContextMenuInfo?
+pub fn[T : @AndroidView.IsContextMenu] ContentLoadingProgressBar::create_context_menu(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::current_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::default_focus_highlight_enabled(Self) -> Bool
+pub fn ContentLoadingProgressBar::destroy_drawing_cache(Self) -> Unit
+pub fn[T : @AndroidView.IsWindowInsets] ContentLoadingProgressBar::dispatch_apply_window_insets(Self, T) -> @AndroidView.WindowInsets?
+pub fn[T : @AndroidView.IsMotionEvent] ContentLoadingProgressBar::dispatch_captured_pointer_event(Self, T) -> Bool
+pub fn[T : @AndroidContentRes.IsConfiguration] ContentLoadingProgressBar::dispatch_configuration_changed(Self, T) -> Unit
+pub fn[T0 : @JavaUtil.IsMap, T2 : @AndroidViewTranslation.IsTranslationCapability, T3 : @JavaUtil.IsList] ContentLoadingProgressBar::dispatch_create_view_translation_request(Self, T0, @JniRuntime.JIntArray, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::dispatch_display_hint(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsDragEvent] ContentLoadingProgressBar::dispatch_drag_event(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsCanvas] ContentLoadingProgressBar::dispatch_draw(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::dispatch_drawable_hotspot_changed(Self, Float, Float) -> Unit
+pub fn ContentLoadingProgressBar::dispatch_finish_temporary_detach(Self) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ContentLoadingProgressBar::dispatch_generic_focused_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ContentLoadingProgressBar::dispatch_generic_motion_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ContentLoadingProgressBar::dispatch_generic_pointer_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ContentLoadingProgressBar::dispatch_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ContentLoadingProgressBar::dispatch_key_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ContentLoadingProgressBar::dispatch_key_event_pre_ime(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ContentLoadingProgressBar::dispatch_key_shortcut_event(Self, T) -> Bool
+pub fn ContentLoadingProgressBar::dispatch_nested_fling(Self, Float, Float, Bool) -> Bool
+pub fn ContentLoadingProgressBar::dispatch_nested_pre_fling(Self, Float, Float) -> Bool
+pub fn[T : @AndroidOs.IsBundle] ContentLoadingProgressBar::dispatch_nested_pre_perform_accessibility_action(Self, Int32, T?) -> Bool
+pub fn ContentLoadingProgressBar::dispatch_nested_pre_scroll(Self, Int32, Int32, @JniRuntime.JIntArray?, @JniRuntime.JIntArray?) -> Bool
+pub fn ContentLoadingProgressBar::dispatch_nested_scroll(Self, Int32, Int32, Int32, Int32, @JniRuntime.JIntArray?) -> Bool
+pub fn ContentLoadingProgressBar::dispatch_pointer_capture_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] ContentLoadingProgressBar::dispatch_provide_autofill_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] ContentLoadingProgressBar::dispatch_provide_structure(Self, T) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] ContentLoadingProgressBar::dispatch_restore_instance_state(Self, T) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] ContentLoadingProgressBar::dispatch_save_instance_state(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint, T2 : @JavaUtilFunction.IsConsumer] ContentLoadingProgressBar::dispatch_scroll_capture_search(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::dispatch_set_activated(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::dispatch_set_pressed(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::dispatch_set_selected(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::dispatch_start_temporary_detach(Self) -> Unit
+pub fn ContentLoadingProgressBar::dispatch_system_ui_visibility_changed(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ContentLoadingProgressBar::dispatch_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ContentLoadingProgressBar::dispatch_trackball_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] ContentLoadingProgressBar::dispatch_unhandled_move(Self, T, Int32) -> Bool
+pub fn[T : @AndroidView.IsView] ContentLoadingProgressBar::dispatch_visibility_changed(Self, T, Int32) -> Unit
+pub fn ContentLoadingProgressBar::dispatch_window_focus_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsWindowInsetsAnimation] ContentLoadingProgressBar::dispatch_window_insets_animation_end(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsWindowInsetsAnimation] ContentLoadingProgressBar::dispatch_window_insets_animation_prepare(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsWindowInsets, T1 : @JavaUtil.IsList] ContentLoadingProgressBar::dispatch_window_insets_animation_progress(Self, T0, T1) -> @AndroidView.WindowInsets raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsWindowInsetsAnimation, T1 : @AndroidView.IsWindowInsetsAnimation_Bounds] ContentLoadingProgressBar::dispatch_window_insets_animation_start(Self, T0, T1) -> @AndroidView.WindowInsetsAnimation_Bounds raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::dispatch_window_system_ui_visiblity_changed(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::dispatch_window_visibility_changed(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::display(Self) -> @AndroidView.Display?
+pub fn[T : @AndroidGraphics.IsCanvas] ContentLoadingProgressBar::draw(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::drawable_hotspot_changed(Self, Float, Float) -> Unit
+pub fn ContentLoadingProgressBar::drawable_state(Self) -> @JniRuntime.JIntArray?
+pub fn ContentLoadingProgressBar::drawable_state_changed(Self) -> Unit
+pub fn ContentLoadingProgressBar::drawing_cache(Self) -> @AndroidGraphics.Bitmap?
+pub fn ContentLoadingProgressBar::drawing_cache_background_color(Self) -> Int32
+pub fn ContentLoadingProgressBar::drawing_cache_quality(Self) -> Int32
+pub fn ContentLoadingProgressBar::drawing_time(Self) -> Int64
+pub fn ContentLoadingProgressBar::elevation(Self) -> Float
+pub fn ContentLoadingProgressBar::equal(Self, Self) -> Bool
+pub fn ContentLoadingProgressBar::explicit_style(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::filter_touches_when_obscured(Self) -> Bool
+pub fn ContentLoadingProgressBar::find_focus(Self) -> @AndroidView.View?
+pub fn ContentLoadingProgressBar::find_on_back_invoked_dispatcher(Self) -> @AndroidWindow.OnBackInvokedDispatcher? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::find_view_by_id(Self, Int32) -> @AndroidView.View?
+pub fn[W : @JavaLang.IsObject] ContentLoadingProgressBar::find_view_with_tag(Self, W) -> @AndroidView.View?
+pub fn[T0 : @JavaUtil.IsArrayList, T1 : @JavaLang.ToCharSequence] ContentLoadingProgressBar::find_views_with_text(Self, T0, T1, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] ContentLoadingProgressBar::fit_system_windows(Self, T) -> Bool
+pub fn ContentLoadingProgressBar::fits_system_windows(Self) -> Bool
+pub fn ContentLoadingProgressBar::focus_search(Self, Int32) -> @AndroidView.View?
+pub fn ContentLoadingProgressBar::focusable(Self) -> Int32
+pub fn ContentLoadingProgressBar::force_has_overlapping_rendering(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::force_layout(Self) -> Unit
+pub fn ContentLoadingProgressBar::foreground(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn ContentLoadingProgressBar::foreground_gravity(Self) -> Int32
+pub fn ContentLoadingProgressBar::foreground_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::foreground_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ContentLoadingProgressBar::foreground_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn ContentLoadingProgressBar::frame_content_velocity(Self) -> Float raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidGraphics.IsRegion] ContentLoadingProgressBar::gather_transparent_region(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn[T1 : @AndroidGraphics.IsRect, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidViewDisplayhash.IsDisplayHashResultCallback] ContentLoadingProgressBar::generate_display_hash(Self, String, T1?, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::get_attribute_resolution_stack(Self, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsRect] ContentLoadingProgressBar::get_clip_bounds(Self, T) -> Bool
+pub fn ContentLoadingProgressBar::get_drawing_cache(Self, Bool) -> @AndroidGraphics.Bitmap?
+pub fn[T : @AndroidGraphics.IsRect] ContentLoadingProgressBar::get_drawing_rect(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::get_focusables(Self, Int32) -> @JavaUtil.ArrayList[@AndroidView.View]?
+pub fn[T : @AndroidGraphics.IsRect] ContentLoadingProgressBar::get_focused_rect(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] ContentLoadingProgressBar::get_global_visible_rect(Self, T) -> Bool
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint] ContentLoadingProgressBar::get_global_visible_rect_point(Self, T0, T1) -> Bool
+pub fn ContentLoadingProgressBar::get_has_overlapping_rendering(Self) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] ContentLoadingProgressBar::get_hit_rect(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] ContentLoadingProgressBar::get_local_visible_rect(Self, T) -> Bool
+pub fn ContentLoadingProgressBar::get_location_in_surface(Self, @JniRuntime.JIntArray) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::get_location_in_window(Self, @JniRuntime.JIntArray) -> Unit
+pub fn ContentLoadingProgressBar::get_location_on_screen(Self, @JniRuntime.JIntArray) -> Unit
+pub fn ContentLoadingProgressBar::get_tag(Self, Int32) -> @JavaLang.Object?
+pub fn[T : @AndroidGraphics.IsRect] ContentLoadingProgressBar::get_window_visible_display_frame(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::handler(Self) -> @AndroidOs.Handler?
+pub fn ContentLoadingProgressBar::handwriting_bounds_offset_bottom(Self) -> Float raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::handwriting_bounds_offset_left(Self) -> Float raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::handwriting_bounds_offset_right(Self) -> Float raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::handwriting_bounds_offset_top(Self) -> Float raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::handwriting_delegate_flags(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::handwriting_delegator_callback(Self) -> @JavaLang.Runnable? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::has_explicit_focusable(Self) -> Bool
+pub fn ContentLoadingProgressBar::has_focus(Self) -> Bool
+pub fn ContentLoadingProgressBar::has_focusable(Self) -> Bool
+pub fn ContentLoadingProgressBar::has_nested_scrolling_parent(Self) -> Bool
+pub fn ContentLoadingProgressBar::has_on_click_listeners(Self) -> Bool
+pub fn ContentLoadingProgressBar::has_on_long_click_listeners(Self) -> Bool raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::has_overlapping_rendering(Self) -> Bool
+pub fn ContentLoadingProgressBar::has_pointer_capture(Self) -> Bool
+pub fn ContentLoadingProgressBar::has_transient_state(Self) -> Bool
+pub fn ContentLoadingProgressBar::has_window_focus(Self) -> Bool
+pub fn ContentLoadingProgressBar::hash(Self) -> Int32
+pub fn ContentLoadingProgressBar::hash_combine(Self, Hasher) -> Unit
+pub fn ContentLoadingProgressBar::height(Self) -> Int32
+pub fn ContentLoadingProgressBar::hide(Self) -> Unit
+pub fn ContentLoadingProgressBar::horizontal_fading_edge_length(Self) -> Int32
+pub fn ContentLoadingProgressBar::horizontal_scrollbar_height(Self) -> Int32
+pub fn ContentLoadingProgressBar::horizontal_scrollbar_thumb_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::horizontal_scrollbar_track_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::id(Self) -> Int32
+pub fn ContentLoadingProgressBar::important_for_accessibility(Self) -> Int32
+pub fn ContentLoadingProgressBar::important_for_autofill(Self) -> Int32
+pub fn ContentLoadingProgressBar::important_for_content_capture(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::increment_progress_by(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::increment_secondary_progress_by(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::indeterminate_drawable(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn ContentLoadingProgressBar::indeterminate_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::indeterminate_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ContentLoadingProgressBar::indeterminate_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn ContentLoadingProgressBar::interpolator(Self) -> @AndroidViewAnimation.Interpolator?
+pub fn ContentLoadingProgressBar::invalidate(Self) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ContentLoadingProgressBar::invalidate_drawable(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::invalidate_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ContentLoadingProgressBar::invalidate_outline(Self) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] ContentLoadingProgressBar::invalidate_rect(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::is_accessibility_data_sensitive(Self) -> Bool raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::is_accessibility_focused(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_accessibility_heading(Self) -> Bool raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::is_activated(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_animating(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_attached_to_window(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_auto_handwriting_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::is_clickable(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_content_sensitive(Self) -> Bool raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::is_context_clickable(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_credential(Self) -> Bool raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::is_dirty(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_drawing_cache_enabled(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_duplicate_parent_state_enabled(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_enabled(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_focusable(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_focusable_in_touch_mode(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_focused(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_focused_by_default(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_force_dark_allowed(Self) -> Bool raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::is_handwriting_delegate(Self) -> Bool raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::is_haptic_feedback_enabled(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_hardware_accelerated(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_horizontal_fading_edge_enabled(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_horizontal_scroll_bar_enabled(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_hovered(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_important_for_accessibility(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_important_for_autofill(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_important_for_content_capture(Self) -> Bool raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::is_in_edit_mode(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_in_layout(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_in_touch_mode(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_indeterminate(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_keyboard_navigation_cluster(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_laid_out(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_layout_direction_resolved(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_layout_requested(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_long_clickable(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_nested_scrolling_enabled(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_opaque(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_padding_offset_required(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_padding_relative(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_pivot_set(Self) -> Bool raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::is_prefer_keep_clear(Self) -> Bool raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::is_pressed(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_save_enabled(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_save_from_parent_enabled(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_screen_reader_focusable(Self) -> Bool raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::is_scroll_container(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_scrollbar_fading_enabled(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_selected(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_showing_layout_bounds(Self) -> Bool raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::is_shown(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_sound_effects_enabled(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_temporarily_detached(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_text_alignment_resolved(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_text_direction_resolved(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_vertical_fading_edge_enabled(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_vertical_scroll_bar_enabled(Self) -> Bool
+pub fn ContentLoadingProgressBar::is_visible_to_user_for_autofill(Self, Int32) -> Bool raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::jump_drawables_to_current_state(Self) -> Unit
+pub fn ContentLoadingProgressBar::keep_screen_on(Self) -> Bool
+pub fn ContentLoadingProgressBar::key_dispatcher_state(Self) -> @AndroidView.KeyEvent_DispatcherState?
+pub fn[T : @AndroidView.IsView] ContentLoadingProgressBar::keyboard_navigation_cluster_search(Self, T, Int32) -> @AndroidView.View?
+pub fn ContentLoadingProgressBar::label_for(Self) -> Int32
+pub fn ContentLoadingProgressBar::layer_type(Self) -> Int32
+pub fn ContentLoadingProgressBar::layout(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ContentLoadingProgressBar::layout_direction(Self) -> Int32
+pub fn ContentLoadingProgressBar::layout_params(Self) -> @AndroidView.ViewGroup_LayoutParams?
+pub fn ContentLoadingProgressBar::left(Self) -> Int32
+pub fn ContentLoadingProgressBar::left_fading_edge_strength(Self) -> Float
+pub fn ContentLoadingProgressBar::left_padding_offset(Self) -> Int32
+pub fn ContentLoadingProgressBar::matrix(Self) -> @AndroidGraphics.Matrix?
+pub fn ContentLoadingProgressBar::max(Self) -> Int32
+pub fn ContentLoadingProgressBar::max_height(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::max_width(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::measure(Self, Int32, Int32) -> Unit
+pub fn ContentLoadingProgressBar::measured_height(Self) -> Int32
+pub fn ContentLoadingProgressBar::measured_height_and_state(Self) -> Int32
+pub fn ContentLoadingProgressBar::measured_state(Self) -> Int32
+pub fn ContentLoadingProgressBar::measured_width(Self) -> Int32
+pub fn ContentLoadingProgressBar::measured_width_and_state(Self) -> Int32
+pub fn ContentLoadingProgressBar::min(Self) -> Int32
+pub fn ContentLoadingProgressBar::min_height(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::min_width(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::minimum_height(Self) -> Int32
+pub fn ContentLoadingProgressBar::minimum_width(Self) -> Int32
+pub fn[T : @AndroidContent.IsContext] ContentLoadingProgressBar::new(T) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] ContentLoadingProgressBar::new_attribute_set(T0, T1?) -> Self
+pub fn ContentLoadingProgressBar::next_cluster_forward_id(Self) -> Int32
+pub fn ContentLoadingProgressBar::next_focus_down_id(Self) -> Int32
+pub fn ContentLoadingProgressBar::next_focus_forward_id(Self) -> Int32
+pub fn ContentLoadingProgressBar::next_focus_left_id(Self) -> Int32
+pub fn ContentLoadingProgressBar::next_focus_right_id(Self) -> Int32
+pub fn ContentLoadingProgressBar::next_focus_up_id(Self) -> Int32
+pub fn ContentLoadingProgressBar::not_equal(Self, Self) -> Bool
+pub fn ContentLoadingProgressBar::offset_left_and_right(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::offset_top_and_bottom(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::on_animation_end(Self) -> Unit
+pub fn ContentLoadingProgressBar::on_animation_start(Self) -> Unit
+pub fn[T : @AndroidView.IsWindowInsets] ContentLoadingProgressBar::on_apply_window_insets(Self, T) -> @AndroidView.WindowInsets?
+pub fn ContentLoadingProgressBar::on_attached_to_window(Self) -> Unit
+pub fn ContentLoadingProgressBar::on_cancel_pending_input_events(Self) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ContentLoadingProgressBar::on_captured_pointer_event(Self, T) -> Bool
+pub fn ContentLoadingProgressBar::on_check_is_text_editor(Self) -> Bool
+pub fn[T : @AndroidContentRes.IsConfiguration] ContentLoadingProgressBar::on_configuration_changed(Self, T) -> Unit
+pub fn[T : @AndroidView.IsContextMenu] ContentLoadingProgressBar::on_create_context_menu(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::on_create_drawable_state(Self, Int32) -> @JniRuntime.JIntArray?
+pub fn[T : @JavaUtilFunction.IsConsumer] ContentLoadingProgressBar::on_create_view_translation_request(Self, @JniRuntime.JIntArray, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtilFunction.IsConsumer] ContentLoadingProgressBar::on_create_virtual_view_translation_requests(Self, @JniRuntime.JLongArray, @JniRuntime.JIntArray, T) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::on_detached_from_window(Self) -> Unit
+pub fn ContentLoadingProgressBar::on_display_hint(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsDragEvent] ContentLoadingProgressBar::on_drag_event(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsCanvas] ContentLoadingProgressBar::on_draw(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] ContentLoadingProgressBar::on_draw_foreground(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] ContentLoadingProgressBar::on_draw_scroll_bars(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ContentLoadingProgressBar::on_filter_touch_event_for_security(Self, T) -> Bool
+pub fn ContentLoadingProgressBar::on_finish_inflate(Self) -> Unit
+pub fn ContentLoadingProgressBar::on_finish_temporary_detach(Self) -> Unit
+pub fn ContentLoadingProgressBar::on_focus_change_listener(Self) -> @AndroidView.View_OnFocusChangeListener?
+pub fn[T : @AndroidGraphics.IsRect] ContentLoadingProgressBar::on_focus_changed(Self, Bool, Int32, T?) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ContentLoadingProgressBar::on_generic_motion_event(Self, T) -> Bool
+pub fn ContentLoadingProgressBar::on_hover_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ContentLoadingProgressBar::on_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ContentLoadingProgressBar::on_key_down(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ContentLoadingProgressBar::on_key_long_press(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ContentLoadingProgressBar::on_key_multiple(Self, Int32, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ContentLoadingProgressBar::on_key_pre_ime(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ContentLoadingProgressBar::on_key_shortcut(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] ContentLoadingProgressBar::on_key_up(Self, Int32, T) -> Bool
+pub fn ContentLoadingProgressBar::on_layout(Self, Bool, Int32, Int32, Int32, Int32) -> Unit
+pub fn ContentLoadingProgressBar::on_measure(Self, Int32, Int32) -> Unit
+pub fn ContentLoadingProgressBar::on_over_scrolled(Self, Int32, Int32, Bool, Bool) -> Unit
+pub fn ContentLoadingProgressBar::on_pointer_capture_change(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] ContentLoadingProgressBar::on_provide_autofill_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] ContentLoadingProgressBar::on_provide_autofill_virtual_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] ContentLoadingProgressBar::on_provide_content_capture_structure(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsViewStructure] ContentLoadingProgressBar::on_provide_structure(Self, T) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] ContentLoadingProgressBar::on_provide_virtual_structure(Self, T) -> Unit
+pub fn[T : @AndroidView.IsContentInfo] ContentLoadingProgressBar::on_receive_content(Self, T) -> @AndroidView.ContentInfo? raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsMotionEvent] ContentLoadingProgressBar::on_resolve_pointer_icon(Self, T, Int32) -> @AndroidView.PointerIcon?
+pub fn[T : @AndroidOs.IsParcelable] ContentLoadingProgressBar::on_restore_instance_state(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::on_rtl_properties_changed(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::on_save_instance_state(Self) -> @AndroidOs.Parcelable?
+pub fn ContentLoadingProgressBar::on_screen_state_changed(Self, Int32) -> Unit
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint, T2 : @JavaUtilFunction.IsConsumer] ContentLoadingProgressBar::on_scroll_capture_search(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::on_scroll_changed(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ContentLoadingProgressBar::on_set_alpha(Self, Int32) -> Bool
+pub fn ContentLoadingProgressBar::on_size_changed(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ContentLoadingProgressBar::on_start_temporary_detach(Self) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] ContentLoadingProgressBar::on_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ContentLoadingProgressBar::on_trackball_event(Self, T) -> Bool
+pub fn[T : @AndroidViewTranslation.IsViewTranslationResponse] ContentLoadingProgressBar::on_view_translation_response(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsLongSparseArray] ContentLoadingProgressBar::on_virtual_view_translation_responses(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::on_visibility_aggregated(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsView] ContentLoadingProgressBar::on_visibility_changed(Self, T, Int32) -> Unit
+pub fn ContentLoadingProgressBar::on_window_focus_changed(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::on_window_system_ui_visibility_changed(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::on_window_visibility_changed(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::outline_ambient_shadow_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::outline_provider(Self) -> @AndroidView.ViewOutlineProvider?
+pub fn ContentLoadingProgressBar::outline_spot_shadow_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::output(Self, &Logger) -> Unit
+pub fn ContentLoadingProgressBar::over_scroll_by(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bool) -> Bool
+pub fn ContentLoadingProgressBar::over_scroll_mode(Self) -> Int32
+pub fn ContentLoadingProgressBar::overlay(Self) -> @AndroidView.ViewOverlay?
+pub fn ContentLoadingProgressBar::padding_bottom(Self) -> Int32
+pub fn ContentLoadingProgressBar::padding_end(Self) -> Int32
+pub fn ContentLoadingProgressBar::padding_left(Self) -> Int32
+pub fn ContentLoadingProgressBar::padding_right(Self) -> Int32
+pub fn ContentLoadingProgressBar::padding_start(Self) -> Int32
+pub fn ContentLoadingProgressBar::padding_top(Self) -> Int32
+pub fn ContentLoadingProgressBar::parent(Self) -> @AndroidView.ViewParent?
+pub fn ContentLoadingProgressBar::parent_for_accessibility(Self) -> @AndroidView.ViewParent?
+pub fn ContentLoadingProgressBar::pending_credential_callback(Self) -> @AndroidOs.OutcomeReceiver[@AndroidCredentials.GetCredentialResponse, @AndroidCredentials.GetCredentialException]? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::pending_credential_request(Self) -> @AndroidCredentials.GetCredentialRequest? raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] ContentLoadingProgressBar::perform_accessibility_action(Self, Int32, T?) -> Bool
+pub fn ContentLoadingProgressBar::perform_click(Self) -> Bool
+pub fn ContentLoadingProgressBar::perform_context_click(Self) -> Bool
+pub fn ContentLoadingProgressBar::perform_context_click_float_float(Self, Float, Float) -> Bool
+pub fn ContentLoadingProgressBar::perform_haptic_feedback(Self, Int32) -> Bool
+pub fn ContentLoadingProgressBar::perform_haptic_feedback_int(Self, Int32, Int32) -> Bool
+pub fn ContentLoadingProgressBar::perform_long_click(Self) -> Bool
+pub fn ContentLoadingProgressBar::perform_long_click_float_float(Self, Float, Float) -> Bool
+pub fn[T : @AndroidView.IsContentInfo] ContentLoadingProgressBar::perform_receive_content(Self, T) -> @AndroidView.ContentInfo? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::pivot_x(Self) -> Float
+pub fn ContentLoadingProgressBar::pivot_y(Self) -> Float
+pub fn ContentLoadingProgressBar::play_sound_effect(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::pointer_icon(Self) -> @AndroidView.PointerIcon?
+pub fn[T : @JavaLang.IsRunnable] ContentLoadingProgressBar::post(Self, T) -> Bool
+pub fn[T : @JavaLang.IsRunnable] ContentLoadingProgressBar::post_delayed(Self, T, Int64) -> Bool
+pub fn ContentLoadingProgressBar::post_invalidate(Self) -> Unit
+pub fn ContentLoadingProgressBar::post_invalidate_delayed(Self, Int64) -> Unit
+pub fn ContentLoadingProgressBar::post_invalidate_delayed_int_int_int_int(Self, Int64, Int32, Int32, Int32, Int32) -> Unit
+pub fn ContentLoadingProgressBar::post_invalidate_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ContentLoadingProgressBar::post_invalidate_on_animation(Self) -> Unit
+pub fn ContentLoadingProgressBar::post_invalidate_on_animation_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T : @JavaLang.IsRunnable] ContentLoadingProgressBar::post_on_animation(Self, T) -> Unit
+pub fn[T : @JavaLang.IsRunnable] ContentLoadingProgressBar::post_on_animation_delayed(Self, T, Int64) -> Unit
+pub fn ContentLoadingProgressBar::prefer_keep_clear_rects(Self) -> @JavaUtil.List[@AndroidGraphics.Rect] raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::progress(Self) -> Int32
+pub fn ContentLoadingProgressBar::progress_background_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::progress_background_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ContentLoadingProgressBar::progress_background_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn ContentLoadingProgressBar::progress_drawable(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn ContentLoadingProgressBar::progress_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::progress_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ContentLoadingProgressBar::progress_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn ContentLoadingProgressBar::receive_content_mime_types(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::refresh_drawable_state(Self) -> Unit
+pub fn ContentLoadingProgressBar::release_pointer_capture(Self) -> Unit
+pub fn[T : @JavaLang.IsRunnable] ContentLoadingProgressBar::remove_callbacks(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView_OnAttachStateChangeListener] ContentLoadingProgressBar::remove_on_attach_state_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLayoutChangeListener] ContentLoadingProgressBar::remove_on_layout_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnUnhandledKeyEventListener] ContentLoadingProgressBar::remove_on_unhandled_key_event_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::request_apply_insets(Self) -> Unit
+pub fn ContentLoadingProgressBar::request_fit_system_windows(Self) -> Unit
+pub fn ContentLoadingProgressBar::request_focus(Self) -> Bool
+pub fn ContentLoadingProgressBar::request_focus_from_touch(Self) -> Bool
+pub fn ContentLoadingProgressBar::request_focus_int(Self, Int32) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] ContentLoadingProgressBar::request_focus_int_rect(Self, Int32, T) -> Bool
+pub fn ContentLoadingProgressBar::request_layout(Self) -> Unit
+pub fn ContentLoadingProgressBar::request_pointer_capture(Self) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] ContentLoadingProgressBar::request_rectangle_on_screen(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] ContentLoadingProgressBar::request_rectangle_on_screen_bool(Self, T, Bool) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] ContentLoadingProgressBar::request_unbuffered_dispatch(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::request_unbuffered_dispatch_int(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::requested_frame_rate(Self) -> Float raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::require_view_by_id(Self, Int32) -> @AndroidView.View raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::reset_pivot(Self) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::resources(Self) -> @AndroidContentRes.Resources
+pub fn ContentLoadingProgressBar::restore_default_focus(Self) -> Bool
+pub fn[T : @AndroidUtil.IsSparseArray] ContentLoadingProgressBar::restore_hierarchy_state(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::reveal_on_focus_hint(Self) -> Bool
+pub fn ContentLoadingProgressBar::right(Self) -> Int32
+pub fn ContentLoadingProgressBar::right_fading_edge_strength(Self) -> Float
+pub fn ContentLoadingProgressBar::right_padding_offset(Self) -> Int32
+pub fn ContentLoadingProgressBar::root_surface_control(Self) -> @AndroidView.AttachedSurfaceControl? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::root_view(Self) -> @AndroidView.View?
+pub fn ContentLoadingProgressBar::root_window_insets(Self) -> @AndroidView.WindowInsets?
+pub fn ContentLoadingProgressBar::rotation(Self) -> Float
+pub fn ContentLoadingProgressBar::rotation_x(Self) -> Float
+pub fn ContentLoadingProgressBar::rotation_y(Self) -> Float
+pub fn[T0 : @AndroidContent.IsContext, T2 : @AndroidUtil.IsAttributeSet, T3 : @AndroidContentRes.IsTypedArray] ContentLoadingProgressBar::save_attribute_data_for_styleable(Self, T0, @JniRuntime.JIntArray, T2?, T3, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsSparseArray] ContentLoadingProgressBar::save_hierarchy_state(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::scale_x(Self) -> Float
+pub fn ContentLoadingProgressBar::scale_y(Self) -> Float
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @JavaLang.IsRunnable] ContentLoadingProgressBar::schedule_drawable(Self, T0, T1, Int64) -> Unit
+pub fn ContentLoadingProgressBar::scroll_bar_default_delay_before_fade(Self) -> Int32
+pub fn ContentLoadingProgressBar::scroll_bar_fade_duration(Self) -> Int32
+pub fn ContentLoadingProgressBar::scroll_bar_size(Self) -> Int32
+pub fn ContentLoadingProgressBar::scroll_bar_style(Self) -> Int32
+pub fn ContentLoadingProgressBar::scroll_by(Self, Int32, Int32) -> Unit
+pub fn ContentLoadingProgressBar::scroll_capture_hint(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::scroll_indicators(Self) -> Int32
+pub fn ContentLoadingProgressBar::scroll_to(Self, Int32, Int32) -> Unit
+pub fn ContentLoadingProgressBar::scroll_x(Self) -> Int32
+pub fn ContentLoadingProgressBar::scroll_y(Self) -> Int32
+pub fn ContentLoadingProgressBar::secondary_progress(Self) -> Int32
+pub fn ContentLoadingProgressBar::secondary_progress_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::secondary_progress_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn ContentLoadingProgressBar::secondary_progress_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn ContentLoadingProgressBar::send_accessibility_event(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_accessibility_data_sensitive(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView_AccessibilityDelegate] ContentLoadingProgressBar::set_accessibility_delegate(Self, T?) -> Unit
+pub fn ContentLoadingProgressBar::set_accessibility_heading(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_accessibility_live_region(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ContentLoadingProgressBar::set_accessibility_pane_title(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_accessibility_traversal_after(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_accessibility_traversal_before(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_activated(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_allow_click_when_disabled(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_allowed_handwriting_delegate_package(Self, String?) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_allowed_handwriting_delegator_package(Self, String?) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_alpha(Self, Float) -> Unit
+pub fn[T : @AndroidGraphics.IsMatrix] ContentLoadingProgressBar::set_animation_matrix(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_auto_handwriting_enabled(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_autofill_hints(Self, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit
+pub fn[T : @AndroidViewAutofill.IsAutofillId] ContentLoadingProgressBar::set_autofill_id(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ContentLoadingProgressBar::set_background(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::set_background_color(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ContentLoadingProgressBar::set_background_drawable(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::set_background_resource(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] ContentLoadingProgressBar::set_background_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] ContentLoadingProgressBar::set_background_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] ContentLoadingProgressBar::set_background_tint_mode(Self, T?) -> Unit
+pub fn ContentLoadingProgressBar::set_bottom(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_camera_distance(Self, Float) -> Unit
+pub fn ContentLoadingProgressBar::set_clickable(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] ContentLoadingProgressBar::set_clip_bounds(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::set_clip_to_outline(Self, Bool) -> Unit
+pub fn[T : @AndroidViewContentcapture.IsContentCaptureSession] ContentLoadingProgressBar::set_content_capture_session(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaLang.ToCharSequence] ContentLoadingProgressBar::set_content_description(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::set_content_sensitivity(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_context_clickable(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_default_focus_highlight_enabled(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_drawing_cache_background_color(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_drawing_cache_enabled(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_drawing_cache_quality(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_duplicate_parent_state_enabled(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_elevation(Self, Float) -> Unit
+pub fn ContentLoadingProgressBar::set_enabled(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_fading_edge_length(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_filter_touches_when_obscured(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_fits_system_windows(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_focusable(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_focusable_in_touch_mode(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_focusable_int(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_focused_by_default(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_force_dark_allowed(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ContentLoadingProgressBar::set_foreground(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::set_foreground_gravity(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] ContentLoadingProgressBar::set_foreground_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] ContentLoadingProgressBar::set_foreground_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] ContentLoadingProgressBar::set_foreground_tint_mode(Self, T?) -> Unit
+pub fn ContentLoadingProgressBar::set_frame_content_velocity(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_handwriting_bounds_offsets(Self, Float, Float, Float, Float) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_handwriting_delegate_flags(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsRunnable] ContentLoadingProgressBar::set_handwriting_delegator_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_haptic_feedback_enabled(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_has_transient_state(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_horizontal_fading_edge_enabled(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_horizontal_scroll_bar_enabled(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ContentLoadingProgressBar::set_horizontal_scrollbar_thumb_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ContentLoadingProgressBar::set_horizontal_scrollbar_track_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_hovered(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_id(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_important_for_accessibility(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_important_for_autofill(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_important_for_content_capture(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_indeterminate(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ContentLoadingProgressBar::set_indeterminate_drawable(Self, T) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ContentLoadingProgressBar::set_indeterminate_drawable_tiled(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] ContentLoadingProgressBar::set_indeterminate_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] ContentLoadingProgressBar::set_indeterminate_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] ContentLoadingProgressBar::set_indeterminate_tint_mode(Self, T?) -> Unit
+pub fn[T : @AndroidViewAnimation.IsInterpolator] ContentLoadingProgressBar::set_interpolator(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsContext] ContentLoadingProgressBar::set_interpolator_context_int(Self, T, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_is_credential(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_is_handwriting_delegate(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_keep_screen_on(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_keyboard_navigation_cluster(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_label_for(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint] ContentLoadingProgressBar::set_layer_paint(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint] ContentLoadingProgressBar::set_layer_type(Self, Int32, T?) -> Unit
+pub fn ContentLoadingProgressBar::set_layout_direction(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewGroup_LayoutParams] ContentLoadingProgressBar::set_layout_params(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::set_left(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_left_top_right_bottom(Self, Int32, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_long_clickable(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_max(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_max_height(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_max_width(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_measured_dimension(Self, Int32, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_min(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_min_height(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_min_width(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_minimum_height(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_minimum_width(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_nested_scrolling_enabled(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_next_cluster_forward_id(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_next_focus_down_id(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_next_focus_forward_id(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_next_focus_left_id(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_next_focus_right_id(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_next_focus_up_id(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsView_OnApplyWindowInsetsListener] ContentLoadingProgressBar::set_on_apply_window_insets_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnCapturedPointerListener] ContentLoadingProgressBar::set_on_captured_pointer_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnClickListener] ContentLoadingProgressBar::set_on_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsView_OnContextClickListener] ContentLoadingProgressBar::set_on_context_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsView_OnCreateContextMenuListener] ContentLoadingProgressBar::set_on_create_context_menu_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnDragListener] ContentLoadingProgressBar::set_on_drag_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnFocusChangeListener] ContentLoadingProgressBar::set_on_focus_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnGenericMotionListener] ContentLoadingProgressBar::set_on_generic_motion_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnHoverListener] ContentLoadingProgressBar::set_on_hover_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnKeyListener] ContentLoadingProgressBar::set_on_key_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLongClickListener] ContentLoadingProgressBar::set_on_long_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsOnReceiveContentListener] ContentLoadingProgressBar::set_on_receive_content_listener(Self, @JniRuntime.JObjectArray[@JavaLang.JString]?, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView_OnScrollChangeListener] ContentLoadingProgressBar::set_on_scroll_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnSystemUiVisibilityChangeListener] ContentLoadingProgressBar::set_on_system_ui_visibility_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnTouchListener] ContentLoadingProgressBar::set_on_touch_listener(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::set_outline_ambient_shadow_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsViewOutlineProvider] ContentLoadingProgressBar::set_outline_provider(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::set_outline_spot_shadow_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_over_scroll_mode(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_padding(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_padding_relative(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidCredentials.IsGetCredentialRequest, T1 : @AndroidOs.IsOutcomeReceiver] ContentLoadingProgressBar::set_pending_credential_request(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_pivot_x(Self, Float) -> Unit
+pub fn ContentLoadingProgressBar::set_pivot_y(Self, Float) -> Unit
+pub fn[T : @AndroidView.IsPointerIcon] ContentLoadingProgressBar::set_pointer_icon(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::set_prefer_keep_clear(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsList] ContentLoadingProgressBar::set_prefer_keep_clear_rects(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_pressed(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_progress(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] ContentLoadingProgressBar::set_progress_background_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] ContentLoadingProgressBar::set_progress_background_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] ContentLoadingProgressBar::set_progress_background_tint_mode(Self, T?) -> Unit
+pub fn ContentLoadingProgressBar::set_progress_bool(Self, Int32, Bool) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ContentLoadingProgressBar::set_progress_drawable(Self, T) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ContentLoadingProgressBar::set_progress_drawable_tiled(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] ContentLoadingProgressBar::set_progress_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] ContentLoadingProgressBar::set_progress_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] ContentLoadingProgressBar::set_progress_tint_mode(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsRenderEffect] ContentLoadingProgressBar::set_render_effect(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_requested_frame_rate(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_reveal_on_focus_hint(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_right(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_rotation(Self, Float) -> Unit
+pub fn ContentLoadingProgressBar::set_rotation_x(Self, Float) -> Unit
+pub fn ContentLoadingProgressBar::set_rotation_y(Self, Float) -> Unit
+pub fn ContentLoadingProgressBar::set_save_enabled(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_save_from_parent_enabled(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_scale_x(Self, Float) -> Unit
+pub fn ContentLoadingProgressBar::set_scale_y(Self, Float) -> Unit
+pub fn ContentLoadingProgressBar::set_screen_reader_focusable(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_scroll_bar_default_delay_before_fade(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_scroll_bar_fade_duration(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_scroll_bar_size(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_scroll_bar_style(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsScrollCaptureCallback] ContentLoadingProgressBar::set_scroll_capture_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_scroll_capture_hint(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_scroll_container(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_scroll_indicators(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_scroll_indicators_int(Self, Int32, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_scroll_x(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_scroll_y(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_scrollbar_fading_enabled(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_secondary_progress(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] ContentLoadingProgressBar::set_secondary_progress_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] ContentLoadingProgressBar::set_secondary_progress_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] ContentLoadingProgressBar::set_secondary_progress_tint_mode(Self, T?) -> Unit
+pub fn ContentLoadingProgressBar::set_selected(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_sound_effects_enabled(Self, Bool) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ContentLoadingProgressBar::set_state_description(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsList] ContentLoadingProgressBar::set_system_gesture_exclusion_rects(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_system_ui_visibility(Self, Int32) -> Unit
+pub fn[T : @JavaLang.IsObject] ContentLoadingProgressBar::set_tag(Self, T) -> Unit
+pub fn[T : @JavaLang.IsObject] ContentLoadingProgressBar::set_tag_int_object(Self, Int32, T) -> Unit
+pub fn ContentLoadingProgressBar::set_text_alignment(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_text_direction(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ContentLoadingProgressBar::set_tooltip_text(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::set_top(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsTouchDelegate] ContentLoadingProgressBar::set_touch_delegate(Self, T) -> Unit
+pub fn ContentLoadingProgressBar::set_transition_alpha(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_transition_name(Self, String) -> Unit
+pub fn ContentLoadingProgressBar::set_transition_visibility(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_translation_x(Self, Float) -> Unit
+pub fn ContentLoadingProgressBar::set_translation_y(Self, Float) -> Unit
+pub fn ContentLoadingProgressBar::set_translation_z(Self, Float) -> Unit
+pub fn ContentLoadingProgressBar::set_vertical_fading_edge_enabled(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_vertical_scroll_bar_enabled(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_vertical_scrollbar_position(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ContentLoadingProgressBar::set_vertical_scrollbar_thumb_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ContentLoadingProgressBar::set_vertical_scrollbar_track_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidViewTranslation.IsViewTranslationCallback] ContentLoadingProgressBar::set_view_translation_callback(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_visibility(Self, Int32) -> Unit
+pub fn ContentLoadingProgressBar::set_will_not_cache_drawing(Self, Bool) -> Unit
+pub fn ContentLoadingProgressBar::set_will_not_draw(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsWindowInsetsAnimation_Callback] ContentLoadingProgressBar::set_window_insets_animation_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::set_x(Self, Float) -> Unit
+pub fn ContentLoadingProgressBar::set_y(Self, Float) -> Unit
+pub fn ContentLoadingProgressBar::set_z(Self, Float) -> Unit
+pub fn ContentLoadingProgressBar::show(Self) -> Unit
+pub fn ContentLoadingProgressBar::show_context_menu(Self) -> Bool
+pub fn ContentLoadingProgressBar::show_context_menu_float_float(Self, Float, Float) -> Bool
+pub fn ContentLoadingProgressBar::solid_color(Self) -> Int32
+pub fn ContentLoadingProgressBar::source_layout_res_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsActionMode_Callback] ContentLoadingProgressBar::start_action_mode(Self, T) -> @AndroidView.ActionMode?
+pub fn[T : @AndroidView.IsActionMode_Callback] ContentLoadingProgressBar::start_action_mode_int(Self, T, Int32) -> @AndroidView.ActionMode?
+pub fn[T0 : @AndroidContent.IsClipData, T1 : @AndroidView.IsView_DragShadowBuilder, T2 : @JavaLang.IsObject] ContentLoadingProgressBar::start_drag(Self, T0, T1, T2, Int32) -> Bool
+pub fn[T0 : @AndroidContent.IsClipData, T1 : @AndroidView.IsView_DragShadowBuilder, T2 : @JavaLang.IsObject] ContentLoadingProgressBar::start_drag_and_drop(Self, T0, T1, T2, Int32) -> Bool
+pub fn ContentLoadingProgressBar::start_nested_scroll(Self, Int32) -> Bool
+pub fn ContentLoadingProgressBar::state_description(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::static_class_name() -> Bytes?
+pub fn ContentLoadingProgressBar::stop_nested_scroll(Self) -> Unit
+pub fn ContentLoadingProgressBar::suggested_minimum_height(Self) -> Int32
+pub fn ContentLoadingProgressBar::suggested_minimum_width(Self) -> Int32
+pub fn ContentLoadingProgressBar::system_gesture_exclusion_rects(Self) -> @JavaUtil.List[@AndroidGraphics.Rect] raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::system_ui_visibility(Self) -> Int32
+pub fn ContentLoadingProgressBar::tag(Self) -> @JavaLang.Object?
+pub fn ContentLoadingProgressBar::tap(Self, (Self) -> Unit) -> Self
+pub fn ContentLoadingProgressBar::text_alignment(Self) -> Int32
+pub fn ContentLoadingProgressBar::text_direction(Self) -> Int32
+pub fn ContentLoadingProgressBar::to_repr(Self) -> @debug.Repr
+pub fn ContentLoadingProgressBar::to_string(Self) -> String
+pub fn ContentLoadingProgressBar::to_string_(Self) -> String?
+pub fn ContentLoadingProgressBar::tooltip_text(Self) -> @JavaLang.CharSequence?
+pub fn ContentLoadingProgressBar::top(Self) -> Int32
+pub fn ContentLoadingProgressBar::top_fading_edge_strength(Self) -> Float
+pub fn ContentLoadingProgressBar::top_padding_offset(Self) -> Int32
+pub fn ContentLoadingProgressBar::touch_delegate(Self) -> @AndroidView.TouchDelegate?
+pub fn ContentLoadingProgressBar::touchables(Self) -> @JavaUtil.ArrayList[@AndroidView.View]?
+pub fn[T : @AndroidGraphics.IsMatrix] ContentLoadingProgressBar::transform_matrix_to_global(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsMatrix] ContentLoadingProgressBar::transform_matrix_to_local(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::transition_alpha(Self) -> Float raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::transition_name(Self) -> String?
+pub fn ContentLoadingProgressBar::translation_x(Self) -> Float
+pub fn ContentLoadingProgressBar::translation_y(Self) -> Float
+pub fn ContentLoadingProgressBar::translation_z(Self) -> Float
+pub fn ContentLoadingProgressBar::unique_drawing_id(Self) -> Int64 raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ContentLoadingProgressBar::unschedule_drawable(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @JavaLang.IsRunnable] ContentLoadingProgressBar::unschedule_drawable_runnable(Self, T0, T1) -> Unit
+pub fn[T : @AndroidView.IsView_DragShadowBuilder] ContentLoadingProgressBar::update_drag_shadow(Self, T) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] ContentLoadingProgressBar::verify_drawable(Self, T) -> Bool
+pub fn ContentLoadingProgressBar::vertical_fading_edge_length(Self) -> Int32
+pub fn ContentLoadingProgressBar::vertical_scrollbar_position(Self) -> Int32
+pub fn ContentLoadingProgressBar::vertical_scrollbar_thumb_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::vertical_scrollbar_track_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::vertical_scrollbar_width(Self) -> Int32
+pub fn ContentLoadingProgressBar::view_translation_response(Self) -> @AndroidViewTranslation.ViewTranslationResponse? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::view_tree_observer(Self) -> @AndroidView.ViewTreeObserver?
+pub fn ContentLoadingProgressBar::visibility(Self) -> Int32
+pub fn ContentLoadingProgressBar::width(Self) -> Int32
+pub fn ContentLoadingProgressBar::will_not_cache_drawing(Self) -> Bool
+pub fn ContentLoadingProgressBar::will_not_draw(Self) -> Bool
+pub fn ContentLoadingProgressBar::window_attach_count(Self) -> Int32
+pub fn ContentLoadingProgressBar::window_id(Self) -> @AndroidView.WindowId?
+pub fn ContentLoadingProgressBar::window_insets_controller(Self) -> @AndroidView.WindowInsetsController? raise @JniRuntime.JniError
+pub fn ContentLoadingProgressBar::window_system_ui_visibility(Self) -> Int32
+pub fn ContentLoadingProgressBar::window_token(Self) -> @AndroidOs.IBinder?
+pub fn ContentLoadingProgressBar::window_visibility(Self) -> Int32
+pub fn ContentLoadingProgressBar::x(Self) -> Float
+pub fn ContentLoadingProgressBar::y(Self) -> Float
+pub fn ContentLoadingProgressBar::z(Self) -> Float
+pub impl Eq for ContentLoadingProgressBar
+pub impl Hash for ContentLoadingProgressBar
+pub impl Show for ContentLoadingProgressBar
+pub impl @debug.Debug for ContentLoadingProgressBar
+pub impl @AndroidGraphicsDrawable.IsDrawable_Callback for ContentLoadingProgressBar
+pub impl @AndroidView.IsKeyEvent_Callback for ContentLoadingProgressBar
+pub impl @AndroidView.IsView for ContentLoadingProgressBar
+pub impl @AndroidViewAccessibility.IsAccessibilityEventSource for ContentLoadingProgressBar
+pub impl @AndroidWidget.IsProgressBar for ContentLoadingProgressBar
+pub impl IsContentLoadingProgressBar for ContentLoadingProgressBar
+pub impl @JavaLang.IsObject for ContentLoadingProgressBar
+pub impl @JniRuntime.JavaObject for ContentLoadingProgressBar
+
+pub struct EdgeEffectCompat(@JniRuntime.JObject)
+pub fn EdgeEffectCompat::as_edge_effect_compat(Self) -> Self
+pub fn EdgeEffectCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EdgeEffectCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] EdgeEffectCompat::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] EdgeEffectCompat::create(T0, T1?) -> @AndroidWidget.EdgeEffect
+pub fn[T : @AndroidGraphics.IsCanvas] EdgeEffectCompat::draw(Self, T) -> Bool
+pub fn EdgeEffectCompat::equal(Self, Self) -> Bool
+pub fn EdgeEffectCompat::finish(Self) -> Unit
+pub fn EdgeEffectCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidWidget.IsEdgeEffect] EdgeEffectCompat::get_distance(T) -> Float
+pub fn EdgeEffectCompat::hash(Self) -> Int32
+pub fn EdgeEffectCompat::hash_combine(Self, Hasher) -> Unit
+pub fn EdgeEffectCompat::is_finished(Self) -> Bool
+pub fn[T : @AndroidContent.IsContext] EdgeEffectCompat::new(T) -> Self
+pub fn EdgeEffectCompat::not_equal(Self, Self) -> Bool
+pub fn EdgeEffectCompat::on_absorb(Self, Int32) -> Bool
+pub fn EdgeEffectCompat::on_pull(Self, Float) -> Bool
+pub fn[T : @AndroidWidget.IsEdgeEffect] EdgeEffectCompat::on_pull_distance(T, Float, Float) -> Float
+pub fn[T : @AndroidWidget.IsEdgeEffect] EdgeEffectCompat::on_pull_edge_effect_float_float(T, Float, Float) -> Unit
+pub fn EdgeEffectCompat::on_pull_float(Self, Float, Float) -> Bool
+pub fn EdgeEffectCompat::on_release(Self) -> Bool
+pub fn EdgeEffectCompat::output(Self, &Logger) -> Unit
+pub fn EdgeEffectCompat::set_size(Self, Int32, Int32) -> Unit
+pub fn EdgeEffectCompat::static_class_name() -> Bytes?
+pub fn EdgeEffectCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn EdgeEffectCompat::to_repr(Self) -> @debug.Repr
+pub fn EdgeEffectCompat::to_string(Self) -> String
+pub impl Eq for EdgeEffectCompat
+pub impl Hash for EdgeEffectCompat
+pub impl Show for EdgeEffectCompat
+pub impl @debug.Debug for EdgeEffectCompat
+pub impl IsEdgeEffectCompat for EdgeEffectCompat
+pub impl @JavaLang.IsObject for EdgeEffectCompat
+pub impl @JniRuntime.JavaObject for EdgeEffectCompat
+
+pub struct ImageViewCompat(@JniRuntime.JObject)
+pub fn ImageViewCompat::as_image_view_compat(Self) -> Self
+pub fn ImageViewCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ImageViewCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ImageViewCompat::cast(T) -> Self?
+pub fn ImageViewCompat::equal(Self, Self) -> Bool
+pub fn ImageViewCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidWidget.IsImageView] ImageViewCompat::get_image_tint_list(T) -> @AndroidContentRes.ColorStateList?
+pub fn[T : @AndroidWidget.IsImageView] ImageViewCompat::get_image_tint_mode(T) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn ImageViewCompat::hash(Self) -> Int32
+pub fn ImageViewCompat::hash_combine(Self, Hasher) -> Unit
+pub fn ImageViewCompat::not_equal(Self, Self) -> Bool
+pub fn ImageViewCompat::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidWidget.IsImageView, T1 : @AndroidContentRes.IsColorStateList] ImageViewCompat::set_image_tint_list(T0, T1?) -> Unit
+pub fn[T0 : @AndroidWidget.IsImageView, T1 : @AndroidGraphics.IsPorterDuff_Mode] ImageViewCompat::set_image_tint_mode(T0, T1?) -> Unit
+pub fn ImageViewCompat::static_class_name() -> Bytes?
+pub fn ImageViewCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn ImageViewCompat::to_repr(Self) -> @debug.Repr
+pub fn ImageViewCompat::to_string(Self) -> String
+pub impl Eq for ImageViewCompat
+pub impl Hash for ImageViewCompat
+pub impl Show for ImageViewCompat
+pub impl @debug.Debug for ImageViewCompat
+pub impl IsImageViewCompat for ImageViewCompat
+pub impl @JavaLang.IsObject for ImageViewCompat
+pub impl @JniRuntime.JavaObject for ImageViewCompat
+
+pub struct ListPopupWindowCompat(@JniRuntime.JObject)
+pub fn ListPopupWindowCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ListPopupWindowCompat::as_list_popup_window_compat(Self) -> Self
+pub fn ListPopupWindowCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ListPopupWindowCompat::cast(T) -> Self?
+pub fn[T0 : @AndroidWidget.IsListPopupWindow, T1 : @AndroidView.IsView] ListPopupWindowCompat::create_drag_to_open_listener(T0, T1) -> @AndroidView.View_OnTouchListener?
+pub fn[T0 : @JavaLang.IsObject, T1 : @AndroidView.IsView] ListPopupWindowCompat::create_drag_to_open_listener_object_view(T0, T1) -> @AndroidView.View_OnTouchListener?
+pub fn ListPopupWindowCompat::equal(Self, Self) -> Bool
+pub fn ListPopupWindowCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ListPopupWindowCompat::hash(Self) -> Int32
+pub fn ListPopupWindowCompat::hash_combine(Self, Hasher) -> Unit
+pub fn ListPopupWindowCompat::not_equal(Self, Self) -> Bool
+pub fn ListPopupWindowCompat::output(Self, &Logger) -> Unit
+pub fn ListPopupWindowCompat::static_class_name() -> Bytes?
+pub fn ListPopupWindowCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn ListPopupWindowCompat::to_repr(Self) -> @debug.Repr
+pub fn ListPopupWindowCompat::to_string(Self) -> String
+pub impl Eq for ListPopupWindowCompat
+pub impl Hash for ListPopupWindowCompat
+pub impl Show for ListPopupWindowCompat
+pub impl @debug.Debug for ListPopupWindowCompat
+pub impl IsListPopupWindowCompat for ListPopupWindowCompat
+pub impl @JavaLang.IsObject for ListPopupWindowCompat
+pub impl @JniRuntime.JavaObject for ListPopupWindowCompat
+
+pub struct ListViewAutoScrollHelper(@JniRuntime.JObject)
+pub fn ListViewAutoScrollHelper::as_auto_scroll_helper(Self) -> AutoScrollHelper
+pub fn ListViewAutoScrollHelper::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ListViewAutoScrollHelper::as_list_view_auto_scroll_helper(Self) -> Self
+pub fn ListViewAutoScrollHelper::as_object(Self) -> @JavaLang.Object
+pub fn ListViewAutoScrollHelper::as_view_on_touch_listener(Self) -> @AndroidView.View_OnTouchListener
+pub fn ListViewAutoScrollHelper::can_target_scroll_horizontally(Self, Int32) -> Bool
+pub fn ListViewAutoScrollHelper::can_target_scroll_vertically(Self, Int32) -> Bool
+pub fn[T : @JniRuntime.JavaObject] ListViewAutoScrollHelper::cast(T) -> Self?
+pub fn ListViewAutoScrollHelper::equal(Self, Self) -> Bool
+pub fn ListViewAutoScrollHelper::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ListViewAutoScrollHelper::hash(Self) -> Int32
+pub fn ListViewAutoScrollHelper::hash_combine(Self, Hasher) -> Unit
+pub fn ListViewAutoScrollHelper::is_enabled(Self) -> Bool
+pub fn ListViewAutoScrollHelper::is_exclusive(Self) -> Bool
+pub fn[T : @AndroidWidget.IsListView] ListViewAutoScrollHelper::new(T) -> Self
+pub fn ListViewAutoScrollHelper::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsMotionEvent] ListViewAutoScrollHelper::on_touch(Self, T0, T1) -> Bool
+pub fn ListViewAutoScrollHelper::output(Self, &Logger) -> Unit
+pub fn ListViewAutoScrollHelper::scroll_target_by(Self, Int32, Int32) -> Unit
+pub fn ListViewAutoScrollHelper::set_activation_delay(Self, Int32) -> AutoScrollHelper
+pub fn ListViewAutoScrollHelper::set_edge_type(Self, Int32) -> AutoScrollHelper
+pub fn ListViewAutoScrollHelper::set_enabled(Self, Bool) -> AutoScrollHelper?
+pub fn ListViewAutoScrollHelper::set_exclusive(Self, Bool) -> AutoScrollHelper?
+pub fn ListViewAutoScrollHelper::set_maximum_edges(Self, Float, Float) -> AutoScrollHelper
+pub fn ListViewAutoScrollHelper::set_maximum_velocity(Self, Float, Float) -> AutoScrollHelper
+pub fn ListViewAutoScrollHelper::set_minimum_velocity(Self, Float, Float) -> AutoScrollHelper
+pub fn ListViewAutoScrollHelper::set_ramp_down_duration(Self, Int32) -> AutoScrollHelper
+pub fn ListViewAutoScrollHelper::set_ramp_up_duration(Self, Int32) -> AutoScrollHelper
+pub fn ListViewAutoScrollHelper::set_relative_edges(Self, Float, Float) -> AutoScrollHelper
+pub fn ListViewAutoScrollHelper::set_relative_velocity(Self, Float, Float) -> AutoScrollHelper
+pub fn ListViewAutoScrollHelper::static_class_name() -> Bytes?
+pub fn ListViewAutoScrollHelper::tap(Self, (Self) -> Unit) -> Self
+pub fn ListViewAutoScrollHelper::to_repr(Self) -> @debug.Repr
+pub fn ListViewAutoScrollHelper::to_string(Self) -> String
+pub impl Eq for ListViewAutoScrollHelper
+pub impl Hash for ListViewAutoScrollHelper
+pub impl Show for ListViewAutoScrollHelper
+pub impl @debug.Debug for ListViewAutoScrollHelper
+pub impl @AndroidView.IsView_OnTouchListener for ListViewAutoScrollHelper
+pub impl IsAutoScrollHelper for ListViewAutoScrollHelper
+pub impl IsListViewAutoScrollHelper for ListViewAutoScrollHelper
+pub impl @JavaLang.IsObject for ListViewAutoScrollHelper
+pub impl @JniRuntime.JavaObject for ListViewAutoScrollHelper
+
+pub struct ListViewCompat(@JniRuntime.JObject)
+pub fn ListViewCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ListViewCompat::as_list_view_compat(Self) -> Self
+pub fn ListViewCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @AndroidWidget.IsListView] ListViewCompat::can_scroll_list(T, Int32) -> Bool
+pub fn[T : @JniRuntime.JavaObject] ListViewCompat::cast(T) -> Self?
+pub fn ListViewCompat::equal(Self, Self) -> Bool
+pub fn ListViewCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ListViewCompat::hash(Self) -> Int32
+pub fn ListViewCompat::hash_combine(Self, Hasher) -> Unit
+pub fn ListViewCompat::not_equal(Self, Self) -> Bool
+pub fn ListViewCompat::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidWidget.IsListView] ListViewCompat::scroll_list_by(T, Int32) -> Unit
+pub fn ListViewCompat::static_class_name() -> Bytes?
+pub fn ListViewCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn ListViewCompat::to_repr(Self) -> @debug.Repr
+pub fn ListViewCompat::to_string(Self) -> String
+pub impl Eq for ListViewCompat
+pub impl Hash for ListViewCompat
+pub impl Show for ListViewCompat
+pub impl @debug.Debug for ListViewCompat
+pub impl IsListViewCompat for ListViewCompat
+pub impl @JavaLang.IsObject for ListViewCompat
+pub impl @JniRuntime.JavaObject for ListViewCompat
+
+pub struct NestedScrollView(@JniRuntime.JObject)
+pub fn NestedScrollView::accessibility_class_name(Self) -> @JavaLang.CharSequence?
+pub fn NestedScrollView::accessibility_delegate(Self) -> @AndroidView.View_AccessibilityDelegate? raise @JniRuntime.JniError
+pub fn NestedScrollView::accessibility_live_region(Self) -> Int32
+pub fn NestedScrollView::accessibility_pane_title(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn NestedScrollView::accessibility_traversal_after(Self) -> Int32
+pub fn NestedScrollView::accessibility_traversal_before(Self) -> Int32
+pub fn[T : @JavaUtil.IsArrayList] NestedScrollView::add_children_for_accessibility(Self, T) -> Unit
+pub fn[T : @JavaUtil.IsArrayList] NestedScrollView::add_focusables(Self, T, Int32) -> Unit
+pub fn[T : @JavaUtil.IsArrayList] NestedScrollView::add_focusables_int(Self, T, Int32, Int32) -> Unit
+pub fn[T : @JavaUtil.IsCollection] NestedScrollView::add_keyboard_navigation_clusters(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsView_OnAttachStateChangeListener] NestedScrollView::add_on_attach_state_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLayoutChangeListener] NestedScrollView::add_on_layout_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnUnhandledKeyEventListener] NestedScrollView::add_on_unhandled_key_event_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::add_states_from_children(Self) -> Bool
+pub fn[T : @JavaUtil.IsArrayList] NestedScrollView::add_touchables(Self, T) -> Unit
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] NestedScrollView::add_view_in_layout(Self, T0, Int32, T2) -> Bool
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] NestedScrollView::add_view_in_layout_bool(Self, T0, Int32, T2, Bool) -> Bool
+pub fn[T : @AndroidView.IsView] NestedScrollView::add_view_int_int(Self, T, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] NestedScrollView::add_view_layout_params(Self, T0, Int32, T2) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] NestedScrollView::add_view_layout_params_void(Self, T0, T1) -> Unit
+pub fn[T : @AndroidView.IsView] NestedScrollView::add_view_ret_void(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] NestedScrollView::add_view_ret_void_void(Self, T, Int32) -> Unit
+pub fn NestedScrollView::allowed_handwriting_delegate_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn NestedScrollView::allowed_handwriting_delegator_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn NestedScrollView::alpha(Self) -> Float
+pub fn NestedScrollView::animate(Self) -> @AndroidView.ViewPropertyAnimator?
+pub fn NestedScrollView::animation_matrix(Self) -> @AndroidGraphics.Matrix? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.ToCharSequence] NestedScrollView::announce_for_accessibility(Self, T) -> Unit
+pub fn NestedScrollView::application_window_token(Self) -> @AndroidOs.IBinder?
+pub fn NestedScrollView::arrow_scroll(Self, Int32) -> Bool
+pub fn NestedScrollView::as_accessibility_event_source(Self) -> @AndroidViewAccessibility.AccessibilityEventSource
+pub fn NestedScrollView::as_drawable_callback(Self) -> @AndroidGraphicsDrawable.Drawable_Callback
+pub fn NestedScrollView::as_frame_layout(Self) -> @AndroidWidget.FrameLayout
+pub fn NestedScrollView::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NestedScrollView::as_key_event_callback(Self) -> @AndroidView.KeyEvent_Callback
+pub fn NestedScrollView::as_nested_scroll_view(Self) -> Self
+pub fn NestedScrollView::as_nested_scrolling_child(Self) -> @AndroidxCoreView.NestedScrollingChild
+pub fn NestedScrollView::as_nested_scrolling_child2(Self) -> @AndroidxCoreView.NestedScrollingChild2
+pub fn NestedScrollView::as_nested_scrolling_child3(Self) -> @AndroidxCoreView.NestedScrollingChild3
+pub fn NestedScrollView::as_nested_scrolling_parent(Self) -> @AndroidxCoreView.NestedScrollingParent
+pub fn NestedScrollView::as_nested_scrolling_parent2(Self) -> @AndroidxCoreView.NestedScrollingParent2
+pub fn NestedScrollView::as_nested_scrolling_parent3(Self) -> @AndroidxCoreView.NestedScrollingParent3
+pub fn NestedScrollView::as_object(Self) -> @JavaLang.Object
+pub fn NestedScrollView::as_scrolling_view(Self) -> @AndroidxCoreView.ScrollingView
+pub fn NestedScrollView::as_view(Self) -> @AndroidView.View
+pub fn NestedScrollView::as_view_group(Self) -> @AndroidView.ViewGroup
+pub fn NestedScrollView::as_view_manager(Self) -> @AndroidView.ViewManager
+pub fn NestedScrollView::as_view_parent(Self) -> @AndroidView.ViewParent
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] NestedScrollView::attach_layout_animation_parameters(Self, T0, T1, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] NestedScrollView::attach_view_to_parent(Self, T0, Int32, T2) -> Unit
+pub fn NestedScrollView::attribute_source_resource_map(Self) -> @JavaUtil.Map[@JavaLang.Integer, @JavaLang.Integer] raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsSparseArray] NestedScrollView::autofill(Self, T) -> Unit
+pub fn[T : @AndroidViewAutofill.IsAutofillValue] NestedScrollView::autofill_autofill_value(Self, T) -> Unit
+pub fn NestedScrollView::autofill_hints(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn NestedScrollView::autofill_id(Self) -> @AndroidViewAutofill.AutofillId?
+pub fn NestedScrollView::autofill_type(Self) -> Int32
+pub fn NestedScrollView::autofill_value(Self) -> @AndroidViewAutofill.AutofillValue?
+pub fn NestedScrollView::awaken_scroll_bars(Self) -> Bool
+pub fn NestedScrollView::awaken_scroll_bars_int(Self, Int32) -> Bool
+pub fn NestedScrollView::awaken_scroll_bars_int_bool(Self, Int32, Bool) -> Bool
+pub fn NestedScrollView::background(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn NestedScrollView::background_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn NestedScrollView::background_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn NestedScrollView::background_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn NestedScrollView::baseline(Self) -> Int32
+pub fn NestedScrollView::bottom(Self) -> Int32
+pub fn NestedScrollView::bottom_fading_edge_strength(Self) -> Float
+pub fn NestedScrollView::bottom_padding_offset(Self) -> Int32
+pub fn[T : @AndroidView.IsView] NestedScrollView::bring_child_to_front(Self, T) -> Unit
+pub fn NestedScrollView::bring_to_front(Self) -> Unit
+pub fn NestedScrollView::build_drawing_cache(Self) -> Unit
+pub fn NestedScrollView::build_drawing_cache_bool(Self, Bool) -> Unit
+pub fn NestedScrollView::build_layer(Self) -> Unit
+pub fn NestedScrollView::call_on_click(Self) -> Bool
+pub fn NestedScrollView::camera_distance(Self) -> Float
+pub fn NestedScrollView::can_animate(Self) -> Bool
+pub fn NestedScrollView::can_resolve_layout_direction(Self) -> Bool
+pub fn NestedScrollView::can_resolve_text_alignment(Self) -> Bool
+pub fn NestedScrollView::can_resolve_text_direction(Self) -> Bool
+pub fn NestedScrollView::can_scroll_horizontally(Self, Int32) -> Bool
+pub fn NestedScrollView::can_scroll_vertically(Self, Int32) -> Bool
+pub fn NestedScrollView::cancel_drag_and_drop(Self) -> Unit
+pub fn NestedScrollView::cancel_long_press(Self) -> Unit
+pub fn NestedScrollView::cancel_pending_input_events(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] NestedScrollView::cast(T) -> Self?
+pub fn[T : @AndroidView.IsView] NestedScrollView::check_input_connection_proxy(Self, T) -> Bool
+pub fn[T : @AndroidView.IsViewGroup_LayoutParams] NestedScrollView::check_layout_params(Self, T) -> Bool
+pub fn NestedScrollView::child_count(Self) -> Int32
+pub fn[T : @AndroidView.IsView] NestedScrollView::child_drawable_state_changed(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] NestedScrollView::child_has_transient_state_changed(Self, T, Bool) -> Unit
+pub fn[T : @AndroidView.IsView] NestedScrollView::cleanup_layout_state(Self, T) -> Unit
+pub fn NestedScrollView::clear_animation(Self) -> Unit
+pub fn[T : @AndroidView.IsView] NestedScrollView::clear_child_focus(Self, T) -> Unit
+pub fn NestedScrollView::clear_disappearing_children(Self) -> Unit
+pub fn NestedScrollView::clear_focus(Self) -> Unit
+pub fn NestedScrollView::clear_pending_credential_request(Self) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::clear_view_translation_callback(Self) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::clip_bounds(Self) -> @AndroidGraphics.Rect?
+pub fn NestedScrollView::clip_children(Self) -> Bool
+pub fn NestedScrollView::clip_to_outline(Self) -> Bool
+pub fn NestedScrollView::clip_to_padding(Self) -> Bool
+pub fn NestedScrollView::compute_horizontal_scroll_extent(Self) -> Int32
+pub fn NestedScrollView::compute_horizontal_scroll_offset(Self) -> Int32
+pub fn NestedScrollView::compute_horizontal_scroll_range(Self) -> Int32
+pub fn NestedScrollView::compute_scroll(Self) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] NestedScrollView::compute_scroll_delta_to_get_child_rect_on_screen(Self, T) -> Int32
+pub fn[T0 : @AndroidView.IsWindowInsets, T1 : @AndroidGraphics.IsRect] NestedScrollView::compute_system_window_insets(Self, T0, T1) -> @AndroidView.WindowInsets?
+pub fn NestedScrollView::compute_vertical_scroll_extent(Self) -> Int32
+pub fn NestedScrollView::compute_vertical_scroll_offset(Self) -> Int32
+pub fn NestedScrollView::compute_vertical_scroll_range(Self) -> Int32
+pub fn NestedScrollView::consider_gone_children_when_measuring(Self) -> Bool
+pub fn NestedScrollView::content_capture_session(Self) -> @AndroidViewContentcapture.ContentCaptureSession? raise @JniRuntime.JniError
+pub fn NestedScrollView::content_description(Self) -> @JavaLang.CharSequence?
+pub fn NestedScrollView::content_sensitivity(Self) -> Int32 raise @JniRuntime.JniError
+pub fn NestedScrollView::context(Self) -> @AndroidContent.Context
+pub fn NestedScrollView::context_menu_info(Self) -> @AndroidView.ContextMenu_ContextMenuInfo?
+pub fn[T : @AndroidView.IsContextMenu] NestedScrollView::create_context_menu(Self, T) -> Unit
+pub fn NestedScrollView::debug(Self, Int32) -> Unit
+pub fn NestedScrollView::default_focus_highlight_enabled(Self) -> Bool
+pub fn NestedScrollView::descendant_focusability(Self) -> Int32
+pub fn NestedScrollView::destroy_drawing_cache(Self) -> Unit
+pub fn NestedScrollView::detach_all_views_from_parent(Self) -> Unit
+pub fn[T : @AndroidView.IsView] NestedScrollView::detach_view_from_parent(Self, T) -> Unit
+pub fn NestedScrollView::detach_view_from_parent_int(Self, Int32) -> Unit
+pub fn NestedScrollView::detach_views_from_parent(Self, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsWindowInsets] NestedScrollView::dispatch_apply_window_insets(Self, T) -> @AndroidView.WindowInsets?
+pub fn[T : @AndroidView.IsMotionEvent] NestedScrollView::dispatch_captured_pointer_event(Self, T) -> Bool
+pub fn[T : @AndroidContentRes.IsConfiguration] NestedScrollView::dispatch_configuration_changed(Self, T) -> Unit
+pub fn[T0 : @JavaUtil.IsMap, T2 : @AndroidViewTranslation.IsTranslationCapability, T3 : @JavaUtil.IsList] NestedScrollView::dispatch_create_view_translation_request(Self, T0, @JniRuntime.JIntArray, T2?, T3) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::dispatch_display_hint(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsDragEvent] NestedScrollView::dispatch_drag_event(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsCanvas] NestedScrollView::dispatch_draw(Self, T) -> Unit
+pub fn NestedScrollView::dispatch_drawable_hotspot_changed(Self, Float, Float) -> Unit
+pub fn NestedScrollView::dispatch_finish_temporary_detach(Self) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] NestedScrollView::dispatch_freeze_self_only(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] NestedScrollView::dispatch_generic_focused_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] NestedScrollView::dispatch_generic_motion_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] NestedScrollView::dispatch_generic_pointer_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] NestedScrollView::dispatch_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] NestedScrollView::dispatch_key_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] NestedScrollView::dispatch_key_event_pre_ime(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] NestedScrollView::dispatch_key_shortcut_event(Self, T) -> Bool
+pub fn NestedScrollView::dispatch_nested_fling(Self, Float, Float, Bool) -> Bool
+pub fn NestedScrollView::dispatch_nested_pre_fling(Self, Float, Float) -> Bool
+pub fn[T : @AndroidOs.IsBundle] NestedScrollView::dispatch_nested_pre_perform_accessibility_action(Self, Int32, T?) -> Bool
+pub fn NestedScrollView::dispatch_nested_pre_scroll(Self, Int32, Int32, @JniRuntime.JIntArray?, @JniRuntime.JIntArray?) -> Bool
+pub fn NestedScrollView::dispatch_nested_pre_scroll_int(Self, Int32, Int32, @JniRuntime.JIntArray?, @JniRuntime.JIntArray?, Int32) -> Bool
+pub fn NestedScrollView::dispatch_nested_scroll(Self, Int32, Int32, Int32, Int32, @JniRuntime.JIntArray?) -> Bool
+pub fn NestedScrollView::dispatch_nested_scroll_int(Self, Int32, Int32, Int32, Int32, @JniRuntime.JIntArray?, Int32) -> Bool
+pub fn NestedScrollView::dispatch_nested_scroll_int_array_int(Self, Int32, Int32, Int32, Int32, @JniRuntime.JIntArray?, Int32, @JniRuntime.JIntArray) -> Unit
+pub fn NestedScrollView::dispatch_pointer_capture_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] NestedScrollView::dispatch_provide_autofill_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] NestedScrollView::dispatch_provide_structure(Self, T) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] NestedScrollView::dispatch_restore_instance_state(Self, T) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] NestedScrollView::dispatch_save_instance_state(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint, T2 : @JavaUtilFunction.IsConsumer] NestedScrollView::dispatch_scroll_capture_search(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::dispatch_set_activated(Self, Bool) -> Unit
+pub fn NestedScrollView::dispatch_set_pressed(Self, Bool) -> Unit
+pub fn NestedScrollView::dispatch_set_selected(Self, Bool) -> Unit
+pub fn NestedScrollView::dispatch_start_temporary_detach(Self) -> Unit
+pub fn NestedScrollView::dispatch_system_ui_visibility_changed(Self, Int32) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] NestedScrollView::dispatch_thaw_self_only(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] NestedScrollView::dispatch_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] NestedScrollView::dispatch_trackball_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] NestedScrollView::dispatch_unhandled_move(Self, T, Int32) -> Bool
+pub fn[T : @AndroidView.IsView] NestedScrollView::dispatch_visibility_changed(Self, T, Int32) -> Unit
+pub fn NestedScrollView::dispatch_window_focus_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsWindowInsetsAnimation] NestedScrollView::dispatch_window_insets_animation_end(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsWindowInsetsAnimation] NestedScrollView::dispatch_window_insets_animation_prepare(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsWindowInsets, T1 : @JavaUtil.IsList] NestedScrollView::dispatch_window_insets_animation_progress(Self, T0, T1) -> @AndroidView.WindowInsets raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsWindowInsetsAnimation, T1 : @AndroidView.IsWindowInsetsAnimation_Bounds] NestedScrollView::dispatch_window_insets_animation_start(Self, T0, T1) -> @AndroidView.WindowInsetsAnimation_Bounds raise @JniRuntime.JniError
+pub fn NestedScrollView::dispatch_window_system_ui_visiblity_changed(Self, Int32) -> Unit
+pub fn NestedScrollView::dispatch_window_visibility_changed(Self, Int32) -> Unit
+pub fn NestedScrollView::display(Self) -> @AndroidView.Display?
+pub fn[T : @AndroidGraphics.IsCanvas] NestedScrollView::draw(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidView.IsView] NestedScrollView::draw_child(Self, T0, T1, Int64) -> Bool
+pub fn NestedScrollView::drawable_hotspot_changed(Self, Float, Float) -> Unit
+pub fn NestedScrollView::drawable_state(Self) -> @JniRuntime.JIntArray?
+pub fn NestedScrollView::drawable_state_changed(Self) -> Unit
+pub fn NestedScrollView::drawing_cache(Self) -> @AndroidGraphics.Bitmap?
+pub fn NestedScrollView::drawing_cache_background_color(Self) -> Int32
+pub fn NestedScrollView::drawing_cache_quality(Self) -> Int32
+pub fn NestedScrollView::drawing_time(Self) -> Int64
+pub fn NestedScrollView::elevation(Self) -> Float
+pub fn[T : @AndroidView.IsView] NestedScrollView::end_view_transition(Self, T) -> Unit
+pub fn NestedScrollView::equal(Self, Self) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] NestedScrollView::execute_key_event(Self, T) -> Bool
+pub fn NestedScrollView::explicit_style(Self) -> Int32 raise @JniRuntime.JniError
+pub fn NestedScrollView::filter_touches_when_obscured(Self) -> Bool
+pub fn NestedScrollView::find_focus(Self) -> @AndroidView.View?
+pub fn NestedScrollView::find_on_back_invoked_dispatcher(Self) -> @AndroidWindow.OnBackInvokedDispatcher? raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] NestedScrollView::find_on_back_invoked_dispatcher_for_child(Self, T0, T1) -> @AndroidWindow.OnBackInvokedDispatcher? raise @JniRuntime.JniError
+pub fn NestedScrollView::find_view_by_id(Self, Int32) -> @AndroidView.View?
+pub fn[W : @JavaLang.IsObject] NestedScrollView::find_view_with_tag(Self, W) -> @AndroidView.View?
+pub fn[T0 : @JavaUtil.IsArrayList, T1 : @JavaLang.ToCharSequence] NestedScrollView::find_views_with_text(Self, T0, T1, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] NestedScrollView::fit_system_windows(Self, T) -> Bool
+pub fn NestedScrollView::fits_system_windows(Self) -> Bool
+pub fn NestedScrollView::fling(Self, Int32) -> Unit
+pub fn NestedScrollView::focus_search(Self, Int32) -> @AndroidView.View?
+pub fn[T : @AndroidView.IsView] NestedScrollView::focus_search_view_int(Self, T, Int32) -> @AndroidView.View?
+pub fn NestedScrollView::focusable(Self) -> Int32
+pub fn[T : @AndroidView.IsView] NestedScrollView::focusable_view_available(Self, T) -> Unit
+pub fn NestedScrollView::focused_child(Self) -> @AndroidView.View?
+pub fn NestedScrollView::force_has_overlapping_rendering(Self, Bool) -> Unit
+pub fn NestedScrollView::force_layout(Self) -> Unit
+pub fn NestedScrollView::foreground(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn NestedScrollView::foreground_gravity(Self) -> Int32
+pub fn NestedScrollView::foreground_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn NestedScrollView::foreground_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn NestedScrollView::foreground_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn NestedScrollView::frame_content_velocity(Self) -> Float raise @JniRuntime.JniError
+pub fn NestedScrollView::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NestedScrollView::full_scroll(Self, Int32) -> Bool
+pub fn[T : @AndroidGraphics.IsRegion] NestedScrollView::gather_transparent_region(Self, T) -> Bool
+pub fn NestedScrollView::generate_default_layout_params(Self) -> @AndroidWidget.FrameLayout_LayoutParams?
+pub fn[T1 : @AndroidGraphics.IsRect, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidViewDisplayhash.IsDisplayHashResultCallback] NestedScrollView::generate_display_hash(Self, String, T1?, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsAttributeSet] NestedScrollView::generate_layout_params(Self, T) -> @AndroidWidget.FrameLayout_LayoutParams?
+pub fn[T : @AndroidView.IsViewGroup_LayoutParams] NestedScrollView::generate_layout_params_layout_params(Self, T) -> @AndroidView.ViewGroup_LayoutParams?
+pub fn NestedScrollView::get_attribute_resolution_stack(Self, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn NestedScrollView::get_child_at(Self, Int32) -> @AndroidView.View?
+pub fn NestedScrollView::get_child_drawing_order(Self, Int32, Int32) -> Int32
+pub fn NestedScrollView::get_child_drawing_order_ret_int(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect, T2 : @AndroidGraphics.IsPoint] NestedScrollView::get_child_visible_rect(Self, T0, T1, T2) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] NestedScrollView::get_clip_bounds(Self, T) -> Bool
+pub fn NestedScrollView::get_drawing_cache(Self, Bool) -> @AndroidGraphics.Bitmap?
+pub fn[T : @AndroidGraphics.IsRect] NestedScrollView::get_drawing_rect(Self, T) -> Unit
+pub fn NestedScrollView::get_focusables(Self, Int32) -> @JavaUtil.ArrayList[@AndroidView.View]?
+pub fn[T : @AndroidGraphics.IsRect] NestedScrollView::get_focused_rect(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] NestedScrollView::get_global_visible_rect(Self, T) -> Bool
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint] NestedScrollView::get_global_visible_rect_point(Self, T0, T1) -> Bool
+pub fn NestedScrollView::get_has_overlapping_rendering(Self) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] NestedScrollView::get_hit_rect(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] NestedScrollView::get_local_visible_rect(Self, T) -> Bool
+pub fn NestedScrollView::get_location_in_surface(Self, @JniRuntime.JIntArray) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::get_location_in_window(Self, @JniRuntime.JIntArray) -> Unit
+pub fn NestedScrollView::get_location_on_screen(Self, @JniRuntime.JIntArray) -> Unit
+pub fn NestedScrollView::get_m_edge_glow_bottom(Self) -> @AndroidWidget.EdgeEffect?
+pub fn NestedScrollView::get_m_edge_glow_top(Self) -> @AndroidWidget.EdgeEffect?
+pub fn NestedScrollView::get_tag(Self, Int32) -> @JavaLang.Object?
+pub fn[T : @AndroidGraphics.IsRect] NestedScrollView::get_window_visible_display_frame(Self, T) -> Unit
+pub fn NestedScrollView::handler(Self) -> @AndroidOs.Handler?
+pub fn NestedScrollView::handwriting_bounds_offset_bottom(Self) -> Float raise @JniRuntime.JniError
+pub fn NestedScrollView::handwriting_bounds_offset_left(Self) -> Float raise @JniRuntime.JniError
+pub fn NestedScrollView::handwriting_bounds_offset_right(Self) -> Float raise @JniRuntime.JniError
+pub fn NestedScrollView::handwriting_bounds_offset_top(Self) -> Float raise @JniRuntime.JniError
+pub fn NestedScrollView::handwriting_delegate_flags(Self) -> Int32 raise @JniRuntime.JniError
+pub fn NestedScrollView::handwriting_delegator_callback(Self) -> @JavaLang.Runnable? raise @JniRuntime.JniError
+pub fn NestedScrollView::has_explicit_focusable(Self) -> Bool
+pub fn NestedScrollView::has_focus(Self) -> Bool
+pub fn NestedScrollView::has_focusable(Self) -> Bool
+pub fn NestedScrollView::has_nested_scrolling_parent(Self) -> Bool
+pub fn NestedScrollView::has_nested_scrolling_parent_int(Self, Int32) -> Bool
+pub fn NestedScrollView::has_on_click_listeners(Self) -> Bool
+pub fn NestedScrollView::has_on_long_click_listeners(Self) -> Bool raise @JniRuntime.JniError
+pub fn NestedScrollView::has_overlapping_rendering(Self) -> Bool
+pub fn NestedScrollView::has_pointer_capture(Self) -> Bool
+pub fn NestedScrollView::has_transient_state(Self) -> Bool
+pub fn NestedScrollView::has_window_focus(Self) -> Bool
+pub fn NestedScrollView::hash(Self) -> Int32
+pub fn NestedScrollView::hash_combine(Self, Hasher) -> Unit
+pub fn NestedScrollView::height(Self) -> Int32
+pub fn NestedScrollView::horizontal_fading_edge_length(Self) -> Int32
+pub fn NestedScrollView::horizontal_scrollbar_height(Self) -> Int32
+pub fn NestedScrollView::horizontal_scrollbar_thumb_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn NestedScrollView::horizontal_scrollbar_track_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn NestedScrollView::id(Self) -> Int32
+pub fn NestedScrollView::important_for_accessibility(Self) -> Int32
+pub fn NestedScrollView::important_for_autofill(Self) -> Int32
+pub fn NestedScrollView::important_for_content_capture(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView] NestedScrollView::index_of_child(Self, T) -> Int32
+pub fn NestedScrollView::invalidate(Self) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] NestedScrollView::invalidate_child(Self, T0, T1) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] NestedScrollView::invalidate_child_in_parent(Self, @JniRuntime.JIntArray, T) -> @AndroidView.ViewParent?
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] NestedScrollView::invalidate_drawable(Self, T) -> Unit
+pub fn NestedScrollView::invalidate_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn NestedScrollView::invalidate_outline(Self) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] NestedScrollView::invalidate_rect(Self, T) -> Unit
+pub fn NestedScrollView::is_accessibility_data_sensitive(Self) -> Bool raise @JniRuntime.JniError
+pub fn NestedScrollView::is_accessibility_focused(Self) -> Bool
+pub fn NestedScrollView::is_accessibility_heading(Self) -> Bool raise @JniRuntime.JniError
+pub fn NestedScrollView::is_activated(Self) -> Bool
+pub fn NestedScrollView::is_always_drawn_with_cache_enabled(Self) -> Bool
+pub fn NestedScrollView::is_animation_cache_enabled(Self) -> Bool
+pub fn NestedScrollView::is_attached_to_window(Self) -> Bool
+pub fn NestedScrollView::is_auto_handwriting_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn NestedScrollView::is_children_drawing_order_enabled(Self) -> Bool
+pub fn NestedScrollView::is_children_drawn_with_cache_enabled(Self) -> Bool
+pub fn NestedScrollView::is_clickable(Self) -> Bool
+pub fn NestedScrollView::is_content_sensitive(Self) -> Bool raise @JniRuntime.JniError
+pub fn NestedScrollView::is_context_clickable(Self) -> Bool
+pub fn NestedScrollView::is_credential(Self) -> Bool raise @JniRuntime.JniError
+pub fn NestedScrollView::is_dirty(Self) -> Bool
+pub fn NestedScrollView::is_drawing_cache_enabled(Self) -> Bool
+pub fn NestedScrollView::is_duplicate_parent_state_enabled(Self) -> Bool
+pub fn NestedScrollView::is_enabled(Self) -> Bool
+pub fn NestedScrollView::is_fill_viewport(Self) -> Bool
+pub fn NestedScrollView::is_focusable(Self) -> Bool
+pub fn NestedScrollView::is_focusable_in_touch_mode(Self) -> Bool
+pub fn NestedScrollView::is_focused(Self) -> Bool
+pub fn NestedScrollView::is_focused_by_default(Self) -> Bool
+pub fn NestedScrollView::is_force_dark_allowed(Self) -> Bool raise @JniRuntime.JniError
+pub fn NestedScrollView::is_handwriting_delegate(Self) -> Bool raise @JniRuntime.JniError
+pub fn NestedScrollView::is_haptic_feedback_enabled(Self) -> Bool
+pub fn NestedScrollView::is_hardware_accelerated(Self) -> Bool
+pub fn NestedScrollView::is_horizontal_fading_edge_enabled(Self) -> Bool
+pub fn NestedScrollView::is_horizontal_scroll_bar_enabled(Self) -> Bool
+pub fn NestedScrollView::is_hovered(Self) -> Bool
+pub fn NestedScrollView::is_important_for_accessibility(Self) -> Bool
+pub fn NestedScrollView::is_important_for_autofill(Self) -> Bool
+pub fn NestedScrollView::is_important_for_content_capture(Self) -> Bool raise @JniRuntime.JniError
+pub fn NestedScrollView::is_in_edit_mode(Self) -> Bool
+pub fn NestedScrollView::is_in_layout(Self) -> Bool
+pub fn NestedScrollView::is_in_touch_mode(Self) -> Bool
+pub fn NestedScrollView::is_keyboard_navigation_cluster(Self) -> Bool
+pub fn NestedScrollView::is_laid_out(Self) -> Bool
+pub fn NestedScrollView::is_layout_direction_resolved(Self) -> Bool
+pub fn NestedScrollView::is_layout_requested(Self) -> Bool
+pub fn NestedScrollView::is_layout_suppressed(Self) -> Bool raise @JniRuntime.JniError
+pub fn NestedScrollView::is_long_clickable(Self) -> Bool
+pub fn NestedScrollView::is_motion_event_splitting_enabled(Self) -> Bool
+pub fn NestedScrollView::is_nested_scrolling_enabled(Self) -> Bool
+pub fn NestedScrollView::is_opaque(Self) -> Bool
+pub fn NestedScrollView::is_padding_offset_required(Self) -> Bool
+pub fn NestedScrollView::is_padding_relative(Self) -> Bool
+pub fn NestedScrollView::is_pivot_set(Self) -> Bool raise @JniRuntime.JniError
+pub fn NestedScrollView::is_prefer_keep_clear(Self) -> Bool raise @JniRuntime.JniError
+pub fn NestedScrollView::is_pressed(Self) -> Bool
+pub fn NestedScrollView::is_save_enabled(Self) -> Bool
+pub fn NestedScrollView::is_save_from_parent_enabled(Self) -> Bool
+pub fn NestedScrollView::is_screen_reader_focusable(Self) -> Bool raise @JniRuntime.JniError
+pub fn NestedScrollView::is_scroll_container(Self) -> Bool
+pub fn NestedScrollView::is_scrollbar_fading_enabled(Self) -> Bool
+pub fn NestedScrollView::is_selected(Self) -> Bool
+pub fn NestedScrollView::is_showing_layout_bounds(Self) -> Bool raise @JniRuntime.JniError
+pub fn NestedScrollView::is_shown(Self) -> Bool
+pub fn NestedScrollView::is_smooth_scrolling_enabled(Self) -> Bool
+pub fn NestedScrollView::is_sound_effects_enabled(Self) -> Bool
+pub fn NestedScrollView::is_temporarily_detached(Self) -> Bool
+pub fn NestedScrollView::is_text_alignment_resolved(Self) -> Bool
+pub fn NestedScrollView::is_text_direction_resolved(Self) -> Bool
+pub fn NestedScrollView::is_transition_group(Self) -> Bool
+pub fn NestedScrollView::is_vertical_fading_edge_enabled(Self) -> Bool
+pub fn NestedScrollView::is_vertical_scroll_bar_enabled(Self) -> Bool
+pub fn NestedScrollView::is_visible_to_user_for_autofill(Self, Int32) -> Bool raise @JniRuntime.JniError
+pub fn NestedScrollView::jump_drawables_to_current_state(Self) -> Unit
+pub fn NestedScrollView::keep_screen_on(Self) -> Bool
+pub fn NestedScrollView::key_dispatcher_state(Self) -> @AndroidView.KeyEvent_DispatcherState?
+pub fn[T : @AndroidView.IsView] NestedScrollView::keyboard_navigation_cluster_search(Self, T, Int32) -> @AndroidView.View?
+pub fn NestedScrollView::label_for(Self) -> Int32
+pub fn NestedScrollView::layer_type(Self) -> Int32
+pub fn NestedScrollView::layout(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn NestedScrollView::layout_direction(Self) -> Int32
+pub fn NestedScrollView::layout_mode(Self) -> Int32
+pub fn NestedScrollView::layout_params(Self) -> @AndroidView.ViewGroup_LayoutParams?
+pub fn NestedScrollView::left(Self) -> Int32
+pub fn NestedScrollView::left_fading_edge_strength(Self) -> Float
+pub fn NestedScrollView::left_padding_offset(Self) -> Int32
+pub fn NestedScrollView::matrix(Self) -> @AndroidGraphics.Matrix?
+pub fn NestedScrollView::max_scroll_amount(Self) -> Int32
+pub fn NestedScrollView::measure(Self, Int32, Int32) -> Unit
+pub fn NestedScrollView::measure_all_children(Self) -> Bool
+pub fn[T : @AndroidView.IsView] NestedScrollView::measure_child(Self, T, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] NestedScrollView::measure_child_with_margins(Self, T, Int32, Int32, Int32, Int32) -> Unit
+pub fn NestedScrollView::measure_children(Self, Int32, Int32) -> Unit
+pub fn NestedScrollView::measured_height(Self) -> Int32
+pub fn NestedScrollView::measured_height_and_state(Self) -> Int32
+pub fn NestedScrollView::measured_state(Self) -> Int32
+pub fn NestedScrollView::measured_width(Self) -> Int32
+pub fn NestedScrollView::measured_width_and_state(Self) -> Int32
+pub fn NestedScrollView::minimum_height(Self) -> Int32
+pub fn NestedScrollView::minimum_width(Self) -> Int32
+pub fn NestedScrollView::nested_scroll_axes(Self) -> Int32
+pub fn[T : @AndroidContent.IsContext] NestedScrollView::new(T) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] NestedScrollView::new_attribute_set(T0, T1?) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] NestedScrollView::new_attribute_set_int(T0, T1?, Int32) -> Self
+pub fn NestedScrollView::next_cluster_forward_id(Self) -> Int32
+pub fn NestedScrollView::next_focus_down_id(Self) -> Int32
+pub fn NestedScrollView::next_focus_forward_id(Self) -> Int32
+pub fn NestedScrollView::next_focus_left_id(Self) -> Int32
+pub fn NestedScrollView::next_focus_right_id(Self) -> Int32
+pub fn NestedScrollView::next_focus_up_id(Self) -> Int32
+pub fn NestedScrollView::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] NestedScrollView::notify_subtree_accessibility_state_changed(Self, T0, T1, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] NestedScrollView::offset_descendant_rect_to_my_coords(Self, T0, T1) -> Unit
+pub fn NestedScrollView::offset_left_and_right(Self, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] NestedScrollView::offset_rect_into_descendant_coords(Self, T0, T1) -> Unit
+pub fn NestedScrollView::offset_top_and_bottom(Self, Int32) -> Unit
+pub fn NestedScrollView::on_animation_end(Self) -> Unit
+pub fn NestedScrollView::on_animation_start(Self) -> Unit
+pub fn[T : @AndroidView.IsWindowInsets] NestedScrollView::on_apply_window_insets(Self, T) -> @AndroidView.WindowInsets?
+pub fn NestedScrollView::on_attached_to_window(Self) -> Unit
+pub fn NestedScrollView::on_cancel_pending_input_events(Self) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] NestedScrollView::on_captured_pointer_event(Self, T) -> Bool
+pub fn NestedScrollView::on_check_is_text_editor(Self) -> Bool
+pub fn[T : @AndroidContentRes.IsConfiguration] NestedScrollView::on_configuration_changed(Self, T) -> Unit
+pub fn[T : @AndroidView.IsContextMenu] NestedScrollView::on_create_context_menu(Self, T) -> Unit
+pub fn NestedScrollView::on_create_drawable_state(Self, Int32) -> @JniRuntime.JIntArray?
+pub fn[T : @JavaUtilFunction.IsConsumer] NestedScrollView::on_create_view_translation_request(Self, @JniRuntime.JIntArray, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtilFunction.IsConsumer] NestedScrollView::on_create_virtual_view_translation_requests(Self, @JniRuntime.JLongArray, @JniRuntime.JIntArray, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] NestedScrollView::on_descendant_invalidated(Self, T0, T1) -> Unit
+pub fn NestedScrollView::on_detached_from_window(Self) -> Unit
+pub fn NestedScrollView::on_display_hint(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsDragEvent] NestedScrollView::on_drag_event(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsCanvas] NestedScrollView::on_draw(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] NestedScrollView::on_draw_foreground(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] NestedScrollView::on_draw_scroll_bars(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] NestedScrollView::on_filter_touch_event_for_security(Self, T) -> Bool
+pub fn NestedScrollView::on_finish_inflate(Self) -> Unit
+pub fn NestedScrollView::on_finish_temporary_detach(Self) -> Unit
+pub fn NestedScrollView::on_focus_change_listener(Self) -> @AndroidView.View_OnFocusChangeListener?
+pub fn[T : @AndroidGraphics.IsRect] NestedScrollView::on_focus_changed(Self, Bool, Int32, T?) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] NestedScrollView::on_generic_motion_event(Self, T) -> Bool
+pub fn NestedScrollView::on_hover_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] NestedScrollView::on_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] NestedScrollView::on_intercept_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] NestedScrollView::on_intercept_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] NestedScrollView::on_key_down(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] NestedScrollView::on_key_long_press(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] NestedScrollView::on_key_multiple(Self, Int32, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] NestedScrollView::on_key_pre_ime(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] NestedScrollView::on_key_shortcut(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] NestedScrollView::on_key_up(Self, Int32, T) -> Bool
+pub fn NestedScrollView::on_layout(Self, Bool, Int32, Int32, Int32, Int32) -> Unit
+pub fn NestedScrollView::on_measure(Self, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] NestedScrollView::on_nested_fling(Self, T, Float, Float, Bool) -> Bool
+pub fn[T : @AndroidView.IsView] NestedScrollView::on_nested_pre_fling(Self, T, Float, Float) -> Bool
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidOs.IsBundle] NestedScrollView::on_nested_pre_perform_accessibility_action(Self, T0, Int32, T2) -> Bool
+pub fn[T : @AndroidView.IsView] NestedScrollView::on_nested_pre_scroll(Self, T, Int32, Int32, @JniRuntime.JIntArray) -> Unit
+pub fn[T : @AndroidView.IsView] NestedScrollView::on_nested_pre_scroll_int(Self, T, Int32, Int32, @JniRuntime.JIntArray, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] NestedScrollView::on_nested_scroll(Self, T, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] NestedScrollView::on_nested_scroll_accepted(Self, T0, T1, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] NestedScrollView::on_nested_scroll_accepted_int(Self, T0, T1, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] NestedScrollView::on_nested_scroll_int(Self, T, Int32, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] NestedScrollView::on_nested_scroll_int_array_int(Self, T, Int32, Int32, Int32, Int32, Int32, @JniRuntime.JIntArray) -> Unit
+pub fn NestedScrollView::on_over_scrolled(Self, Int32, Int32, Bool, Bool) -> Unit
+pub fn NestedScrollView::on_pointer_capture_change(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] NestedScrollView::on_provide_autofill_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] NestedScrollView::on_provide_autofill_virtual_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] NestedScrollView::on_provide_content_capture_structure(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsViewStructure] NestedScrollView::on_provide_structure(Self, T) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] NestedScrollView::on_provide_virtual_structure(Self, T) -> Unit
+pub fn[T : @AndroidView.IsContentInfo] NestedScrollView::on_receive_content(Self, T) -> @AndroidView.ContentInfo? raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsRect] NestedScrollView::on_request_focus_in_descendants(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] NestedScrollView::on_resolve_pointer_icon(Self, T, Int32) -> @AndroidView.PointerIcon?
+pub fn[T : @AndroidOs.IsParcelable] NestedScrollView::on_restore_instance_state(Self, T) -> Unit
+pub fn NestedScrollView::on_rtl_properties_changed(Self, Int32) -> Unit
+pub fn NestedScrollView::on_save_instance_state(Self) -> @AndroidOs.Parcelable
+pub fn NestedScrollView::on_screen_state_changed(Self, Int32) -> Unit
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint, T2 : @JavaUtilFunction.IsConsumer] NestedScrollView::on_scroll_capture_search(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::on_scroll_changed(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn NestedScrollView::on_set_alpha(Self, Int32) -> Bool
+pub fn NestedScrollView::on_size_changed(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] NestedScrollView::on_start_nested_scroll(Self, T0, T1, Int32) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] NestedScrollView::on_start_nested_scroll_int(Self, T0, T1, Int32, Int32) -> Bool
+pub fn NestedScrollView::on_start_temporary_detach(Self) -> Unit
+pub fn[T : @AndroidView.IsView] NestedScrollView::on_stop_nested_scroll(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] NestedScrollView::on_stop_nested_scroll_int(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] NestedScrollView::on_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] NestedScrollView::on_trackball_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] NestedScrollView::on_view_added(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] NestedScrollView::on_view_removed(Self, T) -> Unit
+pub fn[T : @AndroidViewTranslation.IsViewTranslationResponse] NestedScrollView::on_view_translation_response(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsLongSparseArray] NestedScrollView::on_virtual_view_translation_responses(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::on_visibility_aggregated(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsView] NestedScrollView::on_visibility_changed(Self, T, Int32) -> Unit
+pub fn NestedScrollView::on_window_focus_changed(Self, Bool) -> Unit
+pub fn NestedScrollView::on_window_system_ui_visibility_changed(Self, Int32) -> Unit
+pub fn NestedScrollView::on_window_visibility_changed(Self, Int32) -> Unit
+pub fn NestedScrollView::outline_ambient_shadow_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn NestedScrollView::outline_provider(Self) -> @AndroidView.ViewOutlineProvider?
+pub fn NestedScrollView::outline_spot_shadow_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn NestedScrollView::output(Self, &Logger) -> Unit
+pub fn NestedScrollView::over_scroll_by(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bool) -> Bool
+pub fn NestedScrollView::over_scroll_mode(Self) -> Int32
+pub fn NestedScrollView::overlay(Self) -> @AndroidView.ViewGroupOverlay?
+pub fn NestedScrollView::padding_bottom(Self) -> Int32
+pub fn NestedScrollView::padding_end(Self) -> Int32
+pub fn NestedScrollView::padding_left(Self) -> Int32
+pub fn NestedScrollView::padding_right(Self) -> Int32
+pub fn NestedScrollView::padding_start(Self) -> Int32
+pub fn NestedScrollView::padding_top(Self) -> Int32
+pub fn NestedScrollView::page_scroll(Self, Int32) -> Bool
+pub fn NestedScrollView::parent(Self) -> @AndroidView.ViewParent?
+pub fn NestedScrollView::parent_for_accessibility(Self) -> @AndroidView.ViewParent?
+pub fn NestedScrollView::pending_credential_callback(Self) -> @AndroidOs.OutcomeReceiver[@AndroidCredentials.GetCredentialResponse, @AndroidCredentials.GetCredentialException]? raise @JniRuntime.JniError
+pub fn NestedScrollView::pending_credential_request(Self) -> @AndroidCredentials.GetCredentialRequest? raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] NestedScrollView::perform_accessibility_action(Self, Int32, T?) -> Bool
+pub fn NestedScrollView::perform_click(Self) -> Bool
+pub fn NestedScrollView::perform_context_click(Self) -> Bool
+pub fn NestedScrollView::perform_context_click_float_float(Self, Float, Float) -> Bool
+pub fn NestedScrollView::perform_haptic_feedback(Self, Int32) -> Bool
+pub fn NestedScrollView::perform_haptic_feedback_int(Self, Int32, Int32) -> Bool
+pub fn NestedScrollView::perform_long_click(Self) -> Bool
+pub fn NestedScrollView::perform_long_click_float_float(Self, Float, Float) -> Bool
+pub fn[T : @AndroidView.IsContentInfo] NestedScrollView::perform_receive_content(Self, T) -> @AndroidView.ContentInfo? raise @JniRuntime.JniError
+pub fn NestedScrollView::persistent_drawing_cache(Self) -> Int32
+pub fn NestedScrollView::pivot_x(Self) -> Float
+pub fn NestedScrollView::pivot_y(Self) -> Float
+pub fn NestedScrollView::play_sound_effect(Self, Int32) -> Unit
+pub fn NestedScrollView::pointer_icon(Self) -> @AndroidView.PointerIcon?
+pub fn[T : @JavaLang.IsRunnable] NestedScrollView::post(Self, T) -> Bool
+pub fn[T : @JavaLang.IsRunnable] NestedScrollView::post_delayed(Self, T, Int64) -> Bool
+pub fn NestedScrollView::post_invalidate(Self) -> Unit
+pub fn NestedScrollView::post_invalidate_delayed(Self, Int64) -> Unit
+pub fn NestedScrollView::post_invalidate_delayed_int_int_int_int(Self, Int64, Int32, Int32, Int32, Int32) -> Unit
+pub fn NestedScrollView::post_invalidate_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn NestedScrollView::post_invalidate_on_animation(Self) -> Unit
+pub fn NestedScrollView::post_invalidate_on_animation_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T : @JavaLang.IsRunnable] NestedScrollView::post_on_animation(Self, T) -> Unit
+pub fn[T : @JavaLang.IsRunnable] NestedScrollView::post_on_animation_delayed(Self, T, Int64) -> Unit
+pub fn NestedScrollView::prefer_keep_clear_rects(Self) -> @JavaUtil.List[@AndroidGraphics.Rect] raise @JniRuntime.JniError
+pub fn NestedScrollView::receive_content_mime_types(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]? raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView] NestedScrollView::recompute_view_attributes(Self, T) -> Unit
+pub fn NestedScrollView::refresh_drawable_state(Self) -> Unit
+pub fn NestedScrollView::release_pointer_capture(Self) -> Unit
+pub fn NestedScrollView::remove_all_views(Self) -> Unit
+pub fn NestedScrollView::remove_all_views_in_layout(Self) -> Unit
+pub fn[T : @JavaLang.IsRunnable] NestedScrollView::remove_callbacks(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] NestedScrollView::remove_detached_view(Self, T, Bool) -> Unit
+pub fn[T : @AndroidView.IsView_OnAttachStateChangeListener] NestedScrollView::remove_on_attach_state_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLayoutChangeListener] NestedScrollView::remove_on_layout_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnUnhandledKeyEventListener] NestedScrollView::remove_on_unhandled_key_event_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView] NestedScrollView::remove_view(Self, T) -> Unit
+pub fn NestedScrollView::remove_view_at(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] NestedScrollView::remove_view_in_layout(Self, T) -> Unit
+pub fn NestedScrollView::remove_views(Self, Int32, Int32) -> Unit
+pub fn NestedScrollView::remove_views_in_layout(Self, Int32, Int32) -> Unit
+pub fn NestedScrollView::request_apply_insets(Self) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] NestedScrollView::request_child_focus(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] NestedScrollView::request_child_rectangle_on_screen(Self, T0, T1, Bool) -> Bool
+pub fn NestedScrollView::request_disallow_intercept_touch_event(Self, Bool) -> Unit
+pub fn NestedScrollView::request_fit_system_windows(Self) -> Unit
+pub fn NestedScrollView::request_focus(Self) -> Bool
+pub fn NestedScrollView::request_focus_from_touch(Self) -> Bool
+pub fn NestedScrollView::request_focus_int(Self, Int32) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] NestedScrollView::request_focus_int_rect(Self, Int32, T) -> Bool
+pub fn NestedScrollView::request_layout(Self) -> Unit
+pub fn NestedScrollView::request_pointer_capture(Self) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] NestedScrollView::request_rectangle_on_screen(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] NestedScrollView::request_rectangle_on_screen_bool(Self, T, Bool) -> Bool
+pub fn[T : @AndroidView.IsView] NestedScrollView::request_transparent_region(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] NestedScrollView::request_unbuffered_dispatch(Self, T) -> Unit
+pub fn NestedScrollView::request_unbuffered_dispatch_int(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::requested_frame_rate(Self) -> Float raise @JniRuntime.JniError
+pub fn NestedScrollView::require_view_by_id(Self, Int32) -> @AndroidView.View raise @JniRuntime.JniError
+pub fn NestedScrollView::reset_pivot(Self) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::resources(Self) -> @AndroidContentRes.Resources
+pub fn NestedScrollView::restore_default_focus(Self) -> Bool
+pub fn[T : @AndroidUtil.IsSparseArray] NestedScrollView::restore_hierarchy_state(Self, T) -> Unit
+pub fn NestedScrollView::reveal_on_focus_hint(Self) -> Bool
+pub fn NestedScrollView::right(Self) -> Int32
+pub fn NestedScrollView::right_fading_edge_strength(Self) -> Float
+pub fn NestedScrollView::right_padding_offset(Self) -> Int32
+pub fn NestedScrollView::root_surface_control(Self) -> @AndroidView.AttachedSurfaceControl? raise @JniRuntime.JniError
+pub fn NestedScrollView::root_view(Self) -> @AndroidView.View?
+pub fn NestedScrollView::root_window_insets(Self) -> @AndroidView.WindowInsets?
+pub fn NestedScrollView::rotation(Self) -> Float
+pub fn NestedScrollView::rotation_x(Self) -> Float
+pub fn NestedScrollView::rotation_y(Self) -> Float
+pub fn[T0 : @AndroidContent.IsContext, T2 : @AndroidUtil.IsAttributeSet, T3 : @AndroidContentRes.IsTypedArray] NestedScrollView::save_attribute_data_for_styleable(Self, T0, @JniRuntime.JIntArray, T2?, T3, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsSparseArray] NestedScrollView::save_hierarchy_state(Self, T) -> Unit
+pub fn NestedScrollView::scale_x(Self) -> Float
+pub fn NestedScrollView::scale_y(Self) -> Float
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @JavaLang.IsRunnable] NestedScrollView::schedule_drawable(Self, T0, T1, Int64) -> Unit
+pub fn NestedScrollView::schedule_layout_animation(Self) -> Unit
+pub fn NestedScrollView::scroll_bar_default_delay_before_fade(Self) -> Int32
+pub fn NestedScrollView::scroll_bar_fade_duration(Self) -> Int32
+pub fn NestedScrollView::scroll_bar_size(Self) -> Int32
+pub fn NestedScrollView::scroll_bar_style(Self) -> Int32
+pub fn NestedScrollView::scroll_by(Self, Int32, Int32) -> Unit
+pub fn NestedScrollView::scroll_capture_hint(Self) -> Int32 raise @JniRuntime.JniError
+pub fn NestedScrollView::scroll_indicators(Self) -> Int32
+pub fn NestedScrollView::scroll_to(Self, Int32, Int32) -> Unit
+pub fn NestedScrollView::scroll_x(Self) -> Int32
+pub fn NestedScrollView::scroll_y(Self) -> Int32
+pub fn NestedScrollView::send_accessibility_event(Self, Int32) -> Unit
+pub fn NestedScrollView::set_accessibility_data_sensitive(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView_AccessibilityDelegate] NestedScrollView::set_accessibility_delegate(Self, T?) -> Unit
+pub fn NestedScrollView::set_accessibility_heading(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_accessibility_live_region(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] NestedScrollView::set_accessibility_pane_title(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_accessibility_traversal_after(Self, Int32) -> Unit
+pub fn NestedScrollView::set_accessibility_traversal_before(Self, Int32) -> Unit
+pub fn NestedScrollView::set_activated(Self, Bool) -> Unit
+pub fn NestedScrollView::set_add_states_from_children(Self, Bool) -> Unit
+pub fn NestedScrollView::set_allow_click_when_disabled(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_allowed_handwriting_delegate_package(Self, String?) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_allowed_handwriting_delegator_package(Self, String?) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_alpha(Self, Float) -> Unit
+pub fn NestedScrollView::set_always_drawn_with_cache_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_animation_cache_enabled(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsMatrix] NestedScrollView::set_animation_matrix(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_auto_handwriting_enabled(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_autofill_hints(Self, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit
+pub fn[T : @AndroidViewAutofill.IsAutofillId] NestedScrollView::set_autofill_id(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] NestedScrollView::set_background(Self, T) -> Unit
+pub fn NestedScrollView::set_background_color(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] NestedScrollView::set_background_drawable(Self, T) -> Unit
+pub fn NestedScrollView::set_background_resource(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] NestedScrollView::set_background_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] NestedScrollView::set_background_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] NestedScrollView::set_background_tint_mode(Self, T?) -> Unit
+pub fn NestedScrollView::set_bottom(Self, Int32) -> Unit
+pub fn NestedScrollView::set_camera_distance(Self, Float) -> Unit
+pub fn NestedScrollView::set_children_drawing_cache_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_children_drawing_order_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_children_drawn_with_cache_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_clickable(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] NestedScrollView::set_clip_bounds(Self, T) -> Unit
+pub fn NestedScrollView::set_clip_children(Self, Bool) -> Unit
+pub fn NestedScrollView::set_clip_to_outline(Self, Bool) -> Unit
+pub fn NestedScrollView::set_clip_to_padding(Self, Bool) -> Unit
+pub fn[T : @AndroidViewContentcapture.IsContentCaptureSession] NestedScrollView::set_content_capture_session(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaLang.ToCharSequence] NestedScrollView::set_content_description(Self, T) -> Unit
+pub fn NestedScrollView::set_content_sensitivity(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_context_clickable(Self, Bool) -> Unit
+pub fn NestedScrollView::set_default_focus_highlight_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_descendant_focusability(Self, Int32) -> Unit
+pub fn NestedScrollView::set_drawing_cache_background_color(Self, Int32) -> Unit
+pub fn NestedScrollView::set_drawing_cache_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_drawing_cache_quality(Self, Int32) -> Unit
+pub fn NestedScrollView::set_duplicate_parent_state_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_elevation(Self, Float) -> Unit
+pub fn NestedScrollView::set_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_fading_edge_length(Self, Int32) -> Unit
+pub fn NestedScrollView::set_fill_viewport(Self, Bool) -> Unit
+pub fn NestedScrollView::set_filter_touches_when_obscured(Self, Bool) -> Unit
+pub fn NestedScrollView::set_fits_system_windows(Self, Bool) -> Unit
+pub fn NestedScrollView::set_focusable(Self, Bool) -> Unit
+pub fn NestedScrollView::set_focusable_in_touch_mode(Self, Bool) -> Unit
+pub fn NestedScrollView::set_focusable_int(Self, Int32) -> Unit
+pub fn NestedScrollView::set_focused_by_default(Self, Bool) -> Unit
+pub fn NestedScrollView::set_force_dark_allowed(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] NestedScrollView::set_foreground(Self, T) -> Unit
+pub fn NestedScrollView::set_foreground_gravity(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] NestedScrollView::set_foreground_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] NestedScrollView::set_foreground_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] NestedScrollView::set_foreground_tint_mode(Self, T?) -> Unit
+pub fn NestedScrollView::set_frame_content_velocity(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_handwriting_bounds_offsets(Self, Float, Float, Float, Float) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_handwriting_delegate_flags(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsRunnable] NestedScrollView::set_handwriting_delegator_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_haptic_feedback_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_has_transient_state(Self, Bool) -> Unit
+pub fn NestedScrollView::set_horizontal_fading_edge_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_horizontal_scroll_bar_enabled(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] NestedScrollView::set_horizontal_scrollbar_thumb_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] NestedScrollView::set_horizontal_scrollbar_track_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_hovered(Self, Bool) -> Unit
+pub fn NestedScrollView::set_id(Self, Int32) -> Unit
+pub fn NestedScrollView::set_important_for_accessibility(Self, Int32) -> Unit
+pub fn NestedScrollView::set_important_for_autofill(Self, Int32) -> Unit
+pub fn NestedScrollView::set_important_for_content_capture(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_is_credential(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_is_handwriting_delegate(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_keep_screen_on(Self, Bool) -> Unit
+pub fn NestedScrollView::set_keyboard_navigation_cluster(Self, Bool) -> Unit
+pub fn NestedScrollView::set_label_for(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint] NestedScrollView::set_layer_paint(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint] NestedScrollView::set_layer_type(Self, Int32, T?) -> Unit
+pub fn NestedScrollView::set_layout_direction(Self, Int32) -> Unit
+pub fn NestedScrollView::set_layout_mode(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewGroup_LayoutParams] NestedScrollView::set_layout_params(Self, T) -> Unit
+pub fn NestedScrollView::set_left(Self, Int32) -> Unit
+pub fn NestedScrollView::set_left_top_right_bottom(Self, Int32, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_long_clickable(Self, Bool) -> Unit
+pub fn NestedScrollView::set_m_edge_glow_bottom(Self, @AndroidWidget.EdgeEffect) -> Unit
+pub fn NestedScrollView::set_m_edge_glow_top(Self, @AndroidWidget.EdgeEffect) -> Unit
+pub fn NestedScrollView::set_measure_all_children(Self, Bool) -> Unit
+pub fn NestedScrollView::set_measured_dimension(Self, Int32, Int32) -> Unit
+pub fn NestedScrollView::set_minimum_height(Self, Int32) -> Unit
+pub fn NestedScrollView::set_minimum_width(Self, Int32) -> Unit
+pub fn NestedScrollView::set_motion_event_splitting_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_nested_scrolling_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_next_cluster_forward_id(Self, Int32) -> Unit
+pub fn NestedScrollView::set_next_focus_down_id(Self, Int32) -> Unit
+pub fn NestedScrollView::set_next_focus_forward_id(Self, Int32) -> Unit
+pub fn NestedScrollView::set_next_focus_left_id(Self, Int32) -> Unit
+pub fn NestedScrollView::set_next_focus_right_id(Self, Int32) -> Unit
+pub fn NestedScrollView::set_next_focus_up_id(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsView_OnApplyWindowInsetsListener] NestedScrollView::set_on_apply_window_insets_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnCapturedPointerListener] NestedScrollView::set_on_captured_pointer_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnClickListener] NestedScrollView::set_on_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsView_OnContextClickListener] NestedScrollView::set_on_context_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsView_OnCreateContextMenuListener] NestedScrollView::set_on_create_context_menu_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnDragListener] NestedScrollView::set_on_drag_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnFocusChangeListener] NestedScrollView::set_on_focus_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnGenericMotionListener] NestedScrollView::set_on_generic_motion_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsViewGroup_OnHierarchyChangeListener] NestedScrollView::set_on_hierarchy_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnHoverListener] NestedScrollView::set_on_hover_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnKeyListener] NestedScrollView::set_on_key_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLongClickListener] NestedScrollView::set_on_long_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsOnReceiveContentListener] NestedScrollView::set_on_receive_content_listener(Self, @JniRuntime.JObjectArray[@JavaLang.JString]?, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView_OnScrollChangeListener] NestedScrollView::set_on_scroll_change_listener(Self, T) -> Unit
+pub fn[T : IsNestedScrollView_OnScrollChangeListener] NestedScrollView::set_on_scroll_change_listener_on_scroll_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnSystemUiVisibilityChangeListener] NestedScrollView::set_on_system_ui_visibility_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnTouchListener] NestedScrollView::set_on_touch_listener(Self, T) -> Unit
+pub fn NestedScrollView::set_outline_ambient_shadow_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsViewOutlineProvider] NestedScrollView::set_outline_provider(Self, T) -> Unit
+pub fn NestedScrollView::set_outline_spot_shadow_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_over_scroll_mode(Self, Int32) -> Unit
+pub fn NestedScrollView::set_padding(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn NestedScrollView::set_padding_relative(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidCredentials.IsGetCredentialRequest, T1 : @AndroidOs.IsOutcomeReceiver] NestedScrollView::set_pending_credential_request(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_persistent_drawing_cache(Self, Int32) -> Unit
+pub fn NestedScrollView::set_pivot_x(Self, Float) -> Unit
+pub fn NestedScrollView::set_pivot_y(Self, Float) -> Unit
+pub fn[T : @AndroidView.IsPointerIcon] NestedScrollView::set_pointer_icon(Self, T) -> Unit
+pub fn NestedScrollView::set_prefer_keep_clear(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsList] NestedScrollView::set_prefer_keep_clear_rects(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_pressed(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsRenderEffect] NestedScrollView::set_render_effect(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_requested_frame_rate(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_reveal_on_focus_hint(Self, Bool) -> Unit
+pub fn NestedScrollView::set_right(Self, Int32) -> Unit
+pub fn NestedScrollView::set_rotation(Self, Float) -> Unit
+pub fn NestedScrollView::set_rotation_x(Self, Float) -> Unit
+pub fn NestedScrollView::set_rotation_y(Self, Float) -> Unit
+pub fn NestedScrollView::set_save_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_save_from_parent_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_scale_x(Self, Float) -> Unit
+pub fn NestedScrollView::set_scale_y(Self, Float) -> Unit
+pub fn NestedScrollView::set_screen_reader_focusable(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_scroll_bar_default_delay_before_fade(Self, Int32) -> Unit
+pub fn NestedScrollView::set_scroll_bar_fade_duration(Self, Int32) -> Unit
+pub fn NestedScrollView::set_scroll_bar_size(Self, Int32) -> Unit
+pub fn NestedScrollView::set_scroll_bar_style(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsScrollCaptureCallback] NestedScrollView::set_scroll_capture_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_scroll_capture_hint(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_scroll_container(Self, Bool) -> Unit
+pub fn NestedScrollView::set_scroll_indicators(Self, Int32) -> Unit
+pub fn NestedScrollView::set_scroll_indicators_int(Self, Int32, Int32) -> Unit
+pub fn NestedScrollView::set_scroll_x(Self, Int32) -> Unit
+pub fn NestedScrollView::set_scroll_y(Self, Int32) -> Unit
+pub fn NestedScrollView::set_scrollbar_fading_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_selected(Self, Bool) -> Unit
+pub fn NestedScrollView::set_smooth_scrolling_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_sound_effects_enabled(Self, Bool) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] NestedScrollView::set_state_description(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_static_transformations_enabled(Self, Bool) -> Unit
+pub fn[T : @JavaUtil.IsList] NestedScrollView::set_system_gesture_exclusion_rects(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_system_ui_visibility(Self, Int32) -> Unit
+pub fn[T : @JavaLang.IsObject] NestedScrollView::set_tag(Self, T) -> Unit
+pub fn[T : @JavaLang.IsObject] NestedScrollView::set_tag_int_object(Self, Int32, T) -> Unit
+pub fn NestedScrollView::set_text_alignment(Self, Int32) -> Unit
+pub fn NestedScrollView::set_text_direction(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] NestedScrollView::set_tooltip_text(Self, T) -> Unit
+pub fn NestedScrollView::set_top(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsTouchDelegate] NestedScrollView::set_touch_delegate(Self, T) -> Unit
+pub fn NestedScrollView::set_touchscreen_blocks_focus(Self, Bool) -> Unit
+pub fn NestedScrollView::set_transition_alpha(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_transition_group(Self, Bool) -> Unit
+pub fn NestedScrollView::set_transition_name(Self, String) -> Unit
+pub fn NestedScrollView::set_transition_visibility(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_translation_x(Self, Float) -> Unit
+pub fn NestedScrollView::set_translation_y(Self, Float) -> Unit
+pub fn NestedScrollView::set_translation_z(Self, Float) -> Unit
+pub fn NestedScrollView::set_vertical_fading_edge_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_vertical_scroll_bar_enabled(Self, Bool) -> Unit
+pub fn NestedScrollView::set_vertical_scrollbar_position(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] NestedScrollView::set_vertical_scrollbar_thumb_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] NestedScrollView::set_vertical_scrollbar_track_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidViewTranslation.IsViewTranslationCallback] NestedScrollView::set_view_translation_callback(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_visibility(Self, Int32) -> Unit
+pub fn NestedScrollView::set_will_not_cache_drawing(Self, Bool) -> Unit
+pub fn NestedScrollView::set_will_not_draw(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsWindowInsetsAnimation_Callback] NestedScrollView::set_window_insets_animation_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::set_x(Self, Float) -> Unit
+pub fn NestedScrollView::set_y(Self, Float) -> Unit
+pub fn NestedScrollView::set_z(Self, Float) -> Unit
+pub fn NestedScrollView::should_delay_child_pressed_state(Self) -> Bool
+pub fn NestedScrollView::show_context_menu(Self) -> Bool
+pub fn NestedScrollView::show_context_menu_float_float(Self, Float, Float) -> Bool
+pub fn[T : @AndroidView.IsView] NestedScrollView::show_context_menu_for_child(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] NestedScrollView::show_context_menu_for_child_float_float(Self, T, Float, Float) -> Bool
+pub fn NestedScrollView::smooth_scroll_by(Self, Int32, Int32) -> Unit
+pub fn NestedScrollView::smooth_scroll_by_int(Self, Int32, Int32, Int32) -> Unit
+pub fn NestedScrollView::smooth_scroll_to(Self, Int32, Int32) -> Unit
+pub fn NestedScrollView::smooth_scroll_to_int(Self, Int32, Int32, Int32) -> Unit
+pub fn NestedScrollView::solid_color(Self) -> Int32
+pub fn NestedScrollView::source_layout_res_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsActionMode_Callback] NestedScrollView::start_action_mode(Self, T) -> @AndroidView.ActionMode?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsActionMode_Callback] NestedScrollView::start_action_mode_for_child(Self, T0, T1) -> @AndroidView.ActionMode?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsActionMode_Callback] NestedScrollView::start_action_mode_for_child_int(Self, T0, T1, Int32) -> @AndroidView.ActionMode?
+pub fn[T : @AndroidView.IsActionMode_Callback] NestedScrollView::start_action_mode_int(Self, T, Int32) -> @AndroidView.ActionMode?
+pub fn[T0 : @AndroidContent.IsClipData, T1 : @AndroidView.IsView_DragShadowBuilder, T2 : @JavaLang.IsObject] NestedScrollView::start_drag(Self, T0, T1, T2, Int32) -> Bool
+pub fn[T0 : @AndroidContent.IsClipData, T1 : @AndroidView.IsView_DragShadowBuilder, T2 : @JavaLang.IsObject] NestedScrollView::start_drag_and_drop(Self, T0, T1, T2, Int32) -> Bool
+pub fn NestedScrollView::start_layout_animation(Self) -> Unit
+pub fn NestedScrollView::start_nested_scroll(Self, Int32) -> Bool
+pub fn NestedScrollView::start_nested_scroll_int(Self, Int32, Int32) -> Bool
+pub fn[T : @AndroidView.IsView] NestedScrollView::start_view_transition(Self, T) -> Unit
+pub fn NestedScrollView::state_description(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn NestedScrollView::static_class_name() -> Bytes?
+pub fn NestedScrollView::stop_nested_scroll(Self) -> Unit
+pub fn NestedScrollView::stop_nested_scroll_int(Self, Int32) -> Unit
+pub fn NestedScrollView::suggested_minimum_height(Self) -> Int32
+pub fn NestedScrollView::suggested_minimum_width(Self) -> Int32
+pub fn NestedScrollView::suppress_layout(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::system_gesture_exclusion_rects(Self) -> @JavaUtil.List[@AndroidGraphics.Rect] raise @JniRuntime.JniError
+pub fn NestedScrollView::system_ui_visibility(Self) -> Int32
+pub fn NestedScrollView::tag(Self) -> @JavaLang.Object?
+pub fn NestedScrollView::tap(Self, (Self) -> Unit) -> Self
+pub fn NestedScrollView::text_alignment(Self) -> Int32
+pub fn NestedScrollView::text_direction(Self) -> Int32
+pub fn NestedScrollView::to_repr(Self) -> @debug.Repr
+pub fn NestedScrollView::to_string(Self) -> String
+pub fn NestedScrollView::to_string_(Self) -> String?
+pub fn NestedScrollView::tooltip_text(Self) -> @JavaLang.CharSequence?
+pub fn NestedScrollView::top(Self) -> Int32
+pub fn NestedScrollView::top_fading_edge_strength(Self) -> Float
+pub fn NestedScrollView::top_padding_offset(Self) -> Int32
+pub fn NestedScrollView::touch_delegate(Self) -> @AndroidView.TouchDelegate?
+pub fn NestedScrollView::touchables(Self) -> @JavaUtil.ArrayList[@AndroidView.View]?
+pub fn NestedScrollView::touchscreen_blocks_focus(Self) -> Bool
+pub fn[T : @AndroidGraphics.IsMatrix] NestedScrollView::transform_matrix_to_global(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsMatrix] NestedScrollView::transform_matrix_to_local(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn NestedScrollView::transition_alpha(Self) -> Float raise @JniRuntime.JniError
+pub fn NestedScrollView::transition_name(Self) -> String?
+pub fn NestedScrollView::translation_x(Self) -> Float
+pub fn NestedScrollView::translation_y(Self) -> Float
+pub fn NestedScrollView::translation_z(Self) -> Float
+pub fn NestedScrollView::unique_drawing_id(Self) -> Int64 raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] NestedScrollView::unschedule_drawable(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @JavaLang.IsRunnable] NestedScrollView::unschedule_drawable_runnable(Self, T0, T1) -> Unit
+pub fn[T : @AndroidView.IsView_DragShadowBuilder] NestedScrollView::update_drag_shadow(Self, T) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] NestedScrollView::update_view_layout(Self, T0, T1) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] NestedScrollView::verify_drawable(Self, T) -> Bool
+pub fn NestedScrollView::vertical_fading_edge_length(Self) -> Int32
+pub fn NestedScrollView::vertical_scrollbar_position(Self) -> Int32
+pub fn NestedScrollView::vertical_scrollbar_thumb_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn NestedScrollView::vertical_scrollbar_track_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn NestedScrollView::vertical_scrollbar_width(Self) -> Int32
+pub fn NestedScrollView::view_translation_response(Self) -> @AndroidViewTranslation.ViewTranslationResponse? raise @JniRuntime.JniError
+pub fn NestedScrollView::view_tree_observer(Self) -> @AndroidView.ViewTreeObserver?
+pub fn NestedScrollView::visibility(Self) -> Int32
+pub fn NestedScrollView::width(Self) -> Int32
+pub fn NestedScrollView::will_not_cache_drawing(Self) -> Bool
+pub fn NestedScrollView::will_not_draw(Self) -> Bool
+pub fn NestedScrollView::window_attach_count(Self) -> Int32
+pub fn NestedScrollView::window_id(Self) -> @AndroidView.WindowId?
+pub fn NestedScrollView::window_insets_controller(Self) -> @AndroidView.WindowInsetsController? raise @JniRuntime.JniError
+pub fn NestedScrollView::window_system_ui_visibility(Self) -> Int32
+pub fn NestedScrollView::window_token(Self) -> @AndroidOs.IBinder?
+pub fn NestedScrollView::window_visibility(Self) -> Int32
+pub fn NestedScrollView::x(Self) -> Float
+pub fn NestedScrollView::y(Self) -> Float
+pub fn NestedScrollView::z(Self) -> Float
+pub impl Eq for NestedScrollView
+pub impl Hash for NestedScrollView
+pub impl Show for NestedScrollView
+pub impl @debug.Debug for NestedScrollView
+pub impl @AndroidGraphicsDrawable.IsDrawable_Callback for NestedScrollView
+pub impl @AndroidView.IsKeyEvent_Callback for NestedScrollView
+pub impl @AndroidView.IsView for NestedScrollView
+pub impl @AndroidView.IsViewGroup for NestedScrollView
+pub impl @AndroidView.IsViewManager for NestedScrollView
+pub impl @AndroidView.IsViewParent for NestedScrollView
+pub impl @AndroidViewAccessibility.IsAccessibilityEventSource for NestedScrollView
+pub impl @AndroidWidget.IsFrameLayout for NestedScrollView
+pub impl @AndroidxCoreView.IsNestedScrollingChild for NestedScrollView
+pub impl @AndroidxCoreView.IsNestedScrollingChild2 for NestedScrollView
+pub impl @AndroidxCoreView.IsNestedScrollingChild3 for NestedScrollView
+pub impl @AndroidxCoreView.IsNestedScrollingParent for NestedScrollView
+pub impl @AndroidxCoreView.IsNestedScrollingParent2 for NestedScrollView
+pub impl @AndroidxCoreView.IsNestedScrollingParent3 for NestedScrollView
+pub impl @AndroidxCoreView.IsScrollingView for NestedScrollView
+pub impl IsNestedScrollView for NestedScrollView
+pub impl @JavaLang.IsObject for NestedScrollView
+pub impl @JniRuntime.JavaObject for NestedScrollView
+
+pub struct NestedScrollView_OnScrollChangeListener(@JniRuntime.JObject)
+pub fn NestedScrollView_OnScrollChangeListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NestedScrollView_OnScrollChangeListener::as_nested_scroll_view_on_scroll_change_listener(Self) -> Self
+pub fn NestedScrollView_OnScrollChangeListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NestedScrollView_OnScrollChangeListener::cast(T) -> Self?
+pub fn NestedScrollView_OnScrollChangeListener::equal(Self, Self) -> Bool
+pub fn NestedScrollView_OnScrollChangeListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NestedScrollView_OnScrollChangeListener::hash(Self) -> Int32
+pub fn NestedScrollView_OnScrollChangeListener::hash_combine(Self, Hasher) -> Unit
+pub fn NestedScrollView_OnScrollChangeListener::implement((NestedScrollView?, Int32, Int32, Int32, Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn NestedScrollView_OnScrollChangeListener::not_equal(Self, Self) -> Bool
+pub fn[T : IsNestedScrollView] NestedScrollView_OnScrollChangeListener::on_scroll_change(Self, T, Int32, Int32, Int32, Int32) -> Unit
+pub fn NestedScrollView_OnScrollChangeListener::output(Self, &Logger) -> Unit
+pub fn NestedScrollView_OnScrollChangeListener::static_class_name() -> Bytes?
+pub fn NestedScrollView_OnScrollChangeListener::tap(Self, (Self) -> Unit) -> Self
+pub fn NestedScrollView_OnScrollChangeListener::to_repr(Self) -> @debug.Repr
+pub fn NestedScrollView_OnScrollChangeListener::to_string(Self) -> String
+pub impl Eq for NestedScrollView_OnScrollChangeListener
+pub impl Hash for NestedScrollView_OnScrollChangeListener
+pub impl Show for NestedScrollView_OnScrollChangeListener
+pub impl @debug.Debug for NestedScrollView_OnScrollChangeListener
+pub impl IsNestedScrollView_OnScrollChangeListener for NestedScrollView_OnScrollChangeListener
+pub impl @JavaLang.IsObject for NestedScrollView_OnScrollChangeListener
+pub impl @JniRuntime.JavaObject for NestedScrollView_OnScrollChangeListener
+
+pub struct PopupMenuCompat(@JniRuntime.JObject)
+pub fn PopupMenuCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PopupMenuCompat::as_object(Self) -> @JavaLang.Object
+pub fn PopupMenuCompat::as_popup_menu_compat(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PopupMenuCompat::cast(T) -> Self?
+pub fn PopupMenuCompat::equal(Self, Self) -> Bool
+pub fn PopupMenuCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaLang.IsObject] PopupMenuCompat::get_drag_to_open_listener(T) -> @AndroidView.View_OnTouchListener?
+pub fn PopupMenuCompat::hash(Self) -> Int32
+pub fn PopupMenuCompat::hash_combine(Self, Hasher) -> Unit
+pub fn PopupMenuCompat::not_equal(Self, Self) -> Bool
+pub fn PopupMenuCompat::output(Self, &Logger) -> Unit
+pub fn PopupMenuCompat::static_class_name() -> Bytes?
+pub fn PopupMenuCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn PopupMenuCompat::to_repr(Self) -> @debug.Repr
+pub fn PopupMenuCompat::to_string(Self) -> String
+pub impl Eq for PopupMenuCompat
+pub impl Hash for PopupMenuCompat
+pub impl Show for PopupMenuCompat
+pub impl @debug.Debug for PopupMenuCompat
+pub impl IsPopupMenuCompat for PopupMenuCompat
+pub impl @JavaLang.IsObject for PopupMenuCompat
+pub impl @JniRuntime.JavaObject for PopupMenuCompat
+
+pub struct PopupWindowCompat(@JniRuntime.JObject)
+pub fn PopupWindowCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PopupWindowCompat::as_object(Self) -> @JavaLang.Object
+pub fn PopupWindowCompat::as_popup_window_compat(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PopupWindowCompat::cast(T) -> Self?
+pub fn PopupWindowCompat::equal(Self, Self) -> Bool
+pub fn PopupWindowCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidWidget.IsPopupWindow] PopupWindowCompat::get_overlap_anchor(T) -> Bool
+pub fn[T : @AndroidWidget.IsPopupWindow] PopupWindowCompat::get_window_layout_type(T) -> Int32
+pub fn PopupWindowCompat::hash(Self) -> Int32
+pub fn PopupWindowCompat::hash_combine(Self, Hasher) -> Unit
+pub fn PopupWindowCompat::not_equal(Self, Self) -> Bool
+pub fn PopupWindowCompat::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidWidget.IsPopupWindow] PopupWindowCompat::set_overlap_anchor(T, Bool) -> Unit
+pub fn[T : @AndroidWidget.IsPopupWindow] PopupWindowCompat::set_window_layout_type(T, Int32) -> Unit
+pub fn[T0 : @AndroidWidget.IsPopupWindow, T1 : @AndroidView.IsView] PopupWindowCompat::show_as_drop_down(T0, T1, Int32, Int32, Int32) -> Unit
+pub fn PopupWindowCompat::static_class_name() -> Bytes?
+pub fn PopupWindowCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn PopupWindowCompat::to_repr(Self) -> @debug.Repr
+pub fn PopupWindowCompat::to_string(Self) -> String
+pub impl Eq for PopupWindowCompat
+pub impl Hash for PopupWindowCompat
+pub impl Show for PopupWindowCompat
+pub impl @debug.Debug for PopupWindowCompat
+pub impl IsPopupWindowCompat for PopupWindowCompat
+pub impl @JavaLang.IsObject for PopupWindowCompat
+pub impl @JniRuntime.JavaObject for PopupWindowCompat
+
+pub struct ScrollerCompat(@JniRuntime.JObject)
+pub fn ScrollerCompat::abort_animation(Self) -> Unit
+pub fn ScrollerCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ScrollerCompat::as_object(Self) -> @JavaLang.Object
+pub fn ScrollerCompat::as_scroller_compat(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ScrollerCompat::cast(T) -> Self?
+pub fn ScrollerCompat::compute_scroll_offset(Self) -> Bool
+pub fn[T : @AndroidContent.IsContext] ScrollerCompat::create(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidViewAnimation.IsInterpolator] ScrollerCompat::create_interpolator(T0, T1) -> Self?
+pub fn ScrollerCompat::curr_velocity(Self) -> Float
+pub fn ScrollerCompat::curr_x(Self) -> Int32
+pub fn ScrollerCompat::curr_y(Self) -> Int32
+pub fn ScrollerCompat::equal(Self, Self) -> Bool
+pub fn ScrollerCompat::final_x(Self) -> Int32
+pub fn ScrollerCompat::final_y(Self) -> Int32
+pub fn ScrollerCompat::fling(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+pub fn ScrollerCompat::fling_int_int(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32) -> Unit
+pub fn ScrollerCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ScrollerCompat::hash(Self) -> Int32
+pub fn ScrollerCompat::hash_combine(Self, Hasher) -> Unit
+pub fn ScrollerCompat::is_finished(Self) -> Bool
+pub fn ScrollerCompat::is_over_scrolled(Self) -> Bool
+pub fn ScrollerCompat::not_equal(Self, Self) -> Bool
+pub fn ScrollerCompat::notify_horizontal_edge_reached(Self, Int32, Int32, Int32) -> Unit
+pub fn ScrollerCompat::notify_vertical_edge_reached(Self, Int32, Int32, Int32) -> Unit
+pub fn ScrollerCompat::output(Self, &Logger) -> Unit
+pub fn ScrollerCompat::spring_back(Self, Int32, Int32, Int32, Int32, Int32, Int32) -> Bool
+pub fn ScrollerCompat::start_scroll(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn ScrollerCompat::start_scroll_int(Self, Int32, Int32, Int32, Int32, Int32) -> Unit
+pub fn ScrollerCompat::static_class_name() -> Bytes?
+pub fn ScrollerCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn ScrollerCompat::to_repr(Self) -> @debug.Repr
+pub fn ScrollerCompat::to_string(Self) -> String
+pub impl Eq for ScrollerCompat
+pub impl Hash for ScrollerCompat
+pub impl Show for ScrollerCompat
+pub impl @debug.Debug for ScrollerCompat
+pub impl IsScrollerCompat for ScrollerCompat
+pub impl @JavaLang.IsObject for ScrollerCompat
+pub impl @JniRuntime.JavaObject for ScrollerCompat
+
+pub struct TextViewCompat(@JniRuntime.JObject)
+pub fn TextViewCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextViewCompat::as_object(Self) -> @JavaLang.Object
+pub fn TextViewCompat::as_text_view_compat(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextViewCompat::cast(T) -> Self?
+pub fn TextViewCompat::equal(Self, Self) -> Bool
+pub fn TextViewCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::get_auto_size_max_text_size(T) -> Int32
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::get_auto_size_min_text_size(T) -> Int32
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::get_auto_size_step_granularity(T) -> Int32
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::get_auto_size_text_available_sizes(T) -> @JniRuntime.JIntArray
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::get_auto_size_text_type(T) -> Int32
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::get_compound_drawable_tint_list(T) -> @AndroidContentRes.ColorStateList?
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::get_compound_drawable_tint_mode(T) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::get_compound_drawables_relative(T) -> @JniRuntime.JObjectArray[@AndroidGraphicsDrawable.Drawable]
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::get_first_baseline_to_top_height(T) -> Int32
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::get_last_baseline_to_bottom_height(T) -> Int32
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::get_max_lines(T) -> Int32
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::get_min_lines(T) -> Int32
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::get_text_metrics_params(T) -> @AndroidxCoreText.PrecomputedTextCompat_Params
+pub fn TextViewCompat::hash(Self) -> Int32
+pub fn TextViewCompat::hash_combine(Self, Hasher) -> Unit
+pub fn TextViewCompat::not_equal(Self, Self) -> Bool
+pub fn TextViewCompat::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::set_auto_size_text_type_uniform_with_configuration(T, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::set_auto_size_text_type_uniform_with_preset_sizes(T, @JniRuntime.JIntArray, Int32) -> Unit
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::set_auto_size_text_type_with_defaults(T, Int32) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidContentRes.IsColorStateList] TextViewCompat::set_compound_drawable_tint_list(T0, T1?) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidGraphics.IsPorterDuff_Mode] TextViewCompat::set_compound_drawable_tint_mode(T0, T1?) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidGraphicsDrawable.IsDrawable, T2 : @AndroidGraphicsDrawable.IsDrawable, T3 : @AndroidGraphicsDrawable.IsDrawable, T4 : @AndroidGraphicsDrawable.IsDrawable] TextViewCompat::set_compound_drawables_relative(T0, T1?, T2?, T3?, T4?) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidGraphicsDrawable.IsDrawable, T2 : @AndroidGraphicsDrawable.IsDrawable, T3 : @AndroidGraphicsDrawable.IsDrawable, T4 : @AndroidGraphicsDrawable.IsDrawable] TextViewCompat::set_compound_drawables_relative_with_intrinsic_bounds(T0, T1?, T2?, T3?, T4?) -> Unit
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::set_compound_drawables_relative_with_intrinsic_bounds_int_int_int_int(T, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidView.IsActionMode_Callback] TextViewCompat::set_custom_selection_action_mode_callback(T0, T1) -> Unit
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::set_first_baseline_to_top_height(T, Int32) -> Unit
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::set_last_baseline_to_bottom_height(T, Int32) -> Unit
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::set_line_height(T, Int32) -> Unit
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::set_line_height_float(T, Int32, Float) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidxCoreText.IsPrecomputedTextCompat] TextViewCompat::set_precomputed_text(T0, T1) -> Unit
+pub fn[T : @AndroidWidget.IsTextView] TextViewCompat::set_text_appearance(T, Int32) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidxCoreText.IsPrecomputedTextCompat_Params] TextViewCompat::set_text_metrics_params(T0, T1) -> Unit
+pub fn TextViewCompat::static_class_name() -> Bytes?
+pub fn TextViewCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn TextViewCompat::to_repr(Self) -> @debug.Repr
+pub fn TextViewCompat::to_string(Self) -> String
+pub fn[T : @AndroidView.IsActionMode_Callback] TextViewCompat::unwrap_custom_selection_action_mode_callback(T?) -> @AndroidView.ActionMode_Callback?
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidView.IsActionMode_Callback] TextViewCompat::wrap_custom_selection_action_mode_callback(T0, T1?) -> @AndroidView.ActionMode_Callback?
+pub impl Eq for TextViewCompat
+pub impl Hash for TextViewCompat
+pub impl Show for TextViewCompat
+pub impl @debug.Debug for TextViewCompat
+pub impl IsTextViewCompat for TextViewCompat
+pub impl @JavaLang.IsObject for TextViewCompat
+pub impl @JniRuntime.JavaObject for TextViewCompat
+
+pub struct TextViewCompat_AutoSizeTextType(@JniRuntime.JObject)
+pub fn TextViewCompat_AutoSizeTextType::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn TextViewCompat_AutoSizeTextType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextViewCompat_AutoSizeTextType::as_object(Self) -> @JavaLang.Object
+pub fn TextViewCompat_AutoSizeTextType::as_text_view_compat_auto_size_text_type(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextViewCompat_AutoSizeTextType::cast(T) -> Self?
+pub fn TextViewCompat_AutoSizeTextType::equal(Self, Self) -> Bool
+pub fn TextViewCompat_AutoSizeTextType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextViewCompat_AutoSizeTextType::hash(Self) -> Int32
+pub fn TextViewCompat_AutoSizeTextType::hash_combine(Self, Hasher) -> Unit
+pub fn TextViewCompat_AutoSizeTextType::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn TextViewCompat_AutoSizeTextType::not_equal(Self, Self) -> Bool
+pub fn TextViewCompat_AutoSizeTextType::output(Self, &Logger) -> Unit
+pub fn TextViewCompat_AutoSizeTextType::static_class_name() -> Bytes?
+pub fn TextViewCompat_AutoSizeTextType::tap(Self, (Self) -> Unit) -> Self
+pub fn TextViewCompat_AutoSizeTextType::to_repr(Self) -> @debug.Repr
+pub fn TextViewCompat_AutoSizeTextType::to_string(Self) -> String
+pub impl Eq for TextViewCompat_AutoSizeTextType
+pub impl Hash for TextViewCompat_AutoSizeTextType
+pub impl Show for TextViewCompat_AutoSizeTextType
+pub impl @debug.Debug for TextViewCompat_AutoSizeTextType
+pub impl IsTextViewCompat_AutoSizeTextType for TextViewCompat_AutoSizeTextType
+pub impl @JavaLang.IsObject for TextViewCompat_AutoSizeTextType
+pub impl @JavaLangAnnotation.IsAnnotation for TextViewCompat_AutoSizeTextType
+pub impl @JniRuntime.JavaObject for TextViewCompat_AutoSizeTextType
+
+pub struct TextViewKt(@JniRuntime.JObject)
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @KotlinJvmFunctions.IsFunction4, T2 : @KotlinJvmFunctions.IsFunction4, T3 : @KotlinJvmFunctions.IsFunction1] TextViewKt::add_text_changed_listener(T0, T1, T2, T3) -> @AndroidText.TextWatcher
+pub fn TextViewKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextViewKt::as_object(Self) -> @JavaLang.Object
+pub fn TextViewKt::as_text_view_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextViewKt::cast(T) -> Self?
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @KotlinJvmFunctions.IsFunction1] TextViewKt::do_after_text_changed(T0, T1) -> @AndroidText.TextWatcher
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @KotlinJvmFunctions.IsFunction4] TextViewKt::do_before_text_changed(T0, T1) -> @AndroidText.TextWatcher
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @KotlinJvmFunctions.IsFunction4] TextViewKt::do_on_text_changed(T0, T1) -> @AndroidText.TextWatcher
+pub fn TextViewKt::equal(Self, Self) -> Bool
+pub fn TextViewKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextViewKt::hash(Self) -> Int32
+pub fn TextViewKt::hash_combine(Self, Hasher) -> Unit
+pub fn TextViewKt::not_equal(Self, Self) -> Bool
+pub fn TextViewKt::output(Self, &Logger) -> Unit
+pub fn TextViewKt::static_class_name() -> Bytes?
+pub fn TextViewKt::tap(Self, (Self) -> Unit) -> Self
+pub fn TextViewKt::to_repr(Self) -> @debug.Repr
+pub fn TextViewKt::to_string(Self) -> String
+pub impl Eq for TextViewKt
+pub impl Hash for TextViewKt
+pub impl Show for TextViewKt
+pub impl @debug.Debug for TextViewKt
+pub impl IsTextViewKt for TextViewKt
+pub impl @JavaLang.IsObject for TextViewKt
+pub impl @JniRuntime.JavaObject for TextViewKt
+
+pub struct TextViewOnReceiveContentListener(@JniRuntime.JObject)
+pub fn TextViewOnReceiveContentListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextViewOnReceiveContentListener::as_object(Self) -> @JavaLang.Object
+pub fn TextViewOnReceiveContentListener::as_on_receive_content_listener(Self) -> @AndroidxCoreView.OnReceiveContentListener
+pub fn TextViewOnReceiveContentListener::as_text_view_on_receive_content_listener(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextViewOnReceiveContentListener::cast(T) -> Self?
+pub fn TextViewOnReceiveContentListener::equal(Self, Self) -> Bool
+pub fn TextViewOnReceiveContentListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextViewOnReceiveContentListener::hash(Self) -> Int32
+pub fn TextViewOnReceiveContentListener::hash_combine(Self, Hasher) -> Unit
+pub fn TextViewOnReceiveContentListener::new() -> Self
+pub fn TextViewOnReceiveContentListener::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidxCoreView.IsContentInfoCompat] TextViewOnReceiveContentListener::on_receive_content(Self, T0, T1) -> @AndroidxCoreView.ContentInfoCompat?
+pub fn TextViewOnReceiveContentListener::output(Self, &Logger) -> Unit
+pub fn TextViewOnReceiveContentListener::static_class_name() -> Bytes?
+pub fn TextViewOnReceiveContentListener::tap(Self, (Self) -> Unit) -> Self
+pub fn TextViewOnReceiveContentListener::to_repr(Self) -> @debug.Repr
+pub fn TextViewOnReceiveContentListener::to_string(Self) -> String
+pub impl Eq for TextViewOnReceiveContentListener
+pub impl Hash for TextViewOnReceiveContentListener
+pub impl Show for TextViewOnReceiveContentListener
+pub impl @debug.Debug for TextViewOnReceiveContentListener
+pub impl @AndroidxCoreView.IsOnReceiveContentListener for TextViewOnReceiveContentListener
+pub impl IsTextViewOnReceiveContentListener for TextViewOnReceiveContentListener
+pub impl @JavaLang.IsObject for TextViewOnReceiveContentListener
+pub impl @JniRuntime.JavaObject for TextViewOnReceiveContentListener
+
+pub struct TintableCheckedTextView(@JniRuntime.JObject)
+pub fn TintableCheckedTextView::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TintableCheckedTextView::as_object(Self) -> @JavaLang.Object
+pub fn TintableCheckedTextView::as_tintable_checked_text_view(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TintableCheckedTextView::cast(T) -> Self?
+pub fn TintableCheckedTextView::equal(Self, Self) -> Bool
+pub fn TintableCheckedTextView::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TintableCheckedTextView::hash(Self) -> Int32
+pub fn TintableCheckedTextView::hash_combine(Self, Hasher) -> Unit
+pub fn TintableCheckedTextView::not_equal(Self, Self) -> Bool
+pub fn TintableCheckedTextView::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] TintableCheckedTextView::set_support_check_mark_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] TintableCheckedTextView::set_support_check_mark_tint_mode(Self, T?) -> Unit
+pub fn TintableCheckedTextView::static_class_name() -> Bytes?
+pub fn TintableCheckedTextView::support_check_mark_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn TintableCheckedTextView::support_check_mark_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn TintableCheckedTextView::tap(Self, (Self) -> Unit) -> Self
+pub fn TintableCheckedTextView::to_repr(Self) -> @debug.Repr
+pub fn TintableCheckedTextView::to_string(Self) -> String
+pub impl Eq for TintableCheckedTextView
+pub impl Hash for TintableCheckedTextView
+pub impl Show for TintableCheckedTextView
+pub impl @debug.Debug for TintableCheckedTextView
+pub impl IsTintableCheckedTextView for TintableCheckedTextView
+pub impl @JavaLang.IsObject for TintableCheckedTextView
+pub impl @JniRuntime.JavaObject for TintableCheckedTextView
+
+pub struct TintableCompoundButton(@JniRuntime.JObject)
+pub fn TintableCompoundButton::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TintableCompoundButton::as_object(Self) -> @JavaLang.Object
+pub fn TintableCompoundButton::as_tintable_compound_button(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TintableCompoundButton::cast(T) -> Self?
+pub fn TintableCompoundButton::equal(Self, Self) -> Bool
+pub fn TintableCompoundButton::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TintableCompoundButton::hash(Self) -> Int32
+pub fn TintableCompoundButton::hash_combine(Self, Hasher) -> Unit
+pub fn TintableCompoundButton::not_equal(Self, Self) -> Bool
+pub fn TintableCompoundButton::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] TintableCompoundButton::set_support_button_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] TintableCompoundButton::set_support_button_tint_mode(Self, T?) -> Unit
+pub fn TintableCompoundButton::static_class_name() -> Bytes?
+pub fn TintableCompoundButton::support_button_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn TintableCompoundButton::support_button_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn TintableCompoundButton::tap(Self, (Self) -> Unit) -> Self
+pub fn TintableCompoundButton::to_repr(Self) -> @debug.Repr
+pub fn TintableCompoundButton::to_string(Self) -> String
+pub impl Eq for TintableCompoundButton
+pub impl Hash for TintableCompoundButton
+pub impl Show for TintableCompoundButton
+pub impl @debug.Debug for TintableCompoundButton
+pub impl IsTintableCompoundButton for TintableCompoundButton
+pub impl @JavaLang.IsObject for TintableCompoundButton
+pub impl @JniRuntime.JavaObject for TintableCompoundButton
+
+pub struct TintableCompoundDrawablesView(@JniRuntime.JObject)
+pub fn TintableCompoundDrawablesView::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TintableCompoundDrawablesView::as_object(Self) -> @JavaLang.Object
+pub fn TintableCompoundDrawablesView::as_tintable_compound_drawables_view(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TintableCompoundDrawablesView::cast(T) -> Self?
+pub fn TintableCompoundDrawablesView::equal(Self, Self) -> Bool
+pub fn TintableCompoundDrawablesView::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TintableCompoundDrawablesView::hash(Self) -> Int32
+pub fn TintableCompoundDrawablesView::hash_combine(Self, Hasher) -> Unit
+pub fn TintableCompoundDrawablesView::not_equal(Self, Self) -> Bool
+pub fn TintableCompoundDrawablesView::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] TintableCompoundDrawablesView::set_support_compound_drawables_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] TintableCompoundDrawablesView::set_support_compound_drawables_tint_mode(Self, T?) -> Unit
+pub fn TintableCompoundDrawablesView::static_class_name() -> Bytes?
+pub fn TintableCompoundDrawablesView::support_compound_drawables_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn TintableCompoundDrawablesView::support_compound_drawables_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn TintableCompoundDrawablesView::tap(Self, (Self) -> Unit) -> Self
+pub fn TintableCompoundDrawablesView::to_repr(Self) -> @debug.Repr
+pub fn TintableCompoundDrawablesView::to_string(Self) -> String
+pub impl Eq for TintableCompoundDrawablesView
+pub impl Hash for TintableCompoundDrawablesView
+pub impl Show for TintableCompoundDrawablesView
+pub impl @debug.Debug for TintableCompoundDrawablesView
+pub impl IsTintableCompoundDrawablesView for TintableCompoundDrawablesView
+pub impl @JavaLang.IsObject for TintableCompoundDrawablesView
+pub impl @JniRuntime.JavaObject for TintableCompoundDrawablesView
+
+pub struct TintableImageSourceView(@JniRuntime.JObject)
+pub fn TintableImageSourceView::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TintableImageSourceView::as_object(Self) -> @JavaLang.Object
+pub fn TintableImageSourceView::as_tintable_image_source_view(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TintableImageSourceView::cast(T) -> Self?
+pub fn TintableImageSourceView::equal(Self, Self) -> Bool
+pub fn TintableImageSourceView::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TintableImageSourceView::hash(Self) -> Int32
+pub fn TintableImageSourceView::hash_combine(Self, Hasher) -> Unit
+pub fn TintableImageSourceView::not_equal(Self, Self) -> Bool
+pub fn TintableImageSourceView::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] TintableImageSourceView::set_support_image_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] TintableImageSourceView::set_support_image_tint_mode(Self, T?) -> Unit
+pub fn TintableImageSourceView::static_class_name() -> Bytes?
+pub fn TintableImageSourceView::support_image_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn TintableImageSourceView::support_image_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn TintableImageSourceView::tap(Self, (Self) -> Unit) -> Self
+pub fn TintableImageSourceView::to_repr(Self) -> @debug.Repr
+pub fn TintableImageSourceView::to_string(Self) -> String
+pub impl Eq for TintableImageSourceView
+pub impl Hash for TintableImageSourceView
+pub impl Show for TintableImageSourceView
+pub impl @debug.Debug for TintableImageSourceView
+pub impl IsTintableImageSourceView for TintableImageSourceView
+pub impl @JavaLang.IsObject for TintableImageSourceView
+pub impl @JniRuntime.JavaObject for TintableImageSourceView
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAutoScrollHelper {
+  fn as_auto_scroll_helper(Self) -> AutoScrollHelper
+}
+
+pub(open) trait IsAutoSizeableTextView {
+  fn as_auto_sizeable_text_view(Self) -> AutoSizeableTextView
+}
+
+pub(open) trait IsCheckedTextViewCompat {
+  fn as_checked_text_view_compat(Self) -> CheckedTextViewCompat
+}
+
+pub(open) trait IsCompoundButtonCompat {
+  fn as_compound_button_compat(Self) -> CompoundButtonCompat
+}
+
+pub(open) trait IsContentLoadingProgressBar {
+  fn as_content_loading_progress_bar(Self) -> ContentLoadingProgressBar
+}
+
+pub(open) trait IsEdgeEffectCompat {
+  fn as_edge_effect_compat(Self) -> EdgeEffectCompat
+}
+
+pub(open) trait IsImageViewCompat {
+  fn as_image_view_compat(Self) -> ImageViewCompat
+}
+
+pub(open) trait IsListPopupWindowCompat {
+  fn as_list_popup_window_compat(Self) -> ListPopupWindowCompat
+}
+
+pub(open) trait IsListViewAutoScrollHelper {
+  fn as_list_view_auto_scroll_helper(Self) -> ListViewAutoScrollHelper
+}
+
+pub(open) trait IsListViewCompat {
+  fn as_list_view_compat(Self) -> ListViewCompat
+}
+
+pub(open) trait IsNestedScrollView {
+  fn as_nested_scroll_view(Self) -> NestedScrollView
+}
+
+pub(open) trait IsNestedScrollView_OnScrollChangeListener {
+  fn as_nested_scroll_view_on_scroll_change_listener(Self) -> NestedScrollView_OnScrollChangeListener
+}
+
+pub(open) trait IsPopupMenuCompat {
+  fn as_popup_menu_compat(Self) -> PopupMenuCompat
+}
+
+pub(open) trait IsPopupWindowCompat {
+  fn as_popup_window_compat(Self) -> PopupWindowCompat
+}
+
+pub(open) trait IsScrollerCompat {
+  fn as_scroller_compat(Self) -> ScrollerCompat
+}
+
+pub(open) trait IsTextViewCompat {
+  fn as_text_view_compat(Self) -> TextViewCompat
+}
+
+pub(open) trait IsTextViewCompat_AutoSizeTextType {
+  fn as_text_view_compat_auto_size_text_type(Self) -> TextViewCompat_AutoSizeTextType
+}
+
+pub(open) trait IsTextViewKt {
+  fn as_text_view_kt(Self) -> TextViewKt
+}
+
+pub(open) trait IsTextViewOnReceiveContentListener {
+  fn as_text_view_on_receive_content_listener(Self) -> TextViewOnReceiveContentListener
+}
+
+pub(open) trait IsTintableCheckedTextView {
+  fn as_tintable_checked_text_view(Self) -> TintableCheckedTextView
+}
+
+pub(open) trait IsTintableCompoundButton {
+  fn as_tintable_compound_button(Self) -> TintableCompoundButton
+}
+
+pub(open) trait IsTintableCompoundDrawablesView {
+  fn as_tintable_compound_drawables_view(Self) -> TintableCompoundDrawablesView
+}
+
+pub(open) trait IsTintableImageSourceView {
+  fn as_tintable_image_source_view(Self) -> TintableImageSourceView
+}

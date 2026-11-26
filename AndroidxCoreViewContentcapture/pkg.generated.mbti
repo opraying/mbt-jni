@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxCoreViewContentcapture"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ContentCaptureSessionCompat(@JniRuntime.JObject)
+pub fn ContentCaptureSessionCompat::as_content_capture_session_compat(Self) -> Self
+pub fn ContentCaptureSessionCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContentCaptureSessionCompat::equal(Self, Self) -> Bool
+pub fn ContentCaptureSessionCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ContentCaptureSessionCompat::hash(Self) -> Int32
+pub fn ContentCaptureSessionCompat::hash_combine(Self, Hasher) -> Unit
+pub fn ContentCaptureSessionCompat::not_equal(Self, Self) -> Bool
+pub fn ContentCaptureSessionCompat::output(Self, &Logger) -> Unit
+pub fn ContentCaptureSessionCompat::static_class_name() -> Bytes?
+pub fn ContentCaptureSessionCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn ContentCaptureSessionCompat::to_repr(Self) -> @debug.Repr
+pub fn ContentCaptureSessionCompat::to_string(Self) -> String
+pub impl Eq for ContentCaptureSessionCompat
+pub impl Hash for ContentCaptureSessionCompat
+pub impl Show for ContentCaptureSessionCompat
+pub impl @debug.Debug for ContentCaptureSessionCompat
+pub impl IsContentCaptureSessionCompat for ContentCaptureSessionCompat
+pub impl @JniRuntime.JavaObject for ContentCaptureSessionCompat
+
+// Type aliases
+
+// Traits
+pub(open) trait IsContentCaptureSessionCompat {
+  fn as_content_capture_session_compat(Self) -> ContentCaptureSessionCompat
+}

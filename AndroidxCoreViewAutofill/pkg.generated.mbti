@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxCoreViewAutofill"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AutofillIdCompat(@JniRuntime.JObject)
+pub fn AutofillIdCompat::as_autofill_id_compat(Self) -> Self
+pub fn AutofillIdCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AutofillIdCompat::equal(Self, Self) -> Bool
+pub fn AutofillIdCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AutofillIdCompat::hash(Self) -> Int32
+pub fn AutofillIdCompat::hash_combine(Self, Hasher) -> Unit
+pub fn AutofillIdCompat::not_equal(Self, Self) -> Bool
+pub fn AutofillIdCompat::output(Self, &Logger) -> Unit
+pub fn AutofillIdCompat::static_class_name() -> Bytes?
+pub fn AutofillIdCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn AutofillIdCompat::to_repr(Self) -> @debug.Repr
+pub fn AutofillIdCompat::to_string(Self) -> String
+pub impl Eq for AutofillIdCompat
+pub impl Hash for AutofillIdCompat
+pub impl Show for AutofillIdCompat
+pub impl @debug.Debug for AutofillIdCompat
+pub impl IsAutofillIdCompat for AutofillIdCompat
+pub impl @JniRuntime.JavaObject for AutofillIdCompat
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAutofillIdCompat {
+  fn as_autofill_id_compat(Self) -> AutofillIdCompat
+}

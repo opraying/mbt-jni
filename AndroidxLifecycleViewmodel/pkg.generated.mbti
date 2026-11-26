@@ -1,0 +1,113 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxLifecycleViewmodel"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CreationExtras(@JniRuntime.JObject)
+pub fn CreationExtras::as_creation_extras(Self) -> Self
+pub fn CreationExtras::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CreationExtras::equal(Self, Self) -> Bool
+pub fn CreationExtras::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CreationExtras::hash(Self) -> Int32
+pub fn CreationExtras::hash_combine(Self, Hasher) -> Unit
+pub fn CreationExtras::not_equal(Self, Self) -> Bool
+pub fn CreationExtras::output(Self, &Logger) -> Unit
+pub fn CreationExtras::static_class_name() -> Bytes?
+pub fn CreationExtras::tap(Self, (Self) -> Unit) -> Self
+pub fn CreationExtras::to_repr(Self) -> @debug.Repr
+pub fn CreationExtras::to_string(Self) -> String
+pub impl Eq for CreationExtras
+pub impl Hash for CreationExtras
+pub impl Show for CreationExtras
+pub impl @debug.Debug for CreationExtras
+pub impl IsCreationExtras for CreationExtras
+pub impl @JniRuntime.JavaObject for CreationExtras
+
+pub struct CreationExtras_Empty(@JniRuntime.JObject)
+pub fn CreationExtras_Empty::as_creation_extras(Self) -> CreationExtras
+pub fn CreationExtras_Empty::as_creation_extras_empty(Self) -> Self
+pub fn CreationExtras_Empty::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CreationExtras_Empty::equal(Self, Self) -> Bool
+pub fn CreationExtras_Empty::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CreationExtras_Empty::hash(Self) -> Int32
+pub fn CreationExtras_Empty::hash_combine(Self, Hasher) -> Unit
+pub fn CreationExtras_Empty::not_equal(Self, Self) -> Bool
+pub fn CreationExtras_Empty::output(Self, &Logger) -> Unit
+pub fn CreationExtras_Empty::static_class_name() -> Bytes?
+pub fn CreationExtras_Empty::tap(Self, (Self) -> Unit) -> Self
+pub fn CreationExtras_Empty::to_repr(Self) -> @debug.Repr
+pub fn CreationExtras_Empty::to_string(Self) -> String
+pub impl Eq for CreationExtras_Empty
+pub impl Hash for CreationExtras_Empty
+pub impl Show for CreationExtras_Empty
+pub impl @debug.Debug for CreationExtras_Empty
+pub impl IsCreationExtras for CreationExtras_Empty
+pub impl IsCreationExtras_Empty for CreationExtras_Empty
+pub impl @JniRuntime.JavaObject for CreationExtras_Empty
+
+pub struct CreationExtras_Key[T](@JniRuntime.JObject)
+pub fn[T] CreationExtras_Key::as_creation_extras_key(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] CreationExtras_Key::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] CreationExtras_Key::equal(Self[T], Self[T]) -> Bool
+pub fn[T] CreationExtras_Key::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] CreationExtras_Key::hash(Self[T]) -> Int32
+pub fn[T] CreationExtras_Key::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] CreationExtras_Key::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] CreationExtras_Key::output(Self[T], &Logger) -> Unit
+pub fn[T] CreationExtras_Key::static_class_name() -> Bytes?
+pub fn[T] CreationExtras_Key::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] CreationExtras_Key::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] CreationExtras_Key::to_string(Self[T]) -> String
+pub impl[T] Eq for CreationExtras_Key[T]
+pub impl[T] Hash for CreationExtras_Key[T]
+pub impl[T] Show for CreationExtras_Key[T]
+pub impl[T] @debug.Debug for CreationExtras_Key[T]
+pub impl[T] IsCreationExtras_Key for CreationExtras_Key[T]
+pub impl[T] @JniRuntime.JavaObject for CreationExtras_Key[T]
+
+pub struct ViewModelInitializer[T](@JniRuntime.JObject)
+pub fn[T] ViewModelInitializer::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] ViewModelInitializer::as_view_model_initializer(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] ViewModelInitializer::equal(Self[T], Self[T]) -> Bool
+pub fn[T] ViewModelInitializer::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] ViewModelInitializer::hash(Self[T]) -> Int32
+pub fn[T] ViewModelInitializer::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] ViewModelInitializer::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] ViewModelInitializer::output(Self[T], &Logger) -> Unit
+pub fn[T] ViewModelInitializer::static_class_name() -> Bytes?
+pub fn[T] ViewModelInitializer::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] ViewModelInitializer::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] ViewModelInitializer::to_string(Self[T]) -> String
+pub impl[T] Eq for ViewModelInitializer[T]
+pub impl[T] Hash for ViewModelInitializer[T]
+pub impl[T] Show for ViewModelInitializer[T]
+pub impl[T] @debug.Debug for ViewModelInitializer[T]
+pub impl[T] IsViewModelInitializer for ViewModelInitializer[T]
+pub impl[T] @JniRuntime.JavaObject for ViewModelInitializer[T]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCreationExtras {
+  fn as_creation_extras(Self) -> CreationExtras
+}
+
+pub(open) trait IsCreationExtras_Empty {
+  fn as_creation_extras_empty(Self) -> CreationExtras_Empty
+}
+
+pub(open) trait IsCreationExtras_Key {
+  fn as_creation_extras_key(Self) -> CreationExtras_Key[@JniRuntime.JObject]
+}
+
+pub(open) trait IsViewModelInitializer {
+  fn as_view_model_initializer(Self) -> ViewModelInitializer[@JniRuntime.JObject]
+}

@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidViewContentcapture"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ContentCaptureSession(@JniRuntime.JObject)
+pub fn ContentCaptureSession::as_content_capture_session(Self) -> Self
+pub fn ContentCaptureSession::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContentCaptureSession::equal(Self, Self) -> Bool
+pub fn ContentCaptureSession::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ContentCaptureSession::hash(Self) -> Int32
+pub fn ContentCaptureSession::hash_combine(Self, Hasher) -> Unit
+pub fn ContentCaptureSession::not_equal(Self, Self) -> Bool
+pub fn ContentCaptureSession::output(Self, &Logger) -> Unit
+pub fn ContentCaptureSession::static_class_name() -> Bytes?
+pub fn ContentCaptureSession::tap(Self, (Self) -> Unit) -> Self
+pub fn ContentCaptureSession::to_repr(Self) -> @debug.Repr
+pub fn ContentCaptureSession::to_string(Self) -> String
+pub impl Eq for ContentCaptureSession
+pub impl Hash for ContentCaptureSession
+pub impl Show for ContentCaptureSession
+pub impl @debug.Debug for ContentCaptureSession
+pub impl IsContentCaptureSession for ContentCaptureSession
+pub impl @JniRuntime.JavaObject for ContentCaptureSession
+
+// Type aliases
+
+// Traits
+pub(open) trait IsContentCaptureSession {
+  fn as_content_capture_session(Self) -> ContentCaptureSession
+}

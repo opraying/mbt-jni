@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxCoreInternalView"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SupportMenu(@JniRuntime.JObject)
+pub fn SupportMenu::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SupportMenu::as_support_menu(Self) -> Self
+pub fn SupportMenu::equal(Self, Self) -> Bool
+pub fn SupportMenu::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SupportMenu::hash(Self) -> Int32
+pub fn SupportMenu::hash_combine(Self, Hasher) -> Unit
+pub fn SupportMenu::not_equal(Self, Self) -> Bool
+pub fn SupportMenu::output(Self, &Logger) -> Unit
+pub fn SupportMenu::static_class_name() -> Bytes?
+pub fn SupportMenu::tap(Self, (Self) -> Unit) -> Self
+pub fn SupportMenu::to_repr(Self) -> @debug.Repr
+pub fn SupportMenu::to_string(Self) -> String
+pub impl Eq for SupportMenu
+pub impl Hash for SupportMenu
+pub impl Show for SupportMenu
+pub impl @debug.Debug for SupportMenu
+pub impl IsSupportMenu for SupportMenu
+pub impl @JniRuntime.JavaObject for SupportMenu
+
+// Type aliases
+
+// Traits
+pub(open) trait IsSupportMenu {
+  fn as_support_menu(Self) -> SupportMenu
+}

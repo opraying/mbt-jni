@@ -1,0 +1,235 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaNioFileAttribute"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AttributeView(@JniRuntime.JObject)
+pub fn AttributeView::as_attribute_view(Self) -> Self
+pub fn AttributeView::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AttributeView::equal(Self, Self) -> Bool
+pub fn AttributeView::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AttributeView::hash(Self) -> Int32
+pub fn AttributeView::hash_combine(Self, Hasher) -> Unit
+pub fn AttributeView::not_equal(Self, Self) -> Bool
+pub fn AttributeView::output(Self, &Logger) -> Unit
+pub fn AttributeView::static_class_name() -> Bytes?
+pub fn AttributeView::tap(Self, (Self) -> Unit) -> Self
+pub fn AttributeView::to_repr(Self) -> @debug.Repr
+pub fn AttributeView::to_string(Self) -> String
+pub impl Eq for AttributeView
+pub impl Hash for AttributeView
+pub impl Show for AttributeView
+pub impl @debug.Debug for AttributeView
+pub impl IsAttributeView for AttributeView
+pub impl @JniRuntime.JavaObject for AttributeView
+
+pub struct BasicFileAttributes(@JniRuntime.JObject)
+pub fn BasicFileAttributes::as_basic_file_attributes(Self) -> Self
+pub fn BasicFileAttributes::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BasicFileAttributes::equal(Self, Self) -> Bool
+pub fn BasicFileAttributes::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BasicFileAttributes::hash(Self) -> Int32
+pub fn BasicFileAttributes::hash_combine(Self, Hasher) -> Unit
+pub fn BasicFileAttributes::not_equal(Self, Self) -> Bool
+pub fn BasicFileAttributes::output(Self, &Logger) -> Unit
+pub fn BasicFileAttributes::static_class_name() -> Bytes?
+pub fn BasicFileAttributes::tap(Self, (Self) -> Unit) -> Self
+pub fn BasicFileAttributes::to_repr(Self) -> @debug.Repr
+pub fn BasicFileAttributes::to_string(Self) -> String
+pub impl Eq for BasicFileAttributes
+pub impl Hash for BasicFileAttributes
+pub impl Show for BasicFileAttributes
+pub impl @debug.Debug for BasicFileAttributes
+pub impl IsBasicFileAttributes for BasicFileAttributes
+pub impl @JniRuntime.JavaObject for BasicFileAttributes
+
+pub struct FileAttribute[T](@JniRuntime.JObject)
+pub fn[T] FileAttribute::as_file_attribute(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] FileAttribute::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] FileAttribute::equal(Self[T], Self[T]) -> Bool
+pub fn[T] FileAttribute::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] FileAttribute::hash(Self[T]) -> Int32
+pub fn[T] FileAttribute::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] FileAttribute::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] FileAttribute::output(Self[T], &Logger) -> Unit
+pub fn[T] FileAttribute::static_class_name() -> Bytes?
+pub fn[T] FileAttribute::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] FileAttribute::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] FileAttribute::to_string(Self[T]) -> String
+pub impl[T] Eq for FileAttribute[T]
+pub impl[T] Hash for FileAttribute[T]
+pub impl[T] Show for FileAttribute[T]
+pub impl[T] @debug.Debug for FileAttribute[T]
+pub impl[T] IsFileAttribute for FileAttribute[T]
+pub impl[T] @JniRuntime.JavaObject for FileAttribute[T]
+
+pub struct FileAttributeView(@JniRuntime.JObject)
+pub fn FileAttributeView::as_attribute_view(Self) -> AttributeView
+pub fn FileAttributeView::as_file_attribute_view(Self) -> Self
+pub fn FileAttributeView::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileAttributeView::equal(Self, Self) -> Bool
+pub fn FileAttributeView::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FileAttributeView::hash(Self) -> Int32
+pub fn FileAttributeView::hash_combine(Self, Hasher) -> Unit
+pub fn FileAttributeView::not_equal(Self, Self) -> Bool
+pub fn FileAttributeView::output(Self, &Logger) -> Unit
+pub fn FileAttributeView::static_class_name() -> Bytes?
+pub fn FileAttributeView::tap(Self, (Self) -> Unit) -> Self
+pub fn FileAttributeView::to_repr(Self) -> @debug.Repr
+pub fn FileAttributeView::to_string(Self) -> String
+pub impl Eq for FileAttributeView
+pub impl Hash for FileAttributeView
+pub impl Show for FileAttributeView
+pub impl @debug.Debug for FileAttributeView
+pub impl IsAttributeView for FileAttributeView
+pub impl IsFileAttributeView for FileAttributeView
+pub impl @JniRuntime.JavaObject for FileAttributeView
+
+pub struct FileStoreAttributeView(@JniRuntime.JObject)
+pub fn FileStoreAttributeView::as_attribute_view(Self) -> AttributeView
+pub fn FileStoreAttributeView::as_file_store_attribute_view(Self) -> Self
+pub fn FileStoreAttributeView::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileStoreAttributeView::equal(Self, Self) -> Bool
+pub fn FileStoreAttributeView::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FileStoreAttributeView::hash(Self) -> Int32
+pub fn FileStoreAttributeView::hash_combine(Self, Hasher) -> Unit
+pub fn FileStoreAttributeView::not_equal(Self, Self) -> Bool
+pub fn FileStoreAttributeView::output(Self, &Logger) -> Unit
+pub fn FileStoreAttributeView::static_class_name() -> Bytes?
+pub fn FileStoreAttributeView::tap(Self, (Self) -> Unit) -> Self
+pub fn FileStoreAttributeView::to_repr(Self) -> @debug.Repr
+pub fn FileStoreAttributeView::to_string(Self) -> String
+pub impl Eq for FileStoreAttributeView
+pub impl Hash for FileStoreAttributeView
+pub impl Show for FileStoreAttributeView
+pub impl @debug.Debug for FileStoreAttributeView
+pub impl IsAttributeView for FileStoreAttributeView
+pub impl IsFileStoreAttributeView for FileStoreAttributeView
+pub impl @JniRuntime.JavaObject for FileStoreAttributeView
+
+pub struct FileTime(@JniRuntime.JObject)
+pub fn FileTime::as_file_time(Self) -> Self
+pub fn FileTime::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileTime::equal(Self, Self) -> Bool
+pub fn FileTime::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FileTime::hash(Self) -> Int32
+pub fn FileTime::hash_combine(Self, Hasher) -> Unit
+pub fn FileTime::not_equal(Self, Self) -> Bool
+pub fn FileTime::output(Self, &Logger) -> Unit
+pub fn FileTime::static_class_name() -> Bytes?
+pub fn FileTime::tap(Self, (Self) -> Unit) -> Self
+pub fn FileTime::to_repr(Self) -> @debug.Repr
+pub fn FileTime::to_string(Self) -> String
+pub impl Eq for FileTime
+pub impl Hash for FileTime
+pub impl Show for FileTime
+pub impl @debug.Debug for FileTime
+pub impl IsFileTime for FileTime
+pub impl @JniRuntime.JavaObject for FileTime
+
+pub struct PosixFilePermission(@JniRuntime.JObject)
+pub fn PosixFilePermission::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PosixFilePermission::as_posix_file_permission(Self) -> Self
+pub fn PosixFilePermission::equal(Self, Self) -> Bool
+pub fn PosixFilePermission::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PosixFilePermission::hash(Self) -> Int32
+pub fn PosixFilePermission::hash_combine(Self, Hasher) -> Unit
+pub fn PosixFilePermission::not_equal(Self, Self) -> Bool
+pub fn PosixFilePermission::output(Self, &Logger) -> Unit
+pub fn PosixFilePermission::static_class_name() -> Bytes?
+pub fn PosixFilePermission::tap(Self, (Self) -> Unit) -> Self
+pub fn PosixFilePermission::to_repr(Self) -> @debug.Repr
+pub fn PosixFilePermission::to_string(Self) -> String
+pub impl Eq for PosixFilePermission
+pub impl Hash for PosixFilePermission
+pub impl Show for PosixFilePermission
+pub impl @debug.Debug for PosixFilePermission
+pub impl IsPosixFilePermission for PosixFilePermission
+pub impl @JniRuntime.JavaObject for PosixFilePermission
+
+pub struct UserPrincipal(@JniRuntime.JObject)
+pub fn UserPrincipal::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserPrincipal::as_user_principal(Self) -> Self
+pub fn UserPrincipal::equal(Self, Self) -> Bool
+pub fn UserPrincipal::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserPrincipal::hash(Self) -> Int32
+pub fn UserPrincipal::hash_combine(Self, Hasher) -> Unit
+pub fn UserPrincipal::not_equal(Self, Self) -> Bool
+pub fn UserPrincipal::output(Self, &Logger) -> Unit
+pub fn UserPrincipal::static_class_name() -> Bytes?
+pub fn UserPrincipal::tap(Self, (Self) -> Unit) -> Self
+pub fn UserPrincipal::to_repr(Self) -> @debug.Repr
+pub fn UserPrincipal::to_string(Self) -> String
+pub impl Eq for UserPrincipal
+pub impl Hash for UserPrincipal
+pub impl Show for UserPrincipal
+pub impl @debug.Debug for UserPrincipal
+pub impl IsUserPrincipal for UserPrincipal
+pub impl @JniRuntime.JavaObject for UserPrincipal
+
+pub struct UserPrincipalLookupService(@JniRuntime.JObject)
+pub fn UserPrincipalLookupService::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserPrincipalLookupService::as_user_principal_lookup_service(Self) -> Self
+pub fn UserPrincipalLookupService::equal(Self, Self) -> Bool
+pub fn UserPrincipalLookupService::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserPrincipalLookupService::hash(Self) -> Int32
+pub fn UserPrincipalLookupService::hash_combine(Self, Hasher) -> Unit
+pub fn UserPrincipalLookupService::not_equal(Self, Self) -> Bool
+pub fn UserPrincipalLookupService::output(Self, &Logger) -> Unit
+pub fn UserPrincipalLookupService::static_class_name() -> Bytes?
+pub fn UserPrincipalLookupService::tap(Self, (Self) -> Unit) -> Self
+pub fn UserPrincipalLookupService::to_repr(Self) -> @debug.Repr
+pub fn UserPrincipalLookupService::to_string(Self) -> String
+pub impl Eq for UserPrincipalLookupService
+pub impl Hash for UserPrincipalLookupService
+pub impl Show for UserPrincipalLookupService
+pub impl @debug.Debug for UserPrincipalLookupService
+pub impl IsUserPrincipalLookupService for UserPrincipalLookupService
+pub impl @JniRuntime.JavaObject for UserPrincipalLookupService
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAttributeView {
+  fn as_attribute_view(Self) -> AttributeView
+}
+
+pub(open) trait IsBasicFileAttributes {
+  fn as_basic_file_attributes(Self) -> BasicFileAttributes
+}
+
+pub(open) trait IsFileAttribute {
+  fn as_file_attribute(Self) -> FileAttribute[@JniRuntime.JObject]
+}
+
+pub(open) trait IsFileAttributeView {
+  fn as_file_attribute_view(Self) -> FileAttributeView
+}
+
+pub(open) trait IsFileStoreAttributeView {
+  fn as_file_store_attribute_view(Self) -> FileStoreAttributeView
+}
+
+pub(open) trait IsFileTime {
+  fn as_file_time(Self) -> FileTime
+}
+
+pub(open) trait IsPosixFilePermission {
+  fn as_posix_file_permission(Self) -> PosixFilePermission
+}
+
+pub(open) trait IsUserPrincipal {
+  fn as_user_principal(Self) -> UserPrincipal
+}
+
+pub(open) trait IsUserPrincipalLookupService {
+  fn as_user_principal_lookup_service(Self) -> UserPrincipalLookupService
+}

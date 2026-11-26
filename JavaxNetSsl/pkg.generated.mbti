@@ -1,0 +1,1858 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaxNetSsl"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaNet",
+  "opraying/jni/JavaNio",
+  "opraying/jni/JavaNioChannels",
+  "opraying/jni/JavaSecurity",
+  "opraying/jni/JavaSecurityCert",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JavaxNet",
+  "opraying/jni/JavaxSecurityCert",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const StandardConstants_SNI_HOST_NAME : Int32 = 0
+
+// Errors
+
+// Types and methods
+pub struct CertPathTrustManagerParameters(@JniRuntime.JObject)
+pub fn CertPathTrustManagerParameters::as_cert_path_trust_manager_parameters(Self) -> Self
+pub fn CertPathTrustManagerParameters::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CertPathTrustManagerParameters::as_manager_factory_parameters(Self) -> ManagerFactoryParameters
+pub fn CertPathTrustManagerParameters::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CertPathTrustManagerParameters::cast(T) -> Self?
+pub fn CertPathTrustManagerParameters::equal(Self, Self) -> Bool
+pub fn CertPathTrustManagerParameters::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CertPathTrustManagerParameters::hash(Self) -> Int32
+pub fn CertPathTrustManagerParameters::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaSecurityCert.IsCertPathParameters] CertPathTrustManagerParameters::new(T) -> Self
+pub fn CertPathTrustManagerParameters::not_equal(Self, Self) -> Bool
+pub fn CertPathTrustManagerParameters::output(Self, &Logger) -> Unit
+pub fn CertPathTrustManagerParameters::parameters(Self) -> @JavaSecurityCert.CertPathParameters?
+pub fn CertPathTrustManagerParameters::static_class_name() -> Bytes?
+pub fn CertPathTrustManagerParameters::tap(Self, (Self) -> Unit) -> Self
+pub fn CertPathTrustManagerParameters::to_repr(Self) -> @debug.Repr
+pub fn CertPathTrustManagerParameters::to_string(Self) -> String
+pub impl Eq for CertPathTrustManagerParameters
+pub impl Hash for CertPathTrustManagerParameters
+pub impl Show for CertPathTrustManagerParameters
+pub impl @debug.Debug for CertPathTrustManagerParameters
+pub impl @JavaLang.IsObject for CertPathTrustManagerParameters
+pub impl IsCertPathTrustManagerParameters for CertPathTrustManagerParameters
+pub impl IsManagerFactoryParameters for CertPathTrustManagerParameters
+pub impl @JniRuntime.JavaObject for CertPathTrustManagerParameters
+
+pub struct ExtendedSSLSession(@JniRuntime.JObject)
+pub fn ExtendedSSLSession::application_buffer_size(Self) -> Int32
+pub fn ExtendedSSLSession::as_extended_ssl_session(Self) -> Self
+pub fn ExtendedSSLSession::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExtendedSSLSession::as_object(Self) -> @JavaLang.Object
+pub fn ExtendedSSLSession::as_ssl_session(Self) -> SSLSession
+pub fn[T : @JniRuntime.JavaObject] ExtendedSSLSession::cast(T) -> Self?
+pub fn ExtendedSSLSession::cipher_suite(Self) -> String?
+pub fn ExtendedSSLSession::creation_time(Self) -> Int64
+pub fn ExtendedSSLSession::equal(Self, Self) -> Bool
+pub fn ExtendedSSLSession::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExtendedSSLSession::get_value(Self, String) -> @JavaLang.Object?
+pub fn ExtendedSSLSession::hash(Self) -> Int32
+pub fn ExtendedSSLSession::hash_combine(Self, Hasher) -> Unit
+pub fn ExtendedSSLSession::id(Self) -> @JniRuntime.JByteArray?
+pub fn ExtendedSSLSession::invalidate(Self) -> Unit
+pub fn ExtendedSSLSession::is_valid(Self) -> Bool
+pub fn ExtendedSSLSession::last_accessed_time(Self) -> Int64
+pub fn ExtendedSSLSession::local_certificates(Self) -> @JniRuntime.JObjectArray[@JavaSecurityCert.Certificate]?
+pub fn ExtendedSSLSession::local_principal(Self) -> @JavaSecurity.Principal?
+pub fn ExtendedSSLSession::local_supported_signature_algorithms(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn ExtendedSSLSession::new() -> Self
+pub fn ExtendedSSLSession::not_equal(Self, Self) -> Bool
+pub fn ExtendedSSLSession::output(Self, &Logger) -> Unit
+pub fn ExtendedSSLSession::packet_buffer_size(Self) -> Int32
+pub fn ExtendedSSLSession::peer_certificate_chain(Self) -> @JniRuntime.JObjectArray[@JavaxSecurityCert.X509Certificate]? raise @JniRuntime.JniError
+pub fn ExtendedSSLSession::peer_certificates(Self) -> @JniRuntime.JObjectArray[@JavaSecurityCert.Certificate]? raise @JniRuntime.JniError
+pub fn ExtendedSSLSession::peer_host(Self) -> String?
+pub fn ExtendedSSLSession::peer_port(Self) -> Int32
+pub fn ExtendedSSLSession::peer_principal(Self) -> @JavaSecurity.Principal? raise @JniRuntime.JniError
+pub fn ExtendedSSLSession::peer_supported_signature_algorithms(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn ExtendedSSLSession::protocol(Self) -> String?
+pub fn[T : @JavaLang.IsObject] ExtendedSSLSession::put_value(Self, String, T) -> Unit
+pub fn ExtendedSSLSession::remove_value(Self, String) -> Unit
+pub fn ExtendedSSLSession::requested_server_names(Self) -> @JavaUtil.List[SNIServerName]?
+pub fn ExtendedSSLSession::session_context(Self) -> SSLSessionContext?
+pub fn ExtendedSSLSession::static_class_name() -> Bytes?
+pub fn ExtendedSSLSession::tap(Self, (Self) -> Unit) -> Self
+pub fn ExtendedSSLSession::to_repr(Self) -> @debug.Repr
+pub fn ExtendedSSLSession::to_string(Self) -> String
+pub fn ExtendedSSLSession::value_names(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub impl Eq for ExtendedSSLSession
+pub impl Hash for ExtendedSSLSession
+pub impl Show for ExtendedSSLSession
+pub impl @debug.Debug for ExtendedSSLSession
+pub impl @JavaLang.IsObject for ExtendedSSLSession
+pub impl IsExtendedSSLSession for ExtendedSSLSession
+pub impl IsSSLSession for ExtendedSSLSession
+pub impl @JniRuntime.JavaObject for ExtendedSSLSession
+
+pub struct HandshakeCompletedEvent(@JniRuntime.JObject)
+pub fn HandshakeCompletedEvent::as_event_object(Self) -> @JavaUtil.EventObject
+pub fn HandshakeCompletedEvent::as_handshake_completed_event(Self) -> Self
+pub fn HandshakeCompletedEvent::as_jobject(Self) -> @JniRuntime.JObject
+pub fn HandshakeCompletedEvent::as_object(Self) -> @JavaLang.Object
+pub fn HandshakeCompletedEvent::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] HandshakeCompletedEvent::cast(T) -> Self?
+pub fn HandshakeCompletedEvent::cipher_suite(Self) -> String?
+pub fn HandshakeCompletedEvent::equal(Self, Self) -> Bool
+pub fn HandshakeCompletedEvent::from_jobject(@JniRuntime.JObject) -> Self
+pub fn HandshakeCompletedEvent::hash(Self) -> Int32
+pub fn HandshakeCompletedEvent::hash_combine(Self, Hasher) -> Unit
+pub fn HandshakeCompletedEvent::local_certificates(Self) -> @JniRuntime.JObjectArray[@JavaSecurityCert.Certificate]?
+pub fn HandshakeCompletedEvent::local_principal(Self) -> @JavaSecurity.Principal?
+pub fn[T0 : IsSSLSocket, T1 : IsSSLSession] HandshakeCompletedEvent::new(T0, T1) -> Self
+pub fn HandshakeCompletedEvent::not_equal(Self, Self) -> Bool
+pub fn HandshakeCompletedEvent::output(Self, &Logger) -> Unit
+pub fn HandshakeCompletedEvent::peer_certificate_chain(Self) -> @JniRuntime.JObjectArray[@JavaxSecurityCert.X509Certificate]? raise @JniRuntime.JniError
+pub fn HandshakeCompletedEvent::peer_certificates(Self) -> @JniRuntime.JObjectArray[@JavaSecurityCert.Certificate]? raise @JniRuntime.JniError
+pub fn HandshakeCompletedEvent::peer_principal(Self) -> @JavaSecurity.Principal? raise @JniRuntime.JniError
+pub fn HandshakeCompletedEvent::session(Self) -> SSLSession?
+pub fn HandshakeCompletedEvent::socket(Self) -> SSLSocket?
+pub fn HandshakeCompletedEvent::source(Self) -> @JavaLang.Object?
+pub fn HandshakeCompletedEvent::static_class_name() -> Bytes?
+pub fn HandshakeCompletedEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn HandshakeCompletedEvent::to_repr(Self) -> @debug.Repr
+pub fn HandshakeCompletedEvent::to_string(Self) -> String
+pub fn HandshakeCompletedEvent::to_string_(Self) -> String?
+pub impl Eq for HandshakeCompletedEvent
+pub impl Hash for HandshakeCompletedEvent
+pub impl Show for HandshakeCompletedEvent
+pub impl @debug.Debug for HandshakeCompletedEvent
+pub impl @JavaIo.IsSerializable for HandshakeCompletedEvent
+pub impl @JavaLang.IsObject for HandshakeCompletedEvent
+pub impl @JavaUtil.IsEventObject for HandshakeCompletedEvent
+pub impl IsHandshakeCompletedEvent for HandshakeCompletedEvent
+pub impl @JniRuntime.JavaObject for HandshakeCompletedEvent
+
+pub struct HandshakeCompletedListener(@JniRuntime.JObject)
+pub fn HandshakeCompletedListener::as_event_listener(Self) -> @JavaUtil.EventListener
+pub fn HandshakeCompletedListener::as_handshake_completed_listener(Self) -> Self
+pub fn HandshakeCompletedListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn HandshakeCompletedListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] HandshakeCompletedListener::cast(T) -> Self?
+pub fn HandshakeCompletedListener::equal(Self, Self) -> Bool
+pub fn HandshakeCompletedListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsHandshakeCompletedEvent] HandshakeCompletedListener::handshake_completed(Self, T) -> Unit
+pub fn HandshakeCompletedListener::hash(Self) -> Int32
+pub fn HandshakeCompletedListener::hash_combine(Self, Hasher) -> Unit
+pub fn HandshakeCompletedListener::implement((HandshakeCompletedEvent?) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn HandshakeCompletedListener::not_equal(Self, Self) -> Bool
+pub fn HandshakeCompletedListener::output(Self, &Logger) -> Unit
+pub fn HandshakeCompletedListener::static_class_name() -> Bytes?
+pub fn HandshakeCompletedListener::tap(Self, (Self) -> Unit) -> Self
+pub fn HandshakeCompletedListener::to_repr(Self) -> @debug.Repr
+pub fn HandshakeCompletedListener::to_string(Self) -> String
+pub impl Eq for HandshakeCompletedListener
+pub impl Hash for HandshakeCompletedListener
+pub impl Show for HandshakeCompletedListener
+pub impl @debug.Debug for HandshakeCompletedListener
+pub impl @JavaLang.IsObject for HandshakeCompletedListener
+pub impl @JavaUtil.IsEventListener for HandshakeCompletedListener
+pub impl IsHandshakeCompletedListener for HandshakeCompletedListener
+pub impl @JniRuntime.JavaObject for HandshakeCompletedListener
+
+pub struct HostnameVerifier(@JniRuntime.JObject)
+pub fn HostnameVerifier::as_hostname_verifier(Self) -> Self
+pub fn HostnameVerifier::as_jobject(Self) -> @JniRuntime.JObject
+pub fn HostnameVerifier::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] HostnameVerifier::cast(T) -> Self?
+pub fn HostnameVerifier::equal(Self, Self) -> Bool
+pub fn HostnameVerifier::from_jobject(@JniRuntime.JObject) -> Self
+pub fn HostnameVerifier::hash(Self) -> Int32
+pub fn HostnameVerifier::hash_combine(Self, Hasher) -> Unit
+pub fn HostnameVerifier::implement((String?, SSLSession?) -> Bool raise?) -> Self raise @JniRuntime.JniError
+pub fn HostnameVerifier::not_equal(Self, Self) -> Bool
+pub fn HostnameVerifier::output(Self, &Logger) -> Unit
+pub fn HostnameVerifier::static_class_name() -> Bytes?
+pub fn HostnameVerifier::tap(Self, (Self) -> Unit) -> Self
+pub fn HostnameVerifier::to_repr(Self) -> @debug.Repr
+pub fn HostnameVerifier::to_string(Self) -> String
+pub fn[T : IsSSLSession] HostnameVerifier::verify(Self, String, T) -> Bool
+pub impl Eq for HostnameVerifier
+pub impl Hash for HostnameVerifier
+pub impl Show for HostnameVerifier
+pub impl @debug.Debug for HostnameVerifier
+pub impl @JavaLang.IsObject for HostnameVerifier
+pub impl IsHostnameVerifier for HostnameVerifier
+pub impl @JniRuntime.JavaObject for HostnameVerifier
+
+pub struct HttpsURLConnection(@JniRuntime.JObject)
+pub fn HttpsURLConnection::add_request_property(Self, String, String) -> Unit
+pub fn HttpsURLConnection::allow_user_interaction(Self) -> Bool
+pub fn HttpsURLConnection::as_http_url_connection(Self) -> @JavaNet.HttpURLConnection
+pub fn HttpsURLConnection::as_https_url_connection(Self) -> Self
+pub fn HttpsURLConnection::as_jobject(Self) -> @JniRuntime.JObject
+pub fn HttpsURLConnection::as_object(Self) -> @JavaLang.Object
+pub fn HttpsURLConnection::as_url_connection(Self) -> @JavaNet.URLConnection
+pub fn[T : @JniRuntime.JavaObject] HttpsURLConnection::cast(T) -> Self?
+pub fn HttpsURLConnection::cipher_suite(Self) -> String?
+pub fn HttpsURLConnection::connect(Self) -> Unit raise @JniRuntime.JniError
+pub fn HttpsURLConnection::connect_timeout(Self) -> Int32
+pub fn HttpsURLConnection::content(Self) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn HttpsURLConnection::content_encoding(Self) -> String?
+pub fn HttpsURLConnection::content_length(Self) -> Int32
+pub fn HttpsURLConnection::content_length_long(Self) -> Int64
+pub fn HttpsURLConnection::content_type(Self) -> String?
+pub fn HttpsURLConnection::date(Self) -> Int64
+pub fn HttpsURLConnection::default_hostname_verifier() -> HostnameVerifier?
+pub fn HttpsURLConnection::default_ssl_socket_factory() -> SSLSocketFactory?
+pub fn HttpsURLConnection::default_use_caches(Self) -> Bool
+pub fn HttpsURLConnection::disconnect(Self) -> Unit
+pub fn HttpsURLConnection::do_input(Self) -> Bool
+pub fn HttpsURLConnection::do_output(Self) -> Bool
+pub fn HttpsURLConnection::equal(Self, Self) -> Bool
+pub fn HttpsURLConnection::error_stream(Self) -> @JavaIo.InputStream?
+pub fn HttpsURLConnection::expiration(Self) -> Int64
+pub fn HttpsURLConnection::from_jobject(@JniRuntime.JObject) -> Self
+pub fn HttpsURLConnection::get_content(Self, @JniRuntime.JObjectArray[@JavaLang.Class[@JniRuntime.JObject]]) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn HttpsURLConnection::get_header_field(Self, String) -> String?
+pub fn HttpsURLConnection::get_header_field_date(Self, String, Int64) -> Int64
+pub fn HttpsURLConnection::get_header_field_int(Self, Int32) -> String?
+pub fn HttpsURLConnection::get_header_field_int_int(Self, String, Int32) -> Int32
+pub fn HttpsURLConnection::get_header_field_key(Self, Int32) -> String?
+pub fn HttpsURLConnection::get_header_field_long(Self, String, Int64) -> Int64
+pub fn HttpsURLConnection::get_hostname_verifier(Self) -> HostnameVerifier?
+pub fn HttpsURLConnection::get_request_property(Self, String) -> String?
+pub fn HttpsURLConnection::hash(Self) -> Int32
+pub fn HttpsURLConnection::hash_combine(Self, Hasher) -> Unit
+pub fn HttpsURLConnection::header_fields(Self) -> @JavaUtil.Map[@JavaLang.JString, @JavaUtil.List[@JavaLang.JString]]?
+pub fn HttpsURLConnection::hostname_verifier(Self) -> HostnameVerifier?
+pub fn HttpsURLConnection::if_modified_since(Self) -> Int64
+pub fn HttpsURLConnection::input_stream(Self) -> @JavaIo.InputStream raise @JniRuntime.JniError
+pub fn HttpsURLConnection::instance_follow_redirects(Self) -> Bool
+pub fn HttpsURLConnection::last_modified(Self) -> Int64
+pub fn HttpsURLConnection::local_certificates(Self) -> @JniRuntime.JObjectArray[@JavaSecurityCert.Certificate]?
+pub fn HttpsURLConnection::local_principal(Self) -> @JavaSecurity.Principal?
+pub fn[T : @JavaNet.IsURL] HttpsURLConnection::new(T) -> Self
+pub fn HttpsURLConnection::not_equal(Self, Self) -> Bool
+pub fn HttpsURLConnection::output(Self, &Logger) -> Unit
+pub fn HttpsURLConnection::output_stream(Self) -> @JavaIo.OutputStream raise @JniRuntime.JniError
+pub fn HttpsURLConnection::peer_principal(Self) -> @JavaSecurity.Principal? raise @JniRuntime.JniError
+pub fn HttpsURLConnection::permission(Self) -> @JavaSecurity.Permission? raise @JniRuntime.JniError
+pub fn HttpsURLConnection::read_timeout(Self) -> Int32
+pub fn HttpsURLConnection::request_method(Self) -> String?
+pub fn HttpsURLConnection::request_properties(Self) -> @JavaUtil.Map[@JavaLang.JString, @JavaUtil.List[@JavaLang.JString]]?
+pub fn HttpsURLConnection::response_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn HttpsURLConnection::response_message(Self) -> String? raise @JniRuntime.JniError
+pub fn HttpsURLConnection::server_certificates(Self) -> @JniRuntime.JObjectArray[@JavaSecurityCert.Certificate]? raise @JniRuntime.JniError
+pub fn HttpsURLConnection::set_allow_user_interaction(Self, Bool) -> Unit
+pub fn HttpsURLConnection::set_chunked_streaming_mode(Self, Int32) -> Unit
+pub fn HttpsURLConnection::set_connect_timeout(Self, Int32) -> Unit
+pub fn[T : IsHostnameVerifier] HttpsURLConnection::set_default_hostname_verifier(T) -> Unit
+pub fn[T : IsSSLSocketFactory] HttpsURLConnection::set_default_ssl_socket_factory(T) -> Unit
+pub fn HttpsURLConnection::set_default_use_caches(Self, Bool) -> Unit
+pub fn HttpsURLConnection::set_do_input(Self, Bool) -> Unit
+pub fn HttpsURLConnection::set_do_output(Self, Bool) -> Unit
+pub fn HttpsURLConnection::set_fixed_length_streaming_mode(Self, Int32) -> Unit
+pub fn HttpsURLConnection::set_fixed_length_streaming_mode_long(Self, Int64) -> Unit
+pub fn[T : IsHostnameVerifier] HttpsURLConnection::set_hostname_verifier(Self, T) -> Unit
+pub fn HttpsURLConnection::set_hostname_verifier_field(Self, HostnameVerifier) -> Unit
+pub fn HttpsURLConnection::set_if_modified_since(Self, Int64) -> Unit
+pub fn HttpsURLConnection::set_instance_follow_redirects(Self, Bool) -> Unit
+pub fn HttpsURLConnection::set_read_timeout(Self, Int32) -> Unit
+pub fn HttpsURLConnection::set_request_method(Self, String) -> Unit raise @JniRuntime.JniError
+pub fn HttpsURLConnection::set_request_property(Self, String, String) -> Unit
+pub fn[T : IsSSLSocketFactory] HttpsURLConnection::set_ssl_socket_factory(Self, T) -> Unit
+pub fn HttpsURLConnection::set_use_caches(Self, Bool) -> Unit
+pub fn HttpsURLConnection::ssl_socket_factory(Self) -> SSLSocketFactory?
+pub fn HttpsURLConnection::static_class_name() -> Bytes?
+pub fn HttpsURLConnection::tap(Self, (Self) -> Unit) -> Self
+pub fn HttpsURLConnection::to_repr(Self) -> @debug.Repr
+pub fn HttpsURLConnection::to_string(Self) -> String
+pub fn HttpsURLConnection::to_string_(Self) -> String?
+pub fn HttpsURLConnection::url(Self) -> @JavaNet.URL?
+pub fn HttpsURLConnection::use_caches(Self) -> Bool
+pub fn HttpsURLConnection::using_proxy(Self) -> Bool
+pub impl Eq for HttpsURLConnection
+pub impl Hash for HttpsURLConnection
+pub impl Show for HttpsURLConnection
+pub impl @debug.Debug for HttpsURLConnection
+pub impl @JavaLang.IsObject for HttpsURLConnection
+pub impl @JavaNet.IsHttpURLConnection for HttpsURLConnection
+pub impl @JavaNet.IsURLConnection for HttpsURLConnection
+pub impl IsHttpsURLConnection for HttpsURLConnection
+pub impl @JniRuntime.JavaObject for HttpsURLConnection
+
+pub struct KeyManager(@JniRuntime.JObject)
+pub fn KeyManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyManager::as_key_manager(Self) -> Self
+pub fn KeyManager::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] KeyManager::cast(T) -> Self?
+pub fn KeyManager::equal(Self, Self) -> Bool
+pub fn KeyManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyManager::hash(Self) -> Int32
+pub fn KeyManager::hash_combine(Self, Hasher) -> Unit
+pub fn KeyManager::not_equal(Self, Self) -> Bool
+pub fn KeyManager::output(Self, &Logger) -> Unit
+pub fn KeyManager::static_class_name() -> Bytes?
+pub fn KeyManager::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyManager::to_repr(Self) -> @debug.Repr
+pub fn KeyManager::to_string(Self) -> String
+pub impl Eq for KeyManager
+pub impl Hash for KeyManager
+pub impl Show for KeyManager
+pub impl @debug.Debug for KeyManager
+pub impl @JavaLang.IsObject for KeyManager
+pub impl IsKeyManager for KeyManager
+pub impl @JniRuntime.JavaObject for KeyManager
+
+pub struct KeyManagerFactory(@JniRuntime.JObject)
+pub fn KeyManagerFactory::algorithm(Self) -> String?
+pub fn KeyManagerFactory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyManagerFactory::as_key_manager_factory(Self) -> Self
+pub fn KeyManagerFactory::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] KeyManagerFactory::cast(T) -> Self?
+pub fn KeyManagerFactory::default_algorithm() -> String?
+pub fn KeyManagerFactory::equal(Self, Self) -> Bool
+pub fn KeyManagerFactory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyManagerFactory::get_instance(String) -> Self? raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsProvider] KeyManagerFactory::get_instance_provider(String, T) -> Self? raise @JniRuntime.JniError
+pub fn KeyManagerFactory::get_instance_string(String, String) -> Self? raise @JniRuntime.JniError
+pub fn KeyManagerFactory::hash(Self) -> Int32
+pub fn KeyManagerFactory::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsManagerFactoryParameters] KeyManagerFactory::init(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsKeyStore] KeyManagerFactory::init_key_store_array_char(Self, T, @JniRuntime.JCharArray) -> Unit raise @JniRuntime.JniError
+pub fn KeyManagerFactory::key_managers(Self) -> @JniRuntime.JObjectArray[KeyManager]?
+pub fn[T0 : IsKeyManagerFactorySpi, T1 : @JavaSecurity.IsProvider] KeyManagerFactory::new(T0, T1, String) -> Self
+pub fn KeyManagerFactory::not_equal(Self, Self) -> Bool
+pub fn KeyManagerFactory::output(Self, &Logger) -> Unit
+pub fn KeyManagerFactory::provider(Self) -> @JavaSecurity.Provider?
+pub fn KeyManagerFactory::static_class_name() -> Bytes?
+pub fn KeyManagerFactory::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyManagerFactory::to_repr(Self) -> @debug.Repr
+pub fn KeyManagerFactory::to_string(Self) -> String
+pub impl Eq for KeyManagerFactory
+pub impl Hash for KeyManagerFactory
+pub impl Show for KeyManagerFactory
+pub impl @debug.Debug for KeyManagerFactory
+pub impl @JavaLang.IsObject for KeyManagerFactory
+pub impl IsKeyManagerFactory for KeyManagerFactory
+pub impl @JniRuntime.JavaObject for KeyManagerFactory
+
+pub struct KeyManagerFactorySpi(@JniRuntime.JObject)
+pub fn KeyManagerFactorySpi::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyManagerFactorySpi::as_key_manager_factory_spi(Self) -> Self
+pub fn KeyManagerFactorySpi::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] KeyManagerFactorySpi::cast(T) -> Self?
+pub fn KeyManagerFactorySpi::engine_get_key_managers(Self) -> @JniRuntime.JObjectArray[KeyManager]?
+pub fn[T : IsManagerFactoryParameters] KeyManagerFactorySpi::engine_init(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsKeyStore] KeyManagerFactorySpi::engine_init_key_store_array_char(Self, T, @JniRuntime.JCharArray) -> Unit raise @JniRuntime.JniError
+pub fn KeyManagerFactorySpi::equal(Self, Self) -> Bool
+pub fn KeyManagerFactorySpi::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyManagerFactorySpi::hash(Self) -> Int32
+pub fn KeyManagerFactorySpi::hash_combine(Self, Hasher) -> Unit
+pub fn KeyManagerFactorySpi::new() -> Self
+pub fn KeyManagerFactorySpi::not_equal(Self, Self) -> Bool
+pub fn KeyManagerFactorySpi::output(Self, &Logger) -> Unit
+pub fn KeyManagerFactorySpi::static_class_name() -> Bytes?
+pub fn KeyManagerFactorySpi::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyManagerFactorySpi::to_repr(Self) -> @debug.Repr
+pub fn KeyManagerFactorySpi::to_string(Self) -> String
+pub impl Eq for KeyManagerFactorySpi
+pub impl Hash for KeyManagerFactorySpi
+pub impl Show for KeyManagerFactorySpi
+pub impl @debug.Debug for KeyManagerFactorySpi
+pub impl @JavaLang.IsObject for KeyManagerFactorySpi
+pub impl IsKeyManagerFactorySpi for KeyManagerFactorySpi
+pub impl @JniRuntime.JavaObject for KeyManagerFactorySpi
+
+pub struct KeyStoreBuilderParameters(@JniRuntime.JObject)
+pub fn KeyStoreBuilderParameters::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyStoreBuilderParameters::as_key_store_builder_parameters(Self) -> Self
+pub fn KeyStoreBuilderParameters::as_manager_factory_parameters(Self) -> ManagerFactoryParameters
+pub fn KeyStoreBuilderParameters::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] KeyStoreBuilderParameters::cast(T) -> Self?
+pub fn KeyStoreBuilderParameters::equal(Self, Self) -> Bool
+pub fn KeyStoreBuilderParameters::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyStoreBuilderParameters::hash(Self) -> Int32
+pub fn KeyStoreBuilderParameters::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaSecurity.IsKeyStore_Builder] KeyStoreBuilderParameters::new(T) -> Self
+pub fn[T : @JavaUtil.IsList] KeyStoreBuilderParameters::new_list(T) -> Self
+pub fn KeyStoreBuilderParameters::not_equal(Self, Self) -> Bool
+pub fn KeyStoreBuilderParameters::output(Self, &Logger) -> Unit
+pub fn KeyStoreBuilderParameters::parameters(Self) -> @JavaUtil.List[@JavaSecurity.KeyStore_Builder]?
+pub fn KeyStoreBuilderParameters::static_class_name() -> Bytes?
+pub fn KeyStoreBuilderParameters::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyStoreBuilderParameters::to_repr(Self) -> @debug.Repr
+pub fn KeyStoreBuilderParameters::to_string(Self) -> String
+pub impl Eq for KeyStoreBuilderParameters
+pub impl Hash for KeyStoreBuilderParameters
+pub impl Show for KeyStoreBuilderParameters
+pub impl @debug.Debug for KeyStoreBuilderParameters
+pub impl @JavaLang.IsObject for KeyStoreBuilderParameters
+pub impl IsKeyStoreBuilderParameters for KeyStoreBuilderParameters
+pub impl IsManagerFactoryParameters for KeyStoreBuilderParameters
+pub impl @JniRuntime.JavaObject for KeyStoreBuilderParameters
+
+pub struct ManagerFactoryParameters(@JniRuntime.JObject)
+pub fn ManagerFactoryParameters::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ManagerFactoryParameters::as_manager_factory_parameters(Self) -> Self
+pub fn ManagerFactoryParameters::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ManagerFactoryParameters::cast(T) -> Self?
+pub fn ManagerFactoryParameters::equal(Self, Self) -> Bool
+pub fn ManagerFactoryParameters::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ManagerFactoryParameters::hash(Self) -> Int32
+pub fn ManagerFactoryParameters::hash_combine(Self, Hasher) -> Unit
+pub fn ManagerFactoryParameters::not_equal(Self, Self) -> Bool
+pub fn ManagerFactoryParameters::output(Self, &Logger) -> Unit
+pub fn ManagerFactoryParameters::static_class_name() -> Bytes?
+pub fn ManagerFactoryParameters::tap(Self, (Self) -> Unit) -> Self
+pub fn ManagerFactoryParameters::to_repr(Self) -> @debug.Repr
+pub fn ManagerFactoryParameters::to_string(Self) -> String
+pub impl Eq for ManagerFactoryParameters
+pub impl Hash for ManagerFactoryParameters
+pub impl Show for ManagerFactoryParameters
+pub impl @debug.Debug for ManagerFactoryParameters
+pub impl @JavaLang.IsObject for ManagerFactoryParameters
+pub impl IsManagerFactoryParameters for ManagerFactoryParameters
+pub impl @JniRuntime.JavaObject for ManagerFactoryParameters
+
+pub struct SNIHostName(@JniRuntime.JObject)
+pub fn SNIHostName::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SNIHostName::as_object(Self) -> @JavaLang.Object
+pub fn SNIHostName::as_sni_host_name(Self) -> Self
+pub fn SNIHostName::as_sni_server_name(Self) -> SNIServerName
+pub fn SNIHostName::ascii_name(Self) -> String?
+pub fn[T : @JniRuntime.JavaObject] SNIHostName::cast(T) -> Self?
+pub fn SNIHostName::create_sni_matcher(String) -> SNIMatcher?
+pub fn SNIHostName::encoded(Self) -> @JniRuntime.JByteArray?
+pub fn SNIHostName::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] SNIHostName::equals(Self, T) -> Bool
+pub fn SNIHostName::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SNIHostName::get_type(Self) -> Int32
+pub fn SNIHostName::hash(Self) -> Int32
+pub fn SNIHostName::hash_code(Self) -> Int32
+pub fn SNIHostName::hash_combine(Self, Hasher) -> Unit
+pub fn SNIHostName::new(String) -> Self
+pub fn SNIHostName::new_array_byte(@JniRuntime.JByteArray) -> Self
+pub fn SNIHostName::not_equal(Self, Self) -> Bool
+pub fn SNIHostName::output(Self, &Logger) -> Unit
+pub fn SNIHostName::static_class_name() -> Bytes?
+pub fn SNIHostName::tap(Self, (Self) -> Unit) -> Self
+pub fn SNIHostName::to_repr(Self) -> @debug.Repr
+pub fn SNIHostName::to_string(Self) -> String
+pub fn SNIHostName::to_string_(Self) -> String?
+pub impl Eq for SNIHostName
+pub impl Hash for SNIHostName
+pub impl Show for SNIHostName
+pub impl @debug.Debug for SNIHostName
+pub impl @JavaLang.IsObject for SNIHostName
+pub impl IsSNIHostName for SNIHostName
+pub impl IsSNIServerName for SNIHostName
+pub impl @JniRuntime.JavaObject for SNIHostName
+
+pub struct SNIMatcher(@JniRuntime.JObject)
+pub fn SNIMatcher::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SNIMatcher::as_object(Self) -> @JavaLang.Object
+pub fn SNIMatcher::as_sni_matcher(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SNIMatcher::cast(T) -> Self?
+pub fn SNIMatcher::equal(Self, Self) -> Bool
+pub fn SNIMatcher::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SNIMatcher::get_type(Self) -> Int32
+pub fn SNIMatcher::hash(Self) -> Int32
+pub fn SNIMatcher::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsSNIServerName] SNIMatcher::matches(Self, T) -> Bool
+pub fn SNIMatcher::new(Int32) -> Self
+pub fn SNIMatcher::not_equal(Self, Self) -> Bool
+pub fn SNIMatcher::output(Self, &Logger) -> Unit
+pub fn SNIMatcher::static_class_name() -> Bytes?
+pub fn SNIMatcher::tap(Self, (Self) -> Unit) -> Self
+pub fn SNIMatcher::to_repr(Self) -> @debug.Repr
+pub fn SNIMatcher::to_string(Self) -> String
+pub impl Eq for SNIMatcher
+pub impl Hash for SNIMatcher
+pub impl Show for SNIMatcher
+pub impl @debug.Debug for SNIMatcher
+pub impl @JavaLang.IsObject for SNIMatcher
+pub impl IsSNIMatcher for SNIMatcher
+pub impl @JniRuntime.JavaObject for SNIMatcher
+
+pub struct SNIServerName(@JniRuntime.JObject)
+pub fn SNIServerName::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SNIServerName::as_object(Self) -> @JavaLang.Object
+pub fn SNIServerName::as_sni_server_name(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SNIServerName::cast(T) -> Self?
+pub fn SNIServerName::encoded(Self) -> @JniRuntime.JByteArray?
+pub fn SNIServerName::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] SNIServerName::equals(Self, T) -> Bool
+pub fn SNIServerName::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SNIServerName::get_type(Self) -> Int32
+pub fn SNIServerName::hash(Self) -> Int32
+pub fn SNIServerName::hash_code(Self) -> Int32
+pub fn SNIServerName::hash_combine(Self, Hasher) -> Unit
+pub fn SNIServerName::new(Int32, @JniRuntime.JByteArray) -> Self
+pub fn SNIServerName::not_equal(Self, Self) -> Bool
+pub fn SNIServerName::output(Self, &Logger) -> Unit
+pub fn SNIServerName::static_class_name() -> Bytes?
+pub fn SNIServerName::tap(Self, (Self) -> Unit) -> Self
+pub fn SNIServerName::to_repr(Self) -> @debug.Repr
+pub fn SNIServerName::to_string(Self) -> String
+pub fn SNIServerName::to_string_(Self) -> String?
+pub impl Eq for SNIServerName
+pub impl Hash for SNIServerName
+pub impl Show for SNIServerName
+pub impl @debug.Debug for SNIServerName
+pub impl @JavaLang.IsObject for SNIServerName
+pub impl IsSNIServerName for SNIServerName
+pub impl @JniRuntime.JavaObject for SNIServerName
+
+pub struct SSLContext(@JniRuntime.JObject)
+pub fn SSLContext::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLContext::as_object(Self) -> @JavaLang.Object
+pub fn SSLContext::as_ssl_context(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SSLContext::cast(T) -> Self?
+pub fn SSLContext::client_session_context(Self) -> SSLSessionContext?
+pub fn SSLContext::create_ssl_engine(Self) -> SSLEngine?
+pub fn SSLContext::create_ssl_engine_string_int(Self, String, Int32) -> SSLEngine?
+pub fn SSLContext::default_ssl_parameters(Self) -> SSLParameters?
+pub fn SSLContext::equal(Self, Self) -> Bool
+pub fn SSLContext::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLContext::get_default() -> Self? raise @JniRuntime.JniError
+pub fn SSLContext::get_instance(String) -> Self? raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsProvider] SSLContext::get_instance_provider(String, T) -> Self? raise @JniRuntime.JniError
+pub fn SSLContext::get_instance_string(String, String) -> Self? raise @JniRuntime.JniError
+pub fn SSLContext::hash(Self) -> Int32
+pub fn SSLContext::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaSecurity.IsSecureRandom] SSLContext::init(Self, @JniRuntime.JObjectArray[KeyManager], @JniRuntime.JObjectArray[TrustManager], T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : IsSSLContextSpi, T1 : @JavaSecurity.IsProvider] SSLContext::new(T0, T1, String) -> Self
+pub fn SSLContext::not_equal(Self, Self) -> Bool
+pub fn SSLContext::output(Self, &Logger) -> Unit
+pub fn SSLContext::protocol(Self) -> String?
+pub fn SSLContext::provider(Self) -> @JavaSecurity.Provider?
+pub fn SSLContext::server_session_context(Self) -> SSLSessionContext?
+pub fn SSLContext::server_socket_factory(Self) -> SSLServerSocketFactory?
+pub fn[T : IsSSLContext] SSLContext::set_default(T) -> Unit
+pub fn SSLContext::socket_factory(Self) -> SSLSocketFactory?
+pub fn SSLContext::static_class_name() -> Bytes?
+pub fn SSLContext::supported_ssl_parameters(Self) -> SSLParameters?
+pub fn SSLContext::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLContext::to_repr(Self) -> @debug.Repr
+pub fn SSLContext::to_string(Self) -> String
+pub impl Eq for SSLContext
+pub impl Hash for SSLContext
+pub impl Show for SSLContext
+pub impl @debug.Debug for SSLContext
+pub impl @JavaLang.IsObject for SSLContext
+pub impl IsSSLContext for SSLContext
+pub impl @JniRuntime.JavaObject for SSLContext
+
+pub struct SSLContextSpi(@JniRuntime.JObject)
+pub fn SSLContextSpi::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLContextSpi::as_object(Self) -> @JavaLang.Object
+pub fn SSLContextSpi::as_ssl_context_spi(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SSLContextSpi::cast(T) -> Self?
+pub fn SSLContextSpi::engine_create_ssl_engine(Self) -> SSLEngine?
+pub fn SSLContextSpi::engine_create_ssl_engine_string_int(Self, String, Int32) -> SSLEngine?
+pub fn SSLContextSpi::engine_get_client_session_context(Self) -> SSLSessionContext?
+pub fn SSLContextSpi::engine_get_default_ssl_parameters(Self) -> SSLParameters?
+pub fn SSLContextSpi::engine_get_server_session_context(Self) -> SSLSessionContext?
+pub fn SSLContextSpi::engine_get_server_socket_factory(Self) -> SSLServerSocketFactory?
+pub fn SSLContextSpi::engine_get_socket_factory(Self) -> SSLSocketFactory?
+pub fn SSLContextSpi::engine_get_supported_ssl_parameters(Self) -> SSLParameters?
+pub fn[T : @JavaSecurity.IsSecureRandom] SSLContextSpi::engine_init(Self, @JniRuntime.JObjectArray[KeyManager], @JniRuntime.JObjectArray[TrustManager], T) -> Unit raise @JniRuntime.JniError
+pub fn SSLContextSpi::equal(Self, Self) -> Bool
+pub fn SSLContextSpi::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLContextSpi::hash(Self) -> Int32
+pub fn SSLContextSpi::hash_combine(Self, Hasher) -> Unit
+pub fn SSLContextSpi::new() -> Self
+pub fn SSLContextSpi::not_equal(Self, Self) -> Bool
+pub fn SSLContextSpi::output(Self, &Logger) -> Unit
+pub fn SSLContextSpi::static_class_name() -> Bytes?
+pub fn SSLContextSpi::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLContextSpi::to_repr(Self) -> @debug.Repr
+pub fn SSLContextSpi::to_string(Self) -> String
+pub impl Eq for SSLContextSpi
+pub impl Hash for SSLContextSpi
+pub impl Show for SSLContextSpi
+pub impl @debug.Debug for SSLContextSpi
+pub impl @JavaLang.IsObject for SSLContextSpi
+pub impl IsSSLContextSpi for SSLContextSpi
+pub impl @JniRuntime.JavaObject for SSLContextSpi
+
+pub struct SSLEngine(@JniRuntime.JObject)
+pub fn SSLEngine::application_protocol(Self) -> String? raise @JniRuntime.JniError
+pub fn SSLEngine::application_protocol_available() -> Bool
+pub fn SSLEngine::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLEngine::as_object(Self) -> @JavaLang.Object
+pub fn SSLEngine::as_ssl_engine(Self) -> Self
+pub fn SSLEngine::begin_handshake(Self) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] SSLEngine::cast(T) -> Self?
+pub fn SSLEngine::close_inbound(Self) -> Unit raise @JniRuntime.JniError
+pub fn SSLEngine::close_outbound(Self) -> Unit
+pub fn SSLEngine::delegated_task(Self) -> @JavaLang.Runnable?
+pub fn SSLEngine::enable_session_creation(Self) -> Bool
+pub fn SSLEngine::enabled_cipher_suites(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLEngine::enabled_protocols(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLEngine::equal(Self, Self) -> Bool
+pub fn SSLEngine::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLEngine::handshake_application_protocol(Self) -> String? raise @JniRuntime.JniError
+pub fn SSLEngine::handshake_application_protocol_available() -> Bool
+pub fn SSLEngine::handshake_application_protocol_selector(Self) -> @JavaUtilFunction.BiFunction[Self, @JavaUtil.List[@JavaLang.JString], @JavaLang.JString]? raise @JniRuntime.JniError
+pub fn SSLEngine::handshake_application_protocol_selector_available() -> Bool
+pub fn SSLEngine::handshake_session(Self) -> SSLSession?
+pub fn SSLEngine::handshake_status(Self) -> SSLEngineResult_HandshakeStatus?
+pub fn SSLEngine::hash(Self) -> Int32
+pub fn SSLEngine::hash_combine(Self, Hasher) -> Unit
+pub fn SSLEngine::is_inbound_done(Self) -> Bool
+pub fn SSLEngine::is_outbound_done(Self) -> Bool
+pub fn SSLEngine::need_client_auth(Self) -> Bool
+pub fn SSLEngine::new() -> Self
+pub fn SSLEngine::new_string_int(String, Int32) -> Self
+pub fn SSLEngine::not_equal(Self, Self) -> Bool
+pub fn SSLEngine::output(Self, &Logger) -> Unit
+pub fn SSLEngine::peer_host(Self) -> String?
+pub fn SSLEngine::peer_port(Self) -> Int32
+pub fn SSLEngine::session(Self) -> SSLSession?
+pub fn SSLEngine::set_enable_session_creation(Self, Bool) -> Unit
+pub fn SSLEngine::set_enabled_cipher_suites(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn SSLEngine::set_enabled_protocols(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn[T : @JavaUtilFunction.IsBiFunction] SSLEngine::set_handshake_application_protocol_selector(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SSLEngine::set_handshake_application_protocol_selector_available() -> Bool
+pub fn SSLEngine::set_need_client_auth(Self, Bool) -> Unit
+pub fn[T : IsSSLParameters] SSLEngine::set_ssl_parameters(Self, T) -> Unit
+pub fn SSLEngine::set_use_client_mode(Self, Bool) -> Unit
+pub fn SSLEngine::set_want_client_auth(Self, Bool) -> Unit
+pub fn SSLEngine::ssl_parameters(Self) -> SSLParameters?
+pub fn SSLEngine::static_class_name() -> Bytes?
+pub fn SSLEngine::supported_cipher_suites(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLEngine::supported_protocols(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLEngine::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLEngine::to_repr(Self) -> @debug.Repr
+pub fn SSLEngine::to_string(Self) -> String
+pub fn[T0 : @JavaNio.IsByteBuffer, T1 : @JavaNio.IsByteBuffer] SSLEngine::unwrap(Self, T0, T1) -> SSLEngineResult? raise @JniRuntime.JniError
+pub fn[T : @JavaNio.IsByteBuffer] SSLEngine::unwrap_array_byte_buffer(Self, T, @JniRuntime.JObjectArray[@JavaNio.ByteBuffer]) -> SSLEngineResult? raise @JniRuntime.JniError
+pub fn[T : @JavaNio.IsByteBuffer] SSLEngine::unwrap_array_byte_buffer_int_int(Self, T, @JniRuntime.JObjectArray[@JavaNio.ByteBuffer], Int32, Int32) -> SSLEngineResult? raise @JniRuntime.JniError
+pub fn SSLEngine::use_client_mode(Self) -> Bool
+pub fn SSLEngine::want_client_auth(Self) -> Bool
+pub fn[T0 : @JavaNio.IsByteBuffer, T1 : @JavaNio.IsByteBuffer] SSLEngine::wrap(Self, T0, T1) -> SSLEngineResult? raise @JniRuntime.JniError
+pub fn[T : @JavaNio.IsByteBuffer] SSLEngine::wrap_array_byte_buffer_byte_buffer(Self, @JniRuntime.JObjectArray[@JavaNio.ByteBuffer], T) -> SSLEngineResult? raise @JniRuntime.JniError
+pub fn[T : @JavaNio.IsByteBuffer] SSLEngine::wrap_array_byte_buffer_int_int_byte_buffer(Self, @JniRuntime.JObjectArray[@JavaNio.ByteBuffer], Int32, Int32, T) -> SSLEngineResult? raise @JniRuntime.JniError
+pub impl Eq for SSLEngine
+pub impl Hash for SSLEngine
+pub impl Show for SSLEngine
+pub impl @debug.Debug for SSLEngine
+pub impl @JavaLang.IsObject for SSLEngine
+pub impl IsSSLEngine for SSLEngine
+pub impl @JniRuntime.JavaObject for SSLEngine
+
+pub struct SSLEngineResult(@JniRuntime.JObject)
+pub fn SSLEngineResult::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLEngineResult::as_object(Self) -> @JavaLang.Object
+pub fn SSLEngineResult::as_ssl_engine_result(Self) -> Self
+pub fn SSLEngineResult::bytes_consumed(Self) -> Int32
+pub fn SSLEngineResult::bytes_produced(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] SSLEngineResult::cast(T) -> Self?
+pub fn SSLEngineResult::equal(Self, Self) -> Bool
+pub fn SSLEngineResult::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLEngineResult::handshake_status(Self) -> SSLEngineResult_HandshakeStatus?
+pub fn SSLEngineResult::hash(Self) -> Int32
+pub fn SSLEngineResult::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsSSLEngineResult_Status, T1 : IsSSLEngineResult_HandshakeStatus] SSLEngineResult::new(T0, T1, Int32, Int32) -> Self
+pub fn SSLEngineResult::not_equal(Self, Self) -> Bool
+pub fn SSLEngineResult::output(Self, &Logger) -> Unit
+pub fn SSLEngineResult::static_class_name() -> Bytes?
+pub fn SSLEngineResult::status(Self) -> SSLEngineResult_Status?
+pub fn SSLEngineResult::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLEngineResult::to_repr(Self) -> @debug.Repr
+pub fn SSLEngineResult::to_string(Self) -> String
+pub fn SSLEngineResult::to_string_(Self) -> String?
+pub impl Eq for SSLEngineResult
+pub impl Hash for SSLEngineResult
+pub impl Show for SSLEngineResult
+pub impl @debug.Debug for SSLEngineResult
+pub impl @JavaLang.IsObject for SSLEngineResult
+pub impl IsSSLEngineResult for SSLEngineResult
+pub impl @JniRuntime.JavaObject for SSLEngineResult
+
+pub struct SSLEngineResult_HandshakeStatus(@JniRuntime.JObject)
+pub fn SSLEngineResult_HandshakeStatus::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn SSLEngineResult_HandshakeStatus::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn SSLEngineResult_HandshakeStatus::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLEngineResult_HandshakeStatus::as_object(Self) -> @JavaLang.Object
+pub fn SSLEngineResult_HandshakeStatus::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SSLEngineResult_HandshakeStatus::as_ssl_engine_result_handshake_status(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SSLEngineResult_HandshakeStatus::cast(T) -> Self?
+pub fn SSLEngineResult_HandshakeStatus::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsSSLEngineResult_HandshakeStatus] SSLEngineResult_HandshakeStatus::compare_to(Self, T) -> Int32
+pub fn SSLEngineResult_HandshakeStatus::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn SSLEngineResult_HandshakeStatus::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] SSLEngineResult_HandshakeStatus::equals(Self, T?) -> Bool
+pub fn SSLEngineResult_HandshakeStatus::finalize(Self) -> Unit
+pub fn SSLEngineResult_HandshakeStatus::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLEngineResult_HandshakeStatus::get_finished() -> Self
+pub fn SSLEngineResult_HandshakeStatus::get_need_task() -> Self
+pub fn SSLEngineResult_HandshakeStatus::get_need_unwrap() -> Self
+pub fn SSLEngineResult_HandshakeStatus::get_need_wrap() -> Self
+pub fn SSLEngineResult_HandshakeStatus::get_not_handshaking() -> Self
+pub fn SSLEngineResult_HandshakeStatus::hash(Self) -> Int32
+pub fn SSLEngineResult_HandshakeStatus::hash_code(Self) -> Int32
+pub fn SSLEngineResult_HandshakeStatus::hash_combine(Self, Hasher) -> Unit
+pub fn SSLEngineResult_HandshakeStatus::name(Self) -> String
+pub fn SSLEngineResult_HandshakeStatus::not_equal(Self, Self) -> Bool
+pub fn SSLEngineResult_HandshakeStatus::ordinal(Self) -> Int32
+pub fn SSLEngineResult_HandshakeStatus::output(Self, &Logger) -> Unit
+pub fn SSLEngineResult_HandshakeStatus::static_class_name() -> Bytes?
+pub fn SSLEngineResult_HandshakeStatus::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLEngineResult_HandshakeStatus::to_repr(Self) -> @debug.Repr
+pub fn SSLEngineResult_HandshakeStatus::to_string(Self) -> String
+pub fn SSLEngineResult_HandshakeStatus::to_string_(Self) -> String
+pub fn SSLEngineResult_HandshakeStatus::value_of(String) -> Self?
+pub fn SSLEngineResult_HandshakeStatus::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for SSLEngineResult_HandshakeStatus
+pub impl Hash for SSLEngineResult_HandshakeStatus
+pub impl Show for SSLEngineResult_HandshakeStatus
+pub impl @debug.Debug for SSLEngineResult_HandshakeStatus
+pub impl @JavaIo.IsSerializable for SSLEngineResult_HandshakeStatus
+pub impl @JavaLang.IsComparable for SSLEngineResult_HandshakeStatus
+pub impl @JavaLang.IsEnum for SSLEngineResult_HandshakeStatus
+pub impl @JavaLang.IsObject for SSLEngineResult_HandshakeStatus
+pub impl IsSSLEngineResult_HandshakeStatus for SSLEngineResult_HandshakeStatus
+pub impl @JniRuntime.JavaObject for SSLEngineResult_HandshakeStatus
+
+pub struct SSLEngineResult_Status(@JniRuntime.JObject)
+pub fn SSLEngineResult_Status::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn SSLEngineResult_Status::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn SSLEngineResult_Status::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLEngineResult_Status::as_object(Self) -> @JavaLang.Object
+pub fn SSLEngineResult_Status::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SSLEngineResult_Status::as_ssl_engine_result_status(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SSLEngineResult_Status::cast(T) -> Self?
+pub fn SSLEngineResult_Status::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsSSLEngineResult_Status] SSLEngineResult_Status::compare_to(Self, T) -> Int32
+pub fn SSLEngineResult_Status::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn SSLEngineResult_Status::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] SSLEngineResult_Status::equals(Self, T?) -> Bool
+pub fn SSLEngineResult_Status::finalize(Self) -> Unit
+pub fn SSLEngineResult_Status::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLEngineResult_Status::get_buffer_overflow() -> Self
+pub fn SSLEngineResult_Status::get_buffer_underflow() -> Self
+pub fn SSLEngineResult_Status::get_closed() -> Self
+pub fn SSLEngineResult_Status::get_ok() -> Self
+pub fn SSLEngineResult_Status::hash(Self) -> Int32
+pub fn SSLEngineResult_Status::hash_code(Self) -> Int32
+pub fn SSLEngineResult_Status::hash_combine(Self, Hasher) -> Unit
+pub fn SSLEngineResult_Status::name(Self) -> String
+pub fn SSLEngineResult_Status::not_equal(Self, Self) -> Bool
+pub fn SSLEngineResult_Status::ordinal(Self) -> Int32
+pub fn SSLEngineResult_Status::output(Self, &Logger) -> Unit
+pub fn SSLEngineResult_Status::static_class_name() -> Bytes?
+pub fn SSLEngineResult_Status::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLEngineResult_Status::to_repr(Self) -> @debug.Repr
+pub fn SSLEngineResult_Status::to_string(Self) -> String
+pub fn SSLEngineResult_Status::to_string_(Self) -> String
+pub fn SSLEngineResult_Status::value_of(String) -> Self?
+pub fn SSLEngineResult_Status::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for SSLEngineResult_Status
+pub impl Hash for SSLEngineResult_Status
+pub impl Show for SSLEngineResult_Status
+pub impl @debug.Debug for SSLEngineResult_Status
+pub impl @JavaIo.IsSerializable for SSLEngineResult_Status
+pub impl @JavaLang.IsComparable for SSLEngineResult_Status
+pub impl @JavaLang.IsEnum for SSLEngineResult_Status
+pub impl @JavaLang.IsObject for SSLEngineResult_Status
+pub impl IsSSLEngineResult_Status for SSLEngineResult_Status
+pub impl @JniRuntime.JavaObject for SSLEngineResult_Status
+
+pub struct SSLException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SSLException::add_suppressed(Self, T) -> Unit
+pub fn SSLException::as_exception(Self) -> @JavaLang.Exception
+pub fn SSLException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn SSLException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLException::as_object(Self) -> @JavaLang.Object
+pub fn SSLException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SSLException::as_ssl_exception(Self) -> Self
+pub fn SSLException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SSLException::cast(T) -> Self?
+pub fn SSLException::cause(Self) -> @JavaLang.Throwable?
+pub fn SSLException::equal(Self, Self) -> Bool
+pub fn SSLException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SSLException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLException::hash(Self) -> Int32
+pub fn SSLException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SSLException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SSLException::localized_message(Self) -> String?
+pub fn SSLException::message(Self) -> String?
+pub fn SSLException::new(String) -> Self
+pub fn[T : @JavaLang.IsThrowable] SSLException::new_throwable(String, T) -> Self
+pub fn[T : @JavaLang.IsThrowable] SSLException::new_throwable_void(T) -> Self
+pub fn SSLException::not_equal(Self, Self) -> Bool
+pub fn SSLException::output(Self, &Logger) -> Unit
+pub fn SSLException::print_stack_trace(Self) -> Unit
+pub fn SSLException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SSLException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SSLException::static_class_name() -> Bytes?
+pub fn SSLException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SSLException::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLException::to_repr(Self) -> @debug.Repr
+pub fn SSLException::to_string(Self) -> String
+pub fn SSLException::to_string_(Self) -> String
+pub impl Eq for SSLException
+pub impl Hash for SSLException
+pub impl Show for SSLException
+pub impl @debug.Debug for SSLException
+pub impl @JavaIo.IsIOException for SSLException
+pub impl @JavaIo.IsSerializable for SSLException
+pub impl @JavaLang.IsException for SSLException
+pub impl @JavaLang.IsObject for SSLException
+pub impl @JavaLang.IsThrowable for SSLException
+pub impl IsSSLException for SSLException
+pub impl @JniRuntime.JavaObject for SSLException
+
+pub struct SSLHandshakeException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SSLHandshakeException::add_suppressed(Self, T) -> Unit
+pub fn SSLHandshakeException::as_exception(Self) -> @JavaLang.Exception
+pub fn SSLHandshakeException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn SSLHandshakeException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLHandshakeException::as_object(Self) -> @JavaLang.Object
+pub fn SSLHandshakeException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SSLHandshakeException::as_ssl_exception(Self) -> SSLException
+pub fn SSLHandshakeException::as_ssl_handshake_exception(Self) -> Self
+pub fn SSLHandshakeException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SSLHandshakeException::cast(T) -> Self?
+pub fn SSLHandshakeException::cause(Self) -> @JavaLang.Throwable?
+pub fn SSLHandshakeException::equal(Self, Self) -> Bool
+pub fn SSLHandshakeException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SSLHandshakeException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLHandshakeException::hash(Self) -> Int32
+pub fn SSLHandshakeException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SSLHandshakeException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SSLHandshakeException::localized_message(Self) -> String?
+pub fn SSLHandshakeException::message(Self) -> String?
+pub fn SSLHandshakeException::new(String) -> Self
+pub fn SSLHandshakeException::not_equal(Self, Self) -> Bool
+pub fn SSLHandshakeException::output(Self, &Logger) -> Unit
+pub fn SSLHandshakeException::print_stack_trace(Self) -> Unit
+pub fn SSLHandshakeException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SSLHandshakeException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SSLHandshakeException::static_class_name() -> Bytes?
+pub fn SSLHandshakeException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SSLHandshakeException::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLHandshakeException::to_repr(Self) -> @debug.Repr
+pub fn SSLHandshakeException::to_string(Self) -> String
+pub fn SSLHandshakeException::to_string_(Self) -> String
+pub impl Eq for SSLHandshakeException
+pub impl Hash for SSLHandshakeException
+pub impl Show for SSLHandshakeException
+pub impl @debug.Debug for SSLHandshakeException
+pub impl @JavaIo.IsIOException for SSLHandshakeException
+pub impl @JavaIo.IsSerializable for SSLHandshakeException
+pub impl @JavaLang.IsException for SSLHandshakeException
+pub impl @JavaLang.IsObject for SSLHandshakeException
+pub impl @JavaLang.IsThrowable for SSLHandshakeException
+pub impl IsSSLException for SSLHandshakeException
+pub impl IsSSLHandshakeException for SSLHandshakeException
+pub impl @JniRuntime.JavaObject for SSLHandshakeException
+
+pub struct SSLKeyException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SSLKeyException::add_suppressed(Self, T) -> Unit
+pub fn SSLKeyException::as_exception(Self) -> @JavaLang.Exception
+pub fn SSLKeyException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn SSLKeyException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLKeyException::as_object(Self) -> @JavaLang.Object
+pub fn SSLKeyException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SSLKeyException::as_ssl_exception(Self) -> SSLException
+pub fn SSLKeyException::as_ssl_key_exception(Self) -> Self
+pub fn SSLKeyException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SSLKeyException::cast(T) -> Self?
+pub fn SSLKeyException::cause(Self) -> @JavaLang.Throwable?
+pub fn SSLKeyException::equal(Self, Self) -> Bool
+pub fn SSLKeyException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SSLKeyException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLKeyException::hash(Self) -> Int32
+pub fn SSLKeyException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SSLKeyException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SSLKeyException::localized_message(Self) -> String?
+pub fn SSLKeyException::message(Self) -> String?
+pub fn SSLKeyException::new(String) -> Self
+pub fn SSLKeyException::not_equal(Self, Self) -> Bool
+pub fn SSLKeyException::output(Self, &Logger) -> Unit
+pub fn SSLKeyException::print_stack_trace(Self) -> Unit
+pub fn SSLKeyException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SSLKeyException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SSLKeyException::static_class_name() -> Bytes?
+pub fn SSLKeyException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SSLKeyException::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLKeyException::to_repr(Self) -> @debug.Repr
+pub fn SSLKeyException::to_string(Self) -> String
+pub fn SSLKeyException::to_string_(Self) -> String
+pub impl Eq for SSLKeyException
+pub impl Hash for SSLKeyException
+pub impl Show for SSLKeyException
+pub impl @debug.Debug for SSLKeyException
+pub impl @JavaIo.IsIOException for SSLKeyException
+pub impl @JavaIo.IsSerializable for SSLKeyException
+pub impl @JavaLang.IsException for SSLKeyException
+pub impl @JavaLang.IsObject for SSLKeyException
+pub impl @JavaLang.IsThrowable for SSLKeyException
+pub impl IsSSLException for SSLKeyException
+pub impl IsSSLKeyException for SSLKeyException
+pub impl @JniRuntime.JavaObject for SSLKeyException
+
+pub struct SSLParameters(@JniRuntime.JObject)
+pub fn SSLParameters::algorithm_constraints(Self) -> @JavaSecurity.AlgorithmConstraints?
+pub fn SSLParameters::application_protocols(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]? raise @JniRuntime.JniError
+pub fn SSLParameters::application_protocols_available() -> Bool
+pub fn SSLParameters::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLParameters::as_object(Self) -> @JavaLang.Object
+pub fn SSLParameters::as_ssl_parameters(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SSLParameters::cast(T) -> Self?
+pub fn SSLParameters::cipher_suites(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLParameters::endpoint_identification_algorithm(Self) -> String?
+pub fn SSLParameters::equal(Self, Self) -> Bool
+pub fn SSLParameters::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLParameters::hash(Self) -> Int32
+pub fn SSLParameters::hash_combine(Self, Hasher) -> Unit
+pub fn SSLParameters::need_client_auth(Self) -> Bool
+pub fn SSLParameters::new() -> Self
+pub fn SSLParameters::new_array_string(@JniRuntime.JObjectArray[@JavaLang.JString]) -> Self
+pub fn SSLParameters::new_array_string_array_string(@JniRuntime.JObjectArray[@JavaLang.JString], @JniRuntime.JObjectArray[@JavaLang.JString]) -> Self
+pub fn SSLParameters::not_equal(Self, Self) -> Bool
+pub fn SSLParameters::output(Self, &Logger) -> Unit
+pub fn SSLParameters::protocols(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLParameters::server_names(Self) -> @JavaUtil.List[SNIServerName]?
+pub fn[T : @JavaSecurity.IsAlgorithmConstraints] SSLParameters::set_algorithm_constraints(Self, T) -> Unit
+pub fn SSLParameters::set_application_protocols(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit raise @JniRuntime.JniError
+pub fn SSLParameters::set_application_protocols_available() -> Bool
+pub fn SSLParameters::set_cipher_suites(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn SSLParameters::set_endpoint_identification_algorithm(Self, String) -> Unit
+pub fn SSLParameters::set_need_client_auth(Self, Bool) -> Unit
+pub fn SSLParameters::set_protocols(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn[T : @JavaUtil.IsList] SSLParameters::set_server_names(Self, T) -> Unit
+pub fn[T : @JavaUtil.IsCollection] SSLParameters::set_sni_matchers(Self, T) -> Unit
+pub fn SSLParameters::set_use_cipher_suites_order(Self, Bool) -> Unit
+pub fn SSLParameters::set_want_client_auth(Self, Bool) -> Unit
+pub fn SSLParameters::sni_matchers(Self) -> @JavaUtil.Collection[SNIMatcher]?
+pub fn SSLParameters::static_class_name() -> Bytes?
+pub fn SSLParameters::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLParameters::to_repr(Self) -> @debug.Repr
+pub fn SSLParameters::to_string(Self) -> String
+pub fn SSLParameters::use_cipher_suites_order(Self) -> Bool
+pub fn SSLParameters::want_client_auth(Self) -> Bool
+pub impl Eq for SSLParameters
+pub impl Hash for SSLParameters
+pub impl Show for SSLParameters
+pub impl @debug.Debug for SSLParameters
+pub impl @JavaLang.IsObject for SSLParameters
+pub impl IsSSLParameters for SSLParameters
+pub impl @JniRuntime.JavaObject for SSLParameters
+
+pub struct SSLPeerUnverifiedException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SSLPeerUnverifiedException::add_suppressed(Self, T) -> Unit
+pub fn SSLPeerUnverifiedException::as_exception(Self) -> @JavaLang.Exception
+pub fn SSLPeerUnverifiedException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn SSLPeerUnverifiedException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLPeerUnverifiedException::as_object(Self) -> @JavaLang.Object
+pub fn SSLPeerUnverifiedException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SSLPeerUnverifiedException::as_ssl_exception(Self) -> SSLException
+pub fn SSLPeerUnverifiedException::as_ssl_peer_unverified_exception(Self) -> Self
+pub fn SSLPeerUnverifiedException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SSLPeerUnverifiedException::cast(T) -> Self?
+pub fn SSLPeerUnverifiedException::cause(Self) -> @JavaLang.Throwable?
+pub fn SSLPeerUnverifiedException::equal(Self, Self) -> Bool
+pub fn SSLPeerUnverifiedException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SSLPeerUnverifiedException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLPeerUnverifiedException::hash(Self) -> Int32
+pub fn SSLPeerUnverifiedException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SSLPeerUnverifiedException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SSLPeerUnverifiedException::localized_message(Self) -> String?
+pub fn SSLPeerUnverifiedException::message(Self) -> String?
+pub fn SSLPeerUnverifiedException::new(String) -> Self
+pub fn SSLPeerUnverifiedException::not_equal(Self, Self) -> Bool
+pub fn SSLPeerUnverifiedException::output(Self, &Logger) -> Unit
+pub fn SSLPeerUnverifiedException::print_stack_trace(Self) -> Unit
+pub fn SSLPeerUnverifiedException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SSLPeerUnverifiedException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SSLPeerUnverifiedException::static_class_name() -> Bytes?
+pub fn SSLPeerUnverifiedException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SSLPeerUnverifiedException::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLPeerUnverifiedException::to_repr(Self) -> @debug.Repr
+pub fn SSLPeerUnverifiedException::to_string(Self) -> String
+pub fn SSLPeerUnverifiedException::to_string_(Self) -> String
+pub impl Eq for SSLPeerUnverifiedException
+pub impl Hash for SSLPeerUnverifiedException
+pub impl Show for SSLPeerUnverifiedException
+pub impl @debug.Debug for SSLPeerUnverifiedException
+pub impl @JavaIo.IsIOException for SSLPeerUnverifiedException
+pub impl @JavaIo.IsSerializable for SSLPeerUnverifiedException
+pub impl @JavaLang.IsException for SSLPeerUnverifiedException
+pub impl @JavaLang.IsObject for SSLPeerUnverifiedException
+pub impl @JavaLang.IsThrowable for SSLPeerUnverifiedException
+pub impl IsSSLException for SSLPeerUnverifiedException
+pub impl IsSSLPeerUnverifiedException for SSLPeerUnverifiedException
+pub impl @JniRuntime.JavaObject for SSLPeerUnverifiedException
+
+pub struct SSLPermission(@JniRuntime.JObject)
+pub fn SSLPermission::actions(Self) -> String?
+pub fn SSLPermission::as_basic_permission(Self) -> @JavaSecurity.BasicPermission
+pub fn SSLPermission::as_guard(Self) -> @JavaSecurity.Guard
+pub fn SSLPermission::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLPermission::as_object(Self) -> @JavaLang.Object
+pub fn SSLPermission::as_permission(Self) -> @JavaSecurity.Permission
+pub fn SSLPermission::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SSLPermission::as_ssl_permission(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SSLPermission::cast(T) -> Self?
+pub fn SSLPermission::equal(Self, Self) -> Bool
+pub fn SSLPermission::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLPermission::hash(Self) -> Int32
+pub fn SSLPermission::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaSecurity.IsPermission] SSLPermission::implies(Self, T) -> Bool
+pub fn SSLPermission::name(Self) -> String?
+pub fn SSLPermission::new(String) -> Self
+pub fn SSLPermission::new_permission_collection(Self) -> @JavaSecurity.PermissionCollection?
+pub fn SSLPermission::new_string(String, String) -> Self
+pub fn SSLPermission::not_equal(Self, Self) -> Bool
+pub fn SSLPermission::output(Self, &Logger) -> Unit
+pub fn SSLPermission::static_class_name() -> Bytes?
+pub fn SSLPermission::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLPermission::to_repr(Self) -> @debug.Repr
+pub fn SSLPermission::to_string(Self) -> String
+pub impl Eq for SSLPermission
+pub impl Hash for SSLPermission
+pub impl Show for SSLPermission
+pub impl @debug.Debug for SSLPermission
+pub impl @JavaIo.IsSerializable for SSLPermission
+pub impl @JavaLang.IsObject for SSLPermission
+pub impl @JavaSecurity.IsBasicPermission for SSLPermission
+pub impl @JavaSecurity.IsGuard for SSLPermission
+pub impl @JavaSecurity.IsPermission for SSLPermission
+pub impl IsSSLPermission for SSLPermission
+pub impl @JniRuntime.JavaObject for SSLPermission
+
+pub struct SSLProtocolException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] SSLProtocolException::add_suppressed(Self, T) -> Unit
+pub fn SSLProtocolException::as_exception(Self) -> @JavaLang.Exception
+pub fn SSLProtocolException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn SSLProtocolException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLProtocolException::as_object(Self) -> @JavaLang.Object
+pub fn SSLProtocolException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SSLProtocolException::as_ssl_exception(Self) -> SSLException
+pub fn SSLProtocolException::as_ssl_protocol_exception(Self) -> Self
+pub fn SSLProtocolException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] SSLProtocolException::cast(T) -> Self?
+pub fn SSLProtocolException::cause(Self) -> @JavaLang.Throwable?
+pub fn SSLProtocolException::equal(Self, Self) -> Bool
+pub fn SSLProtocolException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn SSLProtocolException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLProtocolException::hash(Self) -> Int32
+pub fn SSLProtocolException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] SSLProtocolException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn SSLProtocolException::localized_message(Self) -> String?
+pub fn SSLProtocolException::message(Self) -> String?
+pub fn SSLProtocolException::new(String) -> Self
+pub fn SSLProtocolException::not_equal(Self, Self) -> Bool
+pub fn SSLProtocolException::output(Self, &Logger) -> Unit
+pub fn SSLProtocolException::print_stack_trace(Self) -> Unit
+pub fn SSLProtocolException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn SSLProtocolException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn SSLProtocolException::static_class_name() -> Bytes?
+pub fn SSLProtocolException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn SSLProtocolException::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLProtocolException::to_repr(Self) -> @debug.Repr
+pub fn SSLProtocolException::to_string(Self) -> String
+pub fn SSLProtocolException::to_string_(Self) -> String
+pub impl Eq for SSLProtocolException
+pub impl Hash for SSLProtocolException
+pub impl Show for SSLProtocolException
+pub impl @debug.Debug for SSLProtocolException
+pub impl @JavaIo.IsIOException for SSLProtocolException
+pub impl @JavaIo.IsSerializable for SSLProtocolException
+pub impl @JavaLang.IsException for SSLProtocolException
+pub impl @JavaLang.IsObject for SSLProtocolException
+pub impl @JavaLang.IsThrowable for SSLProtocolException
+pub impl IsSSLException for SSLProtocolException
+pub impl IsSSLProtocolException for SSLProtocolException
+pub impl @JniRuntime.JavaObject for SSLProtocolException
+
+pub struct SSLServerSocket(@JniRuntime.JObject)
+pub fn SSLServerSocket::accept(Self) -> @JavaNet.Socket? raise @JniRuntime.JniError
+pub fn SSLServerSocket::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn SSLServerSocket::as_closeable(Self) -> @JavaIo.Closeable
+pub fn SSLServerSocket::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLServerSocket::as_object(Self) -> @JavaLang.Object
+pub fn SSLServerSocket::as_server_socket(Self) -> @JavaNet.ServerSocket
+pub fn SSLServerSocket::as_ssl_server_socket(Self) -> Self
+pub fn[T : @JavaNet.IsSocketAddress] SSLServerSocket::bind(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaNet.IsSocketAddress] SSLServerSocket::bind_int(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] SSLServerSocket::cast(T) -> Self?
+pub fn SSLServerSocket::channel(Self) -> @JavaNioChannels.ServerSocketChannel?
+pub fn SSLServerSocket::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn SSLServerSocket::enable_session_creation(Self) -> Bool
+pub fn SSLServerSocket::enabled_cipher_suites(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLServerSocket::enabled_protocols(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLServerSocket::equal(Self, Self) -> Bool
+pub fn SSLServerSocket::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JniRuntime.JavaObject] SSLServerSocket::get_option(Self, @JavaNet.SocketOption[T]) -> T? raise @JniRuntime.JniError
+pub fn SSLServerSocket::hash(Self) -> Int32
+pub fn SSLServerSocket::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaNet.IsSocket] SSLServerSocket::impl_accept(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SSLServerSocket::inet_address(Self) -> @JavaNet.InetAddress?
+pub fn SSLServerSocket::is_bound(Self) -> Bool
+pub fn SSLServerSocket::is_closed(Self) -> Bool
+pub fn SSLServerSocket::local_port(Self) -> Int32
+pub fn SSLServerSocket::local_socket_address(Self) -> @JavaNet.SocketAddress?
+pub fn SSLServerSocket::need_client_auth(Self) -> Bool
+pub fn SSLServerSocket::new() -> Self raise @JniRuntime.JniError
+pub fn SSLServerSocket::new_int(Int32) -> Self raise @JniRuntime.JniError
+pub fn SSLServerSocket::new_int_int(Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn[T : @JavaNet.IsInetAddress] SSLServerSocket::new_int_int_inet_address(Int32, Int32, T) -> Self raise @JniRuntime.JniError
+pub fn SSLServerSocket::not_equal(Self, Self) -> Bool
+pub fn SSLServerSocket::output(Self, &Logger) -> Unit
+pub fn SSLServerSocket::receive_buffer_size(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SSLServerSocket::reuse_address(Self) -> Bool raise @JniRuntime.JniError
+pub fn SSLServerSocket::set_enable_session_creation(Self, Bool) -> Unit
+pub fn SSLServerSocket::set_enabled_cipher_suites(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn SSLServerSocket::set_enabled_protocols(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn SSLServerSocket::set_need_client_auth(Self, Bool) -> Unit
+pub fn[T : @JniRuntime.JavaObject, W : @JavaNet.IsSocketOption] SSLServerSocket::set_option(Self, W, T) -> @JavaNet.ServerSocket? raise @JniRuntime.JniError
+pub fn SSLServerSocket::set_performance_preferences(Self, Int32, Int32, Int32) -> Unit
+pub fn SSLServerSocket::set_receive_buffer_size(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SSLServerSocket::set_reuse_address(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn SSLServerSocket::set_so_timeout(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsSSLParameters] SSLServerSocket::set_ssl_parameters(Self, T) -> Unit
+pub fn SSLServerSocket::set_use_client_mode(Self, Bool) -> Unit
+pub fn SSLServerSocket::set_want_client_auth(Self, Bool) -> Unit
+pub fn SSLServerSocket::so_timeout(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SSLServerSocket::ssl_parameters(Self) -> SSLParameters?
+pub fn SSLServerSocket::static_class_name() -> Bytes?
+pub fn SSLServerSocket::supported_cipher_suites(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLServerSocket::supported_options(Self) -> @JavaUtil.Set[@JavaNet.SocketOption[@JniRuntime.JObject]]? raise @JniRuntime.JniError
+pub fn SSLServerSocket::supported_protocols(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLServerSocket::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLServerSocket::to_repr(Self) -> @debug.Repr
+pub fn SSLServerSocket::to_string(Self) -> String
+pub fn SSLServerSocket::to_string_(Self) -> String?
+pub fn SSLServerSocket::use_client_mode(Self) -> Bool
+pub fn SSLServerSocket::want_client_auth(Self) -> Bool
+pub impl Eq for SSLServerSocket
+pub impl Hash for SSLServerSocket
+pub impl Show for SSLServerSocket
+pub impl @debug.Debug for SSLServerSocket
+pub impl @JavaIo.IsCloseable for SSLServerSocket
+pub impl @JavaLang.IsAutoCloseable for SSLServerSocket
+pub impl @JavaLang.IsObject for SSLServerSocket
+pub impl @JavaNet.IsServerSocket for SSLServerSocket
+pub impl IsSSLServerSocket for SSLServerSocket
+pub impl @JniRuntime.JavaObject for SSLServerSocket
+
+pub struct SSLServerSocketFactory(@JniRuntime.JObject)
+pub fn SSLServerSocketFactory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLServerSocketFactory::as_object(Self) -> @JavaLang.Object
+pub fn SSLServerSocketFactory::as_server_socket_factory(Self) -> @JavaxNet.ServerSocketFactory
+pub fn SSLServerSocketFactory::as_ssl_server_socket_factory(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SSLServerSocketFactory::cast(T) -> Self?
+pub fn SSLServerSocketFactory::default_cipher_suites(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLServerSocketFactory::equal(Self, Self) -> Bool
+pub fn SSLServerSocketFactory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLServerSocketFactory::get_default() -> @JavaxNet.ServerSocketFactory?
+pub fn SSLServerSocketFactory::hash(Self) -> Int32
+pub fn SSLServerSocketFactory::hash_combine(Self, Hasher) -> Unit
+pub fn SSLServerSocketFactory::new() -> Self
+pub fn SSLServerSocketFactory::not_equal(Self, Self) -> Bool
+pub fn SSLServerSocketFactory::output(Self, &Logger) -> Unit
+pub fn SSLServerSocketFactory::static_class_name() -> Bytes?
+pub fn SSLServerSocketFactory::supported_cipher_suites(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLServerSocketFactory::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLServerSocketFactory::to_repr(Self) -> @debug.Repr
+pub fn SSLServerSocketFactory::to_string(Self) -> String
+pub impl Eq for SSLServerSocketFactory
+pub impl Hash for SSLServerSocketFactory
+pub impl Show for SSLServerSocketFactory
+pub impl @debug.Debug for SSLServerSocketFactory
+pub impl @JavaLang.IsObject for SSLServerSocketFactory
+pub impl @JavaxNet.IsServerSocketFactory for SSLServerSocketFactory
+pub impl IsSSLServerSocketFactory for SSLServerSocketFactory
+pub impl @JniRuntime.JavaObject for SSLServerSocketFactory
+
+pub struct SSLSession(@JniRuntime.JObject)
+pub fn SSLSession::application_buffer_size(Self) -> Int32
+pub fn SSLSession::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLSession::as_object(Self) -> @JavaLang.Object
+pub fn SSLSession::as_ssl_session(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SSLSession::cast(T) -> Self?
+pub fn SSLSession::cipher_suite(Self) -> String?
+pub fn SSLSession::creation_time(Self) -> Int64
+pub fn SSLSession::equal(Self, Self) -> Bool
+pub fn SSLSession::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLSession::get_value(Self, String) -> @JavaLang.Object?
+pub fn SSLSession::hash(Self) -> Int32
+pub fn SSLSession::hash_combine(Self, Hasher) -> Unit
+pub fn SSLSession::id(Self) -> @JniRuntime.JByteArray?
+pub fn SSLSession::invalidate(Self) -> Unit
+pub fn SSLSession::is_valid(Self) -> Bool
+pub fn SSLSession::last_accessed_time(Self) -> Int64
+pub fn SSLSession::local_certificates(Self) -> @JniRuntime.JObjectArray[@JavaSecurityCert.Certificate]?
+pub fn SSLSession::local_principal(Self) -> @JavaSecurity.Principal?
+pub fn SSLSession::not_equal(Self, Self) -> Bool
+pub fn SSLSession::output(Self, &Logger) -> Unit
+pub fn SSLSession::packet_buffer_size(Self) -> Int32
+pub fn SSLSession::peer_certificate_chain(Self) -> @JniRuntime.JObjectArray[@JavaxSecurityCert.X509Certificate]? raise @JniRuntime.JniError
+pub fn SSLSession::peer_certificates(Self) -> @JniRuntime.JObjectArray[@JavaSecurityCert.Certificate]? raise @JniRuntime.JniError
+pub fn SSLSession::peer_host(Self) -> String?
+pub fn SSLSession::peer_port(Self) -> Int32
+pub fn SSLSession::peer_principal(Self) -> @JavaSecurity.Principal? raise @JniRuntime.JniError
+pub fn SSLSession::protocol(Self) -> String?
+pub fn[T : @JavaLang.IsObject] SSLSession::put_value(Self, String, T) -> Unit
+pub fn SSLSession::remove_value(Self, String) -> Unit
+pub fn SSLSession::session_context(Self) -> SSLSessionContext?
+pub fn SSLSession::static_class_name() -> Bytes?
+pub fn SSLSession::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLSession::to_repr(Self) -> @debug.Repr
+pub fn SSLSession::to_string(Self) -> String
+pub fn SSLSession::value_names(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub impl Eq for SSLSession
+pub impl Hash for SSLSession
+pub impl Show for SSLSession
+pub impl @debug.Debug for SSLSession
+pub impl @JavaLang.IsObject for SSLSession
+pub impl IsSSLSession for SSLSession
+pub impl @JniRuntime.JavaObject for SSLSession
+
+pub struct SSLSessionBindingEvent(@JniRuntime.JObject)
+pub fn SSLSessionBindingEvent::as_event_object(Self) -> @JavaUtil.EventObject
+pub fn SSLSessionBindingEvent::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLSessionBindingEvent::as_object(Self) -> @JavaLang.Object
+pub fn SSLSessionBindingEvent::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SSLSessionBindingEvent::as_ssl_session_binding_event(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SSLSessionBindingEvent::cast(T) -> Self?
+pub fn SSLSessionBindingEvent::equal(Self, Self) -> Bool
+pub fn SSLSessionBindingEvent::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLSessionBindingEvent::hash(Self) -> Int32
+pub fn SSLSessionBindingEvent::hash_combine(Self, Hasher) -> Unit
+pub fn SSLSessionBindingEvent::name(Self) -> String?
+pub fn[T : IsSSLSession] SSLSessionBindingEvent::new(T, String) -> Self
+pub fn SSLSessionBindingEvent::not_equal(Self, Self) -> Bool
+pub fn SSLSessionBindingEvent::output(Self, &Logger) -> Unit
+pub fn SSLSessionBindingEvent::session(Self) -> SSLSession?
+pub fn SSLSessionBindingEvent::source(Self) -> @JavaLang.Object?
+pub fn SSLSessionBindingEvent::static_class_name() -> Bytes?
+pub fn SSLSessionBindingEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLSessionBindingEvent::to_repr(Self) -> @debug.Repr
+pub fn SSLSessionBindingEvent::to_string(Self) -> String
+pub fn SSLSessionBindingEvent::to_string_(Self) -> String?
+pub impl Eq for SSLSessionBindingEvent
+pub impl Hash for SSLSessionBindingEvent
+pub impl Show for SSLSessionBindingEvent
+pub impl @debug.Debug for SSLSessionBindingEvent
+pub impl @JavaIo.IsSerializable for SSLSessionBindingEvent
+pub impl @JavaLang.IsObject for SSLSessionBindingEvent
+pub impl @JavaUtil.IsEventObject for SSLSessionBindingEvent
+pub impl IsSSLSessionBindingEvent for SSLSessionBindingEvent
+pub impl @JniRuntime.JavaObject for SSLSessionBindingEvent
+
+pub struct SSLSessionBindingListener(@JniRuntime.JObject)
+pub fn SSLSessionBindingListener::as_event_listener(Self) -> @JavaUtil.EventListener
+pub fn SSLSessionBindingListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLSessionBindingListener::as_object(Self) -> @JavaLang.Object
+pub fn SSLSessionBindingListener::as_ssl_session_binding_listener(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SSLSessionBindingListener::cast(T) -> Self?
+pub fn SSLSessionBindingListener::equal(Self, Self) -> Bool
+pub fn SSLSessionBindingListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLSessionBindingListener::hash(Self) -> Int32
+pub fn SSLSessionBindingListener::hash_combine(Self, Hasher) -> Unit
+pub fn SSLSessionBindingListener::not_equal(Self, Self) -> Bool
+pub fn SSLSessionBindingListener::output(Self, &Logger) -> Unit
+pub fn SSLSessionBindingListener::static_class_name() -> Bytes?
+pub fn SSLSessionBindingListener::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLSessionBindingListener::to_repr(Self) -> @debug.Repr
+pub fn SSLSessionBindingListener::to_string(Self) -> String
+pub fn[T : IsSSLSessionBindingEvent] SSLSessionBindingListener::value_bound(Self, T) -> Unit
+pub fn[T : IsSSLSessionBindingEvent] SSLSessionBindingListener::value_unbound(Self, T) -> Unit
+pub impl Eq for SSLSessionBindingListener
+pub impl Hash for SSLSessionBindingListener
+pub impl Show for SSLSessionBindingListener
+pub impl @debug.Debug for SSLSessionBindingListener
+pub impl @JavaLang.IsObject for SSLSessionBindingListener
+pub impl @JavaUtil.IsEventListener for SSLSessionBindingListener
+pub impl IsSSLSessionBindingListener for SSLSessionBindingListener
+pub impl @JniRuntime.JavaObject for SSLSessionBindingListener
+
+pub struct SSLSessionContext(@JniRuntime.JObject)
+pub fn SSLSessionContext::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLSessionContext::as_object(Self) -> @JavaLang.Object
+pub fn SSLSessionContext::as_ssl_session_context(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SSLSessionContext::cast(T) -> Self?
+pub fn SSLSessionContext::equal(Self, Self) -> Bool
+pub fn SSLSessionContext::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLSessionContext::get_session(Self, @JniRuntime.JByteArray) -> SSLSession?
+pub fn SSLSessionContext::hash(Self) -> Int32
+pub fn SSLSessionContext::hash_combine(Self, Hasher) -> Unit
+pub fn SSLSessionContext::ids(Self) -> @JavaUtil.Enumeration[@JniRuntime.JObject]?
+pub fn SSLSessionContext::not_equal(Self, Self) -> Bool
+pub fn SSLSessionContext::output(Self, &Logger) -> Unit
+pub fn SSLSessionContext::session_cache_size(Self) -> Int32
+pub fn SSLSessionContext::session_timeout(Self) -> Int32
+pub fn SSLSessionContext::set_session_cache_size(Self, Int32) -> Unit
+pub fn SSLSessionContext::set_session_timeout(Self, Int32) -> Unit
+pub fn SSLSessionContext::static_class_name() -> Bytes?
+pub fn SSLSessionContext::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLSessionContext::to_repr(Self) -> @debug.Repr
+pub fn SSLSessionContext::to_string(Self) -> String
+pub impl Eq for SSLSessionContext
+pub impl Hash for SSLSessionContext
+pub impl Show for SSLSessionContext
+pub impl @debug.Debug for SSLSessionContext
+pub impl @JavaLang.IsObject for SSLSessionContext
+pub impl IsSSLSessionContext for SSLSessionContext
+pub impl @JniRuntime.JavaObject for SSLSessionContext
+
+pub struct SSLSocket(@JniRuntime.JObject)
+pub fn[T : IsHandshakeCompletedListener] SSLSocket::add_handshake_completed_listener(Self, T) -> Unit
+pub fn SSLSocket::application_protocol(Self) -> String? raise @JniRuntime.JniError
+pub fn SSLSocket::application_protocol_available() -> Bool
+pub fn SSLSocket::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn SSLSocket::as_closeable(Self) -> @JavaIo.Closeable
+pub fn SSLSocket::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLSocket::as_object(Self) -> @JavaLang.Object
+pub fn SSLSocket::as_socket(Self) -> @JavaNet.Socket
+pub fn SSLSocket::as_ssl_socket(Self) -> Self
+pub fn[T : @JavaNet.IsSocketAddress] SSLSocket::bind(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] SSLSocket::cast(T) -> Self?
+pub fn SSLSocket::channel(Self) -> @JavaNioChannels.SocketChannel?
+pub fn SSLSocket::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaNet.IsSocketAddress] SSLSocket::connect(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaNet.IsSocketAddress] SSLSocket::connect_int(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SSLSocket::enable_session_creation(Self) -> Bool
+pub fn SSLSocket::enabled_cipher_suites(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLSocket::enabled_protocols(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLSocket::equal(Self, Self) -> Bool
+pub fn SSLSocket::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JniRuntime.JavaObject] SSLSocket::get_option(Self, @JavaNet.SocketOption[T]) -> T? raise @JniRuntime.JniError
+pub fn SSLSocket::handshake_application_protocol(Self) -> String? raise @JniRuntime.JniError
+pub fn SSLSocket::handshake_application_protocol_available() -> Bool
+pub fn SSLSocket::handshake_application_protocol_selector(Self) -> @JavaUtilFunction.BiFunction[Self, @JavaUtil.List[@JavaLang.JString], @JavaLang.JString]? raise @JniRuntime.JniError
+pub fn SSLSocket::handshake_application_protocol_selector_available() -> Bool
+pub fn SSLSocket::handshake_session(Self) -> SSLSession?
+pub fn SSLSocket::hash(Self) -> Int32
+pub fn SSLSocket::hash_combine(Self, Hasher) -> Unit
+pub fn SSLSocket::inet_address(Self) -> @JavaNet.InetAddress?
+pub fn SSLSocket::input_stream(Self) -> @JavaIo.InputStream? raise @JniRuntime.JniError
+pub fn SSLSocket::is_bound(Self) -> Bool
+pub fn SSLSocket::is_closed(Self) -> Bool
+pub fn SSLSocket::is_connected(Self) -> Bool
+pub fn SSLSocket::is_input_shutdown(Self) -> Bool
+pub fn SSLSocket::is_output_shutdown(Self) -> Bool
+pub fn SSLSocket::keep_alive(Self) -> Bool raise @JniRuntime.JniError
+pub fn SSLSocket::local_address(Self) -> @JavaNet.InetAddress?
+pub fn SSLSocket::local_port(Self) -> Int32
+pub fn SSLSocket::local_socket_address(Self) -> @JavaNet.SocketAddress?
+pub fn SSLSocket::need_client_auth(Self) -> Bool
+pub fn SSLSocket::new() -> Self
+pub fn[T : @JavaNet.IsInetAddress] SSLSocket::new_inet_address_int(T, Int32) -> Self raise @JniRuntime.JniError
+pub fn[T0 : @JavaNet.IsInetAddress, T2 : @JavaNet.IsInetAddress] SSLSocket::new_inet_address_int_inet_address_int(T0, Int32, T2, Int32) -> Self raise @JniRuntime.JniError
+pub fn SSLSocket::new_string_int(String, Int32) -> Self raise @JniRuntime.JniError
+pub fn[T : @JavaNet.IsInetAddress] SSLSocket::new_string_int_inet_address_int(String, Int32, T, Int32) -> Self raise @JniRuntime.JniError
+pub fn SSLSocket::not_equal(Self, Self) -> Bool
+pub fn SSLSocket::oob_inline(Self) -> Bool raise @JniRuntime.JniError
+pub fn SSLSocket::output(Self, &Logger) -> Unit
+pub fn SSLSocket::output_stream(Self) -> @JavaIo.OutputStream? raise @JniRuntime.JniError
+pub fn SSLSocket::port(Self) -> Int32
+pub fn SSLSocket::receive_buffer_size(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SSLSocket::remote_socket_address(Self) -> @JavaNet.SocketAddress?
+pub fn[T : IsHandshakeCompletedListener] SSLSocket::remove_handshake_completed_listener(Self, T) -> Unit
+pub fn SSLSocket::reuse_address(Self) -> Bool raise @JniRuntime.JniError
+pub fn SSLSocket::send_buffer_size(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SSLSocket::send_urgent_data(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SSLSocket::session(Self) -> SSLSession?
+pub fn SSLSocket::set_enable_session_creation(Self, Bool) -> Unit
+pub fn SSLSocket::set_enabled_cipher_suites(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn SSLSocket::set_enabled_protocols(Self, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn[T : @JavaUtilFunction.IsBiFunction] SSLSocket::set_handshake_application_protocol_selector(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SSLSocket::set_handshake_application_protocol_selector_available() -> Bool
+pub fn SSLSocket::set_keep_alive(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn SSLSocket::set_need_client_auth(Self, Bool) -> Unit
+pub fn SSLSocket::set_oob_inline(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject, W : @JavaNet.IsSocketOption] SSLSocket::set_option(Self, W, T) -> @JavaNet.Socket? raise @JniRuntime.JniError
+pub fn SSLSocket::set_performance_preferences(Self, Int32, Int32, Int32) -> Unit
+pub fn SSLSocket::set_receive_buffer_size(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SSLSocket::set_reuse_address(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn SSLSocket::set_send_buffer_size(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SSLSocket::set_so_linger(Self, Bool, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SSLSocket::set_so_timeout(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsSSLParameters] SSLSocket::set_ssl_parameters(Self, T) -> Unit
+pub fn SSLSocket::set_tcp_no_delay(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn SSLSocket::set_traffic_class(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SSLSocket::set_use_client_mode(Self, Bool) -> Unit
+pub fn SSLSocket::set_want_client_auth(Self, Bool) -> Unit
+pub fn SSLSocket::shutdown_input(Self) -> Unit raise @JniRuntime.JniError
+pub fn SSLSocket::shutdown_output(Self) -> Unit raise @JniRuntime.JniError
+pub fn SSLSocket::so_linger(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SSLSocket::so_timeout(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SSLSocket::ssl_parameters(Self) -> SSLParameters?
+pub fn SSLSocket::start_handshake(Self) -> Unit raise @JniRuntime.JniError
+pub fn SSLSocket::static_class_name() -> Bytes?
+pub fn SSLSocket::supported_cipher_suites(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLSocket::supported_options(Self) -> @JavaUtil.Set[@JavaNet.SocketOption[@JniRuntime.JObject]]? raise @JniRuntime.JniError
+pub fn SSLSocket::supported_protocols(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLSocket::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLSocket::tcp_no_delay(Self) -> Bool raise @JniRuntime.JniError
+pub fn SSLSocket::to_repr(Self) -> @debug.Repr
+pub fn SSLSocket::to_string(Self) -> String
+pub fn SSLSocket::to_string_(Self) -> String?
+pub fn SSLSocket::traffic_class(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SSLSocket::use_client_mode(Self) -> Bool
+pub fn SSLSocket::want_client_auth(Self) -> Bool
+pub impl Eq for SSLSocket
+pub impl Hash for SSLSocket
+pub impl Show for SSLSocket
+pub impl @debug.Debug for SSLSocket
+pub impl @JavaIo.IsCloseable for SSLSocket
+pub impl @JavaLang.IsAutoCloseable for SSLSocket
+pub impl @JavaLang.IsObject for SSLSocket
+pub impl @JavaNet.IsSocket for SSLSocket
+pub impl IsSSLSocket for SSLSocket
+pub impl @JniRuntime.JavaObject for SSLSocket
+
+pub struct SSLSocketFactory(@JniRuntime.JObject)
+pub fn SSLSocketFactory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SSLSocketFactory::as_object(Self) -> @JavaLang.Object
+pub fn SSLSocketFactory::as_socket_factory(Self) -> @JavaxNet.SocketFactory
+pub fn SSLSocketFactory::as_ssl_socket_factory(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SSLSocketFactory::cast(T) -> Self?
+pub fn[T : @JavaNet.IsSocket] SSLSocketFactory::create_socket_socket_string_int_bool(Self, T, String, Int32, Bool) -> @JavaNet.Socket? raise @JniRuntime.JniError
+pub fn SSLSocketFactory::default_cipher_suites(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLSocketFactory::equal(Self, Self) -> Bool
+pub fn SSLSocketFactory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SSLSocketFactory::get_default() -> @JavaxNet.SocketFactory?
+pub fn SSLSocketFactory::hash(Self) -> Int32
+pub fn SSLSocketFactory::hash_combine(Self, Hasher) -> Unit
+pub fn SSLSocketFactory::new() -> Self
+pub fn SSLSocketFactory::not_equal(Self, Self) -> Bool
+pub fn SSLSocketFactory::output(Self, &Logger) -> Unit
+pub fn SSLSocketFactory::static_class_name() -> Bytes?
+pub fn SSLSocketFactory::supported_cipher_suites(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SSLSocketFactory::tap(Self, (Self) -> Unit) -> Self
+pub fn SSLSocketFactory::to_repr(Self) -> @debug.Repr
+pub fn SSLSocketFactory::to_string(Self) -> String
+pub impl Eq for SSLSocketFactory
+pub impl Hash for SSLSocketFactory
+pub impl Show for SSLSocketFactory
+pub impl @debug.Debug for SSLSocketFactory
+pub impl @JavaLang.IsObject for SSLSocketFactory
+pub impl @JavaxNet.IsSocketFactory for SSLSocketFactory
+pub impl IsSSLSocketFactory for SSLSocketFactory
+pub impl @JniRuntime.JavaObject for SSLSocketFactory
+
+pub struct StandardConstants(@JniRuntime.JObject)
+pub fn StandardConstants::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StandardConstants::as_object(Self) -> @JavaLang.Object
+pub fn StandardConstants::as_standard_constants(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] StandardConstants::cast(T) -> Self?
+pub fn StandardConstants::equal(Self, Self) -> Bool
+pub fn StandardConstants::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StandardConstants::hash(Self) -> Int32
+pub fn StandardConstants::hash_combine(Self, Hasher) -> Unit
+pub fn StandardConstants::not_equal(Self, Self) -> Bool
+pub fn StandardConstants::output(Self, &Logger) -> Unit
+pub fn StandardConstants::static_class_name() -> Bytes?
+pub fn StandardConstants::tap(Self, (Self) -> Unit) -> Self
+pub fn StandardConstants::to_repr(Self) -> @debug.Repr
+pub fn StandardConstants::to_string(Self) -> String
+pub impl Eq for StandardConstants
+pub impl Hash for StandardConstants
+pub impl Show for StandardConstants
+pub impl @debug.Debug for StandardConstants
+pub impl @JavaLang.IsObject for StandardConstants
+pub impl IsStandardConstants for StandardConstants
+pub impl @JniRuntime.JavaObject for StandardConstants
+
+pub struct TrustManager(@JniRuntime.JObject)
+pub fn TrustManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustManager::as_object(Self) -> @JavaLang.Object
+pub fn TrustManager::as_trust_manager(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TrustManager::cast(T) -> Self?
+pub fn TrustManager::equal(Self, Self) -> Bool
+pub fn TrustManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustManager::hash(Self) -> Int32
+pub fn TrustManager::hash_combine(Self, Hasher) -> Unit
+pub fn TrustManager::not_equal(Self, Self) -> Bool
+pub fn TrustManager::output(Self, &Logger) -> Unit
+pub fn TrustManager::static_class_name() -> Bytes?
+pub fn TrustManager::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustManager::to_repr(Self) -> @debug.Repr
+pub fn TrustManager::to_string(Self) -> String
+pub impl Eq for TrustManager
+pub impl Hash for TrustManager
+pub impl Show for TrustManager
+pub impl @debug.Debug for TrustManager
+pub impl @JavaLang.IsObject for TrustManager
+pub impl IsTrustManager for TrustManager
+pub impl @JniRuntime.JavaObject for TrustManager
+
+pub struct TrustManagerFactory(@JniRuntime.JObject)
+pub fn TrustManagerFactory::algorithm(Self) -> String?
+pub fn TrustManagerFactory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustManagerFactory::as_object(Self) -> @JavaLang.Object
+pub fn TrustManagerFactory::as_trust_manager_factory(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TrustManagerFactory::cast(T) -> Self?
+pub fn TrustManagerFactory::default_algorithm() -> String?
+pub fn TrustManagerFactory::equal(Self, Self) -> Bool
+pub fn TrustManagerFactory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustManagerFactory::get_instance(String) -> Self? raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsProvider] TrustManagerFactory::get_instance_provider(String, T) -> Self? raise @JniRuntime.JniError
+pub fn TrustManagerFactory::get_instance_string(String, String) -> Self? raise @JniRuntime.JniError
+pub fn TrustManagerFactory::hash(Self) -> Int32
+pub fn TrustManagerFactory::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaSecurity.IsKeyStore] TrustManagerFactory::init(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsManagerFactoryParameters] TrustManagerFactory::init_manager_factory_parameters(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : IsTrustManagerFactorySpi, T1 : @JavaSecurity.IsProvider] TrustManagerFactory::new(T0, T1, String) -> Self
+pub fn TrustManagerFactory::not_equal(Self, Self) -> Bool
+pub fn TrustManagerFactory::output(Self, &Logger) -> Unit
+pub fn TrustManagerFactory::provider(Self) -> @JavaSecurity.Provider?
+pub fn TrustManagerFactory::static_class_name() -> Bytes?
+pub fn TrustManagerFactory::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustManagerFactory::to_repr(Self) -> @debug.Repr
+pub fn TrustManagerFactory::to_string(Self) -> String
+pub fn TrustManagerFactory::trust_managers(Self) -> @JniRuntime.JObjectArray[TrustManager]?
+pub impl Eq for TrustManagerFactory
+pub impl Hash for TrustManagerFactory
+pub impl Show for TrustManagerFactory
+pub impl @debug.Debug for TrustManagerFactory
+pub impl @JavaLang.IsObject for TrustManagerFactory
+pub impl IsTrustManagerFactory for TrustManagerFactory
+pub impl @JniRuntime.JavaObject for TrustManagerFactory
+
+pub struct TrustManagerFactorySpi(@JniRuntime.JObject)
+pub fn TrustManagerFactorySpi::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TrustManagerFactorySpi::as_object(Self) -> @JavaLang.Object
+pub fn TrustManagerFactorySpi::as_trust_manager_factory_spi(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TrustManagerFactorySpi::cast(T) -> Self?
+pub fn TrustManagerFactorySpi::engine_get_trust_managers(Self) -> @JniRuntime.JObjectArray[TrustManager]?
+pub fn[T : @JavaSecurity.IsKeyStore] TrustManagerFactorySpi::engine_init(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsManagerFactoryParameters] TrustManagerFactorySpi::engine_init_manager_factory_parameters(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn TrustManagerFactorySpi::equal(Self, Self) -> Bool
+pub fn TrustManagerFactorySpi::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TrustManagerFactorySpi::hash(Self) -> Int32
+pub fn TrustManagerFactorySpi::hash_combine(Self, Hasher) -> Unit
+pub fn TrustManagerFactorySpi::new() -> Self
+pub fn TrustManagerFactorySpi::not_equal(Self, Self) -> Bool
+pub fn TrustManagerFactorySpi::output(Self, &Logger) -> Unit
+pub fn TrustManagerFactorySpi::static_class_name() -> Bytes?
+pub fn TrustManagerFactorySpi::tap(Self, (Self) -> Unit) -> Self
+pub fn TrustManagerFactorySpi::to_repr(Self) -> @debug.Repr
+pub fn TrustManagerFactorySpi::to_string(Self) -> String
+pub impl Eq for TrustManagerFactorySpi
+pub impl Hash for TrustManagerFactorySpi
+pub impl Show for TrustManagerFactorySpi
+pub impl @debug.Debug for TrustManagerFactorySpi
+pub impl @JavaLang.IsObject for TrustManagerFactorySpi
+pub impl IsTrustManagerFactorySpi for TrustManagerFactorySpi
+pub impl @JniRuntime.JavaObject for TrustManagerFactorySpi
+
+pub struct X509ExtendedKeyManager(@JniRuntime.JObject)
+pub fn X509ExtendedKeyManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn X509ExtendedKeyManager::as_key_manager(Self) -> KeyManager
+pub fn X509ExtendedKeyManager::as_object(Self) -> @JavaLang.Object
+pub fn X509ExtendedKeyManager::as_x509extended_key_manager(Self) -> Self
+pub fn X509ExtendedKeyManager::as_x509key_manager(Self) -> X509KeyManager
+pub fn[T : @JniRuntime.JavaObject] X509ExtendedKeyManager::cast(T) -> Self?
+pub fn[T : @JavaNet.IsSocket] X509ExtendedKeyManager::choose_client_alias(Self, @JniRuntime.JObjectArray[@JavaLang.JString], @JniRuntime.JObjectArray[@JavaSecurity.Principal], T) -> String?
+pub fn[T : IsSSLEngine] X509ExtendedKeyManager::choose_engine_client_alias(Self, @JniRuntime.JObjectArray[@JavaLang.JString], @JniRuntime.JObjectArray[@JavaSecurity.Principal], T) -> String?
+pub fn[T : IsSSLEngine] X509ExtendedKeyManager::choose_engine_server_alias(Self, String, @JniRuntime.JObjectArray[@JavaSecurity.Principal], T) -> String?
+pub fn[T : @JavaNet.IsSocket] X509ExtendedKeyManager::choose_server_alias(Self, String, @JniRuntime.JObjectArray[@JavaSecurity.Principal], T) -> String?
+pub fn X509ExtendedKeyManager::equal(Self, Self) -> Bool
+pub fn X509ExtendedKeyManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn X509ExtendedKeyManager::get_certificate_chain(Self, String) -> @JniRuntime.JObjectArray[@JavaSecurityCert.X509Certificate]?
+pub fn X509ExtendedKeyManager::get_client_aliases(Self, String, @JniRuntime.JObjectArray[@JavaSecurity.Principal]) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn X509ExtendedKeyManager::get_private_key(Self, String) -> @JavaSecurity.PrivateKey?
+pub fn X509ExtendedKeyManager::get_server_aliases(Self, String, @JniRuntime.JObjectArray[@JavaSecurity.Principal]) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn X509ExtendedKeyManager::hash(Self) -> Int32
+pub fn X509ExtendedKeyManager::hash_combine(Self, Hasher) -> Unit
+pub fn X509ExtendedKeyManager::new() -> Self
+pub fn X509ExtendedKeyManager::not_equal(Self, Self) -> Bool
+pub fn X509ExtendedKeyManager::output(Self, &Logger) -> Unit
+pub fn X509ExtendedKeyManager::static_class_name() -> Bytes?
+pub fn X509ExtendedKeyManager::tap(Self, (Self) -> Unit) -> Self
+pub fn X509ExtendedKeyManager::to_repr(Self) -> @debug.Repr
+pub fn X509ExtendedKeyManager::to_string(Self) -> String
+pub impl Eq for X509ExtendedKeyManager
+pub impl Hash for X509ExtendedKeyManager
+pub impl Show for X509ExtendedKeyManager
+pub impl @debug.Debug for X509ExtendedKeyManager
+pub impl @JavaLang.IsObject for X509ExtendedKeyManager
+pub impl IsKeyManager for X509ExtendedKeyManager
+pub impl IsX509ExtendedKeyManager for X509ExtendedKeyManager
+pub impl IsX509KeyManager for X509ExtendedKeyManager
+pub impl @JniRuntime.JavaObject for X509ExtendedKeyManager
+
+pub struct X509ExtendedTrustManager(@JniRuntime.JObject)
+pub fn X509ExtendedTrustManager::accepted_issuers(Self) -> @JniRuntime.JObjectArray[@JavaSecurityCert.X509Certificate]?
+pub fn X509ExtendedTrustManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn X509ExtendedTrustManager::as_object(Self) -> @JavaLang.Object
+pub fn X509ExtendedTrustManager::as_trust_manager(Self) -> TrustManager
+pub fn X509ExtendedTrustManager::as_x509extended_trust_manager(Self) -> Self
+pub fn X509ExtendedTrustManager::as_x509trust_manager(Self) -> X509TrustManager
+pub fn[T : @JniRuntime.JavaObject] X509ExtendedTrustManager::cast(T) -> Self?
+pub fn X509ExtendedTrustManager::check_client_trusted(Self, @JniRuntime.JObjectArray[@JavaSecurityCert.X509Certificate], String) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaNet.IsSocket] X509ExtendedTrustManager::check_client_trusted_socket(Self, @JniRuntime.JObjectArray[@JavaSecurityCert.X509Certificate], String, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsSSLEngine] X509ExtendedTrustManager::check_client_trusted_ssl_engine(Self, @JniRuntime.JObjectArray[@JavaSecurityCert.X509Certificate], String, T) -> Unit raise @JniRuntime.JniError
+pub fn X509ExtendedTrustManager::check_server_trusted(Self, @JniRuntime.JObjectArray[@JavaSecurityCert.X509Certificate], String) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaNet.IsSocket] X509ExtendedTrustManager::check_server_trusted_socket(Self, @JniRuntime.JObjectArray[@JavaSecurityCert.X509Certificate], String, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsSSLEngine] X509ExtendedTrustManager::check_server_trusted_ssl_engine(Self, @JniRuntime.JObjectArray[@JavaSecurityCert.X509Certificate], String, T) -> Unit raise @JniRuntime.JniError
+pub fn X509ExtendedTrustManager::equal(Self, Self) -> Bool
+pub fn X509ExtendedTrustManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn X509ExtendedTrustManager::hash(Self) -> Int32
+pub fn X509ExtendedTrustManager::hash_combine(Self, Hasher) -> Unit
+pub fn X509ExtendedTrustManager::new() -> Self
+pub fn X509ExtendedTrustManager::not_equal(Self, Self) -> Bool
+pub fn X509ExtendedTrustManager::output(Self, &Logger) -> Unit
+pub fn X509ExtendedTrustManager::static_class_name() -> Bytes?
+pub fn X509ExtendedTrustManager::tap(Self, (Self) -> Unit) -> Self
+pub fn X509ExtendedTrustManager::to_repr(Self) -> @debug.Repr
+pub fn X509ExtendedTrustManager::to_string(Self) -> String
+pub impl Eq for X509ExtendedTrustManager
+pub impl Hash for X509ExtendedTrustManager
+pub impl Show for X509ExtendedTrustManager
+pub impl @debug.Debug for X509ExtendedTrustManager
+pub impl @JavaLang.IsObject for X509ExtendedTrustManager
+pub impl IsTrustManager for X509ExtendedTrustManager
+pub impl IsX509ExtendedTrustManager for X509ExtendedTrustManager
+pub impl IsX509TrustManager for X509ExtendedTrustManager
+pub impl @JniRuntime.JavaObject for X509ExtendedTrustManager
+
+pub struct X509KeyManager(@JniRuntime.JObject)
+pub fn X509KeyManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn X509KeyManager::as_key_manager(Self) -> KeyManager
+pub fn X509KeyManager::as_object(Self) -> @JavaLang.Object
+pub fn X509KeyManager::as_x509key_manager(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] X509KeyManager::cast(T) -> Self?
+pub fn[T : @JavaNet.IsSocket] X509KeyManager::choose_client_alias(Self, @JniRuntime.JObjectArray[@JavaLang.JString], @JniRuntime.JObjectArray[@JavaSecurity.Principal], T) -> String?
+pub fn[T : @JavaNet.IsSocket] X509KeyManager::choose_server_alias(Self, String, @JniRuntime.JObjectArray[@JavaSecurity.Principal], T) -> String?
+pub fn X509KeyManager::equal(Self, Self) -> Bool
+pub fn X509KeyManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn X509KeyManager::get_certificate_chain(Self, String) -> @JniRuntime.JObjectArray[@JavaSecurityCert.X509Certificate]?
+pub fn X509KeyManager::get_client_aliases(Self, String, @JniRuntime.JObjectArray[@JavaSecurity.Principal]) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn X509KeyManager::get_private_key(Self, String) -> @JavaSecurity.PrivateKey?
+pub fn X509KeyManager::get_server_aliases(Self, String, @JniRuntime.JObjectArray[@JavaSecurity.Principal]) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn X509KeyManager::hash(Self) -> Int32
+pub fn X509KeyManager::hash_combine(Self, Hasher) -> Unit
+pub fn X509KeyManager::not_equal(Self, Self) -> Bool
+pub fn X509KeyManager::output(Self, &Logger) -> Unit
+pub fn X509KeyManager::static_class_name() -> Bytes?
+pub fn X509KeyManager::tap(Self, (Self) -> Unit) -> Self
+pub fn X509KeyManager::to_repr(Self) -> @debug.Repr
+pub fn X509KeyManager::to_string(Self) -> String
+pub impl Eq for X509KeyManager
+pub impl Hash for X509KeyManager
+pub impl Show for X509KeyManager
+pub impl @debug.Debug for X509KeyManager
+pub impl @JavaLang.IsObject for X509KeyManager
+pub impl IsKeyManager for X509KeyManager
+pub impl IsX509KeyManager for X509KeyManager
+pub impl @JniRuntime.JavaObject for X509KeyManager
+
+pub struct X509TrustManager(@JniRuntime.JObject)
+pub fn X509TrustManager::accepted_issuers(Self) -> @JniRuntime.JObjectArray[@JavaSecurityCert.X509Certificate]?
+pub fn X509TrustManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn X509TrustManager::as_object(Self) -> @JavaLang.Object
+pub fn X509TrustManager::as_trust_manager(Self) -> TrustManager
+pub fn X509TrustManager::as_x509trust_manager(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] X509TrustManager::cast(T) -> Self?
+pub fn X509TrustManager::check_client_trusted(Self, @JniRuntime.JObjectArray[@JavaSecurityCert.X509Certificate], String) -> Unit raise @JniRuntime.JniError
+pub fn X509TrustManager::check_server_trusted(Self, @JniRuntime.JObjectArray[@JavaSecurityCert.X509Certificate], String) -> Unit raise @JniRuntime.JniError
+pub fn X509TrustManager::equal(Self, Self) -> Bool
+pub fn X509TrustManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn X509TrustManager::hash(Self) -> Int32
+pub fn X509TrustManager::hash_combine(Self, Hasher) -> Unit
+pub fn X509TrustManager::not_equal(Self, Self) -> Bool
+pub fn X509TrustManager::output(Self, &Logger) -> Unit
+pub fn X509TrustManager::static_class_name() -> Bytes?
+pub fn X509TrustManager::tap(Self, (Self) -> Unit) -> Self
+pub fn X509TrustManager::to_repr(Self) -> @debug.Repr
+pub fn X509TrustManager::to_string(Self) -> String
+pub impl Eq for X509TrustManager
+pub impl Hash for X509TrustManager
+pub impl Show for X509TrustManager
+pub impl @debug.Debug for X509TrustManager
+pub impl @JavaLang.IsObject for X509TrustManager
+pub impl IsTrustManager for X509TrustManager
+pub impl IsX509TrustManager for X509TrustManager
+pub impl @JniRuntime.JavaObject for X509TrustManager
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCertPathTrustManagerParameters {
+  fn as_cert_path_trust_manager_parameters(Self) -> CertPathTrustManagerParameters
+}
+
+pub(open) trait IsExtendedSSLSession {
+  fn as_extended_ssl_session(Self) -> ExtendedSSLSession
+}
+
+pub(open) trait IsHandshakeCompletedEvent {
+  fn as_handshake_completed_event(Self) -> HandshakeCompletedEvent
+}
+
+pub(open) trait IsHandshakeCompletedListener {
+  fn as_handshake_completed_listener(Self) -> HandshakeCompletedListener
+}
+
+pub(open) trait IsHostnameVerifier {
+  fn as_hostname_verifier(Self) -> HostnameVerifier
+}
+
+pub(open) trait IsHttpsURLConnection {
+  fn as_https_url_connection(Self) -> HttpsURLConnection
+}
+
+pub(open) trait IsKeyManager {
+  fn as_key_manager(Self) -> KeyManager
+}
+
+pub(open) trait IsKeyManagerFactory {
+  fn as_key_manager_factory(Self) -> KeyManagerFactory
+}
+
+pub(open) trait IsKeyManagerFactorySpi {
+  fn as_key_manager_factory_spi(Self) -> KeyManagerFactorySpi
+}
+
+pub(open) trait IsKeyStoreBuilderParameters {
+  fn as_key_store_builder_parameters(Self) -> KeyStoreBuilderParameters
+}
+
+pub(open) trait IsManagerFactoryParameters {
+  fn as_manager_factory_parameters(Self) -> ManagerFactoryParameters
+}
+
+pub(open) trait IsSNIHostName {
+  fn as_sni_host_name(Self) -> SNIHostName
+}
+
+pub(open) trait IsSNIMatcher {
+  fn as_sni_matcher(Self) -> SNIMatcher
+}
+
+pub(open) trait IsSNIServerName {
+  fn as_sni_server_name(Self) -> SNIServerName
+}
+
+pub(open) trait IsSSLContext {
+  fn as_ssl_context(Self) -> SSLContext
+}
+
+pub(open) trait IsSSLContextSpi {
+  fn as_ssl_context_spi(Self) -> SSLContextSpi
+}
+
+pub(open) trait IsSSLEngine {
+  fn as_ssl_engine(Self) -> SSLEngine
+}
+
+pub(open) trait IsSSLEngineResult {
+  fn as_ssl_engine_result(Self) -> SSLEngineResult
+}
+
+pub(open) trait IsSSLEngineResult_HandshakeStatus {
+  fn as_ssl_engine_result_handshake_status(Self) -> SSLEngineResult_HandshakeStatus
+}
+
+pub(open) trait IsSSLEngineResult_Status {
+  fn as_ssl_engine_result_status(Self) -> SSLEngineResult_Status
+}
+
+pub(open) trait IsSSLException {
+  fn as_ssl_exception(Self) -> SSLException
+}
+
+pub(open) trait IsSSLHandshakeException {
+  fn as_ssl_handshake_exception(Self) -> SSLHandshakeException
+}
+
+pub(open) trait IsSSLKeyException {
+  fn as_ssl_key_exception(Self) -> SSLKeyException
+}
+
+pub(open) trait IsSSLParameters {
+  fn as_ssl_parameters(Self) -> SSLParameters
+}
+
+pub(open) trait IsSSLPeerUnverifiedException {
+  fn as_ssl_peer_unverified_exception(Self) -> SSLPeerUnverifiedException
+}
+
+pub(open) trait IsSSLPermission {
+  fn as_ssl_permission(Self) -> SSLPermission
+}
+
+pub(open) trait IsSSLProtocolException {
+  fn as_ssl_protocol_exception(Self) -> SSLProtocolException
+}
+
+pub(open) trait IsSSLServerSocket {
+  fn as_ssl_server_socket(Self) -> SSLServerSocket
+}
+
+pub(open) trait IsSSLServerSocketFactory {
+  fn as_ssl_server_socket_factory(Self) -> SSLServerSocketFactory
+}
+
+pub(open) trait IsSSLSession {
+  fn as_ssl_session(Self) -> SSLSession
+}
+
+pub(open) trait IsSSLSessionBindingEvent {
+  fn as_ssl_session_binding_event(Self) -> SSLSessionBindingEvent
+}
+
+pub(open) trait IsSSLSessionBindingListener {
+  fn as_ssl_session_binding_listener(Self) -> SSLSessionBindingListener
+}
+
+pub(open) trait IsSSLSessionContext {
+  fn as_ssl_session_context(Self) -> SSLSessionContext
+}
+
+pub(open) trait IsSSLSocket {
+  fn as_ssl_socket(Self) -> SSLSocket
+}
+
+pub(open) trait IsSSLSocketFactory {
+  fn as_ssl_socket_factory(Self) -> SSLSocketFactory
+}
+
+pub(open) trait IsStandardConstants {
+  fn as_standard_constants(Self) -> StandardConstants
+}
+
+pub(open) trait IsTrustManager {
+  fn as_trust_manager(Self) -> TrustManager
+}
+
+pub(open) trait IsTrustManagerFactory {
+  fn as_trust_manager_factory(Self) -> TrustManagerFactory
+}
+
+pub(open) trait IsTrustManagerFactorySpi {
+  fn as_trust_manager_factory_spi(Self) -> TrustManagerFactorySpi
+}
+
+pub(open) trait IsX509ExtendedKeyManager {
+  fn as_x509extended_key_manager(Self) -> X509ExtendedKeyManager
+}
+
+pub(open) trait IsX509ExtendedTrustManager {
+  fn as_x509extended_trust_manager(Self) -> X509ExtendedTrustManager
+}
+
+pub(open) trait IsX509KeyManager {
+  fn as_x509key_manager(Self) -> X509KeyManager
+}
+
+pub(open) trait IsX509TrustManager {
+  fn as_x509trust_manager(Self) -> X509TrustManager
+}

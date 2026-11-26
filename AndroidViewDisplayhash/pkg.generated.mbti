@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidViewDisplayhash"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DisplayHashResultCallback(@JniRuntime.JObject)
+pub fn DisplayHashResultCallback::as_display_hash_result_callback(Self) -> Self
+pub fn DisplayHashResultCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DisplayHashResultCallback::equal(Self, Self) -> Bool
+pub fn DisplayHashResultCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DisplayHashResultCallback::hash(Self) -> Int32
+pub fn DisplayHashResultCallback::hash_combine(Self, Hasher) -> Unit
+pub fn DisplayHashResultCallback::not_equal(Self, Self) -> Bool
+pub fn DisplayHashResultCallback::output(Self, &Logger) -> Unit
+pub fn DisplayHashResultCallback::static_class_name() -> Bytes?
+pub fn DisplayHashResultCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn DisplayHashResultCallback::to_repr(Self) -> @debug.Repr
+pub fn DisplayHashResultCallback::to_string(Self) -> String
+pub impl Eq for DisplayHashResultCallback
+pub impl Hash for DisplayHashResultCallback
+pub impl Show for DisplayHashResultCallback
+pub impl @debug.Debug for DisplayHashResultCallback
+pub impl IsDisplayHashResultCallback for DisplayHashResultCallback
+pub impl @JniRuntime.JavaObject for DisplayHashResultCallback
+
+// Type aliases
+
+// Traits
+pub(open) trait IsDisplayHashResultCallback {
+  fn as_display_hash_result_callback(Self) -> DisplayHashResultCallback
+}

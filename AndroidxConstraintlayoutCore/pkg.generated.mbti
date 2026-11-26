@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxConstraintlayoutCore"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Metrics(@JniRuntime.JObject)
+pub fn Metrics::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Metrics::as_metrics(Self) -> Self
+pub fn Metrics::equal(Self, Self) -> Bool
+pub fn Metrics::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Metrics::hash(Self) -> Int32
+pub fn Metrics::hash_combine(Self, Hasher) -> Unit
+pub fn Metrics::not_equal(Self, Self) -> Bool
+pub fn Metrics::output(Self, &Logger) -> Unit
+pub fn Metrics::static_class_name() -> Bytes?
+pub fn Metrics::tap(Self, (Self) -> Unit) -> Self
+pub fn Metrics::to_repr(Self) -> @debug.Repr
+pub fn Metrics::to_string(Self) -> String
+pub impl Eq for Metrics
+pub impl Hash for Metrics
+pub impl Show for Metrics
+pub impl @debug.Debug for Metrics
+pub impl IsMetrics for Metrics
+pub impl @JniRuntime.JavaObject for Metrics
+
+// Type aliases
+
+// Traits
+pub(open) trait IsMetrics {
+  fn as_metrics(Self) -> Metrics
+}

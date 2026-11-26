@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxCoreContentPm"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ShortcutInfoCompat(@JniRuntime.JObject)
+pub fn ShortcutInfoCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ShortcutInfoCompat::as_shortcut_info_compat(Self) -> Self
+pub fn ShortcutInfoCompat::equal(Self, Self) -> Bool
+pub fn ShortcutInfoCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ShortcutInfoCompat::hash(Self) -> Int32
+pub fn ShortcutInfoCompat::hash_combine(Self, Hasher) -> Unit
+pub fn ShortcutInfoCompat::not_equal(Self, Self) -> Bool
+pub fn ShortcutInfoCompat::output(Self, &Logger) -> Unit
+pub fn ShortcutInfoCompat::static_class_name() -> Bytes?
+pub fn ShortcutInfoCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn ShortcutInfoCompat::to_repr(Self) -> @debug.Repr
+pub fn ShortcutInfoCompat::to_string(Self) -> String
+pub impl Eq for ShortcutInfoCompat
+pub impl Hash for ShortcutInfoCompat
+pub impl Show for ShortcutInfoCompat
+pub impl @debug.Debug for ShortcutInfoCompat
+pub impl IsShortcutInfoCompat for ShortcutInfoCompat
+pub impl @JniRuntime.JavaObject for ShortcutInfoCompat
+
+// Type aliases
+
+// Traits
+pub(open) trait IsShortcutInfoCompat {
+  fn as_shortcut_info_compat(Self) -> ShortcutInfoCompat
+}

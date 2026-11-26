@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidTelephony"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SmsMessage(@JniRuntime.JObject)
+pub fn SmsMessage::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SmsMessage::as_sms_message(Self) -> Self
+pub fn SmsMessage::equal(Self, Self) -> Bool
+pub fn SmsMessage::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SmsMessage::hash(Self) -> Int32
+pub fn SmsMessage::hash_combine(Self, Hasher) -> Unit
+pub fn SmsMessage::not_equal(Self, Self) -> Bool
+pub fn SmsMessage::output(Self, &Logger) -> Unit
+pub fn SmsMessage::static_class_name() -> Bytes?
+pub fn SmsMessage::tap(Self, (Self) -> Unit) -> Self
+pub fn SmsMessage::to_repr(Self) -> @debug.Repr
+pub fn SmsMessage::to_string(Self) -> String
+pub impl Eq for SmsMessage
+pub impl Hash for SmsMessage
+pub impl Show for SmsMessage
+pub impl @debug.Debug for SmsMessage
+pub impl IsSmsMessage for SmsMessage
+pub impl @JniRuntime.JavaObject for SmsMessage
+
+// Type aliases
+
+// Traits
+pub(open) trait IsSmsMessage {
+  fn as_sms_message(Self) -> SmsMessage
+}

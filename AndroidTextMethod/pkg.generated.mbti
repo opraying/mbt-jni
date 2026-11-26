@@ -1,0 +1,1286 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidTextMethod"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidApp",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidText",
+  "opraying/jni/AndroidView",
+  "opraying/jni/AndroidViewAccessibility",
+  "opraying/jni/AndroidWidget",
+  "opraying/jni/AndroidWindow",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const MetaKeyKeyListener_META_ALT_LOCKED : Int32 = 512
+
+pub const MetaKeyKeyListener_META_ALT_ON : Int32 = 2
+
+pub const MetaKeyKeyListener_META_CAP_LOCKED : Int32 = 256
+
+pub const MetaKeyKeyListener_META_SHIFT_ON : Int32 = 1
+
+pub const MetaKeyKeyListener_META_SYM_LOCKED : Int32 = 1024
+
+pub const MetaKeyKeyListener_META_SYM_ON : Int32 = 4
+
+// Errors
+
+// Types and methods
+pub struct ArrowKeyMovementMethod(@JniRuntime.JObject)
+pub fn ArrowKeyMovementMethod::as_arrow_key_movement_method(Self) -> Self
+pub fn ArrowKeyMovementMethod::as_base_movement_method(Self) -> BaseMovementMethod
+pub fn ArrowKeyMovementMethod::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ArrowKeyMovementMethod::as_movement_method(Self) -> MovementMethod
+pub fn ArrowKeyMovementMethod::as_object(Self) -> @JavaLang.Object
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMovementMethod::bottom(Self, T0, T1) -> Bool
+pub fn ArrowKeyMovementMethod::can_select_arbitrarily(Self) -> Bool
+pub fn[T : @JniRuntime.JavaObject] ArrowKeyMovementMethod::cast(T) -> Self?
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMovementMethod::down(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMovementMethod::end(Self, T0, T1) -> Bool
+pub fn ArrowKeyMovementMethod::equal(Self, Self) -> Bool
+pub fn ArrowKeyMovementMethod::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidText.IsSpannable, T1 : @AndroidView.IsKeyEvent] ArrowKeyMovementMethod::get_movement_meta_state(Self, T0, T1) -> Int32
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T4 : @AndroidView.IsKeyEvent] ArrowKeyMovementMethod::handle_movement_key(Self, T0, T1, Int32, Int32, T4) -> Bool
+pub fn ArrowKeyMovementMethod::hash(Self) -> Int32
+pub fn ArrowKeyMovementMethod::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMovementMethod::home(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMovementMethod::initialize(Self, T0, T1) -> Unit
+pub fn ArrowKeyMovementMethod::instance() -> MovementMethod?
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMovementMethod::left(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMovementMethod::line_end(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMovementMethod::line_start(Self, T0, T1) -> Bool
+pub fn ArrowKeyMovementMethod::new() -> Self
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMovementMethod::next_paragraph(Self, T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn ArrowKeyMovementMethod::next_paragraph_available() -> Bool
+pub fn ArrowKeyMovementMethod::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsMotionEvent] ArrowKeyMovementMethod::on_generic_motion_event(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T3 : @AndroidView.IsKeyEvent] ArrowKeyMovementMethod::on_key_down(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsKeyEvent] ArrowKeyMovementMethod::on_key_other(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T3 : @AndroidView.IsKeyEvent] ArrowKeyMovementMethod::on_key_up(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMovementMethod::on_take_focus(Self, T0, T1, Int32) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsMotionEvent] ArrowKeyMovementMethod::on_touch_event(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsMotionEvent] ArrowKeyMovementMethod::on_trackball_event(Self, T0, T1, T2) -> Bool
+pub fn ArrowKeyMovementMethod::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMovementMethod::page_down(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMovementMethod::page_up(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMovementMethod::previous_paragraph(Self, T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn ArrowKeyMovementMethod::previous_paragraph_available() -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMovementMethod::right(Self, T0, T1) -> Bool
+pub fn ArrowKeyMovementMethod::static_class_name() -> Bytes?
+pub fn ArrowKeyMovementMethod::tap(Self, (Self) -> Unit) -> Self
+pub fn ArrowKeyMovementMethod::to_repr(Self) -> @debug.Repr
+pub fn ArrowKeyMovementMethod::to_string(Self) -> String
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMovementMethod::top(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ArrowKeyMovementMethod::up(Self, T0, T1) -> Bool
+pub impl Eq for ArrowKeyMovementMethod
+pub impl Hash for ArrowKeyMovementMethod
+pub impl Show for ArrowKeyMovementMethod
+pub impl @debug.Debug for ArrowKeyMovementMethod
+pub impl IsArrowKeyMovementMethod for ArrowKeyMovementMethod
+pub impl IsBaseMovementMethod for ArrowKeyMovementMethod
+pub impl IsMovementMethod for ArrowKeyMovementMethod
+pub impl @JavaLang.IsObject for ArrowKeyMovementMethod
+pub impl @JniRuntime.JavaObject for ArrowKeyMovementMethod
+
+pub struct BaseKeyListener(@JniRuntime.JObject)
+pub fn BaseKeyListener::as_base_key_listener(Self) -> Self
+pub fn BaseKeyListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BaseKeyListener::as_key_listener(Self) -> KeyListener
+pub fn BaseKeyListener::as_meta_key_key_listener(Self) -> MetaKeyKeyListener
+pub fn BaseKeyListener::as_object(Self) -> @JavaLang.Object
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] BaseKeyListener::backspace(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T : @JniRuntime.JavaObject] BaseKeyListener::cast(T) -> Self?
+pub fn BaseKeyListener::clear_meta_key_state_long_int(Self, Int64, Int32) -> Int64
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable] BaseKeyListener::clear_meta_key_state_view_editable_int(Self, T0, T1, Int32) -> Unit
+pub fn BaseKeyListener::equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] BaseKeyListener::forward_delete(Self, T0, T1, Int32, T3) -> Bool
+pub fn BaseKeyListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BaseKeyListener::hash(Self) -> Int32
+pub fn BaseKeyListener::hash_combine(Self, Hasher) -> Unit
+pub fn BaseKeyListener::input_type(Self) -> Int32
+pub fn BaseKeyListener::new() -> Self
+pub fn BaseKeyListener::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] BaseKeyListener::on_key_down(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T2 : @AndroidView.IsKeyEvent] BaseKeyListener::on_key_other(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] BaseKeyListener::on_key_up(Self, T0, T1, Int32, T3) -> Bool
+pub fn BaseKeyListener::output(Self, &Logger) -> Unit
+pub fn BaseKeyListener::static_class_name() -> Bytes?
+pub fn BaseKeyListener::tap(Self, (Self) -> Unit) -> Self
+pub fn BaseKeyListener::to_repr(Self) -> @debug.Repr
+pub fn BaseKeyListener::to_string(Self) -> String
+pub impl Eq for BaseKeyListener
+pub impl Hash for BaseKeyListener
+pub impl Show for BaseKeyListener
+pub impl @debug.Debug for BaseKeyListener
+pub impl IsBaseKeyListener for BaseKeyListener
+pub impl IsKeyListener for BaseKeyListener
+pub impl IsMetaKeyKeyListener for BaseKeyListener
+pub impl @JavaLang.IsObject for BaseKeyListener
+pub impl @JniRuntime.JavaObject for BaseKeyListener
+
+pub struct BaseMovementMethod(@JniRuntime.JObject)
+pub fn BaseMovementMethod::as_base_movement_method(Self) -> Self
+pub fn BaseMovementMethod::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BaseMovementMethod::as_movement_method(Self) -> MovementMethod
+pub fn BaseMovementMethod::as_object(Self) -> @JavaLang.Object
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] BaseMovementMethod::bottom(Self, T0, T1) -> Bool
+pub fn BaseMovementMethod::can_select_arbitrarily(Self) -> Bool
+pub fn[T : @JniRuntime.JavaObject] BaseMovementMethod::cast(T) -> Self?
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] BaseMovementMethod::down(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] BaseMovementMethod::end(Self, T0, T1) -> Bool
+pub fn BaseMovementMethod::equal(Self, Self) -> Bool
+pub fn BaseMovementMethod::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidText.IsSpannable, T1 : @AndroidView.IsKeyEvent] BaseMovementMethod::get_movement_meta_state(Self, T0, T1) -> Int32
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T4 : @AndroidView.IsKeyEvent] BaseMovementMethod::handle_movement_key(Self, T0, T1, Int32, Int32, T4) -> Bool
+pub fn BaseMovementMethod::hash(Self) -> Int32
+pub fn BaseMovementMethod::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] BaseMovementMethod::home(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] BaseMovementMethod::initialize(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] BaseMovementMethod::left(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] BaseMovementMethod::line_end(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] BaseMovementMethod::line_start(Self, T0, T1) -> Bool
+pub fn BaseMovementMethod::new() -> Self
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] BaseMovementMethod::next_paragraph(Self, T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn BaseMovementMethod::next_paragraph_available() -> Bool
+pub fn BaseMovementMethod::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsMotionEvent] BaseMovementMethod::on_generic_motion_event(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T3 : @AndroidView.IsKeyEvent] BaseMovementMethod::on_key_down(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsKeyEvent] BaseMovementMethod::on_key_other(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T3 : @AndroidView.IsKeyEvent] BaseMovementMethod::on_key_up(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] BaseMovementMethod::on_take_focus(Self, T0, T1, Int32) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsMotionEvent] BaseMovementMethod::on_touch_event(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsMotionEvent] BaseMovementMethod::on_trackball_event(Self, T0, T1, T2) -> Bool
+pub fn BaseMovementMethod::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] BaseMovementMethod::page_down(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] BaseMovementMethod::page_up(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] BaseMovementMethod::previous_paragraph(Self, T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn BaseMovementMethod::previous_paragraph_available() -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] BaseMovementMethod::right(Self, T0, T1) -> Bool
+pub fn BaseMovementMethod::static_class_name() -> Bytes?
+pub fn BaseMovementMethod::tap(Self, (Self) -> Unit) -> Self
+pub fn BaseMovementMethod::to_repr(Self) -> @debug.Repr
+pub fn BaseMovementMethod::to_string(Self) -> String
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] BaseMovementMethod::top(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] BaseMovementMethod::up(Self, T0, T1) -> Bool
+pub impl Eq for BaseMovementMethod
+pub impl Hash for BaseMovementMethod
+pub impl Show for BaseMovementMethod
+pub impl @debug.Debug for BaseMovementMethod
+pub impl IsBaseMovementMethod for BaseMovementMethod
+pub impl IsMovementMethod for BaseMovementMethod
+pub impl @JavaLang.IsObject for BaseMovementMethod
+pub impl @JniRuntime.JavaObject for BaseMovementMethod
+
+pub struct CharacterPickerDialog(@JniRuntime.JObject)
+pub fn CharacterPickerDialog::action_bar(Self) -> @AndroidApp.ActionBar?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] CharacterPickerDialog::add_content_view(Self, T0, T1?) -> Unit
+pub fn CharacterPickerDialog::as_adapter_view_on_item_click_listener(Self) -> @AndroidWidget.AdapterView_OnItemClickListener
+pub fn CharacterPickerDialog::as_character_picker_dialog(Self) -> Self
+pub fn CharacterPickerDialog::as_dialog(Self) -> @AndroidApp.Dialog
+pub fn CharacterPickerDialog::as_dialog_interface(Self) -> @AndroidContent.DialogInterface
+pub fn CharacterPickerDialog::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CharacterPickerDialog::as_key_event_callback(Self) -> @AndroidView.KeyEvent_Callback
+pub fn CharacterPickerDialog::as_object(Self) -> @JavaLang.Object
+pub fn CharacterPickerDialog::as_view_on_click_listener(Self) -> @AndroidView.View_OnClickListener
+pub fn CharacterPickerDialog::as_view_on_create_context_menu_listener(Self) -> @AndroidView.View_OnCreateContextMenuListener
+pub fn CharacterPickerDialog::as_window_callback(Self) -> @AndroidView.Window_Callback
+pub fn CharacterPickerDialog::cancel(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] CharacterPickerDialog::cast(T) -> Self?
+pub fn CharacterPickerDialog::close_options_menu(Self) -> Unit
+pub fn CharacterPickerDialog::context(Self) -> @AndroidContent.Context
+pub fn CharacterPickerDialog::create(Self) -> Unit
+pub fn CharacterPickerDialog::current_focus(Self) -> @AndroidView.View?
+pub fn CharacterPickerDialog::dismiss(Self) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] CharacterPickerDialog::dispatch_generic_motion_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] CharacterPickerDialog::dispatch_key_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] CharacterPickerDialog::dispatch_key_shortcut_event(Self, T) -> Bool
+pub fn[T : @AndroidViewAccessibility.IsAccessibilityEvent] CharacterPickerDialog::dispatch_populate_accessibility_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] CharacterPickerDialog::dispatch_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] CharacterPickerDialog::dispatch_trackball_event(Self, T) -> Bool
+pub fn CharacterPickerDialog::equal(Self, Self) -> Bool
+pub fn CharacterPickerDialog::find_view_by_id(Self, Int32) -> @AndroidView.View?
+pub fn CharacterPickerDialog::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CharacterPickerDialog::hash(Self) -> Int32
+pub fn CharacterPickerDialog::hash_combine(Self, Hasher) -> Unit
+pub fn CharacterPickerDialog::hide(Self) -> Unit
+pub fn CharacterPickerDialog::invalidate_options_menu(Self) -> Unit
+pub fn CharacterPickerDialog::is_showing(Self) -> Bool
+pub fn CharacterPickerDialog::layout_inflater(Self) -> @AndroidView.LayoutInflater
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidView.IsView, T2 : @AndroidText.IsEditable] CharacterPickerDialog::new(T0, T1, T2, String, Bool) -> Self
+pub fn CharacterPickerDialog::not_equal(Self, Self) -> Bool
+pub fn[T : @AndroidView.IsActionMode] CharacterPickerDialog::on_action_mode_finished(Self, T) -> Unit
+pub fn[T : @AndroidView.IsActionMode] CharacterPickerDialog::on_action_mode_started(Self, T) -> Unit
+pub fn CharacterPickerDialog::on_attached_to_window(Self) -> Unit
+pub fn CharacterPickerDialog::on_back_invoked_dispatcher(Self) -> @AndroidWindow.OnBackInvokedDispatcher raise @JniRuntime.JniError
+pub fn CharacterPickerDialog::on_back_pressed(Self) -> Unit
+pub fn[T : @AndroidView.IsView] CharacterPickerDialog::on_click(Self, T) -> Unit
+pub fn CharacterPickerDialog::on_content_changed(Self) -> Unit
+pub fn[T : @AndroidView.IsMenuItem] CharacterPickerDialog::on_context_item_selected(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMenu] CharacterPickerDialog::on_context_menu_closed(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] CharacterPickerDialog::on_create(Self, T) -> Unit
+pub fn[T0 : @AndroidView.IsContextMenu, T1 : @AndroidView.IsView, T2 : @AndroidView.IsContextMenu_ContextMenuInfo] CharacterPickerDialog::on_create_context_menu(Self, T0, T1, T2) -> Unit
+pub fn[T : @AndroidView.IsMenu] CharacterPickerDialog::on_create_options_menu(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMenu] CharacterPickerDialog::on_create_panel_menu(Self, Int32, T) -> Bool
+pub fn CharacterPickerDialog::on_create_panel_view(Self, Int32) -> @AndroidView.View?
+pub fn CharacterPickerDialog::on_detached_from_window(Self) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] CharacterPickerDialog::on_generic_motion_event(Self, T) -> Bool
+pub fn[T0 : @AndroidWidget.IsAdapterView, T1 : @AndroidView.IsView] CharacterPickerDialog::on_item_click(Self, T0, T1, Int32, Int64) -> Unit
+pub fn[T : @AndroidView.IsKeyEvent] CharacterPickerDialog::on_key_down(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] CharacterPickerDialog::on_key_long_press(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] CharacterPickerDialog::on_key_multiple(Self, Int32, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] CharacterPickerDialog::on_key_shortcut(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] CharacterPickerDialog::on_key_up(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsMenuItem] CharacterPickerDialog::on_menu_item_selected(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsMenu] CharacterPickerDialog::on_menu_opened(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsMenuItem] CharacterPickerDialog::on_options_item_selected(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMenu] CharacterPickerDialog::on_options_menu_closed(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMenu] CharacterPickerDialog::on_panel_closed(Self, Int32, T) -> Unit
+pub fn CharacterPickerDialog::on_pointer_capture_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsMenu] CharacterPickerDialog::on_prepare_options_menu(Self, T) -> Bool
+pub fn[T1 : @AndroidView.IsView, T2 : @AndroidView.IsMenu] CharacterPickerDialog::on_prepare_panel(Self, Int32, T1?, T2) -> Bool
+pub fn[T0 : @JavaUtil.IsList, T1 : @AndroidView.IsMenu] CharacterPickerDialog::on_provide_keyboard_shortcuts(Self, T0, T1?, Int32) -> Unit
+pub fn[T : @AndroidOs.IsBundle] CharacterPickerDialog::on_restore_instance_state(Self, T) -> Unit
+pub fn CharacterPickerDialog::on_save_instance_state(Self) -> @AndroidOs.Bundle
+pub fn CharacterPickerDialog::on_search_requested(Self) -> Bool
+pub fn[T : @AndroidView.IsSearchEvent] CharacterPickerDialog::on_search_requested_search_event(Self, T) -> Bool
+pub fn CharacterPickerDialog::on_start(Self) -> Unit
+pub fn CharacterPickerDialog::on_stop(Self) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] CharacterPickerDialog::on_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] CharacterPickerDialog::on_trackball_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsWindowManager_LayoutParams] CharacterPickerDialog::on_window_attributes_changed(Self, T) -> Unit
+pub fn CharacterPickerDialog::on_window_focus_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsActionMode_Callback] CharacterPickerDialog::on_window_starting_action_mode(Self, T) -> @AndroidView.ActionMode?
+pub fn[T : @AndroidView.IsActionMode_Callback] CharacterPickerDialog::on_window_starting_action_mode_int(Self, T, Int32) -> @AndroidView.ActionMode?
+pub fn[T : @AndroidView.IsView] CharacterPickerDialog::open_context_menu(Self, T) -> Unit
+pub fn CharacterPickerDialog::open_options_menu(Self) -> Unit
+pub fn CharacterPickerDialog::output(Self, &Logger) -> Unit
+pub fn CharacterPickerDialog::owner_activity(Self) -> @AndroidApp.Activity?
+pub fn[T : @AndroidView.IsView] CharacterPickerDialog::register_for_context_menu(Self, T) -> Unit
+pub fn CharacterPickerDialog::request_window_feature(Self, Int32) -> Bool
+pub fn CharacterPickerDialog::require_view_by_id(Self, Int32) -> @AndroidView.View raise @JniRuntime.JniError
+pub fn CharacterPickerDialog::search_event(Self) -> @AndroidView.SearchEvent?
+pub fn[T : @AndroidOs.IsMessage] CharacterPickerDialog::set_cancel_message(Self, T?) -> Unit
+pub fn CharacterPickerDialog::set_cancelable(Self, Bool) -> Unit
+pub fn CharacterPickerDialog::set_canceled_on_touch_outside(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsView] CharacterPickerDialog::set_content_view(Self, T) -> Unit
+pub fn CharacterPickerDialog::set_content_view_int(Self, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] CharacterPickerDialog::set_content_view_layout_params(Self, T0, T1?) -> Unit
+pub fn[T : @AndroidOs.IsMessage] CharacterPickerDialog::set_dismiss_message(Self, T?) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] CharacterPickerDialog::set_feature_drawable(Self, Int32, T?) -> Unit
+pub fn CharacterPickerDialog::set_feature_drawable_alpha(Self, Int32, Int32) -> Unit
+pub fn CharacterPickerDialog::set_feature_drawable_resource(Self, Int32, Int32) -> Unit
+pub fn[T : @AndroidNet.IsUri] CharacterPickerDialog::set_feature_drawable_uri(Self, Int32, T?) -> Unit
+pub fn[T : @AndroidContent.IsDialogInterface_OnCancelListener] CharacterPickerDialog::set_on_cancel_listener(Self, T?) -> Unit
+pub fn[T : @AndroidContent.IsDialogInterface_OnDismissListener] CharacterPickerDialog::set_on_dismiss_listener(Self, T?) -> Unit
+pub fn[T : @AndroidContent.IsDialogInterface_OnKeyListener] CharacterPickerDialog::set_on_key_listener(Self, T?) -> Unit
+pub fn[T : @AndroidContent.IsDialogInterface_OnShowListener] CharacterPickerDialog::set_on_show_listener(Self, T?) -> Unit
+pub fn[T : @AndroidApp.IsActivity] CharacterPickerDialog::set_owner_activity(Self, T) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] CharacterPickerDialog::set_title(Self, T) -> Unit
+pub fn CharacterPickerDialog::set_title_int(Self, Int32) -> Unit
+pub fn CharacterPickerDialog::set_volume_control_stream(Self, Int32) -> Unit
+pub fn CharacterPickerDialog::show(Self) -> Unit
+pub fn CharacterPickerDialog::static_class_name() -> Bytes?
+pub fn CharacterPickerDialog::take_key_events(Self, Bool) -> Unit
+pub fn CharacterPickerDialog::tap(Self, (Self) -> Unit) -> Self
+pub fn CharacterPickerDialog::to_repr(Self) -> @debug.Repr
+pub fn CharacterPickerDialog::to_string(Self) -> String
+pub fn[T : @AndroidView.IsView] CharacterPickerDialog::unregister_for_context_menu(Self, T) -> Unit
+pub fn CharacterPickerDialog::volume_control_stream(Self) -> Int32
+pub fn CharacterPickerDialog::window(Self) -> @AndroidView.Window?
+pub impl Eq for CharacterPickerDialog
+pub impl Hash for CharacterPickerDialog
+pub impl Show for CharacterPickerDialog
+pub impl @debug.Debug for CharacterPickerDialog
+pub impl @AndroidApp.IsDialog for CharacterPickerDialog
+pub impl @AndroidContent.IsDialogInterface for CharacterPickerDialog
+pub impl IsCharacterPickerDialog for CharacterPickerDialog
+pub impl @AndroidView.IsKeyEvent_Callback for CharacterPickerDialog
+pub impl @AndroidView.IsView_OnClickListener for CharacterPickerDialog
+pub impl @AndroidView.IsView_OnCreateContextMenuListener for CharacterPickerDialog
+pub impl @AndroidView.IsWindow_Callback for CharacterPickerDialog
+pub impl @AndroidWidget.IsAdapterView_OnItemClickListener for CharacterPickerDialog
+pub impl @JavaLang.IsObject for CharacterPickerDialog
+pub impl @JniRuntime.JavaObject for CharacterPickerDialog
+
+pub struct DateKeyListener(@JniRuntime.JObject)
+pub fn DateKeyListener::accepted_chars(Self) -> @JniRuntime.JCharArray
+pub fn DateKeyListener::as_base_key_listener(Self) -> BaseKeyListener
+pub fn DateKeyListener::as_date_key_listener(Self) -> Self
+pub fn DateKeyListener::as_input_filter(Self) -> @AndroidText.InputFilter
+pub fn DateKeyListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DateKeyListener::as_key_listener(Self) -> KeyListener
+pub fn DateKeyListener::as_meta_key_key_listener(Self) -> MetaKeyKeyListener
+pub fn DateKeyListener::as_number_key_listener(Self) -> NumberKeyListener
+pub fn DateKeyListener::as_object(Self) -> @JavaLang.Object
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] DateKeyListener::backspace(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T : @JniRuntime.JavaObject] DateKeyListener::cast(T) -> Self?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable] DateKeyListener::clear_meta_key_state(Self, T0, T1, Int32) -> Unit
+pub fn DateKeyListener::clear_meta_key_state_long_int(Self, Int64, Int32) -> Int64
+pub fn DateKeyListener::equal(Self, Self) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : @AndroidText.IsSpanned] DateKeyListener::filter(Self, T0, Int32, Int32, T3, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] DateKeyListener::forward_delete(Self, T0, T1, Int32, T3) -> Bool
+pub fn DateKeyListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DateKeyListener::get_characters() -> @JniRuntime.JCharArray?
+pub fn[T : @JavaUtil.IsLocale] DateKeyListener::get_instance(T?) -> Self
+pub fn DateKeyListener::hash(Self) -> Int32
+pub fn DateKeyListener::hash_combine(Self, Hasher) -> Unit
+pub fn DateKeyListener::input_type(Self) -> Int32
+pub fn DateKeyListener::instance() -> Self
+pub fn[T0 : @AndroidView.IsKeyEvent, T1 : @AndroidText.IsSpannable] DateKeyListener::lookup(Self, T0, T1) -> Int32
+pub fn DateKeyListener::new() -> Self
+pub fn[T : @JavaUtil.IsLocale] DateKeyListener::new_locale(T?) -> Self
+pub fn DateKeyListener::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] DateKeyListener::on_key_down(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T2 : @AndroidView.IsKeyEvent] DateKeyListener::on_key_other(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] DateKeyListener::on_key_up(Self, T0, T1, Int32, T3) -> Bool
+pub fn DateKeyListener::output(Self, &Logger) -> Unit
+pub fn DateKeyListener::static_class_name() -> Bytes?
+pub fn DateKeyListener::tap(Self, (Self) -> Unit) -> Self
+pub fn DateKeyListener::to_repr(Self) -> @debug.Repr
+pub fn DateKeyListener::to_string(Self) -> String
+pub impl Eq for DateKeyListener
+pub impl Hash for DateKeyListener
+pub impl Show for DateKeyListener
+pub impl @debug.Debug for DateKeyListener
+pub impl @AndroidText.IsInputFilter for DateKeyListener
+pub impl IsBaseKeyListener for DateKeyListener
+pub impl IsDateKeyListener for DateKeyListener
+pub impl IsKeyListener for DateKeyListener
+pub impl IsMetaKeyKeyListener for DateKeyListener
+pub impl IsNumberKeyListener for DateKeyListener
+pub impl @JavaLang.IsObject for DateKeyListener
+pub impl @JniRuntime.JavaObject for DateKeyListener
+
+pub struct DateTimeKeyListener(@JniRuntime.JObject)
+pub fn DateTimeKeyListener::accepted_chars(Self) -> @JniRuntime.JCharArray
+pub fn DateTimeKeyListener::as_base_key_listener(Self) -> BaseKeyListener
+pub fn DateTimeKeyListener::as_date_time_key_listener(Self) -> Self
+pub fn DateTimeKeyListener::as_input_filter(Self) -> @AndroidText.InputFilter
+pub fn DateTimeKeyListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DateTimeKeyListener::as_key_listener(Self) -> KeyListener
+pub fn DateTimeKeyListener::as_meta_key_key_listener(Self) -> MetaKeyKeyListener
+pub fn DateTimeKeyListener::as_number_key_listener(Self) -> NumberKeyListener
+pub fn DateTimeKeyListener::as_object(Self) -> @JavaLang.Object
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] DateTimeKeyListener::backspace(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T : @JniRuntime.JavaObject] DateTimeKeyListener::cast(T) -> Self?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable] DateTimeKeyListener::clear_meta_key_state(Self, T0, T1, Int32) -> Unit
+pub fn DateTimeKeyListener::clear_meta_key_state_long_int(Self, Int64, Int32) -> Int64
+pub fn DateTimeKeyListener::equal(Self, Self) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : @AndroidText.IsSpanned] DateTimeKeyListener::filter(Self, T0, Int32, Int32, T3, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] DateTimeKeyListener::forward_delete(Self, T0, T1, Int32, T3) -> Bool
+pub fn DateTimeKeyListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DateTimeKeyListener::get_characters() -> @JniRuntime.JCharArray?
+pub fn[T : @JavaUtil.IsLocale] DateTimeKeyListener::get_instance(T?) -> Self
+pub fn DateTimeKeyListener::hash(Self) -> Int32
+pub fn DateTimeKeyListener::hash_combine(Self, Hasher) -> Unit
+pub fn DateTimeKeyListener::input_type(Self) -> Int32
+pub fn DateTimeKeyListener::instance() -> Self
+pub fn[T0 : @AndroidView.IsKeyEvent, T1 : @AndroidText.IsSpannable] DateTimeKeyListener::lookup(Self, T0, T1) -> Int32
+pub fn DateTimeKeyListener::new() -> Self
+pub fn[T : @JavaUtil.IsLocale] DateTimeKeyListener::new_locale(T?) -> Self
+pub fn DateTimeKeyListener::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] DateTimeKeyListener::on_key_down(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T2 : @AndroidView.IsKeyEvent] DateTimeKeyListener::on_key_other(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] DateTimeKeyListener::on_key_up(Self, T0, T1, Int32, T3) -> Bool
+pub fn DateTimeKeyListener::output(Self, &Logger) -> Unit
+pub fn DateTimeKeyListener::static_class_name() -> Bytes?
+pub fn DateTimeKeyListener::tap(Self, (Self) -> Unit) -> Self
+pub fn DateTimeKeyListener::to_repr(Self) -> @debug.Repr
+pub fn DateTimeKeyListener::to_string(Self) -> String
+pub impl Eq for DateTimeKeyListener
+pub impl Hash for DateTimeKeyListener
+pub impl Show for DateTimeKeyListener
+pub impl @debug.Debug for DateTimeKeyListener
+pub impl @AndroidText.IsInputFilter for DateTimeKeyListener
+pub impl IsBaseKeyListener for DateTimeKeyListener
+pub impl IsDateTimeKeyListener for DateTimeKeyListener
+pub impl IsKeyListener for DateTimeKeyListener
+pub impl IsMetaKeyKeyListener for DateTimeKeyListener
+pub impl IsNumberKeyListener for DateTimeKeyListener
+pub impl @JavaLang.IsObject for DateTimeKeyListener
+pub impl @JniRuntime.JavaObject for DateTimeKeyListener
+
+pub struct DialerKeyListener(@JniRuntime.JObject)
+pub fn DialerKeyListener::accepted_chars(Self) -> @JniRuntime.JCharArray?
+pub fn DialerKeyListener::as_base_key_listener(Self) -> BaseKeyListener
+pub fn DialerKeyListener::as_dialer_key_listener(Self) -> Self
+pub fn DialerKeyListener::as_input_filter(Self) -> @AndroidText.InputFilter
+pub fn DialerKeyListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DialerKeyListener::as_key_listener(Self) -> KeyListener
+pub fn DialerKeyListener::as_meta_key_key_listener(Self) -> MetaKeyKeyListener
+pub fn DialerKeyListener::as_number_key_listener(Self) -> NumberKeyListener
+pub fn DialerKeyListener::as_object(Self) -> @JavaLang.Object
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] DialerKeyListener::backspace(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T : @JniRuntime.JavaObject] DialerKeyListener::cast(T) -> Self?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable] DialerKeyListener::clear_meta_key_state(Self, T0, T1, Int32) -> Unit
+pub fn DialerKeyListener::clear_meta_key_state_long_int(Self, Int64, Int32) -> Int64
+pub fn DialerKeyListener::equal(Self, Self) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : @AndroidText.IsSpanned] DialerKeyListener::filter(Self, T0, Int32, Int32, T3, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] DialerKeyListener::forward_delete(Self, T0, T1, Int32, T3) -> Bool
+pub fn DialerKeyListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DialerKeyListener::get_characters() -> @JniRuntime.JCharArray?
+pub fn DialerKeyListener::hash(Self) -> Int32
+pub fn DialerKeyListener::hash_combine(Self, Hasher) -> Unit
+pub fn DialerKeyListener::input_type(Self) -> Int32
+pub fn DialerKeyListener::instance() -> Self?
+pub fn[T0 : @AndroidView.IsKeyEvent, T1 : @AndroidText.IsSpannable] DialerKeyListener::lookup(Self, T0, T1) -> Int32
+pub fn DialerKeyListener::new() -> Self
+pub fn DialerKeyListener::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] DialerKeyListener::on_key_down(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T2 : @AndroidView.IsKeyEvent] DialerKeyListener::on_key_other(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] DialerKeyListener::on_key_up(Self, T0, T1, Int32, T3) -> Bool
+pub fn DialerKeyListener::output(Self, &Logger) -> Unit
+pub fn DialerKeyListener::static_class_name() -> Bytes?
+pub fn DialerKeyListener::tap(Self, (Self) -> Unit) -> Self
+pub fn DialerKeyListener::to_repr(Self) -> @debug.Repr
+pub fn DialerKeyListener::to_string(Self) -> String
+pub impl Eq for DialerKeyListener
+pub impl Hash for DialerKeyListener
+pub impl Show for DialerKeyListener
+pub impl @debug.Debug for DialerKeyListener
+pub impl @AndroidText.IsInputFilter for DialerKeyListener
+pub impl IsBaseKeyListener for DialerKeyListener
+pub impl IsDialerKeyListener for DialerKeyListener
+pub impl IsKeyListener for DialerKeyListener
+pub impl IsMetaKeyKeyListener for DialerKeyListener
+pub impl IsNumberKeyListener for DialerKeyListener
+pub impl @JavaLang.IsObject for DialerKeyListener
+pub impl @JniRuntime.JavaObject for DialerKeyListener
+
+pub struct DigitsKeyListener(@JniRuntime.JObject)
+pub fn DigitsKeyListener::accepted_chars(Self) -> @JniRuntime.JCharArray?
+pub fn DigitsKeyListener::as_base_key_listener(Self) -> BaseKeyListener
+pub fn DigitsKeyListener::as_digits_key_listener(Self) -> Self
+pub fn DigitsKeyListener::as_input_filter(Self) -> @AndroidText.InputFilter
+pub fn DigitsKeyListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DigitsKeyListener::as_key_listener(Self) -> KeyListener
+pub fn DigitsKeyListener::as_meta_key_key_listener(Self) -> MetaKeyKeyListener
+pub fn DigitsKeyListener::as_number_key_listener(Self) -> NumberKeyListener
+pub fn DigitsKeyListener::as_object(Self) -> @JavaLang.Object
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] DigitsKeyListener::backspace(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T : @JniRuntime.JavaObject] DigitsKeyListener::cast(T) -> Self?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable] DigitsKeyListener::clear_meta_key_state(Self, T0, T1, Int32) -> Unit
+pub fn DigitsKeyListener::clear_meta_key_state_long_int(Self, Int64, Int32) -> Int64
+pub fn DigitsKeyListener::equal(Self, Self) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : @AndroidText.IsSpanned] DigitsKeyListener::filter(Self, T0, Int32, Int32, T3, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] DigitsKeyListener::forward_delete(Self, T0, T1, Int32, T3) -> Bool
+pub fn DigitsKeyListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DigitsKeyListener::get_instance(String) -> Self
+pub fn DigitsKeyListener::get_instance_bool_bool(Bool, Bool) -> Self
+pub fn[T : @JavaUtil.IsLocale] DigitsKeyListener::get_instance_locale(T?) -> Self
+pub fn[T : @JavaUtil.IsLocale] DigitsKeyListener::get_instance_locale_bool_bool(T?, Bool, Bool) -> Self
+pub fn DigitsKeyListener::hash(Self) -> Int32
+pub fn DigitsKeyListener::hash_combine(Self, Hasher) -> Unit
+pub fn DigitsKeyListener::input_type(Self) -> Int32
+pub fn DigitsKeyListener::instance() -> Self
+pub fn[T0 : @AndroidView.IsKeyEvent, T1 : @AndroidText.IsSpannable] DigitsKeyListener::lookup(Self, T0, T1) -> Int32
+pub fn DigitsKeyListener::new() -> Self
+pub fn DigitsKeyListener::new_bool_bool(Bool, Bool) -> Self
+pub fn[T : @JavaUtil.IsLocale] DigitsKeyListener::new_locale(T?) -> Self
+pub fn[T : @JavaUtil.IsLocale] DigitsKeyListener::new_locale_bool_bool(T?, Bool, Bool) -> Self
+pub fn DigitsKeyListener::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] DigitsKeyListener::on_key_down(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T2 : @AndroidView.IsKeyEvent] DigitsKeyListener::on_key_other(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] DigitsKeyListener::on_key_up(Self, T0, T1, Int32, T3) -> Bool
+pub fn DigitsKeyListener::output(Self, &Logger) -> Unit
+pub fn DigitsKeyListener::static_class_name() -> Bytes?
+pub fn DigitsKeyListener::tap(Self, (Self) -> Unit) -> Self
+pub fn DigitsKeyListener::to_repr(Self) -> @debug.Repr
+pub fn DigitsKeyListener::to_string(Self) -> String
+pub impl Eq for DigitsKeyListener
+pub impl Hash for DigitsKeyListener
+pub impl Show for DigitsKeyListener
+pub impl @debug.Debug for DigitsKeyListener
+pub impl @AndroidText.IsInputFilter for DigitsKeyListener
+pub impl IsBaseKeyListener for DigitsKeyListener
+pub impl IsDigitsKeyListener for DigitsKeyListener
+pub impl IsKeyListener for DigitsKeyListener
+pub impl IsMetaKeyKeyListener for DigitsKeyListener
+pub impl IsNumberKeyListener for DigitsKeyListener
+pub impl @JavaLang.IsObject for DigitsKeyListener
+pub impl @JniRuntime.JavaObject for DigitsKeyListener
+
+pub struct HideReturnsTransformationMethod(@JniRuntime.JObject)
+pub fn HideReturnsTransformationMethod::as_hide_returns_transformation_method(Self) -> Self
+pub fn HideReturnsTransformationMethod::as_jobject(Self) -> @JniRuntime.JObject
+pub fn HideReturnsTransformationMethod::as_object(Self) -> @JavaLang.Object
+pub fn HideReturnsTransformationMethod::as_replacement_transformation_method(Self) -> ReplacementTransformationMethod
+pub fn HideReturnsTransformationMethod::as_transformation_method(Self) -> TransformationMethod
+pub fn[T : @JniRuntime.JavaObject] HideReturnsTransformationMethod::cast(T) -> Self?
+pub fn HideReturnsTransformationMethod::equal(Self, Self) -> Bool
+pub fn HideReturnsTransformationMethod::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidView.IsView] HideReturnsTransformationMethod::get_transformation(Self, T0, T1) -> @JavaLang.CharSequence?
+pub fn HideReturnsTransformationMethod::hash(Self) -> Int32
+pub fn HideReturnsTransformationMethod::hash_combine(Self, Hasher) -> Unit
+pub fn HideReturnsTransformationMethod::instance() -> Self?
+pub fn HideReturnsTransformationMethod::new() -> Self
+pub fn HideReturnsTransformationMethod::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @JavaLang.ToCharSequence, T4 : @AndroidGraphics.IsRect] HideReturnsTransformationMethod::on_focus_changed(Self, T0, T1, Bool, Int32, T4) -> Unit
+pub fn HideReturnsTransformationMethod::original(Self) -> @JniRuntime.JCharArray?
+pub fn HideReturnsTransformationMethod::output(Self, &Logger) -> Unit
+pub fn HideReturnsTransformationMethod::replacement(Self) -> @JniRuntime.JCharArray?
+pub fn HideReturnsTransformationMethod::static_class_name() -> Bytes?
+pub fn HideReturnsTransformationMethod::tap(Self, (Self) -> Unit) -> Self
+pub fn HideReturnsTransformationMethod::to_repr(Self) -> @debug.Repr
+pub fn HideReturnsTransformationMethod::to_string(Self) -> String
+pub impl Eq for HideReturnsTransformationMethod
+pub impl Hash for HideReturnsTransformationMethod
+pub impl Show for HideReturnsTransformationMethod
+pub impl @debug.Debug for HideReturnsTransformationMethod
+pub impl IsHideReturnsTransformationMethod for HideReturnsTransformationMethod
+pub impl IsReplacementTransformationMethod for HideReturnsTransformationMethod
+pub impl IsTransformationMethod for HideReturnsTransformationMethod
+pub impl @JavaLang.IsObject for HideReturnsTransformationMethod
+pub impl @JniRuntime.JavaObject for HideReturnsTransformationMethod
+
+pub struct KeyListener(@JniRuntime.JObject)
+pub fn KeyListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyListener::as_key_listener(Self) -> Self
+pub fn KeyListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] KeyListener::cast(T) -> Self?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable] KeyListener::clear_meta_key_state(Self, T0, T1, Int32) -> Unit
+pub fn KeyListener::equal(Self, Self) -> Bool
+pub fn KeyListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyListener::hash(Self) -> Int32
+pub fn KeyListener::hash_combine(Self, Hasher) -> Unit
+pub fn KeyListener::input_type(Self) -> Int32
+pub fn KeyListener::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] KeyListener::on_key_down(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T2 : @AndroidView.IsKeyEvent] KeyListener::on_key_other(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] KeyListener::on_key_up(Self, T0, T1, Int32, T3) -> Bool
+pub fn KeyListener::output(Self, &Logger) -> Unit
+pub fn KeyListener::static_class_name() -> Bytes?
+pub fn KeyListener::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyListener::to_repr(Self) -> @debug.Repr
+pub fn KeyListener::to_string(Self) -> String
+pub impl Eq for KeyListener
+pub impl Hash for KeyListener
+pub impl Show for KeyListener
+pub impl @debug.Debug for KeyListener
+pub impl IsKeyListener for KeyListener
+pub impl @JavaLang.IsObject for KeyListener
+pub impl @JniRuntime.JavaObject for KeyListener
+
+pub struct LinkMovementMethod(@JniRuntime.JObject)
+pub fn LinkMovementMethod::as_base_movement_method(Self) -> BaseMovementMethod
+pub fn LinkMovementMethod::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LinkMovementMethod::as_link_movement_method(Self) -> Self
+pub fn LinkMovementMethod::as_movement_method(Self) -> MovementMethod
+pub fn LinkMovementMethod::as_object(Self) -> @JavaLang.Object
+pub fn LinkMovementMethod::as_scrolling_movement_method(Self) -> ScrollingMovementMethod
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] LinkMovementMethod::bottom(Self, T0, T1) -> Bool
+pub fn LinkMovementMethod::can_select_arbitrarily(Self) -> Bool
+pub fn[T : @JniRuntime.JavaObject] LinkMovementMethod::cast(T) -> Self?
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] LinkMovementMethod::down(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] LinkMovementMethod::end(Self, T0, T1) -> Bool
+pub fn LinkMovementMethod::equal(Self, Self) -> Bool
+pub fn LinkMovementMethod::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidText.IsSpannable, T1 : @AndroidView.IsKeyEvent] LinkMovementMethod::get_movement_meta_state(Self, T0, T1) -> Int32
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T4 : @AndroidView.IsKeyEvent] LinkMovementMethod::handle_movement_key(Self, T0, T1, Int32, Int32, T4) -> Bool
+pub fn LinkMovementMethod::hash(Self) -> Int32
+pub fn LinkMovementMethod::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] LinkMovementMethod::home(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] LinkMovementMethod::initialize(Self, T0, T1) -> Unit
+pub fn LinkMovementMethod::instance() -> MovementMethod?
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] LinkMovementMethod::left(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] LinkMovementMethod::line_end(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] LinkMovementMethod::line_start(Self, T0, T1) -> Bool
+pub fn LinkMovementMethod::new() -> Self
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] LinkMovementMethod::next_paragraph(Self, T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn LinkMovementMethod::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsMotionEvent] LinkMovementMethod::on_generic_motion_event(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T3 : @AndroidView.IsKeyEvent] LinkMovementMethod::on_key_down(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsKeyEvent] LinkMovementMethod::on_key_other(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T3 : @AndroidView.IsKeyEvent] LinkMovementMethod::on_key_up(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] LinkMovementMethod::on_take_focus(Self, T0, T1, Int32) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsMotionEvent] LinkMovementMethod::on_touch_event(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsMotionEvent] LinkMovementMethod::on_trackball_event(Self, T0, T1, T2) -> Bool
+pub fn LinkMovementMethod::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] LinkMovementMethod::page_down(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] LinkMovementMethod::page_up(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] LinkMovementMethod::previous_paragraph(Self, T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] LinkMovementMethod::right(Self, T0, T1) -> Bool
+pub fn LinkMovementMethod::static_class_name() -> Bytes?
+pub fn LinkMovementMethod::tap(Self, (Self) -> Unit) -> Self
+pub fn LinkMovementMethod::to_repr(Self) -> @debug.Repr
+pub fn LinkMovementMethod::to_string(Self) -> String
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] LinkMovementMethod::top(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] LinkMovementMethod::up(Self, T0, T1) -> Bool
+pub impl Eq for LinkMovementMethod
+pub impl Hash for LinkMovementMethod
+pub impl Show for LinkMovementMethod
+pub impl @debug.Debug for LinkMovementMethod
+pub impl IsBaseMovementMethod for LinkMovementMethod
+pub impl IsLinkMovementMethod for LinkMovementMethod
+pub impl IsMovementMethod for LinkMovementMethod
+pub impl IsScrollingMovementMethod for LinkMovementMethod
+pub impl @JavaLang.IsObject for LinkMovementMethod
+pub impl @JniRuntime.JavaObject for LinkMovementMethod
+
+pub struct MetaKeyKeyListener(@JniRuntime.JObject)
+pub fn[T : @AndroidText.IsSpannable] MetaKeyKeyListener::adjust_meta_after_keypress(T) -> Unit
+pub fn MetaKeyKeyListener::adjust_meta_after_keypress_long(Int64) -> Int64
+pub fn MetaKeyKeyListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MetaKeyKeyListener::as_meta_key_key_listener(Self) -> Self
+pub fn MetaKeyKeyListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MetaKeyKeyListener::cast(T) -> Self?
+pub fn[T : @AndroidText.IsEditable] MetaKeyKeyListener::clear_meta_key_state(T, Int32) -> Unit
+pub fn MetaKeyKeyListener::clear_meta_key_state_long_int(Self, Int64, Int32) -> Int64
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable] MetaKeyKeyListener::clear_meta_key_state_view_editable_int(Self, T0, T1, Int32) -> Unit
+pub fn MetaKeyKeyListener::equal(Self, Self) -> Bool
+pub fn MetaKeyKeyListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaLang.ToCharSequence] MetaKeyKeyListener::get_meta_state(T) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] MetaKeyKeyListener::get_meta_state_int(T, Int32) -> Int32
+pub fn[T0 : @JavaLang.ToCharSequence, T2 : @AndroidView.IsKeyEvent] MetaKeyKeyListener::get_meta_state_int_key_event(T0, Int32, T2) -> Int32
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidView.IsKeyEvent] MetaKeyKeyListener::get_meta_state_key_event(T0, T1) -> Int32
+pub fn MetaKeyKeyListener::get_meta_state_long(Int64) -> Int32
+pub fn MetaKeyKeyListener::get_meta_state_long_int(Int64, Int32) -> Int32
+pub fn[T : @AndroidView.IsKeyEvent] MetaKeyKeyListener::handle_key_down(Int64, Int32, T) -> Int64
+pub fn[T : @AndroidView.IsKeyEvent] MetaKeyKeyListener::handle_key_up(Int64, Int32, T) -> Int64
+pub fn MetaKeyKeyListener::hash(Self) -> Int32
+pub fn MetaKeyKeyListener::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaLang.IsObject] MetaKeyKeyListener::is_meta_tracker(T0, T1) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaLang.IsObject] MetaKeyKeyListener::is_selecting_meta_tracker(T0, T1) -> Bool
+pub fn MetaKeyKeyListener::new() -> Self
+pub fn MetaKeyKeyListener::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] MetaKeyKeyListener::on_key_down(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] MetaKeyKeyListener::on_key_up(Self, T0, T1, Int32, T3) -> Bool
+pub fn MetaKeyKeyListener::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidText.IsSpannable] MetaKeyKeyListener::reset_locked_meta(T) -> Unit
+pub fn MetaKeyKeyListener::reset_locked_meta_long(Int64) -> Int64
+pub fn[T : @AndroidText.IsSpannable] MetaKeyKeyListener::reset_meta_state(T) -> Unit
+pub fn MetaKeyKeyListener::static_class_name() -> Bytes?
+pub fn MetaKeyKeyListener::tap(Self, (Self) -> Unit) -> Self
+pub fn MetaKeyKeyListener::to_repr(Self) -> @debug.Repr
+pub fn MetaKeyKeyListener::to_string(Self) -> String
+pub impl Eq for MetaKeyKeyListener
+pub impl Hash for MetaKeyKeyListener
+pub impl Show for MetaKeyKeyListener
+pub impl @debug.Debug for MetaKeyKeyListener
+pub impl IsMetaKeyKeyListener for MetaKeyKeyListener
+pub impl @JavaLang.IsObject for MetaKeyKeyListener
+pub impl @JniRuntime.JavaObject for MetaKeyKeyListener
+
+pub struct MovementMethod(@JniRuntime.JObject)
+pub fn MovementMethod::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MovementMethod::as_movement_method(Self) -> Self
+pub fn MovementMethod::as_object(Self) -> @JavaLang.Object
+pub fn MovementMethod::can_select_arbitrarily(Self) -> Bool
+pub fn[T : @JniRuntime.JavaObject] MovementMethod::cast(T) -> Self?
+pub fn MovementMethod::equal(Self, Self) -> Bool
+pub fn MovementMethod::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MovementMethod::hash(Self) -> Int32
+pub fn MovementMethod::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] MovementMethod::initialize(Self, T0, T1) -> Unit
+pub fn MovementMethod::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsMotionEvent] MovementMethod::on_generic_motion_event(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T3 : @AndroidView.IsKeyEvent] MovementMethod::on_key_down(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsKeyEvent] MovementMethod::on_key_other(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T3 : @AndroidView.IsKeyEvent] MovementMethod::on_key_up(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] MovementMethod::on_take_focus(Self, T0, T1, Int32) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsMotionEvent] MovementMethod::on_touch_event(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsMotionEvent] MovementMethod::on_trackball_event(Self, T0, T1, T2) -> Bool
+pub fn MovementMethod::output(Self, &Logger) -> Unit
+pub fn MovementMethod::static_class_name() -> Bytes?
+pub fn MovementMethod::tap(Self, (Self) -> Unit) -> Self
+pub fn MovementMethod::to_repr(Self) -> @debug.Repr
+pub fn MovementMethod::to_string(Self) -> String
+pub impl Eq for MovementMethod
+pub impl Hash for MovementMethod
+pub impl Show for MovementMethod
+pub impl @debug.Debug for MovementMethod
+pub impl IsMovementMethod for MovementMethod
+pub impl @JavaLang.IsObject for MovementMethod
+pub impl @JniRuntime.JavaObject for MovementMethod
+
+pub struct MultiTapKeyListener(@JniRuntime.JObject)
+pub fn MultiTapKeyListener::as_base_key_listener(Self) -> BaseKeyListener
+pub fn MultiTapKeyListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MultiTapKeyListener::as_key_listener(Self) -> KeyListener
+pub fn MultiTapKeyListener::as_meta_key_key_listener(Self) -> MetaKeyKeyListener
+pub fn MultiTapKeyListener::as_multi_tap_key_listener(Self) -> Self
+pub fn MultiTapKeyListener::as_no_copy_span(Self) -> @AndroidText.NoCopySpan
+pub fn MultiTapKeyListener::as_object(Self) -> @JavaLang.Object
+pub fn MultiTapKeyListener::as_span_watcher(Self) -> @AndroidText.SpanWatcher
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] MultiTapKeyListener::backspace(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T : @JniRuntime.JavaObject] MultiTapKeyListener::cast(T) -> Self?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable] MultiTapKeyListener::clear_meta_key_state(Self, T0, T1, Int32) -> Unit
+pub fn MultiTapKeyListener::clear_meta_key_state_long_int(Self, Int64, Int32) -> Int64
+pub fn MultiTapKeyListener::equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] MultiTapKeyListener::forward_delete(Self, T0, T1, Int32, T3) -> Bool
+pub fn MultiTapKeyListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsTextKeyListener_Capitalize] MultiTapKeyListener::get_instance(Bool, T) -> Self?
+pub fn MultiTapKeyListener::hash(Self) -> Int32
+pub fn MultiTapKeyListener::hash_combine(Self, Hasher) -> Unit
+pub fn MultiTapKeyListener::input_type(Self) -> Int32
+pub fn[T : IsTextKeyListener_Capitalize] MultiTapKeyListener::new(T, Bool) -> Self
+pub fn MultiTapKeyListener::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] MultiTapKeyListener::on_key_down(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T2 : @AndroidView.IsKeyEvent] MultiTapKeyListener::on_key_other(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] MultiTapKeyListener::on_key_up(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidText.IsSpannable, T1 : @JavaLang.IsObject] MultiTapKeyListener::on_span_added(Self, T0, T1, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidText.IsSpannable, T1 : @JavaLang.IsObject] MultiTapKeyListener::on_span_changed(Self, T0, T1, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidText.IsSpannable, T1 : @JavaLang.IsObject] MultiTapKeyListener::on_span_removed(Self, T0, T1, Int32, Int32) -> Unit
+pub fn MultiTapKeyListener::output(Self, &Logger) -> Unit
+pub fn MultiTapKeyListener::static_class_name() -> Bytes?
+pub fn MultiTapKeyListener::tap(Self, (Self) -> Unit) -> Self
+pub fn MultiTapKeyListener::to_repr(Self) -> @debug.Repr
+pub fn MultiTapKeyListener::to_string(Self) -> String
+pub impl Eq for MultiTapKeyListener
+pub impl Hash for MultiTapKeyListener
+pub impl Show for MultiTapKeyListener
+pub impl @debug.Debug for MultiTapKeyListener
+pub impl @AndroidText.IsNoCopySpan for MultiTapKeyListener
+pub impl @AndroidText.IsSpanWatcher for MultiTapKeyListener
+pub impl IsBaseKeyListener for MultiTapKeyListener
+pub impl IsKeyListener for MultiTapKeyListener
+pub impl IsMetaKeyKeyListener for MultiTapKeyListener
+pub impl IsMultiTapKeyListener for MultiTapKeyListener
+pub impl @JavaLang.IsObject for MultiTapKeyListener
+pub impl @JniRuntime.JavaObject for MultiTapKeyListener
+
+pub struct NumberKeyListener(@JniRuntime.JObject)
+pub fn NumberKeyListener::accepted_chars(Self) -> @JniRuntime.JCharArray
+pub fn NumberKeyListener::as_base_key_listener(Self) -> BaseKeyListener
+pub fn NumberKeyListener::as_input_filter(Self) -> @AndroidText.InputFilter
+pub fn NumberKeyListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NumberKeyListener::as_key_listener(Self) -> KeyListener
+pub fn NumberKeyListener::as_meta_key_key_listener(Self) -> MetaKeyKeyListener
+pub fn NumberKeyListener::as_number_key_listener(Self) -> Self
+pub fn NumberKeyListener::as_object(Self) -> @JavaLang.Object
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] NumberKeyListener::backspace(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T : @JniRuntime.JavaObject] NumberKeyListener::cast(T) -> Self?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable] NumberKeyListener::clear_meta_key_state(Self, T0, T1, Int32) -> Unit
+pub fn NumberKeyListener::clear_meta_key_state_long_int(Self, Int64, Int32) -> Int64
+pub fn NumberKeyListener::equal(Self, Self) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : @AndroidText.IsSpanned] NumberKeyListener::filter(Self, T0, Int32, Int32, T3, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] NumberKeyListener::forward_delete(Self, T0, T1, Int32, T3) -> Bool
+pub fn NumberKeyListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NumberKeyListener::hash(Self) -> Int32
+pub fn NumberKeyListener::hash_combine(Self, Hasher) -> Unit
+pub fn NumberKeyListener::input_type(Self) -> Int32
+pub fn[T0 : @AndroidView.IsKeyEvent, T1 : @AndroidText.IsSpannable] NumberKeyListener::lookup(Self, T0, T1) -> Int32
+pub fn NumberKeyListener::new() -> Self
+pub fn NumberKeyListener::not_equal(Self, Self) -> Bool
+pub fn NumberKeyListener::ok(@JniRuntime.JCharArray, UInt16) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] NumberKeyListener::on_key_down(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T2 : @AndroidView.IsKeyEvent] NumberKeyListener::on_key_other(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] NumberKeyListener::on_key_up(Self, T0, T1, Int32, T3) -> Bool
+pub fn NumberKeyListener::output(Self, &Logger) -> Unit
+pub fn NumberKeyListener::static_class_name() -> Bytes?
+pub fn NumberKeyListener::tap(Self, (Self) -> Unit) -> Self
+pub fn NumberKeyListener::to_repr(Self) -> @debug.Repr
+pub fn NumberKeyListener::to_string(Self) -> String
+pub impl Eq for NumberKeyListener
+pub impl Hash for NumberKeyListener
+pub impl Show for NumberKeyListener
+pub impl @debug.Debug for NumberKeyListener
+pub impl @AndroidText.IsInputFilter for NumberKeyListener
+pub impl IsBaseKeyListener for NumberKeyListener
+pub impl IsKeyListener for NumberKeyListener
+pub impl IsMetaKeyKeyListener for NumberKeyListener
+pub impl IsNumberKeyListener for NumberKeyListener
+pub impl @JavaLang.IsObject for NumberKeyListener
+pub impl @JniRuntime.JavaObject for NumberKeyListener
+
+pub struct PasswordTransformationMethod(@JniRuntime.JObject)
+pub fn[T : @AndroidText.IsEditable] PasswordTransformationMethod::after_text_changed(Self, T) -> Unit
+pub fn PasswordTransformationMethod::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PasswordTransformationMethod::as_no_copy_span(Self) -> @AndroidText.NoCopySpan
+pub fn PasswordTransformationMethod::as_object(Self) -> @JavaLang.Object
+pub fn PasswordTransformationMethod::as_password_transformation_method(Self) -> Self
+pub fn PasswordTransformationMethod::as_text_watcher(Self) -> @AndroidText.TextWatcher
+pub fn PasswordTransformationMethod::as_transformation_method(Self) -> TransformationMethod
+pub fn[T : @JavaLang.ToCharSequence] PasswordTransformationMethod::before_text_changed(Self, T, Int32, Int32, Int32) -> Unit
+pub fn[T : @JniRuntime.JavaObject] PasswordTransformationMethod::cast(T) -> Self?
+pub fn PasswordTransformationMethod::equal(Self, Self) -> Bool
+pub fn PasswordTransformationMethod::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidView.IsView] PasswordTransformationMethod::get_transformation(Self, T0, T1) -> @JavaLang.CharSequence?
+pub fn PasswordTransformationMethod::hash(Self) -> Int32
+pub fn PasswordTransformationMethod::hash_combine(Self, Hasher) -> Unit
+pub fn PasswordTransformationMethod::instance() -> Self?
+pub fn PasswordTransformationMethod::new() -> Self
+pub fn PasswordTransformationMethod::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @JavaLang.ToCharSequence, T4 : @AndroidGraphics.IsRect] PasswordTransformationMethod::on_focus_changed(Self, T0, T1, Bool, Int32, T4) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] PasswordTransformationMethod::on_text_changed(Self, T, Int32, Int32, Int32) -> Unit
+pub fn PasswordTransformationMethod::output(Self, &Logger) -> Unit
+pub fn PasswordTransformationMethod::static_class_name() -> Bytes?
+pub fn PasswordTransformationMethod::tap(Self, (Self) -> Unit) -> Self
+pub fn PasswordTransformationMethod::to_repr(Self) -> @debug.Repr
+pub fn PasswordTransformationMethod::to_string(Self) -> String
+pub impl Eq for PasswordTransformationMethod
+pub impl Hash for PasswordTransformationMethod
+pub impl Show for PasswordTransformationMethod
+pub impl @debug.Debug for PasswordTransformationMethod
+pub impl @AndroidText.IsNoCopySpan for PasswordTransformationMethod
+pub impl @AndroidText.IsTextWatcher for PasswordTransformationMethod
+pub impl IsPasswordTransformationMethod for PasswordTransformationMethod
+pub impl IsTransformationMethod for PasswordTransformationMethod
+pub impl @JavaLang.IsObject for PasswordTransformationMethod
+pub impl @JniRuntime.JavaObject for PasswordTransformationMethod
+
+pub struct QwertyKeyListener(@JniRuntime.JObject)
+pub fn QwertyKeyListener::as_base_key_listener(Self) -> BaseKeyListener
+pub fn QwertyKeyListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn QwertyKeyListener::as_key_listener(Self) -> KeyListener
+pub fn QwertyKeyListener::as_meta_key_key_listener(Self) -> MetaKeyKeyListener
+pub fn QwertyKeyListener::as_object(Self) -> @JavaLang.Object
+pub fn QwertyKeyListener::as_qwerty_key_listener(Self) -> Self
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] QwertyKeyListener::backspace(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T : @JniRuntime.JavaObject] QwertyKeyListener::cast(T) -> Self?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable] QwertyKeyListener::clear_meta_key_state(Self, T0, T1, Int32) -> Unit
+pub fn QwertyKeyListener::clear_meta_key_state_long_int(Self, Int64, Int32) -> Int64
+pub fn QwertyKeyListener::equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] QwertyKeyListener::forward_delete(Self, T0, T1, Int32, T3) -> Bool
+pub fn QwertyKeyListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsTextKeyListener_Capitalize] QwertyKeyListener::get_instance(Bool, T) -> Self?
+pub fn QwertyKeyListener::hash(Self) -> Int32
+pub fn QwertyKeyListener::hash_combine(Self, Hasher) -> Unit
+pub fn QwertyKeyListener::input_type(Self) -> Int32
+pub fn QwertyKeyListener::instance_for_full_keyboard() -> Self?
+pub fn[T : @AndroidText.IsSpannable] QwertyKeyListener::mark_as_replaced(T, Int32, Int32, String) -> Unit
+pub fn[T : IsTextKeyListener_Capitalize] QwertyKeyListener::new(T, Bool) -> Self
+pub fn QwertyKeyListener::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] QwertyKeyListener::on_key_down(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T2 : @AndroidView.IsKeyEvent] QwertyKeyListener::on_key_other(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] QwertyKeyListener::on_key_up(Self, T0, T1, Int32, T3) -> Bool
+pub fn QwertyKeyListener::output(Self, &Logger) -> Unit
+pub fn QwertyKeyListener::static_class_name() -> Bytes?
+pub fn QwertyKeyListener::tap(Self, (Self) -> Unit) -> Self
+pub fn QwertyKeyListener::to_repr(Self) -> @debug.Repr
+pub fn QwertyKeyListener::to_string(Self) -> String
+pub impl Eq for QwertyKeyListener
+pub impl Hash for QwertyKeyListener
+pub impl Show for QwertyKeyListener
+pub impl @debug.Debug for QwertyKeyListener
+pub impl IsBaseKeyListener for QwertyKeyListener
+pub impl IsKeyListener for QwertyKeyListener
+pub impl IsMetaKeyKeyListener for QwertyKeyListener
+pub impl IsQwertyKeyListener for QwertyKeyListener
+pub impl @JavaLang.IsObject for QwertyKeyListener
+pub impl @JniRuntime.JavaObject for QwertyKeyListener
+
+pub struct ReplacementTransformationMethod(@JniRuntime.JObject)
+pub fn ReplacementTransformationMethod::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ReplacementTransformationMethod::as_object(Self) -> @JavaLang.Object
+pub fn ReplacementTransformationMethod::as_replacement_transformation_method(Self) -> Self
+pub fn ReplacementTransformationMethod::as_transformation_method(Self) -> TransformationMethod
+pub fn[T : @JniRuntime.JavaObject] ReplacementTransformationMethod::cast(T) -> Self?
+pub fn ReplacementTransformationMethod::equal(Self, Self) -> Bool
+pub fn ReplacementTransformationMethod::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidView.IsView] ReplacementTransformationMethod::get_transformation(Self, T0, T1) -> @JavaLang.CharSequence?
+pub fn ReplacementTransformationMethod::hash(Self) -> Int32
+pub fn ReplacementTransformationMethod::hash_combine(Self, Hasher) -> Unit
+pub fn ReplacementTransformationMethod::new() -> Self
+pub fn ReplacementTransformationMethod::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @JavaLang.ToCharSequence, T4 : @AndroidGraphics.IsRect] ReplacementTransformationMethod::on_focus_changed(Self, T0, T1, Bool, Int32, T4) -> Unit
+pub fn ReplacementTransformationMethod::original(Self) -> @JniRuntime.JCharArray?
+pub fn ReplacementTransformationMethod::output(Self, &Logger) -> Unit
+pub fn ReplacementTransformationMethod::replacement(Self) -> @JniRuntime.JCharArray?
+pub fn ReplacementTransformationMethod::static_class_name() -> Bytes?
+pub fn ReplacementTransformationMethod::tap(Self, (Self) -> Unit) -> Self
+pub fn ReplacementTransformationMethod::to_repr(Self) -> @debug.Repr
+pub fn ReplacementTransformationMethod::to_string(Self) -> String
+pub impl Eq for ReplacementTransformationMethod
+pub impl Hash for ReplacementTransformationMethod
+pub impl Show for ReplacementTransformationMethod
+pub impl @debug.Debug for ReplacementTransformationMethod
+pub impl IsReplacementTransformationMethod for ReplacementTransformationMethod
+pub impl IsTransformationMethod for ReplacementTransformationMethod
+pub impl @JavaLang.IsObject for ReplacementTransformationMethod
+pub impl @JniRuntime.JavaObject for ReplacementTransformationMethod
+
+pub struct ScrollingMovementMethod(@JniRuntime.JObject)
+pub fn ScrollingMovementMethod::as_base_movement_method(Self) -> BaseMovementMethod
+pub fn ScrollingMovementMethod::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ScrollingMovementMethod::as_movement_method(Self) -> MovementMethod
+pub fn ScrollingMovementMethod::as_object(Self) -> @JavaLang.Object
+pub fn ScrollingMovementMethod::as_scrolling_movement_method(Self) -> Self
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ScrollingMovementMethod::bottom(Self, T0, T1) -> Bool
+pub fn ScrollingMovementMethod::can_select_arbitrarily(Self) -> Bool
+pub fn[T : @JniRuntime.JavaObject] ScrollingMovementMethod::cast(T) -> Self?
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ScrollingMovementMethod::down(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ScrollingMovementMethod::end(Self, T0, T1) -> Bool
+pub fn ScrollingMovementMethod::equal(Self, Self) -> Bool
+pub fn ScrollingMovementMethod::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidText.IsSpannable, T1 : @AndroidView.IsKeyEvent] ScrollingMovementMethod::get_movement_meta_state(Self, T0, T1) -> Int32
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T4 : @AndroidView.IsKeyEvent] ScrollingMovementMethod::handle_movement_key(Self, T0, T1, Int32, Int32, T4) -> Bool
+pub fn ScrollingMovementMethod::hash(Self) -> Int32
+pub fn ScrollingMovementMethod::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ScrollingMovementMethod::home(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ScrollingMovementMethod::initialize(Self, T0, T1) -> Unit
+pub fn ScrollingMovementMethod::instance() -> MovementMethod?
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ScrollingMovementMethod::left(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ScrollingMovementMethod::line_end(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ScrollingMovementMethod::line_start(Self, T0, T1) -> Bool
+pub fn ScrollingMovementMethod::new() -> Self
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ScrollingMovementMethod::next_paragraph(Self, T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn ScrollingMovementMethod::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsMotionEvent] ScrollingMovementMethod::on_generic_motion_event(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T3 : @AndroidView.IsKeyEvent] ScrollingMovementMethod::on_key_down(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsKeyEvent] ScrollingMovementMethod::on_key_other(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T3 : @AndroidView.IsKeyEvent] ScrollingMovementMethod::on_key_up(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ScrollingMovementMethod::on_take_focus(Self, T0, T1, Int32) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsMotionEvent] ScrollingMovementMethod::on_touch_event(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsMotionEvent] ScrollingMovementMethod::on_trackball_event(Self, T0, T1, T2) -> Bool
+pub fn ScrollingMovementMethod::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ScrollingMovementMethod::page_down(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ScrollingMovementMethod::page_up(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ScrollingMovementMethod::previous_paragraph(Self, T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ScrollingMovementMethod::right(Self, T0, T1) -> Bool
+pub fn ScrollingMovementMethod::static_class_name() -> Bytes?
+pub fn ScrollingMovementMethod::tap(Self, (Self) -> Unit) -> Self
+pub fn ScrollingMovementMethod::to_repr(Self) -> @debug.Repr
+pub fn ScrollingMovementMethod::to_string(Self) -> String
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ScrollingMovementMethod::top(Self, T0, T1) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] ScrollingMovementMethod::up(Self, T0, T1) -> Bool
+pub impl Eq for ScrollingMovementMethod
+pub impl Hash for ScrollingMovementMethod
+pub impl Show for ScrollingMovementMethod
+pub impl @debug.Debug for ScrollingMovementMethod
+pub impl IsBaseMovementMethod for ScrollingMovementMethod
+pub impl IsMovementMethod for ScrollingMovementMethod
+pub impl IsScrollingMovementMethod for ScrollingMovementMethod
+pub impl @JavaLang.IsObject for ScrollingMovementMethod
+pub impl @JniRuntime.JavaObject for ScrollingMovementMethod
+
+pub struct SingleLineTransformationMethod(@JniRuntime.JObject)
+pub fn SingleLineTransformationMethod::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SingleLineTransformationMethod::as_object(Self) -> @JavaLang.Object
+pub fn SingleLineTransformationMethod::as_replacement_transformation_method(Self) -> ReplacementTransformationMethod
+pub fn SingleLineTransformationMethod::as_single_line_transformation_method(Self) -> Self
+pub fn SingleLineTransformationMethod::as_transformation_method(Self) -> TransformationMethod
+pub fn[T : @JniRuntime.JavaObject] SingleLineTransformationMethod::cast(T) -> Self?
+pub fn SingleLineTransformationMethod::equal(Self, Self) -> Bool
+pub fn SingleLineTransformationMethod::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidView.IsView] SingleLineTransformationMethod::get_transformation(Self, T0, T1) -> @JavaLang.CharSequence?
+pub fn SingleLineTransformationMethod::hash(Self) -> Int32
+pub fn SingleLineTransformationMethod::hash_combine(Self, Hasher) -> Unit
+pub fn SingleLineTransformationMethod::instance() -> Self?
+pub fn SingleLineTransformationMethod::new() -> Self
+pub fn SingleLineTransformationMethod::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @JavaLang.ToCharSequence, T4 : @AndroidGraphics.IsRect] SingleLineTransformationMethod::on_focus_changed(Self, T0, T1, Bool, Int32, T4) -> Unit
+pub fn SingleLineTransformationMethod::original(Self) -> @JniRuntime.JCharArray?
+pub fn SingleLineTransformationMethod::output(Self, &Logger) -> Unit
+pub fn SingleLineTransformationMethod::replacement(Self) -> @JniRuntime.JCharArray?
+pub fn SingleLineTransformationMethod::static_class_name() -> Bytes?
+pub fn SingleLineTransformationMethod::tap(Self, (Self) -> Unit) -> Self
+pub fn SingleLineTransformationMethod::to_repr(Self) -> @debug.Repr
+pub fn SingleLineTransformationMethod::to_string(Self) -> String
+pub impl Eq for SingleLineTransformationMethod
+pub impl Hash for SingleLineTransformationMethod
+pub impl Show for SingleLineTransformationMethod
+pub impl @debug.Debug for SingleLineTransformationMethod
+pub impl IsReplacementTransformationMethod for SingleLineTransformationMethod
+pub impl IsSingleLineTransformationMethod for SingleLineTransformationMethod
+pub impl IsTransformationMethod for SingleLineTransformationMethod
+pub impl @JavaLang.IsObject for SingleLineTransformationMethod
+pub impl @JniRuntime.JavaObject for SingleLineTransformationMethod
+
+pub struct TextKeyListener(@JniRuntime.JObject)
+pub fn TextKeyListener::as_base_key_listener(Self) -> BaseKeyListener
+pub fn TextKeyListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextKeyListener::as_key_listener(Self) -> KeyListener
+pub fn TextKeyListener::as_meta_key_key_listener(Self) -> MetaKeyKeyListener
+pub fn TextKeyListener::as_no_copy_span(Self) -> @AndroidText.NoCopySpan
+pub fn TextKeyListener::as_object(Self) -> @JavaLang.Object
+pub fn TextKeyListener::as_span_watcher(Self) -> @AndroidText.SpanWatcher
+pub fn TextKeyListener::as_text_key_listener(Self) -> Self
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] TextKeyListener::backspace(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T : @JniRuntime.JavaObject] TextKeyListener::cast(T) -> Self?
+pub fn[T : @AndroidText.IsEditable] TextKeyListener::clear(T) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable] TextKeyListener::clear_meta_key_state(Self, T0, T1, Int32) -> Unit
+pub fn TextKeyListener::clear_meta_key_state_long_int(Self, Int64, Int32) -> Int64
+pub fn TextKeyListener::equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] TextKeyListener::forward_delete(Self, T0, T1, Int32, T3) -> Bool
+pub fn TextKeyListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsTextKeyListener_Capitalize] TextKeyListener::get_instance(Bool, T) -> Self?
+pub fn TextKeyListener::hash(Self) -> Int32
+pub fn TextKeyListener::hash_combine(Self, Hasher) -> Unit
+pub fn TextKeyListener::input_type(Self) -> Int32
+pub fn TextKeyListener::instance() -> Self?
+pub fn[T : IsTextKeyListener_Capitalize] TextKeyListener::new(T, Bool) -> Self
+pub fn TextKeyListener::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] TextKeyListener::on_key_down(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T2 : @AndroidView.IsKeyEvent] TextKeyListener::on_key_other(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] TextKeyListener::on_key_up(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidText.IsSpannable, T1 : @JavaLang.IsObject] TextKeyListener::on_span_added(Self, T0, T1, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidText.IsSpannable, T1 : @JavaLang.IsObject] TextKeyListener::on_span_changed(Self, T0, T1, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidText.IsSpannable, T1 : @JavaLang.IsObject] TextKeyListener::on_span_removed(Self, T0, T1, Int32, Int32) -> Unit
+pub fn TextKeyListener::output(Self, &Logger) -> Unit
+pub fn TextKeyListener::release(Self) -> Unit
+pub fn[T0 : IsTextKeyListener_Capitalize, T1 : @JavaLang.ToCharSequence] TextKeyListener::should_cap(T0, T1, Int32) -> Bool
+pub fn TextKeyListener::static_class_name() -> Bytes?
+pub fn TextKeyListener::tap(Self, (Self) -> Unit) -> Self
+pub fn TextKeyListener::to_repr(Self) -> @debug.Repr
+pub fn TextKeyListener::to_string(Self) -> String
+pub impl Eq for TextKeyListener
+pub impl Hash for TextKeyListener
+pub impl Show for TextKeyListener
+pub impl @debug.Debug for TextKeyListener
+pub impl @AndroidText.IsNoCopySpan for TextKeyListener
+pub impl @AndroidText.IsSpanWatcher for TextKeyListener
+pub impl IsBaseKeyListener for TextKeyListener
+pub impl IsKeyListener for TextKeyListener
+pub impl IsMetaKeyKeyListener for TextKeyListener
+pub impl IsTextKeyListener for TextKeyListener
+pub impl @JavaLang.IsObject for TextKeyListener
+pub impl @JniRuntime.JavaObject for TextKeyListener
+
+pub struct TextKeyListener_Capitalize(@JniRuntime.JObject)
+pub fn TextKeyListener_Capitalize::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn TextKeyListener_Capitalize::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn TextKeyListener_Capitalize::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextKeyListener_Capitalize::as_object(Self) -> @JavaLang.Object
+pub fn TextKeyListener_Capitalize::as_serializable(Self) -> @JavaIo.Serializable
+pub fn TextKeyListener_Capitalize::as_text_key_listener_capitalize(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextKeyListener_Capitalize::cast(T) -> Self?
+pub fn TextKeyListener_Capitalize::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsTextKeyListener_Capitalize] TextKeyListener_Capitalize::compare_to(Self, T) -> Int32
+pub fn TextKeyListener_Capitalize::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn TextKeyListener_Capitalize::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] TextKeyListener_Capitalize::equals(Self, T?) -> Bool
+pub fn TextKeyListener_Capitalize::finalize(Self) -> Unit
+pub fn TextKeyListener_Capitalize::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextKeyListener_Capitalize::get_characters() -> Self
+pub fn TextKeyListener_Capitalize::get_none() -> Self
+pub fn TextKeyListener_Capitalize::get_sentences() -> Self
+pub fn TextKeyListener_Capitalize::get_words() -> Self
+pub fn TextKeyListener_Capitalize::hash(Self) -> Int32
+pub fn TextKeyListener_Capitalize::hash_code(Self) -> Int32
+pub fn TextKeyListener_Capitalize::hash_combine(Self, Hasher) -> Unit
+pub fn TextKeyListener_Capitalize::name(Self) -> String
+pub fn TextKeyListener_Capitalize::not_equal(Self, Self) -> Bool
+pub fn TextKeyListener_Capitalize::ordinal(Self) -> Int32
+pub fn TextKeyListener_Capitalize::output(Self, &Logger) -> Unit
+pub fn TextKeyListener_Capitalize::static_class_name() -> Bytes?
+pub fn TextKeyListener_Capitalize::tap(Self, (Self) -> Unit) -> Self
+pub fn TextKeyListener_Capitalize::to_repr(Self) -> @debug.Repr
+pub fn TextKeyListener_Capitalize::to_string(Self) -> String
+pub fn TextKeyListener_Capitalize::to_string_(Self) -> String
+pub fn TextKeyListener_Capitalize::value_of(String) -> Self?
+pub fn TextKeyListener_Capitalize::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for TextKeyListener_Capitalize
+pub impl Hash for TextKeyListener_Capitalize
+pub impl Show for TextKeyListener_Capitalize
+pub impl @debug.Debug for TextKeyListener_Capitalize
+pub impl IsTextKeyListener_Capitalize for TextKeyListener_Capitalize
+pub impl @JavaIo.IsSerializable for TextKeyListener_Capitalize
+pub impl @JavaLang.IsComparable for TextKeyListener_Capitalize
+pub impl @JavaLang.IsEnum for TextKeyListener_Capitalize
+pub impl @JavaLang.IsObject for TextKeyListener_Capitalize
+pub impl @JniRuntime.JavaObject for TextKeyListener_Capitalize
+
+pub struct TimeKeyListener(@JniRuntime.JObject)
+pub fn TimeKeyListener::accepted_chars(Self) -> @JniRuntime.JCharArray
+pub fn TimeKeyListener::as_base_key_listener(Self) -> BaseKeyListener
+pub fn TimeKeyListener::as_input_filter(Self) -> @AndroidText.InputFilter
+pub fn TimeKeyListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeKeyListener::as_key_listener(Self) -> KeyListener
+pub fn TimeKeyListener::as_meta_key_key_listener(Self) -> MetaKeyKeyListener
+pub fn TimeKeyListener::as_number_key_listener(Self) -> NumberKeyListener
+pub fn TimeKeyListener::as_object(Self) -> @JavaLang.Object
+pub fn TimeKeyListener::as_time_key_listener(Self) -> Self
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] TimeKeyListener::backspace(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T : @JniRuntime.JavaObject] TimeKeyListener::cast(T) -> Self?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable] TimeKeyListener::clear_meta_key_state(Self, T0, T1, Int32) -> Unit
+pub fn TimeKeyListener::clear_meta_key_state_long_int(Self, Int64, Int32) -> Int64
+pub fn TimeKeyListener::equal(Self, Self) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : @AndroidText.IsSpanned] TimeKeyListener::filter(Self, T0, Int32, Int32, T3, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] TimeKeyListener::forward_delete(Self, T0, T1, Int32, T3) -> Bool
+pub fn TimeKeyListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimeKeyListener::get_characters() -> @JniRuntime.JCharArray?
+pub fn[T : @JavaUtil.IsLocale] TimeKeyListener::get_instance(T?) -> Self
+pub fn TimeKeyListener::hash(Self) -> Int32
+pub fn TimeKeyListener::hash_combine(Self, Hasher) -> Unit
+pub fn TimeKeyListener::input_type(Self) -> Int32
+pub fn TimeKeyListener::instance() -> Self
+pub fn[T0 : @AndroidView.IsKeyEvent, T1 : @AndroidText.IsSpannable] TimeKeyListener::lookup(Self, T0, T1) -> Int32
+pub fn TimeKeyListener::new() -> Self
+pub fn[T : @JavaUtil.IsLocale] TimeKeyListener::new_locale(T?) -> Self
+pub fn TimeKeyListener::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] TimeKeyListener::on_key_down(Self, T0, T1, Int32, T3) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T2 : @AndroidView.IsKeyEvent] TimeKeyListener::on_key_other(Self, T0, T1, T2) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] TimeKeyListener::on_key_up(Self, T0, T1, Int32, T3) -> Bool
+pub fn TimeKeyListener::output(Self, &Logger) -> Unit
+pub fn TimeKeyListener::static_class_name() -> Bytes?
+pub fn TimeKeyListener::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeKeyListener::to_repr(Self) -> @debug.Repr
+pub fn TimeKeyListener::to_string(Self) -> String
+pub impl Eq for TimeKeyListener
+pub impl Hash for TimeKeyListener
+pub impl Show for TimeKeyListener
+pub impl @debug.Debug for TimeKeyListener
+pub impl @AndroidText.IsInputFilter for TimeKeyListener
+pub impl IsBaseKeyListener for TimeKeyListener
+pub impl IsKeyListener for TimeKeyListener
+pub impl IsMetaKeyKeyListener for TimeKeyListener
+pub impl IsNumberKeyListener for TimeKeyListener
+pub impl IsTimeKeyListener for TimeKeyListener
+pub impl @JavaLang.IsObject for TimeKeyListener
+pub impl @JniRuntime.JavaObject for TimeKeyListener
+
+pub struct Touch(@JniRuntime.JObject)
+pub fn Touch::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Touch::as_object(Self) -> @JavaLang.Object
+pub fn Touch::as_touch(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Touch::cast(T) -> Self?
+pub fn Touch::equal(Self, Self) -> Bool
+pub fn Touch::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] Touch::get_initial_scroll_x(T0, T1) -> Int32
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] Touch::get_initial_scroll_y(T0, T1) -> Int32
+pub fn Touch::hash(Self) -> Int32
+pub fn Touch::hash_combine(Self, Hasher) -> Unit
+pub fn Touch::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsMotionEvent] Touch::on_touch_event(T0, T1, T2) -> Bool
+pub fn Touch::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsLayout] Touch::scroll_to(T0, T1, Int32, Int32) -> Unit
+pub fn Touch::static_class_name() -> Bytes?
+pub fn Touch::tap(Self, (Self) -> Unit) -> Self
+pub fn Touch::to_repr(Self) -> @debug.Repr
+pub fn Touch::to_string(Self) -> String
+pub impl Eq for Touch
+pub impl Hash for Touch
+pub impl Show for Touch
+pub impl @debug.Debug for Touch
+pub impl IsTouch for Touch
+pub impl @JavaLang.IsObject for Touch
+pub impl @JniRuntime.JavaObject for Touch
+
+pub struct TransformationMethod(@JniRuntime.JObject)
+pub fn TransformationMethod::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TransformationMethod::as_object(Self) -> @JavaLang.Object
+pub fn TransformationMethod::as_transformation_method(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TransformationMethod::cast(T) -> Self?
+pub fn TransformationMethod::equal(Self, Self) -> Bool
+pub fn TransformationMethod::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidView.IsView] TransformationMethod::get_transformation(Self, T0, T1) -> @JavaLang.CharSequence?
+pub fn TransformationMethod::hash(Self) -> Int32
+pub fn TransformationMethod::hash_combine(Self, Hasher) -> Unit
+pub fn TransformationMethod::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @JavaLang.ToCharSequence, T4 : @AndroidGraphics.IsRect] TransformationMethod::on_focus_changed(Self, T0, T1, Bool, Int32, T4) -> Unit
+pub fn TransformationMethod::output(Self, &Logger) -> Unit
+pub fn TransformationMethod::static_class_name() -> Bytes?
+pub fn TransformationMethod::tap(Self, (Self) -> Unit) -> Self
+pub fn TransformationMethod::to_repr(Self) -> @debug.Repr
+pub fn TransformationMethod::to_string(Self) -> String
+pub impl Eq for TransformationMethod
+pub impl Hash for TransformationMethod
+pub impl Show for TransformationMethod
+pub impl @debug.Debug for TransformationMethod
+pub impl IsTransformationMethod for TransformationMethod
+pub impl @JavaLang.IsObject for TransformationMethod
+pub impl @JniRuntime.JavaObject for TransformationMethod
+
+// Type aliases
+
+// Traits
+pub(open) trait IsArrowKeyMovementMethod {
+  fn as_arrow_key_movement_method(Self) -> ArrowKeyMovementMethod
+}
+
+pub(open) trait IsBaseKeyListener {
+  fn as_base_key_listener(Self) -> BaseKeyListener
+}
+
+pub(open) trait IsBaseMovementMethod {
+  fn as_base_movement_method(Self) -> BaseMovementMethod
+}
+
+pub(open) trait IsCharacterPickerDialog {
+  fn as_character_picker_dialog(Self) -> CharacterPickerDialog
+}
+
+pub(open) trait IsDateKeyListener {
+  fn as_date_key_listener(Self) -> DateKeyListener
+}
+
+pub(open) trait IsDateTimeKeyListener {
+  fn as_date_time_key_listener(Self) -> DateTimeKeyListener
+}
+
+pub(open) trait IsDialerKeyListener {
+  fn as_dialer_key_listener(Self) -> DialerKeyListener
+}
+
+pub(open) trait IsDigitsKeyListener {
+  fn as_digits_key_listener(Self) -> DigitsKeyListener
+}
+
+pub(open) trait IsHideReturnsTransformationMethod {
+  fn as_hide_returns_transformation_method(Self) -> HideReturnsTransformationMethod
+}
+
+pub(open) trait IsKeyListener {
+  fn as_key_listener(Self) -> KeyListener
+}
+
+pub(open) trait IsLinkMovementMethod {
+  fn as_link_movement_method(Self) -> LinkMovementMethod
+}
+
+pub(open) trait IsMetaKeyKeyListener {
+  fn as_meta_key_key_listener(Self) -> MetaKeyKeyListener
+}
+
+pub(open) trait IsMovementMethod {
+  fn as_movement_method(Self) -> MovementMethod
+}
+
+pub(open) trait IsMultiTapKeyListener {
+  fn as_multi_tap_key_listener(Self) -> MultiTapKeyListener
+}
+
+pub(open) trait IsNumberKeyListener {
+  fn as_number_key_listener(Self) -> NumberKeyListener
+}
+
+pub(open) trait IsPasswordTransformationMethod {
+  fn as_password_transformation_method(Self) -> PasswordTransformationMethod
+}
+
+pub(open) trait IsQwertyKeyListener {
+  fn as_qwerty_key_listener(Self) -> QwertyKeyListener
+}
+
+pub(open) trait IsReplacementTransformationMethod {
+  fn as_replacement_transformation_method(Self) -> ReplacementTransformationMethod
+}
+
+pub(open) trait IsScrollingMovementMethod {
+  fn as_scrolling_movement_method(Self) -> ScrollingMovementMethod
+}
+
+pub(open) trait IsSingleLineTransformationMethod {
+  fn as_single_line_transformation_method(Self) -> SingleLineTransformationMethod
+}
+
+pub(open) trait IsTextKeyListener {
+  fn as_text_key_listener(Self) -> TextKeyListener
+}
+
+pub(open) trait IsTextKeyListener_Capitalize {
+  fn as_text_key_listener_capitalize(Self) -> TextKeyListener_Capitalize
+}
+
+pub(open) trait IsTimeKeyListener {
+  fn as_time_key_listener(Self) -> TimeKeyListener
+}
+
+pub(open) trait IsTouch {
+  fn as_touch(Self) -> Touch
+}
+
+pub(open) trait IsTransformationMethod {
+  fn as_transformation_method(Self) -> TransformationMethod
+}

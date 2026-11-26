@@ -1,0 +1,89 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaUtilRegex"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MatchResult(@JniRuntime.JObject)
+pub fn MatchResult::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MatchResult::as_match_result(Self) -> Self
+pub fn MatchResult::equal(Self, Self) -> Bool
+pub fn MatchResult::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MatchResult::hash(Self) -> Int32
+pub fn MatchResult::hash_combine(Self, Hasher) -> Unit
+pub fn MatchResult::not_equal(Self, Self) -> Bool
+pub fn MatchResult::output(Self, &Logger) -> Unit
+pub fn MatchResult::static_class_name() -> Bytes?
+pub fn MatchResult::tap(Self, (Self) -> Unit) -> Self
+pub fn MatchResult::to_repr(Self) -> @debug.Repr
+pub fn MatchResult::to_string(Self) -> String
+pub impl Eq for MatchResult
+pub impl Hash for MatchResult
+pub impl Show for MatchResult
+pub impl @debug.Debug for MatchResult
+pub impl IsMatchResult for MatchResult
+pub impl @JniRuntime.JavaObject for MatchResult
+
+pub struct Matcher(@JniRuntime.JObject)
+pub fn Matcher::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Matcher::as_match_result(Self) -> MatchResult
+pub fn Matcher::as_matcher(Self) -> Self
+pub fn Matcher::equal(Self, Self) -> Bool
+pub fn Matcher::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Matcher::hash(Self) -> Int32
+pub fn Matcher::hash_combine(Self, Hasher) -> Unit
+pub fn Matcher::not_equal(Self, Self) -> Bool
+pub fn Matcher::output(Self, &Logger) -> Unit
+pub fn Matcher::static_class_name() -> Bytes?
+pub fn Matcher::tap(Self, (Self) -> Unit) -> Self
+pub fn Matcher::to_repr(Self) -> @debug.Repr
+pub fn Matcher::to_string(Self) -> String
+pub impl Eq for Matcher
+pub impl Hash for Matcher
+pub impl Show for Matcher
+pub impl @debug.Debug for Matcher
+pub impl IsMatchResult for Matcher
+pub impl IsMatcher for Matcher
+pub impl @JniRuntime.JavaObject for Matcher
+
+pub struct Pattern(@JniRuntime.JObject)
+pub fn Pattern::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Pattern::as_pattern(Self) -> Self
+pub fn Pattern::equal(Self, Self) -> Bool
+pub fn Pattern::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Pattern::hash(Self) -> Int32
+pub fn Pattern::hash_combine(Self, Hasher) -> Unit
+pub fn Pattern::not_equal(Self, Self) -> Bool
+pub fn Pattern::output(Self, &Logger) -> Unit
+pub fn Pattern::static_class_name() -> Bytes?
+pub fn Pattern::tap(Self, (Self) -> Unit) -> Self
+pub fn Pattern::to_repr(Self) -> @debug.Repr
+pub fn Pattern::to_string(Self) -> String
+pub impl Eq for Pattern
+pub impl Hash for Pattern
+pub impl Show for Pattern
+pub impl @debug.Debug for Pattern
+pub impl IsPattern for Pattern
+pub impl @JniRuntime.JavaObject for Pattern
+
+// Type aliases
+
+// Traits
+pub(open) trait IsMatchResult {
+  fn as_match_result(Self) -> MatchResult
+}
+
+pub(open) trait IsMatcher {
+  fn as_matcher(Self) -> Matcher
+}
+
+pub(open) trait IsPattern {
+  fn as_pattern(Self) -> Pattern
+}

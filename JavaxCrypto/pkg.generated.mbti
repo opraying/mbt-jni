@@ -1,0 +1,1093 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaxCrypto"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaNio",
+  "opraying/jni/JavaSecurity",
+  "opraying/jni/JavaSecurityCert",
+  "opraying/jni/JavaSecuritySpec",
+  "opraying/jni/JavaxSecurityAuth",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const Cipher_DECRYPT_MODE : Int32 = 2
+
+pub const Cipher_ENCRYPT_MODE : Int32 = 1
+
+pub const Cipher_PRIVATE_KEY : Int32 = 2
+
+pub const Cipher_PUBLIC_KEY : Int32 = 1
+
+pub const Cipher_SECRET_KEY : Int32 = 3
+
+pub const Cipher_UNWRAP_MODE : Int32 = 4
+
+pub const Cipher_WRAP_MODE : Int32 = 3
+
+pub const SecretKey_serialVersionUID : Int64 = -4795878709595146952
+
+pub fn aes_gcm_decrypt(Bytes, Bytes, Bytes, aad? : Bytes, tag_bits? : Int32) -> Bytes raise @JniRuntime.JniError
+
+pub fn aes_gcm_encrypt(Bytes, Bytes, Bytes, aad? : Bytes, tag_bits? : Int32) -> Bytes raise @JniRuntime.JniError
+
+pub fn hmac_sha1(Bytes, Bytes) -> Bytes raise @JniRuntime.JniError
+
+pub fn hmac_sha256(Bytes, Bytes) -> Bytes raise @JniRuntime.JniError
+
+pub fn hmac_sha384(Bytes, Bytes) -> Bytes raise @JniRuntime.JniError
+
+pub fn hmac_sha512(Bytes, Bytes) -> Bytes raise @JniRuntime.JniError
+
+pub fn pbkdf2_hmac_sha256(String, Bytes, Int32, Int32) -> Bytes raise @JniRuntime.JniError
+
+// Errors
+
+// Types and methods
+pub struct AEADBadTagException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] AEADBadTagException::add_suppressed(Self, T) -> Unit
+pub fn AEADBadTagException::as_aead_bad_tag_exception(Self) -> Self
+pub fn AEADBadTagException::as_bad_padding_exception(Self) -> BadPaddingException
+pub fn AEADBadTagException::as_exception(Self) -> @JavaLang.Exception
+pub fn AEADBadTagException::as_general_security_exception(Self) -> @JavaSecurity.GeneralSecurityException
+pub fn AEADBadTagException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AEADBadTagException::as_object(Self) -> @JavaLang.Object
+pub fn AEADBadTagException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn AEADBadTagException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] AEADBadTagException::cast(T) -> Self?
+pub fn AEADBadTagException::cause(Self) -> @JavaLang.Throwable?
+pub fn AEADBadTagException::equal(Self, Self) -> Bool
+pub fn AEADBadTagException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn AEADBadTagException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AEADBadTagException::hash(Self) -> Int32
+pub fn AEADBadTagException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] AEADBadTagException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn AEADBadTagException::localized_message(Self) -> String?
+pub fn AEADBadTagException::message(Self) -> String?
+pub fn AEADBadTagException::new() -> Self
+pub fn AEADBadTagException::new_string(String) -> Self
+pub fn AEADBadTagException::not_equal(Self, Self) -> Bool
+pub fn AEADBadTagException::output(Self, &Logger) -> Unit
+pub fn AEADBadTagException::print_stack_trace(Self) -> Unit
+pub fn AEADBadTagException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn AEADBadTagException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn AEADBadTagException::static_class_name() -> Bytes?
+pub fn AEADBadTagException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn AEADBadTagException::tap(Self, (Self) -> Unit) -> Self
+pub fn AEADBadTagException::to_repr(Self) -> @debug.Repr
+pub fn AEADBadTagException::to_string(Self) -> String
+pub fn AEADBadTagException::to_string_(Self) -> String
+pub impl Eq for AEADBadTagException
+pub impl Hash for AEADBadTagException
+pub impl Show for AEADBadTagException
+pub impl @debug.Debug for AEADBadTagException
+pub impl @JavaIo.IsSerializable for AEADBadTagException
+pub impl @JavaLang.IsException for AEADBadTagException
+pub impl @JavaLang.IsObject for AEADBadTagException
+pub impl @JavaLang.IsThrowable for AEADBadTagException
+pub impl @JavaSecurity.IsGeneralSecurityException for AEADBadTagException
+pub impl IsAEADBadTagException for AEADBadTagException
+pub impl IsBadPaddingException for AEADBadTagException
+pub impl @JniRuntime.JavaObject for AEADBadTagException
+
+pub struct BadPaddingException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] BadPaddingException::add_suppressed(Self, T) -> Unit
+pub fn BadPaddingException::as_bad_padding_exception(Self) -> Self
+pub fn BadPaddingException::as_exception(Self) -> @JavaLang.Exception
+pub fn BadPaddingException::as_general_security_exception(Self) -> @JavaSecurity.GeneralSecurityException
+pub fn BadPaddingException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BadPaddingException::as_object(Self) -> @JavaLang.Object
+pub fn BadPaddingException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn BadPaddingException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] BadPaddingException::cast(T) -> Self?
+pub fn BadPaddingException::cause(Self) -> @JavaLang.Throwable?
+pub fn BadPaddingException::equal(Self, Self) -> Bool
+pub fn BadPaddingException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn BadPaddingException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BadPaddingException::hash(Self) -> Int32
+pub fn BadPaddingException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] BadPaddingException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn BadPaddingException::localized_message(Self) -> String?
+pub fn BadPaddingException::message(Self) -> String?
+pub fn BadPaddingException::new() -> Self
+pub fn BadPaddingException::new_string(String) -> Self
+pub fn BadPaddingException::not_equal(Self, Self) -> Bool
+pub fn BadPaddingException::output(Self, &Logger) -> Unit
+pub fn BadPaddingException::print_stack_trace(Self) -> Unit
+pub fn BadPaddingException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn BadPaddingException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn BadPaddingException::static_class_name() -> Bytes?
+pub fn BadPaddingException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn BadPaddingException::tap(Self, (Self) -> Unit) -> Self
+pub fn BadPaddingException::to_repr(Self) -> @debug.Repr
+pub fn BadPaddingException::to_string(Self) -> String
+pub fn BadPaddingException::to_string_(Self) -> String
+pub impl Eq for BadPaddingException
+pub impl Hash for BadPaddingException
+pub impl Show for BadPaddingException
+pub impl @debug.Debug for BadPaddingException
+pub impl @JavaIo.IsSerializable for BadPaddingException
+pub impl @JavaLang.IsException for BadPaddingException
+pub impl @JavaLang.IsObject for BadPaddingException
+pub impl @JavaLang.IsThrowable for BadPaddingException
+pub impl @JavaSecurity.IsGeneralSecurityException for BadPaddingException
+pub impl IsBadPaddingException for BadPaddingException
+pub impl @JniRuntime.JavaObject for BadPaddingException
+
+pub struct Cipher(@JniRuntime.JObject)
+pub fn Cipher::algorithm(Self) -> String?
+pub fn Cipher::as_cipher(Self) -> Self
+pub fn Cipher::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Cipher::as_object(Self) -> @JavaLang.Object
+pub fn Cipher::block_size(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] Cipher::cast(T) -> Self?
+pub fn Cipher::do_final(Self) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn Cipher::do_final_array_byte(Self, @JniRuntime.JByteArray) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn Cipher::do_final_array_byte_int(Self, @JniRuntime.JByteArray, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn Cipher::do_final_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn Cipher::do_final_array_byte_int_int_array_byte(Self, @JniRuntime.JByteArray, Int32, Int32, @JniRuntime.JByteArray) -> Int32 raise @JniRuntime.JniError
+pub fn Cipher::do_final_array_byte_int_int_array_byte_int(Self, @JniRuntime.JByteArray, Int32, Int32, @JniRuntime.JByteArray, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @JavaNio.IsByteBuffer, T1 : @JavaNio.IsByteBuffer] Cipher::do_final_byte_buffer_byte_buffer(Self, T0, T1) -> Int32 raise @JniRuntime.JniError
+pub fn Cipher::equal(Self, Self) -> Bool
+pub fn Cipher::exemption_mechanism(Self) -> ExemptionMechanism?
+pub fn Cipher::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Cipher::get_instance(String) -> Self? raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsProvider] Cipher::get_instance_provider(String, T) -> Self? raise @JniRuntime.JniError
+pub fn Cipher::get_instance_string(String, String) -> Self? raise @JniRuntime.JniError
+pub fn Cipher::get_max_allowed_key_length(String) -> Int32 raise @JniRuntime.JniError
+pub fn Cipher::get_max_allowed_parameter_spec(String) -> @JavaSecuritySpec.AlgorithmParameterSpec? raise @JniRuntime.JniError
+pub fn Cipher::get_output_size(Self, Int32) -> Int32
+pub fn Cipher::hash(Self) -> Int32
+pub fn Cipher::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaSecurity.IsKey] Cipher::init(Self, Int32, T) -> Unit raise @JniRuntime.JniError
+pub fn[T1 : @JavaSecurity.IsKey, T2 : @JavaSecuritySpec.IsAlgorithmParameterSpec] Cipher::init_algorithm_parameter_spec(Self, Int32, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn[T1 : @JavaSecurity.IsKey, T2 : @JavaSecuritySpec.IsAlgorithmParameterSpec, T3 : @JavaSecurity.IsSecureRandom] Cipher::init_algorithm_parameter_spec_secure_random(Self, Int32, T1, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn[T1 : @JavaSecurity.IsKey, T2 : @JavaSecurity.IsAlgorithmParameters] Cipher::init_algorithm_parameters(Self, Int32, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn[T1 : @JavaSecurity.IsKey, T2 : @JavaSecurity.IsAlgorithmParameters, T3 : @JavaSecurity.IsSecureRandom] Cipher::init_algorithm_parameters_secure_random(Self, Int32, T1, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaSecurityCert.IsCertificate] Cipher::init_certificate(Self, Int32, T) -> Unit raise @JniRuntime.JniError
+pub fn[T1 : @JavaSecurityCert.IsCertificate, T2 : @JavaSecurity.IsSecureRandom] Cipher::init_certificate_secure_random(Self, Int32, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn[T1 : @JavaSecurity.IsKey, T2 : @JavaSecurity.IsSecureRandom] Cipher::init_secure_random(Self, Int32, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn Cipher::iv(Self) -> @JniRuntime.JByteArray?
+pub fn[T0 : IsCipherSpi, T1 : @JavaSecurity.IsProvider] Cipher::new(T0, T1, String) -> Self
+pub fn Cipher::not_equal(Self, Self) -> Bool
+pub fn Cipher::output(Self, &Logger) -> Unit
+pub fn Cipher::parameters(Self) -> @JavaSecurity.AlgorithmParameters?
+pub fn Cipher::provider(Self) -> @JavaSecurity.Provider?
+pub fn Cipher::static_class_name() -> Bytes?
+pub fn Cipher::tap(Self, (Self) -> Unit) -> Self
+pub fn Cipher::to_repr(Self) -> @debug.Repr
+pub fn Cipher::to_string(Self) -> String
+pub fn Cipher::unwrap(Self, @JniRuntime.JByteArray, String, Int32) -> @JavaSecurity.Key? raise @JniRuntime.JniError
+pub fn Cipher::update(Self, @JniRuntime.JByteArray) -> @JniRuntime.JByteArray?
+pub fn[T : @JavaNio.IsByteBuffer] Cipher::update_aad(Self, T) -> Unit
+pub fn Cipher::update_aad_array_byte(Self, @JniRuntime.JByteArray) -> Unit
+pub fn Cipher::update_aad_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Unit
+pub fn[T0 : @JavaNio.IsByteBuffer, T1 : @JavaNio.IsByteBuffer] Cipher::update_byte_buffer_byte_buffer(Self, T0, T1) -> Int32 raise @JniRuntime.JniError
+pub fn Cipher::update_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> @JniRuntime.JByteArray?
+pub fn Cipher::update_int_int_array_byte(Self, @JniRuntime.JByteArray, Int32, Int32, @JniRuntime.JByteArray) -> Int32 raise @JniRuntime.JniError
+pub fn Cipher::update_int_int_array_byte_int(Self, @JniRuntime.JByteArray, Int32, Int32, @JniRuntime.JByteArray, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsKey] Cipher::wrap(Self, T) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub impl Eq for Cipher
+pub impl Hash for Cipher
+pub impl Show for Cipher
+pub impl @debug.Debug for Cipher
+pub impl @JavaLang.IsObject for Cipher
+pub impl IsCipher for Cipher
+pub impl @JniRuntime.JavaObject for Cipher
+
+pub struct CipherInputStream(@JniRuntime.JObject)
+pub fn CipherInputStream::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn CipherInputStream::as_cipher_input_stream(Self) -> Self
+pub fn CipherInputStream::as_closeable(Self) -> @JavaIo.Closeable
+pub fn CipherInputStream::as_filter_input_stream(Self) -> @JavaIo.FilterInputStream
+pub fn CipherInputStream::as_input_stream(Self) -> @JavaIo.InputStream
+pub fn CipherInputStream::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CipherInputStream::as_object(Self) -> @JavaLang.Object
+pub fn CipherInputStream::available(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] CipherInputStream::cast(T) -> Self?
+pub fn CipherInputStream::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn CipherInputStream::equal(Self, Self) -> Bool
+pub fn CipherInputStream::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CipherInputStream::hash(Self) -> Int32
+pub fn CipherInputStream::hash_combine(Self, Hasher) -> Unit
+pub fn CipherInputStream::mark(Self, Int32) -> Unit
+pub fn CipherInputStream::mark_supported(Self) -> Bool
+pub fn[T : @JavaIo.IsInputStream] CipherInputStream::new(T) -> Self
+pub fn[T0 : @JavaIo.IsInputStream, T1 : IsCipher] CipherInputStream::new_cipher(T0, T1) -> Self
+pub fn CipherInputStream::not_equal(Self, Self) -> Bool
+pub fn CipherInputStream::output(Self, &Logger) -> Unit
+pub fn CipherInputStream::read(Self) -> Int32 raise @JniRuntime.JniError
+pub fn CipherInputStream::read_all_bytes(Self) -> @JniRuntime.JByteArray raise @JniRuntime.JniError
+pub fn CipherInputStream::read_array_byte(Self, @JniRuntime.JByteArray) -> Int32 raise @JniRuntime.JniError
+pub fn CipherInputStream::read_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn CipherInputStream::read_n_bytes(Self, Int32) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn CipherInputStream::read_n_bytes_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn CipherInputStream::reset(Self) -> Unit raise @JniRuntime.JniError
+pub fn CipherInputStream::skip(Self, Int64) -> Int64 raise @JniRuntime.JniError
+pub fn CipherInputStream::skip_n_bytes(Self, Int64) -> Unit raise @JniRuntime.JniError
+pub fn CipherInputStream::static_class_name() -> Bytes?
+pub fn CipherInputStream::tap(Self, (Self) -> Unit) -> Self
+pub fn CipherInputStream::to_repr(Self) -> @debug.Repr
+pub fn CipherInputStream::to_string(Self) -> String
+pub fn[T : @JavaIo.IsOutputStream] CipherInputStream::transfer_to(Self, T) -> Int64 raise @JniRuntime.JniError
+pub impl Eq for CipherInputStream
+pub impl Hash for CipherInputStream
+pub impl Show for CipherInputStream
+pub impl @debug.Debug for CipherInputStream
+pub impl @JavaIo.IsCloseable for CipherInputStream
+pub impl @JavaIo.IsFilterInputStream for CipherInputStream
+pub impl @JavaIo.IsInputStream for CipherInputStream
+pub impl @JavaLang.IsAutoCloseable for CipherInputStream
+pub impl @JavaLang.IsObject for CipherInputStream
+pub impl IsCipherInputStream for CipherInputStream
+pub impl @JniRuntime.JavaObject for CipherInputStream
+
+pub struct CipherOutputStream(@JniRuntime.JObject)
+pub fn CipherOutputStream::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn CipherOutputStream::as_cipher_output_stream(Self) -> Self
+pub fn CipherOutputStream::as_closeable(Self) -> @JavaIo.Closeable
+pub fn CipherOutputStream::as_filter_output_stream(Self) -> @JavaIo.FilterOutputStream
+pub fn CipherOutputStream::as_flushable(Self) -> @JavaIo.Flushable
+pub fn CipherOutputStream::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CipherOutputStream::as_object(Self) -> @JavaLang.Object
+pub fn CipherOutputStream::as_output_stream(Self) -> @JavaIo.OutputStream
+pub fn[T : @JniRuntime.JavaObject] CipherOutputStream::cast(T) -> Self?
+pub fn CipherOutputStream::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn CipherOutputStream::equal(Self, Self) -> Bool
+pub fn CipherOutputStream::flush(Self) -> Unit raise @JniRuntime.JniError
+pub fn CipherOutputStream::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CipherOutputStream::hash(Self) -> Int32
+pub fn CipherOutputStream::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaIo.IsOutputStream] CipherOutputStream::new(T) -> Self
+pub fn[T0 : @JavaIo.IsOutputStream, T1 : IsCipher] CipherOutputStream::new_cipher(T0, T1) -> Self
+pub fn CipherOutputStream::not_equal(Self, Self) -> Bool
+pub fn CipherOutputStream::output(Self, &Logger) -> Unit
+pub fn CipherOutputStream::static_class_name() -> Bytes?
+pub fn CipherOutputStream::tap(Self, (Self) -> Unit) -> Self
+pub fn CipherOutputStream::to_repr(Self) -> @debug.Repr
+pub fn CipherOutputStream::to_string(Self) -> String
+pub fn CipherOutputStream::write(Self, @JniRuntime.JByteArray) -> Unit raise @JniRuntime.JniError
+pub fn CipherOutputStream::write_int(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn CipherOutputStream::write_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub impl Eq for CipherOutputStream
+pub impl Hash for CipherOutputStream
+pub impl Show for CipherOutputStream
+pub impl @debug.Debug for CipherOutputStream
+pub impl @JavaIo.IsCloseable for CipherOutputStream
+pub impl @JavaIo.IsFilterOutputStream for CipherOutputStream
+pub impl @JavaIo.IsFlushable for CipherOutputStream
+pub impl @JavaIo.IsOutputStream for CipherOutputStream
+pub impl @JavaLang.IsAutoCloseable for CipherOutputStream
+pub impl @JavaLang.IsObject for CipherOutputStream
+pub impl IsCipherOutputStream for CipherOutputStream
+pub impl @JniRuntime.JavaObject for CipherOutputStream
+
+pub struct CipherSpi(@JniRuntime.JObject)
+pub fn CipherSpi::as_cipher_spi(Self) -> Self
+pub fn CipherSpi::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CipherSpi::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CipherSpi::cast(T) -> Self?
+pub fn[T0 : @JavaNio.IsByteBuffer, T1 : @JavaNio.IsByteBuffer] CipherSpi::engine_do_final(Self, T0, T1) -> Int32 raise @JniRuntime.JniError
+pub fn CipherSpi::engine_do_final_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn CipherSpi::engine_do_final_array_byte_int_int_array_byte_int(Self, @JniRuntime.JByteArray, Int32, Int32, @JniRuntime.JByteArray, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn CipherSpi::engine_get_block_size(Self) -> Int32
+pub fn CipherSpi::engine_get_iv(Self) -> @JniRuntime.JByteArray?
+pub fn[T : @JavaSecurity.IsKey] CipherSpi::engine_get_key_size(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn CipherSpi::engine_get_output_size(Self, Int32) -> Int32
+pub fn CipherSpi::engine_get_parameters(Self) -> @JavaSecurity.AlgorithmParameters?
+pub fn[T1 : @JavaSecurity.IsKey, T2 : @JavaSecurity.IsSecureRandom] CipherSpi::engine_init(Self, Int32, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn[T1 : @JavaSecurity.IsKey, T2 : @JavaSecuritySpec.IsAlgorithmParameterSpec, T3 : @JavaSecurity.IsSecureRandom] CipherSpi::engine_init_algorithm_parameter_spec_secure_random(Self, Int32, T1, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn[T1 : @JavaSecurity.IsKey, T2 : @JavaSecurity.IsAlgorithmParameters, T3 : @JavaSecurity.IsSecureRandom] CipherSpi::engine_init_algorithm_parameters_secure_random(Self, Int32, T1, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn CipherSpi::engine_set_mode(Self, String) -> Unit raise @JniRuntime.JniError
+pub fn CipherSpi::engine_set_padding(Self, String) -> Unit raise @JniRuntime.JniError
+pub fn CipherSpi::engine_unwrap(Self, @JniRuntime.JByteArray, String, Int32) -> @JavaSecurity.Key? raise @JniRuntime.JniError
+pub fn[T0 : @JavaNio.IsByteBuffer, T1 : @JavaNio.IsByteBuffer] CipherSpi::engine_update(Self, T0, T1) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @JavaNio.IsByteBuffer] CipherSpi::engine_update_aad(Self, T) -> Unit
+pub fn CipherSpi::engine_update_aad_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Unit
+pub fn CipherSpi::engine_update_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> @JniRuntime.JByteArray?
+pub fn CipherSpi::engine_update_array_byte_int_int_array_byte_int(Self, @JniRuntime.JByteArray, Int32, Int32, @JniRuntime.JByteArray, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsKey] CipherSpi::engine_wrap(Self, T) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn CipherSpi::equal(Self, Self) -> Bool
+pub fn CipherSpi::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CipherSpi::hash(Self) -> Int32
+pub fn CipherSpi::hash_combine(Self, Hasher) -> Unit
+pub fn CipherSpi::new() -> Self
+pub fn CipherSpi::not_equal(Self, Self) -> Bool
+pub fn CipherSpi::output(Self, &Logger) -> Unit
+pub fn CipherSpi::static_class_name() -> Bytes?
+pub fn CipherSpi::tap(Self, (Self) -> Unit) -> Self
+pub fn CipherSpi::to_repr(Self) -> @debug.Repr
+pub fn CipherSpi::to_string(Self) -> String
+pub impl Eq for CipherSpi
+pub impl Hash for CipherSpi
+pub impl Show for CipherSpi
+pub impl @debug.Debug for CipherSpi
+pub impl @JavaLang.IsObject for CipherSpi
+pub impl IsCipherSpi for CipherSpi
+pub impl @JniRuntime.JavaObject for CipherSpi
+
+pub struct EncryptedPrivateKeyInfo(@JniRuntime.JObject)
+pub fn EncryptedPrivateKeyInfo::alg_name(Self) -> String?
+pub fn EncryptedPrivateKeyInfo::alg_parameters(Self) -> @JavaSecurity.AlgorithmParameters?
+pub fn EncryptedPrivateKeyInfo::as_encrypted_private_key_info(Self) -> Self
+pub fn EncryptedPrivateKeyInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EncryptedPrivateKeyInfo::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] EncryptedPrivateKeyInfo::cast(T) -> Self?
+pub fn EncryptedPrivateKeyInfo::encoded(Self) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn EncryptedPrivateKeyInfo::encrypted_data(Self) -> @JniRuntime.JByteArray?
+pub fn EncryptedPrivateKeyInfo::equal(Self, Self) -> Bool
+pub fn EncryptedPrivateKeyInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaSecurity.IsKey] EncryptedPrivateKeyInfo::get_key_spec(Self, T) -> @JavaSecuritySpec.PKCS8EncodedKeySpec? raise @JniRuntime.JniError
+pub fn[T : IsCipher] EncryptedPrivateKeyInfo::get_key_spec_cipher(Self, T) -> @JavaSecuritySpec.PKCS8EncodedKeySpec? raise @JniRuntime.JniError
+pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecurity.IsProvider] EncryptedPrivateKeyInfo::get_key_spec_provider(Self, T0, T1) -> @JavaSecuritySpec.PKCS8EncodedKeySpec? raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsKey] EncryptedPrivateKeyInfo::get_key_spec_string(Self, T, String) -> @JavaSecuritySpec.PKCS8EncodedKeySpec? raise @JniRuntime.JniError
+pub fn EncryptedPrivateKeyInfo::hash(Self) -> Int32
+pub fn EncryptedPrivateKeyInfo::hash_combine(Self, Hasher) -> Unit
+pub fn EncryptedPrivateKeyInfo::new(@JniRuntime.JByteArray) -> Self raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsAlgorithmParameters] EncryptedPrivateKeyInfo::new_algorithm_parameters_array_byte(T, @JniRuntime.JByteArray) -> Self raise @JniRuntime.JniError
+pub fn EncryptedPrivateKeyInfo::new_string_array_byte(String, @JniRuntime.JByteArray) -> Self raise @JniRuntime.JniError
+pub fn EncryptedPrivateKeyInfo::not_equal(Self, Self) -> Bool
+pub fn EncryptedPrivateKeyInfo::output(Self, &Logger) -> Unit
+pub fn EncryptedPrivateKeyInfo::static_class_name() -> Bytes?
+pub fn EncryptedPrivateKeyInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn EncryptedPrivateKeyInfo::to_repr(Self) -> @debug.Repr
+pub fn EncryptedPrivateKeyInfo::to_string(Self) -> String
+pub impl Eq for EncryptedPrivateKeyInfo
+pub impl Hash for EncryptedPrivateKeyInfo
+pub impl Show for EncryptedPrivateKeyInfo
+pub impl @debug.Debug for EncryptedPrivateKeyInfo
+pub impl @JavaLang.IsObject for EncryptedPrivateKeyInfo
+pub impl IsEncryptedPrivateKeyInfo for EncryptedPrivateKeyInfo
+pub impl @JniRuntime.JavaObject for EncryptedPrivateKeyInfo
+
+pub struct ExemptionMechanism(@JniRuntime.JObject)
+pub fn ExemptionMechanism::as_exemption_mechanism(Self) -> Self
+pub fn ExemptionMechanism::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExemptionMechanism::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ExemptionMechanism::cast(T) -> Self?
+pub fn ExemptionMechanism::equal(Self, Self) -> Bool
+pub fn ExemptionMechanism::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExemptionMechanism::gen_exemption_blob(Self) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn ExemptionMechanism::gen_exemption_blob_array_byte(Self, @JniRuntime.JByteArray) -> Int32 raise @JniRuntime.JniError
+pub fn ExemptionMechanism::gen_exemption_blob_array_byte_int(Self, @JniRuntime.JByteArray, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn ExemptionMechanism::get_instance(String) -> Self? raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsProvider] ExemptionMechanism::get_instance_provider(String, T) -> Self? raise @JniRuntime.JniError
+pub fn ExemptionMechanism::get_instance_string(String, String) -> Self? raise @JniRuntime.JniError
+pub fn ExemptionMechanism::get_output_size(Self, Int32) -> Int32
+pub fn ExemptionMechanism::hash(Self) -> Int32
+pub fn ExemptionMechanism::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaSecurity.IsKey] ExemptionMechanism::init(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecuritySpec.IsAlgorithmParameterSpec] ExemptionMechanism::init_algorithm_parameter_spec(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecurity.IsAlgorithmParameters] ExemptionMechanism::init_algorithm_parameters(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsKey] ExemptionMechanism::is_crypto_allowed(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn ExemptionMechanism::name(Self) -> String?
+pub fn[T0 : IsExemptionMechanismSpi, T1 : @JavaSecurity.IsProvider] ExemptionMechanism::new(T0, T1, String) -> Self
+pub fn ExemptionMechanism::not_equal(Self, Self) -> Bool
+pub fn ExemptionMechanism::output(Self, &Logger) -> Unit
+pub fn ExemptionMechanism::provider(Self) -> @JavaSecurity.Provider?
+pub fn ExemptionMechanism::static_class_name() -> Bytes?
+pub fn ExemptionMechanism::tap(Self, (Self) -> Unit) -> Self
+pub fn ExemptionMechanism::to_repr(Self) -> @debug.Repr
+pub fn ExemptionMechanism::to_string(Self) -> String
+pub impl Eq for ExemptionMechanism
+pub impl Hash for ExemptionMechanism
+pub impl Show for ExemptionMechanism
+pub impl @debug.Debug for ExemptionMechanism
+pub impl @JavaLang.IsObject for ExemptionMechanism
+pub impl IsExemptionMechanism for ExemptionMechanism
+pub impl @JniRuntime.JavaObject for ExemptionMechanism
+
+pub struct ExemptionMechanismException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] ExemptionMechanismException::add_suppressed(Self, T) -> Unit
+pub fn ExemptionMechanismException::as_exception(Self) -> @JavaLang.Exception
+pub fn ExemptionMechanismException::as_exemption_mechanism_exception(Self) -> Self
+pub fn ExemptionMechanismException::as_general_security_exception(Self) -> @JavaSecurity.GeneralSecurityException
+pub fn ExemptionMechanismException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExemptionMechanismException::as_object(Self) -> @JavaLang.Object
+pub fn ExemptionMechanismException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn ExemptionMechanismException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] ExemptionMechanismException::cast(T) -> Self?
+pub fn ExemptionMechanismException::cause(Self) -> @JavaLang.Throwable?
+pub fn ExemptionMechanismException::equal(Self, Self) -> Bool
+pub fn ExemptionMechanismException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn ExemptionMechanismException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExemptionMechanismException::hash(Self) -> Int32
+pub fn ExemptionMechanismException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] ExemptionMechanismException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn ExemptionMechanismException::localized_message(Self) -> String?
+pub fn ExemptionMechanismException::message(Self) -> String?
+pub fn ExemptionMechanismException::new() -> Self
+pub fn ExemptionMechanismException::new_string(String) -> Self
+pub fn ExemptionMechanismException::not_equal(Self, Self) -> Bool
+pub fn ExemptionMechanismException::output(Self, &Logger) -> Unit
+pub fn ExemptionMechanismException::print_stack_trace(Self) -> Unit
+pub fn ExemptionMechanismException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn ExemptionMechanismException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn ExemptionMechanismException::static_class_name() -> Bytes?
+pub fn ExemptionMechanismException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn ExemptionMechanismException::tap(Self, (Self) -> Unit) -> Self
+pub fn ExemptionMechanismException::to_repr(Self) -> @debug.Repr
+pub fn ExemptionMechanismException::to_string(Self) -> String
+pub fn ExemptionMechanismException::to_string_(Self) -> String
+pub impl Eq for ExemptionMechanismException
+pub impl Hash for ExemptionMechanismException
+pub impl Show for ExemptionMechanismException
+pub impl @debug.Debug for ExemptionMechanismException
+pub impl @JavaIo.IsSerializable for ExemptionMechanismException
+pub impl @JavaLang.IsException for ExemptionMechanismException
+pub impl @JavaLang.IsObject for ExemptionMechanismException
+pub impl @JavaLang.IsThrowable for ExemptionMechanismException
+pub impl @JavaSecurity.IsGeneralSecurityException for ExemptionMechanismException
+pub impl IsExemptionMechanismException for ExemptionMechanismException
+pub impl @JniRuntime.JavaObject for ExemptionMechanismException
+
+pub struct ExemptionMechanismSpi(@JniRuntime.JObject)
+pub fn ExemptionMechanismSpi::as_exemption_mechanism_spi(Self) -> Self
+pub fn ExemptionMechanismSpi::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExemptionMechanismSpi::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ExemptionMechanismSpi::cast(T) -> Self?
+pub fn ExemptionMechanismSpi::engine_gen_exemption_blob(Self) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn ExemptionMechanismSpi::engine_gen_exemption_blob_array_byte_int(Self, @JniRuntime.JByteArray, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn ExemptionMechanismSpi::engine_get_output_size(Self, Int32) -> Int32
+pub fn[T : @JavaSecurity.IsKey] ExemptionMechanismSpi::engine_init(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecuritySpec.IsAlgorithmParameterSpec] ExemptionMechanismSpi::engine_init_algorithm_parameter_spec(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecurity.IsAlgorithmParameters] ExemptionMechanismSpi::engine_init_algorithm_parameters(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn ExemptionMechanismSpi::equal(Self, Self) -> Bool
+pub fn ExemptionMechanismSpi::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExemptionMechanismSpi::hash(Self) -> Int32
+pub fn ExemptionMechanismSpi::hash_combine(Self, Hasher) -> Unit
+pub fn ExemptionMechanismSpi::new() -> Self
+pub fn ExemptionMechanismSpi::not_equal(Self, Self) -> Bool
+pub fn ExemptionMechanismSpi::output(Self, &Logger) -> Unit
+pub fn ExemptionMechanismSpi::static_class_name() -> Bytes?
+pub fn ExemptionMechanismSpi::tap(Self, (Self) -> Unit) -> Self
+pub fn ExemptionMechanismSpi::to_repr(Self) -> @debug.Repr
+pub fn ExemptionMechanismSpi::to_string(Self) -> String
+pub impl Eq for ExemptionMechanismSpi
+pub impl Hash for ExemptionMechanismSpi
+pub impl Show for ExemptionMechanismSpi
+pub impl @debug.Debug for ExemptionMechanismSpi
+pub impl @JavaLang.IsObject for ExemptionMechanismSpi
+pub impl IsExemptionMechanismSpi for ExemptionMechanismSpi
+pub impl @JniRuntime.JavaObject for ExemptionMechanismSpi
+
+pub struct IllegalBlockSizeException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] IllegalBlockSizeException::add_suppressed(Self, T) -> Unit
+pub fn IllegalBlockSizeException::as_exception(Self) -> @JavaLang.Exception
+pub fn IllegalBlockSizeException::as_general_security_exception(Self) -> @JavaSecurity.GeneralSecurityException
+pub fn IllegalBlockSizeException::as_illegal_block_size_exception(Self) -> Self
+pub fn IllegalBlockSizeException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IllegalBlockSizeException::as_object(Self) -> @JavaLang.Object
+pub fn IllegalBlockSizeException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn IllegalBlockSizeException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] IllegalBlockSizeException::cast(T) -> Self?
+pub fn IllegalBlockSizeException::cause(Self) -> @JavaLang.Throwable?
+pub fn IllegalBlockSizeException::equal(Self, Self) -> Bool
+pub fn IllegalBlockSizeException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn IllegalBlockSizeException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IllegalBlockSizeException::hash(Self) -> Int32
+pub fn IllegalBlockSizeException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] IllegalBlockSizeException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn IllegalBlockSizeException::localized_message(Self) -> String?
+pub fn IllegalBlockSizeException::message(Self) -> String?
+pub fn IllegalBlockSizeException::new() -> Self
+pub fn IllegalBlockSizeException::new_string(String) -> Self
+pub fn IllegalBlockSizeException::not_equal(Self, Self) -> Bool
+pub fn IllegalBlockSizeException::output(Self, &Logger) -> Unit
+pub fn IllegalBlockSizeException::print_stack_trace(Self) -> Unit
+pub fn IllegalBlockSizeException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn IllegalBlockSizeException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn IllegalBlockSizeException::static_class_name() -> Bytes?
+pub fn IllegalBlockSizeException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn IllegalBlockSizeException::tap(Self, (Self) -> Unit) -> Self
+pub fn IllegalBlockSizeException::to_repr(Self) -> @debug.Repr
+pub fn IllegalBlockSizeException::to_string(Self) -> String
+pub fn IllegalBlockSizeException::to_string_(Self) -> String
+pub impl Eq for IllegalBlockSizeException
+pub impl Hash for IllegalBlockSizeException
+pub impl Show for IllegalBlockSizeException
+pub impl @debug.Debug for IllegalBlockSizeException
+pub impl @JavaIo.IsSerializable for IllegalBlockSizeException
+pub impl @JavaLang.IsException for IllegalBlockSizeException
+pub impl @JavaLang.IsObject for IllegalBlockSizeException
+pub impl @JavaLang.IsThrowable for IllegalBlockSizeException
+pub impl @JavaSecurity.IsGeneralSecurityException for IllegalBlockSizeException
+pub impl IsIllegalBlockSizeException for IllegalBlockSizeException
+pub impl @JniRuntime.JavaObject for IllegalBlockSizeException
+
+pub struct KeyAgreement(@JniRuntime.JObject)
+pub fn KeyAgreement::algorithm(Self) -> String?
+pub fn KeyAgreement::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyAgreement::as_key_agreement(Self) -> Self
+pub fn KeyAgreement::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] KeyAgreement::cast(T) -> Self?
+pub fn[T : @JavaSecurity.IsKey] KeyAgreement::do_phase(Self, T, Bool) -> @JavaSecurity.Key? raise @JniRuntime.JniError
+pub fn KeyAgreement::equal(Self, Self) -> Bool
+pub fn KeyAgreement::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyAgreement::generate_secret(Self) -> @JniRuntime.JByteArray?
+pub fn KeyAgreement::generate_secret_array_byte_int(Self, @JniRuntime.JByteArray, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn KeyAgreement::generate_secret_string(Self, String) -> SecretKey? raise @JniRuntime.JniError
+pub fn KeyAgreement::get_instance(String) -> Self? raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsProvider] KeyAgreement::get_instance_provider(String, T) -> Self? raise @JniRuntime.JniError
+pub fn KeyAgreement::get_instance_string(String, String) -> Self? raise @JniRuntime.JniError
+pub fn KeyAgreement::hash(Self) -> Int32
+pub fn KeyAgreement::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaSecurity.IsKey] KeyAgreement::init(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecuritySpec.IsAlgorithmParameterSpec] KeyAgreement::init_algorithm_parameter_spec(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecuritySpec.IsAlgorithmParameterSpec, T2 : @JavaSecurity.IsSecureRandom] KeyAgreement::init_algorithm_parameter_spec_secure_random(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecurity.IsSecureRandom] KeyAgreement::init_secure_random(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : IsKeyAgreementSpi, T1 : @JavaSecurity.IsProvider] KeyAgreement::new(T0, T1, String) -> Self
+pub fn KeyAgreement::not_equal(Self, Self) -> Bool
+pub fn KeyAgreement::output(Self, &Logger) -> Unit
+pub fn KeyAgreement::provider(Self) -> @JavaSecurity.Provider?
+pub fn KeyAgreement::static_class_name() -> Bytes?
+pub fn KeyAgreement::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyAgreement::to_repr(Self) -> @debug.Repr
+pub fn KeyAgreement::to_string(Self) -> String
+pub impl Eq for KeyAgreement
+pub impl Hash for KeyAgreement
+pub impl Show for KeyAgreement
+pub impl @debug.Debug for KeyAgreement
+pub impl @JavaLang.IsObject for KeyAgreement
+pub impl IsKeyAgreement for KeyAgreement
+pub impl @JniRuntime.JavaObject for KeyAgreement
+
+pub struct KeyAgreementSpi(@JniRuntime.JObject)
+pub fn KeyAgreementSpi::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyAgreementSpi::as_key_agreement_spi(Self) -> Self
+pub fn KeyAgreementSpi::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] KeyAgreementSpi::cast(T) -> Self?
+pub fn[T : @JavaSecurity.IsKey] KeyAgreementSpi::engine_do_phase(Self, T, Bool) -> @JavaSecurity.Key? raise @JniRuntime.JniError
+pub fn KeyAgreementSpi::engine_generate_secret(Self) -> @JniRuntime.JByteArray?
+pub fn KeyAgreementSpi::engine_generate_secret_array_byte_int(Self, @JniRuntime.JByteArray, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn KeyAgreementSpi::engine_generate_secret_string(Self, String) -> SecretKey? raise @JniRuntime.JniError
+pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecurity.IsSecureRandom] KeyAgreementSpi::engine_init(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecuritySpec.IsAlgorithmParameterSpec, T2 : @JavaSecurity.IsSecureRandom] KeyAgreementSpi::engine_init_algorithm_parameter_spec_secure_random(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn KeyAgreementSpi::equal(Self, Self) -> Bool
+pub fn KeyAgreementSpi::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyAgreementSpi::hash(Self) -> Int32
+pub fn KeyAgreementSpi::hash_combine(Self, Hasher) -> Unit
+pub fn KeyAgreementSpi::new() -> Self
+pub fn KeyAgreementSpi::not_equal(Self, Self) -> Bool
+pub fn KeyAgreementSpi::output(Self, &Logger) -> Unit
+pub fn KeyAgreementSpi::static_class_name() -> Bytes?
+pub fn KeyAgreementSpi::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyAgreementSpi::to_repr(Self) -> @debug.Repr
+pub fn KeyAgreementSpi::to_string(Self) -> String
+pub impl Eq for KeyAgreementSpi
+pub impl Hash for KeyAgreementSpi
+pub impl Show for KeyAgreementSpi
+pub impl @debug.Debug for KeyAgreementSpi
+pub impl @JavaLang.IsObject for KeyAgreementSpi
+pub impl IsKeyAgreementSpi for KeyAgreementSpi
+pub impl @JniRuntime.JavaObject for KeyAgreementSpi
+
+pub struct KeyGenerator(@JniRuntime.JObject)
+pub fn KeyGenerator::algorithm(Self) -> String?
+pub fn KeyGenerator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyGenerator::as_key_generator(Self) -> Self
+pub fn KeyGenerator::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] KeyGenerator::cast(T) -> Self?
+pub fn KeyGenerator::equal(Self, Self) -> Bool
+pub fn KeyGenerator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyGenerator::generate_key(Self) -> SecretKey?
+pub fn KeyGenerator::get_instance(String) -> Self? raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsProvider] KeyGenerator::get_instance_provider(String, T) -> Self? raise @JniRuntime.JniError
+pub fn KeyGenerator::get_instance_string(String, String) -> Self? raise @JniRuntime.JniError
+pub fn KeyGenerator::hash(Self) -> Int32
+pub fn KeyGenerator::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaSecurity.IsSecureRandom] KeyGenerator::init(Self, T) -> Unit
+pub fn[T : @JavaSecuritySpec.IsAlgorithmParameterSpec] KeyGenerator::init_algorithm_parameter_spec(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @JavaSecuritySpec.IsAlgorithmParameterSpec, T1 : @JavaSecurity.IsSecureRandom] KeyGenerator::init_algorithm_parameter_spec_secure_random(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn KeyGenerator::init_int(Self, Int32) -> Unit
+pub fn[T : @JavaSecurity.IsSecureRandom] KeyGenerator::init_int_secure_random(Self, Int32, T) -> Unit
+pub fn[T0 : IsKeyGeneratorSpi, T1 : @JavaSecurity.IsProvider] KeyGenerator::new(T0, T1, String) -> Self
+pub fn KeyGenerator::not_equal(Self, Self) -> Bool
+pub fn KeyGenerator::output(Self, &Logger) -> Unit
+pub fn KeyGenerator::provider(Self) -> @JavaSecurity.Provider?
+pub fn KeyGenerator::static_class_name() -> Bytes?
+pub fn KeyGenerator::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyGenerator::to_repr(Self) -> @debug.Repr
+pub fn KeyGenerator::to_string(Self) -> String
+pub impl Eq for KeyGenerator
+pub impl Hash for KeyGenerator
+pub impl Show for KeyGenerator
+pub impl @debug.Debug for KeyGenerator
+pub impl @JavaLang.IsObject for KeyGenerator
+pub impl IsKeyGenerator for KeyGenerator
+pub impl @JniRuntime.JavaObject for KeyGenerator
+
+pub struct KeyGeneratorSpi(@JniRuntime.JObject)
+pub fn KeyGeneratorSpi::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeyGeneratorSpi::as_key_generator_spi(Self) -> Self
+pub fn KeyGeneratorSpi::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] KeyGeneratorSpi::cast(T) -> Self?
+pub fn KeyGeneratorSpi::engine_generate_key(Self) -> SecretKey?
+pub fn[T : @JavaSecurity.IsSecureRandom] KeyGeneratorSpi::engine_init(Self, T) -> Unit
+pub fn[T0 : @JavaSecuritySpec.IsAlgorithmParameterSpec, T1 : @JavaSecurity.IsSecureRandom] KeyGeneratorSpi::engine_init_algorithm_parameter_spec_secure_random(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsSecureRandom] KeyGeneratorSpi::engine_init_int_secure_random(Self, Int32, T) -> Unit
+pub fn KeyGeneratorSpi::equal(Self, Self) -> Bool
+pub fn KeyGeneratorSpi::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeyGeneratorSpi::hash(Self) -> Int32
+pub fn KeyGeneratorSpi::hash_combine(Self, Hasher) -> Unit
+pub fn KeyGeneratorSpi::new() -> Self
+pub fn KeyGeneratorSpi::not_equal(Self, Self) -> Bool
+pub fn KeyGeneratorSpi::output(Self, &Logger) -> Unit
+pub fn KeyGeneratorSpi::static_class_name() -> Bytes?
+pub fn KeyGeneratorSpi::tap(Self, (Self) -> Unit) -> Self
+pub fn KeyGeneratorSpi::to_repr(Self) -> @debug.Repr
+pub fn KeyGeneratorSpi::to_string(Self) -> String
+pub impl Eq for KeyGeneratorSpi
+pub impl Hash for KeyGeneratorSpi
+pub impl Show for KeyGeneratorSpi
+pub impl @debug.Debug for KeyGeneratorSpi
+pub impl @JavaLang.IsObject for KeyGeneratorSpi
+pub impl IsKeyGeneratorSpi for KeyGeneratorSpi
+pub impl @JniRuntime.JavaObject for KeyGeneratorSpi
+
+pub struct Mac(@JniRuntime.JObject)
+pub fn Mac::algorithm(Self) -> String?
+pub fn Mac::as_cloneable(Self) -> @JavaLang.Cloneable
+pub fn Mac::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Mac::as_mac(Self) -> Self
+pub fn Mac::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Mac::cast(T) -> Self?
+pub fn Mac::clone(Self) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn Mac::do_final(Self) -> @JniRuntime.JByteArray?
+pub fn Mac::do_final_array_byte(Self, @JniRuntime.JByteArray) -> @JniRuntime.JByteArray?
+pub fn Mac::do_final_array_byte_int(Self, @JniRuntime.JByteArray, Int32) -> Unit raise @JniRuntime.JniError
+pub fn Mac::equal(Self, Self) -> Bool
+pub fn Mac::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Mac::get_instance(String) -> Self? raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsProvider] Mac::get_instance_provider(String, T) -> Self? raise @JniRuntime.JniError
+pub fn Mac::get_instance_string(String, String) -> Self? raise @JniRuntime.JniError
+pub fn Mac::hash(Self) -> Int32
+pub fn Mac::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaSecurity.IsKey] Mac::init(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecuritySpec.IsAlgorithmParameterSpec] Mac::init_algorithm_parameter_spec(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn Mac::mac_length(Self) -> Int32
+pub fn[T0 : IsMacSpi, T1 : @JavaSecurity.IsProvider] Mac::new(T0, T1, String) -> Self
+pub fn Mac::not_equal(Self, Self) -> Bool
+pub fn Mac::output(Self, &Logger) -> Unit
+pub fn Mac::provider(Self) -> @JavaSecurity.Provider?
+pub fn Mac::reset(Self) -> Unit
+pub fn Mac::static_class_name() -> Bytes?
+pub fn Mac::tap(Self, (Self) -> Unit) -> Self
+pub fn Mac::to_repr(Self) -> @debug.Repr
+pub fn Mac::to_string(Self) -> String
+pub fn[T : @JavaNio.IsByteBuffer] Mac::update(Self, T) -> Unit
+pub fn Mac::update_array_byte(Self, @JniRuntime.JByteArray) -> Unit
+pub fn Mac::update_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Unit
+pub fn Mac::update_byte(Self, Byte) -> Unit
+pub impl Eq for Mac
+pub impl Hash for Mac
+pub impl Show for Mac
+pub impl @debug.Debug for Mac
+pub impl @JavaLang.IsCloneable for Mac
+pub impl @JavaLang.IsObject for Mac
+pub impl IsMac for Mac
+pub impl @JniRuntime.JavaObject for Mac
+
+pub struct MacSpi(@JniRuntime.JObject)
+pub fn MacSpi::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MacSpi::as_mac_spi(Self) -> Self
+pub fn MacSpi::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MacSpi::cast(T) -> Self?
+pub fn MacSpi::clone(Self) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn MacSpi::engine_do_final(Self) -> @JniRuntime.JByteArray?
+pub fn MacSpi::engine_get_mac_length(Self) -> Int32
+pub fn[T0 : @JavaSecurity.IsKey, T1 : @JavaSecuritySpec.IsAlgorithmParameterSpec] MacSpi::engine_init(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn MacSpi::engine_reset(Self) -> Unit
+pub fn[T : @JavaNio.IsByteBuffer] MacSpi::engine_update(Self, T) -> Unit
+pub fn MacSpi::engine_update_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Unit
+pub fn MacSpi::engine_update_byte(Self, Byte) -> Unit
+pub fn MacSpi::equal(Self, Self) -> Bool
+pub fn MacSpi::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MacSpi::hash(Self) -> Int32
+pub fn MacSpi::hash_combine(Self, Hasher) -> Unit
+pub fn MacSpi::new() -> Self
+pub fn MacSpi::not_equal(Self, Self) -> Bool
+pub fn MacSpi::output(Self, &Logger) -> Unit
+pub fn MacSpi::static_class_name() -> Bytes?
+pub fn MacSpi::tap(Self, (Self) -> Unit) -> Self
+pub fn MacSpi::to_repr(Self) -> @debug.Repr
+pub fn MacSpi::to_string(Self) -> String
+pub impl Eq for MacSpi
+pub impl Hash for MacSpi
+pub impl Show for MacSpi
+pub impl @debug.Debug for MacSpi
+pub impl @JavaLang.IsObject for MacSpi
+pub impl IsMacSpi for MacSpi
+pub impl @JniRuntime.JavaObject for MacSpi
+
+pub struct NoSuchPaddingException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] NoSuchPaddingException::add_suppressed(Self, T) -> Unit
+pub fn NoSuchPaddingException::as_exception(Self) -> @JavaLang.Exception
+pub fn NoSuchPaddingException::as_general_security_exception(Self) -> @JavaSecurity.GeneralSecurityException
+pub fn NoSuchPaddingException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NoSuchPaddingException::as_no_such_padding_exception(Self) -> Self
+pub fn NoSuchPaddingException::as_object(Self) -> @JavaLang.Object
+pub fn NoSuchPaddingException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn NoSuchPaddingException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] NoSuchPaddingException::cast(T) -> Self?
+pub fn NoSuchPaddingException::cause(Self) -> @JavaLang.Throwable?
+pub fn NoSuchPaddingException::equal(Self, Self) -> Bool
+pub fn NoSuchPaddingException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn NoSuchPaddingException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NoSuchPaddingException::hash(Self) -> Int32
+pub fn NoSuchPaddingException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] NoSuchPaddingException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn NoSuchPaddingException::localized_message(Self) -> String?
+pub fn NoSuchPaddingException::message(Self) -> String?
+pub fn NoSuchPaddingException::new() -> Self
+pub fn NoSuchPaddingException::new_string(String) -> Self
+pub fn NoSuchPaddingException::not_equal(Self, Self) -> Bool
+pub fn NoSuchPaddingException::output(Self, &Logger) -> Unit
+pub fn NoSuchPaddingException::print_stack_trace(Self) -> Unit
+pub fn NoSuchPaddingException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn NoSuchPaddingException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn NoSuchPaddingException::static_class_name() -> Bytes?
+pub fn NoSuchPaddingException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn NoSuchPaddingException::tap(Self, (Self) -> Unit) -> Self
+pub fn NoSuchPaddingException::to_repr(Self) -> @debug.Repr
+pub fn NoSuchPaddingException::to_string(Self) -> String
+pub fn NoSuchPaddingException::to_string_(Self) -> String
+pub impl Eq for NoSuchPaddingException
+pub impl Hash for NoSuchPaddingException
+pub impl Show for NoSuchPaddingException
+pub impl @debug.Debug for NoSuchPaddingException
+pub impl @JavaIo.IsSerializable for NoSuchPaddingException
+pub impl @JavaLang.IsException for NoSuchPaddingException
+pub impl @JavaLang.IsObject for NoSuchPaddingException
+pub impl @JavaLang.IsThrowable for NoSuchPaddingException
+pub impl @JavaSecurity.IsGeneralSecurityException for NoSuchPaddingException
+pub impl IsNoSuchPaddingException for NoSuchPaddingException
+pub impl @JniRuntime.JavaObject for NoSuchPaddingException
+
+pub struct NullCipher(@JniRuntime.JObject)
+pub fn NullCipher::algorithm(Self) -> String?
+pub fn NullCipher::as_cipher(Self) -> Cipher
+pub fn NullCipher::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NullCipher::as_null_cipher(Self) -> Self
+pub fn NullCipher::as_object(Self) -> @JavaLang.Object
+pub fn NullCipher::block_size(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] NullCipher::cast(T) -> Self?
+pub fn NullCipher::do_final(Self) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn NullCipher::do_final_array_byte(Self, @JniRuntime.JByteArray) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn NullCipher::do_final_array_byte_int(Self, @JniRuntime.JByteArray, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn NullCipher::do_final_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn NullCipher::do_final_array_byte_int_int_array_byte(Self, @JniRuntime.JByteArray, Int32, Int32, @JniRuntime.JByteArray) -> Int32 raise @JniRuntime.JniError
+pub fn NullCipher::do_final_array_byte_int_int_array_byte_int(Self, @JniRuntime.JByteArray, Int32, Int32, @JniRuntime.JByteArray, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @JavaNio.IsByteBuffer, T1 : @JavaNio.IsByteBuffer] NullCipher::do_final_byte_buffer_byte_buffer(Self, T0, T1) -> Int32 raise @JniRuntime.JniError
+pub fn NullCipher::equal(Self, Self) -> Bool
+pub fn NullCipher::exemption_mechanism(Self) -> ExemptionMechanism?
+pub fn NullCipher::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NullCipher::get_output_size(Self, Int32) -> Int32
+pub fn NullCipher::hash(Self) -> Int32
+pub fn NullCipher::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaSecurity.IsKey] NullCipher::init(Self, Int32, T) -> Unit raise @JniRuntime.JniError
+pub fn[T1 : @JavaSecurity.IsKey, T2 : @JavaSecuritySpec.IsAlgorithmParameterSpec] NullCipher::init_algorithm_parameter_spec(Self, Int32, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn[T1 : @JavaSecurity.IsKey, T2 : @JavaSecuritySpec.IsAlgorithmParameterSpec, T3 : @JavaSecurity.IsSecureRandom] NullCipher::init_algorithm_parameter_spec_secure_random(Self, Int32, T1, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn[T1 : @JavaSecurity.IsKey, T2 : @JavaSecurity.IsAlgorithmParameters] NullCipher::init_algorithm_parameters(Self, Int32, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn[T1 : @JavaSecurity.IsKey, T2 : @JavaSecurity.IsAlgorithmParameters, T3 : @JavaSecurity.IsSecureRandom] NullCipher::init_algorithm_parameters_secure_random(Self, Int32, T1, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaSecurityCert.IsCertificate] NullCipher::init_certificate(Self, Int32, T) -> Unit raise @JniRuntime.JniError
+pub fn[T1 : @JavaSecurityCert.IsCertificate, T2 : @JavaSecurity.IsSecureRandom] NullCipher::init_certificate_secure_random(Self, Int32, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn[T1 : @JavaSecurity.IsKey, T2 : @JavaSecurity.IsSecureRandom] NullCipher::init_secure_random(Self, Int32, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn NullCipher::iv(Self) -> @JniRuntime.JByteArray?
+pub fn NullCipher::new() -> Self
+pub fn NullCipher::not_equal(Self, Self) -> Bool
+pub fn NullCipher::output(Self, &Logger) -> Unit
+pub fn NullCipher::parameters(Self) -> @JavaSecurity.AlgorithmParameters?
+pub fn NullCipher::provider(Self) -> @JavaSecurity.Provider?
+pub fn NullCipher::static_class_name() -> Bytes?
+pub fn NullCipher::tap(Self, (Self) -> Unit) -> Self
+pub fn NullCipher::to_repr(Self) -> @debug.Repr
+pub fn NullCipher::to_string(Self) -> String
+pub fn NullCipher::unwrap(Self, @JniRuntime.JByteArray, String, Int32) -> @JavaSecurity.Key? raise @JniRuntime.JniError
+pub fn NullCipher::update(Self, @JniRuntime.JByteArray) -> @JniRuntime.JByteArray?
+pub fn[T : @JavaNio.IsByteBuffer] NullCipher::update_aad(Self, T) -> Unit
+pub fn NullCipher::update_aad_array_byte(Self, @JniRuntime.JByteArray) -> Unit
+pub fn NullCipher::update_aad_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Unit
+pub fn[T0 : @JavaNio.IsByteBuffer, T1 : @JavaNio.IsByteBuffer] NullCipher::update_byte_buffer_byte_buffer(Self, T0, T1) -> Int32 raise @JniRuntime.JniError
+pub fn NullCipher::update_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> @JniRuntime.JByteArray?
+pub fn NullCipher::update_int_int_array_byte(Self, @JniRuntime.JByteArray, Int32, Int32, @JniRuntime.JByteArray) -> Int32 raise @JniRuntime.JniError
+pub fn NullCipher::update_int_int_array_byte_int(Self, @JniRuntime.JByteArray, Int32, Int32, @JniRuntime.JByteArray, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsKey] NullCipher::wrap(Self, T) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub impl Eq for NullCipher
+pub impl Hash for NullCipher
+pub impl Show for NullCipher
+pub impl @debug.Debug for NullCipher
+pub impl @JavaLang.IsObject for NullCipher
+pub impl IsCipher for NullCipher
+pub impl IsNullCipher for NullCipher
+pub impl @JniRuntime.JavaObject for NullCipher
+
+pub struct SealedObject(@JniRuntime.JObject)
+pub fn SealedObject::algorithm(Self) -> String?
+pub fn SealedObject::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SealedObject::as_object(Self) -> @JavaLang.Object
+pub fn SealedObject::as_sealed_object(Self) -> Self
+pub fn SealedObject::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] SealedObject::cast(T) -> Self?
+pub fn SealedObject::equal(Self, Self) -> Bool
+pub fn SealedObject::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SealedObject::get_encoded_params(Self) -> @JniRuntime.JByteArray?
+pub fn[T : @JavaSecurity.IsKey] SealedObject::get_object(Self, T) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn[T : IsCipher] SealedObject::get_object_cipher(Self, T) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsKey] SealedObject::get_object_string(Self, T, String) -> @JavaLang.Object? raise @JniRuntime.JniError
+pub fn SealedObject::hash(Self) -> Int32
+pub fn SealedObject::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsSealedObject] SealedObject::new(T) -> Self
+pub fn[T0 : @JavaIo.IsSerializable, T1 : IsCipher] SealedObject::new_serializable_cipher(T0, T1) -> Self raise @JniRuntime.JniError
+pub fn SealedObject::not_equal(Self, Self) -> Bool
+pub fn SealedObject::output(Self, &Logger) -> Unit
+pub fn SealedObject::set_encoded_params(Self, @JniRuntime.JByteArray) -> Unit
+pub fn SealedObject::static_class_name() -> Bytes?
+pub fn SealedObject::tap(Self, (Self) -> Unit) -> Self
+pub fn SealedObject::to_repr(Self) -> @debug.Repr
+pub fn SealedObject::to_string(Self) -> String
+pub impl Eq for SealedObject
+pub impl Hash for SealedObject
+pub impl Show for SealedObject
+pub impl @debug.Debug for SealedObject
+pub impl @JavaIo.IsSerializable for SealedObject
+pub impl @JavaLang.IsObject for SealedObject
+pub impl IsSealedObject for SealedObject
+pub impl @JniRuntime.JavaObject for SealedObject
+
+pub struct SecretKey(@JniRuntime.JObject)
+pub fn SecretKey::algorithm(Self) -> String?
+pub fn SecretKey::as_destroyable(Self) -> @JavaxSecurityAuth.Destroyable
+pub fn SecretKey::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SecretKey::as_key(Self) -> @JavaSecurity.Key
+pub fn SecretKey::as_object(Self) -> @JavaLang.Object
+pub fn SecretKey::as_secret_key(Self) -> Self
+pub fn SecretKey::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] SecretKey::cast(T) -> Self?
+pub fn SecretKey::encoded(Self) -> @JniRuntime.JByteArray?
+pub fn SecretKey::equal(Self, Self) -> Bool
+pub fn SecretKey::format(Self) -> String?
+pub fn SecretKey::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SecretKey::hash(Self) -> Int32
+pub fn SecretKey::hash_combine(Self, Hasher) -> Unit
+pub fn SecretKey::not_equal(Self, Self) -> Bool
+pub fn SecretKey::output(Self, &Logger) -> Unit
+pub fn SecretKey::static_class_name() -> Bytes?
+pub fn SecretKey::tap(Self, (Self) -> Unit) -> Self
+pub fn SecretKey::to_repr(Self) -> @debug.Repr
+pub fn SecretKey::to_string(Self) -> String
+pub impl Eq for SecretKey
+pub impl Hash for SecretKey
+pub impl Show for SecretKey
+pub impl @debug.Debug for SecretKey
+pub impl @JavaIo.IsSerializable for SecretKey
+pub impl @JavaLang.IsObject for SecretKey
+pub impl @JavaSecurity.IsKey for SecretKey
+pub impl IsSecretKey for SecretKey
+pub impl @JavaxSecurityAuth.IsDestroyable for SecretKey
+pub impl @JniRuntime.JavaObject for SecretKey
+
+pub struct SecretKeyFactory(@JniRuntime.JObject)
+pub fn SecretKeyFactory::algorithm(Self) -> String?
+pub fn SecretKeyFactory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SecretKeyFactory::as_object(Self) -> @JavaLang.Object
+pub fn SecretKeyFactory::as_secret_key_factory(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SecretKeyFactory::cast(T) -> Self?
+pub fn SecretKeyFactory::equal(Self, Self) -> Bool
+pub fn SecretKeyFactory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaSecuritySpec.IsKeySpec] SecretKeyFactory::generate_secret(Self, T) -> SecretKey? raise @JniRuntime.JniError
+pub fn SecretKeyFactory::get_instance(String) -> Self? raise @JniRuntime.JniError
+pub fn[T : @JavaSecurity.IsProvider] SecretKeyFactory::get_instance_provider(String, T) -> Self? raise @JniRuntime.JniError
+pub fn SecretKeyFactory::get_instance_string(String, String) -> Self? raise @JniRuntime.JniError
+pub fn[T0 : IsSecretKey, T1 : @JavaLang.IsClass] SecretKeyFactory::get_key_spec(Self, T0, T1) -> @JavaSecuritySpec.KeySpec? raise @JniRuntime.JniError
+pub fn SecretKeyFactory::hash(Self) -> Int32
+pub fn SecretKeyFactory::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsSecretKeyFactorySpi, T1 : @JavaSecurity.IsProvider] SecretKeyFactory::new(T0, T1, String) -> Self
+pub fn SecretKeyFactory::not_equal(Self, Self) -> Bool
+pub fn SecretKeyFactory::output(Self, &Logger) -> Unit
+pub fn SecretKeyFactory::provider(Self) -> @JavaSecurity.Provider?
+pub fn SecretKeyFactory::static_class_name() -> Bytes?
+pub fn SecretKeyFactory::tap(Self, (Self) -> Unit) -> Self
+pub fn SecretKeyFactory::to_repr(Self) -> @debug.Repr
+pub fn SecretKeyFactory::to_string(Self) -> String
+pub fn[T : IsSecretKey] SecretKeyFactory::translate_key(Self, T) -> SecretKey? raise @JniRuntime.JniError
+pub impl Eq for SecretKeyFactory
+pub impl Hash for SecretKeyFactory
+pub impl Show for SecretKeyFactory
+pub impl @debug.Debug for SecretKeyFactory
+pub impl @JavaLang.IsObject for SecretKeyFactory
+pub impl IsSecretKeyFactory for SecretKeyFactory
+pub impl @JniRuntime.JavaObject for SecretKeyFactory
+
+pub struct SecretKeyFactorySpi(@JniRuntime.JObject)
+pub fn SecretKeyFactorySpi::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SecretKeyFactorySpi::as_object(Self) -> @JavaLang.Object
+pub fn SecretKeyFactorySpi::as_secret_key_factory_spi(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SecretKeyFactorySpi::cast(T) -> Self?
+pub fn[T : @JavaSecuritySpec.IsKeySpec] SecretKeyFactorySpi::engine_generate_secret(Self, T) -> SecretKey? raise @JniRuntime.JniError
+pub fn[T0 : IsSecretKey, T1 : @JavaLang.IsClass] SecretKeyFactorySpi::engine_get_key_spec(Self, T0, T1) -> @JavaSecuritySpec.KeySpec? raise @JniRuntime.JniError
+pub fn[T : IsSecretKey] SecretKeyFactorySpi::engine_translate_key(Self, T) -> SecretKey? raise @JniRuntime.JniError
+pub fn SecretKeyFactorySpi::equal(Self, Self) -> Bool
+pub fn SecretKeyFactorySpi::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SecretKeyFactorySpi::hash(Self) -> Int32
+pub fn SecretKeyFactorySpi::hash_combine(Self, Hasher) -> Unit
+pub fn SecretKeyFactorySpi::new() -> Self
+pub fn SecretKeyFactorySpi::not_equal(Self, Self) -> Bool
+pub fn SecretKeyFactorySpi::output(Self, &Logger) -> Unit
+pub fn SecretKeyFactorySpi::static_class_name() -> Bytes?
+pub fn SecretKeyFactorySpi::tap(Self, (Self) -> Unit) -> Self
+pub fn SecretKeyFactorySpi::to_repr(Self) -> @debug.Repr
+pub fn SecretKeyFactorySpi::to_string(Self) -> String
+pub impl Eq for SecretKeyFactorySpi
+pub impl Hash for SecretKeyFactorySpi
+pub impl Show for SecretKeyFactorySpi
+pub impl @debug.Debug for SecretKeyFactorySpi
+pub impl @JavaLang.IsObject for SecretKeyFactorySpi
+pub impl IsSecretKeyFactorySpi for SecretKeyFactorySpi
+pub impl @JniRuntime.JavaObject for SecretKeyFactorySpi
+
+pub struct ShortBufferException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] ShortBufferException::add_suppressed(Self, T) -> Unit
+pub fn ShortBufferException::as_exception(Self) -> @JavaLang.Exception
+pub fn ShortBufferException::as_general_security_exception(Self) -> @JavaSecurity.GeneralSecurityException
+pub fn ShortBufferException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ShortBufferException::as_object(Self) -> @JavaLang.Object
+pub fn ShortBufferException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn ShortBufferException::as_short_buffer_exception(Self) -> Self
+pub fn ShortBufferException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] ShortBufferException::cast(T) -> Self?
+pub fn ShortBufferException::cause(Self) -> @JavaLang.Throwable?
+pub fn ShortBufferException::equal(Self, Self) -> Bool
+pub fn ShortBufferException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn ShortBufferException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ShortBufferException::hash(Self) -> Int32
+pub fn ShortBufferException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] ShortBufferException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn ShortBufferException::localized_message(Self) -> String?
+pub fn ShortBufferException::message(Self) -> String?
+pub fn ShortBufferException::new() -> Self
+pub fn ShortBufferException::new_string(String) -> Self
+pub fn ShortBufferException::not_equal(Self, Self) -> Bool
+pub fn ShortBufferException::output(Self, &Logger) -> Unit
+pub fn ShortBufferException::print_stack_trace(Self) -> Unit
+pub fn ShortBufferException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn ShortBufferException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn ShortBufferException::static_class_name() -> Bytes?
+pub fn ShortBufferException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn ShortBufferException::tap(Self, (Self) -> Unit) -> Self
+pub fn ShortBufferException::to_repr(Self) -> @debug.Repr
+pub fn ShortBufferException::to_string(Self) -> String
+pub fn ShortBufferException::to_string_(Self) -> String
+pub impl Eq for ShortBufferException
+pub impl Hash for ShortBufferException
+pub impl Show for ShortBufferException
+pub impl @debug.Debug for ShortBufferException
+pub impl @JavaIo.IsSerializable for ShortBufferException
+pub impl @JavaLang.IsException for ShortBufferException
+pub impl @JavaLang.IsObject for ShortBufferException
+pub impl @JavaLang.IsThrowable for ShortBufferException
+pub impl @JavaSecurity.IsGeneralSecurityException for ShortBufferException
+pub impl IsShortBufferException for ShortBufferException
+pub impl @JniRuntime.JavaObject for ShortBufferException
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAEADBadTagException {
+  fn as_aead_bad_tag_exception(Self) -> AEADBadTagException
+}
+
+pub(open) trait IsBadPaddingException {
+  fn as_bad_padding_exception(Self) -> BadPaddingException
+}
+
+pub(open) trait IsCipher {
+  fn as_cipher(Self) -> Cipher
+}
+
+pub(open) trait IsCipherInputStream {
+  fn as_cipher_input_stream(Self) -> CipherInputStream
+}
+
+pub(open) trait IsCipherOutputStream {
+  fn as_cipher_output_stream(Self) -> CipherOutputStream
+}
+
+pub(open) trait IsCipherSpi {
+  fn as_cipher_spi(Self) -> CipherSpi
+}
+
+pub(open) trait IsEncryptedPrivateKeyInfo {
+  fn as_encrypted_private_key_info(Self) -> EncryptedPrivateKeyInfo
+}
+
+pub(open) trait IsExemptionMechanism {
+  fn as_exemption_mechanism(Self) -> ExemptionMechanism
+}
+
+pub(open) trait IsExemptionMechanismException {
+  fn as_exemption_mechanism_exception(Self) -> ExemptionMechanismException
+}
+
+pub(open) trait IsExemptionMechanismSpi {
+  fn as_exemption_mechanism_spi(Self) -> ExemptionMechanismSpi
+}
+
+pub(open) trait IsIllegalBlockSizeException {
+  fn as_illegal_block_size_exception(Self) -> IllegalBlockSizeException
+}
+
+pub(open) trait IsKeyAgreement {
+  fn as_key_agreement(Self) -> KeyAgreement
+}
+
+pub(open) trait IsKeyAgreementSpi {
+  fn as_key_agreement_spi(Self) -> KeyAgreementSpi
+}
+
+pub(open) trait IsKeyGenerator {
+  fn as_key_generator(Self) -> KeyGenerator
+}
+
+pub(open) trait IsKeyGeneratorSpi {
+  fn as_key_generator_spi(Self) -> KeyGeneratorSpi
+}
+
+pub(open) trait IsMac {
+  fn as_mac(Self) -> Mac
+}
+
+pub(open) trait IsMacSpi {
+  fn as_mac_spi(Self) -> MacSpi
+}
+
+pub(open) trait IsNoSuchPaddingException {
+  fn as_no_such_padding_exception(Self) -> NoSuchPaddingException
+}
+
+pub(open) trait IsNullCipher {
+  fn as_null_cipher(Self) -> NullCipher
+}
+
+pub(open) trait IsSealedObject {
+  fn as_sealed_object(Self) -> SealedObject
+}
+
+pub(open) trait IsSecretKey {
+  fn as_secret_key(Self) -> SecretKey
+}
+
+pub(open) trait IsSecretKeyFactory {
+  fn as_secret_key_factory(Self) -> SecretKeyFactory
+}
+
+pub(open) trait IsSecretKeyFactorySpi {
+  fn as_secret_key_factory_spi(Self) -> SecretKeyFactorySpi
+}
+
+pub(open) trait IsShortBufferException {
+  fn as_short_buffer_exception(Self) -> ShortBufferException
+}

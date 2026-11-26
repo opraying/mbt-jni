@@ -1,0 +1,68 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxDocumentfileProvider"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DocumentFile(@JniRuntime.JObject)
+pub fn DocumentFile::as_document_file(Self) -> Self
+pub fn DocumentFile::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DocumentFile::as_object(Self) -> @JavaLang.Object
+pub fn DocumentFile::can_read(Self) -> Bool
+pub fn DocumentFile::can_write(Self) -> Bool
+pub fn[T : @JniRuntime.JavaObject] DocumentFile::cast(T) -> Self?
+pub fn DocumentFile::create_directory(Self, String) -> Self?
+pub fn DocumentFile::create_file(Self, String, String) -> Self?
+pub fn DocumentFile::delete(Self) -> Bool
+pub fn DocumentFile::equal(Self, Self) -> Bool
+pub fn DocumentFile::exists(Self) -> Bool
+pub fn DocumentFile::find_file(Self, String) -> Self?
+pub fn[T : @JavaIo.IsFile] DocumentFile::from_file(T) -> Self
+pub fn DocumentFile::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] DocumentFile::from_single_uri(T0, T1) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] DocumentFile::from_tree_uri(T0, T1) -> Self?
+pub fn DocumentFile::get_type(Self) -> String?
+pub fn DocumentFile::hash(Self) -> Int32
+pub fn DocumentFile::hash_combine(Self, Hasher) -> Unit
+pub fn DocumentFile::is_directory(Self) -> Bool
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidNet.IsUri] DocumentFile::is_document_uri(T0, T1?) -> Bool
+pub fn DocumentFile::is_file(Self) -> Bool
+pub fn DocumentFile::is_virtual(Self) -> Bool
+pub fn DocumentFile::last_modified(Self) -> Int64
+pub fn DocumentFile::length(Self) -> Int64
+pub fn DocumentFile::list_files(Self) -> @JniRuntime.JObjectArray[Self]
+pub fn DocumentFile::name(Self) -> String?
+pub fn DocumentFile::not_equal(Self, Self) -> Bool
+pub fn DocumentFile::output(Self, &Logger) -> Unit
+pub fn DocumentFile::parent_file(Self) -> Self?
+pub fn DocumentFile::rename_to(Self, String) -> Bool
+pub fn DocumentFile::static_class_name() -> Bytes?
+pub fn DocumentFile::tap(Self, (Self) -> Unit) -> Self
+pub fn DocumentFile::to_repr(Self) -> @debug.Repr
+pub fn DocumentFile::to_string(Self) -> String
+pub fn DocumentFile::uri(Self) -> @AndroidNet.Uri
+pub impl Eq for DocumentFile
+pub impl Hash for DocumentFile
+pub impl Show for DocumentFile
+pub impl @debug.Debug for DocumentFile
+pub impl IsDocumentFile for DocumentFile
+pub impl @JavaLang.IsObject for DocumentFile
+pub impl @JniRuntime.JavaObject for DocumentFile
+
+// Type aliases
+
+// Traits
+pub(open) trait IsDocumentFile {
+  fn as_document_file(Self) -> DocumentFile
+}

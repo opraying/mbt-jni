@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxLifecycleViewmodelInternal"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SynchronizedObject(@JniRuntime.JObject)
+pub fn SynchronizedObject::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SynchronizedObject::as_synchronized_object(Self) -> Self
+pub fn SynchronizedObject::equal(Self, Self) -> Bool
+pub fn SynchronizedObject::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SynchronizedObject::hash(Self) -> Int32
+pub fn SynchronizedObject::hash_combine(Self, Hasher) -> Unit
+pub fn SynchronizedObject::not_equal(Self, Self) -> Bool
+pub fn SynchronizedObject::output(Self, &Logger) -> Unit
+pub fn SynchronizedObject::static_class_name() -> Bytes?
+pub fn SynchronizedObject::tap(Self, (Self) -> Unit) -> Self
+pub fn SynchronizedObject::to_repr(Self) -> @debug.Repr
+pub fn SynchronizedObject::to_string(Self) -> String
+pub impl Eq for SynchronizedObject
+pub impl Hash for SynchronizedObject
+pub impl Show for SynchronizedObject
+pub impl @debug.Debug for SynchronizedObject
+pub impl IsSynchronizedObject for SynchronizedObject
+pub impl @JniRuntime.JavaObject for SynchronizedObject
+
+pub struct ViewModelImpl(@JniRuntime.JObject)
+pub fn ViewModelImpl::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ViewModelImpl::as_view_model_impl(Self) -> Self
+pub fn ViewModelImpl::equal(Self, Self) -> Bool
+pub fn ViewModelImpl::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ViewModelImpl::hash(Self) -> Int32
+pub fn ViewModelImpl::hash_combine(Self, Hasher) -> Unit
+pub fn ViewModelImpl::not_equal(Self, Self) -> Bool
+pub fn ViewModelImpl::output(Self, &Logger) -> Unit
+pub fn ViewModelImpl::static_class_name() -> Bytes?
+pub fn ViewModelImpl::tap(Self, (Self) -> Unit) -> Self
+pub fn ViewModelImpl::to_repr(Self) -> @debug.Repr
+pub fn ViewModelImpl::to_string(Self) -> String
+pub impl Eq for ViewModelImpl
+pub impl Hash for ViewModelImpl
+pub impl Show for ViewModelImpl
+pub impl @debug.Debug for ViewModelImpl
+pub impl IsViewModelImpl for ViewModelImpl
+pub impl @JniRuntime.JavaObject for ViewModelImpl
+
+pub struct ViewModelProviderImpl(@JniRuntime.JObject)
+pub fn ViewModelProviderImpl::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ViewModelProviderImpl::as_view_model_provider_impl(Self) -> Self
+pub fn ViewModelProviderImpl::equal(Self, Self) -> Bool
+pub fn ViewModelProviderImpl::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ViewModelProviderImpl::hash(Self) -> Int32
+pub fn ViewModelProviderImpl::hash_combine(Self, Hasher) -> Unit
+pub fn ViewModelProviderImpl::not_equal(Self, Self) -> Bool
+pub fn ViewModelProviderImpl::output(Self, &Logger) -> Unit
+pub fn ViewModelProviderImpl::static_class_name() -> Bytes?
+pub fn ViewModelProviderImpl::tap(Self, (Self) -> Unit) -> Self
+pub fn ViewModelProviderImpl::to_repr(Self) -> @debug.Repr
+pub fn ViewModelProviderImpl::to_string(Self) -> String
+pub impl Eq for ViewModelProviderImpl
+pub impl Hash for ViewModelProviderImpl
+pub impl Show for ViewModelProviderImpl
+pub impl @debug.Debug for ViewModelProviderImpl
+pub impl IsViewModelProviderImpl for ViewModelProviderImpl
+pub impl @JniRuntime.JavaObject for ViewModelProviderImpl
+
+// Type aliases
+
+// Traits
+pub(open) trait IsSynchronizedObject {
+  fn as_synchronized_object(Self) -> SynchronizedObject
+}
+
+pub(open) trait IsViewModelImpl {
+  fn as_view_model_impl(Self) -> ViewModelImpl
+}
+
+pub(open) trait IsViewModelProviderImpl {
+  fn as_view_model_provider_impl(Self) -> ViewModelProviderImpl
+}

@@ -1,0 +1,985 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidContentRes"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContentResLoader",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaNioChannels",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JniRuntime",
+  "opraying/jni/OrgXmlpullV1",
+}
+
+// Values
+pub const AssetFileDescriptor_UNKNOWN_LENGTH : Int64 = -1
+
+pub const AssetManager_ACCESS_BUFFER : Int32 = 3
+
+pub const AssetManager_ACCESS_RANDOM : Int32 = 1
+
+pub const AssetManager_ACCESS_STREAMING : Int32 = 2
+
+pub const AssetManager_ACCESS_UNKNOWN : Int32 = 0
+
+pub const Configuration_COLOR_MODE_HDR_MASK : Int32 = 12
+
+pub const Configuration_COLOR_MODE_HDR_NO : Int32 = 4
+
+pub const Configuration_COLOR_MODE_HDR_SHIFT : Int32 = 2
+
+pub const Configuration_COLOR_MODE_HDR_UNDEFINED : Int32 = 0
+
+pub const Configuration_COLOR_MODE_HDR_YES : Int32 = 8
+
+pub const Configuration_COLOR_MODE_UNDEFINED : Int32 = 0
+
+pub const Configuration_COLOR_MODE_WIDE_COLOR_GAMUT_MASK : Int32 = 3
+
+pub const Configuration_COLOR_MODE_WIDE_COLOR_GAMUT_NO : Int32 = 1
+
+pub const Configuration_COLOR_MODE_WIDE_COLOR_GAMUT_UNDEFINED : Int32 = 0
+
+pub const Configuration_COLOR_MODE_WIDE_COLOR_GAMUT_YES : Int32 = 2
+
+pub const Configuration_DENSITY_DPI_UNDEFINED : Int32 = 0
+
+pub const Configuration_FONT_WEIGHT_ADJUSTMENT_UNDEFINED : Int32 = 2147483647
+
+pub const Configuration_GRAMMATICAL_GENDER_FEMININE : Int32 = 2
+
+pub const Configuration_GRAMMATICAL_GENDER_MASCULINE : Int32 = 3
+
+pub const Configuration_GRAMMATICAL_GENDER_NEUTRAL : Int32 = 1
+
+pub const Configuration_GRAMMATICAL_GENDER_NOT_SPECIFIED : Int32 = 0
+
+pub const Configuration_HARDKEYBOARDHIDDEN_NO : Int32 = 1
+
+pub const Configuration_HARDKEYBOARDHIDDEN_UNDEFINED : Int32 = 0
+
+pub const Configuration_HARDKEYBOARDHIDDEN_YES : Int32 = 2
+
+pub const Configuration_KEYBOARDHIDDEN_NO : Int32 = 1
+
+pub const Configuration_KEYBOARDHIDDEN_UNDEFINED : Int32 = 0
+
+pub const Configuration_KEYBOARDHIDDEN_YES : Int32 = 2
+
+pub const Configuration_KEYBOARD_12KEY : Int32 = 3
+
+pub const Configuration_KEYBOARD_NOKEYS : Int32 = 1
+
+pub const Configuration_KEYBOARD_QWERTY : Int32 = 2
+
+pub const Configuration_KEYBOARD_UNDEFINED : Int32 = 0
+
+pub const Configuration_MNC_ZERO : Int32 = 65535
+
+pub const Configuration_NAVIGATIONHIDDEN_NO : Int32 = 1
+
+pub const Configuration_NAVIGATIONHIDDEN_UNDEFINED : Int32 = 0
+
+pub const Configuration_NAVIGATIONHIDDEN_YES : Int32 = 2
+
+pub const Configuration_NAVIGATION_DPAD : Int32 = 2
+
+pub const Configuration_NAVIGATION_NONAV : Int32 = 1
+
+pub const Configuration_NAVIGATION_TRACKBALL : Int32 = 3
+
+pub const Configuration_NAVIGATION_UNDEFINED : Int32 = 0
+
+pub const Configuration_NAVIGATION_WHEEL : Int32 = 4
+
+pub const Configuration_ORIENTATION_LANDSCAPE : Int32 = 2
+
+pub const Configuration_ORIENTATION_PORTRAIT : Int32 = 1
+
+pub const Configuration_ORIENTATION_SQUARE : Int32 = 3
+
+pub const Configuration_ORIENTATION_UNDEFINED : Int32 = 0
+
+pub const Configuration_SCREENLAYOUT_LAYOUTDIR_LTR : Int32 = 64
+
+pub const Configuration_SCREENLAYOUT_LAYOUTDIR_MASK : Int32 = 192
+
+pub const Configuration_SCREENLAYOUT_LAYOUTDIR_RTL : Int32 = 128
+
+pub const Configuration_SCREENLAYOUT_LAYOUTDIR_SHIFT : Int32 = 6
+
+pub const Configuration_SCREENLAYOUT_LAYOUTDIR_UNDEFINED : Int32 = 0
+
+pub const Configuration_SCREENLAYOUT_LONG_MASK : Int32 = 48
+
+pub const Configuration_SCREENLAYOUT_LONG_NO : Int32 = 16
+
+pub const Configuration_SCREENLAYOUT_LONG_UNDEFINED : Int32 = 0
+
+pub const Configuration_SCREENLAYOUT_LONG_YES : Int32 = 32
+
+pub const Configuration_SCREENLAYOUT_ROUND_MASK : Int32 = 768
+
+pub const Configuration_SCREENLAYOUT_ROUND_NO : Int32 = 256
+
+pub const Configuration_SCREENLAYOUT_ROUND_UNDEFINED : Int32 = 0
+
+pub const Configuration_SCREENLAYOUT_ROUND_YES : Int32 = 512
+
+pub const Configuration_SCREENLAYOUT_SIZE_LARGE : Int32 = 3
+
+pub const Configuration_SCREENLAYOUT_SIZE_MASK : Int32 = 15
+
+pub const Configuration_SCREENLAYOUT_SIZE_NORMAL : Int32 = 2
+
+pub const Configuration_SCREENLAYOUT_SIZE_SMALL : Int32 = 1
+
+pub const Configuration_SCREENLAYOUT_SIZE_UNDEFINED : Int32 = 0
+
+pub const Configuration_SCREENLAYOUT_SIZE_XLARGE : Int32 = 4
+
+pub const Configuration_SCREENLAYOUT_UNDEFINED : Int32 = 0
+
+pub const Configuration_SCREEN_HEIGHT_DP_UNDEFINED : Int32 = 0
+
+pub const Configuration_SCREEN_WIDTH_DP_UNDEFINED : Int32 = 0
+
+pub const Configuration_SMALLEST_SCREEN_WIDTH_DP_UNDEFINED : Int32 = 0
+
+pub const Configuration_TOUCHSCREEN_FINGER : Int32 = 3
+
+pub const Configuration_TOUCHSCREEN_NOTOUCH : Int32 = 1
+
+pub const Configuration_TOUCHSCREEN_STYLUS : Int32 = 2
+
+pub const Configuration_TOUCHSCREEN_UNDEFINED : Int32 = 0
+
+pub const Configuration_UI_MODE_NIGHT_MASK : Int32 = 48
+
+pub const Configuration_UI_MODE_NIGHT_NO : Int32 = 16
+
+pub const Configuration_UI_MODE_NIGHT_UNDEFINED : Int32 = 0
+
+pub const Configuration_UI_MODE_NIGHT_YES : Int32 = 32
+
+pub const Configuration_UI_MODE_TYPE_APPLIANCE : Int32 = 5
+
+pub const Configuration_UI_MODE_TYPE_CAR : Int32 = 3
+
+pub const Configuration_UI_MODE_TYPE_DESK : Int32 = 2
+
+pub const Configuration_UI_MODE_TYPE_MASK : Int32 = 15
+
+pub const Configuration_UI_MODE_TYPE_NORMAL : Int32 = 1
+
+pub const Configuration_UI_MODE_TYPE_TELEVISION : Int32 = 4
+
+pub const Configuration_UI_MODE_TYPE_UNDEFINED : Int32 = 0
+
+pub const Configuration_UI_MODE_TYPE_VR_HEADSET : Int32 = 7
+
+pub const Configuration_UI_MODE_TYPE_WATCH : Int32 = 6
+
+pub const ObbInfo_OBB_OVERLAY : Int32 = 1
+
+pub const Resources_ID_NULL : Int32 = 0
+
+// Errors
+
+// Types and methods
+pub struct AssetFileDescriptor(@JniRuntime.JObject)
+pub fn AssetFileDescriptor::as_asset_file_descriptor(Self) -> Self
+pub fn AssetFileDescriptor::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn AssetFileDescriptor::as_closeable(Self) -> @JavaIo.Closeable
+pub fn AssetFileDescriptor::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AssetFileDescriptor::as_object(Self) -> @JavaLang.Object
+pub fn AssetFileDescriptor::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] AssetFileDescriptor::cast(T) -> Self?
+pub fn AssetFileDescriptor::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn AssetFileDescriptor::create_input_stream(Self) -> @JavaIo.FileInputStream? raise @JniRuntime.JniError
+pub fn AssetFileDescriptor::create_output_stream(Self) -> @JavaIo.FileOutputStream? raise @JniRuntime.JniError
+pub fn AssetFileDescriptor::declared_length(Self) -> Int64
+pub fn AssetFileDescriptor::describe_contents(Self) -> Int32
+pub fn AssetFileDescriptor::equal(Self, Self) -> Bool
+pub fn AssetFileDescriptor::extras(Self) -> @AndroidOs.Bundle?
+pub fn AssetFileDescriptor::file_descriptor(Self) -> @JavaIo.FileDescriptor?
+pub fn AssetFileDescriptor::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AssetFileDescriptor::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn AssetFileDescriptor::hash(Self) -> Int32
+pub fn AssetFileDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn AssetFileDescriptor::length(Self) -> Int64
+pub fn[T : @AndroidOs.IsParcelFileDescriptor] AssetFileDescriptor::new(T, Int64, Int64) -> Self
+pub fn[T0 : @AndroidOs.IsParcelFileDescriptor, T3 : @AndroidOs.IsBundle] AssetFileDescriptor::new_bundle(T0, Int64, Int64, T3) -> Self
+pub fn AssetFileDescriptor::not_equal(Self, Self) -> Bool
+pub fn AssetFileDescriptor::output(Self, &Logger) -> Unit
+pub fn AssetFileDescriptor::parcel_file_descriptor(Self) -> @AndroidOs.ParcelFileDescriptor?
+pub fn AssetFileDescriptor::start_offset(Self) -> Int64
+pub fn AssetFileDescriptor::static_class_name() -> Bytes?
+pub fn AssetFileDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn AssetFileDescriptor::to_repr(Self) -> @debug.Repr
+pub fn AssetFileDescriptor::to_string(Self) -> String
+pub fn AssetFileDescriptor::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] AssetFileDescriptor::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for AssetFileDescriptor
+pub impl Hash for AssetFileDescriptor
+pub impl Show for AssetFileDescriptor
+pub impl @debug.Debug for AssetFileDescriptor
+pub impl IsAssetFileDescriptor for AssetFileDescriptor
+pub impl @AndroidOs.IsParcelable for AssetFileDescriptor
+pub impl @JavaIo.IsCloseable for AssetFileDescriptor
+pub impl @JavaLang.IsAutoCloseable for AssetFileDescriptor
+pub impl @JavaLang.IsObject for AssetFileDescriptor
+pub impl @JniRuntime.JavaObject for AssetFileDescriptor
+
+pub struct AssetFileDescriptor_AutoCloseInputStream(@JniRuntime.JObject)
+pub fn AssetFileDescriptor_AutoCloseInputStream::as_asset_file_descriptor_auto_close_input_stream(Self) -> Self
+pub fn AssetFileDescriptor_AutoCloseInputStream::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn AssetFileDescriptor_AutoCloseInputStream::as_closeable(Self) -> @JavaIo.Closeable
+pub fn AssetFileDescriptor_AutoCloseInputStream::as_file_input_stream(Self) -> @JavaIo.FileInputStream
+pub fn AssetFileDescriptor_AutoCloseInputStream::as_input_stream(Self) -> @JavaIo.InputStream
+pub fn AssetFileDescriptor_AutoCloseInputStream::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AssetFileDescriptor_AutoCloseInputStream::as_object(Self) -> @JavaLang.Object
+pub fn AssetFileDescriptor_AutoCloseInputStream::as_parcel_file_descriptor_auto_close_input_stream(Self) -> @AndroidOs.ParcelFileDescriptor_AutoCloseInputStream
+pub fn AssetFileDescriptor_AutoCloseInputStream::available(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] AssetFileDescriptor_AutoCloseInputStream::cast(T) -> Self?
+pub fn AssetFileDescriptor_AutoCloseInputStream::channel(Self) -> @JavaNioChannels.FileChannel?
+pub fn AssetFileDescriptor_AutoCloseInputStream::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseInputStream::equal(Self, Self) -> Bool
+pub fn AssetFileDescriptor_AutoCloseInputStream::fd(Self) -> @JavaIo.FileDescriptor? raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseInputStream::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseInputStream::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AssetFileDescriptor_AutoCloseInputStream::hash(Self) -> Int32
+pub fn AssetFileDescriptor_AutoCloseInputStream::hash_combine(Self, Hasher) -> Unit
+pub fn AssetFileDescriptor_AutoCloseInputStream::mark(Self, Int32) -> Unit
+pub fn AssetFileDescriptor_AutoCloseInputStream::mark_supported(Self) -> Bool
+pub fn[T : IsAssetFileDescriptor] AssetFileDescriptor_AutoCloseInputStream::new(T) -> Self raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseInputStream::not_equal(Self, Self) -> Bool
+pub fn AssetFileDescriptor_AutoCloseInputStream::output(Self, &Logger) -> Unit
+pub fn AssetFileDescriptor_AutoCloseInputStream::read(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseInputStream::read_all_bytes(Self) -> @JniRuntime.JByteArray raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseInputStream::read_array_byte(Self, @JniRuntime.JByteArray) -> Int32 raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseInputStream::read_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseInputStream::read_n_bytes(Self, Int32) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseInputStream::read_n_bytes_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseInputStream::reset(Self) -> Unit raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseInputStream::skip(Self, Int64) -> Int64 raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseInputStream::skip_n_bytes(Self, Int64) -> Unit raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseInputStream::static_class_name() -> Bytes?
+pub fn AssetFileDescriptor_AutoCloseInputStream::tap(Self, (Self) -> Unit) -> Self
+pub fn AssetFileDescriptor_AutoCloseInputStream::to_repr(Self) -> @debug.Repr
+pub fn AssetFileDescriptor_AutoCloseInputStream::to_string(Self) -> String
+pub fn[T : @JavaIo.IsOutputStream] AssetFileDescriptor_AutoCloseInputStream::transfer_to(Self, T) -> Int64 raise @JniRuntime.JniError
+pub impl Eq for AssetFileDescriptor_AutoCloseInputStream
+pub impl Hash for AssetFileDescriptor_AutoCloseInputStream
+pub impl Show for AssetFileDescriptor_AutoCloseInputStream
+pub impl @debug.Debug for AssetFileDescriptor_AutoCloseInputStream
+pub impl IsAssetFileDescriptor_AutoCloseInputStream for AssetFileDescriptor_AutoCloseInputStream
+pub impl @AndroidOs.IsParcelFileDescriptor_AutoCloseInputStream for AssetFileDescriptor_AutoCloseInputStream
+pub impl @JavaIo.IsCloseable for AssetFileDescriptor_AutoCloseInputStream
+pub impl @JavaIo.IsFileInputStream for AssetFileDescriptor_AutoCloseInputStream
+pub impl @JavaIo.IsInputStream for AssetFileDescriptor_AutoCloseInputStream
+pub impl @JavaLang.IsAutoCloseable for AssetFileDescriptor_AutoCloseInputStream
+pub impl @JavaLang.IsObject for AssetFileDescriptor_AutoCloseInputStream
+pub impl @JniRuntime.JavaObject for AssetFileDescriptor_AutoCloseInputStream
+
+pub struct AssetFileDescriptor_AutoCloseOutputStream(@JniRuntime.JObject)
+pub fn AssetFileDescriptor_AutoCloseOutputStream::as_asset_file_descriptor_auto_close_output_stream(Self) -> Self
+pub fn AssetFileDescriptor_AutoCloseOutputStream::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn AssetFileDescriptor_AutoCloseOutputStream::as_closeable(Self) -> @JavaIo.Closeable
+pub fn AssetFileDescriptor_AutoCloseOutputStream::as_file_output_stream(Self) -> @JavaIo.FileOutputStream
+pub fn AssetFileDescriptor_AutoCloseOutputStream::as_flushable(Self) -> @JavaIo.Flushable
+pub fn AssetFileDescriptor_AutoCloseOutputStream::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AssetFileDescriptor_AutoCloseOutputStream::as_object(Self) -> @JavaLang.Object
+pub fn AssetFileDescriptor_AutoCloseOutputStream::as_output_stream(Self) -> @JavaIo.OutputStream
+pub fn AssetFileDescriptor_AutoCloseOutputStream::as_parcel_file_descriptor_auto_close_output_stream(Self) -> @AndroidOs.ParcelFileDescriptor_AutoCloseOutputStream
+pub fn[T : @JniRuntime.JavaObject] AssetFileDescriptor_AutoCloseOutputStream::cast(T) -> Self?
+pub fn AssetFileDescriptor_AutoCloseOutputStream::channel(Self) -> @JavaNioChannels.FileChannel?
+pub fn AssetFileDescriptor_AutoCloseOutputStream::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseOutputStream::equal(Self, Self) -> Bool
+pub fn AssetFileDescriptor_AutoCloseOutputStream::fd(Self) -> @JavaIo.FileDescriptor? raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseOutputStream::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseOutputStream::flush(Self) -> Unit raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseOutputStream::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AssetFileDescriptor_AutoCloseOutputStream::hash(Self) -> Int32
+pub fn AssetFileDescriptor_AutoCloseOutputStream::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsAssetFileDescriptor] AssetFileDescriptor_AutoCloseOutputStream::new(T) -> Self raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseOutputStream::not_equal(Self, Self) -> Bool
+pub fn AssetFileDescriptor_AutoCloseOutputStream::output(Self, &Logger) -> Unit
+pub fn AssetFileDescriptor_AutoCloseOutputStream::static_class_name() -> Bytes?
+pub fn AssetFileDescriptor_AutoCloseOutputStream::tap(Self, (Self) -> Unit) -> Self
+pub fn AssetFileDescriptor_AutoCloseOutputStream::to_repr(Self) -> @debug.Repr
+pub fn AssetFileDescriptor_AutoCloseOutputStream::to_string(Self) -> String
+pub fn AssetFileDescriptor_AutoCloseOutputStream::write(Self, @JniRuntime.JByteArray) -> Unit raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseOutputStream::write_int(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn AssetFileDescriptor_AutoCloseOutputStream::write_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub impl Eq for AssetFileDescriptor_AutoCloseOutputStream
+pub impl Hash for AssetFileDescriptor_AutoCloseOutputStream
+pub impl Show for AssetFileDescriptor_AutoCloseOutputStream
+pub impl @debug.Debug for AssetFileDescriptor_AutoCloseOutputStream
+pub impl IsAssetFileDescriptor_AutoCloseOutputStream for AssetFileDescriptor_AutoCloseOutputStream
+pub impl @AndroidOs.IsParcelFileDescriptor_AutoCloseOutputStream for AssetFileDescriptor_AutoCloseOutputStream
+pub impl @JavaIo.IsCloseable for AssetFileDescriptor_AutoCloseOutputStream
+pub impl @JavaIo.IsFileOutputStream for AssetFileDescriptor_AutoCloseOutputStream
+pub impl @JavaIo.IsFlushable for AssetFileDescriptor_AutoCloseOutputStream
+pub impl @JavaIo.IsOutputStream for AssetFileDescriptor_AutoCloseOutputStream
+pub impl @JavaLang.IsAutoCloseable for AssetFileDescriptor_AutoCloseOutputStream
+pub impl @JavaLang.IsObject for AssetFileDescriptor_AutoCloseOutputStream
+pub impl @JniRuntime.JavaObject for AssetFileDescriptor_AutoCloseOutputStream
+
+pub struct AssetManager(@JniRuntime.JObject)
+pub fn AssetManager::as_asset_manager(Self) -> Self
+pub fn AssetManager::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn AssetManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AssetManager::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AssetManager::cast(T) -> Self?
+pub fn AssetManager::close(Self) -> Unit
+pub fn AssetManager::equal(Self, Self) -> Bool
+pub fn AssetManager::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn AssetManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AssetManager::hash(Self) -> Int32
+pub fn AssetManager::hash_combine(Self, Hasher) -> Unit
+pub fn AssetManager::list(Self, String) -> @JniRuntime.JObjectArray[@JavaLang.JString]? raise @JniRuntime.JniError
+pub fn AssetManager::locales(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn AssetManager::not_equal(Self, Self) -> Bool
+pub fn AssetManager::open(Self, String) -> @JavaIo.InputStream raise @JniRuntime.JniError
+pub fn AssetManager::open_fd(Self, String) -> AssetFileDescriptor raise @JniRuntime.JniError
+pub fn AssetManager::open_int(Self, String, Int32) -> @JavaIo.InputStream raise @JniRuntime.JniError
+pub fn AssetManager::open_non_asset_fd(Self, String) -> AssetFileDescriptor raise @JniRuntime.JniError
+pub fn AssetManager::open_non_asset_fd_int_string(Self, Int32, String) -> AssetFileDescriptor raise @JniRuntime.JniError
+pub fn AssetManager::open_xml_resource_parser(Self, String) -> XmlResourceParser raise @JniRuntime.JniError
+pub fn AssetManager::open_xml_resource_parser_int_string(Self, Int32, String) -> XmlResourceParser raise @JniRuntime.JniError
+pub fn AssetManager::output(Self, &Logger) -> Unit
+pub fn AssetManager::static_class_name() -> Bytes?
+pub fn AssetManager::tap(Self, (Self) -> Unit) -> Self
+pub fn AssetManager::to_repr(Self) -> @debug.Repr
+pub fn AssetManager::to_string(Self) -> String
+pub impl Eq for AssetManager
+pub impl Hash for AssetManager
+pub impl Show for AssetManager
+pub impl @debug.Debug for AssetManager
+pub impl IsAssetManager for AssetManager
+pub impl @JavaLang.IsAutoCloseable for AssetManager
+pub impl @JavaLang.IsObject for AssetManager
+pub impl @JniRuntime.JavaObject for AssetManager
+
+pub struct AssetManager_AssetInputStream(@JniRuntime.JObject)
+pub fn AssetManager_AssetInputStream::as_asset_manager_asset_input_stream(Self) -> Self
+pub fn AssetManager_AssetInputStream::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn AssetManager_AssetInputStream::as_closeable(Self) -> @JavaIo.Closeable
+pub fn AssetManager_AssetInputStream::as_input_stream(Self) -> @JavaIo.InputStream
+pub fn AssetManager_AssetInputStream::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AssetManager_AssetInputStream::as_object(Self) -> @JavaLang.Object
+pub fn AssetManager_AssetInputStream::available(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] AssetManager_AssetInputStream::cast(T) -> Self?
+pub fn AssetManager_AssetInputStream::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn AssetManager_AssetInputStream::equal(Self, Self) -> Bool
+pub fn AssetManager_AssetInputStream::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn AssetManager_AssetInputStream::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AssetManager_AssetInputStream::hash(Self) -> Int32
+pub fn AssetManager_AssetInputStream::hash_combine(Self, Hasher) -> Unit
+pub fn AssetManager_AssetInputStream::mark(Self, Int32) -> Unit
+pub fn AssetManager_AssetInputStream::mark_supported(Self) -> Bool
+pub fn AssetManager_AssetInputStream::not_equal(Self, Self) -> Bool
+pub fn AssetManager_AssetInputStream::output(Self, &Logger) -> Unit
+pub fn AssetManager_AssetInputStream::read(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AssetManager_AssetInputStream::read_all_bytes(Self) -> @JniRuntime.JByteArray raise @JniRuntime.JniError
+pub fn AssetManager_AssetInputStream::read_array_byte(Self, @JniRuntime.JByteArray) -> Int32 raise @JniRuntime.JniError
+pub fn AssetManager_AssetInputStream::read_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn AssetManager_AssetInputStream::read_n_bytes(Self, Int32) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn AssetManager_AssetInputStream::read_n_bytes_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn AssetManager_AssetInputStream::reset(Self) -> Unit raise @JniRuntime.JniError
+pub fn AssetManager_AssetInputStream::skip(Self, Int64) -> Int64 raise @JniRuntime.JniError
+pub fn AssetManager_AssetInputStream::skip_n_bytes(Self, Int64) -> Unit raise @JniRuntime.JniError
+pub fn AssetManager_AssetInputStream::static_class_name() -> Bytes?
+pub fn AssetManager_AssetInputStream::tap(Self, (Self) -> Unit) -> Self
+pub fn AssetManager_AssetInputStream::to_repr(Self) -> @debug.Repr
+pub fn AssetManager_AssetInputStream::to_string(Self) -> String
+pub fn[T : @JavaIo.IsOutputStream] AssetManager_AssetInputStream::transfer_to(Self, T) -> Int64 raise @JniRuntime.JniError
+pub impl Eq for AssetManager_AssetInputStream
+pub impl Hash for AssetManager_AssetInputStream
+pub impl Show for AssetManager_AssetInputStream
+pub impl @debug.Debug for AssetManager_AssetInputStream
+pub impl IsAssetManager_AssetInputStream for AssetManager_AssetInputStream
+pub impl @JavaIo.IsCloseable for AssetManager_AssetInputStream
+pub impl @JavaIo.IsInputStream for AssetManager_AssetInputStream
+pub impl @JavaLang.IsAutoCloseable for AssetManager_AssetInputStream
+pub impl @JavaLang.IsObject for AssetManager_AssetInputStream
+pub impl @JniRuntime.JavaObject for AssetManager_AssetInputStream
+
+pub struct ColorStateList(@JniRuntime.JObject)
+pub fn ColorStateList::as_color_state_list(Self) -> Self
+pub fn ColorStateList::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ColorStateList::as_object(Self) -> @JavaLang.Object
+pub fn ColorStateList::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] ColorStateList::cast(T) -> Self?
+pub fn ColorStateList::changing_configurations(Self) -> Int32
+pub fn[T0 : IsResources, T1 : @OrgXmlpullV1.IsXmlPullParser] ColorStateList::create_from_xml(T0, T1) -> Self raise @JniRuntime.JniError
+pub fn[T0 : IsResources, T1 : @OrgXmlpullV1.IsXmlPullParser, T2 : IsResources_Theme] ColorStateList::create_from_xml_theme(T0, T1, T2?) -> Self raise @JniRuntime.JniError
+pub fn ColorStateList::default_color(Self) -> Int32
+pub fn ColorStateList::describe_contents(Self) -> Int32
+pub fn ColorStateList::equal(Self, Self) -> Bool
+pub fn ColorStateList::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ColorStateList::get_color_for_state(Self, @JniRuntime.JIntArray?, Int32) -> Int32
+pub fn ColorStateList::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn ColorStateList::hash(Self) -> Int32
+pub fn ColorStateList::hash_combine(Self, Hasher) -> Unit
+pub fn ColorStateList::is_opaque(Self) -> Bool
+pub fn ColorStateList::is_stateful(Self) -> Bool
+pub fn ColorStateList::new(@JniRuntime.JObjectArray[@JniRuntime.JIntArray], @JniRuntime.JIntArray) -> Self
+pub fn ColorStateList::not_equal(Self, Self) -> Bool
+pub fn ColorStateList::output(Self, &Logger) -> Unit
+pub fn ColorStateList::static_class_name() -> Bytes?
+pub fn ColorStateList::tap(Self, (Self) -> Unit) -> Self
+pub fn ColorStateList::to_repr(Self) -> @debug.Repr
+pub fn ColorStateList::to_string(Self) -> String
+pub fn ColorStateList::to_string_(Self) -> String?
+pub fn ColorStateList::value_of(Int32) -> Self
+pub fn ColorStateList::with_alpha(Self, Int32) -> Self
+pub fn ColorStateList::with_l_star(Self, Float) -> Self raise @JniRuntime.JniError
+pub fn ColorStateList::with_l_star_available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] ColorStateList::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for ColorStateList
+pub impl Hash for ColorStateList
+pub impl Show for ColorStateList
+pub impl @debug.Debug for ColorStateList
+pub impl IsColorStateList for ColorStateList
+pub impl @AndroidOs.IsParcelable for ColorStateList
+pub impl @JavaLang.IsObject for ColorStateList
+pub impl @JniRuntime.JavaObject for ColorStateList
+
+pub struct Configuration(@JniRuntime.JObject)
+pub fn Configuration::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn Configuration::as_configuration(Self) -> Self
+pub fn Configuration::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Configuration::as_object(Self) -> @JavaLang.Object
+pub fn Configuration::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] Configuration::cast(T) -> Self?
+pub fn[T : IsConfiguration] Configuration::compare_to(Self, T) -> Int32
+pub fn Configuration::describe_contents(Self) -> Int32
+pub fn[T : IsConfiguration] Configuration::diff(Self, T) -> Int32
+pub fn Configuration::equal(Self, Self) -> Bool
+pub fn[T : IsConfiguration] Configuration::equals(Self, T) -> Bool
+pub fn[T : @JavaLang.IsObject] Configuration::equals_object(Self, T?) -> Bool
+pub fn Configuration::font_weight_adjustment_available() -> Bool
+pub fn Configuration::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : IsConfiguration, T1 : IsConfiguration] Configuration::generate_delta(T0, T1) -> Self raise @JniRuntime.JniError
+pub fn Configuration::generate_delta_available() -> Bool
+pub fn Configuration::get_color_mode(Self) -> Int32
+pub fn Configuration::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn Configuration::get_density_dpi(Self) -> Int32
+pub fn Configuration::get_font_scale(Self) -> Float
+pub fn Configuration::get_font_weight_adjustment(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Configuration::get_hard_keyboard_hidden(Self) -> Int32
+pub fn Configuration::get_keyboard(Self) -> Int32
+pub fn Configuration::get_keyboard_hidden(Self) -> Int32
+pub fn Configuration::get_locale(Self) -> @JavaUtil.Locale?
+pub fn Configuration::get_mcc(Self) -> Int32
+pub fn Configuration::get_mnc(Self) -> Int32
+pub fn Configuration::get_navigation(Self) -> Int32
+pub fn Configuration::get_navigation_hidden(Self) -> Int32
+pub fn Configuration::get_orientation(Self) -> Int32
+pub fn Configuration::get_screen_height_dp(Self) -> Int32
+pub fn Configuration::get_screen_layout(Self) -> Int32
+pub fn Configuration::get_screen_width_dp(Self) -> Int32
+pub fn Configuration::get_smallest_screen_width_dp(Self) -> Int32
+pub fn Configuration::get_touchscreen(Self) -> Int32
+pub fn Configuration::get_ui_mode(Self) -> Int32
+pub fn Configuration::grammatical_gender(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Configuration::grammatical_gender_available() -> Bool
+pub fn Configuration::hash(Self) -> Int32
+pub fn Configuration::hash_code(Self) -> Int32
+pub fn Configuration::hash_combine(Self, Hasher) -> Unit
+pub fn Configuration::is_layout_size_at_least(Self, Int32) -> Bool
+pub fn Configuration::is_night_mode_active(Self) -> Bool raise @JniRuntime.JniError
+pub fn Configuration::is_night_mode_active_available() -> Bool
+pub fn Configuration::is_screen_hdr(Self) -> Bool
+pub fn Configuration::is_screen_round(Self) -> Bool
+pub fn Configuration::is_screen_wide_color_gamut(Self) -> Bool
+pub fn Configuration::layout_direction(Self) -> Int32
+pub fn Configuration::locales(Self) -> @AndroidOs.LocaleList
+pub fn Configuration::need_new_resources(Int32, Int32) -> Bool
+pub fn Configuration::new() -> Self
+pub fn[T : IsConfiguration] Configuration::new_configuration(T) -> Self
+pub fn Configuration::not_equal(Self, Self) -> Bool
+pub fn Configuration::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidOs.IsParcel] Configuration::read_from_parcel(Self, T) -> Unit
+pub fn Configuration::set_color_mode(Self, Int32) -> Unit
+pub fn Configuration::set_density_dpi(Self, Int32) -> Unit
+pub fn Configuration::set_font_scale(Self, Float) -> Unit
+pub fn Configuration::set_font_weight_adjustment(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn Configuration::set_hard_keyboard_hidden(Self, Int32) -> Unit
+pub fn Configuration::set_keyboard(Self, Int32) -> Unit
+pub fn Configuration::set_keyboard_hidden(Self, Int32) -> Unit
+pub fn[T : @JavaUtil.IsLocale] Configuration::set_layout_direction(Self, T) -> Unit
+pub fn[T : @JavaUtil.IsLocale] Configuration::set_locale(Self, T?) -> Unit
+pub fn Configuration::set_locale_field(Self, @JavaUtil.Locale) -> Unit
+pub fn[T : @AndroidOs.IsLocaleList] Configuration::set_locales(Self, T?) -> Unit
+pub fn Configuration::set_mcc(Self, Int32) -> Unit
+pub fn Configuration::set_mnc(Self, Int32) -> Unit
+pub fn Configuration::set_navigation(Self, Int32) -> Unit
+pub fn Configuration::set_navigation_hidden(Self, Int32) -> Unit
+pub fn Configuration::set_orientation(Self, Int32) -> Unit
+pub fn Configuration::set_screen_height_dp(Self, Int32) -> Unit
+pub fn Configuration::set_screen_layout(Self, Int32) -> Unit
+pub fn Configuration::set_screen_width_dp(Self, Int32) -> Unit
+pub fn Configuration::set_smallest_screen_width_dp(Self, Int32) -> Unit
+pub fn[T : IsConfiguration] Configuration::set_to(Self, T) -> Unit
+pub fn Configuration::set_to_defaults(Self) -> Unit
+pub fn Configuration::set_touchscreen(Self, Int32) -> Unit
+pub fn Configuration::set_ui_mode(Self, Int32) -> Unit
+pub fn Configuration::static_class_name() -> Bytes?
+pub fn Configuration::tap(Self, (Self) -> Unit) -> Self
+pub fn Configuration::to_repr(Self) -> @debug.Repr
+pub fn Configuration::to_string(Self) -> String
+pub fn Configuration::to_string_(Self) -> String?
+pub fn[T : IsConfiguration] Configuration::update_from(Self, T) -> Int32
+pub fn[T : @AndroidOs.IsParcel] Configuration::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for Configuration
+pub impl Hash for Configuration
+pub impl Show for Configuration
+pub impl @debug.Debug for Configuration
+pub impl IsConfiguration for Configuration
+pub impl @AndroidOs.IsParcelable for Configuration
+pub impl @JavaLang.IsComparable for Configuration
+pub impl @JavaLang.IsObject for Configuration
+pub impl @JniRuntime.JavaObject for Configuration
+
+pub struct FontScaleConverter(@JniRuntime.JObject)
+pub fn FontScaleConverter::as_font_scale_converter(Self) -> Self
+pub fn FontScaleConverter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FontScaleConverter::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] FontScaleConverter::cast(T) -> Self?
+pub fn FontScaleConverter::convert_dp_to_sp(Self, Float) -> Float raise @JniRuntime.JniError
+pub fn FontScaleConverter::convert_dp_to_sp_available() -> Bool
+pub fn FontScaleConverter::convert_sp_to_dp(Self, Float) -> Float raise @JniRuntime.JniError
+pub fn FontScaleConverter::convert_sp_to_dp_available() -> Bool
+pub fn FontScaleConverter::equal(Self, Self) -> Bool
+pub fn FontScaleConverter::for_scale(Float) -> Self? raise @JniRuntime.JniError
+pub fn FontScaleConverter::for_scale_available() -> Bool
+pub fn FontScaleConverter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FontScaleConverter::hash(Self) -> Int32
+pub fn FontScaleConverter::hash_combine(Self, Hasher) -> Unit
+pub fn FontScaleConverter::is_non_linear_font_scaling_active(Float) -> Bool raise @JniRuntime.JniError
+pub fn FontScaleConverter::is_non_linear_font_scaling_active_available() -> Bool
+pub fn FontScaleConverter::not_equal(Self, Self) -> Bool
+pub fn FontScaleConverter::output(Self, &Logger) -> Unit
+pub fn FontScaleConverter::static_class_name() -> Bytes?
+pub fn FontScaleConverter::tap(Self, (Self) -> Unit) -> Self
+pub fn FontScaleConverter::to_repr(Self) -> @debug.Repr
+pub fn FontScaleConverter::to_string(Self) -> String
+pub impl Eq for FontScaleConverter
+pub impl Hash for FontScaleConverter
+pub impl Show for FontScaleConverter
+pub impl @debug.Debug for FontScaleConverter
+pub impl IsFontScaleConverter for FontScaleConverter
+pub impl @JavaLang.IsObject for FontScaleConverter
+pub impl @JniRuntime.JavaObject for FontScaleConverter
+
+pub struct ObbInfo(@JniRuntime.JObject)
+pub fn ObbInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ObbInfo::as_obb_info(Self) -> Self
+pub fn ObbInfo::as_object(Self) -> @JavaLang.Object
+pub fn ObbInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] ObbInfo::cast(T) -> Self?
+pub fn ObbInfo::describe_contents(Self) -> Int32
+pub fn ObbInfo::equal(Self, Self) -> Bool
+pub fn ObbInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ObbInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn ObbInfo::get_filename(Self) -> String?
+pub fn ObbInfo::get_flags(Self) -> Int32
+pub fn ObbInfo::get_package_name(Self) -> String?
+pub fn ObbInfo::get_version(Self) -> Int32
+pub fn ObbInfo::hash(Self) -> Int32
+pub fn ObbInfo::hash_combine(Self, Hasher) -> Unit
+pub fn ObbInfo::not_equal(Self, Self) -> Bool
+pub fn ObbInfo::output(Self, &Logger) -> Unit
+pub fn ObbInfo::set_filename(Self, String) -> Unit
+pub fn ObbInfo::set_flags(Self, Int32) -> Unit
+pub fn ObbInfo::set_package_name(Self, String) -> Unit
+pub fn ObbInfo::set_version(Self, Int32) -> Unit
+pub fn ObbInfo::static_class_name() -> Bytes?
+pub fn ObbInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn ObbInfo::to_repr(Self) -> @debug.Repr
+pub fn ObbInfo::to_string(Self) -> String
+pub fn ObbInfo::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] ObbInfo::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for ObbInfo
+pub impl Hash for ObbInfo
+pub impl Show for ObbInfo
+pub impl @debug.Debug for ObbInfo
+pub impl IsObbInfo for ObbInfo
+pub impl @AndroidOs.IsParcelable for ObbInfo
+pub impl @JavaLang.IsObject for ObbInfo
+pub impl @JniRuntime.JavaObject for ObbInfo
+
+pub struct ObbScanner(@JniRuntime.JObject)
+pub fn ObbScanner::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ObbScanner::as_obb_scanner(Self) -> Self
+pub fn ObbScanner::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ObbScanner::cast(T) -> Self?
+pub fn ObbScanner::equal(Self, Self) -> Bool
+pub fn ObbScanner::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ObbScanner::get_obb_info(String) -> ObbInfo? raise @JniRuntime.JniError
+pub fn ObbScanner::hash(Self) -> Int32
+pub fn ObbScanner::hash_combine(Self, Hasher) -> Unit
+pub fn ObbScanner::not_equal(Self, Self) -> Bool
+pub fn ObbScanner::output(Self, &Logger) -> Unit
+pub fn ObbScanner::static_class_name() -> Bytes?
+pub fn ObbScanner::tap(Self, (Self) -> Unit) -> Self
+pub fn ObbScanner::to_repr(Self) -> @debug.Repr
+pub fn ObbScanner::to_string(Self) -> String
+pub impl Eq for ObbScanner
+pub impl Hash for ObbScanner
+pub impl Show for ObbScanner
+pub impl @debug.Debug for ObbScanner
+pub impl IsObbScanner for ObbScanner
+pub impl @JavaLang.IsObject for ObbScanner
+pub impl @JniRuntime.JavaObject for ObbScanner
+
+pub struct Resources(@JniRuntime.JObject)
+pub fn Resources::add_loaders(Self, @JniRuntime.JObjectArray[@AndroidContentResLoader.ResourcesLoader]) -> Unit raise @JniRuntime.JniError
+pub fn Resources::add_loaders_available() -> Bool
+pub fn Resources::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Resources::as_object(Self) -> @JavaLang.Object
+pub fn Resources::as_resources(Self) -> Self
+pub fn Resources::assets(Self) -> AssetManager?
+pub fn[T : @JniRuntime.JavaObject] Resources::cast(T) -> Self?
+pub fn Resources::configuration(Self) -> Configuration?
+pub fn Resources::display_metrics(Self) -> @AndroidUtil.DisplayMetrics?
+pub fn Resources::equal(Self, Self) -> Bool
+pub fn Resources::finish_preloading(Self) -> Unit
+pub fn Resources::flush_layout_cache(Self) -> Unit
+pub fn Resources::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Resources::get_animation(Self, Int32) -> XmlResourceParser
+pub fn[T : @AndroidUtil.IsAttributeSet] Resources::get_attribute_set_source_res_id(T?) -> Int32 raise @JniRuntime.JniError
+pub fn Resources::get_attribute_set_source_res_id_available() -> Bool
+pub fn Resources::get_boolean(Self, Int32) -> Bool
+pub fn Resources::get_color(Self, Int32) -> Int32
+pub fn Resources::get_color_state_list(Self, Int32) -> ColorStateList
+pub fn[T : IsResources_Theme] Resources::get_color_state_list_theme(Self, Int32, T?) -> ColorStateList
+pub fn[T : IsResources_Theme] Resources::get_color_theme(Self, Int32, T?) -> Int32
+pub fn Resources::get_dimension(Self, Int32) -> Float
+pub fn Resources::get_dimension_pixel_offset(Self, Int32) -> Int32
+pub fn Resources::get_dimension_pixel_size(Self, Int32) -> Int32
+pub fn Resources::get_drawable(Self, Int32) -> @JniRuntime.JObject?
+pub fn Resources::get_drawable_for_density(Self, Int32, Int32) -> @JniRuntime.JObject?
+pub fn[T : IsResources_Theme] Resources::get_drawable_for_density_theme(Self, Int32, Int32, T?) -> @JniRuntime.JObject?
+pub fn[T : IsResources_Theme] Resources::get_drawable_theme(Self, Int32, T?) -> @JniRuntime.JObject?
+pub fn Resources::get_float(Self, Int32) -> Float raise @JniRuntime.JniError
+pub fn Resources::get_float_available() -> Bool
+pub fn Resources::get_font(Self, Int32) -> @JniRuntime.JObject
+pub fn Resources::get_fraction(Self, Int32, Int32, Int32) -> Float
+pub fn Resources::get_identifier(Self, String, String, String) -> Int32
+pub fn Resources::get_int_array(Self, Int32) -> @JniRuntime.JIntArray
+pub fn Resources::get_integer(Self, Int32) -> Int32
+pub fn Resources::get_layout(Self, Int32) -> XmlResourceParser
+pub fn Resources::get_movie(Self, Int32) -> @JniRuntime.JObject?
+pub fn Resources::get_quantity_string(Self, Int32, Int32) -> String
+pub fn Resources::get_quantity_string_array_object(Self, Int32, Int32, @JniRuntime.JObjectArray[@JavaLang.Object]) -> String
+pub fn Resources::get_quantity_text(Self, Int32, Int32) -> @JavaLang.CharSequence
+pub fn Resources::get_resource_entry_name(Self, Int32) -> String?
+pub fn Resources::get_resource_name(Self, Int32) -> String?
+pub fn Resources::get_resource_package_name(Self, Int32) -> String?
+pub fn Resources::get_resource_type_name(Self, Int32) -> String?
+pub fn Resources::get_string(Self, Int32) -> String
+pub fn Resources::get_string_array(Self, Int32) -> @JniRuntime.JObjectArray[@JavaLang.JString]
+pub fn Resources::get_string_array_object(Self, Int32, @JniRuntime.JObjectArray[@JavaLang.Object]) -> String
+pub fn Resources::get_text(Self, Int32) -> @JavaLang.CharSequence
+pub fn Resources::get_text_array(Self, Int32) -> @JniRuntime.JObjectArray[@JavaLang.CharSequence]
+pub fn[T : @JavaLang.ToCharSequence] Resources::get_text_char_sequence(Self, Int32, T) -> @JavaLang.CharSequence?
+pub fn[T : @AndroidUtil.IsTypedValue] Resources::get_value(Self, String, T, Bool) -> Unit
+pub fn[T : @AndroidUtil.IsTypedValue] Resources::get_value_for_density(Self, Int32, Int32, T, Bool) -> Unit
+pub fn[T : @AndroidUtil.IsTypedValue] Resources::get_value_int_typed_value_bool(Self, Int32, T, Bool) -> Unit
+pub fn Resources::get_xml(Self, Int32) -> XmlResourceParser
+pub fn Resources::hash(Self) -> Int32
+pub fn Resources::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsAssetManager, T1 : @AndroidUtil.IsDisplayMetrics, T2 : IsConfiguration] Resources::new(T0, T1, T2) -> Self
+pub fn Resources::new_theme(Self) -> Resources_Theme?
+pub fn Resources::not_equal(Self, Self) -> Bool
+pub fn[T : @AndroidUtil.IsAttributeSet] Resources::obtain_attributes(Self, T, @JniRuntime.JIntArray) -> TypedArray?
+pub fn Resources::obtain_typed_array(Self, Int32) -> TypedArray
+pub fn Resources::open_raw_resource(Self, Int32) -> @JavaIo.InputStream
+pub fn Resources::open_raw_resource_fd(Self, Int32) -> AssetFileDescriptor?
+pub fn[T : @AndroidUtil.IsTypedValue] Resources::open_raw_resource_typed_value(Self, Int32, T) -> @JavaIo.InputStream
+pub fn Resources::output(Self, &Logger) -> Unit
+pub fn[T1 : @AndroidUtil.IsAttributeSet, T2 : @AndroidOs.IsBundle] Resources::parse_bundle_extra(Self, String, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : IsXmlResourceParser, T1 : @AndroidOs.IsBundle] Resources::parse_bundle_extras(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn Resources::register_resource_paths(String, @JniRuntime.JObject) -> Unit raise @JniRuntime.JniError
+pub fn Resources::register_resource_paths_available() -> Bool
+pub fn Resources::remove_loaders(Self, @JniRuntime.JObjectArray[@AndroidContentResLoader.ResourcesLoader]) -> Unit raise @JniRuntime.JniError
+pub fn Resources::remove_loaders_available() -> Bool
+pub fn Resources::static_class_name() -> Bytes?
+pub fn Resources::system() -> Self?
+pub fn Resources::tap(Self, (Self) -> Unit) -> Self
+pub fn Resources::to_repr(Self) -> @debug.Repr
+pub fn Resources::to_string(Self) -> String
+pub fn[T0 : IsConfiguration, T1 : @AndroidUtil.IsDisplayMetrics] Resources::update_configuration(Self, T0, T1) -> Unit
+pub impl Eq for Resources
+pub impl Hash for Resources
+pub impl Show for Resources
+pub impl @debug.Debug for Resources
+pub impl IsResources for Resources
+pub impl @JavaLang.IsObject for Resources
+pub impl @JniRuntime.JavaObject for Resources
+
+pub struct Resources_NotFoundException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] Resources_NotFoundException::add_suppressed(Self, T) -> Unit
+pub fn Resources_NotFoundException::as_exception(Self) -> @JavaLang.Exception
+pub fn Resources_NotFoundException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Resources_NotFoundException::as_object(Self) -> @JavaLang.Object
+pub fn Resources_NotFoundException::as_resources_not_found_exception(Self) -> Self
+pub fn Resources_NotFoundException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn Resources_NotFoundException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn Resources_NotFoundException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] Resources_NotFoundException::cast(T) -> Self?
+pub fn Resources_NotFoundException::cause(Self) -> @JavaLang.Throwable?
+pub fn Resources_NotFoundException::equal(Self, Self) -> Bool
+pub fn Resources_NotFoundException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn Resources_NotFoundException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Resources_NotFoundException::hash(Self) -> Int32
+pub fn Resources_NotFoundException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] Resources_NotFoundException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn Resources_NotFoundException::localized_message(Self) -> String?
+pub fn Resources_NotFoundException::message(Self) -> String?
+pub fn Resources_NotFoundException::new() -> Self
+pub fn Resources_NotFoundException::new_string(String) -> Self
+pub fn[T : @JavaLang.IsException] Resources_NotFoundException::new_string_exception(String, T) -> Self
+pub fn Resources_NotFoundException::not_equal(Self, Self) -> Bool
+pub fn Resources_NotFoundException::output(Self, &Logger) -> Unit
+pub fn Resources_NotFoundException::print_stack_trace(Self) -> Unit
+pub fn Resources_NotFoundException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn Resources_NotFoundException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn Resources_NotFoundException::static_class_name() -> Bytes?
+pub fn Resources_NotFoundException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn Resources_NotFoundException::tap(Self, (Self) -> Unit) -> Self
+pub fn Resources_NotFoundException::to_repr(Self) -> @debug.Repr
+pub fn Resources_NotFoundException::to_string(Self) -> String
+pub fn Resources_NotFoundException::to_string_(Self) -> String
+pub impl Eq for Resources_NotFoundException
+pub impl Hash for Resources_NotFoundException
+pub impl Show for Resources_NotFoundException
+pub impl @debug.Debug for Resources_NotFoundException
+pub impl IsResources_NotFoundException for Resources_NotFoundException
+pub impl @JavaIo.IsSerializable for Resources_NotFoundException
+pub impl @JavaLang.IsException for Resources_NotFoundException
+pub impl @JavaLang.IsObject for Resources_NotFoundException
+pub impl @JavaLang.IsRuntimeException for Resources_NotFoundException
+pub impl @JavaLang.IsThrowable for Resources_NotFoundException
+pub impl @JniRuntime.JavaObject for Resources_NotFoundException
+
+pub struct Resources_Theme(@JniRuntime.JObject)
+pub fn Resources_Theme::apply_style(Self, Int32, Bool) -> Unit
+pub fn Resources_Theme::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Resources_Theme::as_object(Self) -> @JavaLang.Object
+pub fn Resources_Theme::as_resources_theme(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Resources_Theme::cast(T) -> Self?
+pub fn Resources_Theme::changing_configurations(Self) -> Int32
+pub fn Resources_Theme::dump(Self, Int32, String, String) -> Unit
+pub fn Resources_Theme::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Resources_Theme::equals(Self, T?) -> Bool
+pub fn Resources_Theme::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Resources_Theme::get_attribute_resolution_stack(Self, Int32, Int32, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn Resources_Theme::get_attribute_resolution_stack_available() -> Bool
+pub fn Resources_Theme::get_drawable(Self, Int32) -> @JniRuntime.JObject?
+pub fn[T : @AndroidUtil.IsAttributeSet] Resources_Theme::get_explicit_style(Self, T?) -> Int32 raise @JniRuntime.JniError
+pub fn Resources_Theme::get_explicit_style_available() -> Bool
+pub fn Resources_Theme::hash(Self) -> Int32
+pub fn Resources_Theme::hash_code(Self) -> Int32
+pub fn Resources_Theme::hash_combine(Self, Hasher) -> Unit
+pub fn Resources_Theme::not_equal(Self, Self) -> Bool
+pub fn Resources_Theme::obtain_styled_attributes(Self, @JniRuntime.JIntArray) -> TypedArray
+pub fn[T : @AndroidUtil.IsAttributeSet] Resources_Theme::obtain_styled_attributes_attribute_set_array_int_int_int(Self, T?, @JniRuntime.JIntArray, Int32, Int32) -> TypedArray
+pub fn Resources_Theme::obtain_styled_attributes_int_array_int(Self, Int32, @JniRuntime.JIntArray) -> TypedArray
+pub fn Resources_Theme::output(Self, &Logger) -> Unit
+pub fn Resources_Theme::rebase(Self) -> Unit raise @JniRuntime.JniError
+pub fn Resources_Theme::rebase_available() -> Bool
+pub fn[T : @AndroidUtil.IsTypedValue] Resources_Theme::resolve_attribute(Self, Int32, T, Bool) -> Bool
+pub fn Resources_Theme::resources(Self) -> Resources?
+pub fn[T : IsResources_Theme] Resources_Theme::set_to(Self, T) -> Unit
+pub fn Resources_Theme::static_class_name() -> Bytes?
+pub fn Resources_Theme::tap(Self, (Self) -> Unit) -> Self
+pub fn Resources_Theme::to_repr(Self) -> @debug.Repr
+pub fn Resources_Theme::to_string(Self) -> String
+pub fn Resources_Theme::to_string_(Self) -> String?
+pub impl Eq for Resources_Theme
+pub impl Hash for Resources_Theme
+pub impl Show for Resources_Theme
+pub impl @debug.Debug for Resources_Theme
+pub impl IsResources_Theme for Resources_Theme
+pub impl @JavaLang.IsObject for Resources_Theme
+pub impl @JniRuntime.JavaObject for Resources_Theme
+
+pub struct TypedArray(@JniRuntime.JObject)
+pub fn TypedArray::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn TypedArray::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TypedArray::as_object(Self) -> @JavaLang.Object
+pub fn TypedArray::as_typed_array(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TypedArray::cast(T) -> Self?
+pub fn TypedArray::changing_configurations(Self) -> Int32
+pub fn TypedArray::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn TypedArray::close_available() -> Bool
+pub fn TypedArray::equal(Self, Self) -> Bool
+pub fn TypedArray::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TypedArray::get_boolean(Self, Int32, Bool) -> Bool
+pub fn TypedArray::get_color(Self, Int32, Int32) -> Int32
+pub fn TypedArray::get_color_state_list(Self, Int32) -> ColorStateList?
+pub fn TypedArray::get_dimension(Self, Int32, Float) -> Float
+pub fn TypedArray::get_dimension_pixel_offset(Self, Int32, Int32) -> Int32
+pub fn TypedArray::get_dimension_pixel_size(Self, Int32, Int32) -> Int32
+pub fn TypedArray::get_drawable(Self, Int32) -> @JniRuntime.JObject?
+pub fn TypedArray::get_float(Self, Int32, Float) -> Float
+pub fn TypedArray::get_font(Self, Int32) -> @JniRuntime.JObject?
+pub fn TypedArray::get_fraction(Self, Int32, Int32, Int32, Float) -> Float
+pub fn TypedArray::get_index(Self, Int32) -> Int32
+pub fn TypedArray::get_int(Self, Int32, Int32) -> Int32
+pub fn TypedArray::get_integer(Self, Int32, Int32) -> Int32
+pub fn TypedArray::get_layout_dimension(Self, Int32, String) -> Int32
+pub fn TypedArray::get_layout_dimension_int(Self, Int32, Int32) -> Int32
+pub fn TypedArray::get_non_resource_string(Self, Int32) -> String?
+pub fn TypedArray::get_resource_id(Self, Int32, Int32) -> Int32
+pub fn TypedArray::get_source_resource_id(Self, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn TypedArray::get_source_resource_id_available() -> Bool
+pub fn TypedArray::get_string(Self, Int32) -> String?
+pub fn TypedArray::get_text(Self, Int32) -> @JavaLang.CharSequence?
+pub fn TypedArray::get_text_array(Self, Int32) -> @JniRuntime.JObjectArray[@JavaLang.CharSequence]?
+pub fn TypedArray::get_type(Self, Int32) -> Int32
+pub fn[T : @AndroidUtil.IsTypedValue] TypedArray::get_value(Self, Int32, T) -> Bool
+pub fn TypedArray::has_value(Self, Int32) -> Bool
+pub fn TypedArray::has_value_or_empty(Self, Int32) -> Bool
+pub fn TypedArray::hash(Self) -> Int32
+pub fn TypedArray::hash_combine(Self, Hasher) -> Unit
+pub fn TypedArray::index_count(Self) -> Int32
+pub fn TypedArray::length(Self) -> Int32
+pub fn TypedArray::not_equal(Self, Self) -> Bool
+pub fn TypedArray::output(Self, &Logger) -> Unit
+pub fn TypedArray::peek_value(Self, Int32) -> @AndroidUtil.TypedValue?
+pub fn TypedArray::position_description(Self) -> String?
+pub fn TypedArray::recycle(Self) -> Unit
+pub fn TypedArray::resources(Self) -> Resources?
+pub fn TypedArray::static_class_name() -> Bytes?
+pub fn TypedArray::tap(Self, (Self) -> Unit) -> Self
+pub fn TypedArray::to_repr(Self) -> @debug.Repr
+pub fn TypedArray::to_string(Self) -> String
+pub fn TypedArray::to_string_(Self) -> String?
+pub impl Eq for TypedArray
+pub impl Hash for TypedArray
+pub impl Show for TypedArray
+pub impl @debug.Debug for TypedArray
+pub impl IsTypedArray for TypedArray
+pub impl @JavaLang.IsAutoCloseable for TypedArray
+pub impl @JavaLang.IsObject for TypedArray
+pub impl @JniRuntime.JavaObject for TypedArray
+
+pub struct XmlResourceParser(@JniRuntime.JObject)
+pub fn XmlResourceParser::as_attribute_set(Self) -> @AndroidUtil.AttributeSet
+pub fn XmlResourceParser::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn XmlResourceParser::as_jobject(Self) -> @JniRuntime.JObject
+pub fn XmlResourceParser::as_object(Self) -> @JavaLang.Object
+pub fn XmlResourceParser::as_xml_pull_parser(Self) -> @OrgXmlpullV1.XmlPullParser
+pub fn XmlResourceParser::as_xml_resource_parser(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] XmlResourceParser::cast(T) -> Self?
+pub fn XmlResourceParser::class_attribute(Self) -> String?
+pub fn XmlResourceParser::close(Self) -> Unit
+pub fn XmlResourceParser::equal(Self, Self) -> Bool
+pub fn XmlResourceParser::from_jobject(@JniRuntime.JObject) -> Self
+pub fn XmlResourceParser::get_attribute_boolean_value(Self, Int32, Bool) -> Bool
+pub fn XmlResourceParser::get_attribute_boolean_value_string_string_bool(Self, String, String, Bool) -> Bool
+pub fn XmlResourceParser::get_attribute_float_value(Self, Int32, Float) -> Float
+pub fn XmlResourceParser::get_attribute_float_value_string_string_float(Self, String, String, Float) -> Float
+pub fn XmlResourceParser::get_attribute_int_value(Self, Int32, Int32) -> Int32
+pub fn XmlResourceParser::get_attribute_int_value_string_string_int(Self, String, String, Int32) -> Int32
+pub fn XmlResourceParser::get_attribute_list_value(Self, Int32, @JniRuntime.JObjectArray[@JavaLang.JString], Int32) -> Int32
+pub fn XmlResourceParser::get_attribute_list_value_string_string_array_string_int(Self, String, String, @JniRuntime.JObjectArray[@JavaLang.JString], Int32) -> Int32
+pub fn XmlResourceParser::get_attribute_name_resource(Self, Int32) -> Int32
+pub fn XmlResourceParser::get_attribute_namespace(Self, Int32) -> String?
+pub fn XmlResourceParser::get_attribute_resource_value(Self, Int32, Int32) -> Int32
+pub fn XmlResourceParser::get_attribute_resource_value_string_string_int(Self, String, String, Int32) -> Int32
+pub fn XmlResourceParser::get_attribute_unsigned_int_value(Self, Int32, Int32) -> Int32
+pub fn XmlResourceParser::get_attribute_unsigned_int_value_string_string_int(Self, String, String, Int32) -> Int32
+pub fn XmlResourceParser::get_id_attribute_resource_value(Self, Int32) -> Int32
+pub fn XmlResourceParser::hash(Self) -> Int32
+pub fn XmlResourceParser::hash_combine(Self, Hasher) -> Unit
+pub fn XmlResourceParser::id_attribute(Self) -> String?
+pub fn XmlResourceParser::not_equal(Self, Self) -> Bool
+pub fn XmlResourceParser::output(Self, &Logger) -> Unit
+pub fn XmlResourceParser::static_class_name() -> Bytes?
+pub fn XmlResourceParser::style_attribute(Self) -> Int32
+pub fn XmlResourceParser::tap(Self, (Self) -> Unit) -> Self
+pub fn XmlResourceParser::to_repr(Self) -> @debug.Repr
+pub fn XmlResourceParser::to_string(Self) -> String
+pub impl Eq for XmlResourceParser
+pub impl Hash for XmlResourceParser
+pub impl Show for XmlResourceParser
+pub impl @debug.Debug for XmlResourceParser
+pub impl IsXmlResourceParser for XmlResourceParser
+pub impl @AndroidUtil.IsAttributeSet for XmlResourceParser
+pub impl @JavaLang.IsAutoCloseable for XmlResourceParser
+pub impl @JavaLang.IsObject for XmlResourceParser
+pub impl @JniRuntime.JavaObject for XmlResourceParser
+pub impl @OrgXmlpullV1.IsXmlPullParser for XmlResourceParser
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAssetFileDescriptor {
+  fn as_asset_file_descriptor(Self) -> AssetFileDescriptor
+}
+
+pub(open) trait IsAssetFileDescriptor_AutoCloseInputStream {
+  fn as_asset_file_descriptor_auto_close_input_stream(Self) -> AssetFileDescriptor_AutoCloseInputStream
+}
+
+pub(open) trait IsAssetFileDescriptor_AutoCloseOutputStream {
+  fn as_asset_file_descriptor_auto_close_output_stream(Self) -> AssetFileDescriptor_AutoCloseOutputStream
+}
+
+pub(open) trait IsAssetManager {
+  fn as_asset_manager(Self) -> AssetManager
+}
+
+pub(open) trait IsAssetManager_AssetInputStream {
+  fn as_asset_manager_asset_input_stream(Self) -> AssetManager_AssetInputStream
+}
+
+pub(open) trait IsColorStateList {
+  fn as_color_state_list(Self) -> ColorStateList
+}
+
+pub(open) trait IsConfiguration {
+  fn as_configuration(Self) -> Configuration
+}
+
+pub(open) trait IsFontScaleConverter {
+  fn as_font_scale_converter(Self) -> FontScaleConverter
+}
+
+pub(open) trait IsObbInfo {
+  fn as_obb_info(Self) -> ObbInfo
+}
+
+pub(open) trait IsObbScanner {
+  fn as_obb_scanner(Self) -> ObbScanner
+}
+
+pub(open) trait IsResources {
+  fn as_resources(Self) -> Resources
+}
+
+pub(open) trait IsResources_NotFoundException {
+  fn as_resources_not_found_exception(Self) -> Resources_NotFoundException
+}
+
+pub(open) trait IsResources_Theme {
+  fn as_resources_theme(Self) -> Resources_Theme
+}
+
+pub(open) trait IsTypedArray {
+  fn as_typed_array(Self) -> TypedArray
+}
+
+pub(open) trait IsXmlResourceParser {
+  fn as_xml_resource_parser(Self) -> XmlResourceParser
+}

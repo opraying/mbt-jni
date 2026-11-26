@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaUtilConcurrentAtomic"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AtomicBoolean(@JniRuntime.JObject)
+pub fn AtomicBoolean::as_atomic_boolean(Self) -> Self
+pub fn AtomicBoolean::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AtomicBoolean::equal(Self, Self) -> Bool
+pub fn AtomicBoolean::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AtomicBoolean::hash(Self) -> Int32
+pub fn AtomicBoolean::hash_combine(Self, Hasher) -> Unit
+pub fn AtomicBoolean::not_equal(Self, Self) -> Bool
+pub fn AtomicBoolean::output(Self, &Logger) -> Unit
+pub fn AtomicBoolean::static_class_name() -> Bytes?
+pub fn AtomicBoolean::tap(Self, (Self) -> Unit) -> Self
+pub fn AtomicBoolean::to_repr(Self) -> @debug.Repr
+pub fn AtomicBoolean::to_string(Self) -> String
+pub impl Eq for AtomicBoolean
+pub impl Hash for AtomicBoolean
+pub impl Show for AtomicBoolean
+pub impl @debug.Debug for AtomicBoolean
+pub impl IsAtomicBoolean for AtomicBoolean
+pub impl @JniRuntime.JavaObject for AtomicBoolean
+
+pub struct AtomicInteger(@JniRuntime.JObject)
+pub fn AtomicInteger::as_atomic_integer(Self) -> Self
+pub fn AtomicInteger::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AtomicInteger::equal(Self, Self) -> Bool
+pub fn AtomicInteger::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AtomicInteger::hash(Self) -> Int32
+pub fn AtomicInteger::hash_combine(Self, Hasher) -> Unit
+pub fn AtomicInteger::not_equal(Self, Self) -> Bool
+pub fn AtomicInteger::output(Self, &Logger) -> Unit
+pub fn AtomicInteger::static_class_name() -> Bytes?
+pub fn AtomicInteger::tap(Self, (Self) -> Unit) -> Self
+pub fn AtomicInteger::to_repr(Self) -> @debug.Repr
+pub fn AtomicInteger::to_string(Self) -> String
+pub impl Eq for AtomicInteger
+pub impl Hash for AtomicInteger
+pub impl Show for AtomicInteger
+pub impl @debug.Debug for AtomicInteger
+pub impl IsAtomicInteger for AtomicInteger
+pub impl @JniRuntime.JavaObject for AtomicInteger
+
+pub struct AtomicReference[V](@JniRuntime.JObject)
+pub fn[V] AtomicReference::as_atomic_reference(Self[V]) -> Self[@JniRuntime.JObject]
+pub fn[V] AtomicReference::as_jobject(Self[V]) -> @JniRuntime.JObject
+pub fn[V] AtomicReference::equal(Self[V], Self[V]) -> Bool
+pub fn[V] AtomicReference::from_jobject(@JniRuntime.JObject) -> Self[V]
+pub fn[V] AtomicReference::hash(Self[V]) -> Int32
+pub fn[V] AtomicReference::hash_combine(Self[V], Hasher) -> Unit
+pub fn[V] AtomicReference::not_equal(Self[V], Self[V]) -> Bool
+pub fn[V] AtomicReference::output(Self[V], &Logger) -> Unit
+pub fn[V] AtomicReference::static_class_name() -> Bytes?
+pub fn[V] AtomicReference::tap(Self[V], (Self[V]) -> Unit) -> Self[V]
+pub fn[V] AtomicReference::to_repr(Self[V]) -> @debug.Repr
+pub fn[V] AtomicReference::to_string(Self[V]) -> String
+pub impl[V] Eq for AtomicReference[V]
+pub impl[V] Hash for AtomicReference[V]
+pub impl[V] Show for AtomicReference[V]
+pub impl[V] @debug.Debug for AtomicReference[V]
+pub impl[V] IsAtomicReference for AtomicReference[V]
+pub impl[V] @JniRuntime.JavaObject for AtomicReference[V]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAtomicBoolean {
+  fn as_atomic_boolean(Self) -> AtomicBoolean
+}
+
+pub(open) trait IsAtomicInteger {
+  fn as_atomic_integer(Self) -> AtomicInteger
+}
+
+pub(open) trait IsAtomicReference {
+  fn as_atomic_reference(Self) -> AtomicReference[@JniRuntime.JObject]
+}

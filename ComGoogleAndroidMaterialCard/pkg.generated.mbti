@@ -1,0 +1,986 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/ComGoogleAndroidMaterialCard"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidCredentials",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/AndroidView",
+  "opraying/jni/AndroidViewAccessibility",
+  "opraying/jni/AndroidViewAutofill",
+  "opraying/jni/AndroidViewContentcapture",
+  "opraying/jni/AndroidViewDisplayhash",
+  "opraying/jni/AndroidViewTranslation",
+  "opraying/jni/AndroidWidget",
+  "opraying/jni/AndroidWindow",
+  "opraying/jni/AndroidxCardviewWidget",
+  "opraying/jni/ComGoogleAndroidMaterialShape",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaLangAnnotation",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const MaterialCardView_CHECKED_ICON_GRAVITY_BOTTOM_END : Int32 = 8388693
+
+pub const MaterialCardView_CHECKED_ICON_GRAVITY_BOTTOM_START : Int32 = 8388691
+
+pub const MaterialCardView_CHECKED_ICON_GRAVITY_TOP_END : Int32 = 8388661
+
+pub const MaterialCardView_CHECKED_ICON_GRAVITY_TOP_START : Int32 = 8388659
+
+// Errors
+
+// Types and methods
+pub struct MaterialCardView(@JniRuntime.JObject)
+pub fn MaterialCardView::accessibility_class_name(Self) -> @JavaLang.CharSequence?
+pub fn MaterialCardView::accessibility_delegate(Self) -> @AndroidView.View_AccessibilityDelegate? raise @JniRuntime.JniError
+pub fn MaterialCardView::accessibility_live_region(Self) -> Int32
+pub fn MaterialCardView::accessibility_pane_title(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn MaterialCardView::accessibility_traversal_after(Self) -> Int32
+pub fn MaterialCardView::accessibility_traversal_before(Self) -> Int32
+pub fn[T : @JavaUtil.IsArrayList] MaterialCardView::add_children_for_accessibility(Self, T) -> Unit
+pub fn[T : @JavaUtil.IsArrayList] MaterialCardView::add_focusables(Self, T, Int32) -> Unit
+pub fn[T : @JavaUtil.IsArrayList] MaterialCardView::add_focusables_int(Self, T, Int32, Int32) -> Unit
+pub fn[T : @JavaUtil.IsCollection] MaterialCardView::add_keyboard_navigation_clusters(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsView_OnAttachStateChangeListener] MaterialCardView::add_on_attach_state_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLayoutChangeListener] MaterialCardView::add_on_layout_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnUnhandledKeyEventListener] MaterialCardView::add_on_unhandled_key_event_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::add_states_from_children(Self) -> Bool
+pub fn[T : @JavaUtil.IsArrayList] MaterialCardView::add_touchables(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] MaterialCardView::add_view(Self, T) -> Unit
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] MaterialCardView::add_view_in_layout(Self, T0, Int32, T2) -> Bool
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] MaterialCardView::add_view_in_layout_bool(Self, T0, Int32, T2, Bool) -> Bool
+pub fn[T : @AndroidView.IsView] MaterialCardView::add_view_int(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] MaterialCardView::add_view_int_int(Self, T, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] MaterialCardView::add_view_int_layout_params(Self, T0, Int32, T2) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] MaterialCardView::add_view_layout_params(Self, T0, T1) -> Unit
+pub fn MaterialCardView::allowed_handwriting_delegate_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn MaterialCardView::allowed_handwriting_delegator_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn MaterialCardView::alpha(Self) -> Float
+pub fn MaterialCardView::animate(Self) -> @AndroidView.ViewPropertyAnimator?
+pub fn MaterialCardView::animation_matrix(Self) -> @AndroidGraphics.Matrix? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.ToCharSequence] MaterialCardView::announce_for_accessibility(Self, T) -> Unit
+pub fn MaterialCardView::application_window_token(Self) -> @AndroidOs.IBinder?
+pub fn MaterialCardView::as_accessibility_event_source(Self) -> @AndroidViewAccessibility.AccessibilityEventSource
+pub fn MaterialCardView::as_card_view(Self) -> @AndroidxCardviewWidget.CardView
+pub fn MaterialCardView::as_checkable(Self) -> @AndroidWidget.Checkable
+pub fn MaterialCardView::as_drawable_callback(Self) -> @AndroidGraphicsDrawable.Drawable_Callback
+pub fn MaterialCardView::as_frame_layout(Self) -> @AndroidWidget.FrameLayout
+pub fn MaterialCardView::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MaterialCardView::as_key_event_callback(Self) -> @AndroidView.KeyEvent_Callback
+pub fn MaterialCardView::as_material_card_view(Self) -> Self
+pub fn MaterialCardView::as_object(Self) -> @JavaLang.Object
+pub fn MaterialCardView::as_shapeable(Self) -> @ComGoogleAndroidMaterialShape.Shapeable
+pub fn MaterialCardView::as_view(Self) -> @AndroidView.View
+pub fn MaterialCardView::as_view_group(Self) -> @AndroidView.ViewGroup
+pub fn MaterialCardView::as_view_manager(Self) -> @AndroidView.ViewManager
+pub fn MaterialCardView::as_view_parent(Self) -> @AndroidView.ViewParent
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] MaterialCardView::attach_layout_animation_parameters(Self, T0, T1, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] MaterialCardView::attach_view_to_parent(Self, T0, Int32, T2) -> Unit
+pub fn MaterialCardView::attribute_source_resource_map(Self) -> @JavaUtil.Map[@JavaLang.Integer, @JavaLang.Integer] raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsSparseArray] MaterialCardView::autofill(Self, T) -> Unit
+pub fn[T : @AndroidViewAutofill.IsAutofillValue] MaterialCardView::autofill_autofill_value(Self, T) -> Unit
+pub fn MaterialCardView::autofill_hints(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn MaterialCardView::autofill_id(Self) -> @AndroidViewAutofill.AutofillId?
+pub fn MaterialCardView::autofill_type(Self) -> Int32
+pub fn MaterialCardView::autofill_value(Self) -> @AndroidViewAutofill.AutofillValue?
+pub fn MaterialCardView::awaken_scroll_bars(Self) -> Bool
+pub fn MaterialCardView::awaken_scroll_bars_int(Self, Int32) -> Bool
+pub fn MaterialCardView::awaken_scroll_bars_int_bool(Self, Int32, Bool) -> Bool
+pub fn MaterialCardView::background(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn MaterialCardView::background_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn MaterialCardView::background_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn MaterialCardView::background_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn MaterialCardView::baseline(Self) -> Int32
+pub fn MaterialCardView::bottom(Self) -> Int32
+pub fn MaterialCardView::bottom_fading_edge_strength(Self) -> Float
+pub fn MaterialCardView::bottom_padding_offset(Self) -> Int32
+pub fn[T : @AndroidView.IsView] MaterialCardView::bring_child_to_front(Self, T) -> Unit
+pub fn MaterialCardView::bring_to_front(Self) -> Unit
+pub fn MaterialCardView::build_drawing_cache(Self) -> Unit
+pub fn MaterialCardView::build_drawing_cache_bool(Self, Bool) -> Unit
+pub fn MaterialCardView::build_layer(Self) -> Unit
+pub fn MaterialCardView::call_on_click(Self) -> Bool
+pub fn MaterialCardView::camera_distance(Self) -> Float
+pub fn MaterialCardView::can_animate(Self) -> Bool
+pub fn MaterialCardView::can_resolve_layout_direction(Self) -> Bool
+pub fn MaterialCardView::can_resolve_text_alignment(Self) -> Bool
+pub fn MaterialCardView::can_resolve_text_direction(Self) -> Bool
+pub fn MaterialCardView::can_scroll_horizontally(Self, Int32) -> Bool
+pub fn MaterialCardView::can_scroll_vertically(Self, Int32) -> Bool
+pub fn MaterialCardView::cancel_drag_and_drop(Self) -> Unit
+pub fn MaterialCardView::cancel_long_press(Self) -> Unit
+pub fn MaterialCardView::cancel_pending_input_events(Self) -> Unit
+pub fn MaterialCardView::card_background_color(Self) -> @AndroidContentRes.ColorStateList
+pub fn MaterialCardView::card_foreground_color(Self) -> @AndroidContentRes.ColorStateList
+pub fn[T : @JniRuntime.JavaObject] MaterialCardView::cast(T) -> Self?
+pub fn[T : @AndroidView.IsView] MaterialCardView::check_input_connection_proxy(Self, T) -> Bool
+pub fn[T : @AndroidView.IsViewGroup_LayoutParams] MaterialCardView::check_layout_params(Self, T) -> Bool
+pub fn MaterialCardView::checked_icon(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn MaterialCardView::checked_icon_gravity(Self) -> Int32
+pub fn MaterialCardView::checked_icon_margin(Self) -> Int32
+pub fn MaterialCardView::checked_icon_size(Self) -> Int32
+pub fn MaterialCardView::checked_icon_tint(Self) -> @AndroidContentRes.ColorStateList?
+pub fn MaterialCardView::child_count(Self) -> Int32
+pub fn[T : @AndroidView.IsView] MaterialCardView::child_drawable_state_changed(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] MaterialCardView::child_has_transient_state_changed(Self, T, Bool) -> Unit
+pub fn[T : @AndroidView.IsView] MaterialCardView::cleanup_layout_state(Self, T) -> Unit
+pub fn MaterialCardView::clear_animation(Self) -> Unit
+pub fn[T : @AndroidView.IsView] MaterialCardView::clear_child_focus(Self, T) -> Unit
+pub fn MaterialCardView::clear_disappearing_children(Self) -> Unit
+pub fn MaterialCardView::clear_focus(Self) -> Unit
+pub fn MaterialCardView::clear_pending_credential_request(Self) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::clear_view_translation_callback(Self) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::clip_bounds(Self) -> @AndroidGraphics.Rect?
+pub fn MaterialCardView::clip_children(Self) -> Bool
+pub fn MaterialCardView::clip_to_outline(Self) -> Bool
+pub fn MaterialCardView::clip_to_padding(Self) -> Bool
+pub fn MaterialCardView::compute_horizontal_scroll_extent(Self) -> Int32
+pub fn MaterialCardView::compute_horizontal_scroll_offset(Self) -> Int32
+pub fn MaterialCardView::compute_horizontal_scroll_range(Self) -> Int32
+pub fn MaterialCardView::compute_scroll(Self) -> Unit
+pub fn[T0 : @AndroidView.IsWindowInsets, T1 : @AndroidGraphics.IsRect] MaterialCardView::compute_system_window_insets(Self, T0, T1) -> @AndroidView.WindowInsets?
+pub fn MaterialCardView::compute_vertical_scroll_extent(Self) -> Int32
+pub fn MaterialCardView::compute_vertical_scroll_offset(Self) -> Int32
+pub fn MaterialCardView::compute_vertical_scroll_range(Self) -> Int32
+pub fn MaterialCardView::consider_gone_children_when_measuring(Self) -> Bool
+pub fn MaterialCardView::content_capture_session(Self) -> @AndroidViewContentcapture.ContentCaptureSession? raise @JniRuntime.JniError
+pub fn MaterialCardView::content_description(Self) -> @JavaLang.CharSequence?
+pub fn MaterialCardView::content_padding_bottom(Self) -> Int32
+pub fn MaterialCardView::content_padding_left(Self) -> Int32
+pub fn MaterialCardView::content_padding_right(Self) -> Int32
+pub fn MaterialCardView::content_padding_top(Self) -> Int32
+pub fn MaterialCardView::content_sensitivity(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MaterialCardView::context(Self) -> @AndroidContent.Context
+pub fn MaterialCardView::context_menu_info(Self) -> @AndroidView.ContextMenu_ContextMenuInfo?
+pub fn[T : @AndroidView.IsContextMenu] MaterialCardView::create_context_menu(Self, T) -> Unit
+pub fn MaterialCardView::debug(Self, Int32) -> Unit
+pub fn MaterialCardView::default_focus_highlight_enabled(Self) -> Bool
+pub fn MaterialCardView::descendant_focusability(Self) -> Int32
+pub fn MaterialCardView::destroy_drawing_cache(Self) -> Unit
+pub fn MaterialCardView::detach_all_views_from_parent(Self) -> Unit
+pub fn[T : @AndroidView.IsView] MaterialCardView::detach_view_from_parent(Self, T) -> Unit
+pub fn MaterialCardView::detach_view_from_parent_int(Self, Int32) -> Unit
+pub fn MaterialCardView::detach_views_from_parent(Self, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsWindowInsets] MaterialCardView::dispatch_apply_window_insets(Self, T) -> @AndroidView.WindowInsets?
+pub fn[T : @AndroidView.IsMotionEvent] MaterialCardView::dispatch_captured_pointer_event(Self, T) -> Bool
+pub fn[T : @AndroidContentRes.IsConfiguration] MaterialCardView::dispatch_configuration_changed(Self, T) -> Unit
+pub fn[T0 : @JavaUtil.IsMap, T2 : @AndroidViewTranslation.IsTranslationCapability, T3 : @JavaUtil.IsList] MaterialCardView::dispatch_create_view_translation_request(Self, T0, @JniRuntime.JIntArray, T2?, T3) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::dispatch_display_hint(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsDragEvent] MaterialCardView::dispatch_drag_event(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsCanvas] MaterialCardView::dispatch_draw(Self, T) -> Unit
+pub fn MaterialCardView::dispatch_drawable_hotspot_changed(Self, Float, Float) -> Unit
+pub fn MaterialCardView::dispatch_finish_temporary_detach(Self) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] MaterialCardView::dispatch_freeze_self_only(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] MaterialCardView::dispatch_generic_focused_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] MaterialCardView::dispatch_generic_motion_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] MaterialCardView::dispatch_generic_pointer_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] MaterialCardView::dispatch_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] MaterialCardView::dispatch_key_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] MaterialCardView::dispatch_key_event_pre_ime(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] MaterialCardView::dispatch_key_shortcut_event(Self, T) -> Bool
+pub fn MaterialCardView::dispatch_nested_fling(Self, Float, Float, Bool) -> Bool
+pub fn MaterialCardView::dispatch_nested_pre_fling(Self, Float, Float) -> Bool
+pub fn[T : @AndroidOs.IsBundle] MaterialCardView::dispatch_nested_pre_perform_accessibility_action(Self, Int32, T?) -> Bool
+pub fn MaterialCardView::dispatch_nested_pre_scroll(Self, Int32, Int32, @JniRuntime.JIntArray?, @JniRuntime.JIntArray?) -> Bool
+pub fn MaterialCardView::dispatch_nested_scroll(Self, Int32, Int32, Int32, Int32, @JniRuntime.JIntArray?) -> Bool
+pub fn MaterialCardView::dispatch_pointer_capture_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] MaterialCardView::dispatch_provide_autofill_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] MaterialCardView::dispatch_provide_structure(Self, T) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] MaterialCardView::dispatch_restore_instance_state(Self, T) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] MaterialCardView::dispatch_save_instance_state(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint, T2 : @JavaUtilFunction.IsConsumer] MaterialCardView::dispatch_scroll_capture_search(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::dispatch_set_activated(Self, Bool) -> Unit
+pub fn MaterialCardView::dispatch_set_pressed(Self, Bool) -> Unit
+pub fn MaterialCardView::dispatch_set_selected(Self, Bool) -> Unit
+pub fn MaterialCardView::dispatch_start_temporary_detach(Self) -> Unit
+pub fn MaterialCardView::dispatch_system_ui_visibility_changed(Self, Int32) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] MaterialCardView::dispatch_thaw_self_only(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] MaterialCardView::dispatch_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] MaterialCardView::dispatch_trackball_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] MaterialCardView::dispatch_unhandled_move(Self, T, Int32) -> Bool
+pub fn[T : @AndroidView.IsView] MaterialCardView::dispatch_visibility_changed(Self, T, Int32) -> Unit
+pub fn MaterialCardView::dispatch_window_focus_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsWindowInsetsAnimation] MaterialCardView::dispatch_window_insets_animation_end(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsWindowInsetsAnimation] MaterialCardView::dispatch_window_insets_animation_prepare(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsWindowInsets, T1 : @JavaUtil.IsList] MaterialCardView::dispatch_window_insets_animation_progress(Self, T0, T1) -> @AndroidView.WindowInsets raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsWindowInsetsAnimation, T1 : @AndroidView.IsWindowInsetsAnimation_Bounds] MaterialCardView::dispatch_window_insets_animation_start(Self, T0, T1) -> @AndroidView.WindowInsetsAnimation_Bounds raise @JniRuntime.JniError
+pub fn MaterialCardView::dispatch_window_system_ui_visiblity_changed(Self, Int32) -> Unit
+pub fn MaterialCardView::dispatch_window_visibility_changed(Self, Int32) -> Unit
+pub fn MaterialCardView::display(Self) -> @AndroidView.Display?
+pub fn[T : @AndroidGraphics.IsCanvas] MaterialCardView::draw(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidView.IsView] MaterialCardView::draw_child(Self, T0, T1, Int64) -> Bool
+pub fn MaterialCardView::drawable_hotspot_changed(Self, Float, Float) -> Unit
+pub fn MaterialCardView::drawable_state(Self) -> @JniRuntime.JIntArray?
+pub fn MaterialCardView::drawable_state_changed(Self) -> Unit
+pub fn MaterialCardView::drawing_cache(Self) -> @AndroidGraphics.Bitmap?
+pub fn MaterialCardView::drawing_cache_background_color(Self) -> Int32
+pub fn MaterialCardView::drawing_cache_quality(Self) -> Int32
+pub fn MaterialCardView::drawing_time(Self) -> Int64
+pub fn MaterialCardView::elevation(Self) -> Float
+pub fn[T : @AndroidView.IsView] MaterialCardView::end_view_transition(Self, T) -> Unit
+pub fn MaterialCardView::equal(Self, Self) -> Bool
+pub fn MaterialCardView::explicit_style(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MaterialCardView::filter_touches_when_obscured(Self) -> Bool
+pub fn MaterialCardView::find_focus(Self) -> @AndroidView.View?
+pub fn MaterialCardView::find_on_back_invoked_dispatcher(Self) -> @AndroidWindow.OnBackInvokedDispatcher? raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] MaterialCardView::find_on_back_invoked_dispatcher_for_child(Self, T0, T1) -> @AndroidWindow.OnBackInvokedDispatcher? raise @JniRuntime.JniError
+pub fn MaterialCardView::find_view_by_id(Self, Int32) -> @AndroidView.View?
+pub fn[W : @JavaLang.IsObject] MaterialCardView::find_view_with_tag(Self, W) -> @AndroidView.View?
+pub fn[T0 : @JavaUtil.IsArrayList, T1 : @JavaLang.ToCharSequence] MaterialCardView::find_views_with_text(Self, T0, T1, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] MaterialCardView::fit_system_windows(Self, T) -> Bool
+pub fn MaterialCardView::fits_system_windows(Self) -> Bool
+pub fn MaterialCardView::focus_search(Self, Int32) -> @AndroidView.View?
+pub fn[T : @AndroidView.IsView] MaterialCardView::focus_search_view_int(Self, T, Int32) -> @AndroidView.View?
+pub fn MaterialCardView::focusable(Self) -> Int32
+pub fn[T : @AndroidView.IsView] MaterialCardView::focusable_view_available(Self, T) -> Unit
+pub fn MaterialCardView::focused_child(Self) -> @AndroidView.View?
+pub fn MaterialCardView::force_has_overlapping_rendering(Self, Bool) -> Unit
+pub fn MaterialCardView::force_layout(Self) -> Unit
+pub fn MaterialCardView::foreground(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn MaterialCardView::foreground_gravity(Self) -> Int32
+pub fn MaterialCardView::foreground_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn MaterialCardView::foreground_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn MaterialCardView::foreground_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn MaterialCardView::frame_content_velocity(Self) -> Float raise @JniRuntime.JniError
+pub fn MaterialCardView::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidGraphics.IsRegion] MaterialCardView::gather_transparent_region(Self, T) -> Bool
+pub fn MaterialCardView::generate_default_layout_params(Self) -> @AndroidWidget.FrameLayout_LayoutParams?
+pub fn[T1 : @AndroidGraphics.IsRect, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidViewDisplayhash.IsDisplayHashResultCallback] MaterialCardView::generate_display_hash(Self, String, T1?, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsAttributeSet] MaterialCardView::generate_layout_params(Self, T) -> @AndroidWidget.FrameLayout_LayoutParams?
+pub fn[T : @AndroidView.IsViewGroup_LayoutParams] MaterialCardView::generate_layout_params_layout_params(Self, T) -> @AndroidView.ViewGroup_LayoutParams?
+pub fn MaterialCardView::get_attribute_resolution_stack(Self, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn MaterialCardView::get_child_at(Self, Int32) -> @AndroidView.View?
+pub fn MaterialCardView::get_child_drawing_order(Self, Int32, Int32) -> Int32
+pub fn MaterialCardView::get_child_drawing_order_ret_int(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect, T2 : @AndroidGraphics.IsPoint] MaterialCardView::get_child_visible_rect(Self, T0, T1, T2) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] MaterialCardView::get_clip_bounds(Self, T) -> Bool
+pub fn MaterialCardView::get_drawing_cache(Self, Bool) -> @AndroidGraphics.Bitmap?
+pub fn[T : @AndroidGraphics.IsRect] MaterialCardView::get_drawing_rect(Self, T) -> Unit
+pub fn MaterialCardView::get_focusables(Self, Int32) -> @JavaUtil.ArrayList[@AndroidView.View]?
+pub fn[T : @AndroidGraphics.IsRect] MaterialCardView::get_focused_rect(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] MaterialCardView::get_global_visible_rect(Self, T) -> Bool
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint] MaterialCardView::get_global_visible_rect_point(Self, T0, T1) -> Bool
+pub fn MaterialCardView::get_has_overlapping_rendering(Self) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] MaterialCardView::get_hit_rect(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] MaterialCardView::get_local_visible_rect(Self, T) -> Bool
+pub fn MaterialCardView::get_location_in_surface(Self, @JniRuntime.JIntArray) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::get_location_in_window(Self, @JniRuntime.JIntArray) -> Unit
+pub fn MaterialCardView::get_location_on_screen(Self, @JniRuntime.JIntArray) -> Unit
+pub fn MaterialCardView::get_tag(Self, Int32) -> @JavaLang.Object?
+pub fn[T : @AndroidGraphics.IsRect] MaterialCardView::get_window_visible_display_frame(Self, T) -> Unit
+pub fn MaterialCardView::handler(Self) -> @AndroidOs.Handler?
+pub fn MaterialCardView::handwriting_bounds_offset_bottom(Self) -> Float raise @JniRuntime.JniError
+pub fn MaterialCardView::handwriting_bounds_offset_left(Self) -> Float raise @JniRuntime.JniError
+pub fn MaterialCardView::handwriting_bounds_offset_right(Self) -> Float raise @JniRuntime.JniError
+pub fn MaterialCardView::handwriting_bounds_offset_top(Self) -> Float raise @JniRuntime.JniError
+pub fn MaterialCardView::handwriting_delegate_flags(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MaterialCardView::handwriting_delegator_callback(Self) -> @JavaLang.Runnable? raise @JniRuntime.JniError
+pub fn MaterialCardView::has_explicit_focusable(Self) -> Bool
+pub fn MaterialCardView::has_focus(Self) -> Bool
+pub fn MaterialCardView::has_focusable(Self) -> Bool
+pub fn MaterialCardView::has_nested_scrolling_parent(Self) -> Bool
+pub fn MaterialCardView::has_on_click_listeners(Self) -> Bool
+pub fn MaterialCardView::has_on_long_click_listeners(Self) -> Bool raise @JniRuntime.JniError
+pub fn MaterialCardView::has_overlapping_rendering(Self) -> Bool
+pub fn MaterialCardView::has_pointer_capture(Self) -> Bool
+pub fn MaterialCardView::has_transient_state(Self) -> Bool
+pub fn MaterialCardView::has_window_focus(Self) -> Bool
+pub fn MaterialCardView::hash(Self) -> Int32
+pub fn MaterialCardView::hash_combine(Self, Hasher) -> Unit
+pub fn MaterialCardView::height(Self) -> Int32
+pub fn MaterialCardView::horizontal_fading_edge_length(Self) -> Int32
+pub fn MaterialCardView::horizontal_scrollbar_height(Self) -> Int32
+pub fn MaterialCardView::horizontal_scrollbar_thumb_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn MaterialCardView::horizontal_scrollbar_track_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn MaterialCardView::id(Self) -> Int32
+pub fn MaterialCardView::important_for_accessibility(Self) -> Int32
+pub fn MaterialCardView::important_for_autofill(Self) -> Int32
+pub fn MaterialCardView::important_for_content_capture(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView] MaterialCardView::index_of_child(Self, T) -> Int32
+pub fn MaterialCardView::invalidate(Self) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] MaterialCardView::invalidate_child(Self, T0, T1) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] MaterialCardView::invalidate_child_in_parent(Self, @JniRuntime.JIntArray, T) -> @AndroidView.ViewParent?
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] MaterialCardView::invalidate_drawable(Self, T) -> Unit
+pub fn MaterialCardView::invalidate_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn MaterialCardView::invalidate_outline(Self) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] MaterialCardView::invalidate_rect(Self, T) -> Unit
+pub fn MaterialCardView::is_accessibility_data_sensitive(Self) -> Bool raise @JniRuntime.JniError
+pub fn MaterialCardView::is_accessibility_focused(Self) -> Bool
+pub fn MaterialCardView::is_accessibility_heading(Self) -> Bool raise @JniRuntime.JniError
+pub fn MaterialCardView::is_activated(Self) -> Bool
+pub fn MaterialCardView::is_always_drawn_with_cache_enabled(Self) -> Bool
+pub fn MaterialCardView::is_animation_cache_enabled(Self) -> Bool
+pub fn MaterialCardView::is_attached_to_window(Self) -> Bool
+pub fn MaterialCardView::is_auto_handwriting_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn MaterialCardView::is_checkable(Self) -> Bool
+pub fn MaterialCardView::is_checked(Self) -> Bool
+pub fn MaterialCardView::is_children_drawing_order_enabled(Self) -> Bool
+pub fn MaterialCardView::is_children_drawn_with_cache_enabled(Self) -> Bool
+pub fn MaterialCardView::is_clickable(Self) -> Bool
+pub fn MaterialCardView::is_content_sensitive(Self) -> Bool raise @JniRuntime.JniError
+pub fn MaterialCardView::is_context_clickable(Self) -> Bool
+pub fn MaterialCardView::is_credential(Self) -> Bool raise @JniRuntime.JniError
+pub fn MaterialCardView::is_dirty(Self) -> Bool
+pub fn MaterialCardView::is_dragged(Self) -> Bool
+pub fn MaterialCardView::is_drawing_cache_enabled(Self) -> Bool
+pub fn MaterialCardView::is_duplicate_parent_state_enabled(Self) -> Bool
+pub fn MaterialCardView::is_enabled(Self) -> Bool
+pub fn MaterialCardView::is_focusable(Self) -> Bool
+pub fn MaterialCardView::is_focusable_in_touch_mode(Self) -> Bool
+pub fn MaterialCardView::is_focused(Self) -> Bool
+pub fn MaterialCardView::is_focused_by_default(Self) -> Bool
+pub fn MaterialCardView::is_force_dark_allowed(Self) -> Bool raise @JniRuntime.JniError
+pub fn MaterialCardView::is_handwriting_delegate(Self) -> Bool raise @JniRuntime.JniError
+pub fn MaterialCardView::is_haptic_feedback_enabled(Self) -> Bool
+pub fn MaterialCardView::is_hardware_accelerated(Self) -> Bool
+pub fn MaterialCardView::is_horizontal_fading_edge_enabled(Self) -> Bool
+pub fn MaterialCardView::is_horizontal_scroll_bar_enabled(Self) -> Bool
+pub fn MaterialCardView::is_hovered(Self) -> Bool
+pub fn MaterialCardView::is_important_for_accessibility(Self) -> Bool
+pub fn MaterialCardView::is_important_for_autofill(Self) -> Bool
+pub fn MaterialCardView::is_important_for_content_capture(Self) -> Bool raise @JniRuntime.JniError
+pub fn MaterialCardView::is_in_edit_mode(Self) -> Bool
+pub fn MaterialCardView::is_in_layout(Self) -> Bool
+pub fn MaterialCardView::is_in_touch_mode(Self) -> Bool
+pub fn MaterialCardView::is_keyboard_navigation_cluster(Self) -> Bool
+pub fn MaterialCardView::is_laid_out(Self) -> Bool
+pub fn MaterialCardView::is_layout_direction_resolved(Self) -> Bool
+pub fn MaterialCardView::is_layout_requested(Self) -> Bool
+pub fn MaterialCardView::is_layout_suppressed(Self) -> Bool raise @JniRuntime.JniError
+pub fn MaterialCardView::is_long_clickable(Self) -> Bool
+pub fn MaterialCardView::is_motion_event_splitting_enabled(Self) -> Bool
+pub fn MaterialCardView::is_nested_scrolling_enabled(Self) -> Bool
+pub fn MaterialCardView::is_opaque(Self) -> Bool
+pub fn MaterialCardView::is_padding_offset_required(Self) -> Bool
+pub fn MaterialCardView::is_padding_relative(Self) -> Bool
+pub fn MaterialCardView::is_pivot_set(Self) -> Bool raise @JniRuntime.JniError
+pub fn MaterialCardView::is_prefer_keep_clear(Self) -> Bool raise @JniRuntime.JniError
+pub fn MaterialCardView::is_pressed(Self) -> Bool
+pub fn MaterialCardView::is_save_enabled(Self) -> Bool
+pub fn MaterialCardView::is_save_from_parent_enabled(Self) -> Bool
+pub fn MaterialCardView::is_screen_reader_focusable(Self) -> Bool raise @JniRuntime.JniError
+pub fn MaterialCardView::is_scroll_container(Self) -> Bool
+pub fn MaterialCardView::is_scrollbar_fading_enabled(Self) -> Bool
+pub fn MaterialCardView::is_selected(Self) -> Bool
+pub fn MaterialCardView::is_showing_layout_bounds(Self) -> Bool raise @JniRuntime.JniError
+pub fn MaterialCardView::is_shown(Self) -> Bool
+pub fn MaterialCardView::is_sound_effects_enabled(Self) -> Bool
+pub fn MaterialCardView::is_temporarily_detached(Self) -> Bool
+pub fn MaterialCardView::is_text_alignment_resolved(Self) -> Bool
+pub fn MaterialCardView::is_text_direction_resolved(Self) -> Bool
+pub fn MaterialCardView::is_transition_group(Self) -> Bool
+pub fn MaterialCardView::is_vertical_fading_edge_enabled(Self) -> Bool
+pub fn MaterialCardView::is_vertical_scroll_bar_enabled(Self) -> Bool
+pub fn MaterialCardView::is_visible_to_user_for_autofill(Self, Int32) -> Bool raise @JniRuntime.JniError
+pub fn MaterialCardView::jump_drawables_to_current_state(Self) -> Unit
+pub fn MaterialCardView::keep_screen_on(Self) -> Bool
+pub fn MaterialCardView::key_dispatcher_state(Self) -> @AndroidView.KeyEvent_DispatcherState?
+pub fn[T : @AndroidView.IsView] MaterialCardView::keyboard_navigation_cluster_search(Self, T, Int32) -> @AndroidView.View?
+pub fn MaterialCardView::label_for(Self) -> Int32
+pub fn MaterialCardView::layer_type(Self) -> Int32
+pub fn MaterialCardView::layout(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn MaterialCardView::layout_direction(Self) -> Int32
+pub fn MaterialCardView::layout_mode(Self) -> Int32
+pub fn MaterialCardView::layout_params(Self) -> @AndroidView.ViewGroup_LayoutParams?
+pub fn MaterialCardView::left(Self) -> Int32
+pub fn MaterialCardView::left_fading_edge_strength(Self) -> Float
+pub fn MaterialCardView::left_padding_offset(Self) -> Int32
+pub fn MaterialCardView::matrix(Self) -> @AndroidGraphics.Matrix?
+pub fn MaterialCardView::measure(Self, Int32, Int32) -> Unit
+pub fn MaterialCardView::measure_all_children(Self) -> Bool
+pub fn[T : @AndroidView.IsView] MaterialCardView::measure_child(Self, T, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] MaterialCardView::measure_child_with_margins(Self, T, Int32, Int32, Int32, Int32) -> Unit
+pub fn MaterialCardView::measure_children(Self, Int32, Int32) -> Unit
+pub fn MaterialCardView::measured_height(Self) -> Int32
+pub fn MaterialCardView::measured_height_and_state(Self) -> Int32
+pub fn MaterialCardView::measured_state(Self) -> Int32
+pub fn MaterialCardView::measured_width(Self) -> Int32
+pub fn MaterialCardView::measured_width_and_state(Self) -> Int32
+pub fn MaterialCardView::minimum_height(Self) -> Int32
+pub fn MaterialCardView::minimum_width(Self) -> Int32
+pub fn MaterialCardView::nested_scroll_axes(Self) -> Int32
+pub fn[T : @AndroidContent.IsContext] MaterialCardView::new(T) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] MaterialCardView::new_attribute_set(T0, T1) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] MaterialCardView::new_attribute_set_int(T0, T1, Int32) -> Self
+pub fn MaterialCardView::next_cluster_forward_id(Self) -> Int32
+pub fn MaterialCardView::next_focus_down_id(Self) -> Int32
+pub fn MaterialCardView::next_focus_forward_id(Self) -> Int32
+pub fn MaterialCardView::next_focus_left_id(Self) -> Int32
+pub fn MaterialCardView::next_focus_right_id(Self) -> Int32
+pub fn MaterialCardView::next_focus_up_id(Self) -> Int32
+pub fn MaterialCardView::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] MaterialCardView::notify_subtree_accessibility_state_changed(Self, T0, T1, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] MaterialCardView::offset_descendant_rect_to_my_coords(Self, T0, T1) -> Unit
+pub fn MaterialCardView::offset_left_and_right(Self, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] MaterialCardView::offset_rect_into_descendant_coords(Self, T0, T1) -> Unit
+pub fn MaterialCardView::offset_top_and_bottom(Self, Int32) -> Unit
+pub fn MaterialCardView::on_animation_end(Self) -> Unit
+pub fn MaterialCardView::on_animation_start(Self) -> Unit
+pub fn[T : @AndroidView.IsWindowInsets] MaterialCardView::on_apply_window_insets(Self, T) -> @AndroidView.WindowInsets?
+pub fn MaterialCardView::on_attached_to_window(Self) -> Unit
+pub fn MaterialCardView::on_cancel_pending_input_events(Self) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] MaterialCardView::on_captured_pointer_event(Self, T) -> Bool
+pub fn MaterialCardView::on_check_is_text_editor(Self) -> Bool
+pub fn[T : @AndroidContentRes.IsConfiguration] MaterialCardView::on_configuration_changed(Self, T) -> Unit
+pub fn[T : @AndroidView.IsContextMenu] MaterialCardView::on_create_context_menu(Self, T) -> Unit
+pub fn MaterialCardView::on_create_drawable_state(Self, Int32) -> @JniRuntime.JIntArray?
+pub fn[T : @JavaUtilFunction.IsConsumer] MaterialCardView::on_create_view_translation_request(Self, @JniRuntime.JIntArray, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtilFunction.IsConsumer] MaterialCardView::on_create_virtual_view_translation_requests(Self, @JniRuntime.JLongArray, @JniRuntime.JIntArray, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] MaterialCardView::on_descendant_invalidated(Self, T0, T1) -> Unit
+pub fn MaterialCardView::on_detached_from_window(Self) -> Unit
+pub fn MaterialCardView::on_display_hint(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsDragEvent] MaterialCardView::on_drag_event(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsCanvas] MaterialCardView::on_draw(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] MaterialCardView::on_draw_foreground(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] MaterialCardView::on_draw_scroll_bars(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] MaterialCardView::on_filter_touch_event_for_security(Self, T) -> Bool
+pub fn MaterialCardView::on_finish_inflate(Self) -> Unit
+pub fn MaterialCardView::on_finish_temporary_detach(Self) -> Unit
+pub fn MaterialCardView::on_focus_change_listener(Self) -> @AndroidView.View_OnFocusChangeListener?
+pub fn[T : @AndroidGraphics.IsRect] MaterialCardView::on_focus_changed(Self, Bool, Int32, T?) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] MaterialCardView::on_generic_motion_event(Self, T) -> Bool
+pub fn MaterialCardView::on_hover_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] MaterialCardView::on_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidViewAccessibility.IsAccessibilityEvent] MaterialCardView::on_initialize_accessibility_event(Self, T) -> Unit
+pub fn[T : @AndroidViewAccessibility.IsAccessibilityNodeInfo] MaterialCardView::on_initialize_accessibility_node_info(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] MaterialCardView::on_intercept_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] MaterialCardView::on_intercept_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] MaterialCardView::on_key_down(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] MaterialCardView::on_key_long_press(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] MaterialCardView::on_key_multiple(Self, Int32, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] MaterialCardView::on_key_pre_ime(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] MaterialCardView::on_key_shortcut(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] MaterialCardView::on_key_up(Self, Int32, T) -> Bool
+pub fn MaterialCardView::on_layout(Self, Bool, Int32, Int32, Int32, Int32) -> Unit
+pub fn MaterialCardView::on_measure(Self, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] MaterialCardView::on_nested_fling(Self, T, Float, Float, Bool) -> Bool
+pub fn[T : @AndroidView.IsView] MaterialCardView::on_nested_pre_fling(Self, T, Float, Float) -> Bool
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidOs.IsBundle] MaterialCardView::on_nested_pre_perform_accessibility_action(Self, T0, Int32, T2) -> Bool
+pub fn[T : @AndroidView.IsView] MaterialCardView::on_nested_pre_scroll(Self, T, Int32, Int32, @JniRuntime.JIntArray) -> Unit
+pub fn[T : @AndroidView.IsView] MaterialCardView::on_nested_scroll(Self, T, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] MaterialCardView::on_nested_scroll_accepted(Self, T0, T1, Int32) -> Unit
+pub fn MaterialCardView::on_over_scrolled(Self, Int32, Int32, Bool, Bool) -> Unit
+pub fn MaterialCardView::on_pointer_capture_change(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] MaterialCardView::on_provide_autofill_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] MaterialCardView::on_provide_autofill_virtual_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] MaterialCardView::on_provide_content_capture_structure(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsViewStructure] MaterialCardView::on_provide_structure(Self, T) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] MaterialCardView::on_provide_virtual_structure(Self, T) -> Unit
+pub fn[T : @AndroidView.IsContentInfo] MaterialCardView::on_receive_content(Self, T) -> @AndroidView.ContentInfo? raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsRect] MaterialCardView::on_request_focus_in_descendants(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] MaterialCardView::on_resolve_pointer_icon(Self, T, Int32) -> @AndroidView.PointerIcon?
+pub fn[T : @AndroidOs.IsParcelable] MaterialCardView::on_restore_instance_state(Self, T) -> Unit
+pub fn MaterialCardView::on_rtl_properties_changed(Self, Int32) -> Unit
+pub fn MaterialCardView::on_save_instance_state(Self) -> @AndroidOs.Parcelable?
+pub fn MaterialCardView::on_screen_state_changed(Self, Int32) -> Unit
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint, T2 : @JavaUtilFunction.IsConsumer] MaterialCardView::on_scroll_capture_search(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::on_scroll_changed(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn MaterialCardView::on_set_alpha(Self, Int32) -> Bool
+pub fn MaterialCardView::on_size_changed(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] MaterialCardView::on_start_nested_scroll(Self, T0, T1, Int32) -> Bool
+pub fn MaterialCardView::on_start_temporary_detach(Self) -> Unit
+pub fn[T : @AndroidView.IsView] MaterialCardView::on_stop_nested_scroll(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] MaterialCardView::on_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] MaterialCardView::on_trackball_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] MaterialCardView::on_view_added(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] MaterialCardView::on_view_removed(Self, T) -> Unit
+pub fn[T : @AndroidViewTranslation.IsViewTranslationResponse] MaterialCardView::on_view_translation_response(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsLongSparseArray] MaterialCardView::on_virtual_view_translation_responses(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::on_visibility_aggregated(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsView] MaterialCardView::on_visibility_changed(Self, T, Int32) -> Unit
+pub fn MaterialCardView::on_window_focus_changed(Self, Bool) -> Unit
+pub fn MaterialCardView::on_window_system_ui_visibility_changed(Self, Int32) -> Unit
+pub fn MaterialCardView::on_window_visibility_changed(Self, Int32) -> Unit
+pub fn MaterialCardView::outline_ambient_shadow_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MaterialCardView::outline_provider(Self) -> @AndroidView.ViewOutlineProvider?
+pub fn MaterialCardView::outline_spot_shadow_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MaterialCardView::output(Self, &Logger) -> Unit
+pub fn MaterialCardView::over_scroll_by(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bool) -> Bool
+pub fn MaterialCardView::over_scroll_mode(Self) -> Int32
+pub fn MaterialCardView::overlay(Self) -> @AndroidView.ViewGroupOverlay?
+pub fn MaterialCardView::padding_bottom(Self) -> Int32
+pub fn MaterialCardView::padding_end(Self) -> Int32
+pub fn MaterialCardView::padding_left(Self) -> Int32
+pub fn MaterialCardView::padding_right(Self) -> Int32
+pub fn MaterialCardView::padding_start(Self) -> Int32
+pub fn MaterialCardView::padding_top(Self) -> Int32
+pub fn MaterialCardView::parent(Self) -> @AndroidView.ViewParent?
+pub fn MaterialCardView::parent_for_accessibility(Self) -> @AndroidView.ViewParent?
+pub fn MaterialCardView::pending_credential_callback(Self) -> @AndroidOs.OutcomeReceiver[@AndroidCredentials.GetCredentialResponse, @AndroidCredentials.GetCredentialException]? raise @JniRuntime.JniError
+pub fn MaterialCardView::pending_credential_request(Self) -> @AndroidCredentials.GetCredentialRequest? raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] MaterialCardView::perform_accessibility_action(Self, Int32, T?) -> Bool
+pub fn MaterialCardView::perform_click(Self) -> Bool
+pub fn MaterialCardView::perform_context_click(Self) -> Bool
+pub fn MaterialCardView::perform_context_click_float_float(Self, Float, Float) -> Bool
+pub fn MaterialCardView::perform_haptic_feedback(Self, Int32) -> Bool
+pub fn MaterialCardView::perform_haptic_feedback_int(Self, Int32, Int32) -> Bool
+pub fn MaterialCardView::perform_long_click(Self) -> Bool
+pub fn MaterialCardView::perform_long_click_float_float(Self, Float, Float) -> Bool
+pub fn[T : @AndroidView.IsContentInfo] MaterialCardView::perform_receive_content(Self, T) -> @AndroidView.ContentInfo? raise @JniRuntime.JniError
+pub fn MaterialCardView::persistent_drawing_cache(Self) -> Int32
+pub fn MaterialCardView::pivot_x(Self) -> Float
+pub fn MaterialCardView::pivot_y(Self) -> Float
+pub fn MaterialCardView::play_sound_effect(Self, Int32) -> Unit
+pub fn MaterialCardView::pointer_icon(Self) -> @AndroidView.PointerIcon?
+pub fn[T : @JavaLang.IsRunnable] MaterialCardView::post(Self, T) -> Bool
+pub fn[T : @JavaLang.IsRunnable] MaterialCardView::post_delayed(Self, T, Int64) -> Bool
+pub fn MaterialCardView::post_invalidate(Self) -> Unit
+pub fn MaterialCardView::post_invalidate_delayed(Self, Int64) -> Unit
+pub fn MaterialCardView::post_invalidate_delayed_int_int_int_int(Self, Int64, Int32, Int32, Int32, Int32) -> Unit
+pub fn MaterialCardView::post_invalidate_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn MaterialCardView::post_invalidate_on_animation(Self) -> Unit
+pub fn MaterialCardView::post_invalidate_on_animation_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T : @JavaLang.IsRunnable] MaterialCardView::post_on_animation(Self, T) -> Unit
+pub fn[T : @JavaLang.IsRunnable] MaterialCardView::post_on_animation_delayed(Self, T, Int64) -> Unit
+pub fn MaterialCardView::prefer_keep_clear_rects(Self) -> @JavaUtil.List[@AndroidGraphics.Rect] raise @JniRuntime.JniError
+pub fn MaterialCardView::progress(Self) -> Float
+pub fn MaterialCardView::radius(Self) -> Float
+pub fn MaterialCardView::receive_content_mime_types(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]? raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView] MaterialCardView::recompute_view_attributes(Self, T) -> Unit
+pub fn MaterialCardView::refresh_drawable_state(Self) -> Unit
+pub fn MaterialCardView::release_pointer_capture(Self) -> Unit
+pub fn MaterialCardView::remove_all_views(Self) -> Unit
+pub fn MaterialCardView::remove_all_views_in_layout(Self) -> Unit
+pub fn[T : @JavaLang.IsRunnable] MaterialCardView::remove_callbacks(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] MaterialCardView::remove_detached_view(Self, T, Bool) -> Unit
+pub fn[T : @AndroidView.IsView_OnAttachStateChangeListener] MaterialCardView::remove_on_attach_state_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLayoutChangeListener] MaterialCardView::remove_on_layout_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnUnhandledKeyEventListener] MaterialCardView::remove_on_unhandled_key_event_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView] MaterialCardView::remove_view(Self, T) -> Unit
+pub fn MaterialCardView::remove_view_at(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] MaterialCardView::remove_view_in_layout(Self, T) -> Unit
+pub fn MaterialCardView::remove_views(Self, Int32, Int32) -> Unit
+pub fn MaterialCardView::remove_views_in_layout(Self, Int32, Int32) -> Unit
+pub fn MaterialCardView::request_apply_insets(Self) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] MaterialCardView::request_child_focus(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] MaterialCardView::request_child_rectangle_on_screen(Self, T0, T1, Bool) -> Bool
+pub fn MaterialCardView::request_disallow_intercept_touch_event(Self, Bool) -> Unit
+pub fn MaterialCardView::request_fit_system_windows(Self) -> Unit
+pub fn MaterialCardView::request_focus(Self) -> Bool
+pub fn MaterialCardView::request_focus_from_touch(Self) -> Bool
+pub fn MaterialCardView::request_focus_int(Self, Int32) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] MaterialCardView::request_focus_int_rect(Self, Int32, T) -> Bool
+pub fn MaterialCardView::request_layout(Self) -> Unit
+pub fn MaterialCardView::request_pointer_capture(Self) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] MaterialCardView::request_rectangle_on_screen(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] MaterialCardView::request_rectangle_on_screen_bool(Self, T, Bool) -> Bool
+pub fn[T : @AndroidView.IsView] MaterialCardView::request_transparent_region(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] MaterialCardView::request_unbuffered_dispatch(Self, T) -> Unit
+pub fn MaterialCardView::request_unbuffered_dispatch_int(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::requested_frame_rate(Self) -> Float raise @JniRuntime.JniError
+pub fn MaterialCardView::require_view_by_id(Self, Int32) -> @AndroidView.View raise @JniRuntime.JniError
+pub fn MaterialCardView::reset_pivot(Self) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::resources(Self) -> @AndroidContentRes.Resources
+pub fn MaterialCardView::restore_default_focus(Self) -> Bool
+pub fn[T : @AndroidUtil.IsSparseArray] MaterialCardView::restore_hierarchy_state(Self, T) -> Unit
+pub fn MaterialCardView::reveal_on_focus_hint(Self) -> Bool
+pub fn MaterialCardView::right(Self) -> Int32
+pub fn MaterialCardView::right_fading_edge_strength(Self) -> Float
+pub fn MaterialCardView::right_padding_offset(Self) -> Int32
+pub fn MaterialCardView::ripple_color(Self) -> @AndroidContentRes.ColorStateList?
+pub fn MaterialCardView::root_surface_control(Self) -> @AndroidView.AttachedSurfaceControl? raise @JniRuntime.JniError
+pub fn MaterialCardView::root_view(Self) -> @AndroidView.View?
+pub fn MaterialCardView::root_window_insets(Self) -> @AndroidView.WindowInsets?
+pub fn MaterialCardView::rotation(Self) -> Float
+pub fn MaterialCardView::rotation_x(Self) -> Float
+pub fn MaterialCardView::rotation_y(Self) -> Float
+pub fn[T0 : @AndroidContent.IsContext, T2 : @AndroidUtil.IsAttributeSet, T3 : @AndroidContentRes.IsTypedArray] MaterialCardView::save_attribute_data_for_styleable(Self, T0, @JniRuntime.JIntArray, T2?, T3, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsSparseArray] MaterialCardView::save_hierarchy_state(Self, T) -> Unit
+pub fn MaterialCardView::scale_x(Self) -> Float
+pub fn MaterialCardView::scale_y(Self) -> Float
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @JavaLang.IsRunnable] MaterialCardView::schedule_drawable(Self, T0, T1, Int64) -> Unit
+pub fn MaterialCardView::schedule_layout_animation(Self) -> Unit
+pub fn MaterialCardView::scroll_bar_default_delay_before_fade(Self) -> Int32
+pub fn MaterialCardView::scroll_bar_fade_duration(Self) -> Int32
+pub fn MaterialCardView::scroll_bar_size(Self) -> Int32
+pub fn MaterialCardView::scroll_bar_style(Self) -> Int32
+pub fn MaterialCardView::scroll_by(Self, Int32, Int32) -> Unit
+pub fn MaterialCardView::scroll_capture_hint(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MaterialCardView::scroll_indicators(Self) -> Int32
+pub fn MaterialCardView::scroll_to(Self, Int32, Int32) -> Unit
+pub fn MaterialCardView::scroll_x(Self) -> Int32
+pub fn MaterialCardView::scroll_y(Self) -> Int32
+pub fn MaterialCardView::send_accessibility_event(Self, Int32) -> Unit
+pub fn MaterialCardView::set_accessibility_data_sensitive(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView_AccessibilityDelegate] MaterialCardView::set_accessibility_delegate(Self, T?) -> Unit
+pub fn MaterialCardView::set_accessibility_heading(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_accessibility_live_region(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] MaterialCardView::set_accessibility_pane_title(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_accessibility_traversal_after(Self, Int32) -> Unit
+pub fn MaterialCardView::set_accessibility_traversal_before(Self, Int32) -> Unit
+pub fn MaterialCardView::set_activated(Self, Bool) -> Unit
+pub fn MaterialCardView::set_add_states_from_children(Self, Bool) -> Unit
+pub fn MaterialCardView::set_allow_click_when_disabled(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_allowed_handwriting_delegate_package(Self, String?) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_allowed_handwriting_delegator_package(Self, String?) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_alpha(Self, Float) -> Unit
+pub fn MaterialCardView::set_always_drawn_with_cache_enabled(Self, Bool) -> Unit
+pub fn MaterialCardView::set_animation_cache_enabled(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsMatrix] MaterialCardView::set_animation_matrix(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_auto_handwriting_enabled(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_autofill_hints(Self, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit
+pub fn[T : @AndroidViewAutofill.IsAutofillId] MaterialCardView::set_autofill_id(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] MaterialCardView::set_background(Self, T) -> Unit
+pub fn MaterialCardView::set_background_color(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] MaterialCardView::set_background_drawable(Self, T) -> Unit
+pub fn MaterialCardView::set_background_resource(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] MaterialCardView::set_background_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] MaterialCardView::set_background_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] MaterialCardView::set_background_tint_mode(Self, T?) -> Unit
+pub fn MaterialCardView::set_bottom(Self, Int32) -> Unit
+pub fn MaterialCardView::set_camera_distance(Self, Float) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] MaterialCardView::set_card_background_color(Self, T?) -> Unit
+pub fn MaterialCardView::set_card_background_color_int(Self, Int32) -> Unit
+pub fn MaterialCardView::set_card_elevation(Self, Float) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] MaterialCardView::set_card_foreground_color(Self, T?) -> Unit
+pub fn MaterialCardView::set_checkable(Self, Bool) -> Unit
+pub fn MaterialCardView::set_checked(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] MaterialCardView::set_checked_icon(Self, T?) -> Unit
+pub fn MaterialCardView::set_checked_icon_gravity(Self, Int32) -> Unit
+pub fn MaterialCardView::set_checked_icon_margin(Self, Int32) -> Unit
+pub fn MaterialCardView::set_checked_icon_margin_resource(Self, Int32) -> Unit
+pub fn MaterialCardView::set_checked_icon_resource(Self, Int32) -> Unit
+pub fn MaterialCardView::set_checked_icon_size(Self, Int32) -> Unit
+pub fn MaterialCardView::set_checked_icon_size_resource(Self, Int32) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] MaterialCardView::set_checked_icon_tint(Self, T?) -> Unit
+pub fn MaterialCardView::set_children_drawing_cache_enabled(Self, Bool) -> Unit
+pub fn MaterialCardView::set_children_drawing_order_enabled(Self, Bool) -> Unit
+pub fn MaterialCardView::set_children_drawn_with_cache_enabled(Self, Bool) -> Unit
+pub fn MaterialCardView::set_clickable(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] MaterialCardView::set_clip_bounds(Self, T) -> Unit
+pub fn MaterialCardView::set_clip_children(Self, Bool) -> Unit
+pub fn MaterialCardView::set_clip_to_outline(Self, Bool) -> Unit
+pub fn MaterialCardView::set_clip_to_padding(Self, Bool) -> Unit
+pub fn[T : @AndroidViewContentcapture.IsContentCaptureSession] MaterialCardView::set_content_capture_session(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaLang.ToCharSequence] MaterialCardView::set_content_description(Self, T) -> Unit
+pub fn MaterialCardView::set_content_padding(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn MaterialCardView::set_content_sensitivity(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_context_clickable(Self, Bool) -> Unit
+pub fn MaterialCardView::set_default_focus_highlight_enabled(Self, Bool) -> Unit
+pub fn MaterialCardView::set_descendant_focusability(Self, Int32) -> Unit
+pub fn MaterialCardView::set_dragged(Self, Bool) -> Unit
+pub fn MaterialCardView::set_drawing_cache_background_color(Self, Int32) -> Unit
+pub fn MaterialCardView::set_drawing_cache_enabled(Self, Bool) -> Unit
+pub fn MaterialCardView::set_drawing_cache_quality(Self, Int32) -> Unit
+pub fn MaterialCardView::set_duplicate_parent_state_enabled(Self, Bool) -> Unit
+pub fn MaterialCardView::set_elevation(Self, Float) -> Unit
+pub fn MaterialCardView::set_enabled(Self, Bool) -> Unit
+pub fn MaterialCardView::set_fading_edge_length(Self, Int32) -> Unit
+pub fn MaterialCardView::set_filter_touches_when_obscured(Self, Bool) -> Unit
+pub fn MaterialCardView::set_fits_system_windows(Self, Bool) -> Unit
+pub fn MaterialCardView::set_focusable(Self, Bool) -> Unit
+pub fn MaterialCardView::set_focusable_in_touch_mode(Self, Bool) -> Unit
+pub fn MaterialCardView::set_focusable_int(Self, Int32) -> Unit
+pub fn MaterialCardView::set_focused_by_default(Self, Bool) -> Unit
+pub fn MaterialCardView::set_force_dark_allowed(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] MaterialCardView::set_foreground(Self, T) -> Unit
+pub fn MaterialCardView::set_foreground_gravity(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] MaterialCardView::set_foreground_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] MaterialCardView::set_foreground_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] MaterialCardView::set_foreground_tint_mode(Self, T?) -> Unit
+pub fn MaterialCardView::set_frame_content_velocity(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_handwriting_bounds_offsets(Self, Float, Float, Float, Float) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_handwriting_delegate_flags(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsRunnable] MaterialCardView::set_handwriting_delegator_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_haptic_feedback_enabled(Self, Bool) -> Unit
+pub fn MaterialCardView::set_has_transient_state(Self, Bool) -> Unit
+pub fn MaterialCardView::set_horizontal_fading_edge_enabled(Self, Bool) -> Unit
+pub fn MaterialCardView::set_horizontal_scroll_bar_enabled(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] MaterialCardView::set_horizontal_scrollbar_thumb_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] MaterialCardView::set_horizontal_scrollbar_track_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_hovered(Self, Bool) -> Unit
+pub fn MaterialCardView::set_id(Self, Int32) -> Unit
+pub fn MaterialCardView::set_important_for_accessibility(Self, Int32) -> Unit
+pub fn MaterialCardView::set_important_for_autofill(Self, Int32) -> Unit
+pub fn MaterialCardView::set_important_for_content_capture(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_is_credential(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_is_handwriting_delegate(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_keep_screen_on(Self, Bool) -> Unit
+pub fn MaterialCardView::set_keyboard_navigation_cluster(Self, Bool) -> Unit
+pub fn MaterialCardView::set_label_for(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint] MaterialCardView::set_layer_paint(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint] MaterialCardView::set_layer_type(Self, Int32, T?) -> Unit
+pub fn MaterialCardView::set_layout_direction(Self, Int32) -> Unit
+pub fn MaterialCardView::set_layout_mode(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewGroup_LayoutParams] MaterialCardView::set_layout_params(Self, T) -> Unit
+pub fn MaterialCardView::set_left(Self, Int32) -> Unit
+pub fn MaterialCardView::set_left_top_right_bottom(Self, Int32, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_long_clickable(Self, Bool) -> Unit
+pub fn MaterialCardView::set_max_card_elevation(Self, Float) -> Unit
+pub fn MaterialCardView::set_measure_all_children(Self, Bool) -> Unit
+pub fn MaterialCardView::set_measured_dimension(Self, Int32, Int32) -> Unit
+pub fn MaterialCardView::set_motion_event_splitting_enabled(Self, Bool) -> Unit
+pub fn MaterialCardView::set_nested_scrolling_enabled(Self, Bool) -> Unit
+pub fn MaterialCardView::set_next_cluster_forward_id(Self, Int32) -> Unit
+pub fn MaterialCardView::set_next_focus_down_id(Self, Int32) -> Unit
+pub fn MaterialCardView::set_next_focus_forward_id(Self, Int32) -> Unit
+pub fn MaterialCardView::set_next_focus_left_id(Self, Int32) -> Unit
+pub fn MaterialCardView::set_next_focus_right_id(Self, Int32) -> Unit
+pub fn MaterialCardView::set_next_focus_up_id(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsView_OnApplyWindowInsetsListener] MaterialCardView::set_on_apply_window_insets_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnCapturedPointerListener] MaterialCardView::set_on_captured_pointer_listener(Self, T) -> Unit
+pub fn[T : IsMaterialCardView_OnCheckedChangeListener] MaterialCardView::set_on_checked_change_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsView_OnClickListener] MaterialCardView::set_on_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsView_OnContextClickListener] MaterialCardView::set_on_context_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsView_OnCreateContextMenuListener] MaterialCardView::set_on_create_context_menu_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnDragListener] MaterialCardView::set_on_drag_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnFocusChangeListener] MaterialCardView::set_on_focus_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnGenericMotionListener] MaterialCardView::set_on_generic_motion_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsViewGroup_OnHierarchyChangeListener] MaterialCardView::set_on_hierarchy_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnHoverListener] MaterialCardView::set_on_hover_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnKeyListener] MaterialCardView::set_on_key_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLongClickListener] MaterialCardView::set_on_long_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsOnReceiveContentListener] MaterialCardView::set_on_receive_content_listener(Self, @JniRuntime.JObjectArray[@JavaLang.JString]?, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView_OnScrollChangeListener] MaterialCardView::set_on_scroll_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnSystemUiVisibilityChangeListener] MaterialCardView::set_on_system_ui_visibility_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnTouchListener] MaterialCardView::set_on_touch_listener(Self, T) -> Unit
+pub fn MaterialCardView::set_outline_ambient_shadow_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsViewOutlineProvider] MaterialCardView::set_outline_provider(Self, T) -> Unit
+pub fn MaterialCardView::set_outline_spot_shadow_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_over_scroll_mode(Self, Int32) -> Unit
+pub fn[T0 : @AndroidCredentials.IsGetCredentialRequest, T1 : @AndroidOs.IsOutcomeReceiver] MaterialCardView::set_pending_credential_request(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_persistent_drawing_cache(Self, Int32) -> Unit
+pub fn MaterialCardView::set_pivot_x(Self, Float) -> Unit
+pub fn MaterialCardView::set_pivot_y(Self, Float) -> Unit
+pub fn[T : @AndroidView.IsPointerIcon] MaterialCardView::set_pointer_icon(Self, T) -> Unit
+pub fn MaterialCardView::set_prefer_keep_clear(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsList] MaterialCardView::set_prefer_keep_clear_rects(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_pressed(Self, Bool) -> Unit
+pub fn MaterialCardView::set_prevent_corner_overlap(Self, Bool) -> Unit
+pub fn MaterialCardView::set_progress(Self, Float) -> Unit
+pub fn MaterialCardView::set_radius(Self, Float) -> Unit
+pub fn[T : @AndroidGraphics.IsRenderEffect] MaterialCardView::set_render_effect(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_requested_frame_rate(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_reveal_on_focus_hint(Self, Bool) -> Unit
+pub fn MaterialCardView::set_right(Self, Int32) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] MaterialCardView::set_ripple_color(Self, T?) -> Unit
+pub fn MaterialCardView::set_ripple_color_resource(Self, Int32) -> Unit
+pub fn MaterialCardView::set_rotation(Self, Float) -> Unit
+pub fn MaterialCardView::set_rotation_x(Self, Float) -> Unit
+pub fn MaterialCardView::set_rotation_y(Self, Float) -> Unit
+pub fn MaterialCardView::set_save_enabled(Self, Bool) -> Unit
+pub fn MaterialCardView::set_save_from_parent_enabled(Self, Bool) -> Unit
+pub fn MaterialCardView::set_scale_x(Self, Float) -> Unit
+pub fn MaterialCardView::set_scale_y(Self, Float) -> Unit
+pub fn MaterialCardView::set_screen_reader_focusable(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_scroll_bar_default_delay_before_fade(Self, Int32) -> Unit
+pub fn MaterialCardView::set_scroll_bar_fade_duration(Self, Int32) -> Unit
+pub fn MaterialCardView::set_scroll_bar_size(Self, Int32) -> Unit
+pub fn MaterialCardView::set_scroll_bar_style(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsScrollCaptureCallback] MaterialCardView::set_scroll_capture_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_scroll_capture_hint(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_scroll_container(Self, Bool) -> Unit
+pub fn MaterialCardView::set_scroll_indicators(Self, Int32) -> Unit
+pub fn MaterialCardView::set_scroll_indicators_int(Self, Int32, Int32) -> Unit
+pub fn MaterialCardView::set_scroll_x(Self, Int32) -> Unit
+pub fn MaterialCardView::set_scroll_y(Self, Int32) -> Unit
+pub fn MaterialCardView::set_scrollbar_fading_enabled(Self, Bool) -> Unit
+pub fn MaterialCardView::set_selected(Self, Bool) -> Unit
+pub fn[T : @ComGoogleAndroidMaterialShape.IsShapeAppearanceModel] MaterialCardView::set_shape_appearance_model(Self, T) -> Unit
+pub fn MaterialCardView::set_sound_effects_enabled(Self, Bool) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] MaterialCardView::set_state_description(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_static_transformations_enabled(Self, Bool) -> Unit
+pub fn[T : @AndroidContentRes.IsColorStateList] MaterialCardView::set_stroke_color(Self, T) -> Unit
+pub fn MaterialCardView::set_stroke_color_int(Self, Int32) -> Unit
+pub fn MaterialCardView::set_stroke_width(Self, Int32) -> Unit
+pub fn[T : @JavaUtil.IsList] MaterialCardView::set_system_gesture_exclusion_rects(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_system_ui_visibility(Self, Int32) -> Unit
+pub fn[T : @JavaLang.IsObject] MaterialCardView::set_tag(Self, T) -> Unit
+pub fn[T : @JavaLang.IsObject] MaterialCardView::set_tag_int_object(Self, Int32, T) -> Unit
+pub fn MaterialCardView::set_text_alignment(Self, Int32) -> Unit
+pub fn MaterialCardView::set_text_direction(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] MaterialCardView::set_tooltip_text(Self, T) -> Unit
+pub fn MaterialCardView::set_top(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsTouchDelegate] MaterialCardView::set_touch_delegate(Self, T) -> Unit
+pub fn MaterialCardView::set_touchscreen_blocks_focus(Self, Bool) -> Unit
+pub fn MaterialCardView::set_transition_alpha(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_transition_group(Self, Bool) -> Unit
+pub fn MaterialCardView::set_transition_name(Self, String) -> Unit
+pub fn MaterialCardView::set_transition_visibility(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_translation_x(Self, Float) -> Unit
+pub fn MaterialCardView::set_translation_y(Self, Float) -> Unit
+pub fn MaterialCardView::set_translation_z(Self, Float) -> Unit
+pub fn MaterialCardView::set_use_compat_padding(Self, Bool) -> Unit
+pub fn MaterialCardView::set_vertical_fading_edge_enabled(Self, Bool) -> Unit
+pub fn MaterialCardView::set_vertical_scroll_bar_enabled(Self, Bool) -> Unit
+pub fn MaterialCardView::set_vertical_scrollbar_position(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] MaterialCardView::set_vertical_scrollbar_thumb_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] MaterialCardView::set_vertical_scrollbar_track_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidViewTranslation.IsViewTranslationCallback] MaterialCardView::set_view_translation_callback(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_visibility(Self, Int32) -> Unit
+pub fn MaterialCardView::set_will_not_cache_drawing(Self, Bool) -> Unit
+pub fn MaterialCardView::set_will_not_draw(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsWindowInsetsAnimation_Callback] MaterialCardView::set_window_insets_animation_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::set_x(Self, Float) -> Unit
+pub fn MaterialCardView::set_y(Self, Float) -> Unit
+pub fn MaterialCardView::set_z(Self, Float) -> Unit
+pub fn MaterialCardView::shape_appearance_model(Self) -> @ComGoogleAndroidMaterialShape.ShapeAppearanceModel
+pub fn MaterialCardView::should_delay_child_pressed_state(Self) -> Bool
+pub fn MaterialCardView::show_context_menu(Self) -> Bool
+pub fn MaterialCardView::show_context_menu_float_float(Self, Float, Float) -> Bool
+pub fn[T : @AndroidView.IsView] MaterialCardView::show_context_menu_for_child(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] MaterialCardView::show_context_menu_for_child_float_float(Self, T, Float, Float) -> Bool
+pub fn MaterialCardView::solid_color(Self) -> Int32
+pub fn MaterialCardView::source_layout_res_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsActionMode_Callback] MaterialCardView::start_action_mode(Self, T) -> @AndroidView.ActionMode?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsActionMode_Callback] MaterialCardView::start_action_mode_for_child(Self, T0, T1) -> @AndroidView.ActionMode?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsActionMode_Callback] MaterialCardView::start_action_mode_for_child_int(Self, T0, T1, Int32) -> @AndroidView.ActionMode?
+pub fn[T : @AndroidView.IsActionMode_Callback] MaterialCardView::start_action_mode_int(Self, T, Int32) -> @AndroidView.ActionMode?
+pub fn[T0 : @AndroidContent.IsClipData, T1 : @AndroidView.IsView_DragShadowBuilder, T2 : @JavaLang.IsObject] MaterialCardView::start_drag(Self, T0, T1, T2, Int32) -> Bool
+pub fn[T0 : @AndroidContent.IsClipData, T1 : @AndroidView.IsView_DragShadowBuilder, T2 : @JavaLang.IsObject] MaterialCardView::start_drag_and_drop(Self, T0, T1, T2, Int32) -> Bool
+pub fn MaterialCardView::start_layout_animation(Self) -> Unit
+pub fn MaterialCardView::start_nested_scroll(Self, Int32) -> Bool
+pub fn[T : @AndroidView.IsView] MaterialCardView::start_view_transition(Self, T) -> Unit
+pub fn MaterialCardView::state_description(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn MaterialCardView::static_class_name() -> Bytes?
+pub fn MaterialCardView::stop_nested_scroll(Self) -> Unit
+pub fn MaterialCardView::stroke_color(Self) -> Int32
+pub fn MaterialCardView::stroke_color_state_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn MaterialCardView::stroke_width(Self) -> Int32
+pub fn MaterialCardView::suggested_minimum_height(Self) -> Int32
+pub fn MaterialCardView::suggested_minimum_width(Self) -> Int32
+pub fn MaterialCardView::suppress_layout(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::system_gesture_exclusion_rects(Self) -> @JavaUtil.List[@AndroidGraphics.Rect] raise @JniRuntime.JniError
+pub fn MaterialCardView::system_ui_visibility(Self) -> Int32
+pub fn MaterialCardView::tag(Self) -> @JavaLang.Object?
+pub fn MaterialCardView::tap(Self, (Self) -> Unit) -> Self
+pub fn MaterialCardView::text_alignment(Self) -> Int32
+pub fn MaterialCardView::text_direction(Self) -> Int32
+pub fn MaterialCardView::to_repr(Self) -> @debug.Repr
+pub fn MaterialCardView::to_string(Self) -> String
+pub fn MaterialCardView::to_string_(Self) -> String?
+pub fn MaterialCardView::toggle(Self) -> Unit
+pub fn MaterialCardView::tooltip_text(Self) -> @JavaLang.CharSequence?
+pub fn MaterialCardView::top(Self) -> Int32
+pub fn MaterialCardView::top_fading_edge_strength(Self) -> Float
+pub fn MaterialCardView::top_padding_offset(Self) -> Int32
+pub fn MaterialCardView::touch_delegate(Self) -> @AndroidView.TouchDelegate?
+pub fn MaterialCardView::touchables(Self) -> @JavaUtil.ArrayList[@AndroidView.View]?
+pub fn MaterialCardView::touchscreen_blocks_focus(Self) -> Bool
+pub fn[T : @AndroidGraphics.IsMatrix] MaterialCardView::transform_matrix_to_global(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsMatrix] MaterialCardView::transform_matrix_to_local(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn MaterialCardView::transition_alpha(Self) -> Float raise @JniRuntime.JniError
+pub fn MaterialCardView::transition_name(Self) -> String?
+pub fn MaterialCardView::translation_x(Self) -> Float
+pub fn MaterialCardView::translation_y(Self) -> Float
+pub fn MaterialCardView::translation_z(Self) -> Float
+pub fn MaterialCardView::unique_drawing_id(Self) -> Int64 raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] MaterialCardView::unschedule_drawable(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @JavaLang.IsRunnable] MaterialCardView::unschedule_drawable_runnable(Self, T0, T1) -> Unit
+pub fn[T : @AndroidView.IsView_DragShadowBuilder] MaterialCardView::update_drag_shadow(Self, T) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] MaterialCardView::update_view_layout(Self, T0, T1) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] MaterialCardView::verify_drawable(Self, T) -> Bool
+pub fn MaterialCardView::vertical_fading_edge_length(Self) -> Int32
+pub fn MaterialCardView::vertical_scrollbar_position(Self) -> Int32
+pub fn MaterialCardView::vertical_scrollbar_thumb_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn MaterialCardView::vertical_scrollbar_track_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn MaterialCardView::vertical_scrollbar_width(Self) -> Int32
+pub fn MaterialCardView::view_translation_response(Self) -> @AndroidViewTranslation.ViewTranslationResponse? raise @JniRuntime.JniError
+pub fn MaterialCardView::view_tree_observer(Self) -> @AndroidView.ViewTreeObserver?
+pub fn MaterialCardView::visibility(Self) -> Int32
+pub fn MaterialCardView::width(Self) -> Int32
+pub fn MaterialCardView::will_not_cache_drawing(Self) -> Bool
+pub fn MaterialCardView::will_not_draw(Self) -> Bool
+pub fn MaterialCardView::window_attach_count(Self) -> Int32
+pub fn MaterialCardView::window_id(Self) -> @AndroidView.WindowId?
+pub fn MaterialCardView::window_insets_controller(Self) -> @AndroidView.WindowInsetsController? raise @JniRuntime.JniError
+pub fn MaterialCardView::window_system_ui_visibility(Self) -> Int32
+pub fn MaterialCardView::window_token(Self) -> @AndroidOs.IBinder?
+pub fn MaterialCardView::window_visibility(Self) -> Int32
+pub fn MaterialCardView::x(Self) -> Float
+pub fn MaterialCardView::y(Self) -> Float
+pub fn MaterialCardView::z(Self) -> Float
+pub impl Eq for MaterialCardView
+pub impl Hash for MaterialCardView
+pub impl Show for MaterialCardView
+pub impl @debug.Debug for MaterialCardView
+pub impl @AndroidGraphicsDrawable.IsDrawable_Callback for MaterialCardView
+pub impl @AndroidView.IsKeyEvent_Callback for MaterialCardView
+pub impl @AndroidView.IsView for MaterialCardView
+pub impl @AndroidView.IsViewGroup for MaterialCardView
+pub impl @AndroidView.IsViewManager for MaterialCardView
+pub impl @AndroidView.IsViewParent for MaterialCardView
+pub impl @AndroidViewAccessibility.IsAccessibilityEventSource for MaterialCardView
+pub impl @AndroidWidget.IsCheckable for MaterialCardView
+pub impl @AndroidWidget.IsFrameLayout for MaterialCardView
+pub impl @AndroidxCardviewWidget.IsCardView for MaterialCardView
+pub impl IsMaterialCardView for MaterialCardView
+pub impl @ComGoogleAndroidMaterialShape.IsShapeable for MaterialCardView
+pub impl @JavaLang.IsObject for MaterialCardView
+pub impl @JniRuntime.JavaObject for MaterialCardView
+
+pub struct MaterialCardView_CheckedIconGravity(@JniRuntime.JObject)
+pub fn MaterialCardView_CheckedIconGravity::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn MaterialCardView_CheckedIconGravity::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MaterialCardView_CheckedIconGravity::as_material_card_view_checked_icon_gravity(Self) -> Self
+pub fn MaterialCardView_CheckedIconGravity::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MaterialCardView_CheckedIconGravity::cast(T) -> Self?
+pub fn MaterialCardView_CheckedIconGravity::equal(Self, Self) -> Bool
+pub fn MaterialCardView_CheckedIconGravity::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MaterialCardView_CheckedIconGravity::hash(Self) -> Int32
+pub fn MaterialCardView_CheckedIconGravity::hash_combine(Self, Hasher) -> Unit
+pub fn MaterialCardView_CheckedIconGravity::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn MaterialCardView_CheckedIconGravity::not_equal(Self, Self) -> Bool
+pub fn MaterialCardView_CheckedIconGravity::output(Self, &Logger) -> Unit
+pub fn MaterialCardView_CheckedIconGravity::static_class_name() -> Bytes?
+pub fn MaterialCardView_CheckedIconGravity::tap(Self, (Self) -> Unit) -> Self
+pub fn MaterialCardView_CheckedIconGravity::to_repr(Self) -> @debug.Repr
+pub fn MaterialCardView_CheckedIconGravity::to_string(Self) -> String
+pub impl Eq for MaterialCardView_CheckedIconGravity
+pub impl Hash for MaterialCardView_CheckedIconGravity
+pub impl Show for MaterialCardView_CheckedIconGravity
+pub impl @debug.Debug for MaterialCardView_CheckedIconGravity
+pub impl IsMaterialCardView_CheckedIconGravity for MaterialCardView_CheckedIconGravity
+pub impl @JavaLang.IsObject for MaterialCardView_CheckedIconGravity
+pub impl @JavaLangAnnotation.IsAnnotation for MaterialCardView_CheckedIconGravity
+pub impl @JniRuntime.JavaObject for MaterialCardView_CheckedIconGravity
+
+pub struct MaterialCardView_OnCheckedChangeListener(@JniRuntime.JObject)
+pub fn MaterialCardView_OnCheckedChangeListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MaterialCardView_OnCheckedChangeListener::as_material_card_view_on_checked_change_listener(Self) -> Self
+pub fn MaterialCardView_OnCheckedChangeListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MaterialCardView_OnCheckedChangeListener::cast(T) -> Self?
+pub fn MaterialCardView_OnCheckedChangeListener::equal(Self, Self) -> Bool
+pub fn MaterialCardView_OnCheckedChangeListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MaterialCardView_OnCheckedChangeListener::hash(Self) -> Int32
+pub fn MaterialCardView_OnCheckedChangeListener::hash_combine(Self, Hasher) -> Unit
+pub fn MaterialCardView_OnCheckedChangeListener::implement((MaterialCardView?, Bool) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn MaterialCardView_OnCheckedChangeListener::not_equal(Self, Self) -> Bool
+pub fn[T : IsMaterialCardView] MaterialCardView_OnCheckedChangeListener::on_checked_changed(Self, T, Bool) -> Unit
+pub fn MaterialCardView_OnCheckedChangeListener::output(Self, &Logger) -> Unit
+pub fn MaterialCardView_OnCheckedChangeListener::static_class_name() -> Bytes?
+pub fn MaterialCardView_OnCheckedChangeListener::tap(Self, (Self) -> Unit) -> Self
+pub fn MaterialCardView_OnCheckedChangeListener::to_repr(Self) -> @debug.Repr
+pub fn MaterialCardView_OnCheckedChangeListener::to_string(Self) -> String
+pub impl Eq for MaterialCardView_OnCheckedChangeListener
+pub impl Hash for MaterialCardView_OnCheckedChangeListener
+pub impl Show for MaterialCardView_OnCheckedChangeListener
+pub impl @debug.Debug for MaterialCardView_OnCheckedChangeListener
+pub impl IsMaterialCardView_OnCheckedChangeListener for MaterialCardView_OnCheckedChangeListener
+pub impl @JavaLang.IsObject for MaterialCardView_OnCheckedChangeListener
+pub impl @JniRuntime.JavaObject for MaterialCardView_OnCheckedChangeListener
+
+// Type aliases
+
+// Traits
+pub(open) trait IsMaterialCardView {
+  fn as_material_card_view(Self) -> MaterialCardView
+}
+
+pub(open) trait IsMaterialCardView_CheckedIconGravity {
+  fn as_material_card_view_checked_icon_gravity(Self) -> MaterialCardView_CheckedIconGravity
+}
+
+pub(open) trait IsMaterialCardView_OnCheckedChangeListener {
+  fn as_material_card_view_on_checked_change_listener(Self) -> MaterialCardView_OnCheckedChangeListener
+}

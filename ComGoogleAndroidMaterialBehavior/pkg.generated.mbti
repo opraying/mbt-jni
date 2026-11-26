@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/ComGoogleAndroidMaterialBehavior"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SwipeDismissBehavior[V](@JniRuntime.JObject)
+pub fn[V] SwipeDismissBehavior::as_jobject(Self[V]) -> @JniRuntime.JObject
+pub fn[V] SwipeDismissBehavior::as_swipe_dismiss_behavior(Self[V]) -> Self[@JniRuntime.JObject]
+pub fn[V] SwipeDismissBehavior::equal(Self[V], Self[V]) -> Bool
+pub fn[V] SwipeDismissBehavior::from_jobject(@JniRuntime.JObject) -> Self[V]
+pub fn[V] SwipeDismissBehavior::hash(Self[V]) -> Int32
+pub fn[V] SwipeDismissBehavior::hash_combine(Self[V], Hasher) -> Unit
+pub fn[V] SwipeDismissBehavior::not_equal(Self[V], Self[V]) -> Bool
+pub fn[V] SwipeDismissBehavior::output(Self[V], &Logger) -> Unit
+pub fn[V] SwipeDismissBehavior::static_class_name() -> Bytes?
+pub fn[V] SwipeDismissBehavior::tap(Self[V], (Self[V]) -> Unit) -> Self[V]
+pub fn[V] SwipeDismissBehavior::to_repr(Self[V]) -> @debug.Repr
+pub fn[V] SwipeDismissBehavior::to_string(Self[V]) -> String
+pub impl[V] Eq for SwipeDismissBehavior[V]
+pub impl[V] Hash for SwipeDismissBehavior[V]
+pub impl[V] Show for SwipeDismissBehavior[V]
+pub impl[V] @debug.Debug for SwipeDismissBehavior[V]
+pub impl[V] IsSwipeDismissBehavior for SwipeDismissBehavior[V]
+pub impl[V] @JniRuntime.JavaObject for SwipeDismissBehavior[V]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsSwipeDismissBehavior {
+  fn as_swipe_dismiss_behavior(Self) -> SwipeDismissBehavior[@JniRuntime.JObject]
+}

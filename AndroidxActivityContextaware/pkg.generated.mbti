@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxActivityContextaware"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ContextAware(@JniRuntime.JObject)
+pub fn ContextAware::as_context_aware(Self) -> Self
+pub fn ContextAware::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContextAware::equal(Self, Self) -> Bool
+pub fn ContextAware::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ContextAware::hash(Self) -> Int32
+pub fn ContextAware::hash_combine(Self, Hasher) -> Unit
+pub fn ContextAware::not_equal(Self, Self) -> Bool
+pub fn ContextAware::output(Self, &Logger) -> Unit
+pub fn ContextAware::static_class_name() -> Bytes?
+pub fn ContextAware::tap(Self, (Self) -> Unit) -> Self
+pub fn ContextAware::to_repr(Self) -> @debug.Repr
+pub fn ContextAware::to_string(Self) -> String
+pub impl Eq for ContextAware
+pub impl Hash for ContextAware
+pub impl Show for ContextAware
+pub impl @debug.Debug for ContextAware
+pub impl IsContextAware for ContextAware
+pub impl @JniRuntime.JavaObject for ContextAware
+
+pub struct ContextAwareHelper(@JniRuntime.JObject)
+pub fn ContextAwareHelper::as_context_aware_helper(Self) -> Self
+pub fn ContextAwareHelper::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContextAwareHelper::equal(Self, Self) -> Bool
+pub fn ContextAwareHelper::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ContextAwareHelper::hash(Self) -> Int32
+pub fn ContextAwareHelper::hash_combine(Self, Hasher) -> Unit
+pub fn ContextAwareHelper::not_equal(Self, Self) -> Bool
+pub fn ContextAwareHelper::output(Self, &Logger) -> Unit
+pub fn ContextAwareHelper::static_class_name() -> Bytes?
+pub fn ContextAwareHelper::tap(Self, (Self) -> Unit) -> Self
+pub fn ContextAwareHelper::to_repr(Self) -> @debug.Repr
+pub fn ContextAwareHelper::to_string(Self) -> String
+pub impl Eq for ContextAwareHelper
+pub impl Hash for ContextAwareHelper
+pub impl Show for ContextAwareHelper
+pub impl @debug.Debug for ContextAwareHelper
+pub impl IsContextAwareHelper for ContextAwareHelper
+pub impl @JniRuntime.JavaObject for ContextAwareHelper
+
+pub struct OnContextAvailableListener(@JniRuntime.JObject)
+pub fn OnContextAvailableListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OnContextAvailableListener::as_on_context_available_listener(Self) -> Self
+pub fn OnContextAvailableListener::equal(Self, Self) -> Bool
+pub fn OnContextAvailableListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OnContextAvailableListener::hash(Self) -> Int32
+pub fn OnContextAvailableListener::hash_combine(Self, Hasher) -> Unit
+pub fn OnContextAvailableListener::not_equal(Self, Self) -> Bool
+pub fn OnContextAvailableListener::output(Self, &Logger) -> Unit
+pub fn OnContextAvailableListener::static_class_name() -> Bytes?
+pub fn OnContextAvailableListener::tap(Self, (Self) -> Unit) -> Self
+pub fn OnContextAvailableListener::to_repr(Self) -> @debug.Repr
+pub fn OnContextAvailableListener::to_string(Self) -> String
+pub impl Eq for OnContextAvailableListener
+pub impl Hash for OnContextAvailableListener
+pub impl Show for OnContextAvailableListener
+pub impl @debug.Debug for OnContextAvailableListener
+pub impl IsOnContextAvailableListener for OnContextAvailableListener
+pub impl @JniRuntime.JavaObject for OnContextAvailableListener
+
+// Type aliases
+
+// Traits
+pub(open) trait IsContextAware {
+  fn as_context_aware(Self) -> ContextAware
+}
+
+pub(open) trait IsContextAwareHelper {
+  fn as_context_aware_helper(Self) -> ContextAwareHelper
+}
+
+pub(open) trait IsOnContextAvailableListener {
+  fn as_on_context_available_listener(Self) -> OnContextAvailableListener
+}

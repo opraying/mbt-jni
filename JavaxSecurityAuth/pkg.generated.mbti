@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaxSecurityAuth"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Destroyable(@JniRuntime.JObject)
+pub fn Destroyable::as_destroyable(Self) -> Self
+pub fn Destroyable::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Destroyable::equal(Self, Self) -> Bool
+pub fn Destroyable::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Destroyable::hash(Self) -> Int32
+pub fn Destroyable::hash_combine(Self, Hasher) -> Unit
+pub fn Destroyable::not_equal(Self, Self) -> Bool
+pub fn Destroyable::output(Self, &Logger) -> Unit
+pub fn Destroyable::static_class_name() -> Bytes?
+pub fn Destroyable::tap(Self, (Self) -> Unit) -> Self
+pub fn Destroyable::to_repr(Self) -> @debug.Repr
+pub fn Destroyable::to_string(Self) -> String
+pub impl Eq for Destroyable
+pub impl Hash for Destroyable
+pub impl Show for Destroyable
+pub impl @debug.Debug for Destroyable
+pub impl IsDestroyable for Destroyable
+pub impl @JniRuntime.JavaObject for Destroyable
+
+pub struct Subject(@JniRuntime.JObject)
+pub fn Subject::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Subject::as_subject(Self) -> Self
+pub fn Subject::equal(Self, Self) -> Bool
+pub fn Subject::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Subject::hash(Self) -> Int32
+pub fn Subject::hash_combine(Self, Hasher) -> Unit
+pub fn Subject::not_equal(Self, Self) -> Bool
+pub fn Subject::output(Self, &Logger) -> Unit
+pub fn Subject::static_class_name() -> Bytes?
+pub fn Subject::tap(Self, (Self) -> Unit) -> Self
+pub fn Subject::to_repr(Self) -> @debug.Repr
+pub fn Subject::to_string(Self) -> String
+pub impl Eq for Subject
+pub impl Hash for Subject
+pub impl Show for Subject
+pub impl @debug.Debug for Subject
+pub impl IsSubject for Subject
+pub impl @JniRuntime.JavaObject for Subject
+
+// Type aliases
+
+// Traits
+pub(open) trait IsDestroyable {
+  fn as_destroyable(Self) -> Destroyable
+}
+
+pub(open) trait IsSubject {
+  fn as_subject(Self) -> Subject
+}

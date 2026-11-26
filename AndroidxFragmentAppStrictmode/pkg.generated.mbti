@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxFragmentAppStrictmode"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct FragmentStrictMode_Policy(@JniRuntime.JObject)
+pub fn FragmentStrictMode_Policy::as_fragment_strict_mode_policy(Self) -> Self
+pub fn FragmentStrictMode_Policy::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FragmentStrictMode_Policy::equal(Self, Self) -> Bool
+pub fn FragmentStrictMode_Policy::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FragmentStrictMode_Policy::hash(Self) -> Int32
+pub fn FragmentStrictMode_Policy::hash_combine(Self, Hasher) -> Unit
+pub fn FragmentStrictMode_Policy::not_equal(Self, Self) -> Bool
+pub fn FragmentStrictMode_Policy::output(Self, &Logger) -> Unit
+pub fn FragmentStrictMode_Policy::static_class_name() -> Bytes?
+pub fn FragmentStrictMode_Policy::tap(Self, (Self) -> Unit) -> Self
+pub fn FragmentStrictMode_Policy::to_repr(Self) -> @debug.Repr
+pub fn FragmentStrictMode_Policy::to_string(Self) -> String
+pub impl Eq for FragmentStrictMode_Policy
+pub impl Hash for FragmentStrictMode_Policy
+pub impl Show for FragmentStrictMode_Policy
+pub impl @debug.Debug for FragmentStrictMode_Policy
+pub impl IsFragmentStrictMode_Policy for FragmentStrictMode_Policy
+pub impl @JniRuntime.JavaObject for FragmentStrictMode_Policy
+
+// Type aliases
+
+// Traits
+pub(open) trait IsFragmentStrictMode_Policy {
+  fn as_fragment_strict_mode_policy(Self) -> FragmentStrictMode_Policy
+}

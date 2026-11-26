@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidLocation"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Location(@JniRuntime.JObject)
+pub fn Location::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Location::as_location(Self) -> Self
+pub fn Location::equal(Self, Self) -> Bool
+pub fn Location::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Location::hash(Self) -> Int32
+pub fn Location::hash_combine(Self, Hasher) -> Unit
+pub fn Location::not_equal(Self, Self) -> Bool
+pub fn Location::output(Self, &Logger) -> Unit
+pub fn Location::static_class_name() -> Bytes?
+pub fn Location::tap(Self, (Self) -> Unit) -> Self
+pub fn Location::to_repr(Self) -> @debug.Repr
+pub fn Location::to_string(Self) -> String
+pub impl Eq for Location
+pub impl Hash for Location
+pub impl Show for Location
+pub impl @debug.Debug for Location
+pub impl IsLocation for Location
+pub impl @JniRuntime.JavaObject for Location
+
+// Type aliases
+
+// Traits
+pub(open) trait IsLocation {
+  fn as_location(Self) -> Location
+}

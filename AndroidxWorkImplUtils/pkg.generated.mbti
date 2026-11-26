@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxWorkImplUtils"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct NetworkRequestCompat(@JniRuntime.JObject)
+pub fn NetworkRequestCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NetworkRequestCompat::as_network_request_compat(Self) -> Self
+pub fn NetworkRequestCompat::equal(Self, Self) -> Bool
+pub fn NetworkRequestCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NetworkRequestCompat::hash(Self) -> Int32
+pub fn NetworkRequestCompat::hash_combine(Self, Hasher) -> Unit
+pub fn NetworkRequestCompat::not_equal(Self, Self) -> Bool
+pub fn NetworkRequestCompat::output(Self, &Logger) -> Unit
+pub fn NetworkRequestCompat::static_class_name() -> Bytes?
+pub fn NetworkRequestCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn NetworkRequestCompat::to_repr(Self) -> @debug.Repr
+pub fn NetworkRequestCompat::to_string(Self) -> String
+pub impl Eq for NetworkRequestCompat
+pub impl Hash for NetworkRequestCompat
+pub impl Show for NetworkRequestCompat
+pub impl @debug.Debug for NetworkRequestCompat
+pub impl IsNetworkRequestCompat for NetworkRequestCompat
+pub impl @JniRuntime.JavaObject for NetworkRequestCompat
+
+// Type aliases
+
+// Traits
+pub(open) trait IsNetworkRequestCompat {
+  fn as_network_request_compat(Self) -> NetworkRequestCompat
+}

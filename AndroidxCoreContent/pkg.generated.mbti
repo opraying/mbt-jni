@@ -1,0 +1,1104 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxCoreContent"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidApp",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentPm",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidDatabase",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/AndroidView",
+  "opraying/jni/AndroidxCoreAppUnusedapprestrictions",
+  "opraying/jni/AndroidxCoreOs",
+  "opraying/jni/AndroidxCoreUtil",
+  "opraying/jni/ComGoogleCommonUtilConcurrent",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaLangAnnotation",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JniRuntime",
+  "opraying/jni/Kotlin",
+  "opraying/jni/KotlinJvmFunctions",
+}
+
+// Values
+pub const ContextCompat_RECEIVER_EXPORTED : Int32 = 2
+
+pub const ContextCompat_RECEIVER_NOT_EXPORTED : Int32 = 4
+
+pub const ContextCompat_RECEIVER_VISIBLE_TO_INSTANT_APPS : Int32 = 1
+
+pub const IntentCompat_ACTION_CREATE_REMINDER : String = "android.intent.action.CREATE_REMINDER"
+
+pub const IntentCompat_CATEGORY_LEANBACK_LAUNCHER : String = "android.intent.category.LEANBACK_LAUNCHER"
+
+pub const IntentCompat_EXTRA_HTML_TEXT : String = "android.intent.extra.HTML_TEXT"
+
+pub const IntentCompat_EXTRA_START_PLAYBACK : String = "android.intent.extra.START_PLAYBACK"
+
+pub const IntentCompat_EXTRA_TIME : String = "android.intent.extra.TIME"
+
+pub const PackageManagerCompat_ACTION_PERMISSION_REVOCATION_SETTINGS : String = "android.intent.action.AUTO_REVOKE_PERMISSIONS"
+
+pub const PackageManagerCompat_LOG_TAG : String = "PackageManagerCompat"
+
+pub const PermissionChecker_PERMISSION_DENIED : Int32 = -1
+
+pub const PermissionChecker_PERMISSION_DENIED_APP_OP : Int32 = -2
+
+pub const PermissionChecker_PERMISSION_GRANTED : Int32 = 0
+
+pub const UnusedAppRestrictionsBackportService_ACTION_UNUSED_APP_RESTRICTIONS_BACKPORT_CONNECTION : String = "android.support.unusedapprestrictions.action.CustomUnusedAppRestrictionsBackportService"
+
+pub const UnusedAppRestrictionsConstants_API_30 : Int32 = 4
+
+pub const UnusedAppRestrictionsConstants_API_30_BACKPORT : Int32 = 3
+
+pub const UnusedAppRestrictionsConstants_API_31 : Int32 = 5
+
+pub const UnusedAppRestrictionsConstants_DISABLED : Int32 = 2
+
+pub const UnusedAppRestrictionsConstants_ERROR : Int32 = 0
+
+pub const UnusedAppRestrictionsConstants_FEATURE_NOT_AVAILABLE : Int32 = 1
+
+// Errors
+
+// Types and methods
+pub struct ContentProviderCompat(@JniRuntime.JObject)
+pub fn ContentProviderCompat::as_content_provider_compat(Self) -> Self
+pub fn ContentProviderCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContentProviderCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ContentProviderCompat::cast(T) -> Self?
+pub fn ContentProviderCompat::equal(Self, Self) -> Bool
+pub fn ContentProviderCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ContentProviderCompat::hash(Self) -> Int32
+pub fn ContentProviderCompat::hash_combine(Self, Hasher) -> Unit
+pub fn ContentProviderCompat::not_equal(Self, Self) -> Bool
+pub fn ContentProviderCompat::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsContentProvider] ContentProviderCompat::require_context(T) -> @AndroidContent.Context
+pub fn ContentProviderCompat::static_class_name() -> Bytes?
+pub fn ContentProviderCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn ContentProviderCompat::to_repr(Self) -> @debug.Repr
+pub fn ContentProviderCompat::to_string(Self) -> String
+pub impl Eq for ContentProviderCompat
+pub impl Hash for ContentProviderCompat
+pub impl Show for ContentProviderCompat
+pub impl @debug.Debug for ContentProviderCompat
+pub impl IsContentProviderCompat for ContentProviderCompat
+pub impl @JavaLang.IsObject for ContentProviderCompat
+pub impl @JniRuntime.JavaObject for ContentProviderCompat
+
+pub struct ContentResolverCompat(@JniRuntime.JObject)
+pub fn ContentResolverCompat::as_content_resolver_compat(Self) -> Self
+pub fn ContentResolverCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContentResolverCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ContentResolverCompat::cast(T) -> Self?
+pub fn ContentResolverCompat::equal(Self, Self) -> Bool
+pub fn ContentResolverCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ContentResolverCompat::hash(Self) -> Int32
+pub fn ContentResolverCompat::hash_combine(Self, Hasher) -> Unit
+pub fn ContentResolverCompat::not_equal(Self, Self) -> Bool
+pub fn ContentResolverCompat::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @AndroidNet.IsUri, T6 : @AndroidOs.IsCancellationSignal] ContentResolverCompat::query(T0, T1, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?, T6?) -> @AndroidDatabase.Cursor?
+pub fn[T0 : @AndroidContent.IsContentResolver, T1 : @AndroidNet.IsUri, T6 : @AndroidxCoreOs.IsCancellationSignal] ContentResolverCompat::query_cancellation_signal(T0, T1, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?, T6?) -> @AndroidDatabase.Cursor?
+pub fn ContentResolverCompat::static_class_name() -> Bytes?
+pub fn ContentResolverCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn ContentResolverCompat::to_repr(Self) -> @debug.Repr
+pub fn ContentResolverCompat::to_string(Self) -> String
+pub impl Eq for ContentResolverCompat
+pub impl Hash for ContentResolverCompat
+pub impl Show for ContentResolverCompat
+pub impl @debug.Debug for ContentResolverCompat
+pub impl IsContentResolverCompat for ContentResolverCompat
+pub impl @JavaLang.IsObject for ContentResolverCompat
+pub impl @JniRuntime.JavaObject for ContentResolverCompat
+
+pub struct ContentValuesKt(@JniRuntime.JObject)
+pub fn ContentValuesKt::as_content_values_kt(Self) -> Self
+pub fn ContentValuesKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContentValuesKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ContentValuesKt::cast(T) -> Self?
+pub fn ContentValuesKt::content_values_of(@JniRuntime.JObjectArray[@Kotlin.Pair[@JniRuntime.JObject, @JniRuntime.JObject]]) -> @AndroidContent.ContentValues
+pub fn ContentValuesKt::equal(Self, Self) -> Bool
+pub fn ContentValuesKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ContentValuesKt::hash(Self) -> Int32
+pub fn ContentValuesKt::hash_combine(Self, Hasher) -> Unit
+pub fn ContentValuesKt::not_equal(Self, Self) -> Bool
+pub fn ContentValuesKt::output(Self, &Logger) -> Unit
+pub fn ContentValuesKt::static_class_name() -> Bytes?
+pub fn ContentValuesKt::tap(Self, (Self) -> Unit) -> Self
+pub fn ContentValuesKt::to_repr(Self) -> @debug.Repr
+pub fn ContentValuesKt::to_string(Self) -> String
+pub impl Eq for ContentValuesKt
+pub impl Hash for ContentValuesKt
+pub impl Show for ContentValuesKt
+pub impl @debug.Debug for ContentValuesKt
+pub impl IsContentValuesKt for ContentValuesKt
+pub impl @JavaLang.IsObject for ContentValuesKt
+pub impl @JniRuntime.JavaObject for ContentValuesKt
+
+pub struct ContextCompat(@JniRuntime.JObject)
+pub fn ContextCompat::as_context_compat(Self) -> Self
+pub fn ContextCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContextCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ContextCompat::cast(T) -> Self?
+pub fn[T : @AndroidContent.IsContext] ContextCompat::check_self_permission(T, String) -> Int32
+pub fn[T : @AndroidContent.IsContext] ContextCompat::create_attribution_context(T, String?) -> @AndroidContent.Context
+pub fn[T : @AndroidContent.IsContext] ContextCompat::create_device_protected_storage_context(T) -> @AndroidContent.Context?
+pub fn ContextCompat::equal(Self, Self) -> Bool
+pub fn ContextCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidContent.IsContext] ContextCompat::get_attribution_tag(T) -> String?
+pub fn[T : @AndroidContent.IsContext] ContextCompat::get_code_cache_dir(T) -> @JavaIo.File
+pub fn[T : @AndroidContent.IsContext] ContextCompat::get_color(T, Int32) -> Int32
+pub fn[T : @AndroidContent.IsContext] ContextCompat::get_color_state_list(T, Int32) -> @AndroidContentRes.ColorStateList?
+pub fn[T : @AndroidContent.IsContext] ContextCompat::get_context_for_language(T) -> @AndroidContent.Context
+pub fn[T : @AndroidContent.IsContext] ContextCompat::get_data_dir(T) -> @JavaIo.File?
+pub fn[T : @AndroidContent.IsContext] ContextCompat::get_display_or_default(T) -> @AndroidView.Display
+pub fn[T : @AndroidContent.IsContext] ContextCompat::get_drawable(T, Int32) -> @AndroidGraphicsDrawable.Drawable?
+pub fn[T : @AndroidContent.IsContext] ContextCompat::get_external_cache_dirs(T) -> @JniRuntime.JObjectArray[@JavaIo.File]
+pub fn[T : @AndroidContent.IsContext] ContextCompat::get_external_files_dirs(T, String?) -> @JniRuntime.JObjectArray[@JavaIo.File]
+pub fn[T : @AndroidContent.IsContext] ContextCompat::get_main_executor(T) -> @JavaUtilConcurrent.Executor
+pub fn[T : @AndroidContent.IsContext] ContextCompat::get_no_backup_files_dir(T) -> @JavaIo.File?
+pub fn[T : @AndroidContent.IsContext] ContextCompat::get_obb_dirs(T) -> @JniRuntime.JObjectArray[@JavaIo.File]
+pub fn[T : @AndroidContent.IsContext] ContextCompat::get_string(T, Int32) -> String
+pub fn[T : @JniRuntime.JavaObject, W : @AndroidContent.IsContext] ContextCompat::get_system_service(W, @JavaLang.Class[T]) -> T?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaLang.IsClass] ContextCompat::get_system_service_name(T0, T1) -> String?
+pub fn ContextCompat::hash(Self) -> Int32
+pub fn ContextCompat::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidContent.IsContext] ContextCompat::is_device_protected_storage(T) -> Bool
+pub fn ContextCompat::new() -> Self
+pub fn ContextCompat::not_equal(Self, Self) -> Bool
+pub fn ContextCompat::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContent.IsBroadcastReceiver, T2 : @AndroidContent.IsIntentFilter] ContextCompat::register_receiver(T0, T1?, T2, Int32) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContent.IsBroadcastReceiver, T2 : @AndroidContent.IsIntentFilter, T4 : @AndroidOs.IsHandler] ContextCompat::register_receiver_string_handler_int(T0, T1?, T2, String?, T4?, Int32) -> @AndroidContent.Intent?
+pub fn[T : @AndroidContent.IsContext] ContextCompat::start_activities(T, @JniRuntime.JObjectArray[@AndroidContent.Intent]) -> Bool
+pub fn[T0 : @AndroidContent.IsContext, T2 : @AndroidOs.IsBundle] ContextCompat::start_activities_bundle(T0, @JniRuntime.JObjectArray[@AndroidContent.Intent], T2?) -> Bool
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] ContextCompat::start_activity(T0, T1, T2?) -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContent.IsIntent] ContextCompat::start_foreground_service(T0, T1) -> Unit
+pub fn ContextCompat::static_class_name() -> Bytes?
+pub fn ContextCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn ContextCompat::to_repr(Self) -> @debug.Repr
+pub fn ContextCompat::to_string(Self) -> String
+pub impl Eq for ContextCompat
+pub impl Hash for ContextCompat
+pub impl Show for ContextCompat
+pub impl @debug.Debug for ContextCompat
+pub impl IsContextCompat for ContextCompat
+pub impl @JavaLang.IsObject for ContextCompat
+pub impl @JniRuntime.JavaObject for ContextCompat
+
+pub struct ContextCompat_RegisterReceiverFlags(@JniRuntime.JObject)
+pub fn ContextCompat_RegisterReceiverFlags::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ContextCompat_RegisterReceiverFlags::as_context_compat_register_receiver_flags(Self) -> Self
+pub fn ContextCompat_RegisterReceiverFlags::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContextCompat_RegisterReceiverFlags::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ContextCompat_RegisterReceiverFlags::cast(T) -> Self?
+pub fn ContextCompat_RegisterReceiverFlags::equal(Self, Self) -> Bool
+pub fn ContextCompat_RegisterReceiverFlags::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ContextCompat_RegisterReceiverFlags::hash(Self) -> Int32
+pub fn ContextCompat_RegisterReceiverFlags::hash_combine(Self, Hasher) -> Unit
+pub fn ContextCompat_RegisterReceiverFlags::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ContextCompat_RegisterReceiverFlags::not_equal(Self, Self) -> Bool
+pub fn ContextCompat_RegisterReceiverFlags::output(Self, &Logger) -> Unit
+pub fn ContextCompat_RegisterReceiverFlags::static_class_name() -> Bytes?
+pub fn ContextCompat_RegisterReceiverFlags::tap(Self, (Self) -> Unit) -> Self
+pub fn ContextCompat_RegisterReceiverFlags::to_repr(Self) -> @debug.Repr
+pub fn ContextCompat_RegisterReceiverFlags::to_string(Self) -> String
+pub impl Eq for ContextCompat_RegisterReceiverFlags
+pub impl Hash for ContextCompat_RegisterReceiverFlags
+pub impl Show for ContextCompat_RegisterReceiverFlags
+pub impl @debug.Debug for ContextCompat_RegisterReceiverFlags
+pub impl IsContextCompat_RegisterReceiverFlags for ContextCompat_RegisterReceiverFlags
+pub impl @JavaLang.IsObject for ContextCompat_RegisterReceiverFlags
+pub impl @JavaLangAnnotation.IsAnnotation for ContextCompat_RegisterReceiverFlags
+pub impl @JniRuntime.JavaObject for ContextCompat_RegisterReceiverFlags
+
+pub struct ContextKt(@JniRuntime.JObject)
+pub fn ContextKt::as_context_kt(Self) -> Self
+pub fn ContextKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContextKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ContextKt::cast(T) -> Self?
+pub fn ContextKt::equal(Self, Self) -> Bool
+pub fn ContextKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ContextKt::hash(Self) -> Int32
+pub fn ContextKt::hash_combine(Self, Hasher) -> Unit
+pub fn ContextKt::not_equal(Self, Self) -> Bool
+pub fn ContextKt::output(Self, &Logger) -> Unit
+pub fn ContextKt::static_class_name() -> Bytes?
+pub fn ContextKt::tap(Self, (Self) -> Unit) -> Self
+pub fn ContextKt::to_repr(Self) -> @debug.Repr
+pub fn ContextKt::to_string(Self) -> String
+pub fn[T0 : @AndroidContent.IsContext, T3 : @KotlinJvmFunctions.IsFunction1] ContextKt::with_styled_attributes(T0, Int32, @JniRuntime.JIntArray, T3) -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet, T5 : @KotlinJvmFunctions.IsFunction1] ContextKt::with_styled_attributes_attribute_set_array_int_int_int_function1(T0, T1?, @JniRuntime.JIntArray, Int32, Int32, T5) -> Unit
+pub impl Eq for ContextKt
+pub impl Hash for ContextKt
+pub impl Show for ContextKt
+pub impl @debug.Debug for ContextKt
+pub impl IsContextKt for ContextKt
+pub impl @JavaLang.IsObject for ContextKt
+pub impl @JniRuntime.JavaObject for ContextKt
+
+pub struct FileProvider(@JniRuntime.JObject)
+pub fn[T : @JavaUtil.IsArrayList] FileProvider::apply_batch(Self, T) -> @JniRuntime.JObjectArray[@AndroidContent.ContentProviderResult] raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsArrayList] FileProvider::apply_batch_string_array_list(Self, String, T) -> @JniRuntime.JObjectArray[@AndroidContent.ContentProviderResult] raise @JniRuntime.JniError
+pub fn FileProvider::as_component_callbacks(Self) -> @AndroidContent.ComponentCallbacks
+pub fn FileProvider::as_component_callbacks2(Self) -> @AndroidContent.ComponentCallbacks2
+pub fn FileProvider::as_content_provider(Self) -> @AndroidContent.ContentProvider
+pub fn FileProvider::as_file_provider(Self) -> Self
+pub fn FileProvider::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FileProvider::as_object(Self) -> @JavaLang.Object
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContentPm.IsProviderInfo] FileProvider::attach_info(Self, T0, T1) -> Unit
+pub fn[T : @AndroidNet.IsUri] FileProvider::bulk_insert(Self, T, @JniRuntime.JObjectArray[@AndroidContent.ContentValues]) -> Int32
+pub fn[T : @AndroidOs.IsBundle] FileProvider::call(Self, String, String?, T?) -> @AndroidOs.Bundle?
+pub fn[T : @AndroidOs.IsBundle] FileProvider::call_string_bundle(Self, String, String, String?, T?) -> @AndroidOs.Bundle? raise @JniRuntime.JniError
+pub fn FileProvider::calling_attribution_source(Self) -> @AndroidContent.AttributionSource? raise @JniRuntime.JniError
+pub fn FileProvider::calling_attribution_tag(Self) -> String? raise @JniRuntime.JniError
+pub fn FileProvider::calling_package(Self) -> String?
+pub fn FileProvider::calling_package_unchecked(Self) -> String? raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] FileProvider::canonicalize(Self, T) -> @AndroidNet.Uri?
+pub fn[T : @JniRuntime.JavaObject] FileProvider::cast(T) -> Self?
+pub fn FileProvider::clear_calling_identity(Self) -> @AndroidContent.ContentProvider_CallingIdentity raise @JniRuntime.JniError
+pub fn FileProvider::context(Self) -> @AndroidContent.Context?
+pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidOs.IsBundle] FileProvider::delete_bundle(Self, T0, T1?) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] FileProvider::delete_string_array_string(Self, T, String?, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Int32
+pub fn[T0 : @JavaIo.IsFileDescriptor, T1 : @JavaIo.IsPrintWriter] FileProvider::dump(Self, T0, T1, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn FileProvider::equal(Self, Self) -> Bool
+pub fn FileProvider::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidNet.IsUri] FileProvider::get_stream_types(Self, T, String) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn[T : @AndroidNet.IsUri] FileProvider::get_type(Self, T) -> String?
+pub fn[T : @AndroidNet.IsUri] FileProvider::get_type_anonymous(Self, T) -> String?
+pub fn[T0 : @AndroidContent.IsContext, T2 : @JavaIo.IsFile] FileProvider::get_uri_for_file(T0, String, T2) -> @AndroidNet.Uri?
+pub fn[T0 : @AndroidContent.IsContext, T2 : @JavaIo.IsFile] FileProvider::get_uri_for_file_string(T0, String, T2, String) -> @AndroidNet.Uri
+pub fn FileProvider::hash(Self) -> Int32
+pub fn FileProvider::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidContent.IsContentValues, T2 : @AndroidOs.IsBundle] FileProvider::insert_bundle(Self, T0, T1?, T2?) -> @AndroidNet.Uri? raise @JniRuntime.JniError
+pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidContent.IsContentValues] FileProvider::insert_ret_uri(Self, T0, T1) -> @AndroidNet.Uri?
+pub fn FileProvider::is_temporary(Self) -> Bool
+pub fn FileProvider::new() -> Self
+pub fn FileProvider::new_int(Int32) -> Self
+pub fn FileProvider::not_equal(Self, Self) -> Bool
+pub fn FileProvider::on_calling_package_changed(Self) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsConfiguration] FileProvider::on_configuration_changed(Self, T) -> Unit
+pub fn FileProvider::on_create(Self) -> Bool
+pub fn FileProvider::on_low_memory(Self) -> Unit
+pub fn FileProvider::on_trim_memory(Self, Int32) -> Unit
+pub fn[T : @AndroidNet.IsUri] FileProvider::open_asset_file(Self, T, String) -> @AndroidContentRes.AssetFileDescriptor? raise @JniRuntime.JniError
+pub fn[T0 : @AndroidNet.IsUri, T2 : @AndroidOs.IsCancellationSignal] FileProvider::open_asset_file_cancellation_signal(Self, T0, String, T2?) -> @AndroidContentRes.AssetFileDescriptor? raise @JniRuntime.JniError
+pub fn[T0 : @AndroidNet.IsUri, T2 : @AndroidOs.IsCancellationSignal] FileProvider::open_file_cancellation_signal(Self, T0, String, T2?) -> @AndroidOs.ParcelFileDescriptor? raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] FileProvider::open_file_helper(Self, T, String) -> @AndroidOs.ParcelFileDescriptor raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] FileProvider::open_file_ret_parcel_file_descriptor(Self, T, String) -> @AndroidOs.ParcelFileDescriptor? raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject, T0 : @AndroidNet.IsUri, T2 : @AndroidOs.IsBundle, T4 : @AndroidContent.IsContentProvider_PipeDataWriter] FileProvider::open_pipe_helper(Self, T0, String, T2?, T?, T4) -> @AndroidOs.ParcelFileDescriptor raise @JniRuntime.JniError
+pub fn[T0 : @AndroidNet.IsUri, T2 : @AndroidOs.IsBundle] FileProvider::open_typed_asset_file(Self, T0, String, T2?) -> @AndroidContentRes.AssetFileDescriptor? raise @JniRuntime.JniError
+pub fn[T0 : @AndroidNet.IsUri, T2 : @AndroidOs.IsBundle, T3 : @AndroidOs.IsCancellationSignal] FileProvider::open_typed_asset_file_cancellation_signal(Self, T0, String, T2?, T3?) -> @AndroidContentRes.AssetFileDescriptor? raise @JniRuntime.JniError
+pub fn FileProvider::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidNet.IsUri] FileProvider::query_ret_cursor(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?, @JniRuntime.JObjectArray[@JavaLang.JString]?, String?) -> @AndroidDatabase.Cursor
+pub fn FileProvider::read_permission(Self) -> String?
+pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidOs.IsBundle, T2 : @AndroidOs.IsCancellationSignal] FileProvider::refresh(Self, T0, T1?, T2?) -> Bool
+pub fn FileProvider::require_context(Self) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsContentProvider_CallingIdentity] FileProvider::restore_calling_identity(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn FileProvider::set_read_permission(Self, String?) -> Unit
+pub fn FileProvider::set_write_permission(Self, String?) -> Unit
+pub fn FileProvider::shutdown(Self) -> Unit
+pub fn FileProvider::static_class_name() -> Bytes?
+pub fn FileProvider::tap(Self, (Self) -> Unit) -> Self
+pub fn FileProvider::to_repr(Self) -> @debug.Repr
+pub fn FileProvider::to_string(Self) -> String
+pub fn[T : @AndroidNet.IsUri] FileProvider::uncanonicalize(Self, T) -> @AndroidNet.Uri?
+pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidContent.IsContentValues, T2 : @AndroidOs.IsBundle] FileProvider::update_bundle(Self, T0, T1?, T2?) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidContent.IsContentValues] FileProvider::update_string_array_string(Self, T0, T1, String?, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Int32
+pub fn FileProvider::write_permission(Self) -> String?
+pub impl Eq for FileProvider
+pub impl Hash for FileProvider
+pub impl Show for FileProvider
+pub impl @debug.Debug for FileProvider
+pub impl @AndroidContent.IsComponentCallbacks for FileProvider
+pub impl @AndroidContent.IsComponentCallbacks2 for FileProvider
+pub impl @AndroidContent.IsContentProvider for FileProvider
+pub impl IsFileProvider for FileProvider
+pub impl @JavaLang.IsObject for FileProvider
+pub impl @JniRuntime.JavaObject for FileProvider
+
+pub struct IntentCompat(@JniRuntime.JObject)
+pub fn IntentCompat::as_intent_compat(Self) -> Self
+pub fn IntentCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntentCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] IntentCompat::cast(T) -> Self?
+pub fn[T : @AndroidContent.IsContext] IntentCompat::create_manage_unused_app_restrictions_intent(T, String) -> @AndroidContent.Intent
+pub fn IntentCompat::equal(Self, Self) -> Bool
+pub fn IntentCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @JavaLang.IsClass] IntentCompat::get_parcelable_array_extra(T0, String?, T2) -> @JniRuntime.JObjectArray[@AndroidOs.Parcelable]?
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @JavaLang.IsClass] IntentCompat::get_parcelable_array_list_extra(T0, String?, T2) -> @JavaUtil.ArrayList[@JniRuntime.JObject]?
+pub fn[T : @JniRuntime.JavaObject, W : @AndroidContent.IsIntent] IntentCompat::get_parcelable_extra(W, String?, @JavaLang.Class[T]) -> T?
+pub fn[T : @JniRuntime.JavaObject, W : @AndroidContent.IsIntent] IntentCompat::get_serializable_extra(W, String?, @JavaLang.Class[T]) -> T?
+pub fn IntentCompat::hash(Self) -> Int32
+pub fn IntentCompat::hash_combine(Self, Hasher) -> Unit
+pub fn IntentCompat::make_main_selector_activity(String, String) -> @AndroidContent.Intent
+pub fn IntentCompat::not_equal(Self, Self) -> Bool
+pub fn IntentCompat::output(Self, &Logger) -> Unit
+pub fn IntentCompat::static_class_name() -> Bytes?
+pub fn IntentCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn IntentCompat::to_repr(Self) -> @debug.Repr
+pub fn IntentCompat::to_string(Self) -> String
+pub impl Eq for IntentCompat
+pub impl Hash for IntentCompat
+pub impl Show for IntentCompat
+pub impl @debug.Debug for IntentCompat
+pub impl IsIntentCompat for IntentCompat
+pub impl @JavaLang.IsObject for IntentCompat
+pub impl @JniRuntime.JavaObject for IntentCompat
+
+pub struct IntentSanitizer(@JniRuntime.JObject)
+pub fn IntentSanitizer::as_intent_sanitizer(Self) -> Self
+pub fn IntentSanitizer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntentSanitizer::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] IntentSanitizer::cast(T) -> Self?
+pub fn IntentSanitizer::equal(Self, Self) -> Bool
+pub fn IntentSanitizer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntentSanitizer::hash(Self) -> Int32
+pub fn IntentSanitizer::hash_combine(Self, Hasher) -> Unit
+pub fn IntentSanitizer::not_equal(Self, Self) -> Bool
+pub fn IntentSanitizer::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidxCoreUtil.IsConsumer] IntentSanitizer::sanitize(Self, T0, T1) -> @AndroidContent.Intent
+pub fn[T : @AndroidContent.IsIntent] IntentSanitizer::sanitize_by_filtering(Self, T) -> @AndroidContent.Intent
+pub fn[T : @AndroidContent.IsIntent] IntentSanitizer::sanitize_by_throwing(Self, T) -> @AndroidContent.Intent
+pub fn IntentSanitizer::static_class_name() -> Bytes?
+pub fn IntentSanitizer::tap(Self, (Self) -> Unit) -> Self
+pub fn IntentSanitizer::to_repr(Self) -> @debug.Repr
+pub fn IntentSanitizer::to_string(Self) -> String
+pub impl Eq for IntentSanitizer
+pub impl Hash for IntentSanitizer
+pub impl Show for IntentSanitizer
+pub impl @debug.Debug for IntentSanitizer
+pub impl IsIntentSanitizer for IntentSanitizer
+pub impl @JavaLang.IsObject for IntentSanitizer
+pub impl @JniRuntime.JavaObject for IntentSanitizer
+
+pub struct IntentSanitizer_Builder(@JniRuntime.JObject)
+pub fn[T : @AndroidxCoreUtil.IsPredicate] IntentSanitizer_Builder::allow_action(Self, T) -> Self
+pub fn IntentSanitizer_Builder::allow_action_string(Self, String) -> Self
+pub fn IntentSanitizer_Builder::allow_any_component(Self) -> Self
+pub fn[T : @AndroidxCoreUtil.IsPredicate] IntentSanitizer_Builder::allow_category(Self, T) -> Self
+pub fn IntentSanitizer_Builder::allow_category_string(Self, String) -> Self
+pub fn[T : @AndroidxCoreUtil.IsPredicate] IntentSanitizer_Builder::allow_clip_data(Self, T) -> Self
+pub fn IntentSanitizer_Builder::allow_clip_data_text(Self) -> Self
+pub fn[T : @AndroidxCoreUtil.IsPredicate] IntentSanitizer_Builder::allow_clip_data_uri(Self, T) -> Self
+pub fn IntentSanitizer_Builder::allow_clip_data_uri_with_authority(Self, String) -> Self
+pub fn[T : @AndroidContent.IsComponentName] IntentSanitizer_Builder::allow_component(Self, T) -> Self
+pub fn[T : @AndroidxCoreUtil.IsPredicate] IntentSanitizer_Builder::allow_component_predicate(Self, T) -> Self
+pub fn IntentSanitizer_Builder::allow_component_with_package(Self, String) -> Self
+pub fn[T : @AndroidxCoreUtil.IsPredicate] IntentSanitizer_Builder::allow_data(Self, T) -> Self
+pub fn IntentSanitizer_Builder::allow_data_with_authority(Self, String) -> Self
+pub fn[T : @AndroidxCoreUtil.IsPredicate] IntentSanitizer_Builder::allow_extra(Self, String, T) -> Self
+pub fn[T : @JavaLang.IsClass] IntentSanitizer_Builder::allow_extra_class(Self, String, T) -> Self
+pub fn[T1 : @JavaLang.IsClass, T2 : @AndroidxCoreUtil.IsPredicate] IntentSanitizer_Builder::allow_extra_class_predicate(Self, String, T1, T2) -> Self
+pub fn[T : @AndroidxCoreUtil.IsPredicate] IntentSanitizer_Builder::allow_extra_output(Self, T) -> Self
+pub fn IntentSanitizer_Builder::allow_extra_output_string(Self, String) -> Self
+pub fn[T : @AndroidxCoreUtil.IsPredicate] IntentSanitizer_Builder::allow_extra_stream(Self, T) -> Self
+pub fn IntentSanitizer_Builder::allow_extra_stream_uri_with_authority(Self, String) -> Self
+pub fn IntentSanitizer_Builder::allow_flags(Self, Int32) -> Self
+pub fn IntentSanitizer_Builder::allow_history_stack_flags(Self) -> Self
+pub fn IntentSanitizer_Builder::allow_identifier(Self) -> Self
+pub fn[T : @AndroidxCoreUtil.IsPredicate] IntentSanitizer_Builder::allow_package(Self, T) -> Self
+pub fn IntentSanitizer_Builder::allow_package_string(Self, String) -> Self
+pub fn IntentSanitizer_Builder::allow_receiver_flags(Self) -> Self
+pub fn IntentSanitizer_Builder::allow_selector(Self) -> Self
+pub fn IntentSanitizer_Builder::allow_source_bounds(Self) -> Self
+pub fn[T : @AndroidxCoreUtil.IsPredicate] IntentSanitizer_Builder::allow_type(Self, T) -> Self
+pub fn IntentSanitizer_Builder::allow_type_string(Self, String) -> Self
+pub fn IntentSanitizer_Builder::as_intent_sanitizer_builder(Self) -> Self
+pub fn IntentSanitizer_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntentSanitizer_Builder::as_object(Self) -> @JavaLang.Object
+pub fn IntentSanitizer_Builder::build(Self) -> IntentSanitizer
+pub fn[T : @JniRuntime.JavaObject] IntentSanitizer_Builder::cast(T) -> Self?
+pub fn IntentSanitizer_Builder::equal(Self, Self) -> Bool
+pub fn IntentSanitizer_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntentSanitizer_Builder::hash(Self) -> Int32
+pub fn IntentSanitizer_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn IntentSanitizer_Builder::new() -> Self
+pub fn IntentSanitizer_Builder::not_equal(Self, Self) -> Bool
+pub fn IntentSanitizer_Builder::output(Self, &Logger) -> Unit
+pub fn IntentSanitizer_Builder::static_class_name() -> Bytes?
+pub fn IntentSanitizer_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn IntentSanitizer_Builder::to_repr(Self) -> @debug.Repr
+pub fn IntentSanitizer_Builder::to_string(Self) -> String
+pub impl Eq for IntentSanitizer_Builder
+pub impl Hash for IntentSanitizer_Builder
+pub impl Show for IntentSanitizer_Builder
+pub impl @debug.Debug for IntentSanitizer_Builder
+pub impl IsIntentSanitizer_Builder for IntentSanitizer_Builder
+pub impl @JavaLang.IsObject for IntentSanitizer_Builder
+pub impl @JniRuntime.JavaObject for IntentSanitizer_Builder
+
+pub struct LocusIdCompat(@JniRuntime.JObject)
+pub fn LocusIdCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LocusIdCompat::as_locus_id_compat(Self) -> Self
+pub fn LocusIdCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LocusIdCompat::cast(T) -> Self?
+pub fn LocusIdCompat::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] LocusIdCompat::equals(Self, T?) -> Bool
+pub fn LocusIdCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LocusIdCompat::hash(Self) -> Int32
+pub fn LocusIdCompat::hash_code(Self) -> Int32
+pub fn LocusIdCompat::hash_combine(Self, Hasher) -> Unit
+pub fn LocusIdCompat::id(Self) -> String
+pub fn LocusIdCompat::new(String) -> Self
+pub fn LocusIdCompat::not_equal(Self, Self) -> Bool
+pub fn LocusIdCompat::output(Self, &Logger) -> Unit
+pub fn LocusIdCompat::static_class_name() -> Bytes?
+pub fn LocusIdCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn LocusIdCompat::to_locus_id(Self) -> @AndroidContent.LocusId
+pub fn[T : @AndroidContent.IsLocusId] LocusIdCompat::to_locus_id_compat(T) -> Self
+pub fn LocusIdCompat::to_repr(Self) -> @debug.Repr
+pub fn LocusIdCompat::to_string(Self) -> String
+pub fn LocusIdCompat::to_string_(Self) -> String
+pub impl Eq for LocusIdCompat
+pub impl Hash for LocusIdCompat
+pub impl Show for LocusIdCompat
+pub impl @debug.Debug for LocusIdCompat
+pub impl IsLocusIdCompat for LocusIdCompat
+pub impl @JavaLang.IsObject for LocusIdCompat
+pub impl @JniRuntime.JavaObject for LocusIdCompat
+
+pub struct MimeTypeFilter(@JniRuntime.JObject)
+pub fn MimeTypeFilter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MimeTypeFilter::as_mime_type_filter(Self) -> Self
+pub fn MimeTypeFilter::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MimeTypeFilter::cast(T) -> Self?
+pub fn MimeTypeFilter::equal(Self, Self) -> Bool
+pub fn MimeTypeFilter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MimeTypeFilter::hash(Self) -> Int32
+pub fn MimeTypeFilter::hash_combine(Self, Hasher) -> Unit
+pub fn MimeTypeFilter::matches(String?, String) -> Bool
+pub fn MimeTypeFilter::matches_array_string(String?, @JniRuntime.JObjectArray[@JavaLang.JString]) -> String?
+pub fn MimeTypeFilter::matches_array_string_string(@JniRuntime.JObjectArray[@JavaLang.JString]?, String) -> String?
+pub fn MimeTypeFilter::matches_many(@JniRuntime.JObjectArray[@JavaLang.JString]?, String) -> @JniRuntime.JObjectArray[@JavaLang.JString]
+pub fn MimeTypeFilter::not_equal(Self, Self) -> Bool
+pub fn MimeTypeFilter::output(Self, &Logger) -> Unit
+pub fn MimeTypeFilter::static_class_name() -> Bytes?
+pub fn MimeTypeFilter::tap(Self, (Self) -> Unit) -> Self
+pub fn MimeTypeFilter::to_repr(Self) -> @debug.Repr
+pub fn MimeTypeFilter::to_string(Self) -> String
+pub impl Eq for MimeTypeFilter
+pub impl Hash for MimeTypeFilter
+pub impl Show for MimeTypeFilter
+pub impl @debug.Debug for MimeTypeFilter
+pub impl IsMimeTypeFilter for MimeTypeFilter
+pub impl @JavaLang.IsObject for MimeTypeFilter
+pub impl @JniRuntime.JavaObject for MimeTypeFilter
+
+pub struct OnConfigurationChangedProvider(@JniRuntime.JObject)
+pub fn[T : @AndroidxCoreUtil.IsConsumer] OnConfigurationChangedProvider::add_on_configuration_changed_listener(Self, T) -> Unit
+pub fn OnConfigurationChangedProvider::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OnConfigurationChangedProvider::as_object(Self) -> @JavaLang.Object
+pub fn OnConfigurationChangedProvider::as_on_configuration_changed_provider(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] OnConfigurationChangedProvider::cast(T) -> Self?
+pub fn OnConfigurationChangedProvider::equal(Self, Self) -> Bool
+pub fn OnConfigurationChangedProvider::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OnConfigurationChangedProvider::hash(Self) -> Int32
+pub fn OnConfigurationChangedProvider::hash_combine(Self, Hasher) -> Unit
+pub fn OnConfigurationChangedProvider::not_equal(Self, Self) -> Bool
+pub fn OnConfigurationChangedProvider::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidxCoreUtil.IsConsumer] OnConfigurationChangedProvider::remove_on_configuration_changed_listener(Self, T) -> Unit
+pub fn OnConfigurationChangedProvider::static_class_name() -> Bytes?
+pub fn OnConfigurationChangedProvider::tap(Self, (Self) -> Unit) -> Self
+pub fn OnConfigurationChangedProvider::to_repr(Self) -> @debug.Repr
+pub fn OnConfigurationChangedProvider::to_string(Self) -> String
+pub impl Eq for OnConfigurationChangedProvider
+pub impl Hash for OnConfigurationChangedProvider
+pub impl Show for OnConfigurationChangedProvider
+pub impl @debug.Debug for OnConfigurationChangedProvider
+pub impl IsOnConfigurationChangedProvider for OnConfigurationChangedProvider
+pub impl @JavaLang.IsObject for OnConfigurationChangedProvider
+pub impl @JniRuntime.JavaObject for OnConfigurationChangedProvider
+
+pub struct OnTrimMemoryProvider(@JniRuntime.JObject)
+pub fn[T : @AndroidxCoreUtil.IsConsumer] OnTrimMemoryProvider::add_on_trim_memory_listener(Self, T) -> Unit
+pub fn OnTrimMemoryProvider::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OnTrimMemoryProvider::as_object(Self) -> @JavaLang.Object
+pub fn OnTrimMemoryProvider::as_on_trim_memory_provider(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] OnTrimMemoryProvider::cast(T) -> Self?
+pub fn OnTrimMemoryProvider::equal(Self, Self) -> Bool
+pub fn OnTrimMemoryProvider::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OnTrimMemoryProvider::hash(Self) -> Int32
+pub fn OnTrimMemoryProvider::hash_combine(Self, Hasher) -> Unit
+pub fn OnTrimMemoryProvider::not_equal(Self, Self) -> Bool
+pub fn OnTrimMemoryProvider::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidxCoreUtil.IsConsumer] OnTrimMemoryProvider::remove_on_trim_memory_listener(Self, T) -> Unit
+pub fn OnTrimMemoryProvider::static_class_name() -> Bytes?
+pub fn OnTrimMemoryProvider::tap(Self, (Self) -> Unit) -> Self
+pub fn OnTrimMemoryProvider::to_repr(Self) -> @debug.Repr
+pub fn OnTrimMemoryProvider::to_string(Self) -> String
+pub impl Eq for OnTrimMemoryProvider
+pub impl Hash for OnTrimMemoryProvider
+pub impl Show for OnTrimMemoryProvider
+pub impl @debug.Debug for OnTrimMemoryProvider
+pub impl IsOnTrimMemoryProvider for OnTrimMemoryProvider
+pub impl @JavaLang.IsObject for OnTrimMemoryProvider
+pub impl @JniRuntime.JavaObject for OnTrimMemoryProvider
+
+pub struct PackageManagerCompat(@JniRuntime.JObject)
+pub fn[T : @AndroidContentPm.IsPackageManager] PackageManagerCompat::are_unused_app_restrictions_available(T) -> Bool
+pub fn PackageManagerCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PackageManagerCompat::as_object(Self) -> @JavaLang.Object
+pub fn PackageManagerCompat::as_package_manager_compat(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PackageManagerCompat::cast(T) -> Self?
+pub fn PackageManagerCompat::equal(Self, Self) -> Bool
+pub fn PackageManagerCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidContentPm.IsPackageManager] PackageManagerCompat::get_permission_revocation_verifier_app(T) -> String?
+pub fn[T : @AndroidContent.IsContext] PackageManagerCompat::get_unused_app_restrictions_status(T) -> @ComGoogleCommonUtilConcurrent.ListenableFuture[@JavaLang.Integer]
+pub fn PackageManagerCompat::hash(Self) -> Int32
+pub fn PackageManagerCompat::hash_combine(Self, Hasher) -> Unit
+pub fn PackageManagerCompat::not_equal(Self, Self) -> Bool
+pub fn PackageManagerCompat::output(Self, &Logger) -> Unit
+pub fn PackageManagerCompat::static_class_name() -> Bytes?
+pub fn PackageManagerCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn PackageManagerCompat::to_repr(Self) -> @debug.Repr
+pub fn PackageManagerCompat::to_string(Self) -> String
+pub impl Eq for PackageManagerCompat
+pub impl Hash for PackageManagerCompat
+pub impl Show for PackageManagerCompat
+pub impl @debug.Debug for PackageManagerCompat
+pub impl IsPackageManagerCompat for PackageManagerCompat
+pub impl @JavaLang.IsObject for PackageManagerCompat
+pub impl @JniRuntime.JavaObject for PackageManagerCompat
+
+pub struct PackageManagerCompat_UnusedAppRestrictionsStatus(@JniRuntime.JObject)
+pub fn PackageManagerCompat_UnusedAppRestrictionsStatus::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn PackageManagerCompat_UnusedAppRestrictionsStatus::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PackageManagerCompat_UnusedAppRestrictionsStatus::as_object(Self) -> @JavaLang.Object
+pub fn PackageManagerCompat_UnusedAppRestrictionsStatus::as_package_manager_compat_unused_app_restrictions_status(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PackageManagerCompat_UnusedAppRestrictionsStatus::cast(T) -> Self?
+pub fn PackageManagerCompat_UnusedAppRestrictionsStatus::equal(Self, Self) -> Bool
+pub fn PackageManagerCompat_UnusedAppRestrictionsStatus::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PackageManagerCompat_UnusedAppRestrictionsStatus::hash(Self) -> Int32
+pub fn PackageManagerCompat_UnusedAppRestrictionsStatus::hash_combine(Self, Hasher) -> Unit
+pub fn PackageManagerCompat_UnusedAppRestrictionsStatus::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn PackageManagerCompat_UnusedAppRestrictionsStatus::not_equal(Self, Self) -> Bool
+pub fn PackageManagerCompat_UnusedAppRestrictionsStatus::output(Self, &Logger) -> Unit
+pub fn PackageManagerCompat_UnusedAppRestrictionsStatus::static_class_name() -> Bytes?
+pub fn PackageManagerCompat_UnusedAppRestrictionsStatus::tap(Self, (Self) -> Unit) -> Self
+pub fn PackageManagerCompat_UnusedAppRestrictionsStatus::to_repr(Self) -> @debug.Repr
+pub fn PackageManagerCompat_UnusedAppRestrictionsStatus::to_string(Self) -> String
+pub impl Eq for PackageManagerCompat_UnusedAppRestrictionsStatus
+pub impl Hash for PackageManagerCompat_UnusedAppRestrictionsStatus
+pub impl Show for PackageManagerCompat_UnusedAppRestrictionsStatus
+pub impl @debug.Debug for PackageManagerCompat_UnusedAppRestrictionsStatus
+pub impl IsPackageManagerCompat_UnusedAppRestrictionsStatus for PackageManagerCompat_UnusedAppRestrictionsStatus
+pub impl @JavaLang.IsObject for PackageManagerCompat_UnusedAppRestrictionsStatus
+pub impl @JavaLangAnnotation.IsAnnotation for PackageManagerCompat_UnusedAppRestrictionsStatus
+pub impl @JniRuntime.JavaObject for PackageManagerCompat_UnusedAppRestrictionsStatus
+
+pub struct PermissionChecker(@JniRuntime.JObject)
+pub fn PermissionChecker::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PermissionChecker::as_object(Self) -> @JavaLang.Object
+pub fn PermissionChecker::as_permission_checker(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PermissionChecker::cast(T) -> Self?
+pub fn[T : @AndroidContent.IsContext] PermissionChecker::check_calling_or_self_permission(T, String) -> Int32
+pub fn[T : @AndroidContent.IsContext] PermissionChecker::check_calling_permission(T, String, String?) -> Int32
+pub fn[T : @AndroidContent.IsContext] PermissionChecker::check_permission(T, String, Int32, Int32, String?) -> Int32
+pub fn[T : @AndroidContent.IsContext] PermissionChecker::check_self_permission(T, String) -> Int32
+pub fn PermissionChecker::equal(Self, Self) -> Bool
+pub fn PermissionChecker::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PermissionChecker::hash(Self) -> Int32
+pub fn PermissionChecker::hash_combine(Self, Hasher) -> Unit
+pub fn PermissionChecker::not_equal(Self, Self) -> Bool
+pub fn PermissionChecker::output(Self, &Logger) -> Unit
+pub fn PermissionChecker::static_class_name() -> Bytes?
+pub fn PermissionChecker::tap(Self, (Self) -> Unit) -> Self
+pub fn PermissionChecker::to_repr(Self) -> @debug.Repr
+pub fn PermissionChecker::to_string(Self) -> String
+pub impl Eq for PermissionChecker
+pub impl Hash for PermissionChecker
+pub impl Show for PermissionChecker
+pub impl @debug.Debug for PermissionChecker
+pub impl IsPermissionChecker for PermissionChecker
+pub impl @JavaLang.IsObject for PermissionChecker
+pub impl @JniRuntime.JavaObject for PermissionChecker
+
+pub struct PermissionChecker_PermissionResult(@JniRuntime.JObject)
+pub fn PermissionChecker_PermissionResult::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn PermissionChecker_PermissionResult::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PermissionChecker_PermissionResult::as_object(Self) -> @JavaLang.Object
+pub fn PermissionChecker_PermissionResult::as_permission_checker_permission_result(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PermissionChecker_PermissionResult::cast(T) -> Self?
+pub fn PermissionChecker_PermissionResult::equal(Self, Self) -> Bool
+pub fn PermissionChecker_PermissionResult::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PermissionChecker_PermissionResult::hash(Self) -> Int32
+pub fn PermissionChecker_PermissionResult::hash_combine(Self, Hasher) -> Unit
+pub fn PermissionChecker_PermissionResult::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn PermissionChecker_PermissionResult::not_equal(Self, Self) -> Bool
+pub fn PermissionChecker_PermissionResult::output(Self, &Logger) -> Unit
+pub fn PermissionChecker_PermissionResult::static_class_name() -> Bytes?
+pub fn PermissionChecker_PermissionResult::tap(Self, (Self) -> Unit) -> Self
+pub fn PermissionChecker_PermissionResult::to_repr(Self) -> @debug.Repr
+pub fn PermissionChecker_PermissionResult::to_string(Self) -> String
+pub impl Eq for PermissionChecker_PermissionResult
+pub impl Hash for PermissionChecker_PermissionResult
+pub impl Show for PermissionChecker_PermissionResult
+pub impl @debug.Debug for PermissionChecker_PermissionResult
+pub impl IsPermissionChecker_PermissionResult for PermissionChecker_PermissionResult
+pub impl @JavaLang.IsObject for PermissionChecker_PermissionResult
+pub impl @JavaLangAnnotation.IsAnnotation for PermissionChecker_PermissionResult
+pub impl @JniRuntime.JavaObject for PermissionChecker_PermissionResult
+
+pub struct SharedPreferencesCompat(@JniRuntime.JObject)
+pub fn SharedPreferencesCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SharedPreferencesCompat::as_object(Self) -> @JavaLang.Object
+pub fn SharedPreferencesCompat::as_shared_preferences_compat(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SharedPreferencesCompat::cast(T) -> Self?
+pub fn SharedPreferencesCompat::equal(Self, Self) -> Bool
+pub fn SharedPreferencesCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SharedPreferencesCompat::hash(Self) -> Int32
+pub fn SharedPreferencesCompat::hash_combine(Self, Hasher) -> Unit
+pub fn SharedPreferencesCompat::not_equal(Self, Self) -> Bool
+pub fn SharedPreferencesCompat::output(Self, &Logger) -> Unit
+pub fn SharedPreferencesCompat::static_class_name() -> Bytes?
+pub fn SharedPreferencesCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn SharedPreferencesCompat::to_repr(Self) -> @debug.Repr
+pub fn SharedPreferencesCompat::to_string(Self) -> String
+pub impl Eq for SharedPreferencesCompat
+pub impl Hash for SharedPreferencesCompat
+pub impl Show for SharedPreferencesCompat
+pub impl @debug.Debug for SharedPreferencesCompat
+pub impl IsSharedPreferencesCompat for SharedPreferencesCompat
+pub impl @JavaLang.IsObject for SharedPreferencesCompat
+pub impl @JniRuntime.JavaObject for SharedPreferencesCompat
+
+pub struct SharedPreferencesCompat_EditorCompat(@JniRuntime.JObject)
+pub fn[T : @AndroidContent.IsSharedPreferences_Editor] SharedPreferencesCompat_EditorCompat::apply(Self, T) -> Unit
+pub fn SharedPreferencesCompat_EditorCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SharedPreferencesCompat_EditorCompat::as_object(Self) -> @JavaLang.Object
+pub fn SharedPreferencesCompat_EditorCompat::as_shared_preferences_compat_editor_compat(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SharedPreferencesCompat_EditorCompat::cast(T) -> Self?
+pub fn SharedPreferencesCompat_EditorCompat::equal(Self, Self) -> Bool
+pub fn SharedPreferencesCompat_EditorCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SharedPreferencesCompat_EditorCompat::hash(Self) -> Int32
+pub fn SharedPreferencesCompat_EditorCompat::hash_combine(Self, Hasher) -> Unit
+pub fn SharedPreferencesCompat_EditorCompat::instance() -> Self?
+pub fn SharedPreferencesCompat_EditorCompat::not_equal(Self, Self) -> Bool
+pub fn SharedPreferencesCompat_EditorCompat::output(Self, &Logger) -> Unit
+pub fn SharedPreferencesCompat_EditorCompat::static_class_name() -> Bytes?
+pub fn SharedPreferencesCompat_EditorCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn SharedPreferencesCompat_EditorCompat::to_repr(Self) -> @debug.Repr
+pub fn SharedPreferencesCompat_EditorCompat::to_string(Self) -> String
+pub impl Eq for SharedPreferencesCompat_EditorCompat
+pub impl Hash for SharedPreferencesCompat_EditorCompat
+pub impl Show for SharedPreferencesCompat_EditorCompat
+pub impl @debug.Debug for SharedPreferencesCompat_EditorCompat
+pub impl IsSharedPreferencesCompat_EditorCompat for SharedPreferencesCompat_EditorCompat
+pub impl @JavaLang.IsObject for SharedPreferencesCompat_EditorCompat
+pub impl @JniRuntime.JavaObject for SharedPreferencesCompat_EditorCompat
+
+pub struct SharedPreferencesKt(@JniRuntime.JObject)
+pub fn SharedPreferencesKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SharedPreferencesKt::as_object(Self) -> @JavaLang.Object
+pub fn SharedPreferencesKt::as_shared_preferences_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SharedPreferencesKt::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsSharedPreferences, T2 : @KotlinJvmFunctions.IsFunction1] SharedPreferencesKt::edit(T0, Bool, T2) -> Unit
+pub fn SharedPreferencesKt::equal(Self, Self) -> Bool
+pub fn SharedPreferencesKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SharedPreferencesKt::hash(Self) -> Int32
+pub fn SharedPreferencesKt::hash_combine(Self, Hasher) -> Unit
+pub fn SharedPreferencesKt::not_equal(Self, Self) -> Bool
+pub fn SharedPreferencesKt::output(Self, &Logger) -> Unit
+pub fn SharedPreferencesKt::static_class_name() -> Bytes?
+pub fn SharedPreferencesKt::tap(Self, (Self) -> Unit) -> Self
+pub fn SharedPreferencesKt::to_repr(Self) -> @debug.Repr
+pub fn SharedPreferencesKt::to_string(Self) -> String
+pub impl Eq for SharedPreferencesKt
+pub impl Hash for SharedPreferencesKt
+pub impl Show for SharedPreferencesKt
+pub impl @debug.Debug for SharedPreferencesKt
+pub impl IsSharedPreferencesKt for SharedPreferencesKt
+pub impl @JavaLang.IsObject for SharedPreferencesKt
+pub impl @JniRuntime.JavaObject for SharedPreferencesKt
+
+pub struct UnusedAppRestrictionsBackportCallback(@JniRuntime.JObject)
+pub fn UnusedAppRestrictionsBackportCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UnusedAppRestrictionsBackportCallback::as_object(Self) -> @JavaLang.Object
+pub fn UnusedAppRestrictionsBackportCallback::as_unused_app_restrictions_backport_callback(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UnusedAppRestrictionsBackportCallback::cast(T) -> Self?
+pub fn UnusedAppRestrictionsBackportCallback::equal(Self, Self) -> Bool
+pub fn UnusedAppRestrictionsBackportCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UnusedAppRestrictionsBackportCallback::hash(Self) -> Int32
+pub fn UnusedAppRestrictionsBackportCallback::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidxCoreAppUnusedapprestrictions.IsIUnusedAppRestrictionsBackportCallback] UnusedAppRestrictionsBackportCallback::new(T) -> Self
+pub fn UnusedAppRestrictionsBackportCallback::not_equal(Self, Self) -> Bool
+pub fn UnusedAppRestrictionsBackportCallback::on_result(Self, Bool, Bool) -> Unit raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportCallback::output(Self, &Logger) -> Unit
+pub fn UnusedAppRestrictionsBackportCallback::static_class_name() -> Bytes?
+pub fn UnusedAppRestrictionsBackportCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn UnusedAppRestrictionsBackportCallback::to_repr(Self) -> @debug.Repr
+pub fn UnusedAppRestrictionsBackportCallback::to_string(Self) -> String
+pub impl Eq for UnusedAppRestrictionsBackportCallback
+pub impl Hash for UnusedAppRestrictionsBackportCallback
+pub impl Show for UnusedAppRestrictionsBackportCallback
+pub impl @debug.Debug for UnusedAppRestrictionsBackportCallback
+pub impl IsUnusedAppRestrictionsBackportCallback for UnusedAppRestrictionsBackportCallback
+pub impl @JavaLang.IsObject for UnusedAppRestrictionsBackportCallback
+pub impl @JniRuntime.JavaObject for UnusedAppRestrictionsBackportCallback
+
+pub struct UnusedAppRestrictionsBackportService(@JniRuntime.JObject)
+pub fn UnusedAppRestrictionsBackportService::application(Self) -> @AndroidApp.Application?
+pub fn UnusedAppRestrictionsBackportService::application_context(Self) -> @AndroidContent.Context
+pub fn UnusedAppRestrictionsBackportService::as_component_callbacks(Self) -> @AndroidContent.ComponentCallbacks
+pub fn UnusedAppRestrictionsBackportService::as_component_callbacks2(Self) -> @AndroidContent.ComponentCallbacks2
+pub fn UnusedAppRestrictionsBackportService::as_context(Self) -> @AndroidContent.Context
+pub fn UnusedAppRestrictionsBackportService::as_context_wrapper(Self) -> @AndroidContent.ContextWrapper
+pub fn UnusedAppRestrictionsBackportService::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UnusedAppRestrictionsBackportService::as_object(Self) -> @JavaLang.Object
+pub fn UnusedAppRestrictionsBackportService::as_service(Self) -> @AndroidApp.Service
+pub fn UnusedAppRestrictionsBackportService::as_unused_app_restrictions_backport_service(Self) -> Self
+pub fn UnusedAppRestrictionsBackportService::assets(Self) -> @AndroidContentRes.AssetManager
+pub fn[T : @AndroidContent.IsContext] UnusedAppRestrictionsBackportService::attach_base_context(Self, T) -> Unit
+pub fn UnusedAppRestrictionsBackportService::attribution_source(Self) -> @AndroidContent.AttributionSource raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::attribution_tag(Self) -> String? raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::base_context(Self) -> @AndroidContent.Context?
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] UnusedAppRestrictionsBackportService::bind_isolated_service(Self, T0, Int32, String, T3, T4) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] UnusedAppRestrictionsBackportService::bind_isolated_service_bind_service_flags_string_executor_service_connection(Self, T0, T1, String, T3, T4) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection] UnusedAppRestrictionsBackportService::bind_service(Self, T0, T1, Int32) -> Bool
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T3 : @AndroidOs.IsUserHandle] UnusedAppRestrictionsBackportService::bind_service_as_user(Self, T0, T1, Int32, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags, T3 : @AndroidOs.IsUserHandle] UnusedAppRestrictionsBackportService::bind_service_as_user_bind_service_flags_user_handle(Self, T0, T1, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags] UnusedAppRestrictionsBackportService::bind_service_bind_service_flags(Self, T0, T1, T2) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] UnusedAppRestrictionsBackportService::bind_service_bind_service_flags_executor_service_connection(Self, T0, T1, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] UnusedAppRestrictionsBackportService::bind_service_int_executor_service_connection(Self, T0, Int32, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::cache_dir(Self) -> @JavaIo.File
+pub fn[T : @JniRuntime.JavaObject] UnusedAppRestrictionsBackportService::cast(T) -> Self?
+pub fn UnusedAppRestrictionsBackportService::check_calling_or_self_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] UnusedAppRestrictionsBackportService::check_calling_or_self_uri_permission(Self, T, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] UnusedAppRestrictionsBackportService::check_calling_or_self_uri_permissions(Self, T, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::check_calling_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] UnusedAppRestrictionsBackportService::check_calling_uri_permission(Self, T, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] UnusedAppRestrictionsBackportService::check_calling_uri_permissions(Self, T, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] UnusedAppRestrictionsBackportService::check_content_uri_permission_full(Self, T, Int32, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::check_permission(Self, String, Int32, Int32) -> Int32
+pub fn UnusedAppRestrictionsBackportService::check_self_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] UnusedAppRestrictionsBackportService::check_uri_permission(Self, T, Int32, Int32, Int32) -> Int32
+pub fn[T : @AndroidNet.IsUri] UnusedAppRestrictionsBackportService::check_uri_permission_string_string_int_int_int(Self, T?, String?, String?, Int32, Int32, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] UnusedAppRestrictionsBackportService::check_uri_permissions(Self, T, Int32, Int32, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::class_loader(Self) -> @JavaLang.ClassLoader
+pub fn UnusedAppRestrictionsBackportService::clear_wallpaper(Self) -> Unit raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::code_cache_dir(Self) -> @JavaIo.File?
+pub fn UnusedAppRestrictionsBackportService::content_resolver(Self) -> @AndroidContent.ContentResolver
+pub fn UnusedAppRestrictionsBackportService::create_attribution_context(Self, String?) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsConfiguration] UnusedAppRestrictionsBackportService::create_configuration_context(Self, T) -> @AndroidContent.Context?
+pub fn[T : @AndroidContent.IsContextParams] UnusedAppRestrictionsBackportService::create_context(Self, T) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::create_context_for_split(Self, String) -> @AndroidContent.Context? raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::create_device_context(Self, Int32) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::create_device_protected_storage_context(Self) -> @AndroidContent.Context?
+pub fn UnusedAppRestrictionsBackportService::create_package_context(Self, String, Int32) -> @AndroidContent.Context? raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] UnusedAppRestrictionsBackportService::create_window_context(Self, Int32, T?) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::data_dir(Self) -> @JavaIo.File?
+pub fn UnusedAppRestrictionsBackportService::database_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn UnusedAppRestrictionsBackportService::delete_database(Self, String) -> Bool
+pub fn UnusedAppRestrictionsBackportService::delete_file(Self, String) -> Bool
+pub fn UnusedAppRestrictionsBackportService::delete_shared_preferences(Self, String) -> Bool
+pub fn UnusedAppRestrictionsBackportService::device_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @JavaIo.IsFileDescriptor, T1 : @JavaIo.IsPrintWriter] UnusedAppRestrictionsBackportService::dump(Self, T0, T1, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn UnusedAppRestrictionsBackportService::enforce_calling_or_self_permission(Self, String, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] UnusedAppRestrictionsBackportService::enforce_calling_or_self_uri_permission(Self, T, Int32, String) -> Unit
+pub fn UnusedAppRestrictionsBackportService::enforce_calling_permission(Self, String, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] UnusedAppRestrictionsBackportService::enforce_calling_uri_permission(Self, T, Int32, String) -> Unit
+pub fn UnusedAppRestrictionsBackportService::enforce_permission(Self, String, Int32, Int32, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] UnusedAppRestrictionsBackportService::enforce_uri_permission(Self, T, Int32, Int32, Int32, String) -> Unit
+pub fn[T : @AndroidNet.IsUri] UnusedAppRestrictionsBackportService::enforce_uri_permission_string_string_int_int_int_string(Self, T?, String?, String?, Int32, Int32, Int32, String?) -> Unit
+pub fn UnusedAppRestrictionsBackportService::equal(Self, Self) -> Bool
+pub fn UnusedAppRestrictionsBackportService::external_cache_dir(Self) -> @JavaIo.File?
+pub fn UnusedAppRestrictionsBackportService::external_cache_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn UnusedAppRestrictionsBackportService::external_media_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn UnusedAppRestrictionsBackportService::file_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn UnusedAppRestrictionsBackportService::files_dir(Self) -> @JavaIo.File
+pub fn UnusedAppRestrictionsBackportService::foreground_service_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UnusedAppRestrictionsBackportService::get_color(Self, Int32) -> Int32
+pub fn UnusedAppRestrictionsBackportService::get_color_state_list(Self, Int32) -> @AndroidContentRes.ColorStateList
+pub fn UnusedAppRestrictionsBackportService::get_database_path(Self, String) -> @JavaIo.File?
+pub fn UnusedAppRestrictionsBackportService::get_dir(Self, String, Int32) -> @JavaIo.File?
+pub fn UnusedAppRestrictionsBackportService::get_drawable(Self, Int32) -> @AndroidGraphicsDrawable.Drawable?
+pub fn UnusedAppRestrictionsBackportService::get_external_files_dir(Self, String?) -> @JavaIo.File?
+pub fn UnusedAppRestrictionsBackportService::get_external_files_dirs(Self, String) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn UnusedAppRestrictionsBackportService::get_file_stream_path(Self, String) -> @JavaIo.File?
+pub fn UnusedAppRestrictionsBackportService::get_shared_preferences(Self, String, Int32) -> @AndroidContent.SharedPreferences
+pub fn UnusedAppRestrictionsBackportService::get_string(Self, Int32) -> String
+pub fn UnusedAppRestrictionsBackportService::get_string_array_object(Self, Int32, @JniRuntime.JObjectArray[@JavaLang.Object]) -> String
+pub fn UnusedAppRestrictionsBackportService::get_system_service(Self, String) -> @JavaLang.Object?
+pub fn[T : @JniRuntime.JavaObject] UnusedAppRestrictionsBackportService::get_system_service_class(Self, @JavaLang.Class[T]) -> T?
+pub fn[T : @JavaLang.IsClass] UnusedAppRestrictionsBackportService::get_system_service_name(Self, T) -> String?
+pub fn UnusedAppRestrictionsBackportService::get_text(Self, Int32) -> @JavaLang.CharSequence
+pub fn[T : @AndroidNet.IsUri] UnusedAppRestrictionsBackportService::grant_uri_permission(Self, String, T, Int32) -> Unit
+pub fn UnusedAppRestrictionsBackportService::hash(Self) -> Int32
+pub fn UnusedAppRestrictionsBackportService::hash_combine(Self, Hasher) -> Unit
+pub fn UnusedAppRestrictionsBackportService::is_device_protected_storage(Self) -> Bool
+pub fn[T : IsUnusedAppRestrictionsBackportCallback] UnusedAppRestrictionsBackportService::is_permission_revocation_enabled(Self, T) -> Unit
+pub fn UnusedAppRestrictionsBackportService::is_restricted(Self) -> Bool
+pub fn UnusedAppRestrictionsBackportService::is_ui_context(Self) -> Bool raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::main_executor(Self) -> @JavaUtilConcurrent.Executor? raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::main_looper(Self) -> @AndroidOs.Looper
+pub fn[T : @AndroidContent.IsContext] UnusedAppRestrictionsBackportService::move_database_from(Self, T, String) -> Bool
+pub fn[T : @AndroidContent.IsContext] UnusedAppRestrictionsBackportService::move_shared_preferences_from(Self, T, String) -> Bool
+pub fn UnusedAppRestrictionsBackportService::new() -> Self
+pub fn UnusedAppRestrictionsBackportService::no_backup_files_dir(Self) -> @JavaIo.File?
+pub fn UnusedAppRestrictionsBackportService::not_equal(Self, Self) -> Bool
+pub fn UnusedAppRestrictionsBackportService::obb_dir(Self) -> @JavaIo.File?
+pub fn UnusedAppRestrictionsBackportService::obb_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn UnusedAppRestrictionsBackportService::obtain_styled_attributes(Self, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidUtil.IsAttributeSet] UnusedAppRestrictionsBackportService::obtain_styled_attributes_attribute_set_array_int(Self, T?, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidUtil.IsAttributeSet] UnusedAppRestrictionsBackportService::obtain_styled_attributes_attribute_set_array_int_int_int(Self, T?, @JniRuntime.JIntArray, Int32, Int32) -> @AndroidContentRes.TypedArray
+pub fn UnusedAppRestrictionsBackportService::obtain_styled_attributes_int_array_int(Self, Int32, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidContent.IsIntent] UnusedAppRestrictionsBackportService::on_bind(Self, T?) -> @AndroidOs.IBinder?
+pub fn[T : @AndroidContentRes.IsConfiguration] UnusedAppRestrictionsBackportService::on_configuration_changed(Self, T) -> Unit
+pub fn UnusedAppRestrictionsBackportService::on_create(Self) -> Unit
+pub fn UnusedAppRestrictionsBackportService::on_destroy(Self) -> Unit
+pub fn UnusedAppRestrictionsBackportService::on_low_memory(Self) -> Unit
+pub fn[T : @AndroidContent.IsIntent] UnusedAppRestrictionsBackportService::on_rebind(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsIntent] UnusedAppRestrictionsBackportService::on_start(Self, T, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] UnusedAppRestrictionsBackportService::on_start_command(Self, T, Int32, Int32) -> Int32
+pub fn[T : @AndroidContent.IsIntent] UnusedAppRestrictionsBackportService::on_task_removed(Self, T) -> Unit
+pub fn UnusedAppRestrictionsBackportService::on_timeout(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::on_timeout_int(Self, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::on_trim_memory(Self, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] UnusedAppRestrictionsBackportService::on_unbind(Self, T) -> Bool
+pub fn UnusedAppRestrictionsBackportService::op_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::open_file_input(Self, String) -> @JavaIo.FileInputStream? raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::open_file_output(Self, String, Int32) -> @JavaIo.FileOutputStream? raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::output(Self, &Logger) -> Unit
+pub fn UnusedAppRestrictionsBackportService::package_code_path(Self) -> String?
+pub fn UnusedAppRestrictionsBackportService::package_name(Self) -> String
+pub fn UnusedAppRestrictionsBackportService::package_resource_path(Self) -> String?
+pub fn UnusedAppRestrictionsBackportService::params(Self) -> @AndroidContent.ContextParams? raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::peek_wallpaper(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn[T : @AndroidContent.IsComponentCallbacks] UnusedAppRestrictionsBackportService::register_component_callbacks(Self, T) -> Unit
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsIntConsumer] UnusedAppRestrictionsBackportService::register_device_id_change_listener(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] UnusedAppRestrictionsBackportService::register_receiver(Self, T0?, T1) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] UnusedAppRestrictionsBackportService::register_receiver_int(Self, T0?, T1, Int32) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] UnusedAppRestrictionsBackportService::register_receiver_string_handler(Self, T0?, T1, String?, T3?) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] UnusedAppRestrictionsBackportService::register_receiver_string_handler_int(Self, T0?, T1, String?, T3?, Int32) -> @AndroidContent.Intent?
+pub fn[T : @AndroidContent.IsIntent] UnusedAppRestrictionsBackportService::remove_sticky_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] UnusedAppRestrictionsBackportService::remove_sticky_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn UnusedAppRestrictionsBackportService::resources(Self) -> @AndroidContentRes.Resources
+pub fn UnusedAppRestrictionsBackportService::revoke_self_permission_on_kill(Self, String) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsCollection] UnusedAppRestrictionsBackportService::revoke_self_permissions_on_kill(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] UnusedAppRestrictionsBackportService::revoke_uri_permission(Self, T, Int32) -> Unit
+pub fn[T : @AndroidNet.IsUri] UnusedAppRestrictionsBackportService::revoke_uri_permission_string_uri_int(Self, String, T, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] UnusedAppRestrictionsBackportService::send_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] UnusedAppRestrictionsBackportService::send_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] UnusedAppRestrictionsBackportService::send_broadcast_as_user_string(Self, T0, T1, String) -> Unit
+pub fn[T : @AndroidContent.IsIntent] UnusedAppRestrictionsBackportService::send_broadcast_string(Self, T, String?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] UnusedAppRestrictionsBackportService::send_broadcast_string_bundle(Self, T0, String?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] UnusedAppRestrictionsBackportService::send_broadcast_with_multiple_permissions(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] UnusedAppRestrictionsBackportService::send_ordered_broadcast(Self, T, String?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] UnusedAppRestrictionsBackportService::send_ordered_broadcast_as_user(Self, T0, T1, String?, T3?, T4?, Int32, String?, T7?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] UnusedAppRestrictionsBackportService::send_ordered_broadcast_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, T2?, T3?, Int32, String?, T6?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] UnusedAppRestrictionsBackportService::send_ordered_broadcast_bundle(Self, T0, String?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] UnusedAppRestrictionsBackportService::send_ordered_broadcast_bundle_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, T2?, T3?, T4?, Int32, String?, T7?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T4 : @AndroidContent.IsBroadcastReceiver, T5 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle, T8 : @AndroidOs.IsBundle] UnusedAppRestrictionsBackportService::send_ordered_broadcast_int_string_string_broadcast_receiver_handler_string_bundle_bundle(Self, T0, Int32, String?, String?, T4?, T5?, String?, T7?, T8?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] UnusedAppRestrictionsBackportService::send_ordered_broadcast_string_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, String?, T3?, T4?, Int32, String?, T7?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] UnusedAppRestrictionsBackportService::send_sticky_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] UnusedAppRestrictionsBackportService::send_sticky_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] UnusedAppRestrictionsBackportService::send_sticky_broadcast_bundle(Self, T0, T1?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsBroadcastReceiver, T2 : @AndroidOs.IsHandler, T5 : @AndroidOs.IsBundle] UnusedAppRestrictionsBackportService::send_sticky_ordered_broadcast(Self, T0, T1?, T2?, Int32, String?, T5?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] UnusedAppRestrictionsBackportService::send_sticky_ordered_broadcast_as_user(Self, T0, T1, T2?, T3?, Int32, String?, T6?) -> Unit
+pub fn UnusedAppRestrictionsBackportService::set_theme(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBitmap] UnusedAppRestrictionsBackportService::set_wallpaper(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaIo.IsInputStream] UnusedAppRestrictionsBackportService::set_wallpaper_input_stream(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::start_activities(Self, @JniRuntime.JObjectArray[@AndroidContent.Intent]) -> Unit
+pub fn[T : @AndroidOs.IsBundle] UnusedAppRestrictionsBackportService::start_activities_bundle(Self, @JniRuntime.JObjectArray[@AndroidContent.Intent], T?) -> Unit
+pub fn[T : @AndroidContent.IsIntent] UnusedAppRestrictionsBackportService::start_activity(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] UnusedAppRestrictionsBackportService::start_activity_bundle(Self, T0, T1?) -> Unit
+pub fn[T : @AndroidApp.IsNotification] UnusedAppRestrictionsBackportService::start_foreground(Self, Int32, T) -> Unit
+pub fn[T : @AndroidApp.IsNotification] UnusedAppRestrictionsBackportService::start_foreground_int(Self, Int32, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] UnusedAppRestrictionsBackportService::start_foreground_service(Self, T) -> @AndroidContent.ComponentName?
+pub fn[T0 : @AndroidContent.IsComponentName, T2 : @AndroidOs.IsBundle] UnusedAppRestrictionsBackportService::start_instrumentation(Self, T0, String?, T2?) -> Bool
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent] UnusedAppRestrictionsBackportService::start_intent_sender(Self, T0, T1?, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent, T5 : @AndroidOs.IsBundle] UnusedAppRestrictionsBackportService::start_intent_sender_bundle(Self, T0, T1?, Int32, Int32, Int32, T5?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] UnusedAppRestrictionsBackportService::start_service(Self, T) -> @AndroidContent.ComponentName?
+pub fn UnusedAppRestrictionsBackportService::static_class_name() -> Bytes?
+pub fn UnusedAppRestrictionsBackportService::stop_foreground(Self, Bool) -> Unit
+pub fn UnusedAppRestrictionsBackportService::stop_foreground_int(Self, Int32) -> Unit
+pub fn UnusedAppRestrictionsBackportService::stop_self(Self) -> Unit
+pub fn UnusedAppRestrictionsBackportService::stop_self_int(Self, Int32) -> Unit
+pub fn UnusedAppRestrictionsBackportService::stop_self_result(Self, Int32) -> Bool
+pub fn[T : @AndroidContent.IsIntent] UnusedAppRestrictionsBackportService::stop_service(Self, T) -> Bool
+pub fn UnusedAppRestrictionsBackportService::tap(Self, (Self) -> Unit) -> Self
+pub fn UnusedAppRestrictionsBackportService::theme(Self) -> @AndroidContentRes.Resources_Theme
+pub fn UnusedAppRestrictionsBackportService::to_repr(Self) -> @debug.Repr
+pub fn UnusedAppRestrictionsBackportService::to_string(Self) -> String
+pub fn[T : @AndroidContent.IsServiceConnection] UnusedAppRestrictionsBackportService::unbind_service(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsComponentCallbacks] UnusedAppRestrictionsBackportService::unregister_component_callbacks(Self, T) -> Unit
+pub fn[T : @JavaUtilFunction.IsIntConsumer] UnusedAppRestrictionsBackportService::unregister_device_id_change_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsBroadcastReceiver] UnusedAppRestrictionsBackportService::unregister_receiver(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsServiceConnection] UnusedAppRestrictionsBackportService::update_service_group(Self, T, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn UnusedAppRestrictionsBackportService::wallpaper(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn UnusedAppRestrictionsBackportService::wallpaper_desired_minimum_height(Self) -> Int32
+pub fn UnusedAppRestrictionsBackportService::wallpaper_desired_minimum_width(Self) -> Int32
+pub impl Eq for UnusedAppRestrictionsBackportService
+pub impl Hash for UnusedAppRestrictionsBackportService
+pub impl Show for UnusedAppRestrictionsBackportService
+pub impl @debug.Debug for UnusedAppRestrictionsBackportService
+pub impl @AndroidApp.IsService for UnusedAppRestrictionsBackportService
+pub impl @AndroidContent.IsComponentCallbacks for UnusedAppRestrictionsBackportService
+pub impl @AndroidContent.IsComponentCallbacks2 for UnusedAppRestrictionsBackportService
+pub impl @AndroidContent.IsContext for UnusedAppRestrictionsBackportService
+pub impl @AndroidContent.IsContextWrapper for UnusedAppRestrictionsBackportService
+pub impl IsUnusedAppRestrictionsBackportService for UnusedAppRestrictionsBackportService
+pub impl @JavaLang.IsObject for UnusedAppRestrictionsBackportService
+pub impl @JniRuntime.JavaObject for UnusedAppRestrictionsBackportService
+
+pub struct UnusedAppRestrictionsConstants(@JniRuntime.JObject)
+pub fn UnusedAppRestrictionsConstants::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UnusedAppRestrictionsConstants::as_object(Self) -> @JavaLang.Object
+pub fn UnusedAppRestrictionsConstants::as_unused_app_restrictions_constants(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UnusedAppRestrictionsConstants::cast(T) -> Self?
+pub fn UnusedAppRestrictionsConstants::equal(Self, Self) -> Bool
+pub fn UnusedAppRestrictionsConstants::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UnusedAppRestrictionsConstants::hash(Self) -> Int32
+pub fn UnusedAppRestrictionsConstants::hash_combine(Self, Hasher) -> Unit
+pub fn UnusedAppRestrictionsConstants::not_equal(Self, Self) -> Bool
+pub fn UnusedAppRestrictionsConstants::output(Self, &Logger) -> Unit
+pub fn UnusedAppRestrictionsConstants::static_class_name() -> Bytes?
+pub fn UnusedAppRestrictionsConstants::tap(Self, (Self) -> Unit) -> Self
+pub fn UnusedAppRestrictionsConstants::to_repr(Self) -> @debug.Repr
+pub fn UnusedAppRestrictionsConstants::to_string(Self) -> String
+pub impl Eq for UnusedAppRestrictionsConstants
+pub impl Hash for UnusedAppRestrictionsConstants
+pub impl Show for UnusedAppRestrictionsConstants
+pub impl @debug.Debug for UnusedAppRestrictionsConstants
+pub impl IsUnusedAppRestrictionsConstants for UnusedAppRestrictionsConstants
+pub impl @JavaLang.IsObject for UnusedAppRestrictionsConstants
+pub impl @JniRuntime.JavaObject for UnusedAppRestrictionsConstants
+
+pub struct UriMatcherCompat(@JniRuntime.JObject)
+pub fn UriMatcherCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UriMatcherCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @AndroidContent.IsUriMatcher] UriMatcherCompat::as_predicate(T) -> @AndroidxCoreUtil.Predicate[@AndroidNet.Uri]
+pub fn UriMatcherCompat::as_uri_matcher_compat(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UriMatcherCompat::cast(T) -> Self?
+pub fn UriMatcherCompat::equal(Self, Self) -> Bool
+pub fn UriMatcherCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UriMatcherCompat::hash(Self) -> Int32
+pub fn UriMatcherCompat::hash_combine(Self, Hasher) -> Unit
+pub fn UriMatcherCompat::not_equal(Self, Self) -> Bool
+pub fn UriMatcherCompat::output(Self, &Logger) -> Unit
+pub fn UriMatcherCompat::static_class_name() -> Bytes?
+pub fn UriMatcherCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn UriMatcherCompat::to_repr(Self) -> @debug.Repr
+pub fn UriMatcherCompat::to_string(Self) -> String
+pub impl Eq for UriMatcherCompat
+pub impl Hash for UriMatcherCompat
+pub impl Show for UriMatcherCompat
+pub impl @debug.Debug for UriMatcherCompat
+pub impl IsUriMatcherCompat for UriMatcherCompat
+pub impl @JavaLang.IsObject for UriMatcherCompat
+pub impl @JniRuntime.JavaObject for UriMatcherCompat
+
+// Type aliases
+
+// Traits
+pub(open) trait IsContentProviderCompat {
+  fn as_content_provider_compat(Self) -> ContentProviderCompat
+}
+
+pub(open) trait IsContentResolverCompat {
+  fn as_content_resolver_compat(Self) -> ContentResolverCompat
+}
+
+pub(open) trait IsContentValuesKt {
+  fn as_content_values_kt(Self) -> ContentValuesKt
+}
+
+pub(open) trait IsContextCompat {
+  fn as_context_compat(Self) -> ContextCompat
+}
+
+pub(open) trait IsContextCompat_RegisterReceiverFlags {
+  fn as_context_compat_register_receiver_flags(Self) -> ContextCompat_RegisterReceiverFlags
+}
+
+pub(open) trait IsContextKt {
+  fn as_context_kt(Self) -> ContextKt
+}
+
+pub(open) trait IsFileProvider {
+  fn as_file_provider(Self) -> FileProvider
+}
+
+pub(open) trait IsIntentCompat {
+  fn as_intent_compat(Self) -> IntentCompat
+}
+
+pub(open) trait IsIntentSanitizer {
+  fn as_intent_sanitizer(Self) -> IntentSanitizer
+}
+
+pub(open) trait IsIntentSanitizer_Builder {
+  fn as_intent_sanitizer_builder(Self) -> IntentSanitizer_Builder
+}
+
+pub(open) trait IsLocusIdCompat {
+  fn as_locus_id_compat(Self) -> LocusIdCompat
+}
+
+pub(open) trait IsMimeTypeFilter {
+  fn as_mime_type_filter(Self) -> MimeTypeFilter
+}
+
+pub(open) trait IsOnConfigurationChangedProvider {
+  fn as_on_configuration_changed_provider(Self) -> OnConfigurationChangedProvider
+}
+
+pub(open) trait IsOnTrimMemoryProvider {
+  fn as_on_trim_memory_provider(Self) -> OnTrimMemoryProvider
+}
+
+pub(open) trait IsPackageManagerCompat {
+  fn as_package_manager_compat(Self) -> PackageManagerCompat
+}
+
+pub(open) trait IsPackageManagerCompat_UnusedAppRestrictionsStatus {
+  fn as_package_manager_compat_unused_app_restrictions_status(Self) -> PackageManagerCompat_UnusedAppRestrictionsStatus
+}
+
+pub(open) trait IsPermissionChecker {
+  fn as_permission_checker(Self) -> PermissionChecker
+}
+
+pub(open) trait IsPermissionChecker_PermissionResult {
+  fn as_permission_checker_permission_result(Self) -> PermissionChecker_PermissionResult
+}
+
+pub(open) trait IsSharedPreferencesCompat {
+  fn as_shared_preferences_compat(Self) -> SharedPreferencesCompat
+}
+
+pub(open) trait IsSharedPreferencesCompat_EditorCompat {
+  fn as_shared_preferences_compat_editor_compat(Self) -> SharedPreferencesCompat_EditorCompat
+}
+
+pub(open) trait IsSharedPreferencesKt {
+  fn as_shared_preferences_kt(Self) -> SharedPreferencesKt
+}
+
+pub(open) trait IsUnusedAppRestrictionsBackportCallback {
+  fn as_unused_app_restrictions_backport_callback(Self) -> UnusedAppRestrictionsBackportCallback
+}
+
+pub(open) trait IsUnusedAppRestrictionsBackportService {
+  fn as_unused_app_restrictions_backport_service(Self) -> UnusedAppRestrictionsBackportService
+}
+
+pub(open) trait IsUnusedAppRestrictionsConstants {
+  fn as_unused_app_restrictions_constants(Self) -> UnusedAppRestrictionsConstants
+}
+
+pub(open) trait IsUriMatcherCompat {
+  fn as_uri_matcher_compat(Self) -> UriMatcherCompat
+}

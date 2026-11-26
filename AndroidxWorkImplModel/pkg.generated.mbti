@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxWorkImplModel"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct WorkSpec(@JniRuntime.JObject)
+pub fn WorkSpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WorkSpec::as_work_spec(Self) -> Self
+pub fn WorkSpec::equal(Self, Self) -> Bool
+pub fn WorkSpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WorkSpec::hash(Self) -> Int32
+pub fn WorkSpec::hash_combine(Self, Hasher) -> Unit
+pub fn WorkSpec::not_equal(Self, Self) -> Bool
+pub fn WorkSpec::output(Self, &Logger) -> Unit
+pub fn WorkSpec::static_class_name() -> Bytes?
+pub fn WorkSpec::tap(Self, (Self) -> Unit) -> Self
+pub fn WorkSpec::to_repr(Self) -> @debug.Repr
+pub fn WorkSpec::to_string(Self) -> String
+pub impl Eq for WorkSpec
+pub impl Hash for WorkSpec
+pub impl Show for WorkSpec
+pub impl @debug.Debug for WorkSpec
+pub impl IsWorkSpec for WorkSpec
+pub impl @JniRuntime.JavaObject for WorkSpec
+
+// Type aliases
+
+// Traits
+pub(open) trait IsWorkSpec {
+  fn as_work_spec(Self) -> WorkSpec
+}

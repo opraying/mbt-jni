@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/ComGoogleAndroidMaterialAnimation"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MotionSpec(@JniRuntime.JObject)
+pub fn MotionSpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MotionSpec::as_motion_spec(Self) -> Self
+pub fn MotionSpec::equal(Self, Self) -> Bool
+pub fn MotionSpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MotionSpec::hash(Self) -> Int32
+pub fn MotionSpec::hash_combine(Self, Hasher) -> Unit
+pub fn MotionSpec::not_equal(Self, Self) -> Bool
+pub fn MotionSpec::output(Self, &Logger) -> Unit
+pub fn MotionSpec::static_class_name() -> Bytes?
+pub fn MotionSpec::tap(Self, (Self) -> Unit) -> Self
+pub fn MotionSpec::to_repr(Self) -> @debug.Repr
+pub fn MotionSpec::to_string(Self) -> String
+pub impl Eq for MotionSpec
+pub impl Hash for MotionSpec
+pub impl Show for MotionSpec
+pub impl @debug.Debug for MotionSpec
+pub impl IsMotionSpec for MotionSpec
+pub impl @JniRuntime.JavaObject for MotionSpec
+
+pub struct TransformationCallback[T](@JniRuntime.JObject)
+pub fn[T] TransformationCallback::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] TransformationCallback::as_transformation_callback(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] TransformationCallback::equal(Self[T], Self[T]) -> Bool
+pub fn[T] TransformationCallback::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] TransformationCallback::hash(Self[T]) -> Int32
+pub fn[T] TransformationCallback::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] TransformationCallback::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] TransformationCallback::output(Self[T], &Logger) -> Unit
+pub fn[T] TransformationCallback::static_class_name() -> Bytes?
+pub fn[T] TransformationCallback::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] TransformationCallback::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] TransformationCallback::to_string(Self[T]) -> String
+pub impl[T] Eq for TransformationCallback[T]
+pub impl[T] Hash for TransformationCallback[T]
+pub impl[T] Show for TransformationCallback[T]
+pub impl[T] @debug.Debug for TransformationCallback[T]
+pub impl[T] IsTransformationCallback for TransformationCallback[T]
+pub impl[T] @JniRuntime.JavaObject for TransformationCallback[T]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsMotionSpec {
+  fn as_motion_spec(Self) -> MotionSpec
+}
+
+pub(open) trait IsTransformationCallback {
+  fn as_transformation_callback(Self) -> TransformationCallback[@JniRuntime.JObject]
+}

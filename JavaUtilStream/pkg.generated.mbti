@@ -1,0 +1,143 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaUtilStream"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BaseStream[T, S](@JniRuntime.JObject)
+pub fn[T, S] BaseStream::as_base_stream(Self[T, S]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[T, S] BaseStream::as_jobject(Self[T, S]) -> @JniRuntime.JObject
+pub fn[T, S] BaseStream::equal(Self[T, S], Self[T, S]) -> Bool
+pub fn[T, S] BaseStream::from_jobject(@JniRuntime.JObject) -> Self[T, S]
+pub fn[T, S] BaseStream::hash(Self[T, S]) -> Int32
+pub fn[T, S] BaseStream::hash_combine(Self[T, S], Hasher) -> Unit
+pub fn[T, S] BaseStream::not_equal(Self[T, S], Self[T, S]) -> Bool
+pub fn[T, S] BaseStream::output(Self[T, S], &Logger) -> Unit
+pub fn[T, S] BaseStream::static_class_name() -> Bytes?
+pub fn[T, S] BaseStream::tap(Self[T, S], (Self[T, S]) -> Unit) -> Self[T, S]
+pub fn[T, S] BaseStream::to_repr(Self[T, S]) -> @debug.Repr
+pub fn[T, S] BaseStream::to_string(Self[T, S]) -> String
+pub impl[T, S] Eq for BaseStream[T, S]
+pub impl[T, S] Hash for BaseStream[T, S]
+pub impl[T, S] Show for BaseStream[T, S]
+pub impl[T, S] @debug.Debug for BaseStream[T, S]
+pub impl[T, S] IsBaseStream for BaseStream[T, S]
+pub impl[T, S] @JniRuntime.JavaObject for BaseStream[T, S]
+
+pub struct DoubleStream(@JniRuntime.JObject)
+pub fn DoubleStream::as_base_stream(Self) -> BaseStream[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn DoubleStream::as_double_stream(Self) -> Self
+pub fn DoubleStream::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DoubleStream::equal(Self, Self) -> Bool
+pub fn DoubleStream::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DoubleStream::hash(Self) -> Int32
+pub fn DoubleStream::hash_combine(Self, Hasher) -> Unit
+pub fn DoubleStream::not_equal(Self, Self) -> Bool
+pub fn DoubleStream::output(Self, &Logger) -> Unit
+pub fn DoubleStream::static_class_name() -> Bytes?
+pub fn DoubleStream::tap(Self, (Self) -> Unit) -> Self
+pub fn DoubleStream::to_repr(Self) -> @debug.Repr
+pub fn DoubleStream::to_string(Self) -> String
+pub impl Eq for DoubleStream
+pub impl Hash for DoubleStream
+pub impl Show for DoubleStream
+pub impl @debug.Debug for DoubleStream
+pub impl IsBaseStream for DoubleStream
+pub impl IsDoubleStream for DoubleStream
+pub impl @JniRuntime.JavaObject for DoubleStream
+
+pub struct IntStream(@JniRuntime.JObject)
+pub fn IntStream::as_base_stream(Self) -> BaseStream[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn IntStream::as_int_stream(Self) -> Self
+pub fn IntStream::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntStream::equal(Self, Self) -> Bool
+pub fn IntStream::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntStream::hash(Self) -> Int32
+pub fn IntStream::hash_combine(Self, Hasher) -> Unit
+pub fn IntStream::not_equal(Self, Self) -> Bool
+pub fn IntStream::output(Self, &Logger) -> Unit
+pub fn IntStream::static_class_name() -> Bytes?
+pub fn IntStream::tap(Self, (Self) -> Unit) -> Self
+pub fn IntStream::to_repr(Self) -> @debug.Repr
+pub fn IntStream::to_string(Self) -> String
+pub impl Eq for IntStream
+pub impl Hash for IntStream
+pub impl Show for IntStream
+pub impl @debug.Debug for IntStream
+pub impl IsBaseStream for IntStream
+pub impl IsIntStream for IntStream
+pub impl @JniRuntime.JavaObject for IntStream
+
+pub struct LongStream(@JniRuntime.JObject)
+pub fn LongStream::as_base_stream(Self) -> BaseStream[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn LongStream::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LongStream::as_long_stream(Self) -> Self
+pub fn LongStream::equal(Self, Self) -> Bool
+pub fn LongStream::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LongStream::hash(Self) -> Int32
+pub fn LongStream::hash_combine(Self, Hasher) -> Unit
+pub fn LongStream::not_equal(Self, Self) -> Bool
+pub fn LongStream::output(Self, &Logger) -> Unit
+pub fn LongStream::static_class_name() -> Bytes?
+pub fn LongStream::tap(Self, (Self) -> Unit) -> Self
+pub fn LongStream::to_repr(Self) -> @debug.Repr
+pub fn LongStream::to_string(Self) -> String
+pub impl Eq for LongStream
+pub impl Hash for LongStream
+pub impl Show for LongStream
+pub impl @debug.Debug for LongStream
+pub impl IsBaseStream for LongStream
+pub impl IsLongStream for LongStream
+pub impl @JniRuntime.JavaObject for LongStream
+
+pub struct Stream[T](@JniRuntime.JObject)
+pub fn[T] Stream::as_base_stream(Self[T]) -> BaseStream[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[T] Stream::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Stream::as_stream(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] Stream::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Stream::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Stream::hash(Self[T]) -> Int32
+pub fn[T] Stream::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Stream::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Stream::output(Self[T], &Logger) -> Unit
+pub fn[T] Stream::static_class_name() -> Bytes?
+pub fn[T] Stream::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Stream::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Stream::to_string(Self[T]) -> String
+pub impl[T] Eq for Stream[T]
+pub impl[T] Hash for Stream[T]
+pub impl[T] Show for Stream[T]
+pub impl[T] @debug.Debug for Stream[T]
+pub impl[T] IsBaseStream for Stream[T]
+pub impl[T] IsStream for Stream[T]
+pub impl[T] @JniRuntime.JavaObject for Stream[T]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsBaseStream {
+  fn as_base_stream(Self) -> BaseStream[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsDoubleStream {
+  fn as_double_stream(Self) -> DoubleStream
+}
+
+pub(open) trait IsIntStream {
+  fn as_int_stream(Self) -> IntStream
+}
+
+pub(open) trait IsLongStream {
+  fn as_long_stream(Self) -> LongStream
+}
+
+pub(open) trait IsStream {
+  fn as_stream(Self) -> Stream[@JniRuntime.JObject]
+}

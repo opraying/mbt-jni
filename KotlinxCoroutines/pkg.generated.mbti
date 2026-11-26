@@ -1,0 +1,135 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/KotlinxCoroutines"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CancellableContinuation[T](@JniRuntime.JObject)
+pub fn[T] CancellableContinuation::as_cancellable_continuation(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] CancellableContinuation::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] CancellableContinuation::equal(Self[T], Self[T]) -> Bool
+pub fn[T] CancellableContinuation::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] CancellableContinuation::hash(Self[T]) -> Int32
+pub fn[T] CancellableContinuation::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] CancellableContinuation::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] CancellableContinuation::output(Self[T], &Logger) -> Unit
+pub fn[T] CancellableContinuation::static_class_name() -> Bytes?
+pub fn[T] CancellableContinuation::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] CancellableContinuation::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] CancellableContinuation::to_string(Self[T]) -> String
+pub impl[T] Eq for CancellableContinuation[T]
+pub impl[T] Hash for CancellableContinuation[T]
+pub impl[T] Show for CancellableContinuation[T]
+pub impl[T] @debug.Debug for CancellableContinuation[T]
+pub impl[T] @JniRuntime.JavaObject for CancellableContinuation[T]
+pub impl[T] IsCancellableContinuation for CancellableContinuation[T]
+
+pub struct CoroutineDispatcher(@JniRuntime.JObject)
+pub fn CoroutineDispatcher::as_coroutine_dispatcher(Self) -> Self
+pub fn CoroutineDispatcher::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CoroutineDispatcher::equal(Self, Self) -> Bool
+pub fn CoroutineDispatcher::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CoroutineDispatcher::hash(Self) -> Int32
+pub fn CoroutineDispatcher::hash_combine(Self, Hasher) -> Unit
+pub fn CoroutineDispatcher::not_equal(Self, Self) -> Bool
+pub fn CoroutineDispatcher::output(Self, &Logger) -> Unit
+pub fn CoroutineDispatcher::static_class_name() -> Bytes?
+pub fn CoroutineDispatcher::tap(Self, (Self) -> Unit) -> Self
+pub fn CoroutineDispatcher::to_repr(Self) -> @debug.Repr
+pub fn CoroutineDispatcher::to_string(Self) -> String
+pub impl Eq for CoroutineDispatcher
+pub impl Hash for CoroutineDispatcher
+pub impl Show for CoroutineDispatcher
+pub impl @debug.Debug for CoroutineDispatcher
+pub impl @JniRuntime.JavaObject for CoroutineDispatcher
+pub impl IsCoroutineDispatcher for CoroutineDispatcher
+
+pub struct CoroutineScope(@JniRuntime.JObject)
+pub fn CoroutineScope::as_coroutine_scope(Self) -> Self
+pub fn CoroutineScope::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CoroutineScope::equal(Self, Self) -> Bool
+pub fn CoroutineScope::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CoroutineScope::hash(Self) -> Int32
+pub fn CoroutineScope::hash_combine(Self, Hasher) -> Unit
+pub fn CoroutineScope::not_equal(Self, Self) -> Bool
+pub fn CoroutineScope::output(Self, &Logger) -> Unit
+pub fn CoroutineScope::static_class_name() -> Bytes?
+pub fn CoroutineScope::tap(Self, (Self) -> Unit) -> Self
+pub fn CoroutineScope::to_repr(Self) -> @debug.Repr
+pub fn CoroutineScope::to_string(Self) -> String
+pub impl Eq for CoroutineScope
+pub impl Hash for CoroutineScope
+pub impl Show for CoroutineScope
+pub impl @debug.Debug for CoroutineScope
+pub impl @JniRuntime.JavaObject for CoroutineScope
+pub impl IsCoroutineScope for CoroutineScope
+
+pub struct CoroutineStart(@JniRuntime.JObject)
+pub fn CoroutineStart::as_coroutine_start(Self) -> Self
+pub fn CoroutineStart::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CoroutineStart::equal(Self, Self) -> Bool
+pub fn CoroutineStart::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CoroutineStart::hash(Self) -> Int32
+pub fn CoroutineStart::hash_combine(Self, Hasher) -> Unit
+pub fn CoroutineStart::not_equal(Self, Self) -> Bool
+pub fn CoroutineStart::output(Self, &Logger) -> Unit
+pub fn CoroutineStart::static_class_name() -> Bytes?
+pub fn CoroutineStart::tap(Self, (Self) -> Unit) -> Self
+pub fn CoroutineStart::to_repr(Self) -> @debug.Repr
+pub fn CoroutineStart::to_string(Self) -> String
+pub impl Eq for CoroutineStart
+pub impl Hash for CoroutineStart
+pub impl Show for CoroutineStart
+pub impl @debug.Debug for CoroutineStart
+pub impl @JniRuntime.JavaObject for CoroutineStart
+pub impl IsCoroutineStart for CoroutineStart
+
+pub struct Job(@JniRuntime.JObject)
+pub fn Job::as_job(Self) -> Self
+pub fn Job::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Job::equal(Self, Self) -> Bool
+pub fn Job::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Job::hash(Self) -> Int32
+pub fn Job::hash_combine(Self, Hasher) -> Unit
+pub fn Job::not_equal(Self, Self) -> Bool
+pub fn Job::output(Self, &Logger) -> Unit
+pub fn Job::static_class_name() -> Bytes?
+pub fn Job::tap(Self, (Self) -> Unit) -> Self
+pub fn Job::to_repr(Self) -> @debug.Repr
+pub fn Job::to_string(Self) -> String
+pub impl Eq for Job
+pub impl Hash for Job
+pub impl Show for Job
+pub impl @debug.Debug for Job
+pub impl @JniRuntime.JavaObject for Job
+pub impl IsJob for Job
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCancellableContinuation {
+  fn as_cancellable_continuation(Self) -> CancellableContinuation[@JniRuntime.JObject]
+}
+
+pub(open) trait IsCoroutineDispatcher {
+  fn as_coroutine_dispatcher(Self) -> CoroutineDispatcher
+}
+
+pub(open) trait IsCoroutineScope {
+  fn as_coroutine_scope(Self) -> CoroutineScope
+}
+
+pub(open) trait IsCoroutineStart {
+  fn as_coroutine_start(Self) -> CoroutineStart
+}
+
+pub(open) trait IsJob {
+  fn as_job(Self) -> Job
+}

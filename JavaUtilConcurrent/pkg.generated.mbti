@@ -1,0 +1,186 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaUtilConcurrent"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Callable[V](@JniRuntime.JObject)
+pub fn[V] Callable::as_callable(Self[V]) -> Self[@JniRuntime.JObject]
+pub fn[V] Callable::as_jobject(Self[V]) -> @JniRuntime.JObject
+pub fn[V] Callable::equal(Self[V], Self[V]) -> Bool
+pub fn[V] Callable::from_jobject(@JniRuntime.JObject) -> Self[V]
+pub fn[V] Callable::hash(Self[V]) -> Int32
+pub fn[V] Callable::hash_combine(Self[V], Hasher) -> Unit
+pub fn[V] Callable::not_equal(Self[V], Self[V]) -> Bool
+pub fn[V] Callable::output(Self[V], &Logger) -> Unit
+pub fn[V] Callable::static_class_name() -> Bytes?
+pub fn[V] Callable::tap(Self[V], (Self[V]) -> Unit) -> Self[V]
+pub fn[V] Callable::to_repr(Self[V]) -> @debug.Repr
+pub fn[V] Callable::to_string(Self[V]) -> String
+pub impl[V] Eq for Callable[V]
+pub impl[V] Hash for Callable[V]
+pub impl[V] Show for Callable[V]
+pub impl[V] @debug.Debug for Callable[V]
+pub impl[V] IsCallable for Callable[V]
+pub impl[V] @JniRuntime.JavaObject for Callable[V]
+
+pub struct CancellationException(@JniRuntime.JObject)
+pub fn CancellationException::as_cancellation_exception(Self) -> Self
+pub fn CancellationException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CancellationException::equal(Self, Self) -> Bool
+pub fn CancellationException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CancellationException::hash(Self) -> Int32
+pub fn CancellationException::hash_combine(Self, Hasher) -> Unit
+pub fn CancellationException::not_equal(Self, Self) -> Bool
+pub fn CancellationException::output(Self, &Logger) -> Unit
+pub fn CancellationException::static_class_name() -> Bytes?
+pub fn CancellationException::tap(Self, (Self) -> Unit) -> Self
+pub fn CancellationException::to_repr(Self) -> @debug.Repr
+pub fn CancellationException::to_string(Self) -> String
+pub impl Eq for CancellationException
+pub impl Hash for CancellationException
+pub impl Show for CancellationException
+pub impl @debug.Debug for CancellationException
+pub impl IsCancellationException for CancellationException
+pub impl @JniRuntime.JavaObject for CancellationException
+
+pub struct CopyOnWriteArrayList[E](@JniRuntime.JObject)
+pub fn[E] CopyOnWriteArrayList::as_copy_on_write_array_list(Self[E]) -> Self[@JniRuntime.JObject]
+pub fn[E] CopyOnWriteArrayList::as_jobject(Self[E]) -> @JniRuntime.JObject
+pub fn[E] CopyOnWriteArrayList::equal(Self[E], Self[E]) -> Bool
+pub fn[E] CopyOnWriteArrayList::from_jobject(@JniRuntime.JObject) -> Self[E]
+pub fn[E] CopyOnWriteArrayList::hash(Self[E]) -> Int32
+pub fn[E] CopyOnWriteArrayList::hash_combine(Self[E], Hasher) -> Unit
+pub fn[E] CopyOnWriteArrayList::not_equal(Self[E], Self[E]) -> Bool
+pub fn[E] CopyOnWriteArrayList::output(Self[E], &Logger) -> Unit
+pub fn[E] CopyOnWriteArrayList::static_class_name() -> Bytes?
+pub fn[E] CopyOnWriteArrayList::tap(Self[E], (Self[E]) -> Unit) -> Self[E]
+pub fn[E] CopyOnWriteArrayList::to_repr(Self[E]) -> @debug.Repr
+pub fn[E] CopyOnWriteArrayList::to_string(Self[E]) -> String
+pub impl[E] Eq for CopyOnWriteArrayList[E]
+pub impl[E] Hash for CopyOnWriteArrayList[E]
+pub impl[E] Show for CopyOnWriteArrayList[E]
+pub impl[E] @debug.Debug for CopyOnWriteArrayList[E]
+pub impl[E] IsCopyOnWriteArrayList for CopyOnWriteArrayList[E]
+pub impl[E] @JniRuntime.JavaObject for CopyOnWriteArrayList[E]
+
+pub struct Executor(@JniRuntime.JObject)
+pub fn Executor::as_executor(Self) -> Self
+pub fn Executor::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Executor::equal(Self, Self) -> Bool
+pub fn Executor::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Executor::hash(Self) -> Int32
+pub fn Executor::hash_combine(Self, Hasher) -> Unit
+pub fn Executor::not_equal(Self, Self) -> Bool
+pub fn Executor::output(Self, &Logger) -> Unit
+pub fn Executor::static_class_name() -> Bytes?
+pub fn Executor::tap(Self, (Self) -> Unit) -> Self
+pub fn Executor::to_repr(Self) -> @debug.Repr
+pub fn Executor::to_string(Self) -> String
+pub impl Eq for Executor
+pub impl Hash for Executor
+pub impl Show for Executor
+pub impl @debug.Debug for Executor
+pub impl IsExecutor for Executor
+pub impl @JniRuntime.JavaObject for Executor
+
+pub struct ExecutorService {
+  // private fields
+}
+pub fn ExecutorService::as_executor(Self) -> Executor
+pub fn ExecutorService::as_executor_service(Self) -> Self
+pub fn ExecutorService::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExecutorService::equal(Self, Self) -> Bool
+pub fn ExecutorService::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExecutorService::hash(Self) -> Int32
+pub fn ExecutorService::hash_combine(Self, Hasher) -> Unit
+pub fn ExecutorService::not_equal(Self, Self) -> Bool
+pub fn ExecutorService::output(Self, &Logger) -> Unit
+pub fn ExecutorService::static_class_name() -> Bytes?
+pub fn ExecutorService::to_repr(Self) -> @debug.Repr
+pub fn ExecutorService::to_string(Self) -> String
+pub impl Eq for ExecutorService
+pub impl Hash for ExecutorService
+pub impl Show for ExecutorService
+pub impl @debug.Debug for ExecutorService
+pub impl IsExecutor for ExecutorService
+pub impl IsExecutorService for ExecutorService
+pub impl @JniRuntime.JavaObject for ExecutorService
+
+pub struct Future[V](@JniRuntime.JObject)
+pub fn[V] Future::as_future(Self[V]) -> Self[@JniRuntime.JObject]
+pub fn[V] Future::as_jobject(Self[V]) -> @JniRuntime.JObject
+pub fn[V] Future::equal(Self[V], Self[V]) -> Bool
+pub fn[V] Future::from_jobject(@JniRuntime.JObject) -> Self[V]
+pub fn[V] Future::hash(Self[V]) -> Int32
+pub fn[V] Future::hash_combine(Self[V], Hasher) -> Unit
+pub fn[V] Future::not_equal(Self[V], Self[V]) -> Bool
+pub fn[V] Future::output(Self[V], &Logger) -> Unit
+pub fn[V] Future::static_class_name() -> Bytes?
+pub fn[V] Future::tap(Self[V], (Self[V]) -> Unit) -> Self[V]
+pub fn[V] Future::to_repr(Self[V]) -> @debug.Repr
+pub fn[V] Future::to_string(Self[V]) -> String
+pub impl[V] Eq for Future[V]
+pub impl[V] Hash for Future[V]
+pub impl[V] Show for Future[V]
+pub impl[V] @debug.Debug for Future[V]
+pub impl[V] IsFuture for Future[V]
+pub impl[V] @JniRuntime.JavaObject for Future[V]
+
+pub struct TimeUnit(@JniRuntime.JObject)
+pub fn TimeUnit::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeUnit::as_time_unit(Self) -> Self
+pub fn TimeUnit::equal(Self, Self) -> Bool
+pub fn TimeUnit::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimeUnit::hash(Self) -> Int32
+pub fn TimeUnit::hash_combine(Self, Hasher) -> Unit
+pub fn TimeUnit::not_equal(Self, Self) -> Bool
+pub fn TimeUnit::output(Self, &Logger) -> Unit
+pub fn TimeUnit::static_class_name() -> Bytes?
+pub fn TimeUnit::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeUnit::to_repr(Self) -> @debug.Repr
+pub fn TimeUnit::to_string(Self) -> String
+pub impl Eq for TimeUnit
+pub impl Hash for TimeUnit
+pub impl Show for TimeUnit
+pub impl @debug.Debug for TimeUnit
+pub impl IsTimeUnit for TimeUnit
+pub impl @JniRuntime.JavaObject for TimeUnit
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCallable {
+  fn as_callable(Self) -> Callable[@JniRuntime.JObject]
+}
+
+pub(open) trait IsCancellationException {
+  fn as_cancellation_exception(Self) -> CancellationException
+}
+
+pub(open) trait IsCopyOnWriteArrayList {
+  fn as_copy_on_write_array_list(Self) -> CopyOnWriteArrayList[@JniRuntime.JObject]
+}
+
+pub(open) trait IsExecutor {
+  fn as_executor(Self) -> Executor
+}
+
+pub(open) trait IsExecutorService {
+  fn as_executor_service(Self) -> ExecutorService
+}
+
+pub(open) trait IsFuture {
+  fn as_future(Self) -> Future[@JniRuntime.JObject]
+}
+
+pub(open) trait IsTimeUnit {
+  fn as_time_unit(Self) -> TimeUnit
+}

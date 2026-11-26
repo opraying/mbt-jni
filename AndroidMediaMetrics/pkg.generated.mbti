@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidMediaMetrics"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct LogSessionId(@JniRuntime.JObject)
+pub fn LogSessionId::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LogSessionId::as_log_session_id(Self) -> Self
+pub fn LogSessionId::equal(Self, Self) -> Bool
+pub fn LogSessionId::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LogSessionId::hash(Self) -> Int32
+pub fn LogSessionId::hash_combine(Self, Hasher) -> Unit
+pub fn LogSessionId::not_equal(Self, Self) -> Bool
+pub fn LogSessionId::output(Self, &Logger) -> Unit
+pub fn LogSessionId::static_class_name() -> Bytes?
+pub fn LogSessionId::tap(Self, (Self) -> Unit) -> Self
+pub fn LogSessionId::to_repr(Self) -> @debug.Repr
+pub fn LogSessionId::to_string(Self) -> String
+pub impl Eq for LogSessionId
+pub impl Hash for LogSessionId
+pub impl Show for LogSessionId
+pub impl @debug.Debug for LogSessionId
+pub impl IsLogSessionId for LogSessionId
+pub impl @JniRuntime.JavaObject for LogSessionId
+
+// Type aliases
+
+// Traits
+pub(open) trait IsLogSessionId {
+  fn as_log_session_id(Self) -> LogSessionId
+}

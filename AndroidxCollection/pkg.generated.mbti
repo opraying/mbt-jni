@@ -1,0 +1,211 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxCollection"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ArrayMap[K, V](@JniRuntime.JObject)
+pub fn[K, V] ArrayMap::as_array_map(Self[K, V]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[K, V] ArrayMap::as_jobject(Self[K, V]) -> @JniRuntime.JObject
+pub fn[K, V] ArrayMap::as_simple_array_map(Self[K, V]) -> SimpleArrayMap[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[K, V] ArrayMap::equal(Self[K, V], Self[K, V]) -> Bool
+pub fn[K, V] ArrayMap::from_jobject(@JniRuntime.JObject) -> Self[K, V]
+pub fn[K, V] ArrayMap::hash(Self[K, V]) -> Int32
+pub fn[K, V] ArrayMap::hash_combine(Self[K, V], Hasher) -> Unit
+pub fn[K, V] ArrayMap::not_equal(Self[K, V], Self[K, V]) -> Bool
+pub fn[K, V] ArrayMap::output(Self[K, V], &Logger) -> Unit
+pub fn[K, V] ArrayMap::static_class_name() -> Bytes?
+pub fn[K, V] ArrayMap::tap(Self[K, V], (Self[K, V]) -> Unit) -> Self[K, V]
+pub fn[K, V] ArrayMap::to_repr(Self[K, V]) -> @debug.Repr
+pub fn[K, V] ArrayMap::to_string(Self[K, V]) -> String
+pub impl[K, V] Eq for ArrayMap[K, V]
+pub impl[K, V] Hash for ArrayMap[K, V]
+pub impl[K, V] Show for ArrayMap[K, V]
+pub impl[K, V] @debug.Debug for ArrayMap[K, V]
+pub impl[K, V] IsArrayMap for ArrayMap[K, V]
+pub impl[K, V] IsSimpleArrayMap for ArrayMap[K, V]
+pub impl[K, V] @JniRuntime.JavaObject for ArrayMap[K, V]
+
+pub struct ArraySet[E](@JniRuntime.JObject)
+pub fn[E] ArraySet::as_array_set(Self[E]) -> Self[@JniRuntime.JObject]
+pub fn[E] ArraySet::as_jobject(Self[E]) -> @JniRuntime.JObject
+pub fn[E] ArraySet::equal(Self[E], Self[E]) -> Bool
+pub fn[E] ArraySet::from_jobject(@JniRuntime.JObject) -> Self[E]
+pub fn[E] ArraySet::hash(Self[E]) -> Int32
+pub fn[E] ArraySet::hash_combine(Self[E], Hasher) -> Unit
+pub fn[E] ArraySet::not_equal(Self[E], Self[E]) -> Bool
+pub fn[E] ArraySet::output(Self[E], &Logger) -> Unit
+pub fn[E] ArraySet::static_class_name() -> Bytes?
+pub fn[E] ArraySet::tap(Self[E], (Self[E]) -> Unit) -> Self[E]
+pub fn[E] ArraySet::to_repr(Self[E]) -> @debug.Repr
+pub fn[E] ArraySet::to_string(Self[E]) -> String
+pub impl[E] Eq for ArraySet[E]
+pub impl[E] Hash for ArraySet[E]
+pub impl[E] Show for ArraySet[E]
+pub impl[E] @debug.Debug for ArraySet[E]
+pub impl[E] IsArraySet for ArraySet[E]
+pub impl[E] @JniRuntime.JavaObject for ArraySet[E]
+
+pub struct LongSparseArray[E](@JniRuntime.JObject)
+pub fn[E] LongSparseArray::as_jobject(Self[E]) -> @JniRuntime.JObject
+pub fn[E] LongSparseArray::as_long_sparse_array(Self[E]) -> Self[@JniRuntime.JObject]
+pub fn[E] LongSparseArray::equal(Self[E], Self[E]) -> Bool
+pub fn[E] LongSparseArray::from_jobject(@JniRuntime.JObject) -> Self[E]
+pub fn[E] LongSparseArray::hash(Self[E]) -> Int32
+pub fn[E] LongSparseArray::hash_combine(Self[E], Hasher) -> Unit
+pub fn[E] LongSparseArray::not_equal(Self[E], Self[E]) -> Bool
+pub fn[E] LongSparseArray::output(Self[E], &Logger) -> Unit
+pub fn[E] LongSparseArray::static_class_name() -> Bytes?
+pub fn[E] LongSparseArray::tap(Self[E], (Self[E]) -> Unit) -> Self[E]
+pub fn[E] LongSparseArray::to_repr(Self[E]) -> @debug.Repr
+pub fn[E] LongSparseArray::to_string(Self[E]) -> String
+pub impl[E] Eq for LongSparseArray[E]
+pub impl[E] Hash for LongSparseArray[E]
+pub impl[E] Show for LongSparseArray[E]
+pub impl[E] @debug.Debug for LongSparseArray[E]
+pub impl[E] IsLongSparseArray for LongSparseArray[E]
+pub impl[E] @JniRuntime.JavaObject for LongSparseArray[E]
+
+pub struct LruCache[K, V](@JniRuntime.JObject)
+pub fn[K, V] LruCache::as_jobject(Self[K, V]) -> @JniRuntime.JObject
+pub fn[K, V] LruCache::as_lru_cache(Self[K, V]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[K, V] LruCache::equal(Self[K, V], Self[K, V]) -> Bool
+pub fn[K, V] LruCache::from_jobject(@JniRuntime.JObject) -> Self[K, V]
+pub fn[K, V] LruCache::hash(Self[K, V]) -> Int32
+pub fn[K, V] LruCache::hash_combine(Self[K, V], Hasher) -> Unit
+pub fn[K, V] LruCache::not_equal(Self[K, V], Self[K, V]) -> Bool
+pub fn[K, V] LruCache::output(Self[K, V], &Logger) -> Unit
+pub fn[K, V] LruCache::static_class_name() -> Bytes?
+pub fn[K, V] LruCache::tap(Self[K, V], (Self[K, V]) -> Unit) -> Self[K, V]
+pub fn[K, V] LruCache::to_repr(Self[K, V]) -> @debug.Repr
+pub fn[K, V] LruCache::to_string(Self[K, V]) -> String
+pub impl[K, V] Eq for LruCache[K, V]
+pub impl[K, V] Hash for LruCache[K, V]
+pub impl[K, V] Show for LruCache[K, V]
+pub impl[K, V] @debug.Debug for LruCache[K, V]
+pub impl[K, V] IsLruCache for LruCache[K, V]
+pub impl[K, V] @JniRuntime.JavaObject for LruCache[K, V]
+
+pub struct MutableScatterMap[K, V](@JniRuntime.JObject)
+pub fn[K, V] MutableScatterMap::as_jobject(Self[K, V]) -> @JniRuntime.JObject
+pub fn[K, V] MutableScatterMap::as_mutable_scatter_map(Self[K, V]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[K, V] MutableScatterMap::as_scatter_map(Self[K, V]) -> ScatterMap[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[K, V] MutableScatterMap::equal(Self[K, V], Self[K, V]) -> Bool
+pub fn[K, V] MutableScatterMap::from_jobject(@JniRuntime.JObject) -> Self[K, V]
+pub fn[K, V] MutableScatterMap::hash(Self[K, V]) -> Int32
+pub fn[K, V] MutableScatterMap::hash_combine(Self[K, V], Hasher) -> Unit
+pub fn[K, V] MutableScatterMap::not_equal(Self[K, V], Self[K, V]) -> Bool
+pub fn[K, V] MutableScatterMap::output(Self[K, V], &Logger) -> Unit
+pub fn[K, V] MutableScatterMap::static_class_name() -> Bytes?
+pub fn[K, V] MutableScatterMap::tap(Self[K, V], (Self[K, V]) -> Unit) -> Self[K, V]
+pub fn[K, V] MutableScatterMap::to_repr(Self[K, V]) -> @debug.Repr
+pub fn[K, V] MutableScatterMap::to_string(Self[K, V]) -> String
+pub impl[K, V] Eq for MutableScatterMap[K, V]
+pub impl[K, V] Hash for MutableScatterMap[K, V]
+pub impl[K, V] Show for MutableScatterMap[K, V]
+pub impl[K, V] @debug.Debug for MutableScatterMap[K, V]
+pub impl[K, V] IsMutableScatterMap for MutableScatterMap[K, V]
+pub impl[K, V] IsScatterMap for MutableScatterMap[K, V]
+pub impl[K, V] @JniRuntime.JavaObject for MutableScatterMap[K, V]
+
+pub struct ScatterMap[K, V](@JniRuntime.JObject)
+pub fn[K, V] ScatterMap::as_jobject(Self[K, V]) -> @JniRuntime.JObject
+pub fn[K, V] ScatterMap::as_scatter_map(Self[K, V]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[K, V] ScatterMap::equal(Self[K, V], Self[K, V]) -> Bool
+pub fn[K, V] ScatterMap::from_jobject(@JniRuntime.JObject) -> Self[K, V]
+pub fn[K, V] ScatterMap::hash(Self[K, V]) -> Int32
+pub fn[K, V] ScatterMap::hash_combine(Self[K, V], Hasher) -> Unit
+pub fn[K, V] ScatterMap::not_equal(Self[K, V], Self[K, V]) -> Bool
+pub fn[K, V] ScatterMap::output(Self[K, V], &Logger) -> Unit
+pub fn[K, V] ScatterMap::static_class_name() -> Bytes?
+pub fn[K, V] ScatterMap::tap(Self[K, V], (Self[K, V]) -> Unit) -> Self[K, V]
+pub fn[K, V] ScatterMap::to_repr(Self[K, V]) -> @debug.Repr
+pub fn[K, V] ScatterMap::to_string(Self[K, V]) -> String
+pub impl[K, V] Eq for ScatterMap[K, V]
+pub impl[K, V] Hash for ScatterMap[K, V]
+pub impl[K, V] Show for ScatterMap[K, V]
+pub impl[K, V] @debug.Debug for ScatterMap[K, V]
+pub impl[K, V] IsScatterMap for ScatterMap[K, V]
+pub impl[K, V] @JniRuntime.JavaObject for ScatterMap[K, V]
+
+pub struct SimpleArrayMap[K, V](@JniRuntime.JObject)
+pub fn[K, V] SimpleArrayMap::as_jobject(Self[K, V]) -> @JniRuntime.JObject
+pub fn[K, V] SimpleArrayMap::as_simple_array_map(Self[K, V]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[K, V] SimpleArrayMap::equal(Self[K, V], Self[K, V]) -> Bool
+pub fn[K, V] SimpleArrayMap::from_jobject(@JniRuntime.JObject) -> Self[K, V]
+pub fn[K, V] SimpleArrayMap::hash(Self[K, V]) -> Int32
+pub fn[K, V] SimpleArrayMap::hash_combine(Self[K, V], Hasher) -> Unit
+pub fn[K, V] SimpleArrayMap::not_equal(Self[K, V], Self[K, V]) -> Bool
+pub fn[K, V] SimpleArrayMap::output(Self[K, V], &Logger) -> Unit
+pub fn[K, V] SimpleArrayMap::static_class_name() -> Bytes?
+pub fn[K, V] SimpleArrayMap::tap(Self[K, V], (Self[K, V]) -> Unit) -> Self[K, V]
+pub fn[K, V] SimpleArrayMap::to_repr(Self[K, V]) -> @debug.Repr
+pub fn[K, V] SimpleArrayMap::to_string(Self[K, V]) -> String
+pub impl[K, V] Eq for SimpleArrayMap[K, V]
+pub impl[K, V] Hash for SimpleArrayMap[K, V]
+pub impl[K, V] Show for SimpleArrayMap[K, V]
+pub impl[K, V] @debug.Debug for SimpleArrayMap[K, V]
+pub impl[K, V] IsSimpleArrayMap for SimpleArrayMap[K, V]
+pub impl[K, V] @JniRuntime.JavaObject for SimpleArrayMap[K, V]
+
+pub struct SparseArrayCompat[E](@JniRuntime.JObject)
+pub fn[E] SparseArrayCompat::as_jobject(Self[E]) -> @JniRuntime.JObject
+pub fn[E] SparseArrayCompat::as_sparse_array_compat(Self[E]) -> Self[@JniRuntime.JObject]
+pub fn[E] SparseArrayCompat::equal(Self[E], Self[E]) -> Bool
+pub fn[E] SparseArrayCompat::from_jobject(@JniRuntime.JObject) -> Self[E]
+pub fn[E] SparseArrayCompat::hash(Self[E]) -> Int32
+pub fn[E] SparseArrayCompat::hash_combine(Self[E], Hasher) -> Unit
+pub fn[E] SparseArrayCompat::not_equal(Self[E], Self[E]) -> Bool
+pub fn[E] SparseArrayCompat::output(Self[E], &Logger) -> Unit
+pub fn[E] SparseArrayCompat::static_class_name() -> Bytes?
+pub fn[E] SparseArrayCompat::tap(Self[E], (Self[E]) -> Unit) -> Self[E]
+pub fn[E] SparseArrayCompat::to_repr(Self[E]) -> @debug.Repr
+pub fn[E] SparseArrayCompat::to_string(Self[E]) -> String
+pub impl[E] Eq for SparseArrayCompat[E]
+pub impl[E] Hash for SparseArrayCompat[E]
+pub impl[E] Show for SparseArrayCompat[E]
+pub impl[E] @debug.Debug for SparseArrayCompat[E]
+pub impl[E] IsSparseArrayCompat for SparseArrayCompat[E]
+pub impl[E] @JniRuntime.JavaObject for SparseArrayCompat[E]
+
+// Type aliases
+
+// Traits
+pub(open) trait IsArrayMap {
+  fn as_array_map(Self) -> ArrayMap[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsArraySet {
+  fn as_array_set(Self) -> ArraySet[@JniRuntime.JObject]
+}
+
+pub(open) trait IsLongSparseArray {
+  fn as_long_sparse_array(Self) -> LongSparseArray[@JniRuntime.JObject]
+}
+
+pub(open) trait IsLruCache {
+  fn as_lru_cache(Self) -> LruCache[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsMutableScatterMap {
+  fn as_mutable_scatter_map(Self) -> MutableScatterMap[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsScatterMap {
+  fn as_scatter_map(Self) -> ScatterMap[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsSimpleArrayMap {
+  fn as_simple_array_map(Self) -> SimpleArrayMap[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsSparseArrayCompat {
+  fn as_sparse_array_compat(Self) -> SparseArrayCompat[@JniRuntime.JObject]
+}

@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/examples/habits"
+
+import {
+  "moonbitlang/core/ref",
+  "opraying/jni/AndroidView",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub fn habit_click_listener(@ref.Ref[Int32]) -> @AndroidView.View_OnClickListener raise @JniRuntime.JniError
+
+pub async fn habit_fetch(String) -> Bytes raise @JniRuntime.JniError
+
+pub fn habit_read_file(String) -> Bytes raise @JniRuntime.JniError
+
+pub fn habit_run_with_timeout(String) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

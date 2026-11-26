@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidHardwareLights"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct LightsManager(@JniRuntime.JObject)
+pub fn LightsManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LightsManager::as_lights_manager(Self) -> Self
+pub fn LightsManager::equal(Self, Self) -> Bool
+pub fn LightsManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LightsManager::hash(Self) -> Int32
+pub fn LightsManager::hash_combine(Self, Hasher) -> Unit
+pub fn LightsManager::not_equal(Self, Self) -> Bool
+pub fn LightsManager::output(Self, &Logger) -> Unit
+pub fn LightsManager::static_class_name() -> Bytes?
+pub fn LightsManager::tap(Self, (Self) -> Unit) -> Self
+pub fn LightsManager::to_repr(Self) -> @debug.Repr
+pub fn LightsManager::to_string(Self) -> String
+pub impl Eq for LightsManager
+pub impl Hash for LightsManager
+pub impl Show for LightsManager
+pub impl @debug.Debug for LightsManager
+pub impl IsLightsManager for LightsManager
+pub impl @JniRuntime.JavaObject for LightsManager
+
+// Type aliases
+
+// Traits
+pub(open) trait IsLightsManager {
+  fn as_lights_manager(Self) -> LightsManager
+}

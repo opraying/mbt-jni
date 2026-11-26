@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxCoreHardwareFingerprint"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct FingerprintManagerCompat(@JniRuntime.JObject)
+pub fn FingerprintManagerCompat::as_fingerprint_manager_compat(Self) -> Self
+pub fn FingerprintManagerCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FingerprintManagerCompat::equal(Self, Self) -> Bool
+pub fn FingerprintManagerCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FingerprintManagerCompat::hash(Self) -> Int32
+pub fn FingerprintManagerCompat::hash_combine(Self, Hasher) -> Unit
+pub fn FingerprintManagerCompat::not_equal(Self, Self) -> Bool
+pub fn FingerprintManagerCompat::output(Self, &Logger) -> Unit
+pub fn FingerprintManagerCompat::static_class_name() -> Bytes?
+pub fn FingerprintManagerCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn FingerprintManagerCompat::to_repr(Self) -> @debug.Repr
+pub fn FingerprintManagerCompat::to_string(Self) -> String
+pub impl Eq for FingerprintManagerCompat
+pub impl Hash for FingerprintManagerCompat
+pub impl Show for FingerprintManagerCompat
+pub impl @debug.Debug for FingerprintManagerCompat
+pub impl IsFingerprintManagerCompat for FingerprintManagerCompat
+pub impl @JniRuntime.JavaObject for FingerprintManagerCompat
+
+// Type aliases
+
+// Traits
+pub(open) trait IsFingerprintManagerCompat {
+  fn as_fingerprint_manager_compat(Self) -> FingerprintManagerCompat
+}

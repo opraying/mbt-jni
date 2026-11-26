@@ -1,0 +1,319 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaText"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AttributedCharacterIterator(@JniRuntime.JObject)
+pub fn AttributedCharacterIterator::as_attributed_character_iterator(Self) -> Self
+pub fn AttributedCharacterIterator::as_character_iterator(Self) -> CharacterIterator
+pub fn AttributedCharacterIterator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AttributedCharacterIterator::equal(Self, Self) -> Bool
+pub fn AttributedCharacterIterator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AttributedCharacterIterator::hash(Self) -> Int32
+pub fn AttributedCharacterIterator::hash_combine(Self, Hasher) -> Unit
+pub fn AttributedCharacterIterator::not_equal(Self, Self) -> Bool
+pub fn AttributedCharacterIterator::output(Self, &Logger) -> Unit
+pub fn AttributedCharacterIterator::static_class_name() -> Bytes?
+pub fn AttributedCharacterIterator::tap(Self, (Self) -> Unit) -> Self
+pub fn AttributedCharacterIterator::to_repr(Self) -> @debug.Repr
+pub fn AttributedCharacterIterator::to_string(Self) -> String
+pub impl Eq for AttributedCharacterIterator
+pub impl Hash for AttributedCharacterIterator
+pub impl Show for AttributedCharacterIterator
+pub impl @debug.Debug for AttributedCharacterIterator
+pub impl IsAttributedCharacterIterator for AttributedCharacterIterator
+pub impl IsCharacterIterator for AttributedCharacterIterator
+pub impl @JniRuntime.JavaObject for AttributedCharacterIterator
+
+pub struct AttributedCharacterIterator_Attribute(@JniRuntime.JObject)
+pub fn AttributedCharacterIterator_Attribute::as_attributed_character_iterator_attribute(Self) -> Self
+pub fn AttributedCharacterIterator_Attribute::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AttributedCharacterIterator_Attribute::equal(Self, Self) -> Bool
+pub fn AttributedCharacterIterator_Attribute::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AttributedCharacterIterator_Attribute::hash(Self) -> Int32
+pub fn AttributedCharacterIterator_Attribute::hash_combine(Self, Hasher) -> Unit
+pub fn AttributedCharacterIterator_Attribute::not_equal(Self, Self) -> Bool
+pub fn AttributedCharacterIterator_Attribute::output(Self, &Logger) -> Unit
+pub fn AttributedCharacterIterator_Attribute::static_class_name() -> Bytes?
+pub fn AttributedCharacterIterator_Attribute::tap(Self, (Self) -> Unit) -> Self
+pub fn AttributedCharacterIterator_Attribute::to_repr(Self) -> @debug.Repr
+pub fn AttributedCharacterIterator_Attribute::to_string(Self) -> String
+pub impl Eq for AttributedCharacterIterator_Attribute
+pub impl Hash for AttributedCharacterIterator_Attribute
+pub impl Show for AttributedCharacterIterator_Attribute
+pub impl @debug.Debug for AttributedCharacterIterator_Attribute
+pub impl IsAttributedCharacterIterator_Attribute for AttributedCharacterIterator_Attribute
+pub impl @JniRuntime.JavaObject for AttributedCharacterIterator_Attribute
+
+pub struct CharacterIterator(@JniRuntime.JObject)
+pub fn CharacterIterator::as_character_iterator(Self) -> Self
+pub fn CharacterIterator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CharacterIterator::equal(Self, Self) -> Bool
+pub fn CharacterIterator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CharacterIterator::hash(Self) -> Int32
+pub fn CharacterIterator::hash_combine(Self, Hasher) -> Unit
+pub fn CharacterIterator::not_equal(Self, Self) -> Bool
+pub fn CharacterIterator::output(Self, &Logger) -> Unit
+pub fn CharacterIterator::static_class_name() -> Bytes?
+pub fn CharacterIterator::tap(Self, (Self) -> Unit) -> Self
+pub fn CharacterIterator::to_repr(Self) -> @debug.Repr
+pub fn CharacterIterator::to_string(Self) -> String
+pub impl Eq for CharacterIterator
+pub impl Hash for CharacterIterator
+pub impl Show for CharacterIterator
+pub impl @debug.Debug for CharacterIterator
+pub impl IsCharacterIterator for CharacterIterator
+pub impl @JniRuntime.JavaObject for CharacterIterator
+
+pub struct DateFormat(@JniRuntime.JObject)
+pub fn DateFormat::as_date_format(Self) -> Self
+pub fn DateFormat::as_format(Self) -> Format
+pub fn DateFormat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DateFormat::equal(Self, Self) -> Bool
+pub fn DateFormat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DateFormat::hash(Self) -> Int32
+pub fn DateFormat::hash_combine(Self, Hasher) -> Unit
+pub fn DateFormat::not_equal(Self, Self) -> Bool
+pub fn DateFormat::output(Self, &Logger) -> Unit
+pub fn DateFormat::static_class_name() -> Bytes?
+pub fn DateFormat::tap(Self, (Self) -> Unit) -> Self
+pub fn DateFormat::to_repr(Self) -> @debug.Repr
+pub fn DateFormat::to_string(Self) -> String
+pub impl Eq for DateFormat
+pub impl Hash for DateFormat
+pub impl Show for DateFormat
+pub impl @debug.Debug for DateFormat
+pub impl IsDateFormat for DateFormat
+pub impl IsFormat for DateFormat
+pub impl @JniRuntime.JavaObject for DateFormat
+
+pub struct DecimalFormat(@JniRuntime.JObject)
+pub fn DecimalFormat::as_decimal_format(Self) -> Self
+pub fn DecimalFormat::as_format(Self) -> Format
+pub fn DecimalFormat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DecimalFormat::as_number_format(Self) -> NumberFormat
+pub fn DecimalFormat::equal(Self, Self) -> Bool
+pub fn DecimalFormat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DecimalFormat::hash(Self) -> Int32
+pub fn DecimalFormat::hash_combine(Self, Hasher) -> Unit
+pub fn DecimalFormat::not_equal(Self, Self) -> Bool
+pub fn DecimalFormat::output(Self, &Logger) -> Unit
+pub fn DecimalFormat::static_class_name() -> Bytes?
+pub fn DecimalFormat::tap(Self, (Self) -> Unit) -> Self
+pub fn DecimalFormat::to_repr(Self) -> @debug.Repr
+pub fn DecimalFormat::to_string(Self) -> String
+pub impl Eq for DecimalFormat
+pub impl Hash for DecimalFormat
+pub impl Show for DecimalFormat
+pub impl @debug.Debug for DecimalFormat
+pub impl IsDecimalFormat for DecimalFormat
+pub impl IsFormat for DecimalFormat
+pub impl IsNumberFormat for DecimalFormat
+pub impl @JniRuntime.JavaObject for DecimalFormat
+
+pub struct FieldPosition(@JniRuntime.JObject)
+pub fn FieldPosition::as_field_position(Self) -> Self
+pub fn FieldPosition::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FieldPosition::equal(Self, Self) -> Bool
+pub fn FieldPosition::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FieldPosition::hash(Self) -> Int32
+pub fn FieldPosition::hash_combine(Self, Hasher) -> Unit
+pub fn FieldPosition::not_equal(Self, Self) -> Bool
+pub fn FieldPosition::output(Self, &Logger) -> Unit
+pub fn FieldPosition::static_class_name() -> Bytes?
+pub fn FieldPosition::tap(Self, (Self) -> Unit) -> Self
+pub fn FieldPosition::to_repr(Self) -> @debug.Repr
+pub fn FieldPosition::to_string(Self) -> String
+pub impl Eq for FieldPosition
+pub impl Hash for FieldPosition
+pub impl Show for FieldPosition
+pub impl @debug.Debug for FieldPosition
+pub impl IsFieldPosition for FieldPosition
+pub impl @JniRuntime.JavaObject for FieldPosition
+
+pub struct Format(@JniRuntime.JObject)
+pub fn Format::as_format(Self) -> Self
+pub fn Format::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Format::equal(Self, Self) -> Bool
+pub fn Format::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Format::hash(Self) -> Int32
+pub fn Format::hash_combine(Self, Hasher) -> Unit
+pub fn Format::not_equal(Self, Self) -> Bool
+pub fn Format::output(Self, &Logger) -> Unit
+pub fn Format::static_class_name() -> Bytes?
+pub fn Format::tap(Self, (Self) -> Unit) -> Self
+pub fn Format::to_repr(Self) -> @debug.Repr
+pub fn Format::to_string(Self) -> String
+pub impl Eq for Format
+pub impl Hash for Format
+pub impl Show for Format
+pub impl @debug.Debug for Format
+pub impl IsFormat for Format
+pub impl @JniRuntime.JavaObject for Format
+
+pub struct Format_Field(@JniRuntime.JObject)
+pub fn Format_Field::as_attributed_character_iterator_attribute(Self) -> AttributedCharacterIterator_Attribute
+pub fn Format_Field::as_format_field(Self) -> Self
+pub fn Format_Field::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Format_Field::equal(Self, Self) -> Bool
+pub fn Format_Field::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Format_Field::hash(Self) -> Int32
+pub fn Format_Field::hash_combine(Self, Hasher) -> Unit
+pub fn Format_Field::not_equal(Self, Self) -> Bool
+pub fn Format_Field::output(Self, &Logger) -> Unit
+pub fn Format_Field::static_class_name() -> Bytes?
+pub fn Format_Field::tap(Self, (Self) -> Unit) -> Self
+pub fn Format_Field::to_repr(Self) -> @debug.Repr
+pub fn Format_Field::to_string(Self) -> String
+pub impl Eq for Format_Field
+pub impl Hash for Format_Field
+pub impl Show for Format_Field
+pub impl @debug.Debug for Format_Field
+pub impl IsAttributedCharacterIterator_Attribute for Format_Field
+pub impl IsFormat_Field for Format_Field
+pub impl @JniRuntime.JavaObject for Format_Field
+
+pub struct NumberFormat(@JniRuntime.JObject)
+pub fn NumberFormat::as_format(Self) -> Format
+pub fn NumberFormat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NumberFormat::as_number_format(Self) -> Self
+pub fn NumberFormat::equal(Self, Self) -> Bool
+pub fn NumberFormat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NumberFormat::hash(Self) -> Int32
+pub fn NumberFormat::hash_combine(Self, Hasher) -> Unit
+pub fn NumberFormat::not_equal(Self, Self) -> Bool
+pub fn NumberFormat::output(Self, &Logger) -> Unit
+pub fn NumberFormat::static_class_name() -> Bytes?
+pub fn NumberFormat::tap(Self, (Self) -> Unit) -> Self
+pub fn NumberFormat::to_repr(Self) -> @debug.Repr
+pub fn NumberFormat::to_string(Self) -> String
+pub impl Eq for NumberFormat
+pub impl Hash for NumberFormat
+pub impl Show for NumberFormat
+pub impl @debug.Debug for NumberFormat
+pub impl IsFormat for NumberFormat
+pub impl IsNumberFormat for NumberFormat
+pub impl @JniRuntime.JavaObject for NumberFormat
+
+pub struct ParseException(@JniRuntime.JObject)
+pub fn ParseException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ParseException::as_parse_exception(Self) -> Self
+pub fn ParseException::equal(Self, Self) -> Bool
+pub fn ParseException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ParseException::hash(Self) -> Int32
+pub fn ParseException::hash_combine(Self, Hasher) -> Unit
+pub fn ParseException::not_equal(Self, Self) -> Bool
+pub fn ParseException::output(Self, &Logger) -> Unit
+pub fn ParseException::static_class_name() -> Bytes?
+pub fn ParseException::tap(Self, (Self) -> Unit) -> Self
+pub fn ParseException::to_repr(Self) -> @debug.Repr
+pub fn ParseException::to_string(Self) -> String
+pub impl Eq for ParseException
+pub impl Hash for ParseException
+pub impl Show for ParseException
+pub impl @debug.Debug for ParseException
+pub impl IsParseException for ParseException
+pub impl @JniRuntime.JavaObject for ParseException
+
+pub struct ParsePosition(@JniRuntime.JObject)
+pub fn ParsePosition::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ParsePosition::as_parse_position(Self) -> Self
+pub fn ParsePosition::equal(Self, Self) -> Bool
+pub fn ParsePosition::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ParsePosition::hash(Self) -> Int32
+pub fn ParsePosition::hash_combine(Self, Hasher) -> Unit
+pub fn ParsePosition::not_equal(Self, Self) -> Bool
+pub fn ParsePosition::output(Self, &Logger) -> Unit
+pub fn ParsePosition::static_class_name() -> Bytes?
+pub fn ParsePosition::tap(Self, (Self) -> Unit) -> Self
+pub fn ParsePosition::to_repr(Self) -> @debug.Repr
+pub fn ParsePosition::to_string(Self) -> String
+pub impl Eq for ParsePosition
+pub impl Hash for ParsePosition
+pub impl Show for ParsePosition
+pub impl @debug.Debug for ParsePosition
+pub impl IsParsePosition for ParsePosition
+pub impl @JniRuntime.JavaObject for ParsePosition
+
+pub struct SimpleDateFormat(@JniRuntime.JObject)
+pub fn SimpleDateFormat::as_date_format(Self) -> DateFormat
+pub fn SimpleDateFormat::as_format(Self) -> Format
+pub fn SimpleDateFormat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SimpleDateFormat::as_simple_date_format(Self) -> Self
+pub fn SimpleDateFormat::equal(Self, Self) -> Bool
+pub fn SimpleDateFormat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SimpleDateFormat::hash(Self) -> Int32
+pub fn SimpleDateFormat::hash_combine(Self, Hasher) -> Unit
+pub fn SimpleDateFormat::not_equal(Self, Self) -> Bool
+pub fn SimpleDateFormat::output(Self, &Logger) -> Unit
+pub fn SimpleDateFormat::static_class_name() -> Bytes?
+pub fn SimpleDateFormat::tap(Self, (Self) -> Unit) -> Self
+pub fn SimpleDateFormat::to_repr(Self) -> @debug.Repr
+pub fn SimpleDateFormat::to_string(Self) -> String
+pub impl Eq for SimpleDateFormat
+pub impl Hash for SimpleDateFormat
+pub impl Show for SimpleDateFormat
+pub impl @debug.Debug for SimpleDateFormat
+pub impl IsDateFormat for SimpleDateFormat
+pub impl IsFormat for SimpleDateFormat
+pub impl IsSimpleDateFormat for SimpleDateFormat
+pub impl @JniRuntime.JavaObject for SimpleDateFormat
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAttributedCharacterIterator {
+  fn as_attributed_character_iterator(Self) -> AttributedCharacterIterator
+}
+
+pub(open) trait IsAttributedCharacterIterator_Attribute {
+  fn as_attributed_character_iterator_attribute(Self) -> AttributedCharacterIterator_Attribute
+}
+
+pub(open) trait IsCharacterIterator {
+  fn as_character_iterator(Self) -> CharacterIterator
+}
+
+pub(open) trait IsDateFormat {
+  fn as_date_format(Self) -> DateFormat
+}
+
+pub(open) trait IsDecimalFormat {
+  fn as_decimal_format(Self) -> DecimalFormat
+}
+
+pub(open) trait IsFieldPosition {
+  fn as_field_position(Self) -> FieldPosition
+}
+
+pub(open) trait IsFormat {
+  fn as_format(Self) -> Format
+}
+
+pub(open) trait IsFormat_Field {
+  fn as_format_field(Self) -> Format_Field
+}
+
+pub(open) trait IsNumberFormat {
+  fn as_number_format(Self) -> NumberFormat
+}
+
+pub(open) trait IsParseException {
+  fn as_parse_exception(Self) -> ParseException
+}
+
+pub(open) trait IsParsePosition {
+  fn as_parse_position(Self) -> ParsePosition
+}
+
+pub(open) trait IsSimpleDateFormat {
+  fn as_simple_date_format(Self) -> SimpleDateFormat
+}

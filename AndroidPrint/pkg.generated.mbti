@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidPrint"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct PrintDocumentAdapter(@JniRuntime.JObject)
+pub fn PrintDocumentAdapter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PrintDocumentAdapter::as_print_document_adapter(Self) -> Self
+pub fn PrintDocumentAdapter::equal(Self, Self) -> Bool
+pub fn PrintDocumentAdapter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PrintDocumentAdapter::hash(Self) -> Int32
+pub fn PrintDocumentAdapter::hash_combine(Self, Hasher) -> Unit
+pub fn PrintDocumentAdapter::not_equal(Self, Self) -> Bool
+pub fn PrintDocumentAdapter::output(Self, &Logger) -> Unit
+pub fn PrintDocumentAdapter::static_class_name() -> Bytes?
+pub fn PrintDocumentAdapter::tap(Self, (Self) -> Unit) -> Self
+pub fn PrintDocumentAdapter::to_repr(Self) -> @debug.Repr
+pub fn PrintDocumentAdapter::to_string(Self) -> String
+pub impl Eq for PrintDocumentAdapter
+pub impl Hash for PrintDocumentAdapter
+pub impl Show for PrintDocumentAdapter
+pub impl @debug.Debug for PrintDocumentAdapter
+pub impl IsPrintDocumentAdapter for PrintDocumentAdapter
+pub impl @JniRuntime.JavaObject for PrintDocumentAdapter
+
+// Type aliases
+
+// Traits
+pub(open) trait IsPrintDocumentAdapter {
+  fn as_print_document_adapter(Self) -> PrintDocumentAdapter
+}

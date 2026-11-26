@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidMediaAudiofx"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AudioEffect_Descriptor(@JniRuntime.JObject)
+pub fn AudioEffect_Descriptor::as_audio_effect_descriptor(Self) -> Self
+pub fn AudioEffect_Descriptor::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AudioEffect_Descriptor::equal(Self, Self) -> Bool
+pub fn AudioEffect_Descriptor::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AudioEffect_Descriptor::hash(Self) -> Int32
+pub fn AudioEffect_Descriptor::hash_combine(Self, Hasher) -> Unit
+pub fn AudioEffect_Descriptor::not_equal(Self, Self) -> Bool
+pub fn AudioEffect_Descriptor::output(Self, &Logger) -> Unit
+pub fn AudioEffect_Descriptor::static_class_name() -> Bytes?
+pub fn AudioEffect_Descriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn AudioEffect_Descriptor::to_repr(Self) -> @debug.Repr
+pub fn AudioEffect_Descriptor::to_string(Self) -> String
+pub impl Eq for AudioEffect_Descriptor
+pub impl Hash for AudioEffect_Descriptor
+pub impl Show for AudioEffect_Descriptor
+pub impl @debug.Debug for AudioEffect_Descriptor
+pub impl IsAudioEffect_Descriptor for AudioEffect_Descriptor
+pub impl @JniRuntime.JavaObject for AudioEffect_Descriptor
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAudioEffect_Descriptor {
+  fn as_audio_effect_descriptor(Self) -> AudioEffect_Descriptor
+}

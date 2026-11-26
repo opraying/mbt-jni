@@ -1,0 +1,1046 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaNio"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtilStream",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Buffer(@JniRuntime.JObject)
+pub fn Buffer::array(Self) -> @JavaLang.Object?
+pub fn Buffer::array_offset(Self) -> Int32
+pub fn Buffer::as_buffer(Self) -> Self
+pub fn Buffer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Buffer::as_object(Self) -> @JavaLang.Object
+pub fn Buffer::capacity(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] Buffer::cast(T) -> Self?
+pub fn Buffer::clear(Self) -> Self?
+pub fn Buffer::duplicate(Self) -> Self? raise @JniRuntime.JniError
+pub fn Buffer::duplicate_available() -> Bool
+pub fn Buffer::equal(Self, Self) -> Bool
+pub fn Buffer::flip(Self) -> Self?
+pub fn Buffer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Buffer::has_array(Self) -> Bool
+pub fn Buffer::has_remaining(Self) -> Bool
+pub fn Buffer::hash(Self) -> Int32
+pub fn Buffer::hash_combine(Self, Hasher) -> Unit
+pub fn Buffer::is_direct(Self) -> Bool
+pub fn Buffer::is_read_only(Self) -> Bool
+pub fn Buffer::limit(Self) -> Int32
+pub fn Buffer::limit_int(Self, Int32) -> Self?
+pub fn Buffer::mark(Self) -> Self?
+pub fn Buffer::not_equal(Self, Self) -> Bool
+pub fn Buffer::output(Self, &Logger) -> Unit
+pub fn Buffer::position(Self) -> Int32
+pub fn Buffer::position_int(Self, Int32) -> Self?
+pub fn Buffer::remaining(Self) -> Int32
+pub fn Buffer::reset(Self) -> Self?
+pub fn Buffer::rewind(Self) -> Self?
+pub fn Buffer::slice(Self) -> Self? raise @JniRuntime.JniError
+pub fn Buffer::slice_available() -> Bool
+pub fn Buffer::slice_int_int(Self, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn Buffer::slice_int_int_available() -> Bool
+pub fn Buffer::static_class_name() -> Bytes?
+pub fn Buffer::tap(Self, (Self) -> Unit) -> Self
+pub fn Buffer::to_repr(Self) -> @debug.Repr
+pub fn Buffer::to_string(Self) -> String
+pub impl Eq for Buffer
+pub impl Hash for Buffer
+pub impl Show for Buffer
+pub impl @debug.Debug for Buffer
+pub impl @JavaLang.IsObject for Buffer
+pub impl IsBuffer for Buffer
+pub impl @JniRuntime.JavaObject for Buffer
+
+pub struct BufferOverflowException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] BufferOverflowException::add_suppressed(Self, T) -> Unit
+pub fn BufferOverflowException::as_buffer_overflow_exception(Self) -> Self
+pub fn BufferOverflowException::as_exception(Self) -> @JavaLang.Exception
+pub fn BufferOverflowException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BufferOverflowException::as_object(Self) -> @JavaLang.Object
+pub fn BufferOverflowException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn BufferOverflowException::as_serializable(Self) -> @JniRuntime.JObject
+pub fn BufferOverflowException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] BufferOverflowException::cast(T) -> Self?
+pub fn BufferOverflowException::cause(Self) -> @JavaLang.Throwable?
+pub fn BufferOverflowException::equal(Self, Self) -> Bool
+pub fn BufferOverflowException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn BufferOverflowException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BufferOverflowException::hash(Self) -> Int32
+pub fn BufferOverflowException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] BufferOverflowException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn BufferOverflowException::localized_message(Self) -> String?
+pub fn BufferOverflowException::message(Self) -> String?
+pub fn BufferOverflowException::new() -> Self
+pub fn BufferOverflowException::not_equal(Self, Self) -> Bool
+pub fn BufferOverflowException::output(Self, &Logger) -> Unit
+pub fn BufferOverflowException::print_stack_trace(Self) -> Unit
+pub fn BufferOverflowException::print_stack_trace_print_stream(Self, @JniRuntime.JObject) -> Unit
+pub fn BufferOverflowException::print_stack_trace_print_writer(Self, @JniRuntime.JObject) -> Unit
+pub fn BufferOverflowException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn BufferOverflowException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn BufferOverflowException::static_class_name() -> Bytes?
+pub fn BufferOverflowException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn BufferOverflowException::tap(Self, (Self) -> Unit) -> Self
+pub fn BufferOverflowException::to_repr(Self) -> @debug.Repr
+pub fn BufferOverflowException::to_string(Self) -> String
+pub fn BufferOverflowException::to_string_(Self) -> String
+pub impl Eq for BufferOverflowException
+pub impl Hash for BufferOverflowException
+pub impl Show for BufferOverflowException
+pub impl @debug.Debug for BufferOverflowException
+pub impl @JavaLang.IsException for BufferOverflowException
+pub impl @JavaLang.IsObject for BufferOverflowException
+pub impl @JavaLang.IsRuntimeException for BufferOverflowException
+pub impl @JavaLang.IsThrowable for BufferOverflowException
+pub impl IsBufferOverflowException for BufferOverflowException
+pub impl @JniRuntime.JavaObject for BufferOverflowException
+
+pub struct BufferUnderflowException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] BufferUnderflowException::add_suppressed(Self, T) -> Unit
+pub fn BufferUnderflowException::as_buffer_underflow_exception(Self) -> Self
+pub fn BufferUnderflowException::as_exception(Self) -> @JavaLang.Exception
+pub fn BufferUnderflowException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BufferUnderflowException::as_object(Self) -> @JavaLang.Object
+pub fn BufferUnderflowException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn BufferUnderflowException::as_serializable(Self) -> @JniRuntime.JObject
+pub fn BufferUnderflowException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] BufferUnderflowException::cast(T) -> Self?
+pub fn BufferUnderflowException::cause(Self) -> @JavaLang.Throwable?
+pub fn BufferUnderflowException::equal(Self, Self) -> Bool
+pub fn BufferUnderflowException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn BufferUnderflowException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BufferUnderflowException::hash(Self) -> Int32
+pub fn BufferUnderflowException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] BufferUnderflowException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn BufferUnderflowException::localized_message(Self) -> String?
+pub fn BufferUnderflowException::message(Self) -> String?
+pub fn BufferUnderflowException::new() -> Self
+pub fn BufferUnderflowException::not_equal(Self, Self) -> Bool
+pub fn BufferUnderflowException::output(Self, &Logger) -> Unit
+pub fn BufferUnderflowException::print_stack_trace(Self) -> Unit
+pub fn BufferUnderflowException::print_stack_trace_print_stream(Self, @JniRuntime.JObject) -> Unit
+pub fn BufferUnderflowException::print_stack_trace_print_writer(Self, @JniRuntime.JObject) -> Unit
+pub fn BufferUnderflowException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn BufferUnderflowException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn BufferUnderflowException::static_class_name() -> Bytes?
+pub fn BufferUnderflowException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn BufferUnderflowException::tap(Self, (Self) -> Unit) -> Self
+pub fn BufferUnderflowException::to_repr(Self) -> @debug.Repr
+pub fn BufferUnderflowException::to_string(Self) -> String
+pub fn BufferUnderflowException::to_string_(Self) -> String
+pub impl Eq for BufferUnderflowException
+pub impl Hash for BufferUnderflowException
+pub impl Show for BufferUnderflowException
+pub impl @debug.Debug for BufferUnderflowException
+pub impl @JavaLang.IsException for BufferUnderflowException
+pub impl @JavaLang.IsObject for BufferUnderflowException
+pub impl @JavaLang.IsRuntimeException for BufferUnderflowException
+pub impl @JavaLang.IsThrowable for BufferUnderflowException
+pub impl IsBufferUnderflowException for BufferUnderflowException
+pub impl @JniRuntime.JavaObject for BufferUnderflowException
+
+pub struct ByteBuffer(@JniRuntime.JObject)
+pub fn ByteBuffer::aligned_slice(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn ByteBuffer::aligned_slice_available() -> Bool
+pub fn ByteBuffer::alignment_offset(Self, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn ByteBuffer::alignment_offset_available() -> Bool
+pub fn ByteBuffer::allocate(Int32) -> Self
+pub fn ByteBuffer::allocate_direct(Int32) -> Self
+pub fn ByteBuffer::array(Self) -> @JniRuntime.JByteArray
+pub fn ByteBuffer::array_offset(Self) -> Int32
+pub fn ByteBuffer::as_buffer(Self) -> Buffer
+pub fn ByteBuffer::as_byte_buffer(Self) -> Self
+pub fn ByteBuffer::as_char_buffer(Self) -> CharBuffer
+pub fn ByteBuffer::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn ByteBuffer::as_double_buffer(Self) -> DoubleBuffer
+pub fn ByteBuffer::as_float_buffer(Self) -> FloatBuffer
+pub fn ByteBuffer::as_int_buffer(Self) -> IntBuffer
+pub fn ByteBuffer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ByteBuffer::as_long_buffer(Self) -> LongBuffer
+pub fn ByteBuffer::as_object(Self) -> @JavaLang.Object
+pub fn ByteBuffer::as_read_only_buffer(Self) -> Self
+pub fn ByteBuffer::as_short_buffer(Self) -> ShortBuffer
+pub fn ByteBuffer::capacity(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] ByteBuffer::cast(T) -> Self?
+pub fn ByteBuffer::char(Self) -> UInt16
+pub fn ByteBuffer::clear(Self) -> Buffer
+pub fn ByteBuffer::compact(Self) -> Self
+pub fn[T : IsByteBuffer] ByteBuffer::compare_to(Self, T) -> Int32
+pub fn ByteBuffer::double(Self) -> Double
+pub fn ByteBuffer::duplicate(Self) -> Self
+pub fn ByteBuffer::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] ByteBuffer::equals(Self, T?) -> Bool
+pub fn ByteBuffer::flip(Self) -> Buffer
+pub fn ByteBuffer::float(Self) -> Float
+pub fn ByteBuffer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ByteBuffer::get(Self) -> Byte
+pub fn ByteBuffer::get_array_byte(Self, @JniRuntime.JByteArray) -> Self
+pub fn ByteBuffer::get_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Self
+pub fn ByteBuffer::get_char(Self, Int32) -> UInt16
+pub fn ByteBuffer::get_double(Self, Int32) -> Double
+pub fn ByteBuffer::get_float(Self, Int32) -> Float
+pub fn ByteBuffer::get_int(Self, Int32) -> Byte
+pub fn ByteBuffer::get_int_array_byte(Self, Int32, @JniRuntime.JByteArray) -> Self raise @JniRuntime.JniError
+pub fn ByteBuffer::get_int_array_byte_available() -> Bool
+pub fn ByteBuffer::get_int_array_byte_int_int(Self, Int32, @JniRuntime.JByteArray, Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn ByteBuffer::get_int_array_byte_int_int_available() -> Bool
+pub fn ByteBuffer::get_int_int(Self, Int32) -> Int32
+pub fn ByteBuffer::get_long(Self, Int32) -> Int64
+pub fn ByteBuffer::get_short(Self, Int32) -> Int16
+pub fn ByteBuffer::has_array(Self) -> Bool
+pub fn ByteBuffer::has_remaining(Self) -> Bool
+pub fn ByteBuffer::hash(Self) -> Int32
+pub fn ByteBuffer::hash_code(Self) -> Int32
+pub fn ByteBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn ByteBuffer::int(Self) -> Int32
+pub fn ByteBuffer::is_direct(Self) -> Bool
+pub fn ByteBuffer::is_read_only(Self) -> Bool
+pub fn ByteBuffer::limit(Self) -> Int32
+pub fn ByteBuffer::limit_int(Self, Int32) -> Buffer
+pub fn ByteBuffer::long(Self) -> Int64
+pub fn ByteBuffer::mark(Self) -> Buffer
+pub fn[T : IsByteBuffer] ByteBuffer::mismatch(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn ByteBuffer::mismatch_available() -> Bool
+pub fn ByteBuffer::not_equal(Self, Self) -> Bool
+pub fn ByteBuffer::order(Self) -> ByteOrder
+pub fn[T : IsByteOrder] ByteBuffer::order_byte_order(Self, T) -> Self
+pub fn ByteBuffer::output(Self, &Logger) -> Unit
+pub fn ByteBuffer::position(Self) -> Int32
+pub fn ByteBuffer::position_int(Self, Int32) -> Buffer
+pub fn[T : IsByteBuffer] ByteBuffer::put(Self, T) -> Self
+pub fn ByteBuffer::put_array_byte(Self, @JniRuntime.JByteArray) -> Self
+pub fn ByteBuffer::put_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> Self
+pub fn ByteBuffer::put_byte(Self, Byte) -> Self
+pub fn ByteBuffer::put_char(Self, UInt16) -> Self
+pub fn ByteBuffer::put_char_int_char(Self, Int32, UInt16) -> Self
+pub fn ByteBuffer::put_double(Self, Double) -> Self
+pub fn ByteBuffer::put_double_int_double(Self, Int32, Double) -> Self
+pub fn ByteBuffer::put_float(Self, Float) -> Self
+pub fn ByteBuffer::put_float_int_float(Self, Int32, Float) -> Self
+pub fn ByteBuffer::put_int(Self, Int32) -> Self
+pub fn ByteBuffer::put_int_array_byte(Self, Int32, @JniRuntime.JByteArray) -> Self raise @JniRuntime.JniError
+pub fn ByteBuffer::put_int_array_byte_available() -> Bool
+pub fn ByteBuffer::put_int_array_byte_int_int(Self, Int32, @JniRuntime.JByteArray, Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn ByteBuffer::put_int_array_byte_int_int_available() -> Bool
+pub fn ByteBuffer::put_int_byte(Self, Int32, Byte) -> Self
+pub fn[T : IsByteBuffer] ByteBuffer::put_int_byte_buffer_int_int(Self, Int32, T, Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn ByteBuffer::put_int_byte_buffer_int_int_available() -> Bool
+pub fn ByteBuffer::put_int_int(Self, Int32, Int32) -> Self
+pub fn ByteBuffer::put_long(Self, Int64) -> Self
+pub fn ByteBuffer::put_long_int_long(Self, Int32, Int64) -> Self
+pub fn ByteBuffer::put_short(Self, Int16) -> Self
+pub fn ByteBuffer::put_short_int_short(Self, Int32, Int16) -> Self
+pub fn ByteBuffer::remaining(Self) -> Int32
+pub fn ByteBuffer::reset(Self) -> Buffer
+pub fn ByteBuffer::rewind(Self) -> Buffer
+pub fn ByteBuffer::short(Self) -> Int16
+pub fn ByteBuffer::slice(Self) -> Self
+pub fn ByteBuffer::slice_int_int(Self, Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn ByteBuffer::slice_int_int_available() -> Bool
+pub fn ByteBuffer::static_class_name() -> Bytes?
+pub fn ByteBuffer::tap(Self, (Self) -> Unit) -> Self
+pub fn ByteBuffer::to_repr(Self) -> @debug.Repr
+pub fn ByteBuffer::to_string(Self) -> String
+pub fn ByteBuffer::to_string_(Self) -> String
+pub fn ByteBuffer::wrap(@JniRuntime.JByteArray) -> Self
+pub fn ByteBuffer::wrap_int_int(@JniRuntime.JByteArray, Int32, Int32) -> Self
+pub impl Eq for ByteBuffer
+pub impl Hash for ByteBuffer
+pub impl Show for ByteBuffer
+pub impl @debug.Debug for ByteBuffer
+pub impl @JavaLang.IsComparable for ByteBuffer
+pub impl @JavaLang.IsObject for ByteBuffer
+pub impl IsBuffer for ByteBuffer
+pub impl IsByteBuffer for ByteBuffer
+pub impl @JniRuntime.JavaObject for ByteBuffer
+
+pub struct ByteOrder(@JniRuntime.JObject)
+pub fn ByteOrder::as_byte_order(Self) -> Self
+pub fn ByteOrder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ByteOrder::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ByteOrder::cast(T) -> Self?
+pub fn ByteOrder::equal(Self, Self) -> Bool
+pub fn ByteOrder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ByteOrder::get_big_endian() -> Self?
+pub fn ByteOrder::get_little_endian() -> Self?
+pub fn ByteOrder::hash(Self) -> Int32
+pub fn ByteOrder::hash_combine(Self, Hasher) -> Unit
+pub fn ByteOrder::native_order() -> Self?
+pub fn ByteOrder::not_equal(Self, Self) -> Bool
+pub fn ByteOrder::output(Self, &Logger) -> Unit
+pub fn ByteOrder::static_class_name() -> Bytes?
+pub fn ByteOrder::tap(Self, (Self) -> Unit) -> Self
+pub fn ByteOrder::to_repr(Self) -> @debug.Repr
+pub fn ByteOrder::to_string(Self) -> String
+pub fn ByteOrder::to_string_(Self) -> String?
+pub impl Eq for ByteOrder
+pub impl Hash for ByteOrder
+pub impl Show for ByteOrder
+pub impl @debug.Debug for ByteOrder
+pub impl @JavaLang.IsObject for ByteOrder
+pub impl IsByteOrder for ByteOrder
+pub impl @JniRuntime.JavaObject for ByteOrder
+
+pub struct CharBuffer(@JniRuntime.JObject)
+pub fn CharBuffer::allocate(Int32) -> Self?
+pub fn[T : @JavaLang.ToCharSequence] CharBuffer::append(Self, T) -> Self?
+pub fn CharBuffer::append_char(Self, UInt16) -> Self?
+pub fn[T : @JavaLang.ToCharSequence] CharBuffer::append_int_int(Self, T, Int32, Int32) -> Self?
+pub fn CharBuffer::array(Self) -> @JniRuntime.JCharArray?
+pub fn CharBuffer::array_offset(Self) -> Int32
+pub fn CharBuffer::as_appendable(Self) -> @JavaLang.Appendable
+pub fn CharBuffer::as_buffer(Self) -> Buffer
+pub fn CharBuffer::as_char_buffer(Self) -> Self
+pub fn CharBuffer::as_char_sequence(Self) -> @JavaLang.CharSequence
+pub fn CharBuffer::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn CharBuffer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CharBuffer::as_object(Self) -> @JavaLang.Object
+pub fn CharBuffer::as_read_only_buffer(Self) -> Self?
+pub fn CharBuffer::as_readable(Self) -> @JavaLang.Readable
+pub fn CharBuffer::capacity(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] CharBuffer::cast(T) -> Self?
+pub fn CharBuffer::char_at(Self, Int32) -> UInt16
+pub fn CharBuffer::chars(Self) -> @JavaUtilStream.IntStream?
+pub fn CharBuffer::clear(Self) -> Buffer?
+pub fn CharBuffer::code_points(Self) -> @JavaUtilStream.IntStream
+pub fn CharBuffer::compact(Self) -> Self?
+pub fn[T : IsCharBuffer] CharBuffer::compare_to(Self, T) -> Int32
+pub fn CharBuffer::duplicate(Self) -> Self?
+pub fn CharBuffer::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] CharBuffer::equals(Self, T) -> Bool
+pub fn CharBuffer::flip(Self) -> Buffer?
+pub fn CharBuffer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CharBuffer::get(Self) -> UInt16
+pub fn CharBuffer::get_array_char(Self, @JniRuntime.JCharArray) -> Self?
+pub fn CharBuffer::get_array_char_int_int(Self, @JniRuntime.JCharArray, Int32, Int32) -> Self?
+pub fn CharBuffer::get_int(Self, Int32) -> UInt16
+pub fn CharBuffer::get_int_array_char(Self, Int32, @JniRuntime.JCharArray) -> Self? raise @JniRuntime.JniError
+pub fn CharBuffer::get_int_array_char_available() -> Bool
+pub fn CharBuffer::get_int_array_char_int_int(Self, Int32, @JniRuntime.JCharArray, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn CharBuffer::get_int_array_char_int_int_available() -> Bool
+pub fn CharBuffer::has_array(Self) -> Bool
+pub fn CharBuffer::has_remaining(Self) -> Bool
+pub fn CharBuffer::hash(Self) -> Int32
+pub fn CharBuffer::hash_code(Self) -> Int32
+pub fn CharBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn CharBuffer::is_direct(Self) -> Bool
+pub fn CharBuffer::is_empty(Self) -> Bool raise @JniRuntime.JniError
+pub fn CharBuffer::is_empty_available() -> Bool
+pub fn CharBuffer::is_read_only(Self) -> Bool
+pub fn CharBuffer::length(Self) -> Int32
+pub fn CharBuffer::limit(Self) -> Int32
+pub fn CharBuffer::limit_int(Self, Int32) -> Buffer?
+pub fn CharBuffer::mark(Self) -> Buffer?
+pub fn[T : IsCharBuffer] CharBuffer::mismatch(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn CharBuffer::mismatch_available() -> Bool
+pub fn CharBuffer::not_equal(Self, Self) -> Bool
+pub fn CharBuffer::order(Self) -> ByteOrder?
+pub fn CharBuffer::output(Self, &Logger) -> Unit
+pub fn CharBuffer::position(Self) -> Int32
+pub fn CharBuffer::position_int(Self, Int32) -> Buffer?
+pub fn CharBuffer::put(Self, String) -> Self?
+pub fn CharBuffer::put_array_char(Self, @JniRuntime.JCharArray) -> Self?
+pub fn CharBuffer::put_array_char_int_int(Self, @JniRuntime.JCharArray, Int32, Int32) -> Self?
+pub fn CharBuffer::put_char(Self, UInt16) -> Self?
+pub fn[T : IsCharBuffer] CharBuffer::put_char_buffer(Self, T) -> Self?
+pub fn CharBuffer::put_int_array_char(Self, Int32, @JniRuntime.JCharArray) -> Self? raise @JniRuntime.JniError
+pub fn CharBuffer::put_int_array_char_available() -> Bool
+pub fn CharBuffer::put_int_array_char_int_int(Self, Int32, @JniRuntime.JCharArray, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn CharBuffer::put_int_array_char_int_int_available() -> Bool
+pub fn CharBuffer::put_int_char(Self, Int32, UInt16) -> Self?
+pub fn[T : IsCharBuffer] CharBuffer::put_int_char_buffer_int_int(Self, Int32, T, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn CharBuffer::put_int_char_buffer_int_int_available() -> Bool
+pub fn CharBuffer::put_int_int(Self, String, Int32, Int32) -> Self?
+pub fn[T : IsCharBuffer] CharBuffer::read(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn CharBuffer::remaining(Self) -> Int32
+pub fn CharBuffer::reset(Self) -> Buffer?
+pub fn CharBuffer::rewind(Self) -> Buffer?
+pub fn CharBuffer::slice(Self) -> Self?
+pub fn CharBuffer::slice_int_int(Self, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn CharBuffer::slice_int_int_available() -> Bool
+pub fn CharBuffer::static_class_name() -> Bytes?
+pub fn CharBuffer::sub_sequence(Self, Int32, Int32) -> Self?
+pub fn CharBuffer::tap(Self, (Self) -> Unit) -> Self
+pub fn CharBuffer::to_repr(Self) -> @debug.Repr
+pub fn CharBuffer::to_string(Self) -> String
+pub fn CharBuffer::to_string_(Self) -> String?
+pub fn[T : @JavaLang.ToCharSequence] CharBuffer::wrap(T) -> Self?
+pub fn CharBuffer::wrap_array_char(@JniRuntime.JCharArray) -> Self?
+pub fn CharBuffer::wrap_array_char_int_int(@JniRuntime.JCharArray, Int32, Int32) -> Self?
+pub fn[T : @JavaLang.ToCharSequence] CharBuffer::wrap_int_int(T, Int32, Int32) -> Self?
+pub impl Eq for CharBuffer
+pub impl Hash for CharBuffer
+pub impl Show for CharBuffer
+pub impl @debug.Debug for CharBuffer
+pub impl @JavaLang.IsAppendable for CharBuffer
+pub impl @JavaLang.IsCharSequence for CharBuffer
+pub impl @JavaLang.IsComparable for CharBuffer
+pub impl @JavaLang.IsObject for CharBuffer
+pub impl @JavaLang.IsReadable for CharBuffer
+pub impl IsBuffer for CharBuffer
+pub impl IsCharBuffer for CharBuffer
+pub impl @JniRuntime.JavaObject for CharBuffer
+
+pub struct DoubleBuffer(@JniRuntime.JObject)
+pub fn DoubleBuffer::allocate(Int32) -> Self?
+pub fn DoubleBuffer::array(Self) -> @JniRuntime.JDoubleArray?
+pub fn DoubleBuffer::array_offset(Self) -> Int32
+pub fn DoubleBuffer::as_buffer(Self) -> Buffer
+pub fn DoubleBuffer::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn DoubleBuffer::as_double_buffer(Self) -> Self
+pub fn DoubleBuffer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DoubleBuffer::as_object(Self) -> @JavaLang.Object
+pub fn DoubleBuffer::as_read_only_buffer(Self) -> Self?
+pub fn DoubleBuffer::capacity(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] DoubleBuffer::cast(T) -> Self?
+pub fn DoubleBuffer::clear(Self) -> Buffer?
+pub fn DoubleBuffer::compact(Self) -> Self?
+pub fn[T : IsDoubleBuffer] DoubleBuffer::compare_to(Self, T) -> Int32
+pub fn DoubleBuffer::duplicate(Self) -> Self?
+pub fn DoubleBuffer::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] DoubleBuffer::equals(Self, T) -> Bool
+pub fn DoubleBuffer::flip(Self) -> Buffer?
+pub fn DoubleBuffer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DoubleBuffer::get(Self) -> Double
+pub fn DoubleBuffer::get_array_double(Self, @JniRuntime.JDoubleArray) -> Self?
+pub fn DoubleBuffer::get_array_double_int_int(Self, @JniRuntime.JDoubleArray, Int32, Int32) -> Self?
+pub fn DoubleBuffer::get_int(Self, Int32) -> Double
+pub fn DoubleBuffer::get_int_array_double(Self, Int32, @JniRuntime.JDoubleArray) -> Self? raise @JniRuntime.JniError
+pub fn DoubleBuffer::get_int_array_double_available() -> Bool
+pub fn DoubleBuffer::get_int_array_double_int_int(Self, Int32, @JniRuntime.JDoubleArray, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn DoubleBuffer::get_int_array_double_int_int_available() -> Bool
+pub fn DoubleBuffer::has_array(Self) -> Bool
+pub fn DoubleBuffer::has_remaining(Self) -> Bool
+pub fn DoubleBuffer::hash(Self) -> Int32
+pub fn DoubleBuffer::hash_code(Self) -> Int32
+pub fn DoubleBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn DoubleBuffer::is_direct(Self) -> Bool
+pub fn DoubleBuffer::is_read_only(Self) -> Bool
+pub fn DoubleBuffer::limit(Self) -> Int32
+pub fn DoubleBuffer::limit_int(Self, Int32) -> Buffer?
+pub fn DoubleBuffer::mark(Self) -> Buffer?
+pub fn[T : IsDoubleBuffer] DoubleBuffer::mismatch(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn DoubleBuffer::mismatch_available() -> Bool
+pub fn DoubleBuffer::not_equal(Self, Self) -> Bool
+pub fn DoubleBuffer::order(Self) -> ByteOrder?
+pub fn DoubleBuffer::output(Self, &Logger) -> Unit
+pub fn DoubleBuffer::position(Self) -> Int32
+pub fn DoubleBuffer::position_int(Self, Int32) -> Buffer?
+pub fn[T : IsDoubleBuffer] DoubleBuffer::put(Self, T) -> Self?
+pub fn DoubleBuffer::put_array_double(Self, @JniRuntime.JDoubleArray) -> Self?
+pub fn DoubleBuffer::put_array_double_int_int(Self, @JniRuntime.JDoubleArray, Int32, Int32) -> Self?
+pub fn DoubleBuffer::put_double(Self, Double) -> Self?
+pub fn DoubleBuffer::put_int_array_double(Self, Int32, @JniRuntime.JDoubleArray) -> Self? raise @JniRuntime.JniError
+pub fn DoubleBuffer::put_int_array_double_available() -> Bool
+pub fn DoubleBuffer::put_int_array_double_int_int(Self, Int32, @JniRuntime.JDoubleArray, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn DoubleBuffer::put_int_array_double_int_int_available() -> Bool
+pub fn DoubleBuffer::put_int_double(Self, Int32, Double) -> Self?
+pub fn[T : IsDoubleBuffer] DoubleBuffer::put_int_double_buffer_int_int(Self, Int32, T, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn DoubleBuffer::put_int_double_buffer_int_int_available() -> Bool
+pub fn DoubleBuffer::remaining(Self) -> Int32
+pub fn DoubleBuffer::reset(Self) -> Buffer?
+pub fn DoubleBuffer::rewind(Self) -> Buffer?
+pub fn DoubleBuffer::slice(Self) -> Self?
+pub fn DoubleBuffer::slice_int_int(Self, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn DoubleBuffer::slice_int_int_available() -> Bool
+pub fn DoubleBuffer::static_class_name() -> Bytes?
+pub fn DoubleBuffer::tap(Self, (Self) -> Unit) -> Self
+pub fn DoubleBuffer::to_repr(Self) -> @debug.Repr
+pub fn DoubleBuffer::to_string(Self) -> String
+pub fn DoubleBuffer::to_string_(Self) -> String?
+pub fn DoubleBuffer::wrap(@JniRuntime.JDoubleArray) -> Self?
+pub fn DoubleBuffer::wrap_int_int(@JniRuntime.JDoubleArray, Int32, Int32) -> Self?
+pub impl Eq for DoubleBuffer
+pub impl Hash for DoubleBuffer
+pub impl Show for DoubleBuffer
+pub impl @debug.Debug for DoubleBuffer
+pub impl @JavaLang.IsComparable for DoubleBuffer
+pub impl @JavaLang.IsObject for DoubleBuffer
+pub impl IsBuffer for DoubleBuffer
+pub impl IsDoubleBuffer for DoubleBuffer
+pub impl @JniRuntime.JavaObject for DoubleBuffer
+
+pub struct FloatBuffer(@JniRuntime.JObject)
+pub fn FloatBuffer::allocate(Int32) -> Self?
+pub fn FloatBuffer::array(Self) -> @JniRuntime.JFloatArray?
+pub fn FloatBuffer::array_offset(Self) -> Int32
+pub fn FloatBuffer::as_buffer(Self) -> Buffer
+pub fn FloatBuffer::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn FloatBuffer::as_float_buffer(Self) -> Self
+pub fn FloatBuffer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FloatBuffer::as_object(Self) -> @JavaLang.Object
+pub fn FloatBuffer::as_read_only_buffer(Self) -> Self?
+pub fn FloatBuffer::capacity(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] FloatBuffer::cast(T) -> Self?
+pub fn FloatBuffer::clear(Self) -> Buffer?
+pub fn FloatBuffer::compact(Self) -> Self?
+pub fn[T : IsFloatBuffer] FloatBuffer::compare_to(Self, T) -> Int32
+pub fn FloatBuffer::duplicate(Self) -> Self?
+pub fn FloatBuffer::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] FloatBuffer::equals(Self, T) -> Bool
+pub fn FloatBuffer::flip(Self) -> Buffer?
+pub fn FloatBuffer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FloatBuffer::get(Self) -> Float
+pub fn FloatBuffer::get_array_float(Self, @JniRuntime.JFloatArray) -> Self?
+pub fn FloatBuffer::get_array_float_int_int(Self, @JniRuntime.JFloatArray, Int32, Int32) -> Self?
+pub fn FloatBuffer::get_int(Self, Int32) -> Float
+pub fn FloatBuffer::get_int_array_float(Self, Int32, @JniRuntime.JFloatArray) -> Self? raise @JniRuntime.JniError
+pub fn FloatBuffer::get_int_array_float_available() -> Bool
+pub fn FloatBuffer::get_int_array_float_int_int(Self, Int32, @JniRuntime.JFloatArray, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn FloatBuffer::get_int_array_float_int_int_available() -> Bool
+pub fn FloatBuffer::has_array(Self) -> Bool
+pub fn FloatBuffer::has_remaining(Self) -> Bool
+pub fn FloatBuffer::hash(Self) -> Int32
+pub fn FloatBuffer::hash_code(Self) -> Int32
+pub fn FloatBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn FloatBuffer::is_direct(Self) -> Bool
+pub fn FloatBuffer::is_read_only(Self) -> Bool
+pub fn FloatBuffer::limit(Self) -> Int32
+pub fn FloatBuffer::limit_int(Self, Int32) -> Buffer?
+pub fn FloatBuffer::mark(Self) -> Buffer?
+pub fn[T : IsFloatBuffer] FloatBuffer::mismatch(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn FloatBuffer::mismatch_available() -> Bool
+pub fn FloatBuffer::not_equal(Self, Self) -> Bool
+pub fn FloatBuffer::order(Self) -> ByteOrder?
+pub fn FloatBuffer::output(Self, &Logger) -> Unit
+pub fn FloatBuffer::position(Self) -> Int32
+pub fn FloatBuffer::position_int(Self, Int32) -> Buffer?
+pub fn[T : IsFloatBuffer] FloatBuffer::put(Self, T) -> Self?
+pub fn FloatBuffer::put_array_float(Self, @JniRuntime.JFloatArray) -> Self?
+pub fn FloatBuffer::put_array_float_int_int(Self, @JniRuntime.JFloatArray, Int32, Int32) -> Self?
+pub fn FloatBuffer::put_float(Self, Float) -> Self?
+pub fn FloatBuffer::put_int_array_float(Self, Int32, @JniRuntime.JFloatArray) -> Self? raise @JniRuntime.JniError
+pub fn FloatBuffer::put_int_array_float_available() -> Bool
+pub fn FloatBuffer::put_int_array_float_int_int(Self, Int32, @JniRuntime.JFloatArray, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn FloatBuffer::put_int_array_float_int_int_available() -> Bool
+pub fn FloatBuffer::put_int_float(Self, Int32, Float) -> Self?
+pub fn[T : IsFloatBuffer] FloatBuffer::put_int_float_buffer_int_int(Self, Int32, T, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn FloatBuffer::put_int_float_buffer_int_int_available() -> Bool
+pub fn FloatBuffer::remaining(Self) -> Int32
+pub fn FloatBuffer::reset(Self) -> Buffer?
+pub fn FloatBuffer::rewind(Self) -> Buffer?
+pub fn FloatBuffer::slice(Self) -> Self?
+pub fn FloatBuffer::slice_int_int(Self, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn FloatBuffer::slice_int_int_available() -> Bool
+pub fn FloatBuffer::static_class_name() -> Bytes?
+pub fn FloatBuffer::tap(Self, (Self) -> Unit) -> Self
+pub fn FloatBuffer::to_repr(Self) -> @debug.Repr
+pub fn FloatBuffer::to_string(Self) -> String
+pub fn FloatBuffer::to_string_(Self) -> String?
+pub fn FloatBuffer::wrap(@JniRuntime.JFloatArray) -> Self?
+pub fn FloatBuffer::wrap_int_int(@JniRuntime.JFloatArray, Int32, Int32) -> Self?
+pub impl Eq for FloatBuffer
+pub impl Hash for FloatBuffer
+pub impl Show for FloatBuffer
+pub impl @debug.Debug for FloatBuffer
+pub impl @JavaLang.IsComparable for FloatBuffer
+pub impl @JavaLang.IsObject for FloatBuffer
+pub impl IsBuffer for FloatBuffer
+pub impl IsFloatBuffer for FloatBuffer
+pub impl @JniRuntime.JavaObject for FloatBuffer
+
+pub struct IntBuffer(@JniRuntime.JObject)
+pub fn IntBuffer::allocate(Int32) -> Self?
+pub fn IntBuffer::array(Self) -> @JniRuntime.JIntArray?
+pub fn IntBuffer::array_offset(Self) -> Int32
+pub fn IntBuffer::as_buffer(Self) -> Buffer
+pub fn IntBuffer::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn IntBuffer::as_int_buffer(Self) -> Self
+pub fn IntBuffer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IntBuffer::as_object(Self) -> @JavaLang.Object
+pub fn IntBuffer::as_read_only_buffer(Self) -> Self?
+pub fn IntBuffer::capacity(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] IntBuffer::cast(T) -> Self?
+pub fn IntBuffer::clear(Self) -> Buffer?
+pub fn IntBuffer::compact(Self) -> Self?
+pub fn[T : IsIntBuffer] IntBuffer::compare_to(Self, T) -> Int32
+pub fn IntBuffer::duplicate(Self) -> Self?
+pub fn IntBuffer::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] IntBuffer::equals(Self, T) -> Bool
+pub fn IntBuffer::flip(Self) -> Buffer?
+pub fn IntBuffer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IntBuffer::get(Self) -> Int32
+pub fn IntBuffer::get_array_int(Self, @JniRuntime.JIntArray) -> Self?
+pub fn IntBuffer::get_array_int_int_int(Self, @JniRuntime.JIntArray, Int32, Int32) -> Self?
+pub fn IntBuffer::get_int(Self, Int32) -> Int32
+pub fn IntBuffer::get_int_array_int(Self, Int32, @JniRuntime.JIntArray) -> Self? raise @JniRuntime.JniError
+pub fn IntBuffer::get_int_array_int_available() -> Bool
+pub fn IntBuffer::get_int_array_int_int_int(Self, Int32, @JniRuntime.JIntArray, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn IntBuffer::get_int_array_int_int_int_available() -> Bool
+pub fn IntBuffer::has_array(Self) -> Bool
+pub fn IntBuffer::has_remaining(Self) -> Bool
+pub fn IntBuffer::hash(Self) -> Int32
+pub fn IntBuffer::hash_code(Self) -> Int32
+pub fn IntBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn IntBuffer::is_direct(Self) -> Bool
+pub fn IntBuffer::is_read_only(Self) -> Bool
+pub fn IntBuffer::limit(Self) -> Int32
+pub fn IntBuffer::limit_int(Self, Int32) -> Buffer?
+pub fn IntBuffer::mark(Self) -> Buffer?
+pub fn[T : IsIntBuffer] IntBuffer::mismatch(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn IntBuffer::mismatch_available() -> Bool
+pub fn IntBuffer::not_equal(Self, Self) -> Bool
+pub fn IntBuffer::order(Self) -> ByteOrder?
+pub fn IntBuffer::output(Self, &Logger) -> Unit
+pub fn IntBuffer::position(Self) -> Int32
+pub fn IntBuffer::position_int(Self, Int32) -> Buffer?
+pub fn[T : IsIntBuffer] IntBuffer::put(Self, T) -> Self?
+pub fn IntBuffer::put_array_int(Self, @JniRuntime.JIntArray) -> Self?
+pub fn IntBuffer::put_array_int_int_int(Self, @JniRuntime.JIntArray, Int32, Int32) -> Self?
+pub fn IntBuffer::put_int(Self, Int32) -> Self?
+pub fn IntBuffer::put_int_array_int(Self, Int32, @JniRuntime.JIntArray) -> Self? raise @JniRuntime.JniError
+pub fn IntBuffer::put_int_array_int_available() -> Bool
+pub fn IntBuffer::put_int_array_int_int_int(Self, Int32, @JniRuntime.JIntArray, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn IntBuffer::put_int_array_int_int_int_available() -> Bool
+pub fn IntBuffer::put_int_int(Self, Int32, Int32) -> Self?
+pub fn[T : IsIntBuffer] IntBuffer::put_int_int_buffer_int_int(Self, Int32, T, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn IntBuffer::put_int_int_buffer_int_int_available() -> Bool
+pub fn IntBuffer::remaining(Self) -> Int32
+pub fn IntBuffer::reset(Self) -> Buffer?
+pub fn IntBuffer::rewind(Self) -> Buffer?
+pub fn IntBuffer::slice(Self) -> Self?
+pub fn IntBuffer::slice_int_int(Self, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn IntBuffer::slice_int_int_available() -> Bool
+pub fn IntBuffer::static_class_name() -> Bytes?
+pub fn IntBuffer::tap(Self, (Self) -> Unit) -> Self
+pub fn IntBuffer::to_repr(Self) -> @debug.Repr
+pub fn IntBuffer::to_string(Self) -> String
+pub fn IntBuffer::to_string_(Self) -> String?
+pub fn IntBuffer::wrap(@JniRuntime.JIntArray) -> Self?
+pub fn IntBuffer::wrap_int_int(@JniRuntime.JIntArray, Int32, Int32) -> Self?
+pub impl Eq for IntBuffer
+pub impl Hash for IntBuffer
+pub impl Show for IntBuffer
+pub impl @debug.Debug for IntBuffer
+pub impl @JavaLang.IsComparable for IntBuffer
+pub impl @JavaLang.IsObject for IntBuffer
+pub impl IsBuffer for IntBuffer
+pub impl IsIntBuffer for IntBuffer
+pub impl @JniRuntime.JavaObject for IntBuffer
+
+pub struct InvalidMarkException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] InvalidMarkException::add_suppressed(Self, T) -> Unit
+pub fn InvalidMarkException::as_exception(Self) -> @JavaLang.Exception
+pub fn InvalidMarkException::as_illegal_state_exception(Self) -> @JavaLang.IllegalStateException
+pub fn InvalidMarkException::as_invalid_mark_exception(Self) -> Self
+pub fn InvalidMarkException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InvalidMarkException::as_object(Self) -> @JavaLang.Object
+pub fn InvalidMarkException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn InvalidMarkException::as_serializable(Self) -> @JniRuntime.JObject
+pub fn InvalidMarkException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] InvalidMarkException::cast(T) -> Self?
+pub fn InvalidMarkException::cause(Self) -> @JavaLang.Throwable?
+pub fn InvalidMarkException::equal(Self, Self) -> Bool
+pub fn InvalidMarkException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn InvalidMarkException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InvalidMarkException::hash(Self) -> Int32
+pub fn InvalidMarkException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] InvalidMarkException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn InvalidMarkException::localized_message(Self) -> String?
+pub fn InvalidMarkException::message(Self) -> String?
+pub fn InvalidMarkException::new() -> Self
+pub fn InvalidMarkException::not_equal(Self, Self) -> Bool
+pub fn InvalidMarkException::output(Self, &Logger) -> Unit
+pub fn InvalidMarkException::print_stack_trace(Self) -> Unit
+pub fn InvalidMarkException::print_stack_trace_print_stream(Self, @JniRuntime.JObject) -> Unit
+pub fn InvalidMarkException::print_stack_trace_print_writer(Self, @JniRuntime.JObject) -> Unit
+pub fn InvalidMarkException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn InvalidMarkException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn InvalidMarkException::static_class_name() -> Bytes?
+pub fn InvalidMarkException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn InvalidMarkException::tap(Self, (Self) -> Unit) -> Self
+pub fn InvalidMarkException::to_repr(Self) -> @debug.Repr
+pub fn InvalidMarkException::to_string(Self) -> String
+pub fn InvalidMarkException::to_string_(Self) -> String
+pub impl Eq for InvalidMarkException
+pub impl Hash for InvalidMarkException
+pub impl Show for InvalidMarkException
+pub impl @debug.Debug for InvalidMarkException
+pub impl @JavaLang.IsException for InvalidMarkException
+pub impl @JavaLang.IsIllegalStateException for InvalidMarkException
+pub impl @JavaLang.IsObject for InvalidMarkException
+pub impl @JavaLang.IsRuntimeException for InvalidMarkException
+pub impl @JavaLang.IsThrowable for InvalidMarkException
+pub impl IsInvalidMarkException for InvalidMarkException
+pub impl @JniRuntime.JavaObject for InvalidMarkException
+
+pub struct LongBuffer(@JniRuntime.JObject)
+pub fn LongBuffer::allocate(Int32) -> Self?
+pub fn LongBuffer::array(Self) -> @JniRuntime.JLongArray?
+pub fn LongBuffer::array_offset(Self) -> Int32
+pub fn LongBuffer::as_buffer(Self) -> Buffer
+pub fn LongBuffer::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn LongBuffer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LongBuffer::as_long_buffer(Self) -> Self
+pub fn LongBuffer::as_object(Self) -> @JavaLang.Object
+pub fn LongBuffer::as_read_only_buffer(Self) -> Self?
+pub fn LongBuffer::capacity(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] LongBuffer::cast(T) -> Self?
+pub fn LongBuffer::clear(Self) -> Buffer?
+pub fn LongBuffer::compact(Self) -> Self?
+pub fn[T : IsLongBuffer] LongBuffer::compare_to(Self, T) -> Int32
+pub fn LongBuffer::duplicate(Self) -> Self?
+pub fn LongBuffer::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] LongBuffer::equals(Self, T) -> Bool
+pub fn LongBuffer::flip(Self) -> Buffer?
+pub fn LongBuffer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LongBuffer::get(Self) -> Int64
+pub fn LongBuffer::get_array_long(Self, @JniRuntime.JLongArray) -> Self?
+pub fn LongBuffer::get_array_long_int_int(Self, @JniRuntime.JLongArray, Int32, Int32) -> Self?
+pub fn LongBuffer::get_int(Self, Int32) -> Int64
+pub fn LongBuffer::get_int_array_long(Self, Int32, @JniRuntime.JLongArray) -> Self? raise @JniRuntime.JniError
+pub fn LongBuffer::get_int_array_long_available() -> Bool
+pub fn LongBuffer::get_int_array_long_int_int(Self, Int32, @JniRuntime.JLongArray, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn LongBuffer::get_int_array_long_int_int_available() -> Bool
+pub fn LongBuffer::has_array(Self) -> Bool
+pub fn LongBuffer::has_remaining(Self) -> Bool
+pub fn LongBuffer::hash(Self) -> Int32
+pub fn LongBuffer::hash_code(Self) -> Int32
+pub fn LongBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn LongBuffer::is_direct(Self) -> Bool
+pub fn LongBuffer::is_read_only(Self) -> Bool
+pub fn LongBuffer::limit(Self) -> Int32
+pub fn LongBuffer::limit_int(Self, Int32) -> Buffer?
+pub fn LongBuffer::mark(Self) -> Buffer?
+pub fn[T : IsLongBuffer] LongBuffer::mismatch(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn LongBuffer::mismatch_available() -> Bool
+pub fn LongBuffer::not_equal(Self, Self) -> Bool
+pub fn LongBuffer::order(Self) -> ByteOrder?
+pub fn LongBuffer::output(Self, &Logger) -> Unit
+pub fn LongBuffer::position(Self) -> Int32
+pub fn LongBuffer::position_int(Self, Int32) -> Buffer?
+pub fn[T : IsLongBuffer] LongBuffer::put(Self, T) -> Self?
+pub fn LongBuffer::put_array_long(Self, @JniRuntime.JLongArray) -> Self?
+pub fn LongBuffer::put_array_long_int_int(Self, @JniRuntime.JLongArray, Int32, Int32) -> Self?
+pub fn LongBuffer::put_int_array_long(Self, Int32, @JniRuntime.JLongArray) -> Self? raise @JniRuntime.JniError
+pub fn LongBuffer::put_int_array_long_available() -> Bool
+pub fn LongBuffer::put_int_array_long_int_int(Self, Int32, @JniRuntime.JLongArray, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn LongBuffer::put_int_array_long_int_int_available() -> Bool
+pub fn LongBuffer::put_int_long(Self, Int32, Int64) -> Self?
+pub fn[T : IsLongBuffer] LongBuffer::put_int_long_buffer_int_int(Self, Int32, T, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn LongBuffer::put_int_long_buffer_int_int_available() -> Bool
+pub fn LongBuffer::put_long(Self, Int64) -> Self?
+pub fn LongBuffer::remaining(Self) -> Int32
+pub fn LongBuffer::reset(Self) -> Buffer?
+pub fn LongBuffer::rewind(Self) -> Buffer?
+pub fn LongBuffer::slice(Self) -> Self?
+pub fn LongBuffer::slice_int_int(Self, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn LongBuffer::slice_int_int_available() -> Bool
+pub fn LongBuffer::static_class_name() -> Bytes?
+pub fn LongBuffer::tap(Self, (Self) -> Unit) -> Self
+pub fn LongBuffer::to_repr(Self) -> @debug.Repr
+pub fn LongBuffer::to_string(Self) -> String
+pub fn LongBuffer::to_string_(Self) -> String?
+pub fn LongBuffer::wrap(@JniRuntime.JLongArray) -> Self?
+pub fn LongBuffer::wrap_int_int(@JniRuntime.JLongArray, Int32, Int32) -> Self?
+pub impl Eq for LongBuffer
+pub impl Hash for LongBuffer
+pub impl Show for LongBuffer
+pub impl @debug.Debug for LongBuffer
+pub impl @JavaLang.IsComparable for LongBuffer
+pub impl @JavaLang.IsObject for LongBuffer
+pub impl IsBuffer for LongBuffer
+pub impl IsLongBuffer for LongBuffer
+pub impl @JniRuntime.JavaObject for LongBuffer
+
+pub struct MappedByteBuffer(@JniRuntime.JObject)
+pub fn MappedByteBuffer::aligned_slice(Self, Int32) -> ByteBuffer raise @JniRuntime.JniError
+pub fn MappedByteBuffer::alignment_offset(Self, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn MappedByteBuffer::array(Self) -> @JniRuntime.JByteArray
+pub fn MappedByteBuffer::array_offset(Self) -> Int32
+pub fn MappedByteBuffer::as_buffer(Self) -> Buffer
+pub fn MappedByteBuffer::as_byte_buffer(Self) -> ByteBuffer
+pub fn MappedByteBuffer::as_char_buffer(Self) -> CharBuffer
+pub fn MappedByteBuffer::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn MappedByteBuffer::as_double_buffer(Self) -> DoubleBuffer
+pub fn MappedByteBuffer::as_float_buffer(Self) -> FloatBuffer
+pub fn MappedByteBuffer::as_int_buffer(Self) -> IntBuffer
+pub fn MappedByteBuffer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MappedByteBuffer::as_long_buffer(Self) -> LongBuffer
+pub fn MappedByteBuffer::as_mapped_byte_buffer(Self) -> Self
+pub fn MappedByteBuffer::as_object(Self) -> @JavaLang.Object
+pub fn MappedByteBuffer::as_read_only_buffer(Self) -> ByteBuffer
+pub fn MappedByteBuffer::as_short_buffer(Self) -> ShortBuffer
+pub fn MappedByteBuffer::capacity(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] MappedByteBuffer::cast(T) -> Self?
+pub fn MappedByteBuffer::char(Self) -> UInt16
+pub fn MappedByteBuffer::clear(Self) -> Buffer?
+pub fn MappedByteBuffer::compact(Self) -> ByteBuffer?
+pub fn[T : IsByteBuffer] MappedByteBuffer::compare_to(Self, T) -> Int32
+pub fn MappedByteBuffer::double(Self) -> Double
+pub fn MappedByteBuffer::duplicate(Self) -> ByteBuffer?
+pub fn MappedByteBuffer::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] MappedByteBuffer::equals(Self, T?) -> Bool
+pub fn MappedByteBuffer::flip(Self) -> Buffer?
+pub fn MappedByteBuffer::float(Self) -> Float
+pub fn MappedByteBuffer::force(Self) -> Self?
+pub fn MappedByteBuffer::force_int_int(Self, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn MappedByteBuffer::force_int_int_available() -> Bool
+pub fn MappedByteBuffer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MappedByteBuffer::get(Self) -> Byte
+pub fn MappedByteBuffer::get_array_byte(Self, @JniRuntime.JByteArray) -> ByteBuffer
+pub fn MappedByteBuffer::get_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> ByteBuffer
+pub fn MappedByteBuffer::get_char(Self, Int32) -> UInt16
+pub fn MappedByteBuffer::get_double(Self, Int32) -> Double
+pub fn MappedByteBuffer::get_float(Self, Int32) -> Float
+pub fn MappedByteBuffer::get_int(Self, Int32) -> Byte
+pub fn MappedByteBuffer::get_int_array_byte(Self, Int32, @JniRuntime.JByteArray) -> ByteBuffer raise @JniRuntime.JniError
+pub fn MappedByteBuffer::get_int_array_byte_int_int(Self, Int32, @JniRuntime.JByteArray, Int32, Int32) -> ByteBuffer raise @JniRuntime.JniError
+pub fn MappedByteBuffer::get_int_int(Self, Int32) -> Int32
+pub fn MappedByteBuffer::get_long(Self, Int32) -> Int64
+pub fn MappedByteBuffer::get_short(Self, Int32) -> Int16
+pub fn MappedByteBuffer::has_array(Self) -> Bool
+pub fn MappedByteBuffer::has_remaining(Self) -> Bool
+pub fn MappedByteBuffer::hash(Self) -> Int32
+pub fn MappedByteBuffer::hash_code(Self) -> Int32
+pub fn MappedByteBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn MappedByteBuffer::int(Self) -> Int32
+pub fn MappedByteBuffer::is_direct(Self) -> Bool
+pub fn MappedByteBuffer::is_loaded(Self) -> Bool
+pub fn MappedByteBuffer::is_read_only(Self) -> Bool
+pub fn MappedByteBuffer::limit(Self) -> Int32
+pub fn MappedByteBuffer::limit_int(Self, Int32) -> Buffer?
+pub fn MappedByteBuffer::load(Self) -> Self?
+pub fn MappedByteBuffer::long(Self) -> Int64
+pub fn MappedByteBuffer::mark(Self) -> Buffer?
+pub fn[T : IsByteBuffer] MappedByteBuffer::mismatch(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn MappedByteBuffer::not_equal(Self, Self) -> Bool
+pub fn MappedByteBuffer::order(Self) -> ByteOrder
+pub fn[T : IsByteOrder] MappedByteBuffer::order_byte_order(Self, T) -> ByteBuffer
+pub fn MappedByteBuffer::output(Self, &Logger) -> Unit
+pub fn MappedByteBuffer::position(Self) -> Int32
+pub fn MappedByteBuffer::position_int(Self, Int32) -> Buffer?
+pub fn[T : IsByteBuffer] MappedByteBuffer::put(Self, T) -> ByteBuffer
+pub fn MappedByteBuffer::put_array_byte(Self, @JniRuntime.JByteArray) -> ByteBuffer
+pub fn MappedByteBuffer::put_array_byte_int_int(Self, @JniRuntime.JByteArray, Int32, Int32) -> ByteBuffer
+pub fn MappedByteBuffer::put_byte(Self, Byte) -> ByteBuffer
+pub fn MappedByteBuffer::put_char(Self, UInt16) -> ByteBuffer
+pub fn MappedByteBuffer::put_char_int_char(Self, Int32, UInt16) -> ByteBuffer
+pub fn MappedByteBuffer::put_double(Self, Double) -> ByteBuffer
+pub fn MappedByteBuffer::put_double_int_double(Self, Int32, Double) -> ByteBuffer
+pub fn MappedByteBuffer::put_float(Self, Float) -> ByteBuffer
+pub fn MappedByteBuffer::put_float_int_float(Self, Int32, Float) -> ByteBuffer
+pub fn MappedByteBuffer::put_int(Self, Int32) -> ByteBuffer
+pub fn MappedByteBuffer::put_int_array_byte(Self, Int32, @JniRuntime.JByteArray) -> ByteBuffer raise @JniRuntime.JniError
+pub fn MappedByteBuffer::put_int_array_byte_int_int(Self, Int32, @JniRuntime.JByteArray, Int32, Int32) -> ByteBuffer raise @JniRuntime.JniError
+pub fn MappedByteBuffer::put_int_byte(Self, Int32, Byte) -> ByteBuffer
+pub fn[T : IsByteBuffer] MappedByteBuffer::put_int_byte_buffer_int_int(Self, Int32, T, Int32, Int32) -> ByteBuffer raise @JniRuntime.JniError
+pub fn MappedByteBuffer::put_int_int(Self, Int32, Int32) -> ByteBuffer
+pub fn MappedByteBuffer::put_long(Self, Int64) -> ByteBuffer
+pub fn MappedByteBuffer::put_long_int_long(Self, Int32, Int64) -> ByteBuffer
+pub fn MappedByteBuffer::put_short(Self, Int16) -> ByteBuffer
+pub fn MappedByteBuffer::put_short_int_short(Self, Int32, Int16) -> ByteBuffer
+pub fn MappedByteBuffer::remaining(Self) -> Int32
+pub fn MappedByteBuffer::reset(Self) -> Buffer?
+pub fn MappedByteBuffer::rewind(Self) -> Buffer?
+pub fn MappedByteBuffer::short(Self) -> Int16
+pub fn MappedByteBuffer::slice(Self) -> ByteBuffer?
+pub fn MappedByteBuffer::slice_int_int(Self, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn MappedByteBuffer::slice_int_int_available() -> Bool
+pub fn MappedByteBuffer::static_class_name() -> Bytes?
+pub fn MappedByteBuffer::tap(Self, (Self) -> Unit) -> Self
+pub fn MappedByteBuffer::to_repr(Self) -> @debug.Repr
+pub fn MappedByteBuffer::to_string(Self) -> String
+pub fn MappedByteBuffer::to_string_(Self) -> String
+pub impl Eq for MappedByteBuffer
+pub impl Hash for MappedByteBuffer
+pub impl Show for MappedByteBuffer
+pub impl @debug.Debug for MappedByteBuffer
+pub impl @JavaLang.IsComparable for MappedByteBuffer
+pub impl @JavaLang.IsObject for MappedByteBuffer
+pub impl IsBuffer for MappedByteBuffer
+pub impl IsByteBuffer for MappedByteBuffer
+pub impl IsMappedByteBuffer for MappedByteBuffer
+pub impl @JniRuntime.JavaObject for MappedByteBuffer
+
+pub struct ReadOnlyBufferException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] ReadOnlyBufferException::add_suppressed(Self, T) -> Unit
+pub fn ReadOnlyBufferException::as_exception(Self) -> @JavaLang.Exception
+pub fn ReadOnlyBufferException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ReadOnlyBufferException::as_object(Self) -> @JavaLang.Object
+pub fn ReadOnlyBufferException::as_read_only_buffer_exception(Self) -> Self
+pub fn ReadOnlyBufferException::as_runtime_exception(Self) -> @JavaLang.RuntimeException
+pub fn ReadOnlyBufferException::as_serializable(Self) -> @JniRuntime.JObject
+pub fn ReadOnlyBufferException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn ReadOnlyBufferException::as_unsupported_operation_exception(Self) -> @JavaLang.UnsupportedOperationException
+pub fn[T : @JniRuntime.JavaObject] ReadOnlyBufferException::cast(T) -> Self?
+pub fn ReadOnlyBufferException::cause(Self) -> @JavaLang.Throwable?
+pub fn ReadOnlyBufferException::equal(Self, Self) -> Bool
+pub fn ReadOnlyBufferException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn ReadOnlyBufferException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ReadOnlyBufferException::hash(Self) -> Int32
+pub fn ReadOnlyBufferException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] ReadOnlyBufferException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn ReadOnlyBufferException::localized_message(Self) -> String?
+pub fn ReadOnlyBufferException::message(Self) -> String?
+pub fn ReadOnlyBufferException::new() -> Self
+pub fn ReadOnlyBufferException::not_equal(Self, Self) -> Bool
+pub fn ReadOnlyBufferException::output(Self, &Logger) -> Unit
+pub fn ReadOnlyBufferException::print_stack_trace(Self) -> Unit
+pub fn ReadOnlyBufferException::print_stack_trace_print_stream(Self, @JniRuntime.JObject) -> Unit
+pub fn ReadOnlyBufferException::print_stack_trace_print_writer(Self, @JniRuntime.JObject) -> Unit
+pub fn ReadOnlyBufferException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn ReadOnlyBufferException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn ReadOnlyBufferException::static_class_name() -> Bytes?
+pub fn ReadOnlyBufferException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn ReadOnlyBufferException::tap(Self, (Self) -> Unit) -> Self
+pub fn ReadOnlyBufferException::to_repr(Self) -> @debug.Repr
+pub fn ReadOnlyBufferException::to_string(Self) -> String
+pub fn ReadOnlyBufferException::to_string_(Self) -> String
+pub impl Eq for ReadOnlyBufferException
+pub impl Hash for ReadOnlyBufferException
+pub impl Show for ReadOnlyBufferException
+pub impl @debug.Debug for ReadOnlyBufferException
+pub impl @JavaLang.IsException for ReadOnlyBufferException
+pub impl @JavaLang.IsObject for ReadOnlyBufferException
+pub impl @JavaLang.IsRuntimeException for ReadOnlyBufferException
+pub impl @JavaLang.IsThrowable for ReadOnlyBufferException
+pub impl @JavaLang.IsUnsupportedOperationException for ReadOnlyBufferException
+pub impl IsReadOnlyBufferException for ReadOnlyBufferException
+pub impl @JniRuntime.JavaObject for ReadOnlyBufferException
+
+pub struct ShortBuffer(@JniRuntime.JObject)
+pub fn ShortBuffer::allocate(Int32) -> Self?
+pub fn ShortBuffer::array(Self) -> @JniRuntime.JShortArray?
+pub fn ShortBuffer::array_offset(Self) -> Int32
+pub fn ShortBuffer::as_buffer(Self) -> Buffer
+pub fn ShortBuffer::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn ShortBuffer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ShortBuffer::as_object(Self) -> @JavaLang.Object
+pub fn ShortBuffer::as_read_only_buffer(Self) -> Self?
+pub fn ShortBuffer::as_short_buffer(Self) -> Self
+pub fn ShortBuffer::capacity(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] ShortBuffer::cast(T) -> Self?
+pub fn ShortBuffer::clear(Self) -> Buffer?
+pub fn ShortBuffer::compact(Self) -> Self?
+pub fn[T : IsShortBuffer] ShortBuffer::compare_to(Self, T) -> Int32
+pub fn ShortBuffer::duplicate(Self) -> Self?
+pub fn ShortBuffer::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] ShortBuffer::equals(Self, T) -> Bool
+pub fn ShortBuffer::flip(Self) -> Buffer?
+pub fn ShortBuffer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ShortBuffer::get(Self) -> Int16
+pub fn ShortBuffer::get_array_short(Self, @JniRuntime.JShortArray) -> Self?
+pub fn ShortBuffer::get_array_short_int_int(Self, @JniRuntime.JShortArray, Int32, Int32) -> Self?
+pub fn ShortBuffer::get_int(Self, Int32) -> Int16
+pub fn ShortBuffer::get_int_array_short(Self, Int32, @JniRuntime.JShortArray) -> Self? raise @JniRuntime.JniError
+pub fn ShortBuffer::get_int_array_short_available() -> Bool
+pub fn ShortBuffer::get_int_array_short_int_int(Self, Int32, @JniRuntime.JShortArray, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn ShortBuffer::get_int_array_short_int_int_available() -> Bool
+pub fn ShortBuffer::has_array(Self) -> Bool
+pub fn ShortBuffer::has_remaining(Self) -> Bool
+pub fn ShortBuffer::hash(Self) -> Int32
+pub fn ShortBuffer::hash_code(Self) -> Int32
+pub fn ShortBuffer::hash_combine(Self, Hasher) -> Unit
+pub fn ShortBuffer::is_direct(Self) -> Bool
+pub fn ShortBuffer::is_read_only(Self) -> Bool
+pub fn ShortBuffer::limit(Self) -> Int32
+pub fn ShortBuffer::limit_int(Self, Int32) -> Buffer?
+pub fn ShortBuffer::mark(Self) -> Buffer?
+pub fn[T : IsShortBuffer] ShortBuffer::mismatch(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn ShortBuffer::mismatch_available() -> Bool
+pub fn ShortBuffer::not_equal(Self, Self) -> Bool
+pub fn ShortBuffer::order(Self) -> ByteOrder?
+pub fn ShortBuffer::output(Self, &Logger) -> Unit
+pub fn ShortBuffer::position(Self) -> Int32
+pub fn ShortBuffer::position_int(Self, Int32) -> Buffer?
+pub fn[T : IsShortBuffer] ShortBuffer::put(Self, T) -> Self?
+pub fn ShortBuffer::put_array_short(Self, @JniRuntime.JShortArray) -> Self?
+pub fn ShortBuffer::put_array_short_int_int(Self, @JniRuntime.JShortArray, Int32, Int32) -> Self?
+pub fn ShortBuffer::put_int_array_short(Self, Int32, @JniRuntime.JShortArray) -> Self? raise @JniRuntime.JniError
+pub fn ShortBuffer::put_int_array_short_available() -> Bool
+pub fn ShortBuffer::put_int_array_short_int_int(Self, Int32, @JniRuntime.JShortArray, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn ShortBuffer::put_int_array_short_int_int_available() -> Bool
+pub fn ShortBuffer::put_int_short(Self, Int32, Int16) -> Self?
+pub fn[T : IsShortBuffer] ShortBuffer::put_int_short_buffer_int_int(Self, Int32, T, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn ShortBuffer::put_int_short_buffer_int_int_available() -> Bool
+pub fn ShortBuffer::put_short(Self, Int16) -> Self?
+pub fn ShortBuffer::remaining(Self) -> Int32
+pub fn ShortBuffer::reset(Self) -> Buffer?
+pub fn ShortBuffer::rewind(Self) -> Buffer?
+pub fn ShortBuffer::slice(Self) -> Self?
+pub fn ShortBuffer::slice_int_int(Self, Int32, Int32) -> Self? raise @JniRuntime.JniError
+pub fn ShortBuffer::slice_int_int_available() -> Bool
+pub fn ShortBuffer::static_class_name() -> Bytes?
+pub fn ShortBuffer::tap(Self, (Self) -> Unit) -> Self
+pub fn ShortBuffer::to_repr(Self) -> @debug.Repr
+pub fn ShortBuffer::to_string(Self) -> String
+pub fn ShortBuffer::to_string_(Self) -> String?
+pub fn ShortBuffer::wrap(@JniRuntime.JShortArray) -> Self?
+pub fn ShortBuffer::wrap_int_int(@JniRuntime.JShortArray, Int32, Int32) -> Self?
+pub impl Eq for ShortBuffer
+pub impl Hash for ShortBuffer
+pub impl Show for ShortBuffer
+pub impl @debug.Debug for ShortBuffer
+pub impl @JavaLang.IsComparable for ShortBuffer
+pub impl @JavaLang.IsObject for ShortBuffer
+pub impl IsBuffer for ShortBuffer
+pub impl IsShortBuffer for ShortBuffer
+pub impl @JniRuntime.JavaObject for ShortBuffer
+
+// Type aliases
+
+// Traits
+pub(open) trait IsBuffer {
+  fn as_buffer(Self) -> Buffer
+}
+
+pub(open) trait IsBufferOverflowException {
+  fn as_buffer_overflow_exception(Self) -> BufferOverflowException
+}
+
+pub(open) trait IsBufferUnderflowException {
+  fn as_buffer_underflow_exception(Self) -> BufferUnderflowException
+}
+
+pub(open) trait IsByteBuffer {
+  fn as_byte_buffer(Self) -> ByteBuffer
+}
+
+pub(open) trait IsByteOrder {
+  fn as_byte_order(Self) -> ByteOrder
+}
+
+pub(open) trait IsCharBuffer {
+  fn as_char_buffer(Self) -> CharBuffer
+}
+
+pub(open) trait IsDoubleBuffer {
+  fn as_double_buffer(Self) -> DoubleBuffer
+}
+
+pub(open) trait IsFloatBuffer {
+  fn as_float_buffer(Self) -> FloatBuffer
+}
+
+pub(open) trait IsIntBuffer {
+  fn as_int_buffer(Self) -> IntBuffer
+}
+
+pub(open) trait IsInvalidMarkException {
+  fn as_invalid_mark_exception(Self) -> InvalidMarkException
+}
+
+pub(open) trait IsLongBuffer {
+  fn as_long_buffer(Self) -> LongBuffer
+}
+
+pub(open) trait IsMappedByteBuffer {
+  fn as_mapped_byte_buffer(Self) -> MappedByteBuffer
+}
+
+pub(open) trait IsReadOnlyBufferException {
+  fn as_read_only_buffer_exception(Self) -> ReadOnlyBufferException
+}
+
+pub(open) trait IsShortBuffer {
+  fn as_short_buffer(Self) -> ShortBuffer
+}

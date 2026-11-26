@@ -1,0 +1,1126 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxSwiperefreshlayoutWidget"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidCredentials",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/AndroidView",
+  "opraying/jni/AndroidViewAccessibility",
+  "opraying/jni/AndroidViewAutofill",
+  "opraying/jni/AndroidViewContentcapture",
+  "opraying/jni/AndroidViewDisplayhash",
+  "opraying/jni/AndroidViewTranslation",
+  "opraying/jni/AndroidWindow",
+  "opraying/jni/AndroidxCoreView",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaLangAnnotation",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JniRuntime",
+  "opraying/jni/OrgXmlpullV1",
+}
+
+// Values
+pub const CircularProgressDrawable_DEFAULT : Int32 = 1
+
+pub const CircularProgressDrawable_LARGE : Int32 = 0
+
+pub const SwipeRefreshLayout_DEFAULT : Int32 = 1
+
+pub const SwipeRefreshLayout_DEFAULT_SLINGSHOT_DISTANCE : Int32 = -1
+
+pub const SwipeRefreshLayout_LARGE : Int32 = 0
+
+// Errors
+
+// Types and methods
+pub struct CircularProgressDrawable(@JniRuntime.JObject)
+pub fn CircularProgressDrawable::alpha(Self) -> Int32
+pub fn[T : @AndroidContentRes.IsResources_Theme] CircularProgressDrawable::apply_theme(Self, T) -> Unit
+pub fn CircularProgressDrawable::arrow_enabled(Self) -> Bool
+pub fn CircularProgressDrawable::arrow_height(Self) -> Float
+pub fn CircularProgressDrawable::arrow_scale(Self) -> Float
+pub fn CircularProgressDrawable::arrow_width(Self) -> Float
+pub fn CircularProgressDrawable::as_animatable(Self) -> @AndroidGraphicsDrawable.Animatable
+pub fn CircularProgressDrawable::as_circular_progress_drawable(Self) -> Self
+pub fn CircularProgressDrawable::as_drawable(Self) -> @AndroidGraphicsDrawable.Drawable
+pub fn CircularProgressDrawable::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CircularProgressDrawable::as_object(Self) -> @JavaLang.Object
+pub fn CircularProgressDrawable::background_color(Self) -> Int32
+pub fn CircularProgressDrawable::bounds(Self) -> @AndroidGraphics.Rect
+pub fn CircularProgressDrawable::callback(Self) -> @AndroidGraphicsDrawable.Drawable_Callback?
+pub fn CircularProgressDrawable::can_apply_theme(Self) -> Bool
+pub fn[T : @JniRuntime.JavaObject] CircularProgressDrawable::cast(T) -> Self?
+pub fn CircularProgressDrawable::center_radius(Self) -> Float
+pub fn CircularProgressDrawable::changing_configurations(Self) -> Int32
+pub fn CircularProgressDrawable::clear_color_filter(Self) -> Unit
+pub fn CircularProgressDrawable::color_filter(Self) -> @AndroidGraphics.ColorFilter?
+pub fn CircularProgressDrawable::color_scheme_colors(Self) -> @JniRuntime.JIntArray
+pub fn CircularProgressDrawable::constant_state(Self) -> @AndroidGraphicsDrawable.Drawable_ConstantState?
+pub fn CircularProgressDrawable::copy_bounds(Self) -> @AndroidGraphics.Rect
+pub fn[T : @AndroidGraphics.IsRect] CircularProgressDrawable::copy_bounds_rect(Self, T) -> Unit
+pub fn CircularProgressDrawable::current(Self) -> @AndroidGraphicsDrawable.Drawable
+pub fn CircularProgressDrawable::dirty_bounds(Self) -> @AndroidGraphics.Rect
+pub fn[T : @AndroidGraphics.IsCanvas] CircularProgressDrawable::draw(Self, T) -> Unit
+pub fn CircularProgressDrawable::end_trim(Self) -> Float
+pub fn CircularProgressDrawable::equal(Self, Self) -> Bool
+pub fn CircularProgressDrawable::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidGraphics.IsRect] CircularProgressDrawable::get_hotspot_bounds(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsOutline] CircularProgressDrawable::get_outline(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] CircularProgressDrawable::get_padding(Self, T) -> Bool
+pub fn CircularProgressDrawable::has_focus_state_specified(Self) -> Bool raise @JniRuntime.JniError
+pub fn CircularProgressDrawable::hash(Self) -> Int32
+pub fn CircularProgressDrawable::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @OrgXmlpullV1.IsXmlPullParser, T2 : @AndroidUtil.IsAttributeSet] CircularProgressDrawable::inflate(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @OrgXmlpullV1.IsXmlPullParser, T2 : @AndroidUtil.IsAttributeSet, T3 : @AndroidContentRes.IsResources_Theme] CircularProgressDrawable::inflate_theme(Self, T0, T1, T2, T3?) -> Unit raise @JniRuntime.JniError
+pub fn CircularProgressDrawable::intrinsic_height(Self) -> Int32
+pub fn CircularProgressDrawable::intrinsic_width(Self) -> Int32
+pub fn CircularProgressDrawable::invalidate_self(Self) -> Unit
+pub fn CircularProgressDrawable::is_auto_mirrored(Self) -> Bool
+pub fn CircularProgressDrawable::is_filter_bitmap(Self) -> Bool
+pub fn CircularProgressDrawable::is_projected(Self) -> Bool raise @JniRuntime.JniError
+pub fn CircularProgressDrawable::is_running(Self) -> Bool
+pub fn CircularProgressDrawable::is_stateful(Self) -> Bool
+pub fn CircularProgressDrawable::is_visible(Self) -> Bool
+pub fn CircularProgressDrawable::jump_to_current_state(Self) -> Unit
+pub fn CircularProgressDrawable::layout_direction(Self) -> Int32
+pub fn CircularProgressDrawable::level(Self) -> Int32
+pub fn CircularProgressDrawable::minimum_height(Self) -> Int32
+pub fn CircularProgressDrawable::minimum_width(Self) -> Int32
+pub fn CircularProgressDrawable::mutate(Self) -> @AndroidGraphicsDrawable.Drawable
+pub fn[T : @AndroidContent.IsContext] CircularProgressDrawable::new(T) -> Self
+pub fn CircularProgressDrawable::not_equal(Self, Self) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] CircularProgressDrawable::on_bounds_change(Self, T) -> Unit
+pub fn CircularProgressDrawable::on_layout_direction_changed(Self, Int32) -> Bool
+pub fn CircularProgressDrawable::on_level_change(Self, Int32) -> Bool
+pub fn CircularProgressDrawable::on_state_change(Self, @JniRuntime.JIntArray) -> Bool
+pub fn CircularProgressDrawable::opacity(Self) -> Int32
+pub fn CircularProgressDrawable::optical_insets(Self) -> @AndroidGraphics.Insets raise @JniRuntime.JniError
+pub fn CircularProgressDrawable::output(Self, &Logger) -> Unit
+pub fn CircularProgressDrawable::progress_rotation(Self) -> Float
+pub fn[T : @JavaLang.IsRunnable] CircularProgressDrawable::schedule_self(Self, T, Int64) -> Unit
+pub fn CircularProgressDrawable::set_alpha(Self, Int32) -> Unit
+pub fn CircularProgressDrawable::set_arrow_dimensions(Self, Float, Float) -> Unit
+pub fn CircularProgressDrawable::set_arrow_enabled(Self, Bool) -> Unit
+pub fn CircularProgressDrawable::set_arrow_scale(Self, Float) -> Unit
+pub fn CircularProgressDrawable::set_auto_mirrored(Self, Bool) -> Unit
+pub fn CircularProgressDrawable::set_background_color(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] CircularProgressDrawable::set_bounds(Self, T) -> Unit
+pub fn CircularProgressDrawable::set_bounds_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable_Callback] CircularProgressDrawable::set_callback(Self, T?) -> Unit
+pub fn CircularProgressDrawable::set_center_radius(Self, Float) -> Unit
+pub fn CircularProgressDrawable::set_changing_configurations(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsColorFilter] CircularProgressDrawable::set_color_filter_color_filter(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] CircularProgressDrawable::set_color_filter_int_mode(Self, Int32, T) -> Unit
+pub fn CircularProgressDrawable::set_color_scheme_colors(Self, @JniRuntime.JIntArray) -> Unit
+pub fn CircularProgressDrawable::set_dither(Self, Bool) -> Unit
+pub fn CircularProgressDrawable::set_filter_bitmap(Self, Bool) -> Unit
+pub fn CircularProgressDrawable::set_hotspot(Self, Float, Float) -> Unit
+pub fn CircularProgressDrawable::set_hotspot_bounds(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn CircularProgressDrawable::set_layout_direction(Self, Int32) -> Bool
+pub fn CircularProgressDrawable::set_level(Self, Int32) -> Bool
+pub fn CircularProgressDrawable::set_progress_rotation(Self, Float) -> Unit
+pub fn CircularProgressDrawable::set_start_end_trim(Self, Float, Float) -> Unit
+pub fn CircularProgressDrawable::set_state(Self, @JniRuntime.JIntArray) -> Bool
+pub fn[T : @AndroidGraphics.IsPaint_Cap] CircularProgressDrawable::set_stroke_cap(Self, T) -> Unit
+pub fn CircularProgressDrawable::set_stroke_width(Self, Float) -> Unit
+pub fn CircularProgressDrawable::set_style(Self, Int32) -> Unit
+pub fn CircularProgressDrawable::set_tint(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] CircularProgressDrawable::set_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] CircularProgressDrawable::set_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] CircularProgressDrawable::set_tint_mode(Self, T?) -> Unit
+pub fn CircularProgressDrawable::set_visible(Self, Bool, Bool) -> Bool
+pub fn CircularProgressDrawable::start(Self) -> Unit
+pub fn CircularProgressDrawable::start_trim(Self) -> Float
+pub fn CircularProgressDrawable::state(Self) -> @JniRuntime.JIntArray
+pub fn CircularProgressDrawable::static_class_name() -> Bytes?
+pub fn CircularProgressDrawable::stop(Self) -> Unit
+pub fn CircularProgressDrawable::stroke_cap(Self) -> @AndroidGraphics.Paint_Cap
+pub fn CircularProgressDrawable::stroke_width(Self) -> Float
+pub fn CircularProgressDrawable::tap(Self, (Self) -> Unit) -> Self
+pub fn CircularProgressDrawable::to_repr(Self) -> @debug.Repr
+pub fn CircularProgressDrawable::to_string(Self) -> String
+pub fn CircularProgressDrawable::transparent_region(Self) -> @AndroidGraphics.Region?
+pub fn[T : @JavaLang.IsRunnable] CircularProgressDrawable::unschedule_self(Self, T) -> Unit
+pub impl Eq for CircularProgressDrawable
+pub impl Hash for CircularProgressDrawable
+pub impl Show for CircularProgressDrawable
+pub impl @debug.Debug for CircularProgressDrawable
+pub impl @AndroidGraphicsDrawable.IsAnimatable for CircularProgressDrawable
+pub impl @AndroidGraphicsDrawable.IsDrawable for CircularProgressDrawable
+pub impl IsCircularProgressDrawable for CircularProgressDrawable
+pub impl @JavaLang.IsObject for CircularProgressDrawable
+pub impl @JniRuntime.JavaObject for CircularProgressDrawable
+
+pub struct CircularProgressDrawable_ProgressDrawableSize(@JniRuntime.JObject)
+pub fn CircularProgressDrawable_ProgressDrawableSize::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn CircularProgressDrawable_ProgressDrawableSize::as_circular_progress_drawable_progress_drawable_size(Self) -> Self
+pub fn CircularProgressDrawable_ProgressDrawableSize::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CircularProgressDrawable_ProgressDrawableSize::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CircularProgressDrawable_ProgressDrawableSize::cast(T) -> Self?
+pub fn CircularProgressDrawable_ProgressDrawableSize::equal(Self, Self) -> Bool
+pub fn CircularProgressDrawable_ProgressDrawableSize::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CircularProgressDrawable_ProgressDrawableSize::hash(Self) -> Int32
+pub fn CircularProgressDrawable_ProgressDrawableSize::hash_combine(Self, Hasher) -> Unit
+pub fn CircularProgressDrawable_ProgressDrawableSize::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn CircularProgressDrawable_ProgressDrawableSize::not_equal(Self, Self) -> Bool
+pub fn CircularProgressDrawable_ProgressDrawableSize::output(Self, &Logger) -> Unit
+pub fn CircularProgressDrawable_ProgressDrawableSize::static_class_name() -> Bytes?
+pub fn CircularProgressDrawable_ProgressDrawableSize::tap(Self, (Self) -> Unit) -> Self
+pub fn CircularProgressDrawable_ProgressDrawableSize::to_repr(Self) -> @debug.Repr
+pub fn CircularProgressDrawable_ProgressDrawableSize::to_string(Self) -> String
+pub impl Eq for CircularProgressDrawable_ProgressDrawableSize
+pub impl Hash for CircularProgressDrawable_ProgressDrawableSize
+pub impl Show for CircularProgressDrawable_ProgressDrawableSize
+pub impl @debug.Debug for CircularProgressDrawable_ProgressDrawableSize
+pub impl IsCircularProgressDrawable_ProgressDrawableSize for CircularProgressDrawable_ProgressDrawableSize
+pub impl @JavaLang.IsObject for CircularProgressDrawable_ProgressDrawableSize
+pub impl @JavaLangAnnotation.IsAnnotation for CircularProgressDrawable_ProgressDrawableSize
+pub impl @JniRuntime.JavaObject for CircularProgressDrawable_ProgressDrawableSize
+
+pub struct SwipeRefreshLayout(@JniRuntime.JObject)
+pub fn SwipeRefreshLayout::accessibility_class_name(Self) -> @JavaLang.CharSequence?
+pub fn SwipeRefreshLayout::accessibility_delegate(Self) -> @AndroidView.View_AccessibilityDelegate? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::accessibility_live_region(Self) -> Int32
+pub fn SwipeRefreshLayout::accessibility_pane_title(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::accessibility_traversal_after(Self) -> Int32
+pub fn SwipeRefreshLayout::accessibility_traversal_before(Self) -> Int32
+pub fn[T : @JavaUtil.IsArrayList] SwipeRefreshLayout::add_children_for_accessibility(Self, T) -> Unit
+pub fn[T : @JavaUtil.IsArrayList] SwipeRefreshLayout::add_focusables(Self, T, Int32) -> Unit
+pub fn[T : @JavaUtil.IsArrayList] SwipeRefreshLayout::add_focusables_int(Self, T, Int32, Int32) -> Unit
+pub fn[T : @JavaUtil.IsCollection] SwipeRefreshLayout::add_keyboard_navigation_clusters(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsView_OnAttachStateChangeListener] SwipeRefreshLayout::add_on_attach_state_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLayoutChangeListener] SwipeRefreshLayout::add_on_layout_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnUnhandledKeyEventListener] SwipeRefreshLayout::add_on_unhandled_key_event_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::add_states_from_children(Self) -> Bool
+pub fn[T : @JavaUtil.IsArrayList] SwipeRefreshLayout::add_touchables(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::add_view(Self, T) -> Unit
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] SwipeRefreshLayout::add_view_in_layout(Self, T0, Int32, T2) -> Bool
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] SwipeRefreshLayout::add_view_in_layout_bool(Self, T0, Int32, T2, Bool) -> Bool
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::add_view_int(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::add_view_int_int(Self, T, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] SwipeRefreshLayout::add_view_int_layout_params(Self, T0, Int32, T2) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] SwipeRefreshLayout::add_view_layout_params(Self, T0, T1) -> Unit
+pub fn SwipeRefreshLayout::allowed_handwriting_delegate_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::allowed_handwriting_delegator_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::alpha(Self) -> Float
+pub fn SwipeRefreshLayout::animate(Self) -> @AndroidView.ViewPropertyAnimator?
+pub fn SwipeRefreshLayout::animation_matrix(Self) -> @AndroidGraphics.Matrix? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.ToCharSequence] SwipeRefreshLayout::announce_for_accessibility(Self, T) -> Unit
+pub fn SwipeRefreshLayout::application_window_token(Self) -> @AndroidOs.IBinder?
+pub fn SwipeRefreshLayout::as_accessibility_event_source(Self) -> @AndroidViewAccessibility.AccessibilityEventSource
+pub fn SwipeRefreshLayout::as_drawable_callback(Self) -> @AndroidGraphicsDrawable.Drawable_Callback
+pub fn SwipeRefreshLayout::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SwipeRefreshLayout::as_key_event_callback(Self) -> @AndroidView.KeyEvent_Callback
+pub fn SwipeRefreshLayout::as_nested_scrolling_child(Self) -> @AndroidxCoreView.NestedScrollingChild
+pub fn SwipeRefreshLayout::as_nested_scrolling_child2(Self) -> @AndroidxCoreView.NestedScrollingChild2
+pub fn SwipeRefreshLayout::as_nested_scrolling_child3(Self) -> @AndroidxCoreView.NestedScrollingChild3
+pub fn SwipeRefreshLayout::as_nested_scrolling_parent(Self) -> @AndroidxCoreView.NestedScrollingParent
+pub fn SwipeRefreshLayout::as_nested_scrolling_parent2(Self) -> @AndroidxCoreView.NestedScrollingParent2
+pub fn SwipeRefreshLayout::as_nested_scrolling_parent3(Self) -> @AndroidxCoreView.NestedScrollingParent3
+pub fn SwipeRefreshLayout::as_object(Self) -> @JavaLang.Object
+pub fn SwipeRefreshLayout::as_swipe_refresh_layout(Self) -> Self
+pub fn SwipeRefreshLayout::as_view(Self) -> @AndroidView.View
+pub fn SwipeRefreshLayout::as_view_group(Self) -> @AndroidView.ViewGroup
+pub fn SwipeRefreshLayout::as_view_manager(Self) -> @AndroidView.ViewManager
+pub fn SwipeRefreshLayout::as_view_parent(Self) -> @AndroidView.ViewParent
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] SwipeRefreshLayout::attach_layout_animation_parameters(Self, T0, T1, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup_LayoutParams] SwipeRefreshLayout::attach_view_to_parent(Self, T0, Int32, T2) -> Unit
+pub fn SwipeRefreshLayout::attribute_source_resource_map(Self) -> @JavaUtil.Map[@JavaLang.Integer, @JavaLang.Integer] raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsSparseArray] SwipeRefreshLayout::autofill(Self, T) -> Unit
+pub fn[T : @AndroidViewAutofill.IsAutofillValue] SwipeRefreshLayout::autofill_autofill_value(Self, T) -> Unit
+pub fn SwipeRefreshLayout::autofill_hints(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SwipeRefreshLayout::autofill_id(Self) -> @AndroidViewAutofill.AutofillId?
+pub fn SwipeRefreshLayout::autofill_type(Self) -> Int32
+pub fn SwipeRefreshLayout::autofill_value(Self) -> @AndroidViewAutofill.AutofillValue?
+pub fn SwipeRefreshLayout::awaken_scroll_bars(Self) -> Bool
+pub fn SwipeRefreshLayout::awaken_scroll_bars_int(Self, Int32) -> Bool
+pub fn SwipeRefreshLayout::awaken_scroll_bars_int_bool(Self, Int32, Bool) -> Bool
+pub fn SwipeRefreshLayout::background(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn SwipeRefreshLayout::background_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::background_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn SwipeRefreshLayout::background_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn SwipeRefreshLayout::baseline(Self) -> Int32
+pub fn SwipeRefreshLayout::bottom(Self) -> Int32
+pub fn SwipeRefreshLayout::bottom_fading_edge_strength(Self) -> Float
+pub fn SwipeRefreshLayout::bottom_padding_offset(Self) -> Int32
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::bring_child_to_front(Self, T) -> Unit
+pub fn SwipeRefreshLayout::bring_to_front(Self) -> Unit
+pub fn SwipeRefreshLayout::build_drawing_cache(Self) -> Unit
+pub fn SwipeRefreshLayout::build_drawing_cache_bool(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::build_layer(Self) -> Unit
+pub fn SwipeRefreshLayout::call_on_click(Self) -> Bool
+pub fn SwipeRefreshLayout::camera_distance(Self) -> Float
+pub fn SwipeRefreshLayout::can_animate(Self) -> Bool
+pub fn SwipeRefreshLayout::can_child_scroll_up(Self) -> Bool
+pub fn SwipeRefreshLayout::can_resolve_layout_direction(Self) -> Bool
+pub fn SwipeRefreshLayout::can_resolve_text_alignment(Self) -> Bool
+pub fn SwipeRefreshLayout::can_resolve_text_direction(Self) -> Bool
+pub fn SwipeRefreshLayout::can_scroll_horizontally(Self, Int32) -> Bool
+pub fn SwipeRefreshLayout::can_scroll_vertically(Self, Int32) -> Bool
+pub fn SwipeRefreshLayout::cancel_drag_and_drop(Self) -> Unit
+pub fn SwipeRefreshLayout::cancel_long_press(Self) -> Unit
+pub fn SwipeRefreshLayout::cancel_pending_input_events(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] SwipeRefreshLayout::cast(T) -> Self?
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::check_input_connection_proxy(Self, T) -> Bool
+pub fn[T : @AndroidView.IsViewGroup_LayoutParams] SwipeRefreshLayout::check_layout_params(Self, T) -> Bool
+pub fn SwipeRefreshLayout::child_count(Self) -> Int32
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::child_drawable_state_changed(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::child_has_transient_state_changed(Self, T, Bool) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::cleanup_layout_state(Self, T) -> Unit
+pub fn SwipeRefreshLayout::clear_animation(Self) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::clear_child_focus(Self, T) -> Unit
+pub fn SwipeRefreshLayout::clear_disappearing_children(Self) -> Unit
+pub fn SwipeRefreshLayout::clear_focus(Self) -> Unit
+pub fn SwipeRefreshLayout::clear_pending_credential_request(Self) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::clear_view_translation_callback(Self) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::clip_bounds(Self) -> @AndroidGraphics.Rect?
+pub fn SwipeRefreshLayout::clip_children(Self) -> Bool
+pub fn SwipeRefreshLayout::clip_to_outline(Self) -> Bool
+pub fn SwipeRefreshLayout::clip_to_padding(Self) -> Bool
+pub fn SwipeRefreshLayout::compute_horizontal_scroll_extent(Self) -> Int32
+pub fn SwipeRefreshLayout::compute_horizontal_scroll_offset(Self) -> Int32
+pub fn SwipeRefreshLayout::compute_horizontal_scroll_range(Self) -> Int32
+pub fn SwipeRefreshLayout::compute_scroll(Self) -> Unit
+pub fn[T0 : @AndroidView.IsWindowInsets, T1 : @AndroidGraphics.IsRect] SwipeRefreshLayout::compute_system_window_insets(Self, T0, T1) -> @AndroidView.WindowInsets?
+pub fn SwipeRefreshLayout::compute_vertical_scroll_extent(Self) -> Int32
+pub fn SwipeRefreshLayout::compute_vertical_scroll_offset(Self) -> Int32
+pub fn SwipeRefreshLayout::compute_vertical_scroll_range(Self) -> Int32
+pub fn SwipeRefreshLayout::content_capture_session(Self) -> @AndroidViewContentcapture.ContentCaptureSession? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::content_description(Self) -> @JavaLang.CharSequence?
+pub fn SwipeRefreshLayout::content_sensitivity(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::context(Self) -> @AndroidContent.Context
+pub fn SwipeRefreshLayout::context_menu_info(Self) -> @AndroidView.ContextMenu_ContextMenuInfo?
+pub fn[T : @AndroidView.IsContextMenu] SwipeRefreshLayout::create_context_menu(Self, T) -> Unit
+pub fn SwipeRefreshLayout::debug(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::default_focus_highlight_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::descendant_focusability(Self) -> Int32
+pub fn SwipeRefreshLayout::destroy_drawing_cache(Self) -> Unit
+pub fn SwipeRefreshLayout::detach_all_views_from_parent(Self) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::detach_view_from_parent(Self, T) -> Unit
+pub fn SwipeRefreshLayout::detach_view_from_parent_int(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::detach_views_from_parent(Self, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsWindowInsets] SwipeRefreshLayout::dispatch_apply_window_insets(Self, T) -> @AndroidView.WindowInsets?
+pub fn[T : @AndroidView.IsMotionEvent] SwipeRefreshLayout::dispatch_captured_pointer_event(Self, T) -> Bool
+pub fn[T : @AndroidContentRes.IsConfiguration] SwipeRefreshLayout::dispatch_configuration_changed(Self, T) -> Unit
+pub fn[T0 : @JavaUtil.IsMap, T2 : @AndroidViewTranslation.IsTranslationCapability, T3 : @JavaUtil.IsList] SwipeRefreshLayout::dispatch_create_view_translation_request(Self, T0, @JniRuntime.JIntArray, T2?, T3) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::dispatch_display_hint(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsDragEvent] SwipeRefreshLayout::dispatch_drag_event(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsCanvas] SwipeRefreshLayout::dispatch_draw(Self, T) -> Unit
+pub fn SwipeRefreshLayout::dispatch_drawable_hotspot_changed(Self, Float, Float) -> Unit
+pub fn SwipeRefreshLayout::dispatch_finish_temporary_detach(Self) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] SwipeRefreshLayout::dispatch_freeze_self_only(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] SwipeRefreshLayout::dispatch_generic_focused_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] SwipeRefreshLayout::dispatch_generic_motion_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] SwipeRefreshLayout::dispatch_generic_pointer_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] SwipeRefreshLayout::dispatch_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] SwipeRefreshLayout::dispatch_key_event(Self, T?) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] SwipeRefreshLayout::dispatch_key_event_pre_ime(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] SwipeRefreshLayout::dispatch_key_shortcut_event(Self, T) -> Bool
+pub fn SwipeRefreshLayout::dispatch_nested_fling(Self, Float, Float, Bool) -> Bool
+pub fn SwipeRefreshLayout::dispatch_nested_pre_fling(Self, Float, Float) -> Bool
+pub fn[T : @AndroidOs.IsBundle] SwipeRefreshLayout::dispatch_nested_pre_perform_accessibility_action(Self, Int32, T?) -> Bool
+pub fn SwipeRefreshLayout::dispatch_nested_pre_scroll(Self, Int32, Int32, @JniRuntime.JIntArray?, @JniRuntime.JIntArray?) -> Bool
+pub fn SwipeRefreshLayout::dispatch_nested_pre_scroll_int(Self, Int32, Int32, @JniRuntime.JIntArray?, @JniRuntime.JIntArray?, Int32) -> Bool
+pub fn SwipeRefreshLayout::dispatch_nested_scroll(Self, Int32, Int32, Int32, Int32, @JniRuntime.JIntArray?) -> Bool
+pub fn SwipeRefreshLayout::dispatch_nested_scroll_int(Self, Int32, Int32, Int32, Int32, @JniRuntime.JIntArray?, Int32) -> Bool
+pub fn SwipeRefreshLayout::dispatch_nested_scroll_int_array_int(Self, Int32, Int32, Int32, Int32, @JniRuntime.JIntArray?, Int32, @JniRuntime.JIntArray) -> Unit
+pub fn SwipeRefreshLayout::dispatch_pointer_capture_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] SwipeRefreshLayout::dispatch_provide_autofill_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] SwipeRefreshLayout::dispatch_provide_structure(Self, T) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] SwipeRefreshLayout::dispatch_restore_instance_state(Self, T) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] SwipeRefreshLayout::dispatch_save_instance_state(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint, T2 : @JavaUtilFunction.IsConsumer] SwipeRefreshLayout::dispatch_scroll_capture_search(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::dispatch_set_activated(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::dispatch_set_pressed(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::dispatch_set_selected(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::dispatch_start_temporary_detach(Self) -> Unit
+pub fn SwipeRefreshLayout::dispatch_system_ui_visibility_changed(Self, Int32) -> Unit
+pub fn[T : @AndroidUtil.IsSparseArray] SwipeRefreshLayout::dispatch_thaw_self_only(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] SwipeRefreshLayout::dispatch_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] SwipeRefreshLayout::dispatch_trackball_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::dispatch_unhandled_move(Self, T, Int32) -> Bool
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::dispatch_visibility_changed(Self, T, Int32) -> Unit
+pub fn SwipeRefreshLayout::dispatch_window_focus_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsWindowInsetsAnimation] SwipeRefreshLayout::dispatch_window_insets_animation_end(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsWindowInsetsAnimation] SwipeRefreshLayout::dispatch_window_insets_animation_prepare(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsWindowInsets, T1 : @JavaUtil.IsList] SwipeRefreshLayout::dispatch_window_insets_animation_progress(Self, T0, T1) -> @AndroidView.WindowInsets raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsWindowInsetsAnimation, T1 : @AndroidView.IsWindowInsetsAnimation_Bounds] SwipeRefreshLayout::dispatch_window_insets_animation_start(Self, T0, T1) -> @AndroidView.WindowInsetsAnimation_Bounds raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::dispatch_window_system_ui_visiblity_changed(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::dispatch_window_visibility_changed(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::display(Self) -> @AndroidView.Display?
+pub fn[T : @AndroidGraphics.IsCanvas] SwipeRefreshLayout::draw(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidView.IsView] SwipeRefreshLayout::draw_child(Self, T0, T1, Int64) -> Bool
+pub fn SwipeRefreshLayout::drawable_hotspot_changed(Self, Float, Float) -> Unit
+pub fn SwipeRefreshLayout::drawable_state(Self) -> @JniRuntime.JIntArray?
+pub fn SwipeRefreshLayout::drawable_state_changed(Self) -> Unit
+pub fn SwipeRefreshLayout::drawing_cache(Self) -> @AndroidGraphics.Bitmap?
+pub fn SwipeRefreshLayout::drawing_cache_background_color(Self) -> Int32
+pub fn SwipeRefreshLayout::drawing_cache_quality(Self) -> Int32
+pub fn SwipeRefreshLayout::drawing_time(Self) -> Int64
+pub fn SwipeRefreshLayout::elevation(Self) -> Float
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::end_view_transition(Self, T) -> Unit
+pub fn SwipeRefreshLayout::equal(Self, Self) -> Bool
+pub fn SwipeRefreshLayout::explicit_style(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::filter_touches_when_obscured(Self) -> Bool
+pub fn SwipeRefreshLayout::find_focus(Self) -> @AndroidView.View?
+pub fn SwipeRefreshLayout::find_on_back_invoked_dispatcher(Self) -> @AndroidWindow.OnBackInvokedDispatcher? raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] SwipeRefreshLayout::find_on_back_invoked_dispatcher_for_child(Self, T0, T1) -> @AndroidWindow.OnBackInvokedDispatcher? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::find_view_by_id(Self, Int32) -> @AndroidView.View?
+pub fn[W : @JavaLang.IsObject] SwipeRefreshLayout::find_view_with_tag(Self, W) -> @AndroidView.View?
+pub fn[T0 : @JavaUtil.IsArrayList, T1 : @JavaLang.ToCharSequence] SwipeRefreshLayout::find_views_with_text(Self, T0, T1, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] SwipeRefreshLayout::fit_system_windows(Self, T) -> Bool
+pub fn SwipeRefreshLayout::fits_system_windows(Self) -> Bool
+pub fn SwipeRefreshLayout::focus_search(Self, Int32) -> @AndroidView.View?
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::focus_search_view_int(Self, T, Int32) -> @AndroidView.View?
+pub fn SwipeRefreshLayout::focusable(Self) -> Int32
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::focusable_view_available(Self, T) -> Unit
+pub fn SwipeRefreshLayout::focused_child(Self) -> @AndroidView.View?
+pub fn SwipeRefreshLayout::force_has_overlapping_rendering(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::force_layout(Self) -> Unit
+pub fn SwipeRefreshLayout::foreground(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn SwipeRefreshLayout::foreground_gravity(Self) -> Int32
+pub fn SwipeRefreshLayout::foreground_tint_blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::foreground_tint_list(Self) -> @AndroidContentRes.ColorStateList?
+pub fn SwipeRefreshLayout::foreground_tint_mode(Self) -> @AndroidGraphics.PorterDuff_Mode?
+pub fn SwipeRefreshLayout::frame_content_velocity(Self) -> Float raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidGraphics.IsRegion] SwipeRefreshLayout::gather_transparent_region(Self, T) -> Bool
+pub fn SwipeRefreshLayout::generate_default_layout_params(Self) -> @AndroidView.ViewGroup_LayoutParams?
+pub fn[T1 : @AndroidGraphics.IsRect, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidViewDisplayhash.IsDisplayHashResultCallback] SwipeRefreshLayout::generate_display_hash(Self, String, T1?, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsAttributeSet] SwipeRefreshLayout::generate_layout_params(Self, T) -> @AndroidView.ViewGroup_LayoutParams?
+pub fn[T : @AndroidView.IsViewGroup_LayoutParams] SwipeRefreshLayout::generate_layout_params_layout_params(Self, T) -> @AndroidView.ViewGroup_LayoutParams?
+pub fn SwipeRefreshLayout::get_attribute_resolution_stack(Self, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::get_child_at(Self, Int32) -> @AndroidView.View?
+pub fn SwipeRefreshLayout::get_child_drawing_order_int(Self, Int32, Int32) -> Int32
+pub fn SwipeRefreshLayout::get_child_drawing_order_ret_int(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect, T2 : @AndroidGraphics.IsPoint] SwipeRefreshLayout::get_child_visible_rect(Self, T0, T1, T2) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] SwipeRefreshLayout::get_clip_bounds(Self, T) -> Bool
+pub fn SwipeRefreshLayout::get_drawing_cache(Self, Bool) -> @AndroidGraphics.Bitmap?
+pub fn[T : @AndroidGraphics.IsRect] SwipeRefreshLayout::get_drawing_rect(Self, T) -> Unit
+pub fn SwipeRefreshLayout::get_focusables(Self, Int32) -> @JavaUtil.ArrayList[@AndroidView.View]?
+pub fn[T : @AndroidGraphics.IsRect] SwipeRefreshLayout::get_focused_rect(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] SwipeRefreshLayout::get_global_visible_rect(Self, T) -> Bool
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint] SwipeRefreshLayout::get_global_visible_rect_point(Self, T0, T1) -> Bool
+pub fn SwipeRefreshLayout::get_has_overlapping_rendering(Self) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] SwipeRefreshLayout::get_hit_rect(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] SwipeRefreshLayout::get_local_visible_rect(Self, T) -> Bool
+pub fn SwipeRefreshLayout::get_location_in_surface(Self, @JniRuntime.JIntArray) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::get_location_in_window(Self, @JniRuntime.JIntArray) -> Unit
+pub fn SwipeRefreshLayout::get_location_on_screen(Self, @JniRuntime.JIntArray) -> Unit
+pub fn SwipeRefreshLayout::get_m_from(Self) -> Int32
+pub fn SwipeRefreshLayout::get_m_original_offset_top(Self) -> Int32
+pub fn SwipeRefreshLayout::get_tag(Self, Int32) -> @JavaLang.Object?
+pub fn[T : @AndroidGraphics.IsRect] SwipeRefreshLayout::get_window_visible_display_frame(Self, T) -> Unit
+pub fn SwipeRefreshLayout::handler(Self) -> @AndroidOs.Handler?
+pub fn SwipeRefreshLayout::handwriting_bounds_offset_bottom(Self) -> Float raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::handwriting_bounds_offset_left(Self) -> Float raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::handwriting_bounds_offset_right(Self) -> Float raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::handwriting_bounds_offset_top(Self) -> Float raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::handwriting_delegate_flags(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::handwriting_delegator_callback(Self) -> @JavaLang.Runnable? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::has_explicit_focusable(Self) -> Bool
+pub fn SwipeRefreshLayout::has_focus(Self) -> Bool
+pub fn SwipeRefreshLayout::has_focusable(Self) -> Bool
+pub fn SwipeRefreshLayout::has_nested_scrolling_parent(Self) -> Bool
+pub fn SwipeRefreshLayout::has_nested_scrolling_parent_int(Self, Int32) -> Bool
+pub fn SwipeRefreshLayout::has_on_click_listeners(Self) -> Bool
+pub fn SwipeRefreshLayout::has_on_long_click_listeners(Self) -> Bool raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::has_overlapping_rendering(Self) -> Bool
+pub fn SwipeRefreshLayout::has_pointer_capture(Self) -> Bool
+pub fn SwipeRefreshLayout::has_transient_state(Self) -> Bool
+pub fn SwipeRefreshLayout::has_window_focus(Self) -> Bool
+pub fn SwipeRefreshLayout::hash(Self) -> Int32
+pub fn SwipeRefreshLayout::hash_combine(Self, Hasher) -> Unit
+pub fn SwipeRefreshLayout::height(Self) -> Int32
+pub fn SwipeRefreshLayout::horizontal_fading_edge_length(Self) -> Int32
+pub fn SwipeRefreshLayout::horizontal_scrollbar_height(Self) -> Int32
+pub fn SwipeRefreshLayout::horizontal_scrollbar_thumb_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::horizontal_scrollbar_track_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::id(Self) -> Int32
+pub fn SwipeRefreshLayout::important_for_accessibility(Self) -> Int32
+pub fn SwipeRefreshLayout::important_for_autofill(Self) -> Int32
+pub fn SwipeRefreshLayout::important_for_content_capture(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::index_of_child(Self, T) -> Int32
+pub fn SwipeRefreshLayout::invalidate(Self) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] SwipeRefreshLayout::invalidate_child(Self, T0, T1) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] SwipeRefreshLayout::invalidate_child_in_parent(Self, @JniRuntime.JIntArray, T) -> @AndroidView.ViewParent?
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] SwipeRefreshLayout::invalidate_drawable(Self, T) -> Unit
+pub fn SwipeRefreshLayout::invalidate_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn SwipeRefreshLayout::invalidate_outline(Self) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] SwipeRefreshLayout::invalidate_rect(Self, T) -> Unit
+pub fn SwipeRefreshLayout::is_accessibility_data_sensitive(Self) -> Bool raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::is_accessibility_focused(Self) -> Bool
+pub fn SwipeRefreshLayout::is_accessibility_heading(Self) -> Bool raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::is_activated(Self) -> Bool
+pub fn SwipeRefreshLayout::is_always_drawn_with_cache_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_animation_cache_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_attached_to_window(Self) -> Bool
+pub fn SwipeRefreshLayout::is_auto_handwriting_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::is_children_drawing_order_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_children_drawn_with_cache_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_clickable(Self) -> Bool
+pub fn SwipeRefreshLayout::is_content_sensitive(Self) -> Bool raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::is_context_clickable(Self) -> Bool
+pub fn SwipeRefreshLayout::is_credential(Self) -> Bool raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::is_dirty(Self) -> Bool
+pub fn SwipeRefreshLayout::is_drawing_cache_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_duplicate_parent_state_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_focusable(Self) -> Bool
+pub fn SwipeRefreshLayout::is_focusable_in_touch_mode(Self) -> Bool
+pub fn SwipeRefreshLayout::is_focused(Self) -> Bool
+pub fn SwipeRefreshLayout::is_focused_by_default(Self) -> Bool
+pub fn SwipeRefreshLayout::is_force_dark_allowed(Self) -> Bool raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::is_handwriting_delegate(Self) -> Bool raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::is_haptic_feedback_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_hardware_accelerated(Self) -> Bool
+pub fn SwipeRefreshLayout::is_horizontal_fading_edge_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_horizontal_scroll_bar_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_hovered(Self) -> Bool
+pub fn SwipeRefreshLayout::is_important_for_accessibility(Self) -> Bool
+pub fn SwipeRefreshLayout::is_important_for_autofill(Self) -> Bool
+pub fn SwipeRefreshLayout::is_important_for_content_capture(Self) -> Bool raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::is_in_edit_mode(Self) -> Bool
+pub fn SwipeRefreshLayout::is_in_layout(Self) -> Bool
+pub fn SwipeRefreshLayout::is_in_touch_mode(Self) -> Bool
+pub fn SwipeRefreshLayout::is_keyboard_navigation_cluster(Self) -> Bool
+pub fn SwipeRefreshLayout::is_laid_out(Self) -> Bool
+pub fn SwipeRefreshLayout::is_layout_direction_resolved(Self) -> Bool
+pub fn SwipeRefreshLayout::is_layout_requested(Self) -> Bool
+pub fn SwipeRefreshLayout::is_layout_suppressed(Self) -> Bool raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::is_long_clickable(Self) -> Bool
+pub fn SwipeRefreshLayout::is_motion_event_splitting_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_nested_scrolling_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_opaque(Self) -> Bool
+pub fn SwipeRefreshLayout::is_padding_offset_required(Self) -> Bool
+pub fn SwipeRefreshLayout::is_padding_relative(Self) -> Bool
+pub fn SwipeRefreshLayout::is_pivot_set(Self) -> Bool raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::is_prefer_keep_clear(Self) -> Bool raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::is_pressed(Self) -> Bool
+pub fn SwipeRefreshLayout::is_refreshing(Self) -> Bool
+pub fn SwipeRefreshLayout::is_save_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_save_from_parent_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_screen_reader_focusable(Self) -> Bool raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::is_scroll_container(Self) -> Bool
+pub fn SwipeRefreshLayout::is_scrollbar_fading_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_selected(Self) -> Bool
+pub fn SwipeRefreshLayout::is_showing_layout_bounds(Self) -> Bool raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::is_shown(Self) -> Bool
+pub fn SwipeRefreshLayout::is_sound_effects_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_temporarily_detached(Self) -> Bool
+pub fn SwipeRefreshLayout::is_text_alignment_resolved(Self) -> Bool
+pub fn SwipeRefreshLayout::is_text_direction_resolved(Self) -> Bool
+pub fn SwipeRefreshLayout::is_transition_group(Self) -> Bool
+pub fn SwipeRefreshLayout::is_vertical_fading_edge_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_vertical_scroll_bar_enabled(Self) -> Bool
+pub fn SwipeRefreshLayout::is_visible_to_user_for_autofill(Self, Int32) -> Bool raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::jump_drawables_to_current_state(Self) -> Unit
+pub fn SwipeRefreshLayout::keep_screen_on(Self) -> Bool
+pub fn SwipeRefreshLayout::key_dispatcher_state(Self) -> @AndroidView.KeyEvent_DispatcherState?
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::keyboard_navigation_cluster_search(Self, T, Int32) -> @AndroidView.View?
+pub fn SwipeRefreshLayout::label_for(Self) -> Int32
+pub fn SwipeRefreshLayout::layer_type(Self) -> Int32
+pub fn SwipeRefreshLayout::layout(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn SwipeRefreshLayout::layout_direction(Self) -> Int32
+pub fn SwipeRefreshLayout::layout_mode(Self) -> Int32
+pub fn SwipeRefreshLayout::layout_params(Self) -> @AndroidView.ViewGroup_LayoutParams?
+pub fn SwipeRefreshLayout::left(Self) -> Int32
+pub fn SwipeRefreshLayout::left_fading_edge_strength(Self) -> Float
+pub fn SwipeRefreshLayout::left_padding_offset(Self) -> Int32
+pub fn SwipeRefreshLayout::matrix(Self) -> @AndroidGraphics.Matrix?
+pub fn SwipeRefreshLayout::measure(Self, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::measure_child(Self, T, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::measure_child_with_margins(Self, T, Int32, Int32, Int32, Int32) -> Unit
+pub fn SwipeRefreshLayout::measure_children(Self, Int32, Int32) -> Unit
+pub fn SwipeRefreshLayout::measured_height(Self) -> Int32
+pub fn SwipeRefreshLayout::measured_height_and_state(Self) -> Int32
+pub fn SwipeRefreshLayout::measured_state(Self) -> Int32
+pub fn SwipeRefreshLayout::measured_width(Self) -> Int32
+pub fn SwipeRefreshLayout::measured_width_and_state(Self) -> Int32
+pub fn SwipeRefreshLayout::minimum_height(Self) -> Int32
+pub fn SwipeRefreshLayout::minimum_width(Self) -> Int32
+pub fn SwipeRefreshLayout::nested_scroll_axes(Self) -> Int32
+pub fn[T : @AndroidContent.IsContext] SwipeRefreshLayout::new(T) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidUtil.IsAttributeSet] SwipeRefreshLayout::new_attribute_set(T0, T1?) -> Self
+pub fn SwipeRefreshLayout::next_cluster_forward_id(Self) -> Int32
+pub fn SwipeRefreshLayout::next_focus_down_id(Self) -> Int32
+pub fn SwipeRefreshLayout::next_focus_forward_id(Self) -> Int32
+pub fn SwipeRefreshLayout::next_focus_left_id(Self) -> Int32
+pub fn SwipeRefreshLayout::next_focus_right_id(Self) -> Int32
+pub fn SwipeRefreshLayout::next_focus_up_id(Self) -> Int32
+pub fn SwipeRefreshLayout::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] SwipeRefreshLayout::notify_subtree_accessibility_state_changed(Self, T0, T1, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] SwipeRefreshLayout::offset_descendant_rect_to_my_coords(Self, T0, T1) -> Unit
+pub fn SwipeRefreshLayout::offset_left_and_right(Self, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] SwipeRefreshLayout::offset_rect_into_descendant_coords(Self, T0, T1) -> Unit
+pub fn SwipeRefreshLayout::offset_top_and_bottom(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::on_animation_end(Self) -> Unit
+pub fn SwipeRefreshLayout::on_animation_start(Self) -> Unit
+pub fn[T : @AndroidView.IsWindowInsets] SwipeRefreshLayout::on_apply_window_insets(Self, T) -> @AndroidView.WindowInsets?
+pub fn SwipeRefreshLayout::on_attached_to_window(Self) -> Unit
+pub fn SwipeRefreshLayout::on_cancel_pending_input_events(Self) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] SwipeRefreshLayout::on_captured_pointer_event(Self, T) -> Bool
+pub fn SwipeRefreshLayout::on_check_is_text_editor(Self) -> Bool
+pub fn[T : @AndroidContentRes.IsConfiguration] SwipeRefreshLayout::on_configuration_changed(Self, T) -> Unit
+pub fn[T : @AndroidView.IsContextMenu] SwipeRefreshLayout::on_create_context_menu(Self, T) -> Unit
+pub fn SwipeRefreshLayout::on_create_drawable_state(Self, Int32) -> @JniRuntime.JIntArray?
+pub fn[T : @JavaUtilFunction.IsConsumer] SwipeRefreshLayout::on_create_view_translation_request(Self, @JniRuntime.JIntArray, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtilFunction.IsConsumer] SwipeRefreshLayout::on_create_virtual_view_translation_requests(Self, @JniRuntime.JLongArray, @JniRuntime.JIntArray, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] SwipeRefreshLayout::on_descendant_invalidated(Self, T0, T1) -> Unit
+pub fn SwipeRefreshLayout::on_detached_from_window(Self) -> Unit
+pub fn SwipeRefreshLayout::on_display_hint(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsDragEvent] SwipeRefreshLayout::on_drag_event(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsCanvas] SwipeRefreshLayout::on_draw(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] SwipeRefreshLayout::on_draw_foreground(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] SwipeRefreshLayout::on_draw_scroll_bars(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] SwipeRefreshLayout::on_filter_touch_event_for_security(Self, T) -> Bool
+pub fn SwipeRefreshLayout::on_finish_inflate(Self) -> Unit
+pub fn SwipeRefreshLayout::on_finish_temporary_detach(Self) -> Unit
+pub fn SwipeRefreshLayout::on_focus_change_listener(Self) -> @AndroidView.View_OnFocusChangeListener?
+pub fn[T : @AndroidGraphics.IsRect] SwipeRefreshLayout::on_focus_changed(Self, Bool, Int32, T?) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] SwipeRefreshLayout::on_generic_motion_event(Self, T) -> Bool
+pub fn SwipeRefreshLayout::on_hover_changed(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] SwipeRefreshLayout::on_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] SwipeRefreshLayout::on_intercept_hover_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] SwipeRefreshLayout::on_intercept_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] SwipeRefreshLayout::on_key_down(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] SwipeRefreshLayout::on_key_long_press(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] SwipeRefreshLayout::on_key_multiple(Self, Int32, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] SwipeRefreshLayout::on_key_pre_ime(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] SwipeRefreshLayout::on_key_shortcut(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsKeyEvent] SwipeRefreshLayout::on_key_up(Self, Int32, T) -> Bool
+pub fn SwipeRefreshLayout::on_layout(Self, Bool, Int32, Int32, Int32, Int32) -> Unit
+pub fn SwipeRefreshLayout::on_measure(Self, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::on_nested_fling(Self, T, Float, Float, Bool) -> Bool
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::on_nested_pre_fling(Self, T, Float, Float) -> Bool
+pub fn[T0 : @AndroidView.IsView, T2 : @AndroidOs.IsBundle] SwipeRefreshLayout::on_nested_pre_perform_accessibility_action(Self, T0, Int32, T2) -> Bool
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::on_nested_pre_scroll(Self, T, Int32, Int32, @JniRuntime.JIntArray) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::on_nested_pre_scroll_int(Self, T, Int32, Int32, @JniRuntime.JIntArray, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::on_nested_scroll(Self, T, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] SwipeRefreshLayout::on_nested_scroll_accepted(Self, T0, T1, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] SwipeRefreshLayout::on_nested_scroll_accepted_int(Self, T0, T1, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::on_nested_scroll_int(Self, T, Int32, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::on_nested_scroll_int_array_int(Self, T, Int32, Int32, Int32, Int32, Int32, @JniRuntime.JIntArray) -> Unit
+pub fn SwipeRefreshLayout::on_over_scrolled(Self, Int32, Int32, Bool, Bool) -> Unit
+pub fn SwipeRefreshLayout::on_pointer_capture_change(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] SwipeRefreshLayout::on_provide_autofill_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] SwipeRefreshLayout::on_provide_autofill_virtual_structure(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] SwipeRefreshLayout::on_provide_content_capture_structure(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsViewStructure] SwipeRefreshLayout::on_provide_structure(Self, T) -> Unit
+pub fn[T : @AndroidView.IsViewStructure] SwipeRefreshLayout::on_provide_virtual_structure(Self, T) -> Unit
+pub fn[T : @AndroidView.IsContentInfo] SwipeRefreshLayout::on_receive_content(Self, T) -> @AndroidView.ContentInfo? raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsRect] SwipeRefreshLayout::on_request_focus_in_descendants(Self, Int32, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] SwipeRefreshLayout::on_resolve_pointer_icon(Self, T, Int32) -> @AndroidView.PointerIcon?
+pub fn[T : @AndroidOs.IsParcelable] SwipeRefreshLayout::on_restore_instance_state(Self, T) -> Unit
+pub fn SwipeRefreshLayout::on_rtl_properties_changed(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::on_save_instance_state(Self) -> @AndroidOs.Parcelable
+pub fn SwipeRefreshLayout::on_screen_state_changed(Self, Int32) -> Unit
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint, T2 : @JavaUtilFunction.IsConsumer] SwipeRefreshLayout::on_scroll_capture_search(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::on_scroll_changed(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn SwipeRefreshLayout::on_set_alpha(Self, Int32) -> Bool
+pub fn SwipeRefreshLayout::on_size_changed(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] SwipeRefreshLayout::on_start_nested_scroll(Self, T0, T1, Int32) -> Bool
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] SwipeRefreshLayout::on_start_nested_scroll_int(Self, T0, T1, Int32, Int32) -> Bool
+pub fn SwipeRefreshLayout::on_start_temporary_detach(Self) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::on_stop_nested_scroll(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::on_stop_nested_scroll_int(Self, T, Int32) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] SwipeRefreshLayout::on_touch_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsMotionEvent] SwipeRefreshLayout::on_trackball_event(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::on_view_added(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::on_view_removed(Self, T) -> Unit
+pub fn[T : @AndroidViewTranslation.IsViewTranslationResponse] SwipeRefreshLayout::on_view_translation_response(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsLongSparseArray] SwipeRefreshLayout::on_virtual_view_translation_responses(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::on_visibility_aggregated(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::on_visibility_changed(Self, T, Int32) -> Unit
+pub fn SwipeRefreshLayout::on_window_focus_changed(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::on_window_system_ui_visibility_changed(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::on_window_visibility_changed(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::outline_ambient_shadow_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::outline_provider(Self) -> @AndroidView.ViewOutlineProvider?
+pub fn SwipeRefreshLayout::outline_spot_shadow_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::output(Self, &Logger) -> Unit
+pub fn SwipeRefreshLayout::over_scroll_by(Self, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bool) -> Bool
+pub fn SwipeRefreshLayout::over_scroll_mode(Self) -> Int32
+pub fn SwipeRefreshLayout::overlay(Self) -> @AndroidView.ViewGroupOverlay?
+pub fn SwipeRefreshLayout::padding_bottom(Self) -> Int32
+pub fn SwipeRefreshLayout::padding_end(Self) -> Int32
+pub fn SwipeRefreshLayout::padding_left(Self) -> Int32
+pub fn SwipeRefreshLayout::padding_right(Self) -> Int32
+pub fn SwipeRefreshLayout::padding_start(Self) -> Int32
+pub fn SwipeRefreshLayout::padding_top(Self) -> Int32
+pub fn SwipeRefreshLayout::parent(Self) -> @AndroidView.ViewParent?
+pub fn SwipeRefreshLayout::parent_for_accessibility(Self) -> @AndroidView.ViewParent?
+pub fn SwipeRefreshLayout::pending_credential_callback(Self) -> @AndroidOs.OutcomeReceiver[@AndroidCredentials.GetCredentialResponse, @AndroidCredentials.GetCredentialException]? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::pending_credential_request(Self) -> @AndroidCredentials.GetCredentialRequest? raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] SwipeRefreshLayout::perform_accessibility_action(Self, Int32, T?) -> Bool
+pub fn SwipeRefreshLayout::perform_click(Self) -> Bool
+pub fn SwipeRefreshLayout::perform_context_click(Self) -> Bool
+pub fn SwipeRefreshLayout::perform_context_click_float_float(Self, Float, Float) -> Bool
+pub fn SwipeRefreshLayout::perform_haptic_feedback(Self, Int32) -> Bool
+pub fn SwipeRefreshLayout::perform_haptic_feedback_int(Self, Int32, Int32) -> Bool
+pub fn SwipeRefreshLayout::perform_long_click(Self) -> Bool
+pub fn SwipeRefreshLayout::perform_long_click_float_float(Self, Float, Float) -> Bool
+pub fn[T : @AndroidView.IsContentInfo] SwipeRefreshLayout::perform_receive_content(Self, T) -> @AndroidView.ContentInfo? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::persistent_drawing_cache(Self) -> Int32
+pub fn SwipeRefreshLayout::pivot_x(Self) -> Float
+pub fn SwipeRefreshLayout::pivot_y(Self) -> Float
+pub fn SwipeRefreshLayout::play_sound_effect(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::pointer_icon(Self) -> @AndroidView.PointerIcon?
+pub fn[T : @JavaLang.IsRunnable] SwipeRefreshLayout::post(Self, T) -> Bool
+pub fn[T : @JavaLang.IsRunnable] SwipeRefreshLayout::post_delayed(Self, T, Int64) -> Bool
+pub fn SwipeRefreshLayout::post_invalidate(Self) -> Unit
+pub fn SwipeRefreshLayout::post_invalidate_delayed(Self, Int64) -> Unit
+pub fn SwipeRefreshLayout::post_invalidate_delayed_int_int_int_int(Self, Int64, Int32, Int32, Int32, Int32) -> Unit
+pub fn SwipeRefreshLayout::post_invalidate_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn SwipeRefreshLayout::post_invalidate_on_animation(Self) -> Unit
+pub fn SwipeRefreshLayout::post_invalidate_on_animation_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T : @JavaLang.IsRunnable] SwipeRefreshLayout::post_on_animation(Self, T) -> Unit
+pub fn[T : @JavaLang.IsRunnable] SwipeRefreshLayout::post_on_animation_delayed(Self, T, Int64) -> Unit
+pub fn SwipeRefreshLayout::prefer_keep_clear_rects(Self) -> @JavaUtil.List[@AndroidGraphics.Rect] raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::progress_circle_diameter(Self) -> Int32
+pub fn SwipeRefreshLayout::progress_view_end_offset(Self) -> Int32
+pub fn SwipeRefreshLayout::progress_view_start_offset(Self) -> Int32
+pub fn SwipeRefreshLayout::receive_content_mime_types(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]? raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::recompute_view_attributes(Self, T) -> Unit
+pub fn SwipeRefreshLayout::refresh_drawable_state(Self) -> Unit
+pub fn SwipeRefreshLayout::release_pointer_capture(Self) -> Unit
+pub fn SwipeRefreshLayout::remove_all_views(Self) -> Unit
+pub fn SwipeRefreshLayout::remove_all_views_in_layout(Self) -> Unit
+pub fn[T : @JavaLang.IsRunnable] SwipeRefreshLayout::remove_callbacks(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::remove_detached_view(Self, T, Bool) -> Unit
+pub fn[T : @AndroidView.IsView_OnAttachStateChangeListener] SwipeRefreshLayout::remove_on_attach_state_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLayoutChangeListener] SwipeRefreshLayout::remove_on_layout_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnUnhandledKeyEventListener] SwipeRefreshLayout::remove_on_unhandled_key_event_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::remove_view(Self, T) -> Unit
+pub fn SwipeRefreshLayout::remove_view_at(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::remove_view_in_layout(Self, T) -> Unit
+pub fn SwipeRefreshLayout::remove_views(Self, Int32, Int32) -> Unit
+pub fn SwipeRefreshLayout::remove_views_in_layout(Self, Int32, Int32) -> Unit
+pub fn SwipeRefreshLayout::request_apply_insets(Self) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsView] SwipeRefreshLayout::request_child_focus(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidGraphics.IsRect] SwipeRefreshLayout::request_child_rectangle_on_screen(Self, T0, T1, Bool) -> Bool
+pub fn SwipeRefreshLayout::request_disallow_intercept_touch_event(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::request_fit_system_windows(Self) -> Unit
+pub fn SwipeRefreshLayout::request_focus(Self) -> Bool
+pub fn SwipeRefreshLayout::request_focus_from_touch(Self) -> Bool
+pub fn SwipeRefreshLayout::request_focus_int(Self, Int32) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] SwipeRefreshLayout::request_focus_int_rect(Self, Int32, T) -> Bool
+pub fn SwipeRefreshLayout::request_layout(Self) -> Unit
+pub fn SwipeRefreshLayout::request_pointer_capture(Self) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] SwipeRefreshLayout::request_rectangle_on_screen(Self, T) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] SwipeRefreshLayout::request_rectangle_on_screen_bool(Self, T, Bool) -> Bool
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::request_transparent_region(Self, T) -> Unit
+pub fn[T : @AndroidView.IsMotionEvent] SwipeRefreshLayout::request_unbuffered_dispatch(Self, T) -> Unit
+pub fn SwipeRefreshLayout::request_unbuffered_dispatch_int(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::requested_frame_rate(Self) -> Float raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::require_view_by_id(Self, Int32) -> @AndroidView.View raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::reset_pivot(Self) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::resources(Self) -> @AndroidContentRes.Resources
+pub fn SwipeRefreshLayout::restore_default_focus(Self) -> Bool
+pub fn[T : @AndroidUtil.IsSparseArray] SwipeRefreshLayout::restore_hierarchy_state(Self, T) -> Unit
+pub fn SwipeRefreshLayout::reveal_on_focus_hint(Self) -> Bool
+pub fn SwipeRefreshLayout::right(Self) -> Int32
+pub fn SwipeRefreshLayout::right_fading_edge_strength(Self) -> Float
+pub fn SwipeRefreshLayout::right_padding_offset(Self) -> Int32
+pub fn SwipeRefreshLayout::root_surface_control(Self) -> @AndroidView.AttachedSurfaceControl? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::root_view(Self) -> @AndroidView.View?
+pub fn SwipeRefreshLayout::root_window_insets(Self) -> @AndroidView.WindowInsets?
+pub fn SwipeRefreshLayout::rotation(Self) -> Float
+pub fn SwipeRefreshLayout::rotation_x(Self) -> Float
+pub fn SwipeRefreshLayout::rotation_y(Self) -> Float
+pub fn[T0 : @AndroidContent.IsContext, T2 : @AndroidUtil.IsAttributeSet, T3 : @AndroidContentRes.IsTypedArray] SwipeRefreshLayout::save_attribute_data_for_styleable(Self, T0, @JniRuntime.JIntArray, T2?, T3, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidUtil.IsSparseArray] SwipeRefreshLayout::save_hierarchy_state(Self, T) -> Unit
+pub fn SwipeRefreshLayout::scale_x(Self) -> Float
+pub fn SwipeRefreshLayout::scale_y(Self) -> Float
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @JavaLang.IsRunnable] SwipeRefreshLayout::schedule_drawable(Self, T0, T1, Int64) -> Unit
+pub fn SwipeRefreshLayout::schedule_layout_animation(Self) -> Unit
+pub fn SwipeRefreshLayout::scroll_bar_default_delay_before_fade(Self) -> Int32
+pub fn SwipeRefreshLayout::scroll_bar_fade_duration(Self) -> Int32
+pub fn SwipeRefreshLayout::scroll_bar_size(Self) -> Int32
+pub fn SwipeRefreshLayout::scroll_bar_style(Self) -> Int32
+pub fn SwipeRefreshLayout::scroll_by(Self, Int32, Int32) -> Unit
+pub fn SwipeRefreshLayout::scroll_capture_hint(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::scroll_indicators(Self) -> Int32
+pub fn SwipeRefreshLayout::scroll_to(Self, Int32, Int32) -> Unit
+pub fn SwipeRefreshLayout::scroll_x(Self) -> Int32
+pub fn SwipeRefreshLayout::scroll_y(Self) -> Int32
+pub fn SwipeRefreshLayout::send_accessibility_event(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_accessibility_data_sensitive(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsView_AccessibilityDelegate] SwipeRefreshLayout::set_accessibility_delegate(Self, T?) -> Unit
+pub fn SwipeRefreshLayout::set_accessibility_heading(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_accessibility_live_region(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] SwipeRefreshLayout::set_accessibility_pane_title(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_accessibility_traversal_after(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_accessibility_traversal_before(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_activated(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_add_states_from_children(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_allow_click_when_disabled(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_allowed_handwriting_delegate_package(Self, String?) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_allowed_handwriting_delegator_package(Self, String?) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_alpha(Self, Float) -> Unit
+pub fn SwipeRefreshLayout::set_always_drawn_with_cache_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_animation_cache_enabled(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsMatrix] SwipeRefreshLayout::set_animation_matrix(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_auto_handwriting_enabled(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_autofill_hints(Self, @JniRuntime.JObjectArray[@JavaLang.JString]?) -> Unit
+pub fn[T : @AndroidViewAutofill.IsAutofillId] SwipeRefreshLayout::set_autofill_id(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] SwipeRefreshLayout::set_background(Self, T) -> Unit
+pub fn SwipeRefreshLayout::set_background_color(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] SwipeRefreshLayout::set_background_drawable(Self, T) -> Unit
+pub fn SwipeRefreshLayout::set_background_resource(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] SwipeRefreshLayout::set_background_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] SwipeRefreshLayout::set_background_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] SwipeRefreshLayout::set_background_tint_mode(Self, T?) -> Unit
+pub fn SwipeRefreshLayout::set_bottom(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_camera_distance(Self, Float) -> Unit
+pub fn SwipeRefreshLayout::set_children_drawing_cache_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_children_drawing_order_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_children_drawn_with_cache_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_clickable(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] SwipeRefreshLayout::set_clip_bounds(Self, T) -> Unit
+pub fn SwipeRefreshLayout::set_clip_children(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_clip_to_outline(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_clip_to_padding(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_color_scheme(Self, @JniRuntime.JIntArray) -> Unit
+pub fn SwipeRefreshLayout::set_color_scheme_colors(Self, @JniRuntime.JIntArray) -> Unit
+pub fn SwipeRefreshLayout::set_color_scheme_resources(Self, @JniRuntime.JIntArray) -> Unit
+pub fn[T : @AndroidViewContentcapture.IsContentCaptureSession] SwipeRefreshLayout::set_content_capture_session(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaLang.ToCharSequence] SwipeRefreshLayout::set_content_description(Self, T) -> Unit
+pub fn SwipeRefreshLayout::set_content_sensitivity(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_context_clickable(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_default_focus_highlight_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_descendant_focusability(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_distance_to_trigger_sync(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_drawing_cache_background_color(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_drawing_cache_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_drawing_cache_quality(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_duplicate_parent_state_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_elevation(Self, Float) -> Unit
+pub fn SwipeRefreshLayout::set_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_fading_edge_length(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_filter_touches_when_obscured(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_fits_system_windows(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_focusable(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_focusable_in_touch_mode(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_focusable_int(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_focused_by_default(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_force_dark_allowed(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] SwipeRefreshLayout::set_foreground(Self, T) -> Unit
+pub fn SwipeRefreshLayout::set_foreground_gravity(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] SwipeRefreshLayout::set_foreground_tint_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsColorStateList] SwipeRefreshLayout::set_foreground_tint_list(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] SwipeRefreshLayout::set_foreground_tint_mode(Self, T?) -> Unit
+pub fn SwipeRefreshLayout::set_frame_content_velocity(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_handwriting_bounds_offsets(Self, Float, Float, Float, Float) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_handwriting_delegate_flags(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsRunnable] SwipeRefreshLayout::set_handwriting_delegator_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_haptic_feedback_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_has_transient_state(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_horizontal_fading_edge_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_horizontal_scroll_bar_enabled(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] SwipeRefreshLayout::set_horizontal_scrollbar_thumb_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] SwipeRefreshLayout::set_horizontal_scrollbar_track_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_hovered(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_id(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_important_for_accessibility(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_important_for_autofill(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_important_for_content_capture(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_is_credential(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_is_handwriting_delegate(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_keep_screen_on(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_keyboard_navigation_cluster(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_label_for(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint] SwipeRefreshLayout::set_layer_paint(Self, T?) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint] SwipeRefreshLayout::set_layer_type(Self, Int32, T?) -> Unit
+pub fn SwipeRefreshLayout::set_layout_direction(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_layout_mode(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsViewGroup_LayoutParams] SwipeRefreshLayout::set_layout_params(Self, T) -> Unit
+pub fn SwipeRefreshLayout::set_left(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_left_top_right_bottom(Self, Int32, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_legacy_request_disallow_intercept_touch_event_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_long_clickable(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_m_from(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_m_original_offset_top(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_measured_dimension(Self, Int32, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_minimum_height(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_minimum_width(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_motion_event_splitting_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_nested_scrolling_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_next_cluster_forward_id(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_next_focus_down_id(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_next_focus_forward_id(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_next_focus_left_id(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_next_focus_right_id(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_next_focus_up_id(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsView_OnApplyWindowInsetsListener] SwipeRefreshLayout::set_on_apply_window_insets_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnCapturedPointerListener] SwipeRefreshLayout::set_on_captured_pointer_listener(Self, T) -> Unit
+pub fn[T : IsSwipeRefreshLayout_OnChildScrollUpCallback] SwipeRefreshLayout::set_on_child_scroll_up_callback(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnClickListener] SwipeRefreshLayout::set_on_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsView_OnContextClickListener] SwipeRefreshLayout::set_on_context_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsView_OnCreateContextMenuListener] SwipeRefreshLayout::set_on_create_context_menu_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnDragListener] SwipeRefreshLayout::set_on_drag_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnFocusChangeListener] SwipeRefreshLayout::set_on_focus_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnGenericMotionListener] SwipeRefreshLayout::set_on_generic_motion_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsViewGroup_OnHierarchyChangeListener] SwipeRefreshLayout::set_on_hierarchy_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnHoverListener] SwipeRefreshLayout::set_on_hover_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnKeyListener] SwipeRefreshLayout::set_on_key_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnLongClickListener] SwipeRefreshLayout::set_on_long_click_listener(Self, T?) -> Unit
+pub fn[T : @AndroidView.IsOnReceiveContentListener] SwipeRefreshLayout::set_on_receive_content_listener(Self, @JniRuntime.JObjectArray[@JavaLang.JString]?, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsSwipeRefreshLayout_OnRefreshListener] SwipeRefreshLayout::set_on_refresh_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnScrollChangeListener] SwipeRefreshLayout::set_on_scroll_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnSystemUiVisibilityChangeListener] SwipeRefreshLayout::set_on_system_ui_visibility_change_listener(Self, T) -> Unit
+pub fn[T : @AndroidView.IsView_OnTouchListener] SwipeRefreshLayout::set_on_touch_listener(Self, T) -> Unit
+pub fn SwipeRefreshLayout::set_outline_ambient_shadow_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsViewOutlineProvider] SwipeRefreshLayout::set_outline_provider(Self, T) -> Unit
+pub fn SwipeRefreshLayout::set_outline_spot_shadow_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_over_scroll_mode(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_padding(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_padding_relative(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : @AndroidCredentials.IsGetCredentialRequest, T1 : @AndroidOs.IsOutcomeReceiver] SwipeRefreshLayout::set_pending_credential_request(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_persistent_drawing_cache(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_pivot_x(Self, Float) -> Unit
+pub fn SwipeRefreshLayout::set_pivot_y(Self, Float) -> Unit
+pub fn[T : @AndroidView.IsPointerIcon] SwipeRefreshLayout::set_pointer_icon(Self, T) -> Unit
+pub fn SwipeRefreshLayout::set_prefer_keep_clear(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsList] SwipeRefreshLayout::set_prefer_keep_clear_rects(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_pressed(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_progress_background_color(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_progress_background_color_scheme_color(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_progress_background_color_scheme_resource(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_progress_view_end_target(Self, Bool, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_progress_view_offset(Self, Bool, Int32, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_refreshing(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsRenderEffect] SwipeRefreshLayout::set_render_effect(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_requested_frame_rate(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_reveal_on_focus_hint(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_right(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_rotation(Self, Float) -> Unit
+pub fn SwipeRefreshLayout::set_rotation_x(Self, Float) -> Unit
+pub fn SwipeRefreshLayout::set_rotation_y(Self, Float) -> Unit
+pub fn SwipeRefreshLayout::set_save_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_save_from_parent_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_scale_x(Self, Float) -> Unit
+pub fn SwipeRefreshLayout::set_scale_y(Self, Float) -> Unit
+pub fn SwipeRefreshLayout::set_screen_reader_focusable(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_scroll_bar_default_delay_before_fade(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_scroll_bar_fade_duration(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_scroll_bar_size(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_scroll_bar_style(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsScrollCaptureCallback] SwipeRefreshLayout::set_scroll_capture_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_scroll_capture_hint(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_scroll_container(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_scroll_indicators(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_scroll_indicators_int(Self, Int32, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_scroll_x(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_scroll_y(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_scrollbar_fading_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_selected(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_size(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_slingshot_distance(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_sound_effects_enabled(Self, Bool) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] SwipeRefreshLayout::set_state_description(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_static_transformations_enabled(Self, Bool) -> Unit
+pub fn[T : @JavaUtil.IsList] SwipeRefreshLayout::set_system_gesture_exclusion_rects(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_system_ui_visibility(Self, Int32) -> Unit
+pub fn[T : @JavaLang.IsObject] SwipeRefreshLayout::set_tag(Self, T) -> Unit
+pub fn[T : @JavaLang.IsObject] SwipeRefreshLayout::set_tag_int_object(Self, Int32, T) -> Unit
+pub fn SwipeRefreshLayout::set_text_alignment(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_text_direction(Self, Int32) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] SwipeRefreshLayout::set_tooltip_text(Self, T) -> Unit
+pub fn SwipeRefreshLayout::set_top(Self, Int32) -> Unit
+pub fn[T : @AndroidView.IsTouchDelegate] SwipeRefreshLayout::set_touch_delegate(Self, T) -> Unit
+pub fn SwipeRefreshLayout::set_touchscreen_blocks_focus(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_transition_alpha(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_transition_group(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_transition_name(Self, String) -> Unit
+pub fn SwipeRefreshLayout::set_transition_visibility(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_translation_x(Self, Float) -> Unit
+pub fn SwipeRefreshLayout::set_translation_y(Self, Float) -> Unit
+pub fn SwipeRefreshLayout::set_translation_z(Self, Float) -> Unit
+pub fn SwipeRefreshLayout::set_vertical_fading_edge_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_vertical_scroll_bar_enabled(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_vertical_scrollbar_position(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] SwipeRefreshLayout::set_vertical_scrollbar_thumb_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] SwipeRefreshLayout::set_vertical_scrollbar_track_drawable(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidViewTranslation.IsViewTranslationCallback] SwipeRefreshLayout::set_view_translation_callback(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_visibility(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::set_will_not_cache_drawing(Self, Bool) -> Unit
+pub fn SwipeRefreshLayout::set_will_not_draw(Self, Bool) -> Unit
+pub fn[T : @AndroidView.IsWindowInsetsAnimation_Callback] SwipeRefreshLayout::set_window_insets_animation_callback(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::set_x(Self, Float) -> Unit
+pub fn SwipeRefreshLayout::set_y(Self, Float) -> Unit
+pub fn SwipeRefreshLayout::set_z(Self, Float) -> Unit
+pub fn SwipeRefreshLayout::should_delay_child_pressed_state(Self) -> Bool
+pub fn SwipeRefreshLayout::show_context_menu(Self) -> Bool
+pub fn SwipeRefreshLayout::show_context_menu_float_float(Self, Float, Float) -> Bool
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::show_context_menu_for_child(Self, T) -> Bool
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::show_context_menu_for_child_float_float(Self, T, Float, Float) -> Bool
+pub fn SwipeRefreshLayout::solid_color(Self) -> Int32
+pub fn SwipeRefreshLayout::source_layout_res_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsActionMode_Callback] SwipeRefreshLayout::start_action_mode(Self, T) -> @AndroidView.ActionMode?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsActionMode_Callback] SwipeRefreshLayout::start_action_mode_for_child(Self, T0, T1) -> @AndroidView.ActionMode?
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsActionMode_Callback] SwipeRefreshLayout::start_action_mode_for_child_int(Self, T0, T1, Int32) -> @AndroidView.ActionMode?
+pub fn[T : @AndroidView.IsActionMode_Callback] SwipeRefreshLayout::start_action_mode_int(Self, T, Int32) -> @AndroidView.ActionMode?
+pub fn[T0 : @AndroidContent.IsClipData, T1 : @AndroidView.IsView_DragShadowBuilder, T2 : @JavaLang.IsObject] SwipeRefreshLayout::start_drag(Self, T0, T1, T2, Int32) -> Bool
+pub fn[T0 : @AndroidContent.IsClipData, T1 : @AndroidView.IsView_DragShadowBuilder, T2 : @JavaLang.IsObject] SwipeRefreshLayout::start_drag_and_drop(Self, T0, T1, T2, Int32) -> Bool
+pub fn SwipeRefreshLayout::start_layout_animation(Self) -> Unit
+pub fn SwipeRefreshLayout::start_nested_scroll(Self, Int32) -> Bool
+pub fn SwipeRefreshLayout::start_nested_scroll_int(Self, Int32, Int32) -> Bool
+pub fn[T : @AndroidView.IsView] SwipeRefreshLayout::start_view_transition(Self, T) -> Unit
+pub fn SwipeRefreshLayout::state_description(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::static_class_name() -> Bytes?
+pub fn SwipeRefreshLayout::stop_nested_scroll(Self) -> Unit
+pub fn SwipeRefreshLayout::stop_nested_scroll_int(Self, Int32) -> Unit
+pub fn SwipeRefreshLayout::suggested_minimum_height(Self) -> Int32
+pub fn SwipeRefreshLayout::suggested_minimum_width(Self) -> Int32
+pub fn SwipeRefreshLayout::suppress_layout(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::system_gesture_exclusion_rects(Self) -> @JavaUtil.List[@AndroidGraphics.Rect] raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::system_ui_visibility(Self) -> Int32
+pub fn SwipeRefreshLayout::tag(Self) -> @JavaLang.Object?
+pub fn SwipeRefreshLayout::tap(Self, (Self) -> Unit) -> Self
+pub fn SwipeRefreshLayout::text_alignment(Self) -> Int32
+pub fn SwipeRefreshLayout::text_direction(Self) -> Int32
+pub fn SwipeRefreshLayout::to_repr(Self) -> @debug.Repr
+pub fn SwipeRefreshLayout::to_string(Self) -> String
+pub fn SwipeRefreshLayout::to_string_(Self) -> String?
+pub fn SwipeRefreshLayout::tooltip_text(Self) -> @JavaLang.CharSequence?
+pub fn SwipeRefreshLayout::top(Self) -> Int32
+pub fn SwipeRefreshLayout::top_fading_edge_strength(Self) -> Float
+pub fn SwipeRefreshLayout::top_padding_offset(Self) -> Int32
+pub fn SwipeRefreshLayout::touch_delegate(Self) -> @AndroidView.TouchDelegate?
+pub fn SwipeRefreshLayout::touchables(Self) -> @JavaUtil.ArrayList[@AndroidView.View]?
+pub fn SwipeRefreshLayout::touchscreen_blocks_focus(Self) -> Bool
+pub fn[T : @AndroidGraphics.IsMatrix] SwipeRefreshLayout::transform_matrix_to_global(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsMatrix] SwipeRefreshLayout::transform_matrix_to_local(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::transition_alpha(Self) -> Float raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::transition_name(Self) -> String?
+pub fn SwipeRefreshLayout::translation_x(Self) -> Float
+pub fn SwipeRefreshLayout::translation_y(Self) -> Float
+pub fn SwipeRefreshLayout::translation_z(Self) -> Float
+pub fn SwipeRefreshLayout::unique_drawing_id(Self) -> Int64 raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] SwipeRefreshLayout::unschedule_drawable(Self, T) -> Unit
+pub fn[T0 : @AndroidGraphicsDrawable.IsDrawable, T1 : @JavaLang.IsRunnable] SwipeRefreshLayout::unschedule_drawable_runnable(Self, T0, T1) -> Unit
+pub fn[T : @AndroidView.IsView_DragShadowBuilder] SwipeRefreshLayout::update_drag_shadow(Self, T) -> Unit
+pub fn[T0 : @AndroidView.IsView, T1 : @AndroidView.IsViewGroup_LayoutParams] SwipeRefreshLayout::update_view_layout(Self, T0, T1) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsDrawable] SwipeRefreshLayout::verify_drawable(Self, T) -> Bool
+pub fn SwipeRefreshLayout::vertical_fading_edge_length(Self) -> Int32
+pub fn SwipeRefreshLayout::vertical_scrollbar_position(Self) -> Int32
+pub fn SwipeRefreshLayout::vertical_scrollbar_thumb_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::vertical_scrollbar_track_drawable(Self) -> @AndroidGraphicsDrawable.Drawable? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::vertical_scrollbar_width(Self) -> Int32
+pub fn SwipeRefreshLayout::view_translation_response(Self) -> @AndroidViewTranslation.ViewTranslationResponse? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::view_tree_observer(Self) -> @AndroidView.ViewTreeObserver?
+pub fn SwipeRefreshLayout::visibility(Self) -> Int32
+pub fn SwipeRefreshLayout::width(Self) -> Int32
+pub fn SwipeRefreshLayout::will_not_cache_drawing(Self) -> Bool
+pub fn SwipeRefreshLayout::will_not_draw(Self) -> Bool
+pub fn SwipeRefreshLayout::window_attach_count(Self) -> Int32
+pub fn SwipeRefreshLayout::window_id(Self) -> @AndroidView.WindowId?
+pub fn SwipeRefreshLayout::window_insets_controller(Self) -> @AndroidView.WindowInsetsController? raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout::window_system_ui_visibility(Self) -> Int32
+pub fn SwipeRefreshLayout::window_token(Self) -> @AndroidOs.IBinder?
+pub fn SwipeRefreshLayout::window_visibility(Self) -> Int32
+pub fn SwipeRefreshLayout::x(Self) -> Float
+pub fn SwipeRefreshLayout::y(Self) -> Float
+pub fn SwipeRefreshLayout::z(Self) -> Float
+pub impl Eq for SwipeRefreshLayout
+pub impl Hash for SwipeRefreshLayout
+pub impl Show for SwipeRefreshLayout
+pub impl @debug.Debug for SwipeRefreshLayout
+pub impl @AndroidGraphicsDrawable.IsDrawable_Callback for SwipeRefreshLayout
+pub impl @AndroidView.IsKeyEvent_Callback for SwipeRefreshLayout
+pub impl @AndroidView.IsView for SwipeRefreshLayout
+pub impl @AndroidView.IsViewGroup for SwipeRefreshLayout
+pub impl @AndroidView.IsViewManager for SwipeRefreshLayout
+pub impl @AndroidView.IsViewParent for SwipeRefreshLayout
+pub impl @AndroidViewAccessibility.IsAccessibilityEventSource for SwipeRefreshLayout
+pub impl @AndroidxCoreView.IsNestedScrollingChild for SwipeRefreshLayout
+pub impl @AndroidxCoreView.IsNestedScrollingChild2 for SwipeRefreshLayout
+pub impl @AndroidxCoreView.IsNestedScrollingChild3 for SwipeRefreshLayout
+pub impl @AndroidxCoreView.IsNestedScrollingParent for SwipeRefreshLayout
+pub impl @AndroidxCoreView.IsNestedScrollingParent2 for SwipeRefreshLayout
+pub impl @AndroidxCoreView.IsNestedScrollingParent3 for SwipeRefreshLayout
+pub impl IsSwipeRefreshLayout for SwipeRefreshLayout
+pub impl @JavaLang.IsObject for SwipeRefreshLayout
+pub impl @JniRuntime.JavaObject for SwipeRefreshLayout
+
+pub struct SwipeRefreshLayout_OnChildScrollUpCallback(@JniRuntime.JObject)
+pub fn SwipeRefreshLayout_OnChildScrollUpCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SwipeRefreshLayout_OnChildScrollUpCallback::as_object(Self) -> @JavaLang.Object
+pub fn SwipeRefreshLayout_OnChildScrollUpCallback::as_swipe_refresh_layout_on_child_scroll_up_callback(Self) -> Self
+pub fn[T0 : IsSwipeRefreshLayout, T1 : @AndroidView.IsView] SwipeRefreshLayout_OnChildScrollUpCallback::can_child_scroll_up(Self, T0, T1) -> Bool
+pub fn[T : @JniRuntime.JavaObject] SwipeRefreshLayout_OnChildScrollUpCallback::cast(T) -> Self?
+pub fn SwipeRefreshLayout_OnChildScrollUpCallback::equal(Self, Self) -> Bool
+pub fn SwipeRefreshLayout_OnChildScrollUpCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SwipeRefreshLayout_OnChildScrollUpCallback::hash(Self) -> Int32
+pub fn SwipeRefreshLayout_OnChildScrollUpCallback::hash_combine(Self, Hasher) -> Unit
+pub fn SwipeRefreshLayout_OnChildScrollUpCallback::implement((SwipeRefreshLayout?, @AndroidView.View?) -> Bool raise?) -> Self raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout_OnChildScrollUpCallback::not_equal(Self, Self) -> Bool
+pub fn SwipeRefreshLayout_OnChildScrollUpCallback::output(Self, &Logger) -> Unit
+pub fn SwipeRefreshLayout_OnChildScrollUpCallback::static_class_name() -> Bytes?
+pub fn SwipeRefreshLayout_OnChildScrollUpCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn SwipeRefreshLayout_OnChildScrollUpCallback::to_repr(Self) -> @debug.Repr
+pub fn SwipeRefreshLayout_OnChildScrollUpCallback::to_string(Self) -> String
+pub impl Eq for SwipeRefreshLayout_OnChildScrollUpCallback
+pub impl Hash for SwipeRefreshLayout_OnChildScrollUpCallback
+pub impl Show for SwipeRefreshLayout_OnChildScrollUpCallback
+pub impl @debug.Debug for SwipeRefreshLayout_OnChildScrollUpCallback
+pub impl IsSwipeRefreshLayout_OnChildScrollUpCallback for SwipeRefreshLayout_OnChildScrollUpCallback
+pub impl @JavaLang.IsObject for SwipeRefreshLayout_OnChildScrollUpCallback
+pub impl @JniRuntime.JavaObject for SwipeRefreshLayout_OnChildScrollUpCallback
+
+pub struct SwipeRefreshLayout_OnRefreshListener(@JniRuntime.JObject)
+pub fn SwipeRefreshLayout_OnRefreshListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SwipeRefreshLayout_OnRefreshListener::as_object(Self) -> @JavaLang.Object
+pub fn SwipeRefreshLayout_OnRefreshListener::as_swipe_refresh_layout_on_refresh_listener(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SwipeRefreshLayout_OnRefreshListener::cast(T) -> Self?
+pub fn SwipeRefreshLayout_OnRefreshListener::equal(Self, Self) -> Bool
+pub fn SwipeRefreshLayout_OnRefreshListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SwipeRefreshLayout_OnRefreshListener::hash(Self) -> Int32
+pub fn SwipeRefreshLayout_OnRefreshListener::hash_combine(Self, Hasher) -> Unit
+pub fn SwipeRefreshLayout_OnRefreshListener::implement(() -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn SwipeRefreshLayout_OnRefreshListener::not_equal(Self, Self) -> Bool
+pub fn SwipeRefreshLayout_OnRefreshListener::on_refresh(Self) -> Unit
+pub fn SwipeRefreshLayout_OnRefreshListener::output(Self, &Logger) -> Unit
+pub fn SwipeRefreshLayout_OnRefreshListener::static_class_name() -> Bytes?
+pub fn SwipeRefreshLayout_OnRefreshListener::tap(Self, (Self) -> Unit) -> Self
+pub fn SwipeRefreshLayout_OnRefreshListener::to_repr(Self) -> @debug.Repr
+pub fn SwipeRefreshLayout_OnRefreshListener::to_string(Self) -> String
+pub impl Eq for SwipeRefreshLayout_OnRefreshListener
+pub impl Hash for SwipeRefreshLayout_OnRefreshListener
+pub impl Show for SwipeRefreshLayout_OnRefreshListener
+pub impl @debug.Debug for SwipeRefreshLayout_OnRefreshListener
+pub impl IsSwipeRefreshLayout_OnRefreshListener for SwipeRefreshLayout_OnRefreshListener
+pub impl @JavaLang.IsObject for SwipeRefreshLayout_OnRefreshListener
+pub impl @JniRuntime.JavaObject for SwipeRefreshLayout_OnRefreshListener
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCircularProgressDrawable {
+  fn as_circular_progress_drawable(Self) -> CircularProgressDrawable
+}
+
+pub(open) trait IsCircularProgressDrawable_ProgressDrawableSize {
+  fn as_circular_progress_drawable_progress_drawable_size(Self) -> CircularProgressDrawable_ProgressDrawableSize
+}
+
+pub(open) trait IsSwipeRefreshLayout {
+  fn as_swipe_refresh_layout(Self) -> SwipeRefreshLayout
+}
+
+pub(open) trait IsSwipeRefreshLayout_OnChildScrollUpCallback {
+  fn as_swipe_refresh_layout_on_child_scroll_up_callback(Self) -> SwipeRefreshLayout_OnChildScrollUpCallback
+}
+
+pub(open) trait IsSwipeRefreshLayout_OnRefreshListener {
+  fn as_swipe_refresh_layout_on_refresh_listener(Self) -> SwipeRefreshLayout_OnRefreshListener
+}

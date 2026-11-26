@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxCoreGraphicsDrawable"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct IconCompat(@JniRuntime.JObject)
+pub fn IconCompat::as_icon_compat(Self) -> Self
+pub fn IconCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IconCompat::equal(Self, Self) -> Bool
+pub fn IconCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IconCompat::hash(Self) -> Int32
+pub fn IconCompat::hash_combine(Self, Hasher) -> Unit
+pub fn IconCompat::not_equal(Self, Self) -> Bool
+pub fn IconCompat::output(Self, &Logger) -> Unit
+pub fn IconCompat::static_class_name() -> Bytes?
+pub fn IconCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn IconCompat::to_repr(Self) -> @debug.Repr
+pub fn IconCompat::to_string(Self) -> String
+pub impl Eq for IconCompat
+pub impl Hash for IconCompat
+pub impl Show for IconCompat
+pub impl @debug.Debug for IconCompat
+pub impl IsIconCompat for IconCompat
+pub impl @JniRuntime.JavaObject for IconCompat
+
+// Type aliases
+
+// Traits
+pub(open) trait IsIconCompat {
+  fn as_icon_compat(Self) -> IconCompat
+}

@@ -1,0 +1,93 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaUtilRandom"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct RandomGenerator(@JniRuntime.JObject)
+pub fn RandomGenerator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RandomGenerator::as_random_generator(Self) -> Self
+pub fn RandomGenerator::equal(Self, Self) -> Bool
+pub fn RandomGenerator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RandomGenerator::hash(Self) -> Int32
+pub fn RandomGenerator::hash_combine(Self, Hasher) -> Unit
+pub fn RandomGenerator::not_equal(Self, Self) -> Bool
+pub fn RandomGenerator::output(Self, &Logger) -> Unit
+pub fn RandomGenerator::static_class_name() -> Bytes?
+pub fn RandomGenerator::tap(Self, (Self) -> Unit) -> Self
+pub fn RandomGenerator::to_repr(Self) -> @debug.Repr
+pub fn RandomGenerator::to_string(Self) -> String
+pub impl Eq for RandomGenerator
+pub impl Hash for RandomGenerator
+pub impl Show for RandomGenerator
+pub impl @debug.Debug for RandomGenerator
+pub impl IsRandomGenerator for RandomGenerator
+pub impl @JniRuntime.JavaObject for RandomGenerator
+
+pub struct RandomGenerator_SplittableGenerator(@JniRuntime.JObject)
+pub fn RandomGenerator_SplittableGenerator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RandomGenerator_SplittableGenerator::as_random_generator(Self) -> RandomGenerator
+pub fn RandomGenerator_SplittableGenerator::as_random_generator_splittable_generator(Self) -> Self
+pub fn RandomGenerator_SplittableGenerator::as_random_generator_streamable_generator(Self) -> RandomGenerator_StreamableGenerator
+pub fn RandomGenerator_SplittableGenerator::equal(Self, Self) -> Bool
+pub fn RandomGenerator_SplittableGenerator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RandomGenerator_SplittableGenerator::hash(Self) -> Int32
+pub fn RandomGenerator_SplittableGenerator::hash_combine(Self, Hasher) -> Unit
+pub fn RandomGenerator_SplittableGenerator::not_equal(Self, Self) -> Bool
+pub fn RandomGenerator_SplittableGenerator::output(Self, &Logger) -> Unit
+pub fn RandomGenerator_SplittableGenerator::static_class_name() -> Bytes?
+pub fn RandomGenerator_SplittableGenerator::tap(Self, (Self) -> Unit) -> Self
+pub fn RandomGenerator_SplittableGenerator::to_repr(Self) -> @debug.Repr
+pub fn RandomGenerator_SplittableGenerator::to_string(Self) -> String
+pub impl Eq for RandomGenerator_SplittableGenerator
+pub impl Hash for RandomGenerator_SplittableGenerator
+pub impl Show for RandomGenerator_SplittableGenerator
+pub impl @debug.Debug for RandomGenerator_SplittableGenerator
+pub impl IsRandomGenerator for RandomGenerator_SplittableGenerator
+pub impl IsRandomGenerator_SplittableGenerator for RandomGenerator_SplittableGenerator
+pub impl IsRandomGenerator_StreamableGenerator for RandomGenerator_SplittableGenerator
+pub impl @JniRuntime.JavaObject for RandomGenerator_SplittableGenerator
+
+pub struct RandomGenerator_StreamableGenerator(@JniRuntime.JObject)
+pub fn RandomGenerator_StreamableGenerator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RandomGenerator_StreamableGenerator::as_random_generator(Self) -> RandomGenerator
+pub fn RandomGenerator_StreamableGenerator::as_random_generator_streamable_generator(Self) -> Self
+pub fn RandomGenerator_StreamableGenerator::equal(Self, Self) -> Bool
+pub fn RandomGenerator_StreamableGenerator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RandomGenerator_StreamableGenerator::hash(Self) -> Int32
+pub fn RandomGenerator_StreamableGenerator::hash_combine(Self, Hasher) -> Unit
+pub fn RandomGenerator_StreamableGenerator::not_equal(Self, Self) -> Bool
+pub fn RandomGenerator_StreamableGenerator::output(Self, &Logger) -> Unit
+pub fn RandomGenerator_StreamableGenerator::static_class_name() -> Bytes?
+pub fn RandomGenerator_StreamableGenerator::tap(Self, (Self) -> Unit) -> Self
+pub fn RandomGenerator_StreamableGenerator::to_repr(Self) -> @debug.Repr
+pub fn RandomGenerator_StreamableGenerator::to_string(Self) -> String
+pub impl Eq for RandomGenerator_StreamableGenerator
+pub impl Hash for RandomGenerator_StreamableGenerator
+pub impl Show for RandomGenerator_StreamableGenerator
+pub impl @debug.Debug for RandomGenerator_StreamableGenerator
+pub impl IsRandomGenerator for RandomGenerator_StreamableGenerator
+pub impl IsRandomGenerator_StreamableGenerator for RandomGenerator_StreamableGenerator
+pub impl @JniRuntime.JavaObject for RandomGenerator_StreamableGenerator
+
+// Type aliases
+
+// Traits
+pub(open) trait IsRandomGenerator {
+  fn as_random_generator(Self) -> RandomGenerator
+}
+
+pub(open) trait IsRandomGenerator_SplittableGenerator {
+  fn as_random_generator_splittable_generator(Self) -> RandomGenerator_SplittableGenerator
+}
+
+pub(open) trait IsRandomGenerator_StreamableGenerator {
+  fn as_random_generator_streamable_generator(Self) -> RandomGenerator_StreamableGenerator
+}

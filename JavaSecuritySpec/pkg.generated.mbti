@@ -1,0 +1,117 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/JavaSecuritySpec"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AlgorithmParameterSpec(@JniRuntime.JObject)
+pub fn AlgorithmParameterSpec::as_algorithm_parameter_spec(Self) -> Self
+pub fn AlgorithmParameterSpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AlgorithmParameterSpec::equal(Self, Self) -> Bool
+pub fn AlgorithmParameterSpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AlgorithmParameterSpec::hash(Self) -> Int32
+pub fn AlgorithmParameterSpec::hash_combine(Self, Hasher) -> Unit
+pub fn AlgorithmParameterSpec::not_equal(Self, Self) -> Bool
+pub fn AlgorithmParameterSpec::output(Self, &Logger) -> Unit
+pub fn AlgorithmParameterSpec::static_class_name() -> Bytes?
+pub fn AlgorithmParameterSpec::tap(Self, (Self) -> Unit) -> Self
+pub fn AlgorithmParameterSpec::to_repr(Self) -> @debug.Repr
+pub fn AlgorithmParameterSpec::to_string(Self) -> String
+pub impl Eq for AlgorithmParameterSpec
+pub impl Hash for AlgorithmParameterSpec
+pub impl Show for AlgorithmParameterSpec
+pub impl @debug.Debug for AlgorithmParameterSpec
+pub impl IsAlgorithmParameterSpec for AlgorithmParameterSpec
+pub impl @JniRuntime.JavaObject for AlgorithmParameterSpec
+
+pub struct EncodedKeySpec(@JniRuntime.JObject)
+pub fn EncodedKeySpec::as_encoded_key_spec(Self) -> Self
+pub fn EncodedKeySpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EncodedKeySpec::as_key_spec(Self) -> KeySpec
+pub fn EncodedKeySpec::equal(Self, Self) -> Bool
+pub fn EncodedKeySpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EncodedKeySpec::hash(Self) -> Int32
+pub fn EncodedKeySpec::hash_combine(Self, Hasher) -> Unit
+pub fn EncodedKeySpec::not_equal(Self, Self) -> Bool
+pub fn EncodedKeySpec::output(Self, &Logger) -> Unit
+pub fn EncodedKeySpec::static_class_name() -> Bytes?
+pub fn EncodedKeySpec::tap(Self, (Self) -> Unit) -> Self
+pub fn EncodedKeySpec::to_repr(Self) -> @debug.Repr
+pub fn EncodedKeySpec::to_string(Self) -> String
+pub impl Eq for EncodedKeySpec
+pub impl Hash for EncodedKeySpec
+pub impl Show for EncodedKeySpec
+pub impl @debug.Debug for EncodedKeySpec
+pub impl IsEncodedKeySpec for EncodedKeySpec
+pub impl IsKeySpec for EncodedKeySpec
+pub impl @JniRuntime.JavaObject for EncodedKeySpec
+
+pub struct KeySpec(@JniRuntime.JObject)
+pub fn KeySpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn KeySpec::as_key_spec(Self) -> Self
+pub fn KeySpec::equal(Self, Self) -> Bool
+pub fn KeySpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn KeySpec::hash(Self) -> Int32
+pub fn KeySpec::hash_combine(Self, Hasher) -> Unit
+pub fn KeySpec::not_equal(Self, Self) -> Bool
+pub fn KeySpec::output(Self, &Logger) -> Unit
+pub fn KeySpec::static_class_name() -> Bytes?
+pub fn KeySpec::tap(Self, (Self) -> Unit) -> Self
+pub fn KeySpec::to_repr(Self) -> @debug.Repr
+pub fn KeySpec::to_string(Self) -> String
+pub impl Eq for KeySpec
+pub impl Hash for KeySpec
+pub impl Show for KeySpec
+pub impl @debug.Debug for KeySpec
+pub impl IsKeySpec for KeySpec
+pub impl @JniRuntime.JavaObject for KeySpec
+
+pub struct PKCS8EncodedKeySpec(@JniRuntime.JObject)
+pub fn PKCS8EncodedKeySpec::as_encoded_key_spec(Self) -> EncodedKeySpec
+pub fn PKCS8EncodedKeySpec::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PKCS8EncodedKeySpec::as_key_spec(Self) -> KeySpec
+pub fn PKCS8EncodedKeySpec::as_pkcs8encoded_key_spec(Self) -> Self
+pub fn PKCS8EncodedKeySpec::equal(Self, Self) -> Bool
+pub fn PKCS8EncodedKeySpec::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PKCS8EncodedKeySpec::hash(Self) -> Int32
+pub fn PKCS8EncodedKeySpec::hash_combine(Self, Hasher) -> Unit
+pub fn PKCS8EncodedKeySpec::not_equal(Self, Self) -> Bool
+pub fn PKCS8EncodedKeySpec::output(Self, &Logger) -> Unit
+pub fn PKCS8EncodedKeySpec::static_class_name() -> Bytes?
+pub fn PKCS8EncodedKeySpec::tap(Self, (Self) -> Unit) -> Self
+pub fn PKCS8EncodedKeySpec::to_repr(Self) -> @debug.Repr
+pub fn PKCS8EncodedKeySpec::to_string(Self) -> String
+pub impl Eq for PKCS8EncodedKeySpec
+pub impl Hash for PKCS8EncodedKeySpec
+pub impl Show for PKCS8EncodedKeySpec
+pub impl @debug.Debug for PKCS8EncodedKeySpec
+pub impl IsEncodedKeySpec for PKCS8EncodedKeySpec
+pub impl IsKeySpec for PKCS8EncodedKeySpec
+pub impl IsPKCS8EncodedKeySpec for PKCS8EncodedKeySpec
+pub impl @JniRuntime.JavaObject for PKCS8EncodedKeySpec
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAlgorithmParameterSpec {
+  fn as_algorithm_parameter_spec(Self) -> AlgorithmParameterSpec
+}
+
+pub(open) trait IsEncodedKeySpec {
+  fn as_encoded_key_spec(Self) -> EncodedKeySpec
+}
+
+pub(open) trait IsKeySpec {
+  fn as_key_spec(Self) -> KeySpec
+}
+
+pub(open) trait IsPKCS8EncodedKeySpec {
+  fn as_pkcs8encoded_key_spec(Self) -> PKCS8EncodedKeySpec
+}

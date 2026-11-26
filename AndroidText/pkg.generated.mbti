@@ -1,0 +1,3178 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidText"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidGraphicsText",
+  "opraying/jni/AndroidIcuUtil",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/AndroidView",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JavaUtilRegex",
+  "opraying/jni/JavaUtilStream",
+  "opraying/jni/JniRuntime",
+  "opraying/jni/OrgXmlSax",
+}
+
+// Values
+pub const AndroidCharacter_EAST_ASIAN_WIDTH_AMBIGUOUS : Int32 = 1
+
+pub const AndroidCharacter_EAST_ASIAN_WIDTH_FULL_WIDTH : Int32 = 3
+
+pub const AndroidCharacter_EAST_ASIAN_WIDTH_HALF_WIDTH : Int32 = 2
+
+pub const AndroidCharacter_EAST_ASIAN_WIDTH_NARROW : Int32 = 4
+
+pub const AndroidCharacter_EAST_ASIAN_WIDTH_NEUTRAL : Int32 = 0
+
+pub const AndroidCharacter_EAST_ASIAN_WIDTH_WIDE : Int32 = 5
+
+pub const Html_FROM_HTML_MODE_COMPACT : Int32 = 63
+
+pub const Html_FROM_HTML_MODE_LEGACY : Int32 = 0
+
+pub const Html_FROM_HTML_OPTION_USE_CSS_COLORS : Int32 = 256
+
+pub const Html_FROM_HTML_SEPARATOR_LINE_BREAK_BLOCKQUOTE : Int32 = 32
+
+pub const Html_FROM_HTML_SEPARATOR_LINE_BREAK_DIV : Int32 = 16
+
+pub const Html_FROM_HTML_SEPARATOR_LINE_BREAK_HEADING : Int32 = 2
+
+pub const Html_FROM_HTML_SEPARATOR_LINE_BREAK_LIST : Int32 = 8
+
+pub const Html_FROM_HTML_SEPARATOR_LINE_BREAK_LIST_ITEM : Int32 = 4
+
+pub const Html_FROM_HTML_SEPARATOR_LINE_BREAK_PARAGRAPH : Int32 = 1
+
+pub const Html_TO_HTML_PARAGRAPH_LINES_CONSECUTIVE : Int32 = 0
+
+pub const Html_TO_HTML_PARAGRAPH_LINES_INDIVIDUAL : Int32 = 1
+
+pub const InputType_TYPE_CLASS_DATETIME : Int32 = 4
+
+pub const InputType_TYPE_CLASS_NUMBER : Int32 = 2
+
+pub const InputType_TYPE_CLASS_PHONE : Int32 = 3
+
+pub const InputType_TYPE_CLASS_TEXT : Int32 = 1
+
+pub const InputType_TYPE_DATETIME_VARIATION_DATE : Int32 = 16
+
+pub const InputType_TYPE_DATETIME_VARIATION_NORMAL : Int32 = 0
+
+pub const InputType_TYPE_DATETIME_VARIATION_TIME : Int32 = 32
+
+pub const InputType_TYPE_MASK_CLASS : Int32 = 15
+
+pub const InputType_TYPE_MASK_FLAGS : Int32 = 16773120
+
+pub const InputType_TYPE_MASK_VARIATION : Int32 = 4080
+
+pub const InputType_TYPE_NULL : Int32 = 0
+
+pub const InputType_TYPE_NUMBER_FLAG_DECIMAL : Int32 = 8192
+
+pub const InputType_TYPE_NUMBER_FLAG_SIGNED : Int32 = 4096
+
+pub const InputType_TYPE_NUMBER_VARIATION_NORMAL : Int32 = 0
+
+pub const InputType_TYPE_NUMBER_VARIATION_PASSWORD : Int32 = 16
+
+pub const InputType_TYPE_TEXT_FLAG_AUTO_COMPLETE : Int32 = 65536
+
+pub const InputType_TYPE_TEXT_FLAG_AUTO_CORRECT : Int32 = 32768
+
+pub const InputType_TYPE_TEXT_FLAG_CAP_CHARACTERS : Int32 = 4096
+
+pub const InputType_TYPE_TEXT_FLAG_CAP_SENTENCES : Int32 = 16384
+
+pub const InputType_TYPE_TEXT_FLAG_CAP_WORDS : Int32 = 8192
+
+pub const InputType_TYPE_TEXT_FLAG_ENABLE_TEXT_CONVERSION_SUGGESTIONS : Int32 = 1048576
+
+pub const InputType_TYPE_TEXT_FLAG_IME_MULTI_LINE : Int32 = 262144
+
+pub const InputType_TYPE_TEXT_FLAG_MULTI_LINE : Int32 = 131072
+
+pub const InputType_TYPE_TEXT_FLAG_NO_SUGGESTIONS : Int32 = 524288
+
+pub const InputType_TYPE_TEXT_VARIATION_EMAIL_ADDRESS : Int32 = 32
+
+pub const InputType_TYPE_TEXT_VARIATION_EMAIL_SUBJECT : Int32 = 48
+
+pub const InputType_TYPE_TEXT_VARIATION_FILTER : Int32 = 176
+
+pub const InputType_TYPE_TEXT_VARIATION_LONG_MESSAGE : Int32 = 80
+
+pub const InputType_TYPE_TEXT_VARIATION_NORMAL : Int32 = 0
+
+pub const InputType_TYPE_TEXT_VARIATION_PASSWORD : Int32 = 128
+
+pub const InputType_TYPE_TEXT_VARIATION_PERSON_NAME : Int32 = 96
+
+pub const InputType_TYPE_TEXT_VARIATION_PHONETIC : Int32 = 192
+
+pub const InputType_TYPE_TEXT_VARIATION_POSTAL_ADDRESS : Int32 = 112
+
+pub const InputType_TYPE_TEXT_VARIATION_SHORT_MESSAGE : Int32 = 64
+
+pub const InputType_TYPE_TEXT_VARIATION_URI : Int32 = 16
+
+pub const InputType_TYPE_TEXT_VARIATION_VISIBLE_PASSWORD : Int32 = 144
+
+pub const InputType_TYPE_TEXT_VARIATION_WEB_EDIT_TEXT : Int32 = 160
+
+pub const InputType_TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS : Int32 = 208
+
+pub const InputType_TYPE_TEXT_VARIATION_WEB_PASSWORD : Int32 = 224
+
+pub const Layout_BREAK_STRATEGY_BALANCED : Int32 = 2
+
+pub const Layout_BREAK_STRATEGY_HIGH_QUALITY : Int32 = 1
+
+pub const Layout_BREAK_STRATEGY_SIMPLE : Int32 = 0
+
+pub const Layout_DIR_LEFT_TO_RIGHT : Int32 = 1
+
+pub const Layout_DIR_RIGHT_TO_LEFT : Int32 = -1
+
+pub const Layout_HYPHENATION_FREQUENCY_FULL : Int32 = 2
+
+pub const Layout_HYPHENATION_FREQUENCY_FULL_FAST : Int32 = 4
+
+pub const Layout_HYPHENATION_FREQUENCY_NONE : Int32 = 0
+
+pub const Layout_HYPHENATION_FREQUENCY_NORMAL : Int32 = 1
+
+pub const Layout_HYPHENATION_FREQUENCY_NORMAL_FAST : Int32 = 3
+
+pub const Layout_JUSTIFICATION_MODE_INTER_CHARACTER : Int32 = 2
+
+pub const Layout_JUSTIFICATION_MODE_INTER_WORD : Int32 = 1
+
+pub const Layout_JUSTIFICATION_MODE_NONE : Int32 = 0
+
+pub const SegmentFinder_DONE : Int32 = -1
+
+pub const Spanned_SPAN_COMPOSING : Int32 = 256
+
+pub const Spanned_SPAN_EXCLUSIVE_EXCLUSIVE : Int32 = 33
+
+pub const Spanned_SPAN_EXCLUSIVE_INCLUSIVE : Int32 = 34
+
+pub const Spanned_SPAN_INCLUSIVE_EXCLUSIVE : Int32 = 17
+
+pub const Spanned_SPAN_INCLUSIVE_INCLUSIVE : Int32 = 18
+
+pub const Spanned_SPAN_INTERMEDIATE : Int32 = 512
+
+pub const Spanned_SPAN_MARK_MARK : Int32 = 17
+
+pub const Spanned_SPAN_MARK_POINT : Int32 = 18
+
+pub const Spanned_SPAN_PARAGRAPH : Int32 = 51
+
+pub const Spanned_SPAN_POINT_MARK : Int32 = 33
+
+pub const Spanned_SPAN_POINT_MARK_MASK : Int32 = 51
+
+pub const Spanned_SPAN_POINT_POINT : Int32 = 34
+
+pub const Spanned_SPAN_PRIORITY : Int32 = 16711680
+
+pub const Spanned_SPAN_PRIORITY_SHIFT : Int32 = 16
+
+pub const Spanned_SPAN_USER : Int32 = -16777216
+
+pub const Spanned_SPAN_USER_SHIFT : Int32 = 24
+
+pub const TextUtils_CAP_MODE_CHARACTERS : Int32 = 4096
+
+pub const TextUtils_CAP_MODE_SENTENCES : Int32 = 16384
+
+pub const TextUtils_CAP_MODE_WORDS : Int32 = 8192
+
+pub const TextUtils_SAFE_STRING_FLAG_FIRST_LINE : Int32 = 4
+
+pub const TextUtils_SAFE_STRING_FLAG_SINGLE_LINE : Int32 = 2
+
+pub const TextUtils_SAFE_STRING_FLAG_TRIM : Int32 = 1
+
+// Errors
+
+// Types and methods
+pub struct AlteredCharSequence(@JniRuntime.JObject)
+pub fn AlteredCharSequence::as_altered_char_sequence(Self) -> Self
+pub fn AlteredCharSequence::as_char_sequence(Self) -> @JavaLang.CharSequence
+pub fn AlteredCharSequence::as_get_chars(Self) -> GetChars
+pub fn AlteredCharSequence::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AlteredCharSequence::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AlteredCharSequence::cast(T) -> Self?
+pub fn AlteredCharSequence::char_at(Self, Int32) -> UInt16
+pub fn AlteredCharSequence::chars(Self) -> @JavaUtilStream.IntStream
+pub fn AlteredCharSequence::code_points(Self) -> @JavaUtilStream.IntStream
+pub fn AlteredCharSequence::equal(Self, Self) -> Bool
+pub fn AlteredCharSequence::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AlteredCharSequence::get_chars(Self, Int32, Int32, @JniRuntime.JCharArray, Int32) -> Unit
+pub fn AlteredCharSequence::hash(Self) -> Int32
+pub fn AlteredCharSequence::hash_combine(Self, Hasher) -> Unit
+pub fn AlteredCharSequence::is_empty(Self) -> Bool raise @JniRuntime.JniError
+pub fn AlteredCharSequence::length(Self) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] AlteredCharSequence::make(T, @JniRuntime.JCharArray, Int32, Int32) -> Self?
+pub fn AlteredCharSequence::not_equal(Self, Self) -> Bool
+pub fn AlteredCharSequence::output(Self, &Logger) -> Unit
+pub fn AlteredCharSequence::static_class_name() -> Bytes?
+pub fn AlteredCharSequence::sub_sequence(Self, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn AlteredCharSequence::tap(Self, (Self) -> Unit) -> Self
+pub fn AlteredCharSequence::to_repr(Self) -> @debug.Repr
+pub fn AlteredCharSequence::to_string(Self) -> String
+pub fn AlteredCharSequence::to_string_(Self) -> String?
+pub impl Eq for AlteredCharSequence
+pub impl Hash for AlteredCharSequence
+pub impl Show for AlteredCharSequence
+pub impl @debug.Debug for AlteredCharSequence
+pub impl IsAlteredCharSequence for AlteredCharSequence
+pub impl IsGetChars for AlteredCharSequence
+pub impl @JavaLang.IsCharSequence for AlteredCharSequence
+pub impl @JavaLang.IsObject for AlteredCharSequence
+pub impl @JniRuntime.JavaObject for AlteredCharSequence
+
+pub struct AndroidCharacter(@JniRuntime.JObject)
+pub fn AndroidCharacter::as_android_character(Self) -> Self
+pub fn AndroidCharacter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AndroidCharacter::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AndroidCharacter::cast(T) -> Self?
+pub fn AndroidCharacter::equal(Self, Self) -> Bool
+pub fn AndroidCharacter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AndroidCharacter::get_directionalities(@JniRuntime.JCharArray, @JniRuntime.JByteArray, Int32) -> Unit
+pub fn AndroidCharacter::get_east_asian_width(UInt16) -> Int32
+pub fn AndroidCharacter::get_east_asian_widths(@JniRuntime.JCharArray, Int32, Int32, @JniRuntime.JByteArray) -> Unit
+pub fn AndroidCharacter::get_mirror(UInt16) -> UInt16
+pub fn AndroidCharacter::hash(Self) -> Int32
+pub fn AndroidCharacter::hash_combine(Self, Hasher) -> Unit
+pub fn AndroidCharacter::mirror(@JniRuntime.JCharArray, Int32, Int32) -> Bool
+pub fn AndroidCharacter::new() -> Self
+pub fn AndroidCharacter::not_equal(Self, Self) -> Bool
+pub fn AndroidCharacter::output(Self, &Logger) -> Unit
+pub fn AndroidCharacter::static_class_name() -> Bytes?
+pub fn AndroidCharacter::tap(Self, (Self) -> Unit) -> Self
+pub fn AndroidCharacter::to_repr(Self) -> @debug.Repr
+pub fn AndroidCharacter::to_string(Self) -> String
+pub impl Eq for AndroidCharacter
+pub impl Hash for AndroidCharacter
+pub impl Show for AndroidCharacter
+pub impl @debug.Debug for AndroidCharacter
+pub impl IsAndroidCharacter for AndroidCharacter
+pub impl @JavaLang.IsObject for AndroidCharacter
+pub impl @JniRuntime.JavaObject for AndroidCharacter
+
+pub struct Annotation(@JniRuntime.JObject)
+pub fn Annotation::as_annotation(Self) -> Self
+pub fn Annotation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Annotation::as_object(Self) -> @JavaLang.Object
+pub fn Annotation::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn Annotation::as_parcelable_span(Self) -> ParcelableSpan
+pub fn[T : @JniRuntime.JavaObject] Annotation::cast(T) -> Self?
+pub fn Annotation::describe_contents(Self) -> Int32
+pub fn Annotation::equal(Self, Self) -> Bool
+pub fn Annotation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Annotation::hash(Self) -> Int32
+pub fn Annotation::hash_combine(Self, Hasher) -> Unit
+pub fn Annotation::key(Self) -> String?
+pub fn Annotation::new(String, String) -> Self
+pub fn[T : @AndroidOs.IsParcel] Annotation::new_parcel(T) -> Self
+pub fn Annotation::not_equal(Self, Self) -> Bool
+pub fn Annotation::output(Self, &Logger) -> Unit
+pub fn Annotation::span_type_id(Self) -> Int32
+pub fn Annotation::static_class_name() -> Bytes?
+pub fn Annotation::tap(Self, (Self) -> Unit) -> Self
+pub fn Annotation::to_repr(Self) -> @debug.Repr
+pub fn Annotation::to_string(Self) -> String
+pub fn Annotation::value(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] Annotation::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for Annotation
+pub impl Hash for Annotation
+pub impl Show for Annotation
+pub impl @debug.Debug for Annotation
+pub impl @AndroidOs.IsParcelable for Annotation
+pub impl IsAnnotation for Annotation
+pub impl IsParcelableSpan for Annotation
+pub impl @JavaLang.IsObject for Annotation
+pub impl @JniRuntime.JavaObject for Annotation
+
+pub struct AutoText(@JniRuntime.JObject)
+pub fn AutoText::as_auto_text(Self) -> Self
+pub fn AutoText::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AutoText::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AutoText::cast(T) -> Self?
+pub fn AutoText::equal(Self, Self) -> Bool
+pub fn AutoText::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : @AndroidView.IsView] AutoText::get(T0, Int32, Int32, T3) -> String?
+pub fn[T : @AndroidView.IsView] AutoText::get_size(T) -> Int32
+pub fn AutoText::hash(Self) -> Int32
+pub fn AutoText::hash_combine(Self, Hasher) -> Unit
+pub fn AutoText::not_equal(Self, Self) -> Bool
+pub fn AutoText::output(Self, &Logger) -> Unit
+pub fn AutoText::static_class_name() -> Bytes?
+pub fn AutoText::tap(Self, (Self) -> Unit) -> Self
+pub fn AutoText::to_repr(Self) -> @debug.Repr
+pub fn AutoText::to_string(Self) -> String
+pub impl Eq for AutoText
+pub impl Hash for AutoText
+pub impl Show for AutoText
+pub impl @debug.Debug for AutoText
+pub impl IsAutoText for AutoText
+pub impl @JavaLang.IsObject for AutoText
+pub impl @JniRuntime.JavaObject for AutoText
+
+pub struct BidiFormatter(@JniRuntime.JObject)
+pub fn BidiFormatter::as_bidi_formatter(Self) -> Self
+pub fn BidiFormatter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BidiFormatter::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BidiFormatter::cast(T) -> Self?
+pub fn BidiFormatter::equal(Self, Self) -> Bool
+pub fn BidiFormatter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaUtil.IsLocale] BidiFormatter::get_instance(T) -> Self?
+pub fn BidiFormatter::get_instance_bool(Bool) -> Self?
+pub fn BidiFormatter::hash(Self) -> Int32
+pub fn BidiFormatter::hash_combine(Self, Hasher) -> Unit
+pub fn BidiFormatter::instance() -> Self?
+pub fn BidiFormatter::is_rtl(Self, String) -> Bool
+pub fn[T : @JavaLang.ToCharSequence] BidiFormatter::is_rtl_char_sequence(Self, T) -> Bool
+pub fn BidiFormatter::is_rtl_context(Self) -> Bool
+pub fn BidiFormatter::not_equal(Self, Self) -> Bool
+pub fn BidiFormatter::output(Self, &Logger) -> Unit
+pub fn BidiFormatter::static_class_name() -> Bytes?
+pub fn BidiFormatter::stereo_reset(Self) -> Bool
+pub fn BidiFormatter::tap(Self, (Self) -> Unit) -> Self
+pub fn BidiFormatter::to_repr(Self) -> @debug.Repr
+pub fn BidiFormatter::to_string(Self) -> String
+pub fn BidiFormatter::unicode_wrap(Self, String) -> String?
+pub fn BidiFormatter::unicode_wrap_bool(Self, String, Bool) -> String?
+pub fn[T : @JavaLang.ToCharSequence] BidiFormatter::unicode_wrap_char_sequence(Self, T) -> @JavaLang.CharSequence?
+pub fn[T : @JavaLang.ToCharSequence] BidiFormatter::unicode_wrap_char_sequence_bool(Self, T, Bool) -> @JavaLang.CharSequence?
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextDirectionHeuristic] BidiFormatter::unicode_wrap_char_sequence_text_direction_heuristic(Self, T0, T1) -> @JavaLang.CharSequence?
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextDirectionHeuristic] BidiFormatter::unicode_wrap_char_sequence_text_direction_heuristic_bool(Self, T0, T1, Bool) -> @JavaLang.CharSequence?
+pub fn[T : IsTextDirectionHeuristic] BidiFormatter::unicode_wrap_text_direction_heuristic(Self, String, T) -> String?
+pub fn[T : IsTextDirectionHeuristic] BidiFormatter::unicode_wrap_text_direction_heuristic_bool(Self, String?, T, Bool) -> String?
+pub impl Eq for BidiFormatter
+pub impl Hash for BidiFormatter
+pub impl Show for BidiFormatter
+pub impl @debug.Debug for BidiFormatter
+pub impl IsBidiFormatter for BidiFormatter
+pub impl @JavaLang.IsObject for BidiFormatter
+pub impl @JniRuntime.JavaObject for BidiFormatter
+
+pub struct BidiFormatter_Builder(@JniRuntime.JObject)
+pub fn BidiFormatter_Builder::as_bidi_formatter_builder(Self) -> Self
+pub fn BidiFormatter_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BidiFormatter_Builder::as_object(Self) -> @JavaLang.Object
+pub fn BidiFormatter_Builder::build(Self) -> BidiFormatter?
+pub fn[T : @JniRuntime.JavaObject] BidiFormatter_Builder::cast(T) -> Self?
+pub fn BidiFormatter_Builder::equal(Self, Self) -> Bool
+pub fn BidiFormatter_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BidiFormatter_Builder::hash(Self) -> Int32
+pub fn BidiFormatter_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn BidiFormatter_Builder::new() -> Self
+pub fn BidiFormatter_Builder::new_bool(Bool) -> Self
+pub fn[T : @JavaUtil.IsLocale] BidiFormatter_Builder::new_locale(T) -> Self
+pub fn BidiFormatter_Builder::not_equal(Self, Self) -> Bool
+pub fn BidiFormatter_Builder::output(Self, &Logger) -> Unit
+pub fn[T : IsTextDirectionHeuristic] BidiFormatter_Builder::set_text_direction_heuristic(Self, T) -> Self
+pub fn BidiFormatter_Builder::static_class_name() -> Bytes?
+pub fn BidiFormatter_Builder::stereo_reset(Self, Bool) -> Self
+pub fn BidiFormatter_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn BidiFormatter_Builder::to_repr(Self) -> @debug.Repr
+pub fn BidiFormatter_Builder::to_string(Self) -> String
+pub impl Eq for BidiFormatter_Builder
+pub impl Hash for BidiFormatter_Builder
+pub impl Show for BidiFormatter_Builder
+pub impl @debug.Debug for BidiFormatter_Builder
+pub impl IsBidiFormatter_Builder for BidiFormatter_Builder
+pub impl @JavaLang.IsObject for BidiFormatter_Builder
+pub impl @JniRuntime.JavaObject for BidiFormatter_Builder
+
+pub struct BoringLayout(@JniRuntime.JObject)
+pub fn BoringLayout::alignment(Self) -> Layout_Alignment
+pub fn BoringLayout::as_boring_layout(Self) -> Self
+pub fn BoringLayout::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BoringLayout::as_layout(Self) -> Layout
+pub fn BoringLayout::as_object(Self) -> @JavaLang.Object
+pub fn BoringLayout::as_text_utils_ellipsize_callback(Self) -> TextUtils_EllipsizeCallback
+pub fn BoringLayout::bottom_padding(Self) -> Int32
+pub fn BoringLayout::break_strategy(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] BoringLayout::cast(T) -> Self?
+pub fn BoringLayout::compute_drawing_bounding_box(Self) -> @AndroidGraphics.RectF raise @JniRuntime.JniError
+pub fn BoringLayout::compute_drawing_bounding_box_available() -> Bool
+pub fn[T : @AndroidGraphics.IsCanvas] BoringLayout::draw(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] BoringLayout::draw_background(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @JavaUtil.IsList, T2 : @JavaUtil.IsList, T3 : @AndroidGraphics.IsPath, T4 : @AndroidGraphics.IsPaint] BoringLayout::draw_list_list_path_paint_int(Self, T0, T1?, T2?, T3?, T4?, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsPath, T2 : @AndroidGraphics.IsPaint] BoringLayout::draw_path_paint_int(Self, T0, T1, T2, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] BoringLayout::draw_text(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn BoringLayout::ellipsize(Self) -> TextUtils_TruncateAt? raise @JniRuntime.JniError
+pub fn BoringLayout::ellipsized(Self, Int32, Int32) -> Unit
+pub fn BoringLayout::ellipsized_width(Self) -> Int32
+pub fn BoringLayout::equal(Self, Self) -> Bool
+pub fn BoringLayout::fill_character_bounds(Self, Int32, Int32, @JniRuntime.JFloatArray, Int32) -> Unit raise @JniRuntime.JniError
+pub fn BoringLayout::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T1 : @AndroidGraphics.IsPath, T2 : @JavaLang.ToCharSequence] BoringLayout::get_cursor_path(Self, Int32, T1, T2) -> Unit
+pub fn BoringLayout::get_ellipsis_count(Self, Int32) -> Int32
+pub fn BoringLayout::get_ellipsis_start(Self, Int32) -> Int32
+pub fn BoringLayout::get_line_ascent(Self, Int32) -> Int32
+pub fn BoringLayout::get_line_baseline(Self, Int32) -> Int32
+pub fn BoringLayout::get_line_bottom(Self, Int32) -> Int32
+pub fn BoringLayout::get_line_bottom_bool(Self, Int32, Bool) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsRect] BoringLayout::get_line_bounds(Self, Int32, T) -> Int32
+pub fn BoringLayout::get_line_contains_tab(Self, Int32) -> Bool
+pub fn BoringLayout::get_line_descent(Self, Int32) -> Int32
+pub fn BoringLayout::get_line_directions(Self, Int32) -> Layout_Directions?
+pub fn BoringLayout::get_line_end(Self, Int32) -> Int32
+pub fn BoringLayout::get_line_for_offset(Self, Int32) -> Int32
+pub fn BoringLayout::get_line_for_vertical(Self, Int32) -> Int32
+pub fn BoringLayout::get_line_left(Self, Int32) -> Float
+pub fn BoringLayout::get_line_letter_spacing_unit_count(Self, Int32, Bool) -> Int32 raise @JniRuntime.JniError
+pub fn BoringLayout::get_line_max(Self, Int32) -> Float
+pub fn BoringLayout::get_line_right(Self, Int32) -> Float
+pub fn BoringLayout::get_line_start(Self, Int32) -> Int32
+pub fn BoringLayout::get_line_top(Self, Int32) -> Int32
+pub fn BoringLayout::get_line_visible_end(Self, Int32) -> Int32
+pub fn BoringLayout::get_line_width(Self, Int32) -> Float
+pub fn BoringLayout::get_offset_for_horizontal(Self, Int32, Float) -> Int32
+pub fn BoringLayout::get_offset_to_left_of(Self, Int32) -> Int32
+pub fn BoringLayout::get_offset_to_right_of(Self, Int32) -> Int32
+pub fn BoringLayout::get_paragraph_alignment(Self, Int32) -> Layout_Alignment?
+pub fn BoringLayout::get_paragraph_direction(Self, Int32) -> Int32
+pub fn BoringLayout::get_paragraph_left(Self, Int32) -> Int32
+pub fn BoringLayout::get_paragraph_right(Self, Int32) -> Int32
+pub fn BoringLayout::get_primary_horizontal(Self, Int32) -> Float
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : IsSegmentFinder, T2 : IsLayout_TextInclusionStrategy] BoringLayout::get_range_for_rect(Self, T0, T1, T2) -> @JniRuntime.JIntArray? raise @JniRuntime.JniError
+pub fn BoringLayout::get_secondary_horizontal(Self, Int32) -> Float
+pub fn[T : @AndroidGraphics.IsPath] BoringLayout::get_selection_path(Self, Int32, Int32, T) -> Unit
+pub fn BoringLayout::hash(Self) -> Int32
+pub fn BoringLayout::hash_combine(Self, Hasher) -> Unit
+pub fn BoringLayout::height(Self) -> Int32
+pub fn BoringLayout::hyphenation_frequency(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BoringLayout::increase_width_to(Self, Int32) -> Unit
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint] BoringLayout::is_boring(T0, T1) -> BoringLayout_Metrics?
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint, T2 : IsBoringLayout_Metrics] BoringLayout::is_boring_metrics(T0, T1, T2) -> BoringLayout_Metrics?
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint, T2 : IsTextDirectionHeuristic, T4 : IsBoringLayout_Metrics] BoringLayout::is_boring_text_direction_heuristic_bool_metrics(T0, T1, T2, Bool, T4?) -> BoringLayout_Metrics? raise @JniRuntime.JniError
+pub fn BoringLayout::is_boring_text_direction_heuristic_bool_metrics_available() -> Bool
+pub fn BoringLayout::is_fallback_line_spacing_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn BoringLayout::is_fallback_line_spacing_enabled_available() -> Bool
+pub fn BoringLayout::is_font_padding_included(Self) -> Bool raise @JniRuntime.JniError
+pub fn BoringLayout::is_rtl_char_at(Self, Int32) -> Bool
+pub fn BoringLayout::is_spanned(Self) -> Bool
+pub fn BoringLayout::justification_mode(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BoringLayout::left_indents(Self) -> @JniRuntime.JIntArray? raise @JniRuntime.JniError
+pub fn BoringLayout::line_break_config(Self) -> @AndroidGraphicsText.LineBreakConfig raise @JniRuntime.JniError
+pub fn BoringLayout::line_count(Self) -> Int32
+pub fn BoringLayout::line_spacing_amount(Self) -> Float raise @JniRuntime.JniError
+pub fn BoringLayout::line_spacing_multiplier(Self) -> Float raise @JniRuntime.JniError
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint, T3 : IsLayout_Alignment, T6 : IsBoringLayout_Metrics] BoringLayout::make(T0, T1, Int32, T3, Float, Float, T6, Bool) -> Self?
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint, T3 : IsLayout_Alignment, T4 : IsBoringLayout_Metrics, T6 : IsTextUtils_TruncateAt] BoringLayout::make_metrics_bool_truncate_at_int_bool(T0, T1, Int32, T3, T4, Bool, T6?, Int32, Bool) -> Self raise @JniRuntime.JniError
+pub fn BoringLayout::make_metrics_bool_truncate_at_int_bool_available() -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint, T3 : IsLayout_Alignment, T6 : IsBoringLayout_Metrics, T8 : IsTextUtils_TruncateAt] BoringLayout::make_truncate_at_int(T0, T1, Int32, T3, Float, Float, T6, Bool, T8, Int32) -> Self?
+pub fn BoringLayout::max_lines(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BoringLayout::minimum_font_metrics(Self) -> @AndroidGraphics.Paint_FontMetrics? raise @JniRuntime.JniError
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint, T3 : IsLayout_Alignment, T6 : IsBoringLayout_Metrics] BoringLayout::new(T0, T1, Int32, T3, Float, Float, T6, Bool) -> Self
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint, T3 : IsLayout_Alignment, T6 : IsBoringLayout_Metrics, T8 : IsTextUtils_TruncateAt] BoringLayout::new_truncate_at_int(T0, T1, Int32, T3, Float, Float, T6, Bool, T8, Int32) -> Self
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint, T3 : IsLayout_Alignment, T6 : IsBoringLayout_Metrics, T8 : IsTextUtils_TruncateAt] BoringLayout::new_truncate_at_int_bool(T0, T1, Int32, T3, Float, Float, T6, Bool, T8?, Int32, Bool) -> Self raise @JniRuntime.JniError
+pub fn BoringLayout::new_truncate_at_int_bool_available() -> Bool
+pub fn BoringLayout::not_equal(Self, Self) -> Bool
+pub fn BoringLayout::output(Self, &Logger) -> Unit
+pub fn BoringLayout::paint(Self) -> TextPaint
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint, T3 : IsLayout_Alignment, T6 : IsBoringLayout_Metrics] BoringLayout::replace_or_make(Self, T0, T1, Int32, T3, Float, Float, T6, Bool) -> Self?
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint, T3 : IsLayout_Alignment, T4 : IsBoringLayout_Metrics, T6 : IsTextUtils_TruncateAt] BoringLayout::replace_or_make_metrics_bool_truncate_at_int_bool(Self, T0, T1, Int32, T3, T4, Bool, T6?, Int32, Bool) -> Self raise @JniRuntime.JniError
+pub fn BoringLayout::replace_or_make_metrics_bool_truncate_at_int_bool_available() -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint, T3 : IsLayout_Alignment, T6 : IsBoringLayout_Metrics, T8 : IsTextUtils_TruncateAt] BoringLayout::replace_or_make_truncate_at_int(Self, T0, T1, Int32, T3, Float, Float, T6, Bool, T8, Int32) -> Self?
+pub fn BoringLayout::right_indents(Self) -> @JniRuntime.JIntArray? raise @JniRuntime.JniError
+pub fn BoringLayout::shift_drawing_offset_for_start_overhang(Self) -> Bool raise @JniRuntime.JniError
+pub fn BoringLayout::spacing_add(Self) -> Float
+pub fn BoringLayout::spacing_multiplier(Self) -> Float
+pub fn BoringLayout::static_class_name() -> Bytes?
+pub fn BoringLayout::tap(Self, (Self) -> Unit) -> Self
+pub fn BoringLayout::text(Self) -> @JavaLang.CharSequence
+pub fn BoringLayout::text_direction_heuristic(Self) -> TextDirectionHeuristic raise @JniRuntime.JniError
+pub fn BoringLayout::to_repr(Self) -> @debug.Repr
+pub fn BoringLayout::to_string(Self) -> String
+pub fn BoringLayout::top_padding(Self) -> Int32
+pub fn BoringLayout::use_bounds_for_width(Self) -> Bool raise @JniRuntime.JniError
+pub fn BoringLayout::width(Self) -> Int32
+pub impl Eq for BoringLayout
+pub impl Hash for BoringLayout
+pub impl Show for BoringLayout
+pub impl @debug.Debug for BoringLayout
+pub impl IsBoringLayout for BoringLayout
+pub impl IsLayout for BoringLayout
+pub impl IsTextUtils_EllipsizeCallback for BoringLayout
+pub impl @JavaLang.IsObject for BoringLayout
+pub impl @JniRuntime.JavaObject for BoringLayout
+
+pub struct BoringLayout_Metrics(@JniRuntime.JObject)
+pub fn BoringLayout_Metrics::as_boring_layout_metrics(Self) -> Self
+pub fn BoringLayout_Metrics::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BoringLayout_Metrics::as_object(Self) -> @JavaLang.Object
+pub fn BoringLayout_Metrics::as_paint_font_metrics_int(Self) -> @AndroidGraphics.Paint_FontMetricsInt
+pub fn[T : @JniRuntime.JavaObject] BoringLayout_Metrics::cast(T) -> Self?
+pub fn BoringLayout_Metrics::drawing_bounding_box(Self) -> @AndroidGraphics.RectF raise @JniRuntime.JniError
+pub fn BoringLayout_Metrics::drawing_bounding_box_available() -> Bool
+pub fn BoringLayout_Metrics::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] BoringLayout_Metrics::equals(Self, T) -> Bool
+pub fn BoringLayout_Metrics::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BoringLayout_Metrics::get_width(Self) -> Int32
+pub fn BoringLayout_Metrics::hash(Self) -> Int32
+pub fn BoringLayout_Metrics::hash_code(Self) -> Int32
+pub fn BoringLayout_Metrics::hash_combine(Self, Hasher) -> Unit
+pub fn BoringLayout_Metrics::new() -> Self
+pub fn BoringLayout_Metrics::not_equal(Self, Self) -> Bool
+pub fn BoringLayout_Metrics::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint_FontMetrics] BoringLayout_Metrics::set(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsPaint_FontMetricsInt] BoringLayout_Metrics::set_font_metrics_int(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn BoringLayout_Metrics::set_width(Self, Int32) -> Unit
+pub fn BoringLayout_Metrics::static_class_name() -> Bytes?
+pub fn BoringLayout_Metrics::tap(Self, (Self) -> Unit) -> Self
+pub fn BoringLayout_Metrics::to_repr(Self) -> @debug.Repr
+pub fn BoringLayout_Metrics::to_string(Self) -> String
+pub fn BoringLayout_Metrics::to_string_(Self) -> String?
+pub impl Eq for BoringLayout_Metrics
+pub impl Hash for BoringLayout_Metrics
+pub impl Show for BoringLayout_Metrics
+pub impl @debug.Debug for BoringLayout_Metrics
+pub impl @AndroidGraphics.IsPaint_FontMetricsInt for BoringLayout_Metrics
+pub impl IsBoringLayout_Metrics for BoringLayout_Metrics
+pub impl @JavaLang.IsObject for BoringLayout_Metrics
+pub impl @JniRuntime.JavaObject for BoringLayout_Metrics
+
+pub struct ClipboardManager(@JniRuntime.JObject)
+pub fn ClipboardManager::as_clipboard_manager(Self) -> Self
+pub fn ClipboardManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ClipboardManager::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ClipboardManager::cast(T) -> Self?
+pub fn ClipboardManager::equal(Self, Self) -> Bool
+pub fn ClipboardManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ClipboardManager::has_text(Self) -> Bool
+pub fn ClipboardManager::hash(Self) -> Int32
+pub fn ClipboardManager::hash_combine(Self, Hasher) -> Unit
+pub fn ClipboardManager::new() -> Self
+pub fn ClipboardManager::not_equal(Self, Self) -> Bool
+pub fn ClipboardManager::output(Self, &Logger) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] ClipboardManager::set_text(Self, T) -> Unit
+pub fn ClipboardManager::static_class_name() -> Bytes?
+pub fn ClipboardManager::tap(Self, (Self) -> Unit) -> Self
+pub fn ClipboardManager::text(Self) -> @JavaLang.CharSequence?
+pub fn ClipboardManager::to_repr(Self) -> @debug.Repr
+pub fn ClipboardManager::to_string(Self) -> String
+pub impl Eq for ClipboardManager
+pub impl Hash for ClipboardManager
+pub impl Show for ClipboardManager
+pub impl @debug.Debug for ClipboardManager
+pub impl IsClipboardManager for ClipboardManager
+pub impl @JavaLang.IsObject for ClipboardManager
+pub impl @JniRuntime.JavaObject for ClipboardManager
+
+pub struct DynamicLayout(@JniRuntime.JObject)
+pub fn DynamicLayout::alignment(Self) -> Layout_Alignment
+pub fn DynamicLayout::as_dynamic_layout(Self) -> Self
+pub fn DynamicLayout::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DynamicLayout::as_layout(Self) -> Layout
+pub fn DynamicLayout::as_object(Self) -> @JavaLang.Object
+pub fn DynamicLayout::bottom_padding(Self) -> Int32
+pub fn DynamicLayout::break_strategy(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] DynamicLayout::cast(T) -> Self?
+pub fn DynamicLayout::compute_drawing_bounding_box(Self) -> @AndroidGraphics.RectF raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsCanvas] DynamicLayout::draw(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] DynamicLayout::draw_background(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @JavaUtil.IsList, T2 : @JavaUtil.IsList, T3 : @AndroidGraphics.IsPath, T4 : @AndroidGraphics.IsPaint] DynamicLayout::draw_list_list_path_paint_int(Self, T0, T1?, T2?, T3?, T4?, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsPath, T2 : @AndroidGraphics.IsPaint] DynamicLayout::draw_path_paint_int(Self, T0, T1, T2, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] DynamicLayout::draw_text(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn DynamicLayout::ellipsize(Self) -> TextUtils_TruncateAt? raise @JniRuntime.JniError
+pub fn DynamicLayout::ellipsized_width(Self) -> Int32
+pub fn DynamicLayout::equal(Self, Self) -> Bool
+pub fn DynamicLayout::fill_character_bounds(Self, Int32, Int32, @JniRuntime.JFloatArray, Int32) -> Unit raise @JniRuntime.JniError
+pub fn DynamicLayout::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T1 : @AndroidGraphics.IsPath, T2 : @JavaLang.ToCharSequence] DynamicLayout::get_cursor_path(Self, Int32, T1, T2) -> Unit
+pub fn DynamicLayout::get_ellipsis_count(Self, Int32) -> Int32
+pub fn DynamicLayout::get_ellipsis_start(Self, Int32) -> Int32
+pub fn DynamicLayout::get_line_ascent(Self, Int32) -> Int32
+pub fn DynamicLayout::get_line_baseline(Self, Int32) -> Int32
+pub fn DynamicLayout::get_line_bottom(Self, Int32) -> Int32
+pub fn DynamicLayout::get_line_bottom_bool(Self, Int32, Bool) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsRect] DynamicLayout::get_line_bounds(Self, Int32, T) -> Int32
+pub fn DynamicLayout::get_line_contains_tab(Self, Int32) -> Bool
+pub fn DynamicLayout::get_line_descent(Self, Int32) -> Int32
+pub fn DynamicLayout::get_line_directions(Self, Int32) -> Layout_Directions?
+pub fn DynamicLayout::get_line_end(Self, Int32) -> Int32
+pub fn DynamicLayout::get_line_for_offset(Self, Int32) -> Int32
+pub fn DynamicLayout::get_line_for_vertical(Self, Int32) -> Int32
+pub fn DynamicLayout::get_line_left(Self, Int32) -> Float
+pub fn DynamicLayout::get_line_letter_spacing_unit_count(Self, Int32, Bool) -> Int32 raise @JniRuntime.JniError
+pub fn DynamicLayout::get_line_max(Self, Int32) -> Float
+pub fn DynamicLayout::get_line_right(Self, Int32) -> Float
+pub fn DynamicLayout::get_line_start(Self, Int32) -> Int32
+pub fn DynamicLayout::get_line_top(Self, Int32) -> Int32
+pub fn DynamicLayout::get_line_visible_end(Self, Int32) -> Int32
+pub fn DynamicLayout::get_line_width(Self, Int32) -> Float
+pub fn DynamicLayout::get_offset_for_horizontal(Self, Int32, Float) -> Int32
+pub fn DynamicLayout::get_offset_to_left_of(Self, Int32) -> Int32
+pub fn DynamicLayout::get_offset_to_right_of(Self, Int32) -> Int32
+pub fn DynamicLayout::get_paragraph_alignment(Self, Int32) -> Layout_Alignment?
+pub fn DynamicLayout::get_paragraph_direction(Self, Int32) -> Int32
+pub fn DynamicLayout::get_paragraph_left(Self, Int32) -> Int32
+pub fn DynamicLayout::get_paragraph_right(Self, Int32) -> Int32
+pub fn DynamicLayout::get_primary_horizontal(Self, Int32) -> Float
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : IsSegmentFinder, T2 : IsLayout_TextInclusionStrategy] DynamicLayout::get_range_for_rect(Self, T0, T1, T2) -> @JniRuntime.JIntArray? raise @JniRuntime.JniError
+pub fn DynamicLayout::get_secondary_horizontal(Self, Int32) -> Float
+pub fn[T : @AndroidGraphics.IsPath] DynamicLayout::get_selection_path(Self, Int32, Int32, T) -> Unit
+pub fn DynamicLayout::hash(Self) -> Int32
+pub fn DynamicLayout::hash_combine(Self, Hasher) -> Unit
+pub fn DynamicLayout::height(Self) -> Int32
+pub fn DynamicLayout::hyphenation_frequency(Self) -> Int32 raise @JniRuntime.JniError
+pub fn DynamicLayout::increase_width_to(Self, Int32) -> Unit
+pub fn DynamicLayout::is_fallback_line_spacing_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn DynamicLayout::is_font_padding_included(Self) -> Bool raise @JniRuntime.JniError
+pub fn DynamicLayout::is_rtl_char_at(Self, Int32) -> Bool
+pub fn DynamicLayout::is_spanned(Self) -> Bool
+pub fn DynamicLayout::justification_mode(Self) -> Int32 raise @JniRuntime.JniError
+pub fn DynamicLayout::left_indents(Self) -> @JniRuntime.JIntArray? raise @JniRuntime.JniError
+pub fn DynamicLayout::line_break_config(Self) -> @AndroidGraphicsText.LineBreakConfig raise @JniRuntime.JniError
+pub fn DynamicLayout::line_break_config_available() -> Bool
+pub fn DynamicLayout::line_count(Self) -> Int32
+pub fn DynamicLayout::line_spacing_amount(Self) -> Float raise @JniRuntime.JniError
+pub fn DynamicLayout::line_spacing_multiplier(Self) -> Float raise @JniRuntime.JniError
+pub fn DynamicLayout::max_lines(Self) -> Int32 raise @JniRuntime.JniError
+pub fn DynamicLayout::minimum_font_metrics(Self) -> @AndroidGraphics.Paint_FontMetrics? raise @JniRuntime.JniError
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint, T3 : IsLayout_Alignment] DynamicLayout::new(T0, T1, Int32, T3, Float, Float, Bool) -> Self
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaLang.ToCharSequence, T2 : IsTextPaint, T4 : IsLayout_Alignment] DynamicLayout::new_char_sequence_text_paint_int_alignment_float_float_bool(T0, T1, T2, Int32, T4, Float, Float, Bool) -> Self
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaLang.ToCharSequence, T2 : IsTextPaint, T4 : IsLayout_Alignment, T8 : IsTextUtils_TruncateAt] DynamicLayout::new_char_sequence_text_paint_int_alignment_float_float_bool_truncate_at_int(T0, T1, T2, Int32, T4, Float, Float, Bool, T8?, Int32) -> Self
+pub fn DynamicLayout::not_equal(Self, Self) -> Bool
+pub fn DynamicLayout::output(Self, &Logger) -> Unit
+pub fn DynamicLayout::paint(Self) -> TextPaint
+pub fn DynamicLayout::right_indents(Self) -> @JniRuntime.JIntArray? raise @JniRuntime.JniError
+pub fn DynamicLayout::shift_drawing_offset_for_start_overhang(Self) -> Bool raise @JniRuntime.JniError
+pub fn DynamicLayout::spacing_add(Self) -> Float
+pub fn DynamicLayout::spacing_multiplier(Self) -> Float
+pub fn DynamicLayout::static_class_name() -> Bytes?
+pub fn DynamicLayout::tap(Self, (Self) -> Unit) -> Self
+pub fn DynamicLayout::text(Self) -> @JavaLang.CharSequence
+pub fn DynamicLayout::text_direction_heuristic(Self) -> TextDirectionHeuristic raise @JniRuntime.JniError
+pub fn DynamicLayout::to_repr(Self) -> @debug.Repr
+pub fn DynamicLayout::to_string(Self) -> String
+pub fn DynamicLayout::top_padding(Self) -> Int32
+pub fn DynamicLayout::use_bounds_for_width(Self) -> Bool raise @JniRuntime.JniError
+pub fn DynamicLayout::width(Self) -> Int32
+pub impl Eq for DynamicLayout
+pub impl Hash for DynamicLayout
+pub impl Show for DynamicLayout
+pub impl @debug.Debug for DynamicLayout
+pub impl IsDynamicLayout for DynamicLayout
+pub impl IsLayout for DynamicLayout
+pub impl @JavaLang.IsObject for DynamicLayout
+pub impl @JniRuntime.JavaObject for DynamicLayout
+
+pub struct DynamicLayout_Builder(@JniRuntime.JObject)
+pub fn DynamicLayout_Builder::as_dynamic_layout_builder(Self) -> Self
+pub fn DynamicLayout_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DynamicLayout_Builder::as_object(Self) -> @JavaLang.Object
+pub fn DynamicLayout_Builder::build(Self) -> DynamicLayout raise @JniRuntime.JniError
+pub fn DynamicLayout_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] DynamicLayout_Builder::cast(T) -> Self?
+pub fn DynamicLayout_Builder::equal(Self, Self) -> Bool
+pub fn DynamicLayout_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DynamicLayout_Builder::hash(Self) -> Int32
+pub fn DynamicLayout_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn DynamicLayout_Builder::not_equal(Self, Self) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint] DynamicLayout_Builder::obtain(T0, T1, Int32) -> Self raise @JniRuntime.JniError
+pub fn DynamicLayout_Builder::obtain_available() -> Bool
+pub fn DynamicLayout_Builder::output(Self, &Logger) -> Unit
+pub fn[T : IsLayout_Alignment] DynamicLayout_Builder::set_alignment(Self, T) -> Self raise @JniRuntime.JniError
+pub fn DynamicLayout_Builder::set_alignment_available() -> Bool
+pub fn DynamicLayout_Builder::set_break_strategy(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn DynamicLayout_Builder::set_break_strategy_available() -> Bool
+pub fn[T : @JavaLang.ToCharSequence] DynamicLayout_Builder::set_display_text(Self, T) -> Self raise @JniRuntime.JniError
+pub fn DynamicLayout_Builder::set_display_text_available() -> Bool
+pub fn[T : IsTextUtils_TruncateAt] DynamicLayout_Builder::set_ellipsize(Self, T?) -> Self raise @JniRuntime.JniError
+pub fn DynamicLayout_Builder::set_ellipsize_available() -> Bool
+pub fn DynamicLayout_Builder::set_ellipsized_width(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn DynamicLayout_Builder::set_ellipsized_width_available() -> Bool
+pub fn DynamicLayout_Builder::set_hyphenation_frequency(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn DynamicLayout_Builder::set_hyphenation_frequency_available() -> Bool
+pub fn DynamicLayout_Builder::set_include_pad(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn DynamicLayout_Builder::set_include_pad_available() -> Bool
+pub fn DynamicLayout_Builder::set_justification_mode(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn DynamicLayout_Builder::set_justification_mode_available() -> Bool
+pub fn[T : @AndroidGraphicsText.IsLineBreakConfig] DynamicLayout_Builder::set_line_break_config(Self, T) -> Self raise @JniRuntime.JniError
+pub fn DynamicLayout_Builder::set_line_break_config_available() -> Bool
+pub fn DynamicLayout_Builder::set_line_spacing(Self, Float, Float) -> Self raise @JniRuntime.JniError
+pub fn DynamicLayout_Builder::set_line_spacing_available() -> Bool
+pub fn[T : @AndroidGraphics.IsPaint_FontMetrics] DynamicLayout_Builder::set_minimum_font_metrics(Self, T?) -> Self raise @JniRuntime.JniError
+pub fn DynamicLayout_Builder::set_minimum_font_metrics_available() -> Bool
+pub fn DynamicLayout_Builder::set_shift_drawing_offset_for_start_overhang(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn DynamicLayout_Builder::set_shift_drawing_offset_for_start_overhang_available() -> Bool
+pub fn[T : IsTextDirectionHeuristic] DynamicLayout_Builder::set_text_direction(Self, T) -> Self raise @JniRuntime.JniError
+pub fn DynamicLayout_Builder::set_text_direction_available() -> Bool
+pub fn DynamicLayout_Builder::set_use_bounds_for_width(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn DynamicLayout_Builder::set_use_bounds_for_width_available() -> Bool
+pub fn DynamicLayout_Builder::set_use_line_spacing_from_fallbacks(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn DynamicLayout_Builder::set_use_line_spacing_from_fallbacks_available() -> Bool
+pub fn DynamicLayout_Builder::static_class_name() -> Bytes?
+pub fn DynamicLayout_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn DynamicLayout_Builder::to_repr(Self) -> @debug.Repr
+pub fn DynamicLayout_Builder::to_string(Self) -> String
+pub impl Eq for DynamicLayout_Builder
+pub impl Hash for DynamicLayout_Builder
+pub impl Show for DynamicLayout_Builder
+pub impl @debug.Debug for DynamicLayout_Builder
+pub impl IsDynamicLayout_Builder for DynamicLayout_Builder
+pub impl @JavaLang.IsObject for DynamicLayout_Builder
+pub impl @JniRuntime.JavaObject for DynamicLayout_Builder
+
+pub struct Editable(@JniRuntime.JObject)
+pub fn[T : @JavaLang.ToCharSequence] Editable::append(Self, T) -> Self?
+pub fn Editable::append_char(Self, UInt16) -> Self?
+pub fn[T : @JavaLang.ToCharSequence] Editable::append_int_int(Self, T, Int32, Int32) -> Self?
+pub fn Editable::as_appendable(Self) -> @JavaLang.Appendable
+pub fn Editable::as_char_sequence(Self) -> @JavaLang.CharSequence
+pub fn Editable::as_editable(Self) -> Self
+pub fn Editable::as_get_chars(Self) -> GetChars
+pub fn Editable::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Editable::as_object(Self) -> @JavaLang.Object
+pub fn Editable::as_spannable(Self) -> Spannable
+pub fn Editable::as_spanned(Self) -> Spanned
+pub fn[T : @JniRuntime.JavaObject] Editable::cast(T) -> Self?
+pub fn Editable::char_at(Self, Int32) -> UInt16
+pub fn Editable::chars(Self) -> @JavaUtilStream.IntStream
+pub fn Editable::clear(Self) -> Unit
+pub fn Editable::clear_spans(Self) -> Unit
+pub fn Editable::code_points(Self) -> @JavaUtilStream.IntStream
+pub fn Editable::delete(Self, Int32, Int32) -> Self?
+pub fn Editable::equal(Self, Self) -> Bool
+pub fn Editable::filters(Self) -> @JniRuntime.JObjectArray[InputFilter]?
+pub fn Editable::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Editable::get_chars(Self, Int32, Int32, @JniRuntime.JCharArray, Int32) -> Unit
+pub fn[T : @JavaLang.IsObject] Editable::get_span_end(Self, T) -> Int32
+pub fn[T : @JavaLang.IsObject] Editable::get_span_flags(Self, T) -> Int32
+pub fn[T : @JavaLang.IsObject] Editable::get_span_start(Self, T) -> Int32
+pub fn[T] Editable::get_spans(Self, Int32, Int32, @JavaLang.Class[T]) -> @JniRuntime.JObjectArray[T]?
+pub fn Editable::hash(Self) -> Int32
+pub fn Editable::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] Editable::insert(Self, Int32, T) -> Self?
+pub fn[T : @JavaLang.ToCharSequence] Editable::insert_int_int(Self, Int32, T, Int32, Int32) -> Self?
+pub fn Editable::is_empty(Self) -> Bool raise @JniRuntime.JniError
+pub fn Editable::length(Self) -> Int32
+pub fn[T : @JavaLang.IsClass] Editable::next_span_transition(Self, Int32, Int32, T) -> Int32
+pub fn Editable::not_equal(Self, Self) -> Bool
+pub fn Editable::output(Self, &Logger) -> Unit
+pub fn[T : @JavaLang.IsObject] Editable::remove_span(Self, T) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] Editable::replace(Self, Int32, Int32, T) -> Self?
+pub fn[T : @JavaLang.ToCharSequence] Editable::replace_int_int(Self, Int32, Int32, T, Int32, Int32) -> Self?
+pub fn Editable::set_filters(Self, @JniRuntime.JObjectArray[InputFilter]) -> Unit
+pub fn[T : @JavaLang.IsObject] Editable::set_span(Self, T, Int32, Int32, Int32) -> Unit
+pub fn Editable::static_class_name() -> Bytes?
+pub fn Editable::sub_sequence(Self, Int32, Int32) -> @JavaLang.CharSequence
+pub fn Editable::tap(Self, (Self) -> Unit) -> Self
+pub fn Editable::to_repr(Self) -> @debug.Repr
+pub fn Editable::to_string(Self) -> String
+pub fn Editable::to_string_(Self) -> String
+pub impl Eq for Editable
+pub impl Hash for Editable
+pub impl Show for Editable
+pub impl @debug.Debug for Editable
+pub impl IsEditable for Editable
+pub impl IsGetChars for Editable
+pub impl IsSpannable for Editable
+pub impl IsSpanned for Editable
+pub impl @JavaLang.IsAppendable for Editable
+pub impl @JavaLang.IsCharSequence for Editable
+pub impl @JavaLang.IsObject for Editable
+pub impl @JniRuntime.JavaObject for Editable
+
+pub struct Editable_Factory(@JniRuntime.JObject)
+pub fn Editable_Factory::as_editable_factory(Self) -> Self
+pub fn Editable_Factory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Editable_Factory::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Editable_Factory::cast(T) -> Self?
+pub fn Editable_Factory::equal(Self, Self) -> Bool
+pub fn Editable_Factory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Editable_Factory::hash(Self) -> Int32
+pub fn Editable_Factory::hash_combine(Self, Hasher) -> Unit
+pub fn Editable_Factory::instance() -> Self?
+pub fn Editable_Factory::new() -> Self
+pub fn[T : @JavaLang.ToCharSequence] Editable_Factory::new_editable(Self, T) -> Editable?
+pub fn Editable_Factory::not_equal(Self, Self) -> Bool
+pub fn Editable_Factory::output(Self, &Logger) -> Unit
+pub fn Editable_Factory::static_class_name() -> Bytes?
+pub fn Editable_Factory::tap(Self, (Self) -> Unit) -> Self
+pub fn Editable_Factory::to_repr(Self) -> @debug.Repr
+pub fn Editable_Factory::to_string(Self) -> String
+pub impl Eq for Editable_Factory
+pub impl Hash for Editable_Factory
+pub impl Show for Editable_Factory
+pub impl @debug.Debug for Editable_Factory
+pub impl IsEditable_Factory for Editable_Factory
+pub impl @JavaLang.IsObject for Editable_Factory
+pub impl @JniRuntime.JavaObject for Editable_Factory
+
+pub struct EmojiConsistency(@JniRuntime.JObject)
+pub fn EmojiConsistency::as_emoji_consistency(Self) -> Self
+pub fn EmojiConsistency::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EmojiConsistency::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] EmojiConsistency::cast(T) -> Self?
+pub fn EmojiConsistency::emoji_consistency_set() -> @JavaUtil.Set[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn EmojiConsistency::emoji_consistency_set_available() -> Bool
+pub fn EmojiConsistency::equal(Self, Self) -> Bool
+pub fn EmojiConsistency::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EmojiConsistency::hash(Self) -> Int32
+pub fn EmojiConsistency::hash_combine(Self, Hasher) -> Unit
+pub fn EmojiConsistency::not_equal(Self, Self) -> Bool
+pub fn EmojiConsistency::output(Self, &Logger) -> Unit
+pub fn EmojiConsistency::static_class_name() -> Bytes?
+pub fn EmojiConsistency::tap(Self, (Self) -> Unit) -> Self
+pub fn EmojiConsistency::to_repr(Self) -> @debug.Repr
+pub fn EmojiConsistency::to_string(Self) -> String
+pub impl Eq for EmojiConsistency
+pub impl Hash for EmojiConsistency
+pub impl Show for EmojiConsistency
+pub impl @debug.Debug for EmojiConsistency
+pub impl IsEmojiConsistency for EmojiConsistency
+pub impl @JavaLang.IsObject for EmojiConsistency
+pub impl @JniRuntime.JavaObject for EmojiConsistency
+
+pub struct GetChars(@JniRuntime.JObject)
+pub fn GetChars::as_char_sequence(Self) -> @JavaLang.CharSequence
+pub fn GetChars::as_get_chars(Self) -> Self
+pub fn GetChars::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GetChars::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] GetChars::cast(T) -> Self?
+pub fn GetChars::char_at(Self, Int32) -> UInt16
+pub fn GetChars::chars(Self) -> @JavaUtilStream.IntStream
+pub fn GetChars::code_points(Self) -> @JavaUtilStream.IntStream
+pub fn GetChars::equal(Self, Self) -> Bool
+pub fn GetChars::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GetChars::get_chars(Self, Int32, Int32, @JniRuntime.JCharArray, Int32) -> Unit
+pub fn GetChars::hash(Self) -> Int32
+pub fn GetChars::hash_combine(Self, Hasher) -> Unit
+pub fn GetChars::is_empty(Self) -> Bool raise @JniRuntime.JniError
+pub fn GetChars::length(Self) -> Int32
+pub fn GetChars::not_equal(Self, Self) -> Bool
+pub fn GetChars::output(Self, &Logger) -> Unit
+pub fn GetChars::static_class_name() -> Bytes?
+pub fn GetChars::sub_sequence(Self, Int32, Int32) -> @JavaLang.CharSequence
+pub fn GetChars::tap(Self, (Self) -> Unit) -> Self
+pub fn GetChars::to_repr(Self) -> @debug.Repr
+pub fn GetChars::to_string(Self) -> String
+pub fn GetChars::to_string_(Self) -> String
+pub impl Eq for GetChars
+pub impl Hash for GetChars
+pub impl Show for GetChars
+pub impl @debug.Debug for GetChars
+pub impl IsGetChars for GetChars
+pub impl @JavaLang.IsCharSequence for GetChars
+pub impl @JavaLang.IsObject for GetChars
+pub impl @JniRuntime.JavaObject for GetChars
+
+pub struct GraphemeClusterSegmentFinder(@JniRuntime.JObject)
+pub fn GraphemeClusterSegmentFinder::as_grapheme_cluster_segment_finder(Self) -> Self
+pub fn GraphemeClusterSegmentFinder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GraphemeClusterSegmentFinder::as_object(Self) -> @JavaLang.Object
+pub fn GraphemeClusterSegmentFinder::as_segment_finder(Self) -> SegmentFinder
+pub fn[T : @JniRuntime.JavaObject] GraphemeClusterSegmentFinder::cast(T) -> Self?
+pub fn GraphemeClusterSegmentFinder::equal(Self, Self) -> Bool
+pub fn GraphemeClusterSegmentFinder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GraphemeClusterSegmentFinder::hash(Self) -> Int32
+pub fn GraphemeClusterSegmentFinder::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint] GraphemeClusterSegmentFinder::new(T0, T1) -> Self raise @JniRuntime.JniError
+pub fn GraphemeClusterSegmentFinder::new_available() -> Bool
+pub fn GraphemeClusterSegmentFinder::next_end_boundary(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn GraphemeClusterSegmentFinder::next_end_boundary_available() -> Bool
+pub fn GraphemeClusterSegmentFinder::next_start_boundary(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn GraphemeClusterSegmentFinder::next_start_boundary_available() -> Bool
+pub fn GraphemeClusterSegmentFinder::not_equal(Self, Self) -> Bool
+pub fn GraphemeClusterSegmentFinder::output(Self, &Logger) -> Unit
+pub fn GraphemeClusterSegmentFinder::previous_end_boundary(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn GraphemeClusterSegmentFinder::previous_end_boundary_available() -> Bool
+pub fn GraphemeClusterSegmentFinder::previous_start_boundary(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn GraphemeClusterSegmentFinder::previous_start_boundary_available() -> Bool
+pub fn GraphemeClusterSegmentFinder::static_class_name() -> Bytes?
+pub fn GraphemeClusterSegmentFinder::tap(Self, (Self) -> Unit) -> Self
+pub fn GraphemeClusterSegmentFinder::to_repr(Self) -> @debug.Repr
+pub fn GraphemeClusterSegmentFinder::to_string(Self) -> String
+pub impl Eq for GraphemeClusterSegmentFinder
+pub impl Hash for GraphemeClusterSegmentFinder
+pub impl Show for GraphemeClusterSegmentFinder
+pub impl @debug.Debug for GraphemeClusterSegmentFinder
+pub impl IsGraphemeClusterSegmentFinder for GraphemeClusterSegmentFinder
+pub impl IsSegmentFinder for GraphemeClusterSegmentFinder
+pub impl @JavaLang.IsObject for GraphemeClusterSegmentFinder
+pub impl @JniRuntime.JavaObject for GraphemeClusterSegmentFinder
+
+pub struct Highlights(@JniRuntime.JObject)
+pub fn Highlights::as_highlights(Self) -> Self
+pub fn Highlights::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Highlights::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Highlights::cast(T) -> Self?
+pub fn Highlights::equal(Self, Self) -> Bool
+pub fn Highlights::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Highlights::get_paint(Self, Int32) -> @AndroidGraphics.Paint raise @JniRuntime.JniError
+pub fn Highlights::get_paint_available() -> Bool
+pub fn Highlights::get_ranges(Self, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn Highlights::get_ranges_available() -> Bool
+pub fn Highlights::hash(Self) -> Int32
+pub fn Highlights::hash_combine(Self, Hasher) -> Unit
+pub fn Highlights::not_equal(Self, Self) -> Bool
+pub fn Highlights::output(Self, &Logger) -> Unit
+pub fn Highlights::size(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Highlights::size_available() -> Bool
+pub fn Highlights::static_class_name() -> Bytes?
+pub fn Highlights::tap(Self, (Self) -> Unit) -> Self
+pub fn Highlights::to_repr(Self) -> @debug.Repr
+pub fn Highlights::to_string(Self) -> String
+pub impl Eq for Highlights
+pub impl Hash for Highlights
+pub impl Show for Highlights
+pub impl @debug.Debug for Highlights
+pub impl IsHighlights for Highlights
+pub impl @JavaLang.IsObject for Highlights
+pub impl @JniRuntime.JavaObject for Highlights
+
+pub struct Highlights_Builder(@JniRuntime.JObject)
+pub fn[T : @AndroidGraphics.IsPaint] Highlights_Builder::add_range(Self, T, Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn Highlights_Builder::add_range_available() -> Bool
+pub fn[T : @AndroidGraphics.IsPaint] Highlights_Builder::add_ranges(Self, T, @JniRuntime.JIntArray) -> Self raise @JniRuntime.JniError
+pub fn Highlights_Builder::add_ranges_available() -> Bool
+pub fn Highlights_Builder::as_highlights_builder(Self) -> Self
+pub fn Highlights_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Highlights_Builder::as_object(Self) -> @JavaLang.Object
+pub fn Highlights_Builder::build(Self) -> Highlights raise @JniRuntime.JniError
+pub fn Highlights_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] Highlights_Builder::cast(T) -> Self?
+pub fn Highlights_Builder::equal(Self, Self) -> Bool
+pub fn Highlights_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Highlights_Builder::hash(Self) -> Int32
+pub fn Highlights_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn Highlights_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn Highlights_Builder::new_available() -> Bool
+pub fn Highlights_Builder::not_equal(Self, Self) -> Bool
+pub fn Highlights_Builder::output(Self, &Logger) -> Unit
+pub fn Highlights_Builder::static_class_name() -> Bytes?
+pub fn Highlights_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn Highlights_Builder::to_repr(Self) -> @debug.Repr
+pub fn Highlights_Builder::to_string(Self) -> String
+pub impl Eq for Highlights_Builder
+pub impl Hash for Highlights_Builder
+pub impl Show for Highlights_Builder
+pub impl @debug.Debug for Highlights_Builder
+pub impl IsHighlights_Builder for Highlights_Builder
+pub impl @JavaLang.IsObject for Highlights_Builder
+pub impl @JniRuntime.JavaObject for Highlights_Builder
+
+pub struct Html(@JniRuntime.JObject)
+pub fn Html::as_html(Self) -> Self
+pub fn Html::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Html::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Html::cast(T) -> Self?
+pub fn Html::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.ToCharSequence] Html::escape_html(T) -> String?
+pub fn Html::from_html(String) -> Spanned?
+pub fn[T1 : IsHtml_ImageGetter, T2 : IsHtml_TagHandler] Html::from_html_image_getter_tag_handler(String, T1, T2) -> Spanned?
+pub fn Html::from_html_int(String, Int32) -> Spanned?
+pub fn[T2 : IsHtml_ImageGetter, T3 : IsHtml_TagHandler] Html::from_html_int_image_getter_tag_handler(String, Int32, T2, T3) -> Spanned?
+pub fn Html::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Html::hash(Self) -> Int32
+pub fn Html::hash_combine(Self, Hasher) -> Unit
+pub fn Html::not_equal(Self, Self) -> Bool
+pub fn Html::output(Self, &Logger) -> Unit
+pub fn Html::static_class_name() -> Bytes?
+pub fn Html::tap(Self, (Self) -> Unit) -> Self
+pub fn[T : IsSpanned] Html::to_html(T) -> String?
+pub fn[T : IsSpanned] Html::to_html_int(T, Int32) -> String?
+pub fn Html::to_repr(Self) -> @debug.Repr
+pub fn Html::to_string(Self) -> String
+pub impl Eq for Html
+pub impl Hash for Html
+pub impl Show for Html
+pub impl @debug.Debug for Html
+pub impl IsHtml for Html
+pub impl @JavaLang.IsObject for Html
+pub impl @JniRuntime.JavaObject for Html
+
+pub struct Html_ImageGetter(@JniRuntime.JObject)
+pub fn Html_ImageGetter::as_html_image_getter(Self) -> Self
+pub fn Html_ImageGetter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Html_ImageGetter::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Html_ImageGetter::cast(T) -> Self?
+pub fn Html_ImageGetter::equal(Self, Self) -> Bool
+pub fn Html_ImageGetter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Html_ImageGetter::get_drawable(Self, String) -> @AndroidGraphicsDrawable.Drawable?
+pub fn Html_ImageGetter::hash(Self) -> Int32
+pub fn Html_ImageGetter::hash_combine(Self, Hasher) -> Unit
+pub fn Html_ImageGetter::implement((String?) -> @AndroidGraphicsDrawable.Drawable? raise?) -> Self raise @JniRuntime.JniError
+pub fn Html_ImageGetter::not_equal(Self, Self) -> Bool
+pub fn Html_ImageGetter::output(Self, &Logger) -> Unit
+pub fn Html_ImageGetter::static_class_name() -> Bytes?
+pub fn Html_ImageGetter::tap(Self, (Self) -> Unit) -> Self
+pub fn Html_ImageGetter::to_repr(Self) -> @debug.Repr
+pub fn Html_ImageGetter::to_string(Self) -> String
+pub impl Eq for Html_ImageGetter
+pub impl Hash for Html_ImageGetter
+pub impl Show for Html_ImageGetter
+pub impl @debug.Debug for Html_ImageGetter
+pub impl IsHtml_ImageGetter for Html_ImageGetter
+pub impl @JavaLang.IsObject for Html_ImageGetter
+pub impl @JniRuntime.JavaObject for Html_ImageGetter
+
+pub struct Html_TagHandler(@JniRuntime.JObject)
+pub fn Html_TagHandler::as_html_tag_handler(Self) -> Self
+pub fn Html_TagHandler::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Html_TagHandler::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Html_TagHandler::cast(T) -> Self?
+pub fn Html_TagHandler::equal(Self, Self) -> Bool
+pub fn Html_TagHandler::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T2 : IsEditable, T3 : @OrgXmlSax.IsXMLReader] Html_TagHandler::handle_tag(Self, Bool, String, T2, T3) -> Unit
+pub fn Html_TagHandler::hash(Self) -> Int32
+pub fn Html_TagHandler::hash_combine(Self, Hasher) -> Unit
+pub fn Html_TagHandler::implement((Bool, String?, Editable?, @OrgXmlSax.XMLReader?) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn Html_TagHandler::not_equal(Self, Self) -> Bool
+pub fn Html_TagHandler::output(Self, &Logger) -> Unit
+pub fn Html_TagHandler::static_class_name() -> Bytes?
+pub fn Html_TagHandler::tap(Self, (Self) -> Unit) -> Self
+pub fn Html_TagHandler::to_repr(Self) -> @debug.Repr
+pub fn Html_TagHandler::to_string(Self) -> String
+pub impl Eq for Html_TagHandler
+pub impl Hash for Html_TagHandler
+pub impl Show for Html_TagHandler
+pub impl @debug.Debug for Html_TagHandler
+pub impl IsHtml_TagHandler for Html_TagHandler
+pub impl @JavaLang.IsObject for Html_TagHandler
+pub impl @JniRuntime.JavaObject for Html_TagHandler
+
+pub struct InputFilter(@JniRuntime.JObject)
+pub fn InputFilter::as_input_filter(Self) -> Self
+pub fn InputFilter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputFilter::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] InputFilter::cast(T) -> Self?
+pub fn InputFilter::equal(Self, Self) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : IsSpanned] InputFilter::filter(Self, T0, Int32, Int32, T3, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn InputFilter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputFilter::hash(Self) -> Int32
+pub fn InputFilter::hash_combine(Self, Hasher) -> Unit
+pub fn InputFilter::implement((@JavaLang.CharSequence?, Int32, Int32, Spanned?, Int32, Int32) -> @JavaLang.CharSequence? raise?) -> Self raise @JniRuntime.JniError
+pub fn InputFilter::not_equal(Self, Self) -> Bool
+pub fn InputFilter::output(Self, &Logger) -> Unit
+pub fn InputFilter::static_class_name() -> Bytes?
+pub fn InputFilter::tap(Self, (Self) -> Unit) -> Self
+pub fn InputFilter::to_repr(Self) -> @debug.Repr
+pub fn InputFilter::to_string(Self) -> String
+pub impl Eq for InputFilter
+pub impl Hash for InputFilter
+pub impl Show for InputFilter
+pub impl @debug.Debug for InputFilter
+pub impl IsInputFilter for InputFilter
+pub impl @JavaLang.IsObject for InputFilter
+pub impl @JniRuntime.JavaObject for InputFilter
+
+pub struct InputFilter_AllCaps(@JniRuntime.JObject)
+pub fn InputFilter_AllCaps::as_input_filter(Self) -> InputFilter
+pub fn InputFilter_AllCaps::as_input_filter_all_caps(Self) -> Self
+pub fn InputFilter_AllCaps::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputFilter_AllCaps::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] InputFilter_AllCaps::cast(T) -> Self?
+pub fn InputFilter_AllCaps::equal(Self, Self) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : IsSpanned] InputFilter_AllCaps::filter(Self, T0, Int32, Int32, T3, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn InputFilter_AllCaps::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputFilter_AllCaps::hash(Self) -> Int32
+pub fn InputFilter_AllCaps::hash_combine(Self, Hasher) -> Unit
+pub fn InputFilter_AllCaps::new() -> Self
+pub fn[T : @JavaUtil.IsLocale] InputFilter_AllCaps::new_locale(T) -> Self raise @JniRuntime.JniError
+pub fn InputFilter_AllCaps::new_locale_available() -> Bool
+pub fn InputFilter_AllCaps::not_equal(Self, Self) -> Bool
+pub fn InputFilter_AllCaps::output(Self, &Logger) -> Unit
+pub fn InputFilter_AllCaps::static_class_name() -> Bytes?
+pub fn InputFilter_AllCaps::tap(Self, (Self) -> Unit) -> Self
+pub fn InputFilter_AllCaps::to_repr(Self) -> @debug.Repr
+pub fn InputFilter_AllCaps::to_string(Self) -> String
+pub impl Eq for InputFilter_AllCaps
+pub impl Hash for InputFilter_AllCaps
+pub impl Show for InputFilter_AllCaps
+pub impl @debug.Debug for InputFilter_AllCaps
+pub impl IsInputFilter for InputFilter_AllCaps
+pub impl IsInputFilter_AllCaps for InputFilter_AllCaps
+pub impl @JavaLang.IsObject for InputFilter_AllCaps
+pub impl @JniRuntime.JavaObject for InputFilter_AllCaps
+
+pub struct InputFilter_LengthFilter(@JniRuntime.JObject)
+pub fn InputFilter_LengthFilter::as_input_filter(Self) -> InputFilter
+pub fn InputFilter_LengthFilter::as_input_filter_length_filter(Self) -> Self
+pub fn InputFilter_LengthFilter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputFilter_LengthFilter::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] InputFilter_LengthFilter::cast(T) -> Self?
+pub fn InputFilter_LengthFilter::equal(Self, Self) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : IsSpanned] InputFilter_LengthFilter::filter(Self, T0, Int32, Int32, T3, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn InputFilter_LengthFilter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputFilter_LengthFilter::hash(Self) -> Int32
+pub fn InputFilter_LengthFilter::hash_combine(Self, Hasher) -> Unit
+pub fn InputFilter_LengthFilter::max(Self) -> Int32
+pub fn InputFilter_LengthFilter::new(Int32) -> Self
+pub fn InputFilter_LengthFilter::not_equal(Self, Self) -> Bool
+pub fn InputFilter_LengthFilter::output(Self, &Logger) -> Unit
+pub fn InputFilter_LengthFilter::static_class_name() -> Bytes?
+pub fn InputFilter_LengthFilter::tap(Self, (Self) -> Unit) -> Self
+pub fn InputFilter_LengthFilter::to_repr(Self) -> @debug.Repr
+pub fn InputFilter_LengthFilter::to_string(Self) -> String
+pub impl Eq for InputFilter_LengthFilter
+pub impl Hash for InputFilter_LengthFilter
+pub impl Show for InputFilter_LengthFilter
+pub impl @debug.Debug for InputFilter_LengthFilter
+pub impl IsInputFilter for InputFilter_LengthFilter
+pub impl IsInputFilter_LengthFilter for InputFilter_LengthFilter
+pub impl @JavaLang.IsObject for InputFilter_LengthFilter
+pub impl @JniRuntime.JavaObject for InputFilter_LengthFilter
+
+pub struct InputType(@JniRuntime.JObject)
+pub fn InputType::as_input_type(Self) -> Self
+pub fn InputType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputType::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] InputType::cast(T) -> Self?
+pub fn InputType::equal(Self, Self) -> Bool
+pub fn InputType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputType::hash(Self) -> Int32
+pub fn InputType::hash_combine(Self, Hasher) -> Unit
+pub fn InputType::not_equal(Self, Self) -> Bool
+pub fn InputType::output(Self, &Logger) -> Unit
+pub fn InputType::static_class_name() -> Bytes?
+pub fn InputType::tap(Self, (Self) -> Unit) -> Self
+pub fn InputType::to_repr(Self) -> @debug.Repr
+pub fn InputType::to_string(Self) -> String
+pub impl Eq for InputType
+pub impl Hash for InputType
+pub impl Show for InputType
+pub impl @debug.Debug for InputType
+pub impl IsInputType for InputType
+pub impl @JavaLang.IsObject for InputType
+pub impl @JniRuntime.JavaObject for InputType
+
+pub struct Layout(@JniRuntime.JObject)
+pub fn Layout::alignment(Self) -> Layout_Alignment
+pub fn Layout::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Layout::as_layout(Self) -> Self
+pub fn Layout::as_object(Self) -> @JavaLang.Object
+pub fn Layout::bottom_padding(Self) -> Int32
+pub fn Layout::break_strategy(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Layout::break_strategy_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] Layout::cast(T) -> Self?
+pub fn Layout::compute_drawing_bounding_box(Self) -> @AndroidGraphics.RectF raise @JniRuntime.JniError
+pub fn Layout::compute_drawing_bounding_box_available() -> Bool
+pub fn Layout::default_linespacing_addition_available() -> Bool
+pub fn Layout::default_linespacing_multiplier_available() -> Bool
+pub fn[T : @AndroidGraphics.IsCanvas] Layout::draw(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] Layout::draw_background(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn Layout::draw_background_available() -> Bool
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @JavaUtil.IsList, T2 : @JavaUtil.IsList, T3 : @AndroidGraphics.IsPath, T4 : @AndroidGraphics.IsPaint] Layout::draw_list_list_path_paint_int(Self, T0, T1?, T2?, T3?, T4?, Int32) -> Unit raise @JniRuntime.JniError
+pub fn Layout::draw_list_list_path_paint_int_available() -> Bool
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsPath, T2 : @AndroidGraphics.IsPaint] Layout::draw_path_paint_int(Self, T0, T1, T2, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] Layout::draw_text(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn Layout::draw_text_available() -> Bool
+pub fn Layout::ellipsize(Self) -> TextUtils_TruncateAt? raise @JniRuntime.JniError
+pub fn Layout::ellipsize_available() -> Bool
+pub fn Layout::ellipsized_width(Self) -> Int32
+pub fn Layout::equal(Self, Self) -> Bool
+pub fn Layout::fill_character_bounds(Self, Int32, Int32, @JniRuntime.JFloatArray, Int32) -> Unit raise @JniRuntime.JniError
+pub fn Layout::fill_character_bounds_available() -> Bool
+pub fn Layout::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T1 : @AndroidGraphics.IsPath, T2 : @JavaLang.ToCharSequence] Layout::get_cursor_path(Self, Int32, T1, T2) -> Unit
+pub fn Layout::get_default_linespacing_addition() -> Float raise @JniRuntime.JniError
+pub fn Layout::get_default_linespacing_multiplier() -> Float raise @JniRuntime.JniError
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint] Layout::get_desired_width(T0, T1) -> Float
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : IsTextPaint] Layout::get_desired_width_int_int_text_paint(T0, Int32, Int32, T3) -> Float
+pub fn Layout::get_ellipsis_count(Self, Int32) -> Int32
+pub fn Layout::get_ellipsis_start(Self, Int32) -> Int32
+pub fn Layout::get_inclusion_strategy_any_overlap() -> Layout_TextInclusionStrategy raise @JniRuntime.JniError
+pub fn Layout::get_inclusion_strategy_contains_all() -> Layout_TextInclusionStrategy raise @JniRuntime.JniError
+pub fn Layout::get_inclusion_strategy_contains_center() -> Layout_TextInclusionStrategy raise @JniRuntime.JniError
+pub fn Layout::get_line_ascent(Self, Int32) -> Int32
+pub fn Layout::get_line_baseline(Self, Int32) -> Int32
+pub fn Layout::get_line_bottom(Self, Int32) -> Int32
+pub fn Layout::get_line_bottom_bool(Self, Int32, Bool) -> Int32 raise @JniRuntime.JniError
+pub fn Layout::get_line_bottom_bool_available() -> Bool
+pub fn[T : @AndroidGraphics.IsRect] Layout::get_line_bounds(Self, Int32, T) -> Int32
+pub fn Layout::get_line_contains_tab(Self, Int32) -> Bool
+pub fn Layout::get_line_descent(Self, Int32) -> Int32
+pub fn Layout::get_line_directions(Self, Int32) -> Layout_Directions?
+pub fn Layout::get_line_end(Self, Int32) -> Int32
+pub fn Layout::get_line_for_offset(Self, Int32) -> Int32
+pub fn Layout::get_line_for_vertical(Self, Int32) -> Int32
+pub fn Layout::get_line_left(Self, Int32) -> Float
+pub fn Layout::get_line_letter_spacing_unit_count(Self, Int32, Bool) -> Int32 raise @JniRuntime.JniError
+pub fn Layout::get_line_letter_spacing_unit_count_available() -> Bool
+pub fn Layout::get_line_max(Self, Int32) -> Float
+pub fn Layout::get_line_right(Self, Int32) -> Float
+pub fn Layout::get_line_start(Self, Int32) -> Int32
+pub fn Layout::get_line_top(Self, Int32) -> Int32
+pub fn Layout::get_line_visible_end(Self, Int32) -> Int32
+pub fn Layout::get_line_width(Self, Int32) -> Float
+pub fn Layout::get_offset_for_horizontal(Self, Int32, Float) -> Int32
+pub fn Layout::get_offset_to_left_of(Self, Int32) -> Int32
+pub fn Layout::get_offset_to_right_of(Self, Int32) -> Int32
+pub fn Layout::get_paragraph_alignment(Self, Int32) -> Layout_Alignment?
+pub fn Layout::get_paragraph_direction(Self, Int32) -> Int32
+pub fn Layout::get_paragraph_left(Self, Int32) -> Int32
+pub fn Layout::get_paragraph_right(Self, Int32) -> Int32
+pub fn Layout::get_primary_horizontal(Self, Int32) -> Float
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : IsSegmentFinder, T2 : IsLayout_TextInclusionStrategy] Layout::get_range_for_rect(Self, T0, T1, T2) -> @JniRuntime.JIntArray? raise @JniRuntime.JniError
+pub fn Layout::get_range_for_rect_available() -> Bool
+pub fn Layout::get_secondary_horizontal(Self, Int32) -> Float
+pub fn[T : @AndroidGraphics.IsPath] Layout::get_selection_path(Self, Int32, Int32, T) -> Unit
+pub fn Layout::hash(Self) -> Int32
+pub fn Layout::hash_combine(Self, Hasher) -> Unit
+pub fn Layout::height(Self) -> Int32
+pub fn Layout::hyphenation_frequency(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Layout::hyphenation_frequency_available() -> Bool
+pub fn Layout::inclusion_strategy_any_overlap_available() -> Bool
+pub fn Layout::inclusion_strategy_contains_all_available() -> Bool
+pub fn Layout::inclusion_strategy_contains_center_available() -> Bool
+pub fn Layout::increase_width_to(Self, Int32) -> Unit
+pub fn Layout::is_fallback_line_spacing_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn Layout::is_fallback_line_spacing_enabled_available() -> Bool
+pub fn Layout::is_font_padding_included(Self) -> Bool raise @JniRuntime.JniError
+pub fn Layout::is_font_padding_included_available() -> Bool
+pub fn Layout::is_rtl_char_at(Self, Int32) -> Bool
+pub fn Layout::is_spanned(Self) -> Bool
+pub fn Layout::justification_mode(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Layout::justification_mode_available() -> Bool
+pub fn Layout::left_indents(Self) -> @JniRuntime.JIntArray? raise @JniRuntime.JniError
+pub fn Layout::left_indents_available() -> Bool
+pub fn Layout::line_break_config(Self) -> @AndroidGraphicsText.LineBreakConfig raise @JniRuntime.JniError
+pub fn Layout::line_break_config_available() -> Bool
+pub fn Layout::line_count(Self) -> Int32
+pub fn Layout::line_spacing_amount(Self) -> Float raise @JniRuntime.JniError
+pub fn Layout::line_spacing_amount_available() -> Bool
+pub fn Layout::line_spacing_multiplier(Self) -> Float raise @JniRuntime.JniError
+pub fn Layout::line_spacing_multiplier_available() -> Bool
+pub fn Layout::max_lines(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Layout::max_lines_available() -> Bool
+pub fn Layout::minimum_font_metrics(Self) -> @AndroidGraphics.Paint_FontMetrics? raise @JniRuntime.JniError
+pub fn Layout::minimum_font_metrics_available() -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint, T3 : IsLayout_Alignment] Layout::new(T0, T1, Int32, T3, Float, Float) -> Self
+pub fn Layout::not_equal(Self, Self) -> Bool
+pub fn Layout::output(Self, &Logger) -> Unit
+pub fn Layout::paint(Self) -> TextPaint
+pub fn Layout::right_indents(Self) -> @JniRuntime.JIntArray? raise @JniRuntime.JniError
+pub fn Layout::right_indents_available() -> Bool
+pub fn Layout::shift_drawing_offset_for_start_overhang(Self) -> Bool raise @JniRuntime.JniError
+pub fn Layout::shift_drawing_offset_for_start_overhang_available() -> Bool
+pub fn Layout::spacing_add(Self) -> Float
+pub fn Layout::spacing_multiplier(Self) -> Float
+pub fn Layout::static_class_name() -> Bytes?
+pub fn Layout::tap(Self, (Self) -> Unit) -> Self
+pub fn Layout::text(Self) -> @JavaLang.CharSequence
+pub fn Layout::text_direction_heuristic(Self) -> TextDirectionHeuristic raise @JniRuntime.JniError
+pub fn Layout::text_direction_heuristic_available() -> Bool
+pub fn Layout::to_repr(Self) -> @debug.Repr
+pub fn Layout::to_string(Self) -> String
+pub fn Layout::top_padding(Self) -> Int32
+pub fn Layout::use_bounds_for_width(Self) -> Bool raise @JniRuntime.JniError
+pub fn Layout::use_bounds_for_width_available() -> Bool
+pub fn Layout::width(Self) -> Int32
+pub impl Eq for Layout
+pub impl Hash for Layout
+pub impl Show for Layout
+pub impl @debug.Debug for Layout
+pub impl IsLayout for Layout
+pub impl @JavaLang.IsObject for Layout
+pub impl @JniRuntime.JavaObject for Layout
+
+pub struct Layout_Alignment(@JniRuntime.JObject)
+pub fn Layout_Alignment::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn Layout_Alignment::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn Layout_Alignment::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Layout_Alignment::as_layout_alignment(Self) -> Self
+pub fn Layout_Alignment::as_object(Self) -> @JavaLang.Object
+pub fn Layout_Alignment::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] Layout_Alignment::cast(T) -> Self?
+pub fn Layout_Alignment::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsLayout_Alignment] Layout_Alignment::compare_to(Self, T) -> Int32
+pub fn Layout_Alignment::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn Layout_Alignment::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Layout_Alignment::equals(Self, T?) -> Bool
+pub fn Layout_Alignment::finalize(Self) -> Unit
+pub fn Layout_Alignment::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Layout_Alignment::get_align_center() -> Self
+pub fn Layout_Alignment::get_align_normal() -> Self
+pub fn Layout_Alignment::get_align_opposite() -> Self
+pub fn Layout_Alignment::hash(Self) -> Int32
+pub fn Layout_Alignment::hash_code(Self) -> Int32
+pub fn Layout_Alignment::hash_combine(Self, Hasher) -> Unit
+pub fn Layout_Alignment::name(Self) -> String
+pub fn Layout_Alignment::not_equal(Self, Self) -> Bool
+pub fn Layout_Alignment::ordinal(Self) -> Int32
+pub fn Layout_Alignment::output(Self, &Logger) -> Unit
+pub fn Layout_Alignment::static_class_name() -> Bytes?
+pub fn Layout_Alignment::tap(Self, (Self) -> Unit) -> Self
+pub fn Layout_Alignment::to_repr(Self) -> @debug.Repr
+pub fn Layout_Alignment::to_string(Self) -> String
+pub fn Layout_Alignment::to_string_(Self) -> String
+pub fn Layout_Alignment::value_of(String) -> Self?
+pub fn Layout_Alignment::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for Layout_Alignment
+pub impl Hash for Layout_Alignment
+pub impl Show for Layout_Alignment
+pub impl @debug.Debug for Layout_Alignment
+pub impl IsLayout_Alignment for Layout_Alignment
+pub impl @JavaIo.IsSerializable for Layout_Alignment
+pub impl @JavaLang.IsComparable for Layout_Alignment
+pub impl @JavaLang.IsEnum for Layout_Alignment
+pub impl @JavaLang.IsObject for Layout_Alignment
+pub impl @JniRuntime.JavaObject for Layout_Alignment
+
+pub struct Layout_Builder(@JniRuntime.JObject)
+pub fn Layout_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Layout_Builder::as_layout_builder(Self) -> Self
+pub fn Layout_Builder::as_object(Self) -> @JavaLang.Object
+pub fn Layout_Builder::build(Self) -> Layout raise @JniRuntime.JniError
+pub fn Layout_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] Layout_Builder::cast(T) -> Self?
+pub fn Layout_Builder::equal(Self, Self) -> Bool
+pub fn Layout_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Layout_Builder::hash(Self) -> Int32
+pub fn Layout_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : IsTextPaint] Layout_Builder::new(T0, Int32, Int32, T3, Int32) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::new_available() -> Bool
+pub fn Layout_Builder::not_equal(Self, Self) -> Bool
+pub fn Layout_Builder::output(Self, &Logger) -> Unit
+pub fn[T : IsLayout_Alignment] Layout_Builder::set_alignment(Self, T) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_alignment_available() -> Bool
+pub fn Layout_Builder::set_break_strategy(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_break_strategy_available() -> Bool
+pub fn[T : IsTextUtils_TruncateAt] Layout_Builder::set_ellipsize(Self, T?) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_ellipsize_available() -> Bool
+pub fn Layout_Builder::set_ellipsized_width(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_ellipsized_width_available() -> Bool
+pub fn Layout_Builder::set_fallback_line_spacing_enabled(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_fallback_line_spacing_enabled_available() -> Bool
+pub fn Layout_Builder::set_font_padding_included(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_font_padding_included_available() -> Bool
+pub fn Layout_Builder::set_hyphenation_frequency(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_hyphenation_frequency_available() -> Bool
+pub fn Layout_Builder::set_justification_mode(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_justification_mode_available() -> Bool
+pub fn Layout_Builder::set_left_indents(Self, @JniRuntime.JIntArray?) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_left_indents_available() -> Bool
+pub fn[T : @AndroidGraphicsText.IsLineBreakConfig] Layout_Builder::set_line_break_config(Self, T) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_line_break_config_available() -> Bool
+pub fn Layout_Builder::set_line_spacing_amount(Self, Float) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_line_spacing_amount_available() -> Bool
+pub fn Layout_Builder::set_line_spacing_multiplier(Self, Float) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_line_spacing_multiplier_available() -> Bool
+pub fn Layout_Builder::set_max_lines(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_max_lines_available() -> Bool
+pub fn[T : @AndroidGraphics.IsPaint_FontMetrics] Layout_Builder::set_minimum_font_metrics(Self, T?) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_minimum_font_metrics_available() -> Bool
+pub fn Layout_Builder::set_right_indents(Self, @JniRuntime.JIntArray?) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_right_indents_available() -> Bool
+pub fn Layout_Builder::set_shift_drawing_offset_for_start_overhang(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_shift_drawing_offset_for_start_overhang_available() -> Bool
+pub fn[T : IsTextDirectionHeuristic] Layout_Builder::set_text_direction_heuristic(Self, T) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_text_direction_heuristic_available() -> Bool
+pub fn Layout_Builder::set_use_bounds_for_width(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn Layout_Builder::set_use_bounds_for_width_available() -> Bool
+pub fn Layout_Builder::static_class_name() -> Bytes?
+pub fn Layout_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn Layout_Builder::to_repr(Self) -> @debug.Repr
+pub fn Layout_Builder::to_string(Self) -> String
+pub impl Eq for Layout_Builder
+pub impl Hash for Layout_Builder
+pub impl Show for Layout_Builder
+pub impl @debug.Debug for Layout_Builder
+pub impl IsLayout_Builder for Layout_Builder
+pub impl @JavaLang.IsObject for Layout_Builder
+pub impl @JniRuntime.JavaObject for Layout_Builder
+
+pub struct Layout_Directions(@JniRuntime.JObject)
+pub fn Layout_Directions::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Layout_Directions::as_layout_directions(Self) -> Self
+pub fn Layout_Directions::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Layout_Directions::cast(T) -> Self?
+pub fn Layout_Directions::equal(Self, Self) -> Bool
+pub fn Layout_Directions::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Layout_Directions::hash(Self) -> Int32
+pub fn Layout_Directions::hash_combine(Self, Hasher) -> Unit
+pub fn Layout_Directions::not_equal(Self, Self) -> Bool
+pub fn Layout_Directions::output(Self, &Logger) -> Unit
+pub fn Layout_Directions::static_class_name() -> Bytes?
+pub fn Layout_Directions::tap(Self, (Self) -> Unit) -> Self
+pub fn Layout_Directions::to_repr(Self) -> @debug.Repr
+pub fn Layout_Directions::to_string(Self) -> String
+pub impl Eq for Layout_Directions
+pub impl Hash for Layout_Directions
+pub impl Show for Layout_Directions
+pub impl @debug.Debug for Layout_Directions
+pub impl IsLayout_Directions for Layout_Directions
+pub impl @JavaLang.IsObject for Layout_Directions
+pub impl @JniRuntime.JavaObject for Layout_Directions
+
+pub struct Layout_TextInclusionStrategy(@JniRuntime.JObject)
+pub fn Layout_TextInclusionStrategy::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Layout_TextInclusionStrategy::as_layout_text_inclusion_strategy(Self) -> Self
+pub fn Layout_TextInclusionStrategy::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Layout_TextInclusionStrategy::cast(T) -> Self?
+pub fn Layout_TextInclusionStrategy::equal(Self, Self) -> Bool
+pub fn Layout_TextInclusionStrategy::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Layout_TextInclusionStrategy::hash(Self) -> Int32
+pub fn Layout_TextInclusionStrategy::hash_combine(Self, Hasher) -> Unit
+pub fn Layout_TextInclusionStrategy::implement((@AndroidGraphics.RectF, @AndroidGraphics.RectF) -> Bool raise?) -> Self raise @JniRuntime.JniError
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : @AndroidGraphics.IsRectF] Layout_TextInclusionStrategy::is_segment_inside(Self, T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn Layout_TextInclusionStrategy::is_segment_inside_available() -> Bool
+pub fn Layout_TextInclusionStrategy::not_equal(Self, Self) -> Bool
+pub fn Layout_TextInclusionStrategy::output(Self, &Logger) -> Unit
+pub fn Layout_TextInclusionStrategy::static_class_name() -> Bytes?
+pub fn Layout_TextInclusionStrategy::tap(Self, (Self) -> Unit) -> Self
+pub fn Layout_TextInclusionStrategy::to_repr(Self) -> @debug.Repr
+pub fn Layout_TextInclusionStrategy::to_string(Self) -> String
+pub impl Eq for Layout_TextInclusionStrategy
+pub impl Hash for Layout_TextInclusionStrategy
+pub impl Show for Layout_TextInclusionStrategy
+pub impl @debug.Debug for Layout_TextInclusionStrategy
+pub impl IsLayout_TextInclusionStrategy for Layout_TextInclusionStrategy
+pub impl @JavaLang.IsObject for Layout_TextInclusionStrategy
+pub impl @JniRuntime.JavaObject for Layout_TextInclusionStrategy
+
+pub struct LoginFilter(@JniRuntime.JObject)
+pub fn LoginFilter::as_input_filter(Self) -> InputFilter
+pub fn LoginFilter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LoginFilter::as_login_filter(Self) -> Self
+pub fn LoginFilter::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LoginFilter::cast(T) -> Self?
+pub fn LoginFilter::equal(Self, Self) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : IsSpanned] LoginFilter::filter(Self, T0, Int32, Int32, T3, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn LoginFilter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LoginFilter::hash(Self) -> Int32
+pub fn LoginFilter::hash_combine(Self, Hasher) -> Unit
+pub fn LoginFilter::is_allowed(Self, UInt16) -> Bool
+pub fn LoginFilter::not_equal(Self, Self) -> Bool
+pub fn LoginFilter::on_invalid_character(Self, UInt16) -> Unit
+pub fn LoginFilter::on_start(Self) -> Unit
+pub fn LoginFilter::on_stop(Self) -> Unit
+pub fn LoginFilter::output(Self, &Logger) -> Unit
+pub fn LoginFilter::static_class_name() -> Bytes?
+pub fn LoginFilter::tap(Self, (Self) -> Unit) -> Self
+pub fn LoginFilter::to_repr(Self) -> @debug.Repr
+pub fn LoginFilter::to_string(Self) -> String
+pub impl Eq for LoginFilter
+pub impl Hash for LoginFilter
+pub impl Show for LoginFilter
+pub impl @debug.Debug for LoginFilter
+pub impl IsInputFilter for LoginFilter
+pub impl IsLoginFilter for LoginFilter
+pub impl @JavaLang.IsObject for LoginFilter
+pub impl @JniRuntime.JavaObject for LoginFilter
+
+pub struct LoginFilter_PasswordFilterGMail(@JniRuntime.JObject)
+pub fn LoginFilter_PasswordFilterGMail::as_input_filter(Self) -> InputFilter
+pub fn LoginFilter_PasswordFilterGMail::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LoginFilter_PasswordFilterGMail::as_login_filter(Self) -> LoginFilter
+pub fn LoginFilter_PasswordFilterGMail::as_login_filter_password_filter_g_mail(Self) -> Self
+pub fn LoginFilter_PasswordFilterGMail::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LoginFilter_PasswordFilterGMail::cast(T) -> Self?
+pub fn LoginFilter_PasswordFilterGMail::equal(Self, Self) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : IsSpanned] LoginFilter_PasswordFilterGMail::filter(Self, T0, Int32, Int32, T3, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn LoginFilter_PasswordFilterGMail::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LoginFilter_PasswordFilterGMail::hash(Self) -> Int32
+pub fn LoginFilter_PasswordFilterGMail::hash_combine(Self, Hasher) -> Unit
+pub fn LoginFilter_PasswordFilterGMail::is_allowed(Self, UInt16) -> Bool
+pub fn LoginFilter_PasswordFilterGMail::new() -> Self
+pub fn LoginFilter_PasswordFilterGMail::new_bool(Bool) -> Self
+pub fn LoginFilter_PasswordFilterGMail::not_equal(Self, Self) -> Bool
+pub fn LoginFilter_PasswordFilterGMail::on_invalid_character(Self, UInt16) -> Unit
+pub fn LoginFilter_PasswordFilterGMail::on_start(Self) -> Unit
+pub fn LoginFilter_PasswordFilterGMail::on_stop(Self) -> Unit
+pub fn LoginFilter_PasswordFilterGMail::output(Self, &Logger) -> Unit
+pub fn LoginFilter_PasswordFilterGMail::static_class_name() -> Bytes?
+pub fn LoginFilter_PasswordFilterGMail::tap(Self, (Self) -> Unit) -> Self
+pub fn LoginFilter_PasswordFilterGMail::to_repr(Self) -> @debug.Repr
+pub fn LoginFilter_PasswordFilterGMail::to_string(Self) -> String
+pub impl Eq for LoginFilter_PasswordFilterGMail
+pub impl Hash for LoginFilter_PasswordFilterGMail
+pub impl Show for LoginFilter_PasswordFilterGMail
+pub impl @debug.Debug for LoginFilter_PasswordFilterGMail
+pub impl IsInputFilter for LoginFilter_PasswordFilterGMail
+pub impl IsLoginFilter for LoginFilter_PasswordFilterGMail
+pub impl IsLoginFilter_PasswordFilterGMail for LoginFilter_PasswordFilterGMail
+pub impl @JavaLang.IsObject for LoginFilter_PasswordFilterGMail
+pub impl @JniRuntime.JavaObject for LoginFilter_PasswordFilterGMail
+
+pub struct LoginFilter_UsernameFilterGMail(@JniRuntime.JObject)
+pub fn LoginFilter_UsernameFilterGMail::as_input_filter(Self) -> InputFilter
+pub fn LoginFilter_UsernameFilterGMail::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LoginFilter_UsernameFilterGMail::as_login_filter(Self) -> LoginFilter
+pub fn LoginFilter_UsernameFilterGMail::as_login_filter_username_filter_g_mail(Self) -> Self
+pub fn LoginFilter_UsernameFilterGMail::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LoginFilter_UsernameFilterGMail::cast(T) -> Self?
+pub fn LoginFilter_UsernameFilterGMail::equal(Self, Self) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : IsSpanned] LoginFilter_UsernameFilterGMail::filter(Self, T0, Int32, Int32, T3, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn LoginFilter_UsernameFilterGMail::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LoginFilter_UsernameFilterGMail::hash(Self) -> Int32
+pub fn LoginFilter_UsernameFilterGMail::hash_combine(Self, Hasher) -> Unit
+pub fn LoginFilter_UsernameFilterGMail::is_allowed(Self, UInt16) -> Bool
+pub fn LoginFilter_UsernameFilterGMail::new() -> Self
+pub fn LoginFilter_UsernameFilterGMail::new_bool(Bool) -> Self
+pub fn LoginFilter_UsernameFilterGMail::not_equal(Self, Self) -> Bool
+pub fn LoginFilter_UsernameFilterGMail::on_invalid_character(Self, UInt16) -> Unit
+pub fn LoginFilter_UsernameFilterGMail::on_start(Self) -> Unit
+pub fn LoginFilter_UsernameFilterGMail::on_stop(Self) -> Unit
+pub fn LoginFilter_UsernameFilterGMail::output(Self, &Logger) -> Unit
+pub fn LoginFilter_UsernameFilterGMail::static_class_name() -> Bytes?
+pub fn LoginFilter_UsernameFilterGMail::tap(Self, (Self) -> Unit) -> Self
+pub fn LoginFilter_UsernameFilterGMail::to_repr(Self) -> @debug.Repr
+pub fn LoginFilter_UsernameFilterGMail::to_string(Self) -> String
+pub impl Eq for LoginFilter_UsernameFilterGMail
+pub impl Hash for LoginFilter_UsernameFilterGMail
+pub impl Show for LoginFilter_UsernameFilterGMail
+pub impl @debug.Debug for LoginFilter_UsernameFilterGMail
+pub impl IsInputFilter for LoginFilter_UsernameFilterGMail
+pub impl IsLoginFilter for LoginFilter_UsernameFilterGMail
+pub impl IsLoginFilter_UsernameFilterGMail for LoginFilter_UsernameFilterGMail
+pub impl @JavaLang.IsObject for LoginFilter_UsernameFilterGMail
+pub impl @JniRuntime.JavaObject for LoginFilter_UsernameFilterGMail
+
+pub struct LoginFilter_UsernameFilterGeneric(@JniRuntime.JObject)
+pub fn LoginFilter_UsernameFilterGeneric::as_input_filter(Self) -> InputFilter
+pub fn LoginFilter_UsernameFilterGeneric::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LoginFilter_UsernameFilterGeneric::as_login_filter(Self) -> LoginFilter
+pub fn LoginFilter_UsernameFilterGeneric::as_login_filter_username_filter_generic(Self) -> Self
+pub fn LoginFilter_UsernameFilterGeneric::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LoginFilter_UsernameFilterGeneric::cast(T) -> Self?
+pub fn LoginFilter_UsernameFilterGeneric::equal(Self, Self) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : IsSpanned] LoginFilter_UsernameFilterGeneric::filter(Self, T0, Int32, Int32, T3, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn LoginFilter_UsernameFilterGeneric::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LoginFilter_UsernameFilterGeneric::hash(Self) -> Int32
+pub fn LoginFilter_UsernameFilterGeneric::hash_combine(Self, Hasher) -> Unit
+pub fn LoginFilter_UsernameFilterGeneric::is_allowed(Self, UInt16) -> Bool
+pub fn LoginFilter_UsernameFilterGeneric::new() -> Self
+pub fn LoginFilter_UsernameFilterGeneric::new_bool(Bool) -> Self
+pub fn LoginFilter_UsernameFilterGeneric::not_equal(Self, Self) -> Bool
+pub fn LoginFilter_UsernameFilterGeneric::on_invalid_character(Self, UInt16) -> Unit
+pub fn LoginFilter_UsernameFilterGeneric::on_start(Self) -> Unit
+pub fn LoginFilter_UsernameFilterGeneric::on_stop(Self) -> Unit
+pub fn LoginFilter_UsernameFilterGeneric::output(Self, &Logger) -> Unit
+pub fn LoginFilter_UsernameFilterGeneric::static_class_name() -> Bytes?
+pub fn LoginFilter_UsernameFilterGeneric::tap(Self, (Self) -> Unit) -> Self
+pub fn LoginFilter_UsernameFilterGeneric::to_repr(Self) -> @debug.Repr
+pub fn LoginFilter_UsernameFilterGeneric::to_string(Self) -> String
+pub impl Eq for LoginFilter_UsernameFilterGeneric
+pub impl Hash for LoginFilter_UsernameFilterGeneric
+pub impl Show for LoginFilter_UsernameFilterGeneric
+pub impl @debug.Debug for LoginFilter_UsernameFilterGeneric
+pub impl IsInputFilter for LoginFilter_UsernameFilterGeneric
+pub impl IsLoginFilter for LoginFilter_UsernameFilterGeneric
+pub impl IsLoginFilter_UsernameFilterGeneric for LoginFilter_UsernameFilterGeneric
+pub impl @JavaLang.IsObject for LoginFilter_UsernameFilterGeneric
+pub impl @JniRuntime.JavaObject for LoginFilter_UsernameFilterGeneric
+
+pub struct NoCopySpan(@JniRuntime.JObject)
+pub fn NoCopySpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NoCopySpan::as_no_copy_span(Self) -> Self
+pub fn NoCopySpan::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NoCopySpan::cast(T) -> Self?
+pub fn NoCopySpan::equal(Self, Self) -> Bool
+pub fn NoCopySpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NoCopySpan::hash(Self) -> Int32
+pub fn NoCopySpan::hash_combine(Self, Hasher) -> Unit
+pub fn NoCopySpan::not_equal(Self, Self) -> Bool
+pub fn NoCopySpan::output(Self, &Logger) -> Unit
+pub fn NoCopySpan::static_class_name() -> Bytes?
+pub fn NoCopySpan::tap(Self, (Self) -> Unit) -> Self
+pub fn NoCopySpan::to_repr(Self) -> @debug.Repr
+pub fn NoCopySpan::to_string(Self) -> String
+pub impl Eq for NoCopySpan
+pub impl Hash for NoCopySpan
+pub impl Show for NoCopySpan
+pub impl @debug.Debug for NoCopySpan
+pub impl IsNoCopySpan for NoCopySpan
+pub impl @JavaLang.IsObject for NoCopySpan
+pub impl @JniRuntime.JavaObject for NoCopySpan
+
+pub struct NoCopySpan_Concrete(@JniRuntime.JObject)
+pub fn NoCopySpan_Concrete::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NoCopySpan_Concrete::as_no_copy_span(Self) -> NoCopySpan
+pub fn NoCopySpan_Concrete::as_no_copy_span_concrete(Self) -> Self
+pub fn NoCopySpan_Concrete::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NoCopySpan_Concrete::cast(T) -> Self?
+pub fn NoCopySpan_Concrete::equal(Self, Self) -> Bool
+pub fn NoCopySpan_Concrete::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NoCopySpan_Concrete::hash(Self) -> Int32
+pub fn NoCopySpan_Concrete::hash_combine(Self, Hasher) -> Unit
+pub fn NoCopySpan_Concrete::new() -> Self
+pub fn NoCopySpan_Concrete::not_equal(Self, Self) -> Bool
+pub fn NoCopySpan_Concrete::output(Self, &Logger) -> Unit
+pub fn NoCopySpan_Concrete::static_class_name() -> Bytes?
+pub fn NoCopySpan_Concrete::tap(Self, (Self) -> Unit) -> Self
+pub fn NoCopySpan_Concrete::to_repr(Self) -> @debug.Repr
+pub fn NoCopySpan_Concrete::to_string(Self) -> String
+pub impl Eq for NoCopySpan_Concrete
+pub impl Hash for NoCopySpan_Concrete
+pub impl Show for NoCopySpan_Concrete
+pub impl @debug.Debug for NoCopySpan_Concrete
+pub impl IsNoCopySpan for NoCopySpan_Concrete
+pub impl IsNoCopySpan_Concrete for NoCopySpan_Concrete
+pub impl @JavaLang.IsObject for NoCopySpan_Concrete
+pub impl @JniRuntime.JavaObject for NoCopySpan_Concrete
+
+pub struct ParcelableSpan(@JniRuntime.JObject)
+pub fn ParcelableSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ParcelableSpan::as_object(Self) -> @JavaLang.Object
+pub fn ParcelableSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn ParcelableSpan::as_parcelable_span(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ParcelableSpan::cast(T) -> Self?
+pub fn ParcelableSpan::describe_contents(Self) -> Int32
+pub fn ParcelableSpan::equal(Self, Self) -> Bool
+pub fn ParcelableSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ParcelableSpan::hash(Self) -> Int32
+pub fn ParcelableSpan::hash_combine(Self, Hasher) -> Unit
+pub fn ParcelableSpan::not_equal(Self, Self) -> Bool
+pub fn ParcelableSpan::output(Self, &Logger) -> Unit
+pub fn ParcelableSpan::span_type_id(Self) -> Int32
+pub fn ParcelableSpan::static_class_name() -> Bytes?
+pub fn ParcelableSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn ParcelableSpan::to_repr(Self) -> @debug.Repr
+pub fn ParcelableSpan::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] ParcelableSpan::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for ParcelableSpan
+pub impl Hash for ParcelableSpan
+pub impl Show for ParcelableSpan
+pub impl @debug.Debug for ParcelableSpan
+pub impl @AndroidOs.IsParcelable for ParcelableSpan
+pub impl IsParcelableSpan for ParcelableSpan
+pub impl @JavaLang.IsObject for ParcelableSpan
+pub impl @JniRuntime.JavaObject for ParcelableSpan
+
+pub struct PrecomputedText(@JniRuntime.JObject)
+pub fn PrecomputedText::as_char_sequence(Self) -> @JavaLang.CharSequence
+pub fn PrecomputedText::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PrecomputedText::as_object(Self) -> @JavaLang.Object
+pub fn PrecomputedText::as_precomputed_text(Self) -> Self
+pub fn PrecomputedText::as_spannable(Self) -> Spannable
+pub fn PrecomputedText::as_spanned(Self) -> Spanned
+pub fn[T : @JniRuntime.JavaObject] PrecomputedText::cast(T) -> Self?
+pub fn PrecomputedText::char_at(Self, Int32) -> UInt16 raise @JniRuntime.JniError
+pub fn PrecomputedText::char_at_available() -> Bool
+pub fn PrecomputedText::chars(Self) -> @JavaUtilStream.IntStream
+pub fn PrecomputedText::code_points(Self) -> @JavaUtilStream.IntStream
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsPrecomputedText_Params] PrecomputedText::create(T0, T1) -> Self? raise @JniRuntime.JniError
+pub fn PrecomputedText::create_available() -> Bool
+pub fn PrecomputedText::equal(Self, Self) -> Bool
+pub fn PrecomputedText::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidGraphics.IsRect] PrecomputedText::get_bounds(Self, Int32, Int32, T) -> Unit raise @JniRuntime.JniError
+pub fn PrecomputedText::get_bounds_available() -> Bool
+pub fn[T : @AndroidGraphics.IsPaint_FontMetricsInt] PrecomputedText::get_font_metrics_int(Self, Int32, Int32, T) -> Unit raise @JniRuntime.JniError
+pub fn PrecomputedText::get_font_metrics_int_available() -> Bool
+pub fn PrecomputedText::get_paragraph_end(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn PrecomputedText::get_paragraph_end_available() -> Bool
+pub fn PrecomputedText::get_paragraph_start(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn PrecomputedText::get_paragraph_start_available() -> Bool
+pub fn[T : @JavaLang.IsObject] PrecomputedText::get_span_end(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn PrecomputedText::get_span_end_available() -> Bool
+pub fn[T : @JavaLang.IsObject] PrecomputedText::get_span_flags(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn PrecomputedText::get_span_flags_available() -> Bool
+pub fn[T : @JavaLang.IsObject] PrecomputedText::get_span_start(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn PrecomputedText::get_span_start_available() -> Bool
+pub fn[T] PrecomputedText::get_spans(Self, Int32, Int32, @JavaLang.Class[T]) -> @JniRuntime.JObjectArray[T]? raise @JniRuntime.JniError
+pub fn PrecomputedText::get_spans_available() -> Bool
+pub fn PrecomputedText::get_width(Self, Int32, Int32) -> Float raise @JniRuntime.JniError
+pub fn PrecomputedText::get_width_available() -> Bool
+pub fn PrecomputedText::hash(Self) -> Int32
+pub fn PrecomputedText::hash_combine(Self, Hasher) -> Unit
+pub fn PrecomputedText::is_empty(Self) -> Bool raise @JniRuntime.JniError
+pub fn PrecomputedText::length(Self) -> Int32 raise @JniRuntime.JniError
+pub fn PrecomputedText::length_available() -> Bool
+pub fn[T : @JavaLang.IsClass] PrecomputedText::next_span_transition(Self, Int32, Int32, T) -> Int32 raise @JniRuntime.JniError
+pub fn PrecomputedText::next_span_transition_available() -> Bool
+pub fn PrecomputedText::not_equal(Self, Self) -> Bool
+pub fn PrecomputedText::output(Self, &Logger) -> Unit
+pub fn PrecomputedText::paragraph_count(Self) -> Int32 raise @JniRuntime.JniError
+pub fn PrecomputedText::paragraph_count_available() -> Bool
+pub fn PrecomputedText::params(Self) -> PrecomputedText_Params raise @JniRuntime.JniError
+pub fn PrecomputedText::params_available() -> Bool
+pub fn[T : @JavaLang.IsObject] PrecomputedText::remove_span(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn PrecomputedText::remove_span_available() -> Bool
+pub fn[T : @JavaLang.IsObject] PrecomputedText::set_span(Self, T, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn PrecomputedText::set_span_available() -> Bool
+pub fn PrecomputedText::static_class_name() -> Bytes?
+pub fn PrecomputedText::sub_sequence(Self, Int32, Int32) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn PrecomputedText::sub_sequence_available() -> Bool
+pub fn PrecomputedText::tap(Self, (Self) -> Unit) -> Self
+pub fn PrecomputedText::to_repr(Self) -> @debug.Repr
+pub fn PrecomputedText::to_string(Self) -> String
+pub fn PrecomputedText::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn PrecomputedText::to_string__available() -> Bool
+pub impl Eq for PrecomputedText
+pub impl Hash for PrecomputedText
+pub impl Show for PrecomputedText
+pub impl @debug.Debug for PrecomputedText
+pub impl IsPrecomputedText for PrecomputedText
+pub impl IsSpannable for PrecomputedText
+pub impl IsSpanned for PrecomputedText
+pub impl @JavaLang.IsCharSequence for PrecomputedText
+pub impl @JavaLang.IsObject for PrecomputedText
+pub impl @JniRuntime.JavaObject for PrecomputedText
+
+pub struct PrecomputedText_Params(@JniRuntime.JObject)
+pub fn PrecomputedText_Params::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PrecomputedText_Params::as_object(Self) -> @JavaLang.Object
+pub fn PrecomputedText_Params::as_precomputed_text_params(Self) -> Self
+pub fn PrecomputedText_Params::break_strategy(Self) -> Int32 raise @JniRuntime.JniError
+pub fn PrecomputedText_Params::break_strategy_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] PrecomputedText_Params::cast(T) -> Self?
+pub fn PrecomputedText_Params::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] PrecomputedText_Params::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn PrecomputedText_Params::equals_available() -> Bool
+pub fn PrecomputedText_Params::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PrecomputedText_Params::hash(Self) -> Int32
+pub fn PrecomputedText_Params::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn PrecomputedText_Params::hash_code_available() -> Bool
+pub fn PrecomputedText_Params::hash_combine(Self, Hasher) -> Unit
+pub fn PrecomputedText_Params::hyphenation_frequency(Self) -> Int32 raise @JniRuntime.JniError
+pub fn PrecomputedText_Params::hyphenation_frequency_available() -> Bool
+pub fn PrecomputedText_Params::line_break_config(Self) -> @AndroidGraphicsText.LineBreakConfig raise @JniRuntime.JniError
+pub fn PrecomputedText_Params::line_break_config_available() -> Bool
+pub fn PrecomputedText_Params::not_equal(Self, Self) -> Bool
+pub fn PrecomputedText_Params::output(Self, &Logger) -> Unit
+pub fn PrecomputedText_Params::static_class_name() -> Bytes?
+pub fn PrecomputedText_Params::tap(Self, (Self) -> Unit) -> Self
+pub fn PrecomputedText_Params::text_direction(Self) -> TextDirectionHeuristic raise @JniRuntime.JniError
+pub fn PrecomputedText_Params::text_direction_available() -> Bool
+pub fn PrecomputedText_Params::text_paint(Self) -> TextPaint raise @JniRuntime.JniError
+pub fn PrecomputedText_Params::text_paint_available() -> Bool
+pub fn PrecomputedText_Params::to_repr(Self) -> @debug.Repr
+pub fn PrecomputedText_Params::to_string(Self) -> String
+pub fn PrecomputedText_Params::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn PrecomputedText_Params::to_string__available() -> Bool
+pub impl Eq for PrecomputedText_Params
+pub impl Hash for PrecomputedText_Params
+pub impl Show for PrecomputedText_Params
+pub impl @debug.Debug for PrecomputedText_Params
+pub impl IsPrecomputedText_Params for PrecomputedText_Params
+pub impl @JavaLang.IsObject for PrecomputedText_Params
+pub impl @JniRuntime.JavaObject for PrecomputedText_Params
+
+pub struct PrecomputedText_Params_Builder(@JniRuntime.JObject)
+pub fn PrecomputedText_Params_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PrecomputedText_Params_Builder::as_object(Self) -> @JavaLang.Object
+pub fn PrecomputedText_Params_Builder::as_precomputed_text_params_builder(Self) -> Self
+pub fn PrecomputedText_Params_Builder::build(Self) -> PrecomputedText_Params raise @JniRuntime.JniError
+pub fn PrecomputedText_Params_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] PrecomputedText_Params_Builder::cast(T) -> Self?
+pub fn PrecomputedText_Params_Builder::equal(Self, Self) -> Bool
+pub fn PrecomputedText_Params_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PrecomputedText_Params_Builder::hash(Self) -> Int32
+pub fn PrecomputedText_Params_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsTextPaint] PrecomputedText_Params_Builder::new(T) -> Self raise @JniRuntime.JniError
+pub fn PrecomputedText_Params_Builder::new_available() -> Bool
+pub fn[T : IsPrecomputedText_Params] PrecomputedText_Params_Builder::new_params(T) -> Self raise @JniRuntime.JniError
+pub fn PrecomputedText_Params_Builder::new_params_available() -> Bool
+pub fn PrecomputedText_Params_Builder::not_equal(Self, Self) -> Bool
+pub fn PrecomputedText_Params_Builder::output(Self, &Logger) -> Unit
+pub fn PrecomputedText_Params_Builder::set_break_strategy(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn PrecomputedText_Params_Builder::set_break_strategy_available() -> Bool
+pub fn PrecomputedText_Params_Builder::set_hyphenation_frequency(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn PrecomputedText_Params_Builder::set_hyphenation_frequency_available() -> Bool
+pub fn[T : @AndroidGraphicsText.IsLineBreakConfig] PrecomputedText_Params_Builder::set_line_break_config(Self, T) -> Self raise @JniRuntime.JniError
+pub fn PrecomputedText_Params_Builder::set_line_break_config_available() -> Bool
+pub fn[T : IsTextDirectionHeuristic] PrecomputedText_Params_Builder::set_text_direction(Self, T) -> Self raise @JniRuntime.JniError
+pub fn PrecomputedText_Params_Builder::set_text_direction_available() -> Bool
+pub fn PrecomputedText_Params_Builder::static_class_name() -> Bytes?
+pub fn PrecomputedText_Params_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn PrecomputedText_Params_Builder::to_repr(Self) -> @debug.Repr
+pub fn PrecomputedText_Params_Builder::to_string(Self) -> String
+pub impl Eq for PrecomputedText_Params_Builder
+pub impl Hash for PrecomputedText_Params_Builder
+pub impl Show for PrecomputedText_Params_Builder
+pub impl @debug.Debug for PrecomputedText_Params_Builder
+pub impl IsPrecomputedText_Params_Builder for PrecomputedText_Params_Builder
+pub impl @JavaLang.IsObject for PrecomputedText_Params_Builder
+pub impl @JniRuntime.JavaObject for PrecomputedText_Params_Builder
+
+pub struct SegmentFinder(@JniRuntime.JObject)
+pub fn SegmentFinder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SegmentFinder::as_object(Self) -> @JavaLang.Object
+pub fn SegmentFinder::as_segment_finder(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SegmentFinder::cast(T) -> Self?
+pub fn SegmentFinder::equal(Self, Self) -> Bool
+pub fn SegmentFinder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SegmentFinder::hash(Self) -> Int32
+pub fn SegmentFinder::hash_combine(Self, Hasher) -> Unit
+pub fn SegmentFinder::new() -> Self raise @JniRuntime.JniError
+pub fn SegmentFinder::new_available() -> Bool
+pub fn SegmentFinder::next_end_boundary(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn SegmentFinder::next_end_boundary_available() -> Bool
+pub fn SegmentFinder::next_start_boundary(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn SegmentFinder::next_start_boundary_available() -> Bool
+pub fn SegmentFinder::not_equal(Self, Self) -> Bool
+pub fn SegmentFinder::output(Self, &Logger) -> Unit
+pub fn SegmentFinder::previous_end_boundary(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn SegmentFinder::previous_end_boundary_available() -> Bool
+pub fn SegmentFinder::previous_start_boundary(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn SegmentFinder::previous_start_boundary_available() -> Bool
+pub fn SegmentFinder::static_class_name() -> Bytes?
+pub fn SegmentFinder::tap(Self, (Self) -> Unit) -> Self
+pub fn SegmentFinder::to_repr(Self) -> @debug.Repr
+pub fn SegmentFinder::to_string(Self) -> String
+pub impl Eq for SegmentFinder
+pub impl Hash for SegmentFinder
+pub impl Show for SegmentFinder
+pub impl @debug.Debug for SegmentFinder
+pub impl IsSegmentFinder for SegmentFinder
+pub impl @JavaLang.IsObject for SegmentFinder
+pub impl @JniRuntime.JavaObject for SegmentFinder
+
+pub struct SegmentFinder_PrescribedSegmentFinder(@JniRuntime.JObject)
+pub fn SegmentFinder_PrescribedSegmentFinder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SegmentFinder_PrescribedSegmentFinder::as_object(Self) -> @JavaLang.Object
+pub fn SegmentFinder_PrescribedSegmentFinder::as_segment_finder(Self) -> SegmentFinder
+pub fn SegmentFinder_PrescribedSegmentFinder::as_segment_finder_prescribed_segment_finder(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SegmentFinder_PrescribedSegmentFinder::cast(T) -> Self?
+pub fn SegmentFinder_PrescribedSegmentFinder::equal(Self, Self) -> Bool
+pub fn SegmentFinder_PrescribedSegmentFinder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SegmentFinder_PrescribedSegmentFinder::hash(Self) -> Int32
+pub fn SegmentFinder_PrescribedSegmentFinder::hash_combine(Self, Hasher) -> Unit
+pub fn SegmentFinder_PrescribedSegmentFinder::new(@JniRuntime.JIntArray) -> Self raise @JniRuntime.JniError
+pub fn SegmentFinder_PrescribedSegmentFinder::new_available() -> Bool
+pub fn SegmentFinder_PrescribedSegmentFinder::next_end_boundary(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn SegmentFinder_PrescribedSegmentFinder::next_end_boundary_available() -> Bool
+pub fn SegmentFinder_PrescribedSegmentFinder::next_start_boundary(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn SegmentFinder_PrescribedSegmentFinder::next_start_boundary_available() -> Bool
+pub fn SegmentFinder_PrescribedSegmentFinder::not_equal(Self, Self) -> Bool
+pub fn SegmentFinder_PrescribedSegmentFinder::output(Self, &Logger) -> Unit
+pub fn SegmentFinder_PrescribedSegmentFinder::previous_end_boundary(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn SegmentFinder_PrescribedSegmentFinder::previous_end_boundary_available() -> Bool
+pub fn SegmentFinder_PrescribedSegmentFinder::previous_start_boundary(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn SegmentFinder_PrescribedSegmentFinder::previous_start_boundary_available() -> Bool
+pub fn SegmentFinder_PrescribedSegmentFinder::static_class_name() -> Bytes?
+pub fn SegmentFinder_PrescribedSegmentFinder::tap(Self, (Self) -> Unit) -> Self
+pub fn SegmentFinder_PrescribedSegmentFinder::to_repr(Self) -> @debug.Repr
+pub fn SegmentFinder_PrescribedSegmentFinder::to_string(Self) -> String
+pub impl Eq for SegmentFinder_PrescribedSegmentFinder
+pub impl Hash for SegmentFinder_PrescribedSegmentFinder
+pub impl Show for SegmentFinder_PrescribedSegmentFinder
+pub impl @debug.Debug for SegmentFinder_PrescribedSegmentFinder
+pub impl IsSegmentFinder for SegmentFinder_PrescribedSegmentFinder
+pub impl IsSegmentFinder_PrescribedSegmentFinder for SegmentFinder_PrescribedSegmentFinder
+pub impl @JavaLang.IsObject for SegmentFinder_PrescribedSegmentFinder
+pub impl @JniRuntime.JavaObject for SegmentFinder_PrescribedSegmentFinder
+
+pub struct Selection(@JniRuntime.JObject)
+pub fn Selection::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Selection::as_object(Self) -> @JavaLang.Object
+pub fn Selection::as_selection(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Selection::cast(T) -> Self?
+pub fn Selection::equal(Self, Self) -> Bool
+pub fn[T0 : IsSpannable, T1 : IsLayout] Selection::extend_down(T0, T1) -> Bool
+pub fn[T0 : IsSpannable, T1 : IsLayout] Selection::extend_left(T0, T1) -> Bool
+pub fn[T0 : IsSpannable, T1 : IsLayout] Selection::extend_right(T0, T1) -> Bool
+pub fn[T : IsSpannable] Selection::extend_selection(T, Int32) -> Unit
+pub fn[T0 : IsSpannable, T1 : IsLayout] Selection::extend_to_left_edge(T0, T1) -> Bool
+pub fn[T : IsSpannable] Selection::extend_to_paragraph_end(T) -> Bool raise @JniRuntime.JniError
+pub fn Selection::extend_to_paragraph_end_available() -> Bool
+pub fn[T : IsSpannable] Selection::extend_to_paragraph_start(T) -> Bool raise @JniRuntime.JniError
+pub fn Selection::extend_to_paragraph_start_available() -> Bool
+pub fn[T0 : IsSpannable, T1 : IsLayout] Selection::extend_to_right_edge(T0, T1) -> Bool
+pub fn[T0 : IsSpannable, T1 : IsLayout] Selection::extend_up(T0, T1) -> Bool
+pub fn Selection::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaLang.ToCharSequence] Selection::get_selection_end(T) -> Int32
+pub fn Selection::get_selection_end_field() -> @JavaLang.Object?
+pub fn[T : @JavaLang.ToCharSequence] Selection::get_selection_start(T) -> Int32
+pub fn Selection::get_selection_start_field() -> @JavaLang.Object?
+pub fn Selection::hash(Self) -> Int32
+pub fn Selection::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsSpannable, T1 : IsLayout] Selection::move_down(T0, T1) -> Bool
+pub fn[T0 : IsSpannable, T1 : IsLayout] Selection::move_left(T0, T1) -> Bool
+pub fn[T0 : IsSpannable, T1 : IsLayout] Selection::move_right(T0, T1) -> Bool
+pub fn[T0 : IsSpannable, T1 : IsLayout] Selection::move_to_left_edge(T0, T1) -> Bool
+pub fn[T0 : IsSpannable, T1 : IsLayout] Selection::move_to_paragraph_end(T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn Selection::move_to_paragraph_end_available() -> Bool
+pub fn[T0 : IsSpannable, T1 : IsLayout] Selection::move_to_paragraph_start(T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn Selection::move_to_paragraph_start_available() -> Bool
+pub fn[T0 : IsSpannable, T1 : IsLayout] Selection::move_to_right_edge(T0, T1) -> Bool
+pub fn[T0 : IsSpannable, T1 : IsLayout] Selection::move_up(T0, T1) -> Bool
+pub fn Selection::not_equal(Self, Self) -> Bool
+pub fn Selection::output(Self, &Logger) -> Unit
+pub fn[T : IsSpannable] Selection::remove_selection(T) -> Unit
+pub fn[T : IsSpannable] Selection::select_all(T) -> Unit
+pub fn[T : IsSpannable] Selection::set_selection(T, Int32) -> Unit
+pub fn[T : IsSpannable] Selection::set_selection_int(T, Int32, Int32) -> Unit
+pub fn Selection::static_class_name() -> Bytes?
+pub fn Selection::tap(Self, (Self) -> Unit) -> Self
+pub fn Selection::to_repr(Self) -> @debug.Repr
+pub fn Selection::to_string(Self) -> String
+pub impl Eq for Selection
+pub impl Hash for Selection
+pub impl Show for Selection
+pub impl @debug.Debug for Selection
+pub impl IsSelection for Selection
+pub impl @JavaLang.IsObject for Selection
+pub impl @JniRuntime.JavaObject for Selection
+
+pub struct SpanWatcher(@JniRuntime.JObject)
+pub fn SpanWatcher::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SpanWatcher::as_no_copy_span(Self) -> NoCopySpan
+pub fn SpanWatcher::as_object(Self) -> @JavaLang.Object
+pub fn SpanWatcher::as_span_watcher(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SpanWatcher::cast(T) -> Self?
+pub fn SpanWatcher::equal(Self, Self) -> Bool
+pub fn SpanWatcher::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SpanWatcher::hash(Self) -> Int32
+pub fn SpanWatcher::hash_combine(Self, Hasher) -> Unit
+pub fn SpanWatcher::not_equal(Self, Self) -> Bool
+pub fn[T0 : IsSpannable, T1 : @JavaLang.IsObject] SpanWatcher::on_span_added(Self, T0, T1, Int32, Int32) -> Unit
+pub fn[T0 : IsSpannable, T1 : @JavaLang.IsObject] SpanWatcher::on_span_changed(Self, T0, T1, Int32, Int32, Int32, Int32) -> Unit
+pub fn[T0 : IsSpannable, T1 : @JavaLang.IsObject] SpanWatcher::on_span_removed(Self, T0, T1, Int32, Int32) -> Unit
+pub fn SpanWatcher::output(Self, &Logger) -> Unit
+pub fn SpanWatcher::static_class_name() -> Bytes?
+pub fn SpanWatcher::tap(Self, (Self) -> Unit) -> Self
+pub fn SpanWatcher::to_repr(Self) -> @debug.Repr
+pub fn SpanWatcher::to_string(Self) -> String
+pub impl Eq for SpanWatcher
+pub impl Hash for SpanWatcher
+pub impl Show for SpanWatcher
+pub impl @debug.Debug for SpanWatcher
+pub impl IsNoCopySpan for SpanWatcher
+pub impl IsSpanWatcher for SpanWatcher
+pub impl @JavaLang.IsObject for SpanWatcher
+pub impl @JniRuntime.JavaObject for SpanWatcher
+
+pub struct Spannable(@JniRuntime.JObject)
+pub fn Spannable::as_char_sequence(Self) -> @JavaLang.CharSequence
+pub fn Spannable::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Spannable::as_object(Self) -> @JavaLang.Object
+pub fn Spannable::as_spannable(Self) -> Self
+pub fn Spannable::as_spanned(Self) -> Spanned
+pub fn[T : @JniRuntime.JavaObject] Spannable::cast(T) -> Self?
+pub fn Spannable::char_at(Self, Int32) -> UInt16
+pub fn Spannable::chars(Self) -> @JavaUtilStream.IntStream
+pub fn Spannable::code_points(Self) -> @JavaUtilStream.IntStream
+pub fn Spannable::equal(Self, Self) -> Bool
+pub fn Spannable::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaLang.IsObject] Spannable::get_span_end(Self, T) -> Int32
+pub fn[T : @JavaLang.IsObject] Spannable::get_span_flags(Self, T) -> Int32
+pub fn[T : @JavaLang.IsObject] Spannable::get_span_start(Self, T) -> Int32
+pub fn[T] Spannable::get_spans(Self, Int32, Int32, @JavaLang.Class[T]) -> @JniRuntime.JObjectArray[T]?
+pub fn Spannable::hash(Self) -> Int32
+pub fn Spannable::hash_combine(Self, Hasher) -> Unit
+pub fn Spannable::is_empty(Self) -> Bool raise @JniRuntime.JniError
+pub fn Spannable::length(Self) -> Int32
+pub fn[T : @JavaLang.IsClass] Spannable::next_span_transition(Self, Int32, Int32, T) -> Int32
+pub fn Spannable::not_equal(Self, Self) -> Bool
+pub fn Spannable::output(Self, &Logger) -> Unit
+pub fn[T : @JavaLang.IsObject] Spannable::remove_span(Self, T) -> Unit
+pub fn[T : @JavaLang.IsObject] Spannable::set_span(Self, T, Int32, Int32, Int32) -> Unit
+pub fn Spannable::static_class_name() -> Bytes?
+pub fn Spannable::sub_sequence(Self, Int32, Int32) -> @JavaLang.CharSequence
+pub fn Spannable::tap(Self, (Self) -> Unit) -> Self
+pub fn Spannable::to_repr(Self) -> @debug.Repr
+pub fn Spannable::to_string(Self) -> String
+pub fn Spannable::to_string_(Self) -> String
+pub impl Eq for Spannable
+pub impl Hash for Spannable
+pub impl Show for Spannable
+pub impl @debug.Debug for Spannable
+pub impl IsSpannable for Spannable
+pub impl IsSpanned for Spannable
+pub impl @JavaLang.IsCharSequence for Spannable
+pub impl @JavaLang.IsObject for Spannable
+pub impl @JniRuntime.JavaObject for Spannable
+
+pub struct SpannableString(@JniRuntime.JObject)
+pub fn SpannableString::as_char_sequence(Self) -> @JavaLang.CharSequence
+pub fn SpannableString::as_get_chars(Self) -> GetChars
+pub fn SpannableString::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SpannableString::as_object(Self) -> @JavaLang.Object
+pub fn SpannableString::as_spannable(Self) -> Spannable
+pub fn SpannableString::as_spannable_string(Self) -> Self
+pub fn SpannableString::as_spanned(Self) -> Spanned
+pub fn[T : @JniRuntime.JavaObject] SpannableString::cast(T) -> Self?
+pub fn SpannableString::char_at(Self, Int32) -> UInt16
+pub fn SpannableString::chars(Self) -> @JavaUtilStream.IntStream
+pub fn SpannableString::code_points(Self) -> @JavaUtilStream.IntStream
+pub fn SpannableString::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] SpannableString::equals(Self, T?) -> Bool
+pub fn SpannableString::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SpannableString::get_chars(Self, Int32, Int32, @JniRuntime.JCharArray, Int32) -> Unit
+pub fn[T : @JavaLang.IsObject] SpannableString::get_span_end(Self, T) -> Int32
+pub fn[T : @JavaLang.IsObject] SpannableString::get_span_flags(Self, T) -> Int32
+pub fn[T : @JavaLang.IsObject] SpannableString::get_span_start(Self, T) -> Int32
+pub fn[T] SpannableString::get_spans(Self, Int32, Int32, @JavaLang.Class[T]) -> @JniRuntime.JObjectArray[T]?
+pub fn SpannableString::hash(Self) -> Int32
+pub fn SpannableString::hash_code(Self) -> Int32
+pub fn SpannableString::hash_combine(Self, Hasher) -> Unit
+pub fn SpannableString::is_empty(Self) -> Bool raise @JniRuntime.JniError
+pub fn SpannableString::length(Self) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] SpannableString::new(T) -> Self
+pub fn[T : @JavaLang.IsClass] SpannableString::next_span_transition(Self, Int32, Int32, T) -> Int32
+pub fn SpannableString::not_equal(Self, Self) -> Bool
+pub fn SpannableString::output(Self, &Logger) -> Unit
+pub fn[T : @JavaLang.IsObject] SpannableString::remove_span(Self, T) -> Unit
+pub fn[T : @JavaLang.IsObject] SpannableString::set_span(Self, T, Int32, Int32, Int32) -> Unit
+pub fn SpannableString::static_class_name() -> Bytes?
+pub fn SpannableString::sub_sequence(Self, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn SpannableString::tap(Self, (Self) -> Unit) -> Self
+pub fn SpannableString::to_repr(Self) -> @debug.Repr
+pub fn SpannableString::to_string(Self) -> String
+pub fn SpannableString::to_string_(Self) -> String?
+pub fn[T : @JavaLang.ToCharSequence] SpannableString::value_of(T) -> Self?
+pub impl Eq for SpannableString
+pub impl Hash for SpannableString
+pub impl Show for SpannableString
+pub impl @debug.Debug for SpannableString
+pub impl IsGetChars for SpannableString
+pub impl IsSpannable for SpannableString
+pub impl IsSpannableString for SpannableString
+pub impl IsSpanned for SpannableString
+pub impl @JavaLang.IsCharSequence for SpannableString
+pub impl @JavaLang.IsObject for SpannableString
+pub impl @JniRuntime.JavaObject for SpannableString
+
+pub struct SpannableStringBuilder(@JniRuntime.JObject)
+pub fn[T : @JavaLang.ToCharSequence] SpannableStringBuilder::append(Self, T) -> Self
+pub fn SpannableStringBuilder::append_char(Self, UInt16) -> Self
+pub fn[T : @JavaLang.ToCharSequence] SpannableStringBuilder::append_int_int(Self, T, Int32, Int32) -> Self
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaLang.IsObject] SpannableStringBuilder::append_object_int(Self, T0, T1, Int32) -> Self
+pub fn SpannableStringBuilder::as_appendable(Self) -> @JavaLang.Appendable
+pub fn SpannableStringBuilder::as_char_sequence(Self) -> @JavaLang.CharSequence
+pub fn SpannableStringBuilder::as_editable(Self) -> Editable
+pub fn SpannableStringBuilder::as_get_chars(Self) -> GetChars
+pub fn SpannableStringBuilder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SpannableStringBuilder::as_object(Self) -> @JavaLang.Object
+pub fn SpannableStringBuilder::as_spannable(Self) -> Spannable
+pub fn SpannableStringBuilder::as_spannable_string_builder(Self) -> Self
+pub fn SpannableStringBuilder::as_spanned(Self) -> Spanned
+pub fn[T : @JniRuntime.JavaObject] SpannableStringBuilder::cast(T) -> Self?
+pub fn SpannableStringBuilder::char_at(Self, Int32) -> UInt16
+pub fn SpannableStringBuilder::chars(Self) -> @JavaUtilStream.IntStream
+pub fn SpannableStringBuilder::clear(Self) -> Unit
+pub fn SpannableStringBuilder::clear_spans(Self) -> Unit
+pub fn SpannableStringBuilder::code_points(Self) -> @JavaUtilStream.IntStream
+pub fn SpannableStringBuilder::delete(Self, Int32, Int32) -> Self
+pub fn SpannableStringBuilder::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] SpannableStringBuilder::equals(Self, T?) -> Bool
+pub fn SpannableStringBuilder::filters(Self) -> @JniRuntime.JObjectArray[InputFilter]?
+pub fn SpannableStringBuilder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SpannableStringBuilder::get_chars(Self, Int32, Int32, @JniRuntime.JCharArray, Int32) -> Unit
+pub fn[T : @JavaLang.IsObject] SpannableStringBuilder::get_span_end(Self, T) -> Int32
+pub fn[T : @JavaLang.IsObject] SpannableStringBuilder::get_span_flags(Self, T) -> Int32
+pub fn[T : @JavaLang.IsObject] SpannableStringBuilder::get_span_start(Self, T) -> Int32
+pub fn[T] SpannableStringBuilder::get_spans(Self, Int32, Int32, @JavaLang.Class[T]?) -> @JniRuntime.JObjectArray[T]?
+pub fn[T : @AndroidGraphics.IsPaint] SpannableStringBuilder::get_text_run_cursor(Self, Int32, Int32, Int32, Int32, Int32, T) -> Int32
+pub fn SpannableStringBuilder::hash(Self) -> Int32
+pub fn SpannableStringBuilder::hash_code(Self) -> Int32
+pub fn SpannableStringBuilder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] SpannableStringBuilder::insert(Self, Int32, T) -> Self
+pub fn[T : @JavaLang.ToCharSequence] SpannableStringBuilder::insert_int_int(Self, Int32, T, Int32, Int32) -> Self
+pub fn SpannableStringBuilder::is_empty(Self) -> Bool raise @JniRuntime.JniError
+pub fn SpannableStringBuilder::length(Self) -> Int32
+pub fn SpannableStringBuilder::new() -> Self
+pub fn[T : @JavaLang.ToCharSequence] SpannableStringBuilder::new_char_sequence(T) -> Self
+pub fn[T : @JavaLang.ToCharSequence] SpannableStringBuilder::new_char_sequence_int_int(T, Int32, Int32) -> Self
+pub fn[T : @JavaLang.IsClass] SpannableStringBuilder::next_span_transition(Self, Int32, Int32, T) -> Int32
+pub fn SpannableStringBuilder::not_equal(Self, Self) -> Bool
+pub fn SpannableStringBuilder::output(Self, &Logger) -> Unit
+pub fn[T : @JavaLang.IsObject] SpannableStringBuilder::remove_span(Self, T) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] SpannableStringBuilder::replace(Self, Int32, Int32, T) -> Self
+pub fn[T : @JavaLang.ToCharSequence] SpannableStringBuilder::replace_int_int(Self, Int32, Int32, T, Int32, Int32) -> Self
+pub fn SpannableStringBuilder::set_filters(Self, @JniRuntime.JObjectArray[InputFilter]) -> Unit
+pub fn[T : @JavaLang.IsObject] SpannableStringBuilder::set_span(Self, T, Int32, Int32, Int32) -> Unit
+pub fn SpannableStringBuilder::static_class_name() -> Bytes?
+pub fn SpannableStringBuilder::sub_sequence(Self, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn SpannableStringBuilder::tap(Self, (Self) -> Unit) -> Self
+pub fn SpannableStringBuilder::text_watcher_depth(Self) -> Int32
+pub fn SpannableStringBuilder::to_repr(Self) -> @debug.Repr
+pub fn SpannableStringBuilder::to_string(Self) -> String
+pub fn SpannableStringBuilder::to_string_(Self) -> String?
+pub fn[T : @JavaLang.ToCharSequence] SpannableStringBuilder::value_of(T) -> Self?
+pub impl Eq for SpannableStringBuilder
+pub impl Hash for SpannableStringBuilder
+pub impl Show for SpannableStringBuilder
+pub impl @debug.Debug for SpannableStringBuilder
+pub impl IsEditable for SpannableStringBuilder
+pub impl IsGetChars for SpannableStringBuilder
+pub impl IsSpannable for SpannableStringBuilder
+pub impl IsSpannableStringBuilder for SpannableStringBuilder
+pub impl IsSpanned for SpannableStringBuilder
+pub impl @JavaLang.IsAppendable for SpannableStringBuilder
+pub impl @JavaLang.IsCharSequence for SpannableStringBuilder
+pub impl @JavaLang.IsObject for SpannableStringBuilder
+pub impl @JniRuntime.JavaObject for SpannableStringBuilder
+
+pub struct Spannable_Factory(@JniRuntime.JObject)
+pub fn Spannable_Factory::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Spannable_Factory::as_object(Self) -> @JavaLang.Object
+pub fn Spannable_Factory::as_spannable_factory(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Spannable_Factory::cast(T) -> Self?
+pub fn Spannable_Factory::equal(Self, Self) -> Bool
+pub fn Spannable_Factory::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Spannable_Factory::hash(Self) -> Int32
+pub fn Spannable_Factory::hash_combine(Self, Hasher) -> Unit
+pub fn Spannable_Factory::instance() -> Self?
+pub fn Spannable_Factory::new() -> Self
+pub fn[T : @JavaLang.ToCharSequence] Spannable_Factory::new_spannable(Self, T) -> Spannable?
+pub fn Spannable_Factory::not_equal(Self, Self) -> Bool
+pub fn Spannable_Factory::output(Self, &Logger) -> Unit
+pub fn Spannable_Factory::static_class_name() -> Bytes?
+pub fn Spannable_Factory::tap(Self, (Self) -> Unit) -> Self
+pub fn Spannable_Factory::to_repr(Self) -> @debug.Repr
+pub fn Spannable_Factory::to_string(Self) -> String
+pub impl Eq for Spannable_Factory
+pub impl Hash for Spannable_Factory
+pub impl Show for Spannable_Factory
+pub impl @debug.Debug for Spannable_Factory
+pub impl IsSpannable_Factory for Spannable_Factory
+pub impl @JavaLang.IsObject for Spannable_Factory
+pub impl @JniRuntime.JavaObject for Spannable_Factory
+
+pub struct Spanned(@JniRuntime.JObject)
+pub fn Spanned::as_char_sequence(Self) -> @JavaLang.CharSequence
+pub fn Spanned::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Spanned::as_object(Self) -> @JavaLang.Object
+pub fn Spanned::as_spanned(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Spanned::cast(T) -> Self?
+pub fn Spanned::char_at(Self, Int32) -> UInt16
+pub fn Spanned::chars(Self) -> @JavaUtilStream.IntStream
+pub fn Spanned::code_points(Self) -> @JavaUtilStream.IntStream
+pub fn Spanned::equal(Self, Self) -> Bool
+pub fn Spanned::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaLang.IsObject] Spanned::get_span_end(Self, T) -> Int32
+pub fn[T : @JavaLang.IsObject] Spanned::get_span_flags(Self, T) -> Int32
+pub fn[T : @JavaLang.IsObject] Spanned::get_span_start(Self, T) -> Int32
+pub fn[T] Spanned::get_spans(Self, Int32, Int32, @JavaLang.Class[T]) -> @JniRuntime.JObjectArray[T]?
+pub fn Spanned::hash(Self) -> Int32
+pub fn Spanned::hash_combine(Self, Hasher) -> Unit
+pub fn Spanned::is_empty(Self) -> Bool raise @JniRuntime.JniError
+pub fn Spanned::length(Self) -> Int32
+pub fn[T : @JavaLang.IsClass] Spanned::next_span_transition(Self, Int32, Int32, T) -> Int32
+pub fn Spanned::not_equal(Self, Self) -> Bool
+pub fn Spanned::output(Self, &Logger) -> Unit
+pub fn Spanned::static_class_name() -> Bytes?
+pub fn Spanned::sub_sequence(Self, Int32, Int32) -> @JavaLang.CharSequence
+pub fn Spanned::tap(Self, (Self) -> Unit) -> Self
+pub fn Spanned::to_repr(Self) -> @debug.Repr
+pub fn Spanned::to_string(Self) -> String
+pub fn Spanned::to_string_(Self) -> String
+pub impl Eq for Spanned
+pub impl Hash for Spanned
+pub impl Show for Spanned
+pub impl @debug.Debug for Spanned
+pub impl IsSpanned for Spanned
+pub impl @JavaLang.IsCharSequence for Spanned
+pub impl @JavaLang.IsObject for Spanned
+pub impl @JniRuntime.JavaObject for Spanned
+
+pub struct SpannedString(@JniRuntime.JObject)
+pub fn SpannedString::as_char_sequence(Self) -> @JavaLang.CharSequence
+pub fn SpannedString::as_get_chars(Self) -> GetChars
+pub fn SpannedString::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SpannedString::as_object(Self) -> @JavaLang.Object
+pub fn SpannedString::as_spanned(Self) -> Spanned
+pub fn SpannedString::as_spanned_string(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SpannedString::cast(T) -> Self?
+pub fn SpannedString::char_at(Self, Int32) -> UInt16
+pub fn SpannedString::chars(Self) -> @JavaUtilStream.IntStream
+pub fn SpannedString::code_points(Self) -> @JavaUtilStream.IntStream
+pub fn SpannedString::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] SpannedString::equals(Self, T?) -> Bool
+pub fn SpannedString::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SpannedString::get_chars(Self, Int32, Int32, @JniRuntime.JCharArray, Int32) -> Unit
+pub fn[T : @JavaLang.IsObject] SpannedString::get_span_end(Self, T) -> Int32
+pub fn[T : @JavaLang.IsObject] SpannedString::get_span_flags(Self, T) -> Int32
+pub fn[T : @JavaLang.IsObject] SpannedString::get_span_start(Self, T) -> Int32
+pub fn[T] SpannedString::get_spans(Self, Int32, Int32, @JavaLang.Class[T]) -> @JniRuntime.JObjectArray[T]?
+pub fn SpannedString::hash(Self) -> Int32
+pub fn SpannedString::hash_code(Self) -> Int32
+pub fn SpannedString::hash_combine(Self, Hasher) -> Unit
+pub fn SpannedString::is_empty(Self) -> Bool raise @JniRuntime.JniError
+pub fn SpannedString::length(Self) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] SpannedString::new(T) -> Self
+pub fn[T : @JavaLang.IsClass] SpannedString::next_span_transition(Self, Int32, Int32, T) -> Int32
+pub fn SpannedString::not_equal(Self, Self) -> Bool
+pub fn SpannedString::output(Self, &Logger) -> Unit
+pub fn SpannedString::static_class_name() -> Bytes?
+pub fn SpannedString::sub_sequence(Self, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn SpannedString::tap(Self, (Self) -> Unit) -> Self
+pub fn SpannedString::to_repr(Self) -> @debug.Repr
+pub fn SpannedString::to_string(Self) -> String
+pub fn SpannedString::to_string_(Self) -> String?
+pub fn[T : @JavaLang.ToCharSequence] SpannedString::value_of(T) -> Self?
+pub impl Eq for SpannedString
+pub impl Hash for SpannedString
+pub impl Show for SpannedString
+pub impl @debug.Debug for SpannedString
+pub impl IsGetChars for SpannedString
+pub impl IsSpanned for SpannedString
+pub impl IsSpannedString for SpannedString
+pub impl @JavaLang.IsCharSequence for SpannedString
+pub impl @JavaLang.IsObject for SpannedString
+pub impl @JniRuntime.JavaObject for SpannedString
+
+pub struct StaticLayout(@JniRuntime.JObject)
+pub fn StaticLayout::alignment(Self) -> Layout_Alignment
+pub fn StaticLayout::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StaticLayout::as_layout(Self) -> Layout
+pub fn StaticLayout::as_object(Self) -> @JavaLang.Object
+pub fn StaticLayout::as_static_layout(Self) -> Self
+pub fn StaticLayout::bottom_padding(Self) -> Int32
+pub fn StaticLayout::break_strategy(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] StaticLayout::cast(T) -> Self?
+pub fn StaticLayout::compute_drawing_bounding_box(Self) -> @AndroidGraphics.RectF raise @JniRuntime.JniError
+pub fn StaticLayout::compute_drawing_bounding_box_available() -> Bool
+pub fn[T : @AndroidGraphics.IsCanvas] StaticLayout::draw(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] StaticLayout::draw_background(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @JavaUtil.IsList, T2 : @JavaUtil.IsList, T3 : @AndroidGraphics.IsPath, T4 : @AndroidGraphics.IsPaint] StaticLayout::draw_list_list_path_paint_int(Self, T0, T1?, T2?, T3?, T4?, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsPath, T2 : @AndroidGraphics.IsPaint] StaticLayout::draw_path_paint_int(Self, T0, T1, T2, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsCanvas] StaticLayout::draw_text(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn StaticLayout::ellipsize(Self) -> TextUtils_TruncateAt? raise @JniRuntime.JniError
+pub fn StaticLayout::ellipsized_width(Self) -> Int32
+pub fn StaticLayout::equal(Self, Self) -> Bool
+pub fn StaticLayout::fill_character_bounds(Self, Int32, Int32, @JniRuntime.JFloatArray, Int32) -> Unit raise @JniRuntime.JniError
+pub fn StaticLayout::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T1 : @AndroidGraphics.IsPath, T2 : @JavaLang.ToCharSequence] StaticLayout::get_cursor_path(Self, Int32, T1, T2) -> Unit
+pub fn StaticLayout::get_ellipsis_count(Self, Int32) -> Int32
+pub fn StaticLayout::get_ellipsis_start(Self, Int32) -> Int32
+pub fn StaticLayout::get_line_ascent(Self, Int32) -> Int32
+pub fn StaticLayout::get_line_baseline(Self, Int32) -> Int32
+pub fn StaticLayout::get_line_bottom(Self, Int32) -> Int32
+pub fn StaticLayout::get_line_bottom_bool(Self, Int32, Bool) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsRect] StaticLayout::get_line_bounds(Self, Int32, T) -> Int32
+pub fn StaticLayout::get_line_contains_tab(Self, Int32) -> Bool
+pub fn StaticLayout::get_line_descent(Self, Int32) -> Int32
+pub fn StaticLayout::get_line_directions(Self, Int32) -> Layout_Directions?
+pub fn StaticLayout::get_line_end(Self, Int32) -> Int32
+pub fn StaticLayout::get_line_for_offset(Self, Int32) -> Int32
+pub fn StaticLayout::get_line_for_vertical(Self, Int32) -> Int32
+pub fn StaticLayout::get_line_left(Self, Int32) -> Float
+pub fn StaticLayout::get_line_letter_spacing_unit_count(Self, Int32, Bool) -> Int32 raise @JniRuntime.JniError
+pub fn StaticLayout::get_line_max(Self, Int32) -> Float
+pub fn StaticLayout::get_line_right(Self, Int32) -> Float
+pub fn StaticLayout::get_line_start(Self, Int32) -> Int32
+pub fn StaticLayout::get_line_top(Self, Int32) -> Int32
+pub fn StaticLayout::get_line_visible_end(Self, Int32) -> Int32
+pub fn StaticLayout::get_line_width(Self, Int32) -> Float
+pub fn StaticLayout::get_offset_for_horizontal(Self, Int32, Float) -> Int32
+pub fn StaticLayout::get_offset_to_left_of(Self, Int32) -> Int32
+pub fn StaticLayout::get_offset_to_right_of(Self, Int32) -> Int32
+pub fn StaticLayout::get_paragraph_alignment(Self, Int32) -> Layout_Alignment?
+pub fn StaticLayout::get_paragraph_direction(Self, Int32) -> Int32
+pub fn StaticLayout::get_paragraph_left(Self, Int32) -> Int32
+pub fn StaticLayout::get_paragraph_right(Self, Int32) -> Int32
+pub fn StaticLayout::get_primary_horizontal(Self, Int32) -> Float
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : IsSegmentFinder, T2 : IsLayout_TextInclusionStrategy] StaticLayout::get_range_for_rect(Self, T0, T1, T2) -> @JniRuntime.JIntArray? raise @JniRuntime.JniError
+pub fn StaticLayout::get_secondary_horizontal(Self, Int32) -> Float
+pub fn[T : @AndroidGraphics.IsPath] StaticLayout::get_selection_path(Self, Int32, Int32, T) -> Unit
+pub fn StaticLayout::hash(Self) -> Int32
+pub fn StaticLayout::hash_combine(Self, Hasher) -> Unit
+pub fn StaticLayout::height(Self) -> Int32
+pub fn StaticLayout::hyphenation_frequency(Self) -> Int32 raise @JniRuntime.JniError
+pub fn StaticLayout::increase_width_to(Self, Int32) -> Unit
+pub fn StaticLayout::is_fallback_line_spacing_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn StaticLayout::is_font_padding_included(Self) -> Bool raise @JniRuntime.JniError
+pub fn StaticLayout::is_rtl_char_at(Self, Int32) -> Bool
+pub fn StaticLayout::is_spanned(Self) -> Bool
+pub fn StaticLayout::justification_mode(Self) -> Int32 raise @JniRuntime.JniError
+pub fn StaticLayout::left_indents(Self) -> @JniRuntime.JIntArray? raise @JniRuntime.JniError
+pub fn StaticLayout::line_break_config(Self) -> @AndroidGraphicsText.LineBreakConfig raise @JniRuntime.JniError
+pub fn StaticLayout::line_count(Self) -> Int32
+pub fn StaticLayout::line_spacing_amount(Self) -> Float raise @JniRuntime.JniError
+pub fn StaticLayout::line_spacing_multiplier(Self) -> Float raise @JniRuntime.JniError
+pub fn StaticLayout::max_lines(Self) -> Int32 raise @JniRuntime.JniError
+pub fn StaticLayout::minimum_font_metrics(Self) -> @AndroidGraphics.Paint_FontMetrics? raise @JniRuntime.JniError
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint, T3 : IsLayout_Alignment] StaticLayout::new(T0, T1, Int32, T3, Float, Float, Bool) -> Self
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : IsTextPaint, T5 : IsLayout_Alignment] StaticLayout::new_int_int_text_paint_int_alignment_float_float_bool(T0, Int32, Int32, T3, Int32, T5, Float, Float, Bool) -> Self
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : IsTextPaint, T5 : IsLayout_Alignment, T9 : IsTextUtils_TruncateAt] StaticLayout::new_int_int_text_paint_int_alignment_float_float_bool_truncate_at_int(T0, Int32, Int32, T3, Int32, T5, Float, Float, Bool, T9, Int32) -> Self
+pub fn StaticLayout::not_equal(Self, Self) -> Bool
+pub fn StaticLayout::output(Self, &Logger) -> Unit
+pub fn StaticLayout::paint(Self) -> TextPaint
+pub fn StaticLayout::right_indents(Self) -> @JniRuntime.JIntArray? raise @JniRuntime.JniError
+pub fn StaticLayout::shift_drawing_offset_for_start_overhang(Self) -> Bool raise @JniRuntime.JniError
+pub fn StaticLayout::spacing_add(Self) -> Float
+pub fn StaticLayout::spacing_multiplier(Self) -> Float
+pub fn StaticLayout::static_class_name() -> Bytes?
+pub fn StaticLayout::tap(Self, (Self) -> Unit) -> Self
+pub fn StaticLayout::text(Self) -> @JavaLang.CharSequence
+pub fn StaticLayout::text_direction_heuristic(Self) -> TextDirectionHeuristic raise @JniRuntime.JniError
+pub fn StaticLayout::to_repr(Self) -> @debug.Repr
+pub fn StaticLayout::to_string(Self) -> String
+pub fn StaticLayout::top_padding(Self) -> Int32
+pub fn StaticLayout::use_bounds_for_width(Self) -> Bool raise @JniRuntime.JniError
+pub fn StaticLayout::width(Self) -> Int32
+pub impl Eq for StaticLayout
+pub impl Hash for StaticLayout
+pub impl Show for StaticLayout
+pub impl @debug.Debug for StaticLayout
+pub impl IsLayout for StaticLayout
+pub impl IsStaticLayout for StaticLayout
+pub impl @JavaLang.IsObject for StaticLayout
+pub impl @JniRuntime.JavaObject for StaticLayout
+
+pub struct StaticLayout_Builder(@JniRuntime.JObject)
+pub fn StaticLayout_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StaticLayout_Builder::as_object(Self) -> @JavaLang.Object
+pub fn StaticLayout_Builder::as_static_layout_builder(Self) -> Self
+pub fn StaticLayout_Builder::build(Self) -> StaticLayout
+pub fn[T : @JniRuntime.JavaObject] StaticLayout_Builder::cast(T) -> Self?
+pub fn StaticLayout_Builder::equal(Self, Self) -> Bool
+pub fn StaticLayout_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StaticLayout_Builder::hash(Self) -> Int32
+pub fn StaticLayout_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn StaticLayout_Builder::not_equal(Self, Self) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : IsTextPaint] StaticLayout_Builder::obtain(T0, Int32, Int32, T3, Int32) -> Self
+pub fn StaticLayout_Builder::output(Self, &Logger) -> Unit
+pub fn[T : IsLayout_Alignment] StaticLayout_Builder::set_alignment(Self, T) -> Self
+pub fn StaticLayout_Builder::set_break_strategy(Self, Int32) -> Self
+pub fn[T : IsTextUtils_TruncateAt] StaticLayout_Builder::set_ellipsize(Self, T?) -> Self
+pub fn StaticLayout_Builder::set_ellipsized_width(Self, Int32) -> Self
+pub fn StaticLayout_Builder::set_hyphenation_frequency(Self, Int32) -> Self
+pub fn StaticLayout_Builder::set_include_pad(Self, Bool) -> Self
+pub fn StaticLayout_Builder::set_indents(Self, @JniRuntime.JIntArray?, @JniRuntime.JIntArray?) -> Self
+pub fn StaticLayout_Builder::set_justification_mode(Self, Int32) -> Self
+pub fn[T : @AndroidGraphicsText.IsLineBreakConfig] StaticLayout_Builder::set_line_break_config(Self, T) -> Self raise @JniRuntime.JniError
+pub fn StaticLayout_Builder::set_line_break_config_available() -> Bool
+pub fn StaticLayout_Builder::set_line_spacing(Self, Float, Float) -> Self
+pub fn StaticLayout_Builder::set_max_lines(Self, Int32) -> Self
+pub fn[T : @AndroidGraphics.IsPaint_FontMetrics] StaticLayout_Builder::set_minimum_font_metrics(Self, T?) -> Self raise @JniRuntime.JniError
+pub fn StaticLayout_Builder::set_minimum_font_metrics_available() -> Bool
+pub fn StaticLayout_Builder::set_shift_drawing_offset_for_start_overhang(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn StaticLayout_Builder::set_shift_drawing_offset_for_start_overhang_available() -> Bool
+pub fn[T : @JavaLang.ToCharSequence] StaticLayout_Builder::set_text(Self, T) -> Self
+pub fn[T : IsTextDirectionHeuristic] StaticLayout_Builder::set_text_direction(Self, T) -> Self
+pub fn StaticLayout_Builder::set_use_bounds_for_width(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn StaticLayout_Builder::set_use_bounds_for_width_available() -> Bool
+pub fn StaticLayout_Builder::set_use_line_spacing_from_fallbacks(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn StaticLayout_Builder::set_use_line_spacing_from_fallbacks_available() -> Bool
+pub fn StaticLayout_Builder::static_class_name() -> Bytes?
+pub fn StaticLayout_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn StaticLayout_Builder::to_repr(Self) -> @debug.Repr
+pub fn StaticLayout_Builder::to_string(Self) -> String
+pub impl Eq for StaticLayout_Builder
+pub impl Hash for StaticLayout_Builder
+pub impl Show for StaticLayout_Builder
+pub impl @debug.Debug for StaticLayout_Builder
+pub impl IsStaticLayout_Builder for StaticLayout_Builder
+pub impl @JavaLang.IsObject for StaticLayout_Builder
+pub impl @JniRuntime.JavaObject for StaticLayout_Builder
+
+pub struct TextDirectionHeuristic(@JniRuntime.JObject)
+pub fn TextDirectionHeuristic::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextDirectionHeuristic::as_object(Self) -> @JavaLang.Object
+pub fn TextDirectionHeuristic::as_text_direction_heuristic(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextDirectionHeuristic::cast(T) -> Self?
+pub fn TextDirectionHeuristic::equal(Self, Self) -> Bool
+pub fn TextDirectionHeuristic::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextDirectionHeuristic::hash(Self) -> Int32
+pub fn TextDirectionHeuristic::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] TextDirectionHeuristic::is_rtl(Self, T, Int32, Int32) -> Bool
+pub fn TextDirectionHeuristic::is_rtl_array_char_int_int(Self, @JniRuntime.JCharArray, Int32, Int32) -> Bool
+pub fn TextDirectionHeuristic::not_equal(Self, Self) -> Bool
+pub fn TextDirectionHeuristic::output(Self, &Logger) -> Unit
+pub fn TextDirectionHeuristic::static_class_name() -> Bytes?
+pub fn TextDirectionHeuristic::tap(Self, (Self) -> Unit) -> Self
+pub fn TextDirectionHeuristic::to_repr(Self) -> @debug.Repr
+pub fn TextDirectionHeuristic::to_string(Self) -> String
+pub impl Eq for TextDirectionHeuristic
+pub impl Hash for TextDirectionHeuristic
+pub impl Show for TextDirectionHeuristic
+pub impl @debug.Debug for TextDirectionHeuristic
+pub impl IsTextDirectionHeuristic for TextDirectionHeuristic
+pub impl @JavaLang.IsObject for TextDirectionHeuristic
+pub impl @JniRuntime.JavaObject for TextDirectionHeuristic
+
+pub struct TextDirectionHeuristics(@JniRuntime.JObject)
+pub fn TextDirectionHeuristics::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextDirectionHeuristics::as_object(Self) -> @JavaLang.Object
+pub fn TextDirectionHeuristics::as_text_direction_heuristics(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextDirectionHeuristics::cast(T) -> Self?
+pub fn TextDirectionHeuristics::equal(Self, Self) -> Bool
+pub fn TextDirectionHeuristics::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextDirectionHeuristics::get_anyrtl_ltr() -> TextDirectionHeuristic?
+pub fn TextDirectionHeuristics::get_firststrong_ltr() -> TextDirectionHeuristic?
+pub fn TextDirectionHeuristics::get_firststrong_rtl() -> TextDirectionHeuristic?
+pub fn TextDirectionHeuristics::get_locale() -> TextDirectionHeuristic?
+pub fn TextDirectionHeuristics::get_ltr() -> TextDirectionHeuristic?
+pub fn TextDirectionHeuristics::get_rtl() -> TextDirectionHeuristic?
+pub fn TextDirectionHeuristics::hash(Self) -> Int32
+pub fn TextDirectionHeuristics::hash_combine(Self, Hasher) -> Unit
+pub fn TextDirectionHeuristics::new() -> Self
+pub fn TextDirectionHeuristics::not_equal(Self, Self) -> Bool
+pub fn TextDirectionHeuristics::output(Self, &Logger) -> Unit
+pub fn TextDirectionHeuristics::static_class_name() -> Bytes?
+pub fn TextDirectionHeuristics::tap(Self, (Self) -> Unit) -> Self
+pub fn TextDirectionHeuristics::to_repr(Self) -> @debug.Repr
+pub fn TextDirectionHeuristics::to_string(Self) -> String
+pub impl Eq for TextDirectionHeuristics
+pub impl Hash for TextDirectionHeuristics
+pub impl Show for TextDirectionHeuristics
+pub impl @debug.Debug for TextDirectionHeuristics
+pub impl IsTextDirectionHeuristics for TextDirectionHeuristics
+pub impl @JavaLang.IsObject for TextDirectionHeuristics
+pub impl @JniRuntime.JavaObject for TextDirectionHeuristics
+
+pub struct TextPaint(@JniRuntime.JObject)
+pub fn TextPaint::alpha(Self) -> Int32
+pub fn TextPaint::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextPaint::as_object(Self) -> @JavaLang.Object
+pub fn TextPaint::as_paint(Self) -> @AndroidGraphics.Paint
+pub fn TextPaint::as_text_paint(Self) -> Self
+pub fn TextPaint::ascent(Self) -> Float
+pub fn TextPaint::blend_mode(Self) -> @AndroidGraphics.BlendMode? raise @JniRuntime.JniError
+pub fn TextPaint::break_text(Self, String, Bool, Float, @JniRuntime.JFloatArray) -> Int32
+pub fn TextPaint::break_text_array_char_int_int_float_array_float(Self, @JniRuntime.JCharArray, Int32, Int32, Float, @JniRuntime.JFloatArray) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] TextPaint::break_text_char_sequence_int_int_bool_float_array_float(Self, T, Int32, Int32, Bool, Float, @JniRuntime.JFloatArray) -> Int32
+pub fn[T : @JniRuntime.JavaObject] TextPaint::cast(T) -> Self?
+pub fn TextPaint::clear_shadow_layer(Self) -> Unit
+pub fn TextPaint::color(Self) -> Int32
+pub fn TextPaint::color_filter(Self) -> @AndroidGraphics.ColorFilter?
+pub fn TextPaint::color_long(Self) -> Int64 raise @JniRuntime.JniError
+pub fn TextPaint::descent(Self) -> Float
+pub fn TextPaint::end_hyphen_edit(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextPaint::equal(Self, Self) -> Bool
+pub fn[T : @AndroidGraphics.IsPaint] TextPaint::equals_for_text_measurement(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn TextPaint::flags(Self) -> Int32
+pub fn TextPaint::font_feature_settings(Self) -> String?
+pub fn TextPaint::font_metrics(Self) -> @AndroidGraphics.Paint_FontMetrics?
+pub fn TextPaint::font_metrics_int(Self) -> @AndroidGraphics.Paint_FontMetricsInt?
+pub fn TextPaint::font_spacing(Self) -> Float
+pub fn TextPaint::font_variation_settings(Self) -> String?
+pub fn TextPaint::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextPaint::get_baseline_shift(Self) -> Int32
+pub fn TextPaint::get_bg_color(Self) -> Int32
+pub fn TextPaint::get_density(Self) -> Float
+pub fn TextPaint::get_drawable_state(Self) -> @JniRuntime.JIntArray?
+pub fn[T0 : @AndroidGraphics.IsPath, T1 : @AndroidGraphics.IsPath] TextPaint::get_fill_path(Self, T0, T1) -> Bool
+pub fn[T : @AndroidGraphics.IsPaint_FontMetrics] TextPaint::get_font_metrics(Self, T) -> Float
+pub fn[T : @AndroidGraphics.IsPaint_FontMetrics] TextPaint::get_font_metrics_for_locale(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsPaint_FontMetricsInt] TextPaint::get_font_metrics_int(Self, T) -> Int32
+pub fn[T : @AndroidGraphics.IsPaint_FontMetricsInt] TextPaint::get_font_metrics_int_array_char_int_int_int_int_bool_font_metrics_int(Self, @JniRuntime.JCharArray, Int32, Int32, Int32, Int32, Bool, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @JavaLang.ToCharSequence, T6 : @AndroidGraphics.IsPaint_FontMetricsInt] TextPaint::get_font_metrics_int_char_sequence_int_int_int_int_bool_font_metrics_int(Self, T0, Int32, Int32, Int32, Int32, Bool, T6) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsPaint_FontMetricsInt] TextPaint::get_font_metrics_int_for_locale(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn TextPaint::get_link_color(Self) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] TextPaint::get_offset_for_advance(Self, T, Int32, Int32, Int32, Int32, Bool, Float) -> Int32
+pub fn TextPaint::get_offset_for_advance_array_char_int_int_int_int_bool_float(Self, @JniRuntime.JCharArray, Int32, Int32, Int32, Int32, Bool, Float) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] TextPaint::get_run_advance(Self, T, Int32, Int32, Int32, Int32, Bool, Int32) -> Float
+pub fn TextPaint::get_run_advance_array_char_int_int_int_int_bool_int(Self, @JniRuntime.JCharArray, Int32, Int32, Int32, Int32, Bool, Int32) -> Float
+pub fn[T : @JavaLang.ToCharSequence] TextPaint::get_run_character_advance(Self, T, Int32, Int32, Int32, Int32, Bool, Int32, @JniRuntime.JFloatArray?, Int32) -> Float raise @JniRuntime.JniError
+pub fn TextPaint::get_run_character_advance_array_char_int_int_int_int_bool_int_array_float_int(Self, @JniRuntime.JCharArray, Int32, Int32, Int32, Int32, Bool, Int32, @JniRuntime.JFloatArray?, Int32) -> Float raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsRect] TextPaint::get_text_bounds(Self, String, Int32, Int32, T) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] TextPaint::get_text_bounds_array_char_int_int_rect(Self, @JniRuntime.JCharArray, Int32, Int32, T) -> Unit
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : @AndroidGraphics.IsRect] TextPaint::get_text_bounds_char_sequence_int_int_rect(Self, T0, Int32, Int32, T3) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsPath] TextPaint::get_text_path(Self, String, Int32, Int32, Float, Float, T) -> Unit
+pub fn[T : @AndroidGraphics.IsPath] TextPaint::get_text_path_array_char_int_int_float_float_path(Self, @JniRuntime.JCharArray, Int32, Int32, Float, Float, T) -> Unit
+pub fn TextPaint::get_text_run_advances(Self, @JniRuntime.JCharArray, Int32, Int32, Int32, Int32, Bool, @JniRuntime.JFloatArray?, Int32) -> Float raise @JniRuntime.JniError
+pub fn[T : @JavaLang.ToCharSequence] TextPaint::get_text_run_cursor(Self, T, Int32, Int32, Bool, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn TextPaint::get_text_run_cursor_array_char_int_int_bool_int_int(Self, @JniRuntime.JCharArray, Int32, Int32, Bool, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn TextPaint::get_text_widths(Self, String, @JniRuntime.JFloatArray) -> Int32
+pub fn TextPaint::get_text_widths_array_char_int_int_array_float(Self, @JniRuntime.JCharArray, Int32, Int32, @JniRuntime.JFloatArray) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] TextPaint::get_text_widths_char_sequence_int_int_array_float(Self, T, Int32, Int32, @JniRuntime.JFloatArray) -> Int32
+pub fn TextPaint::get_text_widths_int_int_array_float(Self, String, Int32, Int32, @JniRuntime.JFloatArray) -> Int32
+pub fn TextPaint::get_underline_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextPaint::get_underline_thickness(Self) -> Float raise @JniRuntime.JniError
+pub fn TextPaint::has_glyph(Self, String) -> Bool
+pub fn TextPaint::hash(Self) -> Int32
+pub fn TextPaint::hash_combine(Self, Hasher) -> Unit
+pub fn TextPaint::hinting(Self) -> Int32
+pub fn TextPaint::is_anti_alias(Self) -> Bool
+pub fn TextPaint::is_dither(Self) -> Bool
+pub fn TextPaint::is_elegant_text_height(Self) -> Bool
+pub fn TextPaint::is_fake_bold_text(Self) -> Bool
+pub fn TextPaint::is_filter_bitmap(Self) -> Bool
+pub fn TextPaint::is_linear_text(Self) -> Bool
+pub fn TextPaint::is_strike_thru_text(Self) -> Bool
+pub fn TextPaint::is_subpixel_text(Self) -> Bool
+pub fn TextPaint::is_underline_text(Self) -> Bool
+pub fn TextPaint::letter_spacing(Self) -> Float
+pub fn TextPaint::mask_filter(Self) -> @AndroidGraphics.MaskFilter?
+pub fn TextPaint::measure_text(Self, String) -> Float
+pub fn TextPaint::measure_text_array_char_int_int(Self, @JniRuntime.JCharArray, Int32, Int32) -> Float
+pub fn[T : @JavaLang.ToCharSequence] TextPaint::measure_text_char_sequence_int_int(Self, T, Int32, Int32) -> Float
+pub fn TextPaint::measure_text_int_int(Self, String, Int32, Int32) -> Float
+pub fn TextPaint::new() -> Self
+pub fn TextPaint::new_int(Int32) -> Self
+pub fn[T : @AndroidGraphics.IsPaint] TextPaint::new_paint(T) -> Self
+pub fn TextPaint::not_equal(Self, Self) -> Bool
+pub fn TextPaint::output(Self, &Logger) -> Unit
+pub fn TextPaint::path_effect(Self) -> @AndroidGraphics.PathEffect?
+pub fn TextPaint::reset(Self) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint] TextPaint::set(Self, T) -> Unit
+pub fn TextPaint::set_alpha(Self, Int32) -> Unit
+pub fn TextPaint::set_anti_alias(Self, Bool) -> Unit
+pub fn TextPaint::set_argb(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn TextPaint::set_baseline_shift(Self, Int32) -> Unit
+pub fn TextPaint::set_bg_color(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBlendMode] TextPaint::set_blend_mode(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn TextPaint::set_color(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsColorFilter] TextPaint::set_color_filter(Self, T) -> @AndroidGraphics.ColorFilter?
+pub fn TextPaint::set_color_long(Self, Int64) -> Unit raise @JniRuntime.JniError
+pub fn TextPaint::set_density(Self, Float) -> Unit
+pub fn TextPaint::set_dither(Self, Bool) -> Unit
+pub fn TextPaint::set_drawable_state(Self, @JniRuntime.JIntArray) -> Unit
+pub fn TextPaint::set_elegant_text_height(Self, Bool) -> Unit
+pub fn TextPaint::set_end_hyphen_edit(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn TextPaint::set_fake_bold_text(Self, Bool) -> Unit
+pub fn TextPaint::set_filter_bitmap(Self, Bool) -> Unit
+pub fn TextPaint::set_flags(Self, Int32) -> Unit
+pub fn TextPaint::set_font_feature_settings(Self, String) -> Unit
+pub fn TextPaint::set_font_variation_settings(Self, String) -> Bool
+pub fn TextPaint::set_hinting(Self, Int32) -> Unit
+pub fn TextPaint::set_letter_spacing(Self, Float) -> Unit
+pub fn TextPaint::set_linear_text(Self, Bool) -> Unit
+pub fn TextPaint::set_link_color(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsMaskFilter] TextPaint::set_mask_filter(Self, T) -> @AndroidGraphics.MaskFilter?
+pub fn[T : @AndroidGraphics.IsPathEffect] TextPaint::set_path_effect(Self, T) -> @AndroidGraphics.PathEffect?
+pub fn[T : @AndroidGraphics.IsShader] TextPaint::set_shader(Self, T) -> @AndroidGraphics.Shader?
+pub fn TextPaint::set_shadow_layer(Self, Float, Float, Float, Int32) -> Unit
+pub fn TextPaint::set_shadow_layer_long(Self, Float, Float, Float, Int64) -> Unit raise @JniRuntime.JniError
+pub fn TextPaint::set_start_hyphen_edit(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn TextPaint::set_strike_thru_text(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint_Cap] TextPaint::set_stroke_cap(Self, T) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint_Join] TextPaint::set_stroke_join(Self, T) -> Unit
+pub fn TextPaint::set_stroke_miter(Self, Float) -> Unit
+pub fn TextPaint::set_stroke_width(Self, Float) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint_Style] TextPaint::set_style(Self, T) -> Unit
+pub fn TextPaint::set_subpixel_text(Self, Bool) -> Unit
+pub fn[T : @AndroidGraphics.IsPaint_Align] TextPaint::set_text_align(Self, T) -> Unit
+pub fn[T : @JavaUtil.IsLocale] TextPaint::set_text_locale(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsLocaleList] TextPaint::set_text_locales(Self, T) -> Unit
+pub fn[T : IsTextPaint] TextPaint::set_text_paint(Self, T) -> Unit
+pub fn TextPaint::set_text_scale_x(Self, Float) -> Unit
+pub fn TextPaint::set_text_size(Self, Float) -> Unit
+pub fn TextPaint::set_text_skew_x(Self, Float) -> Unit
+pub fn[T : @AndroidGraphics.IsTypeface] TextPaint::set_typeface(Self, T) -> @AndroidGraphics.Typeface?
+pub fn TextPaint::set_underline_color(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn TextPaint::set_underline_text(Self, Bool) -> Unit
+pub fn TextPaint::set_underline_thickness(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn TextPaint::set_word_spacing(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidGraphics.IsXfermode] TextPaint::set_xfermode(Self, T) -> @AndroidGraphics.Xfermode?
+pub fn TextPaint::shader(Self) -> @AndroidGraphics.Shader?
+pub fn TextPaint::shadow_layer_color(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextPaint::shadow_layer_color_long(Self) -> Int64 raise @JniRuntime.JniError
+pub fn TextPaint::shadow_layer_dx(Self) -> Float raise @JniRuntime.JniError
+pub fn TextPaint::shadow_layer_dy(Self) -> Float raise @JniRuntime.JniError
+pub fn TextPaint::shadow_layer_radius(Self) -> Float raise @JniRuntime.JniError
+pub fn TextPaint::start_hyphen_edit(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextPaint::static_class_name() -> Bytes?
+pub fn TextPaint::strike_thru_position(Self) -> Float raise @JniRuntime.JniError
+pub fn TextPaint::strike_thru_thickness(Self) -> Float raise @JniRuntime.JniError
+pub fn TextPaint::stroke_cap(Self) -> @AndroidGraphics.Paint_Cap?
+pub fn TextPaint::stroke_join(Self) -> @AndroidGraphics.Paint_Join?
+pub fn TextPaint::stroke_miter(Self) -> Float
+pub fn TextPaint::stroke_width(Self) -> Float
+pub fn TextPaint::style(Self) -> @AndroidGraphics.Paint_Style?
+pub fn TextPaint::tap(Self, (Self) -> Unit) -> Self
+pub fn TextPaint::text_align(Self) -> @AndroidGraphics.Paint_Align?
+pub fn TextPaint::text_locale(Self) -> @JavaUtil.Locale
+pub fn TextPaint::text_locales(Self) -> @AndroidOs.LocaleList
+pub fn TextPaint::text_scale_x(Self) -> Float
+pub fn TextPaint::text_size(Self) -> Float
+pub fn TextPaint::text_skew_x(Self) -> Float
+pub fn TextPaint::to_repr(Self) -> @debug.Repr
+pub fn TextPaint::to_string(Self) -> String
+pub fn TextPaint::typeface(Self) -> @AndroidGraphics.Typeface?
+pub fn TextPaint::underline_color_available() -> Bool
+pub fn TextPaint::underline_position(Self) -> Float raise @JniRuntime.JniError
+pub fn TextPaint::underline_thickness(Self) -> Float raise @JniRuntime.JniError
+pub fn TextPaint::underline_thickness_available() -> Bool
+pub fn TextPaint::underline_thickness_field_available() -> Bool
+pub fn TextPaint::word_spacing(Self) -> Float raise @JniRuntime.JniError
+pub fn TextPaint::xfermode(Self) -> @AndroidGraphics.Xfermode?
+pub impl Eq for TextPaint
+pub impl Hash for TextPaint
+pub impl Show for TextPaint
+pub impl @debug.Debug for TextPaint
+pub impl @AndroidGraphics.IsPaint for TextPaint
+pub impl IsTextPaint for TextPaint
+pub impl @JavaLang.IsObject for TextPaint
+pub impl @JniRuntime.JavaObject for TextPaint
+
+pub struct TextShaper(@JniRuntime.JObject)
+pub fn TextShaper::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextShaper::as_object(Self) -> @JavaLang.Object
+pub fn TextShaper::as_text_shaper(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextShaper::cast(T) -> Self?
+pub fn TextShaper::equal(Self, Self) -> Bool
+pub fn TextShaper::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextShaper::hash(Self) -> Int32
+pub fn TextShaper::hash_combine(Self, Hasher) -> Unit
+pub fn TextShaper::not_equal(Self, Self) -> Bool
+pub fn TextShaper::output(Self, &Logger) -> Unit
+pub fn[T0 : @JavaLang.ToCharSequence, T3 : IsTextDirectionHeuristic, T4 : IsTextPaint, T5 : IsTextShaper_GlyphsConsumer] TextShaper::shape_text(T0, Int32, Int32, T3, T4, T5) -> Unit raise @JniRuntime.JniError
+pub fn TextShaper::shape_text_available() -> Bool
+pub fn TextShaper::static_class_name() -> Bytes?
+pub fn TextShaper::tap(Self, (Self) -> Unit) -> Self
+pub fn TextShaper::to_repr(Self) -> @debug.Repr
+pub fn TextShaper::to_string(Self) -> String
+pub impl Eq for TextShaper
+pub impl Hash for TextShaper
+pub impl Show for TextShaper
+pub impl @debug.Debug for TextShaper
+pub impl IsTextShaper for TextShaper
+pub impl @JavaLang.IsObject for TextShaper
+pub impl @JniRuntime.JavaObject for TextShaper
+
+pub struct TextShaper_GlyphsConsumer(@JniRuntime.JObject)
+pub fn[T2 : @AndroidGraphicsText.IsPositionedGlyphs, T3 : IsTextPaint] TextShaper_GlyphsConsumer::accept(Self, Int32, Int32, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn TextShaper_GlyphsConsumer::accept_available() -> Bool
+pub fn TextShaper_GlyphsConsumer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextShaper_GlyphsConsumer::as_object(Self) -> @JavaLang.Object
+pub fn TextShaper_GlyphsConsumer::as_text_shaper_glyphs_consumer(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextShaper_GlyphsConsumer::cast(T) -> Self?
+pub fn TextShaper_GlyphsConsumer::equal(Self, Self) -> Bool
+pub fn TextShaper_GlyphsConsumer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextShaper_GlyphsConsumer::hash(Self) -> Int32
+pub fn TextShaper_GlyphsConsumer::hash_combine(Self, Hasher) -> Unit
+pub fn TextShaper_GlyphsConsumer::implement((Int32, Int32, @AndroidGraphicsText.PositionedGlyphs, TextPaint) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn TextShaper_GlyphsConsumer::not_equal(Self, Self) -> Bool
+pub fn TextShaper_GlyphsConsumer::output(Self, &Logger) -> Unit
+pub fn TextShaper_GlyphsConsumer::static_class_name() -> Bytes?
+pub fn TextShaper_GlyphsConsumer::tap(Self, (Self) -> Unit) -> Self
+pub fn TextShaper_GlyphsConsumer::to_repr(Self) -> @debug.Repr
+pub fn TextShaper_GlyphsConsumer::to_string(Self) -> String
+pub impl Eq for TextShaper_GlyphsConsumer
+pub impl Hash for TextShaper_GlyphsConsumer
+pub impl Show for TextShaper_GlyphsConsumer
+pub impl @debug.Debug for TextShaper_GlyphsConsumer
+pub impl IsTextShaper_GlyphsConsumer for TextShaper_GlyphsConsumer
+pub impl @JavaLang.IsObject for TextShaper_GlyphsConsumer
+pub impl @JniRuntime.JavaObject for TextShaper_GlyphsConsumer
+
+pub struct TextUtils(@JniRuntime.JObject)
+pub fn TextUtils::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextUtils::as_object(Self) -> @JavaLang.Object
+pub fn TextUtils::as_text_utils(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextUtils::cast(T) -> Self?
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint] TextUtils::comma_ellipsize(T0, T1, Float, String, String) -> @JavaLang.CharSequence?
+pub fn TextUtils::concat(@JniRuntime.JObjectArray[@JavaLang.CharSequence]) -> @JavaLang.CharSequence?
+pub fn[T0 : IsSpanned, T3 : @JavaLang.IsClass, T4 : IsSpannable] TextUtils::copy_spans_from(T0, Int32, Int32, T3, T4, Int32) -> Unit
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidUtil.IsPrinter] TextUtils::dump_spans(T0, T1, String) -> Unit
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint, T3 : IsTextUtils_TruncateAt] TextUtils::ellipsize(T0, T1, Float, T3) -> @JavaLang.CharSequence?
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : IsTextPaint, T3 : IsTextUtils_TruncateAt, T5 : IsTextUtils_EllipsizeCallback] TextUtils::ellipsize_bool_ellipsize_callback(T0, T1, Float, T3, Bool, T5?) -> @JavaLang.CharSequence?
+pub fn TextUtils::equal(Self, Self) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaLang.ToCharSequence] TextUtils::equals(T0, T1) -> Bool
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::expand_template(T, @JniRuntime.JObjectArray[@JavaLang.CharSequence]) -> @JavaLang.CharSequence?
+pub fn TextUtils::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::get_caps_mode(T, Int32, Int32) -> Int32
+pub fn TextUtils::get_char_sequence_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]?
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::get_chars(T, Int32, Int32, @JniRuntime.JCharArray, Int32) -> Unit
+pub fn[T : @JavaUtil.IsLocale] TextUtils::get_layout_direction_from_locale(T) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::get_offset_after(T, Int32) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::get_offset_before(T, Int32) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::get_reverse(T, Int32, Int32) -> @JavaLang.CharSequence?
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::get_trimmed_length(T) -> Int32
+pub fn TextUtils::hash(Self) -> Int32
+pub fn TextUtils::hash_combine(Self, Hasher) -> Unit
+pub fn TextUtils::html_encode(String) -> String?
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaLang.ToCharSequence] TextUtils::index_of(T0, T1) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::index_of_char(T, UInt16) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::index_of_char_int(T, UInt16, Int32) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::index_of_char_int_int(T, UInt16, Int32, Int32) -> Int32
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaLang.ToCharSequence] TextUtils::index_of_int(T0, T1, Int32) -> Int32
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaLang.ToCharSequence] TextUtils::index_of_int_int(T0, T1, Int32, Int32) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::is_digits_only(T) -> Bool
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::is_empty(T) -> Bool
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::is_graphic(T) -> Bool
+pub fn TextUtils::is_graphic_char(UInt16) -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaLang.IsIterable] TextUtils::join(T0, T1) -> String?
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::join_array_object(T, @JniRuntime.JObjectArray[@JavaLang.Object]) -> String?
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::last_index_of(T, UInt16) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::last_index_of_int(T, UInt16, Int32) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::last_index_of_int_int(T, UInt16, Int32, Int32) -> Int32
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaUtil.IsList, T3 : IsTextPaint] TextUtils::list_ellipsize(T0?, T1?, String, T3, Float, Int32) -> @JavaLang.CharSequence?
+pub fn TextUtils::make_safe_for_presentation(String, Int32, Float, Int32) -> @JavaLang.CharSequence raise @JniRuntime.JniError
+pub fn TextUtils::make_safe_for_presentation_available() -> Bool
+pub fn TextUtils::not_equal(Self, Self) -> Bool
+pub fn TextUtils::output(Self, &Logger) -> Unit
+pub fn[T0 : @JavaLang.ToCharSequence, T2 : @JavaLang.ToCharSequence] TextUtils::region_matches(T0, Int32, T2, Int32, Int32) -> Bool
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::replace(T, @JniRuntime.JObjectArray[@JavaLang.JString], @JniRuntime.JObjectArray[@JavaLang.CharSequence]) -> @JavaLang.CharSequence?
+pub fn TextUtils::split(String, String) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn[T : @JavaUtilRegex.IsPattern] TextUtils::split_pattern(String, T) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn TextUtils::static_class_name() -> Bytes?
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::string_or_spanned_string(T) -> @JavaLang.CharSequence?
+pub fn[T : @JavaLang.ToCharSequence] TextUtils::substring(T, Int32, Int32) -> String?
+pub fn TextUtils::tap(Self, (Self) -> Unit) -> Self
+pub fn TextUtils::to_repr(Self) -> @debug.Repr
+pub fn TextUtils::to_string(Self) -> String
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidOs.IsParcel] TextUtils::write_to_parcel(T0, T1, Int32) -> Unit
+pub impl Eq for TextUtils
+pub impl Hash for TextUtils
+pub impl Show for TextUtils
+pub impl @debug.Debug for TextUtils
+pub impl IsTextUtils for TextUtils
+pub impl @JavaLang.IsObject for TextUtils
+pub impl @JniRuntime.JavaObject for TextUtils
+
+pub struct TextUtils_EllipsizeCallback(@JniRuntime.JObject)
+pub fn TextUtils_EllipsizeCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextUtils_EllipsizeCallback::as_object(Self) -> @JavaLang.Object
+pub fn TextUtils_EllipsizeCallback::as_text_utils_ellipsize_callback(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextUtils_EllipsizeCallback::cast(T) -> Self?
+pub fn TextUtils_EllipsizeCallback::ellipsized(Self, Int32, Int32) -> Unit
+pub fn TextUtils_EllipsizeCallback::equal(Self, Self) -> Bool
+pub fn TextUtils_EllipsizeCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextUtils_EllipsizeCallback::hash(Self) -> Int32
+pub fn TextUtils_EllipsizeCallback::hash_combine(Self, Hasher) -> Unit
+pub fn TextUtils_EllipsizeCallback::implement((Int32, Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn TextUtils_EllipsizeCallback::not_equal(Self, Self) -> Bool
+pub fn TextUtils_EllipsizeCallback::output(Self, &Logger) -> Unit
+pub fn TextUtils_EllipsizeCallback::static_class_name() -> Bytes?
+pub fn TextUtils_EllipsizeCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn TextUtils_EllipsizeCallback::to_repr(Self) -> @debug.Repr
+pub fn TextUtils_EllipsizeCallback::to_string(Self) -> String
+pub impl Eq for TextUtils_EllipsizeCallback
+pub impl Hash for TextUtils_EllipsizeCallback
+pub impl Show for TextUtils_EllipsizeCallback
+pub impl @debug.Debug for TextUtils_EllipsizeCallback
+pub impl IsTextUtils_EllipsizeCallback for TextUtils_EllipsizeCallback
+pub impl @JavaLang.IsObject for TextUtils_EllipsizeCallback
+pub impl @JniRuntime.JavaObject for TextUtils_EllipsizeCallback
+
+pub struct TextUtils_SimpleStringSplitter(@JniRuntime.JObject)
+pub fn TextUtils_SimpleStringSplitter::as_iterable(Self) -> @JavaLang.Iterable[@JniRuntime.JObject]
+pub fn TextUtils_SimpleStringSplitter::as_iterator(Self) -> @JavaUtil.Iterator[@JniRuntime.JObject]
+pub fn TextUtils_SimpleStringSplitter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextUtils_SimpleStringSplitter::as_object(Self) -> @JavaLang.Object
+pub fn TextUtils_SimpleStringSplitter::as_text_utils_simple_string_splitter(Self) -> Self
+pub fn TextUtils_SimpleStringSplitter::as_text_utils_string_splitter(Self) -> TextUtils_StringSplitter
+pub fn[T : @JniRuntime.JavaObject] TextUtils_SimpleStringSplitter::cast(T) -> Self?
+pub fn TextUtils_SimpleStringSplitter::equal(Self, Self) -> Bool
+pub fn[T : @JavaUtilFunction.IsConsumer] TextUtils_SimpleStringSplitter::for_each(Self, T) -> Unit
+pub fn[T : @JavaUtilFunction.IsConsumer] TextUtils_SimpleStringSplitter::for_each_remaining(Self, T) -> Unit
+pub fn TextUtils_SimpleStringSplitter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextUtils_SimpleStringSplitter::has_next(Self) -> Bool
+pub fn TextUtils_SimpleStringSplitter::hash(Self) -> Int32
+pub fn TextUtils_SimpleStringSplitter::hash_combine(Self, Hasher) -> Unit
+pub fn TextUtils_SimpleStringSplitter::iter(Self) -> Iter[@JavaLang.JString?]
+pub fn TextUtils_SimpleStringSplitter::iterator(Self) -> @JavaUtil.Iterator[@JavaLang.JString]?
+pub fn TextUtils_SimpleStringSplitter::new(UInt16) -> Self
+pub fn TextUtils_SimpleStringSplitter::next(Self) -> String?
+pub fn TextUtils_SimpleStringSplitter::not_equal(Self, Self) -> Bool
+pub fn TextUtils_SimpleStringSplitter::output(Self, &Logger) -> Unit
+pub fn TextUtils_SimpleStringSplitter::remove(Self) -> Unit
+pub fn TextUtils_SimpleStringSplitter::set_string(Self, String) -> Unit
+pub fn TextUtils_SimpleStringSplitter::static_class_name() -> Bytes?
+pub fn TextUtils_SimpleStringSplitter::tap(Self, (Self) -> Unit) -> Self
+pub fn TextUtils_SimpleStringSplitter::to_repr(Self) -> @debug.Repr
+pub fn TextUtils_SimpleStringSplitter::to_string(Self) -> String
+pub impl Eq for TextUtils_SimpleStringSplitter
+pub impl Hash for TextUtils_SimpleStringSplitter
+pub impl Show for TextUtils_SimpleStringSplitter
+pub impl @debug.Debug for TextUtils_SimpleStringSplitter
+pub impl IsTextUtils_SimpleStringSplitter for TextUtils_SimpleStringSplitter
+pub impl IsTextUtils_StringSplitter for TextUtils_SimpleStringSplitter
+pub impl @JavaLang.IsIterable for TextUtils_SimpleStringSplitter
+pub impl @JavaLang.IsObject for TextUtils_SimpleStringSplitter
+pub impl @JavaUtil.IsIterator for TextUtils_SimpleStringSplitter
+pub impl @JniRuntime.JavaObject for TextUtils_SimpleStringSplitter
+
+pub struct TextUtils_StringSplitter(@JniRuntime.JObject)
+pub fn TextUtils_StringSplitter::as_iterable(Self) -> @JavaLang.Iterable[@JniRuntime.JObject]
+pub fn TextUtils_StringSplitter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextUtils_StringSplitter::as_object(Self) -> @JavaLang.Object
+pub fn TextUtils_StringSplitter::as_text_utils_string_splitter(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextUtils_StringSplitter::cast(T) -> Self?
+pub fn TextUtils_StringSplitter::equal(Self, Self) -> Bool
+pub fn[T : @JavaUtilFunction.IsConsumer] TextUtils_StringSplitter::for_each(Self, T) -> Unit
+pub fn TextUtils_StringSplitter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextUtils_StringSplitter::hash(Self) -> Int32
+pub fn TextUtils_StringSplitter::hash_combine(Self, Hasher) -> Unit
+pub fn TextUtils_StringSplitter::iter(Self) -> Iter[@JavaLang.JString?]
+pub fn TextUtils_StringSplitter::not_equal(Self, Self) -> Bool
+pub fn TextUtils_StringSplitter::output(Self, &Logger) -> Unit
+pub fn TextUtils_StringSplitter::set_string(Self, String) -> Unit
+pub fn TextUtils_StringSplitter::static_class_name() -> Bytes?
+pub fn TextUtils_StringSplitter::tap(Self, (Self) -> Unit) -> Self
+pub fn TextUtils_StringSplitter::to_repr(Self) -> @debug.Repr
+pub fn TextUtils_StringSplitter::to_string(Self) -> String
+pub impl Eq for TextUtils_StringSplitter
+pub impl Hash for TextUtils_StringSplitter
+pub impl Show for TextUtils_StringSplitter
+pub impl @debug.Debug for TextUtils_StringSplitter
+pub impl IsTextUtils_StringSplitter for TextUtils_StringSplitter
+pub impl @JavaLang.IsIterable for TextUtils_StringSplitter
+pub impl @JavaLang.IsObject for TextUtils_StringSplitter
+pub impl @JniRuntime.JavaObject for TextUtils_StringSplitter
+
+pub struct TextUtils_TruncateAt(@JniRuntime.JObject)
+pub fn TextUtils_TruncateAt::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn TextUtils_TruncateAt::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn TextUtils_TruncateAt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextUtils_TruncateAt::as_object(Self) -> @JavaLang.Object
+pub fn TextUtils_TruncateAt::as_serializable(Self) -> @JavaIo.Serializable
+pub fn TextUtils_TruncateAt::as_text_utils_truncate_at(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextUtils_TruncateAt::cast(T) -> Self?
+pub fn TextUtils_TruncateAt::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsTextUtils_TruncateAt] TextUtils_TruncateAt::compare_to(Self, T) -> Int32
+pub fn TextUtils_TruncateAt::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn TextUtils_TruncateAt::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] TextUtils_TruncateAt::equals(Self, T?) -> Bool
+pub fn TextUtils_TruncateAt::finalize(Self) -> Unit
+pub fn TextUtils_TruncateAt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextUtils_TruncateAt::get_end() -> Self
+pub fn TextUtils_TruncateAt::get_marquee() -> Self
+pub fn TextUtils_TruncateAt::get_middle() -> Self
+pub fn TextUtils_TruncateAt::get_start() -> Self
+pub fn TextUtils_TruncateAt::hash(Self) -> Int32
+pub fn TextUtils_TruncateAt::hash_code(Self) -> Int32
+pub fn TextUtils_TruncateAt::hash_combine(Self, Hasher) -> Unit
+pub fn TextUtils_TruncateAt::name(Self) -> String
+pub fn TextUtils_TruncateAt::not_equal(Self, Self) -> Bool
+pub fn TextUtils_TruncateAt::ordinal(Self) -> Int32
+pub fn TextUtils_TruncateAt::output(Self, &Logger) -> Unit
+pub fn TextUtils_TruncateAt::static_class_name() -> Bytes?
+pub fn TextUtils_TruncateAt::tap(Self, (Self) -> Unit) -> Self
+pub fn TextUtils_TruncateAt::to_repr(Self) -> @debug.Repr
+pub fn TextUtils_TruncateAt::to_string(Self) -> String
+pub fn TextUtils_TruncateAt::to_string_(Self) -> String
+pub fn TextUtils_TruncateAt::value_of(String) -> Self?
+pub fn TextUtils_TruncateAt::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for TextUtils_TruncateAt
+pub impl Hash for TextUtils_TruncateAt
+pub impl Show for TextUtils_TruncateAt
+pub impl @debug.Debug for TextUtils_TruncateAt
+pub impl IsTextUtils_TruncateAt for TextUtils_TruncateAt
+pub impl @JavaIo.IsSerializable for TextUtils_TruncateAt
+pub impl @JavaLang.IsComparable for TextUtils_TruncateAt
+pub impl @JavaLang.IsEnum for TextUtils_TruncateAt
+pub impl @JavaLang.IsObject for TextUtils_TruncateAt
+pub impl @JniRuntime.JavaObject for TextUtils_TruncateAt
+
+pub struct TextWatcher(@JniRuntime.JObject)
+pub fn[T : IsEditable] TextWatcher::after_text_changed(Self, T) -> Unit
+pub fn TextWatcher::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextWatcher::as_no_copy_span(Self) -> NoCopySpan
+pub fn TextWatcher::as_object(Self) -> @JavaLang.Object
+pub fn TextWatcher::as_text_watcher(Self) -> Self
+pub fn[T : @JavaLang.ToCharSequence] TextWatcher::before_text_changed(Self, T, Int32, Int32, Int32) -> Unit
+pub fn[T : @JniRuntime.JavaObject] TextWatcher::cast(T) -> Self?
+pub fn TextWatcher::equal(Self, Self) -> Bool
+pub fn TextWatcher::from_impl(&TextWatcherImpl) -> Self raise @JniRuntime.JniError
+pub fn TextWatcher::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextWatcher::hash(Self) -> Int32
+pub fn TextWatcher::hash_combine(Self, Hasher) -> Unit
+pub fn TextWatcher::impl_class_name() -> String
+pub fn TextWatcher::not_equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.ToCharSequence] TextWatcher::on_text_changed(Self, T, Int32, Int32, Int32) -> Unit
+pub fn TextWatcher::output(Self, &Logger) -> Unit
+pub fn TextWatcher::register_impl_factory((Self) -> &TextWatcherImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn TextWatcher::replace_impl_factory((Self) -> &TextWatcherImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn TextWatcher::static_class_name() -> Bytes?
+pub fn TextWatcher::tap(Self, (Self) -> Unit) -> Self
+pub fn TextWatcher::to_repr(Self) -> @debug.Repr
+pub fn TextWatcher::to_string(Self) -> String
+pub impl Eq for TextWatcher
+pub impl Hash for TextWatcher
+pub impl Show for TextWatcher
+pub impl @debug.Debug for TextWatcher
+pub impl IsNoCopySpan for TextWatcher
+pub impl IsTextWatcher for TextWatcher
+pub impl @JavaLang.IsObject for TextWatcher
+pub impl @JniRuntime.JavaObject for TextWatcher
+
+pub struct WordSegmentFinder(@JniRuntime.JObject)
+pub fn WordSegmentFinder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WordSegmentFinder::as_object(Self) -> @JavaLang.Object
+pub fn WordSegmentFinder::as_segment_finder(Self) -> SegmentFinder
+pub fn WordSegmentFinder::as_word_segment_finder(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WordSegmentFinder::cast(T) -> Self?
+pub fn WordSegmentFinder::equal(Self, Self) -> Bool
+pub fn WordSegmentFinder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WordSegmentFinder::hash(Self) -> Int32
+pub fn WordSegmentFinder::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidIcuUtil.IsULocale] WordSegmentFinder::new(T0, T1) -> Self raise @JniRuntime.JniError
+pub fn WordSegmentFinder::new_available() -> Bool
+pub fn WordSegmentFinder::next_end_boundary(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn WordSegmentFinder::next_end_boundary_available() -> Bool
+pub fn WordSegmentFinder::next_start_boundary(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn WordSegmentFinder::next_start_boundary_available() -> Bool
+pub fn WordSegmentFinder::not_equal(Self, Self) -> Bool
+pub fn WordSegmentFinder::output(Self, &Logger) -> Unit
+pub fn WordSegmentFinder::previous_end_boundary(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn WordSegmentFinder::previous_end_boundary_available() -> Bool
+pub fn WordSegmentFinder::previous_start_boundary(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn WordSegmentFinder::previous_start_boundary_available() -> Bool
+pub fn WordSegmentFinder::static_class_name() -> Bytes?
+pub fn WordSegmentFinder::tap(Self, (Self) -> Unit) -> Self
+pub fn WordSegmentFinder::to_repr(Self) -> @debug.Repr
+pub fn WordSegmentFinder::to_string(Self) -> String
+pub impl Eq for WordSegmentFinder
+pub impl Hash for WordSegmentFinder
+pub impl Show for WordSegmentFinder
+pub impl @debug.Debug for WordSegmentFinder
+pub impl IsSegmentFinder for WordSegmentFinder
+pub impl IsWordSegmentFinder for WordSegmentFinder
+pub impl @JavaLang.IsObject for WordSegmentFinder
+pub impl @JniRuntime.JavaObject for WordSegmentFinder
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAlteredCharSequence {
+  fn as_altered_char_sequence(Self) -> AlteredCharSequence
+}
+
+pub(open) trait IsAndroidCharacter {
+  fn as_android_character(Self) -> AndroidCharacter
+}
+
+pub(open) trait IsAnnotation {
+  fn as_annotation(Self) -> Annotation
+}
+
+pub(open) trait IsAutoText {
+  fn as_auto_text(Self) -> AutoText
+}
+
+pub(open) trait IsBidiFormatter {
+  fn as_bidi_formatter(Self) -> BidiFormatter
+}
+
+pub(open) trait IsBidiFormatter_Builder {
+  fn as_bidi_formatter_builder(Self) -> BidiFormatter_Builder
+}
+
+pub(open) trait IsBoringLayout {
+  fn as_boring_layout(Self) -> BoringLayout
+}
+
+pub(open) trait IsBoringLayout_Metrics {
+  fn as_boring_layout_metrics(Self) -> BoringLayout_Metrics
+}
+
+pub(open) trait IsClipboardManager {
+  fn as_clipboard_manager(Self) -> ClipboardManager
+}
+
+pub(open) trait IsDynamicLayout {
+  fn as_dynamic_layout(Self) -> DynamicLayout
+}
+
+pub(open) trait IsDynamicLayout_Builder {
+  fn as_dynamic_layout_builder(Self) -> DynamicLayout_Builder
+}
+
+pub(open) trait IsEditable {
+  fn as_editable(Self) -> Editable
+}
+
+pub(open) trait IsEditable_Factory {
+  fn as_editable_factory(Self) -> Editable_Factory
+}
+
+pub(open) trait IsEmojiConsistency {
+  fn as_emoji_consistency(Self) -> EmojiConsistency
+}
+
+pub(open) trait IsGetChars {
+  fn as_get_chars(Self) -> GetChars
+}
+
+pub(open) trait IsGraphemeClusterSegmentFinder {
+  fn as_grapheme_cluster_segment_finder(Self) -> GraphemeClusterSegmentFinder
+}
+
+pub(open) trait IsHighlights {
+  fn as_highlights(Self) -> Highlights
+}
+
+pub(open) trait IsHighlights_Builder {
+  fn as_highlights_builder(Self) -> Highlights_Builder
+}
+
+pub(open) trait IsHtml {
+  fn as_html(Self) -> Html
+}
+
+pub(open) trait IsHtml_ImageGetter {
+  fn as_html_image_getter(Self) -> Html_ImageGetter
+}
+
+pub(open) trait IsHtml_TagHandler {
+  fn as_html_tag_handler(Self) -> Html_TagHandler
+}
+
+pub(open) trait IsInputFilter {
+  fn as_input_filter(Self) -> InputFilter
+}
+
+pub(open) trait IsInputFilter_AllCaps {
+  fn as_input_filter_all_caps(Self) -> InputFilter_AllCaps
+}
+
+pub(open) trait IsInputFilter_LengthFilter {
+  fn as_input_filter_length_filter(Self) -> InputFilter_LengthFilter
+}
+
+pub(open) trait IsInputType {
+  fn as_input_type(Self) -> InputType
+}
+
+pub(open) trait IsLayout {
+  fn as_layout(Self) -> Layout
+}
+
+pub(open) trait IsLayout_Alignment {
+  fn as_layout_alignment(Self) -> Layout_Alignment
+}
+
+pub(open) trait IsLayout_Builder {
+  fn as_layout_builder(Self) -> Layout_Builder
+}
+
+pub(open) trait IsLayout_Directions {
+  fn as_layout_directions(Self) -> Layout_Directions
+}
+
+pub(open) trait IsLayout_TextInclusionStrategy {
+  fn as_layout_text_inclusion_strategy(Self) -> Layout_TextInclusionStrategy
+}
+
+pub(open) trait IsLoginFilter {
+  fn as_login_filter(Self) -> LoginFilter
+}
+
+pub(open) trait IsLoginFilter_PasswordFilterGMail {
+  fn as_login_filter_password_filter_g_mail(Self) -> LoginFilter_PasswordFilterGMail
+}
+
+pub(open) trait IsLoginFilter_UsernameFilterGMail {
+  fn as_login_filter_username_filter_g_mail(Self) -> LoginFilter_UsernameFilterGMail
+}
+
+pub(open) trait IsLoginFilter_UsernameFilterGeneric {
+  fn as_login_filter_username_filter_generic(Self) -> LoginFilter_UsernameFilterGeneric
+}
+
+pub(open) trait IsNoCopySpan {
+  fn as_no_copy_span(Self) -> NoCopySpan
+}
+
+pub(open) trait IsNoCopySpan_Concrete {
+  fn as_no_copy_span_concrete(Self) -> NoCopySpan_Concrete
+}
+
+pub(open) trait IsParcelableSpan {
+  fn as_parcelable_span(Self) -> ParcelableSpan
+}
+
+pub(open) trait IsPrecomputedText {
+  fn as_precomputed_text(Self) -> PrecomputedText
+}
+
+pub(open) trait IsPrecomputedText_Params {
+  fn as_precomputed_text_params(Self) -> PrecomputedText_Params
+}
+
+pub(open) trait IsPrecomputedText_Params_Builder {
+  fn as_precomputed_text_params_builder(Self) -> PrecomputedText_Params_Builder
+}
+
+pub(open) trait IsSegmentFinder {
+  fn as_segment_finder(Self) -> SegmentFinder
+}
+
+pub(open) trait IsSegmentFinder_PrescribedSegmentFinder {
+  fn as_segment_finder_prescribed_segment_finder(Self) -> SegmentFinder_PrescribedSegmentFinder
+}
+
+pub(open) trait IsSelection {
+  fn as_selection(Self) -> Selection
+}
+
+pub(open) trait IsSpanWatcher {
+  fn as_span_watcher(Self) -> SpanWatcher
+}
+
+pub(open) trait IsSpannable {
+  fn as_spannable(Self) -> Spannable
+}
+
+pub(open) trait IsSpannableString {
+  fn as_spannable_string(Self) -> SpannableString
+}
+
+pub(open) trait IsSpannableStringBuilder {
+  fn as_spannable_string_builder(Self) -> SpannableStringBuilder
+}
+
+pub(open) trait IsSpannable_Factory {
+  fn as_spannable_factory(Self) -> Spannable_Factory
+}
+
+pub(open) trait IsSpanned {
+  fn as_spanned(Self) -> Spanned
+}
+
+pub(open) trait IsSpannedString {
+  fn as_spanned_string(Self) -> SpannedString
+}
+
+pub(open) trait IsStaticLayout {
+  fn as_static_layout(Self) -> StaticLayout
+}
+
+pub(open) trait IsStaticLayout_Builder {
+  fn as_static_layout_builder(Self) -> StaticLayout_Builder
+}
+
+pub(open) trait IsTextDirectionHeuristic {
+  fn as_text_direction_heuristic(Self) -> TextDirectionHeuristic
+}
+
+pub(open) trait IsTextDirectionHeuristics {
+  fn as_text_direction_heuristics(Self) -> TextDirectionHeuristics
+}
+
+pub(open) trait IsTextPaint {
+  fn as_text_paint(Self) -> TextPaint
+}
+
+pub(open) trait IsTextShaper {
+  fn as_text_shaper(Self) -> TextShaper
+}
+
+pub(open) trait IsTextShaper_GlyphsConsumer {
+  fn as_text_shaper_glyphs_consumer(Self) -> TextShaper_GlyphsConsumer
+}
+
+pub(open) trait IsTextUtils {
+  fn as_text_utils(Self) -> TextUtils
+}
+
+pub(open) trait IsTextUtils_EllipsizeCallback {
+  fn as_text_utils_ellipsize_callback(Self) -> TextUtils_EllipsizeCallback
+}
+
+pub(open) trait IsTextUtils_SimpleStringSplitter {
+  fn as_text_utils_simple_string_splitter(Self) -> TextUtils_SimpleStringSplitter
+}
+
+pub(open) trait IsTextUtils_StringSplitter {
+  fn as_text_utils_string_splitter(Self) -> TextUtils_StringSplitter
+}
+
+pub(open) trait IsTextUtils_TruncateAt {
+  fn as_text_utils_truncate_at(Self) -> TextUtils_TruncateAt
+}
+
+pub(open) trait IsTextWatcher {
+  fn as_text_watcher(Self) -> TextWatcher
+}
+
+pub(open) trait IsWordSegmentFinder {
+  fn as_word_segment_finder(Self) -> WordSegmentFinder
+}
+
+pub(open) trait TextWatcherImpl {
+  fn before_text_changed(Self, TextWatcher, @JavaLang.CharSequence?, Int32, Int32, Int32) -> Unit raise
+  fn on_text_changed(Self, TextWatcher, @JavaLang.CharSequence?, Int32, Int32, Int32) -> Unit raise
+  fn after_text_changed(Self, TextWatcher, Editable?) -> Unit raise
+}

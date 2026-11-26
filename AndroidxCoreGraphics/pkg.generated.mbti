@@ -1,0 +1,1185 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxCoreGraphics"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidGraphicsFonts",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidxCoreContentRes",
+  "opraying/jni/AndroidxCoreProvider",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaLangReflect",
+  "opraying/jni/JavaNio",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JniRuntime",
+  "opraying/jni/KotlinJvmFunctions",
+}
+
+// Values
+pub const TypefaceCompat_DOWNLOADABLE_FALLBACK_DEBUG : Bool = false
+
+pub const TypefaceCompat_DOWNLOADABLE_FONT_TRACING : Bool = true
+
+// Errors
+
+// Types and methods
+pub struct BitmapCompat(@JniRuntime.JObject)
+pub fn BitmapCompat::as_bitmap_compat(Self) -> Self
+pub fn BitmapCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BitmapCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BitmapCompat::cast(T) -> Self?
+pub fn[T0 : @AndroidGraphics.IsBitmap, T3 : @AndroidGraphics.IsRect] BitmapCompat::create_scaled_bitmap(T0, Int32, Int32, T3?, Bool) -> @AndroidGraphics.Bitmap
+pub fn BitmapCompat::equal(Self, Self) -> Bool
+pub fn BitmapCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidGraphics.IsBitmap] BitmapCompat::get_allocation_byte_count(T) -> Int32
+pub fn[T : @AndroidGraphics.IsBitmap] BitmapCompat::has_mip_map(T) -> Bool
+pub fn BitmapCompat::hash(Self) -> Int32
+pub fn BitmapCompat::hash_combine(Self, Hasher) -> Unit
+pub fn BitmapCompat::not_equal(Self, Self) -> Bool
+pub fn BitmapCompat::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidGraphics.IsBitmap] BitmapCompat::set_has_mip_map(T, Bool) -> Unit
+pub fn BitmapCompat::static_class_name() -> Bytes?
+pub fn BitmapCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn BitmapCompat::to_repr(Self) -> @debug.Repr
+pub fn BitmapCompat::to_string(Self) -> String
+pub impl Eq for BitmapCompat
+pub impl Hash for BitmapCompat
+pub impl Show for BitmapCompat
+pub impl @debug.Debug for BitmapCompat
+pub impl IsBitmapCompat for BitmapCompat
+pub impl @JavaLang.IsObject for BitmapCompat
+pub impl @JniRuntime.JavaObject for BitmapCompat
+
+pub struct BitmapKt(@JniRuntime.JObject)
+pub fn[T0 : @AndroidGraphics.IsBitmap, T1 : @KotlinJvmFunctions.IsFunction1] BitmapKt::apply_canvas(T0, T1) -> @AndroidGraphics.Bitmap
+pub fn BitmapKt::as_bitmap_kt(Self) -> Self
+pub fn BitmapKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BitmapKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BitmapKt::cast(T) -> Self?
+pub fn[T0 : @AndroidGraphics.IsBitmap, T1 : @AndroidGraphics.IsPoint] BitmapKt::contains(T0, T1) -> Bool
+pub fn[T0 : @AndroidGraphics.IsBitmap, T1 : @AndroidGraphics.IsPointF] BitmapKt::contains_point_f(T0, T1) -> Bool
+pub fn[T : @AndroidGraphics.IsBitmap_Config] BitmapKt::create_bitmap(Int32, Int32, T) -> @AndroidGraphics.Bitmap
+pub fn[T2 : @AndroidGraphics.IsBitmap_Config, T4 : @AndroidGraphics.IsColorSpace] BitmapKt::create_bitmap_bool_color_space(Int32, Int32, T2, Bool, T4) -> @AndroidGraphics.Bitmap
+pub fn BitmapKt::equal(Self, Self) -> Bool
+pub fn BitmapKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidGraphics.IsBitmap] BitmapKt::get(T, Int32, Int32) -> Int32
+pub fn BitmapKt::hash(Self) -> Int32
+pub fn BitmapKt::hash_combine(Self, Hasher) -> Unit
+pub fn BitmapKt::not_equal(Self, Self) -> Bool
+pub fn BitmapKt::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidGraphics.IsBitmap] BitmapKt::scale(T, Int32, Int32, Bool) -> @AndroidGraphics.Bitmap
+pub fn[T : @AndroidGraphics.IsBitmap] BitmapKt::set(T, Int32, Int32, Int32) -> Unit
+pub fn BitmapKt::static_class_name() -> Bytes?
+pub fn BitmapKt::tap(Self, (Self) -> Unit) -> Self
+pub fn BitmapKt::to_repr(Self) -> @debug.Repr
+pub fn BitmapKt::to_string(Self) -> String
+pub impl Eq for BitmapKt
+pub impl Hash for BitmapKt
+pub impl Show for BitmapKt
+pub impl @debug.Debug for BitmapKt
+pub impl IsBitmapKt for BitmapKt
+pub impl @JavaLang.IsObject for BitmapKt
+pub impl @JniRuntime.JavaObject for BitmapKt
+
+pub struct BlendModeColorFilterCompat(@JniRuntime.JObject)
+pub fn BlendModeColorFilterCompat::as_blend_mode_color_filter_compat(Self) -> Self
+pub fn BlendModeColorFilterCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BlendModeColorFilterCompat::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BlendModeColorFilterCompat::cast(T) -> Self?
+pub fn[T : IsBlendModeCompat] BlendModeColorFilterCompat::create_blend_mode_color_filter_compat(Int32, T) -> @AndroidGraphics.ColorFilter?
+pub fn BlendModeColorFilterCompat::equal(Self, Self) -> Bool
+pub fn BlendModeColorFilterCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BlendModeColorFilterCompat::hash(Self) -> Int32
+pub fn BlendModeColorFilterCompat::hash_combine(Self, Hasher) -> Unit
+pub fn BlendModeColorFilterCompat::not_equal(Self, Self) -> Bool
+pub fn BlendModeColorFilterCompat::output(Self, &Logger) -> Unit
+pub fn BlendModeColorFilterCompat::static_class_name() -> Bytes?
+pub fn BlendModeColorFilterCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn BlendModeColorFilterCompat::to_repr(Self) -> @debug.Repr
+pub fn BlendModeColorFilterCompat::to_string(Self) -> String
+pub impl Eq for BlendModeColorFilterCompat
+pub impl Hash for BlendModeColorFilterCompat
+pub impl Show for BlendModeColorFilterCompat
+pub impl @debug.Debug for BlendModeColorFilterCompat
+pub impl IsBlendModeColorFilterCompat for BlendModeColorFilterCompat
+pub impl @JavaLang.IsObject for BlendModeColorFilterCompat
+pub impl @JniRuntime.JavaObject for BlendModeColorFilterCompat
+
+pub struct BlendModeCompat(@JniRuntime.JObject)
+pub fn BlendModeCompat::as_blend_mode_compat(Self) -> Self
+pub fn BlendModeCompat::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn BlendModeCompat::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn BlendModeCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BlendModeCompat::as_object(Self) -> @JavaLang.Object
+pub fn BlendModeCompat::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] BlendModeCompat::cast(T) -> Self?
+pub fn BlendModeCompat::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsBlendModeCompat] BlendModeCompat::compare_to(Self, T) -> Int32
+pub fn BlendModeCompat::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn BlendModeCompat::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] BlendModeCompat::equals(Self, T?) -> Bool
+pub fn BlendModeCompat::finalize(Self) -> Unit
+pub fn BlendModeCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BlendModeCompat::get_clear() -> Self
+pub fn BlendModeCompat::get_color() -> Self
+pub fn BlendModeCompat::get_color_burn() -> Self
+pub fn BlendModeCompat::get_color_dodge() -> Self
+pub fn BlendModeCompat::get_darken() -> Self
+pub fn BlendModeCompat::get_difference() -> Self
+pub fn BlendModeCompat::get_dst() -> Self
+pub fn BlendModeCompat::get_dst_atop() -> Self
+pub fn BlendModeCompat::get_dst_in() -> Self
+pub fn BlendModeCompat::get_dst_out() -> Self
+pub fn BlendModeCompat::get_dst_over() -> Self
+pub fn BlendModeCompat::get_exclusion() -> Self
+pub fn BlendModeCompat::get_hard_light() -> Self
+pub fn BlendModeCompat::get_hue() -> Self
+pub fn BlendModeCompat::get_lighten() -> Self
+pub fn BlendModeCompat::get_luminosity() -> Self
+pub fn BlendModeCompat::get_modulate() -> Self
+pub fn BlendModeCompat::get_multiply() -> Self
+pub fn BlendModeCompat::get_overlay() -> Self
+pub fn BlendModeCompat::get_plus() -> Self
+pub fn BlendModeCompat::get_saturation() -> Self
+pub fn BlendModeCompat::get_screen() -> Self
+pub fn BlendModeCompat::get_soft_light() -> Self
+pub fn BlendModeCompat::get_src() -> Self
+pub fn BlendModeCompat::get_src_atop() -> Self
+pub fn BlendModeCompat::get_src_in() -> Self
+pub fn BlendModeCompat::get_src_out() -> Self
+pub fn BlendModeCompat::get_src_over() -> Self
+pub fn BlendModeCompat::get_xor() -> Self
+pub fn BlendModeCompat::hash(Self) -> Int32
+pub fn BlendModeCompat::hash_code(Self) -> Int32
+pub fn BlendModeCompat::hash_combine(Self, Hasher) -> Unit
+pub fn BlendModeCompat::name(Self) -> String
+pub fn BlendModeCompat::not_equal(Self, Self) -> Bool
+pub fn BlendModeCompat::ordinal(Self) -> Int32
+pub fn BlendModeCompat::output(Self, &Logger) -> Unit
+pub fn BlendModeCompat::static_class_name() -> Bytes?
+pub fn BlendModeCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn BlendModeCompat::to_repr(Self) -> @debug.Repr
+pub fn BlendModeCompat::to_string(Self) -> String
+pub fn BlendModeCompat::to_string_(Self) -> String
+pub fn BlendModeCompat::value_of(String) -> Self?
+pub fn BlendModeCompat::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for BlendModeCompat
+pub impl Hash for BlendModeCompat
+pub impl Show for BlendModeCompat
+pub impl @debug.Debug for BlendModeCompat
+pub impl IsBlendModeCompat for BlendModeCompat
+pub impl @JavaIo.IsSerializable for BlendModeCompat
+pub impl @JavaLang.IsComparable for BlendModeCompat
+pub impl @JavaLang.IsEnum for BlendModeCompat
+pub impl @JavaLang.IsObject for BlendModeCompat
+pub impl @JniRuntime.JavaObject for BlendModeCompat
+
+pub struct CanvasKt(@JniRuntime.JObject)
+pub fn CanvasKt::as_canvas_kt(Self) -> Self
+pub fn CanvasKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CanvasKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CanvasKt::cast(T) -> Self?
+pub fn CanvasKt::equal(Self, Self) -> Bool
+pub fn CanvasKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CanvasKt::hash(Self) -> Int32
+pub fn CanvasKt::hash_combine(Self, Hasher) -> Unit
+pub fn CanvasKt::not_equal(Self, Self) -> Bool
+pub fn CanvasKt::output(Self, &Logger) -> Unit
+pub fn CanvasKt::static_class_name() -> Bytes?
+pub fn CanvasKt::tap(Self, (Self) -> Unit) -> Self
+pub fn CanvasKt::to_repr(Self) -> @debug.Repr
+pub fn CanvasKt::to_string(Self) -> String
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsPath, T2 : @KotlinJvmFunctions.IsFunction1] CanvasKt::with_clip(T0, T1, T2) -> Unit
+pub fn[T0 : @AndroidGraphics.IsCanvas, T5 : @KotlinJvmFunctions.IsFunction1] CanvasKt::with_clip_float_float_float_float_function1(T0, Float, Float, Float, Float, T5) -> Unit
+pub fn[T0 : @AndroidGraphics.IsCanvas, T5 : @KotlinJvmFunctions.IsFunction1] CanvasKt::with_clip_int_int_int_int_function1(T0, Int32, Int32, Int32, Int32, T5) -> Unit
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsRectF, T2 : @KotlinJvmFunctions.IsFunction1] CanvasKt::with_clip_rect_f_function1(T0, T1, T2) -> Unit
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsRect, T2 : @KotlinJvmFunctions.IsFunction1] CanvasKt::with_clip_rect_function1(T0, T1, T2) -> Unit
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @AndroidGraphics.IsMatrix, T2 : @KotlinJvmFunctions.IsFunction1] CanvasKt::with_matrix(T0, T1, T2) -> Unit
+pub fn[T0 : @AndroidGraphics.IsCanvas, T4 : @KotlinJvmFunctions.IsFunction1] CanvasKt::with_rotation(T0, Float, Float, Float, T4) -> Unit
+pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : @KotlinJvmFunctions.IsFunction1] CanvasKt::with_save(T0, T1) -> Unit
+pub fn[T0 : @AndroidGraphics.IsCanvas, T5 : @KotlinJvmFunctions.IsFunction1] CanvasKt::with_scale(T0, Float, Float, Float, Float, T5) -> Unit
+pub fn[T0 : @AndroidGraphics.IsCanvas, T3 : @KotlinJvmFunctions.IsFunction1] CanvasKt::with_skew(T0, Float, Float, T3) -> Unit
+pub fn[T0 : @AndroidGraphics.IsCanvas, T3 : @KotlinJvmFunctions.IsFunction1] CanvasKt::with_translation(T0, Float, Float, T3) -> Unit
+pub impl Eq for CanvasKt
+pub impl Hash for CanvasKt
+pub impl Show for CanvasKt
+pub impl @debug.Debug for CanvasKt
+pub impl IsCanvasKt for CanvasKt
+pub impl @JavaLang.IsObject for CanvasKt
+pub impl @JniRuntime.JavaObject for CanvasKt
+
+pub struct ColorKt(@JniRuntime.JObject)
+pub fn ColorKt::as_color_kt(Self) -> Self
+pub fn ColorKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ColorKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ColorKt::cast(T) -> Self?
+pub fn[T : @AndroidGraphics.IsColor] ColorKt::component1(T) -> Float
+pub fn ColorKt::component1_int(Int32) -> Int32
+pub fn ColorKt::component1_long(Int64) -> Float
+pub fn[T : @AndroidGraphics.IsColor] ColorKt::component2(T) -> Float
+pub fn ColorKt::component2_int(Int32) -> Int32
+pub fn ColorKt::component2_long(Int64) -> Float
+pub fn[T : @AndroidGraphics.IsColor] ColorKt::component3(T) -> Float
+pub fn ColorKt::component3_int(Int32) -> Int32
+pub fn ColorKt::component3_long(Int64) -> Float
+pub fn[T : @AndroidGraphics.IsColor] ColorKt::component4(T) -> Float
+pub fn ColorKt::component4_int(Int32) -> Int32
+pub fn ColorKt::component4_long(Int64) -> Float
+pub fn[T0 : @AndroidGraphics.IsColor, T1 : @AndroidGraphics.IsColorSpace_Named] ColorKt::convert_to(T0, T1) -> @AndroidGraphics.Color
+pub fn[T0 : @AndroidGraphics.IsColor, T1 : @AndroidGraphics.IsColorSpace] ColorKt::convert_to_color_space(T0, T1) -> @AndroidGraphics.Color
+pub fn[T : @AndroidGraphics.IsColorSpace] ColorKt::convert_to_int_color_space(Int32, T) -> Int64
+pub fn[T : @AndroidGraphics.IsColorSpace_Named] ColorKt::convert_to_int_named(Int32, T) -> Int64
+pub fn[T : @AndroidGraphics.IsColorSpace] ColorKt::convert_to_long_color_space(Int64, T) -> Int64
+pub fn[T : @AndroidGraphics.IsColorSpace_Named] ColorKt::convert_to_long_named(Int64, T) -> Int64
+pub fn ColorKt::equal(Self, Self) -> Bool
+pub fn ColorKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ColorKt::get_alpha(Int32) -> Int32
+pub fn ColorKt::get_alpha_long(Int64) -> Float
+pub fn ColorKt::get_blue(Int32) -> Int32
+pub fn ColorKt::get_blue_long(Int64) -> Float
+pub fn ColorKt::get_color_space(Int64) -> @AndroidGraphics.ColorSpace
+pub fn ColorKt::get_green(Int32) -> Int32
+pub fn ColorKt::get_green_long(Int64) -> Float
+pub fn ColorKt::get_luminance(Int32) -> Float
+pub fn ColorKt::get_luminance_long(Int64) -> Float
+pub fn ColorKt::get_red(Int32) -> Int32
+pub fn ColorKt::get_red_long(Int64) -> Float
+pub fn ColorKt::hash(Self) -> Int32
+pub fn ColorKt::hash_combine(Self, Hasher) -> Unit
+pub fn ColorKt::is_srgb(Int64) -> Bool
+pub fn ColorKt::is_wide_gamut(Int64) -> Bool
+pub fn ColorKt::not_equal(Self, Self) -> Bool
+pub fn ColorKt::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidGraphics.IsColor, T1 : @AndroidGraphics.IsColor] ColorKt::plus(T0, T1) -> @AndroidGraphics.Color
+pub fn ColorKt::static_class_name() -> Bytes?
+pub fn ColorKt::tap(Self, (Self) -> Unit) -> Self
+pub fn ColorKt::to_color(Int32) -> @AndroidGraphics.Color
+pub fn ColorKt::to_color_int(String) -> Int32
+pub fn ColorKt::to_color_int_long(Int64) -> Int32
+pub fn ColorKt::to_color_long(Int32) -> Int64
+pub fn ColorKt::to_color_long_color(Int64) -> @AndroidGraphics.Color
+pub fn ColorKt::to_repr(Self) -> @debug.Repr
+pub fn ColorKt::to_string(Self) -> String
+pub impl Eq for ColorKt
+pub impl Hash for ColorKt
+pub impl Show for ColorKt
+pub impl @debug.Debug for ColorKt
+pub impl IsColorKt for ColorKt
+pub impl @JavaLang.IsObject for ColorKt
+pub impl @JniRuntime.JavaObject for ColorKt
+
+pub struct ColorUtils(@JniRuntime.JObject)
+pub fn ColorUtils::as_color_utils(Self) -> Self
+pub fn ColorUtils::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ColorUtils::as_object(Self) -> @JavaLang.Object
+pub fn ColorUtils::blend_argb(Int32, Int32, Float) -> Int32
+pub fn ColorUtils::blend_hsl(@JniRuntime.JFloatArray, @JniRuntime.JFloatArray, Float, @JniRuntime.JFloatArray) -> Unit
+pub fn ColorUtils::blend_lab(@JniRuntime.JDoubleArray, @JniRuntime.JDoubleArray, Double, @JniRuntime.JDoubleArray) -> Unit
+pub fn ColorUtils::calculate_contrast(Int32, Int32) -> Double
+pub fn ColorUtils::calculate_luminance(Int32) -> Double
+pub fn ColorUtils::calculate_minimum_alpha(Int32, Int32, Float) -> Int32
+pub fn[T : @JniRuntime.JavaObject] ColorUtils::cast(T) -> Self?
+pub fn ColorUtils::color_to_hsl(Int32, @JniRuntime.JFloatArray) -> Unit
+pub fn ColorUtils::color_to_lab(Int32, @JniRuntime.JDoubleArray) -> Unit
+pub fn ColorUtils::color_to_m3hct(Int32, @JniRuntime.JFloatArray) -> Unit
+pub fn ColorUtils::color_to_xyz(Int32, @JniRuntime.JDoubleArray) -> Unit
+pub fn[T0 : @AndroidGraphics.IsColor, T1 : @AndroidGraphics.IsColor] ColorUtils::composite_colors(T0, T1) -> @AndroidGraphics.Color
+pub fn ColorUtils::composite_colors_int_int(Int32, Int32) -> Int32
+pub fn ColorUtils::distance_euclidean(@JniRuntime.JDoubleArray, @JniRuntime.JDoubleArray) -> Double
+pub fn ColorUtils::equal(Self, Self) -> Bool
+pub fn ColorUtils::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ColorUtils::hash(Self) -> Int32
+pub fn ColorUtils::hash_combine(Self, Hasher) -> Unit
+pub fn ColorUtils::hsl_to_color(@JniRuntime.JFloatArray) -> Int32
+pub fn ColorUtils::lab_to_color(Double, Double, Double) -> Int32
+pub fn ColorUtils::lab_to_xyz(Double, Double, Double, @JniRuntime.JDoubleArray) -> Unit
+pub fn ColorUtils::m3hct_to_color(Float, Float, Float) -> Int32
+pub fn ColorUtils::not_equal(Self, Self) -> Bool
+pub fn ColorUtils::output(Self, &Logger) -> Unit
+pub fn ColorUtils::rgb_to_hsl(Int32, Int32, Int32, @JniRuntime.JFloatArray) -> Unit
+pub fn ColorUtils::rgb_to_lab(Int32, Int32, Int32, @JniRuntime.JDoubleArray) -> Unit
+pub fn ColorUtils::rgb_to_xyz(Int32, Int32, Int32, @JniRuntime.JDoubleArray) -> Unit
+pub fn ColorUtils::set_alpha_component(Int32, Int32) -> Int32
+pub fn ColorUtils::static_class_name() -> Bytes?
+pub fn ColorUtils::tap(Self, (Self) -> Unit) -> Self
+pub fn ColorUtils::to_repr(Self) -> @debug.Repr
+pub fn ColorUtils::to_string(Self) -> String
+pub fn ColorUtils::xyz_to_color(Double, Double, Double) -> Int32
+pub fn ColorUtils::xyz_to_lab(Double, Double, Double, @JniRuntime.JDoubleArray) -> Unit
+pub impl Eq for ColorUtils
+pub impl Hash for ColorUtils
+pub impl Show for ColorUtils
+pub impl @debug.Debug for ColorUtils
+pub impl IsColorUtils for ColorUtils
+pub impl @JavaLang.IsObject for ColorUtils
+pub impl @JniRuntime.JavaObject for ColorUtils
+
+pub struct ImageDecoderKt(@JniRuntime.JObject)
+pub fn ImageDecoderKt::as_image_decoder_kt(Self) -> Self
+pub fn ImageDecoderKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ImageDecoderKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ImageDecoderKt::cast(T) -> Self?
+pub fn[T0 : @AndroidGraphics.IsImageDecoder_Source, T1 : @KotlinJvmFunctions.IsFunction3] ImageDecoderKt::decode_bitmap(T0, T1) -> @AndroidGraphics.Bitmap
+pub fn[T0 : @AndroidGraphics.IsImageDecoder_Source, T1 : @KotlinJvmFunctions.IsFunction3] ImageDecoderKt::decode_drawable(T0, T1) -> @AndroidGraphicsDrawable.Drawable
+pub fn ImageDecoderKt::equal(Self, Self) -> Bool
+pub fn ImageDecoderKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ImageDecoderKt::hash(Self) -> Int32
+pub fn ImageDecoderKt::hash_combine(Self, Hasher) -> Unit
+pub fn ImageDecoderKt::not_equal(Self, Self) -> Bool
+pub fn ImageDecoderKt::output(Self, &Logger) -> Unit
+pub fn ImageDecoderKt::static_class_name() -> Bytes?
+pub fn ImageDecoderKt::tap(Self, (Self) -> Unit) -> Self
+pub fn ImageDecoderKt::to_repr(Self) -> @debug.Repr
+pub fn ImageDecoderKt::to_string(Self) -> String
+pub impl Eq for ImageDecoderKt
+pub impl Hash for ImageDecoderKt
+pub impl Show for ImageDecoderKt
+pub impl @debug.Debug for ImageDecoderKt
+pub impl IsImageDecoderKt for ImageDecoderKt
+pub impl @JavaLang.IsObject for ImageDecoderKt
+pub impl @JniRuntime.JavaObject for ImageDecoderKt
+
+pub struct Insets(@JniRuntime.JObject)
+pub fn[T0 : IsInsets, T1 : IsInsets] Insets::add(T0, T1) -> Self
+pub fn Insets::as_insets(Self) -> Self
+pub fn Insets::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Insets::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Insets::cast(T) -> Self?
+pub fn Insets::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Insets::equals(Self, T) -> Bool
+pub fn Insets::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Insets::get_bottom(Self) -> Int32
+pub fn Insets::get_left(Self) -> Int32
+pub fn Insets::get_none() -> Self?
+pub fn Insets::get_right(Self) -> Int32
+pub fn Insets::get_top(Self) -> Int32
+pub fn Insets::hash(Self) -> Int32
+pub fn Insets::hash_code(Self) -> Int32
+pub fn Insets::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsInsets, T1 : IsInsets] Insets::max(T0, T1) -> Self
+pub fn[T0 : IsInsets, T1 : IsInsets] Insets::min(T0, T1) -> Self
+pub fn Insets::not_equal(Self, Self) -> Bool
+pub fn[T : @AndroidGraphics.IsRect] Insets::of(T) -> Self
+pub fn Insets::of_int_int_int_int(Int32, Int32, Int32, Int32) -> Self
+pub fn Insets::output(Self, &Logger) -> Unit
+pub fn Insets::static_class_name() -> Bytes?
+pub fn[T0 : IsInsets, T1 : IsInsets] Insets::subtract(T0, T1) -> Self
+pub fn Insets::tap(Self, (Self) -> Unit) -> Self
+pub fn[T : @AndroidGraphics.IsInsets] Insets::to_compat_insets(T) -> Self
+pub fn Insets::to_platform_insets(Self) -> @AndroidGraphics.Insets
+pub fn Insets::to_repr(Self) -> @debug.Repr
+pub fn Insets::to_string(Self) -> String
+pub fn Insets::to_string_(Self) -> String
+pub fn[T : @AndroidGraphics.IsInsets] Insets::wrap(T) -> Self
+pub impl Eq for Insets
+pub impl Hash for Insets
+pub impl Show for Insets
+pub impl @debug.Debug for Insets
+pub impl IsInsets for Insets
+pub impl @JavaLang.IsObject for Insets
+pub impl @JniRuntime.JavaObject for Insets
+
+pub struct MatrixKt(@JniRuntime.JObject)
+pub fn MatrixKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MatrixKt::as_matrix_kt(Self) -> Self
+pub fn MatrixKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MatrixKt::cast(T) -> Self?
+pub fn MatrixKt::equal(Self, Self) -> Bool
+pub fn MatrixKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MatrixKt::hash(Self) -> Int32
+pub fn MatrixKt::hash_combine(Self, Hasher) -> Unit
+pub fn MatrixKt::not_equal(Self, Self) -> Bool
+pub fn MatrixKt::output(Self, &Logger) -> Unit
+pub fn MatrixKt::rotation_matrix(Float, Float, Float) -> @AndroidGraphics.Matrix
+pub fn MatrixKt::scale_matrix(Float, Float) -> @AndroidGraphics.Matrix
+pub fn MatrixKt::static_class_name() -> Bytes?
+pub fn MatrixKt::tap(Self, (Self) -> Unit) -> Self
+pub fn[T0 : @AndroidGraphics.IsMatrix, T1 : @AndroidGraphics.IsMatrix] MatrixKt::times(T0, T1) -> @AndroidGraphics.Matrix
+pub fn MatrixKt::to_repr(Self) -> @debug.Repr
+pub fn MatrixKt::to_string(Self) -> String
+pub fn MatrixKt::translation_matrix(Float, Float) -> @AndroidGraphics.Matrix
+pub fn[T : @AndroidGraphics.IsMatrix] MatrixKt::values(T) -> @JniRuntime.JFloatArray
+pub impl Eq for MatrixKt
+pub impl Hash for MatrixKt
+pub impl Show for MatrixKt
+pub impl @debug.Debug for MatrixKt
+pub impl IsMatrixKt for MatrixKt
+pub impl @JavaLang.IsObject for MatrixKt
+pub impl @JniRuntime.JavaObject for MatrixKt
+
+pub struct PaintCompat(@JniRuntime.JObject)
+pub fn PaintCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PaintCompat::as_object(Self) -> @JavaLang.Object
+pub fn PaintCompat::as_paint_compat(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PaintCompat::cast(T) -> Self?
+pub fn PaintCompat::equal(Self, Self) -> Bool
+pub fn PaintCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidGraphics.IsPaint] PaintCompat::has_glyph(T, String) -> Bool
+pub fn PaintCompat::hash(Self) -> Int32
+pub fn PaintCompat::hash_combine(Self, Hasher) -> Unit
+pub fn PaintCompat::not_equal(Self, Self) -> Bool
+pub fn PaintCompat::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidGraphics.IsPaint, T1 : IsBlendModeCompat] PaintCompat::set_blend_mode(T0, T1?) -> Bool
+pub fn PaintCompat::static_class_name() -> Bytes?
+pub fn PaintCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn PaintCompat::to_repr(Self) -> @debug.Repr
+pub fn PaintCompat::to_string(Self) -> String
+pub impl Eq for PaintCompat
+pub impl Hash for PaintCompat
+pub impl Show for PaintCompat
+pub impl @debug.Debug for PaintCompat
+pub impl IsPaintCompat for PaintCompat
+pub impl @JavaLang.IsObject for PaintCompat
+pub impl @JniRuntime.JavaObject for PaintCompat
+
+pub struct PaintKt(@JniRuntime.JObject)
+pub fn PaintKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PaintKt::as_object(Self) -> @JavaLang.Object
+pub fn PaintKt::as_paint_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PaintKt::cast(T) -> Self?
+pub fn PaintKt::equal(Self, Self) -> Bool
+pub fn PaintKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PaintKt::hash(Self) -> Int32
+pub fn PaintKt::hash_combine(Self, Hasher) -> Unit
+pub fn PaintKt::not_equal(Self, Self) -> Bool
+pub fn PaintKt::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidGraphics.IsPaint, T1 : IsBlendModeCompat] PaintKt::set_blend_mode(T0, T1?) -> Bool
+pub fn PaintKt::static_class_name() -> Bytes?
+pub fn PaintKt::tap(Self, (Self) -> Unit) -> Self
+pub fn PaintKt::to_repr(Self) -> @debug.Repr
+pub fn PaintKt::to_string(Self) -> String
+pub impl Eq for PaintKt
+pub impl Hash for PaintKt
+pub impl Show for PaintKt
+pub impl @debug.Debug for PaintKt
+pub impl IsPaintKt for PaintKt
+pub impl @JavaLang.IsObject for PaintKt
+pub impl @JniRuntime.JavaObject for PaintKt
+
+pub struct PathKt(@JniRuntime.JObject)
+pub fn[T0 : @AndroidGraphics.IsPath, T1 : @AndroidGraphics.IsPath] PathKt::and_(T0, T1) -> @AndroidGraphics.Path
+pub fn PathKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PathKt::as_object(Self) -> @JavaLang.Object
+pub fn PathKt::as_path_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PathKt::cast(T) -> Self?
+pub fn PathKt::equal(Self, Self) -> Bool
+pub fn[T : @AndroidGraphics.IsPath] PathKt::flatten(T, Float) -> @JavaLang.Iterable[PathSegment]
+pub fn PathKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PathKt::hash(Self) -> Int32
+pub fn PathKt::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidGraphics.IsPath, T1 : @AndroidGraphics.IsPath] PathKt::minus(T0, T1) -> @AndroidGraphics.Path
+pub fn PathKt::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidGraphics.IsPath, T1 : @AndroidGraphics.IsPath] PathKt::or_(T0, T1) -> @AndroidGraphics.Path
+pub fn PathKt::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidGraphics.IsPath, T1 : @AndroidGraphics.IsPath] PathKt::plus(T0, T1) -> @AndroidGraphics.Path
+pub fn PathKt::static_class_name() -> Bytes?
+pub fn PathKt::tap(Self, (Self) -> Unit) -> Self
+pub fn PathKt::to_repr(Self) -> @debug.Repr
+pub fn PathKt::to_string(Self) -> String
+pub fn[T0 : @AndroidGraphics.IsPath, T1 : @AndroidGraphics.IsPath] PathKt::xor(T0, T1) -> @AndroidGraphics.Path
+pub impl Eq for PathKt
+pub impl Hash for PathKt
+pub impl Show for PathKt
+pub impl @debug.Debug for PathKt
+pub impl IsPathKt for PathKt
+pub impl @JavaLang.IsObject for PathKt
+pub impl @JniRuntime.JavaObject for PathKt
+
+pub struct PathParser(@JniRuntime.JObject)
+pub fn PathParser::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PathParser::as_object(Self) -> @JavaLang.Object
+pub fn PathParser::as_path_parser(Self) -> Self
+pub fn PathParser::can_morph(@JniRuntime.JObjectArray[PathParser_PathDataNode], @JniRuntime.JObjectArray[PathParser_PathDataNode]) -> Bool
+pub fn[T : @JniRuntime.JavaObject] PathParser::cast(T) -> Self?
+pub fn PathParser::create_nodes_from_path_data(String) -> @JniRuntime.JObjectArray[PathParser_PathDataNode]
+pub fn PathParser::create_path_from_path_data(String) -> @AndroidGraphics.Path
+pub fn PathParser::deep_copy_nodes(@JniRuntime.JObjectArray[PathParser_PathDataNode]) -> @JniRuntime.JObjectArray[PathParser_PathDataNode]?
+pub fn PathParser::equal(Self, Self) -> Bool
+pub fn PathParser::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PathParser::hash(Self) -> Int32
+pub fn PathParser::hash_combine(Self, Hasher) -> Unit
+pub fn PathParser::interpolate_path_data_nodes(@JniRuntime.JObjectArray[PathParser_PathDataNode], Float, @JniRuntime.JObjectArray[PathParser_PathDataNode], @JniRuntime.JObjectArray[PathParser_PathDataNode]) -> Unit
+pub fn PathParser::interpolate_path_data_nodes_array_path_data_node_array_path_data_node_float(@JniRuntime.JObjectArray[PathParser_PathDataNode], @JniRuntime.JObjectArray[PathParser_PathDataNode], @JniRuntime.JObjectArray[PathParser_PathDataNode], Float) -> Bool
+pub fn[T : @AndroidGraphics.IsPath] PathParser::nodes_to_path(@JniRuntime.JObjectArray[PathParser_PathDataNode], T) -> Unit
+pub fn PathParser::not_equal(Self, Self) -> Bool
+pub fn PathParser::output(Self, &Logger) -> Unit
+pub fn PathParser::static_class_name() -> Bytes?
+pub fn PathParser::tap(Self, (Self) -> Unit) -> Self
+pub fn PathParser::to_repr(Self) -> @debug.Repr
+pub fn PathParser::to_string(Self) -> String
+pub fn PathParser::update_nodes(@JniRuntime.JObjectArray[PathParser_PathDataNode], @JniRuntime.JObjectArray[PathParser_PathDataNode]) -> Unit
+pub impl Eq for PathParser
+pub impl Hash for PathParser
+pub impl Show for PathParser
+pub impl @debug.Debug for PathParser
+pub impl IsPathParser for PathParser
+pub impl @JavaLang.IsObject for PathParser
+pub impl @JniRuntime.JavaObject for PathParser
+
+pub struct PathParser_PathDataNode(@JniRuntime.JObject)
+pub fn PathParser_PathDataNode::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PathParser_PathDataNode::as_object(Self) -> @JavaLang.Object
+pub fn PathParser_PathDataNode::as_path_parser_path_data_node(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PathParser_PathDataNode::cast(T) -> Self?
+pub fn PathParser_PathDataNode::equal(Self, Self) -> Bool
+pub fn PathParser_PathDataNode::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PathParser_PathDataNode::get_type(Self) -> UInt16
+pub fn PathParser_PathDataNode::hash(Self) -> Int32
+pub fn PathParser_PathDataNode::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsPathParser_PathDataNode, T1 : IsPathParser_PathDataNode] PathParser_PathDataNode::interpolate_path_data_node(Self, T0, T1, Float) -> Unit
+pub fn[T : @AndroidGraphics.IsPath] PathParser_PathDataNode::nodes_to_path(@JniRuntime.JObjectArray[Self], T) -> Unit
+pub fn PathParser_PathDataNode::not_equal(Self, Self) -> Bool
+pub fn PathParser_PathDataNode::output(Self, &Logger) -> Unit
+pub fn PathParser_PathDataNode::params(Self) -> @JniRuntime.JFloatArray
+pub fn PathParser_PathDataNode::static_class_name() -> Bytes?
+pub fn PathParser_PathDataNode::tap(Self, (Self) -> Unit) -> Self
+pub fn PathParser_PathDataNode::to_repr(Self) -> @debug.Repr
+pub fn PathParser_PathDataNode::to_string(Self) -> String
+pub impl Eq for PathParser_PathDataNode
+pub impl Hash for PathParser_PathDataNode
+pub impl Show for PathParser_PathDataNode
+pub impl @debug.Debug for PathParser_PathDataNode
+pub impl IsPathParser_PathDataNode for PathParser_PathDataNode
+pub impl @JavaLang.IsObject for PathParser_PathDataNode
+pub impl @JniRuntime.JavaObject for PathParser_PathDataNode
+
+pub struct PathSegment(@JniRuntime.JObject)
+pub fn PathSegment::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PathSegment::as_object(Self) -> @JavaLang.Object
+pub fn PathSegment::as_path_segment(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PathSegment::cast(T) -> Self?
+pub fn PathSegment::end(Self) -> @AndroidGraphics.PointF
+pub fn PathSegment::end_fraction(Self) -> Float
+pub fn PathSegment::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] PathSegment::equals(Self, T) -> Bool
+pub fn PathSegment::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PathSegment::hash(Self) -> Int32
+pub fn PathSegment::hash_code(Self) -> Int32
+pub fn PathSegment::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidGraphics.IsPointF, T2 : @AndroidGraphics.IsPointF] PathSegment::new(T0, Float, T2, Float) -> Self
+pub fn PathSegment::not_equal(Self, Self) -> Bool
+pub fn PathSegment::output(Self, &Logger) -> Unit
+pub fn PathSegment::start(Self) -> @AndroidGraphics.PointF
+pub fn PathSegment::start_fraction(Self) -> Float
+pub fn PathSegment::static_class_name() -> Bytes?
+pub fn PathSegment::tap(Self, (Self) -> Unit) -> Self
+pub fn PathSegment::to_repr(Self) -> @debug.Repr
+pub fn PathSegment::to_string(Self) -> String
+pub fn PathSegment::to_string_(Self) -> String?
+pub impl Eq for PathSegment
+pub impl Hash for PathSegment
+pub impl Show for PathSegment
+pub impl @debug.Debug for PathSegment
+pub impl IsPathSegment for PathSegment
+pub impl @JavaLang.IsObject for PathSegment
+pub impl @JniRuntime.JavaObject for PathSegment
+
+pub struct PathUtils(@JniRuntime.JObject)
+pub fn PathUtils::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PathUtils::as_object(Self) -> @JavaLang.Object
+pub fn PathUtils::as_path_utils(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PathUtils::cast(T) -> Self?
+pub fn PathUtils::equal(Self, Self) -> Bool
+pub fn[T : @AndroidGraphics.IsPath] PathUtils::flatten(T) -> @JavaUtil.Collection[PathSegment]
+pub fn[T : @AndroidGraphics.IsPath] PathUtils::flatten_float(T, Float) -> @JavaUtil.Collection[PathSegment]
+pub fn PathUtils::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PathUtils::hash(Self) -> Int32
+pub fn PathUtils::hash_combine(Self, Hasher) -> Unit
+pub fn PathUtils::not_equal(Self, Self) -> Bool
+pub fn PathUtils::output(Self, &Logger) -> Unit
+pub fn PathUtils::static_class_name() -> Bytes?
+pub fn PathUtils::tap(Self, (Self) -> Unit) -> Self
+pub fn PathUtils::to_repr(Self) -> @debug.Repr
+pub fn PathUtils::to_string(Self) -> String
+pub impl Eq for PathUtils
+pub impl Hash for PathUtils
+pub impl Show for PathUtils
+pub impl @debug.Debug for PathUtils
+pub impl IsPathUtils for PathUtils
+pub impl @JavaLang.IsObject for PathUtils
+pub impl @JniRuntime.JavaObject for PathUtils
+
+pub struct PictureKt(@JniRuntime.JObject)
+pub fn PictureKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PictureKt::as_object(Self) -> @JavaLang.Object
+pub fn PictureKt::as_picture_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PictureKt::cast(T) -> Self?
+pub fn PictureKt::equal(Self, Self) -> Bool
+pub fn PictureKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PictureKt::hash(Self) -> Int32
+pub fn PictureKt::hash_combine(Self, Hasher) -> Unit
+pub fn PictureKt::not_equal(Self, Self) -> Bool
+pub fn PictureKt::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidGraphics.IsPicture, T3 : @KotlinJvmFunctions.IsFunction1] PictureKt::record(T0, Int32, Int32, T3) -> @AndroidGraphics.Picture
+pub fn PictureKt::static_class_name() -> Bytes?
+pub fn PictureKt::tap(Self, (Self) -> Unit) -> Self
+pub fn PictureKt::to_repr(Self) -> @debug.Repr
+pub fn PictureKt::to_string(Self) -> String
+pub impl Eq for PictureKt
+pub impl Hash for PictureKt
+pub impl Show for PictureKt
+pub impl @debug.Debug for PictureKt
+pub impl IsPictureKt for PictureKt
+pub impl @JavaLang.IsObject for PictureKt
+pub impl @JniRuntime.JavaObject for PictureKt
+
+pub struct PointKt(@JniRuntime.JObject)
+pub fn PointKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PointKt::as_object(Self) -> @JavaLang.Object
+pub fn PointKt::as_point_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PointKt::cast(T) -> Self?
+pub fn[T : @AndroidGraphics.IsPoint] PointKt::component1(T) -> Int32
+pub fn[T : @AndroidGraphics.IsPointF] PointKt::component1_point_f(T) -> Float
+pub fn[T : @AndroidGraphics.IsPoint] PointKt::component2(T) -> Int32
+pub fn[T : @AndroidGraphics.IsPointF] PointKt::component2_point_f(T) -> Float
+pub fn[T : @AndroidGraphics.IsPoint] PointKt::div(T, Float) -> @AndroidGraphics.Point
+pub fn[T : @AndroidGraphics.IsPointF] PointKt::div_point_f_float(T, Float) -> @AndroidGraphics.PointF
+pub fn PointKt::equal(Self, Self) -> Bool
+pub fn PointKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PointKt::hash(Self) -> Int32
+pub fn PointKt::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidGraphics.IsPoint, T1 : @AndroidGraphics.IsPoint] PointKt::minus(T0, T1) -> @AndroidGraphics.Point
+pub fn[T : @AndroidGraphics.IsPoint] PointKt::minus_int(T, Int32) -> @AndroidGraphics.Point
+pub fn[T : @AndroidGraphics.IsPointF] PointKt::minus_point_f_float(T, Float) -> @AndroidGraphics.PointF
+pub fn[T0 : @AndroidGraphics.IsPointF, T1 : @AndroidGraphics.IsPointF] PointKt::minus_point_f_point_f(T0, T1) -> @AndroidGraphics.PointF
+pub fn PointKt::not_equal(Self, Self) -> Bool
+pub fn PointKt::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidGraphics.IsPoint, T1 : @AndroidGraphics.IsPoint] PointKt::plus(T0, T1) -> @AndroidGraphics.Point
+pub fn[T : @AndroidGraphics.IsPoint] PointKt::plus_int(T, Int32) -> @AndroidGraphics.Point
+pub fn[T : @AndroidGraphics.IsPointF] PointKt::plus_point_f_float(T, Float) -> @AndroidGraphics.PointF
+pub fn[T0 : @AndroidGraphics.IsPointF, T1 : @AndroidGraphics.IsPointF] PointKt::plus_point_f_point_f(T0, T1) -> @AndroidGraphics.PointF
+pub fn PointKt::static_class_name() -> Bytes?
+pub fn PointKt::tap(Self, (Self) -> Unit) -> Self
+pub fn[T : @AndroidGraphics.IsPoint] PointKt::times(T, Float) -> @AndroidGraphics.Point
+pub fn[T : @AndroidGraphics.IsPointF] PointKt::times_point_f_float(T, Float) -> @AndroidGraphics.PointF
+pub fn[T : @AndroidGraphics.IsPointF] PointKt::to_point(T) -> @AndroidGraphics.Point
+pub fn[T : @AndroidGraphics.IsPoint] PointKt::to_point_f(T) -> @AndroidGraphics.PointF
+pub fn PointKt::to_repr(Self) -> @debug.Repr
+pub fn PointKt::to_string(Self) -> String
+pub fn[T : @AndroidGraphics.IsPoint] PointKt::unary_minus(T) -> @AndroidGraphics.Point
+pub fn[T : @AndroidGraphics.IsPointF] PointKt::unary_minus_point_f(T) -> @AndroidGraphics.PointF
+pub impl Eq for PointKt
+pub impl Hash for PointKt
+pub impl Show for PointKt
+pub impl @debug.Debug for PointKt
+pub impl IsPointKt for PointKt
+pub impl @JavaLang.IsObject for PointKt
+pub impl @JniRuntime.JavaObject for PointKt
+
+pub struct PorterDuffKt(@JniRuntime.JObject)
+pub fn PorterDuffKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PorterDuffKt::as_object(Self) -> @JavaLang.Object
+pub fn PorterDuffKt::as_porter_duff_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PorterDuffKt::cast(T) -> Self?
+pub fn PorterDuffKt::equal(Self, Self) -> Bool
+pub fn PorterDuffKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PorterDuffKt::hash(Self) -> Int32
+pub fn PorterDuffKt::hash_combine(Self, Hasher) -> Unit
+pub fn PorterDuffKt::not_equal(Self, Self) -> Bool
+pub fn PorterDuffKt::output(Self, &Logger) -> Unit
+pub fn PorterDuffKt::static_class_name() -> Bytes?
+pub fn PorterDuffKt::tap(Self, (Self) -> Unit) -> Self
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] PorterDuffKt::to_color_filter(T, Int32) -> @AndroidGraphics.PorterDuffColorFilter
+pub fn PorterDuffKt::to_repr(Self) -> @debug.Repr
+pub fn PorterDuffKt::to_string(Self) -> String
+pub fn[T : @AndroidGraphics.IsPorterDuff_Mode] PorterDuffKt::to_xfermode(T) -> @AndroidGraphics.PorterDuffXfermode
+pub impl Eq for PorterDuffKt
+pub impl Hash for PorterDuffKt
+pub impl Show for PorterDuffKt
+pub impl @debug.Debug for PorterDuffKt
+pub impl IsPorterDuffKt for PorterDuffKt
+pub impl @JavaLang.IsObject for PorterDuffKt
+pub impl @JniRuntime.JavaObject for PorterDuffKt
+
+pub struct RectKt(@JniRuntime.JObject)
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsRect] RectKt::and_(T0, T1) -> @AndroidGraphics.Rect
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : @AndroidGraphics.IsRectF] RectKt::and_rect_f_rect_f(T0, T1) -> @AndroidGraphics.RectF
+pub fn RectKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RectKt::as_object(Self) -> @JavaLang.Object
+pub fn RectKt::as_rect_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] RectKt::cast(T) -> Self?
+pub fn[T : @AndroidGraphics.IsRect] RectKt::component1(T) -> Int32
+pub fn[T : @AndroidGraphics.IsRectF] RectKt::component1_rect_f(T) -> Float
+pub fn[T : @AndroidGraphics.IsRect] RectKt::component2(T) -> Int32
+pub fn[T : @AndroidGraphics.IsRectF] RectKt::component2_rect_f(T) -> Float
+pub fn[T : @AndroidGraphics.IsRect] RectKt::component3(T) -> Int32
+pub fn[T : @AndroidGraphics.IsRectF] RectKt::component3_rect_f(T) -> Float
+pub fn[T : @AndroidGraphics.IsRect] RectKt::component4(T) -> Int32
+pub fn[T : @AndroidGraphics.IsRectF] RectKt::component4_rect_f(T) -> Float
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint] RectKt::contains(T0, T1) -> Bool
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : @AndroidGraphics.IsPointF] RectKt::contains_rect_f_point_f(T0, T1) -> Bool
+pub fn RectKt::equal(Self, Self) -> Bool
+pub fn RectKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RectKt::hash(Self) -> Int32
+pub fn RectKt::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint] RectKt::minus(T0, T1) -> @AndroidGraphics.Rect
+pub fn[T : @AndroidGraphics.IsRect] RectKt::minus_int(T, Int32) -> @AndroidGraphics.Rect
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsRect] RectKt::minus_rect(T0, T1) -> @AndroidGraphics.Region
+pub fn[T : @AndroidGraphics.IsRectF] RectKt::minus_rect_f_float(T, Float) -> @AndroidGraphics.RectF
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : @AndroidGraphics.IsPointF] RectKt::minus_rect_f_point_f(T0, T1) -> @AndroidGraphics.RectF
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : @AndroidGraphics.IsRectF] RectKt::minus_rect_f_rect_f(T0, T1) -> @AndroidGraphics.Region
+pub fn RectKt::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsRect] RectKt::or_(T0, T1) -> @AndroidGraphics.Rect
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : @AndroidGraphics.IsRectF] RectKt::or_rect_f_rect_f(T0, T1) -> @AndroidGraphics.RectF
+pub fn RectKt::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsPoint] RectKt::plus(T0, T1) -> @AndroidGraphics.Rect
+pub fn[T : @AndroidGraphics.IsRect] RectKt::plus_int(T, Int32) -> @AndroidGraphics.Rect
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsRect] RectKt::plus_rect(T0, T1) -> @AndroidGraphics.Rect
+pub fn[T : @AndroidGraphics.IsRectF] RectKt::plus_rect_f_float(T, Float) -> @AndroidGraphics.RectF
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : @AndroidGraphics.IsPointF] RectKt::plus_rect_f_point_f(T0, T1) -> @AndroidGraphics.RectF
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : @AndroidGraphics.IsRectF] RectKt::plus_rect_f_rect_f(T0, T1) -> @AndroidGraphics.RectF
+pub fn RectKt::static_class_name() -> Bytes?
+pub fn RectKt::tap(Self, (Self) -> Unit) -> Self
+pub fn[T : @AndroidGraphics.IsRect] RectKt::times(T, Int32) -> @AndroidGraphics.Rect
+pub fn[T : @AndroidGraphics.IsRectF] RectKt::times_rect_f_float(T, Float) -> @AndroidGraphics.RectF
+pub fn[T : @AndroidGraphics.IsRectF] RectKt::times_rect_f_int(T, Int32) -> @AndroidGraphics.RectF
+pub fn[T : @AndroidGraphics.IsRectF] RectKt::to_rect(T) -> @AndroidGraphics.Rect
+pub fn[T : @AndroidGraphics.IsRect] RectKt::to_rect_f(T) -> @AndroidGraphics.RectF
+pub fn[T : @AndroidGraphics.IsRect] RectKt::to_region(T) -> @AndroidGraphics.Region
+pub fn[T : @AndroidGraphics.IsRectF] RectKt::to_region_rect_f(T) -> @AndroidGraphics.Region
+pub fn RectKt::to_repr(Self) -> @debug.Repr
+pub fn RectKt::to_string(Self) -> String
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : @AndroidGraphics.IsMatrix] RectKt::transform(T0, T1) -> @AndroidGraphics.RectF
+pub fn[T0 : @AndroidGraphics.IsRect, T1 : @AndroidGraphics.IsRect] RectKt::xor(T0, T1) -> @AndroidGraphics.Region
+pub fn[T0 : @AndroidGraphics.IsRectF, T1 : @AndroidGraphics.IsRectF] RectKt::xor_rect_f_rect_f(T0, T1) -> @AndroidGraphics.Region
+pub impl Eq for RectKt
+pub impl Hash for RectKt
+pub impl Show for RectKt
+pub impl @debug.Debug for RectKt
+pub impl IsRectKt for RectKt
+pub impl @JavaLang.IsObject for RectKt
+pub impl @JniRuntime.JavaObject for RectKt
+
+pub struct RegionKt(@JniRuntime.JObject)
+pub fn[T0 : @AndroidGraphics.IsRegion, T1 : @AndroidGraphics.IsRect] RegionKt::and_(T0, T1) -> @AndroidGraphics.Region
+pub fn[T0 : @AndroidGraphics.IsRegion, T1 : @AndroidGraphics.IsRegion] RegionKt::and_region(T0, T1) -> @AndroidGraphics.Region
+pub fn RegionKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RegionKt::as_object(Self) -> @JavaLang.Object
+pub fn RegionKt::as_region_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] RegionKt::cast(T) -> Self?
+pub fn[T0 : @AndroidGraphics.IsRegion, T1 : @AndroidGraphics.IsPoint] RegionKt::contains(T0, T1) -> Bool
+pub fn RegionKt::equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidGraphics.IsRegion, T1 : @KotlinJvmFunctions.IsFunction1] RegionKt::for_each(T0, T1) -> Unit
+pub fn RegionKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RegionKt::hash(Self) -> Int32
+pub fn RegionKt::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidGraphics.IsRegion] RegionKt::iterator(T) -> @JavaUtil.Iterator[@AndroidGraphics.Rect]
+pub fn[T0 : @AndroidGraphics.IsRegion, T1 : @AndroidGraphics.IsRect] RegionKt::minus(T0, T1) -> @AndroidGraphics.Region
+pub fn[T0 : @AndroidGraphics.IsRegion, T1 : @AndroidGraphics.IsRegion] RegionKt::minus_region(T0, T1) -> @AndroidGraphics.Region
+pub fn[T : @AndroidGraphics.IsRegion] RegionKt::not_(T) -> @AndroidGraphics.Region
+pub fn RegionKt::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidGraphics.IsRegion, T1 : @AndroidGraphics.IsRect] RegionKt::or_(T0, T1) -> @AndroidGraphics.Region
+pub fn[T0 : @AndroidGraphics.IsRegion, T1 : @AndroidGraphics.IsRegion] RegionKt::or_region(T0, T1) -> @AndroidGraphics.Region
+pub fn RegionKt::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidGraphics.IsRegion, T1 : @AndroidGraphics.IsRect] RegionKt::plus(T0, T1) -> @AndroidGraphics.Region
+pub fn[T0 : @AndroidGraphics.IsRegion, T1 : @AndroidGraphics.IsRegion] RegionKt::plus_region(T0, T1) -> @AndroidGraphics.Region
+pub fn RegionKt::static_class_name() -> Bytes?
+pub fn RegionKt::tap(Self, (Self) -> Unit) -> Self
+pub fn RegionKt::to_repr(Self) -> @debug.Repr
+pub fn RegionKt::to_string(Self) -> String
+pub fn[T : @AndroidGraphics.IsRegion] RegionKt::unary_minus(T) -> @AndroidGraphics.Region
+pub fn[T0 : @AndroidGraphics.IsRegion, T1 : @AndroidGraphics.IsRect] RegionKt::xor(T0, T1) -> @AndroidGraphics.Region
+pub fn[T0 : @AndroidGraphics.IsRegion, T1 : @AndroidGraphics.IsRegion] RegionKt::xor_region(T0, T1) -> @AndroidGraphics.Region
+pub impl Eq for RegionKt
+pub impl Hash for RegionKt
+pub impl Show for RegionKt
+pub impl @debug.Debug for RegionKt
+pub impl IsRegionKt for RegionKt
+pub impl @JavaLang.IsObject for RegionKt
+pub impl @JniRuntime.JavaObject for RegionKt
+
+pub struct ShaderKt(@JniRuntime.JObject)
+pub fn ShaderKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ShaderKt::as_object(Self) -> @JavaLang.Object
+pub fn ShaderKt::as_shader_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ShaderKt::cast(T) -> Self?
+pub fn ShaderKt::equal(Self, Self) -> Bool
+pub fn ShaderKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ShaderKt::hash(Self) -> Int32
+pub fn ShaderKt::hash_combine(Self, Hasher) -> Unit
+pub fn ShaderKt::not_equal(Self, Self) -> Bool
+pub fn ShaderKt::output(Self, &Logger) -> Unit
+pub fn ShaderKt::static_class_name() -> Bytes?
+pub fn ShaderKt::tap(Self, (Self) -> Unit) -> Self
+pub fn ShaderKt::to_repr(Self) -> @debug.Repr
+pub fn ShaderKt::to_string(Self) -> String
+pub fn[T0 : @AndroidGraphics.IsShader, T1 : @KotlinJvmFunctions.IsFunction1] ShaderKt::transform(T0, T1) -> Unit
+pub impl Eq for ShaderKt
+pub impl Hash for ShaderKt
+pub impl Show for ShaderKt
+pub impl @debug.Debug for ShaderKt
+pub impl IsShaderKt for ShaderKt
+pub impl @JavaLang.IsObject for ShaderKt
+pub impl @JniRuntime.JavaObject for ShaderKt
+
+pub struct TypefaceCompat(@JniRuntime.JObject)
+pub fn TypefaceCompat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TypefaceCompat::as_object(Self) -> @JavaLang.Object
+pub fn TypefaceCompat::as_typeface_compat(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TypefaceCompat::cast(T) -> Self?
+pub fn TypefaceCompat::clear_cache() -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidGraphics.IsTypeface] TypefaceCompat::create(T0, T1?, Int32) -> @AndroidGraphics.Typeface
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidGraphics.IsTypeface] TypefaceCompat::create_bool(T0, T1?, Int32, Bool) -> @AndroidGraphics.Typeface
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidOs.IsCancellationSignal] TypefaceCompat::create_from_font_info(T0, T1?, @JniRuntime.JObjectArray[@AndroidxCoreProvider.FontsContractCompat_FontInfo], Int32) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidOs.IsCancellationSignal, T2 : @JavaUtil.IsList] TypefaceCompat::create_from_font_info_with_fallback(T0, T1?, T2, Int32) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidxCoreContentRes.IsFontResourcesParserCompat_FamilyResourceEntry, T2 : @AndroidContentRes.IsResources, T5 : @AndroidxCoreContentRes.IsResourcesCompat_FontCallback, T6 : @AndroidOs.IsHandler] TypefaceCompat::create_from_resources_family_xml(T0, T1, T2, Int32, Int32, T5?, T6?, Bool) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidxCoreContentRes.IsFontResourcesParserCompat_FamilyResourceEntry, T2 : @AndroidContentRes.IsResources, T7 : @AndroidxCoreContentRes.IsResourcesCompat_FontCallback, T8 : @AndroidOs.IsHandler] TypefaceCompat::create_from_resources_family_xml_string_int_int_font_callback_handler_bool(T0, T1, T2, Int32, String?, Int32, Int32, T7?, T8?, Bool) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContentRes.IsResources] TypefaceCompat::create_from_resources_font_file(T0, T1, Int32, String, Int32) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContentRes.IsResources] TypefaceCompat::create_from_resources_font_file_int(T0, T1, Int32, String, Int32, Int32) -> @AndroidGraphics.Typeface?
+pub fn TypefaceCompat::equal(Self, Self) -> Bool
+pub fn[T : @AndroidContentRes.IsResources] TypefaceCompat::find_from_cache(T, Int32, Int32) -> @AndroidGraphics.Typeface?
+pub fn[T : @AndroidContentRes.IsResources] TypefaceCompat::find_from_cache_string_int_int(T, Int32, String?, Int32, Int32) -> @AndroidGraphics.Typeface?
+pub fn TypefaceCompat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TypefaceCompat::get_system_font_family(String?) -> @AndroidGraphics.Typeface?
+pub fn[T : @AndroidGraphics.IsTypeface] TypefaceCompat::guess_primary_font(T?) -> @AndroidGraphicsFonts.Font?
+pub fn TypefaceCompat::hash(Self) -> Int32
+pub fn TypefaceCompat::hash_combine(Self, Hasher) -> Unit
+pub fn TypefaceCompat::not_equal(Self, Self) -> Bool
+pub fn TypefaceCompat::output(Self, &Logger) -> Unit
+pub fn TypefaceCompat::static_class_name() -> Bytes?
+pub fn TypefaceCompat::tap(Self, (Self) -> Unit) -> Self
+pub fn TypefaceCompat::to_repr(Self) -> @debug.Repr
+pub fn TypefaceCompat::to_string(Self) -> String
+pub impl Eq for TypefaceCompat
+pub impl Hash for TypefaceCompat
+pub impl Show for TypefaceCompat
+pub impl @debug.Debug for TypefaceCompat
+pub impl IsTypefaceCompat for TypefaceCompat
+pub impl @JavaLang.IsObject for TypefaceCompat
+pub impl @JniRuntime.JavaObject for TypefaceCompat
+
+pub struct TypefaceCompatApi26Impl(@JniRuntime.JObject)
+pub fn TypefaceCompatApi26Impl::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TypefaceCompatApi26Impl::as_object(Self) -> @JavaLang.Object
+pub fn TypefaceCompatApi26Impl::as_typeface_compat_api26impl(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TypefaceCompatApi26Impl::cast(T) -> Self?
+pub fn[T : @JavaLang.IsObject] TypefaceCompatApi26Impl::create_from_families_with_default(Self, T) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidxCoreContentRes.IsFontResourcesParserCompat_FontFamilyFilesResourceEntry, T2 : @AndroidContentRes.IsResources] TypefaceCompatApi26Impl::create_from_font_family_files_resource_entry(Self, T0, T1, T2, Int32) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidOs.IsCancellationSignal] TypefaceCompatApi26Impl::create_from_font_info(Self, T0, T1?, @JniRuntime.JObjectArray[@AndroidxCoreProvider.FontsContractCompat_FontInfo], Int32) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaIo.IsInputStream] TypefaceCompatApi26Impl::create_from_input_stream(Self, T0, T1) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContentRes.IsResources] TypefaceCompatApi26Impl::create_from_resources_font_file(Self, T0, T1, Int32, String, Int32) -> @AndroidGraphics.Typeface?
+pub fn TypefaceCompatApi26Impl::equal(Self, Self) -> Bool
+pub fn TypefaceCompatApi26Impl::find_best_info(Self, @JniRuntime.JObjectArray[@AndroidxCoreProvider.FontsContractCompat_FontInfo], Int32) -> @AndroidxCoreProvider.FontsContractCompat_FontInfo?
+pub fn TypefaceCompatApi26Impl::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TypefaceCompatApi26Impl::get_m_abort_creation(Self) -> @JavaLangReflect.Method?
+pub fn TypefaceCompatApi26Impl::get_m_add_font_from_asset_manager(Self) -> @JavaLangReflect.Method?
+pub fn TypefaceCompatApi26Impl::get_m_add_font_from_buffer(Self) -> @JavaLangReflect.Method?
+pub fn TypefaceCompatApi26Impl::get_m_create_from_families_with_default(Self) -> @JavaLangReflect.Method?
+pub fn TypefaceCompatApi26Impl::get_m_font_family(Self) -> @JavaLang.Class[@JniRuntime.JObject]?
+pub fn TypefaceCompatApi26Impl::get_m_font_family_ctor(Self) -> @JavaLangReflect.Constructor[@JniRuntime.JObject]?
+pub fn TypefaceCompatApi26Impl::get_m_freeze(Self) -> @JavaLangReflect.Method?
+pub fn TypefaceCompatApi26Impl::hash(Self) -> Int32
+pub fn TypefaceCompatApi26Impl::hash_combine(Self, Hasher) -> Unit
+pub fn TypefaceCompatApi26Impl::new() -> Self
+pub fn TypefaceCompatApi26Impl::not_equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsClass] TypefaceCompatApi26Impl::obtain_abort_creation_method(Self, T) -> @JavaLangReflect.Method? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsClass] TypefaceCompatApi26Impl::obtain_add_font_from_asset_manager_method(Self, T) -> @JavaLangReflect.Method? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsClass] TypefaceCompatApi26Impl::obtain_add_font_from_buffer_method(Self, T) -> @JavaLangReflect.Method? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsClass] TypefaceCompatApi26Impl::obtain_create_from_families_with_default_method(Self, T) -> @JavaLangReflect.Method? raise @JniRuntime.JniError
+pub fn TypefaceCompatApi26Impl::obtain_font_family(Self) -> @JavaLang.Class[@JniRuntime.JObject]? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsClass] TypefaceCompatApi26Impl::obtain_font_family_ctor(Self, T) -> @JavaLangReflect.Constructor[@JniRuntime.JObject]? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsClass] TypefaceCompatApi26Impl::obtain_freeze_method(Self, T) -> @JavaLangReflect.Method? raise @JniRuntime.JniError
+pub fn TypefaceCompatApi26Impl::output(Self, &Logger) -> Unit
+pub fn TypefaceCompatApi26Impl::static_class_name() -> Bytes?
+pub fn TypefaceCompatApi26Impl::tap(Self, (Self) -> Unit) -> Self
+pub fn TypefaceCompatApi26Impl::to_repr(Self) -> @debug.Repr
+pub fn TypefaceCompatApi26Impl::to_string(Self) -> String
+pub impl Eq for TypefaceCompatApi26Impl
+pub impl Hash for TypefaceCompatApi26Impl
+pub impl Show for TypefaceCompatApi26Impl
+pub impl @debug.Debug for TypefaceCompatApi26Impl
+pub impl IsTypefaceCompatApi26Impl for TypefaceCompatApi26Impl
+pub impl @JavaLang.IsObject for TypefaceCompatApi26Impl
+pub impl @JniRuntime.JavaObject for TypefaceCompatApi26Impl
+
+pub struct TypefaceCompatApi28Impl(@JniRuntime.JObject)
+pub fn TypefaceCompatApi28Impl::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TypefaceCompatApi28Impl::as_object(Self) -> @JavaLang.Object
+pub fn TypefaceCompatApi28Impl::as_typeface_compat_api26impl(Self) -> TypefaceCompatApi26Impl
+pub fn TypefaceCompatApi28Impl::as_typeface_compat_api28impl(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TypefaceCompatApi28Impl::cast(T) -> Self?
+pub fn[T : @JavaLang.IsObject] TypefaceCompatApi28Impl::create_from_families_with_default(Self, T) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidxCoreContentRes.IsFontResourcesParserCompat_FontFamilyFilesResourceEntry, T2 : @AndroidContentRes.IsResources] TypefaceCompatApi28Impl::create_from_font_family_files_resource_entry(Self, T0, T1, T2, Int32) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidOs.IsCancellationSignal] TypefaceCompatApi28Impl::create_from_font_info(Self, T0, T1?, @JniRuntime.JObjectArray[@AndroidxCoreProvider.FontsContractCompat_FontInfo], Int32) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaIo.IsInputStream] TypefaceCompatApi28Impl::create_from_input_stream(Self, T0, T1) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContentRes.IsResources] TypefaceCompatApi28Impl::create_from_resources_font_file(Self, T0, T1, Int32, String, Int32) -> @AndroidGraphics.Typeface?
+pub fn TypefaceCompatApi28Impl::equal(Self, Self) -> Bool
+pub fn TypefaceCompatApi28Impl::find_best_info(Self, @JniRuntime.JObjectArray[@AndroidxCoreProvider.FontsContractCompat_FontInfo], Int32) -> @AndroidxCoreProvider.FontsContractCompat_FontInfo?
+pub fn TypefaceCompatApi28Impl::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TypefaceCompatApi28Impl::hash(Self) -> Int32
+pub fn TypefaceCompatApi28Impl::hash_combine(Self, Hasher) -> Unit
+pub fn TypefaceCompatApi28Impl::new() -> Self
+pub fn TypefaceCompatApi28Impl::not_equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsClass] TypefaceCompatApi28Impl::obtain_abort_creation_method(Self, T) -> @JavaLangReflect.Method? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsClass] TypefaceCompatApi28Impl::obtain_add_font_from_asset_manager_method(Self, T) -> @JavaLangReflect.Method? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsClass] TypefaceCompatApi28Impl::obtain_add_font_from_buffer_method(Self, T) -> @JavaLangReflect.Method? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsClass] TypefaceCompatApi28Impl::obtain_create_from_families_with_default_method(Self, T) -> @JavaLangReflect.Method? raise @JniRuntime.JniError
+pub fn TypefaceCompatApi28Impl::obtain_font_family(Self) -> @JavaLang.Class[@JniRuntime.JObject]? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsClass] TypefaceCompatApi28Impl::obtain_font_family_ctor(Self, T) -> @JavaLangReflect.Constructor[@JniRuntime.JObject]? raise @JniRuntime.JniError
+pub fn[T : @JavaLang.IsClass] TypefaceCompatApi28Impl::obtain_freeze_method(Self, T) -> @JavaLangReflect.Method? raise @JniRuntime.JniError
+pub fn TypefaceCompatApi28Impl::output(Self, &Logger) -> Unit
+pub fn TypefaceCompatApi28Impl::static_class_name() -> Bytes?
+pub fn TypefaceCompatApi28Impl::tap(Self, (Self) -> Unit) -> Self
+pub fn TypefaceCompatApi28Impl::to_repr(Self) -> @debug.Repr
+pub fn TypefaceCompatApi28Impl::to_string(Self) -> String
+pub impl Eq for TypefaceCompatApi28Impl
+pub impl Hash for TypefaceCompatApi28Impl
+pub impl Show for TypefaceCompatApi28Impl
+pub impl @debug.Debug for TypefaceCompatApi28Impl
+pub impl IsTypefaceCompatApi26Impl for TypefaceCompatApi28Impl
+pub impl IsTypefaceCompatApi28Impl for TypefaceCompatApi28Impl
+pub impl @JavaLang.IsObject for TypefaceCompatApi28Impl
+pub impl @JniRuntime.JavaObject for TypefaceCompatApi28Impl
+
+pub struct TypefaceCompatApi29Impl(@JniRuntime.JObject)
+pub fn TypefaceCompatApi29Impl::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TypefaceCompatApi29Impl::as_object(Self) -> @JavaLang.Object
+pub fn TypefaceCompatApi29Impl::as_typeface_compat_api29impl(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TypefaceCompatApi29Impl::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidxCoreContentRes.IsFontResourcesParserCompat_FontFamilyFilesResourceEntry, T2 : @AndroidContentRes.IsResources] TypefaceCompatApi29Impl::create_from_font_family_files_resource_entry(Self, T0, T1, T2, Int32) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidOs.IsCancellationSignal] TypefaceCompatApi29Impl::create_from_font_info(Self, T0, T1?, @JniRuntime.JObjectArray[@AndroidxCoreProvider.FontsContractCompat_FontInfo], Int32) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidOs.IsCancellationSignal, T2 : @JavaUtil.IsList] TypefaceCompatApi29Impl::create_from_font_info_with_fallback(Self, T0, T1?, T2, Int32) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaIo.IsInputStream] TypefaceCompatApi29Impl::create_from_input_stream(Self, T0, T1) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContentRes.IsResources] TypefaceCompatApi29Impl::create_from_resources_font_file(Self, T0, T1, Int32, String, Int32) -> @AndroidGraphics.Typeface?
+pub fn TypefaceCompatApi29Impl::equal(Self, Self) -> Bool
+pub fn TypefaceCompatApi29Impl::find_best_info(Self, @JniRuntime.JObjectArray[@AndroidxCoreProvider.FontsContractCompat_FontInfo], Int32) -> @AndroidxCoreProvider.FontsContractCompat_FontInfo?
+pub fn TypefaceCompatApi29Impl::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidOs.IsCancellationSignal, T2 : @AndroidContent.IsContentResolver] TypefaceCompatApi29Impl::get_font_family(Self, T0?, @JniRuntime.JObjectArray[@AndroidxCoreProvider.FontsContractCompat_FontInfo], T2) -> @AndroidGraphicsFonts.FontFamily?
+pub fn[T : @AndroidxCoreProvider.IsFontsContractCompat_FontInfo] TypefaceCompatApi29Impl::get_font_from_system_font(Self, T) -> @AndroidGraphicsFonts.Font?
+pub fn TypefaceCompatApi29Impl::hash(Self) -> Int32
+pub fn TypefaceCompatApi29Impl::hash_combine(Self, Hasher) -> Unit
+pub fn TypefaceCompatApi29Impl::new() -> Self
+pub fn TypefaceCompatApi29Impl::not_equal(Self, Self) -> Bool
+pub fn TypefaceCompatApi29Impl::output(Self, &Logger) -> Unit
+pub fn TypefaceCompatApi29Impl::static_class_name() -> Bytes?
+pub fn TypefaceCompatApi29Impl::tap(Self, (Self) -> Unit) -> Self
+pub fn TypefaceCompatApi29Impl::to_repr(Self) -> @debug.Repr
+pub fn TypefaceCompatApi29Impl::to_string(Self) -> String
+pub impl Eq for TypefaceCompatApi29Impl
+pub impl Hash for TypefaceCompatApi29Impl
+pub impl Show for TypefaceCompatApi29Impl
+pub impl @debug.Debug for TypefaceCompatApi29Impl
+pub impl IsTypefaceCompatApi29Impl for TypefaceCompatApi29Impl
+pub impl @JavaLang.IsObject for TypefaceCompatApi29Impl
+pub impl @JniRuntime.JavaObject for TypefaceCompatApi29Impl
+
+pub struct TypefaceCompatApi31Impl(@JniRuntime.JObject)
+pub fn TypefaceCompatApi31Impl::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TypefaceCompatApi31Impl::as_object(Self) -> @JavaLang.Object
+pub fn TypefaceCompatApi31Impl::as_typeface_compat_api29impl(Self) -> TypefaceCompatApi29Impl
+pub fn TypefaceCompatApi31Impl::as_typeface_compat_api31impl(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TypefaceCompatApi31Impl::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidxCoreContentRes.IsFontResourcesParserCompat_FontFamilyFilesResourceEntry, T2 : @AndroidContentRes.IsResources] TypefaceCompatApi31Impl::create_from_font_family_files_resource_entry(Self, T0, T1, T2, Int32) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidOs.IsCancellationSignal] TypefaceCompatApi31Impl::create_from_font_info(Self, T0, T1?, @JniRuntime.JObjectArray[@AndroidxCoreProvider.FontsContractCompat_FontInfo], Int32) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidOs.IsCancellationSignal, T2 : @JavaUtil.IsList] TypefaceCompatApi31Impl::create_from_font_info_with_fallback(Self, T0, T1?, T2, Int32) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaIo.IsInputStream] TypefaceCompatApi31Impl::create_from_input_stream(Self, T0, T1) -> @AndroidGraphics.Typeface?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContentRes.IsResources] TypefaceCompatApi31Impl::create_from_resources_font_file(Self, T0, T1, Int32, String, Int32) -> @AndroidGraphics.Typeface?
+pub fn TypefaceCompatApi31Impl::equal(Self, Self) -> Bool
+pub fn TypefaceCompatApi31Impl::find_best_info(Self, @JniRuntime.JObjectArray[@AndroidxCoreProvider.FontsContractCompat_FontInfo], Int32) -> @AndroidxCoreProvider.FontsContractCompat_FontInfo?
+pub fn TypefaceCompatApi31Impl::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidOs.IsCancellationSignal, T2 : @AndroidContent.IsContentResolver] TypefaceCompatApi31Impl::get_font_family(Self, T0?, @JniRuntime.JObjectArray[@AndroidxCoreProvider.FontsContractCompat_FontInfo], T2) -> @AndroidGraphicsFonts.FontFamily?
+pub fn[T : @AndroidxCoreProvider.IsFontsContractCompat_FontInfo] TypefaceCompatApi31Impl::get_font_from_system_font(Self, T) -> @AndroidGraphicsFonts.Font?
+pub fn TypefaceCompatApi31Impl::hash(Self) -> Int32
+pub fn TypefaceCompatApi31Impl::hash_combine(Self, Hasher) -> Unit
+pub fn TypefaceCompatApi31Impl::new() -> Self
+pub fn TypefaceCompatApi31Impl::not_equal(Self, Self) -> Bool
+pub fn TypefaceCompatApi31Impl::output(Self, &Logger) -> Unit
+pub fn TypefaceCompatApi31Impl::static_class_name() -> Bytes?
+pub fn TypefaceCompatApi31Impl::tap(Self, (Self) -> Unit) -> Self
+pub fn TypefaceCompatApi31Impl::to_repr(Self) -> @debug.Repr
+pub fn TypefaceCompatApi31Impl::to_string(Self) -> String
+pub impl Eq for TypefaceCompatApi31Impl
+pub impl Hash for TypefaceCompatApi31Impl
+pub impl Show for TypefaceCompatApi31Impl
+pub impl @debug.Debug for TypefaceCompatApi31Impl
+pub impl IsTypefaceCompatApi29Impl for TypefaceCompatApi31Impl
+pub impl IsTypefaceCompatApi31Impl for TypefaceCompatApi31Impl
+pub impl @JavaLang.IsObject for TypefaceCompatApi31Impl
+pub impl @JniRuntime.JavaObject for TypefaceCompatApi31Impl
+
+pub struct TypefaceCompatUtil(@JniRuntime.JObject)
+pub fn TypefaceCompatUtil::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TypefaceCompatUtil::as_object(Self) -> @JavaLang.Object
+pub fn TypefaceCompatUtil::as_typeface_compat_util(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TypefaceCompatUtil::cast(T) -> Self?
+pub fn[T : @JavaIo.IsCloseable] TypefaceCompatUtil::close_quietly(T?) -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContentRes.IsResources] TypefaceCompatUtil::copy_to_direct_buffer(T0, T1, Int32) -> @JavaNio.ByteBuffer?
+pub fn[T0 : @JavaIo.IsFile, T1 : @JavaIo.IsInputStream] TypefaceCompatUtil::copy_to_file(T0, T1) -> Bool
+pub fn[T0 : @JavaIo.IsFile, T1 : @AndroidContentRes.IsResources] TypefaceCompatUtil::copy_to_file_resources_int(T0, T1, Int32) -> Bool
+pub fn TypefaceCompatUtil::equal(Self, Self) -> Bool
+pub fn TypefaceCompatUtil::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidContent.IsContext] TypefaceCompatUtil::get_temp_file(T) -> @JavaIo.File?
+pub fn TypefaceCompatUtil::hash(Self) -> Int32
+pub fn TypefaceCompatUtil::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidOs.IsCancellationSignal, T2 : @AndroidNet.IsUri] TypefaceCompatUtil::mmap(T0, T1?, T2) -> @JavaNio.ByteBuffer?
+pub fn TypefaceCompatUtil::not_equal(Self, Self) -> Bool
+pub fn TypefaceCompatUtil::output(Self, &Logger) -> Unit
+pub fn[T0 : @AndroidContent.IsContext, T2 : @AndroidOs.IsCancellationSignal] TypefaceCompatUtil::read_font_info_into_byte_buffer(T0, @JniRuntime.JObjectArray[@AndroidxCoreProvider.FontsContractCompat_FontInfo], T2?) -> @JavaUtil.Map[@AndroidNet.Uri, @JavaNio.ByteBuffer]
+pub fn TypefaceCompatUtil::static_class_name() -> Bytes?
+pub fn TypefaceCompatUtil::tap(Self, (Self) -> Unit) -> Self
+pub fn TypefaceCompatUtil::to_repr(Self) -> @debug.Repr
+pub fn TypefaceCompatUtil::to_string(Self) -> String
+pub impl Eq for TypefaceCompatUtil
+pub impl Hash for TypefaceCompatUtil
+pub impl Show for TypefaceCompatUtil
+pub impl @debug.Debug for TypefaceCompatUtil
+pub impl IsTypefaceCompatUtil for TypefaceCompatUtil
+pub impl @JavaLang.IsObject for TypefaceCompatUtil
+pub impl @JniRuntime.JavaObject for TypefaceCompatUtil
+
+pub struct TypefaceCompat_ResourcesCallbackAdapter(@JniRuntime.JObject)
+pub fn TypefaceCompat_ResourcesCallbackAdapter::as_fonts_contract_compat_font_request_callback(Self) -> @AndroidxCoreProvider.FontsContractCompat_FontRequestCallback
+pub fn TypefaceCompat_ResourcesCallbackAdapter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TypefaceCompat_ResourcesCallbackAdapter::as_object(Self) -> @JavaLang.Object
+pub fn TypefaceCompat_ResourcesCallbackAdapter::as_typeface_compat_resources_callback_adapter(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TypefaceCompat_ResourcesCallbackAdapter::cast(T) -> Self?
+pub fn TypefaceCompat_ResourcesCallbackAdapter::equal(Self, Self) -> Bool
+pub fn TypefaceCompat_ResourcesCallbackAdapter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TypefaceCompat_ResourcesCallbackAdapter::hash(Self) -> Int32
+pub fn TypefaceCompat_ResourcesCallbackAdapter::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidxCoreContentRes.IsResourcesCompat_FontCallback] TypefaceCompat_ResourcesCallbackAdapter::new(T?) -> Self
+pub fn TypefaceCompat_ResourcesCallbackAdapter::not_equal(Self, Self) -> Bool
+pub fn TypefaceCompat_ResourcesCallbackAdapter::on_typeface_request_failed(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsTypeface] TypefaceCompat_ResourcesCallbackAdapter::on_typeface_retrieved(Self, T) -> Unit
+pub fn TypefaceCompat_ResourcesCallbackAdapter::output(Self, &Logger) -> Unit
+pub fn TypefaceCompat_ResourcesCallbackAdapter::static_class_name() -> Bytes?
+pub fn TypefaceCompat_ResourcesCallbackAdapter::tap(Self, (Self) -> Unit) -> Self
+pub fn TypefaceCompat_ResourcesCallbackAdapter::to_repr(Self) -> @debug.Repr
+pub fn TypefaceCompat_ResourcesCallbackAdapter::to_string(Self) -> String
+pub impl Eq for TypefaceCompat_ResourcesCallbackAdapter
+pub impl Hash for TypefaceCompat_ResourcesCallbackAdapter
+pub impl Show for TypefaceCompat_ResourcesCallbackAdapter
+pub impl @debug.Debug for TypefaceCompat_ResourcesCallbackAdapter
+pub impl IsTypefaceCompat_ResourcesCallbackAdapter for TypefaceCompat_ResourcesCallbackAdapter
+pub impl @AndroidxCoreProvider.IsFontsContractCompat_FontRequestCallback for TypefaceCompat_ResourcesCallbackAdapter
+pub impl @JavaLang.IsObject for TypefaceCompat_ResourcesCallbackAdapter
+pub impl @JniRuntime.JavaObject for TypefaceCompat_ResourcesCallbackAdapter
+
+// Type aliases
+
+// Traits
+pub(open) trait IsBitmapCompat {
+  fn as_bitmap_compat(Self) -> BitmapCompat
+}
+
+pub(open) trait IsBitmapKt {
+  fn as_bitmap_kt(Self) -> BitmapKt
+}
+
+pub(open) trait IsBlendModeColorFilterCompat {
+  fn as_blend_mode_color_filter_compat(Self) -> BlendModeColorFilterCompat
+}
+
+pub(open) trait IsBlendModeCompat {
+  fn as_blend_mode_compat(Self) -> BlendModeCompat
+}
+
+pub(open) trait IsCanvasKt {
+  fn as_canvas_kt(Self) -> CanvasKt
+}
+
+pub(open) trait IsColorKt {
+  fn as_color_kt(Self) -> ColorKt
+}
+
+pub(open) trait IsColorUtils {
+  fn as_color_utils(Self) -> ColorUtils
+}
+
+pub(open) trait IsImageDecoderKt {
+  fn as_image_decoder_kt(Self) -> ImageDecoderKt
+}
+
+pub(open) trait IsInsets {
+  fn as_insets(Self) -> Insets
+}
+
+pub(open) trait IsMatrixKt {
+  fn as_matrix_kt(Self) -> MatrixKt
+}
+
+pub(open) trait IsPaintCompat {
+  fn as_paint_compat(Self) -> PaintCompat
+}
+
+pub(open) trait IsPaintKt {
+  fn as_paint_kt(Self) -> PaintKt
+}
+
+pub(open) trait IsPathKt {
+  fn as_path_kt(Self) -> PathKt
+}
+
+pub(open) trait IsPathParser {
+  fn as_path_parser(Self) -> PathParser
+}
+
+pub(open) trait IsPathParser_PathDataNode {
+  fn as_path_parser_path_data_node(Self) -> PathParser_PathDataNode
+}
+
+pub(open) trait IsPathSegment {
+  fn as_path_segment(Self) -> PathSegment
+}
+
+pub(open) trait IsPathUtils {
+  fn as_path_utils(Self) -> PathUtils
+}
+
+pub(open) trait IsPictureKt {
+  fn as_picture_kt(Self) -> PictureKt
+}
+
+pub(open) trait IsPointKt {
+  fn as_point_kt(Self) -> PointKt
+}
+
+pub(open) trait IsPorterDuffKt {
+  fn as_porter_duff_kt(Self) -> PorterDuffKt
+}
+
+pub(open) trait IsRectKt {
+  fn as_rect_kt(Self) -> RectKt
+}
+
+pub(open) trait IsRegionKt {
+  fn as_region_kt(Self) -> RegionKt
+}
+
+pub(open) trait IsShaderKt {
+  fn as_shader_kt(Self) -> ShaderKt
+}
+
+pub(open) trait IsTypefaceCompat {
+  fn as_typeface_compat(Self) -> TypefaceCompat
+}
+
+pub(open) trait IsTypefaceCompatApi26Impl {
+  fn as_typeface_compat_api26impl(Self) -> TypefaceCompatApi26Impl
+}
+
+pub(open) trait IsTypefaceCompatApi28Impl {
+  fn as_typeface_compat_api28impl(Self) -> TypefaceCompatApi28Impl
+}
+
+pub(open) trait IsTypefaceCompatApi29Impl {
+  fn as_typeface_compat_api29impl(Self) -> TypefaceCompatApi29Impl
+}
+
+pub(open) trait IsTypefaceCompatApi31Impl {
+  fn as_typeface_compat_api31impl(Self) -> TypefaceCompatApi31Impl
+}
+
+pub(open) trait IsTypefaceCompatUtil {
+  fn as_typeface_compat_util(Self) -> TypefaceCompatUtil
+}
+
+pub(open) trait IsTypefaceCompat_ResourcesCallbackAdapter {
+  fn as_typeface_compat_resources_callback_adapter(Self) -> TypefaceCompat_ResourcesCallbackAdapter
+}
