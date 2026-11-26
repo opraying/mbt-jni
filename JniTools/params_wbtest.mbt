@@ -21,17 +21,13 @@ test "source parameter names survive arrays, generics, varargs and nesting" {
   )
   assert_eq(
     idx.lookup(
-      "android/content/Intent",
-      "putExtra",
-      "(Ljava/lang/String;[Z)Landroid/content/Intent;",
+      "android/content/Intent", "putExtra", "(Ljava/lang/String;[Z)Landroid/content/Intent;",
     ),
     Some(["name", "value"]),
   )
   assert_eq(
     idx.lookup(
-      "android/content/Intent",
-      "forEach",
-      "(Ljava/util/function/Consumer;)V",
+      "android/content/Intent", "forEach", "(Ljava/util/function/Consumer;)V",
     ),
     Some(["action"]),
   )
@@ -49,21 +45,18 @@ test "source parameter names survive arrays, generics, varargs and nesting" {
   )
   assert_eq(
     idx.lookup(
-      "android/content/Intent",
-      "format",
-      "(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+      "android/content/Intent", "format", "(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
     ),
     Some(["format", "args_"]),
   )
   assert_eq(
     idx.lookup(
-      "android/content/Intent",
-      "click",
-      "(Landroid/view/View$OnClickListener;)V",
+      "android/content/Intent", "click", "(Landroid/view/View$OnClickListener;)V",
     ),
     Some(["listener"]),
   )
 }
+
 ///|
 test "shift operators, C-style arrays, nested types and shared signatures" {
   let idx = ParamIndex::empty()
@@ -94,22 +87,40 @@ test "shift operators, C-style arrays, nested types and shared signatures" {
     ),
   )
   // `<<` inside an annotation argument no longer swallows the rest of the file.
-  assert_eq(idx.lookup("android/view/View", "setTooltipText", "(Ljava/lang/CharSequence;)V"), Some(["tooltip_text"]))
-  assert_eq(idx.lookup("android/view/View$MeasureSpec", "makeMeasureSpec", "(II)I"), Some(["size", "mode"]))
+  assert_eq(
+    idx.lookup(
+      "android/view/View", "setTooltipText", "(Ljava/lang/CharSequence;)V",
+    ),
+    Some(["tooltip_text"]),
+  )
+  assert_eq(
+    idx.lookup("android/view/View$MeasureSpec", "makeMeasureSpec", "(II)I"),
+    Some(["size", "mode"]),
+  )
   // `char dst[]` is an array.
-  assert_eq(idx.lookup("android/view/View", "getChars", "(I[CI)V"), Some(["src_begin", "dst", "dst_begin"]))
+  assert_eq(
+    idx.lookup("android/view/View", "getChars", "(I[CI)V"),
+    Some(["src_begin", "dst", "dst_begin"]),
+  )
   // `LayoutParams` is `ViewGroup.LayoutParams`, resolved by simple name.
   assert_eq(
-    idx.lookup("android/view/View", "addView", "(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V"),
+    idx.lookup(
+      "android/view/View", "addView", "(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V",
+    ),
     Some(["child", "params"]),
   )
   // A long type-variable name (`Params`) erases to Object in the descriptor.
   assert_eq(
-    idx.lookup("android/view/View", "doInBackground", "([Ljava/lang/Object;)Ljava/lang/Object;"),
+    idx.lookup(
+      "android/view/View", "doInBackground", "([Ljava/lang/Object;)Ljava/lang/Object;",
+    ),
     Some(["params"]),
   )
   // No source on the owner: names shared by every other declaration.
-  assert_eq(idx.lookup("android/graphics/RecordingCanvas", "drawColor", "(I)V"), Some(["color"]))
+  assert_eq(
+    idx.lookup("android/graphics/RecordingCanvas", "drawColor", "(I)V"),
+    Some(["color"]),
+  )
   // Simple-name agreement still needs the same primitive kinds.
   assert_eq(idx.lookup("android/view/View", "getChars", "(I[II)V"), None)
 }

@@ -1,6 +1,9 @@
 ///|
 /// §3.6. `since` first, so a meth added in a later API cannot take the bare name.
-pub fn name_overloads(methods : Array[RichMethod], config : TransConfig) -> Array[RichMethod] {
+pub fn name_overloads(
+  methods : Array[RichMethod],
+  config : TransConfig,
+) -> Array[RichMethod] {
   let groups = @hashmap.HashMap::HashMap([])
   let mut i = 0
   while i < methods.length() {
@@ -17,7 +20,8 @@ pub fn name_overloads(methods : Array[RichMethod], config : TransConfig) -> Arra
     let meth = named[i]
     // Pins are keyed by the declaring class, so a subclass that inherits the
     // method (Button from TextView) binds the same name as the declarer.
-    let pin = match config.overload_name(meth.owner, meth.name, meth.descriptor) {
+    let pin = match
+      config.overload_name(meth.owner, meth.name, meth.descriptor) {
       Some(moon) => Some(moon)
       None =>
         if meth.declared != meth.owner {
@@ -79,7 +83,7 @@ fn can_strip_getter(meth : RichMethod) -> String? {
 ///|
 fn drop_get_prefixes(
   methods : Array[RichMethod],
-  buckets : Array[(String, Array[Int])],
+  buckets : Array[(String, Array[Int32])],
 ) -> Unit {
   let cands : Array[String?] = Array::make(methods.length(), None)
   let cand_counts = @hashmap.HashMap::HashMap([])
@@ -132,7 +136,7 @@ fn sanitize_moon(name : String) -> String {
 }
 
 ///|
-fn assign_group(methods : Array[RichMethod], idxs : Array[Int]) -> Unit {
+fn assign_group(methods : Array[RichMethod], idxs : Array[Int32]) -> Unit {
   let mut best = -1
   let mut i = 0
   while i < idxs.length() {
@@ -239,7 +243,9 @@ fn disambiguate_once(methods : Array[RichMethod]) -> Bool {
       while n < idxs.length() {
         let at = idxs[n]
         if n > 0 || methods[at].moon_name == "" {
-          let mut name = methods[at].moon_name + "_" + ret_token(methods[at].descriptor)
+          let mut name = methods[at].moon_name +
+            "_" +
+            ret_token(methods[at].descriptor)
           if n > 1 {
             name = name + "_" + n.to_string()
           }
@@ -254,7 +260,7 @@ fn disambiguate_once(methods : Array[RichMethod]) -> Bool {
 }
 
 ///|
-fn sort_idxs(methods : Array[RichMethod], idxs : Array[Int]) -> Unit {
+fn sort_idxs(methods : Array[RichMethod], idxs : Array[Int32]) -> Unit {
   let mut i = 1
   while i < idxs.length() {
     let key = idxs[i]
@@ -278,7 +284,7 @@ fn method_before(a : RichMethod, b : RichMethod) -> Bool {
 }
 
 ///|
-fn arg_count(descriptor : String) -> Int {
+fn arg_count(descriptor : String) -> Int32 {
   match @JniEncode.MethodDesc::parse(descriptor) {
     Err(_) => 999
     Ok(desc) => desc.args.length()
@@ -286,7 +292,7 @@ fn arg_count(descriptor : String) -> Int {
 }
 
 ///|
-fn ref_count(descriptor : String) -> Int {
+fn ref_count(descriptor : String) -> Int32 {
   match @JniEncode.MethodDesc::parse(descriptor) {
     Err(_) => 0
     Ok(desc) => {
@@ -331,14 +337,14 @@ fn arg_suffix(descriptor : String, bare : String) -> String {
 }
 
 ///|
-fn shared_prefix(desc : @JniEncode.MethodDesc, bare : String) -> Int {
+fn shared_prefix(desc : @JniEncode.MethodDesc, bare : String) -> Int32 {
   match @JniEncode.MethodDesc::parse(bare) {
     Err(_) => 0
     Ok(base) => {
       let mut i = 0
       while i < desc.args.length() &&
-        i < base.args.length() &&
-        type_desc_eq(desc.args[i], base.args[i]) {
+            i < base.args.length() &&
+            type_desc_eq(desc.args[i], base.args[i]) {
         i = i + 1
       }
       i
@@ -410,7 +416,9 @@ fn ident_token(name : String) -> String {
       }
     } else if c >= 'A' && c <= 'Z' {
       let prev_lower = i > 0 && chars[i - 1] >= 'a' && chars[i - 1] <= 'z'
-      let next_lower = i + 1 < chars.length() && chars[i + 1] >= 'a' && chars[i + 1] <= 'z'
+      let next_lower = i + 1 < chars.length() &&
+        chars[i + 1] >= 'a' &&
+        chars[i + 1] <= 'z'
       let prev_upper = i > 0 && chars[i - 1] >= 'A' && chars[i - 1] <= 'Z'
       if !prev_break && (prev_lower || (prev_upper && next_lower)) {
         buf.write_char('_')
@@ -430,7 +438,7 @@ fn ident_token(name : String) -> String {
 }
 
 ///|
-fn str_cmp(a : String, b : String) -> Int {
+fn str_cmp(a : String, b : String) -> Int32 {
   let ac = a.to_array()
   let bc = b.to_array()
   let mut i = 0

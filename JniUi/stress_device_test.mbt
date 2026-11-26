@@ -1,6 +1,9 @@
 ///|
-fn stress_tree(round : Int, step : Int) -> @JniUi.Node {
-  let a = @JniUi.text("r" + round.to_string() + "-s" + step.to_string(), key="a")
+fn stress_tree(round : Int32, step : Int32) -> @JniUi.Node {
+  let a = @JniUi.text(
+    "r" + round.to_string() + "-s" + step.to_string(),
+    key="a",
+  )
   let b = @JniUi.button("btn-" + step.to_string(), fn() { () }, key="b")
   let c = @JniUi.edit("draft-" + step.to_string(), fn(_s) { () }, key="c")
   let items = if step % 2 == 0 { [a, b, c] } else { [c, a, b] }
@@ -19,9 +22,7 @@ test "stress rapid mount rerender unmount cycles" {
     return
   }
   let probe = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"activity",
-    b"()Landroid/app/Activity;",
+    b"research/mbt/testharness/Probe", b"activity", b"()Landroid/app/Activity;",
     true,
   )
   let done = @ref.Ref(0)

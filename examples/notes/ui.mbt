@@ -13,25 +13,19 @@ let mounted : @ref.Ref[@JniUi.Mount?] = @ref.Ref(None)
 ///|
 fn screen() -> @JniUi.Node {
   let rows = items.val
-  @JniUi.column(
-    "root",
-    [
-      @JniUi.edit(draft.val, fn(text) { draft.val = text }, key="draft"),
-      @JniUi.row(
-        "actions",
-        [
-          @JniUi.button("add", add_note, key="add"),
-          @JniUi.button("share", share_note, key="share"),
-        ],
-      ),
-      @JniUi.list(
-        rows.length(),
-        fn(i) { i.to_string() },
-        fn(i) { @JniUi.text(rows[i]) },
-        key_name="notes",
-      ),
-    ],
-  )
+  @JniUi.column("root", [
+    @JniUi.edit(draft.val, fn(text) { draft.val = text }, key="draft"),
+    @JniUi.row("actions", [
+      @JniUi.button("add", add_note, key="add"),
+      @JniUi.button("share", share_note, key="share"),
+    ]),
+    @JniUi.list(
+      rows.length(),
+      fn(i) { i.to_string() },
+      fn(i) { @JniUi.text(rows[i]) },
+      key_name="notes",
+    ),
+  ])
 }
 
 ///|
@@ -59,7 +53,9 @@ fn share_note() -> Unit {
     None => ()
     Some(activity) => {
       let body = joined()
-      let send = @AndroidContent.Intent::new_string(@AndroidContent.Intent_ACTION_SEND)
+      let send = @AndroidContent.Intent::new_string(
+        @AndroidContent.Intent_ACTION_SEND,
+      )
       ignore(send.set_type(Some("text/plain")))
       ignore(send.put_extra(@AndroidContent.Intent_EXTRA_TEXT, Some(body)))
       match @AndroidContent.Intent::create_chooser(send, "notes") {

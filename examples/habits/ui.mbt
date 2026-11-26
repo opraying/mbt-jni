@@ -24,15 +24,13 @@ pub fn habit_run_with_timeout(url : String) -> Unit {
 ///|
 /// 3.5 Read a file
 pub fn habit_read_file(path : String) -> Bytes raise @JniRuntime.JniError {
-  @JavaNioFile.Files::read_all_bytes(
-    @JavaNioFile.Path::from_string(path),
-  ).to_bytes()
+  @JavaNioFile.Files::read_all_bytes(@JavaNioFile.Path::from_string(path)).to_bytes()
 }
 
 ///|
 /// 3.6 Implement / subclass a platform type (single-method SAM)
 pub fn habit_click_listener(
-  count : @ref.Ref[Int],
+  count : @ref.Ref[Int32],
 ) -> @AndroidView.View_OnClickListener raise @JniRuntime.JniError {
   @AndroidView.View_OnClickListener::implement(fn(_v) {
     count.val = count.val + 1
@@ -42,7 +40,7 @@ pub fn habit_click_listener(
 ///|
 /// 3.1 + 3.4 Window/view creation and button click habit
 fn build(activity : @AndroidApp.Activity) -> Unit {
-  let count : @ref.Ref[Int] = @ref.Ref(0)
+  let count : @ref.Ref[Int32] = @ref.Ref(0)
   let layout = @AndroidWidget.LinearLayout::new(activity)
   layout.set_orientation(1)
   let label = @AndroidWidget.TextView::new(activity)

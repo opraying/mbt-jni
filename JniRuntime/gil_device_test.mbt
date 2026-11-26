@@ -12,10 +12,7 @@ test "java thread reenters moonbit" {
     return
   }
   let cross = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"crossThread",
-    b"()I",
-    true,
+    b"research/mbt/testharness/Probe", b"crossThread", b"()I", true,
   )
   assert_eq(cross.invoke_static_i32(@JniRuntime.Args::make(0)), 7)
 }

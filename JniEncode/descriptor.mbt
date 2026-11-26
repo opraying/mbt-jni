@@ -57,7 +57,7 @@ pub fn MethodDesc::parse(s : String) -> Result[MethodDesc, String] {
         Err(err) => Err(err)
         Ok((ret, next)) =>
           if next == chars.length() {
-            Ok({ args, ret })
+            Ok({ args, ret, })
           } else {
             Err("trailing method descriptor")
           }
@@ -69,9 +69,9 @@ pub fn MethodDesc::parse(s : String) -> Result[MethodDesc, String] {
 ///|
 fn parse_args(
   chars : Array[Char],
-  pos : Int,
+  pos : Int32,
   acc : Array[JType],
-) -> Result[(Array[JType], Int), String] {
+) -> Result[(Array[JType], Int32), String] {
   if pos >= chars.length() {
     return Err("unclosed method descriptor")
   }
@@ -89,7 +89,10 @@ fn parse_args(
 }
 
 ///|
-fn parse_type(chars : Array[Char], pos : Int) -> Result[(JType, Int), String] {
+fn parse_type(
+  chars : Array[Char],
+  pos : Int32,
+) -> Result[(JType, Int32), String] {
   if pos >= chars.length() {
     return Err("truncated descriptor")
   }
@@ -114,7 +117,10 @@ fn parse_type(chars : Array[Char], pos : Int) -> Result[(JType, Int), String] {
 }
 
 ///|
-fn parse_object(chars : Array[Char], pos : Int) -> Result[(JType, Int), String] {
+fn parse_object(
+  chars : Array[Char],
+  pos : Int32,
+) -> Result[(JType, Int32), String] {
   let mut i = pos
   while i < chars.length() && chars[i] != ';' {
     i = i + 1
@@ -127,7 +133,7 @@ fn parse_object(chars : Array[Char], pos : Int) -> Result[(JType, Int), String] 
 }
 
 ///|
-fn chars_to_string(chars : Array[Char], start : Int, end : Int) -> String {
+fn chars_to_string(chars : Array[Char], start : Int32, end : Int32) -> String {
   let buf = StringBuilder()
   let mut i = start
   while i < end {

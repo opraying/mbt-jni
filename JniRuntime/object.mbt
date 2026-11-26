@@ -87,7 +87,7 @@ pub fn JniError::unavailable() -> JniError {
 /// `java.io.IOException: disk full`. `Missing` prints `JniError.Missing`.
 /// Printing calls into the JVM, so it needs a JNI-attached thread; when
 /// `toString()` is unavailable it falls back to `JniError.Exception`.
-pub impl Show for JniError with output(self, logger) {
+pub impl Show for JniError with fn output(self, logger) {
   match self {
     Exception(ex) =>
       if physical_equal(ex, timeout_marker) {
@@ -110,7 +110,7 @@ pub extend JniError with Show::{output, to_string}
 ///|
 /// `Exception`s are equal when they hold the same Java throwable
 /// (`IsSameObject`); `Missing` equals `Missing`.
-pub impl Eq for JniError with equal(self, other) {
+pub impl Eq for JniError with fn equal(self, other) {
   match (self, other) {
     (Exception(a), Exception(b)) =>
       if is_host_marker(a) || is_host_marker(b) {
@@ -127,7 +127,7 @@ pub impl Eq for JniError with equal(self, other) {
 pub extend JniError with Eq::{equal, not_equal}
 
 ///|
-pub impl Debug for JniError with to_repr(self) {
+pub impl Debug for JniError with fn to_repr(self) {
   match self {
     Exception(ex) =>
       if physical_equal(ex, timeout_marker) {
@@ -148,66 +148,42 @@ pub extend JniError with Debug::{to_repr}
 
 ///|
 let err_get_message_cell : MemberCell = MemberCell::make(
-  b"java/lang/Throwable",
-  b"getMessage",
-  b"()Ljava/lang/String;",
-  false,
+  b"java/lang/Throwable", b"getMessage", b"()Ljava/lang/String;", false,
 )
 
 ///|
 let err_object_get_class_cell : MemberCell = MemberCell::make(
-  b"java/lang/Object",
-  b"getClass",
-  b"()Ljava/lang/Class;",
-  false,
+  b"java/lang/Object", b"getClass", b"()Ljava/lang/Class;", false,
 )
 
 ///|
 let err_class_get_name_cell : MemberCell = MemberCell::make(
-  b"java/lang/Class",
-  b"getName",
-  b"()Ljava/lang/String;",
-  false,
+  b"java/lang/Class", b"getName", b"()Ljava/lang/String;", false,
 )
 
 ///|
 let err_print_stack_trace_cell : MemberCell = MemberCell::make(
-  b"java/lang/Throwable",
-  b"printStackTrace",
-  b"(Ljava/io/PrintWriter;)V",
-  false,
+  b"java/lang/Throwable", b"printStackTrace", b"(Ljava/io/PrintWriter;)V", false,
 )
 
 ///|
 let err_string_writer_init_cell : MemberCell = MemberCell::make(
-  b"java/io/StringWriter",
-  b"<init>",
-  b"()V",
-  false,
+  b"java/io/StringWriter", b"<init>", b"()V", false,
 )
 
 ///|
 let err_string_writer_to_string_cell : MemberCell = MemberCell::make(
-  b"java/io/StringWriter",
-  b"toString",
-  b"()Ljava/lang/String;",
-  false,
+  b"java/io/StringWriter", b"toString", b"()Ljava/lang/String;", false,
 )
 
 ///|
 let err_print_writer_init_cell : MemberCell = MemberCell::make(
-  b"java/io/PrintWriter",
-  b"<init>",
-  b"(Ljava/io/Writer;)V",
-  false,
+  b"java/io/PrintWriter", b"<init>", b"(Ljava/io/Writer;)V", false,
 )
 
 ///|
 let err_print_writer_flush_cell : MemberCell = MemberCell::make(
-  b"java/io/PrintWriter",
-  b"flush",
-  b"()V",
-  false,
+  b"java/io/PrintWriter", b"flush", b"()V", false,
 )
 
 ///|
@@ -271,7 +247,11 @@ pub fn JniError::domain(self : JniError) -> String {
         "jni"
       } else {
         let cls = self.class_name()
-        if cls == "" { "jni" } else { cls }
+        if cls == "" {
+          "jni"
+        } else {
+          cls
+        }
       }
     Missing => "jni"
   }
@@ -279,7 +259,7 @@ pub fn JniError::domain(self : JniError) -> String {
 
 ///|
 /// Numeric error code (`0` for JNI exceptions and runtime errors).
-pub fn JniError::code(self : JniError) -> Int {
+pub fn JniError::code(self : JniError) -> Int32 {
   ignore(self)
   0
 }
@@ -327,7 +307,10 @@ pub fn JniError::is_cancelled(self : JniError) -> Bool {
   match self {
     Exception(ex) =>
       physical_equal(ex, cancelled_marker) ||
-      (!is_host_marker(ex) && self.is_instance(b"java/util/concurrent/CancellationException"))
+      (
+        !is_host_marker(ex) &&
+        self.is_instance(b"java/util/concurrent/CancellationException")
+      )
     Missing => false
   }
 }
@@ -341,34 +324,34 @@ pub fn JniError::stack_trace(self : JniError) -> String {
         ""
       } else {
         match err_string_writer_init_cell.invoke_new(Args::make(0)) {
-        None => ""
-        Some(sw) => {
-          let pw_args = err_print_writer_init_cell.borrow_args(1)
-          pw_args.set_obj(0, sw)
-          let pw = err_print_writer_init_cell.invoke_new(pw_args)
-          keepalive(sw)
-          err_print_writer_init_cell.release_args()
-          match pw {
-            None => ""
-            Some(writer) => {
-              let st_args = err_print_stack_trace_cell.borrow_args(1)
-              st_args.set_obj(0, writer)
-              err_print_stack_trace_cell.invoke_void(ex, st_args)
-              keepalive(writer)
-              err_print_stack_trace_cell.release_args()
-              err_print_writer_flush_cell.invoke_void(writer, Args::make(0))
-              match
-                err_string_writer_to_string_cell.invoke_string(
-                  sw,
-                  Args::make(0),
-                ) {
-                Some(s) => s
-                None => ""
+          None => ""
+          Some(sw) => {
+            let pw_args = err_print_writer_init_cell.borrow_args(1)
+            pw_args.set_obj(0, sw)
+            let pw = err_print_writer_init_cell.invoke_new(pw_args)
+            keepalive(sw)
+            err_print_writer_init_cell.release_args()
+            match pw {
+              None => ""
+              Some(writer) => {
+                let st_args = err_print_stack_trace_cell.borrow_args(1)
+                st_args.set_obj(0, writer)
+                err_print_stack_trace_cell.invoke_void(ex, st_args)
+                keepalive(writer)
+                err_print_stack_trace_cell.release_args()
+                err_print_writer_flush_cell.invoke_void(writer, Args::make(0))
+                match
+                  err_string_writer_to_string_cell.invoke_string(
+                    sw,
+                    Args::make(0),
+                  ) {
+                  Some(s) => s
+                  None => ""
+                }
               }
             }
           }
         }
-      }
       }
     Missing => ""
   }
@@ -395,35 +378,40 @@ extern "C" fn jni_assume_object(p : NullableObject) -> JObject = "jni_assume_obj
 ///|
 /// Open trait for `JObject` and every generated Java class wrapper.
 pub(open) trait JavaObject {
-  as_jobject(Self) -> JObject
-  from_jobject(JObject) -> Self
-  static_class_name() -> Bytes?
-  tap(Self, (Self) -> Unit) -> Self = _
+  fn as_jobject(Self) -> JObject
+  fn from_jobject(JObject) -> Self
+  fn static_class_name() -> Bytes?
+  fn tap(Self, (Self) -> Unit) -> Self = _
 }
 
 ///|
-impl JavaObject with tap(self, f) {
+impl JavaObject with fn tap(self, f) {
   f(self)
   self
 }
 
 ///|
-pub impl JavaObject for JObject with as_jobject(self) {
+pub impl JavaObject for JObject with fn as_jobject(self) {
   self
 }
 
 ///|
-pub impl JavaObject for JObject with from_jobject(obj) {
+pub impl JavaObject for JObject with fn from_jobject(obj) {
   obj
 }
 
 ///|
-pub impl JavaObject for JObject with static_class_name() {
+pub impl JavaObject for JObject with fn static_class_name() {
   None
 }
 
 ///|
-pub extend JObject with JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+pub extend JObject with JavaObject::{
+  as_jobject,
+  from_jobject,
+  static_class_name,
+  tap,
+}
 
 ///|
 /// `IsInstanceOf` against `T::static_class_name()`. `None` when the class
@@ -442,18 +430,18 @@ pub fn[T : JavaObject] cast(obj : JObject) -> T? {
 
 ///|
 #borrow(obj, name)
-extern "C" fn jni_is_instance(obj : JObject, name : Bytes) -> Int = "jni_is_instance"
+extern "C" fn jni_is_instance(obj : JObject, name : Bytes) -> Int32 = "jni_is_instance"
 
 ///|
 #borrow(a, b)
-extern "C" fn jni_same_object(a : JObject, b : JObject) -> Int = "jni_same_object"
+extern "C" fn jni_same_object(a : JObject, b : JObject) -> Int32 = "jni_same_object"
 
 ///|
 #borrow(obj)
-extern "C" fn jni_identity_hash(obj : JObject) -> Int = "jni_identity_hash"
+extern "C" fn jni_identity_hash(obj : JObject) -> Int32 = "jni_identity_hash"
 
 ///|
-pub impl Eq for JObject with equal(self, other) {
+pub impl Eq for JObject with fn equal(self, other) {
   jni_same_object(self, other) != 0
 }
 
@@ -461,7 +449,7 @@ pub impl Eq for JObject with equal(self, other) {
 pub extend JObject with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for JObject with hash_combine(self, hasher) {
+pub impl Hash for JObject with fn hash_combine(self, hasher) {
   hasher.combine_int(jni_identity_hash(self))
 }
 
@@ -473,7 +461,7 @@ pub extend JObject with Hash::{hash_combine, hash}
 extern "C" fn jni_object_to_string(obj : JObject) -> NullableObject = "jni_object_to_string"
 
 ///|
-pub impl Show for JObject with output(self, logger) {
+pub impl Show for JObject with fn output(self, logger) {
   match adopt_object(jni_object_to_string(self)) {
     Some(value) => logger.write_string(value.as_string())
     None => logger.write_string("")
@@ -485,7 +473,7 @@ pub extend JObject with Show::{output, to_string}
 
 ///|
 /// `<JObject: toString()>`, so `assert_eq` and `debug_inspect` work on handles.
-pub impl Debug for JObject with to_repr(self) {
+pub impl Debug for JObject with fn to_repr(self) {
   Repr::opaque_("JObject", Repr::literal(self.to_string()))
 }
 
@@ -493,7 +481,7 @@ pub impl Debug for JObject with to_repr(self) {
 pub extend JObject with Debug::{to_repr}
 
 ///|
-extern "C" fn jni_push_local_frame(capacity : Int) -> Int = "jni_push_local_frame"
+extern "C" fn jni_push_local_frame(capacity : Int32) -> Int32 = "jni_push_local_frame"
 
 ///|
 extern "C" fn jni_pop_local_frame() -> Unit = "jni_pop_local_frame"
@@ -504,10 +492,7 @@ extern "C" fn jni_promote_local(made : JLocal) -> NullableObject = "jni_promote_
 ///|
 /// `PushLocalFrame` / `PopLocalFrame` around `body`. Locals created inside
 /// die when this returns. `promote` is the way to keep one.
-pub fn[T] with_local_frame(
-  capacity : Int,
-  body : () -> T raise?,
-) -> T raise {
+pub fn[T] with_local_frame(capacity : Int32, body : () -> T raise?) -> T raise {
   if jni_push_local_frame(capacity) == 0 {
     raise Missing
   }
@@ -563,13 +548,13 @@ pub struct WeakRef[T] {
 ///|
 /// Create a typed weak reference to `obj`.
 pub fn[T : JavaObject] WeakRef::new(obj : T) -> WeakRef[T] {
-  { weak: JWeak::new(obj.as_jobject()), tag: None }
+  { weak: JWeak::new(obj.as_jobject()), tag: None, }
 }
 
 ///|
 /// Upgrade to a strong `T`, or `None` once collected (or on host without a JVM).
 pub fn[T : JavaObject] WeakRef::get(self : WeakRef[T]) -> T? {
-  let { weak, tag: _ } = self
+  let { weak, tag: _, } = self
   if weak_cleared(weak) {
     return None
   }
@@ -582,7 +567,7 @@ pub fn[T : JavaObject] WeakRef::get(self : WeakRef[T]) -> T? {
 ///|
 /// True once the referent has been collected (or on host without a JVM).
 pub fn[T] WeakRef::is_cleared(self : WeakRef[T]) -> Bool {
-  let { weak, tag: _ } = self
+  let { weak, tag: _, } = self
   weak_cleared(weak)
 }
 

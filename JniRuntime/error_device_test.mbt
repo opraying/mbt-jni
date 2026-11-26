@@ -8,10 +8,7 @@ test "member_available does not abort" {
   )
   assert_true(
     !@JniRuntime.member_available(
-      b"java/lang/String",
-      b"noSuchMethod",
-      b"()V",
-      false,
+      b"java/lang/String", b"noSuchMethod", b"()V", false,
     ),
   )
 }
@@ -23,10 +20,7 @@ test "checked exception raises and the next call works" {
   }
   try {
     let fail = @JniRuntime.lookup_member(
-      b"research/mbt/testharness/Probe",
-      b"checkedFail",
-      b"()V",
-      true,
+      b"research/mbt/testharness/Probe", b"checkedFail", b"()V", true,
     )
     fail.invoke_static_void(@JniRuntime.Args::make(0))
     @JniRuntime.check_jni()
@@ -35,10 +29,7 @@ test "checked exception raises and the next call works" {
     _ => ()
   }
   let hit = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"hit",
-    b"()I",
-    true,
+    b"research/mbt/testharness/Probe", b"hit", b"()I", true,
   )
   assert_eq(hit.invoke_static_i32(@JniRuntime.Args::make(0)), 1)
 }
@@ -51,10 +42,7 @@ test "JniError helpers inspect caught Java exception" {
   let mut captured : @JniRuntime.JniError = Missing
   try {
     let fail = @JniRuntime.lookup_member(
-      b"research/mbt/testharness/Probe",
-      b"checkedFail",
-      b"()V",
-      true,
+      b"research/mbt/testharness/Probe", b"checkedFail", b"()V", true,
     )
     fail.invoke_static_void(@JniRuntime.Args::make(0))
     @JniRuntime.check_jni()
@@ -92,10 +80,7 @@ test "CallNonvirtual invokes superclass implementation on Object.toString" {
     }
   }
   let to_str = @JniRuntime.MemberCell::make(
-    b"java/lang/Object",
-    b"toString",
-    b"()Ljava/lang/String;",
-    false,
+    b"java/lang/Object", b"toString", b"()Ljava/lang/String;", false,
   )
   let virtual_str = to_str.invoke_string(s, @JniRuntime.Args::make(0))
   assert_eq(virtual_str, Some("hello"))

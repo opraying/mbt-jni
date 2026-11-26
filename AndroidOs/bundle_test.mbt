@@ -5,10 +5,12 @@ test "Bundle::of fails safely with unavailable on host" {
   }
   let threw = try {
     ignore(
-      @AndroidOs.Bundle::of([
-        ("k", @AndroidOs.BundleValue::Str("v")),
-        ("n", @AndroidOs.BundleValue::Int(1)),
-      ][:]),
+      @AndroidOs.Bundle::of(
+        [
+          ("k", @AndroidOs.BundleValue::Str("v")),
+          ("n", @AndroidOs.BundleValue::Int(1)),
+        ][:],
+      ),
     )
     false
   } catch {

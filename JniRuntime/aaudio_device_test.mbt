@@ -20,7 +20,7 @@ test "AAudioOutputStream opens, accepts float32 PCM, advances frame clock, pause
   let frames = 1024
   let samples : FixedArray[Float] = FixedArray::make(frames * 2, 0.0)
   for i = 0; i < frames; i = i + 1 {
-    let v : Float = if (i / 32) % 2 == 0 { 0.05 } else { -0.05 }
+    let v : Float = if i / 32 % 2 == 0 { 0.05 } else { -0.05 }
     samples[i * 2] = v
     samples[i * 2 + 1] = v
   }

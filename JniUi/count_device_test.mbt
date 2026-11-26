@@ -1,9 +1,7 @@
 ///|
 fn ui_activity() -> @AndroidApp.Activity? {
   let target = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"activity",
-    b"()Landroid/app/Activity;",
+    b"research/mbt/testharness/Probe", b"activity", b"()Landroid/app/Activity;",
     true,
   )
   match target.invoke_static_obj(@JniRuntime.Args::make(0)) {
@@ -14,10 +12,10 @@ fn ui_activity() -> @AndroidApp.Activity? {
 
 ///|
 fn sample(body : String) -> @JniUi.Node {
-  @JniUi.column(
-    "root",
-    [@JniUi.text("title", key="title"), @JniUi.text(body, key="body")],
-  )
+  @JniUi.column("root", [
+    @JniUi.text("title", key="title"),
+    @JniUi.text(body, key="body"),
+  ])
 }
 
 ///|

@@ -4,7 +4,7 @@
 ///|
 priv enum Slot {
   Str(String, @ref.Ref[String])
-  Int(String, @ref.Ref[Int])
+  Int(String, @ref.Ref[Int32])
   Bool(String, @ref.Ref[Bool])
   Double(String, @ref.Ref[Double])
 }
@@ -22,7 +22,7 @@ pub fn saved_string(key : String, slot : @ref.Ref[String]) -> Unit {
 ///|
 /// Saves `slot` under `key` in `onSaveInstanceState` and restores it before
 /// the activity `on_create` callback. Call it once per slot, at init time.
-pub fn saved_int(key : String, slot : @ref.Ref[Int]) -> Unit {
+pub fn saved_int(key : String, slot : @ref.Ref[Int32]) -> Unit {
   saved_slots.val.push(Int(key, slot))
 }
 

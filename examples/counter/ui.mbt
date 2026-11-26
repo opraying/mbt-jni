@@ -1,5 +1,5 @@
 ///|
-let count : @ref.Ref[Int] = @ref.Ref(0)
+let count : @ref.Ref[Int32] = @ref.Ref(0)
 
 ///|
 let click_sub : @ref.Ref[@JniRuntime.Subscription?] = @ref.Ref(None)

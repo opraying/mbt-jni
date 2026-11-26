@@ -39,13 +39,11 @@ test "AndroidKeyStore aes256_gcm_encrypt and aes256_gcm_decrypt roundtrip" {
   }
   let plaintext = b"wave18-keystore-secret"
   let ciphertext = @AndroidSecurityKeystore.aes256_gcm_encrypt(
-    key_alias,
-    plaintext,
+    key_alias, plaintext,
   )
   assert_true(ciphertext.length() >= 12 + plaintext.length() + 16)
   let opened = @AndroidSecurityKeystore.aes256_gcm_decrypt(
-    key_alias,
-    ciphertext,
+    key_alias, ciphertext,
   )
   assert_eq(opened, plaintext)
   ks.delete_entry(key_alias)

@@ -16,7 +16,12 @@ test "WorkerPool parallel_for_bytes executes all byte and pixel ops off-GIL" {
 
   // COPY
   assert_eq(
-    pool.parallel_for_bytes(src, dst, @JniRuntime.BYTE_OP_COPY, min_chunk_bytes=4096),
+    pool.parallel_for_bytes(
+      src,
+      dst,
+      @JniRuntime.BYTE_OP_COPY,
+      min_chunk_bytes=4096,
+    ),
     n,
   )
   assert_eq(dst[0], src[0])
@@ -179,11 +184,21 @@ test "WorkerPool parallel_for_bytes executes all byte and pixel ops off-GIL" {
 
   // Invalid bounds / non-multiple-of-4 pixel op
   assert_eq(
-    pool.parallel_for_bytes(px_src, dst, @JniRuntime.BYTE_OP_RGBA_TO_BGRA, byte_len=3),
+    pool.parallel_for_bytes(
+      px_src,
+      dst,
+      @JniRuntime.BYTE_OP_RGBA_TO_BGRA,
+      byte_len=3,
+    ),
     -1,
   )
   assert_eq(
-    pool.parallel_for_bytes(px_src, dst, @JniRuntime.BYTE_OP_COPY, byte_offset=-1),
+    pool.parallel_for_bytes(
+      px_src,
+      dst,
+      @JniRuntime.BYTE_OP_COPY,
+      byte_offset=-1,
+    ),
     -1,
   )
 }
@@ -230,7 +245,12 @@ test "WorkerPool parallel_f32_transform and deterministic checksum" {
   assert_eq(dst[n - 1], 1.0)
 
   assert_eq(
-    pool4.parallel_f32_transform(src, dst, @JniRuntime.F32_OP_ABS, min_chunk=1024),
+    pool4.parallel_f32_transform(
+      src,
+      dst,
+      @JniRuntime.F32_OP_ABS,
+      min_chunk=1024,
+    ),
     n,
   )
   assert_true(dst[0] > 80.0)
@@ -279,11 +299,20 @@ test "WorkerPool parallel_f32_transform and deterministic checksum" {
   // Top-level byte helpers + close idempotence
   let tmp : FixedArray[Byte] = FixedArray::make(128, b'\x00')
   assert_eq(
-    @JniRuntime.parallel_for_bytes(data, tmp, @JniRuntime.BYTE_OP_INVERT, byte_len=128),
+    @JniRuntime.parallel_for_bytes(
+      data,
+      tmp,
+      @JniRuntime.BYTE_OP_INVERT,
+      byte_len=128,
+    ),
     128,
   )
   assert_eq(
-    @JniRuntime.parallel_for_bytes_mut(tmp, @JniRuntime.BYTE_OP_INVERT, byte_len=128),
+    @JniRuntime.parallel_for_bytes_mut(
+      tmp,
+      @JniRuntime.BYTE_OP_INVERT,
+      byte_len=128,
+    ),
     128,
   )
   assert_eq(tmp[0], data[0])

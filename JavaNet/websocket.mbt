@@ -3,73 +3,53 @@
 
 ///|
 let m_ssl_factory_get_default : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
-  b"javax/net/ssl/SSLSocketFactory",
-  b"getDefault",
-  b"()Ljavax/net/SocketFactory;",
+  b"javax/net/ssl/SSLSocketFactory", b"getDefault", b"()Ljavax/net/SocketFactory;",
   true,
 )
 
 ///|
 let m_ssl_factory_create_socket : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
-  b"javax/net/ssl/SSLSocketFactory",
-  b"createSocket",
-  b"(Ljava/net/Socket;Ljava/lang/String;IZ)Ljava/net/Socket;",
+  b"javax/net/ssl/SSLSocketFactory", b"createSocket", b"(Ljava/net/Socket;Ljava/lang/String;IZ)Ljava/net/Socket;",
   false,
 )
 
 ///|
 let m_ssl_socket_get_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
-  b"javax/net/ssl/SSLSocket",
-  b"getSSLParameters",
-  b"()Ljavax/net/ssl/SSLParameters;",
+  b"javax/net/ssl/SSLSocket", b"getSSLParameters", b"()Ljavax/net/ssl/SSLParameters;",
   false,
 )
 
 ///|
 let m_ssl_params_set_endpoint_alg : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
-  b"javax/net/ssl/SSLParameters",
-  b"setEndpointIdentificationAlgorithm",
-  b"(Ljava/lang/String;)V",
+  b"javax/net/ssl/SSLParameters", b"setEndpointIdentificationAlgorithm", b"(Ljava/lang/String;)V",
   false,
 )
 
 ///|
 let m_ssl_socket_set_params : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
-  b"javax/net/ssl/SSLSocket",
-  b"setSSLParameters",
-  b"(Ljavax/net/ssl/SSLParameters;)V",
+  b"javax/net/ssl/SSLSocket", b"setSSLParameters", b"(Ljavax/net/ssl/SSLParameters;)V",
   false,
 )
 
 ///|
 let m_ssl_socket_start_handshake : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
-  b"javax/net/ssl/SSLSocket",
-  b"startHandshake",
-  b"()V",
-  false,
+  b"javax/net/ssl/SSLSocket", b"startHandshake", b"()V", false,
 )
 
 ///|
 let m_ssl_socket_get_session : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
-  b"javax/net/ssl/SSLSocket",
-  b"getSession",
-  b"()Ljavax/net/ssl/SSLSession;",
-  false,
+  b"javax/net/ssl/SSLSocket", b"getSession", b"()Ljavax/net/ssl/SSLSession;", false,
 )
 
 ///|
 let m_https_default_hostname_verifier : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
-  b"javax/net/ssl/HttpsURLConnection",
-  b"getDefaultHostnameVerifier",
-  b"()Ljavax/net/ssl/HostnameVerifier;",
+  b"javax/net/ssl/HttpsURLConnection", b"getDefaultHostnameVerifier", b"()Ljavax/net/ssl/HostnameVerifier;",
   true,
 )
 
 ///|
 let m_hostname_verifier_verify : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
-  b"javax/net/ssl/HostnameVerifier",
-  b"verify",
-  b"(Ljava/lang/String;Ljavax/net/ssl/SSLSession;)Z",
+  b"javax/net/ssl/HostnameVerifier", b"verify", b"(Ljava/lang/String;Ljavax/net/ssl/SSLSession;)Z",
   false,
 )
 
@@ -77,7 +57,7 @@ let m_hostname_verifier_verify : @JniRuntime.MemberCell = @JniRuntime.MemberCell
 fn wrap_tls_socket(
   raw_socket : Socket,
   host : String,
-  port : Int,
+  port : Int32,
 ) -> Socket raise @JniRuntime.JniError {
   let factory_obj = match
     m_ssl_factory_get_default.invoke_static_obj(@JniRuntime.Args::make(0)) {
@@ -103,14 +83,11 @@ fn wrap_tls_socket(
     Some(o) => Socket::from_jobject(o)
     None => raise @JniRuntime.Missing
   }
-  errdefer {
-    ssl_socket.close() catch {
-      _ => ()
-    }
-  }
+  errdefer (ssl_socket.close() catch { _ => () })
   let ssl_handle = ssl_socket.as_jobject()
   // Enable SNI and HTTPS endpoint hostname identification on Conscrypt/BoringSSL.
-  match m_ssl_socket_get_params.invoke_obj(ssl_handle, @JniRuntime.Args::make(0)) {
+  match
+    m_ssl_socket_get_params.invoke_obj(ssl_handle, @JniRuntime.Args::make(0)) {
     Some(params_obj) => {
       let alg_args = m_ssl_params_set_endpoint_alg.borrow_args(1)
       alg_args.set_string(0, "HTTPS")
@@ -127,7 +104,10 @@ fn wrap_tls_socket(
     }
     None => @JniRuntime.check_jni()
   }
-  m_ssl_socket_start_handshake.invoke_void(ssl_handle, @JniRuntime.Args::make(0))
+  m_ssl_socket_start_handshake.invoke_void(
+    ssl_handle,
+    @JniRuntime.Args::make(0),
+  )
   @JniRuntime.check_jni()
   let session_obj = match
     m_ssl_socket_get_session.invoke_obj(ssl_handle, @JniRuntime.Args::make(0)) {
@@ -150,7 +130,9 @@ fn wrap_tls_socket(
   let verify_args = m_hostname_verifier_verify.borrow_args(2)
   verify_args.set_string(0, host)
   verify_args.set_obj(1, session_obj)
-  let verified = m_hostname_verifier_verify.invoke_bool(verifier_obj, verify_args)
+  let verified = m_hostname_verifier_verify.invoke_bool(
+    verifier_obj, verify_args,
+  )
   verify_args.drop_locals()
   m_hostname_verifier_verify.release_args()
   @JniRuntime.keepalive(session_obj)
@@ -180,7 +162,10 @@ fn write_all_bytes(
 }
 
 ///|
-fn random_bytes(rng : @JavaSecurity.SecureRandom, len : Int) -> Bytes raise @JniRuntime.JniError {
+fn random_bytes(
+  rng : @JavaSecurity.SecureRandom,
+  len : Int32,
+) -> Bytes raise @JniRuntime.JniError {
   let arr = match @JniRuntime.JByteArray::make(len) {
     Some(a) => a
     None => raise @JniRuntime.Missing
@@ -191,7 +176,7 @@ fn random_bytes(rng : @JavaSecurity.SecureRandom, len : Int) -> Bytes raise @Jni
 }
 
 ///|
-fn find_http_head_end(buf : Array[Byte]) -> Int? {
+fn find_http_head_end(buf : Array[Byte]) -> Int32? {
   let n = buf.length()
   if n < 4 {
     return None
@@ -260,7 +245,7 @@ pub struct WebSocketClient {
   priv rng : @JavaSecurity.SecureRandom
   priv negotiated_protocol : String?
   priv rx_buf : Array[Byte]
-  priv mut rx_pos : Int
+  priv mut rx_pos : Int32
   priv assembler : WsAssembler
   priv mut closed : Bool
   priv mut close_sent : Bool
@@ -272,10 +257,10 @@ pub struct WebSocketClient {
 /// Raises `@JniRuntime.JniError::unavailable()` on non-Android hosts without a JVM.
 pub fn connect_websocket(
   url : String,
-  protocols? : ArrayView[String] = [],
-  headers? : ArrayView[(String, String)] = [],
-  connect_timeout_ms? : Int = 30000,
-  read_timeout_ms? : Int = 0,
+  protocols~ : ArrayView[String] = [],
+  headers~ : ArrayView[(String, String)] = [],
+  connect_timeout_ms~ : Int32 = 30000,
+  read_timeout_ms~ : Int32 = 0,
 ) -> WebSocketClient raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
@@ -285,11 +270,7 @@ pub fn connect_websocket(
     None => raise @JniRuntime.Missing
   }
   let raw_socket = Socket::new()
-  errdefer {
-    raw_socket.close() catch {
-      _ => ()
-    }
-  }
+  errdefer (raw_socket.close() catch { _ => () })
   let addr = InetSocketAddress::new_string_int(parsed.host, parsed.port)
   raw_socket.connect_int(addr, connect_timeout_ms)
   raw_socket.set_so_timeout(read_timeout_ms)
@@ -299,29 +280,17 @@ pub fn connect_websocket(
   } else {
     raw_socket
   }
-  errdefer {
-    socket.close() catch {
-      _ => ()
-    }
-  }
+  errdefer (socket.close() catch { _ => () })
   let input = match socket.input_stream() {
     Some(s) => s
     None => raise @JniRuntime.Missing
   }
-  errdefer {
-    input.close() catch {
-      _ => ()
-    }
-  }
+  errdefer (input.close() catch { _ => () })
   let output = match socket.output_stream() {
     Some(s) => s
     None => raise @JniRuntime.Missing
   }
-  errdefer {
-    output.close() catch {
-      _ => ()
-    }
-  }
+  errdefer (output.close() catch { _ => () })
   let rng = @JavaSecurity.SecureRandom::new()
   @JniRuntime.check_jni()
   let sec_key = ws_base64_encode(random_bytes(rng, 16))
@@ -397,7 +366,7 @@ pub fn WebSocketClient::send_binary(
 /// Send a WebSocket `Ping` control frame (payload clamped to `<= 125` bytes).
 pub fn WebSocketClient::ping(
   self : WebSocketClient,
-  data? : Bytes = b"",
+  data~ : Bytes = b"",
 ) -> Unit raise @JniRuntime.JniError {
   let payload = if data.length() > 125 {
     Bytes::makei(125, fn(i) { data[i] })
@@ -440,7 +409,9 @@ fn WebSocketClient::read_raw_frame(
   while true {
     if self.rx_pos < self.rx_buf.length() {
       let avail = self.rx_buf.length() - self.rx_pos
-      let view_bytes = Bytes::makei(avail, fn(i) { self.rx_buf[self.rx_pos + i] })
+      let view_bytes = Bytes::makei(avail, fn(i) {
+        self.rx_buf[self.rx_pos + i]
+      })
       match ws_try_decode_frame(view_bytes[:]) {
         Ok(Some((frame, consumed))) => {
           self.rx_pos = self.rx_pos + consumed
@@ -526,8 +497,8 @@ fn WebSocketClient::shutdown_transport(self : WebSocketClient) -> Unit {
 /// to `<= 123` bytes) if not already sent, and close the underlying socket/streams.
 pub fn WebSocketClient::close(
   self : WebSocketClient,
-  code? : Int = 1000,
-  reason? : String = "",
+  code~ : Int32 = 1000,
+  reason~ : String = "",
 ) -> Unit raise @JniRuntime.JniError {
   if self.closed {
     return

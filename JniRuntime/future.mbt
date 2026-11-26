@@ -16,46 +16,36 @@
 
 ///|
 let m_add_listener : MemberCell = MemberCell::make(
-  b"com/google/common/util/concurrent/ListenableFuture",
-  b"addListener",
-  b"(Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)V",
+  b"com/google/common/util/concurrent/ListenableFuture", b"addListener", b"(Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)V",
   false,
 )
 
 ///|
 let m_future_get : MemberCell = MemberCell::make(
-  b"java/util/concurrent/Future",
-  b"get",
-  b"(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;",
+  b"java/util/concurrent/Future", b"get", b"(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;",
   false,
 )
 
 ///|
 let m_future_done : MemberCell = MemberCell::make(
-  b"java/util/concurrent/Future",
-  b"isDone",
-  b"()Z",
-  false,
+  b"java/util/concurrent/Future", b"isDone", b"()Z", false,
 )
 
 ///|
 let m_future_cancel : MemberCell = MemberCell::make(
-  b"java/util/concurrent/Future",
-  b"cancel",
-  b"(Z)Z",
-  false,
+  b"java/util/concurrent/Future", b"cancel", b"(Z)Z", false,
 )
 
 ///|
 let m_time_unit : MemberCell = MemberCell::make(
-  b"java/util/concurrent/TimeUnit",
-  b"valueOf",
-  b"(Ljava/lang/String;)Ljava/util/concurrent/TimeUnit;",
+  b"java/util/concurrent/TimeUnit", b"valueOf", b"(Ljava/lang/String;)Ljava/util/concurrent/TimeUnit;",
   true,
 )
 
 ///|
-let m_run : MemberCell = MemberCell::make(b"java/lang/Runnable", b"run", b"()V", false)
+let m_run : MemberCell = MemberCell::make(
+  b"java/lang/Runnable", b"run", b"()V", false,
+)
 
 ///|
 let direct : @ref.Ref[JObject?] = @ref.Ref(None)
@@ -84,7 +74,10 @@ fn direct_executor() -> JObject raise JniError {
 ///|
 /// `future.addListener(on_done, directExecutor)`: `on_done` runs on the thread
 /// that completes `future` (now, on this thread, if it is already done).
-pub fn future_on_done(future : JObject, on_done : () -> Unit) -> Unit raise JniError {
+pub fn future_on_done(
+  future : JObject,
+  on_done : () -> Unit,
+) -> Unit raise JniError {
   let task = runnable(on_done)
   let exec = direct_executor()
   let args = m_add_listener.borrow_args(2)
@@ -108,7 +101,10 @@ pub fn future_done(future : JObject) -> Bool {
 /// `TimeoutException`, `ExecutionException` or `CancellationException`.
 /// Blocks this thread (the JNI lock is released while it waits); not for the
 /// main thread unless the future is done.
-pub fn future_get(future : JObject, timeout_ms : Int64) -> JObject? raise JniError {
+pub fn future_get(
+  future : JObject,
+  timeout_ms : Int64,
+) -> JObject? raise JniError {
   let millis = match jstring("MILLISECONDS") {
     Some(name) => name
     None => raise Missing
@@ -138,52 +134,42 @@ pub fn future_get(future : JObject, timeout_ms : Int64) -> JObject? raise JniErr
 ///|
 /// Suspend this `@async` task until `future` completes, then `future_get` it.
 /// Cancelling the MoonBit task cancels the underlying Java `Future(true)`.
-pub async fn future_await(future : JObject) -> JObject? raise {
+pub async fn future_await(future : JObject) -> JObject? {
   let box = CallBox::new()
   future_on_done(future, () => box.complete())
-  defer {
-    if !box.is_ready() && @async.is_being_cancelled() {
-      let args = m_future_cancel.borrow_args(1)
-      args.set_bool(0, true)
-      ignore(m_future_cancel.invoke_bool(future, args))
-      m_future_cancel.release_args()
-      check_jni() catch { _ => () }
+  defer (if !box.is_ready() && @async.is_being_cancelled() {
+    let args = m_future_cancel.borrow_args(1)
+    args.set_bool(0, true)
+    ignore(m_future_cancel.invoke_bool(future, args))
+    m_future_cancel.release_args()
+    check_jni() catch {
+      _ => ()
     }
-  }
+  })
   box.wait()
   future_get(future, 0L)
 }
 
 ///|
 let f_empty_context : FieldCell = FieldCell::make(
-  b"kotlin/coroutines/EmptyCoroutineContext",
-  b"INSTANCE",
-  b"Lkotlin/coroutines/EmptyCoroutineContext;",
+  b"kotlin/coroutines/EmptyCoroutineContext", b"INSTANCE", b"Lkotlin/coroutines/EmptyCoroutineContext;",
   true,
 )
 
 ///|
 let m_suspended : MemberCell = MemberCell::make(
-  b"kotlin/coroutines/intrinsics/IntrinsicsKt",
-  b"getCOROUTINE_SUSPENDED",
-  b"()Ljava/lang/Object;",
+  b"kotlin/coroutines/intrinsics/IntrinsicsKt", b"getCOROUTINE_SUSPENDED", b"()Ljava/lang/Object;",
   true,
 )
 
 ///|
 let f_failure : FieldCell = FieldCell::make(
-  b"kotlin/Result$Failure",
-  b"exception",
-  b"Ljava/lang/Throwable;",
-  false,
+  b"kotlin/Result$Failure", b"exception", b"Ljava/lang/Throwable;", false,
 )
 
 ///|
 let m_class_name : MemberCell = MemberCell::make(
-  b"java/lang/Class",
-  b"getName",
-  b"()Ljava/lang/String;",
-  false,
+  b"java/lang/Class", b"getName", b"()Ljava/lang/String;", false,
 )
 
 ///|
@@ -227,7 +213,7 @@ fn start_suspend(call : (JObject) -> JObject? raise) -> Suspension raise {
     }
   })
   let first = call(continuation)
-  { box, slot, continuation, first }
+  { box, slot, continuation, first, }
 }
 
 ///|
@@ -263,7 +249,7 @@ fn is_suspended(value : JObject?) -> Bool {
 /// this on the main thread with a main-dispatcher function.
 pub fn call_suspend(
   call : (JObject) -> JObject? raise,
-  timeout_ms : Int,
+  timeout_ms : Int32,
 ) -> JObject? raise {
   let s = start_suspend(call)
   if !is_suspended(s.first) {
@@ -277,7 +263,7 @@ pub fn call_suspend(
 
 ///|
 /// `call_suspend` for an `@async` task: suspends the task, not the thread.
-pub async fn await_suspend(call : (JObject) -> JObject? raise) -> JObject? raise {
+pub async fn await_suspend(call : (JObject) -> JObject? raise) -> JObject? {
   let s = start_suspend(call)
   if !is_suspended(s.first) {
     return finish_suspend(s, false)
@@ -294,4 +280,4 @@ pub async fn await_suspend(call : (JObject) -> JObject? raise) -> JObject? raise
 /// Block (JNI lock released) until `box` completes or `timeout_ms` passes
 /// (`-1`: no limit). 1 when complete.
 #borrow(box)
-extern "C" fn jni_call_box_wait_ms(box : CallBox, timeout_ms : Int) -> Int = "jni_call_box_wait_ms"
+extern "C" fn jni_call_box_wait_ms(box : CallBox, timeout_ms : Int32) -> Int32 = "jni_call_box_wait_ms"

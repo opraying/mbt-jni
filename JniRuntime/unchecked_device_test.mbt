@@ -4,9 +4,7 @@ test "unchecked exception reaches java" {
     return
   }
   let expect = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"expectRethrow",
-    b"(Ljava/lang/String;)V",
+    b"research/mbt/testharness/Probe", b"expectRethrow", b"(Ljava/lang/String;)V",
     true,
   )
   match @JniRuntime.new_string(b"java.lang.IllegalStateException") {
@@ -19,17 +17,11 @@ test "unchecked exception reaches java" {
     }
   }
   let boom = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"uncheckedFail",
-    b"()V",
-    true,
+    b"research/mbt/testharness/Probe", b"uncheckedFail", b"()V", true,
   )
   boom.invoke_static_void(@JniRuntime.Args::make(0))
   let hit = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"hit",
-    b"()I",
-    true,
+    b"research/mbt/testharness/Probe", b"hit", b"()I", true,
   )
   assert_eq(hit.invoke_static_i32(@JniRuntime.Args::make(0)), 0)
 }

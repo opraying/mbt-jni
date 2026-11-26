@@ -5,11 +5,7 @@
 fn read_stream_all_bytes(
   stream : @JavaIo.InputStream,
 ) -> Bytes raise @JniRuntime.JniError {
-  errdefer {
-    stream.close() catch {
-      _ => ()
-    }
-  }
+  errdefer (stream.close() catch { _ => () })
   let arr = stream.read_all_bytes()
   stream.close()
   arr.to_bytes()
@@ -21,8 +17,8 @@ fn prepare_http_connection(
   method_ : String,
   headers : ArrayView[(String, String)],
   body : Bytes?,
-  connect_timeout_ms : Int,
-  read_timeout_ms : Int,
+  connect_timeout_ms : Int32,
+  read_timeout_ms : Int32,
 ) -> HttpURLConnection raise @JniRuntime.JniError {
   let parsed = URL::new(url)
   let raw_conn = parsed.open_connection()
@@ -46,11 +42,7 @@ fn prepare_http_connection(
       conn.set_do_output(true)
       @JniRuntime.check_jni()
       let os = conn.output_stream()
-      errdefer {
-        os.close() catch {
-          _ => ()
-        }
-      }
+      errdefer (os.close() catch { _ => () })
       if payload.length() > 0 {
         let arr = match @JniRuntime.JByteArray::from_bytes(payload) {
           Some(b) => b
@@ -97,10 +89,10 @@ fn read_response_headers(
 /// Raises `@JniRuntime.JniError::unavailable()` on non-Android hosts without a JVM.
 pub fn http_request_bytes(
   url : String,
-  method_? : String = "GET",
-  headers? : ArrayView[(String, String)] = [],
-  body? : Bytes? = None,
-) -> (Int, Array[(String, String)], Bytes) raise @JniRuntime.JniError {
+  method_~ : String = "GET",
+  headers~ : ArrayView[(String, String)] = [],
+  body~ : Bytes? = None,
+) -> (Int32, Array[(String, String)], Bytes) raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
   }
@@ -126,7 +118,7 @@ pub fn http_request_bytes(
 pub struct HttpStream {
   priv conn : HttpURLConnection
   priv stream : @JavaIo.InputStream?
-  priv status : Int
+  priv status : Int32
   priv ctype : String?
   priv resp_headers : Array[(String, String)]
   priv mut closed : Bool
@@ -140,11 +132,11 @@ pub struct HttpStream {
 /// Raises `@JniRuntime.JniError::unavailable()` on non-Android hosts without a JVM.
 pub fn open_http_stream(
   url : String,
-  method_? : String = "GET",
-  headers? : ArrayView[(String, String)] = [],
-  body? : Bytes? = None,
-  connect_timeout_ms? : Int = 30000,
-  read_timeout_ms? : Int = 0,
+  method_~ : String = "GET",
+  headers~ : ArrayView[(String, String)] = [],
+  body~ : Bytes? = None,
+  connect_timeout_ms~ : Int32 = 30000,
+  read_timeout_ms~ : Int32 = 0,
 ) -> HttpStream raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
@@ -162,12 +154,12 @@ pub fn open_http_stream(
   } else {
     Some(conn.input_stream())
   }
-  { conn, stream, status, ctype, resp_headers, closed: false }
+  { conn, stream, status, ctype, resp_headers, closed: false, }
 }
 
 ///|
 /// HTTP status code of the opened stream response.
-pub fn HttpStream::status_code(self : HttpStream) -> Int {
+pub fn HttpStream::status_code(self : HttpStream) -> Int32 {
   self.status
 }
 
@@ -187,7 +179,7 @@ pub fn HttpStream::headers(self : HttpStream) -> Array[(String, String)] {
 /// Read up to `max_bytes` from the response stream. Returns `b""` on EOF or after `close()`.
 pub fn HttpStream::read_chunk(
   self : HttpStream,
-  max_bytes? : Int = 65536,
+  max_bytes~ : Int32 = 65536,
 ) -> Bytes raise @JniRuntime.JniError {
   if self.closed || max_bytes <= 0 {
     return b""
@@ -218,10 +210,7 @@ pub fn HttpStream::close(self : HttpStream) -> Unit {
   }
   self.closed = true
   match self.stream {
-    Some(s) =>
-      s.close() catch {
-        _ => ()
-      }
+    Some(s) => s.close() catch { _ => () }
     None => ()
   }
   self.conn.disconnect()

@@ -3,7 +3,7 @@
 /// `binary + name + descriptor`. Missing sources fall back to `argN`.
 pub struct ParamIndex {
   by_key : @hashmap.HashMap[String, Array[String]]
-  nulls : @hashmap.HashMap[String, Array[Int]]
+  nulls : @hashmap.HashMap[String, Array[Int32]]
   docs : @hashmap.HashMap[String, String]
   class_docs : @hashmap.HashMap[String, String]
   /// `owner\nname\narity` -> source descriptors, built on the first miss.
@@ -18,8 +18,8 @@ priv struct SrcMethod {
   name : String
   descriptor : String
   params : Array[String]
-  ret_null : Int
-  param_null : Array[Int]
+  ret_null : Int32
+  param_null : Array[Int32]
   doc : String
 }
 
@@ -36,31 +36,49 @@ pub fn ParamIndex::empty() -> ParamIndex {
 }
 
 ///|
-pub fn ParamIndex::insert(self : ParamIndex, key : String, names : Array[String]) -> Unit {
+pub fn ParamIndex::insert(
+  self : ParamIndex,
+  key : String,
+  names : Array[String],
+) -> Unit {
   self.by_key.set(key, names)
 }
 
 ///|
-pub fn ParamIndex::insert_null(self : ParamIndex, key : String, kinds : Array[Int]) -> Unit {
+pub fn ParamIndex::insert_null(
+  self : ParamIndex,
+  key : String,
+  kinds : Array[Int32],
+) -> Unit {
   self.nulls.set(key, kinds)
 }
 
 ///|
-pub fn ParamIndex::insert_doc(self : ParamIndex, key : String, doc : String) -> Unit {
+pub fn ParamIndex::insert_doc(
+  self : ParamIndex,
+  key : String,
+  doc : String,
+) -> Unit {
   if doc != "" {
     self.docs.set(key, doc)
   }
 }
 
 ///|
-pub fn ParamIndex::insert_class_doc(self : ParamIndex, owner : String, doc : String) -> Unit {
+pub fn ParamIndex::insert_class_doc(
+  self : ParamIndex,
+  owner : String,
+  doc : String,
+) -> Unit {
   if doc != "" {
     self.class_docs.set(owner, doc)
   }
 }
 
 ///|
-pub fn ParamIndex::null_rows(self : ParamIndex) -> Array[(String, Array[Int])] {
+pub fn ParamIndex::null_rows(
+  self : ParamIndex,
+) -> Array[(String, Array[Int32])] {
   self.nulls.to_array()
 }
 
@@ -105,7 +123,7 @@ pub fn ParamIndex::source_null(
   owner : String,
   name : String,
   descriptor : String,
-) -> Array[Int]? {
+) -> Array[Int32]? {
   self.nulls.get(owner + "\n" + name + "\n" + arg_descriptor(descriptor))
 }
 
@@ -149,7 +167,10 @@ fn ParamIndex::same_signature(
   if self.by_sig.length() == 0 && self.by_key.length() > 0 {
     let conflict : @hashmap.HashMap[String, Bool] = @hashmap.HashMap::HashMap([])
     self.by_key.each(fn(key, names) {
-      let parts : Array[String] = key.split("\n").map(v => v.to_owned()).collect()
+      let parts : Array[String] = key
+        .split("\n")
+        .map(v => v.to_owned())
+        .collect()
       if parts.length() == 3 && parts[1] != "<init>" {
         let skey = parts[1] + "\n" + parts[2]
         match self.by_sig.get(skey) {
@@ -193,9 +214,16 @@ fn ParamIndex::near_key(
 ) -> String? {
   if self.by_arity.length() == 0 && self.by_key.length() > 0 {
     self.by_key.each(fn(key, _) {
-      let parts : Array[String] = key.split("\n").map(v => v.to_owned()).collect()
+      let parts : Array[String] = key
+        .split("\n")
+        .map(v => v.to_owned())
+        .collect()
       if parts.length() == 3 {
-        let akey = parts[0] + "\n" + parts[1] + "\n" + desc_args(parts[2]).length().to_string()
+        let akey = parts[0] +
+          "\n" +
+          parts[1] +
+          "\n" +
+          desc_args(parts[2]).length().to_string()
         match self.by_arity.get(akey) {
           Some(list) => list.push(parts[2])
           None => self.by_arity.set(akey, [parts[2]])
@@ -204,7 +232,8 @@ fn ParamIndex::near_key(
     })
   }
   let want = desc_args(arg_descriptor(descriptor))
-  match self.by_arity.get(owner + "\n" + name + "\n" + want.length().to_string()) {
+  match
+    self.by_arity.get(owner + "\n" + name + "\n" + want.length().to_string()) {
     None => None
     Some(cands) => {
       let hits = cands.filter(src => {
@@ -304,7 +333,11 @@ fn arg_descriptor(descriptor : String) -> String {
 }
 
 ///|
-pub fn ParamIndex::add_source(self : ParamIndex, binary : String, text : String) -> Unit {
+pub fn ParamIndex::add_source(
+  self : ParamIndex,
+  binary : String,
+  text : String,
+) -> Unit {
   let (found, cdocs) = scan_java(binary, text)
   let mut i = 0
   while i < cdocs.length() {
@@ -316,7 +349,7 @@ pub fn ParamIndex::add_source(self : ParamIndex, binary : String, text : String)
     let item = found[i]
     let key = item.owner + "\n" + item.name + "\n" + item.descriptor
     self.by_key.set(key, item.params)
-    let kinds : Array[Int] = [item.ret_null]
+    let kinds : Array[Int32] = [item.ret_null]
     let mut j = 0
     while j < item.param_null.length() {
       kinds.push(item.param_null[j])
@@ -331,7 +364,10 @@ pub fn ParamIndex::add_source(self : ParamIndex, binary : String, text : String)
 }
 
 ///|
-fn scan_java(binary : String, text : String) -> (Array[SrcMethod], Array[(String, String)]) {
+fn scan_java(
+  binary : String,
+  text : String,
+) -> (Array[SrcMethod], Array[(String, String)]) {
   let clean = strip_java_comments(text)
   let pkg = read_package(clean)
   let imports = read_imports(clean)
@@ -340,7 +376,7 @@ fn scan_java(binary : String, text : String) -> (Array[SrcMethod], Array[(String
   let cdocs : Array[(String, String)] = []
   let mut i = 0
   let mut brace = 0
-  let class_brace : Array[Int] = []
+  let class_brace : Array[Int32] = []
   let class_names : Array[String] = []
   let mut owner = binary
   let mut pending = 0
@@ -352,7 +388,8 @@ fn scan_java(binary : String, text : String) -> (Array[SrcMethod], Array[(String
         i = i + 1
       }
     } else if c == '/' && i + 1 < chars.length() && chars[i + 1] == '*' {
-      let is_javadoc = i + 2 < chars.length() && chars[i + 2] == '*' &&
+      let is_javadoc = i + 2 < chars.length() &&
+        chars[i + 2] == '*' &&
         !(i + 3 < chars.length() && chars[i + 3] == '/')
       let doc_start = if is_javadoc { i + 3 } else { i + 2 }
       i = i + 2
@@ -377,7 +414,8 @@ fn scan_java(binary : String, text : String) -> (Array[SrcMethod], Array[(String
       pending = 0
       pending_doc = ""
       brace = brace - 1
-      while class_brace.length() > 0 && brace <= class_brace[class_brace.length() - 1] {
+      while class_brace.length() > 0 &&
+            brace <= class_brace[class_brace.length() - 1] {
         ignore(class_brace.pop())
         ignore(class_names.pop())
       }
@@ -408,12 +446,22 @@ fn scan_java(binary : String, text : String) -> (Array[SrcMethod], Array[(String
             pending_doc = ""
           }
         }
-      } else if class_brace.length() > 0 && brace == class_brace[class_brace.length() - 1] + 1 && !is_stmt_word(word) {
+      } else if class_brace.length() > 0 &&
+        brace == class_brace[class_brace.length() - 1] + 1 &&
+        !is_stmt_word(word) {
         let next = skip_space(chars, i)
         if next < chars.length() && chars[next] == '(' {
-          let parsed = parse_params(chars, next + 1, pkg, imports, binary, class_names)
+          let parsed = parse_params(
+            chars,
+            next + 1,
+            pkg,
+            imports,
+            binary,
+            class_names,
+          )
           if parsed.0 {
-            let stored = if class_names.length() > 0 && word == class_names[class_names.length() - 1] {
+            let stored = if class_names.length() > 0 &&
+              word == class_names[class_names.length() - 1] {
               "<init>"
             } else {
               word
@@ -441,7 +489,7 @@ fn scan_java(binary : String, text : String) -> (Array[SrcMethod], Array[(String
 }
 
 ///|
-fn clean_javadoc(chars : Array[Char], start : Int, end : Int) -> String {
+fn clean_javadoc(chars : Array[Char], start : Int32, end : Int32) -> String {
   let out = StringBuilder()
   let mut i = start
   let mut line_start = true
@@ -477,7 +525,11 @@ fn clean_javadoc(chars : Array[Char], start : Int, end : Int) -> String {
     if c == '{' && i + 1 < end && chars[i + 1] == '@' {
       // Inline tag: {@code X}, {@link Foo#bar}, {@literal X}
       let mut j = i + 2
-      while j < end && chars[j] != ' ' && chars[j] != '\t' && chars[j] != '}' && chars[j] != '\n' {
+      while j < end &&
+            chars[j] != ' ' &&
+            chars[j] != '\t' &&
+            chars[j] != '}' &&
+            chars[j] != '\n' {
         j = j + 1
       }
       while j < end && (chars[j] == ' ' || chars[j] == '\t') {
@@ -510,7 +562,9 @@ fn clean_javadoc(chars : Array[Char], start : Int, end : Int) -> String {
         j = j + 1
       }
       if j < end && chars[j] == '>' {
-        if i + 2 == j && (chars[i + 1] == 'p' || chars[i + 1] == 'P') && out_len > 0 {
+        if i + 2 == j &&
+          (chars[i + 1] == 'p' || chars[i + 1] == 'P') &&
+          out_len > 0 {
           break
         }
         i = j + 1
@@ -530,8 +584,15 @@ fn clean_javadoc(chars : Array[Char], start : Int, end : Int) -> String {
       out.write_char(c)
       out_len = out_len + 1
       last_space = false
-      if c == '.' && out_len >= 20 &&
-        (i + 1 >= end || chars[i + 1] == ' ' || chars[i + 1] == '\n' || chars[i + 1] == '\r' || chars[i + 1] == '\t') {
+      if c == '.' &&
+        out_len >= 20 &&
+        (
+          i + 1 >= end ||
+          chars[i + 1] == ' ' ||
+          chars[i + 1] == '\n' ||
+          chars[i + 1] == '\r' ||
+          chars[i + 1] == '\t'
+        ) {
         break
       }
     }
@@ -551,7 +612,9 @@ fn current_owner(binary : String, names : Array[String]) -> String {
     return binary
   }
   let top = names[names.length() - 1]
-  if ends_with(binary, "/" + top) || ends_with(binary, "$" + top) || binary == top {
+  if ends_with(binary, "/" + top) ||
+    ends_with(binary, "$" + top) ||
+    binary == top {
     return binary
   }
   if names.length() == 1 {
@@ -586,15 +649,15 @@ fn is_stmt_word(word : String) -> Bool {
 ///|
 fn parse_params(
   chars : Array[Char],
-  start : Int,
+  start : Int32,
   pkg : String,
   imports : Array[String],
   binary : String,
   class_names : Array[String],
-) -> (Bool, String, Array[String], Int, Array[Int]) {
+) -> (Bool, String, Array[String], Int32, Array[Int32]) {
   let names : Array[String] = []
   let types : Array[String] = []
-  let nulls : Array[Int] = []
+  let nulls : Array[Int32] = []
   let mut i = start
   let mut depth = 1
   let mut angle = 0
@@ -608,7 +671,16 @@ fn parse_params(
     } else if c == ')' && angle == 0 {
       depth = depth - 1
       if depth == 0 {
-        push_param(buf.to_string(), pkg, imports, binary, class_names, types, names, nulls)
+        push_param(
+          buf.to_string(),
+          pkg,
+          imports,
+          binary,
+          class_names,
+          types,
+          names,
+          nulls,
+        )
         i = i + 1
         break
       }
@@ -632,7 +704,16 @@ fn parse_params(
       }
       i = end
     } else if c == ',' && depth == 1 && angle == 0 {
-      push_param(buf.to_string(), pkg, imports, binary, class_names, types, names, nulls)
+      push_param(
+        buf.to_string(),
+        pkg,
+        imports,
+        binary,
+        class_names,
+        types,
+        names,
+        nulls,
+      )
       buf = StringBuilder()
       i = i + 1
     } else {
@@ -663,7 +744,7 @@ fn push_param(
   class_names : Array[String],
   types : Array[String],
   names : Array[String],
-  nulls : Array[Int],
+  nulls : Array[Int32],
 ) -> Unit {
   let text = trim(raw)
   if text.length() == 0 {
@@ -696,7 +777,7 @@ fn push_param(
 }
 
 ///|
-fn chars_between(chars : Array[Char], start : Int, end : Int) -> String {
+fn chars_between(chars : Array[Char], start : Int32, end : Int32) -> String {
   let buf = StringBuilder()
   let mut i = start
   while i < end {
@@ -751,10 +832,18 @@ fn erase_type(
       angle = angle - 1
     } else if angle == 0 && chars[i] == '[' {
       dims = dims + 1
-    } else if angle == 0 && chars[i] == '.' && i + 2 < chars.length() && chars[i + 1] == '.' && chars[i + 2] == '.' {
+    } else if angle == 0 &&
+      chars[i] == '.' &&
+      i + 2 < chars.length() &&
+      chars[i + 1] == '.' &&
+      chars[i + 2] == '.' {
       varargs = true
       i = i + 2
-    } else if angle == 0 && chars[i] != ']' && chars[i] != ' ' && chars[i] != '\t' && chars[i] != '\n' {
+    } else if angle == 0 &&
+      chars[i] != ']' &&
+      chars[i] != ' ' &&
+      chars[i] != '\t' &&
+      chars[i] != '\n' {
       buf.write_char(chars[i])
     }
     i = i + 1
@@ -782,7 +871,15 @@ fn erase_base(
   binary : String,
   class_names : Array[String],
 ) -> String {
-  if base == "boolean" || base == "byte" || base == "char" || base == "short" || base == "int" || base == "long" || base == "float" || base == "double" || base == "void" {
+  if base == "boolean" ||
+    base == "byte" ||
+    base == "char" ||
+    base == "short" ||
+    base == "int" ||
+    base == "long" ||
+    base == "float" ||
+    base == "double" ||
+    base == "void" {
     if base == "boolean" {
       "Z"
     } else if base == "byte" {
@@ -857,7 +954,11 @@ fn java_binary_name(
   if inner || name == "BufferType" {
     return binary + "$" + name
   }
-  if pkg != "" && name != "String" && name != "Object" && name != "CharSequence" && name != "Class" {
+  if pkg != "" &&
+    name != "String" &&
+    name != "Object" &&
+    name != "CharSequence" &&
+    name != "Class" {
     return dots_to_slashes(pkg) + "/" + name
   }
   "java/lang/" + name
@@ -866,16 +967,9 @@ fn java_binary_name(
 ///|
 fn split_dots(name : String) -> Array[String] {
   let out : Array[String] = []
-  let buf = StringBuilder()
-  for c in name {
-    if c == '.' {
-      out.push(buf.to_string())
-      buf.reset()
-    } else {
-      buf.write_char(c)
-    }
+  for seg in name.split(".") {
+    out.push(seg.to_owned())
   }
-  out.push(buf.to_string())
   out
 }
 
@@ -913,7 +1007,9 @@ fn is_type_var(name : String) -> Bool {
   if name.length() == 0 || name.length() > 2 || !is_upper_start(name) {
     return false
   }
-  name.length() == 1 || (name[1] >= '0' && name[1] <= '9') || (name[1] >= 'A' && name[1] <= 'Z')
+  name.length() == 1 ||
+  (name[1] >= '0' && name[1] <= '9') ||
+  (name[1] >= 'A' && name[1] <= 'Z')
 }
 
 ///|
@@ -1003,7 +1099,7 @@ fn strip_java_comments(text : String) -> String {
 }
 
 ///|
-fn skip_java_string(chars : Array[Char], start : Int) -> Int {
+fn skip_java_string(chars : Array[Char], start : Int32) -> Int32 {
   let quote = chars[start]
   let mut i = start + 1
   while i < chars.length() {
@@ -1019,7 +1115,7 @@ fn skip_java_string(chars : Array[Char], start : Int) -> Int {
 }
 
 ///|
-fn prefer_src_null(have : Int, next : Int) -> Int {
+fn prefer_src_null(have : Int32, next : Int32) -> Int32 {
   if next == 2 || have == 0 {
     next
   } else {
@@ -1028,7 +1124,7 @@ fn prefer_src_null(have : Int, next : Int) -> Int {
 }
 
 ///|
-fn ann_kind(name : String) -> Int {
+fn ann_kind(name : String) -> Int32 {
   if name == "NonNull" || name == "RecentlyNonNull" {
     1
   } else if name == "Nullable" || name == "RecentlyNullable" {
@@ -1039,7 +1135,7 @@ fn ann_kind(name : String) -> Int {
 }
 
 ///|
-fn read_null_ann(chars : Array[Char], start : Int) -> (Int, Int) {
+fn read_null_ann(chars : Array[Char], start : Int32) -> (Int32, Int32) {
   let mut i = start + 1
   let buf = StringBuilder()
   while i < chars.length() && (is_ident_char(chars[i]) || chars[i] == '.') {
@@ -1056,7 +1152,7 @@ fn read_null_ann(chars : Array[Char], start : Int) -> (Int, Int) {
 }
 
 ///|
-fn param_null_kind(text : String) -> Int {
+fn param_null_kind(text : String) -> Int32 {
   let chars = text.to_array()
   let mut kind = 0
   let mut i = 0
@@ -1075,7 +1171,7 @@ fn param_null_kind(text : String) -> Int {
 }
 
 ///|
-fn skip_annotation(chars : Array[Char], start : Int) -> Int {
+fn skip_annotation(chars : Array[Char], start : Int32) -> Int32 {
   let mut i = start + 1
   while i < chars.length() && (is_ident_char(chars[i]) || chars[i] == '.') {
     i = i + 1
@@ -1100,7 +1196,7 @@ fn skip_annotation(chars : Array[Char], start : Int) -> Int {
 }
 
 ///|
-fn skip_space(chars : Array[Char], start : Int) -> Int {
+fn skip_space(chars : Array[Char], start : Int32) -> Int32 {
   let mut i = start
   while i < chars.length() {
     let c = chars[i]
@@ -1114,7 +1210,7 @@ fn skip_space(chars : Array[Char], start : Int) -> Int {
 }
 
 ///|
-fn read_ident_at(chars : Array[Char], start : Int) -> (String, Int) {
+fn read_ident_at(chars : Array[Char], start : Int32) -> (String, Int32) {
   let buf = StringBuilder()
   let mut i = start
   while i < chars.length() && is_ident_char(chars[i]) {
@@ -1223,6 +1319,6 @@ fn is_moon_keyword(name : String) -> Bool {
 }
 
 ///|
-fn StringBuilder::length(self : StringBuilder) -> Int {
+fn StringBuilder::length(self : StringBuilder) -> Int32 {
   self.to_string().length()
 }

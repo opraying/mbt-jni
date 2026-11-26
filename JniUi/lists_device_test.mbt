@@ -1,9 +1,7 @@
 ///|
 fn lists_activity() -> @AndroidApp.Activity? {
   let target = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"activity",
-    b"()Landroid/app/Activity;",
+    b"research/mbt/testharness/Probe", b"activity", b"()Landroid/app/Activity;",
     true,
   )
   match target.invoke_static_obj(@JniRuntime.Args::make(0)) {
@@ -13,14 +11,21 @@ fn lists_activity() -> @AndroidApp.Activity? {
 }
 
 ///|
-fn two_lists(a : Int, b : Int) -> @JniUi.Node {
-  @JniUi.column(
-    "root",
-    [
-      @JniUi.list(a, fn(i) { "a" + i.to_string() }, fn(i) { @JniUi.text("A" + i.to_string()) }, key_name="a"),
-      @JniUi.list(b, fn(i) { "b" + i.to_string() }, fn(i) { @JniUi.text("B" + i.to_string()) }, key_name="b"),
-    ],
-  )
+fn two_lists(a : Int32, b : Int32) -> @JniUi.Node {
+  @JniUi.column("root", [
+    @JniUi.list(
+      a,
+      fn(i) { "a" + i.to_string() },
+      fn(i) { @JniUi.text("A" + i.to_string()) },
+      key_name="a",
+    ),
+    @JniUi.list(
+      b,
+      fn(i) { "b" + i.to_string() },
+      fn(i) { @JniUi.text("B" + i.to_string()) },
+      key_name="b",
+    ),
+  ])
 }
 
 ///|

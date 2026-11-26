@@ -4,17 +4,17 @@
 ///|
 priv struct DrawHostImpl {
   on_draw_fn : (View, @AndroidGraphics.Canvas) -> Unit
-  on_size_changed_fn : ((View, Int, Int, Int, Int) -> Unit)?
+  on_size_changed_fn : ((View, Int32, Int32, Int32, Int32) -> Unit)?
 }
 
 ///|
-impl ViewImpl for DrawHostImpl with on_draw(self, host, canvas) {
+impl ViewImpl for DrawHostImpl with fn on_draw(self, host, canvas) {
   host.super_on_draw(canvas)
   (self.on_draw_fn)(host, canvas)
 }
 
 ///|
-impl ViewImpl for DrawHostImpl with on_size_changed(
+impl ViewImpl for DrawHostImpl with fn on_size_changed(
   self,
   host,
   w,
@@ -35,10 +35,10 @@ impl ViewImpl for DrawHostImpl with on_size_changed(
 pub fn View::new_draw_host(
   context : &@AndroidContent.IsContext,
   on_draw~ : (View, @AndroidGraphics.Canvas) -> Unit,
-  on_size_changed? : (View, Int, Int, Int, Int) -> Unit,
+  on_size_changed? : (View, Int32, Int32, Int32, Int32) -> Unit,
 ) -> View raise @JniRuntime.JniError {
   View::from_impl(
-    DrawHostImpl::{ on_draw_fn: on_draw, on_size_changed_fn: on_size_changed },
+    DrawHostImpl::{ on_draw_fn: on_draw, on_size_changed_fn: on_size_changed, },
     context.as_context(),
   )
 }
@@ -62,18 +62,18 @@ pub fn View::new_render_node_host(
 
 ///|
 priv struct BatchDrawHostImpl {
-  on_draw_fn : (View, @AndroidGraphics.DrawBatch, Int, Int) -> Unit
-  on_size_changed_fn : ((View, Int, Int, Int, Int) -> Unit)?
+  on_draw_fn : (View, @AndroidGraphics.DrawBatch, Int32, Int32) -> Unit
+  on_size_changed_fn : ((View, Int32, Int32, Int32, Int32) -> Unit)?
   batch : @AndroidGraphics.DrawBatch
   mut direct_buf : @JniRuntime.DirectBuffer?
-  mut width : Int
-  mut height : Int
+  mut width : Int32
+  mut height : Int32
 }
 
 ///|
 fn ensure_host_direct_buf(
   impl_ : BatchDrawHostImpl,
-  needed : Int,
+  needed : Int32,
 ) -> @JniRuntime.DirectBuffer? {
   let min_need = if needed > 0 { needed } else { 1 }
   match impl_.direct_buf {
@@ -96,7 +96,7 @@ fn ensure_host_direct_buf(
 }
 
 ///|
-impl ViewImpl for BatchDrawHostImpl with on_draw(self, host, canvas) {
+impl ViewImpl for BatchDrawHostImpl with fn on_draw(self, host, canvas) {
   host.super_on_draw(canvas)
   self.batch.clear()
   (self.on_draw_fn)(host, self.batch, self.width, self.height)
@@ -114,7 +114,7 @@ impl ViewImpl for BatchDrawHostImpl with on_draw(self, host, canvas) {
 }
 
 ///|
-impl ViewImpl for BatchDrawHostImpl with on_size_changed(
+impl ViewImpl for BatchDrawHostImpl with fn on_size_changed(
   self,
   host,
   w,
@@ -137,8 +137,8 @@ impl ViewImpl for BatchDrawHostImpl with on_size_changed(
 /// to `Canvas` via `MbtCanvasBridge.executeBuffer` in **1 JNI call per frame**.
 pub fn View::new_batch_draw_host(
   context : &@AndroidContent.IsContext,
-  on_draw~ : (View, @AndroidGraphics.DrawBatch, Int, Int) -> Unit,
-  on_size_changed? : (View, Int, Int, Int, Int) -> Unit,
+  on_draw~ : (View, @AndroidGraphics.DrawBatch, Int32, Int32) -> Unit,
+  on_size_changed? : (View, Int32, Int32, Int32, Int32) -> Unit,
 ) -> View raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()

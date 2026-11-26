@@ -40,7 +40,7 @@ pub fn java_gc() -> Unit {
 }
 
 ///|
-pub fn sleep_ms(ms : Int) -> Unit {
+pub fn sleep_ms(ms : Int32) -> Unit {
   jni_sleep_ms(ms)
 }
 
@@ -59,7 +59,7 @@ pub fn is_main_looper() -> Bool {
 }
 
 ///|
-pub fn pump(timeout_ms : Int) -> Unit {
+pub fn pump(timeout_ms : Int32) -> Unit {
   jni_pump(timeout_ms)
 }
 
@@ -89,9 +89,7 @@ fn drive_body() -> Unit {
     None => ()
     Some(box) =>
       @async.run_async_main(() => {
-        try {
-          box.wait()
-        } catch {
+        box.wait() catch {
           _ => ()
         }
         jni_wait_mark_done()
@@ -100,7 +98,7 @@ fn drive_body() -> Unit {
 }
 
 ///|
-pub fn drive_wait(box : @JniRuntime.CallBox) -> Int {
+pub fn drive_wait(box : @JniRuntime.CallBox) -> Int32 {
   waiting.val = Some(box)
   jni_drive_wait(box)
 }
@@ -125,7 +123,7 @@ pub fn ui_flag_set() -> Unit {
 pub fn probe_ui_while_waiting(
   box : @JniRuntime.CallBox,
   task : @JniRuntime.JObject,
-) -> Int {
+) -> Int32 {
   jni_probe_ui_while_waiting(box, task)
 }
 
@@ -139,13 +137,13 @@ fn init {
 extern "C" fn jni_java_gc() -> Unit = "jni_java_gc"
 
 ///|
-extern "C" fn jni_sleep_ms(ms : Int) -> Unit = "jni_sleep_ms"
+extern "C" fn jni_sleep_ms(ms : Int32) -> Unit = "jni_sleep_ms"
 
 ///|
-extern "C" fn jni_is_main_looper() -> Int = "jni_is_main_looper"
+extern "C" fn jni_is_main_looper() -> Int32 = "jni_is_main_looper"
 
 ///|
-extern "C" fn jni_pump(timeout_ms : Int) -> Unit = "jni_pump"
+extern "C" fn jni_pump(timeout_ms : Int32) -> Unit = "jni_pump"
 
 ///|
 #borrow(closure)
@@ -163,10 +161,10 @@ extern "C" fn jni_set_drive(
 
 ///|
 #borrow(box)
-extern "C" fn jni_drive_wait(box : @JniRuntime.CallBox) -> Int = "jni_drive_wait"
+extern "C" fn jni_drive_wait(box : @JniRuntime.CallBox) -> Int32 = "jni_drive_wait"
 
 ///|
-extern "C" fn jni_wait_finished() -> Int = "jni_wait_finished"
+extern "C" fn jni_wait_finished() -> Int32 = "jni_wait_finished"
 
 ///|
 extern "C" fn jni_wait_mark_done() -> Unit = "jni_wait_mark_done"
@@ -182,4 +180,4 @@ extern "C" fn jni_ui_flag_set() -> Unit = "jni_ui_flag_set"
 extern "C" fn jni_probe_ui_while_waiting(
   box : @JniRuntime.CallBox,
   task : @JniRuntime.JObject,
-) -> Int = "jni_probe_ui_while_waiting"
+) -> Int32 = "jni_probe_ui_while_waiting"

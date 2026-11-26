@@ -16,12 +16,26 @@ test "async: future_await and await_suspend suspend the task" {
   let future = settable()
   let later = deferred(None, false)
   let log : Array[String] = []
-  let finished : Ref[Bool] = { val: false }
+  let finished : Ref[Bool] = { val: false, }
   @JniRuntime.run_async(() => {
-    log.push(describe(try Ok(@JniRuntime.future_await(future)) catch { e => Err(e) }))
-    log.push(describe(try Ok(@JniRuntime.await_suspend(c => await_deferred(later, c))) catch { e => Err(e) }))
+    log.push(
+      describe(Ok(@JniRuntime.future_await(future)) catch { e => Err(e) }),
+    )
+    log.push(
+      describe(
+        Ok(@JniRuntime.await_suspend(c => await_deferred(later, c))) catch {
+          e => Err(e)
+        },
+      ),
+    )
     let ready = deferred(Some(jstr("now")), true) catch { _ => later }
-    log.push(describe(try Ok(@JniRuntime.await_suspend(c => await_deferred(ready, c))) catch { e => Err(e) }))
+    log.push(
+      describe(
+        Ok(@JniRuntime.await_suspend(c => await_deferred(ready, c))) catch {
+          e => Err(e)
+        },
+      ),
+    )
     finished.val = true
   })
   @JniHarness.sleep_ms(50)

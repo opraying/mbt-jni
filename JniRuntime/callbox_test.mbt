@@ -1,8 +1,6 @@
 ///|
 #borrow(box)
-extern "C" fn jni_call_box_complete_soon(
-  box : @JniRuntime.CallBox,
-) -> Unit = "jni_call_box_complete_soon"
+extern "C" fn jni_call_box_complete_soon(box : @JniRuntime.CallBox) -> Unit = "jni_call_box_complete_soon"
 
 ///|
 async test "already complete does not wait" {

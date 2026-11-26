@@ -1,9 +1,7 @@
 ///|
 fn keyed_activity() -> @AndroidApp.Activity? {
   let target = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"activity",
-    b"()Landroid/app/Activity;",
+    b"research/mbt/testharness/Probe", b"activity", b"()Landroid/app/Activity;",
     true,
   )
   match target.invoke_static_obj(@JniRuntime.Args::make(0)) {
@@ -13,7 +11,12 @@ fn keyed_activity() -> @AndroidApp.Activity? {
 }
 
 ///|
-fn keyed_column(n : Int, insert : Int, drop : Int, flip : Bool) -> @JniUi.Node {
+fn keyed_column(
+  n : Int32,
+  insert : Int32,
+  drop : Int32,
+  flip : Bool,
+) -> @JniUi.Node {
   let kids : Array[@JniUi.Node] = []
   let mut i = 0
   while i < n {
@@ -23,7 +26,7 @@ fn keyed_column(n : Int, insert : Int, drop : Int, flip : Bool) -> @JniUi.Node {
     if i != drop {
       let label = "t" + i.to_string()
       let key = "k" + i.to_string()
-      kids.push(@JniUi.text(label, key=key))
+      kids.push(@JniUi.text(label, key~))
     }
     i = i + 1
   }
@@ -41,7 +44,7 @@ fn keyed_column(n : Int, insert : Int, drop : Int, flip : Bool) -> @JniUi.Node {
 }
 
 ///|
-fn run_keyed(kind : Int) -> Int {
+fn run_keyed(kind : Int32) -> Int32 {
   let calls = @ref.Ref(-1)
   let done = @ref.Ref(0)
   @JniRuntime.dispatch_main(fn() {

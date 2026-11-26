@@ -3,7 +3,7 @@
 
 ///|
 /// Generate `len` cryptographically strong random bytes via `java.security.SecureRandom`.
-pub fn random_bytes(len : Int) -> Bytes raise @JniRuntime.JniError {
+pub fn random_bytes(len : Int32) -> Bytes raise @JniRuntime.JniError {
   if len < 0 {
     raise @JniRuntime.Missing
   }

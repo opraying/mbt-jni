@@ -4,28 +4,16 @@ test "instance and static fields round trip" {
     return
   }
   let ctor = @JniRuntime.MemberCell::make(
-    b"research/mbt/testharness/Probe",
-    b"<init>",
-    b"()V",
-    false,
+    b"research/mbt/testharness/Probe", b"<init>", b"()V", false,
   )
   let slot = @JniRuntime.FieldCell::make(
-    b"research/mbt/testharness/Probe",
-    b"slot",
-    b"I",
-    false,
+    b"research/mbt/testharness/Probe", b"slot", b"I", false,
   )
   let shared = @JniRuntime.FieldCell::make(
-    b"research/mbt/testharness/Probe",
-    b"shared",
-    b"I",
-    true,
+    b"research/mbt/testharness/Probe", b"shared", b"I", true,
   )
   let konst = @JniRuntime.FieldCell::make(
-    b"research/mbt/testharness/Probe",
-    b"CONST",
-    b"I",
-    true,
+    b"research/mbt/testharness/Probe", b"CONST", b"I", true,
   )
   match ctor.invoke_new(@JniRuntime.Args::make(0)) {
     None => assert_true(false)

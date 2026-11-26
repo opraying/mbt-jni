@@ -11,66 +11,42 @@
 
 ///|
 let m_iterable_iterator : MemberCell = MemberCell::make(
-  b"java/lang/Iterable",
-  b"iterator",
-  b"()Ljava/util/Iterator;",
-  false,
+  b"java/lang/Iterable", b"iterator", b"()Ljava/util/Iterator;", false,
 )
 
 ///|
 let m_iterator_has_next : MemberCell = MemberCell::make(
-  b"java/util/Iterator",
-  b"hasNext",
-  b"()Z",
-  false,
+  b"java/util/Iterator", b"hasNext", b"()Z", false,
 )
 
 ///|
 let m_iterator_next : MemberCell = MemberCell::make(
-  b"java/util/Iterator",
-  b"next",
-  b"()Ljava/lang/Object;",
-  false,
+  b"java/util/Iterator", b"next", b"()Ljava/lang/Object;", false,
 )
 
 ///|
 let m_enumeration_has_more : MemberCell = MemberCell::make(
-  b"java/util/Enumeration",
-  b"hasMoreElements",
-  b"()Z",
-  false,
+  b"java/util/Enumeration", b"hasMoreElements", b"()Z", false,
 )
 
 ///|
 let m_enumeration_next : MemberCell = MemberCell::make(
-  b"java/util/Enumeration",
-  b"nextElement",
-  b"()Ljava/lang/Object;",
-  false,
+  b"java/util/Enumeration", b"nextElement", b"()Ljava/lang/Object;", false,
 )
 
 ///|
 let m_map_entry_set : MemberCell = MemberCell::make(
-  b"java/util/Map",
-  b"entrySet",
-  b"()Ljava/util/Set;",
-  false,
+  b"java/util/Map", b"entrySet", b"()Ljava/util/Set;", false,
 )
 
 ///|
 let m_entry_key : MemberCell = MemberCell::make(
-  b"java/util/Map$Entry",
-  b"getKey",
-  b"()Ljava/lang/Object;",
-  false,
+  b"java/util/Map$Entry", b"getKey", b"()Ljava/lang/Object;", false,
 )
 
 ///|
 let m_entry_value : MemberCell = MemberCell::make(
-  b"java/util/Map$Entry",
-  b"getValue",
-  b"()Ljava/lang/Object;",
-  false,
+  b"java/util/Map$Entry", b"getValue", b"()Ljava/lang/Object;", false,
 )
 
 ///|

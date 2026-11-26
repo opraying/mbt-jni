@@ -4,17 +4,17 @@ struct StrWrap {
 }
 
 ///|
-impl @JniRuntime.JavaObject for StrWrap with as_jobject(self) {
+impl @JniRuntime.JavaObject for StrWrap with fn as_jobject(self) {
   self.obj
 }
 
 ///|
-impl @JniRuntime.JavaObject for StrWrap with from_jobject(obj) {
+impl @JniRuntime.JavaObject for StrWrap with fn from_jobject(obj) {
   { obj, }
 }
 
 ///|
-impl @JniRuntime.JavaObject for StrWrap with static_class_name() {
+impl @JniRuntime.JavaObject for StrWrap with fn static_class_name() {
   Some(b"java/lang/String")
 }
 
@@ -24,17 +24,17 @@ struct ViewWrap {
 }
 
 ///|
-impl @JniRuntime.JavaObject for ViewWrap with as_jobject(self) {
+impl @JniRuntime.JavaObject for ViewWrap with fn as_jobject(self) {
   self.obj
 }
 
 ///|
-impl @JniRuntime.JavaObject for ViewWrap with from_jobject(obj) {
+impl @JniRuntime.JavaObject for ViewWrap with fn from_jobject(obj) {
   { obj, }
 }
 
 ///|
-impl @JniRuntime.JavaObject for ViewWrap with static_class_name() {
+impl @JniRuntime.JavaObject for ViewWrap with fn static_class_name() {
   Some(b"android/view/View")
 }
 

@@ -1,10 +1,10 @@
 ///|
 #borrow(buf)
-extern "C" fn jni_bytes_fill(buf : Bytes, len : Int, seed : Int) -> Unit = "jni_bytes_fill"
+extern "C" fn jni_bytes_fill(buf : Bytes, len : Int32, seed : Int32) -> Unit = "jni_bytes_fill"
 
 ///|
 #borrow(buf)
-extern "C" fn jni_bytes_check(buf : Bytes, len : Int, seed : Int) -> Int = "jni_bytes_check"
+extern "C" fn jni_bytes_check(buf : Bytes, len : Int32, seed : Int32) -> Int32 = "jni_bytes_check"
 
 ///|
 test "primitive arrays round trip" {
@@ -152,7 +152,7 @@ test "object array get and set" {
   }
   match @JniRuntime.find_class(b"java/lang/String") {
     None => assert_true(false)
-    Some(cls) => {
+    Some(cls) =>
       match @JniRuntime.jstring("a") {
         None => assert_true(false)
         Some(first) =>
@@ -178,7 +178,6 @@ test "object array get and set" {
               }
           }
       }
-    }
   }
 }
 
@@ -199,20 +198,16 @@ test "DirectBuffer round trip and Java ByteBuffer interop" {
   assert_eq(@JniRuntime.direct_buffer_address(buf.as_jobject()), buf.address())
   assert_eq(@JniRuntime.direct_buffer_capacity(buf.as_jobject()), 16L)
   let is_direct = @JniRuntime.MemberCell::make(
-    b"java/nio/ByteBuffer",
-    b"isDirect",
-    b"()Z",
-    false,
+    b"java/nio/ByteBuffer", b"isDirect", b"()Z", false,
   )
-  assert_true(is_direct.invoke_bool(buf.as_jobject(), @JniRuntime.Args::make(0)))
+  assert_true(
+    is_direct.invoke_bool(buf.as_jobject(), @JniRuntime.Args::make(0)),
+  )
   let src : Bytes = b"HelloNIO"
   assert_true(buf.write_bytes(4, src))
   assert_true(!buf.write_bytes(12, src))
   let get_at = @JniRuntime.MemberCell::make(
-    b"java/nio/ByteBuffer",
-    b"get",
-    b"(I)B",
-    false,
+    b"java/nio/ByteBuffer", b"get", b"(I)B", false,
   )
   let ga = get_at.borrow_args(1)
   ga.set_i32(0, 4)
@@ -221,10 +216,7 @@ test "DirectBuffer round trip and Java ByteBuffer interop" {
   assert_eq(get_at.invoke_byte(buf.as_jobject(), ga), b'O')
   get_at.release_args()
   let put_at = @JniRuntime.MemberCell::make(
-    b"java/nio/ByteBuffer",
-    b"put",
-    b"(IB)Ljava/nio/ByteBuffer;",
-    false,
+    b"java/nio/ByteBuffer", b"put", b"(IB)Ljava/nio/ByteBuffer;", false,
   )
   let pa = put_at.borrow_args(2)
   pa.set_i32(0, 0)

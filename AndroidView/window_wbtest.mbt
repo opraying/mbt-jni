@@ -11,8 +11,5 @@ test "system_bars_appearance_flags computes light status and nav bits" {
     system_bars_appearance_flags(false, true),
     (WindowInsetsController_APPEARANCE_LIGHT_NAVIGATION_BARS, both_mask),
   )
-  assert_eq(
-    system_bars_appearance_flags(true, true),
-    (both_mask, both_mask),
-  )
+  assert_eq(system_bars_appearance_flags(true, true), (both_mask, both_mask))
 }

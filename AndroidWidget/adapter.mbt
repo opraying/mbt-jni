@@ -5,10 +5,10 @@
 /// The process-wide `MbtAdapter`. `getView`'s convert view may be absent;
 /// the parent is the `ViewGroup` Java passes in.
 pub fn base_adapter(
-  get_count : () -> Int,
-  get_item : (Int) -> @JavaLang.Object?,
-  get_item_id : (Int) -> Int64,
-  get_view : (Int, @AndroidView.View?, @AndroidView.ViewGroup) -> @AndroidView.View?,
+  get_count : () -> Int32,
+  get_item : (Int32) -> @JavaLang.Object?,
+  get_item_id : (Int32) -> Int64,
+  get_view : (Int32, @AndroidView.View?, @AndroidView.ViewGroup) -> @AndroidView.View?,
 ) -> BaseAdapter {
   let raw = @JniRuntime.base_adapter(
     get_count,

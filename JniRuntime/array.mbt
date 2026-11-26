@@ -14,135 +14,141 @@ extern "C" fn jni_ffi_nop() -> Unit = "jni_ffi_nop"
 
 ///|
 #borrow(array_obj)
-extern "C" fn jni_array_length(array_obj : JObject) -> Int = "jni_array_length"
+extern "C" fn jni_array_length(array_obj : JObject) -> Int32 = "jni_array_length"
 
 ///|
 /// Length of any Java primitive or object array (`GetArrayLength`).
-pub fn array_length(array_obj : JObject) -> Int {
+pub fn array_length(array_obj : JObject) -> Int32 {
   jni_array_length(array_obj)
 }
 
 ///|
-extern "C" fn jni_new_prim_array(kind : Int, len : Int) -> NullableObject = "jni_new_prim_array"
+extern "C" fn jni_new_prim_array(kind : Int32, len : Int32) -> NullableObject = "jni_new_prim_array"
 
 ///|
 #borrow(array_obj, buf)
 extern "C" fn jni_array_region(
   array_obj : JObject,
-  kind : Int,
-  start : Int,
+  kind : Int32,
+  start : Int32,
   buf : Bytes,
-  len : Int,
-  store : Int,
-) -> Int = "jni_array_region_bytes"
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_array_region_bytes"
 
 ///|
 #borrow(array_obj, buf)
 extern "C" fn jni_array_region_slice(
   array_obj : JObject,
-  kind : Int,
-  start : Int,
+  kind : Int32,
+  start : Int32,
   buf : Bytes,
-  buf_offset : Int,
-  len : Int,
-  store : Int,
-) -> Int = "jni_array_region_bytes_slice"
+  buf_offset : Int32,
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_array_region_bytes_slice"
 
 ///|
 #borrow(array_obj)
-extern "C" fn jni_byte_array_get_one(array_obj : JObject, index : Int) -> Int = "jni_byte_array_get_one"
+extern "C" fn jni_byte_array_get_one(
+  array_obj : JObject,
+  index : Int32,
+) -> Int32 = "jni_byte_array_get_one"
 
 ///|
 #borrow(array_obj)
 extern "C" fn jni_byte_array_set_one(
   array_obj : JObject,
-  index : Int,
-  value : Int,
+  index : Int32,
+  value : Int32,
 ) -> Unit = "jni_byte_array_set_one"
 
 ///|
 #borrow(array_obj, buf)
 extern "C" fn jni_array_region_i32(
   array_obj : JObject,
-  kind : Int,
-  start : Int,
-  buf : FixedArray[Int],
-  len : Int,
-  store : Int,
-) -> Int = "jni_array_region_i32"
+  kind : Int32,
+  start : Int32,
+  buf : FixedArray[Int32],
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_array_region_i32"
 
 ///|
 #borrow(array_obj, buf)
 extern "C" fn jni_array_region_i64(
   array_obj : JObject,
-  kind : Int,
-  start : Int,
+  kind : Int32,
+  start : Int32,
   buf : FixedArray[Int64],
-  len : Int,
-  store : Int,
-) -> Int = "jni_array_region_i64"
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_array_region_i64"
 
 ///|
 #borrow(array_obj, buf)
 extern "C" fn jni_array_region_f32(
   array_obj : JObject,
-  kind : Int,
-  start : Int,
+  kind : Int32,
+  start : Int32,
   buf : FixedArray[Float],
-  len : Int,
-  store : Int,
-) -> Int = "jni_array_region_f32"
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_array_region_f32"
 
 ///|
 #borrow(array_obj, buf)
 extern "C" fn jni_array_region_f64(
   array_obj : JObject,
-  kind : Int,
-  start : Int,
+  kind : Int32,
+  start : Int32,
   buf : FixedArray[Double],
-  len : Int,
-  store : Int,
-) -> Int = "jni_array_region_f64"
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_array_region_f64"
 
 ///|
 #borrow(array_obj, buf)
 extern "C" fn jni_array_region_u16(
   array_obj : JObject,
-  kind : Int,
-  start : Int,
+  kind : Int32,
+  start : Int32,
   buf : FixedArray[UInt16],
-  len : Int,
-  store : Int,
-) -> Int = "jni_array_region_u16"
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_array_region_u16"
 
 ///|
 #borrow(array_obj, buf)
 extern "C" fn jni_array_region_i16(
   array_obj : JObject,
-  kind : Int,
-  start : Int,
+  kind : Int32,
+  start : Int32,
   buf : FixedArray[Int16],
-  len : Int,
-  store : Int,
-) -> Int = "jni_array_region_i16"
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_array_region_i16"
 
 ///|
 #borrow(cls, init_obj)
 extern "C" fn jni_new_object_array(
   cls : JObject,
-  len : Int,
+  len : Int32,
   init_obj : JObject,
 ) -> NullableObject = "jni_new_object_array"
 
 ///|
 #borrow(array_obj)
-extern "C" fn jni_object_array_get(array_obj : JObject, index : Int) -> NullableObject = "jni_object_array_get"
+extern "C" fn jni_object_array_get(
+  array_obj : JObject,
+  index : Int32,
+) -> NullableObject = "jni_object_array_get"
 
 ///|
 #borrow(array_obj, value)
 extern "C" fn jni_object_array_set(
   array_obj : JObject,
-  index : Int,
+  index : Int32,
   value : JObject,
 ) -> Unit = "jni_object_array_set"
 
@@ -160,77 +166,85 @@ pub fn ffi_nop() -> Unit {
 
 ///|
 /// `NewBooleanArray(len)`. `None` when the JVM cannot allocate it.
-pub fn new_boolean_array(len : Int) -> JObject? {
+pub fn new_boolean_array(len : Int32) -> JObject? {
   adopt_object(jni_new_prim_array(0, len))
 }
 
 ///|
 /// `NewByteArray(len)`. `None` when the JVM cannot allocate it.
-pub fn new_byte_array(len : Int) -> JObject? {
+pub fn new_byte_array(len : Int32) -> JObject? {
   adopt_object(jni_new_prim_array(1, len))
 }
 
 ///|
 /// `NewCharArray(len)`. `None` when the JVM cannot allocate it.
-pub fn new_char_array(len : Int) -> JObject? {
+pub fn new_char_array(len : Int32) -> JObject? {
   adopt_object(jni_new_prim_array(2, len))
 }
 
 ///|
 /// `NewShortArray(len)`. `None` when the JVM cannot allocate it.
-pub fn new_short_array(len : Int) -> JObject? {
+pub fn new_short_array(len : Int32) -> JObject? {
   adopt_object(jni_new_prim_array(3, len))
 }
 
 ///|
 /// `NewIntArray(len)`. `None` when the JVM cannot allocate it.
-pub fn new_int_array(len : Int) -> JObject? {
+pub fn new_int_array(len : Int32) -> JObject? {
   adopt_object(jni_new_prim_array(4, len))
 }
 
 ///|
 /// `NewLongArray(len)`. `None` when the JVM cannot allocate it.
-pub fn new_long_array(len : Int) -> JObject? {
+pub fn new_long_array(len : Int32) -> JObject? {
   adopt_object(jni_new_prim_array(5, len))
 }
 
 ///|
 /// `NewFloatArray(len)`. `None` when the JVM cannot allocate it.
-pub fn new_float_array(len : Int) -> JObject? {
+pub fn new_float_array(len : Int32) -> JObject? {
   adopt_object(jni_new_prim_array(6, len))
 }
 
 ///|
 /// `NewDoubleArray(len)`. `None` when the JVM cannot allocate it.
-pub fn new_double_array(len : Int) -> JObject? {
+pub fn new_double_array(len : Int32) -> JObject? {
   adopt_object(jni_new_prim_array(7, len))
 }
 
 ///|
 /// Copies the Java array, from index `start`, into all of `buf`
 /// (`GetBooleanArrayRegion`; a critical section for large in-bounds copies).
-pub fn boolean_array_get(array_obj : JObject, start : Int, buf : Bytes) -> Unit {
+pub fn boolean_array_get(
+  array_obj : JObject,
+  start : Int32,
+  buf : Bytes,
+) -> Unit {
   ignore(jni_array_region(array_obj, 0, start, buf, buf.length(), 0))
 }
 
 ///|
 /// Copies all of `buf` into the Java array from index `start`
 /// (`SetBooleanArrayRegion`; a critical section for large in-bounds copies).
-pub fn boolean_array_set(array_obj : JObject, start : Int, buf : Bytes) -> Unit {
+pub fn boolean_array_set(
+  array_obj : JObject,
+  start : Int32,
+  buf : Bytes,
+) -> Unit {
   ignore(jni_array_region(array_obj, 0, start, buf, buf.length(), 1))
 }
 
 ///|
 /// Copies the Java array, from index `start`, into all of `buf`
 /// (`GetByteArrayRegion`; a critical section for large in-bounds copies).
-pub fn byte_array_get(array_obj : JObject, start : Int, buf : Bytes) -> Unit {
+pub fn byte_array_get(array_obj : JObject, start : Int32, buf : Bytes) -> Unit {
   ignore(jni_array_region(array_obj, 1, start, buf, buf.length(), 0))
 }
 
 ///|
 /// Copies all of `buf` into the Java array from index `start`
 /// (`SetByteArrayRegion`; a critical section for large in-bounds copies).
-pub fn byte_array_set(array_obj : JObject, start : Int, buf : Bytes) -> Unit {
+pub fn byte_array_set(array_obj : JObject, start : Int32, buf : Bytes) -> Unit {
   ignore(jni_array_region(array_obj, 1, start, buf, buf.length(), 1))
 }
 
@@ -239,7 +253,7 @@ pub fn byte_array_set(array_obj : JObject, start : Int, buf : Bytes) -> Unit {
 /// starting at `start` without allocating an intermediate `Bytes`.
 pub fn byte_array_set_view(
   array_obj : JObject,
-  start : Int,
+  start : Int32,
   view : BytesView,
 ) -> Unit {
   if view.length() == 0 {
@@ -263,7 +277,7 @@ pub fn byte_array_set_view(
 /// (`GetCharArrayRegion`; a critical section for large in-bounds copies).
 pub fn char_array_get(
   array_obj : JObject,
-  start : Int,
+  start : Int32,
   buf : FixedArray[UInt16],
 ) -> Unit {
   ignore(jni_array_region_u16(array_obj, 2, start, buf, buf.length(), 0))
@@ -274,7 +288,7 @@ pub fn char_array_get(
 /// (`SetCharArrayRegion`; a critical section for large in-bounds copies).
 pub fn char_array_set(
   array_obj : JObject,
-  start : Int,
+  start : Int32,
   buf : FixedArray[UInt16],
 ) -> Unit {
   ignore(jni_array_region_u16(array_obj, 2, start, buf, buf.length(), 1))
@@ -285,7 +299,7 @@ pub fn char_array_set(
 /// (`GetShortArrayRegion`; a critical section for large in-bounds copies).
 pub fn short_array_get(
   array_obj : JObject,
-  start : Int,
+  start : Int32,
   buf : FixedArray[Int16],
 ) -> Unit {
   ignore(jni_array_region_i16(array_obj, 3, start, buf, buf.length(), 0))
@@ -296,7 +310,7 @@ pub fn short_array_get(
 /// (`SetShortArrayRegion`; a critical section for large in-bounds copies).
 pub fn short_array_set(
   array_obj : JObject,
-  start : Int,
+  start : Int32,
   buf : FixedArray[Int16],
 ) -> Unit {
   ignore(jni_array_region_i16(array_obj, 3, start, buf, buf.length(), 1))
@@ -305,14 +319,22 @@ pub fn short_array_set(
 ///|
 /// Copies the Java array, from index `start`, into all of `buf`
 /// (`GetIntArrayRegion`; a critical section for large in-bounds copies).
-pub fn int_array_get(array_obj : JObject, start : Int, buf : FixedArray[Int]) -> Unit {
+pub fn int_array_get(
+  array_obj : JObject,
+  start : Int32,
+  buf : FixedArray[Int32],
+) -> Unit {
   ignore(jni_array_region_i32(array_obj, 4, start, buf, buf.length(), 0))
 }
 
 ///|
 /// Copies all of `buf` into the Java array from index `start`
 /// (`SetIntArrayRegion`; a critical section for large in-bounds copies).
-pub fn int_array_set(array_obj : JObject, start : Int, buf : FixedArray[Int]) -> Unit {
+pub fn int_array_set(
+  array_obj : JObject,
+  start : Int32,
+  buf : FixedArray[Int32],
+) -> Unit {
   ignore(jni_array_region_i32(array_obj, 4, start, buf, buf.length(), 1))
 }
 
@@ -321,7 +343,7 @@ pub fn int_array_set(array_obj : JObject, start : Int, buf : FixedArray[Int]) ->
 /// (`GetLongArrayRegion`; a critical section for large in-bounds copies).
 pub fn long_array_get(
   array_obj : JObject,
-  start : Int,
+  start : Int32,
   buf : FixedArray[Int64],
 ) -> Unit {
   ignore(jni_array_region_i64(array_obj, 5, start, buf, buf.length(), 0))
@@ -332,7 +354,7 @@ pub fn long_array_get(
 /// (`SetLongArrayRegion`; a critical section for large in-bounds copies).
 pub fn long_array_set(
   array_obj : JObject,
-  start : Int,
+  start : Int32,
   buf : FixedArray[Int64],
 ) -> Unit {
   ignore(jni_array_region_i64(array_obj, 5, start, buf, buf.length(), 1))
@@ -343,7 +365,7 @@ pub fn long_array_set(
 /// (`GetFloatArrayRegion`; a critical section for large in-bounds copies).
 pub fn float_array_get(
   array_obj : JObject,
-  start : Int,
+  start : Int32,
   buf : FixedArray[Float],
 ) -> Unit {
   ignore(jni_array_region_f32(array_obj, 6, start, buf, buf.length(), 0))
@@ -354,7 +376,7 @@ pub fn float_array_get(
 /// (`SetFloatArrayRegion`; a critical section for large in-bounds copies).
 pub fn float_array_set(
   array_obj : JObject,
-  start : Int,
+  start : Int32,
   buf : FixedArray[Float],
 ) -> Unit {
   ignore(jni_array_region_f32(array_obj, 6, start, buf, buf.length(), 1))
@@ -365,7 +387,7 @@ pub fn float_array_set(
 /// (`GetDoubleArrayRegion`; a critical section for large in-bounds copies).
 pub fn double_array_get(
   array_obj : JObject,
-  start : Int,
+  start : Int32,
   buf : FixedArray[Double],
 ) -> Unit {
   ignore(jni_array_region_f64(array_obj, 7, start, buf, buf.length(), 0))
@@ -376,7 +398,7 @@ pub fn double_array_get(
 /// (`SetDoubleArrayRegion`; a critical section for large in-bounds copies).
 pub fn double_array_set(
   array_obj : JObject,
-  start : Int,
+  start : Int32,
   buf : FixedArray[Double],
 ) -> Unit {
   ignore(jni_array_region_f64(array_obj, 7, start, buf, buf.length(), 1))
@@ -384,7 +406,11 @@ pub fn double_array_set(
 
 ///|
 /// `NewObjectArray(len, cls, init)`. Prefer `JObjectArray::make`.
-pub fn new_object_array(cls : JObject, len : Int, init : JObject?) -> JObject? {
+pub fn new_object_array(
+  cls : JObject,
+  len : Int32,
+  init : JObject?,
+) -> JObject? {
   let init_obj = match init {
     Some(obj) => obj
     None => jni_null_object()
@@ -397,13 +423,17 @@ pub fn new_object_array(cls : JObject, len : Int, init : JObject?) -> JObject? {
 
 ///|
 /// `GetObjectArrayElement(array_obj, index)`. Prefer `JObjectArray` indexing.
-pub fn object_array_get(array_obj : JObject, index : Int) -> JObject? {
+pub fn object_array_get(array_obj : JObject, index : Int32) -> JObject? {
   adopt_object(jni_object_array_get(array_obj, index))
 }
 
 ///|
 /// `SetObjectArrayElement(array_obj, index, value)`. Prefer `JObjectArray` indexing.
-pub fn object_array_set(array_obj : JObject, index : Int, value : JObject?) -> Unit {
+pub fn object_array_set(
+  array_obj : JObject,
+  index : Int32,
+  value : JObject?,
+) -> Unit {
   match value {
     Some(obj) => {
       jni_object_array_set(array_obj, index, obj)
@@ -437,10 +467,10 @@ extern "C" fn jni_direct_buffer_copy_bytes(
   buf_obj : JObject,
   offset : Int64,
   bytes : Bytes,
-  bytes_start : Int,
-  len : Int,
-  store : Int,
-) -> Int = "jni_direct_buffer_copy_bytes"
+  bytes_start : Int32,
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_direct_buffer_copy_bytes"
 
 ///|
 /// Wraps caller-owned native memory (`NewDirectByteBuffer`). The caller
@@ -467,8 +497,8 @@ pub fn direct_buffer_copy_from_bytes(
   buf : JObject,
   offset : Int64,
   src : Bytes,
-  src_start? : Int = 0,
-  len? : Int,
+  src_start~ : Int32 = 0,
+  len? : Int32,
 ) -> Bool {
   let n = match len {
     Some(v) => v
@@ -483,8 +513,8 @@ pub fn direct_buffer_copy_to_bytes(
   buf : JObject,
   offset : Int64,
   dst : Bytes,
-  dst_start? : Int = 0,
-  len? : Int,
+  dst_start~ : Int32 = 0,
+  len? : Int32,
 ) -> Bool {
   let n = match len {
     Some(v) => v
@@ -501,12 +531,12 @@ pub fn direct_buffer_copy_to_bytes(
 pub struct DirectBuffer {
   obj : JObject
   addr : UInt64
-  cap : Int
+  cap : Int32
 }
 
 ///|
 /// Allocates a zeroed native buffer of `capacity` bytes and wraps it in a direct `ByteBuffer`.
-pub fn DirectBuffer::alloc(capacity : Int) -> DirectBuffer? {
+pub fn DirectBuffer::alloc(capacity : Int32) -> DirectBuffer? {
   if capacity < 0 {
     return None
   }
@@ -517,7 +547,7 @@ pub fn DirectBuffer::alloc(capacity : Int) -> DirectBuffer? {
       if addr == 0UL {
         None
       } else {
-        Some({ obj, addr, cap: capacity })
+        Some({ obj, addr, cap: capacity, })
       }
     }
   }
@@ -528,12 +558,7 @@ pub fn DirectBuffer::alloc(capacity : Int) -> DirectBuffer? {
 pub fn DirectBuffer::from_bytes(src : Bytes) -> DirectBuffer? {
   match DirectBuffer::alloc(src.length()) {
     None => None
-    Some(buf) =>
-      if buf.write_bytes(0, src) {
-        Some(buf)
-      } else {
-        None
-      }
+    Some(buf) => if buf.write_bytes(0, src) { Some(buf) } else { None }
   }
 }
 
@@ -542,12 +567,7 @@ pub fn DirectBuffer::from_bytes(src : Bytes) -> DirectBuffer? {
 pub fn DirectBuffer::from_bytes_view(src : BytesView) -> DirectBuffer? {
   match DirectBuffer::alloc(src.length()) {
     None => None
-    Some(buf) =>
-      if buf.write_bytes_view(0, src) {
-        Some(buf)
-      } else {
-        None
-      }
+    Some(buf) => if buf.write_bytes_view(0, src) { Some(buf) } else { None }
   }
 }
 
@@ -562,7 +582,7 @@ pub fn DirectBuffer::address(self : DirectBuffer) -> UInt64 {
 }
 
 ///|
-pub fn DirectBuffer::capacity(self : DirectBuffer) -> Int {
+pub fn DirectBuffer::capacity(self : DirectBuffer) -> Int32 {
   self.cap
 }
 
@@ -570,10 +590,10 @@ pub fn DirectBuffer::capacity(self : DirectBuffer) -> Int {
 /// Copies `len` bytes (default `src.length() - start`) from `src` into `self` at `offset`.
 pub fn DirectBuffer::write_bytes(
   self : DirectBuffer,
-  offset : Int,
+  offset : Int32,
   src : Bytes,
-  start? : Int = 0,
-  len? : Int,
+  start~ : Int32 = 0,
+  len? : Int32,
 ) -> Bool {
   let n = match len {
     Some(v) => v
@@ -586,7 +606,8 @@ pub fn DirectBuffer::write_bytes(
     n > self.cap - offset {
     return false
   }
-  jni_direct_buffer_copy_bytes(self.obj, offset.to_int64(), src, start, n, 1) == 0
+  jni_direct_buffer_copy_bytes(self.obj, offset.to_int64(), src, start, n, 1) ==
+  0
 }
 
 ///|
@@ -594,7 +615,7 @@ pub fn DirectBuffer::write_bytes(
 /// without allocating an intermediate `Bytes`.
 pub fn DirectBuffer::write_bytes_view(
   self : DirectBuffer,
-  offset : Int,
+  offset : Int32,
   src : BytesView,
 ) -> Bool {
   let n = src.length()
@@ -616,10 +637,10 @@ pub fn DirectBuffer::write_bytes_view(
 /// Copies `len` bytes (default `dst.length() - start`) from `self` at `offset` into `dst`.
 pub fn DirectBuffer::read_bytes(
   self : DirectBuffer,
-  offset : Int,
+  offset : Int32,
   dst : Bytes,
-  start? : Int = 0,
-  len? : Int,
+  start~ : Int32 = 0,
+  len? : Int32,
 ) -> Bool {
   let n = match len {
     Some(v) => v
@@ -632,15 +653,16 @@ pub fn DirectBuffer::read_bytes(
     n > self.cap - offset {
     return false
   }
-  jni_direct_buffer_copy_bytes(self.obj, offset.to_int64(), dst, start, n, 0) == 0
+  jni_direct_buffer_copy_bytes(self.obj, offset.to_int64(), dst, start, n, 0) ==
+  0
 }
 
 ///|
 /// Copies `len` bytes (default remaining from `offset`) into a fresh `Bytes`.
 pub fn DirectBuffer::to_bytes(
   self : DirectBuffer,
-  offset? : Int = 0,
-  len? : Int,
+  offset~ : Int32 = 0,
+  len? : Int32,
 ) -> Bytes? {
   let n = match len {
     Some(v) => v
@@ -650,7 +672,8 @@ pub fn DirectBuffer::to_bytes(
     return None
   }
   let out = Bytes::make(n, b'\x00')
-  if jni_direct_buffer_copy_bytes(self.obj, offset.to_int64(), out, 0, n, 0) == 0 {
+  if jni_direct_buffer_copy_bytes(self.obj, offset.to_int64(), out, 0, n, 0) ==
+    0 {
     Some(out)
   } else {
     None

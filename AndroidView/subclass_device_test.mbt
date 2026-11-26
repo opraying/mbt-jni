@@ -1,9 +1,7 @@
 ///|
 fn view_context() -> @AndroidContent.Context? {
   let target = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"activity",
-    b"()Landroid/app/Activity;",
+    b"research/mbt/testharness/Probe", b"activity", b"()Landroid/app/Activity;",
     true,
   )
   match target.invoke_static_obj(@JniRuntime.Args::make(0)) {
@@ -15,8 +13,8 @@ fn view_context() -> @AndroidContent.Context? {
 ///|
 /// Run `body` on the main looper and wait for it.
 fn view_on_main(body : () -> Unit raise) -> Unit raise {
-  let done : Ref[Bool] = { val: false }
-  let failed : Ref[String] = { val: "" }
+  let done : Ref[Bool] = { val: false, }
+  let failed : Ref[String] = { val: "", }
   @JniRuntime.dispatch_main(fn() {
     body() catch {
       e => failed.val = e.to_string()
@@ -35,12 +33,16 @@ fn view_on_main(body : () -> Unit raise) -> Unit raise {
 ///|
 /// A MoonBit `View.OnClickListener` (generated stub).
 priv struct Clicks {
-  count : Ref[Int]
+  count : Ref[Int32]
   with_view : Ref[Bool]
 }
 
 ///|
-impl @AndroidView.View_OnClickListenerImpl for Clicks with on_click(self, _host, view) {
+impl @AndroidView.View_OnClickListenerImpl for Clicks with fn on_click(
+  self,
+  _host,
+  view,
+) {
   self.count.val = self.count.val + 1
   self.with_view.val = view is Some(_)
 }
@@ -58,11 +60,13 @@ test "View.performClick calls a MoonBit OnClickListener" {
     }
     Some(c) => c
   }
-  let clicks = Clicks::{ count: { val: 0 }, with_view: { val: false } }
-  let handled : Ref[Bool] = { val: false }
+  let clicks = Clicks::{ count: { val: 0, }, with_view: { val: false, }, }
+  let handled : Ref[Bool] = { val: false, }
   view_on_main(fn() raise {
     let view = @AndroidView.View::new(context)
-    view.set_on_click_listener(Some(@AndroidView.View_OnClickListener::from_impl(clicks)))
+    view.set_on_click_listener(
+      Some(@AndroidView.View_OnClickListener::from_impl(clicks)),
+    )
     handled.val = view.perform_click()
     ignore(view.perform_click())
   })
@@ -87,10 +91,12 @@ test "stub and proxy listener call cost" {
     Some(c) => c
   }
   let view = @AndroidView.View::new(context)
-  let clicks = Clicks::{ count: { val: 0 }, with_view: { val: false } }
+  let clicks = Clicks::{ count: { val: 0, }, with_view: { val: false, }, }
   let stub = @AndroidView.View_OnClickListener::from_impl(clicks)
-  let hits : Ref[Int] = { val: 0 }
-  let proxy = @AndroidView.View_OnClickListener::implement(_ => hits.val = hits.val + 1)
+  let hits : Ref[Int32] = { val: 0, }
+  let proxy = @AndroidView.View_OnClickListener::implement(_ => {
+    hits.val = hits.val + 1
+  })
   let n = 20000
   for _ in 0..<1000 {
     stub.on_click(view)
@@ -115,13 +121,13 @@ test "stub and proxy listener call cost" {
 ///|
 priv struct CustomView {
   measured : Ref[Bool]
-  super_measured_w : Ref[Int]
+  super_measured_w : Ref[Int32]
   touched : Ref[Bool]
   super_touched : Ref[Bool]
 }
 
 ///|
-impl @AndroidView.ViewImpl for CustomView with on_measure(
+impl @AndroidView.ViewImpl for CustomView with fn on_measure(
   self,
   host,
   width_spec,
@@ -134,7 +140,7 @@ impl @AndroidView.ViewImpl for CustomView with on_measure(
 }
 
 ///|
-impl @AndroidView.ViewImpl for CustomView with on_touch_event(
+impl @AndroidView.ViewImpl for CustomView with fn on_touch_event(
   self,
   host,
   event,
@@ -157,17 +163,21 @@ test "B2 subclass View manual super, non-void super, and second ctor" {
     Some(c) => c
   }
   let cv = CustomView::{
-    measured: { val: false },
-    super_measured_w: { val: -1 },
-    touched: { val: false },
-    super_touched: { val: true },
+    measured: { val: false, },
+    super_measured_w: { val: -1, },
+    touched: { val: false, },
+    super_touched: { val: true, },
   }
-  let got_w : Ref[Int] = { val: 0 }
-  let got_h : Ref[Int] = { val: 0 }
-  let dispatched_touch : Ref[Bool] = { val: false }
+  let got_w : Ref[Int32] = { val: 0, }
+  let got_h : Ref[Int32] = { val: 0, }
+  let dispatched_touch : Ref[Bool] = { val: false, }
   view_on_main(fn() raise {
     // Use the second constructor (Context, AttributeSet?) via from_impl_context_attribute_set.
-    let custom = @AndroidView.View::from_impl_context_attribute_set(cv, context, None)
+    let custom = @AndroidView.View::from_impl_context_attribute_set(
+      cv,
+      context,
+      None,
+    )
     let w_spec = @AndroidView.View_MeasureSpec::make_measure_spec(
       50,
       @AndroidView.View_MeasureSpec_EXACTLY,
@@ -206,9 +216,9 @@ test "B1 generalized SAM View_OnTouchListener multi-arg non-void return" {
     }
     Some(c) => c
   }
-  let seen_view : Ref[Bool] = { val: false }
-  let seen_action : Ref[Int] = { val: -1 }
-  let dispatched : Ref[Bool] = { val: false }
+  let seen_view : Ref[Bool] = { val: false, }
+  let seen_action : Ref[Int32] = { val: -1, }
+  let dispatched : Ref[Bool] = { val: false, }
   view_on_main(fn() raise {
     let view = @AndroidView.View::new(context)
     let listener = @AndroidView.View_OnTouchListener::implement(fn(v, ev) {

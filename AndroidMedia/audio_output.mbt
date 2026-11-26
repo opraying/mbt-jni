@@ -13,14 +13,14 @@ pub fn audio_output_supported() -> Bool {
 pub(all) struct AudioFrameClock {
   frame_position : Int64
   time_nanos : Int64
-  sample_rate : Int
-  buffered_frames : Int
+  sample_rate : Int32
+  buffered_frames : Int32
   frames_rendered : Int64
-  xrun_count : Int
+  xrun_count : Int32
 }
 
 ///|
-pub impl Eq for AudioFrameClock with equal(self, other) {
+pub impl Eq for AudioFrameClock with fn equal(self, other) {
   self.frame_position == other.frame_position &&
   self.time_nanos == other.time_nanos &&
   self.sample_rate == other.sample_rate &&
@@ -33,7 +33,7 @@ pub impl Eq for AudioFrameClock with equal(self, other) {
 pub extend AudioFrameClock with Eq::{equal, not_equal}
 
 ///|
-pub impl Show for AudioFrameClock with output(self, logger) {
+pub impl Show for AudioFrameClock with fn output(self, logger) {
   logger.write_string(
     "AudioFrameClock(pos=\{self.frame_position}, rate=\{self.sample_rate}, buffered=\{self.buffered_frames}, rendered=\{self.frames_rendered}, xruns=\{self.xrun_count})",
   )
@@ -63,10 +63,10 @@ pub struct AudioOutputStream {
 /// Opens an interleaved float32 PCM output stream (`sample_rate` Hz, `channels`).
 /// Raises `@JniRuntime.JniError::unavailable()` on non-Android hosts.
 pub fn AudioOutputStream::open(
-  sample_rate? : Int = 48000,
-  channels? : Int = 2,
-  ring_capacity_frames? : Int = 8192,
-  low_latency? : Bool = true,
+  sample_rate~ : Int32 = 48000,
+  channels~ : Int32 = 2,
+  ring_capacity_frames~ : Int32 = 8192,
+  low_latency~ : Bool = true,
 ) -> AudioOutputStream raise @JniRuntime.JniError {
   let inner = @JniRuntime.AAudioOutputStream::open(
     sample_rate~,
@@ -121,9 +121,9 @@ pub fn AudioOutputStream::is_closed(self : AudioOutputStream) -> Bool {
 pub fn AudioOutputStream::push_f32_samples(
   self : AudioOutputStream,
   samples : FixedArray[Float],
-  frame_offset? : Int = 0,
-  frame_count? : Int,
-) -> Int raise @JniRuntime.JniError {
+  frame_offset~ : Int32 = 0,
+  frame_count? : Int32,
+) -> Int32 raise @JniRuntime.JniError {
   self.inner.push_f32_samples(samples, frame_offset~, frame_count?)
 }
 
@@ -133,43 +133,43 @@ pub fn AudioOutputStream::push_f32_samples(
 pub fn AudioOutputStream::push_f32_bytes(
   self : AudioOutputStream,
   pcm : Bytes,
-  byte_offset? : Int = 0,
-  frame_count? : Int,
-) -> Int raise @JniRuntime.JniError {
+  byte_offset~ : Int32 = 0,
+  frame_count? : Int32,
+) -> Int32 raise @JniRuntime.JniError {
   self.inner.push_f32_bytes(pcm, byte_offset~, frame_count?)
 }
 
 ///|
-pub fn AudioOutputStream::sample_rate(self : AudioOutputStream) -> Int {
+pub fn AudioOutputStream::sample_rate(self : AudioOutputStream) -> Int32 {
   self.inner.sample_rate()
 }
 
 ///|
-pub fn AudioOutputStream::channels(self : AudioOutputStream) -> Int {
+pub fn AudioOutputStream::channels(self : AudioOutputStream) -> Int32 {
   self.inner.channels()
 }
 
 ///|
-pub fn AudioOutputStream::frames_per_burst(self : AudioOutputStream) -> Int {
+pub fn AudioOutputStream::frames_per_burst(self : AudioOutputStream) -> Int32 {
   self.inner.frames_per_burst()
 }
 
 ///|
 pub fn AudioOutputStream::ring_capacity_frames(
   self : AudioOutputStream,
-) -> Int {
+) -> Int32 {
   self.inner.ring_capacity_frames()
 }
 
 ///|
-pub fn AudioOutputStream::buffered_frames(self : AudioOutputStream) -> Int {
+pub fn AudioOutputStream::buffered_frames(self : AudioOutputStream) -> Int32 {
   self.inner.buffered_frames()
 }
 
 ///|
 pub fn AudioOutputStream::available_write_frames(
   self : AudioOutputStream,
-) -> Int {
+) -> Int32 {
   self.inner.available_write_frames()
 }
 
@@ -179,12 +179,12 @@ pub fn AudioOutputStream::is_low_latency(self : AudioOutputStream) -> Bool {
 }
 
 ///|
-pub fn AudioOutputStream::state(self : AudioOutputStream) -> Int {
+pub fn AudioOutputStream::state(self : AudioOutputStream) -> Int32 {
   self.inner.state()
 }
 
 ///|
-pub fn AudioOutputStream::xrun_count(self : AudioOutputStream) -> Int {
+pub fn AudioOutputStream::xrun_count(self : AudioOutputStream) -> Int32 {
   self.inner.xrun_count()
 }
 

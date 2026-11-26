@@ -10,7 +10,7 @@ const ACTIVITY : String = "mbt/runtime/MbtActivity"
 const ADAPTER : String = "mbt/runtime/MbtAdapter"
 
 ///|
-fn aload(code : ClassBytes, slot : Int) -> Unit {
+fn aload(code : ClassBytes, slot : Int32) -> Unit {
   if slot == 0 {
     code.op(0x2A)
   } else if slot == 1 {
@@ -26,7 +26,7 @@ fn aload(code : ClassBytes, slot : Int) -> Unit {
 }
 
 ///|
-fn iload(code : ClassBytes, slot : Int) -> Unit {
+fn iload(code : ClassBytes, slot : Int32) -> Unit {
   if slot == 0 {
     code.op(0x1A)
   } else if slot == 1 {
@@ -42,31 +42,35 @@ fn iload(code : ClassBytes, slot : Int) -> Unit {
 }
 
 ///|
-fn invokespecial(code : ClassBytes, index : Int) -> Unit {
+fn invokespecial(code : ClassBytes, index : Int32) -> Unit {
   code.op(0xB7)
   code.u16(index)
 }
 
 ///|
-fn invokestatic(code : ClassBytes, index : Int) -> Unit {
+fn invokestatic(code : ClassBytes, index : Int32) -> Unit {
   code.op(0xB8)
   code.u16(index)
 }
 
 ///|
-fn getfield(code : ClassBytes, index : Int) -> Unit {
+fn getfield(code : ClassBytes, index : Int32) -> Unit {
   code.op(0xB4)
   code.u16(index)
 }
 
 ///|
-fn load_handle(code : ClassBytes, handle : Int) -> Unit {
+fn load_handle(code : ClassBytes, handle : Int32) -> Unit {
   aload(code, 0)
   getfield(code, handle)
 }
 
 ///|
-fn load_param_list(code : ClassBytes, kinds : Array[Char], first_slot : Int) -> Unit {
+fn load_param_list(
+  code : ClassBytes,
+  kinds : Array[Char],
+  first_slot : Int32,
+) -> Unit {
   let mut slot = first_slot
   for k in kinds {
     if k == 'I' || k == 'Z' {
@@ -109,8 +113,20 @@ fn life_method(
   load_param_list(dispatch, param_kinds, 1)
   invokestatic(dispatch, native_m)
   dispatch.op(0xB1)
-  builder.add_code(ACC_PUBLIC, "dispatch" + name, descriptor, dispatch, stack, locals)
-  builder.add_native(ACC_PRIVATE | ACC_STATIC | ACC_NATIVE, native_name, native_desc, false)
+  builder.add_code(
+    ACC_PUBLIC,
+    "dispatch" + name,
+    descriptor,
+    dispatch,
+    stack,
+    locals,
+  )
+  builder.add_native(
+    ACC_PRIVATE | ACC_STATIC | ACC_NATIVE,
+    native_name,
+    native_desc,
+    false,
+  )
 }
 
 ///|
@@ -147,14 +163,32 @@ fn bool_first_life_method(
   load_param_list(dispatch, param_kinds, 1)
   invokestatic(dispatch, native_m)
   dispatch.op(0xAC)
-  builder.add_code(ACC_PUBLIC, "dispatch" + name, descriptor, dispatch, stack, locals)
-  builder.add_native(ACC_PRIVATE | ACC_STATIC | ACC_NATIVE, native_name, native_desc, false)
+  builder.add_code(
+    ACC_PUBLIC,
+    "dispatch" + name,
+    descriptor,
+    dispatch,
+    stack,
+    locals,
+  )
+  builder.add_native(
+    ACC_PRIVATE | ACC_STATIC | ACC_NATIVE,
+    native_name,
+    native_desc,
+    false,
+  )
 }
 
 ///|
 fn back_pressed_method(builder : ClassBuilder) -> Unit {
-  let super_m = builder.method_ref("android/app/Activity", "onBackPressed", "()V")
-  let native_m = builder.method_ref(ACTIVITY, "nBack", "(JLmbt/runtime/MbtActivity;)Z")
+  let super_m = builder.method_ref(
+    "android/app/Activity", "onBackPressed", "()V",
+  )
+  let native_m = builder.method_ref(
+    ACTIVITY,
+    "nBack",
+    "(JLmbt/runtime/MbtActivity;)Z",
+  )
   let handle = builder.field_ref(ACTIVITY, "handle", "J")
   // Call nBack first; only invoke super.onBackPressed() if MoonBit returned false.
   let code = ClassBytes::new()
@@ -187,7 +221,9 @@ pub fn mbt_activity_class(lib_name : String) -> Bytes {
   let builder = ClassBuilder::new(ACTIVITY, "android/app/Activity")
   builder.add_field(ACC_PUBLIC, "handle", "J")
   let lib = builder.string_ref(lib_name)
-  let load = builder.method_ref("java/lang/System", "loadLibrary", "(Ljava/lang/String;)V")
+  let load = builder.method_ref(
+    "java/lang/System", "loadLibrary", "(Ljava/lang/String;)V",
+  )
   let clinit = ClassBytes::new()
   clinit.op(0x13)
   clinit.u16(lib)
@@ -209,11 +245,51 @@ pub fn mbt_activity_class(lib_name : String) -> Bytes {
     "(JLmbt/runtime/MbtActivity;Landroid/os/Bundle;)V",
     ['L'],
   )
-  life_method(builder, "onStart", "()V", "()V", "nStart", "(JLmbt/runtime/MbtActivity;)V", [])
-  life_method(builder, "onResume", "()V", "()V", "nResume", "(JLmbt/runtime/MbtActivity;)V", [])
-  life_method(builder, "onPause", "()V", "()V", "nPause", "(JLmbt/runtime/MbtActivity;)V", [])
-  life_method(builder, "onStop", "()V", "()V", "nStop", "(JLmbt/runtime/MbtActivity;)V", [])
-  life_method(builder, "onDestroy", "()V", "()V", "nDestroy", "(JLmbt/runtime/MbtActivity;)V", [])
+  life_method(
+    builder,
+    "onStart",
+    "()V",
+    "()V",
+    "nStart",
+    "(JLmbt/runtime/MbtActivity;)V",
+    [],
+  )
+  life_method(
+    builder,
+    "onResume",
+    "()V",
+    "()V",
+    "nResume",
+    "(JLmbt/runtime/MbtActivity;)V",
+    [],
+  )
+  life_method(
+    builder,
+    "onPause",
+    "()V",
+    "()V",
+    "nPause",
+    "(JLmbt/runtime/MbtActivity;)V",
+    [],
+  )
+  life_method(
+    builder,
+    "onStop",
+    "()V",
+    "()V",
+    "nStop",
+    "(JLmbt/runtime/MbtActivity;)V",
+    [],
+  )
+  life_method(
+    builder,
+    "onDestroy",
+    "()V",
+    "()V",
+    "nDestroy",
+    "(JLmbt/runtime/MbtActivity;)V",
+    [],
+  )
   life_method(
     builder,
     "onConfigurationChanged",
@@ -336,7 +412,9 @@ pub fn mbt_activity_class(lib_name : String) -> Bytes {
 pub fn mbt_adapter_class() -> Bytes {
   let builder = ClassBuilder::new(ADAPTER, "android/widget/BaseAdapter")
   builder.add_field(ACC_PUBLIC, "handle", "J")
-  let init_super = builder.method_ref("android/widget/BaseAdapter", "<init>", "()V")
+  let init_super = builder.method_ref(
+    "android/widget/BaseAdapter", "<init>", "()V",
+  )
   let handle = builder.field_ref(ADAPTER, "handle", "J")
   let init = ClassBytes::new()
   aload(init, 0)
@@ -387,14 +465,24 @@ pub fn mbt_adapter_class() -> Bytes {
     5,
     4,
   )
-  builder.add_native(ACC_PRIVATE | ACC_STATIC | ACC_NATIVE, "nCount", "(J)I", false)
+  builder.add_native(
+    ACC_PRIVATE | ACC_STATIC | ACC_NATIVE,
+    "nCount",
+    "(J)I",
+    false,
+  )
   builder.add_native(
     ACC_PRIVATE | ACC_STATIC | ACC_NATIVE,
     "nItem",
     "(JI)Ljava/lang/Object;",
     false,
   )
-  builder.add_native(ACC_PRIVATE | ACC_STATIC | ACC_NATIVE, "nItemId", "(JI)J", false)
+  builder.add_native(
+    ACC_PRIVATE | ACC_STATIC | ACC_NATIVE,
+    "nItemId",
+    "(JI)J",
+    false,
+  )
   builder.add_native(
     ACC_PRIVATE | ACC_STATIC | ACC_NATIVE,
     "nView",
@@ -415,7 +503,12 @@ pub fn mbt_bench_class() -> Bytes {
   invokespecial(init, init_super)
   init.op(0xB1)
   builder.add_code(ACC_PUBLIC, "<init>", "()V", init, 1, 1)
-  builder.add_native(ACC_PUBLIC | ACC_STATIC | ACC_NATIVE, "plain", "()I", false)
+  builder.add_native(
+    ACC_PUBLIC | ACC_STATIC | ACC_NATIVE,
+    "plain",
+    "()I",
+    false,
+  )
   builder.add_native(ACC_PUBLIC | ACC_STATIC | ACC_NATIVE, "fast", "()I", true)
   let plain = builder.method_ref(name, "plain", "()I")
   let fast = builder.method_ref(name, "fast", "()I")
@@ -462,7 +555,7 @@ pub fn mbt_bench_class() -> Bytes {
 }
 
 ///|
-fn patch_u16(code : ClassBytes, at : Int, value : Int) -> Unit {
+fn patch_u16(code : ClassBytes, at : Int32, value : Int32) -> Unit {
   let biased = value & 65535
   code.ops[at] = (biased >> 8) & 255
   code.ops[at + 1] = biased & 255

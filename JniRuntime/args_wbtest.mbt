@@ -1,6 +1,6 @@
 ///|
 #borrow(buf)
-extern "C" fn jni_bytes_at(buf : Bytes, index : Int) -> Int = "jni_bytes_at"
+extern "C" fn jni_bytes_at(buf : Bytes, index : Int32) -> Int32 = "jni_bytes_at"
 
 ///|
 test "bytes passed to c are nul terminated" {

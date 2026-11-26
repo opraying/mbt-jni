@@ -13,7 +13,11 @@ pub fn emit_method(meth : MethodIr) -> String? {
 }
 
 ///|
-fn emit_body(meth : MethodIr, desc : @JniEncode.MethodDesc, invoke : String) -> String {
+fn emit_body(
+  meth : MethodIr,
+  desc : @JniEncode.MethodDesc,
+  invoke : String,
+) -> String {
   let buf = StringBuilder()
   let ty = type_name(meth.owner)
   let cell = cell_name(meth)
@@ -71,12 +75,18 @@ fn write_fast_invoke(
   fast_call : String,
   ty : String,
   cell : String,
-  n : Int,
+  n : Int32,
 ) -> Unit {
   let arg_list = if n == 0 {
-    if meth.is_ctor || meth.is_static { "()" } else { "(self.0)" }
+    if meth.is_ctor || meth.is_static {
+      "()"
+    } else {
+      "(self.0)"
+    }
+  } else if meth.is_ctor || meth.is_static {
+    "(arg0)"
   } else {
-    if meth.is_ctor || meth.is_static { "(arg0)" } else { "(self.0, arg0)" }
+    "(self.0, arg0)"
   }
   if meth.is_ctor {
     buf.write_string("  let made = " + cell + "." + fast_call + arg_list + "\n")
@@ -93,7 +103,9 @@ fn write_fast_invoke(
       buf.write_string("  }\n")
     }
   } else if must_raise(meth) && !(desc.ret is Void) {
-    buf.write_string("  let value = " + cell + "." + fast_call + arg_list + "\n")
+    buf.write_string(
+      "  let value = " + cell + "." + fast_call + arg_list + "\n",
+    )
     buf.write_string("  @JniRuntime.check_jni()\n")
     buf.write_string("  value\n")
   } else {
@@ -174,7 +186,9 @@ fn write_args(
   if n == 0 {
     buf.write_string("  let args = @JniRuntime.Args::make(0)\n")
   } else {
-    buf.write_string("  let args = " + cell + ".borrow_args(" + n.to_string() + ")\n")
+    buf.write_string(
+      "  let args = " + cell + ".borrow_args(" + n.to_string() + ")\n",
+    )
   }
   let mut i = 0
   while i < desc.args.length() {
@@ -182,7 +196,9 @@ fn write_args(
       Some(name) => name
       None => "set_i32"
     }
-    buf.write_string("  args." + setter + "(" + i.to_string() + ", arg" + i.to_string() + ")\n")
+    buf.write_string(
+      "  args." + setter + "(" + i.to_string() + ", arg" + i.to_string() + ")\n",
+    )
     i = i + 1
   }
 }
@@ -210,7 +226,11 @@ fn params(meth : MethodIr, desc : @JniEncode.MethodDesc, ty : String) -> String 
 ///|
 fn ret_ty(meth : MethodIr, desc : @JniEncode.MethodDesc, ty : String) -> String {
   let base = if meth.is_ctor {
-    if must_raise(meth) { ty } else { ty + "?" }
+    if must_raise(meth) {
+      ty
+    } else {
+      ty + "?"
+    }
   } else {
     match desc.ret {
       Void => "Unit"
@@ -291,7 +311,9 @@ fn snake(name : String) -> String {
       }
     } else if c >= 'A' && c <= 'Z' {
       let prev_lower = i > 0 && chars[i - 1] >= 'a' && chars[i - 1] <= 'z'
-      let next_lower = i + 1 < chars.length() && chars[i + 1] >= 'a' && chars[i + 1] <= 'z'
+      let next_lower = i + 1 < chars.length() &&
+        chars[i + 1] >= 'a' &&
+        chars[i + 1] <= 'z'
       let prev_upper = i > 0 && chars[i - 1] >= 'A' && chars[i - 1] <= 'Z'
       if !prev_us && (prev_lower || (prev_upper && next_lower)) {
         buf.write_char('_')

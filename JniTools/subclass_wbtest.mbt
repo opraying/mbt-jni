@@ -38,16 +38,23 @@ test "stub spec text round-trips" {
     Some(s) => s
     None => abort("parse")
   }
-  assert_eq(back.name, "mbt/sub/androidx/recyclerview/widget/RecyclerView$Adapter")
+  assert_eq(
+    back.name,
+    "mbt/sub/androidx/recyclerview/widget/RecyclerView$Adapter",
+  )
   assert_eq(back.super_name, spec.super_name)
   assert_eq(back.ctors, spec.ctors)
   assert_eq(back.methods.length(), 3)
   assert_eq(back.methods[1].key, "on_detach")
   assert_true(back.methods[1].call_super)
   assert_true(!back.methods[0].call_super)
-  assert_eq(back.methods[2].annotations, ["Landroid/webkit/JavascriptInterface;"])
+  assert_eq(back.methods[2].annotations, [
+    "Landroid/webkit/JavascriptInterface;",
+  ])
   // Backward compatibility with legacy 5-token lines:
-  let legacy = StubSpec::parse("class a\nsuper b\nctor ()V\nmethod m ()V m own\n").unwrap()
+  let legacy = StubSpec::parse(
+    "class a\nsuper b\nctor ()V\nmethod m ()V m own\n",
+  ).unwrap()
   assert_eq(legacy.methods[0].annotations, [])
   assert_true(StubSpec::parse("super x\n") is None)
 }
@@ -61,8 +68,14 @@ test "stub class has a handle, two constructors per super constructor, overrides
     Ok(c) => c
     Err(e) => abort(e)
   }
-  assert_eq(parsed.this_class, "mbt/sub/androidx/recyclerview/widget/RecyclerView$Adapter")
-  assert_eq(parsed.super_class, "androidx/recyclerview/widget/RecyclerView$Adapter")
+  assert_eq(
+    parsed.this_class,
+    "mbt/sub/androidx/recyclerview/widget/RecyclerView$Adapter",
+  )
+  assert_eq(
+    parsed.super_class,
+    "androidx/recyclerview/widget/RecyclerView$Adapter",
+  )
   assert_eq(parsed.fields.map(f => f.name), ["handle"])
   let sigs = parsed.methods.map(m => m.name + m.descriptor)
   assert_eq(sigs, [
@@ -106,9 +119,15 @@ test "subclass config table parses" {
     "[subclass_methods]\n\"java/lang/Object\" = [\"@android.webkit.JavascriptInterface public void postMessage(String)\"]\n",
   )
   assert_eq(config.subclass.get("androidx/work/Worker"), Some([]))
-  assert_eq(config.subclass.get("androidx/lifecycle/ViewModel"), Some(["onCleared"]))
+  assert_eq(
+    config.subclass.get("androidx/lifecycle/ViewModel"),
+    Some(["onCleared"]),
+  )
   assert_eq(config.subclass_manual.get("android/view/View"), Some(["onDraw"]))
-  assert_eq(config.subclass_interfaces.get("java/lang/Object"), Some(["java.lang.Runnable"]))
+  assert_eq(
+    config.subclass_interfaces.get("java/lang/Object"),
+    Some(["java.lang.Runnable"]),
+  )
   assert_eq(
     config.subclass_methods.get("java/lang/Object"),
     Some(["@android.webkit.JavascriptInterface public void postMessage(String)"]),
@@ -229,22 +248,41 @@ test "emit_subclass generates super bridges, manual super, multi-ctor, interface
   }
   let spec = subclass_spec(ir, cfg).unwrap()
   assert_eq(spec.interfaces, ["java/lang/Runnable"])
-  assert_eq(spec.ctors, ["(Landroid/content/Context;)V", "(Landroid/content/Context;I)V"])
+  assert_eq(spec.ctors, [
+    "(Landroid/content/Context;)V", "(Landroid/content/Context;I)V",
+  ])
   // onDraw is manual-super (own), onTouch is non-void (own), onPing is void (super), postMessage synthetic (own)
   assert_eq(spec.methods.map(m => m.call_super), [false, false, true, false])
-  assert_eq(spec.methods[3].annotations, ["Landroid/webkit/JavascriptInterface;"])
+  assert_eq(spec.methods[3].annotations, [
+    "Landroid/webkit/JavascriptInterface;",
+  ])
   let src = emit_subclass(ir, cfg)
   assert_true(src.contains("pub fn Widget::super_on_draw("))
   assert_true(src.contains("pub fn Widget::super_on_touch("))
   assert_true(src.contains("pub fn Widget::super_on_ping("))
   assert_true(!src.contains("Widget::super_post_message"))
-  assert_true(src.contains("impl WidgetImpl with on_draw(_self, host, a0) {\n  Widget::super_on_draw(host, a0)\n}"))
-  assert_true(src.contains("impl WidgetImpl with on_touch(_self, host, a0) {\n  Widget::super_on_touch(host, a0)\n}"))
-  assert_true(src.contains("impl WidgetImpl with on_ping(_self, _host) {\n  ()\n}"))
-  assert_true(src.contains("post_message(Self, Widget, String?) -> Unit raise\n"))
+  assert_true(
+    src.contains(
+      "impl WidgetImpl with on_draw(_self, host, a0) {\n  Widget::super_on_draw(host, a0)\n}",
+    ),
+  )
+  assert_true(
+    src.contains(
+      "impl WidgetImpl with on_touch(_self, host, a0) {\n  Widget::super_on_touch(host, a0)\n}",
+    ),
+  )
+  assert_true(
+    src.contains("impl WidgetImpl with on_ping(_self, _host) {\n  ()\n}"),
+  )
+  assert_true(
+    src.contains("post_message(Self, Widget, String?) -> Unit raise\n"),
+  )
   assert_true(src.contains("pub fn Widget::from_impl("))
   assert_true(src.contains("pub fn Widget::from_impl_context_int("))
-  assert_true(src.contains("pub fn dispatch_widget_impl_fast(") || src.contains("fn dispatch_widget_impl_fast("))
+  assert_true(
+    src.contains("pub fn dispatch_widget_impl_fast(") ||
+    src.contains("fn dispatch_widget_impl_fast("),
+  )
   assert_true(src.contains("@JniRuntime.pin_override_fast("))
 }
 
@@ -256,13 +294,55 @@ test "stub_class emits unboxed MbtHandler fast calls without Object[] or primiti
     interfaces: [],
     ctors: ["()V"],
     methods: [
-      { name: "onPulse", descriptor: "()V", key: "on_pulse", call_super: false, annotations: [] },
-      { name: "onStep", descriptor: "(I)V", key: "on_step", call_super: false, annotations: [] },
-      { name: "onResize", descriptor: "(II)V", key: "on_resize", call_super: false, annotations: [] },
-      { name: "onRect", descriptor: "(IIII)V", key: "on_rect", call_super: false, annotations: [] },
-      { name: "onLayout", descriptor: "(ZIIII)V", key: "on_layout", call_super: false, annotations: [] },
-      { name: "onClick", descriptor: "(Landroid/view/View;)V", key: "on_click", call_super: false, annotations: [] },
-      { name: "onTouch", descriptor: "(Landroid/view/MotionEvent;)Z", key: "on_touch", call_super: false, annotations: [] },
+      {
+        name: "onPulse",
+        descriptor: "()V",
+        key: "on_pulse",
+        call_super: false,
+        annotations: [],
+      },
+      {
+        name: "onStep",
+        descriptor: "(I)V",
+        key: "on_step",
+        call_super: false,
+        annotations: [],
+      },
+      {
+        name: "onResize",
+        descriptor: "(II)V",
+        key: "on_resize",
+        call_super: false,
+        annotations: [],
+      },
+      {
+        name: "onRect",
+        descriptor: "(IIII)V",
+        key: "on_rect",
+        call_super: false,
+        annotations: [],
+      },
+      {
+        name: "onLayout",
+        descriptor: "(ZIIII)V",
+        key: "on_layout",
+        call_super: false,
+        annotations: [],
+      },
+      {
+        name: "onClick",
+        descriptor: "(Landroid/view/View;)V",
+        key: "on_click",
+        call_super: false,
+        annotations: [],
+      },
+      {
+        name: "onTouch",
+        descriptor: "(Landroid/view/MotionEvent;)Z",
+        key: "on_touch",
+        call_super: false,
+        annotations: [],
+      },
     ],
   }
   let bytes = stub_class(spec)

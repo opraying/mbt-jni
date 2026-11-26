@@ -5,12 +5,13 @@
 fn system_bars_appearance_flags(
   light_status_bar : Bool,
   light_nav_bar : Bool,
-) -> (Int, Int) {
+) -> (Int32, Int32) {
   let mask = WindowInsetsController_APPEARANCE_LIGHT_STATUS_BARS |
     WindowInsetsController_APPEARANCE_LIGHT_NAVIGATION_BARS
   let mut appearance = 0
   if light_status_bar {
-    appearance = appearance | WindowInsetsController_APPEARANCE_LIGHT_STATUS_BARS
+    appearance = appearance |
+      WindowInsetsController_APPEARANCE_LIGHT_STATUS_BARS
   }
   if light_nav_bar {
     appearance = appearance |
@@ -28,8 +29,8 @@ fn system_bars_appearance_flags(
 /// Safe no-op on non-Android hosts without a JVM.
 pub fn configure_edge_to_edge(
   window : Window,
-  light_status_bar? : Bool = false,
-  light_nav_bar? : Bool = false,
+  light_status_bar~ : Bool = false,
+  light_nav_bar~ : Bool = false,
 ) -> Unit {
   if !@JniRuntime.is_android() {
     return
@@ -93,8 +94,8 @@ pub fn configure_edge_to_edge(
 /// Method alias for `configure_edge_to_edge(self, light_status_bar~, light_nav_bar~)`.
 pub fn Window::configure_edge_to_edge(
   self : Window,
-  light_status_bar? : Bool = false,
-  light_nav_bar? : Bool = false,
+  light_status_bar~ : Bool = false,
+  light_nav_bar~ : Bool = false,
 ) -> Unit {
   configure_edge_to_edge(self, light_status_bar~, light_nav_bar~)
 }
@@ -139,12 +140,12 @@ pub fn View::on_window_insets(
 /// Returns `Subscription::empty()` safely on non-Android hosts.
 pub fn View::apply_system_bar_padding(
   self : View,
-  include_display_cutout? : Bool = true,
-  include_ime? : Bool = false,
-  left? : Bool = true,
-  top? : Bool = true,
-  right? : Bool = true,
-  bottom? : Bool = true,
+  include_display_cutout~ : Bool = true,
+  include_ime~ : Bool = false,
+  left~ : Bool = true,
+  top~ : Bool = true,
+  right~ : Bool = true,
+  bottom~ : Bool = true,
 ) -> @JniRuntime.Subscription {
   if !@JniRuntime.is_android() {
     return @JniRuntime.Subscription::empty()
@@ -159,8 +160,7 @@ pub fn View::apply_system_bar_padding(
   if use_insets_api30 {
     try {
       mask = WindowInsets_Type::system_bars()
-      if include_display_cutout &&
-        WindowInsets_Type::display_cutout_available() {
+      if include_display_cutout && WindowInsets_Type::display_cutout_available() {
         mask = mask | WindowInsets_Type::display_cutout()
       }
       if include_ime && WindowInsets_Type::ime_available() {

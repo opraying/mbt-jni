@@ -1,9 +1,7 @@
 ///|
 fn harness_context() -> @AndroidContent.Context? {
   let target = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"activity",
-    b"()Landroid/app/Activity;",
+    b"research/mbt/testharness/Probe", b"activity", b"()Landroid/app/Activity;",
     true,
   )
   match target.invoke_static_obj(@JniRuntime.Args::make(0)) {
@@ -16,12 +14,12 @@ fn harness_context() -> @AndroidContent.Context? {
 /// A MoonBit `Worker` (generated stub `mbt.sub.androidx.work.Worker`);
 /// WorkManager's default factory creates it by reflection.
 priv struct Echo {
-  runs : Ref[Int]
+  runs : Ref[Int32]
   last : Ref[String]
 }
 
 ///|
-impl @AndroidxWork.WorkerImpl for Echo with do_work(self, host) {
+impl @AndroidxWork.WorkerImpl for Echo with fn do_work(self, host) {
   self.last.val = host.input_data().get_string("msg").unwrap_or("")
   self.runs.val = self.runs.val + 1
   @AndroidxWork.ListenableWorker_Result::success()
@@ -40,10 +38,11 @@ test "WorkManager runs a one-time request with input data" {
     }
     Some(c) => c
   }
-  let runs : Ref[Int] = { val: 0 }
-  let last : Ref[String] = { val: "" }
-  @AndroidxWork.Worker::register_impl_factory(_ => (
-    Echo::{ runs, last } : &@AndroidxWork.WorkerImpl))
+  let runs : Ref[Int32] = { val: 0, }
+  let last : Ref[String] = { val: "", }
+  @AndroidxWork.Worker::register_impl_factory(_ => {
+    (Echo::{ runs, last, } : &@AndroidxWork.WorkerImpl)
+  })
   let class_ = match
     context.class_loader().load_class(@AndroidxWork.Worker::impl_class_name()) {
     None => {
@@ -55,7 +54,9 @@ test "WorkManager runs a one-time request with input data" {
   // Initialized by androidx.startup's provider (merged manifest).
   assert_true(@AndroidxWork.WorkManager::is_initialized())
   let manager = @AndroidxWork.WorkManager::get_instance(context)
-  let input = @AndroidxWork.Data_Builder::new().put_string("msg", Some("hi")).build()
+  let input = @AndroidxWork.Data_Builder::new()
+    .put_string("msg", Some("hi"))
+    .build()
   assert_eq(input.get_string("msg"), Some("hi"))
   let request = @AndroidxWork.OneTimeWorkRequest_Builder::new(class_)
     .set_input_data(input)

@@ -4,28 +4,28 @@
 /// Rebuild a fixture with `javap -c -p -v` when checking the bytecode.
 
 ///|
-pub const ACC_PUBLIC : Int = 0x0001
+pub const ACC_PUBLIC : Int32 = 0x0001
 
 ///|
-pub const ACC_PRIVATE : Int = 0x0002
+pub const ACC_PRIVATE : Int32 = 0x0002
 
 ///|
-pub const ACC_STATIC : Int = 0x0008
+pub const ACC_STATIC : Int32 = 0x0008
 
 ///|
-pub const ACC_SUPER : Int = 0x0020
+pub const ACC_SUPER : Int32 = 0x0020
 
 ///|
-pub const ACC_NATIVE : Int = 0x0100
+pub const ACC_NATIVE : Int32 = 0x0100
 
 ///|
 priv enum PoolEnt {
   Utf8(String)
-  Class(Int)
-  NameType(Int, Int)
-  FieldRef(Int, Int)
-  MethodRef(Int, Int)
-  StringRef(Int)
+  Class(Int32)
+  NameType(Int32, Int32)
+  FieldRef(Int32, Int32)
+  MethodRef(Int32, Int32)
+  StringRef(Int32)
 }
 
 ///|
@@ -35,24 +35,21 @@ struct Pool {
 
 ///|
 fn Pool::new() -> Pool {
-  { ents: [] }
+  { ents: [], }
 }
 
 ///|
-fn Pool::add(self : Pool, ent : PoolEnt) -> Int {
+fn Pool::add(self : Pool, ent : PoolEnt) -> Int32 {
   self.ents.push(ent)
   self.ents.length()
 }
 
 ///|
-fn Pool::utf8(self : Pool, text : String) -> Int {
+fn Pool::utf8(self : Pool, text : String) -> Int32 {
   let mut i = 0
   while i < self.ents.length() {
     match self.ents[i] {
-      Utf8(have) =>
-        if have == text {
-          return i + 1
-        }
+      Utf8(have) => if have == text { return i + 1 }
       _ => ()
     }
     i = i + 1
@@ -61,15 +58,12 @@ fn Pool::utf8(self : Pool, text : String) -> Int {
 }
 
 ///|
-fn Pool::class_of(self : Pool, name : String) -> Int {
+fn Pool::class_of(self : Pool, name : String) -> Int32 {
   let name_idx = self.utf8(name)
   let mut i = 0
   while i < self.ents.length() {
     match self.ents[i] {
-      Class(idx) =>
-        if idx == name_idx {
-          return i + 1
-        }
+      Class(idx) => if idx == name_idx { return i + 1 }
       _ => ()
     }
     i = i + 1
@@ -78,16 +72,13 @@ fn Pool::class_of(self : Pool, name : String) -> Int {
 }
 
 ///|
-fn Pool::name_type(self : Pool, name : String, descriptor : String) -> Int {
+fn Pool::name_type(self : Pool, name : String, descriptor : String) -> Int32 {
   let n = self.utf8(name)
   let d = self.utf8(descriptor)
   let mut i = 0
   while i < self.ents.length() {
     match self.ents[i] {
-      NameType(nn, dd) =>
-        if nn == n && dd == d {
-          return i + 1
-        }
+      NameType(nn, dd) => if nn == n && dd == d { return i + 1 }
       _ => ()
     }
     i = i + 1
@@ -96,14 +87,19 @@ fn Pool::name_type(self : Pool, name : String, descriptor : String) -> Int {
 }
 
 ///|
-fn Pool::field_ref(self : Pool, owner : String, name : String, descriptor : String) -> Int {
+fn Pool::field_ref(
+  self : Pool,
+  owner : String,
+  name : String,
+  descriptor : String,
+) -> Int32 {
   let cls = self.class_of(owner)
   let nt = self.name_type(name, descriptor)
   self.add(FieldRef(cls, nt))
 }
 
 ///|
-fn Pool::string_of(self : Pool, text : String) -> Int {
+fn Pool::string_of(self : Pool, text : String) -> Int32 {
   let utf = self.utf8(text)
   self.add(StringRef(utf))
 }
@@ -114,7 +110,7 @@ fn Pool::method_ref(
   owner : String,
   name : String,
   descriptor : String,
-) -> Int {
+) -> Int32 {
   let cls = self.class_of(owner)
   let nt = self.name_type(name, descriptor)
   self.add(MethodRef(cls, nt))
@@ -122,45 +118,45 @@ fn Pool::method_ref(
 
 ///|
 pub struct ClassBytes {
-  ops : Array[Int]
+  ops : Array[Int32]
 }
 
 ///|
 pub fn ClassBytes::new() -> ClassBytes {
-  { ops: [] }
+  { ops: [], }
 }
 
 ///|
-pub fn ClassBytes::op(self : ClassBytes, byte : Int) -> Unit {
+pub fn ClassBytes::op(self : ClassBytes, byte : Int32) -> Unit {
   self.ops.push(byte & 255)
 }
 
 ///|
-pub fn ClassBytes::u16(self : ClassBytes, value : Int) -> Unit {
+pub fn ClassBytes::u16(self : ClassBytes, value : Int32) -> Unit {
   self.op(value >> 8)
   self.op(value)
 }
 
 ///|
-pub fn ClassBytes::length(self : ClassBytes) -> Int {
+pub fn ClassBytes::length(self : ClassBytes) -> Int32 {
   self.ops.length()
 }
 
 ///|
 struct HostField {
-  flags : Int
+  flags : Int32
   name : String
   descriptor : String
 }
 
 ///|
 struct HostMethod {
-  flags : Int
+  flags : Int32
   name : String
   descriptor : String
   code : ClassBytes?
-  max_stack : Int
-  max_locals : Int
+  max_stack : Int32
+  max_locals : Int32
   annotations : Array[String]
 }
 
@@ -194,21 +190,21 @@ pub fn ClassBuilder::add_interface(self : ClassBuilder, name : String) -> Unit {
 ///|
 pub fn ClassBuilder::add_field(
   self : ClassBuilder,
-  flags : Int,
+  flags : Int32,
   name : String,
   descriptor : String,
 ) -> Unit {
-  self.fields.push({ flags, name, descriptor })
+  self.fields.push({ flags, name, descriptor, })
 }
 
 ///|
 pub fn ClassBuilder::add_native(
   self : ClassBuilder,
-  flags : Int,
+  flags : Int32,
   name : String,
   descriptor : String,
   fast_native : Bool,
-  annotations? : Array[String] = [],
+  annotations~ : Array[String] = [],
 ) -> Unit {
   let anns = annotations.copy()
   if fast_native {
@@ -231,13 +227,13 @@ pub fn ClassBuilder::add_native(
 ///|
 pub fn ClassBuilder::add_code(
   self : ClassBuilder,
-  flags : Int,
+  flags : Int32,
   name : String,
   descriptor : String,
   code : ClassBytes,
-  max_stack : Int,
-  max_locals : Int,
-  annotations? : Array[String] = [],
+  max_stack : Int32,
+  max_locals : Int32,
+  annotations~ : Array[String] = [],
 ) -> Unit {
   self.methods.push({
     flags,
@@ -251,7 +247,7 @@ pub fn ClassBuilder::add_code(
 }
 
 ///|
-pub fn ClassBuilder::string_ref(self : ClassBuilder, text : String) -> Int {
+pub fn ClassBuilder::string_ref(self : ClassBuilder, text : String) -> Int32 {
   self.pool.string_of(text)
 }
 
@@ -261,13 +257,13 @@ pub fn ClassBuilder::method_ref(
   owner : String,
   name : String,
   descriptor : String,
-) -> Int {
+) -> Int32 {
   self.pool.method_ref(owner, name, descriptor)
 }
 
 ///|
 /// `CONSTANT_Class` for `checkcast` / `anewarray` (`[I` for an array type).
-pub fn ClassBuilder::class_ref(self : ClassBuilder, name : String) -> Int {
+pub fn ClassBuilder::class_ref(self : ClassBuilder, name : String) -> Int32 {
   self.pool.class_of(name)
 }
 
@@ -277,7 +273,7 @@ pub fn ClassBuilder::field_ref(
   owner : String,
   name : String,
   descriptor : String,
-) -> Int {
+) -> Int32 {
   self.pool.field_ref(owner, name, descriptor)
 }
 
@@ -318,7 +314,7 @@ pub fn ClassBuilder::emit(self : ClassBuilder) -> Bytes {
   self.prepare()
   let this_idx = self.pool.class_of(self.name)
   let super_idx = self.pool.class_of(self.super_name)
-  let iface_idx : Array[Int] = []
+  let iface_idx : Array[Int32] = []
   let mut i = 0
   while i < self.interfaces.length() {
     iface_idx.push(self.pool.class_of(self.interfaces[i]))
@@ -330,7 +326,7 @@ pub fn ClassBuilder::emit(self : ClassBuilder) -> Bytes {
   } else {
     0
   }
-  let buf : Array[Int] = []
+  let buf : Array[Int32] = []
   push_u4(buf, 0xCAFEBABE)
   push_u2(buf, 0)
   // 49 = Java 5. Branching methods then need no StackMapTable, so d8
@@ -372,7 +368,7 @@ pub fn ClassBuilder::emit(self : ClassBuilder) -> Bytes {
 }
 
 ///|
-fn emit_ent(buf : Array[Int], ent : PoolEnt) -> Unit {
+fn emit_ent(buf : Array[Int32], ent : PoolEnt) -> Unit {
   match ent {
     Utf8(text) => {
       buf.push(1)
@@ -412,11 +408,11 @@ fn emit_ent(buf : Array[Int], ent : PoolEnt) -> Unit {
 
 ///|
 fn write_method(
-  buf : Array[Int],
+  buf : Array[Int32],
   pool : Pool,
   item : HostMethod,
-  code_utf : Int,
-  anno_utf : Int,
+  code_utf : Int32,
+  anno_utf : Int32,
 ) -> Unit {
   push_u2(buf, item.flags)
   push_u2(buf, pool.utf8(item.name))
@@ -460,13 +456,13 @@ fn write_method(
 }
 
 ///|
-fn push_u2(buf : Array[Int], value : Int) -> Unit {
+fn push_u2(buf : Array[Int32], value : Int32) -> Unit {
   buf.push((value >> 8) & 255)
   buf.push(value & 255)
 }
 
 ///|
-fn push_u4(buf : Array[Int], value : Int) -> Unit {
+fn push_u4(buf : Array[Int32], value : Int32) -> Unit {
   buf.push((value >> 24) & 255)
   buf.push((value >> 16) & 255)
   buf.push((value >> 8) & 255)
@@ -474,6 +470,6 @@ fn push_u4(buf : Array[Int], value : Int) -> Unit {
 }
 
 ///|
-fn bytes_of(buf : Array[Int]) -> Bytes {
+fn bytes_of(buf : Array[Int32]) -> Bytes {
   Bytes::makei(buf.length(), i => buf[i].to_byte())
 }

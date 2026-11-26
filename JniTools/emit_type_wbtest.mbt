@@ -20,10 +20,16 @@ test "TextView is one struct and two signatures" {
   ])
   assert_true(src.split("pub struct").count() == 2)
   assert_true(src.contains("pub struct TextView(@JniRuntime.JObject)"))
-  assert_true(src.contains("TextView::new(arg0 : @JniRuntime.JObject) -> TextView?"))
-  assert_true(src.contains("TextView::set_text(self : TextView, arg0 : @JniRuntime.JObject) -> Unit"))
-  assert_true(!(src.contains("raise")))
-  assert_true(!(src.contains("JniEnv")))
+  assert_true(
+    src.contains("TextView::new(arg0 : @JniRuntime.JObject) -> TextView?"),
+  )
+  assert_true(
+    src.contains(
+      "TextView::set_text(self : TextView, arg0 : @JniRuntime.JObject) -> Unit",
+    ),
+  )
+  assert_true(!src.contains("raise"))
+  assert_true(!src.contains("JniEnv"))
 }
 
 ///|

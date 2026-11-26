@@ -54,7 +54,10 @@ test "AndroidDatabaseSqlite Database, Statement, SqlValue, and transactions roun
   let view_row = db.query_one("SELECT raw FROM items WHERE id = ?", params=[
     @AndroidDatabaseSqlite.SqlValue::Int(3L),
   ])
-  assert_eq(view_row, Some([("raw", @AndroidDatabaseSqlite.SqlValue::Blob(b"\xbb\xcc\xdd"))]))
+  assert_eq(
+    view_row,
+    Some([("raw", @AndroidDatabaseSqlite.SqlValue::Blob(b"\xbb\xcc\xdd"))]),
+  )
 
   let count_stmt = db.prepare("SELECT COUNT(*) FROM items WHERE count >= ?")
   defer count_stmt.close()
@@ -102,9 +105,7 @@ test "AndroidDatabaseSqlite Database, Statement, SqlValue, and transactions roun
 
   // Invalid SQL raises JniError cleanly instead of aborting
   let mut failed = false
-  try {
-    ignore(db.query_rows("SELECT * FROM missing_table_xyz"))
-  } catch {
+  ignore(db.query_rows("SELECT * FROM missing_table_xyz")) catch {
     _ => failed = true
   }
   assert_true(failed)

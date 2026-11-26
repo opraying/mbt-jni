@@ -8,7 +8,7 @@ priv struct MemberAttrs {
   param_null : Array[NullKind]
   inners : Array[InnerClass]
   /// `Code` → `LocalVariableTable` entries live from pc 0: (slot, name).
-  locals : Array[(Int, String)]
+  locals : Array[(Int32, String)]
 }
 
 ///|
@@ -55,7 +55,7 @@ fn null_from_desc(desc : String) -> NullKind {
 ///|
 fn read_attributes(
   bytes : Bytes,
-  pos : Array[Int],
+  pos : Array[Int32],
   pool : Array[CpInfo],
 ) -> Result[MemberAttrs, String] {
   match read_u2(bytes, pos) {
@@ -89,7 +89,7 @@ fn read_attributes(
 ///|
 fn read_named_attr(
   bytes : Bytes,
-  pos : Array[Int],
+  pos : Array[Int32],
   pool : Array[CpInfo],
   attrs : MemberAttrs,
 ) -> Result[MemberAttrs, String] {
@@ -126,11 +126,11 @@ fn read_named_attr(
 ///|
 fn fill_attr(
   bytes : Bytes,
-  pos : Array[Int],
+  pos : Array[Int32],
   pool : Array[CpInfo],
   attrs : MemberAttrs,
   name : String,
-  end : Int,
+  end : Int32,
 ) -> Result[MemberAttrs, String] {
   if name == "Exceptions" {
     match read_exception_list(bytes, pos, pool, end) {
@@ -243,17 +243,24 @@ fn fill_attr(
 /// Reads to `end` of the `Code` attribute; anything unexpected yields none.
 fn read_code_locals(
   bytes : Bytes,
-  pos : Array[Int],
+  pos : Array[Int32],
   pool : Array[CpInfo],
-  end : Int,
-) -> Result[Array[(Int, String)], String] {
-  let out : Array[(Int, String)] = []
-  let u2 = fn(at : Int) -> Int {
-    if at + 1 < end { (bytes[at].to_int() << 8) | bytes[at + 1].to_int() } else { -1 }
+  end : Int32,
+) -> Result[Array[(Int32, String)], String] {
+  let out : Array[(Int32, String)] = []
+  let u2 = fn(at : Int32) -> Int32 {
+    if at + 1 < end {
+      (bytes[at].to_int() << 8) | bytes[at + 1].to_int()
+    } else {
+      -1
+    }
   }
-  let u4 = fn(at : Int) -> Int {
+  let u4 = fn(at : Int32) -> Int32 {
     if at + 3 < end {
-      (bytes[at].to_int() << 24) | (bytes[at + 1].to_int() << 16) | (bytes[at + 2].to_int() << 8) | bytes[at + 3].to_int()
+      (bytes[at].to_int() << 24) |
+      (bytes[at + 1].to_int() << 16) |
+      (bytes[at + 2].to_int() << 8) |
+      bytes[at + 3].to_int()
     } else {
       -1
     }
@@ -304,9 +311,9 @@ fn read_code_locals(
 ///|
 fn read_exception_list(
   bytes : Bytes,
-  pos : Array[Int],
+  pos : Array[Int32],
   pool : Array[CpInfo],
-  end : Int,
+  end : Int32,
 ) -> Result[Array[String], String] {
   match read_u2(bytes, pos) {
     Err(err) => Err(err)
@@ -350,7 +357,7 @@ fn read_exception_list(
 ///|
 fn read_inner_classes(
   bytes : Bytes,
-  pos : Array[Int],
+  pos : Array[Int32],
   pool : Array[CpInfo],
 ) -> Result[Array[InnerClass], String] {
   match read_u2(bytes, pos) {
@@ -403,7 +410,7 @@ fn read_inner_classes(
                                     err = e
                                   }
                                   Ok(simple) => {
-                                    rows.push({ inner, outer, simple, access })
+                                    rows.push({ inner, outer, simple, access, })
                                     i = i + 1
                                   }
                                 }
@@ -424,7 +431,7 @@ fn read_inner_classes(
 }
 
 ///|
-fn utf8_or_empty(pool : Array[CpInfo], index : Int) -> Result[String, String] {
+fn utf8_or_empty(pool : Array[CpInfo], index : Int32) -> Result[String, String] {
   if index == 0 {
     Ok("")
   } else {
@@ -435,7 +442,7 @@ fn utf8_or_empty(pool : Array[CpInfo], index : Int) -> Result[String, String] {
 ///|
 fn read_annotation_list(
   bytes : Bytes,
-  pos : Array[Int],
+  pos : Array[Int32],
   pool : Array[CpInfo],
 ) -> Result[NullKind, String] {
   match read_u2(bytes, pos) {
@@ -469,7 +476,7 @@ fn read_annotation_list(
 ///|
 fn read_param_annotations(
   bytes : Bytes,
-  pos : Array[Int],
+  pos : Array[Int32],
   pool : Array[CpInfo],
 ) -> Result[Array[NullKind], String] {
   match read_u1(bytes, pos) {
@@ -503,7 +510,7 @@ fn read_param_annotations(
 ///|
 fn read_one_annotation(
   bytes : Bytes,
-  pos : Array[Int],
+  pos : Array[Int32],
   pool : Array[CpInfo],
 ) -> Result[NullKind, String] {
   match read_u2(bytes, pos) {
@@ -549,7 +556,7 @@ fn read_one_annotation(
 ///|
 fn skip_element_value(
   bytes : Bytes,
-  pos : Array[Int],
+  pos : Array[Int32],
   pool : Array[CpInfo],
 ) -> Result[Unit, String] {
   match read_u1(bytes, pos) {

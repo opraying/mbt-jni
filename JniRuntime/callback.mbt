@@ -2,7 +2,10 @@
 /// Pins `handler` behind one native handle (`MbtHandler.nativeInvoke`).
 /// A `raise` from `handler` becomes a Java `RuntimeException`.
 fn pin_named(handler : (String, Array[JObject?]) -> JObject? raise) -> Int64 {
-  let adapted = fn(name : String, packed : FixedArray[Int64]) -> NullableObject {
+  let adapted = fn(
+    name : String,
+    packed : FixedArray[Int64],
+  ) -> NullableObject {
     let args : Array[JObject?] = []
     let mut i = 0
     while i < packed.length() {
@@ -94,15 +97,12 @@ pub fn implement_sig(
 ///|
 /// `java.lang.Runnable` whose `run` calls `f`.
 pub fn runnable(f : () -> Unit) -> JObject raise JniError {
-  implement(
-    [b"java/lang/Runnable"],
-    fn(name, _args) {
-      if name == "run" {
-        f()
-      }
-      None
-    },
-  )
+  implement([b"java/lang/Runnable"], fn(name, _args) {
+    if name == "run" {
+      f()
+    }
+    None
+  })
 }
 
 ///|
@@ -116,7 +116,7 @@ pub struct Subscription {
 ///|
 /// Create a `Subscription` backed by `on_cancel`.
 pub fn Subscription::new(on_cancel : () -> Unit) -> Subscription {
-  { cancel_fn: Some(on_cancel), active_fn: fn() { true } }
+  { cancel_fn: Some(on_cancel), active_fn: fn() { true }, }
 }
 
 ///|
@@ -125,13 +125,13 @@ pub fn Subscription::with_active(
   on_cancel : () -> Unit,
   is_active : () -> Bool,
 ) -> Subscription {
-  { cancel_fn: Some(on_cancel), active_fn: is_active }
+  { cancel_fn: Some(on_cancel), active_fn: is_active, }
 }
 
 ///|
 /// Return an already-cancelled, no-op `Subscription`.
 pub fn Subscription::empty() -> Subscription {
-  { cancel_fn: None, active_fn: fn() { false } }
+  { cancel_fn: None, active_fn: fn() { false }, }
 }
 
 ///|
@@ -192,19 +192,19 @@ pub extern "C" fn MainLoopWaker::wake(waker : MainLoopWaker) -> Unit = "jni_wake
 
 ///|
 #borrow(waker)
-extern "C" fn jni_waker_is_active(waker : MainLoopWaker) -> Int = "jni_waker_is_active"
+extern "C" fn jni_waker_is_active(waker : MainLoopWaker) -> Int32 = "jni_waker_is_active"
 
 ///|
 #borrow(waker)
 extern "C" fn jni_waker_close(waker : MainLoopWaker) -> Unit = "jni_waker_close"
 
 ///|
-extern "C" fn jni_waker_drain_host() -> Int = "jni_waker_drain_host"
+extern "C" fn jni_waker_drain_host() -> Int32 = "jni_waker_drain_host"
 
 ///|
 /// Create a lock-free `MainLoopWaker` that invokes `on_wake` on the main thread.
 pub fn MainLoopWaker::new(on_wake : () -> Unit) -> MainLoopWaker {
-  let box : WakerBox = { handler: on_wake }
+  let box : WakerBox = { handler: on_wake, }
   jni_waker_new(fn(b) { (b.handler)() }, box)
 }
 
@@ -229,12 +229,12 @@ pub fn MainLoopWaker::to_subscription(self : MainLoopWaker) -> Subscription {
 ///|
 /// Host-only test helper: invoke callbacks for all pending host wakers and
 /// return the number of callbacks fired. Returns `0` on Android.
-pub fn drain_wakers() -> Int {
+pub fn drain_wakers() -> Int32 {
   jni_waker_drain_host()
 }
 
 ///|
-extern "C" fn jni_is_main_thread() -> Int = "jni_is_main_thread"
+extern "C" fn jni_is_main_thread() -> Int32 = "jni_is_main_thread"
 
 ///|
 /// True when running on Android's main Looper thread (or the host main thread).
@@ -252,7 +252,7 @@ pub struct MainThreadMarker {
 /// Obtain `Some(MainThreadMarker)` if and only if called on the main thread.
 pub fn MainThreadMarker::obtain() -> MainThreadMarker? {
   if is_main_thread() {
-    Some({ _unit: () })
+    Some({ _unit: (), })
   } else {
     None
   }
@@ -283,14 +283,12 @@ pub async fn[X] MainThreadMarker::run_on_main_async(
   f : (MainThreadMarker) -> X raise,
 ) -> X {
   if is_main_thread() {
-    return f({ _unit: () })
+    return f({ _unit: (), })
   }
   let box = CallBox::new()
   let slot : @ref.Ref[Result[X, Error]?] = @ref.Ref(None)
   dispatch_main(fn() {
-    let res : Result[X, Error] = try Ok(f({ _unit: () })) catch {
-      e => Err(e)
-    }
+    let res : Result[X, Error] = Ok(f({ _unit: (), })) catch { e => Err(e) }
     slot.val = Some(res)
     box.complete()
     jni_async_wake()
@@ -309,7 +307,9 @@ pub async fn[X] MainThreadMarker::run_on_main_async(
 pub fn dispatch_main(f : () -> Unit) -> Unit {
   let task = runnable(f) catch { _ => return }
   jni_post_main(task)
-  check_jni() catch { _ => () }
+  check_jni() catch {
+    _ => ()
+  }
 }
 
 ///|
@@ -323,24 +323,20 @@ pub fn is_android() -> Bool {
 /// When `once` is `false`, repeats every `ms` milliseconds until `cancel()`.
 /// On non-Android hosts without a JVM, returns a safe cancellable `Subscription`.
 pub fn on_timeout(
-  ms : Int,
+  ms : Int32,
   f : () -> Unit,
-  once? : Bool = true,
+  once~ : Bool = true,
 ) -> Subscription {
   let delay_ms : Int64 = if ms < 0 { 0L } else { ms.to_int64() }
   let active = @ref.Ref(true)
   if !is_android() {
-    return Subscription::with_active(
-      fn() { active.val = false },
-      fn() { active.val },
-    )
+    return Subscription::with_active(fn() { active.val = false }, fn() {
+      active.val
+    })
   }
   match adopt_object(jni_main_handler_new()) {
     None =>
-      Subscription::with_active(
-        fn() { active.val = false },
-        fn() { active.val },
-      )
+      Subscription::with_active(fn() { active.val = false }, fn() { active.val })
     Some(handler) => {
       let task_slot : @ref.Ref[JObject?] = @ref.Ref(None)
       let task = runnable(fn() {
@@ -358,7 +354,9 @@ pub fn on_timeout(
                 active.val = false
                 task_slot.val = None
               }
-              check_jni() catch { _ => () }
+              check_jni() catch {
+                _ => ()
+              }
             }
             None => ()
           }
@@ -371,7 +369,9 @@ pub fn on_timeout(
       }
       task_slot.val = Some(task)
       if jni_handler_post_delayed(handler, task, delay_ms) == 0 {
-        check_jni() catch { _ => () }
+        check_jni() catch {
+          _ => ()
+        }
         active.val = false
         task_slot.val = None
         return Subscription::empty()
@@ -383,7 +383,9 @@ pub fn on_timeout(
             match task_slot.val {
               Some(t) => {
                 jni_handler_remove_callbacks(handler, t)
-                check_jni() catch { _ => () }
+                check_jni() catch {
+                  _ => ()
+                }
                 task_slot.val = None
               }
               None => ()
@@ -417,13 +419,13 @@ struct GilLoop {
 
 ///|
 fn GilLoop::new() -> GilLoop {
-  { _unit: () }
+  { _unit: (), }
 }
 
 ///|
 /// `poll` blocks in C with the JNI GIL released, so a UI-thread callback
 /// can run while an async task sits in `CallBox::wait`.
-pub impl @external_loop_integration.ExternalEventLoop for GilLoop with poll(
+pub impl @external_loop_integration.ExternalEventLoop for GilLoop with fn poll(
   _self,
   timeout?,
 ) {
@@ -435,14 +437,14 @@ pub impl @external_loop_integration.ExternalEventLoop for GilLoop with poll(
 }
 
 ///|
-pub impl @external_loop_integration.ExternalEventLoop for GilLoop with get_wakeup_callback_for_foreign_thread(
+pub impl @external_loop_integration.ExternalEventLoop for GilLoop with fn get_wakeup_callback_for_foreign_thread(
   _self,
 ) {
   fn() { jni_async_wake() }
 }
 
 ///|
-pub impl @external_loop_integration.ExternalEventLoop for GilLoop with terminate(
+pub impl @external_loop_integration.ExternalEventLoop for GilLoop with fn terminate(
   _self,
 ) {
   jni_async_stop()
@@ -508,11 +510,9 @@ extern "C" fn jni_note_raise(text : String) -> Unit = "jni_note_raise"
 ///|
 #borrow(closure)
 extern "C" fn jni_pin_handler(
-  invoke : FuncRef[(
-    (String, FixedArray[Int64]) -> NullableObject,
-    String,
-    FixedArray[Int64],
-  ) -> NullableObject],
+  invoke : FuncRef[
+    ((String, FixedArray[Int64]) -> NullableObject, String, FixedArray[Int64]) -> NullableObject,
+  ],
   closure : (String, FixedArray[Int64]) -> NullableObject,
 ) -> Int64 = "jni_pin_handler"
 
@@ -524,7 +524,7 @@ extern "C" fn jni_release_handler(handle : Int64) -> Unit = "jni_release_handler
 extern "C" fn jni_new_proxy(
   handle : Int64,
   classes : FixedArray[JObject],
-  n : Int,
+  n : Int32,
 ) -> NullableObject = "jni_new_proxy"
 
 ///|
@@ -532,7 +532,7 @@ extern "C" fn jni_new_proxy(
 extern "C" fn jni_new_proxy_sig(
   handle : Int64,
   classes : FixedArray[JObject],
-  n : Int,
+  n : Int32,
 ) -> NullableObject = "jni_new_proxy_sig"
 
 ///|
@@ -548,7 +548,7 @@ extern "C" fn jni_handler_post_delayed(
   handler : JObject,
   task : JObject,
   delay_ms : Int64,
-) -> Int = "jni_handler_post_delayed"
+) -> Int32 = "jni_handler_post_delayed"
 
 ///|
 #borrow(handler, task)
@@ -558,10 +558,10 @@ extern "C" fn jni_handler_remove_callbacks(
 ) -> Unit = "jni_handler_remove_callbacks"
 
 ///|
-extern "C" fn jni_handler_count() -> Int = "jni_handler_count"
+extern "C" fn jni_handler_count() -> Int32 = "jni_handler_count"
 
 ///|
-extern "C" fn jni_async_claim() -> Int = "jni_async_claim"
+extern "C" fn jni_async_claim() -> Int32 = "jni_async_claim"
 
 ///|
 #borrow(closure)
@@ -616,7 +616,7 @@ pub fn JWeak::upgrade(self : JWeak) -> JObject? {
 
 ///|
 #borrow(weak)
-extern "C" fn jni_weak_cleared(weak : JWeak) -> Int = "jni_weak_cleared"
+extern "C" fn jni_weak_cleared(weak : JWeak) -> Int32 = "jni_weak_cleared"
 
 ///|
 /// True once the referent of `weak` is collected.
@@ -625,16 +625,16 @@ pub fn weak_cleared(weak : JWeak) -> Bool {
 }
 
 ///|
-extern "C" fn jni_live_globals() -> Int = "jni_live_globals"
+extern "C" fn jni_live_globals() -> Int32 = "jni_live_globals"
 
 ///|
 /// Live callback handlers. For leak tests.
-pub fn handler_count() -> Int {
+pub fn handler_count() -> Int32 {
   jni_handler_count()
 }
 
 ///|
 /// Global refs this runtime holds. For leak tests.
-pub fn live_globals() -> Int {
+pub fn live_globals() -> Int32 {
   jni_live_globals()
 }

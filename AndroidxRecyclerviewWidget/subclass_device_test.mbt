@@ -2,13 +2,13 @@
 /// A MoonBit `RecyclerView.Adapter` (generated stub
 /// `mbt.sub.androidx.recyclerview.widget.RecyclerView$Adapter`).
 priv struct Rows {
-  size : Int
-  created : Ref[Int]
-  bound : Array[Int]
+  size : Int32
+  created : Ref[Int32]
+  bound : Array[Int32]
 }
 
 ///|
-impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for Rows with item_count(
+impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for Rows with fn item_count(
   self,
   _host,
 ) {
@@ -16,7 +16,7 @@ impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for Rows with item_cou
 }
 
 ///|
-impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for Rows with on_create_view_holder(
+impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for Rows with fn on_create_view_holder(
   self,
   _host,
   parent,
@@ -29,7 +29,7 @@ impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for Rows with on_creat
 }
 
 ///|
-impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for Rows with on_bind_view_holder(
+impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for Rows with fn on_bind_view_holder(
   self,
   _host,
   _holder,
@@ -51,12 +51,14 @@ test "Java calls a MoonBit RecyclerView.Adapter" {
     }
     Some(c) => c
   }
-  let rows = Rows::{ size: 3, created: { val: 0 }, bound: [] }
-  let count : Ref[Int] = { val: -1 }
-  let failed : Ref[String] = { val: "" }
+  let rows = Rows::{ size: 3, created: { val: 0, }, bound: [], }
+  let count : Ref[Int32] = { val: -1, }
+  let failed : Ref[String] = { val: "", }
   let ok = on_main(fn() {
     try {
-      let adapter = @AndroidxRecyclerviewWidget.RecyclerView_Adapter::from_impl(rows)
+      let adapter = @AndroidxRecyclerviewWidget.RecyclerView_Adapter::from_impl(
+        rows,
+      )
       count.val = adapter.item_count()
       let list = @AndroidxRecyclerviewWidget.RecyclerView::new(context)
       // createViewHolder / bindViewHolder are final Java methods that call
@@ -87,16 +89,18 @@ test "RecyclerView lays out rows from a MoonBit adapter" {
     }
     Some(c) => c
   }
-  let rows = Rows::{ size: 3, created: { val: 0 }, bound: [] }
-  let children : Ref[Int] = { val: -1 }
-  let failed : Ref[String] = { val: "" }
+  let rows = Rows::{ size: 3, created: { val: 0, }, bound: [], }
+  let children : Ref[Int32] = { val: -1, }
+  let failed : Ref[String] = { val: "", }
   let ok = on_main(fn() {
     try {
       let list = @AndroidxRecyclerviewWidget.RecyclerView::new(context)
       list.set_layout_manager(
         Some(@AndroidxRecyclerviewWidget.LinearLayoutManager::new(context)),
       )
-      list.set_adapter(Some(@AndroidxRecyclerviewWidget.RecyclerView_Adapter::from_impl(rows)))
+      list.set_adapter(
+        Some(@AndroidxRecyclerviewWidget.RecyclerView_Adapter::from_impl(rows)),
+      )
       // MeasureSpec.EXACTLY | 1000
       let spec = 0x40000000 | 1000
       list.measure(spec, spec)
@@ -115,11 +119,11 @@ test "RecyclerView lays out rows from a MoonBit adapter" {
 
 ///|
 priv struct TypedRows {
-  recycled : Array[Int]
+  recycled : Array[Int32]
 }
 
 ///|
-impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for TypedRows with item_count(
+impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for TypedRows with fn item_count(
   _self,
   _host,
 ) {
@@ -127,7 +131,7 @@ impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for TypedRows with ite
 }
 
 ///|
-impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for TypedRows with get_item_view_type(
+impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for TypedRows with fn get_item_view_type(
   _self,
   _host,
   position,
@@ -136,7 +140,7 @@ impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for TypedRows with get
 }
 
 ///|
-impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for TypedRows with get_item_id(
+impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for TypedRows with fn get_item_id(
   _self,
   _host,
   position,
@@ -145,7 +149,7 @@ impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for TypedRows with get
 }
 
 ///|
-impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for TypedRows with on_create_view_holder(
+impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for TypedRows with fn on_create_view_holder(
   _self,
   _host,
   parent,
@@ -157,7 +161,7 @@ impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for TypedRows with on_
 }
 
 ///|
-impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for TypedRows with on_bind_view_holder(
+impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for TypedRows with fn on_bind_view_holder(
   _self,
   _host,
   _holder,
@@ -167,7 +171,7 @@ impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for TypedRows with on_
 }
 
 ///|
-impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for TypedRows with on_view_recycled(
+impl @AndroidxRecyclerviewWidget.RecyclerView_AdapterImpl for TypedRows with fn on_view_recycled(
   self,
   host,
   holder,
@@ -189,13 +193,15 @@ test "RecyclerView.Adapter overrides getItemViewType, getItemId, and onViewRecyc
     }
     Some(c) => c
   }
-  let typed = TypedRows::{ recycled: [] }
-  let view_type : Ref[Int] = { val: -1 }
-  let item_id : Ref[Int64] = { val: -1L }
-  let failed : Ref[String] = { val: "" }
+  let typed = TypedRows::{ recycled: [], }
+  let view_type : Ref[Int32] = { val: -1, }
+  let item_id : Ref[Int64] = { val: -1L, }
+  let failed : Ref[String] = { val: "", }
   let ok = on_main(fn() {
     try {
-      let adapter = @AndroidxRecyclerviewWidget.RecyclerView_Adapter::from_impl(typed)
+      let adapter = @AndroidxRecyclerviewWidget.RecyclerView_Adapter::from_impl(
+        typed,
+      )
       adapter.set_has_stable_ids(true)
       view_type.val = adapter.get_item_view_type(2)
       item_id.val = adapter.get_item_id(2)

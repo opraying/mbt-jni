@@ -10,7 +10,7 @@
 /// Raises `@JniRuntime.JniError::unavailable()` on non-Android hosts without a JVM.
 pub fn WebSettings::enable_js_and_dom(
   self : WebSettings,
-  enabled? : Bool = true,
+  enabled~ : Bool = true,
 ) -> Unit raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
@@ -29,12 +29,12 @@ pub fn WebSettings::enable_js_and_dom(
 /// Raises `@JniRuntime.JniError::unavailable()` on non-Android hosts without a JVM.
 pub fn WebSettings::configure_app_defaults(
   self : WebSettings,
-  javascript? : Bool = true,
-  dom_storage? : Bool = true,
-  media_playback_requires_user_gesture? : Bool = true,
-  allow_file_access? : Bool = false,
-  allow_content_access? : Bool = false,
-  mixed_content_mode? : Int = WebSettings_MIXED_CONTENT_NEVER_ALLOW,
+  javascript~ : Bool = true,
+  dom_storage~ : Bool = true,
+  media_playback_requires_user_gesture~ : Bool = true,
+  allow_file_access~ : Bool = false,
+  allow_content_access~ : Bool = false,
+  mixed_content_mode~ : Int32 = WebSettings_MIXED_CONTENT_NEVER_ALLOW,
 ) -> Unit raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
@@ -92,12 +92,12 @@ pub fn WebSettings::user_agent(
 /// Raises `@JniRuntime.JniError::unavailable()` on non-Android hosts without a JVM.
 pub fn WebView::configure_app_defaults(
   self : WebView,
-  javascript? : Bool = true,
-  dom_storage? : Bool = true,
-  media_playback_requires_user_gesture? : Bool = true,
-  allow_file_access? : Bool = false,
-  allow_content_access? : Bool = false,
-  mixed_content_mode? : Int = WebSettings_MIXED_CONTENT_NEVER_ALLOW,
+  javascript~ : Bool = true,
+  dom_storage~ : Bool = true,
+  media_playback_requires_user_gesture~ : Bool = true,
+  allow_file_access~ : Bool = false,
+  allow_content_access~ : Bool = false,
+  mixed_content_mode~ : Int32 = WebSettings_MIXED_CONTENT_NEVER_ALLOW,
 ) -> WebSettings raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
@@ -122,8 +122,8 @@ pub fn WebView::configure_app_defaults(
 pub fn WebView::load_html_utf8(
   self : WebView,
   html : String,
-  base_url? : String? = None,
-  history_url? : String? = None,
+  base_url~ : String? = None,
+  history_url~ : String? = None,
 ) -> Unit raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
@@ -179,7 +179,7 @@ pub fn WebView::load_url_with_headers(
 pub fn WebView::eval_js(
   self : WebView,
   script : String,
-  on_result? : ((String?) -> Unit)? = None,
+  on_result~ : ((String?) -> Unit)? = None,
 ) -> Unit raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
@@ -192,7 +192,10 @@ pub fn WebView::eval_js(
       self.evaluate_javascript(script, Some(vc))
     }
     None =>
-      self.evaluate_javascript(script, (None : ValueCallback[@JavaLang.JString]?))
+      self.evaluate_javascript(
+        script,
+        (None : ValueCallback[@JavaLang.JString]?),
+      )
   }
   @JniRuntime.check_jni()
 }
@@ -271,9 +274,9 @@ pub fn WebView::go_forward_if_possible(
 /// Raises `@JniRuntime.JniError::unavailable()` on non-Android hosts without a JVM.
 pub fn WebView::clear_web_cache(
   self : WebView,
-  include_disk_files? : Bool = true,
-  clear_history? : Bool = false,
-  clear_form_data? : Bool = false,
+  include_disk_files~ : Bool = true,
+  clear_history~ : Bool = false,
+  clear_form_data~ : Bool = false,
 ) -> Unit raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
@@ -322,7 +325,7 @@ pub fn WebView::resume_all(self : WebView) -> Unit raise @JniRuntime.JniError {
 pub fn set_cookie_string(
   url : String,
   cookie : String,
-  flush? : Bool = true,
+  flush~ : Bool = true,
 ) -> Unit raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
@@ -362,8 +365,8 @@ pub fn get_cookie_string(url : String) -> String? raise @JniRuntime.JniError {
 ///
 /// Raises `@JniRuntime.JniError::unavailable()` on non-Android hosts without a JVM.
 pub fn clear_cookies(
-  session_only? : Bool = false,
-  flush? : Bool = true,
+  session_only~ : Bool = false,
+  flush~ : Bool = true,
 ) -> Unit raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()

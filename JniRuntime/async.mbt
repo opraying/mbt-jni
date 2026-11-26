@@ -59,7 +59,7 @@ pub fn CallBox::is_ready(self : CallBox) -> Bool {
 ///|
 /// Suspend until `complete`. Must run inside `@async`, not on the
 /// Android UI thread: this thread is already inside `Looper.loop()`.
-pub async fn CallBox::wait(self : CallBox) -> Unit raise {
+pub async fn CallBox::wait(self : CallBox) -> Unit {
   if self.is_ready() {
     return
   }
@@ -85,7 +85,7 @@ pub async fn CallBox::wait(self : CallBox) -> Unit raise {
 
 ///|
 /// Suspend the current coroutine for `ms` milliseconds.
-pub async fn sleep_ms(ms : Int) -> Unit noraise {
+pub async fn sleep_ms(ms : Int32) -> Unit noraise {
   @async.sleep(ms)
 }
 
@@ -97,7 +97,7 @@ pub async fn yield_now() -> Unit noraise {
 
 ///|
 async fn[X] propagate_cancel(f : async () -> X) -> X {
-  let r : Result[X, Error] = try Ok(f()) catch { e => Err(e) }
+  let r : Result[X, Error] = Ok(f()) catch { e => Err(e) }
   if @async.is_being_cancelled() {
     @async.pause()
   }
@@ -109,14 +109,14 @@ async fn[X] propagate_cancel(f : async () -> X) -> X {
 
 ///|
 /// Run `f` with a timeout of `ms` milliseconds, returning `None` if cancelled by timeout.
-pub async fn[X] with_timeout_ms(ms : Int, f : async () -> X) -> X? {
+pub async fn[X] with_timeout_ms(ms : Int32, f : async () -> X) -> X? {
   @async.with_timeout_opt(ms, async fn() { propagate_cancel(f) })
 }
 
 ///|
 /// Run `f` with a timeout of `ms` milliseconds, raising `JniError` (`is_timeout()`)
 /// if the deadline expires. Other `JniError`s propagate unchanged.
-pub async fn[X] with_timeout(ms : Int, f : async () -> X) -> X raise JniError {
+pub async fn[X] with_timeout(ms : Int32, f : async () -> X) -> X raise JniError {
   let r = @async.with_timeout_opt(ms, async fn() { propagate_cancel(f) }) catch {
     e => {
       if @async.is_being_cancelled() {
@@ -140,7 +140,7 @@ pub async fn[X] with_timeout(ms : Int, f : async () -> X) -> X raise JniError {
 /// and collect results in order.
 pub async fn[X] all_async(
   tasks : ArrayView[async () -> X],
-  max_concurrent? : Int,
+  max_concurrent? : Int32,
 ) -> Array[X] {
   match max_concurrent {
     None => {
@@ -179,7 +179,7 @@ pub async fn[X] all_async(
 /// cancelling remaining tasks.
 pub async fn[X] any_async(
   tasks : ArrayView[async () -> X],
-  max_concurrent? : Int,
+  max_concurrent? : Int32,
   allow_failure~ : Bool = false,
 ) -> X {
   let sem : @async.Semaphore? = match max_concurrent {
@@ -204,9 +204,7 @@ pub async fn[X] any_async(
 ///|
 /// Run blocking `f` on a worker thread (JVM attaches automatically and releases
 /// the GIL per JNI call), suspending the current `@async` task via `CallBox`.
-pub async fn[T] run_blocking(
-  f : () -> T raise JniError,
-) -> T raise JniError {
+pub async fn[T] run_blocking(f : () -> T raise JniError) -> T raise JniError {
   let box = CallBox::new()
   let slot : @ref.Ref[Result[T, JniError]?] = @ref.Ref(None)
   errdefer {
@@ -215,7 +213,7 @@ pub async fn[T] run_blocking(
   jni_async_spawn_box(
     fn(call) { call() },
     fn() {
-      let res : Result[T, JniError] = try Ok(f()) catch { e => Err(e) }
+      let res : Result[T, JniError] = Ok(f()) catch { e => Err(e) }
       slot.val = Some(res)
     },
     box,
@@ -244,22 +242,22 @@ pub struct AsyncQueue[X] {
 
 ///|
 pub fn[X] AsyncQueue::unbounded() -> AsyncQueue[X] {
-  { inner: @async.Queue(kind=Unbounded) }
+  { inner: @async.Queue(kind=Unbounded), }
 }
 
 ///|
-pub fn[X] AsyncQueue::bounded(capacity : Int) -> AsyncQueue[X] {
-  { inner: @async.Queue(kind=Blocking(capacity)) }
+pub fn[X] AsyncQueue::bounded(capacity : Int32) -> AsyncQueue[X] {
+  { inner: @async.Queue(kind=Blocking(capacity)), }
 }
 
 ///|
-pub fn[X] AsyncQueue::discard_oldest(capacity : Int) -> AsyncQueue[X] {
-  { inner: @async.Queue(kind=DiscardOldest(capacity)) }
+pub fn[X] AsyncQueue::discard_oldest(capacity : Int32) -> AsyncQueue[X] {
+  { inner: @async.Queue(kind=DiscardOldest(capacity)), }
 }
 
 ///|
-pub fn[X] AsyncQueue::discard_latest(capacity : Int) -> AsyncQueue[X] {
-  { inner: @async.Queue(kind=DiscardLatest(capacity)) }
+pub fn[X] AsyncQueue::discard_latest(capacity : Int32) -> AsyncQueue[X] {
+  { inner: @async.Queue(kind=DiscardLatest(capacity)), }
 }
 
 ///|
@@ -285,7 +283,7 @@ pub fn[X] AsyncQueue::try_get(self : AsyncQueue[X]) -> X? raise {
 ///|
 pub fn[X] AsyncQueue::close(
   self : AsyncQueue[X],
-  clear? : Bool = false,
+  clear~ : Bool = false,
 ) -> Unit {
   self.inner.close(clear~)
 }
@@ -322,11 +320,11 @@ pub struct AsyncScope {
 pub fn[X] AsyncScope::spawn(
   self : AsyncScope,
   f : async () -> X,
-  no_wait? : Bool = false,
-  allow_failure? : Bool = false,
+  no_wait~ : Bool = false,
+  allow_failure~ : Bool = false,
   loc~ : SourceLoc,
 ) -> AsyncTask[X] {
-  { inner: self.inner.spawn(f, no_wait~, allow_failure~, loc~) }
+  { inner: self.inner.spawn(f, no_wait~, allow_failure~, loc~), }
 }
 
 ///|
@@ -334,8 +332,8 @@ pub fn[X] AsyncScope::spawn(
 pub fn AsyncScope::spawn_bg(
   self : AsyncScope,
   f : async () -> Unit,
-  no_wait? : Bool = true,
-  allow_failure? : Bool = false,
+  no_wait~ : Bool = true,
+  allow_failure~ : Bool = false,
   loc~ : SourceLoc,
 ) -> Unit {
   self.inner.spawn_bg(f, no_wait~, allow_failure~, loc~)
@@ -357,5 +355,5 @@ pub async fn AsyncScope::return_immediately(self : AsyncScope) -> Unit noraise {
 ///|
 /// Execute `f` inside a structured `AsyncScope`, waiting for child tasks before returning.
 pub async fn with_async_scope(f : async (AsyncScope) -> Unit) -> Unit {
-  @async.with_task_group(async fn(tg) { f({ inner: tg }) })
+  @async.with_task_group(async fn(tg) { f({ inner: tg, }) })
 }

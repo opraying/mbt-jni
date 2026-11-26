@@ -8,14 +8,14 @@ pub(all) enum BundleValue {
   Byte(Byte)
   Char(UInt16)
   Short(Int16)
-  Int(Int)
+  Int(Int32)
   Long(Int64)
   Float(Float)
   Double(Double)
   Str(String)
   Bytes(Bytes)
   BundleVal(Bundle)
-  Ints(Array[Int])
+  Ints(Array[Int32])
   Strings(Array[String])
 }
 
@@ -40,7 +40,8 @@ pub fn Bundle::of(
       Float(v) => bundle.put_float(k, v)
       Double(v) => bundle.put_double(k, v)
       Str(v) => bundle.put_string(k, Some(v))
-      Bytes(v) => bundle.put_byte_array(k, Some(@JniRuntime.JByteArray::of_bytes(v[:])))
+      Bytes(v) =>
+        bundle.put_byte_array(k, Some(@JniRuntime.JByteArray::of_bytes(v[:])))
       BundleVal(v) => bundle.put_bundle(k, Some(v))
       Ints(v) => bundle.put_int_array(k, Some(@JniRuntime.JIntArray::of(v[:])))
       Strings(v) => {

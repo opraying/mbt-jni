@@ -6,7 +6,7 @@
 #alias("_[_]")
 pub fn[E : @JniRuntime.JavaObject] List::get_at(
   self : List[E],
-  index : Int,
+  index : Int32,
 ) -> E? raise @JniRuntime.JniError {
   let out = self.get(index)
   @JniRuntime.check_jni()
@@ -18,7 +18,7 @@ pub fn[E : @JniRuntime.JavaObject] List::get_at(
 #alias("_[_]=_")
 pub fn[E : @JniRuntime.JavaObject] List::put_at(
   self : List[E],
-  index : Int,
+  index : Int32,
   value : E,
 ) -> Unit raise @JniRuntime.JniError {
   ignore(self.set(index, value))

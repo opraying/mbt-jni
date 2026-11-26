@@ -18,7 +18,9 @@ pub fn is_checked_exception(parents : Array[String]) -> Bool {
 ///|
 /// Keep only checked exception names. The jar reader passes each declared
 /// throw together with its superclasses.
-pub fn checked_throws(declared : Array[(String, Array[String])]) -> Array[String] {
+pub fn checked_throws(
+  declared : Array[(String, Array[String])],
+) -> Array[String] {
   let out = []
   let mut i = 0
   while i < declared.length() {

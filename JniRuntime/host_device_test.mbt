@@ -3,9 +3,7 @@ let life_log : @ref.Ref[String] = @ref.Ref("")
 
 ///|
 fn remember(name : String) -> (@JniRuntime.JObject) -> Unit {
-  fn(_activity) {
-    life_log.val = life_log.val + name + ","
-  }
+  fn(_activity) { life_log.val = life_log.val + name + "," }
 }
 
 ///|
@@ -32,10 +30,7 @@ test "lifecycle callbacks run in order and drop the closure" {
   let failed = @ref.Ref(0)
   @JniRuntime.dispatch_main(fn() {
     let ctor = @JniRuntime.MemberCell::make(
-      b"mbt/runtime/MbtActivity",
-      b"<init>",
-      b"()V",
-      false,
+      b"mbt/runtime/MbtActivity", b"<init>", b"()V", false,
     )
     match ctor.invoke_new(@JniRuntime.Args::make(0)) {
       None => failed.val = 1
@@ -71,10 +66,7 @@ fn dispatch(
   bundle : Bool,
 ) -> Unit {
   let cell = @JniRuntime.MemberCell::make(
-    b"mbt/runtime/MbtActivity",
-    name,
-    sig,
-    false,
+    b"mbt/runtime/MbtActivity", name, sig, false,
   )
   if bundle {
     let args = @JniRuntime.Args::make(1)
@@ -86,7 +78,7 @@ fn dispatch(
 }
 
 ///|
-let view_calls : @ref.Ref[Int] = @ref.Ref(0)
+let view_calls : @ref.Ref[Int32] = @ref.Ref(0)
 
 ///|
 test "base adapter getView runs for a 10000-row list" {
@@ -100,67 +92,57 @@ test "base adapter getView runs for a 10000-row list" {
   let rows = @ref.Ref(0)
   @JniRuntime.dispatch_main(fn() {
     let activity_m = @JniRuntime.lookup_member(
-      b"research/mbt/testharness/Probe",
-      b"activity",
-      b"()Landroid/app/Activity;",
+      b"research/mbt/testharness/Probe", b"activity", b"()Landroid/app/Activity;",
       true,
     )
     match activity_m.invoke_static_obj(@JniRuntime.Args::make(0)) {
       None => failed.val = 2
       Some(activity) => {
         let _hold_activity = activity
-        match @JniRuntime.base_adapter(
-          fn() { 10000 },
-          fn(index) { @JniRuntime.jstring(index.to_string()) },
-          fn(index) { index.to_int64() },
-          fn(_index, convert, parent) {
-            view_calls.val = view_calls.val + 1
-            match convert {
-              Some(view) => Some(view)
-              None =>
-                match parent {
-                  None => None
-                  Some(group) => {
-                    let ctx_m = @JniRuntime.lookup_member(
-                      b"android/view/View",
-                      b"getContext",
-                      b"()Landroid/content/Context;",
-                      false,
-                    )
-                    match ctx_m.invoke_obj(group, @JniRuntime.Args::make(0)) {
-                      None => None
-                      Some(ctx) => {
-                        let ctor = @JniRuntime.lookup_member(
-                          b"android/widget/TextView",
-                          b"<init>",
-                          b"(Landroid/content/Context;)V",
-                          false,
-                        )
-                        let args = @JniRuntime.Args::make(1)
-                        args.set_obj(0, ctx)
-                        let made = ctor.invoke_new(args)
-                        @JniRuntime.keepalive(ctx)
-                        made
+        match
+          @JniRuntime.base_adapter(
+            fn() { 10000 },
+            fn(index) { @JniRuntime.jstring(index.to_string()) },
+            fn(index) { index.to_int64() },
+            fn(_index, convert, parent) {
+              view_calls.val = view_calls.val + 1
+              match convert {
+                Some(view) => Some(view)
+                None =>
+                  match parent {
+                    None => None
+                    Some(group) => {
+                      let ctx_m = @JniRuntime.lookup_member(
+                        b"android/view/View", b"getContext", b"()Landroid/content/Context;",
+                        false,
+                      )
+                      match ctx_m.invoke_obj(group, @JniRuntime.Args::make(0)) {
+                        None => None
+                        Some(ctx) => {
+                          let ctor = @JniRuntime.lookup_member(
+                            b"android/widget/TextView", b"<init>", b"(Landroid/content/Context;)V",
+                            false,
+                          )
+                          let args = @JniRuntime.Args::make(1)
+                          args.set_obj(0, ctx)
+                          let made = ctor.invoke_new(args)
+                          @JniRuntime.keepalive(ctx)
+                          made
+                        }
                       }
                     }
                   }
-                }
-            }
-          },
-        ) {
+              }
+            },
+          ) {
           None => failed.val = 3
           Some(adapter) => {
             let count_m = @JniRuntime.lookup_member(
-              b"mbt/runtime/MbtAdapter",
-              b"getCount",
-              b"()I",
-              false,
+              b"mbt/runtime/MbtAdapter", b"getCount", b"()I", false,
             )
             rows.val = count_m.invoke_i32(adapter, @JniRuntime.Args::make(0))
             let list_ctor = @JniRuntime.lookup_member(
-              b"android/widget/ListView",
-              b"<init>",
-              b"(Landroid/content/Context;)V",
+              b"android/widget/ListView", b"<init>", b"(Landroid/content/Context;)V",
               false,
             )
             let list_args = @JniRuntime.Args::make(1)
@@ -171,9 +153,7 @@ test "base adapter getView runs for a 10000-row list" {
               None => failed.val = 4
               Some(list) => {
                 let set_adapter = @JniRuntime.lookup_member(
-                  b"android/widget/ListView",
-                  b"setAdapter",
-                  b"(Landroid/widget/ListAdapter;)V",
+                  b"android/widget/ListView", b"setAdapter", b"(Landroid/widget/ListAdapter;)V",
                   false,
                 )
                 let adapter_args = @JniRuntime.Args::make(1)
@@ -181,9 +161,7 @@ test "base adapter getView runs for a 10000-row list" {
                 set_adapter.invoke_void(list, adapter_args)
                 @JniRuntime.keepalive(adapter)
                 let set_content = @JniRuntime.lookup_member(
-                  b"android/app/Activity",
-                  b"setContentView",
-                  b"(Landroid/view/View;)V",
+                  b"android/app/Activity", b"setContentView", b"(Landroid/view/View;)V",
                   false,
                 )
                 let content_args = @JniRuntime.Args::make(1)
@@ -191,9 +169,7 @@ test "base adapter getView runs for a 10000-row list" {
                 set_content.invoke_void(activity, content_args)
                 @JniRuntime.keepalive(list)
                 let get_view = @JniRuntime.lookup_member(
-                  b"mbt/runtime/MbtAdapter",
-                  b"getView",
-                  b"(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;",
+                  b"mbt/runtime/MbtAdapter", b"getView", b"(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;",
                   false,
                 )
                 let view_args = @JniRuntime.Args::make(3)
@@ -203,10 +179,7 @@ test "base adapter getView runs for a 10000-row list" {
                 ignore(get_view.invoke_obj(adapter, view_args))
                 @JniRuntime.keepalive(list)
                 let scroll = @JniRuntime.lookup_member(
-                  b"android/widget/AbsListView",
-                  b"setSelection",
-                  b"(I)V",
-                  false,
+                  b"android/widget/AbsListView", b"setSelection", b"(I)V", false,
                 )
                 let scroll_args = @JniRuntime.Args::make(1)
                 scroll_args.set_i32(0, 9000)
@@ -240,10 +213,7 @@ test "fast native transition versus a plain native" {
     return
   }
   let bench = @JniRuntime.MemberCell::make(
-    b"mbt/runtime/MbtBench",
-    b"bench",
-    b"(IZ)I",
-    true,
+    b"mbt/runtime/MbtBench", b"bench", b"(IZ)I", true,
   )
   let plain = @JniRuntime.mono_ns()
   let plain_args = bench.borrow_args(2)
@@ -281,12 +251,12 @@ test "MbtActivity back interception, config, new callbacks, and >32 adapters" {
   let key_consumed = @ref.Ref(false)
   @JniRuntime.app(
     @JniRuntime.life(
-      fn(_) {},
-      fn(_) {},
-      fn(_) {},
-      fn(_) {},
-      fn(_) {},
-      fn(_) {},
+      fn(_) {  },
+      fn(_) {  },
+      fn(_) {  },
+      fn(_) {  },
+      fn(_) {  },
+      fn(_) {  },
       fn(_) { events.val = events.val + "cfg_legacy," },
       fn(_) { events.val = events.val + "back_legacy," },
       on_back_pressed_handled=fn(_) {
@@ -326,10 +296,7 @@ test "MbtActivity back interception, config, new callbacks, and >32 adapters" {
   let failed = @ref.Ref(0)
   @JniRuntime.dispatch_main(fn() {
     let ctor = @JniRuntime.MemberCell::make(
-      b"mbt/runtime/MbtActivity",
-      b"<init>",
-      b"()V",
-      false,
+      b"mbt/runtime/MbtActivity", b"<init>", b"()V", false,
     )
     match ctor.invoke_new(@JniRuntime.Args::make(0)) {
       None => failed.val = 1
@@ -337,24 +304,16 @@ test "MbtActivity back interception, config, new callbacks, and >32 adapters" {
         // Calling onBackPressed() directly MUST return cleanly because
         // on_back_pressed_handled returned true and skipped super.onBackPressed().
         let back_m = @JniRuntime.MemberCell::make(
-          b"mbt/runtime/MbtActivity",
-          b"onBackPressed",
-          b"()V",
-          false,
+          b"mbt/runtime/MbtActivity", b"onBackPressed", b"()V", false,
         )
         back_m.invoke_void(activity, @JniRuntime.Args::make(0))
         // Configuration change passes Configuration
         let cfg_ctor = @JniRuntime.MemberCell::make(
-          b"android/content/res/Configuration",
-          b"<init>",
-          b"()V",
-          false,
+          b"android/content/res/Configuration", b"<init>", b"()V", false,
         )
         let cfg_obj = cfg_ctor.invoke_new(@JniRuntime.Args::make(0)).unwrap()
         let cfg_m = @JniRuntime.MemberCell::make(
-          b"mbt/runtime/MbtActivity",
-          b"dispatchonConfigurationChanged",
-          b"(Landroid/content/res/Configuration;)V",
+          b"mbt/runtime/MbtActivity", b"dispatchonConfigurationChanged", b"(Landroid/content/res/Configuration;)V",
           false,
         )
         let ca = cfg_m.borrow_args(1)
@@ -364,20 +323,14 @@ test "MbtActivity back interception, config, new callbacks, and >32 adapters" {
         cfg_m.release_args()
         // onTrimMemory / onWindowFocusChanged / onLowMemory / onRestart
         let trim_m = @JniRuntime.MemberCell::make(
-          b"mbt/runtime/MbtActivity",
-          b"dispatchonTrimMemory",
-          b"(I)V",
-          false,
+          b"mbt/runtime/MbtActivity", b"dispatchonTrimMemory", b"(I)V", false,
         )
         let ta = trim_m.borrow_args(1)
         ta.set_i32(0, 80)
         trim_m.invoke_void(activity, ta)
         trim_m.release_args()
         let foc_m = @JniRuntime.MemberCell::make(
-          b"mbt/runtime/MbtActivity",
-          b"dispatchonWindowFocusChanged",
-          b"(Z)V",
-          false,
+          b"mbt/runtime/MbtActivity", b"dispatchonWindowFocusChanged", b"(Z)V", false,
         )
         let fa = foc_m.borrow_args(1)
         fa.set_bool(0, true)
@@ -387,10 +340,7 @@ test "MbtActivity back interception, config, new callbacks, and >32 adapters" {
         dispatch(activity, b"dispatchonRestart", b"()V", false)
         // onKeyDown / dispatchKeyEvent with real KeyEvent
         let ke_ctor = @JniRuntime.MemberCell::make(
-          b"android/view/KeyEvent",
-          b"<init>",
-          b"(II)V",
-          false,
+          b"android/view/KeyEvent", b"<init>", b"(II)V", false,
         )
         let kea = ke_ctor.borrow_args(2)
         kea.set_i32(0, 0)
@@ -398,9 +348,7 @@ test "MbtActivity back interception, config, new callbacks, and >32 adapters" {
         let ke = ke_ctor.invoke_new(kea).unwrap()
         ke_ctor.release_args()
         let kd_m = @JniRuntime.MemberCell::make(
-          b"mbt/runtime/MbtActivity",
-          b"onKeyDown",
-          b"(ILandroid/view/KeyEvent;)Z",
+          b"mbt/runtime/MbtActivity", b"onKeyDown", b"(ILandroid/view/KeyEvent;)Z",
           false,
         )
         let kda = kd_m.borrow_args(2)
@@ -412,9 +360,7 @@ test "MbtActivity back interception, config, new callbacks, and >32 adapters" {
         @JniRuntime.keepalive(ke)
         kd_m.release_args()
         let dke_m = @JniRuntime.MemberCell::make(
-          b"mbt/runtime/MbtActivity",
-          b"dispatchKeyEvent",
-          b"(Landroid/view/KeyEvent;)Z",
+          b"mbt/runtime/MbtActivity", b"dispatchKeyEvent", b"(Landroid/view/KeyEvent;)Z",
           false,
         )
         let dka = dke_m.borrow_args(1)
@@ -431,37 +377,37 @@ test "MbtActivity back interception, config, new callbacks, and >32 adapters" {
     let before_h = @JniRuntime.host_handles()
     let adapters : Array[@JniRuntime.JObject] = []
     let count_m = @JniRuntime.lookup_member(
-      b"mbt/runtime/MbtAdapter",
-      b"getCount",
-      b"()I",
-      false,
+      b"mbt/runtime/MbtAdapter", b"getCount", b"()I", false,
     )
     for i in 0..<45 {
       let n = i + 100
-      match @JniRuntime.base_adapter(
-        fn() {
-          if n == 100 {
-            match @JniRuntime.base_adapter(
-              fn() { 999 },
-              fn(_) { None },
-              fn(_) { 0L },
-              fn(_, _, _) { None },
-            ) {
-              Some(nested_ad) => {
-                if count_m.invoke_i32(nested_ad, @JniRuntime.Args::make(0)) != 999 {
-                  failed.val = 4
+      match
+        @JniRuntime.base_adapter(
+          fn() {
+            if n == 100 {
+              match
+                @JniRuntime.base_adapter(
+                  fn() { 999 },
+                  fn(_) { None },
+                  fn(_) { 0L },
+                  fn(_, _, _) { None },
+                ) {
+                Some(nested_ad) => {
+                  if count_m.invoke_i32(nested_ad, @JniRuntime.Args::make(0)) !=
+                    999 {
+                    failed.val = 4
+                  }
+                  @JniRuntime.release_adapter(nested_ad)
                 }
-                @JniRuntime.release_adapter(nested_ad)
+                None => failed.val = 2
               }
-              None => failed.val = 2
             }
-          }
-          n
-        },
-        fn(_) { None },
-        fn(_) { 0L },
-        fn(_, _, _) { None },
-      ) {
+            n
+          },
+          fn(_) { None },
+          fn(_) { 0L },
+          fn(_, _, _) { None },
+        ) {
         Some(ad) => adapters.push(ad)
         None => failed.val = 3
       }

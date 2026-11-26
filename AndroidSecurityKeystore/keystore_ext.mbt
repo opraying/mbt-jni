@@ -22,7 +22,7 @@ fn jstring_array_1(
 /// Raises `@JniRuntime.JniError::unavailable()` on non-Android hosts without a JVM.
 pub fn generate_aes256_gcm_key(
   key_alias : String,
-  require_user_auth? : Bool = false,
+  require_user_auth~ : Bool = false,
 ) -> @JavaSecurity.Key raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
@@ -82,7 +82,9 @@ fn get_aes256_gcm_key(
 ) -> @JavaSecurity.Key raise @JniRuntime.JniError {
   let ks = load_android_keystore()
   if ks.contains_alias(key_alias) {
-    let null_pw = @JniRuntime.JCharArray::from_jobject(@JniRuntime.null_object())
+    let null_pw = @JniRuntime.JCharArray::from_jobject(
+      @JniRuntime.null_object(),
+    )
     match ks.get_key(key_alias, null_pw) {
       Some(k) => k
       None => raise @JniRuntime.Missing

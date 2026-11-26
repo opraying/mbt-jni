@@ -1,6 +1,7 @@
 ///|
 /// One Java method the emitter knows about. Hand-built for now;
 /// a later jar reader fills the same struct (Objc2Tools HeaderIr analogue).
+
 ///|
 /// One Java method. `checked_throws` is only exceptions the caller must
 /// handle: subclasses of `Exception` that are not `RuntimeException` or

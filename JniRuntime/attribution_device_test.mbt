@@ -4,9 +4,7 @@ test "unchecked exception is not stolen by check_jni" {
     return
   }
   let expect = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"expectRethrow",
-    b"(Ljava/lang/String;)V",
+    b"research/mbt/testharness/Probe", b"expectRethrow", b"(Ljava/lang/String;)V",
     true,
   )
   match @JniRuntime.new_string(b"java.lang.IllegalStateException") {
@@ -19,18 +17,12 @@ test "unchecked exception is not stolen by check_jni" {
     }
   }
   let boom = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"uncheckedFail",
-    b"()V",
-    true,
+    b"research/mbt/testharness/Probe", b"uncheckedFail", b"()V", true,
   )
   boom.invoke_static_void(@JniRuntime.Args::make(0))
   try {
     let checked = @JniRuntime.lookup_member(
-      b"research/mbt/testharness/Probe",
-      b"checkedFail",
-      b"()V",
-      true,
+      b"research/mbt/testharness/Probe", b"checkedFail", b"()V", true,
     )
     checked.invoke_static_void(@JniRuntime.Args::make(0))
     @JniRuntime.check_jni()

@@ -1,9 +1,11 @@
 ///|
-extern "C" fn jni_ndk_supported() -> Int = "jni_ndk_supported"
+extern "C" fn jni_ndk_supported() -> Int32 = "jni_ndk_supported"
 
 ///|
 #borrow(asset_manager)
-extern "C" fn jni_ndk_asset_manager_from_java(asset_manager : JObject) -> UInt64 = "jni_ndk_asset_manager_from_java"
+extern "C" fn jni_ndk_asset_manager_from_java(
+  asset_manager : JObject,
+) -> UInt64 = "jni_ndk_asset_manager_from_java"
 
 ///|
 #borrow(asset_manager, path, out_meta)
@@ -11,14 +13,14 @@ extern "C" fn jni_ndk_asset_open_fd(
   asset_manager : JObject,
   path : Bytes,
   out_meta : FixedArray[Int64],
-) -> Int = "jni_ndk_asset_open_fd"
+) -> Int32 = "jni_ndk_asset_open_fd"
 
 ///|
 #borrow(asset_manager, path, out_ok)
 extern "C" fn jni_ndk_asset_read_bytes(
   asset_manager : JObject,
   path : Bytes,
-  out_ok : FixedArray[Int],
+  out_ok : FixedArray[Int32],
 ) -> Bytes = "jni_ndk_asset_read_bytes"
 
 ///|
@@ -26,21 +28,21 @@ extern "C" fn jni_ndk_asset_read_bytes(
 extern "C" fn jni_ndk_native_window_from_surface(surface : JObject) -> UInt64 = "jni_ndk_native_window_from_surface"
 
 ///|
-extern "C" fn jni_ndk_native_window_width(window_ptr : UInt64) -> Int = "jni_ndk_native_window_width"
+extern "C" fn jni_ndk_native_window_width(window_ptr : UInt64) -> Int32 = "jni_ndk_native_window_width"
 
 ///|
-extern "C" fn jni_ndk_native_window_height(window_ptr : UInt64) -> Int = "jni_ndk_native_window_height"
+extern "C" fn jni_ndk_native_window_height(window_ptr : UInt64) -> Int32 = "jni_ndk_native_window_height"
 
 ///|
-extern "C" fn jni_ndk_native_window_format(window_ptr : UInt64) -> Int = "jni_ndk_native_window_format"
+extern "C" fn jni_ndk_native_window_format(window_ptr : UInt64) -> Int32 = "jni_ndk_native_window_format"
 
 ///|
 extern "C" fn jni_ndk_native_window_set_buffers_geometry(
   window_ptr : UInt64,
-  width : Int,
-  height : Int,
-  format : Int,
-) -> Int = "jni_ndk_native_window_set_buffers_geometry"
+  width : Int32,
+  height : Int32,
+  format : Int32,
+) -> Int32 = "jni_ndk_native_window_set_buffers_geometry"
 
 ///|
 extern "C" fn jni_ndk_native_window_release(window_ptr : UInt64) -> Unit = "jni_ndk_native_window_release"
@@ -103,7 +105,7 @@ pub fn asset_manager_from_java(
 pub fn asset_open_fd(
   asset_manager : JObject,
   path : String,
-) -> (Int, Int64, Int64) raise JniError {
+) -> (Int32, Int64, Int64) raise JniError {
   require_ndk()
   let c_path = match ndk_c_utf8(path) {
     Some(b) => b
@@ -131,7 +133,7 @@ pub fn asset_read_bytes(
     Some(b) => b
     None => raise Missing
   }
-  let ok : FixedArray[Int] = FixedArray::make(1, 0)
+  let ok : FixedArray[Int32] = FixedArray::make(1, 0)
   let bytes = jni_ndk_asset_read_bytes(asset_manager, c_path, ok)
   keepalive(asset_manager)
   if ok[0] == 0 {
@@ -157,19 +159,19 @@ pub fn native_window_from_surface(surface : JObject) -> UInt64 raise JniError {
 
 ///|
 /// `ANativeWindow_getWidth`. Returns a negative value when `window_ptr == 0UL` or on host.
-pub fn native_window_width(window_ptr : UInt64) -> Int {
+pub fn native_window_width(window_ptr : UInt64) -> Int32 {
   jni_ndk_native_window_width(window_ptr)
 }
 
 ///|
 /// `ANativeWindow_getHeight`. Returns a negative value when `window_ptr == 0UL` or on host.
-pub fn native_window_height(window_ptr : UInt64) -> Int {
+pub fn native_window_height(window_ptr : UInt64) -> Int32 {
   jni_ndk_native_window_height(window_ptr)
 }
 
 ///|
 /// `ANativeWindow_getFormat`. Returns a negative value when `window_ptr == 0UL` or on host.
-pub fn native_window_format(window_ptr : UInt64) -> Int {
+pub fn native_window_format(window_ptr : UInt64) -> Int32 {
   jni_ndk_native_window_format(window_ptr)
 }
 
@@ -177,10 +179,10 @@ pub fn native_window_format(window_ptr : UInt64) -> Int {
 /// `ANativeWindow_setBuffersGeometry`. Returns `0` on success, or negative on error / host.
 pub fn native_window_set_buffers_geometry(
   window_ptr : UInt64,
-  width : Int,
-  height : Int,
-  format : Int,
-) -> Int {
+  width : Int32,
+  height : Int32,
+  format : Int32,
+) -> Int32 {
   jni_ndk_native_window_set_buffers_geometry(window_ptr, width, height, format)
 }
 

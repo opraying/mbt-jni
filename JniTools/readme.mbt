@@ -37,7 +37,7 @@ fn write_package_readme(pkg : String, java_pkg : String) -> Unit {
 
 ///|
 /// Refresh a README for every package directory that already has a generated stub.
-pub fn write_sdk_readmes() -> Int {
+pub fn write_sdk_readmes() -> Int32 {
   let mut n = 0
   let listed = jni_list_generated_mbt()
   for raw in listed.split("\n") {

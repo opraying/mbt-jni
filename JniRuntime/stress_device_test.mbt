@@ -9,10 +9,7 @@ test "stress ref churn 1M cycles with RSS and global ref curve" {
     return
   }
   let value_of = @JniRuntime.MemberCell::make(
-    b"java/lang/String",
-    b"valueOf",
-    b"(I)Ljava/lang/String;",
-    true,
+    b"java/lang/String", b"valueOf", b"(I)Ljava/lang/String;", true,
   )
   let obj_cls = match @JniRuntime.find_class(b"java/lang/Object") {
     Some(c) => c
@@ -146,9 +143,7 @@ test "stress multithreaded MbtHandler callbacks and Scoped GIL transitions" {
     return
   }
   let runner = @JniRuntime.MemberCell::make(
-    b"research/mbt/testharness/Probe",
-    b"runConcurrentWithMain",
-    b"(Ljava/lang/Runnable;Ljava/lang/Runnable;III)I",
+    b"research/mbt/testharness/Probe", b"runConcurrentWithMain", b"(Ljava/lang/Runnable;Ljava/lang/Runnable;III)I",
     true,
   )
   @JniHarness.java_gc()

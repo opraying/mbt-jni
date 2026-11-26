@@ -13,7 +13,7 @@ pub(all) enum SqlValue {
 }
 
 ///|
-pub impl Show for SqlValue with output(self, logger) {
+pub impl Show for SqlValue with fn output(self, logger) {
   match self {
     Null => logger.write_string("Null")
     Int(v) => logger.write_string("Int(" + v.to_string() + ")")
@@ -53,7 +53,7 @@ pub struct Statement {
 }
 
 ///|
-fn open_database_flags(read_only : Bool, create_if_missing : Bool) -> Int {
+fn open_database_flags(read_only : Bool, create_if_missing : Bool) -> Int32 {
   if read_only {
     SQLiteDatabase_OPEN_READONLY
   } else if create_if_missing {
@@ -92,7 +92,7 @@ fn bind_program_params(
 ///|
 /// Wrap an existing `SQLiteDatabase` handle (for example from `SQLiteOpenHelper`).
 pub fn Database::from_sqlite_database(db : SQLiteDatabase) -> Database {
-  { db, closed: false }
+  { db, closed: false, }
 }
 
 ///|
@@ -120,7 +120,7 @@ pub fn Database::open_memory() -> Database raise @JniRuntime.JniError {
   }
   let db = SQLiteDatabase::create((None : SQLiteDatabase_CursorFactory?))
   @JniRuntime.check_jni()
-  { db, closed: false }
+  { db, closed: false, }
 }
 
 ///|
@@ -129,8 +129,8 @@ pub fn Database::open_memory() -> Database raise @JniRuntime.JniError {
 /// Raises `@JniRuntime.JniError::unavailable()` on non-Android hosts without a JVM.
 pub fn Database::open_file(
   path : String,
-  read_only? : Bool = false,
-  create_if_missing? : Bool = true,
+  read_only~ : Bool = false,
+  create_if_missing~ : Bool = true,
 ) -> Database raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
@@ -149,7 +149,7 @@ pub fn Database::open_file(
     }
   }
   @JniRuntime.check_jni()
-  { db, closed: false }
+  { db, closed: false, }
 }
 
 ///|
@@ -199,7 +199,7 @@ pub fn Database::prepare(
     }
   }
   @JniRuntime.check_jni()
-  { stmt, closed: false }
+  { stmt, closed: false, }
 }
 
 ///|
@@ -246,11 +246,7 @@ pub fn[T] Database::with_transaction(
   f : (Database) -> T raise,
 ) -> T raise {
   self.begin_transaction()
-  errdefer {
-    self.end_transaction() catch {
-      _ => ()
-    }
-  }
+  errdefer (self.end_transaction() catch { _ => () })
   let result = f(self)
   self.set_transaction_successful()
   self.end_transaction()
@@ -283,7 +279,7 @@ pub fn Database::exec_params(
 pub fn Database::query_rows(
   self : Database,
   sql : String,
-  params? : ArrayView[SqlValue] = [],
+  params~ : ArrayView[SqlValue] = [],
 ) -> Array[Array[(String, SqlValue)]] raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
@@ -364,7 +360,7 @@ pub fn Database::query_rows(
 pub fn Database::query_one(
   self : Database,
   sql : String,
-  params? : ArrayView[SqlValue] = [],
+  params~ : ArrayView[SqlValue] = [],
 ) -> Array[(String, SqlValue)]? raise @JniRuntime.JniError {
   let rows = self.query_rows(sql, params~)
   if rows.length() > 0 {
@@ -377,7 +373,7 @@ pub fn Database::query_one(
 ///|
 /// Wrap an existing `SQLiteStatement` handle.
 pub fn Statement::from_sqlite_statement(stmt : SQLiteStatement) -> Statement {
-  { stmt, closed: false }
+  { stmt, closed: false, }
 }
 
 ///|
@@ -403,7 +399,7 @@ pub fn Statement::bind(
 /// into an intermediate `Bytes`.
 pub fn Statement::bind_blob_view(
   self : Statement,
-  index : Int,
+  index : Int32,
   value : BytesView,
 ) -> Unit raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
@@ -459,7 +455,7 @@ pub fn Statement::execute_insert(
 /// Execute an `UPDATE` or `DELETE` statement and return the number of affected rows.
 pub fn Statement::execute_update_delete(
   self : Statement,
-) -> Int raise @JniRuntime.JniError {
+) -> Int32 raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
   }

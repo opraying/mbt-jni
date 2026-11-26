@@ -1,9 +1,7 @@
 ///|
 fn harness_activity() -> @AndroidApp.Activity? {
   let target = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"activity",
-    b"()Landroid/app/Activity;",
+    b"research/mbt/testharness/Probe", b"activity", b"()Landroid/app/Activity;",
     true,
   )
   match target.invoke_static_obj(@JniRuntime.Args::make(0)) {
@@ -21,7 +19,7 @@ priv struct AxHost {
 }
 
 ///|
-impl @AndroidxAppcompatApp.AppCompatActivityImpl for AxHost with on_resume(
+impl @AndroidxAppcompatApp.AppCompatActivityImpl for AxHost with fn on_resume(
   self,
   host,
 ) {
@@ -30,21 +28,24 @@ impl @AndroidxAppcompatApp.AppCompatActivityImpl for AxHost with on_resume(
 }
 
 ///|
-let ax_current : Ref[@JniRuntime.JWeak?] = { val: None }
+let ax_current : Ref[@JniRuntime.JWeak?] = { val: None, }
 
 ///|
-let ax_resumed : Ref[Bool] = { val: false }
+let ax_resumed : Ref[Bool] = { val: false, }
 
 ///|
-let ax_started : Ref[Bool] = { val: false }
+let ax_started : Ref[Bool] = { val: false, }
 
 ///|
 /// Start the host on first use and wait (off the main thread) until resumed.
 fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
   if !ax_started.val {
     ax_started.val = true
-    @AndroidxAppcompatApp.AppCompatActivity::register_impl_factory(_ => (
-      AxHost::{ resumed: ax_resumed } : &@AndroidxAppcompatApp.AppCompatActivityImpl))
+    @AndroidxAppcompatApp.AppCompatActivity::register_impl_factory(_ => {
+      (
+        AxHost::{ resumed: ax_resumed, } :
+        &@AndroidxAppcompatApp.AppCompatActivityImpl)
+    })
     let from = match harness_activity() {
       None => return None
       Some(a) => a
@@ -68,7 +69,8 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
     Some(weak) =>
       match weak.upgrade() {
         None => None
-        Some(obj) => Some(@AndroidxAppcompatApp.AppCompatActivity::from_jobject(obj))
+        Some(obj) =>
+          Some(@AndroidxAppcompatApp.AppCompatActivity::from_jobject(obj))
       }
   }
 }
@@ -77,8 +79,8 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
 /// Run `body` on the main looper and wait for it (views and lifecycle
 /// state are main-thread only). A raise in `body` fails the test.
 fn on_main(body : () -> Unit raise) -> Bool raise {
-  let done : Ref[Bool] = { val: false }
-  let failed : Ref[String] = { val: "" }
+  let done : Ref[Bool] = { val: false, }
+  let failed : Ref[String] = { val: "", }
   @JniRuntime.dispatch_main(fn() {
     body() catch {
       e => failed.val = e.to_string()
@@ -97,11 +99,15 @@ fn on_main(body : () -> Unit raise) -> Bool raise {
 ///|
 /// A MoonBit action listener for the snackbar.
 priv struct Undo {
-  clicks : Ref[Int]
+  clicks : Ref[Int32]
 }
 
 ///|
-impl @AndroidView.View_OnClickListenerImpl for Undo with on_click(self, _host, _view) {
+impl @AndroidView.View_OnClickListenerImpl for Undo with fn on_click(
+  self,
+  _host,
+  _view,
+) {
   self.clicks.val = self.clicks.val + 1
 }
 
@@ -118,17 +124,24 @@ test "Snackbar shows over the host and runs a MoonBit action" {
     }
     Some(a) => a
   }
-  let undo = Undo::{ clicks: { val: 0 } }
-  let bar : Ref[@ComGoogleAndroidMaterialSnackbar.Snackbar?] = { val: None }
-  let queued : Ref[Bool] = { val: false }
+  let undo = Undo::{ clicks: { val: 0, }, }
+  let bar : Ref[@ComGoogleAndroidMaterialSnackbar.Snackbar?] = { val: None, }
+  let queued : Ref[Bool] = { val: false, }
   let ok = on_main(fn() raise {
     let content = match activity.find_view_by_id(0x01020002) {
       Some(v) => v
       None => raise @JniRuntime.JniError::Missing
     }
     // LENGTH_INDEFINITE: stays until dismissed.
-    let snack = @ComGoogleAndroidMaterialSnackbar.Snackbar::make(content, "Saved", -2)
-    ignore(snack.set_action("Undo", Some(@AndroidView.View_OnClickListener::from_impl(undo))))
+    let snack = @ComGoogleAndroidMaterialSnackbar.Snackbar::make(
+      content, "Saved", -2,
+    )
+    ignore(
+      snack.set_action(
+        "Undo",
+        Some(@AndroidView.View_OnClickListener::from_impl(undo)),
+      ),
+    )
     snack.show()
     queued.val = snack.is_shown_or_queued()
     bar.val = Some(snack)
@@ -136,7 +149,7 @@ test "Snackbar shows over the host and runs a MoonBit action" {
   assert_true(ok)
   assert_true(queued.val)
   let snack = bar.val.unwrap()
-  let shown : Ref[Bool] = { val: false }
+  let shown : Ref[Bool] = { val: false, }
   let mut spins = 0
   while !shown.val && spins < 100 {
     ignore(on_main(fn() { shown.val = snack.is_shown() }))
@@ -159,7 +172,7 @@ test "Snackbar shows over the host and runs a MoonBit action" {
   })
   assert_true(ok2)
   assert_eq(undo.clicks.val, 1)
-  let gone : Ref[Bool] = { val: false }
+  let gone : Ref[Bool] = { val: false, }
   spins = 0
   while !gone.val && spins < 100 {
     ignore(on_main(fn() { gone.val = !snack.is_shown_or_queued() }))

@@ -99,7 +99,7 @@ pub fn View::on_touch(
 /// `cancel()` clears the listener (`set_on_key_listener(null)`).
 pub fn View::on_key(
   self : View,
-  handler : (View, Int, KeyEvent) -> Bool,
+  handler : (View, Int32, KeyEvent) -> Bool,
 ) -> @JniRuntime.Subscription {
   let weak = @JniRuntime.WeakRef::new(self)
   try {

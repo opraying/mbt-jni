@@ -41,7 +41,9 @@ test "add_code and add_native emit arbitrary RuntimeVisibleAnnotations" {
     code,
     1,
     2,
-    annotations=["Landroid/webkit/JavascriptInterface;", "Ljava/lang/Deprecated;"],
+    annotations=[
+      "Landroid/webkit/JavascriptInterface;", "Ljava/lang/Deprecated;",
+    ],
   )
   builder.add_native(
     ACC_PUBLIC | ACC_STATIC | ACC_NATIVE,
@@ -53,7 +55,9 @@ test "add_code and add_native emit arbitrary RuntimeVisibleAnnotations" {
   assert_true(bytes.find(b"RuntimeVisibleAnnotations") is Some(_))
   assert_true(bytes.find(b"Landroid/webkit/JavascriptInterface;") is Some(_))
   assert_true(bytes.find(b"Ljava/lang/Deprecated;") is Some(_))
-  assert_true(bytes.find(b"Ldalvik/annotation/optimization/FastNative;") is Some(_))
+  assert_true(
+    bytes.find(b"Ldalvik/annotation/optimization/FastNative;") is Some(_),
+  )
   assert_true(ClassFile::parse(bytes) is Ok(_))
 }
 

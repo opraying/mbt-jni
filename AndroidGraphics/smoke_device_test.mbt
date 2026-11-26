@@ -39,11 +39,7 @@ test "Bitmap encoded bytes decode round trip" {
   defer src.recycle()
   let baos = @JavaIo.ByteArrayOutputStream::new()
   assert_true(
-    src.compress(
-      @AndroidGraphics.Bitmap_CompressFormat::get_png(),
-      100,
-      baos,
-    ),
+    src.compress(@AndroidGraphics.Bitmap_CompressFormat::get_png(), 100, baos),
   )
   let png_bytes = baos.to_byte_array().to_bytes()
   match @AndroidGraphics.Bitmap::from_encoded_bytes(png_bytes) {
@@ -84,15 +80,7 @@ test "Canvas execute_batch renders commands in single JNI call" {
   batch.clip_round_rect(0.0, 0.0, 8.0, 8.0, 1.0, 1.0)
   batch.draw_text("A", 1.0, 6.0, 6.0, 0xFFFFFFFF)
   assert_true(
-    batch.draw_bitmap_rgba(
-      b"\x11\x22\x33\xff",
-      1,
-      1,
-      7.0,
-      0.0,
-      8.0,
-      1.0,
-    ),
+    batch.draw_bitmap_rgba(b"\x11\x22\x33\xff", 1, 1, 7.0, 0.0, 8.0, 1.0),
   )
   batch.restore()
 
@@ -121,7 +109,10 @@ test "Canvas execute_batch renders commands in single JNI call" {
       return
     }
   }
-  assert_eq(canvas.execute_batch_buffer(direct, length=batch.byte_length()), batch.op_count())
+  assert_eq(
+    canvas.execute_batch_buffer(direct, length=batch.byte_length()),
+    batch.op_count(),
+  )
 }
 
 ///|

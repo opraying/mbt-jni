@@ -13,7 +13,7 @@ fn text_of(s : @JavaLang.CharSequence?) -> String {
 }
 
 ///|
-impl @AndroidText.TextWatcherImpl for Recorder with before_text_changed(
+impl @AndroidText.TextWatcherImpl for Recorder with fn before_text_changed(
   self,
   _host,
   s,
@@ -25,7 +25,7 @@ impl @AndroidText.TextWatcherImpl for Recorder with before_text_changed(
 }
 
 ///|
-impl @AndroidText.TextWatcherImpl for Recorder with on_text_changed(
+impl @AndroidText.TextWatcherImpl for Recorder with fn on_text_changed(
   self,
   _host,
   s,
@@ -37,7 +37,7 @@ impl @AndroidText.TextWatcherImpl for Recorder with on_text_changed(
 }
 
 ///|
-impl @AndroidText.TextWatcherImpl for Recorder with after_text_changed(
+impl @AndroidText.TextWatcherImpl for Recorder with fn after_text_changed(
   self,
   _host,
   s,
@@ -55,12 +55,14 @@ test "MoonBit TextWatcher receives Java interface calls" {
   if !@JniHarness.on_device() {
     return
   }
-  let rec = Recorder::{ calls: [] }
+  let rec = Recorder::{ calls: [], }
   let watcher = @AndroidText.TextWatcher::from_impl(rec)
   // Java dispatches through the interface: TextWatcher.onTextChanged -> stub.
   watcher.before_text_changed("abc", 0, 1, 2)
   watcher.on_text_changed("abd", 2, 1, 1)
-  watcher.after_text_changed(@AndroidText.SpannableStringBuilder::new_char_sequence("abd"))
+  watcher.after_text_changed(
+    @AndroidText.SpannableStringBuilder::new_char_sequence("abd"),
+  )
   assert_eq(rec.calls, ["before abc 0 1 2", "on abd 2 1 1", "after abd"])
 }
 
@@ -70,7 +72,7 @@ test "Editable notifies a MoonBit TextWatcher" {
   if !@JniHarness.on_device() {
     return
   }
-  let rec = Recorder::{ calls: [] }
+  let rec = Recorder::{ calls: [], }
   let text = @AndroidText.SpannableStringBuilder::new_char_sequence("ab")
   text.set_span(@AndroidText.TextWatcher::from_impl(rec), 0, 2, 18)
   ignore(text.append("c"))
@@ -79,7 +81,7 @@ test "Editable notifies a MoonBit TextWatcher" {
 
 ///|
 fn drop_watcher() -> Unit raise {
-  ignore(@AndroidText.TextWatcher::from_impl(Recorder::{ calls: [] }))
+  ignore(@AndroidText.TextWatcher::from_impl(Recorder::{ calls: [], }))
 }
 
 ///|
@@ -113,14 +115,12 @@ test "collected MoonBit TextWatchers release their handlers" {
     msg="handlers \{handlers} (base \{base_handlers}), globals \{globals} (base \{base_globals})",
   )
 }
+
 ///|
 /// `new mbt.sub.android.text.TextWatcher()`: the constructor Java code uses,
 /// which takes its MoonBit side from the registered factory.
 let m_watcher_java_new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
-  b"mbt/sub/android/text/TextWatcher",
-  b"<init>",
-  b"()V",
-  false,
+  b"mbt/sub/android/text/TextWatcher", b"<init>", b"()V", false,
 )
 
 ///|
@@ -140,7 +140,7 @@ fn poke_java_made(text : String) -> Unit raise {
 }
 
 ///|
-fn settle_handlers(limit : Int) -> Int {
+fn settle_handlers(limit : Int32) -> Int32 {
   let mut spins = 0
   while spins < 40 {
     @JniHarness.java_gc()
@@ -160,7 +160,7 @@ test "one MoonBit factory per stub: a second register raises, replace swaps" {
     return
   }
   let made : Array[String] = []
-  let rec = Recorder::{ calls: [] }
+  let rec = Recorder::{ calls: [], }
   @JniHarness.java_gc()
   let base = settle_handlers(@JniRuntime.handler_count())
   @AndroidText.TextWatcher::register_impl_factory(_ => {
@@ -179,7 +179,8 @@ test "one MoonBit factory per stub: a second register raises, replace swaps" {
     _ => "no error"
   }
   assert_true(
-    text.contains("IllegalStateException") && text.contains("already registered"),
+    text.contains("IllegalStateException") &&
+    text.contains("already registered"),
     msg=text,
   )
   // The rejected factory's handle is released; the first one stays.
@@ -204,9 +205,11 @@ test "replacing a factory from inside it defers the release to the running call"
     return
   }
   let made : Array[String] = []
-  let rec = Recorder::{ calls: [] }
+  let rec = Recorder::{ calls: [], }
   // The previous test (same process) may have left a factory registered.
-  @AndroidText.TextWatcher::replace_impl_factory(_ => (rec : &@AndroidText.TextWatcherImpl))
+  @AndroidText.TextWatcher::replace_impl_factory(_ => {
+    (rec : &@AndroidText.TextWatcherImpl)
+  })
   let base = settle_handlers(@JniRuntime.handler_count())
   @AndroidText.TextWatcher::replace_impl_factory(_ => {
     made.push("outer")
@@ -223,7 +226,9 @@ test "replacing a factory from inside it defers the release to the running call"
   }
   // The first instance ran the outer factory; the other 199 the inner one.
   assert_eq(made.length(), 201)
-  assert_eq([made[0], made[1], made[2]], ["outer", "outer-after-replace", "inner"])
+  assert_eq([made[0], made[1], made[2]], [
+    "outer", "outer-after-replace", "inner",
+  ])
   assert_eq(rec.calls.length(), 200)
   let left = settle_handlers(base)
   assert_eq(left, base)

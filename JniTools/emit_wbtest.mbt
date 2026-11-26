@@ -8,13 +8,19 @@ test "setText stays void" {
     is_static: false,
     checked_throws: [],
   }).unwrap()
-  assert_true(src.contains("pub fn TextView::set_text(self : TextView, arg0 : @JniRuntime.JObject) -> Unit {"))
+  assert_true(
+    src.contains(
+      "pub fn TextView::set_text(self : TextView, arg0 : @JniRuntime.JObject) -> Unit {",
+    ),
+  )
   assert_true(src.contains("let m_text_view_set_text : @JniRuntime.MemberCell"))
-  assert_true(src.contains("m_text_view_set_text.invoke_void_obj(self.0, arg0)"))
-  assert_true(!(src.contains("borrow_args")))
-  assert_true(!(src.contains("release_args")))
-  assert_true(!(src.contains("raise")))
-  assert_true(!(src.contains("JniEnv")))
+  assert_true(
+    src.contains("m_text_view_set_text.invoke_void_obj(self.0, arg0)"),
+  )
+  assert_true(!src.contains("borrow_args"))
+  assert_true(!src.contains("release_args"))
+  assert_true(!src.contains("raise"))
+  assert_true(!src.contains("JniEnv"))
 }
 
 ///|
@@ -27,9 +33,13 @@ test "constructor is optional and static keeps the java type" {
     is_static: false,
     checked_throws: [],
   }).unwrap()
-  assert_true(ctor.contains("pub fn TextView::new(arg0 : @JniRuntime.JObject) -> TextView? {"))
+  assert_true(
+    ctor.contains(
+      "pub fn TextView::new(arg0 : @JniRuntime.JObject) -> TextView? {",
+    ),
+  )
   assert_true(ctor.contains("let made = m_text_view_new.invoke_new_obj(arg0)"))
-  assert_true(!(ctor.contains("release_args")))
+  assert_true(!ctor.contains("release_args"))
   assert_true(ctor.contains("Some(TextView(obj))"))
   let stat = emit_method({
     owner: "java/lang/System",
@@ -40,10 +50,10 @@ test "constructor is optional and static keeps the java type" {
     checked_throws: [],
   }).unwrap()
   assert_true(stat.contains("pub fn System::nano_time() -> Int64 {"))
-  assert_true(!(stat.contains("Args::make")))
+  assert_true(!stat.contains("Args::make"))
   assert_true(stat.contains("m_system_nano_time.invoke_static_i64_0()"))
-  assert_true(!(stat.contains("borrow_args")))
-  assert_true(!(stat.contains("raise")))
+  assert_true(!stat.contains("borrow_args"))
+  assert_true(!stat.contains("raise"))
 
   let multi = emit_method({
     owner: "android/view/View",

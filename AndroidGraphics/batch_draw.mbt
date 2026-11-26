@@ -2,78 +2,78 @@
 /// - **Overlay**: builder-values
 
 ///|
-pub const DRAW_OP_SAVE : Int = 1
+pub const DRAW_OP_SAVE : Int32 = 1
 
 ///|
-pub const DRAW_OP_RESTORE : Int = 2
+pub const DRAW_OP_RESTORE : Int32 = 2
 
 ///|
-pub const DRAW_OP_TRANSLATE : Int = 3
+pub const DRAW_OP_TRANSLATE : Int32 = 3
 
 ///|
-pub const DRAW_OP_SCALE : Int = 4
+pub const DRAW_OP_SCALE : Int32 = 4
 
 ///|
-pub const DRAW_OP_ROTATE : Int = 5
+pub const DRAW_OP_ROTATE : Int32 = 5
 
 ///|
-pub const DRAW_OP_CLIP_RECT : Int = 6
+pub const DRAW_OP_CLIP_RECT : Int32 = 6
 
 ///|
-pub const DRAW_OP_CLIP_ROUND_RECT : Int = 7
+pub const DRAW_OP_CLIP_ROUND_RECT : Int32 = 7
 
 ///|
-pub const DRAW_OP_FILL_RECT : Int = 16
+pub const DRAW_OP_FILL_RECT : Int32 = 16
 
 ///|
-pub const DRAW_OP_STROKE_RECT : Int = 17
+pub const DRAW_OP_STROKE_RECT : Int32 = 17
 
 ///|
-pub const DRAW_OP_FILL_ROUND_RECT : Int = 18
+pub const DRAW_OP_FILL_ROUND_RECT : Int32 = 18
 
 ///|
-pub const DRAW_OP_STROKE_ROUND_RECT : Int = 19
+pub const DRAW_OP_STROKE_ROUND_RECT : Int32 = 19
 
 ///|
-pub const DRAW_OP_DRAW_LINE : Int = 20
+pub const DRAW_OP_DRAW_LINE : Int32 = 20
 
 ///|
-pub const DRAW_OP_DRAW_CIRCLE : Int = 21
+pub const DRAW_OP_DRAW_CIRCLE : Int32 = 21
 
 ///|
-pub const DRAW_OP_DRAW_TEXT : Int = 32
+pub const DRAW_OP_DRAW_TEXT : Int32 = 32
 
 ///|
-pub const DRAW_OP_DRAW_BITMAP_RGBA : Int = 33
+pub const DRAW_OP_DRAW_BITMAP_RGBA : Int32 = 33
 
 ///|
-pub const FONT_FLAG_REGULAR : Int = 0
+pub const FONT_FLAG_REGULAR : Int32 = 0
 
 ///|
-pub const FONT_FLAG_BOLD : Int = 1
+pub const FONT_FLAG_BOLD : Int32 = 1
 
 ///|
-pub const FONT_FLAG_ITALIC : Int = 2
+pub const FONT_FLAG_ITALIC : Int32 = 2
 
 ///|
-pub const FONT_FAMILY_SANS : Int = 0
+pub const FONT_FAMILY_SANS : Int32 = 0
 
 ///|
-pub const FONT_FAMILY_SERIF : Int = 4
+pub const FONT_FAMILY_SERIF : Int32 = 4
 
 ///|
-pub const FONT_FAMILY_MONO : Int = 8
+pub const FONT_FAMILY_MONO : Int32 = 8
 
 ///|
-pub const TEXT_METRICS_STRIDE_BYTES : Int = 36
+pub const TEXT_METRICS_STRIDE_BYTES : Int32 = 36
 
 ///|
-fn push_u8(buf : Array[Byte], v : Int) -> Unit {
+fn push_u8(buf : Array[Byte], v : Int32) -> Unit {
   buf.push((v & 0xFF).to_byte())
 }
 
 ///|
-fn push_i32_le(buf : Array[Byte], v : Int) -> Unit {
+fn push_i32_le(buf : Array[Byte], v : Int32) -> Unit {
   let u = v.reinterpret_as_uint()
   buf.push((u & 0xFFU).to_byte())
   buf.push(((u >> 8) & 0xFFU).to_byte())
@@ -124,7 +124,7 @@ fn push_utf8_len_prefixed(buf : Array[Byte], s : String) -> Unit {
 }
 
 ///|
-fn read_i32_le(bytes : Bytes, offset : Int) -> Int {
+fn read_i32_le(bytes : Bytes, offset : Int32) -> Int32 {
   let b0 = bytes[offset].to_int().reinterpret_as_uint()
   let b1 = bytes[offset + 1].to_int().reinterpret_as_uint() << 8
   let b2 = bytes[offset + 2].to_int().reinterpret_as_uint() << 16
@@ -133,7 +133,7 @@ fn read_i32_le(bytes : Bytes, offset : Int) -> Int {
 }
 
 ///|
-fn read_f32_le(bytes : Bytes, offset : Int) -> Float {
+fn read_f32_le(bytes : Bytes, offset : Int32) -> Float {
   let b0 = bytes[offset].to_int().reinterpret_as_uint()
   let b1 = bytes[offset + 1].to_int().reinterpret_as_uint() << 8
   let b2 = bytes[offset + 2].to_int().reinterpret_as_uint() << 16
@@ -145,14 +145,14 @@ fn read_f32_le(bytes : Bytes, offset : Int) -> Float {
 /// Little-endian binary command buffer for single-JNI-crossing Canvas drawing.
 pub struct DrawBatch {
   priv buf : Array[Byte]
-  priv mut ops : Int
+  priv mut ops : Int32
 }
 
 ///|
 /// Creates an empty `DrawBatch` command encoder.
-pub fn DrawBatch::new(initial_capacity? : Int = 256) -> DrawBatch {
+pub fn DrawBatch::new(initial_capacity~ : Int32 = 256) -> DrawBatch {
   let cap = if initial_capacity > 0 { initial_capacity } else { 64 }
-  { buf: Array(capacity=cap), ops: 0 }
+  { buf: Array(capacity=cap), ops: 0, }
 }
 
 ///|
@@ -164,13 +164,13 @@ pub fn DrawBatch::clear(self : DrawBatch) -> Unit {
 
 ///|
 /// Current encoded byte length.
-pub fn DrawBatch::byte_length(self : DrawBatch) -> Int {
+pub fn DrawBatch::byte_length(self : DrawBatch) -> Int32 {
   self.buf.length()
 }
 
 ///|
 /// Number of draw/state commands encoded since construction or `clear()`.
-pub fn DrawBatch::op_count(self : DrawBatch) -> Int {
+pub fn DrawBatch::op_count(self : DrawBatch) -> Int32 {
   self.ops
 }
 
@@ -186,7 +186,7 @@ pub fn DrawBatch::to_bytes(self : DrawBatch) -> Bytes {
 pub fn DrawBatch::write_to_direct_buffer(
   self : DrawBatch,
   dst : @JniRuntime.DirectBuffer,
-) -> Int {
+) -> Int32 {
   let n = self.buf.length()
   if n == 0 {
     return 0
@@ -234,8 +234,8 @@ pub fn DrawBatch::scale(self : DrawBatch, sx : Float, sy : Float) -> Unit {
 pub fn DrawBatch::rotate(
   self : DrawBatch,
   degrees : Float,
-  px? : Float = 0.0,
-  py? : Float = 0.0,
+  px~ : Float = 0.0,
+  py~ : Float = 0.0,
 ) -> Unit {
   push_u8(self.buf, DRAW_OP_ROTATE)
   push_f32_le(self.buf, degrees)
@@ -287,7 +287,7 @@ pub fn DrawBatch::fill_rect(
   top : Float,
   right : Float,
   bottom : Float,
-  argb : Int,
+  argb : Int32,
 ) -> Unit {
   push_u8(self.buf, DRAW_OP_FILL_RECT)
   push_f32_le(self.buf, left)
@@ -306,7 +306,7 @@ pub fn DrawBatch::stroke_rect(
   right : Float,
   bottom : Float,
   stroke_width : Float,
-  argb : Int,
+  argb : Int32,
 ) -> Unit {
   push_u8(self.buf, DRAW_OP_STROKE_RECT)
   push_f32_le(self.buf, left)
@@ -327,7 +327,7 @@ pub fn DrawBatch::fill_round_rect(
   bottom : Float,
   rx : Float,
   ry : Float,
-  argb : Int,
+  argb : Int32,
 ) -> Unit {
   push_u8(self.buf, DRAW_OP_FILL_ROUND_RECT)
   push_f32_le(self.buf, left)
@@ -350,7 +350,7 @@ pub fn DrawBatch::stroke_round_rect(
   rx : Float,
   ry : Float,
   stroke_width : Float,
-  argb : Int,
+  argb : Int32,
 ) -> Unit {
   push_u8(self.buf, DRAW_OP_STROKE_ROUND_RECT)
   push_f32_le(self.buf, left)
@@ -372,7 +372,7 @@ pub fn DrawBatch::draw_line(
   x1 : Float,
   y1 : Float,
   stroke_width : Float,
-  argb : Int,
+  argb : Int32,
 ) -> Unit {
   push_u8(self.buf, DRAW_OP_DRAW_LINE)
   push_f32_le(self.buf, x0)
@@ -390,9 +390,9 @@ pub fn DrawBatch::draw_circle(
   cx : Float,
   cy : Float,
   radius : Float,
-  argb : Int,
-  stroke_width? : Float = 0.0,
-  stroke? : Bool = false,
+  argb : Int32,
+  stroke_width~ : Float = 0.0,
+  stroke~ : Bool = false,
 ) -> Unit {
   push_u8(self.buf, DRAW_OP_DRAW_CIRCLE)
   push_f32_le(self.buf, cx)
@@ -411,8 +411,8 @@ pub fn DrawBatch::draw_text(
   x : Float,
   y : Float,
   text_size : Float,
-  argb : Int,
-  font_flags? : Int = 0,
+  argb : Int32,
+  font_flags~ : Int32 = 0,
 ) -> Unit {
   push_u8(self.buf, DRAW_OP_DRAW_TEXT)
   push_f32_le(self.buf, x)
@@ -430,13 +430,13 @@ pub fn DrawBatch::draw_text(
 pub fn DrawBatch::draw_bitmap_rgba(
   self : DrawBatch,
   rgba : Bytes,
-  img_width : Int,
-  img_height : Int,
+  img_width : Int32,
+  img_height : Int32,
   dst_left : Float,
   dst_top : Float,
   dst_right : Float,
   dst_bottom : Float,
-  alpha? : Int = 255,
+  alpha~ : Int32 = 255,
 ) -> Bool {
   let expected = match rgba_expected_byte_len(img_width, img_height) {
     Some(n) => n
@@ -470,17 +470,13 @@ pub fn DrawBatch::draw_bitmap_rgba(
 
 ///|
 let m_canvas_bridge_execute_buffer : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
-  b"mbt/runtime/MbtCanvasBridge",
-  b"executeBuffer",
-  b"(Landroid/graphics/Canvas;Ljava/nio/ByteBuffer;I)I",
+  b"mbt/runtime/MbtCanvasBridge", b"executeBuffer", b"(Landroid/graphics/Canvas;Ljava/nio/ByteBuffer;I)I",
   true,
 )
 
 ///|
 let m_canvas_bridge_measure_text_batch_into : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
-  b"mbt/runtime/MbtCanvasBridge",
-  b"measureTextBatchInto",
-  b"(Ljava/nio/ByteBuffer;ILjava/nio/ByteBuffer;)I",
+  b"mbt/runtime/MbtCanvasBridge", b"measureTextBatchInto", b"(Ljava/nio/ByteBuffer;ILjava/nio/ByteBuffer;)I",
   true,
 )
 
@@ -490,16 +486,16 @@ priv struct ScratchDirectBuf {
 }
 
 ///|
-let draw_scratch_buf : ScratchDirectBuf = { buf: None }
+let draw_scratch_buf : ScratchDirectBuf = { buf: None, }
 
 ///|
-let text_req_scratch_buf : ScratchDirectBuf = { buf: None }
+let text_req_scratch_buf : ScratchDirectBuf = { buf: None, }
 
 ///|
-let text_out_scratch_buf : ScratchDirectBuf = { buf: None }
+let text_out_scratch_buf : ScratchDirectBuf = { buf: None, }
 
 ///|
-fn next_scratch_capacity(needed : Int) -> Int {
+fn next_scratch_capacity(needed : Int32) -> Int32 {
   let mut cap = 4096
   while cap < needed && cap < 0x4000_0000 {
     cap = cap * 2
@@ -514,7 +510,7 @@ fn next_scratch_capacity(needed : Int) -> Int {
 ///|
 fn ensure_scratch_buffer(
   slot : ScratchDirectBuf,
-  needed : Int,
+  needed : Int32,
 ) -> @JniRuntime.DirectBuffer raise @JniRuntime.JniError {
   let min_need = if needed > 0 { needed } else { 1 }
   match slot.buf {
@@ -543,8 +539,8 @@ fn ensure_scratch_buffer(
 pub fn Canvas::execute_batch_buffer(
   self : Canvas,
   buffer : @JniRuntime.DirectBuffer,
-  length? : Int,
-) -> Int raise @JniRuntime.JniError {
+  length? : Int32,
+) -> Int32 raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
   }
@@ -583,7 +579,7 @@ pub fn Canvas::execute_batch_buffer(
 pub fn Canvas::execute_batch_bytes(
   self : Canvas,
   commands : Bytes,
-) -> Int raise @JniRuntime.JniError {
+) -> Int32 raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
   }
@@ -604,7 +600,7 @@ pub fn Canvas::execute_batch_bytes(
 pub fn Canvas::execute_batch(
   self : Canvas,
   batch : DrawBatch,
-) -> Int raise @JniRuntime.JniError {
+) -> Int32 raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
   }
@@ -621,12 +617,12 @@ pub(all) struct TextMeasureRequest {
   text : String
   text_size : Float
   max_width : Float
-  font_flags : Int
+  font_flags : Int32
   include_pad : Bool
 }
 
 ///|
-pub impl Eq for TextMeasureRequest with equal(self, other) {
+pub impl Eq for TextMeasureRequest with fn equal(self, other) {
   self.text == other.text &&
   self.text_size == other.text_size &&
   self.max_width == other.max_width &&
@@ -638,7 +634,7 @@ pub impl Eq for TextMeasureRequest with equal(self, other) {
 pub extend TextMeasureRequest with Eq::{equal, not_equal}
 
 ///|
-pub impl Show for TextMeasureRequest with output(self, logger) {
+pub impl Show for TextMeasureRequest with fn output(self, logger) {
   logger.write_string(
     "TextMeasureRequest(text=\{self.text}, size=\{self.text_size}, max_width=\{self.max_width}, flags=\{self.font_flags}, pad=\{self.include_pad})",
   )
@@ -654,11 +650,11 @@ pub extend TextMeasureRequest with Show::{output, to_string}
 pub fn TextMeasureRequest::new(
   text : String,
   text_size : Float,
-  max_width? : Float = 0.0,
-  bold? : Bool = false,
-  italic? : Bool = false,
-  family? : Int = 0,
-  include_pad? : Bool = false,
+  max_width~ : Float = 0.0,
+  bold~ : Bool = false,
+  italic~ : Bool = false,
+  family~ : Int32 = 0,
+  include_pad~ : Bool = false,
 ) -> TextMeasureRequest {
   let mut flags = family & 0x0C
   if bold {
@@ -667,7 +663,7 @@ pub fn TextMeasureRequest::new(
   if italic {
     flags = flags | FONT_FLAG_ITALIC
   }
-  { text, text_size, max_width, font_flags: flags, include_pad }
+  { text, text_size, max_width, font_flags: flags, include_pad, }
 }
 
 ///|
@@ -681,11 +677,11 @@ pub(all) struct TextMetrics {
   top : Float
   bottom : Float
   baseline : Float
-  line_count : Int
+  line_count : Int32
 }
 
 ///|
-pub impl Eq for TextMetrics with equal(self, other) {
+pub impl Eq for TextMetrics with fn equal(self, other) {
   self.width == other.width &&
   self.height == other.height &&
   self.ascent == other.ascent &&
@@ -701,7 +697,7 @@ pub impl Eq for TextMetrics with equal(self, other) {
 pub extend TextMetrics with Eq::{equal, not_equal}
 
 ///|
-pub impl Show for TextMetrics with output(self, logger) {
+pub impl Show for TextMetrics with fn output(self, logger) {
   logger.write_string(
     "TextMetrics(width=\{self.width}, height=\{self.height}, ascent=\{self.ascent}, descent=\{self.descent}, lines=\{self.line_count})",
   )
@@ -733,7 +729,7 @@ pub fn encode_text_measure_batch(
 /// Returns `None` if `count < 0` or `bytes.length() < count * 36`.
 pub fn decode_text_metrics_batch(
   bytes : Bytes,
-  count : Int,
+  count : Int32,
 ) -> Array[TextMetrics]? {
   if count < 0 {
     return None
@@ -767,9 +763,9 @@ pub fn decode_text_metrics_batch(
 /// Raises `@JniRuntime.JniError::unavailable()` on non-Android hosts without a JVM.
 pub fn measure_text_batch_direct(
   req_buf : @JniRuntime.DirectBuffer,
-  req_len : Int,
+  req_len : Int32,
   out_buf : @JniRuntime.DirectBuffer,
-) -> Int raise @JniRuntime.JniError {
+) -> Int32 raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
   }

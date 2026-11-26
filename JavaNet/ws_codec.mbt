@@ -7,14 +7,15 @@
 pub(all) enum WsFrame {
   Text(String)
   Binary(Bytes)
-  Close(Int, String)
+  Close(Int32, String)
 }
 
 ///|
-pub impl Show for WsFrame with output(self, logger) {
+pub impl Show for WsFrame with fn output(self, logger) {
   match self {
     Text(s) => logger.write_string("Text(" + s + ")")
-    Binary(b) => logger.write_string("Binary(" + b.length().to_string() + " bytes)")
+    Binary(b) =>
+      logger.write_string("Binary(" + b.length().to_string() + " bytes)")
     Close(code, reason) =>
       logger.write_string("Close(" + code.to_string() + ", " + reason + ")")
   }
@@ -51,7 +52,7 @@ priv struct WsRawFrame {
 priv struct WsUrl {
   is_tls : Bool
   host : String
-  port : Int
+  port : Int32
   target : String
 }
 
@@ -60,7 +61,7 @@ priv enum WsFeedEvent {
   Msg(WsFrame)
   CtrlPing(Bytes)
   CtrlPong
-  CtrlClose(Int, String)
+  CtrlClose(Int32, String)
 }
 
 ///|
@@ -71,7 +72,7 @@ priv struct WsAssembler {
 
 ///|
 fn WsAssembler::new() -> WsAssembler {
-  { frag_opcode: None, frag_chunks: [] }
+  { frag_opcode: None, frag_chunks: [], }
 }
 
 ///|
@@ -87,7 +88,7 @@ fn ws_opcode_byte(op : WsOpcode) -> Byte {
 }
 
 ///|
-fn ws_parse_opcode(b : Int) -> WsOpcode? {
+fn ws_parse_opcode(b : Int32) -> WsOpcode? {
   match b {
     0x0 => Some(Cont)
     0x1 => Some(Text)
@@ -108,7 +109,7 @@ fn ws_is_control(op : WsOpcode) -> Bool {
 }
 
 ///|
-fn ws_utf8_encode_into(buf : Array[Byte], cp : Int) -> Unit {
+fn ws_utf8_encode_into(buf : Array[Byte], cp : Int32) -> Unit {
   if cp < 0x80 {
     buf.push(cp.to_byte())
   } else if cp < 0x800 {
@@ -127,7 +128,7 @@ fn ws_utf8_encode_into(buf : Array[Byte], cp : Int) -> Unit {
 }
 
 ///|
-fn ws_utf8_cp_len(cp : Int) -> Int {
+fn ws_utf8_cp_len(cp : Int32) -> Int32 {
   if cp < 0x80 {
     1
   } else if cp < 0x800 {
@@ -149,7 +150,7 @@ fn ws_utf8_encode(text : String) -> Bytes {
 }
 
 ///|
-fn ws_utf8_encode_clamped(text : String, max_bytes : Int) -> Bytes {
+fn ws_utf8_encode_clamped(text : String, max_bytes : Int32) -> Bytes {
   let buf : Array[Byte] = []
   for c in text {
     let cp = c.to_int()
@@ -170,7 +171,7 @@ fn ws_utf8_decode(bytes : BytesView) -> String? {
   while i < n {
     let b0 = bytes[i].to_int()
     if b0 < 0x80 {
-      buf.write_char(Int::unsafe_to_char(b0))
+      buf.write_char(Int32::unsafe_to_char(b0))
       i = i + 1
     } else if b0 >= 0xC2 && b0 <= 0xDF {
       if i + 1 >= n {
@@ -181,7 +182,7 @@ fn ws_utf8_decode(bytes : BytesView) -> String? {
         return None
       }
       let cp = ((b0 & 0x1F) << 6) | (b1 & 0x3F)
-      buf.write_char(Int::unsafe_to_char(cp))
+      buf.write_char(Int32::unsafe_to_char(cp))
       i = i + 2
     } else if b0 >= 0xE0 && b0 <= 0xEF {
       if i + 2 >= n {
@@ -199,7 +200,7 @@ fn ws_utf8_decode(bytes : BytesView) -> String? {
         return None
       }
       let cp = ((b0 & 0x0F) << 12) | ((b1 & 0x3F) << 6) | (b2 & 0x3F)
-      buf.write_char(Int::unsafe_to_char(cp))
+      buf.write_char(Int32::unsafe_to_char(cp))
       i = i + 3
     } else if b0 >= 0xF0 && b0 <= 0xF4 {
       if i + 3 >= n {
@@ -221,7 +222,7 @@ fn ws_utf8_decode(bytes : BytesView) -> String? {
         ((b1 & 0x3F) << 12) |
         ((b2 & 0x3F) << 6) |
         (b3 & 0x3F)
-      buf.write_char(Int::unsafe_to_char(cp))
+      buf.write_char(Int32::unsafe_to_char(cp))
       i = i + 4
     } else {
       return None
@@ -231,7 +232,7 @@ fn ws_utf8_decode(bytes : BytesView) -> String? {
 }
 
 ///|
-fn ws_rotl32(x : UInt, n : Int) -> UInt {
+fn ws_rotl32(x : UInt32, n : Int32) -> UInt32 {
   (x << n) | (x >> (32 - n))
 }
 
@@ -252,12 +253,12 @@ fn ws_sha1(data : Bytes) -> Bytes {
     let shift = (7 - i) * 8
     padded[total_len - 8 + i] = ((bit_len >> shift) & 0xFFUL).to_byte()
   }
-  let mut h0 : UInt = 0x67452301U
-  let mut h1 : UInt = 0xEFCDAB89U
-  let mut h2 : UInt = 0x98BADCFEU
-  let mut h3 : UInt = 0x10325476U
-  let mut h4 : UInt = 0xC3D2E1F0U
-  let w : FixedArray[UInt] = FixedArray::make(80, 0U)
+  let mut h0 : UInt32 = 0x67452301U
+  let mut h1 : UInt32 = 0xEFCDAB89U
+  let mut h2 : UInt32 = 0x98BADCFEU
+  let mut h3 : UInt32 = 0x10325476U
+  let mut h4 : UInt32 = 0xC3D2E1F0U
+  let w : FixedArray[UInt32] = FixedArray::make(80, 0U)
   let mut off = 0
   while off < total_len {
     for t in 0..<16 {
@@ -326,17 +327,23 @@ fn ws_base64_encode(data : Bytes) -> String {
     let b1 = if has1 { data[i + 1].to_int() } else { 0 }
     let b2 = if has2 { data[i + 2].to_int() } else { 0 }
     let triple = (b0 << 16) | (b1 << 8) | b2
-    buf.write_char(ws_b64_alpha[(triple >> 18) & 0x3F].to_int() |> Int::unsafe_to_char())
-    buf.write_char(ws_b64_alpha[(triple >> 12) & 0x3F].to_int() |> Int::unsafe_to_char())
+    buf.write_char(
+      ws_b64_alpha[(triple >> 18) & 0x3F].to_int() |> Int32::unsafe_to_char(),
+    )
+    buf.write_char(
+      ws_b64_alpha[(triple >> 12) & 0x3F].to_int() |> Int32::unsafe_to_char(),
+    )
     if has1 {
       buf.write_char(
-        ws_b64_alpha[(triple >> 6) & 0x3F].to_int() |> Int::unsafe_to_char(),
+        ws_b64_alpha[(triple >> 6) & 0x3F].to_int() |> Int32::unsafe_to_char(),
       )
     } else {
       buf.write_char('=')
     }
     if has2 {
-      buf.write_char(ws_b64_alpha[triple & 0x3F].to_int() |> Int::unsafe_to_char())
+      buf.write_char(
+        ws_b64_alpha[triple & 0x3F].to_int() |> Int32::unsafe_to_char(),
+      )
     } else {
       buf.write_char('=')
     }
@@ -371,17 +378,21 @@ fn ws_trim(s : String) -> String {
   let mut start = 0
   let mut end = chars.length()
   while start < end &&
-        (chars[start] == ' ' ||
-        chars[start] == '\t' ||
-        chars[start] == '\r' ||
-        chars[start] == '\n') {
+        (
+          chars[start] == ' ' ||
+          chars[start] == '\t' ||
+          chars[start] == '\r' ||
+          chars[start] == '\n'
+        ) {
     start = start + 1
   }
   while end > start &&
-        (chars[end - 1] == ' ' ||
-        chars[end - 1] == '\t' ||
-        chars[end - 1] == '\r' ||
-        chars[end - 1] == '\n') {
+        (
+          chars[end - 1] == ' ' ||
+          chars[end - 1] == '\t' ||
+          chars[end - 1] == '\r' ||
+          chars[end - 1] == '\n'
+        ) {
     end = end - 1
   }
   let buf = StringBuilder()
@@ -392,7 +403,7 @@ fn ws_trim(s : String) -> String {
 }
 
 ///|
-fn ws_parse_port(s : String) -> Int? {
+fn ws_parse_port(s : String) -> Int32? {
   if s.length() == 0 {
     return None
   }
@@ -414,10 +425,10 @@ fn ws_parse_port(s : String) -> Int? {
 }
 
 ///|
-fn ws_substr(s : String, start : Int, end : Int) -> String {
+fn ws_substr(s : String, start : Int32, end : Int32) -> String {
   let buf = StringBuilder()
   for i in start..<end {
-    buf.write_char(s[i].to_int() |> Int::unsafe_to_char())
+    buf.write_char(s[i].to_int() |> Int32::unsafe_to_char())
   }
   buf.to_string()
 }
@@ -433,14 +444,19 @@ fn ws_parse_url(url : String) -> WsUrl? {
     return None
   }
   let without_frag = match url.find("#") {
-    Some(at) => if at >= rest_start { ws_substr(url, 0, at) } else { return None }
+    Some(at) =>
+      if at >= rest_start {
+        ws_substr(url, 0, at)
+      } else {
+        return None
+      }
     None => url
   }
   let n = without_frag.length()
   let mut slash_idx = n
   let mut query_idx = n
   for i in rest_start..<n {
-    let c = without_frag[i].to_int() |> Int::unsafe_to_char()
+    let c = without_frag[i].to_int() |> Int32::unsafe_to_char()
     if c == '/' && slash_idx == n {
       slash_idx = i
       break
@@ -501,7 +517,7 @@ fn ws_parse_url(url : String) -> WsUrl? {
   if host.length() == 0 {
     return None
   }
-  Some({ is_tls, host, port, target })
+  Some({ is_tls, host, port, target, })
 }
 
 ///|
@@ -680,14 +696,14 @@ fn ws_parse_upgrade_response(
 ///|
 /// Normalize close code (`1005 -> 1000`) and clamp UTF-8 reason to `<= 123` bytes
 /// at a valid UTF-8 codepoint boundary.
-fn ws_normalize_close(code : Int, reason : String) -> (Int, Bytes) {
+fn ws_normalize_close(code : Int32, reason : String) -> (Int32, Bytes) {
   let norm_code = if code == 1005 || code <= 0 { 1000 } else { code }
   let reason_bytes = ws_utf8_encode_clamped(reason, 123)
   (norm_code, reason_bytes)
 }
 
 ///|
-fn ws_encode_close_payload(code : Int, reason : String) -> Bytes {
+fn ws_encode_close_payload(code : Int32, reason : String) -> Bytes {
   let (norm_code, reason_bytes) = ws_normalize_close(code, reason)
   let out : FixedArray[Byte] = FixedArray::make(
     2 + reason_bytes.length(),
@@ -702,7 +718,7 @@ fn ws_encode_close_payload(code : Int, reason : String) -> Bytes {
 }
 
 ///|
-fn ws_decode_close_payload(payload : Bytes) -> Result[(Int, String), String] {
+fn ws_decode_close_payload(payload : Bytes) -> Result[(Int32, String), String] {
   let n = payload.length()
   if n == 0 {
     return Ok((1005, ""))
@@ -725,15 +741,9 @@ fn ws_encode_frame(
   mask : Bytes,
 ) -> Bytes {
   let len = payload.length()
-  let hdr_len = if len <= 125 {
-    6
-  } else if len <= 65535 {
-    8
-  } else {
-    14
-  }
+  let hdr_len = if len <= 125 { 6 } else if len <= 65535 { 8 } else { 14 }
   let out : FixedArray[Byte] = FixedArray::make(hdr_len + len, b'\x00')
-  let fin_bit : Int = if fin { 0x80 } else { 0 }
+  let fin_bit : Int32 = if fin { 0x80 } else { 0 }
   out[0] = (fin_bit | ws_opcode_byte(opcode).to_int()).to_byte()
   let mut mask_off = 2
   if len <= 125 {
@@ -763,7 +773,7 @@ fn ws_encode_frame(
 }
 
 ///|
-fn ws_try_decode_frame(buf : BytesView) -> Result[(WsRawFrame, Int)?, String] {
+fn ws_try_decode_frame(buf : BytesView) -> Result[(WsRawFrame, Int32)?, String] {
   let avail = buf.length()
   if avail < 2 {
     return Ok(None)
@@ -789,7 +799,7 @@ fn ws_try_decode_frame(buf : BytesView) -> Result[(WsRawFrame, Int)?, String] {
     }
   }
   let mut pos = 2
-  let payload_len : Int = if len7 <= 125 {
+  let payload_len : Int32 = if len7 <= 125 {
     len7
   } else if len7 == 126 {
     if avail < 4 {
@@ -838,7 +848,7 @@ fn ws_try_decode_frame(buf : BytesView) -> Result[(WsRawFrame, Int)?, String] {
     Bytes::makei(payload_len, fn(i) { buf[data_start + i] })
   }
   let total = pos + mask_len + payload_len
-  Ok(Some(({ fin, opcode, payload }, total)))
+  Ok(Some(({ fin, opcode, payload, }, total)))
 }
 
 ///|

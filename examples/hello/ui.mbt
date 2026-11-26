@@ -1,24 +1,24 @@
 ///|
-let rows : Int = 10000
+let rows : Int32 = 10000
 
 ///|
-fn row_count() -> Int {
+fn row_count() -> Int32 {
   rows
 }
 
 ///|
-fn row_item(index : Int) -> @JavaLang.Object? {
+fn row_item(index : Int32) -> @JavaLang.Object? {
   @JavaLang.Object::from_string(index.to_string())
 }
 
 ///|
-fn row_id(index : Int) -> Int64 {
+fn row_id(index : Int32) -> Int64 {
   index.to_int64()
 }
 
 ///|
 fn row_view(
-  index : Int,
+  index : Int32,
   convert : @AndroidView.View?,
   parent : @AndroidView.ViewGroup,
 ) -> @AndroidView.View? {
@@ -39,8 +39,8 @@ fn row_view(
 fn[T : @AndroidView.IsView] add_row(
   layout : @AndroidWidget.LinearLayout,
   child : T,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> Unit {
   let params = @AndroidWidget.LinearLayout_LayoutParams::new(width, height)
   layout.add_view_layout_params(child, params)
@@ -54,7 +54,9 @@ fn build(activity : @AndroidApp.Activity) -> Unit {
   title.set_text_size(28.0)
   title.set_text_color(0xFF000000)
   let list = @AndroidWidget.ListView::new(activity)
-  let adapter = @AndroidWidget.base_adapter(row_count, row_item, row_id, row_view)
+  let adapter = @AndroidWidget.base_adapter(
+    row_count, row_item, row_id, row_view,
+  )
   list.set_adapter(adapter)
   let layout = @AndroidWidget.LinearLayout::new(activity)
   layout.set_orientation(1)

@@ -11,12 +11,13 @@ fn weak_of(obj : @JniRuntime.JObject) -> @JniRuntime.JWeak raise {
 }
 
 ///|
-fn probe_string(name : Bytes, sig : Bytes, runnable : @JniRuntime.JObject) -> String {
+fn probe_string(
+  name : Bytes,
+  sig : Bytes,
+  runnable : @JniRuntime.JObject,
+) -> String {
   let cell = @JniRuntime.MemberCell::make(
-    b"research/mbt/testharness/Probe",
-    name,
-    sig,
-    true,
+    b"research/mbt/testharness/Probe", name, sig, true,
   )
   let args = cell.borrow_args(1)
   args.set_obj(0, runnable)
@@ -30,12 +31,13 @@ fn probe_string(name : Bytes, sig : Bytes, runnable : @JniRuntime.JObject) -> St
 }
 
 ///|
-fn probe_int(name : Bytes, sig : Bytes, runnable : @JniRuntime.JObject) -> Int {
+fn probe_int(
+  name : Bytes,
+  sig : Bytes,
+  runnable : @JniRuntime.JObject,
+) -> Int32 {
   let cell = @JniRuntime.MemberCell::make(
-    b"research/mbt/testharness/Probe",
-    name,
-    sig,
-    true,
+    b"research/mbt/testharness/Probe", name, sig, true,
   )
   let args = cell.borrow_args(1)
   args.set_obj(0, runnable)
@@ -53,9 +55,7 @@ test "java calls moonbit runnable" {
   let hits = @ref.Ref(0)
   let task = @JniRuntime.runnable(fn() { hits.val = hits.val + 1 })
   let text = probe_string(
-    b"callRunnable",
-    b"(Ljava/lang/Runnable;)Ljava/lang/String;",
-    task,
+    b"callRunnable", b"(Ljava/lang/Runnable;)Ljava/lang/String;", task,
   )
   assert_eq(text, "")
   assert_eq(hits.val, 1)
@@ -68,11 +68,7 @@ test "java thread runs moonbit code" {
   }
   let hits = @ref.Ref(0)
   let task = @JniRuntime.runnable(fn() { hits.val = 7 })
-  let code = probe_int(
-    b"callOnThread",
-    b"(Ljava/lang/Runnable;)I",
-    task,
-  )
+  let code = probe_int(b"callOnThread", b"(Ljava/lang/Runnable;)I", task)
   assert_eq(code, 1)
   assert_eq(hits.val, 7)
 }
@@ -83,9 +79,7 @@ test "callback reenters the same member cell" {
     return
   }
   let cell = @JniRuntime.MemberCell::make(
-    b"research/mbt/testharness/Probe",
-    b"callRunnable",
-    b"(Ljava/lang/Runnable;)Ljava/lang/String;",
+    b"research/mbt/testharness/Probe", b"callRunnable", b"(Ljava/lang/Runnable;)Ljava/lang/String;",
     true,
   )
   let inner_ran = @ref.Ref(false)
@@ -112,17 +106,12 @@ test "callback raise becomes runtime exception" {
   if !@JniHarness.on_device() {
     return
   }
-  let task = @JniRuntime.implement(
-    [b"java/lang/Runnable"],
-    (_name, _args) => {
-      raise @JniRuntime.Missing
-      None
-    },
-  )
+  let task = @JniRuntime.implement([b"java/lang/Runnable"], (_name, _args) => {
+    raise @JniRuntime.Missing
+    None
+  })
   let text = probe_string(
-    b"callRunnable",
-    b"(Ljava/lang/Runnable;)Ljava/lang/String;",
-    task,
+    b"callRunnable", b"(Ljava/lang/Runnable;)Ljava/lang/String;", task,
   )
   assert_eq(text, "java.lang.RuntimeException")
 }
@@ -141,10 +130,7 @@ test "pthread posts onto the main looper" {
     }
   })
   let cell = @JniRuntime.MemberCell::make(
-    b"research/mbt/testharness/Probe",
-    b"postFromThread",
-    b"()I",
-    true,
+    b"research/mbt/testharness/Probe", b"postFromThread", b"()I", true,
   )
   assert_eq(cell.invoke_static_i32(@JniRuntime.Args::make(0)), 1)
   let mut spins = 0
@@ -165,10 +151,7 @@ test "harness starts tests after the first frame" {
     return
   }
   let drawn = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"firstFrameDrawn",
-    b"()Z",
-    true,
+    b"research/mbt/testharness/Probe", b"firstFrameDrawn", b"()Z", true,
   )
   assert_true(drawn.invoke_static_bool(@JniRuntime.Args::make(0)))
 }
@@ -204,14 +187,14 @@ test "discarded runnables release handlers and globals" {
   if !@JniHarness.on_device() {
     return
   }
-  discard(@JniRuntime.runnable(fn() {}))
+  discard(@JniRuntime.runnable(fn() {  }))
   @JniHarness.java_gc()
   @JniHarness.sleep_ms(200)
   let base_handlers = @JniRuntime.handler_count()
   let base_globals = @JniRuntime.live_globals()
   let mut i = 0
   while i < 10000 {
-    discard(@JniRuntime.runnable(fn() {}))
+    discard(@JniRuntime.runnable(fn() {  }))
     i = i + 1
   }
   let mut spins = 0
@@ -262,31 +245,25 @@ test "implement_sig dispatches by descriptor and handles Object methods" {
     return
   }
   let seen = @ref.Ref("")
-  let cmp = @JniRuntime.implement_sig(
-    [b"java/util/Comparator"],
-    fn(sig, args) {
-      seen.val = sig
-      if sig == "compare(Ljava/lang/Object;Ljava/lang/Object;)I" &&
-        args.length() >= 2 {
-        let a = match args[0] {
-          Some(o) => o.to_string()
-          None => ""
-        }
-        let b = match args[1] {
-          Some(o) => o.to_string()
-          None => ""
-        }
-        let r = if a < b { -1 } else if a > b { 1 } else { 0 }
-        return Some(@JniRuntime.box_int(r))
+  let cmp = @JniRuntime.implement_sig([b"java/util/Comparator"], fn(sig, args) {
+    seen.val = sig
+    if sig == "compare(Ljava/lang/Object;Ljava/lang/Object;)I" &&
+      args.length() >= 2 {
+      let a = match args[0] {
+        Some(o) => o.to_string()
+        None => ""
       }
-      None
-    },
-  )
+      let b = match args[1] {
+        Some(o) => o.to_string()
+        None => ""
+      }
+      let r = if a < b { -1 } else if a > b { 1 } else { 0 }
+      return Some(@JniRuntime.box_int(r))
+    }
+    None
+  })
   let eq_cell = @JniRuntime.MemberCell::make(
-    b"java/util/Comparator",
-    b"equals",
-    b"(Ljava/lang/Object;)Z",
-    false,
+    b"java/util/Comparator", b"equals", b"(Ljava/lang/Object;)Z", false,
   )
   let eargs = eq_cell.borrow_args(1)
   eargs.set_obj(0, cmp)
@@ -294,9 +271,7 @@ test "implement_sig dispatches by descriptor and handles Object methods" {
   eq_cell.release_args()
   assert_eq(seen.val, "")
   let cmp_cell = @JniRuntime.MemberCell::make(
-    b"java/util/Comparator",
-    b"compare",
-    b"(Ljava/lang/Object;Ljava/lang/Object;)I",
+    b"java/util/Comparator", b"compare", b"(Ljava/lang/Object;Ljava/lang/Object;)I",
     false,
   )
   let s1 = @JniRuntime.jstring("apple").unwrap()

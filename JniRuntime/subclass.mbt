@@ -15,33 +15,35 @@
 pub fn pin_override(
   dispatch : (JObject, String, Array[JObject?]) -> JObject? raise,
 ) -> Int64 {
-  pin_named((key, args) => match args.get(0) {
-    Some(Some(host)) => dispatch(host, key, args)
-    _ => raise Missing
+  pin_named((key, args) => {
+    match args.get(0) {
+      Some(Some(host)) => dispatch(host, key, args)
+      _ => raise Missing
+    }
   })
 }
 
 ///|
 #borrow(closure, fast_closure)
 extern "C" fn jni_pin_fast_handler(
-  invoke : FuncRef[(
-    (String, FixedArray[Int64]) -> NullableObject,
-    String,
-    FixedArray[Int64],
-  ) -> NullableObject],
+  invoke : FuncRef[
+    ((String, FixedArray[Int64]) -> NullableObject, String, FixedArray[Int64]) -> NullableObject,
+  ],
   closure : (String, FixedArray[Int64]) -> NullableObject,
-  fast : FuncRef[(
-    (String, Int64, Int64, Int, Int, Int, Int, Int) -> Int,
-    String,
-    Int64,
-    Int64,
-    Int,
-    Int,
-    Int,
-    Int,
-    Int,
-  ) -> Int],
-  fast_closure : (String, Int64, Int64, Int, Int, Int, Int, Int) -> Int,
+  fast : FuncRef[
+    (
+      (String, Int64, Int64, Int32, Int32, Int32, Int32, Int32) -> Int32,
+      String,
+      Int64,
+      Int64,
+      Int32,
+      Int32,
+      Int32,
+      Int32,
+      Int32,
+    ) -> Int32,
+  ],
+  fast_closure : (String, Int64, Int64, Int32, Int32, Int32, Int32, Int32) -> Int32,
 ) -> Int64 = "jni_pin_fast_handler"
 
 ///|
@@ -50,18 +52,12 @@ extern "C" fn jni_pin_fast_handler(
 /// `(ZIIII)V`, `(Object)V`, `(Object)Z`), avoiding Java boxing and `Object[]`.
 pub fn pin_override_fast(
   dispatch_slow : (JObject, String, Array[JObject?]) -> JObject? raise,
-  dispatch_fast : (
-    JObject,
-    String,
-    JObject?,
-    Int,
-    Int,
-    Int,
-    Int,
-    Int,
-  ) -> Int raise,
+  dispatch_fast : (JObject, String, JObject?, Int32, Int32, Int32, Int32, Int32) -> Int32 raise,
 ) -> Int64 {
-  let adapted_slow = fn(name : String, packed : FixedArray[Int64]) -> NullableObject {
+  let adapted_slow = fn(
+    name : String,
+    packed : FixedArray[Int64],
+  ) -> NullableObject {
     let args : Array[JObject?] = []
     let mut i = 0
     while i < packed.length() {
@@ -93,18 +89,22 @@ pub fn pin_override_fast(
     name : String,
     self_bits : Int64,
     obj0_bits : Int64,
-    a0 : Int,
-    a1 : Int,
-    a2 : Int,
-    a3 : Int,
-    a4 : Int,
-  ) -> Int {
+    a0 : Int32,
+    a1 : Int32,
+    a2 : Int32,
+    a3 : Int32,
+    a4 : Int32,
+  ) -> Int32 {
     if self_bits == 0L {
       jni_note_raise("Missing")
       return 0
     }
     let host = jni_bits_object(self_bits)
-    let obj0 = if obj0_bits == 0L { None } else { Some(jni_bits_object(obj0_bits)) }
+    let obj0 = if obj0_bits == 0L {
+      None
+    } else {
+      Some(jni_bits_object(obj0_bits))
+    }
     dispatch_fast(host, name, obj0, a0, a1, a2, a3, a4) catch {
       caught => {
         jni_note_raise(caught.to_string())
@@ -131,18 +131,12 @@ pub fn drop_override(handle : Int64) -> Unit {
 
 ///|
 let m_register_factory : MemberCell = MemberCell::make(
-  b"mbt/runtime/MbtHandler",
-  b"registerFactory",
-  b"(Ljava/lang/String;J)V",
-  true,
+  b"mbt/runtime/MbtHandler", b"registerFactory", b"(Ljava/lang/String;J)V", true,
 )
 
 ///|
 let m_replace_factory : MemberCell = MemberCell::make(
-  b"mbt/runtime/MbtHandler",
-  b"replaceFactory",
-  b"(Ljava/lang/String;J)V",
-  true,
+  b"mbt/runtime/MbtHandler", b"replaceFactory", b"(Ljava/lang/String;J)V", true,
 )
 
 ///|
@@ -178,9 +172,11 @@ fn install_factory(
   stub : String,
   make : (JObject) -> Int64 raise,
 ) -> Unit raise JniError {
-  let handle = pin_named((_key, args) => match args.get(0) {
-    Some(Some(host)) => Some(box_long(make(host)))
-    _ => raise Missing
+  let handle = pin_named((_key, args) => {
+    match args.get(0) {
+      Some(Some(host)) => Some(box_long(make(host)))
+      _ => raise Missing
+    }
   })
   let name = match jstring(stub) {
     Some(obj) => obj
@@ -216,66 +212,42 @@ fn boxed(cell : MemberCell, args : Args) -> JObject {
 
 ///|
 let m_box_bool : MemberCell = MemberCell::make(
-  b"java/lang/Boolean",
-  b"valueOf",
-  b"(Z)Ljava/lang/Boolean;",
-  true,
+  b"java/lang/Boolean", b"valueOf", b"(Z)Ljava/lang/Boolean;", true,
 )
 
 ///|
 let m_box_byte : MemberCell = MemberCell::make(
-  b"java/lang/Byte",
-  b"valueOf",
-  b"(B)Ljava/lang/Byte;",
-  true,
+  b"java/lang/Byte", b"valueOf", b"(B)Ljava/lang/Byte;", true,
 )
 
 ///|
 let m_box_char : MemberCell = MemberCell::make(
-  b"java/lang/Character",
-  b"valueOf",
-  b"(C)Ljava/lang/Character;",
-  true,
+  b"java/lang/Character", b"valueOf", b"(C)Ljava/lang/Character;", true,
 )
 
 ///|
 let m_box_short : MemberCell = MemberCell::make(
-  b"java/lang/Short",
-  b"valueOf",
-  b"(S)Ljava/lang/Short;",
-  true,
+  b"java/lang/Short", b"valueOf", b"(S)Ljava/lang/Short;", true,
 )
 
 ///|
 let m_box_int : MemberCell = MemberCell::make(
-  b"java/lang/Integer",
-  b"valueOf",
-  b"(I)Ljava/lang/Integer;",
-  true,
+  b"java/lang/Integer", b"valueOf", b"(I)Ljava/lang/Integer;", true,
 )
 
 ///|
 let m_box_long : MemberCell = MemberCell::make(
-  b"java/lang/Long",
-  b"valueOf",
-  b"(J)Ljava/lang/Long;",
-  true,
+  b"java/lang/Long", b"valueOf", b"(J)Ljava/lang/Long;", true,
 )
 
 ///|
 let m_box_float : MemberCell = MemberCell::make(
-  b"java/lang/Float",
-  b"valueOf",
-  b"(F)Ljava/lang/Float;",
-  true,
+  b"java/lang/Float", b"valueOf", b"(F)Ljava/lang/Float;", true,
 )
 
 ///|
 let m_box_double : MemberCell = MemberCell::make(
-  b"java/lang/Double",
-  b"valueOf",
-  b"(D)Ljava/lang/Double;",
-  true,
+  b"java/lang/Double", b"valueOf", b"(D)Ljava/lang/Double;", true,
 )
 
 ///|
@@ -312,7 +284,7 @@ pub fn box_short(value : Int16) -> JObject {
 
 ///|
 /// `Integer.valueOf`.
-pub fn box_int(value : Int) -> JObject {
+pub fn box_int(value : Int32) -> JObject {
   let args = m_box_int.borrow_args(1)
   args.set_i32(0, value)
   boxed(m_box_int, args)
@@ -344,66 +316,42 @@ pub fn box_double(value : Double) -> JObject {
 
 ///|
 let m_unbox_bool : MemberCell = MemberCell::make(
-  b"java/lang/Boolean",
-  b"booleanValue",
-  b"()Z",
-  false,
+  b"java/lang/Boolean", b"booleanValue", b"()Z", false,
 )
 
 ///|
 let m_unbox_char : MemberCell = MemberCell::make(
-  b"java/lang/Character",
-  b"charValue",
-  b"()C",
-  false,
+  b"java/lang/Character", b"charValue", b"()C", false,
 )
 
 ///|
 let m_unbox_byte : MemberCell = MemberCell::make(
-  b"java/lang/Number",
-  b"byteValue",
-  b"()B",
-  false,
+  b"java/lang/Number", b"byteValue", b"()B", false,
 )
 
 ///|
 let m_unbox_short : MemberCell = MemberCell::make(
-  b"java/lang/Number",
-  b"shortValue",
-  b"()S",
-  false,
+  b"java/lang/Number", b"shortValue", b"()S", false,
 )
 
 ///|
 let m_unbox_int : MemberCell = MemberCell::make(
-  b"java/lang/Number",
-  b"intValue",
-  b"()I",
-  false,
+  b"java/lang/Number", b"intValue", b"()I", false,
 )
 
 ///|
 let m_unbox_long : MemberCell = MemberCell::make(
-  b"java/lang/Number",
-  b"longValue",
-  b"()J",
-  false,
+  b"java/lang/Number", b"longValue", b"()J", false,
 )
 
 ///|
 let m_unbox_float : MemberCell = MemberCell::make(
-  b"java/lang/Number",
-  b"floatValue",
-  b"()F",
-  false,
+  b"java/lang/Number", b"floatValue", b"()F", false,
 )
 
 ///|
 let m_unbox_double : MemberCell = MemberCell::make(
-  b"java/lang/Number",
-  b"doubleValue",
-  b"()D",
-  false,
+  b"java/lang/Number", b"doubleValue", b"()D", false,
 )
 
 ///|
@@ -444,7 +392,7 @@ pub fn unbox_short(value : JObject?) -> Int16 {
 
 ///|
 /// `Number.intValue`; `0` for `None`.
-pub fn unbox_int(value : JObject?) -> Int {
+pub fn unbox_int(value : JObject?) -> Int32 {
   match value {
     None => 0
     Some(obj) => m_unbox_int.invoke_i32(obj, Args::make(0))

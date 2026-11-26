@@ -14,13 +14,13 @@ extern "C" fn jni_jar_open_bytes(data : Bytes) -> Int64 = "jni_jar_open_bytes"
 extern "C" fn jni_jar_open(path : String) -> Int64 = "jni_jar_open"
 
 ///|
-extern "C" fn jni_jar_count(jar : Int64) -> Int = "jni_jar_count"
+extern "C" fn jni_jar_count(jar : Int64) -> Int32 = "jni_jar_count"
 
 ///|
-extern "C" fn jni_jar_name(jar : Int64, index : Int) -> String = "jni_jar_name"
+extern "C" fn jni_jar_name(jar : Int64, index : Int32) -> String = "jni_jar_name"
 
 ///|
-extern "C" fn jni_jar_bytes(jar : Int64, index : Int) -> Bytes = "jni_jar_bytes"
+extern "C" fn jni_jar_bytes(jar : Int64, index : Int32) -> Bytes = "jni_jar_bytes"
 
 ///|
 extern "C" fn jni_jar_close(jar : Int64) -> Unit = "jni_jar_close"
@@ -50,17 +50,17 @@ pub fn Jar::open_bytes(data : Bytes) -> Jar? {
 }
 
 ///|
-pub fn Jar::count(self : Jar) -> Int {
+pub fn Jar::count(self : Jar) -> Int32 {
   jni_jar_count(self.raw)
 }
 
 ///|
-pub fn Jar::name_at(self : Jar, index : Int) -> String {
+pub fn Jar::name_at(self : Jar, index : Int32) -> String {
   jni_jar_name(self.raw, index)
 }
 
 ///|
-pub fn Jar::bytes_at(self : Jar, index : Int) -> Bytes {
+pub fn Jar::bytes_at(self : Jar, index : Int32) -> Bytes {
   jni_jar_bytes(self.raw, index)
 }
 
@@ -98,19 +98,19 @@ pub fn Jar::nested(self : Jar, name : String) -> Jar? {
 ///|
 priv struct ZipItem {
   name : String
-  meth : Int
+  meth : Int32
   payload : Bytes
-  uncomp : Int
+  uncomp : Int32
 }
 
 ///|
-fn push_u16le(buf : Array[Int], value : Int) -> Unit {
+fn push_u16le(buf : Array[Int32], value : Int32) -> Unit {
   buf.push(value & 255)
   buf.push((value >> 8) & 255)
 }
 
 ///|
-fn push_u32le(buf : Array[Int], value : Int) -> Unit {
+fn push_u32le(buf : Array[Int32], value : Int32) -> Unit {
   buf.push(value & 255)
   buf.push((value >> 8) & 255)
   buf.push((value >> 16) & 255)
@@ -118,7 +118,7 @@ fn push_u32le(buf : Array[Int], value : Int) -> Unit {
 }
 
 ///|
-fn push_ascii(buf : Array[Int], text : String) -> Unit {
+fn push_ascii(buf : Array[Int32], text : String) -> Unit {
   let chars = text.to_array()
   let mut i = 0
   while i < chars.length() {
@@ -129,9 +129,9 @@ fn push_ascii(buf : Array[Int], text : String) -> Unit {
 
 ///|
 fn zip_bytes(items : Array[ZipItem]) -> Bytes {
-  let locals : Array[Int] = []
-  let central : Array[Int] = []
-  let offsets : Array[Int] = []
+  let locals : Array[Int32] = []
+  let central : Array[Int32] = []
+  let offsets : Array[Int32] = []
   let mut i = 0
   while i < items.length() {
     offsets.push(locals.length())
@@ -188,7 +188,7 @@ fn zip_bytes(items : Array[ZipItem]) -> Bytes {
   push_u32le(central, cd_size)
   push_u32le(central, cd_off)
   push_u16le(central, 0)
-  let all : Array[Int] = []
+  let all : Array[Int32] = []
   i = 0
   while i < locals.length() {
     all.push(locals[i])
@@ -204,19 +204,19 @@ fn zip_bytes(items : Array[ZipItem]) -> Bytes {
 
 ///|
 pub fn zip_stored(name : String, data : Bytes) -> Bytes {
-  zip_bytes([{ name, meth: 0, payload: data, uncomp: data.length() }])
+  zip_bytes([{ name, meth: 0, payload: data, uncomp: data.length(), }])
 }
 
 ///|
 pub fn zip_deflated(name : String, data : Bytes) -> Bytes {
   let payload = jni_deflate_raw(data)
-  zip_bytes([{ name, meth: 8, payload, uncomp: data.length() }])
+  zip_bytes([{ name, meth: 8, payload, uncomp: data.length(), }])
 }
 
 ///|
 pub fn zip_pair(first : String, a : Bytes, second : String, b : Bytes) -> Bytes {
   zip_bytes([
-    { name: first, meth: 0, payload: a, uncomp: a.length() },
-    { name: second, meth: 0, payload: b, uncomp: b.length() },
+    { name: first, meth: 0, payload: a, uncomp: a.length(), },
+    { name: second, meth: 0, payload: b, uncomp: b.length(), },
   ])
 }

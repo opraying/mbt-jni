@@ -1,5 +1,5 @@
 ///|
-fn boom() -> Int {
+fn boom() -> Int32 {
   let xs = [1]
   xs[3]
 }

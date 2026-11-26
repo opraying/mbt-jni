@@ -5,7 +5,7 @@
 pub struct ClassMethod {
   name : String
   descriptor : String
-  access : Int
+  access : Int32
   is_static : Bool
   is_public : Bool
   throws : Array[String]
@@ -21,7 +21,7 @@ pub struct ClassMethod {
 pub struct ClassFile {
   this_class : String
   super_class : String
-  access : Int
+  access : Int32
   interfaces : Array[String]
   signature : String
   fields : Array[ClassField]
@@ -35,7 +35,7 @@ pub struct InnerClass {
   inner : String
   outer : String
   simple : String
-  access : Int
+  access : Int32
 }
 
 ///|
@@ -43,7 +43,7 @@ pub struct InnerClass {
 pub struct ClassField {
   name : String
   descriptor : String
-  access : Int
+  access : Int32
   is_static : Bool
   is_public : Bool
   is_final : Bool
@@ -55,9 +55,9 @@ pub struct ClassField {
 ///|
 /// A ConstantValue. Float and double keep their IEEE bits.
 pub enum FieldValue {
-  Int(Int)
+  Int(Int32)
   Long(Int64)
-  FloatBits(Int)
+  FloatBits(Int32)
   DoubleBits(Int64)
   Str(String)
 }
@@ -67,12 +67,12 @@ pub enum FieldValue {
 /// Long and Double also push a following `Skip` hole.
 priv enum CpInfo {
   Utf8(String)
-  ClassIdx(Int)
-  IntBits(Int)
-  FloatBits(Int)
+  ClassIdx(Int32)
+  IntBits(Int32)
+  FloatBits(Int32)
   LongBits(Int64)
   DoubleBits(Int64)
-  StringIdx(Int)
+  StringIdx(Int32)
   Skip
 }
 
@@ -109,7 +109,7 @@ pub fn ClassFile::parse(bytes : Bytes) -> Result[ClassFile, String] {
 }
 
 ///|
-fn read_header(bytes : Bytes) -> Result[Array[Int], String] {
+fn read_header(bytes : Bytes) -> Result[Array[Int32], String] {
   if bytes.length() < 8 {
     return Err("truncated class file")
   }
@@ -135,7 +135,7 @@ fn read_header(bytes : Bytes) -> Result[Array[Int], String] {
 ///|
 fn read_body(
   bytes : Bytes,
-  pos : Array[Int],
+  pos : Array[Int32],
   pool : Array[CpInfo],
 ) -> Result[ClassFile, String] {
   match read_u2(bytes, pos) {
@@ -187,9 +187,9 @@ fn read_body(
 }
 
 ///|
-fn read_u1(bytes : Bytes, pos : Array[Int]) -> Result[Int, String] {
+fn read_u1(bytes : Bytes, pos : Array[Int32]) -> Result[Int32, String] {
   let p = pos[0]
-  if p < 0 || (p + 1) > bytes.length() {
+  if p < 0 || p + 1 > bytes.length() {
     Err("truncated class file")
   } else {
     pos[0] = p + 1
@@ -198,9 +198,9 @@ fn read_u1(bytes : Bytes, pos : Array[Int]) -> Result[Int, String] {
 }
 
 ///|
-fn read_u2(bytes : Bytes, pos : Array[Int]) -> Result[Int, String] {
+fn read_u2(bytes : Bytes, pos : Array[Int32]) -> Result[Int32, String] {
   let p = pos[0]
-  if p < 0 || (p + 2) > bytes.length() {
+  if p < 0 || p + 2 > bytes.length() {
     Err("truncated class file")
   } else {
     let v = (bytes[p].to_int() << 8) | bytes[p + 1].to_int()
@@ -211,9 +211,9 @@ fn read_u2(bytes : Bytes, pos : Array[Int]) -> Result[Int, String] {
 
 ///|
 /// Big-endian u4 that must fit in a non-negative `Int` (attribute lengths).
-fn read_u4(bytes : Bytes, pos : Array[Int]) -> Result[Int, String] {
+fn read_u4(bytes : Bytes, pos : Array[Int32]) -> Result[Int32, String] {
   let p = pos[0]
-  if p < 0 || (p + 4) > bytes.length() {
+  if p < 0 || p + 4 > bytes.length() {
     Err("truncated class file")
   } else {
     let b0 = bytes[p].to_int()
@@ -224,16 +224,16 @@ fn read_u4(bytes : Bytes, pos : Array[Int]) -> Result[Int, String] {
       Err("attribute too large")
     } else {
       pos[0] = p + 4
-      Ok((((b0 << 24) | (b1 << 16)) | (b2 << 8)) | b3)
+      Ok((b0 << 24) | (b1 << 16) | (b2 << 8) | b3)
     }
   }
 }
 
 ///|
 /// Big-endian i32, including the sign bit. `read_u4` rejects that bit.
-fn read_i32(bytes : Bytes, pos : Array[Int]) -> Result[Int, String] {
+fn read_i32(bytes : Bytes, pos : Array[Int32]) -> Result[Int32, String] {
   let p = pos[0]
-  if p < 0 || (p + 4) > bytes.length() {
+  if p < 0 || p + 4 > bytes.length() {
     Err("truncated class file")
   } else {
     let mut wide = 0L
@@ -248,9 +248,9 @@ fn read_i32(bytes : Bytes, pos : Array[Int]) -> Result[Int, String] {
 }
 
 ///|
-fn read_i64(bytes : Bytes, pos : Array[Int]) -> Result[Int64, String] {
+fn read_i64(bytes : Bytes, pos : Array[Int32]) -> Result[Int64, String] {
   let p = pos[0]
-  if p < 0 || (p + 8) > bytes.length() {
+  if p < 0 || p + 8 > bytes.length() {
     Err("truncated class file")
   } else {
     let mut wide = 0L
@@ -265,12 +265,16 @@ fn read_i64(bytes : Bytes, pos : Array[Int]) -> Result[Int64, String] {
 }
 
 ///|
-fn skip_bytes(bytes : Bytes, pos : Array[Int], n : Int) -> Result[Unit, String] {
+fn skip_bytes(
+  bytes : Bytes,
+  pos : Array[Int32],
+  n : Int32,
+) -> Result[Unit, String] {
   if n < 0 {
     return Err("bad length")
   }
   let p = pos[0]
-  if p < 0 || (p + n) > bytes.length() {
+  if p < 0 || p + n > bytes.length() {
     Err("truncated class file")
   } else {
     pos[0] = p + n
@@ -279,7 +283,10 @@ fn skip_bytes(bytes : Bytes, pos : Array[Int], n : Int) -> Result[Unit, String] 
 }
 
 ///|
-fn read_pool(bytes : Bytes, pos : Array[Int]) -> Result[Array[CpInfo], String] {
+fn read_pool(
+  bytes : Bytes,
+  pos : Array[Int32],
+) -> Result[Array[CpInfo], String] {
   match read_u2(bytes, pos) {
     Err(err) => Err(err)
     Ok(count) => {
@@ -299,7 +306,7 @@ fn read_pool(bytes : Bytes, pos : Array[Int]) -> Result[Array[CpInfo], String] {
           Ok((info, wide)) => {
             pool.push(info)
             if wide {
-              if (i + 1) >= count {
+              if i + 1 >= count {
                 ok = false
                 err = "bad constant pool"
               } else {
@@ -328,7 +335,10 @@ fn read_pool(bytes : Bytes, pos : Array[Int]) -> Result[Array[CpInfo], String] {
 ///|
 /// Tags 1, 3–12, 15–20. Tag 2 (historical Unicode) is rejected.
 /// The `Bool` is true when the entry occupies two pool slots.
-fn read_cp_entry(bytes : Bytes, pos : Array[Int]) -> Result[(CpInfo, Bool), String] {
+fn read_cp_entry(
+  bytes : Bytes,
+  pos : Array[Int32],
+) -> Result[(CpInfo, Bool), String] {
   match read_u1(bytes, pos) {
     Err(err) => Err(err)
     Ok(tag) =>
@@ -379,7 +389,12 @@ fn read_cp_entry(bytes : Bytes, pos : Array[Int]) -> Result[(CpInfo, Bool), Stri
         }
       } else if tag == 16 || tag == 19 || tag == 20 {
         skip_entry(bytes, pos, 2, false)
-      } else if tag == 9 || tag == 10 || tag == 11 || tag == 12 || tag == 17 || tag == 18 {
+      } else if tag == 9 ||
+        tag == 10 ||
+        tag == 11 ||
+        tag == 12 ||
+        tag == 17 ||
+        tag == 18 {
         skip_entry(bytes, pos, 4, false)
       } else if tag == 15 {
         skip_entry(bytes, pos, 3, false)
@@ -392,8 +407,8 @@ fn read_cp_entry(bytes : Bytes, pos : Array[Int]) -> Result[(CpInfo, Bool), Stri
 ///|
 fn skip_entry(
   bytes : Bytes,
-  pos : Array[Int],
-  n : Int,
+  pos : Array[Int32],
+  n : Int32,
   wide : Bool,
 ) -> Result[(CpInfo, Bool), String] {
   match skip_bytes(bytes, pos, n) {
@@ -403,7 +418,7 @@ fn skip_entry(
 }
 
 ///|
-fn push_cp(buf : StringBuilder, cp : Int) -> Bool {
+fn push_cp(buf : StringBuilder, cp : Int32) -> Bool {
   match cp.to_char() {
     Some(ch) => {
       buf.write_char(ch)
@@ -415,8 +430,12 @@ fn push_cp(buf : StringBuilder, cp : Int) -> Bool {
 
 ///|
 /// JVM modified UTF-8. ASCII is the common path for names and descriptors.
-fn decode_mutf8(bytes : Bytes, start : Int, len : Int) -> Result[String, String] {
-  if start < 0 || len < 0 || (start + len) > bytes.length() {
+fn decode_mutf8(
+  bytes : Bytes,
+  start : Int32,
+  len : Int32,
+) -> Result[String, String] {
+  if start < 0 || len < 0 || start + len > bytes.length() {
     return Err("truncated class file")
   }
   let end = start + len
@@ -433,7 +452,7 @@ fn decode_mutf8(bytes : Bytes, start : Int, len : Int) -> Result[String, String]
       }
       i = i + 1
     } else if (b & 0xE0) == 0xC0 {
-      if (i + 2) > end {
+      if i + 2 > end {
         ok = false
         err = "bad modified utf8"
       } else {
@@ -451,7 +470,7 @@ fn decode_mutf8(bytes : Bytes, start : Int, len : Int) -> Result[String, String]
         }
       }
     } else if (b & 0xF0) == 0xE0 {
-      if (i + 3) > end {
+      if i + 3 > end {
         ok = false
         err = "bad modified utf8"
       } else {
@@ -461,25 +480,27 @@ fn decode_mutf8(bytes : Bytes, start : Int, len : Int) -> Result[String, String]
           ok = false
           err = "bad modified utf8"
         } else {
-          let cp = (((b & 0x0F) << 12) | ((b2 & 0x3F) << 6)) | (b3 & 0x3F)
+          let cp = ((b & 0x0F) << 12) | ((b2 & 0x3F) << 6) | (b3 & 0x3F)
           if cp >= 0xD800 && cp <= 0xDBFF {
-            if (i + 6) > end {
+            if i + 6 > end {
               ok = false
               err = "bad modified utf8"
             } else {
               let c0 = bytes[i + 3].to_int()
               let c1 = bytes[i + 4].to_int()
               let c2 = bytes[i + 5].to_int()
-              if (c0 & 0xF0) != 0xE0 || (c1 & 0xC0) != 0x80 || (c2 & 0xC0) != 0x80 {
+              if (c0 & 0xF0) != 0xE0 ||
+                (c1 & 0xC0) != 0x80 ||
+                (c2 & 0xC0) != 0x80 {
                 ok = false
                 err = "bad modified utf8"
               } else {
-                let lo = (((c0 & 0x0F) << 12) | ((c1 & 0x3F) << 6)) | (c2 & 0x3F)
+                let lo = ((c0 & 0x0F) << 12) | ((c1 & 0x3F) << 6) | (c2 & 0x3F)
                 if lo < 0xDC00 || lo > 0xDFFF {
                   ok = false
                   err = "bad modified utf8"
                 } else {
-                  let u = (0x10000 + ((cp - 0xD800) << 10)) + (lo - 0xDC00)
+                  let u = 0x10000 + ((cp - 0xD800) << 10) + (lo - 0xDC00)
                   if !push_cp(buf, u) {
                     ok = false
                     err = "bad modified utf8"
@@ -510,7 +531,7 @@ fn decode_mutf8(bytes : Bytes, start : Int, len : Int) -> Result[String, String]
 }
 
 ///|
-fn utf8_at(pool : Array[CpInfo], index : Int) -> Result[String, String] {
+fn utf8_at(pool : Array[CpInfo], index : Int32) -> Result[String, String] {
   if index <= 0 || index >= pool.length() {
     return Err("bad constant pool index")
   }
@@ -521,7 +542,7 @@ fn utf8_at(pool : Array[CpInfo], index : Int) -> Result[String, String] {
 }
 
 ///|
-fn class_name(pool : Array[CpInfo], index : Int) -> Result[String, String] {
+fn class_name(pool : Array[CpInfo], index : Int32) -> Result[String, String] {
   if index == 0 {
     return Ok("")
   }
@@ -537,7 +558,7 @@ fn class_name(pool : Array[CpInfo], index : Int) -> Result[String, String] {
 ///|
 fn read_interfaces(
   bytes : Bytes,
-  pos : Array[Int],
+  pos : Array[Int32],
   pool : Array[CpInfo],
 ) -> Result[Array[String], String] {
   match read_u2(bytes, pos) {
@@ -578,7 +599,7 @@ fn read_interfaces(
 ///|
 fn read_fields(
   bytes : Bytes,
-  pos : Array[Int],
+  pos : Array[Int32],
   pool : Array[CpInfo],
 ) -> Result[Array[ClassField], String] {
   match read_u2(bytes, pos) {
@@ -655,7 +676,10 @@ fn read_fields(
 }
 
 ///|
-fn resolve_const(pool : Array[CpInfo], index : Int) -> Result[FieldValue, String] {
+fn resolve_const(
+  pool : Array[CpInfo],
+  index : Int32,
+) -> Result[FieldValue, String] {
   if index <= 0 || index >= pool.length() {
     return Err("bad constant value")
   }
@@ -673,11 +697,10 @@ fn resolve_const(pool : Array[CpInfo], index : Int) -> Result[FieldValue, String
   }
 }
 
-
 ///|
 fn read_methods(
   bytes : Bytes,
-  pos : Array[Int],
+  pos : Array[Int32],
   pool : Array[CpInfo],
 ) -> Result[Array[ClassMethod], String] {
   match read_u2(bytes, pos) {
@@ -757,6 +780,7 @@ fn read_methods(
     }
   }
 }
+
 ///|
 /// Map `LocalVariableTable` slots onto descriptor arguments (`this` in
 /// slot 0 for instance methods, `long`/`double` take two slots). Kotlin
@@ -778,7 +802,11 @@ fn is_plain_ident(name : String) -> Bool {
 }
 
 ///|
-fn names_from_locals(descriptor : String, is_static : Bool, locals : Array[(Int, String)]) -> Array[String] {
+fn names_from_locals(
+  descriptor : String,
+  is_static : Bool,
+  locals : Array[(Int32, String)],
+) -> Array[String] {
   if locals.length() == 0 {
     return []
   }

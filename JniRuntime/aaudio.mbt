@@ -1,40 +1,40 @@
 ///|
-pub const AAUDIO_STATE_OPEN : Int = 0
+pub const AAUDIO_STATE_OPEN : Int32 = 0
 
 ///|
-pub const AAUDIO_STATE_RUNNING : Int = 1
+pub const AAUDIO_STATE_RUNNING : Int32 = 1
 
 ///|
-pub const AAUDIO_STATE_PAUSED : Int = 2
+pub const AAUDIO_STATE_PAUSED : Int32 = 2
 
 ///|
-pub const AAUDIO_STATE_CLOSED : Int = 3
+pub const AAUDIO_STATE_CLOSED : Int32 = 3
 
 ///|
-pub const AAUDIO_STATE_DISCONNECTED : Int = 4
+pub const AAUDIO_STATE_DISCONNECTED : Int32 = 4
 
 ///|
-extern "C" fn jni_aaudio_supported() -> Int = "jni_aaudio_supported"
+extern "C" fn jni_aaudio_supported() -> Int32 = "jni_aaudio_supported"
 
 ///|
 extern "C" fn jni_aaudio_open(
-  sample_rate : Int,
-  channels : Int,
-  ring_capacity_frames : Int,
-  low_latency : Int,
+  sample_rate : Int32,
+  channels : Int32,
+  ring_capacity_frames : Int32,
+  low_latency : Int32,
 ) -> UInt64 = "jni_aaudio_open"
 
 ///|
-extern "C" fn jni_aaudio_start(handle : UInt64) -> Int = "jni_aaudio_start"
+extern "C" fn jni_aaudio_start(handle : UInt64) -> Int32 = "jni_aaudio_start"
 
 ///|
-extern "C" fn jni_aaudio_pause(handle : UInt64) -> Int = "jni_aaudio_pause"
+extern "C" fn jni_aaudio_pause(handle : UInt64) -> Int32 = "jni_aaudio_pause"
 
 ///|
-extern "C" fn jni_aaudio_resume(handle : UInt64) -> Int = "jni_aaudio_resume"
+extern "C" fn jni_aaudio_resume(handle : UInt64) -> Int32 = "jni_aaudio_resume"
 
 ///|
-extern "C" fn jni_aaudio_flush(handle : UInt64) -> Int = "jni_aaudio_flush"
+extern "C" fn jni_aaudio_flush(handle : UInt64) -> Int32 = "jni_aaudio_flush"
 
 ///|
 extern "C" fn jni_aaudio_close(handle : UInt64) -> Unit = "jni_aaudio_close"
@@ -44,52 +44,52 @@ extern "C" fn jni_aaudio_close(handle : UInt64) -> Unit = "jni_aaudio_close"
 extern "C" fn jni_aaudio_push_f32(
   handle : UInt64,
   samples : FixedArray[Float],
-  frame_offset : Int,
-  frame_count : Int,
-) -> Int = "jni_aaudio_push_f32"
+  frame_offset : Int32,
+  frame_count : Int32,
+) -> Int32 = "jni_aaudio_push_f32"
 
 ///|
 #borrow(pcm)
 extern "C" fn jni_aaudio_push_f32_bytes(
   handle : UInt64,
   pcm : Bytes,
-  byte_offset : Int,
-  frame_count : Int,
-) -> Int = "jni_aaudio_push_f32_bytes"
+  byte_offset : Int32,
+  frame_count : Int32,
+) -> Int32 = "jni_aaudio_push_f32_bytes"
 
 ///|
-extern "C" fn jni_aaudio_sample_rate(handle : UInt64) -> Int = "jni_aaudio_sample_rate"
+extern "C" fn jni_aaudio_sample_rate(handle : UInt64) -> Int32 = "jni_aaudio_sample_rate"
 
 ///|
-extern "C" fn jni_aaudio_channels(handle : UInt64) -> Int = "jni_aaudio_channels"
+extern "C" fn jni_aaudio_channels(handle : UInt64) -> Int32 = "jni_aaudio_channels"
 
 ///|
-extern "C" fn jni_aaudio_frames_per_burst(handle : UInt64) -> Int = "jni_aaudio_frames_per_burst"
+extern "C" fn jni_aaudio_frames_per_burst(handle : UInt64) -> Int32 = "jni_aaudio_frames_per_burst"
 
 ///|
-extern "C" fn jni_aaudio_ring_capacity(handle : UInt64) -> Int = "jni_aaudio_ring_capacity"
+extern "C" fn jni_aaudio_ring_capacity(handle : UInt64) -> Int32 = "jni_aaudio_ring_capacity"
 
 ///|
-extern "C" fn jni_aaudio_buffered_frames(handle : UInt64) -> Int = "jni_aaudio_buffered_frames"
+extern "C" fn jni_aaudio_buffered_frames(handle : UInt64) -> Int32 = "jni_aaudio_buffered_frames"
 
 ///|
-extern "C" fn jni_aaudio_available_write_frames(handle : UInt64) -> Int = "jni_aaudio_available_write_frames"
+extern "C" fn jni_aaudio_available_write_frames(handle : UInt64) -> Int32 = "jni_aaudio_available_write_frames"
 
 ///|
-extern "C" fn jni_aaudio_is_low_latency(handle : UInt64) -> Int = "jni_aaudio_is_low_latency"
+extern "C" fn jni_aaudio_is_low_latency(handle : UInt64) -> Int32 = "jni_aaudio_is_low_latency"
 
 ///|
-extern "C" fn jni_aaudio_state(handle : UInt64) -> Int = "jni_aaudio_state"
+extern "C" fn jni_aaudio_state(handle : UInt64) -> Int32 = "jni_aaudio_state"
 
 ///|
-extern "C" fn jni_aaudio_xrun_count(handle : UInt64) -> Int = "jni_aaudio_xrun_count"
+extern "C" fn jni_aaudio_xrun_count(handle : UInt64) -> Int32 = "jni_aaudio_xrun_count"
 
 ///|
 #borrow(out_fields)
 extern "C" fn jni_aaudio_frame_clock(
   handle : UInt64,
   out_fields : FixedArray[Int64],
-) -> Int = "jni_aaudio_frame_clock"
+) -> Int32 = "jni_aaudio_frame_clock"
 
 ///|
 /// Returns `true` when NDK `libaaudio.so` is available (Android API 26+).
@@ -102,14 +102,14 @@ pub fn aaudio_supported() -> Bool {
 pub(all) struct AudioFrameClock {
   frame_position : Int64
   time_nanos : Int64
-  sample_rate : Int
-  buffered_frames : Int
+  sample_rate : Int32
+  buffered_frames : Int32
   frames_rendered : Int64
-  xrun_count : Int
+  xrun_count : Int32
 }
 
 ///|
-pub impl Eq for AudioFrameClock with equal(self, other) {
+pub impl Eq for AudioFrameClock with fn equal(self, other) {
   self.frame_position == other.frame_position &&
   self.time_nanos == other.time_nanos &&
   self.sample_rate == other.sample_rate &&
@@ -122,7 +122,7 @@ pub impl Eq for AudioFrameClock with equal(self, other) {
 pub extend AudioFrameClock with Eq::{equal, not_equal}
 
 ///|
-pub impl Show for AudioFrameClock with output(self, logger) {
+pub impl Show for AudioFrameClock with fn output(self, logger) {
   logger.write_string(
     "AudioFrameClock(pos=\{self.frame_position}, rate=\{self.sample_rate}, buffered=\{self.buffered_frames}, rendered=\{self.frames_rendered}, xruns=\{self.xrun_count})",
   )
@@ -153,27 +153,34 @@ pub struct AAudioOutputStream {
 /// Opens an `AAudio` float32 output stream with an internal lock-free ring buffer.
 /// Raises `JniError::unavailable()` on non-Android hosts or if `libaaudio.so` cannot load.
 pub fn AAudioOutputStream::open(
-  sample_rate? : Int = 48000,
-  channels? : Int = 2,
-  ring_capacity_frames? : Int = 8192,
-  low_latency? : Bool = true,
+  sample_rate~ : Int32 = 48000,
+  channels~ : Int32 = 2,
+  ring_capacity_frames~ : Int32 = 8192,
+  low_latency~ : Bool = true,
 ) -> AAudioOutputStream raise JniError {
   if !aaudio_supported() {
     raise JniError::unavailable()
   }
-  if sample_rate < 0 || channels <= 0 || channels > 8 || ring_capacity_frames <= 0 {
+  if sample_rate < 0 ||
+    channels <= 0 ||
+    channels > 8 ||
+    ring_capacity_frames <= 0 {
     raise Missing
   }
   let h = jni_aaudio_open(
     sample_rate,
     channels,
     ring_capacity_frames,
-    if low_latency { 1 } else { 0 },
+    if low_latency {
+      1
+    } else {
+      0
+    },
   )
   if h == 0UL {
     raise Missing
   }
-  { handle: h, closed: false }
+  { handle: h, closed: false, }
 }
 
 ///|
@@ -251,9 +258,9 @@ pub fn AAudioOutputStream::close(self : AAudioOutputStream) -> Unit {
 pub fn AAudioOutputStream::push_f32_samples(
   self : AAudioOutputStream,
   samples : FixedArray[Float],
-  frame_offset? : Int = 0,
-  frame_count? : Int,
-) -> Int raise JniError {
+  frame_offset~ : Int32 = 0,
+  frame_count? : Int32,
+) -> Int32 raise JniError {
   if self.is_closed() {
     raise Missing
   }
@@ -285,9 +292,9 @@ pub fn AAudioOutputStream::push_f32_samples(
 pub fn AAudioOutputStream::push_f32_bytes(
   self : AAudioOutputStream,
   pcm : Bytes,
-  byte_offset? : Int = 0,
-  frame_count? : Int,
-) -> Int raise JniError {
+  byte_offset~ : Int32 = 0,
+  frame_count? : Int32,
+) -> Int32 raise JniError {
   if self.is_closed() {
     raise Missing
   }
@@ -312,7 +319,7 @@ pub fn AAudioOutputStream::push_f32_bytes(
 }
 
 ///|
-pub fn AAudioOutputStream::sample_rate(self : AAudioOutputStream) -> Int {
+pub fn AAudioOutputStream::sample_rate(self : AAudioOutputStream) -> Int32 {
   if self.is_closed() {
     -1
   } else {
@@ -321,7 +328,7 @@ pub fn AAudioOutputStream::sample_rate(self : AAudioOutputStream) -> Int {
 }
 
 ///|
-pub fn AAudioOutputStream::channels(self : AAudioOutputStream) -> Int {
+pub fn AAudioOutputStream::channels(self : AAudioOutputStream) -> Int32 {
   if self.is_closed() {
     -1
   } else {
@@ -330,7 +337,7 @@ pub fn AAudioOutputStream::channels(self : AAudioOutputStream) -> Int {
 }
 
 ///|
-pub fn AAudioOutputStream::frames_per_burst(self : AAudioOutputStream) -> Int {
+pub fn AAudioOutputStream::frames_per_burst(self : AAudioOutputStream) -> Int32 {
   if self.is_closed() {
     -1
   } else {
@@ -341,7 +348,7 @@ pub fn AAudioOutputStream::frames_per_burst(self : AAudioOutputStream) -> Int {
 ///|
 pub fn AAudioOutputStream::ring_capacity_frames(
   self : AAudioOutputStream,
-) -> Int {
+) -> Int32 {
   if self.is_closed() {
     -1
   } else {
@@ -350,24 +357,32 @@ pub fn AAudioOutputStream::ring_capacity_frames(
 }
 
 ///|
-pub fn AAudioOutputStream::buffered_frames(self : AAudioOutputStream) -> Int {
+pub fn AAudioOutputStream::buffered_frames(self : AAudioOutputStream) -> Int32 {
   if self.is_closed() {
     0
   } else {
     let n = jni_aaudio_buffered_frames(self.handle)
-    if n < 0 { 0 } else { n }
+    if n < 0 {
+      0
+    } else {
+      n
+    }
   }
 }
 
 ///|
 pub fn AAudioOutputStream::available_write_frames(
   self : AAudioOutputStream,
-) -> Int {
+) -> Int32 {
   if self.is_closed() {
     0
   } else {
     let n = jni_aaudio_available_write_frames(self.handle)
-    if n < 0 { 0 } else { n }
+    if n < 0 {
+      0
+    } else {
+      n
+    }
   }
 }
 
@@ -377,7 +392,7 @@ pub fn AAudioOutputStream::is_low_latency(self : AAudioOutputStream) -> Bool {
 }
 
 ///|
-pub fn AAudioOutputStream::state(self : AAudioOutputStream) -> Int {
+pub fn AAudioOutputStream::state(self : AAudioOutputStream) -> Int32 {
   if self.is_closed() {
     AAUDIO_STATE_CLOSED
   } else {
@@ -386,12 +401,16 @@ pub fn AAudioOutputStream::state(self : AAudioOutputStream) -> Int {
 }
 
 ///|
-pub fn AAudioOutputStream::xrun_count(self : AAudioOutputStream) -> Int {
+pub fn AAudioOutputStream::xrun_count(self : AAudioOutputStream) -> Int32 {
   if self.is_closed() {
     0
   } else {
     let x = jni_aaudio_xrun_count(self.handle)
-    if x < 0 { 0 } else { x }
+    if x < 0 {
+      0
+    } else {
+      x
+    }
   }
 }
 

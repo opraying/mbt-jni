@@ -1,5 +1,5 @@
 ///|
-fn busy(n : Int) -> Int {
+fn busy(n : Int32) -> Int32 {
   let mut i = 0
   let mut a = 1
   while i < n {

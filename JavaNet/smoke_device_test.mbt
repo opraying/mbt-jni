@@ -19,19 +19,11 @@ test "open_http_stream SSE and WebSocketClient loopback integration" {
   }
   // 1. Loopback SSE stream test
   let sse_server = @JavaNet.ServerSocket::new_int(0)
-  defer {
-    sse_server.close() catch {
-      _ => ()
-    }
-  }
+  defer (sse_server.close() catch { _ => () })
   let sse_port = sse_server.local_port()
   let sse_task = @JavaLang.Runnable::implement(() => {
     let client = sse_server.accept().unwrap()
-    defer {
-      client.close() catch {
-        _ => ()
-      }
-    }
+    defer (client.close() catch { _ => () })
     match client.output_stream() {
       Some(os) => {
         let body = b"HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nConnection: close\r\n\r\ndata: hello\n\n"
@@ -72,19 +64,11 @@ test "open_http_stream SSE and WebSocketClient loopback integration" {
 
   // 2. Loopback RFC 6455 WebSocket handshake + ping/pong + text + binary + close
   let ws_server = @JavaNet.ServerSocket::new_int(0)
-  defer {
-    ws_server.close() catch {
-      _ => ()
-    }
-  }
+  defer (ws_server.close() catch { _ => () })
   let ws_port = ws_server.local_port()
   let ws_task = @JavaLang.Runnable::implement(() => {
     let client = ws_server.accept().unwrap()
-    defer {
-      client.close() catch {
-        _ => ()
-      }
-    }
+    defer (client.close() catch { _ => () })
     let ins = client.input_stream().unwrap()
     let outs = client.output_stream().unwrap()
     let buf = @JniRuntime.JByteArray::make(4096).unwrap()
@@ -94,16 +78,17 @@ test "open_http_stream SSE and WebSocketClient loopback integration" {
     let mut key = ""
     let sb = StringBuilder()
     for i in 0..<req_bytes.length() {
-      sb.write_char(req_bytes[i].to_int() |> Int::unsafe_to_char())
+      sb.write_char(req_bytes[i].to_int() |> Int32::unsafe_to_char())
     }
     for part in sb.to_string().split("\r\n") {
       let s = part.to_owned()
-      if s.has_prefix("Sec-WebSocket-Key:") || s.has_prefix("sec-websocket-key:") {
+      if s.has_prefix("Sec-WebSocket-Key:") ||
+        s.has_prefix("sec-websocket-key:") {
         match s.find(":") {
           Some(c) => {
             let v = StringBuilder()
             for j in (c + 1)..<s.length() {
-              let ch = s[j].to_int() |> Int::unsafe_to_char()
+              let ch = s[j].to_int() |> Int32::unsafe_to_char()
               if ch != ' ' && ch != '\t' {
                 v.write_char(ch)
               }
@@ -136,11 +121,7 @@ test "open_http_stream SSE and WebSocketClient loopback integration" {
     connect_timeout_ms=5000,
     read_timeout_ms=5000,
   )
-  defer {
-    ws.close() catch {
-      _ => ()
-    }
-  }
+  defer (ws.close() catch { _ => () })
   assert_eq(ws.receive(), @JavaNet.WsFrame::Text("ok"))
   assert_eq(ws.receive(), @JavaNet.WsFrame::Close(1000, "done"))
   assert_true(ws.is_closed())

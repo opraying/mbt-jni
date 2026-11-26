@@ -1,7 +1,7 @@
 ///|
 pub struct ApiFact {
-  since : Int
-  removed : Int
+  since : Int32
+  removed : Int32
 }
 
 ///|
@@ -11,7 +11,7 @@ pub struct ApiDb {
   fields : @hashmap.HashMap[String, ApiFact]
   /// `extends` / `implements` edges with the API level each was added at
   /// (`List implements SequencedCollection since="35"`).
-  supers : @hashmap.HashMap[String, Array[(String, Int)]]
+  supers : @hashmap.HashMap[String, Array[(String, Int32)]]
 }
 
 ///|
@@ -30,7 +30,12 @@ pub fn ApiDb::class_fact(self : ApiDb, binary : String) -> ApiFact? {
 }
 
 ///|
-pub fn ApiDb::method_fact(self : ApiDb, binary : String, name : String, descriptor : String) -> ApiFact? {
+pub fn ApiDb::method_fact(
+  self : ApiDb,
+  binary : String,
+  name : String,
+  descriptor : String,
+) -> ApiFact? {
   self.methods.get(binary + "\n" + name + descriptor)
 }
 
@@ -78,10 +83,14 @@ fn ApiDb::inherited_from(
     match found {
       None => ()
       Some(fact) => {
-        let since = if edge_since > fact.since { edge_since } else { fact.since }
+        let since = if edge_since > fact.since {
+          edge_since
+        } else {
+          fact.since
+        }
         match best {
           Some(have) if have.since <= since => ()
-          _ => best = Some({ since, removed: fact.removed })
+          _ => best = Some({ since, removed: fact.removed, })
         }
       }
     }
@@ -90,7 +99,11 @@ fn ApiDb::inherited_from(
 }
 
 ///|
-pub fn ApiDb::field_fact(self : ApiDb, binary : String, name : String) -> ApiFact? {
+pub fn ApiDb::field_fact(
+  self : ApiDb,
+  binary : String,
+  name : String,
+) -> ApiFact? {
   self.fields.get(binary + "\n" + name)
 }
 
@@ -106,7 +119,8 @@ pub fn ApiDb::parse(text : String) -> ApiDb {
   while i < chars.length() {
     if chars[i] != '<' {
       i = i + 1
-    } else if i + 1 < chars.length() && (chars[i + 1] == '/' || chars[i + 1] == '!' || chars[i + 1] == '?') {
+    } else if i + 1 < chars.length() &&
+      (chars[i + 1] == '/' || chars[i + 1] == '!' || chars[i + 1] == '?') {
       if i + 1 < chars.length() && chars[i + 1] == '/' {
         let close = read_name(chars, i + 2)
         if close.0 == "class" {
@@ -126,7 +140,10 @@ pub fn ApiDb::parse(text : String) -> ApiDb {
           Some(binary) => {
             current = binary
             class_since = attr_int(attrs.0, "since", 1)
-            db.classes.set(binary, { since: class_since, removed: attr_int(attrs.0, "removed", 0) })
+            db.classes.set(binary, {
+              since: class_since,
+              removed: attr_int(attrs.0, "removed", 0),
+            })
           }
         }
       } else if (tag == "extends" || tag == "implements") && current != "" {
@@ -146,7 +163,7 @@ pub fn ApiDb::parse(text : String) -> ApiDb {
           Some(symbol) => {
             let since = attr_int(attrs.0, "since", class_since)
             let removed = attr_int(attrs.0, "removed", 0)
-            db.methods.set(current + "\n" + symbol, { since, removed })
+            db.methods.set(current + "\n" + symbol, { since, removed, })
           }
         }
       } else if tag == "field" && current != "" {
@@ -155,7 +172,7 @@ pub fn ApiDb::parse(text : String) -> ApiDb {
           Some(symbol) => {
             let since = attr_int(attrs.0, "since", class_since)
             let removed = attr_int(attrs.0, "removed", 0)
-            db.fields.set(current + "\n" + symbol, { since, removed })
+            db.fields.set(current + "\n" + symbol, { since, removed, })
           }
         }
       }
@@ -177,7 +194,11 @@ fn attr_lookup(attrs : Array[(String, String)], key : String) -> String? {
 }
 
 ///|
-fn attr_int(attrs : Array[(String, String)], key : String, fallback : Int) -> Int {
+fn attr_int(
+  attrs : Array[(String, String)],
+  key : String,
+  fallback : Int32,
+) -> Int32 {
   match attr_lookup(attrs, key) {
     None => fallback
     Some(text) => parse_int(text, fallback)
@@ -185,7 +206,7 @@ fn attr_int(attrs : Array[(String, String)], key : String, fallback : Int) -> In
 }
 
 ///|
-fn parse_int(text : String, fallback : Int) -> Int {
+fn parse_int(text : String, fallback : Int32) -> Int32 {
   let chars = text.to_array()
   if chars.length() == 0 {
     return fallback
@@ -204,7 +225,7 @@ fn parse_int(text : String, fallback : Int) -> Int {
 }
 
 ///|
-fn read_name(chars : Array[Char], start : Int) -> (String, Int) {
+fn read_name(chars : Array[Char], start : Int32) -> (String, Int32) {
   let buf = StringBuilder()
   let mut i = start
   while i < chars.length() {
@@ -226,7 +247,7 @@ fn read_name(chars : Array[Char], start : Int) -> (String, Int) {
 }
 
 ///|
-fn skip_tag(chars : Array[Char], start : Int) -> Int {
+fn skip_tag(chars : Array[Char], start : Int32) -> Int32 {
   let mut i = start
   while i < chars.length() && chars[i] != '>' {
     i = i + 1
@@ -239,16 +260,24 @@ fn skip_tag(chars : Array[Char], start : Int) -> Int {
 }
 
 ///|
-fn read_attrs(chars : Array[Char], start : Int) -> (Array[(String, String)], Int) {
+fn read_attrs(
+  chars : Array[Char],
+  start : Int32,
+) -> (Array[(String, String)], Int32) {
   let attrs : Array[(String, String)] = []
   let mut i = start
   while i < chars.length() && chars[i] != '>' {
-    if chars[i] == '/' || chars[i] == ' ' || chars[i] == '\t' || chars[i] == '\n' || chars[i] == '\r' {
+    if chars[i] == '/' ||
+      chars[i] == ' ' ||
+      chars[i] == '\t' ||
+      chars[i] == '\n' ||
+      chars[i] == '\r' {
       i = i + 1
     } else {
       let key = read_name(chars, i)
       i = key.1
-      while i < chars.length() && (chars[i] == ' ' || chars[i] == '=' || chars[i] == '\t') {
+      while i < chars.length() &&
+            (chars[i] == ' ' || chars[i] == '=' || chars[i] == '\t') {
         i = i + 1
       }
       if i < chars.length() && chars[i] == '"' {
@@ -265,7 +294,7 @@ fn read_attrs(chars : Array[Char], start : Int) -> (Array[(String, String)], Int
 }
 
 ///|
-fn read_quoted(chars : Array[Char], start : Int) -> (String, Int) {
+fn read_quoted(chars : Array[Char], start : Int32) -> (String, Int32) {
   let buf = StringBuilder()
   let mut i = start
   while i < chars.length() && chars[i] != '"' {
@@ -285,7 +314,7 @@ fn read_quoted(chars : Array[Char], start : Int) -> (String, Int) {
 }
 
 ///|
-fn read_entity(chars : Array[Char], start : Int) -> (String, Int) {
+fn read_entity(chars : Array[Char], start : Int32) -> (String, Int32) {
   let mut i = start + 1
   let buf = StringBuilder()
   while i < chars.length() && chars[i] != ';' && i - start < 8 {

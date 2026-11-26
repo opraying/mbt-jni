@@ -14,23 +14,23 @@ let list_view_ref : @ref.Ref[@AndroidWidget.ListView?] = @ref.Ref(None)
 let status_ref : @ref.Ref[@AndroidWidget.TextView?] = @ref.Ref(None)
 
 ///|
-fn row_count() -> Int {
+fn row_count() -> Int32 {
   filtered.val.length()
 }
 
 ///|
-fn row_item(index : Int) -> @JavaLang.Object? {
+fn row_item(index : Int32) -> @JavaLang.Object? {
   @JavaLang.Object::from_string(filtered.val[index])
 }
 
 ///|
-fn row_id(index : Int) -> Int64 {
+fn row_id(index : Int32) -> Int64 {
   index.to_int64()
 }
 
 ///|
 fn row_view(
-  index : Int,
+  index : Int32,
   convert : @AndroidView.View?,
   parent : @AndroidView.ViewGroup,
 ) -> @AndroidView.View? {
@@ -112,9 +112,7 @@ fn build(activity : @AndroidApp.Activity) -> Unit {
 
   let filter = @AndroidWidget.EditText::new(activity)
   filter.set_hint("Filter items...")
-  subs.val.push(
-    filter.on_text_changed(fn(_et, text) { apply_filter(text) }),
-  )
+  subs.val.push(filter.on_text_changed(fn(_et, text) { apply_filter(text) }))
 
   let fetch_btn = @AndroidWidget.Button::new(activity)
   fetch_btn.set_text("Fetch")
@@ -149,18 +147,13 @@ fn build(activity : @AndroidApp.Activity) -> Unit {
 
   let list = @AndroidWidget.ListView::new(activity)
   let adapter = @AndroidWidget.base_adapter(
-    row_count,
-    row_item,
-    row_id,
-    row_view,
+    row_count, row_item, row_id, row_view,
   )
   list.set_adapter(adapter)
   list_view_ref.val = Some(list)
 
   let wrap = @AndroidWidget.LinearLayout_LayoutParams::new(-1, -2)
-  let fill = @AndroidWidget.LinearLayout_LayoutParams::new_float(
-    -1, 0, 1.0,
-  )
+  let fill = @AndroidWidget.LinearLayout_LayoutParams::new_float(-1, 0, 1.0)
   layout.add_view_layout_params(status, wrap)
   layout.add_view_layout_params(filter, wrap)
   layout.add_view_layout_params(fetch_btn, wrap)

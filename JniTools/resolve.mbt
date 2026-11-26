@@ -5,15 +5,15 @@ pub struct RichMethod {
   mut declared : String
   name : String
   descriptor : String
-  access : Int
+  access : Int32
   is_ctor : Bool
   is_static : Bool
   checked_throws : Array[String]
   signature : String
   param_null : Array[NullKind]
   ret_null : NullKind
-  since : Int
-  removed : Int
+  since : Int32
+  removed : Int32
   mut moon_name : String
   mut pinned : Bool
   /// From the class file's `LocalVariableTable` (`""` where unknown).
@@ -24,28 +24,28 @@ pub struct RichMethod {
 pub struct RichField {
   name : String
   descriptor : String
-  access : Int
+  access : Int32
   is_static : Bool
   is_final : Bool
   constant : FieldValue?
   signature : String
   null_kind : NullKind
-  since : Int
-  removed : Int
+  since : Int32
+  removed : Int32
 }
 
 ///|
 pub struct ClassIr {
   binary : String
-  access : Int
+  access : Int32
   super_name : String
   interfaces : Array[String]
   signature : String
   moon_name : String
   methods : Array[RichMethod]
   fields : Array[RichField]
-  since : Int
-  removed : Int
+  since : Int32
+  removed : Int32
   ancestors : Array[String]
 }
 
@@ -57,7 +57,7 @@ pub struct ClassIr {
 /// (`binaries_unsorted`); the others are fallbacks (`android.jar`).
 pub struct ClassIndex {
   jar : Jar
-  slots : @hashmap.HashMap[String, Int]
+  slots : @hashmap.HashMap[String, Int32]
   cache : @hashmap.HashMap[String, ClassFile]
   extra : Array[ExtraJar]
 }
@@ -65,7 +65,7 @@ pub struct ClassIndex {
 ///|
 struct ExtraJar {
   jar : Jar
-  slots : @hashmap.HashMap[String, Int]
+  slots : @hashmap.HashMap[String, Int32]
   listed : Bool
 }
 
@@ -84,11 +84,16 @@ pub fn ClassIndex::from_jar(jar : Jar) -> ClassIndex {
 
 ///|
 fn index_of(jar : Jar) -> ClassIndex {
-  { jar, slots: slots_of(jar), cache: @hashmap.HashMap::HashMap([]), extra: [] }
+  {
+    jar,
+    slots: slots_of(jar),
+    cache: @hashmap.HashMap::HashMap([]),
+    extra: [],
+  }
 }
 
 ///|
-fn slots_of(jar : Jar) -> @hashmap.HashMap[String, Int] {
+fn slots_of(jar : Jar) -> @hashmap.HashMap[String, Int32] {
   let slots = @hashmap.HashMap::HashMap([])
   let mut i = 0
   let n = jar.count()
@@ -106,25 +111,35 @@ fn slots_of(jar : Jar) -> @hashmap.HashMap[String, Int] {
 ///|
 /// `self` first, then `extra` (and its own extras) as fallbacks whose
 /// classes are not listed as this index's own.
-pub fn ClassIndex::with_fallback(self : ClassIndex, extra : ClassIndex) -> ClassIndex {
+pub fn ClassIndex::with_fallback(
+  self : ClassIndex,
+  extra : ClassIndex,
+) -> ClassIndex {
   self.chain(extra, false)
 }
 
 ///|
 /// `self` first, then `more`, whose classes are listed as this index's own
 /// (several androidx jars generated as one set).
-pub fn ClassIndex::with_listed(self : ClassIndex, more : ClassIndex) -> ClassIndex {
+pub fn ClassIndex::with_listed(
+  self : ClassIndex,
+  more : ClassIndex,
+) -> ClassIndex {
   self.chain(more, true)
 }
 
 ///|
-fn ClassIndex::chain(self : ClassIndex, other : ClassIndex, listed : Bool) -> ClassIndex {
+fn ClassIndex::chain(
+  self : ClassIndex,
+  other : ClassIndex,
+  listed : Bool,
+) -> ClassIndex {
   let extra = self.extra.copy()
-  extra.push({ jar: other.jar, slots: other.slots, listed })
+  extra.push({ jar: other.jar, slots: other.slots, listed, })
   for e in other.extra {
-    extra.push({ jar: e.jar, slots: e.slots, listed: listed && e.listed })
+    extra.push({ jar: e.jar, slots: e.slots, listed: listed && e.listed, })
   }
-  { jar: self.jar, slots: self.slots, cache: self.cache, extra }
+  { jar: self.jar, slots: self.slots, cache: self.cache, extra, }
 }
 
 ///|
@@ -191,7 +206,7 @@ fn ClassIndex::slot_bytes(self : ClassIndex, binary : String) -> Bytes? {
 }
 
 ///|
-pub fn ClassIndex::parse_all(self : ClassIndex) -> (Int, Int) {
+pub fn ClassIndex::parse_all(self : ClassIndex) -> (Int32, Int32) {
   let mut i = 0
   let n = self.jar.count()
   let mut ok = 0
@@ -212,15 +227,10 @@ pub fn ClassIndex::parse_all(self : ClassIndex) -> (Int, Int) {
 
 ///|
 fn strip_suffix(text : String, suffix : String) -> String {
-  let chars = text.to_array()
-  let n = suffix.length()
-  let buf = StringBuilder()
-  let mut i = 0
-  while i < chars.length() - n {
-    buf.write_char(chars[i])
-    i = i + 1
+  match text.strip_suffix(suffix) {
+    Some(rest) => rest.to_owned()
+    None => text
   }
-  buf.to_string()
 }
 
 ///|
@@ -338,7 +348,12 @@ fn fill_moon_names(
 }
 
 ///|
-pub fn resolve_class(index : ClassIndex, api : ApiDb, binary : String, config : TransConfig) -> ClassIr? {
+pub fn resolve_class(
+  index : ClassIndex,
+  api : ApiDb,
+  binary : String,
+  config : TransConfig,
+) -> ClassIr? {
   if resolve_stamp.val != "" {
     let key = resolve_stamp.val + "\n" + binary
     match resolve_memo.val.get(key) {
@@ -358,7 +373,12 @@ pub fn resolve_class(index : ClassIndex, api : ApiDb, binary : String, config : 
 }
 
 ///|
-fn resolve_class_uncached(index : ClassIndex, api : ApiDb, binary : String, config : TransConfig) -> ClassIr? {
+fn resolve_class_uncached(
+  index : ClassIndex,
+  api : ApiDb,
+  binary : String,
+  config : TransConfig,
+) -> ClassIr? {
   if config.skips(binary) {
     return None
   }
@@ -371,7 +391,7 @@ fn resolve_class_uncached(index : ClassIndex, api : ApiDb, binary : String, conf
       let methods = name_overloads(merged, config)
       let fields = own_fields(index, api, file)
       let fact = match api.class_fact(binary) {
-        None => { since: 0, removed: 0 }
+        None => { since: 0, removed: 0, }
         Some(have) => have
       }
       Some({
@@ -385,7 +405,9 @@ fn resolve_class_uncached(index : ClassIndex, api : ApiDb, binary : String, conf
         fields,
         since: fact.since,
         removed: fact.removed,
-        ancestors: collect_ancestors(index, binary).filter(a => is_public_class(index, a)),
+        ancestors: collect_ancestors(index, binary).filter(a => {
+          is_public_class(index, a)
+        }),
       })
     }
   }
@@ -397,10 +419,12 @@ fn resolve_class_uncached(index : ClassIndex, api : ApiDb, binary : String, conf
 /// callers cannot obtain one, so the member is left out.
 fn mentions_hidden(index : ClassIndex, desc : String) -> Bool {
   let mut start = -1
-  for i, c in desc.to_array() {
-    if start < 0 && c == 'L' {
+  let n = desc.length()
+  for i in 0..<n {
+    let cu = desc.code_unit_at(i).to_int()
+    if start < 0 && cu == 'L'.to_int() {
       start = i + 1
-    } else if start >= 0 && c == ';' {
+    } else if start >= 0 && cu == ';'.to_int() {
       if !is_public_class(index, slice_between(desc, start, i)) {
         return true
       }
@@ -414,7 +438,11 @@ fn mentions_hidden(index : ClassIndex, desc : String) -> Bool {
 /// Members inherited from a non-public class (`TypefaceCompatBaseImpl`,
 /// package-private in androidx) have no wrapper to forward to: they become
 /// the emitting class's own members (JNI resolves them through it).
-fn adopt_hidden(index : ClassIndex, methods : Array[RichMethod], binary : String) -> Unit {
+fn adopt_hidden(
+  index : ClassIndex,
+  methods : Array[RichMethod],
+  binary : String,
+) -> Unit {
   for meth in methods {
     if meth.declared != binary && !is_public_class(index, meth.declared) {
       meth.declared = binary
@@ -442,7 +470,11 @@ fn retarget_owner(methods : Array[RichMethod], binary : String) -> Unit {
 }
 
 ///|
-fn own_fields(index : ClassIndex, api : ApiDb, file : ClassFile) -> Array[RichField] {
+fn own_fields(
+  index : ClassIndex,
+  api : ApiDb,
+  file : ClassFile,
+) -> Array[RichField] {
   let out : Array[RichField] = []
   let mut i = 0
   while i < file.fields.length() {
@@ -454,8 +486,8 @@ fn own_fields(index : ClassIndex, api : ApiDb, file : ClassFile) -> Array[RichFi
         Some(have) => have
         None =>
           match api.class_fact(file.this_class) {
-            Some(have) => { since: have.since, removed: 0 }
-            None => { since: 0, removed: 0 }
+            Some(have) => { since: have.since, removed: 0, }
+            None => { since: 0, removed: 0, }
           }
       }
       out.push({
@@ -495,7 +527,7 @@ fn never_null_field(owner : String, field : ClassField) -> Bool {
 }
 
 ///|
-fn field_visible(access : Int) -> Bool {
+fn field_visible(access : Int32) -> Bool {
   let is_public = (access & 0x0001) != 0
   let is_protected = (access & 0x0004) != 0
   let synthetic = (access & 0x1000) != 0
@@ -503,7 +535,7 @@ fn field_visible(access : Int) -> Bool {
 }
 
 ///|
-fn method_visible(access : Int) -> Bool {
+fn method_visible(access : Int32) -> Bool {
   let is_public = (access & 0x0001) != 0
   let is_protected = (access & 0x0004) != 0
   let bridge = (access & 0x0040) != 0
@@ -522,7 +554,11 @@ fn kotlin_hidden(meth : ClassMethod) -> Bool {
 }
 
 ///|
-fn merged_methods(index : ClassIndex, api : ApiDb, file : ClassFile) -> Array[RichMethod] {
+fn merged_methods(
+  index : ClassIndex,
+  api : ApiDb,
+  file : ClassFile,
+) -> Array[RichMethod] {
   let out : Array[RichMethod] = []
   let seen = @hashmap.HashMap::HashMap([])
   add_declared(index, api, file, true, out, seen)
@@ -549,7 +585,7 @@ fn walk_interfaces(
   api : ApiDb,
   names : Array[String],
   out : Array[RichMethod],
-  seen : @hashmap.HashMap[String, Int],
+  seen : @hashmap.HashMap[String, Int32],
 ) -> Unit {
   let mut i = 0
   while i < names.length() {
@@ -571,7 +607,7 @@ fn add_declared(
   file : ClassFile,
   own : Bool,
   out : Array[RichMethod],
-  seen : @hashmap.HashMap[String, Int],
+  seen : @hashmap.HashMap[String, Int32],
 ) -> Unit {
   let mut i = 0
   while i < file.methods.length() {
@@ -596,7 +632,12 @@ fn add_declared(
 }
 
 ///|
-fn to_rich(index : ClassIndex, api : ApiDb, declared : String, meth : ClassMethod) -> RichMethod {
+fn to_rich(
+  index : ClassIndex,
+  api : ApiDb,
+  declared : String,
+  meth : ClassMethod,
+) -> RichMethod {
   let pairs : Array[(String, Array[String])] = []
   let mut i = 0
   while i < meth.throws.length() {
@@ -611,8 +652,8 @@ fn to_rich(index : ClassIndex, api : ApiDb, declared : String, meth : ClassMetho
         None => 0
       }
       match api.inherited_method_fact(declared, meth.name, meth.descriptor) {
-        Some(up) if up.since > class_since => { since: up.since, removed: 0 }
-        _ => { since: class_since, removed: 0 }
+        Some(up) if up.since > class_since => { since: up.since, removed: 0, }
+        _ => { since: class_since, removed: 0, }
       }
     }
   }

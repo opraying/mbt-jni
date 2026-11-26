@@ -55,7 +55,7 @@ pub fn[C : IsContext] clipboard_text(
 pub fn[C : IsContext] set_clipboard_text(
   ctx : C,
   text : String,
-  label? : String = "",
+  label~ : String = "",
 ) -> Unit raise @JniRuntime.JniError {
   let c = ctx.as_context()
   let svc = c.get_system_service(Context_CLIPBOARD_SERVICE)

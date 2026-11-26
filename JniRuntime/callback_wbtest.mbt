@@ -2,10 +2,10 @@
 #borrow(objs, first, second)
 extern "C" fn jni_wb_fixed_obj_matches(
   objs : FixedArray[JObject],
-  n : Int,
+  n : Int32,
   first : JObject,
   second : JObject,
-) -> Int = "jni_wb_fixed_obj_matches"
+) -> Int32 = "jni_wb_fixed_obj_matches"
 
 ///|
 test "FixedArray[JObject] passes direct element pointers matching void **classes in C" {

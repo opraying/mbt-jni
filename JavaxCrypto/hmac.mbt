@@ -75,8 +75,8 @@ pub fn hmac_sha512(
 pub fn pbkdf2_hmac_sha256(
   password : String,
   salt : Bytes,
-  iterations : Int,
-  key_bits : Int,
+  iterations : Int32,
+  key_bits : Int32,
 ) -> Bytes raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
@@ -92,10 +92,7 @@ pub fn pbkdf2_hmac_sha256(
   }
   let salt_arr = bytes_to_jbyte_array(salt)
   let spec = @JavaxCryptoSpec.PBEKeySpec::new_array_byte_int_int(
-    pw_arr,
-    salt_arr,
-    iterations,
-    key_bits,
+    pw_arr, salt_arr, iterations, key_bits,
   )
   @JniRuntime.check_jni()
   let secret = match factory.generate_secret(spec) {
@@ -114,12 +111,12 @@ pub fn pbkdf2_hmac_sha256(
 
 ///|
 fn aes_gcm_crypt(
-  mode : Int,
+  mode : Int32,
   key : Bytes,
   iv : Bytes,
   input : Bytes,
   aad : Bytes,
-  tag_bits : Int,
+  tag_bits : Int32,
 ) -> Bytes raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
@@ -152,8 +149,8 @@ pub fn aes_gcm_encrypt(
   key : Bytes,
   iv : Bytes,
   plaintext : Bytes,
-  aad? : Bytes = b"",
-  tag_bits? : Int = 128,
+  aad~ : Bytes = b"",
+  tag_bits~ : Int32 = 128,
 ) -> Bytes raise @JniRuntime.JniError {
   aes_gcm_crypt(Cipher_ENCRYPT_MODE, key, iv, plaintext, aad, tag_bits)
 }
@@ -164,15 +161,8 @@ pub fn aes_gcm_decrypt(
   key : Bytes,
   iv : Bytes,
   ciphertext_and_tag : Bytes,
-  aad? : Bytes = b"",
-  tag_bits? : Int = 128,
+  aad~ : Bytes = b"",
+  tag_bits~ : Int32 = 128,
 ) -> Bytes raise @JniRuntime.JniError {
-  aes_gcm_crypt(
-    Cipher_DECRYPT_MODE,
-    key,
-    iv,
-    ciphertext_and_tag,
-    aad,
-    tag_bits,
-  )
+  aes_gcm_crypt(Cipher_DECRYPT_MODE, key, iv, ciphertext_and_tag, aad, tag_bits)
 }

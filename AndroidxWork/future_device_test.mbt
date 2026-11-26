@@ -34,10 +34,7 @@ fn outcome(f : () -> @JniRuntime.JObject? raise) -> String {
 fn on_java_thread(task : () -> Unit) -> Unit raise {
   let run = @JniRuntime.runnable(task)
   let ctor = @JniRuntime.lookup_member(
-    b"java/lang/Thread",
-    b"<init>",
-    b"(Ljava/lang/Runnable;)V",
-    false,
+    b"java/lang/Thread", b"<init>", b"(Ljava/lang/Runnable;)V", false,
   )
   let args = @JniRuntime.Args::make(1)
   args.set_obj(0, run)
@@ -76,9 +73,7 @@ fn[T] then_keep_opt(result : T, obj : @JniRuntime.JObject?) -> T {
 /// work-runtime's `SettableFuture` (an AbstractFuture / ListenableFuture).
 fn settable() -> @JniRuntime.JObject raise {
   let create = @JniRuntime.lookup_member(
-    b"androidx/work/impl/utils/futures/SettableFuture",
-    b"create",
-    b"()Landroidx/work/impl/utils/futures/SettableFuture;",
+    b"androidx/work/impl/utils/futures/SettableFuture", b"create", b"()Landroidx/work/impl/utils/futures/SettableFuture;",
     true,
   )
   match create.invoke_static_obj(@JniRuntime.Args::make(0)) {
@@ -88,26 +83,28 @@ fn settable() -> @JniRuntime.JObject raise {
 }
 
 ///|
-fn settable_set(future : @JniRuntime.JObject, value : @JniRuntime.JObject) -> Bool {
+fn settable_set(
+  future : @JniRuntime.JObject,
+  value : @JniRuntime.JObject,
+) -> Bool {
   let args = @JniRuntime.Args::make(1)
   args.set_obj(0, value)
   @JniRuntime.lookup_member(
-    b"androidx/work/impl/utils/futures/SettableFuture",
-    b"set",
-    b"(Ljava/lang/Object;)Z",
+    b"androidx/work/impl/utils/futures/SettableFuture", b"set", b"(Ljava/lang/Object;)Z",
     false,
   ).invoke_bool(future, args)
   |> then_keep(value)
 }
 
 ///|
-fn settable_fail(future : @JniRuntime.JObject, error : @JniRuntime.JObject) -> Bool {
+fn settable_fail(
+  future : @JniRuntime.JObject,
+  error : @JniRuntime.JObject,
+) -> Bool {
   let args = @JniRuntime.Args::make(1)
   args.set_obj(0, error)
   @JniRuntime.lookup_member(
-    b"androidx/work/impl/utils/futures/SettableFuture",
-    b"setException",
-    b"(Ljava/lang/Throwable;)Z",
+    b"androidx/work/impl/utils/futures/SettableFuture", b"setException", b"(Ljava/lang/Throwable;)Z",
     false,
   ).invoke_bool(future, args)
   |> then_keep(error)
@@ -120,7 +117,7 @@ test "ListenableFuture: listener, get with timeout, failure" {
     return
   }
   let future = settable()
-  let done : Ref[Int] = { val: 0 }
+  let done : Ref[Int32] = { val: 0, }
   @JniRuntime.future_on_done(future, () => done.val = done.val + 1)
   assert_false(@JniRuntime.future_done(future))
   // Not complete: get times out.
@@ -131,8 +128,13 @@ test "ListenableFuture: listener, get with timeout, failure" {
   assert_true(waited_ms >= 40L)
   assert_eq(done.val, 0)
   // Completed on a Java thread: the listener runs there, get returns.
-  on_java_thread(() => ignore(settable_set(future, jstr("forty-two")) catch { _ => false }))
-  assert_eq(outcome(() => @JniRuntime.future_get(future, 5000L)), "ok:forty-two")
+  on_java_thread(() => {
+    ignore(settable_set(future, jstr("forty-two")) catch { _ => false })
+  })
+  assert_eq(
+    outcome(() => @JniRuntime.future_get(future, 5000L)),
+    "ok:forty-two",
+  )
   let mut spins = 0
   while done.val == 0 && spins < 100 {
     @JniHarness.sleep_ms(10)
@@ -145,7 +147,10 @@ test "ListenableFuture: listener, get with timeout, failure" {
   // A failed future raises the ExecutionException.
   let failed = settable()
   assert_true(
-    settable_fail(failed, @JavaLang.IllegalStateException::new_string("boom").as_jobject()),
+    settable_fail(
+      failed,
+      @JavaLang.IllegalStateException::new_string("boom").as_jobject(),
+    ),
   )
   let text = outcome(() => @JniRuntime.future_get(failed, 1000L))
   assert_true(text.has_prefix("java.util.concurrent.ExecutionException"))
@@ -186,18 +191,14 @@ fn deferred(
       None => ()
     }
     @JniRuntime.lookup_member(
-      b"kotlinx/coroutines/CompletableDeferredKt",
-      b"CompletableDeferred",
-      b"(Ljava/lang/Object;)Lkotlinx/coroutines/CompletableDeferred;",
+      b"kotlinx/coroutines/CompletableDeferredKt", b"CompletableDeferred", b"(Ljava/lang/Object;)Lkotlinx/coroutines/CompletableDeferred;",
       true,
     ).invoke_static_obj(args)
     |> then_keep_opt(value)
   } else {
     // CompletableDeferred(parent = null)
     @JniRuntime.lookup_member(
-      b"kotlinx/coroutines/CompletableDeferredKt",
-      b"CompletableDeferred",
-      b"(Lkotlinx/coroutines/Job;)Lkotlinx/coroutines/CompletableDeferred;",
+      b"kotlinx/coroutines/CompletableDeferredKt", b"CompletableDeferred", b"(Lkotlinx/coroutines/Job;)Lkotlinx/coroutines/CompletableDeferred;",
       true,
     ).invoke_static_obj(args)
   }
@@ -219,9 +220,7 @@ fn await_deferred(
   let args = @JniRuntime.Args::make(1)
   args.set_obj(0, continuation)
   let value = @JniRuntime.lookup_member(
-    b"kotlinx/coroutines/Deferred",
-    b"await",
-    b"(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+    b"kotlinx/coroutines/Deferred", b"await", b"(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;",
     false,
   ).invoke_obj(d, args)
   @JniRuntime.keepalive(continuation)
@@ -230,14 +229,15 @@ fn await_deferred(
 }
 
 ///|
-fn complete_deferred(d : @JniRuntime.JObject, value : @JniRuntime.JObject) -> Unit {
+fn complete_deferred(
+  d : @JniRuntime.JObject,
+  value : @JniRuntime.JObject,
+) -> Unit {
   let args = @JniRuntime.Args::make(1)
   args.set_obj(0, value)
   ignore(
     @JniRuntime.lookup_member(
-      b"kotlinx/coroutines/CompletableDeferred",
-      b"complete",
-      b"(Ljava/lang/Object;)Z",
+      b"kotlinx/coroutines/CompletableDeferred", b"complete", b"(Ljava/lang/Object;)Z",
       false,
     ).invoke_bool(d, args),
   )
@@ -250,9 +250,7 @@ fn fail_deferred(d : @JniRuntime.JObject, error : @JniRuntime.JObject) -> Unit {
   args.set_obj(0, error)
   ignore(
     @JniRuntime.lookup_member(
-      b"kotlinx/coroutines/CompletableDeferred",
-      b"completeExceptionally",
-      b"(Ljava/lang/Throwable;)Z",
+      b"kotlinx/coroutines/CompletableDeferred", b"completeExceptionally", b"(Ljava/lang/Throwable;)Z",
       false,
     ).invoke_bool(d, args),
   )
@@ -275,7 +273,9 @@ test "Kotlin suspend calls: immediate, suspended, delay, failure, timeout" {
   let later = deferred(None, false)
   on_java_thread(fn() {
     @JniHarness.sleep_ms(30)
-    complete_deferred(later, jstr("later")) catch { _ => () }
+    complete_deferred(later, jstr("later")) catch {
+      _ => ()
+    }
   })
   assert_eq(
     outcome(() => @JniRuntime.call_suspend(c => await_deferred(later, c), 5000)),
@@ -283,23 +283,23 @@ test "Kotlin suspend calls: immediate, suspended, delay, failure, timeout" {
   )
   // kotlinx.coroutines.delay: resumed by the coroutine default executor.
   let t0 = @JniHarness.now_ns()
-  let slept = outcome(() => @JniRuntime.call_suspend(
-    c => {
-      let args = @JniRuntime.Args::make(2)
-      args.set_i64(0, 60L)
-      args.set_obj(1, c)
-      let r = @JniRuntime.lookup_member(
-        b"kotlinx/coroutines/DelayKt",
-        b"delay",
-        b"(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;",
-        true,
-      ).invoke_static_obj(args)
-      @JniRuntime.keepalive(c)
-      @JniRuntime.check_jni()
-      r
-    },
-    5000,
-  ))
+  let slept = outcome(() => {
+    @JniRuntime.call_suspend(
+      c => {
+        let args = @JniRuntime.Args::make(2)
+        args.set_i64(0, 60L)
+        args.set_obj(1, c)
+        let r = @JniRuntime.lookup_member(
+          b"kotlinx/coroutines/DelayKt", b"delay", b"(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;",
+          true,
+        ).invoke_static_obj(args)
+        @JniRuntime.keepalive(c)
+        @JniRuntime.check_jni()
+        r
+      },
+      5000,
+    )
+  })
   let slept_ms = (@JniHarness.now_ns() - t0) / 1000000L
   assert_eq(slept, "ok:kotlin.Unit")
   assert_true(slept_ms >= 50L)
@@ -307,15 +307,25 @@ test "Kotlin suspend calls: immediate, suspended, delay, failure, timeout" {
   let doomed = deferred(None, false)
   on_java_thread(fn() {
     @JniHarness.sleep_ms(30)
-    fail_deferred(doomed, @JavaLang.IllegalStateException::new_string("late boom").as_jobject())
+    fail_deferred(
+      doomed,
+      @JavaLang.IllegalStateException::new_string("late boom").as_jobject(),
+    )
   })
-  let late = outcome(() => @JniRuntime.call_suspend(c => await_deferred(doomed, c), 5000))
+  let late = outcome(() => {
+    @JniRuntime.call_suspend(c => await_deferred(doomed, c), 5000)
+  })
   assert_true(late.has_prefix("java.lang.IllegalStateException"))
   assert_true(late.contains("late boom"))
   // Already failed: await throws synchronously.
   let failed = deferred(None, false)
-  fail_deferred(failed, @JavaLang.IllegalStateException::new_string("early").as_jobject())
-  let early = outcome(() => @JniRuntime.call_suspend(c => await_deferred(failed, c), 1000))
+  fail_deferred(
+    failed,
+    @JavaLang.IllegalStateException::new_string("early").as_jobject(),
+  )
+  let early = outcome(() => {
+    @JniRuntime.call_suspend(c => await_deferred(failed, c), 1000)
+  })
   assert_true(early.has_prefix("java.lang.IllegalStateException"))
   // Never completes: the timeout raises Missing.
   let never = deferred(None, false)

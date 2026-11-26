@@ -1,9 +1,7 @@
 ///|
 fn perf_activity() -> @AndroidApp.Activity? {
   let target = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"activity",
-    b"()Landroid/app/Activity;",
+    b"research/mbt/testharness/Probe", b"activity", b"()Landroid/app/Activity;",
     true,
   )
   match target.invoke_static_obj(@JniRuntime.Args::make(0)) {
@@ -13,20 +11,17 @@ fn perf_activity() -> @AndroidApp.Activity? {
 }
 
 ///|
-fn big(n : Int, mark : String) -> @JniUi.Node {
-  @JniUi.column(
-    "root",
-    [
-      @JniUi.edit("", fn(_s) { () }, key="draft"),
-      @JniUi.button("add", fn() { () }, key="add"),
-      @JniUi.list(
-        n,
-        fn(i) { i.to_string() },
-        fn(i) { @JniUi.text(mark + i.to_string()) },
-        key_name="rows",
-      ),
-    ],
-  )
+fn big(n : Int32, mark : String) -> @JniUi.Node {
+  @JniUi.column("root", [
+    @JniUi.edit("", fn(_s) { () }, key="draft"),
+    @JniUi.button("add", fn() { () }, key="add"),
+    @JniUi.list(
+      n,
+      fn(i) { i.to_string() },
+      fn(i) { @JniUi.text(mark + i.to_string()) },
+      key_name="rows",
+    ),
+  ])
 }
 
 ///|

@@ -40,7 +40,9 @@ test "JniError.Missing and host markers: Show, Debug, Eq, domain, code, is_*" {
 ///|
 test "WeakRef[T] compiles and reports cleared on host without JVM" {
   let obj = @JniRuntime.null_object()
-  let wr : @JniRuntime.WeakRef[@JniRuntime.JObject] = @JniRuntime.WeakRef::new(obj)
+  let wr : @JniRuntime.WeakRef[@JniRuntime.JObject] = @JniRuntime.WeakRef::new(
+    obj,
+  )
   assert_true(wr.is_cleared())
   assert_true(wr.get() is None)
   let mut tapped = false
@@ -51,7 +53,7 @@ test "WeakRef[T] compiles and reports cleared on host without JVM" {
 
 ///|
 test "Subscription cancel is idempotent and tracks active state" {
-  let count : Ref[Int] = { val: 0 }
+  let count : Ref[Int32] = { val: 0, }
   let sub = @JniRuntime.Subscription::new(fn() { count.val = count.val + 1 })
   assert_true(sub.is_active())
   sub.cancel()
@@ -168,14 +170,12 @@ async test "async kit: sleep_ms, yield_now, with_timeout*, all_async, any_async,
   assert_eq(ok_val, 7)
 
   let mut saw_timeout = false
-  try {
-    ignore(
-      @JniRuntime.with_timeout(15, async fn() {
-        @JniRuntime.sleep_ms(200)
-        1
-      }),
-    )
-  } catch {
+  ignore(
+    @JniRuntime.with_timeout(15, async fn() {
+      @JniRuntime.sleep_ms(200)
+      1
+    }),
+  ) catch {
     e => saw_timeout = e.is_timeout()
   }
   assert_true(saw_timeout)
@@ -216,27 +216,21 @@ async test "async kit: sleep_ms, yield_now, with_timeout*, all_async, any_async,
   let blocking_res = @JniRuntime.all_async(
     [
       async fn() {
-        @JniRuntime.run_blocking(fn() {
-          (!@JniRuntime.is_main_thread(), 11)
-        })
+        @JniRuntime.run_blocking(fn() { (!@JniRuntime.is_main_thread(), 11) })
       },
       async fn() {
-        @JniRuntime.run_blocking(fn() {
-          (!@JniRuntime.is_main_thread(), 22)
-        })
+        @JniRuntime.run_blocking(fn() { (!@JniRuntime.is_main_thread(), 22) })
       },
     ][:],
   )
   assert_eq(blocking_res, [(true, 11), (true, 22)])
 
   let mut saw_err = false
-  try {
-    ignore(
-      @JniRuntime.run_blocking(fn() -> Int raise @JniRuntime.JniError {
-        raise @JniRuntime.JniError::cancelled()
-      }),
-    )
-  } catch {
+  ignore(
+    @JniRuntime.run_blocking(fn() -> Int32 raise @JniRuntime.JniError {
+      raise @JniRuntime.JniError::cancelled()
+    }),
+  ) catch {
     e => saw_err = e.is_cancelled()
   }
   assert_true(saw_err)
@@ -247,7 +241,7 @@ async test "async kit: sleep_ms, yield_now, with_timeout*, all_async, any_async,
 
 ///|
 async test "with_async_scope, AsyncScope, AsyncTask, AsyncQueue" {
-  let q : @JniRuntime.AsyncQueue[Int] = @JniRuntime.AsyncQueue::bounded(2)
+  let q : @JniRuntime.AsyncQueue[Int32] = @JniRuntime.AsyncQueue::bounded(2)
   assert_true(q.try_put(1))
   assert_true(q.try_put(2))
   assert_true(!q.try_put(3))
@@ -290,7 +284,7 @@ async test "with_async_scope, AsyncScope, AsyncTask, AsyncQueue" {
 async test "all_async and any_async respect max_concurrent" {
   let active = @ref.Ref(0)
   let max_seen = @ref.Ref(0)
-  let tasks : Array[async () -> Int] = Array::makei(8, fn(i) {
+  let tasks : Array[async () -> Int32] = Array::makei(8, fn(i) {
     async fn() {
       active.val = active.val + 1
       if active.val > max_seen.val {
@@ -351,16 +345,14 @@ async test "run_blocking propagates cancellation under with_timeout_opt and task
   assert_true(defer_ran.val)
 
   let mut saw_timeout = false
-  try {
-    ignore(
-      @JniRuntime.with_timeout(15, async fn() {
-        @JniRuntime.run_blocking(fn() {
-          @JniRuntime.with_gil_released(fn() { @JniHarness.sleep_ms(120) })
-          99
-        })
-      }),
-    )
-  } catch {
+  ignore(
+    @JniRuntime.with_timeout(15, async fn() {
+      @JniRuntime.run_blocking(fn() {
+        @JniRuntime.with_gil_released(fn() { @JniHarness.sleep_ms(120) })
+        99
+      })
+    }),
+  ) catch {
     e => saw_timeout = e.is_timeout()
   }
   assert_true(saw_timeout)

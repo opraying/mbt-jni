@@ -8,7 +8,7 @@ priv struct TextChangeWatcher {
 }
 
 ///|
-impl @AndroidText.TextWatcherImpl for TextChangeWatcher with before_text_changed(
+impl @AndroidText.TextWatcherImpl for TextChangeWatcher with fn before_text_changed(
   _self,
   _tw,
   _s,
@@ -20,7 +20,7 @@ impl @AndroidText.TextWatcherImpl for TextChangeWatcher with before_text_changed
 }
 
 ///|
-impl @AndroidText.TextWatcherImpl for TextChangeWatcher with on_text_changed(
+impl @AndroidText.TextWatcherImpl for TextChangeWatcher with fn on_text_changed(
   self,
   _tw,
   s,
@@ -41,7 +41,7 @@ impl @AndroidText.TextWatcherImpl for TextChangeWatcher with on_text_changed(
 }
 
 ///|
-impl @AndroidText.TextWatcherImpl for TextChangeWatcher with after_text_changed(
+impl @AndroidText.TextWatcherImpl for TextChangeWatcher with fn after_text_changed(
   _self,
   _tw,
   _s,
@@ -78,9 +78,10 @@ pub fn TextView::on_text_changed(
 ) -> @JniRuntime.Subscription {
   let weak_view = @JniRuntime.WeakRef::new(self)
   try {
-    let watcher = @AndroidText.TextWatcher::from_impl(
-      TextChangeWatcher::{ weak_view, handler },
-    )
+    let watcher = @AndroidText.TextWatcher::from_impl(TextChangeWatcher::{
+      weak_view,
+      handler,
+    })
     let weak_watcher = @JniRuntime.WeakRef::new(watcher)
     self.add_text_changed_listener(watcher)
     @JniRuntime.Subscription::new(fn() {
@@ -145,7 +146,9 @@ pub fn EditText::on_text_changed(
   self : EditText,
   handler : (EditText, String) -> Unit,
 ) -> @JniRuntime.Subscription {
-  self.as_text_view().on_text_changed(fn(tv, s) {
+  self
+  .as_text_view()
+  .on_text_changed(fn(tv, s) {
     match EditText::cast(tv) {
       Some(et) => handler(et, s)
       None => ()
@@ -160,7 +163,7 @@ pub fn EditText::on_text_changed(
 /// Returns an inactive `Subscription::empty()` safely on host.
 pub fn EditText::on_submit(
   self : EditText,
-  handler : (Int, String) -> Bool,
+  handler : (Int32, String) -> Bool,
 ) -> @JniRuntime.Subscription {
   if !@JniRuntime.is_android() {
     return @JniRuntime.Subscription::empty()
@@ -210,7 +213,7 @@ pub fn EditText::on_submit(
 ///|
 /// Returns the current selection range `(start, end)` normalized so both bounds
 /// are non-negative and `start <= end`. Returns `(0, 0)` safely on host.
-pub fn EditText::selection_range(self : EditText) -> (Int, Int) {
+pub fn EditText::selection_range(self : EditText) -> (Int32, Int32) {
   if !@JniRuntime.is_android() {
     return (0, 0)
   }
@@ -231,8 +234,8 @@ pub fn EditText::selection_range(self : EditText) -> (Int, Int) {
 /// to `0`). Safe no-op on host without a JVM.
 pub fn EditText::set_selection_range(
   self : EditText,
-  start : Int,
-  stop : Int,
+  start : Int32,
+  stop : Int32,
 ) -> Unit {
   if !@JniRuntime.is_android() {
     return
@@ -325,9 +328,9 @@ pub fn ToggleButton::on_checked_change(
 pub fn PopupMenu::add_item(
   self : PopupMenu,
   title : String,
-  id? : Int = 0,
-  group_id? : Int = 0,
-  order? : Int = 0,
+  id~ : Int32 = 0,
+  group_id~ : Int32 = 0,
+  order~ : Int32 = 0,
 ) -> @AndroidView.MenuItem? {
   if !@JniRuntime.is_android() {
     return None
@@ -398,9 +401,7 @@ pub fn PopupMenu::on_dismiss(
       match weak.get() {
         Some(pm) =>
           pm.set_on_dismiss_listener(
-            PopupMenu_OnDismissListener::from_jobject(
-              @JniRuntime.null_object(),
-            ),
+            PopupMenu_OnDismissListener::from_jobject(@JniRuntime.null_object()),
           )
         None => ()
       }

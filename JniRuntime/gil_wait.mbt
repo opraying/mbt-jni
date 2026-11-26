@@ -12,13 +12,13 @@ pub fn gil_wait_arm(on : Bool) -> Unit {
 
 ///|
 /// Number of recorded GIL wait samples.
-pub fn gil_wait_count() -> Int {
+pub fn gil_wait_count() -> Int32 {
   jni_gil_wait_count()
 }
 
 ///|
 /// The `pct` percentile GIL wait in nanoseconds, or `-1` with no samples.
-pub fn gil_wait_pct(pct : Int) -> Int64 {
+pub fn gil_wait_pct(pct : Int32) -> Int64 {
   jni_gil_wait_pct(pct)
 }
 
@@ -26,13 +26,13 @@ pub fn gil_wait_pct(pct : Int) -> Int64 {
 extern "C" fn jni_gil_wait_reset() -> Unit = "jni_gil_wait_reset"
 
 ///|
-extern "C" fn jni_gil_wait_arm(on : Int) -> Unit = "jni_gil_wait_arm"
+extern "C" fn jni_gil_wait_arm(on : Int32) -> Unit = "jni_gil_wait_arm"
 
 ///|
-extern "C" fn jni_gil_wait_count() -> Int = "jni_gil_wait_count"
+extern "C" fn jni_gil_wait_count() -> Int32 = "jni_gil_wait_count"
 
 ///|
-extern "C" fn jni_gil_wait_pct(pct : Int) -> Int64 = "jni_gil_wait_pct"
+extern "C" fn jni_gil_wait_pct(pct : Int32) -> Int64 = "jni_gil_wait_pct"
 
 ///|
 /// Releases and re-takes the GIL, so a waiting thread can run. For tests.
@@ -45,18 +45,18 @@ extern "C" fn jni_gil_ping() -> Unit = "jni_gil_ping"
 
 ///|
 /// A GIL safepoint that returns `x + 1`. For tests and benchmarks.
-pub fn gil_touch(x : Int) -> Int {
+pub fn gil_touch(x : Int32) -> Int32 {
   jni_gil_touch(x)
 }
 
 ///|
-extern "C" fn jni_gil_touch(x : Int) -> Int = "jni_gil_touch"
+extern "C" fn jni_gil_touch(x : Int32) -> Int32 = "jni_gil_touch"
 
 ///|
-extern "C" fn jni_gil_release() -> Int = "jni_gil_release"
+extern "C" fn jni_gil_release() -> Int32 = "jni_gil_release"
 
 ///|
-extern "C" fn jni_gil_restore(token : Int) -> Unit = "jni_gil_restore"
+extern "C" fn jni_gil_restore(token : Int32) -> Unit = "jni_gil_restore"
 
 ///|
 /// Temporarily release the `JniRuntime` GIL while running `f`, always

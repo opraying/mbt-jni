@@ -10,16 +10,16 @@ pub struct Mount {
 
 ///|
 priv struct ListBox {
-  count : @ref.Ref[Int]
-  key_fn : @ref.Ref[(Int) -> String]
-  row_fn : @ref.Ref[(Int) -> Node]
+  count : @ref.Ref[Int32]
+  key_fn : @ref.Ref[(Int32) -> String]
+  row_fn : @ref.Ref[(Int32) -> Node]
   adapter : @AndroidWidget.BaseAdapter
 }
 
 ///|
 struct Host {
   key : String
-  tag : Int
+  tag : Int32
   view : @AndroidView.View
   mut text : String
   mut kids : Array[Host]
@@ -36,9 +36,7 @@ struct Host {
 
 ///|
 fn[T] frame(body : () -> T) -> T {
-  try {
-    @JniRuntime.with_local_frame(512, body)
-  } catch {
+  @JniRuntime.with_local_frame(512, body) catch {
     _ => body()
   }
 }
@@ -48,7 +46,7 @@ fn[T] frame(body : () -> T) -> T {
 pub fn mount(activity : @AndroidApp.Activity, tree : Node) -> Mount {
   let built = frame(fn() { build(activity, tree, 0, true) })
   activity.set_content_view(built.view)
-  { activity, current: @ref.Ref(Some(built)) }
+  { activity, current: @ref.Ref(Some(built)), }
 }
 
 ///|
@@ -68,7 +66,7 @@ pub fn Mount::rerender(self : Mount, tree : Node) -> Unit {
 }
 
 ///|
-fn px(_activity : @AndroidApp.Activity, dp : Int) -> Int {
+fn px(_activity : @AndroidApp.Activity, dp : Int32) -> Int32 {
   dp * 3
 }
 
@@ -121,7 +119,10 @@ fn bind_insets(root : @AndroidView.View) -> Unit {
 }
 
 ///|
-fn pad_for_insets(view_obj : @JniRuntime.JObject, insets_obj : @JniRuntime.JObject) -> Unit {
+fn pad_for_insets(
+  view_obj : @JniRuntime.JObject,
+  insets_obj : @JniRuntime.JObject,
+) -> Unit {
   let view = @AndroidView.View::from_jobject(view_obj)
   let insets = @AndroidView.WindowInsets::from_jobject(insets_obj)
   let extra = 12
@@ -129,7 +130,9 @@ fn pad_for_insets(view_obj : @JniRuntime.JObject, insets_obj : @JniRuntime.JObje
     @AndroidView.WindowInsets_Type::system_bars_available() &&
     @AndroidView.WindowInsets_Type::ime_available() {
     try {
-      let bars = insets.get_insets(@AndroidView.WindowInsets_Type::system_bars())
+      let bars = insets.get_insets(
+        @AndroidView.WindowInsets_Type::system_bars(),
+      )
       let ime = insets.get_insets(@AndroidView.WindowInsets_Type::ime())
       let ime_bottom = ime.get_bottom()
       let bars_bottom = bars.get_bottom()
@@ -177,7 +180,12 @@ fn place(
 }
 
 ///|
-fn build(activity : @AndroidApp.Activity, node : Node, index : Int, inset : Bool) -> Host {
+fn build(
+  activity : @AndroidApp.Activity,
+  node : Node,
+  index : Int32,
+  inset : Bool,
+) -> Host {
   let key = node_key(node, index)
   let click_cb = @ref.Ref(node.on_click)
   let edit_cb = @ref.Ref(node.on_change)
@@ -197,12 +205,36 @@ fn build(activity : @AndroidApp.Activity, node : Node, index : Int, inset : Bool
       kids.push(child)
       i = i + 1
     }
-    host_of(key, node.tag, layout.as_view(), "", kids, None, edit_cb, click_cb, None, None, None)
+    host_of(
+      key,
+      node.tag,
+      layout.as_view(),
+      "",
+      kids,
+      None,
+      edit_cb,
+      click_cb,
+      None,
+      None,
+      None,
+    )
   } else if node.tag == 3 {
     let view = @AndroidWidget.TextView::new(activity)
     view.set_text(node.text)
     view.set_text_color(0xFF000000)
-    host_of(key, 3, view.as_view(), node.text, [], None, edit_cb, click_cb, Some(view), None, None)
+    host_of(
+      key,
+      3,
+      view.as_view(),
+      node.text,
+      [],
+      None,
+      edit_cb,
+      click_cb,
+      Some(view),
+      None,
+      None,
+    )
   } else if node.tag == 4 {
     let view = @AndroidWidget.Button::new(activity)
     view.set_text(node.text)
@@ -217,7 +249,19 @@ fn build(activity : @AndroidApp.Activity, node : Node, index : Int, inset : Bool
     } catch {
       _ => ()
     }
-    host_of(key, 4, view.as_view(), node.text, [], None, edit_cb, click_cb, None, None, Some(view))
+    host_of(
+      key,
+      4,
+      view.as_view(),
+      node.text,
+      [],
+      None,
+      edit_cb,
+      click_cb,
+      None,
+      None,
+      Some(view),
+    )
   } else if node.tag == 5 {
     let view = @AndroidWidget.EditText::new(activity)
     view.set_text(node.text)
@@ -236,17 +280,34 @@ fn build(activity : @AndroidApp.Activity, node : Node, index : Int, inset : Bool
     } catch {
       _ => ()
     }
-    host_of(key, 5, view.as_view(), node.text, [], None, edit_cb, click_cb, None, Some(view), None, shown~)
+    host_of(
+      key,
+      5,
+      view.as_view(),
+      node.text,
+      [],
+      None,
+      edit_cb,
+      click_cb,
+      None,
+      Some(view),
+      None,
+      shown~,
+    )
   } else if node.tag == 6 {
     let count = @ref.Ref(node.count)
-    let key_fn = @ref.Ref(match node.key_fn {
-      Some(f) => f
-      None => fn(_i) { "" }
-    })
-    let row_fn = @ref.Ref(match node.row_fn {
-      Some(f) => f
-      None => fn(_i) { text("") }
-    })
+    let key_fn = @ref.Ref(
+      match node.key_fn {
+        Some(f) => f
+        None => fn(_i) { "" }
+      },
+    )
+    let row_fn = @ref.Ref(
+      match node.row_fn {
+        Some(f) => f
+        None => fn(_i) { text("") }
+      },
+    )
     let list = @AndroidWidget.ListView::new(activity)
     let adapter = @AndroidWidget.base_adapter(
       fn() { count.val },
@@ -270,12 +331,36 @@ fn build(activity : @AndroidApp.Activity, node : Node, index : Int, inset : Bool
     )
     list.set_adapter(adapter)
     let boxed = { count, key_fn, row_fn, adapter, }
-    host_of(key, 6, list.as_view(), "", [], Some(boxed), edit_cb, click_cb, None, None, None)
+    host_of(
+      key,
+      6,
+      list.as_view(),
+      "",
+      [],
+      Some(boxed),
+      edit_cb,
+      click_cb,
+      None,
+      None,
+      None,
+    )
   } else if node.tag == 8 {
     let view = @AndroidWidget.ImageView::new(activity)
     view.set_minimum_height(px(activity, 24))
     view.set_background_color(node.color)
-    host_of(key, 8, view.as_view(), "", [], None, edit_cb, click_cb, None, None, None)
+    host_of(
+      key,
+      8,
+      view.as_view(),
+      "",
+      [],
+      None,
+      edit_cb,
+      click_cb,
+      None,
+      None,
+      None,
+    )
   } else {
     let view = @AndroidView.View::new(activity)
     view.set_minimum_height(px(activity, node.count))
@@ -284,7 +369,10 @@ fn build(activity : @AndroidApp.Activity, node : Node, index : Int, inset : Bool
 }
 
 ///|
-fn fresh_row(activity : @AndroidApp.Activity, label : String) -> @AndroidView.View {
+fn fresh_row(
+  activity : @AndroidApp.Activity,
+  label : String,
+) -> @AndroidView.View {
   let row = @AndroidWidget.TextView::new(activity)
   row.set_text(label)
   row.set_text_color(0xFF000000)
@@ -301,32 +389,32 @@ fn watch_edit(
   cb : @ref.Ref[((String) -> Unit)?],
   shown : (String) -> Unit,
 ) -> @AndroidText.TextWatcher raise @JniRuntime.JniError {
-  let proxy = @JniRuntime.implement(
-    [b"android/text/TextWatcher"],
-    fn(name, args) {
-      if name == "afterTextChanged" && args.length() > 0 {
-        match args[0] {
-          None => ()
-          Some(obj) => {
-            let text = @AndroidText.Editable::from_jobject(obj).to_string_()
-            shown(text)
-            match cb.val {
-              Some(f) => f(text)
-              None => ()
-            }
+  let proxy = @JniRuntime.implement([b"android/text/TextWatcher"], fn(
+    name,
+    args,
+  ) {
+    if name == "afterTextChanged" && args.length() > 0 {
+      match args[0] {
+        None => ()
+        Some(obj) => {
+          let text = @AndroidText.Editable::from_jobject(obj).to_string_()
+          shown(text)
+          match cb.val {
+            Some(f) => f(text)
+            None => ()
           }
         }
       }
-      None
-    },
-  )
+    }
+    None
+  })
   @AndroidText.TextWatcher::from_jobject(proxy)
 }
 
 ///|
 fn host_of(
   key : String,
-  tag : Int,
+  tag : Int32,
   view : @AndroidView.View,
   text : String,
   kids : Array[Host],
@@ -336,7 +424,7 @@ fn host_of(
   text_view : @AndroidWidget.TextView?,
   edit_view : @AndroidWidget.EditText?,
   button : @AndroidWidget.Button?,
-  shown? : @ref.Ref[String] = @ref.Ref(""),
+  shown~ : @ref.Ref[String] = @ref.Ref(""),
 ) -> Host {
   {
     key,
@@ -360,7 +448,7 @@ fn reconcile(
   parent : @AndroidWidget.LinearLayout?,
   old : Host,
   node : Node,
-  index : Int,
+  index : Int32,
 ) -> Host {
   let key = node_key(node, index)
   if old.tag != node.tag || old.key != key {
@@ -380,7 +468,8 @@ fn reconcile(
     if node.tag == 1 || node.tag == 2 {
       match @AndroidWidget.LinearLayout::cast(old.view) {
         None => ()
-        Some(layout) => old.kids = sync_kids(activity, layout, old.kids, node.kids)
+        Some(layout) =>
+          old.kids = sync_kids(activity, layout, old.kids, node.kids)
       }
     }
     old
@@ -392,7 +481,10 @@ fn patch(host : Host, node : Node) -> Unit {
   host.click_cb.val = node.on_click
   host.edit_cb.val = node.on_change
   match host.edit_view {
-    Some(view) => if host.edit_shown.val != node.text { view.set_text(node.text) }
+    Some(view) =>
+      if host.edit_shown.val != node.text {
+        view.set_text(node.text)
+      }
     None => ()
   }
   if host.text != node.text {
@@ -440,7 +532,7 @@ fn sync_kids(
   }
   let out : Array[Host] = []
   let fresh : Array[Bool] = []
-  let old_at : Array[Int] = []
+  let old_at : Array[Int32] = []
   i = 0
   while i < kids.length() {
     let k = node_key(kids[i], i)
@@ -460,7 +552,8 @@ fn sync_kids(
       if host.tag == 1 || host.tag == 2 {
         match @AndroidWidget.LinearLayout::cast(host.view) {
           None => ()
-          Some(inner) => host.kids = sync_kids(activity, inner, host.kids, kids[i].kids)
+          Some(inner) =>
+            host.kids = sync_kids(activity, inner, host.kids, kids[i].kids)
         }
       }
       out.push(host)
@@ -502,7 +595,7 @@ fn sync_kids(
 }
 
 ///|
-fn order_kept(indexes : Array[Int]) -> Bool {
+fn order_kept(indexes : Array[Int32]) -> Bool {
   let mut prev = -1
   let mut i = 0
   while i < indexes.length() {
@@ -518,7 +611,11 @@ fn order_kept(indexes : Array[Int]) -> Bool {
 }
 
 ///|
-fn place_at(layout : @AndroidWidget.LinearLayout, host : Host, index : Int) -> Unit {
+fn place_at(
+  layout : @AndroidWidget.LinearLayout,
+  host : Host,
+  index : Int32,
+) -> Unit {
   let horizontal = layout.orientation() == 0
   let params = if host.tag == 6 {
     @AndroidWidget.LinearLayout_LayoutParams::new_float(-1, 0, 1.0)
@@ -547,7 +644,7 @@ fn release_host(host : Host) -> Unit {
 
 ///|
 /// Item count of the list at root child `index`, or `-1` if it is not a list.
-pub fn Mount::list_count_at(self : Mount, index : Int) -> Int {
+pub fn Mount::list_count_at(self : Mount, index : Int32) -> Int32 {
   match self.current.val {
     None => -1
     Some(root) =>
@@ -568,7 +665,11 @@ pub fn Mount::list_count_at(self : Mount, index : Int) -> Int {
 
 ///|
 /// Scrolls the list at root child `index` to `position`.
-pub fn Mount::scroll_list(self : Mount, index : Int, position : Int) -> Unit {
+pub fn Mount::scroll_list(
+  self : Mount,
+  index : Int32,
+  position : Int32,
+) -> Unit {
   match self.current.val {
     None => ()
     Some(root) =>

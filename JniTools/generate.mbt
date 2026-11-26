@@ -11,11 +11,11 @@ extern "C" fn jni_write_text(path : String, text : String) -> Unit = "jni_write_
 
 ///|
 #borrow(path)
-extern "C" fn jni_mkdir(path : String) -> Int = "jni_mkdir"
+extern "C" fn jni_mkdir(path : String) -> Int32 = "jni_mkdir"
 
 ///|
 #borrow(target, linkpath)
-extern "C" fn jni_symlink(target : String, linkpath : String) -> Int = "jni_symlink"
+extern "C" fn jni_symlink(target : String, linkpath : String) -> Int32 = "jni_symlink"
 
 ///|
 #borrow(path)
@@ -40,7 +40,7 @@ extern "C" fn jni_list_hand_mbt(dir : String) -> String = "jni_list_hand_mbt"
 priv struct GenRequest {
   packages : Array[String]
   with_deps : Bool
-  jobs : Int
+  jobs : Int32
   merge_scc : Bool
   jar_path : String
   null_report : Bool
@@ -51,7 +51,7 @@ priv struct GenRequest {
 }
 
 ///|
-pub fn run_generate(argv : Array[String]) -> Int {
+pub fn run_generate(argv : Array[String]) -> Int32 {
   let mut ai = 0
   while ai < argv.length() {
     if argv[ai] == "--readmes" {
@@ -63,14 +63,12 @@ pub fn run_generate(argv : Array[String]) -> Int {
   let started = jni_now_ms()
   let req = parse_gen_args(argv)
   if req.packages.length() == 0 {
-    println("usage: moon run JniTools -- generate [Pkg...] [--with-deps] [-j N]")
+    println(
+      "usage: moon run JniTools -- generate [Pkg...] [--with-deps] [-j N]",
+    )
     return 1
   }
-  let jar = if req.jar_path == "" {
-    android_jar_path()
-  } else {
-    req.jar_path
-  }
+  let jar = if req.jar_path == "" { android_jar_path() } else { req.jar_path }
   let list = list_jars(req.jar_list)
   let fp = jni_file_fp(jar) + list.fp
   register_packages(req.packages)
@@ -79,12 +77,24 @@ pub fn run_generate(argv : Array[String]) -> Int {
     return 1
   }
   let config = load_repo_config()
-  let stamp = fp + "\n" + emit_schema + "\n" + config_key(config) + "\n" + join_args(req)
+  let stamp = fp +
+    "\n" +
+    emit_schema +
+    "\n" +
+    config_key(config) +
+    "\n" +
+    join_args(req)
   let stamp_path = "generated/.run-stamp"
   let previous = text_of(jni_read_file(stamp_path))
   if previous == stamp {
     let elapsed = jni_now_ms() - started
-    println("generate hot " + elapsed.to_string() + " ms (stamp hit, " + req.packages.length().to_string() + " packages)")
+    println(
+      "generate hot " +
+      elapsed.to_string() +
+      " ms (stamp hit, " +
+      req.packages.length().to_string() +
+      " packages)",
+    )
     return 0
   }
   let opened = if list.classes.length() > 0 {
@@ -146,7 +156,16 @@ pub fn run_generate(argv : Array[String]) -> Int {
       mkdir_p("generated")
       write_text(stamp_path, stamp)
       let elapsed = jni_now_ms() - started
-      println("generate cold " + elapsed.to_string() + " ms packages=" + full.length().to_string() + " shells=" + refs.length().to_string() + " jobs=" + req.jobs.to_string())
+      println(
+        "generate cold " +
+        elapsed.to_string() +
+        " ms packages=" +
+        full.length().to_string() +
+        " shells=" +
+        refs.length().to_string() +
+        " jobs=" +
+        req.jobs.to_string(),
+      )
       return 0
     }
   }
@@ -190,20 +209,20 @@ fn parse_gen_args(argv : Array[String]) -> GenRequest {
   if jobs < 1 {
     jobs = jni_cpu_count()
   }
-  { packages, with_deps, jobs, merge_scc, jar_path, null_report, jar_list }
+  { packages, with_deps, jobs, merge_scc, jar_path, null_report, jar_list, }
 }
 
 ///|
-extern "C" fn jni_cpu_count() -> Int = "jni_cpu_count"
+extern "C" fn jni_cpu_count() -> Int32 = "jni_cpu_count"
 
 ///|
-extern "C" fn jni_fork() -> Int = "jni_fork"
+extern "C" fn jni_fork() -> Int32 = "jni_fork"
 
 ///|
-extern "C" fn jni_waitpid(pid : Int) -> Int = "jni_waitpid"
+extern "C" fn jni_waitpid(pid : Int32) -> Int32 = "jni_waitpid"
 
 ///|
-extern "C" fn jni_exit_now(code : Int) -> Unit = "jni_exit_now"
+extern "C" fn jni_exit_now(code : Int32) -> Unit = "jni_exit_now"
 
 ///|
 fn open_index(jar_path : String) -> ClassIndex? {
@@ -381,7 +400,7 @@ priv struct JarList {
 ///|
 fn list_jars(path : String) -> JarList {
   if path == "" {
-    return { classes: [], sources: [], fp: "" }
+    return { classes: [], sources: [], fp: "", }
   }
   let classes : Array[String] = []
   let sources : Array[String] = []
@@ -398,7 +417,7 @@ fn list_jars(path : String) -> JarList {
       classes.push(item)
     }
   }
-  { classes, sources, fp: fp.to_string() }
+  { classes, sources, fp: fp.to_string(), }
 }
 
 ///|
@@ -426,15 +445,20 @@ fn open_listed(paths : Array[String]) -> ClassIndex? {
 /// Parameter names and Javadoc from `-sources.jar` files (Java sources;
 /// Kotlin sources are skipped and fall back to the class files'
 /// `LocalVariableTable`).
-fn params_from_jars(index : ClassIndex, jars : Array[String], aliases : Array[String]) -> ParamIndex {
+fn params_from_jars(
+  index : ClassIndex,
+  jars : Array[String],
+  aliases : Array[String],
+) -> ParamIndex {
   // Start from the platform run's SDK-source names (forwards to platform
   // ancestors such as `View` reuse them); empty when it has not run.
-  let params = match load_param_cache("generated/.param-cache", jni_sources_fp(sources_root())) {
+  let params = match
+    load_param_cache("generated/.param-cache", jni_sources_fp(sources_root())) {
     Some(platform) => platform
     None => ParamIndex::empty()
   }
   let opened : Array[Jar] = []
-  let where_ : Map[String, (Int, Int)] = Map([])
+  let where_ : Map[String, (Int32, Int32)] = Map([])
   for path in jars {
     match Jar::open_path(path) {
       None => ()
@@ -460,7 +484,8 @@ fn params_from_jars(index : ClassIndex, jars : Array[String], aliases : Array[St
           if seen.get(outer) is None {
             seen.set(outer, true)
             match where_.get(outer + ".java") {
-              Some((k, e)) => params.add_source(outer, text_of(opened[k].bytes_at(e)))
+              Some((k, e)) =>
+                params.add_source(outer, text_of(opened[k].bytes_at(e)))
               None => ()
             }
           }
@@ -477,7 +502,11 @@ fn params_from_jars(index : ClassIndex, jars : Array[String], aliases : Array[St
 /// same name and descriptor in the artifacts agrees on
 /// (`Lifecycle.addObserver` gets `LifecycleRegistry.addObserver`'s
 /// `observer`).
-fn borrow_override_names(index : ClassIndex, params : ParamIndex, aliases : Array[String]) -> Unit {
+fn borrow_override_names(
+  index : ClassIndex,
+  params : ParamIndex,
+  aliases : Array[String],
+) -> Unit {
   let agreed : Map[String, Array[String]] = Map([])
   let clash : Map[String, Bool] = Map([])
   for name in cached_class_names(index) {
@@ -485,10 +514,14 @@ fn borrow_override_names(index : ClassIndex, params : ParamIndex, aliases : Arra
       None => ()
       Some(file) =>
         for m in file.methods {
-          if m.param_names.length() > 0 && m.param_names.iter().all(n => n != "") {
+          if m.param_names.length() > 0 &&
+            m.param_names.iter().all(n => n != "") {
             let key = m.name + "\n" + m.descriptor
             match agreed.get(key) {
-              None => if clash.get(key) is None { agreed.set(key, m.param_names) }
+              None =>
+                if clash.get(key) is None {
+                  agreed.set(key, m.param_names)
+                }
               Some(have) =>
                 if have != m.param_names {
                   agreed.remove(key)
@@ -512,7 +545,14 @@ fn borrow_override_names(index : ClassIndex, params : ParamIndex, aliases : Arra
                   match agreed.get(m.name + "\n" + m.descriptor) {
                     Some(names) =>
                       if params.lookup_exact(name, m.name, m.descriptor) is None {
-                        params.by_key.set(name + "\n" + m.name + "\n" + arg_descriptor(m.descriptor), names)
+                        params.by_key.set(
+                          name +
+                          "\n" +
+                          m.name +
+                          "\n" +
+                          arg_descriptor(m.descriptor),
+                          names,
+                        )
                       }
                     None => ()
                   }
@@ -525,15 +565,16 @@ fn borrow_override_names(index : ClassIndex, params : ParamIndex, aliases : Arra
 }
 
 ///|
-fn apply_auto_layers(index : ClassIndex, config : TransConfig, aliases : Array[String]) -> Unit {
+fn apply_auto_layers(
+  index : ClassIndex,
+  config : TransConfig,
+  aliases : Array[String],
+) -> Unit {
   let pkgs : Array[String] = []
   let mut i = 0
   while i < aliases.length() {
     match tier_pkg(aliases[i]) {
-      Some(pkg) =>
-        if !list_has(pkgs, pkg) {
-          pkgs.push(pkg)
-        }
+      Some(pkg) => if !list_has(pkgs, pkg) { pkgs.push(pkg) }
       None => ()
     }
     i = i + 1
@@ -544,7 +585,9 @@ fn apply_auto_layers(index : ClassIndex, config : TransConfig, aliases : Array[S
   // the platform run.
   let base : Array[String] = []
   if aliases.iter().any(a => requested_pkgs.get(a) is Some(_)) {
-    let platform = platform_aliases.filter_map(tier_pkg).filter(p => !pkgs.contains(p))
+    let platform = platform_aliases
+      .filter_map(tier_pkg)
+      .filter(p => !pkgs.contains(p))
     match ClassIndex::open(android_jar_path()) {
       Some(jar) => {
         let (order, _) = layer_order(jar, jar.binaries_unsorted(), platform, 1)
@@ -563,33 +606,40 @@ fn apply_auto_layers(index : ClassIndex, config : TransConfig, aliases : Array[S
   }
   // The platform order predates inheritance weighting; keep it stable.
   let weight = if base.length() > 0 { inherit_weight } else { 1 }
-  let (order, line) = layer_order(index, cached_class_names(index), pkgs, weight)
+  let (order, line) = layer_order(
+    index,
+    cached_class_names(index),
+    pkgs,
+    weight,
+  )
   let layers = base.copy()
   layers.append(order)
   config.layers = layers
   println(line)
   mkdir_p("generated")
-  write_text("generated/.layer-cache", cache_key + "\n" + join_pkgs(layers) + "\n" + line + "\n")
+  write_text(
+    "generated/.layer-cache",
+    cache_key + "\n" + join_pkgs(layers) + "\n" + line + "\n",
+  )
 }
 
 ///|
 /// Weight of a supertype edge when ordering androidx layers: a truncated
 /// supertype costs the `IsX` impl and every inherited forward.
-let inherit_weight : Int = 25
+let inherit_weight : Int32 = 25
 
 ///|
 /// The built-in platform tiers (`ComAndroidBillingclientApi` is generated
 /// in its own run and is not a layer).
 let platform_aliases : Array[String] = [
   "JavaLang", "Android", "AndroidOs", "AndroidContent", "AndroidContentPm", "AndroidView",
-  "AndroidViewAccessibility", "AndroidViewAnimation", "AndroidViewInputmethod",
-  "AndroidWindow", "AndroidWidget", "AndroidApp", "AndroidAnimation", "AndroidGraphics",
-  "AndroidGraphicsFonts", "AndroidUtil", "JavaUtil", "JavaIo", "JavaNet", "JavaNio",
-  "JavaNioCharset", "JavaNioFile", "JavaxNetSsl", "JavaSecurity", "JavaxCrypto",
-  "JavaxCryptoSpec", "AndroidSecurityKeystore", "AndroidIcuText", "AndroidIcuNumber", "OrgJson", "AndroidText",
-  "AndroidTextStyle", "AndroidTextMethod", "AndroidGraphicsDrawable", "AndroidContentRes",
-  "AndroidNet", "AndroidWebkit", "AndroidMedia", "AndroidProvider", "AndroidDatabase",
-  "AndroidDatabaseSqlite",
+  "AndroidViewAccessibility", "AndroidViewAnimation", "AndroidViewInputmethod", "AndroidWindow",
+  "AndroidWidget", "AndroidApp", "AndroidAnimation", "AndroidGraphics", "AndroidGraphicsFonts",
+  "AndroidUtil", "JavaUtil", "JavaIo", "JavaNet", "JavaNio", "JavaNioCharset", "JavaNioFile",
+  "JavaxNetSsl", "JavaSecurity", "JavaxCrypto", "JavaxCryptoSpec", "AndroidSecurityKeystore",
+  "AndroidIcuText", "AndroidIcuNumber", "OrgJson", "AndroidText", "AndroidTextStyle",
+  "AndroidTextMethod", "AndroidGraphicsDrawable", "AndroidContentRes", "AndroidNet",
+  "AndroidWebkit", "AndroidMedia", "AndroidProvider", "AndroidDatabase", "AndroidDatabaseSqlite",
 ]
 
 ///|
@@ -599,7 +649,7 @@ fn layer_order(
   index : ClassIndex,
   all : Array[String],
   pkgs : Array[String],
-  super_weight : Int,
+  super_weight : Int32,
 ) -> (Array[String], String) {
   let weights = @hashmap.HashMap::HashMap([])
   let mut slots = 0
@@ -610,7 +660,7 @@ fn layer_order(
     while j < names.length() {
       match index.load(names[j]) {
         None => ()
-        Some(file) => {
+        Some(file) =>
           if (file.access & 0x0001) != 0 {
             // A truncated supertype loses the `IsX` impl and every inherited
             // forward, not one slot: weigh it like many signature mentions.
@@ -626,20 +676,33 @@ fn layer_order(
             }
             k = 0
             while k < file.methods.length() {
-              if method_visible(file.methods[k].access) && file.methods[k].name != "<clinit>" {
-                slots = slots + count_desc_edges(weights, pkgs, pkgs[i], file.methods[k].descriptor)
+              if method_visible(file.methods[k].access) &&
+                file.methods[k].name != "<clinit>" {
+                slots = slots +
+                  count_desc_edges(
+                    weights,
+                    pkgs,
+                    pkgs[i],
+                    file.methods[k].descriptor,
+                  )
               }
               k = k + 1
             }
             k = 0
             while k < file.fields.length() {
-              if (file.fields[k].access & 0x0001) != 0 || (file.fields[k].access & 0x0004) != 0 {
-                slots = slots + count_desc_edges(weights, pkgs, pkgs[i], file.fields[k].descriptor)
+              if (file.fields[k].access & 0x0001) != 0 ||
+                (file.fields[k].access & 0x0004) != 0 {
+                slots = slots +
+                  count_desc_edges(
+                    weights,
+                    pkgs,
+                    pkgs[i],
+                    file.fields[k].descriptor,
+                  )
               }
               k = k + 1
             }
           }
-        }
       }
       j = j + 1
     }
@@ -654,22 +717,25 @@ fn layer_order(
   // Let `JavaxCrypto` import `JavaxCryptoSpec` (`SecretKeySpec`, `GCMParameterSpec`, `PBEKeySpec`).
   pin_layer_before(order, "javax/crypto/spec", "javax/crypto")
   let trunc = back_total(order, weights)
-  let line = "layer trunc " + trunc.to_string() + "/" + slots.to_string() + " order " + join_pkgs(order)
+  let line = "layer trunc " +
+    trunc.to_string() +
+    "/" +
+    slots.to_string() +
+    " order " +
+    join_pkgs(order)
   (order, line)
 }
 
 ///|
 let frozen_platform_order : Array[String] = [
-  "java/lang", "java/nio", "android", "org/json", "java/nio/charset",
-  "java/io", "java/util", "java/net", "android/util", "android/os",
-  "android/net", "android/content/res", "android/graphics",
-  "android/graphics/drawable", "android/content", "android/database",
-  "android/window", "android/view", "android/text", "android/graphics/fonts",
-  "android/content/pm", "android/animation", "android/view/accessibility",
-  "android/database/sqlite", "javax/net/ssl", "java/nio/file",
-  "android/text/style", "android/view/inputmethod", "android/webkit",
-  "android/provider", "android/view/animation", "android/media",
-  "android/widget", "android/app", "android/text/method",
+  "java/lang", "java/nio", "android", "org/json", "java/nio/charset", "java/io",
+  "java/util", "java/net", "android/util", "android/os", "android/net", "android/content/res",
+  "android/graphics", "android/graphics/drawable", "android/content", "android/database",
+  "android/window", "android/view", "android/text", "android/graphics/fonts", "android/content/pm",
+  "android/animation", "android/view/accessibility", "android/database/sqlite", "javax/net/ssl",
+  "java/nio/file", "android/text/style", "android/view/inputmethod", "android/webkit",
+  "android/provider", "android/view/animation", "android/media", "android/widget",
+  "android/app", "android/text/method",
 ]
 
 ///|
@@ -735,7 +801,7 @@ fn split_spaces(text : String) -> Array[String] {
 
 ///|
 fn note_type_edge(
-  weights : @hashmap.HashMap[String, Int],
+  weights : @hashmap.HashMap[String, Int32],
   pkgs : Array[String],
   src : String,
   binary : String,
@@ -751,11 +817,11 @@ fn note_type_edge(
 
 ///|
 fn count_desc_edges(
-  weights : @hashmap.HashMap[String, Int],
+  weights : @hashmap.HashMap[String, Int32],
   pkgs : Array[String],
   src : String,
   desc : String,
-) -> Int {
+) -> Int32 {
   let chars = desc.to_array()
   let mut n = 0
   let mut i = 0
@@ -779,7 +845,11 @@ fn count_desc_edges(
 }
 
 ///|
-fn add_weight(weights : @hashmap.HashMap[String, Int], src : String, dst : String) -> Unit {
+fn add_weight(
+  weights : @hashmap.HashMap[String, Int32],
+  src : String,
+  dst : String,
+) -> Unit {
   let key = src + "\n" + dst
   let n = match weights.get(key) {
     Some(have) => have
@@ -789,7 +859,11 @@ fn add_weight(weights : @hashmap.HashMap[String, Int], src : String, dst : Strin
 }
 
 ///|
-fn edge_weight(weights : @hashmap.HashMap[String, Int], src : String, dst : String) -> Int {
+fn edge_weight(
+  weights : @hashmap.HashMap[String, Int32],
+  src : String,
+  dst : String,
+) -> Int32 {
   match weights.get(src + "\n" + dst) {
     Some(n) => n
     None => 0
@@ -799,7 +873,7 @@ fn edge_weight(weights : @hashmap.HashMap[String, Int], src : String, dst : Stri
 ///|
 fn least_back_order(
   pkgs : Array[String],
-  weights : @hashmap.HashMap[String, Int],
+  weights : @hashmap.HashMap[String, Int32],
 ) -> Array[String] {
   let mut remaining : Array[String] = []
   let mut i = 0
@@ -867,7 +941,10 @@ fn least_back_order(
 }
 
 ///|
-fn back_total(order : Array[String], weights : @hashmap.HashMap[String, Int]) -> Int {
+fn back_total(
+  order : Array[String],
+  weights : @hashmap.HashMap[String, Int32],
+) -> Int32 {
   let mut n = 0
   let mut i = 0
   while i < order.length() {
@@ -919,7 +996,12 @@ fn alias_of_pkg(pkg : String) -> String {
 }
 
 ///|
-fn expand_deps(index : ClassIndex, api : ApiDb, config : TransConfig, full : Array[String]) -> Unit {
+fn expand_deps(
+  index : ClassIndex,
+  api : ApiDb,
+  config : TransConfig,
+  full : Array[String],
+) -> Unit {
   let mut rounds = 0
   while rounds < 4 {
     let refs : Array[String] = []
@@ -954,7 +1036,10 @@ fn output_alias(cli : String, config : TransConfig) -> String {
 }
 
 ///|
-fn group_outputs(full : Array[String], config : TransConfig) -> Array[Array[String]] {
+fn group_outputs(
+  full : Array[String],
+  config : TransConfig,
+) -> Array[Array[String]] {
   let order : Array[String] = []
   let mut i = 0
   while i < full.length() {
@@ -1011,15 +1096,20 @@ fn write_ref_list(path : String, refs : Array[String]) -> Unit {
 }
 
 ///|
-fn read_worker_refs(groups : Array[Array[String]], config : TransConfig) -> Array[String] {
+fn read_worker_refs(
+  groups : Array[Array[String]],
+  config : TransConfig,
+) -> Array[String] {
   let refs : Array[String] = []
   let mut i = 0
   while i < groups.length() {
     if groups[i].length() > 0 {
       let alias_name = output_alias(groups[i][0], config)
       let mut text = text_of(jni_read_file("generated/.refs-" + alias_name))
-      text = text + text_of(jni_read_file("generated/.refs-" + alias_name + "-0"))
-      text = text + text_of(jni_read_file("generated/.refs-" + alias_name + "-1"))
+      text = text +
+        text_of(jni_read_file("generated/.refs-" + alias_name + "-0"))
+      text = text +
+        text_of(jni_read_file("generated/.refs-" + alias_name + "-1"))
       let lines = split_lines(text)
       let mut j = 0
       while j < lines.length() {
@@ -1039,15 +1129,25 @@ fn emit_one_group(
   config : TransConfig,
   params : ParamIndex,
   members : Array[String],
-  shard : Int,
-  shards : Int,
+  shard : Int32,
+  shards : Int32,
 ) -> Unit {
   let t0 = jni_now_ms()
   let imports : Array[String] = ["JniRuntime"]
   let refs : Array[String] = []
   let mut i = 0
   while i < members.length() {
-    emit_package(index, api, config, params, members[i], refs, imports, shard, shards)
+    emit_package(
+      index,
+      api,
+      config,
+      params,
+      members[i],
+      refs,
+      imports,
+      shard,
+      shards,
+    )
     i = i + 1
   }
   if members.length() > 0 {
@@ -1056,8 +1156,14 @@ fn emit_one_group(
       write_moon_pkg(alias_name, imports)
       write_ref_list("generated/.refs-" + alias_name, refs)
     } else {
-      write_ref_list("generated/.refs-" + alias_name + "-" + shard.to_string(), refs)
-      write_import_list("generated/.imports-" + alias_name + "-" + shard.to_string(), imports)
+      write_ref_list(
+        "generated/.refs-" + alias_name + "-" + shard.to_string(),
+        refs,
+      )
+      write_import_list(
+        "generated/.imports-" + alias_name + "-" + shard.to_string(),
+        imports,
+      )
     }
   }
   let label = if members.length() == 0 {
@@ -1065,11 +1171,13 @@ fn emit_one_group(
   } else {
     output_alias(members[0], config)
   }
-  println("profile worker " + label + " emit=" + (jni_now_ms() - t0).to_string())
+  println(
+    "profile worker " + label + " emit=" + (jni_now_ms() - t0).to_string(),
+  )
 }
 
 ///|
-fn class_count(index : ClassIndex, members : Array[String]) -> Int {
+fn class_count(index : ClassIndex, members : Array[String]) -> Int32 {
   let mut n = 0
   let mut i = 0
   while i < members.length() {
@@ -1089,11 +1197,11 @@ fn emit_groups(
   config : TransConfig,
   params : ParamIndex,
   groups : Array[Array[String]],
-  jobs : Int,
+  jobs : Int32,
 ) -> Bool {
-  let work_group : Array[Int] = []
-  let work_shard : Array[Int] = []
-  let work_shards : Array[Int] = []
+  let work_group : Array[Int32] = []
+  let work_shard : Array[Int32] = []
+  let work_shards : Array[Int32] = []
   let mut g = 0
   while g < groups.length() {
     let shards = if class_count(index, groups[g]) >= 120 { 2 } else { 1 }
@@ -1124,7 +1232,7 @@ fn emit_groups(
     return false
   }
   let mut next = 0
-  let mut live : Array[Int] = []
+  let mut live : Array[Int32] = []
   let mut failed = false
   while (!failed && next < work_group.length()) || live.length() > 0 {
     while next < work_group.length() && live.length() < jobs && !failed {
@@ -1162,7 +1270,7 @@ fn emit_groups(
       if st != 0 {
         failed = true
       }
-      let rest : Array[Int] = []
+      let rest : Array[Int32] = []
       let mut k = 1
       while k < live.length() {
         rest.push(live[k])
@@ -1179,8 +1287,8 @@ fn emit_groups(
 fn finish_sharded_pkgs(
   groups : Array[Array[String]],
   config : TransConfig,
-  work_group : Array[Int],
-  work_shards : Array[Int],
+  work_group : Array[Int32],
+  work_shards : Array[Int32],
 ) -> Unit {
   let mut i = 0
   while i < work_group.length() {
@@ -1189,7 +1297,11 @@ fn finish_sharded_pkgs(
       let imports : Array[String] = ["JniRuntime"]
       let mut s = 0
       while s < work_shards[i] {
-        let text = text_of(jni_read_file("generated/.imports-" + alias_name + "-" + s.to_string()))
+        let text = text_of(
+          jni_read_file(
+            "generated/.imports-" + alias_name + "-" + s.to_string(),
+          ),
+        )
         let lines = split_lines(text)
         let mut j = 0
         while j < lines.length() {
@@ -1226,8 +1338,8 @@ fn emit_package(
   cli_name : String,
   refs : Array[String],
   imports : Array[String],
-  shard : Int,
-  shards : Int,
+  shard : Int32,
+  shards : Int32,
 ) -> Unit {
   match tier_pkg(cli_name) {
     None => println("generate: unknown package " + cli_name)
@@ -1241,7 +1353,7 @@ fn emit_package(
       mkdir_p(pkg_name)
       let mut i = 0
       while i < names.length() {
-        if shards > 1 && (i % shards) != shard {
+        if shards > 1 && i % shards != shard {
           i = i + 1
           continue
         }
@@ -1302,7 +1414,12 @@ fn emit_package(
               if src != "" {
                 let file_name = config.type_name(names[i]) + ".generated.mbt"
                 write_text(dir + "/" + file_name, src)
-                ignore(jni_symlink("../" + dir + "/" + file_name, pkg_name + "/" + file_name))
+                ignore(
+                  jni_symlink(
+                    "../" + dir + "/" + file_name,
+                    pkg_name + "/" + file_name,
+                  ),
+                )
                 note_imports(src, imports, pkg_name)
               }
               match subclass_spec_for(index, api, names[i], config) {
@@ -1310,7 +1427,11 @@ fn emit_package(
                 Some(spec) => {
                   mkdir_p("generated/stubs")
                   write_text(
-                    "generated/stubs/" + pkg_name + "__" + config.type_name(names[i]) + ".stub",
+                    "generated/stubs/" +
+                    pkg_name +
+                    "__" +
+                    config.type_name(names[i]) +
+                    ".stub",
                     spec.to_text(),
                   )
                 }
@@ -1339,11 +1460,14 @@ fn emit_shells(
   while i < refs.length() {
     let binary = refs[i]
     let pkg_name = alias_of_pkg(binary_package(binary))
-    if !list_has(full, pkg_name) && shell_skip.get(pkg_name) is None &&
+    if !list_has(full, pkg_name) &&
+      shell_skip.get(pkg_name) is None &&
       tier_pkg(pkg_name) is Some(_) {
       shell_skip.set(pkg_name, 1)
     }
-    if !list_has(full, pkg_name) && shell_skip.get(pkg_name) is None && !seen.contains(binary) {
+    if !list_has(full, pkg_name) &&
+      shell_skip.get(pkg_name) is None &&
+      !seen.contains(binary) {
       seen.set(binary, 1)
       match index.load(binary) {
         None => ()
@@ -1363,7 +1487,12 @@ fn emit_shells(
           mkdir_p(pkg_name)
           let file_name = config.type_name(binary) + ".generated.mbt"
           write_text(dir + "/" + file_name, src)
-          ignore(jni_symlink("../" + dir + "/" + file_name, pkg_name + "/" + file_name))
+          ignore(
+            jni_symlink(
+              "../" + dir + "/" + file_name,
+              pkg_name + "/" + file_name,
+            ),
+          )
           java_of.set(pkg_name, slashes_to_dots(binary_package(binary)))
           match imports_of.get(pkg_name) {
             None => {
@@ -1411,8 +1540,8 @@ fn report_nulls(
   params : ParamIndex,
 ) -> Unit {
   let tier1 = [
-    "JavaLang", "AndroidOs", "AndroidUtil", "AndroidGraphics", "AndroidContent", "AndroidView",
-    "AndroidWidget", "AndroidApp",
+    "JavaLang", "AndroidOs", "AndroidUtil", "AndroidGraphics", "AndroidContent",
+    "AndroidView", "AndroidWidget", "AndroidApp",
   ]
   let mut total = 0
   let mut jar_unknown = 0
@@ -1432,14 +1561,20 @@ fn report_nulls(
               let mut m = 0
               while m < ir.methods.length() {
                 let meth = ir.methods[m]
-                if meth.declared == ir.binary && !meth.is_ctor && returns_ref(meth.descriptor) {
+                if meth.declared == ir.binary &&
+                  !meth.is_ctor &&
+                  returns_ref(meth.descriptor) {
                   total = total + 1
                   if meth.ret_null is Unknown {
                     jar_unknown = jar_unknown + 1
                   }
                   if ret_kind(meth, config, params) is Unknown {
                     unknown = unknown + 1
-                    let key = meth.declared + " " + meth.name + " " + meth.descriptor
+                    let key = meth.declared +
+                      " " +
+                      meth.name +
+                      " " +
+                      meth.descriptor
                     let n = match counts.get(key) {
                       Some(have) => have + 1
                       None => 1
@@ -1555,15 +1690,7 @@ fn compiler_class(binary : String) -> Bool {
 
 ///|
 fn contains_slash(text : String) -> Bool {
-  let chars = text.to_array()
-  let mut i = 0
-  while i < chars.length() {
-    if chars[i] == '/' {
-      return true
-    }
-    i = i + 1
-  }
-  false
+  text.contains("/")
 }
 
 ///|
@@ -1638,7 +1765,11 @@ fn push_type(binary : String, refs : Array[String]) -> Unit {
 }
 
 ///|
-fn note_imports(src : String, imports : Array[String], self_alias : String) -> Unit {
+fn note_imports(
+  src : String,
+  imports : Array[String],
+  self_alias : String,
+) -> Unit {
   let chars = src.to_array()
   let mut i = 0
   while i < chars.length() {
@@ -1871,7 +2002,9 @@ fn write_moon_pkg(pkg_name : String, imports : Array[String]) -> Unit {
   // Generic wrappers carry their Java type parameters as phantoms.
   buf.write_string("warnings = \"-unused_type_variable\"\n")
   if allow_exp {
-    buf.write_string("\noptions(\n  \"allow-experimental-packages\": true,\n)\n")
+    buf.write_string(
+      "\noptions(\n  \"allow-experimental-packages\": true,\n)\n",
+    )
   }
   write_text(pkg_name + "/moon.pkg", buf.to_string())
 }
@@ -1881,7 +2014,7 @@ fn cached_params(
   index : ClassIndex,
   root : String,
   aliases : Array[String],
-  jobs : Int,
+  jobs : Int32,
 ) -> ParamIndex {
   let fp = jni_sources_fp(root)
   let path = "generated/.param-cache"
@@ -1910,11 +2043,11 @@ fn scan_params_parallel(
   index : ClassIndex,
   root : String,
   aliases : Array[String],
-  jobs : Int,
+  jobs : Int32,
   fp : String,
 ) -> ParamIndex {
   let mut next = 0
-  let mut live : Array[Int] = []
+  let mut live : Array[Int32] = []
   let mut failed = false
   while (!failed && next < aliases.length()) || live.length() > 0 {
     while next < aliases.length() && live.length() < jobs && !failed {
@@ -1938,7 +2071,7 @@ fn scan_params_parallel(
       if jni_waitpid(live[0]) != 0 {
         failed = true
       }
-      let rest : Array[Int] = []
+      let rest : Array[Int32] = []
       let mut k = 1
       while k < live.length() {
         rest.push(live[k])
@@ -2022,14 +2155,18 @@ fn save_param_cache(path : String, fp : String, params : ParamIndex) -> Unit {
   let doc_rows = params.doc_rows()
   i = 0
   while i < doc_rows.length() {
-    buf.write_string(tabs_of(doc_rows[i].0) + "\t" + sanitize_cache_val(doc_rows[i].1) + "\n")
+    buf.write_string(
+      tabs_of(doc_rows[i].0) + "\t" + sanitize_cache_val(doc_rows[i].1) + "\n",
+    )
     i = i + 1
   }
   buf.write_string("---cdocs---\n")
   let cdoc_rows = params.class_doc_rows()
   i = 0
   while i < cdoc_rows.length() {
-    buf.write_string(cdoc_rows[i].0 + "\t" + sanitize_cache_val(cdoc_rows[i].1) + "\n")
+    buf.write_string(
+      cdoc_rows[i].0 + "\t" + sanitize_cache_val(cdoc_rows[i].1) + "\n",
+    )
     i = i + 1
   }
   mkdir_p("generated")
@@ -2082,7 +2219,7 @@ fn load_param_cache(path : String, fp : String) -> ParamIndex? {
       } else if fields.length() >= 3 {
         let key = fields[0] + "\n" + fields[1] + "\n" + fields[2]
         if section == 1 {
-          let kinds : Array[Int] = []
+          let kinds : Array[Int32] = []
           let mut j = 3
           while j < fields.length() {
             kinds.push(parse_toml_int(fields[j], 0))
@@ -2145,7 +2282,11 @@ fn split_tabs(line : String) -> Array[String] {
 }
 
 ///|
-fn params_for(index : ClassIndex, root : String, aliases : Array[String]) -> ParamIndex {
+fn params_for(
+  index : ClassIndex,
+  root : String,
+  aliases : Array[String],
+) -> ParamIndex {
   let params = ParamIndex::empty()
   let seen = @hashmap.HashMap::HashMap([])
   let mut i = 0
@@ -2254,7 +2395,10 @@ fn config_key(config : TransConfig) -> String {
     buf.write_string(" " + config.layers[i])
     i = i + 1
   }
-  let append_map = fn(tag : String, tbl : @hashmap.HashMap[String, Array[String]]) {
+  let append_map = fn(
+    tag : String,
+    tbl : @hashmap.HashMap[String, Array[String]],
+  ) {
     let entries : Array[String] = []
     for name, extra in tbl {
       entries.push(tag + ":" + name + "=" + extra.join(","))

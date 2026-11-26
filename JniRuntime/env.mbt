@@ -1,13 +1,17 @@
 ///|
 /// Fixed-signature JNI calls. Add a trampoline here before teaching
 /// JniTools a new descriptor shape. Do not call JNIEnv from MoonBit.
+
 ///|
 #borrow(env, name)
 extern "C" fn jni_find_class(env : JniEnv, name : Bytes) -> NullableObject = "jni_find_class"
 
 ///|
 #borrow(env, obj)
-extern "C" fn jni_get_object_class(env : JniEnv, obj : JObject) -> NullableObject = "jni_get_object_class"
+extern "C" fn jni_get_object_class(
+  env : JniEnv,
+  obj : JObject,
+) -> NullableObject = "jni_get_object_class"
 
 ///|
 #borrow(env, cls, name, sig)
@@ -44,7 +48,7 @@ extern "C" fn jni_get_static_method(
 extern "C" fn jni_invoke_void(
   recv : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
 ) -> Unit = "jni_invoke_void"
 
@@ -53,7 +57,7 @@ extern "C" fn jni_invoke_void(
 extern "C" fn jni_invoke_obj(
   recv : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
 ) -> NullableObject = "jni_invoke_obj"
 
@@ -62,52 +66,52 @@ extern "C" fn jni_invoke_obj(
 extern "C" fn jni_invoke_bool(
   recv : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
-) -> Int = "jni_invoke_bool"
+) -> Int32 = "jni_invoke_bool"
 
 ///|
 #borrow(recv, mid, args)
 extern "C" fn jni_invoke_byte(
   recv : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
-) -> Int = "jni_invoke_byte"
+) -> Int32 = "jni_invoke_byte"
 
 ///|
 #borrow(recv, mid, args)
 extern "C" fn jni_invoke_char(
   recv : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
-) -> Int = "jni_invoke_char"
+) -> Int32 = "jni_invoke_char"
 
 ///|
 #borrow(recv, mid, args)
 extern "C" fn jni_invoke_i16(
   recv : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
-) -> Int = "jni_invoke_i16"
+) -> Int32 = "jni_invoke_i16"
 
 ///|
 #borrow(recv, mid, args)
 extern "C" fn jni_invoke_i32(
   recv : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
-) -> Int = "jni_invoke_i32"
+) -> Int32 = "jni_invoke_i32"
 
 ///|
 #borrow(recv, mid, args)
 extern "C" fn jni_invoke_i64(
   recv : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
 ) -> Int64 = "jni_invoke_i64"
 
@@ -116,7 +120,7 @@ extern "C" fn jni_invoke_i64(
 extern "C" fn jni_invoke_f32(
   recv : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
 ) -> Float = "jni_invoke_f32"
 
@@ -125,7 +129,7 @@ extern "C" fn jni_invoke_f32(
 extern "C" fn jni_invoke_f64(
   recv : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
 ) -> Double = "jni_invoke_f64"
 
@@ -134,7 +138,7 @@ extern "C" fn jni_invoke_f64(
 extern "C" fn jni_invoke_static_void(
   cls : JHandle,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
 ) -> Unit = "jni_invoke_static_void"
 
@@ -143,7 +147,7 @@ extern "C" fn jni_invoke_static_void(
 extern "C" fn jni_invoke_static_obj(
   cls : JHandle,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
 ) -> NullableObject = "jni_invoke_static_obj"
 
@@ -152,52 +156,52 @@ extern "C" fn jni_invoke_static_obj(
 extern "C" fn jni_invoke_static_bool(
   cls : JHandle,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
-) -> Int = "jni_invoke_static_bool"
+) -> Int32 = "jni_invoke_static_bool"
 
 ///|
 #borrow(cls, mid, args)
 extern "C" fn jni_invoke_static_byte(
   cls : JHandle,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
-) -> Int = "jni_invoke_static_byte"
+) -> Int32 = "jni_invoke_static_byte"
 
 ///|
 #borrow(cls, mid, args)
 extern "C" fn jni_invoke_static_char(
   cls : JHandle,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
-) -> Int = "jni_invoke_static_char"
+) -> Int32 = "jni_invoke_static_char"
 
 ///|
 #borrow(cls, mid, args)
 extern "C" fn jni_invoke_static_i16(
   cls : JHandle,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
-) -> Int = "jni_invoke_static_i16"
+) -> Int32 = "jni_invoke_static_i16"
 
 ///|
 #borrow(cls, mid, args)
 extern "C" fn jni_invoke_static_i32(
   cls : JHandle,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
-) -> Int = "jni_invoke_static_i32"
+) -> Int32 = "jni_invoke_static_i32"
 
 ///|
 #borrow(cls, mid, args)
 extern "C" fn jni_invoke_static_i64(
   cls : JHandle,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
 ) -> Int64 = "jni_invoke_static_i64"
 
@@ -206,7 +210,7 @@ extern "C" fn jni_invoke_static_i64(
 extern "C" fn jni_invoke_static_f32(
   cls : JHandle,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
 ) -> Float = "jni_invoke_static_f32"
 
@@ -215,7 +219,7 @@ extern "C" fn jni_invoke_static_f32(
 extern "C" fn jni_invoke_static_f64(
   cls : JHandle,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
 ) -> Double = "jni_invoke_static_f64"
 
@@ -224,7 +228,7 @@ extern "C" fn jni_invoke_static_f64(
 extern "C" fn jni_invoke_new(
   cls : JHandle,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
 ) -> NullableObject = "jni_invoke_new"
 
@@ -234,7 +238,7 @@ extern "C" fn jni_invoke_nonvirtual_void(
   recv : JObject,
   cls : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
 ) -> Unit = "jni_invoke_nonvirtual_void"
 
@@ -244,7 +248,7 @@ extern "C" fn jni_invoke_nonvirtual_obj(
   recv : JObject,
   cls : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
 ) -> NullableObject = "jni_invoke_nonvirtual_obj"
 
@@ -254,9 +258,9 @@ extern "C" fn jni_invoke_nonvirtual_bool(
   recv : JObject,
   cls : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
-) -> Int = "jni_invoke_nonvirtual_bool"
+) -> Int32 = "jni_invoke_nonvirtual_bool"
 
 ///|
 #borrow(recv, cls, mid, args)
@@ -264,9 +268,9 @@ extern "C" fn jni_invoke_nonvirtual_byte(
   recv : JObject,
   cls : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
-) -> Int = "jni_invoke_nonvirtual_byte"
+) -> Int32 = "jni_invoke_nonvirtual_byte"
 
 ///|
 #borrow(recv, cls, mid, args)
@@ -274,9 +278,9 @@ extern "C" fn jni_invoke_nonvirtual_char(
   recv : JObject,
   cls : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
-) -> Int = "jni_invoke_nonvirtual_char"
+) -> Int32 = "jni_invoke_nonvirtual_char"
 
 ///|
 #borrow(recv, cls, mid, args)
@@ -284,9 +288,9 @@ extern "C" fn jni_invoke_nonvirtual_i16(
   recv : JObject,
   cls : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
-) -> Int = "jni_invoke_nonvirtual_i16"
+) -> Int32 = "jni_invoke_nonvirtual_i16"
 
 ///|
 #borrow(recv, cls, mid, args)
@@ -294,9 +298,9 @@ extern "C" fn jni_invoke_nonvirtual_i32(
   recv : JObject,
   cls : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
-) -> Int = "jni_invoke_nonvirtual_i32"
+) -> Int32 = "jni_invoke_nonvirtual_i32"
 
 ///|
 #borrow(recv, cls, mid, args)
@@ -304,7 +308,7 @@ extern "C" fn jni_invoke_nonvirtual_i64(
   recv : JObject,
   cls : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
 ) -> Int64 = "jni_invoke_nonvirtual_i64"
 
@@ -314,7 +318,7 @@ extern "C" fn jni_invoke_nonvirtual_f32(
   recv : JObject,
   cls : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
 ) -> Float = "jni_invoke_nonvirtual_f32"
 
@@ -324,7 +328,7 @@ extern "C" fn jni_invoke_nonvirtual_f64(
   recv : JObject,
   cls : JObject,
   mid : JMethod,
-  n : Int,
+  n : Int32,
   args : FixedArray[Int64],
 ) -> Double = "jni_invoke_nonvirtual_f64"
 
@@ -383,7 +387,7 @@ pub fn get_static_method(cls : JObject, name : Bytes, sig : Bytes) -> JMethod {
 }
 
 ///|
-fn arg_count(args : Args) -> Int {
+fn arg_count(args : Args) -> Int32 {
   args.length()
 }
 
@@ -425,7 +429,7 @@ pub fn call_i16(recv : JObject, mid : JMethod, args : Args) -> Int16 {
 
 ///|
 /// `CallIntMethodA` on `recv`. Prefer a generated binding or `MemberCell`.
-pub fn call_i32(recv : JObject, mid : JMethod, args : Args) -> Int {
+pub fn call_i32(recv : JObject, mid : JMethod, args : Args) -> Int32 {
   jni_invoke_i32(recv, mid, arg_count(args), args.slots())
 }
 
@@ -464,7 +468,8 @@ pub fn call_static_obj(cls : JObject, mid : JMethod, args : Args) -> JObject? {
 ///|
 /// `CallStaticBooleanMethodA` on class `cls`. Prefer a generated binding or `MemberCell`.
 pub fn call_static_bool(cls : JObject, mid : JMethod, args : Args) -> Bool {
-  jni_invoke_static_bool(jni_handle(cls), mid, arg_count(args), args.slots()) != 0
+  jni_invoke_static_bool(jni_handle(cls), mid, arg_count(args), args.slots()) !=
+  0
 }
 
 ///|
@@ -489,7 +494,7 @@ pub fn call_static_i16(cls : JObject, mid : JMethod, args : Args) -> Int16 {
 
 ///|
 /// `CallStaticIntMethodA` on class `cls`. Prefer a generated binding or `MemberCell`.
-pub fn call_static_i32(cls : JObject, mid : JMethod, args : Args) -> Int {
+pub fn call_static_i32(cls : JObject, mid : JMethod, args : Args) -> Int32 {
   jni_invoke_static_i32(jni_handle(cls), mid, arg_count(args), args.slots())
 }
 
@@ -514,7 +519,9 @@ pub fn call_static_f64(cls : JObject, mid : JMethod, args : Args) -> Double {
 ///|
 /// `NewObjectA(cls, mid, args)`.
 pub fn new_object(cls : JObject, mid : JMethod, args : Args) -> JObject? {
-  adopt_if_ok(jni_invoke_new(jni_handle(cls), mid, arg_count(args), args.slots()))
+  adopt_if_ok(
+    jni_invoke_new(jni_handle(cls), mid, arg_count(args), args.slots()),
+  )
 }
 
 ///|
@@ -624,7 +631,7 @@ pub fn call_nonvirtual_i32(
   cls : JObject,
   mid : JMethod,
   args : Args,
-) -> Int {
+) -> Int32 {
   let out = jni_invoke_nonvirtual_i32(
     recv,
     cls,

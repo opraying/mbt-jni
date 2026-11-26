@@ -58,7 +58,7 @@ pub fn emit_wrapper(
 fn emit_java_object(
   ty : String,
   owner : String,
-  include_tap? : Bool = true,
+  include_tap~ : Bool = true,
 ) -> String {
   let (clause, full) = gen_parts(owner, ty)
   let head = "pub impl" + clause + " "
@@ -171,10 +171,15 @@ fn emit_field(owner : String, field : ClassField) -> String {
 }
 
 ///|
-fn emit_constant(name : String, descriptor : String, value : FieldValue) -> String {
+fn emit_constant(
+  name : String,
+  descriptor : String,
+  value : FieldValue,
+) -> String {
   match moon_const(descriptor, value) {
     None => ""
-    Some((ty, literal)) => "pub const " + name + " : " + ty + " = " + literal + "\n\n"
+    Some((ty, literal)) =>
+      "pub const " + name + " : " + ty + " = " + literal + "\n\n"
   }
 }
 
@@ -336,19 +341,61 @@ fn field_access(descriptor : String) -> FieldAccess {
   let chars = descriptor.to_array()
   let head = if chars.length() == 0 { 'I' } else { chars[0] }
   if head == 'Z' {
-    { ret: "Bool", get: "get_bool", set: "set_bool", get_static: "get_static_bool", set_static: "set_static_bool" }
+    {
+      ret: "Bool",
+      get: "get_bool",
+      set: "set_bool",
+      get_static: "get_static_bool",
+      set_static: "set_static_bool",
+    }
   } else if head == 'B' {
-    { ret: "Byte", get: "get_byte", set: "set_byte", get_static: "get_static_byte", set_static: "set_static_byte" }
+    {
+      ret: "Byte",
+      get: "get_byte",
+      set: "set_byte",
+      get_static: "get_static_byte",
+      set_static: "set_static_byte",
+    }
   } else if head == 'C' {
-    { ret: "UInt16", get: "get_char", set: "set_char", get_static: "get_static_char", set_static: "set_static_char" }
+    {
+      ret: "UInt16",
+      get: "get_char",
+      set: "set_char",
+      get_static: "get_static_char",
+      set_static: "set_static_char",
+    }
   } else if head == 'S' {
-    { ret: "Int16", get: "get_i16", set: "set_i16", get_static: "get_static_i16", set_static: "set_static_i16" }
+    {
+      ret: "Int16",
+      get: "get_i16",
+      set: "set_i16",
+      get_static: "get_static_i16",
+      set_static: "set_static_i16",
+    }
   } else if head == 'J' {
-    { ret: "Int64", get: "get_i64", set: "set_i64", get_static: "get_static_i64", set_static: "set_static_i64" }
+    {
+      ret: "Int64",
+      get: "get_i64",
+      set: "set_i64",
+      get_static: "get_static_i64",
+      set_static: "set_static_i64",
+    }
   } else if head == 'F' {
-    { ret: "Float", get: "get_f32", set: "set_f32", get_static: "get_static_f32", set_static: "set_static_f32" }
+    {
+      ret: "Float",
+      get: "get_f32",
+      set: "set_f32",
+      get_static: "get_static_f32",
+      set_static: "set_static_f32",
+    }
   } else if head == 'D' {
-    { ret: "Double", get: "get_f64", set: "set_f64", get_static: "get_static_f64", set_static: "set_static_f64" }
+    {
+      ret: "Double",
+      get: "get_f64",
+      set: "set_f64",
+      get_static: "get_static_f64",
+      set_static: "set_static_f64",
+    }
   } else if head == 'L' || head == '[' {
     {
       ret: "@JniRuntime.JObject?",
@@ -358,7 +405,13 @@ fn field_access(descriptor : String) -> FieldAccess {
       set_static: "set_static_obj",
     }
   } else {
-    { ret: "Int", get: "get_i32", set: "set_i32", get_static: "get_static_i32", set_static: "set_static_i32" }
+    {
+      ret: "Int",
+      get: "get_i32",
+      set: "set_i32",
+      get_static: "get_static_i32",
+      set_static: "set_static_i32",
+    }
   }
 }
 

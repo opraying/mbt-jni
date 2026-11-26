@@ -1,7 +1,10 @@
 ///|
 fn main {
   let dir = jni_host_dir()
-  jni_write_bytes(dir + "/MbtActivity.class", @JniTools.mbt_activity_class(jni_lib_name()))
+  jni_write_bytes(
+    dir + "/MbtActivity.class",
+    @JniTools.mbt_activity_class(jni_lib_name()),
+  )
   jni_write_bytes(dir + "/MbtAdapter.class", @JniTools.mbt_adapter_class())
   jni_write_bytes(dir + "/MbtBench.class", @JniTools.mbt_bench_class())
   // Subclass stubs: JNI_STUBS lists generated/stubs/*.stub (pack-apk.sh).
@@ -12,9 +15,11 @@ fn main {
     }
     match @JniTools.StubSpec::parse(jni_read_text(file)) {
       None => println("JniHostGen: skip " + file)
-      Some(spec) => {
-        jni_write_bytes(dir + "/stubs/" + @JniTools.dotted(spec.name) + ".class", @JniTools.stub_class(spec))
-      }
+      Some(spec) =>
+        jni_write_bytes(
+          dir + "/stubs/" + @JniTools.dotted(spec.name) + ".class",
+          @JniTools.stub_class(spec),
+        )
     }
   }
 }

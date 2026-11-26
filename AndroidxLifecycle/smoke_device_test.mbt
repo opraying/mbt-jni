@@ -1,9 +1,7 @@
 ///|
 fn harness_context() -> @AndroidContent.Context? {
   let target = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"activity",
-    b"()Landroid/app/Activity;",
+    b"research/mbt/testharness/Probe", b"activity", b"()Landroid/app/Activity;",
     true,
   )
   match target.invoke_static_obj(@JniRuntime.Args::make(0)) {
@@ -15,9 +13,7 @@ fn harness_context() -> @AndroidContent.Context? {
 ///|
 fn harness_activity() -> @AndroidApp.Activity? {
   let target = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"activity",
-    b"()Landroid/app/Activity;",
+    b"research/mbt/testharness/Probe", b"activity", b"()Landroid/app/Activity;",
     true,
   )
   match target.invoke_static_obj(@JniRuntime.Args::make(0)) {
@@ -35,7 +31,7 @@ priv struct AxHost {
 }
 
 ///|
-impl @AndroidxAppcompatApp.AppCompatActivityImpl for AxHost with on_resume(
+impl @AndroidxAppcompatApp.AppCompatActivityImpl for AxHost with fn on_resume(
   self,
   host,
 ) {
@@ -44,21 +40,24 @@ impl @AndroidxAppcompatApp.AppCompatActivityImpl for AxHost with on_resume(
 }
 
 ///|
-let ax_current : Ref[@JniRuntime.JWeak?] = { val: None }
+let ax_current : Ref[@JniRuntime.JWeak?] = { val: None, }
 
 ///|
-let ax_resumed : Ref[Bool] = { val: false }
+let ax_resumed : Ref[Bool] = { val: false, }
 
 ///|
-let ax_started : Ref[Bool] = { val: false }
+let ax_started : Ref[Bool] = { val: false, }
 
 ///|
 /// Start the host on first use and wait (off the main thread) until resumed.
 fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
   if !ax_started.val {
     ax_started.val = true
-    @AndroidxAppcompatApp.AppCompatActivity::register_impl_factory(_ => (
-      AxHost::{ resumed: ax_resumed } : &@AndroidxAppcompatApp.AppCompatActivityImpl))
+    @AndroidxAppcompatApp.AppCompatActivity::register_impl_factory(_ => {
+      (
+        AxHost::{ resumed: ax_resumed, } :
+        &@AndroidxAppcompatApp.AppCompatActivityImpl)
+    })
     let from = match harness_activity() {
       None => return None
       Some(a) => a
@@ -82,7 +81,8 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
     Some(weak) =>
       match weak.upgrade() {
         None => None
-        Some(obj) => Some(@AndroidxAppcompatApp.AppCompatActivity::from_jobject(obj))
+        Some(obj) =>
+          Some(@AndroidxAppcompatApp.AppCompatActivity::from_jobject(obj))
       }
   }
 }
@@ -91,8 +91,8 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
 /// Run `body` on the main looper and wait for it (views and lifecycle
 /// state are main-thread only). A raise in `body` fails the test.
 fn on_main(body : () -> Unit raise) -> Bool raise {
-  let done : Ref[Bool] = { val: false }
-  let failed : Ref[String] = { val: "" }
+  let done : Ref[Bool] = { val: false, }
+  let failed : Ref[String] = { val: "", }
   @JniRuntime.dispatch_main(fn() {
     body() catch {
       e => failed.val = e.to_string()
@@ -112,11 +112,14 @@ fn on_main(body : () -> Unit raise) -> Bool raise {
 /// A MoonBit `ViewModel` (generated stub `mbt.sub.androidx.lifecycle.ViewModel`);
 /// `ViewModelProvider.NewInstanceFactory` creates it by reflection.
 priv struct Counted {
-  cleared : Ref[Int]
+  cleared : Ref[Int32]
 }
 
 ///|
-impl @AndroidxLifecycle.ViewModelImpl for Counted with on_cleared(self, _host) {
+impl @AndroidxLifecycle.ViewModelImpl for Counted with fn on_cleared(
+  self,
+  _host,
+) {
   self.cleared.val = self.cleared.val + 1
 }
 
@@ -133,11 +136,14 @@ test "ViewModelProvider caches per store and clears" {
     }
     Some(c) => c
   }
-  let cleared : Ref[Int] = { val: 0 }
-  @AndroidxLifecycle.ViewModel::register_impl_factory(_ => (
-    Counted::{ cleared, } : &@AndroidxLifecycle.ViewModelImpl))
+  let cleared : Ref[Int32] = { val: 0, }
+  @AndroidxLifecycle.ViewModel::register_impl_factory(_ => {
+    (Counted::{ cleared, } : &@AndroidxLifecycle.ViewModelImpl)
+  })
   let class_ = match
-    context.class_loader().load_class(@AndroidxLifecycle.ViewModel::impl_class_name()) {
+    context
+    .class_loader()
+    .load_class(@AndroidxLifecycle.ViewModel::impl_class_name()) {
     None => {
       assert_true(false)
       return
@@ -171,8 +177,8 @@ test "LiveData and the host lifecycle on the main thread" {
     }
     Some(a) => a.as_lifecycle_owner()
   }
-  let value : Ref[String] = { val: "" }
-  let resumed : Ref[Bool] = { val: false }
+  let value : Ref[String] = { val: "", }
+  let resumed : Ref[Bool] = { val: false, }
   let ok = on_main(fn() {
     let data : @AndroidxLifecycle.MutableLiveData[@JavaLang.JString] = @AndroidxLifecycle.MutableLiveData::new()
     data.set_value(@JavaLang.JString::new_string("live"))
@@ -181,7 +187,9 @@ test "LiveData and the host lifecycle on the main thread" {
       None => ""
     }
     let state = owner.lifecycle().current_state()
-    resumed.val = state.is_at_least(@AndroidxLifecycle.Lifecycle_State::get_resumed())
+    resumed.val = state.is_at_least(
+      @AndroidxLifecycle.Lifecycle_State::get_resumed(),
+    )
   })
   assert_true(ok)
   assert_eq(value.val, "live")

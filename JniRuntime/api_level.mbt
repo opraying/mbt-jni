@@ -2,18 +2,18 @@
 /// The device's API level (`Build.VERSION.SDK_INT`), read once from
 /// `android_get_device_api_level()` and cached in C. On the host it is a
 /// large number, so `require_api` never raises there.
-pub fn device_api() -> Int {
+pub fn device_api() -> Int32 {
   jni_device_api()
 }
 
 ///|
-extern "C" fn jni_device_api() -> Int = "jni_device_api"
+extern "C" fn jni_device_api() -> Int32 = "jni_device_api"
 
 ///|
 /// True when the device is at API `level` or newer: exactly when
 /// `require_api(level)` does not raise. Generated `<member>_available()`
 /// companions of members above minSdk call this (one cached int compare).
-pub fn api_available(level : Int) -> Bool {
+pub fn api_available(level : Int32) -> Bool {
   jni_device_api() >= level
 }
 
@@ -24,7 +24,7 @@ pub fn api_available(level : Int) -> Bool {
 /// `JniError::Exception(UnsupportedOperationException)` with the message
 /// `requires API <level>, device is <n>` instead of letting JNI abort on a
 /// missing method or field.
-pub fn require_api(level : Int) -> Unit raise JniError {
+pub fn require_api(level : Int32) -> Unit raise JniError {
   let have = jni_device_api()
   if have < level {
     raise api_error(level, have)
@@ -33,9 +33,7 @@ pub fn require_api(level : Int) -> Unit raise JniError {
 
 ///|
 let m_unsupported_new : MemberCell = MemberCell::make(
-  b"java/lang/UnsupportedOperationException",
-  b"<init>",
-  b"(Ljava/lang/String;)V",
+  b"java/lang/UnsupportedOperationException", b"<init>", b"(Ljava/lang/String;)V",
   false,
 )
 
@@ -60,10 +58,7 @@ fn is_tagged_unavailable(ex : JObject) -> Bool {
   let mut i = unavailable_refs.length() - 1
   while i >= 0 {
     match unavailable_refs[i].upgrade() {
-      Some(obj) =>
-        if obj == ex {
-          found = true
-        }
+      Some(obj) => if obj == ex { found = true }
       None => ignore(unavailable_refs.remove(i))
     }
     i = i - 1
@@ -72,7 +67,7 @@ fn is_tagged_unavailable(ex : JObject) -> Bool {
 }
 
 ///|
-fn api_error(level : Int, have : Int) -> JniError {
+fn api_error(level : Int32, have : Int32) -> JniError {
   let text = "requires API \{level}, device is \{have}"
   match jstring(text) {
     None => Missing

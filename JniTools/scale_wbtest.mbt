@@ -64,7 +64,11 @@ fn api_xml_path() -> String {
 ///|
 fn load_config() -> TransConfig {
   let bytes = repo_bytes("JniTools/translation-config.toml")
-  let alt = if bytes.length() > 0 { bytes } else { repo_bytes("translation-config.toml") }
+  let alt = if bytes.length() > 0 {
+    bytes
+  } else {
+    repo_bytes("translation-config.toml")
+  }
   TransConfig::parse(ascii_of(alt))
 }
 
@@ -92,7 +96,11 @@ fn text_bytes(text : String) -> Bytes {
 }
 
 ///|
-fn find_method(file : ClassFile, name : String, descriptor : String) -> ClassMethod? {
+fn find_method(
+  file : ClassFile,
+  name : String,
+  descriptor : String,
+) -> ClassMethod? {
   let mut i = 0
   while i < file.methods.length() {
     if file.methods[i].name == name && file.methods[i].descriptor == descriptor {
@@ -223,7 +231,10 @@ fn check_box(box : ClassFile) -> Unit raise {
     None => assert_true(false)
     Some(field) => assert_true(field.signature.contains("TT;"))
   }
-  match find_method(box, "pick", "(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;") {
+  match
+    find_method(
+      box, "pick", "(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;",
+    ) {
     None => assert_true(false)
     Some(meth) => assert_true(meth.signature.contains("TU;"))
   }
@@ -233,7 +244,10 @@ fn check_box(box : ClassFile) -> Unit raise {
 fn check_outer(outer : ClassFile) -> Unit raise {
   assert_true(outer.inners.length() >= 2)
   assert_eq(moon_simple_name("demo/Outer$Inner"), "Outer_Inner")
-  assert_eq(moon_simple_name("android/widget/LinearLayout$LayoutParams"), "LinearLayout_LayoutParams")
+  assert_eq(
+    moon_simple_name("android/widget/LinearLayout$LayoutParams"),
+    "LinearLayout_LayoutParams",
+  )
   let mut saw_inner = false
   let mut i = 0
   while i < outer.inners.length() {
@@ -248,8 +262,7 @@ fn check_outer(outer : ClassFile) -> Unit raise {
 
 ///|
 test "api-versions since and removed, including the class default" {
-  let xml =
-    "<api version=\"3\">\n" +
+  let xml = "<api version=\"3\">\n" +
     "<class name=\"demo/Child\" since=\"5\" removed=\"30\">\n" +
     "<method name=\"old()V\"/>\n" +
     "<method name=\"&lt;init>()V\"/>\n" +
@@ -297,8 +310,7 @@ test "api-versions since and removed, including the class default" {
 
 ///|
 test "translation config maps packages, skips, and overload names" {
-  let text =
-    "min_sdk = 21\n" +
+  let text = "min_sdk = 21\n" +
     "[package]\n" +
     "\"android.widget\" = \"AndroidWidget\"\n" +
     "[skip]\n" +
@@ -320,7 +332,12 @@ test "translation config maps packages, skips, and overload names" {
 }
 
 ///|
-fn rich_at(owner : String, name : String, descriptor : String, since : Int) -> RichMethod {
+fn rich_at(
+  owner : String,
+  name : String,
+  descriptor : String,
+  since : Int32,
+) -> RichMethod {
   {
     owner,
     declared: owner,
@@ -345,9 +362,17 @@ fn rich_at(owner : String, name : String, descriptor : String, since : Int) -> R
 test "overload names are stable and not declaration order" {
   let reversed = [
     rich_at("android/widget/TextView", "setText", "([CII)V", 1),
-    rich_at("android/widget/TextView", "setText", "(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V", 1),
-    rich_at("android/widget/TextView", "setText", "(ILandroid/widget/TextView$BufferType;)V", 1),
-    rich_at("android/widget/TextView", "setText", "(Ljava/lang/CharSequence;)V", 1),
+    rich_at(
+      "android/widget/TextView", "setText", "(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V",
+      1,
+    ),
+    rich_at(
+      "android/widget/TextView", "setText", "(ILandroid/widget/TextView$BufferType;)V",
+      1,
+    ),
+    rich_at(
+      "android/widget/TextView", "setText", "(Ljava/lang/CharSequence;)V", 1,
+    ),
     rich_at("android/widget/TextView", "setText", "(I)V", 1),
   ]
   let named = name_overloads(reversed, TransConfig::empty())
@@ -363,7 +388,10 @@ test "overload names are stable and not declaration order" {
     None => assert_true(false)
     Some(meth) => assert_eq(meth.moon_name, "set_text_array_char_int_int")
   }
-  match rich_named(named, "(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V") {
+  match
+    rich_named(
+      named, "(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V",
+    ) {
     None => assert_true(false)
     Some(meth) => assert_eq(meth.moon_name, "set_text_buffer_type")
   }
@@ -391,39 +419,37 @@ test "overload names are stable and not declaration order" {
   let views = [
     rich_at("android/view/ViewGroup", "addView", "(Landroid/view/View;)V", 1),
     rich_at(
-      "android/view/ViewGroup",
-      "addView",
-      "(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V",
+      "android/view/ViewGroup", "addView", "(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V",
       1,
     ),
     rich_at(
-      "android/view/ViewGroup",
-      "addView",
-      "(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V",
+      "android/view/ViewGroup", "addView", "(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V",
       1,
     ),
   ]
   let added = name_overloads(views, TransConfig::empty())
-  match rich_named(added, "(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V") {
+  match
+    rich_named(
+      added, "(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V",
+    ) {
     None => assert_true(false)
     Some(meth) => assert_eq(meth.moon_name, "add_view_layout_params")
   }
-  match rich_named(added, "(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V") {
+  match
+    rich_named(
+      added, "(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V",
+    ) {
     None => assert_true(false)
     Some(meth) => assert_eq(meth.moon_name, "add_view_int_layout_params")
   }
   let extras = [
     rich_at(
-      "android/content/Intent",
-      "putExtra",
-      "(Ljava/lang/String;Landroid/os/Bundle;)V",
+      "android/content/Intent", "putExtra", "(Ljava/lang/String;Landroid/os/Bundle;)V",
       1,
     ),
     rich_at("android/content/Intent", "putExtra", "(Ljava/lang/String;I)V", 1),
     rich_at(
-      "android/content/Intent",
-      "putExtra",
-      "(Ljava/lang/String;Ljava/lang/String;)V",
+      "android/content/Intent", "putExtra", "(Ljava/lang/String;Ljava/lang/String;)V",
       1,
     ),
   ]
@@ -490,7 +516,8 @@ test "hierarchy fills checked throws and drops overridden methods" {
           let mut count = 0
           let mut i = 0
           while i < ir.methods.length() {
-            if ir.methods[i].name == "length" && ir.methods[i].descriptor == "()I" {
+            if ir.methods[i].name == "length" &&
+              ir.methods[i].descriptor == "()I" {
               count = count + 1
             }
             i = i + 1
@@ -538,12 +565,11 @@ test "typed emit of TextView, View, Intent, and String" {
       }
       match resolve_class(index, api, "android/view/View", config) {
         None => assert_true(false)
-        Some(ir) => {
+        Some(ir) =>
           match find_rich(ir, "measure", "(II)V") {
             None => assert_true(false)
             Some(meth) => println("View.measure -> " + meth.moon_name)
           }
-        }
       }
       match resolve_class(index, api, "android/content/Intent", config) {
         None => assert_true(false)
@@ -557,14 +583,29 @@ test "typed emit of TextView, View, Intent, and String" {
         api,
         "android/widget/TextView",
         config,
-        ["<init>", "setText", "getText", "setTextSize", "setTextAppearance", "setTextColor", "append", "measure", "getAutoSizeMaxTextSize", "getUseBoundsForWidth"],
+        [
+          "<init>", "setText", "getText", "setTextSize", "setTextAppearance", "setTextColor",
+          "append", "measure", "getAutoSizeMaxTextSize", "getUseBoundsForWidth",
+        ],
       )
-      assert_true(text.contains("pub fn[T : @JavaLang.ToCharSequence] TextView::set_text(self : TextView, text : T) -> Unit"))
-      assert_true(text.contains("pub fn TextView::text(self : TextView) -> @JavaLang.CharSequence?"))
-      assert_true(text.contains("pub fn TextView::measure(self : TextView, width_measure_spec : Int, height_measure_spec : Int) -> Unit"))
-      assert_true(!(text.contains("/// since: 26")))
+      assert_true(
+        text.contains(
+          "pub fn[T : @JavaLang.ToCharSequence] TextView::set_text(self : TextView, text : T) -> Unit",
+        ),
+      )
+      assert_true(
+        text.contains(
+          "pub fn TextView::text(self : TextView) -> @JavaLang.CharSequence?",
+        ),
+      )
+      assert_true(
+        text.contains(
+          "pub fn TextView::measure(self : TextView, width_measure_spec : Int, height_measure_spec : Int) -> Unit",
+        ),
+      )
+      assert_true(!text.contains("/// since: 26"))
       // API 26 is at min_sdk 26: no probe, no guard.
-      assert_true(!(text.contains("auto_size_max_text_size_available")))
+      assert_true(!text.contains("auto_size_max_text_size_available"))
       // API 35 is above it: doc line, raise, and the require_api guard.
       assert_true(
         text.contains(
@@ -582,11 +623,29 @@ test "typed emit of TextView, View, Intent, and String" {
         ),
       )
       assert_true(text.contains("as_jobject()"))
-      let string_text = emit_typed_named(index, api, "java/lang/String", config, ["length", "substring", "charAt"])
-      assert_true(string_text.contains("pub fn JString::length(self : JString) -> Int"))
-      let view_text = emit_typed_named(index, api, "android/view/View", config, ["measure"])
-      assert_true(view_text.contains("pub fn View::measure(self : View, width_measure_spec : Int, height_measure_spec : Int) -> Unit"))
-      assert_true(!(view_text.contains("measure_available")))
+      let string_text = emit_typed_named(
+        index,
+        api,
+        "java/lang/String",
+        config,
+        ["length", "substring", "charAt"],
+      )
+      assert_true(
+        string_text.contains("pub fn JString::length(self : JString) -> Int"),
+      )
+      let view_text = emit_typed_named(
+        index,
+        api,
+        "android/view/View",
+        config,
+        ["measure"],
+      )
+      assert_true(
+        view_text.contains(
+          "pub fn View::measure(self : View, width_measure_spec : Int, height_measure_spec : Int) -> Unit",
+        ),
+      )
+      assert_true(!view_text.contains("measure_available"))
       let golden_path = "JniTools/testdata/golden/TextView.mbt"
       let have = repo_bytes(golden_path)
       if have.length() == 0 {
@@ -596,7 +655,9 @@ test "typed emit of TextView, View, Intent, and String" {
       } else {
         assert_eq(ascii_of(have), text)
       }
-      let skipped = TransConfig::parse("[skip]\nclass = [\"android/widget/TextView\"]\n")
+      let skipped = TransConfig::parse(
+        "[skip]\nclass = [\"android/widget/TextView\"]\n",
+      )
       assert_eq(emit_typed(index, api, "android/widget/TextView", skipped), "")
     }
   }
@@ -609,15 +670,41 @@ test "list view bridge drops the erased adapter overload" {
     Some(index) => {
       let api = ApiDb::empty()
       let config = TransConfig::empty()
-      let text = emit_declared(index, api, "android/widget/ListView", config, ParamIndex::empty())
-      assert_true(text.contains("pub fn[T : IsListAdapter] ListView::set_adapter("))
-      assert_true(!(text.contains("set_adapter_list_adapter")))
-      let parent = emit_declared(index, api, "android/widget/AdapterView", config, ParamIndex::empty())
+      let text = emit_declared(
+        index,
+        api,
+        "android/widget/ListView",
+        config,
+        ParamIndex::empty(),
+      )
+      assert_true(
+        text.contains("pub fn[T : IsListAdapter] ListView::set_adapter("),
+      )
+      assert_true(!text.contains("set_adapter_list_adapter"))
+      let parent = emit_declared(
+        index,
+        api,
+        "android/widget/AdapterView",
+        config,
+        ParamIndex::empty(),
+      )
       // `AdapterView<T extends Adapter>`: the class variable types the slot.
       // (Abstract: no LocalVariableTable, so no name without sources.)
-      assert_true(parent.contains("AdapterView::set_adapter(self : AdapterView[T], arg0 : T) -> Unit"))
-      let spinner = emit_declared(index, api, "android/widget/Spinner", config, ParamIndex::empty())
-      assert_true(spinner.contains("pub fn[T : IsSpinnerAdapter] Spinner::set_adapter("))
+      assert_true(
+        parent.contains(
+          "AdapterView::set_adapter(self : AdapterView[T], arg0 : T) -> Unit",
+        ),
+      )
+      let spinner = emit_declared(
+        index,
+        api,
+        "android/widget/Spinner",
+        config,
+        ParamIndex::empty(),
+      )
+      assert_true(
+        spinner.contains("pub fn[T : IsSpinnerAdapter] Spinner::set_adapter("),
+      )
     }
   }
 }
@@ -627,7 +714,14 @@ fn print_overloads(ir : ClassIr, name : String) -> Unit {
   let mut i = 0
   while i < ir.methods.length() {
     if ir.methods[i].name == name {
-      println("  " + ir.methods[i].moon_name + "  " + ir.methods[i].descriptor + "  since=" + ir.methods[i].since.to_string())
+      println(
+        "  " +
+        ir.methods[i].moon_name +
+        "  " +
+        ir.methods[i].descriptor +
+        "  since=" +
+        ir.methods[i].since.to_string(),
+      )
     }
     i = i + 1
   }
@@ -641,7 +735,14 @@ test "android.jar class parse time" {
       let started = jni_now_ms()
       let (ok, bad) = index.parse_all()
       let elapsed = jni_now_ms() - started
-      println("android.jar classes=" + ok.to_string() + " failed=" + bad.to_string() + " ms=" + elapsed.to_string())
+      println(
+        "android.jar classes=" +
+        ok.to_string() +
+        " failed=" +
+        bad.to_string() +
+        " ms=" +
+        elapsed.to_string(),
+      )
       assert_true(ok > 5000)
       assert_eq(bad, 0)
     }
@@ -652,8 +753,7 @@ test "android.jar class parse time" {
 test "api-versions: an override with no entry takes its supertype's level" {
   // android.jar 35: ArrayList declares addLast, api-versions.xml lists it only
   // on SequencedCollection, which List implements since 35.
-  let xml =
-    "<api version=\"3\">\n" +
+  let xml = "<api version=\"3\">\n" +
     "<class name=\"java/util/ArrayList\" since=\"1\">\n" +
     "<extends name=\"java/util/AbstractList\"/>\n" +
     "<method name=\"trimToSize()V\"/>\n" +
@@ -669,16 +769,27 @@ test "api-versions: an override with no entry takes its supertype's level" {
     "<method name=\"addLast(Ljava/lang/Object;)V\"/>\n" +
     "</class>\n</api>\n"
   let db = ApiDb::parse(xml)
-  assert_true(db.method_fact("java/util/ArrayList", "addLast", "(Ljava/lang/Object;)V") is None)
-  match db.inherited_method_fact("java/util/ArrayList", "addLast", "(Ljava/lang/Object;)V") {
+  assert_true(
+    db.method_fact("java/util/ArrayList", "addLast", "(Ljava/lang/Object;)V")
+    is None,
+  )
+  match
+    db.inherited_method_fact(
+      "java/util/ArrayList", "addLast", "(Ljava/lang/Object;)V",
+    ) {
     None => assert_true(false)
     Some(fact) => assert_eq(fact.since, 35)
   }
-  match db.inherited_method_fact("java/util/ArrayList", "add", "(Ljava/lang/Object;)Z") {
+  match
+    db.inherited_method_fact(
+      "java/util/ArrayList", "add", "(Ljava/lang/Object;)Z",
+    ) {
     None => assert_true(false)
     Some(fact) => assert_eq(fact.since, 1)
   }
-  assert_true(db.inherited_method_fact("java/util/ArrayList", "nope", "()V") is None)
+  assert_true(
+    db.inherited_method_fact("java/util/ArrayList", "nope", "()V") is None,
+  )
 }
 
 ///|

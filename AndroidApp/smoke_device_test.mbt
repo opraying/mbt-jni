@@ -1,9 +1,7 @@
 ///|
 fn app_activity() -> @AndroidApp.Activity? {
   let target = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"activity",
-    b"()Landroid/app/Activity;",
+    b"research/mbt/testharness/Probe", b"activity", b"()Landroid/app/Activity;",
     true,
   )
   match target.invoke_static_obj(@JniRuntime.Args::make(0)) {
@@ -20,8 +18,8 @@ test "activity title round trip" {
   }
   // `setTitle` updates the window decor, so it must run on the main thread
   // (from the test thread it intermittently threw CalledFromWrongThreadException).
-  let title : Ref[String] = { val: "" }
-  let done : Ref[Bool] = { val: false }
+  let title : Ref[String] = { val: "", }
+  let done : Ref[Bool] = { val: false, }
   @JniRuntime.dispatch_main(fn() {
     match app_activity() {
       None => ()
@@ -43,6 +41,7 @@ test "activity title round trip" {
   assert_true(done.val)
   assert_eq(title.val, "mbt")
 }
+
 ///|
 /// port-status: smoke
 test "fluent builders and non-null pins chain without Option" {
@@ -59,7 +58,13 @@ test "fluent builders and non-null pins chain without Option" {
   // `SharedPreferences.Editor` setters return the editor itself.
   let prefs = activity.get_shared_preferences("mbt-idiom", 0)
   assert_true(
-    prefs.edit().clear().put_int("n", 3).put_string("s", Some("x")).put_boolean("b", true).commit(),
+    prefs
+    .edit()
+    .clear()
+    .put_int("n", 3)
+    .put_string("s", Some("x"))
+    .put_boolean("b", true)
+    .commit(),
   )
   assert_eq(prefs.get_int("n", 0), 3)
   assert_eq(prefs.get_string("s", None), Some("x"))
@@ -69,8 +74,8 @@ test "fluent builders and non-null pins chain without Option" {
   values.put("k", "v")
   assert_eq(values.get_as_string("k"), Some("v"))
   // Dialogs need the main looper.
-  let title : Ref[String] = { val: "" }
-  let done : Ref[Bool] = { val: false }
+  let title : Ref[String] = { val: "", }
+  let done : Ref[Bool] = { val: false, }
   @JniRuntime.dispatch_main(fn() {
     let dialog = @AndroidApp.AlertDialog_Builder::new(activity)
       .set_title("t")

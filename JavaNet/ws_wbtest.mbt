@@ -56,11 +56,9 @@ test "HTTP upgrade request and response handshake validation" {
 
   let missing_proto = "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=\r\n"
   assert_true(
-    ws_parse_upgrade_response(
-      missing_proto,
-      "dGhlIHNhbXBsZSBub25jZQ==",
-      ["chat"],
-    )
+    ws_parse_upgrade_response(missing_proto, "dGhlIHNhbXBsZSBub25jZQ==", [
+      "chat",
+    ])
     is Err(_),
   )
 }
@@ -72,10 +70,7 @@ test "Frame masking/unmasking and short, 126, and 127 length encoding" {
   // Short frame (<= 125 bytes)
   let short_wire = ws_encode_frame(true, Text, b"Hello", mask)
   // RFC 6455 §5.7 masked "Hello" vector: 81 85 37 fa 21 3d 7f 9f 4d 51 58
-  assert_eq(
-    short_wire,
-    b"\x81\x85\x37\xfa\x21\x3d\x7f\x9f\x4d\x51\x58",
-  )
+  assert_eq(short_wire, b"\x81\x85\x37\xfa\x21\x3d\x7f\x9f\x4d\x51\x58")
   let (f1, n1) = ws_try_decode_frame(short_wire[:]).unwrap().unwrap()
   assert_eq(n1, short_wire.length())
   assert_true(f1.fin)
@@ -116,20 +111,20 @@ test "Fragmented continuation frames with interleaved Ping and UTF-8 reassembly"
   let part1 = Bytes::makei(5, fn(i) { full[i] }) // "hi " + first 2 bytes of 🚀
   let part2 = Bytes::makei(full.length() - 5, fn(i) { full[5 + i] })
   assert_true(
-    assembler.feed({ fin: false, opcode: Text, payload: part1 }) is Ok(None),
+    assembler.feed({ fin: false, opcode: Text, payload: part1, }) is Ok(None),
   )
   // Interleaved control Ping in the middle of fragmented message
-  match assembler.feed({ fin: true, opcode: Ping, payload: b"hb" }) {
+  match assembler.feed({ fin: true, opcode: Ping, payload: b"hb", }) {
     Ok(Some(CtrlPing(p))) => assert_eq(p, b"hb")
     _ => fail("expected CtrlPing")
   }
-  match assembler.feed({ fin: true, opcode: Cont, payload: part2 }) {
+  match assembler.feed({ fin: true, opcode: Cont, payload: part2, }) {
     Ok(Some(Msg(frame))) => assert_eq(frame, WsFrame::Text("hi 🚀!"))
     _ => fail("expected reassembled Text frame")
   }
   // Unexpected continuation after completion fails
   assert_true(
-    assembler.feed({ fin: true, opcode: Cont, payload: b"x" }) is Err(_),
+    assembler.feed({ fin: true, opcode: Cont, payload: b"x", }) is Err(_),
   )
 }
 
@@ -164,6 +159,6 @@ test "Malformed frames and invalid UTF-8 are rejected" {
   // Invalid UTF-8 in text frame
   let assembler = WsAssembler::new()
   assert_true(
-    assembler.feed({ fin: true, opcode: Text, payload: b"\xFF\xFE" }) is Err(_),
+    assembler.feed({ fin: true, opcode: Text, payload: b"\xFF\xFE", }) is Err(_),
   )
 }

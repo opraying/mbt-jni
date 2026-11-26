@@ -15,7 +15,7 @@ pub(all) enum JsonView {
 }
 
 ///|
-pub impl Show for JsonView with output(self, logger) {
+pub impl Show for JsonView with fn output(self, logger) {
   match self {
     Null => logger.write_string("Null")
     Bool(v) => logger.write_string("Bool(" + v.to_string() + ")")
@@ -97,7 +97,7 @@ pub fn JSONObject::get_view(
 /// Return the typed `JsonView` at `index` in this `JSONArray`.
 pub fn JSONArray::get_view(
   self : JSONArray,
-  index : Int,
+  index : Int32,
 ) -> JsonView raise @JniRuntime.JniError {
   if self.is_null(index) {
     return JsonView::Null
@@ -124,7 +124,7 @@ pub fn JSONObject::opt_string_val(self : JSONObject, key : String) -> String? {
 
 ///|
 /// Non-throwing optional `Int` getter; returns `None` when absent, null, or non-numeric.
-pub fn JSONObject::opt_int_val(self : JSONObject, key : String) -> Int? {
+pub fn JSONObject::opt_int_val(self : JSONObject, key : String) -> Int32? {
   if !self.has(Some(key)) || self.is_null(Some(key)) {
     return None
   }
@@ -260,11 +260,11 @@ pub extend JsonInput with Debug::{to_repr}
 ///|
 /// Values convertible to `JsonInput` for `JSONObject::of`.
 pub(open) trait ToJsonValue {
-  to_json_value(Self) -> JsonInput
+  fn to_json_value(Self) -> JsonInput
 }
 
 ///|
-pub impl ToJsonValue for JsonInput with to_json_value(self) {
+pub impl ToJsonValue for JsonInput with fn to_json_value(self) {
   self
 }
 
@@ -272,32 +272,32 @@ pub impl ToJsonValue for JsonInput with to_json_value(self) {
 pub extend JsonInput with ToJsonValue::{to_json_value}
 
 ///|
-pub impl ToJsonValue for Bool with to_json_value(self) {
+pub impl ToJsonValue for Bool with fn to_json_value(self) {
   JsonInput::Bool(self)
 }
 
 ///|
-pub impl ToJsonValue for Int with to_json_value(self) {
+pub impl ToJsonValue for Int32 with fn to_json_value(self) {
   JsonInput::Int(self.to_int64())
 }
 
 ///|
-pub impl ToJsonValue for Int64 with to_json_value(self) {
+pub impl ToJsonValue for Int64 with fn to_json_value(self) {
   JsonInput::Int(self)
 }
 
 ///|
-pub impl ToJsonValue for Double with to_json_value(self) {
+pub impl ToJsonValue for Double with fn to_json_value(self) {
   JsonInput::Float(self)
 }
 
 ///|
-pub impl ToJsonValue for String with to_json_value(self) {
+pub impl ToJsonValue for String with fn to_json_value(self) {
   JsonInput::Str(self)
 }
 
 ///|
-pub impl ToJsonValue for JSONArray with to_json_value(self) {
+pub impl ToJsonValue for JSONArray with fn to_json_value(self) {
   JsonInput::Arr(self)
 }
 
@@ -305,7 +305,7 @@ pub impl ToJsonValue for JSONArray with to_json_value(self) {
 pub extend JSONArray with ToJsonValue::{to_json_value}
 
 ///|
-pub impl ToJsonValue for JSONObject with to_json_value(self) {
+pub impl ToJsonValue for JSONObject with fn to_json_value(self) {
   JsonInput::Obj(self)
 }
 
@@ -313,7 +313,7 @@ pub impl ToJsonValue for JSONObject with to_json_value(self) {
 pub extend JSONObject with ToJsonValue::{to_json_value}
 
 ///|
-pub impl ToJsonValue for JsonView with to_json_value(self) {
+pub impl ToJsonValue for JsonView with fn to_json_value(self) {
   match self {
     Null => JsonInput::Null
     Bool(v) => JsonInput::Bool(v)

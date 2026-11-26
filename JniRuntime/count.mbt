@@ -1,12 +1,12 @@
 ///|
-extern "C" fn jni_call_count() -> Int = "jni_call_count"
+extern "C" fn jni_call_count() -> Int32 = "jni_call_count"
 
 ///|
 extern "C" fn jni_call_reset() -> Unit = "jni_call_reset"
 
 ///|
 /// `-1` when this binary is a release build: the counter is compiled out.
-pub fn call_count() -> Int {
+pub fn call_count() -> Int32 {
   jni_call_count()
 }
 

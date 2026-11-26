@@ -45,7 +45,9 @@ test "api guard cost" {
     @JniRuntime.require_api(33)
   }
   let t1 = @JniHarness.now_ns()
-  println("bench api_guard require_api_ns_x1000=\{(t1 - t0) * 1000L / n.to_int64()}")
+  println(
+    "bench api_guard require_api_ns_x1000=\{(t1 - t0) * 1000L / n.to_int64()}",
+  )
   if @JniRuntime.device_api() < 35 {
     return
   }

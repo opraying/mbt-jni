@@ -1,9 +1,7 @@
 ///|
 fn harness_activity() -> @AndroidApp.Activity? {
   let target = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"activity",
-    b"()Landroid/app/Activity;",
+    b"research/mbt/testharness/Probe", b"activity", b"()Landroid/app/Activity;",
     true,
   )
   match target.invoke_static_obj(@JniRuntime.Args::make(0)) {
@@ -21,7 +19,7 @@ priv struct AxHost {
 }
 
 ///|
-impl @AndroidxAppcompatApp.AppCompatActivityImpl for AxHost with on_resume(
+impl @AndroidxAppcompatApp.AppCompatActivityImpl for AxHost with fn on_resume(
   self,
   host,
 ) {
@@ -30,21 +28,24 @@ impl @AndroidxAppcompatApp.AppCompatActivityImpl for AxHost with on_resume(
 }
 
 ///|
-let ax_current : Ref[@JniRuntime.JWeak?] = { val: None }
+let ax_current : Ref[@JniRuntime.JWeak?] = { val: None, }
 
 ///|
-let ax_resumed : Ref[Bool] = { val: false }
+let ax_resumed : Ref[Bool] = { val: false, }
 
 ///|
-let ax_started : Ref[Bool] = { val: false }
+let ax_started : Ref[Bool] = { val: false, }
 
 ///|
 /// Start the host on first use and wait (off the main thread) until resumed.
 fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
   if !ax_started.val {
     ax_started.val = true
-    @AndroidxAppcompatApp.AppCompatActivity::register_impl_factory(_ => (
-      AxHost::{ resumed: ax_resumed } : &@AndroidxAppcompatApp.AppCompatActivityImpl))
+    @AndroidxAppcompatApp.AppCompatActivity::register_impl_factory(_ => {
+      (
+        AxHost::{ resumed: ax_resumed, } :
+        &@AndroidxAppcompatApp.AppCompatActivityImpl)
+    })
     let from = match harness_activity() {
       None => return None
       Some(a) => a
@@ -68,7 +69,8 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
     Some(weak) =>
       match weak.upgrade() {
         None => None
-        Some(obj) => Some(@AndroidxAppcompatApp.AppCompatActivity::from_jobject(obj))
+        Some(obj) =>
+          Some(@AndroidxAppcompatApp.AppCompatActivity::from_jobject(obj))
       }
   }
 }
@@ -77,8 +79,8 @@ fn ax_host() -> @AndroidxAppcompatApp.AppCompatActivity? raise {
 /// Run `body` on the main looper and wait for it (views and lifecycle
 /// state are main-thread only). A raise in `body` fails the test.
 fn on_main(body : () -> Unit raise) -> Bool raise {
-  let done : Ref[Bool] = { val: false }
-  let failed : Ref[String] = { val: "" }
+  let done : Ref[Bool] = { val: false, }
+  let failed : Ref[String] = { val: "", }
   @JniRuntime.dispatch_main(fn() {
     body() catch {
       e => failed.val = e.to_string()
@@ -113,7 +115,7 @@ fn tab_label(tab : @ComGoogleAndroidMaterialTabs.TabLayout_Tab?) -> String {
 }
 
 ///|
-impl @ComGoogleAndroidMaterialTabs.TabLayout_OnTabSelectedListenerImpl for TabLog with on_tab_selected(
+impl @ComGoogleAndroidMaterialTabs.TabLayout_OnTabSelectedListenerImpl for TabLog with fn on_tab_selected(
   self,
   _host,
   tab,
@@ -122,7 +124,7 @@ impl @ComGoogleAndroidMaterialTabs.TabLayout_OnTabSelectedListenerImpl for TabLo
 }
 
 ///|
-impl @ComGoogleAndroidMaterialTabs.TabLayout_OnTabSelectedListenerImpl for TabLog with on_tab_unselected(
+impl @ComGoogleAndroidMaterialTabs.TabLayout_OnTabSelectedListenerImpl for TabLog with fn on_tab_unselected(
   self,
   _host,
   tab,
@@ -131,7 +133,7 @@ impl @ComGoogleAndroidMaterialTabs.TabLayout_OnTabSelectedListenerImpl for TabLo
 }
 
 ///|
-impl @ComGoogleAndroidMaterialTabs.TabLayout_OnTabSelectedListenerImpl for TabLog with on_tab_reselected(
+impl @ComGoogleAndroidMaterialTabs.TabLayout_OnTabSelectedListenerImpl for TabLog with fn on_tab_reselected(
   self,
   _host,
   tab,
@@ -152,16 +154,20 @@ test "TabLayout reports selection to a MoonBit listener" {
     }
     Some(a) => a
   }
-  let log = TabLog::{ events: [] }
-  let count : Ref[Int] = { val: 0 }
-  let position : Ref[Int] = { val: -1 }
+  let log = TabLog::{ events: [], }
+  let count : Ref[Int32] = { val: 0, }
+  let position : Ref[Int32] = { val: -1, }
   let ok = on_main(fn() raise {
     let tabs = @ComGoogleAndroidMaterialTabs.TabLayout::new(activity)
     for label in ["One", "Two", "Three"] {
       tabs.add_tab(tabs.new_tab().set_text(label))
     }
     tabs.add_on_tab_selected_listener(
-      Some(@ComGoogleAndroidMaterialTabs.TabLayout_OnTabSelectedListener::from_impl(log)),
+      Some(
+        @ComGoogleAndroidMaterialTabs.TabLayout_OnTabSelectedListener::from_impl(
+          log,
+        ),
+      ),
     )
     count.val = tabs.tab_count()
     match tabs.get_tab_at(2) {
@@ -176,5 +182,7 @@ test "TabLayout reports selection to a MoonBit listener" {
   assert_true(ok)
   assert_eq(count.val, 3)
   assert_eq(position.val, 2)
-  assert_eq(log.events, ["unselected One@0", "selected Three@2", "reselected Three@2"])
+  assert_eq(log.events, [
+    "unselected One@0", "selected Three@2", "reselected Three@2",
+  ])
 }

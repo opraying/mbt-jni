@@ -16,7 +16,14 @@ test "DrawBatch encodes all opcodes in little-endian binary format" {
   batch.stroke_round_rect(12.0, 12.0, 52.0, 52.0, 4.0, 4.0, 1.5, 0xFFFFFFFF)
   batch.draw_line(0.0, 0.0, 100.0, 100.0, 3.0, 0xFF112233)
   batch.draw_circle(50.0, 50.0, 16.0, 0xFF445566, stroke_width=2.0, stroke=true)
-  batch.draw_text("Hié", 8.0, 24.0, 18.0, 0xFF000000, font_flags=@AndroidGraphics.FONT_FLAG_BOLD)
+  batch.draw_text(
+    "Hié",
+    8.0,
+    24.0,
+    18.0,
+    0xFF000000,
+    font_flags=@AndroidGraphics.FONT_FLAG_BOLD,
+  )
   assert_true(
     batch.draw_bitmap_rgba(
       b"\xff\x00\x00\xff\x00\xff\x00\xff",
@@ -32,9 +39,7 @@ test "DrawBatch encodes all opcodes in little-endian binary format" {
   // Invalid bitmap dimensions/length must be rejected without appending.
   let len_before_bad = batch.byte_length()
   let ops_before_bad = batch.op_count()
-  assert_true(
-    !batch.draw_bitmap_rgba(b"\xff\x00", 1, 1, 0.0, 0.0, 1.0, 1.0),
-  )
+  assert_true(!batch.draw_bitmap_rgba(b"\xff\x00", 1, 1, 0.0, 0.0, 1.0, 1.0))
   assert_eq(batch.byte_length(), len_before_bad)
   assert_eq(batch.op_count(), ops_before_bad)
   batch.restore()
@@ -45,7 +50,10 @@ test "DrawBatch encodes all opcodes in little-endian binary format" {
   // First op is SAVE (1), last op is RESTORE (2).
   assert_eq(bytes[0].to_int(), @AndroidGraphics.DRAW_OP_SAVE)
   assert_eq(bytes[1].to_int(), @AndroidGraphics.DRAW_OP_TRANSLATE)
-  assert_eq(bytes[bytes.length() - 1].to_int(), @AndroidGraphics.DRAW_OP_RESTORE)
+  assert_eq(
+    bytes[bytes.length() - 1].to_int(),
+    @AndroidGraphics.DRAW_OP_RESTORE,
+  )
   // 1.0f in IEEE-754 LE = 0x00, 0x00, 0x80, 0x3F
   assert_eq(bytes[2].to_int(), 0x00)
   assert_eq(bytes[3].to_int(), 0x00)
@@ -112,29 +120,23 @@ test "Canvas batch draw and measure_text_batch raise unavailable JniError on hos
   batch.fill_rect(0.0, 0.0, 10.0, 10.0, 0xFFFF0000)
 
   let mut bytes_unavail = false
-  try {
-    ignore(canvas.execute_batch_bytes(batch.to_bytes()))
-  } catch {
+  ignore(canvas.execute_batch_bytes(batch.to_bytes())) catch {
     e => bytes_unavail = e.is_unavailable()
   }
   assert_true(bytes_unavail)
 
   let mut batch_unavail = false
-  try {
-    ignore(canvas.execute_batch(batch))
-  } catch {
+  ignore(canvas.execute_batch(batch)) catch {
     e => batch_unavail = e.is_unavailable()
   }
   assert_true(batch_unavail)
 
   let mut text_unavail = false
-  try {
-    ignore(
-      @AndroidGraphics.measure_text_batch([
-        @AndroidGraphics.TextMeasureRequest::new("hello", 16.0),
-      ]),
-    )
-  } catch {
+  ignore(
+    @AndroidGraphics.measure_text_batch([
+      @AndroidGraphics.TextMeasureRequest::new("hello", 16.0),
+    ]),
+  ) catch {
     e => text_unavail = e.is_unavailable()
   }
   assert_true(text_unavail)

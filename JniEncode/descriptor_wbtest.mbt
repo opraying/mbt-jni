@@ -2,9 +2,14 @@
 test "primitives and object" {
   assert_true(JType::parse("I") == Ok(Int))
   assert_true(JType::parse("V") == Ok(Void))
-  assert_true(JType::parse("Ljava/lang/String;") == Ok(Object("java/lang/String")))
+  assert_true(
+    JType::parse("Ljava/lang/String;") == Ok(Object("java/lang/String")),
+  )
   assert_true(JType::parse("[I") == Ok(Array(Int)))
-  assert_true(JType::parse("[[Ljava/lang/Object;") == Ok(Array(Array(Object("java/lang/Object")))))
+  assert_true(
+    JType::parse("[[Ljava/lang/Object;") ==
+    Ok(Array(Array(Object("java/lang/Object")))),
+  )
 }
 
 ///|

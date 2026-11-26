@@ -29,7 +29,12 @@ pub fn set_state_hooks(
 ) -> Unit {
   save_body.val = save
   restore_body.val = restore
-  jni_set_state_hooks(fn(call) { call() }, fire_save, fn(call) { call() }, fire_restore)
+  jni_set_state_hooks(
+    fn(call) { call() },
+    fire_save,
+    fn(call) { call() },
+    fire_restore,
+  )
 }
 
 ///|
@@ -46,7 +51,11 @@ extern "C" fn jni_state_bundle() -> NullableObject = "jni_state_bundle"
 
 ///|
 /// `Bundle.putString(key, value)`.
-pub fn bundle_put_string(bundle : JObject, key : String, value : String) -> Unit {
+pub fn bundle_put_string(
+  bundle : JObject,
+  key : String,
+  value : String,
+) -> Unit {
   jni_bundle_put_string(bundle, key, value)
 }
 
@@ -64,13 +73,13 @@ pub fn bundle_get_string(bundle : JObject, key : String) -> String {
 
 ///|
 /// `Bundle.putInt(key, value)`.
-pub fn bundle_put_int(bundle : JObject, key : String, value : Int) -> Unit {
+pub fn bundle_put_int(bundle : JObject, key : String, value : Int32) -> Unit {
   jni_bundle_put_int(bundle, key, value)
 }
 
 ///|
 /// `Bundle.getInt(key)`. The Java default (`""`, `0`, `false`, `0.0`) when absent.
-pub fn bundle_get_int(bundle : JObject, key : String) -> Int {
+pub fn bundle_get_int(bundle : JObject, key : String) -> Int32 {
   jni_bundle_get_int(bundle, key)
 }
 
@@ -88,7 +97,11 @@ pub fn bundle_get_bool(bundle : JObject, key : String) -> Bool {
 
 ///|
 /// `Bundle.putDouble(key, value)`.
-pub fn bundle_put_double(bundle : JObject, key : String, value : Double) -> Unit {
+pub fn bundle_put_double(
+  bundle : JObject,
+  key : String,
+  value : Double,
+) -> Unit {
   jni_bundle_put_double(bundle, key, value)
 }
 
@@ -100,42 +113,52 @@ pub fn bundle_get_double(bundle : JObject, key : String) -> Double {
 
 ///|
 #borrow(bundle, key, value)
-extern "C" fn jni_bundle_put_string(bundle : JObject, key : String, value : String) -> Unit =
-  "jni_bundle_put_string"
+extern "C" fn jni_bundle_put_string(
+  bundle : JObject,
+  key : String,
+  value : String,
+) -> Unit = "jni_bundle_put_string"
 
 ///|
 #borrow(bundle, key)
-extern "C" fn jni_bundle_has(bundle : JObject, key : String) -> Int = "jni_bundle_has"
+extern "C" fn jni_bundle_has(bundle : JObject, key : String) -> Int32 = "jni_bundle_has"
 
 ///|
 #borrow(bundle, key)
-extern "C" fn jni_bundle_get_string(bundle : JObject, key : String) -> String =
-  "jni_bundle_get_string"
+extern "C" fn jni_bundle_get_string(bundle : JObject, key : String) -> String = "jni_bundle_get_string"
 
 ///|
 #borrow(bundle, key)
-extern "C" fn jni_bundle_put_int(bundle : JObject, key : String, value : Int) -> Unit =
-  "jni_bundle_put_int"
+extern "C" fn jni_bundle_put_int(
+  bundle : JObject,
+  key : String,
+  value : Int32,
+) -> Unit = "jni_bundle_put_int"
 
 ///|
 #borrow(bundle, key)
-extern "C" fn jni_bundle_get_int(bundle : JObject, key : String) -> Int = "jni_bundle_get_int"
+extern "C" fn jni_bundle_get_int(bundle : JObject, key : String) -> Int32 = "jni_bundle_get_int"
 
 ///|
 #borrow(bundle, key)
-extern "C" fn jni_bundle_put_bool(bundle : JObject, key : String, value : Int) -> Unit =
-  "jni_bundle_put_bool"
+extern "C" fn jni_bundle_put_bool(
+  bundle : JObject,
+  key : String,
+  value : Int32,
+) -> Unit = "jni_bundle_put_bool"
 
 ///|
 #borrow(bundle, key)
-extern "C" fn jni_bundle_get_bool(bundle : JObject, key : String) -> Int = "jni_bundle_get_bool"
+extern "C" fn jni_bundle_get_bool(bundle : JObject, key : String) -> Int32 = "jni_bundle_get_bool"
 
 ///|
 #borrow(bundle, key)
-extern "C" fn jni_bundle_put_double(bundle : JObject, key : String, value : Double) -> Unit =
-  "jni_bundle_put_double"
+extern "C" fn jni_bundle_put_double(
+  bundle : JObject,
+  key : String,
+  value : Double,
+) -> Unit = "jni_bundle_put_double"
 
 ///|
 #borrow(bundle, key)
-extern "C" fn jni_bundle_get_double(bundle : JObject, key : String) -> Double =
-  "jni_bundle_get_double"
+extern "C" fn jni_bundle_get_double(bundle : JObject, key : String) -> Double = "jni_bundle_get_double"

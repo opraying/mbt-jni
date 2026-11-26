@@ -4,10 +4,10 @@
 ///|
 /// Build a configured `CustomTabsIntent` with common UI options.
 pub fn CustomTabsIntent::make(
-  toolbar_color? : Int? = None,
-  show_title? : Bool = true,
-  url_bar_hiding? : Bool = false,
-  share_state? : Int? = None,
+  toolbar_color~ : Int32? = None,
+  show_title~ : Bool = true,
+  url_bar_hiding~ : Bool = false,
+  share_state~ : Int32? = None,
 ) -> CustomTabsIntent raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()

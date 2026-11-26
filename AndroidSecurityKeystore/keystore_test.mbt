@@ -16,9 +16,7 @@ test "generate_aes256_gcm_key raises unavailable JniError safely on host" {
     return
   }
   let mut failed_unavailable = false
-  try {
-    ignore(@AndroidSecurityKeystore.generate_aes256_gcm_key("holt.test.aes"))
-  } catch {
+  ignore(@AndroidSecurityKeystore.generate_aes256_gcm_key("holt.test.aes")) catch {
     e => failed_unavailable = e.is_unavailable()
   }
   assert_true(failed_unavailable)
@@ -30,22 +28,17 @@ test "aes256_gcm_encrypt and aes256_gcm_decrypt raise unavailable on host" {
     return
   }
   let mut enc_unavailable = false
-  try {
-    ignore(@AndroidSecurityKeystore.aes256_gcm_encrypt("holt.test.seal", b"hi"))
-  } catch {
+  ignore(@AndroidSecurityKeystore.aes256_gcm_encrypt("holt.test.seal", b"hi")) catch {
     e => enc_unavailable = e.is_unavailable()
   }
   assert_true(enc_unavailable)
 
   let mut dec_unavailable = false
-  try {
-    ignore(
-      @AndroidSecurityKeystore.aes256_gcm_decrypt(
-        "holt.test.seal",
-        b"0123456789ab",
-      ),
-    )
-  } catch {
+  ignore(
+    @AndroidSecurityKeystore.aes256_gcm_decrypt(
+      "holt.test.seal", b"0123456789ab",
+    ),
+  ) catch {
     e => dec_unavailable = e.is_unavailable()
   }
   assert_true(dec_unavailable)

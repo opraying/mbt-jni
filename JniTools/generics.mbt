@@ -33,13 +33,13 @@ priv struct MethodGen {
 ///|
 priv struct SigReader {
   chars : Array[Char]
-  mut pos : Int
+  mut pos : Int32
   mut bad : Bool
 }
 
 ///|
 fn SigReader::new(text : String) -> SigReader {
-  { chars: text.to_array(), pos: 0, bad: false }
+  { chars: text.to_array(), pos: 0, bad: false, }
 }
 
 ///|
@@ -219,7 +219,7 @@ fn parse_class_sig(text : String) -> ClassGen? {
   if r.bad {
     None
   } else {
-    Some({ tparams, supers })
+    Some({ tparams, supers, })
   }
 }
 
@@ -242,7 +242,7 @@ fn parse_method_sig(text : String) -> MethodGen? {
   if r.bad {
     None
   } else {
-    Some({ tparams, args, ret })
+    Some({ tparams, args, ret, })
   }
 }
 
@@ -267,8 +267,16 @@ fn moon_tvar(java : String) -> String {
     for c in chars {
       if c == '_' {
         start_piece = true
-      } else if (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') {
-        buf.write_char(if start_piece { c.to_ascii_uppercase() } else { c.to_ascii_lowercase() })
+      } else if (c >= 'A' && c <= 'Z') ||
+        (c >= 'a' && c <= 'z') ||
+        (c >= '0' && c <= '9') {
+        buf.write_char(
+          if start_piece {
+            c.to_ascii_uppercase()
+          } else {
+            c.to_ascii_lowercase()
+          },
+        )
         start_piece = false
       }
     }
@@ -277,7 +285,9 @@ fn moon_tvar(java : String) -> String {
   }
   buf.write_char('T')
   for c in chars {
-    if (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') {
+    if (c >= 'A' && c <= 'Z') ||
+      (c >= 'a' && c <= 'z') ||
+      (c >= '0' && c <= '9') {
       buf.write_char(c)
     }
   }
@@ -312,7 +322,7 @@ fn class_gen(binary : String) -> ClassGen {
       }
       let value : ClassGen = match found {
         Some(gen) => gen
-        None => { tparams: [], supers: [] }
+        None => { tparams: [], supers: [], }
       }
       class_gen_memo.set(binary, value)
       value
@@ -364,12 +374,17 @@ priv struct Bound {
 
 ///|
 fn bound_erased() -> Bound {
-  { ty: "@JniRuntime.JObject", path: "@JniRuntime.JObject", moon_var: None, binary: "" }
+  {
+    ty: "@JniRuntime.JObject",
+    path: "@JniRuntime.JObject",
+    moon_var: None,
+    binary: "",
+  }
 }
 
 ///|
 fn bound_var(name : String) -> Bound {
-  { ty: name, path: name, moon_var: Some(name), binary: "" }
+  { ty: name, path: name, moon_var: Some(name), binary: "", }
 }
 
 ///|
@@ -399,9 +414,11 @@ fn render_arg(
       } else if args.length() != n {
         q + erased_args(name)
       } else {
-        let parts = args.map(a => match a {
-          GExact(x) | GUpper(x) => render_arg(x, env, config, pkg)
-          GLower(_) | GStar => "@JniRuntime.JObject"
+        let parts = args.map(a => {
+          match a {
+            GExact(x) | GUpper(x) => render_arg(x, env, config, pkg)
+            GLower(_) | GStar => "@JniRuntime.JObject"
+          }
         })
         q + "[" + parts.join(", ") + "]"
       }
@@ -415,9 +432,13 @@ fn gtype_mentions(t : GType, names : Array[String]) -> Bool {
   match t {
     GVar(v) => names.contains(v)
     GClass(_, args) =>
-      args.iter().any(a => match a {
-        GExact(x) | GUpper(x) | GLower(x) => gtype_mentions(x, names)
-        GStar => false
+      args
+      .iter()
+      .any(a => {
+        match a {
+          GExact(x) | GUpper(x) | GLower(x) => gtype_mentions(x, names)
+          GStar => false
+        }
       })
     GArr(x) => gtype_mentions(x, names)
     _ => false
@@ -454,11 +475,13 @@ fn apply_subst(t : GType, sigma : Map[String, GType]) -> GType {
     GClass(name, args) =>
       GClass(
         name,
-        args.map(a => match a {
-          GExact(x) => GExact(apply_subst(x, sigma))
-          GUpper(x) => GUpper(apply_subst(x, sigma))
-          GLower(x) => GLower(apply_subst(x, sigma))
-          GStar => GStar
+        args.map(a => {
+          match a {
+            GExact(x) => GExact(apply_subst(x, sigma))
+            GUpper(x) => GUpper(apply_subst(x, sigma))
+            GLower(x) => GLower(apply_subst(x, sigma))
+            GStar => GStar
+          }
         }),
       )
     GArr(x) => GArr(apply_subst(x, sigma))
@@ -530,7 +553,12 @@ fn bound_of(
       if q == "@JniRuntime.JObject" {
         bound_erased()
       } else {
-        { ty: render_arg(t, own, config, pkg), path: q, moon_var: None, binary: name }
+        {
+          ty: render_arg(t, own, config, pkg),
+          path: q,
+          moon_var: None,
+          binary: name,
+        }
       }
     }
     _ => bound_erased()
@@ -588,8 +616,15 @@ priv struct Typing {
 }
 
 ///|
-fn no_typing(n : Int) -> Typing {
-  { ret: None, ret_ty: None, args: Array::make(n, None), views: Array::make(n, None), vars: [], taken: [] }
+fn no_typing(n : Int32) -> Typing {
+  {
+    ret: None,
+    ret_ty: None,
+    args: Array::make(n, None),
+    views: Array::make(n, None),
+    vars: [],
+    taken: [],
+  }
 }
 
 ///|
@@ -599,7 +634,7 @@ fn no_typing(n : Int) -> Typing {
 /// and constructor).
 fn method_typing(
   meth : RichMethod,
-  n_args : Int,
+  n_args : Int32,
   env0 : Map[String, Bound],
   class_moon : Array[String],
   config : TransConfig,
@@ -611,7 +646,7 @@ fn method_typing(
     Some(g) => g
     None => {
       let t = no_typing(n_args)
-      return { ..t, vars: class_list.copy(), taken: class_list.copy() }
+      return { ..t, vars: class_list.copy(), taken: class_list.copy(), }
     }
   }
   let env : Map[String, Bound] = Map([])
@@ -722,9 +757,12 @@ fn method_typing(
       GArr(inner) =>
         match inner {
           GVar(_) | GClass(_, _) =>
-            if gtype_mentions(inner, env.keys().collect()) || generic_class(inner) {
+            if gtype_mentions(inner, env.keys().collect()) ||
+              generic_class(inner) {
               ret_ty = Some(
-                "@JniRuntime.JObjectArray[" + render_arg(inner, env, config, pkg) + "]",
+                "@JniRuntime.JObjectArray[" +
+                render_arg(inner, env, config, pkg) +
+                "]",
               )
             }
           _ => ()
@@ -734,7 +772,13 @@ fn method_typing(
   }
   let vars : Array[String] = []
   for name in class_list {
-    vars.push(if needs_bound.contains(name) { name + " : @JniRuntime.JavaObject" } else { name })
+    vars.push(
+      if needs_bound.contains(name) {
+        name + " : @JniRuntime.JavaObject"
+      } else {
+        name
+      },
+    )
   }
   // A method variable that no rendered position names would be an unused
   // type parameter (an error), so it is left out.
@@ -751,25 +795,38 @@ fn method_typing(
   }
   for name in method_moon {
     if rendered.iter().any(t => has_token(t, name)) {
-      vars.push(if needs_bound.contains(name) { name + " : @JniRuntime.JavaObject" } else { name })
+      vars.push(
+        if needs_bound.contains(name) {
+          name + " : @JniRuntime.JavaObject"
+        } else {
+          name
+        },
+      )
     }
   }
-  { ret, ret_ty, args, views, vars, taken }
+  { ret, ret_ty, args, views, vars, taken, }
 }
 
 ///|
 fn generic_class(t : GType) -> Bool {
   match t {
-    GClass(name, args) => args.length() > 0 && class_gen(name).tparams.length() > 0
+    GClass(name, args) =>
+      args.length() > 0 && class_gen(name).tparams.length() > 0
     _ => false
   }
 }
+
 ///|
 /// Whether `name` occurs in `text` as a whole identifier.
 fn has_token(text : String, name : String) -> Bool {
   let chars = text.to_array()
   let target = name.to_array()
-  let is_id = fn(c : Char) { (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_' }
+  let is_id = fn(c : Char) {
+    (c >= 'A' && c <= 'Z') ||
+    (c >= 'a' && c <= 'z') ||
+    (c >= '0' && c <= '9') ||
+    c == '_'
+  }
   let mut i = 0
   while i < chars.length() {
     if is_id(chars[i]) {
@@ -794,6 +851,7 @@ fn has_token(text : String, name : String) -> Bool {
   }
   false
 }
+
 ///|
 /// The field-descriptor pieces of a method descriptor's arguments.
 fn desc_arg_texts(descriptor : String) -> Array[String] {

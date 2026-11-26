@@ -20,13 +20,13 @@ pub struct Life {
   on_configuration_changed_with : (JObject, JObject) -> Unit
   on_save_instance_state : (JObject, JObject) -> Unit
   on_restore_instance_state : (JObject, JObject) -> Unit
-  on_activity_result : (JObject, Int, Int, JObject?) -> Unit
-  on_request_permissions_result : (JObject, Int, JObject, JObject) -> Unit
+  on_activity_result : (JObject, Int32, Int32, JObject?) -> Unit
+  on_request_permissions_result : (JObject, Int32, JObject, JObject) -> Unit
   on_new_intent : (JObject, JObject?) -> Unit
   on_window_focus_changed : (JObject, Bool) -> Unit
-  on_trim_memory : (JObject, Int) -> Unit
-  on_key_down : (JObject, Int, JObject) -> Bool
-  on_key_up : (JObject, Int, JObject) -> Bool
+  on_trim_memory : (JObject, Int32) -> Unit
+  on_key_down : (JObject, Int32, JObject) -> Bool
+  on_key_up : (JObject, Int32, JObject) -> Bool
   dispatch_key_event : (JObject, JObject) -> Bool
   on_low_memory : (JObject) -> Unit
   on_restart : (JObject) -> Unit
@@ -56,8 +56,8 @@ fn noop_activity_opt(_activity : JObject, _obj : JObject?) -> Unit {
 ///|
 fn noop_activity_result(
   _activity : JObject,
-  _req : Int,
-  _res : Int,
+  _req : Int32,
+  _res : Int32,
   _data : JObject?,
 ) -> Unit {
   ()
@@ -66,7 +66,7 @@ fn noop_activity_result(
 ///|
 fn noop_activity_perms(
   _activity : JObject,
-  _req : Int,
+  _req : Int32,
   _perms : JObject,
   _grants : JObject,
 ) -> Unit {
@@ -79,12 +79,16 @@ fn noop_activity_bool_arg(_activity : JObject, _flag : Bool) -> Unit {
 }
 
 ///|
-fn noop_activity_int_arg(_activity : JObject, _val : Int) -> Unit {
+fn noop_activity_int_arg(_activity : JObject, _val : Int32) -> Unit {
   ()
 }
 
 ///|
-fn noop_activity_key(_activity : JObject, _code : Int, _event : JObject) -> Bool {
+fn noop_activity_key(
+  _activity : JObject,
+  _code : Int32,
+  _event : JObject,
+) -> Bool {
   false
 }
 
@@ -105,20 +109,20 @@ pub fn life(
   on_destroy : (JObject) -> Unit,
   on_configuration_changed : (JObject) -> Unit,
   on_back_pressed : (JObject) -> Unit,
-  on_back_pressed_handled? : (JObject) -> Bool = noop_activity_bool,
-  on_configuration_changed_with? : (JObject, JObject) -> Unit = noop_activity_obj,
-  on_save_instance_state? : (JObject, JObject) -> Unit = noop_activity_obj,
-  on_restore_instance_state? : (JObject, JObject) -> Unit = noop_activity_obj,
-  on_activity_result? : (JObject, Int, Int, JObject?) -> Unit = noop_activity_result,
-  on_request_permissions_result? : (JObject, Int, JObject, JObject) -> Unit = noop_activity_perms,
-  on_new_intent? : (JObject, JObject?) -> Unit = noop_activity_opt,
-  on_window_focus_changed? : (JObject, Bool) -> Unit = noop_activity_bool_arg,
-  on_trim_memory? : (JObject, Int) -> Unit = noop_activity_int_arg,
-  on_key_down? : (JObject, Int, JObject) -> Bool = noop_activity_key,
-  on_key_up? : (JObject, Int, JObject) -> Bool = noop_activity_key,
-  dispatch_key_event? : (JObject, JObject) -> Bool = noop_activity_key_event,
-  on_low_memory? : (JObject) -> Unit = noop_activity,
-  on_restart? : (JObject) -> Unit = noop_activity,
+  on_back_pressed_handled~ : (JObject) -> Bool = noop_activity_bool,
+  on_configuration_changed_with~ : (JObject, JObject) -> Unit = noop_activity_obj,
+  on_save_instance_state~ : (JObject, JObject) -> Unit = noop_activity_obj,
+  on_restore_instance_state~ : (JObject, JObject) -> Unit = noop_activity_obj,
+  on_activity_result~ : (JObject, Int32, Int32, JObject?) -> Unit = noop_activity_result,
+  on_request_permissions_result~ : (JObject, Int32, JObject, JObject) -> Unit = noop_activity_perms,
+  on_new_intent~ : (JObject, JObject?) -> Unit = noop_activity_opt,
+  on_window_focus_changed~ : (JObject, Bool) -> Unit = noop_activity_bool_arg,
+  on_trim_memory~ : (JObject, Int32) -> Unit = noop_activity_int_arg,
+  on_key_down~ : (JObject, Int32, JObject) -> Bool = noop_activity_key,
+  on_key_up~ : (JObject, Int32, JObject) -> Bool = noop_activity_key,
+  dispatch_key_event~ : (JObject, JObject) -> Bool = noop_activity_key_event,
+  on_low_memory~ : (JObject) -> Unit = noop_activity,
+  on_restart~ : (JObject) -> Unit = noop_activity,
 ) -> Life {
   {
     on_create,
@@ -210,7 +214,8 @@ fn fire_life() -> Unit {
               adopt_object(jni_life_obj(0)),
             )
           } else if kind == 11 {
-            match (adopt_object(jni_life_obj(0)), adopt_object(jni_life_obj(1))) {
+            match
+              (adopt_object(jni_life_obj(0)), adopt_object(jni_life_obj(1))) {
               (Some(perms), Some(grants)) =>
                 (life.on_request_permissions_result)(
                   activity,
@@ -268,19 +273,19 @@ pub fn app(life : Life) -> Unit {
 }
 
 ///|
-extern "C" fn jni_life_kind() -> Int = "jni_life_kind"
+extern "C" fn jni_life_kind() -> Int32 = "jni_life_kind"
 
 ///|
 extern "C" fn jni_life_self() -> NullableObject = "jni_life_self"
 
 ///|
-extern "C" fn jni_life_i32(index : Int) -> Int = "jni_life_i32"
+extern "C" fn jni_life_i32(index : Int32) -> Int32 = "jni_life_i32"
 
 ///|
-extern "C" fn jni_life_obj(index : Int) -> NullableObject = "jni_life_obj"
+extern "C" fn jni_life_obj(index : Int32) -> NullableObject = "jni_life_obj"
 
 ///|
-extern "C" fn jni_life_set_handled(handled : Int) -> Unit = "jni_life_set_handled"
+extern "C" fn jni_life_set_handled(handled : Int32) -> Unit = "jni_life_set_handled"
 
 ///|
 #borrow(closure)
@@ -290,20 +295,20 @@ extern "C" fn jni_set_life(
 ) -> Unit = "jni_set_life"
 
 ///|
-extern "C" fn jni_host_handles() -> Int = "jni_host_handles"
+extern "C" fn jni_host_handles() -> Int32 = "jni_host_handles"
 
 ///|
 /// Pinned host closures (lifecycle, adapters). For leak tests.
-pub fn host_handles() -> Int {
+pub fn host_handles() -> Int32 {
   jni_host_handles()
 }
 
 ///|
 priv struct AdapterBox {
-  get_count : () -> Int
-  get_item : (Int) -> JObject?
-  get_item_id : (Int) -> Int64
-  get_view : (Int, JObject?, JObject?) -> JObject?
+  get_count : () -> Int32
+  get_item : (Int32) -> JObject?
+  get_item_id : (Int32) -> Int64
+  get_view : (Int32, JObject?, JObject?) -> JObject?
 }
 
 ///|
@@ -331,27 +336,27 @@ fn fire_adapter(box : AdapterBox) -> Unit {
 /// A `mbt.runtime.MbtAdapter` (an `android.widget.BaseAdapter`) that calls these closures.
 /// Free it with `release_adapter`.
 pub fn base_adapter(
-  get_count : () -> Int,
-  get_item : (Int) -> JObject?,
-  get_item_id : (Int) -> Int64,
-  get_view : (Int, JObject?, JObject?) -> JObject?,
+  get_count : () -> Int32,
+  get_item : (Int32) -> JObject?,
+  get_item_id : (Int32) -> Int64,
+  get_view : (Int32, JObject?, JObject?) -> JObject?,
 ) -> JObject? {
-  let box : AdapterBox = { get_count, get_item, get_item_id, get_view }
+  let box : AdapterBox = { get_count, get_item, get_item_id, get_view, }
   let handle = jni_pin_adapter(fn(call) { call() }, fn() { fire_adapter(box) })
   adopt_object(jni_new_adapter(handle))
 }
 
 ///|
-extern "C" fn jni_adapter_op() -> Int = "jni_adapter_op"
+extern "C" fn jni_adapter_op() -> Int32 = "jni_adapter_op"
 
 ///|
-extern "C" fn jni_adapter_index() -> Int = "jni_adapter_index"
+extern "C" fn jni_adapter_index() -> Int32 = "jni_adapter_index"
 
 ///|
-extern "C" fn jni_adapter_arg(index : Int) -> NullableObject = "jni_adapter_arg"
+extern "C" fn jni_adapter_arg(index : Int32) -> NullableObject = "jni_adapter_arg"
 
 ///|
-extern "C" fn jni_adapter_set_i32(value : Int) -> Unit = "jni_adapter_set_i32"
+extern "C" fn jni_adapter_set_i32(value : Int32) -> Unit = "jni_adapter_set_i32"
 
 ///|
 extern "C" fn jni_adapter_set_i64(value : Int64) -> Unit = "jni_adapter_set_i64"

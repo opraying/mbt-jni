@@ -2,7 +2,7 @@
 /// - **Overlay**: builder-values
 
 ///|
-fn rgba_expected_byte_len(width : Int, height : Int) -> Int? {
+fn rgba_expected_byte_len(width : Int32, height : Int32) -> Int32? {
   if width <= 0 || height <= 0 {
     return None
   }
@@ -20,8 +20,8 @@ fn rgba_expected_byte_len(width : Int, height : Int) -> Int? {
 /// Raises `@JniRuntime.JniError::unavailable()` on non-Android hosts without a JVM.
 pub fn Bitmap::from_rgba_bytes(
   rgba : Bytes,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> Bitmap raise @JniRuntime.JniError {
   if !@JniRuntime.is_android() {
     raise @JniRuntime.JniError::unavailable()
@@ -85,11 +85,7 @@ pub fn Bitmap::to_rgba_bytes(self : Bitmap) -> Bytes raise @JniRuntime.JniError 
   } else {
     self
   }
-  defer {
-    if needs_copy {
-      src.recycle()
-    }
-  }
+  defer (if needs_copy { src.recycle() })
   let arr = match @JniRuntime.JByteArray::make(byte_len) {
     Some(a) => a
     None => raise @JniRuntime.Missing

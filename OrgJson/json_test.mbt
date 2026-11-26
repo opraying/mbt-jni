@@ -11,7 +11,16 @@ test "OrgJson JsonView and JsonInput constructors" {
 
   let inp : @OrgJson.JsonInput = @OrgJson.ToJsonValue::to_json_value(7)
   assert_eq(inp, @OrgJson.JsonInput::Int(7L))
-  assert_eq(@OrgJson.ToJsonValue::to_json_value("k"), @OrgJson.JsonInput::Str("k"))
-  assert_eq(@OrgJson.ToJsonValue::to_json_value(true), @OrgJson.JsonInput::Bool(true))
-  assert_eq(@OrgJson.ToJsonValue::to_json_value(2.5), @OrgJson.JsonInput::Float(2.5))
+  assert_eq(
+    @OrgJson.ToJsonValue::to_json_value("k"),
+    @OrgJson.JsonInput::Str("k"),
+  )
+  assert_eq(
+    @OrgJson.ToJsonValue::to_json_value(true),
+    @OrgJson.JsonInput::Bool(true),
+  )
+  assert_eq(
+    @OrgJson.ToJsonValue::to_json_value(2.5),
+    @OrgJson.JsonInput::Float(2.5),
+  )
 }

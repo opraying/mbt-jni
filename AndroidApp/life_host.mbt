@@ -12,7 +12,10 @@ fn noop_bool(_activity : Activity) -> Bool {
 }
 
 ///|
-fn noop_config(_activity : Activity, _config : @AndroidContentRes.Configuration) -> Unit {
+fn noop_config(
+  _activity : Activity,
+  _config : @AndroidContentRes.Configuration,
+) -> Unit {
   ()
 }
 
@@ -24,8 +27,8 @@ fn noop_bundle(_activity : Activity, _bundle : @AndroidOs.Bundle) -> Unit {
 ///|
 fn noop_result(
   _activity : Activity,
-  _request_code : Int,
-  _result_code : Int,
+  _request_code : Int32,
+  _result_code : Int32,
   _data : @AndroidContent.Intent?,
 ) -> Unit {
   ()
@@ -34,7 +37,7 @@ fn noop_result(
 ///|
 fn noop_perms(
   _activity : Activity,
-  _request_code : Int,
+  _request_code : Int32,
   _permissions : @JniRuntime.JObjectArray[@JavaLang.JString],
   _grant_results : @JniRuntime.JIntArray,
 ) -> Unit {
@@ -52,12 +55,16 @@ fn noop_focus(_activity : Activity, _has_focus : Bool) -> Unit {
 }
 
 ///|
-fn noop_int(_activity : Activity, _value : Int) -> Unit {
+fn noop_int(_activity : Activity, _value : Int32) -> Unit {
   ()
 }
 
 ///|
-fn noop_key(_activity : Activity, _key_code : Int, _event : @AndroidView.KeyEvent) -> Bool {
+fn noop_key(
+  _activity : Activity,
+  _key_code : Int32,
+  _event : @AndroidView.KeyEvent,
+) -> Bool {
   false
 }
 
@@ -78,25 +85,25 @@ pub fn life(
   on_destroy~ : (Activity) -> Unit = noop_life,
   on_configuration_changed~ : (Activity) -> Unit = noop_life,
   on_back_pressed~ : (Activity) -> Unit = noop_life,
-  on_back_pressed_handled? : (Activity) -> Bool = noop_bool,
-  on_configuration_changed_with? : (Activity, @AndroidContentRes.Configuration) -> Unit = noop_config,
-  on_save_instance_state? : (Activity, @AndroidOs.Bundle) -> Unit = noop_bundle,
-  on_restore_instance_state? : (Activity, @AndroidOs.Bundle) -> Unit = noop_bundle,
-  on_activity_result? : (Activity, Int, Int, @AndroidContent.Intent?) -> Unit = noop_result,
-  on_request_permissions_result? : (
+  on_back_pressed_handled~ : (Activity) -> Bool = noop_bool,
+  on_configuration_changed_with~ : (Activity, @AndroidContentRes.Configuration) -> Unit = noop_config,
+  on_save_instance_state~ : (Activity, @AndroidOs.Bundle) -> Unit = noop_bundle,
+  on_restore_instance_state~ : (Activity, @AndroidOs.Bundle) -> Unit = noop_bundle,
+  on_activity_result~ : (Activity, Int32, Int32, @AndroidContent.Intent?) -> Unit = noop_result,
+  on_request_permissions_result~ : (
     Activity,
-    Int,
+    Int32,
     @JniRuntime.JObjectArray[@JavaLang.JString],
     @JniRuntime.JIntArray,
   ) -> Unit = noop_perms,
-  on_new_intent? : (Activity, @AndroidContent.Intent?) -> Unit = noop_intent,
-  on_window_focus_changed? : (Activity, Bool) -> Unit = noop_focus,
-  on_trim_memory? : (Activity, Int) -> Unit = noop_int,
-  on_key_down? : (Activity, Int, @AndroidView.KeyEvent) -> Bool = noop_key,
-  on_key_up? : (Activity, Int, @AndroidView.KeyEvent) -> Bool = noop_key,
-  dispatch_key_event? : (Activity, @AndroidView.KeyEvent) -> Bool = noop_key_event,
-  on_low_memory? : (Activity) -> Unit = noop_life,
-  on_restart? : (Activity) -> Unit = noop_life,
+  on_new_intent~ : (Activity, @AndroidContent.Intent?) -> Unit = noop_intent,
+  on_window_focus_changed~ : (Activity, Bool) -> Unit = noop_focus,
+  on_trim_memory~ : (Activity, Int32) -> Unit = noop_int,
+  on_key_down~ : (Activity, Int32, @AndroidView.KeyEvent) -> Bool = noop_key,
+  on_key_up~ : (Activity, Int32, @AndroidView.KeyEvent) -> Bool = noop_key,
+  dispatch_key_event~ : (Activity, @AndroidView.KeyEvent) -> Bool = noop_key_event,
+  on_low_memory~ : (Activity) -> Unit = noop_life,
+  on_restart~ : (Activity) -> Unit = noop_life,
 ) -> @JniRuntime.Life {
   @JniRuntime.life(
     fn(obj) { on_create(Activity::from_jobject(obj)) },
@@ -193,13 +200,6 @@ pub fn run_app(
   on_destroy~ : (Activity) -> Unit = noop_life,
 ) -> Unit {
   @JniRuntime.app(
-    life(
-      on_create~,
-      on_start~,
-      on_resume~,
-      on_pause~,
-      on_stop~,
-      on_destroy~,
-    ),
+    life(on_create~, on_start~, on_resume~, on_pause~, on_stop~, on_destroy~),
   )
 }

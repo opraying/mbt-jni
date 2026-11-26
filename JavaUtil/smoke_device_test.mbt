@@ -42,7 +42,12 @@ test "java collections: boolean returns and MoonBit iteration" {
   assert_true(!it.has_next())
   let map : @JavaUtil.TreeMap[@JavaLang.JString, @JavaLang.JString] = @JavaUtil.TreeMap::new()
   for kv in [("k2", "v2"), ("k1", "v1")] {
-    ignore(map.put(@JavaLang.JString::new_string(kv.0), @JavaLang.JString::new_string(kv.1)))
+    ignore(
+      map.put(
+        @JavaLang.JString::new_string(kv.0),
+        @JavaLang.JString::new_string(kv.1),
+      ),
+    )
   }
   let pairs : Array[String] = []
   for k, v in map {
@@ -57,6 +62,7 @@ test "java collections: boolean returns and MoonBit iteration" {
   let erased : @JavaUtil.List[@JniRuntime.JObject] = list.as_list()
   assert_eq(erased.size(), 3)
 }
+
 ///|
 /// port-status: smoke
 test "typed Optional, Class and inherited generic members" {
@@ -69,7 +75,10 @@ test "typed Optional, Class and inherited generic members" {
     Some(opt) => {
       assert_true(opt.is_present())
       assert_eq(opt.get().map(v => v.to_string_()), Some("x"))
-      assert_eq(opt.or_else(@JavaLang.JString::new_string("y")).map(v => v.length()), Some(1))
+      assert_eq(
+        opt.or_else(@JavaLang.JString::new_string("y")).map(v => v.length()),
+        Some(1),
+      )
     }
   }
   let empty : @JavaUtil.Optional[@JavaLang.JString]? = @JavaUtil.Optional::empty()

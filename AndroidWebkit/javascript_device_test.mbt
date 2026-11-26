@@ -4,7 +4,7 @@ priv struct JsBridge {
 }
 
 ///|
-impl @JavaLang.ObjectImpl for JsBridge with post_message(self, _host, msg) {
+impl @JavaLang.ObjectImpl for JsBridge with fn post_message(self, _host, msg) {
   self.messages.push(msg)
 }
 
@@ -14,7 +14,7 @@ priv struct TestWebClient {
 }
 
 ///|
-impl @AndroidWebkit.WebViewClientImpl for TestWebClient with should_override_url_loading(
+impl @AndroidWebkit.WebViewClientImpl for TestWebClient with fn should_override_url_loading(
   self,
   host,
   view,
@@ -29,16 +29,16 @@ test "Object stub carries @JavascriptInterface annotation and WebView interop wo
   if !@JniHarness.on_device() {
     return
   }
-  let bridge = JsBridge::{ messages: [] }
+  let bridge = JsBridge::{ messages: [], }
   let host_obj = @JavaLang.Object::from_impl(bridge)
   // Verify via Java reflection that postMessage(String) has @JavascriptInterface
   let cls = @JniRuntime.get_object_class(host_obj.as_jobject()).unwrap()
   let str_cls = @JniRuntime.cached_class(b"java/lang/String").unwrap()
-  let js_ann_cls = @JniRuntime.cached_class(b"android/webkit/JavascriptInterface").unwrap()
+  let js_ann_cls = @JniRuntime.cached_class(
+    b"android/webkit/JavascriptInterface",
+  ).unwrap()
   let get_method = @JniRuntime.MemberCell::make(
-    b"java/lang/Class",
-    b"getMethod",
-    b"(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;",
+    b"java/lang/Class", b"getMethod", b"(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;",
     false,
   )
   let cls_arr = @JniRuntime.new_object_array(
@@ -55,9 +55,7 @@ test "Object stub carries @JavascriptInterface annotation and WebView interop wo
   get_method.release_args()
   @JniRuntime.check_jni()
   let is_ann = @JniRuntime.MemberCell::make(
-    b"java/lang/reflect/Method",
-    b"isAnnotationPresent",
-    b"(Ljava/lang/Class;)Z",
+    b"java/lang/reflect/Method", b"isAnnotationPresent", b"(Ljava/lang/Class;)Z",
     false,
   )
   let ia = is_ann.borrow_args(1)
@@ -67,10 +65,7 @@ test "Object stub carries @JavascriptInterface annotation and WebView interop wo
   is_ann.release_args()
   // Call postMessage directly from JNI
   let post_m = @JniRuntime.MemberCell::make(
-    b"mbt/sub/java/lang/Object",
-    b"postMessage",
-    b"(Ljava/lang/String;)V",
-    false,
+    b"mbt/sub/java/lang/Object", b"postMessage", b"(Ljava/lang/String;)V", false,
   )
   let pa = post_m.borrow_args(1)
   pa.set_string(0, "hello-bridge")
@@ -82,17 +77,15 @@ test "Object stub carries @JavascriptInterface annotation and WebView interop wo
 
   // Verify WebView.addJavascriptInterface + WebViewClient stub non-void override
   let target = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"activity",
-    b"()Landroid/app/Activity;",
+    b"research/mbt/testharness/Probe", b"activity", b"()Landroid/app/Activity;",
     true,
   )
   let ctx = @AndroidContent.Context::from_jobject(
     target.invoke_static_obj(@JniRuntime.Args::make(0)).unwrap(),
   )
-  let client = TestWebClient::{ super_override: { val: true } }
-  let done : Ref[Bool] = { val: false }
-  let failed : Ref[String] = { val: "" }
+  let client = TestWebClient::{ super_override: { val: true, }, }
+  let done : Ref[Bool] = { val: false, }
+  let failed : Ref[String] = { val: "", }
   @JniRuntime.dispatch_main(fn() {
     let run = fn() raise {
       let wv = @AndroidWebkit.WebView::new(ctx)

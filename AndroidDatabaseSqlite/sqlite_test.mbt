@@ -36,17 +36,13 @@ test "Database and Statement helpers fail safely with unavailable on host" {
     return
   }
   let mut checks = 0
-  try {
-    ignore(@AndroidDatabaseSqlite.Database::open_memory())
-  } catch {
+  ignore(@AndroidDatabaseSqlite.Database::open_memory()) catch {
     e => {
       assert_true(e.is_unavailable())
       checks = checks + 1
     }
   }
-  try {
-    ignore(@AndroidDatabaseSqlite.Database::open_file("/tmp/nonexistent.db"))
-  } catch {
+  ignore(@AndroidDatabaseSqlite.Database::open_file("/tmp/nonexistent.db")) catch {
     e => {
       assert_true(e.is_unavailable())
       checks = checks + 1
@@ -54,68 +50,56 @@ test "Database and Statement helpers fail safely with unavailable on host" {
   }
 
   let db = @AndroidDatabaseSqlite.Database::from_sqlite_database(
-    @AndroidDatabaseSqlite.SQLiteDatabase::from_jobject(@JniRuntime.null_object()),
+    @AndroidDatabaseSqlite.SQLiteDatabase::from_jobject(
+      @JniRuntime.null_object(),
+    ),
   )
   assert_true(!db.is_open())
   db.close()
 
-  try {
-    db.exec("SELECT 1")
-  } catch {
+  db.exec("SELECT 1") catch {
     e => {
       assert_true(e.is_unavailable())
       checks = checks + 1
     }
   }
-  try {
-    ignore(db.prepare("SELECT ?"))
-  } catch {
+  ignore(db.prepare("SELECT ?")) catch {
     e => {
       assert_true(e.is_unavailable())
       checks = checks + 1
     }
   }
-  try {
-    db.begin_transaction()
-  } catch {
+  db.begin_transaction() catch {
     e => {
       assert_true(e.is_unavailable())
       checks = checks + 1
     }
   }
-  try {
-    db.set_transaction_successful()
-  } catch {
+  db.set_transaction_successful() catch {
     e => {
       assert_true(e.is_unavailable())
       checks = checks + 1
     }
   }
-  try {
-    db.end_transaction()
-  } catch {
+  db.end_transaction() catch {
     e => {
       assert_true(e.is_unavailable())
       checks = checks + 1
     }
   }
-  try {
-    db.exec_params("INSERT INTO t VALUES (?)", [
-      @AndroidDatabaseSqlite.SqlValue::Int(1L),
-    ])
-  } catch {
+  db.exec_params("INSERT INTO t VALUES (?)", [
+    @AndroidDatabaseSqlite.SqlValue::Int(1L),
+  ]) catch {
     e => {
       assert_true(e.is_unavailable())
       checks = checks + 1
     }
   }
-  try {
-    ignore(
-      db.query_rows("SELECT ?", params=[
-        @AndroidDatabaseSqlite.SqlValue::Text("a"),
-      ]),
-    )
-  } catch {
+  ignore(
+    db.query_rows("SELECT ?", params=[
+      @AndroidDatabaseSqlite.SqlValue::Text("a"),
+    ]),
+  ) catch {
     e => {
       assert_true(e.is_unavailable())
       checks = checks + 1
@@ -128,57 +112,43 @@ test "Database and Statement helpers fail safely with unavailable on host" {
     ),
   )
   stmt.close()
-  try {
-    stmt.bind([@AndroidDatabaseSqlite.SqlValue::Null])
-  } catch {
+  stmt.bind([@AndroidDatabaseSqlite.SqlValue::Null]) catch {
     e => {
       assert_true(e.is_unavailable())
       checks = checks + 1
     }
   }
-  try {
-    stmt.execute()
-  } catch {
+  stmt.execute() catch {
     e => {
       assert_true(e.is_unavailable())
       checks = checks + 1
     }
   }
-  try {
-    ignore(stmt.execute_insert())
-  } catch {
+  ignore(stmt.execute_insert()) catch {
     e => {
       assert_true(e.is_unavailable())
       checks = checks + 1
     }
   }
-  try {
-    ignore(stmt.execute_update_delete())
-  } catch {
+  ignore(stmt.execute_update_delete()) catch {
     e => {
       assert_true(e.is_unavailable())
       checks = checks + 1
     }
   }
-  try {
-    ignore(stmt.query_long())
-  } catch {
+  ignore(stmt.query_long()) catch {
     e => {
       assert_true(e.is_unavailable())
       checks = checks + 1
     }
   }
-  try {
-    ignore(stmt.query_string())
-  } catch {
+  ignore(stmt.query_string()) catch {
     e => {
       assert_true(e.is_unavailable())
       checks = checks + 1
     }
   }
-  try {
-    stmt.bind_blob_view(1, b"\x00\x01\x02\x03"[1:3])
-  } catch {
+  stmt.bind_blob_view(1, b"\x00\x01\x02\x03"[1:3]) catch {
     e => {
       assert_true(e.is_unavailable())
       checks = checks + 1

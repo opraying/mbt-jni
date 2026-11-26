@@ -7,7 +7,7 @@ test "JByteArray scalar FFI stubs and DirectBuffer BytesView bounds on host" {
   let raw = b"\x10\x20\x30\x40\x50"
   let slice = raw[1:4]
 
-  let dummy : DirectBuffer = { obj, addr: 0UL, cap: 4 }
+  let dummy : DirectBuffer = { obj, addr: 0UL, cap: 4, }
   assert_true(!dummy.write_bytes_view(-1, slice))
   assert_true(!dummy.write_bytes_view(2, slice))
   assert_true(!dummy.write_bytes_view(5, raw[0:0]))

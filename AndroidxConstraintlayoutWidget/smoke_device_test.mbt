@@ -1,9 +1,7 @@
 ///|
 fn harness_context() -> @AndroidContent.Context? {
   let target = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"activity",
-    b"()Landroid/app/Activity;",
+    b"research/mbt/testharness/Probe", b"activity", b"()Landroid/app/Activity;",
     true,
   )
   match target.invoke_static_obj(@JniRuntime.Args::make(0)) {
@@ -16,7 +14,7 @@ fn harness_context() -> @AndroidContent.Context? {
 /// Run `body` on the main looper and wait for it (views and lifecycle
 /// state are main-thread only).
 fn on_main(body : () -> Unit) -> Bool {
-  let done : Ref[Bool] = { val: false }
+  let done : Ref[Bool] = { val: false, }
   @JniRuntime.dispatch_main(fn() {
     body()
     done.val = true
@@ -42,8 +40,8 @@ test "ConstraintSet sizes and pins a child" {
     }
     Some(c) => c
   }
-  let width : Ref[Int] = { val: -1 }
-  let found : Ref[Bool] = { val: false }
+  let width : Ref[Int32] = { val: -1, }
+  let found : Ref[Bool] = { val: false, }
   let ok = on_main(fn() {
     let layout = @AndroidxConstraintlayoutWidget.ConstraintLayout::new(context)
     let child = @AndroidView.View::new(context)

@@ -24,9 +24,7 @@ test "AAudioOutputStream raises unavailable on host and AudioFrameClock computes
   }
   assert_true(!@JniRuntime.aaudio_supported())
   let mut unavail = false
-  try {
-    ignore(@JniRuntime.AAudioOutputStream::open())
-  } catch {
+  ignore(@JniRuntime.AAudioOutputStream::open()) catch {
     e => unavail = e.is_unavailable()
   }
   assert_true(unavail)

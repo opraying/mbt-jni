@@ -5,15 +5,15 @@
 /// One widget in a declarative tree. No JNI.
 pub struct Node {
   key : String
-  tag : Int
+  tag : Int32
   text : String
   kids : Array[Node]
   on_click : (() -> Unit)?
   on_change : ((String) -> Unit)?
-  count : Int
-  key_fn : ((Int) -> String)?
-  row_fn : ((Int) -> Node)?
-  color : Int
+  count : Int32
+  key_fn : ((Int32) -> String)?
+  row_fn : ((Int32) -> Node)?
+  color : Int32
 }
 
 ///|
@@ -36,7 +36,11 @@ pub fn text(content : String, key~ : String = "") -> Node {
 
 ///|
 /// A `Button`. `on_click` runs on the UI thread.
-pub fn button(label : String, on_click : () -> Unit, key~ : String = "") -> Node {
+pub fn button(
+  label : String,
+  on_click : () -> Unit,
+  key~ : String = "",
+) -> Node {
   box(4, key, label, [], Some(on_click), None, 0, None, None, 0)
 }
 
@@ -53,9 +57,9 @@ pub fn edit(
 ///|
 /// Virtualized `ListView`. `row` is called for the rows on screen, not for every index.
 pub fn list(
-  count : Int,
-  key : (Int) -> String,
-  row : (Int) -> Node,
+  count : Int32,
+  key : (Int32) -> String,
+  row : (Int32) -> Node,
   key_name~ : String = "",
 ) -> Node {
   box(6, key_name, "", [], None, None, count, Some(key), Some(row), 0)
@@ -63,46 +67,35 @@ pub fn list(
 
 ///|
 /// Vertical space, `height_dp` dp high.
-pub fn spacer(height_dp : Int, key~ : String = "") -> Node {
+pub fn spacer(height_dp : Int32, key~ : String = "") -> Node {
   box(7, key, "", [], None, None, height_dp, None, None, 0)
 }
 
 ///|
 /// A colored `ImageView`. There is no bitmap decoder here; the color is the placeholder.
-pub fn image(argb : Int, key~ : String = "") -> Node {
+pub fn image(argb : Int32, key~ : String = "") -> Node {
   box(8, key, "", [], None, None, 0, None, None, argb)
 }
 
 ///|
 fn box(
-  tag : Int,
+  tag : Int32,
   key : String,
   text : String,
   kids : Array[Node],
   on_click : (() -> Unit)?,
   on_change : ((String) -> Unit)?,
-  count : Int,
-  key_fn : ((Int) -> String)?,
-  row_fn : ((Int) -> Node)?,
-  color : Int,
+  count : Int32,
+  key_fn : ((Int32) -> String)?,
+  row_fn : ((Int32) -> Node)?,
+  color : Int32,
 ) -> Node {
-  {
-    key,
-    tag,
-    text,
-    kids,
-    on_click,
-    on_change,
-    count,
-    key_fn,
-    row_fn,
-    color,
-  }
+  { key, tag, text, kids, on_click, on_change, count, key_fn, row_fn, color, }
 }
 
 ///|
 /// Sibling identity. An empty key is the tag plus the index, so inserts shift later siblings.
-pub fn node_key(node : Node, index : Int) -> String {
+pub fn node_key(node : Node, index : Int32) -> String {
   if node.key == "" {
     node.tag.to_string() + "#" + index.to_string()
   } else {

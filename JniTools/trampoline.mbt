@@ -188,31 +188,64 @@ pub fn fast_invoke_n(
   }
   let n = args.length()
   if n == 2 {
-    match (ret_is_string, slot_of(ret), fast_arg_tag(args[0]), fast_arg_tag(args[1])) {
-      (false, Some("void"), Some("i32"), Some("i32")) => Some("invoke_void_i32_i32")
-      (false, Some("void"), Some("i32"), Some("f32")) => Some("invoke_void_i32_f32")
-      (false, Some("void"), Some("f32"), Some("f32")) => Some("invoke_void_f32_f32")
-      (false, Some("void"), Some("i32"), Some("obj")) => Some("invoke_void_i32_obj")
-      (false, Some("void"), Some("obj"), Some("i32")) => Some("invoke_void_obj_i32")
-      (false, Some("void"), Some("obj"), Some("obj")) => Some("invoke_void_obj_obj")
-      (false, Some("i32"), Some("i32"), Some("i32")) => Some("invoke_i32_i32_i32")
-      (false, Some("i32"), Some("obj"), Some("i32")) => Some("invoke_i32_obj_i32")
-      (false, Some("bool"), Some("obj"), Some("bool")) => Some("invoke_bool_obj_bool")
-      (false, Some("obj"), Some("i32"), Some("i32")) => Some("invoke_obj_i32_i32")
-      (false, Some("obj"), Some("i32"), Some("obj")) => Some("invoke_obj_i32_obj")
-      (false, Some("obj"), Some("obj"), Some("obj")) => Some("invoke_obj_obj_obj")
+    match
+      (
+        ret_is_string,
+        slot_of(ret),
+        fast_arg_tag(args[0]),
+        fast_arg_tag(args[1]),
+      ) {
+      (false, Some("void"), Some("i32"), Some("i32")) =>
+        Some("invoke_void_i32_i32")
+      (false, Some("void"), Some("i32"), Some("f32")) =>
+        Some("invoke_void_i32_f32")
+      (false, Some("void"), Some("f32"), Some("f32")) =>
+        Some("invoke_void_f32_f32")
+      (false, Some("void"), Some("i32"), Some("obj")) =>
+        Some("invoke_void_i32_obj")
+      (false, Some("void"), Some("obj"), Some("i32")) =>
+        Some("invoke_void_obj_i32")
+      (false, Some("void"), Some("obj"), Some("obj")) =>
+        Some("invoke_void_obj_obj")
+      (false, Some("i32"), Some("i32"), Some("i32")) =>
+        Some("invoke_i32_i32_i32")
+      (false, Some("i32"), Some("obj"), Some("i32")) =>
+        Some("invoke_i32_obj_i32")
+      (false, Some("bool"), Some("obj"), Some("bool")) =>
+        Some("invoke_bool_obj_bool")
+      (false, Some("obj"), Some("i32"), Some("i32")) =>
+        Some("invoke_obj_i32_i32")
+      (false, Some("obj"), Some("i32"), Some("obj")) =>
+        Some("invoke_obj_i32_obj")
+      (false, Some("obj"), Some("obj"), Some("obj")) =>
+        Some("invoke_obj_obj_obj")
       (true, _, Some("i32"), Some("i32")) => Some("invoke_string_i32_i32")
       (true, _, Some("obj"), Some("obj")) => Some("invoke_string_obj_obj")
       _ => None
     }
   } else if n == 3 {
-    match (ret_is_string, slot_of(ret), fast_arg_tag(args[0]), fast_arg_tag(args[1]), fast_arg_tag(args[2])) {
+    match
+      (
+        ret_is_string,
+        slot_of(ret),
+        fast_arg_tag(args[0]),
+        fast_arg_tag(args[1]),
+        fast_arg_tag(args[2]),
+      ) {
       (false, Some("void"), Some("obj"), Some("i32"), Some("i32")) =>
         Some("invoke_void_obj_i32_i32")
       _ => None
     }
   } else if n == 4 {
-    match (ret_is_string, slot_of(ret), fast_arg_tag(args[0]), fast_arg_tag(args[1]), fast_arg_tag(args[2]), fast_arg_tag(args[3])) {
+    match
+      (
+        ret_is_string,
+        slot_of(ret),
+        fast_arg_tag(args[0]),
+        fast_arg_tag(args[1]),
+        fast_arg_tag(args[2]),
+        fast_arg_tag(args[3]),
+      ) {
       (false, Some("void"), Some("i32"), Some("i32"), Some("i32"), Some("i32")) =>
         Some("invoke_void_i32_i32_i32_i32")
       (false, Some("void"), Some("f32"), Some("f32"), Some("f32"), Some("f32")) =>
@@ -220,9 +253,25 @@ pub fn fast_invoke_n(
       _ => None
     }
   } else if n == 5 {
-    match (ret_is_string, slot_of(ret), fast_arg_tag(args[0]), fast_arg_tag(args[1]), fast_arg_tag(args[2]), fast_arg_tag(args[3]), fast_arg_tag(args[4])) {
-      (false, Some("void"), Some("f32"), Some("f32"), Some("f32"), Some("f32"), Some("obj")) =>
-        Some("invoke_void_f32_f32_f32_f32_obj")
+    match
+      (
+        ret_is_string,
+        slot_of(ret),
+        fast_arg_tag(args[0]),
+        fast_arg_tag(args[1]),
+        fast_arg_tag(args[2]),
+        fast_arg_tag(args[3]),
+        fast_arg_tag(args[4]),
+      ) {
+      (
+        false,
+        Some("void"),
+        Some("f32"),
+        Some("f32"),
+        Some("f32"),
+        Some("f32"),
+        Some("obj"),
+      ) => Some("invoke_void_f32_f32_f32_f32_obj")
       _ => None
     }
   } else {

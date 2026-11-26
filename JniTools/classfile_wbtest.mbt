@@ -93,7 +93,7 @@ fn cf_find(file : ClassFile, name : String) -> ClassMethod? {
 }
 
 ///|
-fn cf_prefix(bytes : Bytes, n : Int) -> Bytes {
+fn cf_prefix(bytes : Bytes, n : Int32) -> Bytes {
   Bytes::makei(n, i => bytes[i])
 }
 
@@ -145,9 +145,11 @@ test "parse demo.Consts fields and constants" {
       assert_true(src.contains("Consts::get_slot(self : Consts) -> Int"))
       assert_true(src.contains("Consts::get_shared() -> Int"))
       assert_true(src.contains("Consts::as_object(self : Consts) -> Object"))
-      assert_true(src.contains("Consts::as_runnable(self : Consts) -> Runnable"))
+      assert_true(
+        src.contains("Consts::as_runnable(self : Consts) -> Runnable"),
+      )
       assert_true(src.contains("from_jobject(self.0)"))
-      assert_true(!(src.contains("as_object(self : Consts) -> Object {\n  jni")))
+      assert_true(!src.contains("as_object(self : Consts) -> Object {\n  jni"))
     }
   }
 }

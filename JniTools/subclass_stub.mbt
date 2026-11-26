@@ -63,7 +63,13 @@ pub fn StubSpec::to_text(self : StubSpec) -> String {
   }
   for m in self.methods {
     buf.write_string(
-      "method " + m.name + " " + m.descriptor + " " + m.key + " " +
+      "method " +
+      m.name +
+      " " +
+      m.descriptor +
+      " " +
+      m.key +
+      " " +
       (if m.call_super { "super" } else { "own" }),
     )
     for ann in m.annotations {
@@ -112,18 +118,14 @@ pub fn StubSpec::parse(text : String) -> StubSpec? {
   if name == "" || super_name == "" || ctors.length() == 0 {
     None
   } else {
-    Some({ name, super_name, interfaces, ctors, methods })
+    Some({ name, super_name, interfaces, ctors, methods, })
   }
 }
 
 ///|
 /// `a/b/C` as `a.b.C`.
 pub fn dotted(name : String) -> String {
-  let buf = StringBuilder()
-  for c in name {
-    buf.write_char(if c == '/' { '.' } else { c })
-  }
-  buf.to_string()
+  name.replace_all(old="/", new=".")
 }
 
 ///|
@@ -143,7 +145,7 @@ fn ret_type(descriptor : String) -> @JniEncode.JType? {
 }
 
 ///|
-fn slot_size(ty : @JniEncode.JType) -> Int {
+fn slot_size(ty : @JniEncode.JType) -> Int32 {
   match ty {
     Long | Double => 2
     _ => 1
@@ -151,7 +153,7 @@ fn slot_size(ty : @JniEncode.JType) -> Int {
 }
 
 ///|
-fn load_op(code : ClassBytes, ty : @JniEncode.JType, slot : Int) -> Unit {
+fn load_op(code : ClassBytes, ty : @JniEncode.JType, slot : Int32) -> Unit {
   let op = match ty {
     Boolean | Byte | Char | Short | Int => 0x15
     Long => 0x16
@@ -164,7 +166,7 @@ fn load_op(code : ClassBytes, ty : @JniEncode.JType, slot : Int) -> Unit {
 }
 
 ///|
-fn push_int(code : ClassBytes, value : Int) -> Unit {
+fn push_int(code : ClassBytes, value : Int32) -> Unit {
   if value >= 0 && value <= 5 {
     code.op(0x03 + value)
   } else if value < 128 {
@@ -178,7 +180,11 @@ fn push_int(code : ClassBytes, value : Int) -> Unit {
 
 ///|
 /// Loads the arguments after `this` starting at `first`; returns the slots used.
-fn load_args(code : ClassBytes, args : Array[@JniEncode.JType], first : Int) -> Int {
+fn load_args(
+  code : ClassBytes,
+  args : Array[@JniEncode.JType],
+  first : Int32,
+) -> Int32 {
   let mut slot = first
   for ty in args {
     load_op(code, ty, slot)
@@ -188,13 +194,13 @@ fn load_args(code : ClassBytes, args : Array[@JniEncode.JType], first : Int) -> 
 }
 
 ///|
-fn ldc_w(code : ClassBytes, index : Int) -> Unit {
+fn ldc_w(code : ClassBytes, index : Int32) -> Unit {
   code.op(0x13)
   code.u16(index)
 }
 
 ///|
-fn box_call(builder : ClassBuilder, ty : @JniEncode.JType) -> Int? {
+fn box_call(builder : ClassBuilder, ty : @JniEncode.JType) -> Int32? {
   let (owner, desc) = match ty {
     Boolean => ("java/lang/Boolean", "(Z)Ljava/lang/Boolean;")
     Byte => ("java/lang/Byte", "(B)Ljava/lang/Byte;")
@@ -235,7 +241,12 @@ fn jtype_desc(ty : @JniEncode.JType) -> String {
 }
 
 ///|
-fn stub_ctor(builder : ClassBuilder, spec : StubSpec, super_desc : String, with_handle : Bool) -> Unit {
+fn stub_ctor(
+  builder : ClassBuilder,
+  spec : StubSpec,
+  super_desc : String,
+  with_handle : Bool,
+) -> Unit {
   let args = arg_types(super_desc)
   let handle = builder.field_ref(spec.name, "handle", "J")
   let track = builder.method_ref(HANDLER, "track", "(Ljava/lang/Object;J)V")
@@ -251,7 +262,11 @@ fn stub_ctor(builder : ClassBuilder, spec : StubSpec, super_desc : String, with_
     code.op(0xB5) // putfield
     code.u16(handle)
   } else {
-    let adopt = builder.method_ref(HANDLER, "adopt", "(Ljava/lang/String;Ljava/lang/Object;)J")
+    let adopt = builder.method_ref(
+      HANDLER,
+      "adopt",
+      "(Ljava/lang/String;Ljava/lang/Object;)J",
+    )
     aload(code, 0)
     ldc_w(code, builder.string_ref(spec.name))
     aload(code, 0)
@@ -282,19 +297,28 @@ fn fast_call_spec(
       match args {
         [] => Some(("callV", "(JLjava/lang/String;Ljava/lang/Object;)V"))
         [Int] => Some(("callIV", "(JLjava/lang/String;Ljava/lang/Object;I)V"))
-        [Int, Int] => Some(("callIIV", "(JLjava/lang/String;Ljava/lang/Object;II)V"))
+        [Int, Int] =>
+          Some(("callIIV", "(JLjava/lang/String;Ljava/lang/Object;II)V"))
         [Int, Int, Int, Int] =>
           Some(("callIIIIV", "(JLjava/lang/String;Ljava/lang/Object;IIII)V"))
         [Boolean, Int, Int, Int, Int] =>
           Some(("callZIIIIV", "(JLjava/lang/String;Ljava/lang/Object;ZIIII)V"))
         [Object(_)] =>
-          Some(("callLV", "(JLjava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V"))
+          Some(
+            (
+              "callLV", "(JLjava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V",
+            ),
+          )
         _ => None
       }
     Some(Boolean) =>
       match args {
         [Object(_)] =>
-          Some(("callLZ", "(JLjava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)Z"))
+          Some(
+            (
+              "callLZ", "(JLjava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)Z",
+            ),
+          )
         _ => None
       }
     _ => None
@@ -314,7 +338,10 @@ fn stub_method(builder : ClassBuilder, spec : StubSpec, m : StubMethod) -> Unit 
   if m.call_super {
     aload(code, 0)
     ignore(load_args(code, args, 1))
-    invokespecial(code, builder.method_ref(spec.super_name, m.name, m.descriptor))
+    invokespecial(
+      code,
+      builder.method_ref(spec.super_name, m.name, m.descriptor),
+    )
   }
   match fast_call_spec(args, ret) {
     Some((helper_name, helper_desc)) => {
@@ -369,7 +396,7 @@ fn stub_method(builder : ClassBuilder, spec : StubSpec, m : StubMethod) -> Unit 
     slot = slot + slot_size(ty)
   }
   invokestatic(code, call)
-  let unbox = fn(name : String, desc : String, op : Int) {
+  let unbox = fn(name : String, desc : String, op : Int32) {
     invokestatic(code, builder.method_ref(HANDLER, name, desc))
     code.op(op)
   }

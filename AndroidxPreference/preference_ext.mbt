@@ -20,7 +20,7 @@ pub fn[C : @AndroidContent.IsContext] PreferenceManager::default_preferences(
 pub fn[C : @AndroidContent.IsContext] default_prefs_get_string(
   context : C,
   key : String,
-  default? : String? = None,
+  default~ : String? = None,
 ) -> String? raise @JniRuntime.JniError {
   match PreferenceManager::default_preferences(context) {
     Some(prefs) => {
@@ -40,7 +40,8 @@ pub fn[C : @AndroidContent.IsContext] default_prefs_set_string(
   value : String,
 ) -> Unit raise @JniRuntime.JniError {
   match PreferenceManager::default_preferences(context) {
-    Some(prefs) => prefs.edit_with(fn(ed) { ignore(ed.put_string(key, Some(value))) })
+    Some(prefs) =>
+      prefs.edit_with(fn(ed) { ignore(ed.put_string(key, Some(value))) })
     None => raise @JniRuntime.Missing
   }
 }

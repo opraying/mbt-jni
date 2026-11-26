@@ -14,9 +14,7 @@ test "AudioOutputStream facade raises unavailable on host" {
   }
   assert_true(!@AndroidMedia.audio_output_supported())
   let mut unavail = false
-  try {
-    ignore(@AndroidMedia.AudioOutputStream::open())
-  } catch {
+  ignore(@AndroidMedia.AudioOutputStream::open()) catch {
     e => unavail = e.is_unavailable()
   }
   assert_true(unavail)

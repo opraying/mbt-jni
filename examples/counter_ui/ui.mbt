@@ -1,18 +1,15 @@
 ///|
-let count : @ref.Ref[Int] = @ref.Ref(0)
+let count : @ref.Ref[Int32] = @ref.Ref(0)
 
 ///|
 let mounted : @ref.Ref[@JniUi.Mount?] = @ref.Ref(None)
 
 ///|
 fn screen() -> @JniUi.Node {
-  @JniUi.column(
-    "root",
-    [
-      @JniUi.text(count.val.to_string(), key="value"),
-      @JniUi.button("+", add_one, key="plus"),
-    ],
-  )
+  @JniUi.column("root", [
+    @JniUi.text(count.val.to_string(), key="value"),
+    @JniUi.button("+", add_one, key="plus"),
+  ])
 }
 
 ///|

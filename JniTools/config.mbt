@@ -4,10 +4,10 @@
 /// `skip.class` may be an array of binary names.
 pub struct TransConfig {
   packages : @hashmap.HashMap[String, String]
-  skip : @hashmap.HashMap[String, Int]
+  skip : @hashmap.HashMap[String, Int32]
   rename : @hashmap.HashMap[String, String]
   overload : @hashmap.HashMap[String, String]
-  nonnull : @hashmap.HashMap[String, Int]
+  nonnull : @hashmap.HashMap[String, Int32]
   /// `[subclass]`: class binary name to the extra method names its
   /// generated Java subclass overrides (abstract methods always are).
   subclass : @hashmap.HashMap[String, Array[String]]
@@ -19,7 +19,7 @@ pub struct TransConfig {
   /// `[subclass_methods]`: custom synthetic Java stub methods (with optional
   /// `@Annotation` entries) added to the stub class and `TraitImpl`.
   subclass_methods : @hashmap.HashMap[String, Array[String]]
-  mut min_sdk : Int
+  mut min_sdk : Int32
   mut layers : Array[String]
 }
 
@@ -37,14 +37,8 @@ pub fn TransConfig::empty() -> TransConfig {
     subclass_methods: @hashmap.HashMap::HashMap([]),
     min_sdk: 1,
     layers: [
-      "java/lang",
-      "android/util",
-      "android/os",
-      "android/graphics",
-      "android/content",
-      "android/view",
-      "android/widget",
-      "android/app",
+      "java/lang", "android/util", "android/os", "android/graphics", "android/content",
+      "android/view", "android/widget", "android/app",
     ],
   }
 }
@@ -63,7 +57,12 @@ pub fn TransConfig::skips(self : TransConfig, binary : String) -> Bool {
 }
 
 ///|
-pub fn TransConfig::overload_name(self : TransConfig, owner : String, name : String, descriptor : String) -> String? {
+pub fn TransConfig::overload_name(
+  self : TransConfig,
+  owner : String,
+  name : String,
+  descriptor : String,
+) -> String? {
   self.overload.get(owner + " " + name + " " + descriptor)
 }
 
@@ -98,7 +97,11 @@ pub fn TransConfig::type_name(self : TransConfig, binary : String) -> String {
       let simple = moon_simple_name(binary)
       // MoonBit's reserved builtin type names (`kotlin.Unit`,
       // `kotlin.Result`, `kotlin.Array`): prefix with `J` like `JString`.
-      if reserved_type_names.contains(simple) { "J" + simple } else { simple }
+      if reserved_type_names.contains(simple) {
+        "J" + simple
+      } else {
+        simple
+      }
     }
   }
 }
@@ -106,7 +109,8 @@ pub fn TransConfig::type_name(self : TransConfig, binary : String) -> String {
 ///|
 let reserved_type_names : Array[String] = [
   "Unit", "Bool", "Byte", "Char", "Int", "Int16", "Int64", "UInt", "UInt16", "UInt64",
-  "Float", "Double", "String", "Bytes", "FixedArray", "Option", "Result", "Error", "Self",
+  "Float", "Double", "String", "Bytes", "FixedArray", "Option", "Result", "Error",
+  "Self",
 ]
 
 ///|
@@ -172,7 +176,7 @@ pub fn TransConfig::parse(text : String) -> TransConfig {
 }
 
 ///|
-fn parse_toml_int(text : String, fallback : Int) -> Int {
+fn parse_toml_int(text : String, fallback : Int32) -> Int32 {
   let chars = unquote(text).to_array()
   if chars.length() == 0 {
     return fallback
@@ -181,10 +185,10 @@ fn parse_toml_int(text : String, fallback : Int) -> Int {
   let mut i = 0
   while i < chars.length() {
     let c = chars[i]
-    if c < '0' || c > '9' {
+    if !c.is_ascii_digit() {
       return fallback
     }
-    n = n * 10 + (c.to_int() - 48)
+    n = n * 10 + (c.to_int() - '0'.to_int())
     i = i + 1
   }
   n
@@ -231,59 +235,33 @@ fn split_lines(text : String) -> Array[String] {
 
 ///|
 fn split_eq(line : String) -> Array[String] {
-  let chars = line.to_array()
-  let mut i = 0
-  while i < chars.length() && chars[i] != '=' {
-    i = i + 1
-  }
-  if i >= chars.length() {
-    [line]
-  } else {
-    [slice_between(line, 0, i), slice_between(line, i + 1, chars.length())]
+  match line.split_once("=") {
+    Some((key, value)) => [key.to_owned(), value.to_owned()]
+    None => [line]
   }
 }
 
 ///|
-fn slice_between(text : String, start : Int, end : Int) -> String {
-  let chars = text.to_array()
-  let buf = StringBuilder()
-  let mut i = start
-  while i < end && i < chars.length() {
-    buf.write_char(chars[i])
-    i = i + 1
+fn slice_between(text : String, start : Int32, end : Int32) -> String {
+  let n = text.length()
+  let lo = if start < 0 { 0 } else { start }
+  let hi = if end > n { n } else { end }
+  if lo >= hi {
+    ""
+  } else {
+    text[lo:hi].to_owned()
   }
-  buf.to_string()
 }
 
 ///|
 fn trim(text : String) -> String {
-  let chars = text.to_array()
-  let mut a = 0
-  let mut b = chars.length()
-  while a < b {
-    let c = chars[a]
-    if c == ' ' || c == '\t' {
-      a = a + 1
-    } else {
-      break
-    }
-  }
-  while b > a {
-    let c = chars[b - 1]
-    if c == ' ' || c == '\t' {
-      b = b - 1
-    } else {
-      break
-    }
-  }
-  slice_between(text, a, b)
+  text.trim(chars=" \t").to_owned()
 }
 
 ///|
 fn unquote(text : String) -> String {
-  let chars = text.to_array()
-  if chars.length() >= 2 && chars[0] == '"' && chars[chars.length() - 1] == '"' {
-    slice_between(text, 1, chars.length() - 1)
+  if text.length() >= 2 && text.has_prefix("\"") && text.has_suffix("\"") {
+    slice_between(text, 1, text.length() - 1)
   } else {
     text
   }
@@ -291,68 +269,22 @@ fn unquote(text : String) -> String {
 
 ///|
 fn starts_with(text : String, prefix : String) -> Bool {
-  let a = text.to_array()
-  let b = prefix.to_array()
-  if a.length() < b.length() {
-    return false
-  }
-  let mut i = 0
-  while i < b.length() {
-    if a[i] != b[i] {
-      return false
-    }
-    i = i + 1
-  }
-  true
+  text.has_prefix(prefix)
 }
 
 ///|
 fn ends_with(text : String, suffix : String) -> Bool {
-  let a = text.to_array()
-  let b = suffix.to_array()
-  if a.length() < b.length() {
-    return false
-  }
-  let mut i = 0
-  while i < b.length() {
-    if a[a.length() - b.length() + i] != b[i] {
-      return false
-    }
-    i = i + 1
-  }
-  true
+  text.has_suffix(suffix)
 }
 
 ///|
 fn dots_to_slashes(pkg : String) -> String {
-  let chars = pkg.to_array()
-  let buf = StringBuilder()
-  let mut i = 0
-  while i < chars.length() {
-    if chars[i] == '.' {
-      buf.write_char('/')
-    } else {
-      buf.write_char(chars[i])
-    }
-    i = i + 1
-  }
-  buf.to_string()
+  pkg.replace_all(old=".", new="/")
 }
 
 ///|
 fn slashes_to_dots(pkg : String) -> String {
-  let chars = pkg.to_array()
-  let buf = StringBuilder()
-  let mut i = 0
-  while i < chars.length() {
-    if chars[i] == '/' {
-      buf.write_char('.')
-    } else {
-      buf.write_char(chars[i])
-    }
-    i = i + 1
-  }
-  buf.to_string()
+  pkg.replace_all(old="/", new=".")
 }
 
 ///|

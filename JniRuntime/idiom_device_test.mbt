@@ -21,27 +21,18 @@ test "boolean/byte/char/short returns cross JNI" {
     return
   }
   let is_empty = @JniRuntime.MemberCell::make(
-    b"java/lang/String",
-    b"isEmpty",
-    b"()Z",
-    false,
+    b"java/lang/String", b"isEmpty", b"()Z", false,
   )
   assert_true(is_empty.invoke_bool(js(""), @JniRuntime.Args::make(0)))
   assert_true(!is_empty.invoke_bool(js("x"), @JniRuntime.Args::make(0)))
   let char_at = @JniRuntime.MemberCell::make(
-    b"java/lang/String",
-    b"charAt",
-    b"(I)C",
-    false,
+    b"java/lang/String", b"charAt", b"(I)C", false,
   )
   let a1 = @JniRuntime.Args::make(1)
   a1.set_i32(0, 1)
   assert_eq(char_at.invoke_char(js("A\u{4E16}"), a1), (0x4E16 : UInt16))
   let is_digit = @JniRuntime.MemberCell::make(
-    b"java/lang/Character",
-    b"isDigit",
-    b"(C)Z",
-    true,
+    b"java/lang/Character", b"isDigit", b"(C)Z", true,
   )
   let d = @JniRuntime.Args::make(1)
   d.set_u16(0, 0x37)
@@ -49,19 +40,13 @@ test "boolean/byte/char/short returns cross JNI" {
   d.set_u16(0, 0x41)
   assert_true(!is_digit.invoke_static_bool(d))
   let upper = @JniRuntime.MemberCell::make(
-    b"java/lang/Character",
-    b"toUpperCase",
-    b"(C)C",
-    true,
+    b"java/lang/Character", b"toUpperCase", b"(C)C", true,
   )
   let u = @JniRuntime.Args::make(1)
   u.set_u16(0, 0x71)
   assert_eq(upper.invoke_static_char(u), (0x51 : UInt16))
   let parse_byte = @JniRuntime.MemberCell::make(
-    b"java/lang/Byte",
-    b"parseByte",
-    b"(Ljava/lang/String;)B",
-    true,
+    b"java/lang/Byte", b"parseByte", b"(Ljava/lang/String;)B", true,
   )
   let pb = @JniRuntime.Args::make(1)
   let neg = js("-5")
@@ -69,10 +54,7 @@ test "boolean/byte/char/short returns cross JNI" {
   assert_eq(parse_byte.invoke_static_byte(pb), (0xFB : Byte))
   @JniRuntime.keepalive(neg)
   let parse_short = @JniRuntime.MemberCell::make(
-    b"java/lang/Short",
-    b"parseShort",
-    b"(Ljava/lang/String;)S",
-    true,
+    b"java/lang/Short", b"parseShort", b"(Ljava/lang/String;)S", true,
   )
   let ps = @JniRuntime.Args::make(1)
   let text = js("-300")
@@ -80,16 +62,10 @@ test "boolean/byte/char/short returns cross JNI" {
   assert_eq(parse_short.invoke_static_i16(ps), (-300 : Int16))
   @JniRuntime.keepalive(text)
   let short_value = @JniRuntime.MemberCell::make(
-    b"java/lang/Short",
-    b"shortValue",
-    b"()S",
-    false,
+    b"java/lang/Short", b"shortValue", b"()S", false,
   )
   let value_of = @JniRuntime.MemberCell::make(
-    b"java/lang/Short",
-    b"valueOf",
-    b"(S)Ljava/lang/Short;",
-    true,
+    b"java/lang/Short", b"valueOf", b"(S)Ljava/lang/Short;", true,
   )
   let vs = @JniRuntime.Args::make(1)
   vs.set_i16(0, -7)
@@ -109,10 +85,7 @@ test "a throwing narrow call raises JniError with Throwable.toString()" {
     return
   }
   let parse_byte = @JniRuntime.MemberCell::make(
-    b"java/lang/Byte",
-    b"parseByte",
-    b"(Ljava/lang/String;)B",
-    true,
+    b"java/lang/Byte", b"parseByte", b"(Ljava/lang/String;)B", true,
   )
   let args = @JniRuntime.Args::make(1)
   let bad = js("zz")
@@ -135,10 +108,7 @@ test "checked exception prints its Throwable.toString()" {
     return
   }
   let fail = @JniRuntime.lookup_member(
-    b"research/mbt/testharness/Probe",
-    b"checkedFail",
-    b"()V",
-    true,
+    b"research/mbt/testharness/Probe", b"checkedFail", b"()V", true,
   )
   fail.invoke_static_void(@JniRuntime.Args::make(0))
   let msg = try {
@@ -215,17 +185,17 @@ priv struct Str {
 }
 
 ///|
-impl @JniRuntime.JavaObject for Str with as_jobject(self) {
+impl @JniRuntime.JavaObject for Str with fn as_jobject(self) {
   self.obj
 }
 
 ///|
-impl @JniRuntime.JavaObject for Str with from_jobject(obj) {
+impl @JniRuntime.JavaObject for Str with fn from_jobject(obj) {
   { obj, }
 }
 
 ///|
-impl @JniRuntime.JavaObject for Str with static_class_name() {
+impl @JniRuntime.JavaObject for Str with fn static_class_name() {
   Some(b"java/lang/String")
 }
 
@@ -235,10 +205,11 @@ test "typed object arrays: make, index, iter, Show" {
     return
   }
   let arr : @JniRuntime.JObjectArray[Str] = @JniRuntime.JObjectArray::from_array([
-    Some(Str::{ obj: js("a") }),
-    None,
-    Some(Str::{ obj: js("b") }),
-  ]).unwrap()
+      Some(Str::{ obj: js("a"), }),
+      None,
+      Some(Str::{ obj: js("b"), }),
+    ],
+  ).unwrap()
   assert_eq(arr.length(), 3)
   assert_true(arr[1] is None)
   match arr[2] {
@@ -246,7 +217,7 @@ test "typed object arrays: make, index, iter, Show" {
     None => assert_true(false)
   }
   assert_eq(arr.to_string(), "[a, null, b]")
-  arr[1] = Some(Str::{ obj: js("z") })
+  arr[1] = Some(Str::{ obj: js("z"), })
   let texts = arr
     .iter()
     .map(fn(s) {
@@ -265,16 +236,10 @@ test "Java collections iterate as MoonBit Iter / Iter2" {
     return
   }
   let list_new = @JniRuntime.MemberCell::make(
-    b"java/util/ArrayList",
-    b"<init>",
-    b"()V",
-    false,
+    b"java/util/ArrayList", b"<init>", b"()V", false,
   )
   let list_add = @JniRuntime.MemberCell::make(
-    b"java/util/ArrayList",
-    b"add",
-    b"(Ljava/lang/Object;)Z",
-    false,
+    b"java/util/ArrayList", b"add", b"(Ljava/lang/Object;)Z", false,
   )
   let list = list_new.invoke_new(@JniRuntime.Args::make(0)).unwrap()
   for word in ["x", "y", "z"] {
@@ -294,15 +259,10 @@ test "Java collections iterate as MoonBit Iter / Iter2" {
     .collect()
   assert_eq(words, ["x", "y", "z"])
   let map_new = @JniRuntime.MemberCell::make(
-    b"java/util/TreeMap",
-    b"<init>",
-    b"()V",
-    false,
+    b"java/util/TreeMap", b"<init>", b"()V", false,
   )
   let map_put = @JniRuntime.MemberCell::make(
-    b"java/util/TreeMap",
-    b"put",
-    b"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+    b"java/util/TreeMap", b"put", b"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
     false,
   )
   let map = map_new.invoke_new(@JniRuntime.Args::make(0)).unwrap()
