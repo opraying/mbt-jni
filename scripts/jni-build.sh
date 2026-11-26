@@ -273,6 +273,12 @@ print(f"publish-check: ok ({len(files)} files in moon package --list)")
 '
     rm -rf _build/publish-check
     ;;
+  fmt)
+    ./scripts/check-fmt.sh write
+    ;;
+  fmt-check)
+    ./scripts/check-fmt.sh check
+    ;;
   -h|--help|help)
     usage
     ;;
