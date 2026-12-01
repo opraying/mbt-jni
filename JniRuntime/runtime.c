@@ -2420,6 +2420,9 @@ MOONBIT_FFI_EXPORT void jni_invoke_void_f32_f32_f32_f32(void *recv, void *method
 MOONBIT_FFI_EXPORT void jni_invoke_void_f32_f32_f32_f32_obj(void *recv, void *method, float a0, float a1, float a2, float a3, void *a4) {
   jvalue a[5] = {{0}}; a[0].f = a0; a[1].f = a1; a[2].f = a2; a[3].f = a3; a[4].l = unwrap(a4); call_void_a(recv, method, a);
 }
+
+MOONBIT_FFI_EXPORT
+void jni_invoke_nonvirtual_void(void *recv, void *cls, void *method,
                                 int32_t n, int64_t *slots) {
   JNIEnv *env;
   const jvalue *args;
