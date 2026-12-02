@@ -246,6 +246,7 @@ pub fn Animator_AnimatorListener::equal(Self, Self) -> Bool
 pub fn Animator_AnimatorListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Animator_AnimatorListener::hash(Self) -> Int32
 pub fn Animator_AnimatorListener::hash_combine(Self, Hasher) -> Unit
+pub fn Animator_AnimatorListener::implement(on_animation_start? : (Animator) -> Unit raise?, on_animation_end? : (Animator) -> Unit raise?, on_animation_cancel? : (Animator) -> Unit raise?, on_animation_repeat? : (Animator) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn Animator_AnimatorListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsAnimator] Animator_AnimatorListener::on_animation_cancel(Self, T) -> Unit
 pub fn[T : IsAnimator] Animator_AnimatorListener::on_animation_end(Self, T) -> Unit
@@ -275,6 +276,7 @@ pub fn Animator_AnimatorPauseListener::equal(Self, Self) -> Bool
 pub fn Animator_AnimatorPauseListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Animator_AnimatorPauseListener::hash(Self) -> Int32
 pub fn Animator_AnimatorPauseListener::hash_combine(Self, Hasher) -> Unit
+pub fn Animator_AnimatorPauseListener::implement(on_animation_pause? : (Animator) -> Unit raise?, on_animation_resume? : (Animator) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn Animator_AnimatorPauseListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsAnimator] Animator_AnimatorPauseListener::on_animation_pause(Self, T) -> Unit
 pub fn[T : IsAnimator] Animator_AnimatorPauseListener::on_animation_resume(Self, T) -> Unit
@@ -558,6 +560,7 @@ pub fn LayoutTransition_TransitionListener::equal(Self, Self) -> Bool
 pub fn LayoutTransition_TransitionListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn LayoutTransition_TransitionListener::hash(Self) -> Int32
 pub fn LayoutTransition_TransitionListener::hash_combine(Self, Hasher) -> Unit
+pub fn LayoutTransition_TransitionListener::implement(start_transition? : (LayoutTransition?, @AndroidView.ViewGroup?, @AndroidView.View?, Int32) -> Unit raise?, end_transition? : (LayoutTransition?, @AndroidView.ViewGroup?, @AndroidView.View?, Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn LayoutTransition_TransitionListener::not_equal(Self, Self) -> Bool
 pub fn LayoutTransition_TransitionListener::output(Self, &Logger) -> Unit
 pub fn[T0 : IsLayoutTransition, T1 : @AndroidView.IsViewGroup, T2 : @AndroidView.IsView] LayoutTransition_TransitionListener::start_transition(Self, T0, T1, T2, Int32) -> Unit

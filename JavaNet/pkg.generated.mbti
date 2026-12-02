@@ -2154,6 +2154,7 @@ pub fn SocketOptions::from_jobject(@JniRuntime.JObject) -> Self
 pub fn SocketOptions::get_option(Self, Int32) -> @JavaLang.Object? raise @JniRuntime.JniError
 pub fn SocketOptions::hash(Self) -> Int32
 pub fn SocketOptions::hash_combine(Self, Hasher) -> Unit
+pub fn SocketOptions::implement(set_option? : (Int32, @JavaLang.Object?) -> Unit raise?, get_option? : (Int32) -> @JavaLang.Object? raise?) -> Self raise @JniRuntime.JniError
 pub fn SocketOptions::not_equal(Self, Self) -> Bool
 pub fn SocketOptions::output(Self, &Logger) -> Unit
 pub fn[T : @JavaLang.IsObject] SocketOptions::set_option(Self, Int32, T) -> Unit raise @JniRuntime.JniError

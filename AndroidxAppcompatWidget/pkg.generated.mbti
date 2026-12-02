@@ -2649,6 +2649,7 @@ pub fn ActionBarOverlayLayout_ActionBarVisibilityCallback::from_jobject(@JniRunt
 pub fn ActionBarOverlayLayout_ActionBarVisibilityCallback::hash(Self) -> Int32
 pub fn ActionBarOverlayLayout_ActionBarVisibilityCallback::hash_combine(Self, Hasher) -> Unit
 pub fn ActionBarOverlayLayout_ActionBarVisibilityCallback::hide_for_system(Self) -> Unit
+pub fn ActionBarOverlayLayout_ActionBarVisibilityCallback::implement(on_window_visibility_changed? : (Int32) -> Unit raise?, show_for_system? : () -> Unit raise?, hide_for_system? : () -> Unit raise?, enable_content_animations? : (Bool) -> Unit raise?, on_content_scroll_started? : () -> Unit raise?, on_content_scroll_stopped? : () -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ActionBarOverlayLayout_ActionBarVisibilityCallback::not_equal(Self, Self) -> Bool
 pub fn ActionBarOverlayLayout_ActionBarVisibilityCallback::on_content_scroll_started(Self) -> Unit
 pub fn ActionBarOverlayLayout_ActionBarVisibilityCallback::on_content_scroll_stopped(Self) -> Unit
@@ -3588,6 +3589,7 @@ pub fn ActionMenuView_ActionMenuChildView::equal(Self, Self) -> Bool
 pub fn ActionMenuView_ActionMenuChildView::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ActionMenuView_ActionMenuChildView::hash(Self) -> Int32
 pub fn ActionMenuView_ActionMenuChildView::hash_combine(Self, Hasher) -> Unit
+pub fn ActionMenuView_ActionMenuChildView::implement(needs_divider_before? : () -> Bool raise?, needs_divider_after? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn ActionMenuView_ActionMenuChildView::needs_divider_after(Self) -> Bool
 pub fn ActionMenuView_ActionMenuChildView::needs_divider_before(Self) -> Bool
 pub fn ActionMenuView_ActionMenuChildView::not_equal(Self, Self) -> Bool
@@ -21489,6 +21491,7 @@ pub fn ContentFrameLayout_OnAttachListener::equal(Self, Self) -> Bool
 pub fn ContentFrameLayout_OnAttachListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ContentFrameLayout_OnAttachListener::hash(Self) -> Int32
 pub fn ContentFrameLayout_OnAttachListener::hash_combine(Self, Hasher) -> Unit
+pub fn ContentFrameLayout_OnAttachListener::implement(on_detached_from_window? : () -> Unit raise?, on_attached_from_window? : () -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ContentFrameLayout_OnAttachListener::not_equal(Self, Self) -> Bool
 pub fn ContentFrameLayout_OnAttachListener::on_attached_from_window(Self) -> Unit
 pub fn ContentFrameLayout_OnAttachListener::on_detached_from_window(Self) -> Unit
@@ -22657,6 +22660,7 @@ pub fn EmojiCompatConfigurationView::equal(Self, Self) -> Bool
 pub fn EmojiCompatConfigurationView::from_jobject(@JniRuntime.JObject) -> Self
 pub fn EmojiCompatConfigurationView::hash(Self) -> Int32
 pub fn EmojiCompatConfigurationView::hash_combine(Self, Hasher) -> Unit
+pub fn EmojiCompatConfigurationView::implement(set_emoji_compat_enabled? : (Bool) -> Unit raise?, is_emoji_compat_enabled? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn EmojiCompatConfigurationView::is_emoji_compat_enabled(Self) -> Bool
 pub fn EmojiCompatConfigurationView::not_equal(Self, Self) -> Bool
 pub fn EmojiCompatConfigurationView::output(Self, &Logger) -> Unit
@@ -25489,6 +25493,7 @@ pub fn MenuItemHoverListener::equal(Self, Self) -> Bool
 pub fn MenuItemHoverListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn MenuItemHoverListener::hash(Self) -> Int32
 pub fn MenuItemHoverListener::hash_combine(Self, Hasher) -> Unit
+pub fn MenuItemHoverListener::implement(on_item_hover_exit? : (@AndroidxAppcompatViewMenu.MenuBuilder, @AndroidView.MenuItem) -> Unit raise?, on_item_hover_enter? : (@AndroidxAppcompatViewMenu.MenuBuilder, @AndroidView.MenuItem) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn MenuItemHoverListener::not_equal(Self, Self) -> Bool
 pub fn[T0 : @AndroidxAppcompatViewMenu.IsMenuBuilder, T1 : @AndroidView.IsMenuItem] MenuItemHoverListener::on_item_hover_enter(Self, T0, T1) -> Unit
 pub fn[T0 : @AndroidxAppcompatViewMenu.IsMenuBuilder, T1 : @AndroidView.IsMenuItem] MenuItemHoverListener::on_item_hover_exit(Self, T0, T1) -> Unit
@@ -26680,6 +26685,7 @@ pub fn[T : @AndroidContent.IsContext] ResourceManagerInternal_ResourceManagerHoo
 pub fn ResourceManagerInternal_ResourceManagerHooks::get_tint_mode_for_drawable_res(Self, Int32) -> @AndroidGraphics.PorterDuff_Mode?
 pub fn ResourceManagerInternal_ResourceManagerHooks::hash(Self) -> Int32
 pub fn ResourceManagerInternal_ResourceManagerHooks::hash_combine(Self, Hasher) -> Unit
+pub fn ResourceManagerInternal_ResourceManagerHooks::implement(create_drawable_for? : (ResourceManagerInternal?, @AndroidContent.Context?, Int32) -> @AndroidGraphicsDrawable.Drawable? raise?, tint_drawable? : (@AndroidContent.Context?, Int32, @AndroidGraphicsDrawable.Drawable?) -> Bool raise?, get_tint_list_for_drawable_res? : (@AndroidContent.Context?, Int32) -> @AndroidContentRes.ColorStateList? raise?, tint_drawable_using_color_filter? : (@AndroidContent.Context?, Int32, @AndroidGraphicsDrawable.Drawable?) -> Bool raise?, get_tint_mode_for_drawable_res? : (Int32) -> @AndroidGraphics.PorterDuff_Mode? raise?) -> Self raise @JniRuntime.JniError
 pub fn ResourceManagerInternal_ResourceManagerHooks::not_equal(Self, Self) -> Bool
 pub fn ResourceManagerInternal_ResourceManagerHooks::output(Self, &Logger) -> Unit
 pub fn ResourceManagerInternal_ResourceManagerHooks::static_class_name() -> Bytes?
@@ -28535,6 +28541,7 @@ pub fn SearchView_OnQueryTextListener::equal(Self, Self) -> Bool
 pub fn SearchView_OnQueryTextListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn SearchView_OnQueryTextListener::hash(Self) -> Int32
 pub fn SearchView_OnQueryTextListener::hash_combine(Self, Hasher) -> Unit
+pub fn SearchView_OnQueryTextListener::implement(on_query_text_submit? : (String?) -> Bool raise?, on_query_text_change? : (String?) -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn SearchView_OnQueryTextListener::not_equal(Self, Self) -> Bool
 pub fn SearchView_OnQueryTextListener::on_query_text_change(Self, String) -> Bool
 pub fn SearchView_OnQueryTextListener::on_query_text_submit(Self, String) -> Bool
@@ -28560,6 +28567,7 @@ pub fn SearchView_OnSuggestionListener::equal(Self, Self) -> Bool
 pub fn SearchView_OnSuggestionListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn SearchView_OnSuggestionListener::hash(Self) -> Int32
 pub fn SearchView_OnSuggestionListener::hash_combine(Self, Hasher) -> Unit
+pub fn SearchView_OnSuggestionListener::implement(on_suggestion_select? : (Int32) -> Bool raise?, on_suggestion_click? : (Int32) -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn SearchView_OnSuggestionListener::not_equal(Self, Self) -> Bool
 pub fn SearchView_OnSuggestionListener::on_suggestion_click(Self, Int32) -> Bool
 pub fn SearchView_OnSuggestionListener::on_suggestion_select(Self, Int32) -> Bool
@@ -30795,6 +30803,7 @@ pub fn[T1 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup] ThemedSpinnerAda
 pub fn ThemedSpinnerAdapter::has_stable_ids(Self) -> Bool
 pub fn ThemedSpinnerAdapter::hash(Self) -> Int32
 pub fn ThemedSpinnerAdapter::hash_combine(Self, Hasher) -> Unit
+pub fn ThemedSpinnerAdapter::implement(set_drop_down_view_theme? : (@AndroidContentRes.Resources_Theme?) -> Unit raise?, drop_down_view_theme? : () -> @AndroidContentRes.Resources_Theme? raise?, get_drop_down_view? : (Int32, @AndroidView.View?, @AndroidView.ViewGroup?) -> @AndroidView.View? raise?, register_data_set_observer? : (@AndroidDatabase.DataSetObserver?) -> Unit raise?, unregister_data_set_observer? : (@AndroidDatabase.DataSetObserver?) -> Unit raise?, count? : () -> Int32 raise?, get_item? : (Int32) -> @JavaLang.Object? raise?, get_item_id? : (Int32) -> Int64 raise?, has_stable_ids? : () -> Bool raise?, get_view? : (Int32, @AndroidView.View?, @AndroidView.ViewGroup?) -> @AndroidView.View? raise?, get_item_view_type? : (Int32) -> Int32 raise?, view_type_count? : () -> Int32 raise?, is_empty? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn ThemedSpinnerAdapter::is_empty(Self) -> Bool
 pub fn ThemedSpinnerAdapter::not_equal(Self, Self) -> Bool
 pub fn ThemedSpinnerAdapter::output(Self, &Logger) -> Unit

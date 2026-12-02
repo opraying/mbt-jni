@@ -2099,6 +2099,7 @@ pub fn[E] Enumeration::from_jobject(@JniRuntime.JObject) -> Self[E]
 pub fn[E] Enumeration::has_more_elements(Self[E]) -> Bool
 pub fn[E] Enumeration::hash(Self[E]) -> Int32
 pub fn[E] Enumeration::hash_combine(Self[E], Hasher) -> Unit
+pub fn[E : @JniRuntime.JavaObject] Enumeration::implement(has_more_elements? : () -> Bool raise?, next_element? : () -> E? raise?) -> Self[E] raise @JniRuntime.JniError
 pub fn[E : @JniRuntime.JavaObject] Enumeration::iter(Self[E]) -> Iter[E?]
 pub fn[E : @JniRuntime.JavaObject] Enumeration::next_element(Self[E]) -> E?
 pub fn[E] Enumeration::not_equal(Self[E], Self[E]) -> Bool
@@ -3352,6 +3353,7 @@ pub fn[E] Iterator::from_jobject(@JniRuntime.JObject) -> Self[E]
 pub fn[E] Iterator::has_next(Self[E]) -> Bool
 pub fn[E] Iterator::hash(Self[E]) -> Int32
 pub fn[E] Iterator::hash_combine(Self[E], Hasher) -> Unit
+pub fn[E : @JniRuntime.JavaObject] Iterator::implement(has_next? : () -> Bool raise?, next? : () -> E? raise?) -> Self[E] raise @JniRuntime.JniError
 pub fn[E : @JniRuntime.JavaObject] Iterator::iter(Self[E]) -> Iter[E?]
 pub fn[E : @JniRuntime.JavaObject] Iterator::next(Self[E]) -> E?
 pub fn[E] Iterator::not_equal(Self[E], Self[E]) -> Bool
@@ -3773,6 +3775,7 @@ pub fn[E] ListIterator::has_next(Self[E]) -> Bool
 pub fn[E] ListIterator::has_previous(Self[E]) -> Bool
 pub fn[E] ListIterator::hash(Self[E]) -> Int32
 pub fn[E] ListIterator::hash_combine(Self[E], Hasher) -> Unit
+pub fn[E : @JniRuntime.JavaObject] ListIterator::implement(has_next? : () -> Bool raise?, next? : () -> E? raise?, has_previous? : () -> Bool raise?, previous? : () -> E? raise?, next_index? : () -> Int32 raise?, previous_index? : () -> Int32 raise?, remove? : () -> Unit raise?, set? : (E?) -> Unit raise?, add? : (E?) -> Unit raise?) -> Self[E] raise @JniRuntime.JniError
 pub fn[E : @JniRuntime.JavaObject] ListIterator::iter(Self[E]) -> Iter[E?]
 pub fn[E : @JniRuntime.JavaObject] ListIterator::next(Self[E]) -> E?
 pub fn[E] ListIterator::next_index(Self[E]) -> Int32
@@ -4275,6 +4278,7 @@ pub fn[K, V] Map_Entry::from_jobject(@JniRuntime.JObject) -> Self[K, V]
 pub fn[K, V] Map_Entry::hash(Self[K, V]) -> Int32
 pub fn[K, V] Map_Entry::hash_code(Self[K, V]) -> Int32
 pub fn[K, V] Map_Entry::hash_combine(Self[K, V], Hasher) -> Unit
+pub fn[K : @JniRuntime.JavaObject, V : @JniRuntime.JavaObject] Map_Entry::implement(key? : () -> K? raise?, value? : () -> V? raise?, set_value? : (V?) -> V? raise?) -> Self[K, V] raise @JniRuntime.JniError
 pub fn[K : @JniRuntime.JavaObject, V] Map_Entry::key(Self[K, V]) -> K?
 pub fn[K, V] Map_Entry::not_equal(Self[K, V], Self[K, V]) -> Bool
 pub fn[K, V] Map_Entry::output(Self[K, V], &Logger) -> Unit
@@ -4946,6 +4950,7 @@ pub fn[T, TCons] PrimitiveIterator::from_jobject(@JniRuntime.JObject) -> Self[T,
 pub fn[T, TCons] PrimitiveIterator::has_next(Self[T, TCons]) -> Bool
 pub fn[T, TCons] PrimitiveIterator::hash(Self[T, TCons]) -> Int32
 pub fn[T, TCons] PrimitiveIterator::hash_combine(Self[T, TCons], Hasher) -> Unit
+pub fn[T : @JniRuntime.JavaObject, TCons : @JniRuntime.JavaObject] PrimitiveIterator::implement(for_each_remaining? : (TCons?) -> Unit raise?, has_next? : () -> Bool raise?, next? : () -> T? raise?) -> Self[T, TCons] raise @JniRuntime.JniError
 pub fn[T : @JniRuntime.JavaObject, TCons] PrimitiveIterator::iter(Self[T, TCons]) -> Iter[T?]
 pub fn[T : @JniRuntime.JavaObject, TCons] PrimitiveIterator::next(Self[T, TCons]) -> T?
 pub fn[T, TCons] PrimitiveIterator::not_equal(Self[T, TCons], Self[T, TCons]) -> Bool
@@ -4978,6 +4983,7 @@ pub fn PrimitiveIterator_OfDouble::from_jobject(@JniRuntime.JObject) -> Self
 pub fn PrimitiveIterator_OfDouble::has_next(Self) -> Bool
 pub fn PrimitiveIterator_OfDouble::hash(Self) -> Int32
 pub fn PrimitiveIterator_OfDouble::hash_combine(Self, Hasher) -> Unit
+pub fn PrimitiveIterator_OfDouble::implement(next_double? : () -> Double raise?, has_next? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn PrimitiveIterator_OfDouble::iter(Self) -> Iter[@JavaLang.JDouble?]
 pub fn PrimitiveIterator_OfDouble::next(Self) -> @JavaLang.JDouble?
 pub fn PrimitiveIterator_OfDouble::next_double(Self) -> Double
@@ -5012,6 +5018,7 @@ pub fn PrimitiveIterator_OfInt::from_jobject(@JniRuntime.JObject) -> Self
 pub fn PrimitiveIterator_OfInt::has_next(Self) -> Bool
 pub fn PrimitiveIterator_OfInt::hash(Self) -> Int32
 pub fn PrimitiveIterator_OfInt::hash_combine(Self, Hasher) -> Unit
+pub fn PrimitiveIterator_OfInt::implement(next_int? : () -> Int32 raise?, has_next? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn PrimitiveIterator_OfInt::iter(Self) -> Iter[@JavaLang.Integer?]
 pub fn PrimitiveIterator_OfInt::next(Self) -> @JavaLang.Integer?
 pub fn PrimitiveIterator_OfInt::next_int(Self) -> Int32
@@ -5046,6 +5053,7 @@ pub fn PrimitiveIterator_OfLong::from_jobject(@JniRuntime.JObject) -> Self
 pub fn PrimitiveIterator_OfLong::has_next(Self) -> Bool
 pub fn PrimitiveIterator_OfLong::hash(Self) -> Int32
 pub fn PrimitiveIterator_OfLong::hash_combine(Self, Hasher) -> Unit
+pub fn PrimitiveIterator_OfLong::implement(next_long? : () -> Int64 raise?, has_next? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn PrimitiveIterator_OfLong::iter(Self) -> Iter[@JavaLang.Long?]
 pub fn PrimitiveIterator_OfLong::next(Self) -> @JavaLang.Long?
 pub fn PrimitiveIterator_OfLong::next_long(Self) -> Int64
@@ -6253,6 +6261,7 @@ pub fn Spliterator_OfDouble::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Spliterator_OfDouble::has_characteristics(Self, Int32) -> Bool
 pub fn Spliterator_OfDouble::hash(Self) -> Int32
 pub fn Spliterator_OfDouble::hash_combine(Self, Hasher) -> Unit
+pub fn Spliterator_OfDouble::implement(try_split? : () -> Self? raise?, try_advance_double_consumer? : (@JavaUtilFunction.DoubleConsumer?) -> Bool raise?, estimate_size? : () -> Int64 raise?, characteristics? : () -> Int32 raise?) -> Self raise @JniRuntime.JniError
 pub fn Spliterator_OfDouble::not_equal(Self, Self) -> Bool
 pub fn Spliterator_OfDouble::output(Self, &Logger) -> Unit
 pub fn Spliterator_OfDouble::static_class_name() -> Bytes?
@@ -6290,6 +6299,7 @@ pub fn Spliterator_OfInt::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Spliterator_OfInt::has_characteristics(Self, Int32) -> Bool
 pub fn Spliterator_OfInt::hash(Self) -> Int32
 pub fn Spliterator_OfInt::hash_combine(Self, Hasher) -> Unit
+pub fn Spliterator_OfInt::implement(try_split? : () -> Self? raise?, try_advance_int_consumer? : (@JavaUtilFunction.IntConsumer?) -> Bool raise?, estimate_size? : () -> Int64 raise?, characteristics? : () -> Int32 raise?) -> Self raise @JniRuntime.JniError
 pub fn Spliterator_OfInt::not_equal(Self, Self) -> Bool
 pub fn Spliterator_OfInt::output(Self, &Logger) -> Unit
 pub fn Spliterator_OfInt::static_class_name() -> Bytes?
@@ -6327,6 +6337,7 @@ pub fn Spliterator_OfLong::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Spliterator_OfLong::has_characteristics(Self, Int32) -> Bool
 pub fn Spliterator_OfLong::hash(Self) -> Int32
 pub fn Spliterator_OfLong::hash_combine(Self, Hasher) -> Unit
+pub fn Spliterator_OfLong::implement(try_split? : () -> Self? raise?, try_advance_long_consumer? : (@JavaUtilFunction.LongConsumer?) -> Bool raise?, estimate_size? : () -> Int64 raise?, characteristics? : () -> Int32 raise?) -> Self raise @JniRuntime.JniError
 pub fn Spliterator_OfLong::not_equal(Self, Self) -> Bool
 pub fn Spliterator_OfLong::output(Self, &Logger) -> Unit
 pub fn Spliterator_OfLong::static_class_name() -> Bytes?

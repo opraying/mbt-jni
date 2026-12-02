@@ -1851,6 +1851,7 @@ pub fn ReportFragment_ActivityInitializationListener::equal(Self, Self) -> Bool
 pub fn ReportFragment_ActivityInitializationListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ReportFragment_ActivityInitializationListener::hash(Self) -> Int32
 pub fn ReportFragment_ActivityInitializationListener::hash_combine(Self, Hasher) -> Unit
+pub fn ReportFragment_ActivityInitializationListener::implement(on_create? : () -> Unit raise?, on_start? : () -> Unit raise?, on_resume? : () -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ReportFragment_ActivityInitializationListener::not_equal(Self, Self) -> Bool
 pub fn ReportFragment_ActivityInitializationListener::on_create(Self) -> Unit
 pub fn ReportFragment_ActivityInitializationListener::on_resume(Self) -> Unit

@@ -1228,6 +1228,7 @@ pub fn AbsListView_MultiChoiceModeListener::equal(Self, Self) -> Bool
 pub fn AbsListView_MultiChoiceModeListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn AbsListView_MultiChoiceModeListener::hash(Self) -> Int32
 pub fn AbsListView_MultiChoiceModeListener::hash_combine(Self, Hasher) -> Unit
+pub fn AbsListView_MultiChoiceModeListener::implement(on_item_checked_state_changed? : (@AndroidView.ActionMode?, Int32, Int64, Bool) -> Unit raise?, on_create_action_mode? : (@AndroidView.ActionMode?, @AndroidView.Menu?) -> Bool raise?, on_prepare_action_mode? : (@AndroidView.ActionMode?, @AndroidView.Menu?) -> Bool raise?, on_action_item_clicked? : (@AndroidView.ActionMode?, @AndroidView.MenuItem?) -> Bool raise?, on_destroy_action_mode? : (@AndroidView.ActionMode?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn AbsListView_MultiChoiceModeListener::not_equal(Self, Self) -> Bool
 pub fn[T0 : @AndroidView.IsActionMode, T1 : @AndroidView.IsMenuItem] AbsListView_MultiChoiceModeListener::on_action_item_clicked(Self, T0, T1) -> Bool
 pub fn[T0 : @AndroidView.IsActionMode, T1 : @AndroidView.IsMenu] AbsListView_MultiChoiceModeListener::on_create_action_mode(Self, T0, T1) -> Bool
@@ -1257,6 +1258,7 @@ pub fn AbsListView_OnScrollListener::equal(Self, Self) -> Bool
 pub fn AbsListView_OnScrollListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn AbsListView_OnScrollListener::hash(Self) -> Int32
 pub fn AbsListView_OnScrollListener::hash_combine(Self, Hasher) -> Unit
+pub fn AbsListView_OnScrollListener::implement(on_scroll_state_changed? : (AbsListView?, Int32) -> Unit raise?, on_scroll? : (AbsListView?, Int32, Int32, Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn AbsListView_OnScrollListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsAbsListView] AbsListView_OnScrollListener::on_scroll(Self, T, Int32, Int32, Int32) -> Unit
 pub fn[T : IsAbsListView] AbsListView_OnScrollListener::on_scroll_state_changed(Self, T, Int32) -> Unit
@@ -4747,6 +4749,7 @@ pub fn[T1 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup] Adapter::get_vie
 pub fn Adapter::has_stable_ids(Self) -> Bool
 pub fn Adapter::hash(Self) -> Int32
 pub fn Adapter::hash_combine(Self, Hasher) -> Unit
+pub fn Adapter::implement(register_data_set_observer? : (@AndroidDatabase.DataSetObserver?) -> Unit raise?, unregister_data_set_observer? : (@AndroidDatabase.DataSetObserver?) -> Unit raise?, count? : () -> Int32 raise?, get_item? : (Int32) -> @JavaLang.Object? raise?, get_item_id? : (Int32) -> Int64 raise?, has_stable_ids? : () -> Bool raise?, get_view? : (Int32, @AndroidView.View?, @AndroidView.ViewGroup?) -> @AndroidView.View? raise?, get_item_view_type? : (Int32) -> Int32 raise?, view_type_count? : () -> Int32 raise?, is_empty? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn Adapter::is_empty(Self) -> Bool
 pub fn Adapter::not_equal(Self, Self) -> Bool
 pub fn Adapter::output(Self, &Logger) -> Unit
@@ -7465,6 +7468,7 @@ pub fn Advanceable::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Advanceable::fyi_will_be_advanced_by_host_k_thx(Self) -> Unit
 pub fn Advanceable::hash(Self) -> Int32
 pub fn Advanceable::hash_combine(Self, Hasher) -> Unit
+pub fn Advanceable::implement(advance? : () -> Unit raise?, fyi_will_be_advanced_by_host_k_thx? : () -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn Advanceable::not_equal(Self, Self) -> Bool
 pub fn Advanceable::output(Self, &Logger) -> Unit
 pub fn Advanceable::static_class_name() -> Bytes?
@@ -9410,6 +9414,7 @@ pub fn[T : @JavaLang.ToCharSequence] AutoCompleteTextView_Validator::fix_text(Se
 pub fn AutoCompleteTextView_Validator::from_jobject(@JniRuntime.JObject) -> Self
 pub fn AutoCompleteTextView_Validator::hash(Self) -> Int32
 pub fn AutoCompleteTextView_Validator::hash_combine(Self, Hasher) -> Unit
+pub fn AutoCompleteTextView_Validator::implement(is_valid? : (@JavaLang.CharSequence?) -> Bool raise?, fix_text? : (@JavaLang.CharSequence?) -> @JavaLang.CharSequence? raise?) -> Self raise @JniRuntime.JniError
 pub fn[T : @JavaLang.ToCharSequence] AutoCompleteTextView_Validator::is_valid(Self, T) -> Bool
 pub fn AutoCompleteTextView_Validator::not_equal(Self, Self) -> Bool
 pub fn AutoCompleteTextView_Validator::output(Self, &Logger) -> Unit
@@ -12393,6 +12398,7 @@ pub fn Checkable::equal(Self, Self) -> Bool
 pub fn Checkable::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Checkable::hash(Self) -> Int32
 pub fn Checkable::hash_combine(Self, Hasher) -> Unit
+pub fn Checkable::implement(set_checked? : (Bool) -> Unit raise?, is_checked? : () -> Bool raise?, toggle? : () -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn Checkable::is_checked(Self) -> Bool
 pub fn Checkable::not_equal(Self, Self) -> Bool
 pub fn Checkable::output(Self, &Logger) -> Unit
@@ -24324,6 +24330,7 @@ pub fn HeterogeneousExpandableList::get_group_type(Self, Int32) -> Int32
 pub fn HeterogeneousExpandableList::group_type_count(Self) -> Int32
 pub fn HeterogeneousExpandableList::hash(Self) -> Int32
 pub fn HeterogeneousExpandableList::hash_combine(Self, Hasher) -> Unit
+pub fn HeterogeneousExpandableList::implement(get_group_type? : (Int32) -> Int32 raise?, get_child_type? : (Int32, Int32) -> Int32 raise?, group_type_count? : () -> Int32 raise?, child_type_count? : () -> Int32 raise?) -> Self raise @JniRuntime.JniError
 pub fn HeterogeneousExpandableList::not_equal(Self, Self) -> Bool
 pub fn HeterogeneousExpandableList::output(Self, &Logger) -> Unit
 pub fn HeterogeneousExpandableList::static_class_name() -> Bytes?
@@ -28470,6 +28477,7 @@ pub fn[T1 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup] ListAdapter::get
 pub fn ListAdapter::has_stable_ids(Self) -> Bool
 pub fn ListAdapter::hash(Self) -> Int32
 pub fn ListAdapter::hash_combine(Self, Hasher) -> Unit
+pub fn ListAdapter::implement(are_all_items_enabled? : () -> Bool raise?, is_enabled? : (Int32) -> Bool raise?, register_data_set_observer? : (@AndroidDatabase.DataSetObserver?) -> Unit raise?, unregister_data_set_observer? : (@AndroidDatabase.DataSetObserver?) -> Unit raise?, count? : () -> Int32 raise?, get_item? : (Int32) -> @JavaLang.Object? raise?, get_item_id? : (Int32) -> Int64 raise?, has_stable_ids? : () -> Bool raise?, get_view? : (Int32, @AndroidView.View?, @AndroidView.ViewGroup?) -> @AndroidView.View? raise?, get_item_view_type? : (Int32) -> Int32 raise?, view_type_count? : () -> Int32 raise?, is_empty? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn ListAdapter::is_empty(Self) -> Bool
 pub fn ListAdapter::is_enabled(Self, Int32) -> Bool
 pub fn ListAdapter::not_equal(Self, Self) -> Bool
@@ -30513,6 +30521,7 @@ pub fn MediaController_MediaPlayerControl::equal(Self, Self) -> Bool
 pub fn MediaController_MediaPlayerControl::from_jobject(@JniRuntime.JObject) -> Self
 pub fn MediaController_MediaPlayerControl::hash(Self) -> Int32
 pub fn MediaController_MediaPlayerControl::hash_combine(Self, Hasher) -> Unit
+pub fn MediaController_MediaPlayerControl::implement(start? : () -> Unit raise?, pause? : () -> Unit raise?, duration? : () -> Int32 raise?, current_position? : () -> Int32 raise?, seek_to? : (Int32) -> Unit raise?, is_playing? : () -> Bool raise?, buffer_percentage? : () -> Int32 raise?, can_pause? : () -> Bool raise?, can_seek_backward? : () -> Bool raise?, can_seek_forward? : () -> Bool raise?, audio_session_id? : () -> Int32 raise?) -> Self raise @JniRuntime.JniError
 pub fn MediaController_MediaPlayerControl::is_playing(Self) -> Bool
 pub fn MediaController_MediaPlayerControl::not_equal(Self, Self) -> Bool
 pub fn MediaController_MediaPlayerControl::output(Self, &Logger) -> Unit
@@ -31609,6 +31618,7 @@ pub fn[T : @JavaLang.ToCharSequence] MultiAutoCompleteTextView_Tokenizer::find_t
 pub fn MultiAutoCompleteTextView_Tokenizer::from_jobject(@JniRuntime.JObject) -> Self
 pub fn MultiAutoCompleteTextView_Tokenizer::hash(Self) -> Int32
 pub fn MultiAutoCompleteTextView_Tokenizer::hash_combine(Self, Hasher) -> Unit
+pub fn MultiAutoCompleteTextView_Tokenizer::implement(find_token_start? : (@JavaLang.CharSequence?, Int32) -> Int32 raise?, find_token_end? : (@JavaLang.CharSequence?, Int32) -> Int32 raise?, terminate_token? : (@JavaLang.CharSequence?) -> @JavaLang.CharSequence? raise?) -> Self raise @JniRuntime.JniError
 pub fn MultiAutoCompleteTextView_Tokenizer::not_equal(Self, Self) -> Bool
 pub fn MultiAutoCompleteTextView_Tokenizer::output(Self, &Logger) -> Unit
 pub fn MultiAutoCompleteTextView_Tokenizer::static_class_name() -> Bytes?
@@ -38339,6 +38349,7 @@ pub fn RemoteViewsService_RemoteViewsFactory::get_view_at(Self, Int32) -> Remote
 pub fn RemoteViewsService_RemoteViewsFactory::has_stable_ids(Self) -> Bool
 pub fn RemoteViewsService_RemoteViewsFactory::hash(Self) -> Int32
 pub fn RemoteViewsService_RemoteViewsFactory::hash_combine(Self, Hasher) -> Unit
+pub fn RemoteViewsService_RemoteViewsFactory::implement(on_create? : () -> Unit raise?, on_data_set_changed? : () -> Unit raise?, on_destroy? : () -> Unit raise?, count? : () -> Int32 raise?, get_view_at? : (Int32) -> RemoteViews? raise?, loading_view? : () -> RemoteViews? raise?, view_type_count? : () -> Int32 raise?, get_item_id? : (Int32) -> Int64 raise?, has_stable_ids? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn RemoteViewsService_RemoteViewsFactory::loading_view(Self) -> RemoteViews?
 pub fn RemoteViewsService_RemoteViewsFactory::not_equal(Self, Self) -> Bool
 pub fn RemoteViewsService_RemoteViewsFactory::on_create(Self) -> Unit
@@ -40571,6 +40582,7 @@ pub fn SearchView_OnQueryTextListener::equal(Self, Self) -> Bool
 pub fn SearchView_OnQueryTextListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn SearchView_OnQueryTextListener::hash(Self) -> Int32
 pub fn SearchView_OnQueryTextListener::hash_combine(Self, Hasher) -> Unit
+pub fn SearchView_OnQueryTextListener::implement(on_query_text_submit? : (String?) -> Bool raise?, on_query_text_change? : (String?) -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn SearchView_OnQueryTextListener::not_equal(Self, Self) -> Bool
 pub fn SearchView_OnQueryTextListener::on_query_text_change(Self, String) -> Bool
 pub fn SearchView_OnQueryTextListener::on_query_text_submit(Self, String) -> Bool
@@ -40596,6 +40608,7 @@ pub fn SearchView_OnSuggestionListener::equal(Self, Self) -> Bool
 pub fn SearchView_OnSuggestionListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn SearchView_OnSuggestionListener::hash(Self) -> Int32
 pub fn SearchView_OnSuggestionListener::hash_combine(Self, Hasher) -> Unit
+pub fn SearchView_OnSuggestionListener::implement(on_suggestion_select? : (Int32) -> Bool raise?, on_suggestion_click? : (Int32) -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn SearchView_OnSuggestionListener::not_equal(Self, Self) -> Bool
 pub fn SearchView_OnSuggestionListener::on_suggestion_click(Self, Int32) -> Bool
 pub fn SearchView_OnSuggestionListener::on_suggestion_select(Self, Int32) -> Bool
@@ -41430,6 +41443,7 @@ pub fn SeekBar_OnSeekBarChangeListener::equal(Self, Self) -> Bool
 pub fn SeekBar_OnSeekBarChangeListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn SeekBar_OnSeekBarChangeListener::hash(Self) -> Int32
 pub fn SeekBar_OnSeekBarChangeListener::hash_combine(Self, Hasher) -> Unit
+pub fn SeekBar_OnSeekBarChangeListener::implement(on_progress_changed? : (SeekBar?, Int32, Bool) -> Unit raise?, on_start_tracking_touch? : (SeekBar?) -> Unit raise?, on_stop_tracking_touch? : (SeekBar?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn SeekBar_OnSeekBarChangeListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsSeekBar] SeekBar_OnSeekBarChangeListener::on_progress_changed(Self, T, Int32, Bool) -> Unit
 pub fn[T : IsSeekBar] SeekBar_OnSeekBarChangeListener::on_start_tracking_touch(Self, T) -> Unit
@@ -42789,6 +42803,7 @@ pub fn SlidingDrawer_OnDrawerScrollListener::equal(Self, Self) -> Bool
 pub fn SlidingDrawer_OnDrawerScrollListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn SlidingDrawer_OnDrawerScrollListener::hash(Self) -> Int32
 pub fn SlidingDrawer_OnDrawerScrollListener::hash_combine(Self, Hasher) -> Unit
+pub fn SlidingDrawer_OnDrawerScrollListener::implement(on_scroll_started? : () -> Unit raise?, on_scroll_ended? : () -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn SlidingDrawer_OnDrawerScrollListener::not_equal(Self, Self) -> Bool
 pub fn SlidingDrawer_OnDrawerScrollListener::on_scroll_ended(Self) -> Unit
 pub fn SlidingDrawer_OnDrawerScrollListener::on_scroll_started(Self) -> Unit
@@ -44393,6 +44408,7 @@ pub fn[T1 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup] SpinnerAdapter::
 pub fn SpinnerAdapter::has_stable_ids(Self) -> Bool
 pub fn SpinnerAdapter::hash(Self) -> Int32
 pub fn SpinnerAdapter::hash_combine(Self, Hasher) -> Unit
+pub fn SpinnerAdapter::implement(get_drop_down_view? : (Int32, @AndroidView.View?, @AndroidView.ViewGroup?) -> @AndroidView.View? raise?, register_data_set_observer? : (@AndroidDatabase.DataSetObserver?) -> Unit raise?, unregister_data_set_observer? : (@AndroidDatabase.DataSetObserver?) -> Unit raise?, count? : () -> Int32 raise?, get_item? : (Int32) -> @JavaLang.Object? raise?, get_item_id? : (Int32) -> Int64 raise?, has_stable_ids? : () -> Bool raise?, get_view? : (Int32, @AndroidView.View?, @AndroidView.ViewGroup?) -> @AndroidView.View? raise?, get_item_view_type? : (Int32) -> Int32 raise?, view_type_count? : () -> Int32 raise?, is_empty? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn SpinnerAdapter::is_empty(Self) -> Bool
 pub fn SpinnerAdapter::not_equal(Self, Self) -> Bool
 pub fn SpinnerAdapter::output(Self, &Logger) -> Unit
@@ -52883,6 +52899,7 @@ pub fn[T1 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup] ThemedSpinnerAda
 pub fn ThemedSpinnerAdapter::has_stable_ids(Self) -> Bool
 pub fn ThemedSpinnerAdapter::hash(Self) -> Int32
 pub fn ThemedSpinnerAdapter::hash_combine(Self, Hasher) -> Unit
+pub fn ThemedSpinnerAdapter::implement(set_drop_down_view_theme? : (@AndroidContentRes.Resources_Theme?) -> Unit raise?, drop_down_view_theme? : () -> @AndroidContentRes.Resources_Theme? raise?, get_drop_down_view? : (Int32, @AndroidView.View?, @AndroidView.ViewGroup?) -> @AndroidView.View? raise?, register_data_set_observer? : (@AndroidDatabase.DataSetObserver?) -> Unit raise?, unregister_data_set_observer? : (@AndroidDatabase.DataSetObserver?) -> Unit raise?, count? : () -> Int32 raise?, get_item? : (Int32) -> @JavaLang.Object? raise?, get_item_id? : (Int32) -> Int64 raise?, has_stable_ids? : () -> Bool raise?, get_view? : (Int32, @AndroidView.View?, @AndroidView.ViewGroup?) -> @AndroidView.View? raise?, get_item_view_type? : (Int32) -> Int32 raise?, view_type_count? : () -> Int32 raise?, is_empty? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn ThemedSpinnerAdapter::is_empty(Self) -> Bool
 pub fn ThemedSpinnerAdapter::not_equal(Self, Self) -> Bool
 pub fn ThemedSpinnerAdapter::output(Self, &Logger) -> Unit
@@ -59949,6 +59966,7 @@ pub fn[T1 : @AndroidView.IsView, T2 : @AndroidView.IsViewGroup] WrapperListAdapt
 pub fn WrapperListAdapter::has_stable_ids(Self) -> Bool
 pub fn WrapperListAdapter::hash(Self) -> Int32
 pub fn WrapperListAdapter::hash_combine(Self, Hasher) -> Unit
+pub fn WrapperListAdapter::implement(wrapped_adapter? : () -> ListAdapter? raise?, are_all_items_enabled? : () -> Bool raise?, is_enabled? : (Int32) -> Bool raise?, register_data_set_observer? : (@AndroidDatabase.DataSetObserver?) -> Unit raise?, unregister_data_set_observer? : (@AndroidDatabase.DataSetObserver?) -> Unit raise?, count? : () -> Int32 raise?, get_item? : (Int32) -> @JavaLang.Object? raise?, get_item_id? : (Int32) -> Int64 raise?, has_stable_ids? : () -> Bool raise?, get_view? : (Int32, @AndroidView.View?, @AndroidView.ViewGroup?) -> @AndroidView.View? raise?, get_item_view_type? : (Int32) -> Int32 raise?, view_type_count? : () -> Int32 raise?, is_empty? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn WrapperListAdapter::is_empty(Self) -> Bool
 pub fn WrapperListAdapter::is_enabled(Self, Int32) -> Bool
 pub fn WrapperListAdapter::not_equal(Self, Self) -> Bool
@@ -60765,6 +60783,7 @@ pub fn ZoomButtonsController_OnZoomListener::equal(Self, Self) -> Bool
 pub fn ZoomButtonsController_OnZoomListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ZoomButtonsController_OnZoomListener::hash(Self) -> Int32
 pub fn ZoomButtonsController_OnZoomListener::hash_combine(Self, Hasher) -> Unit
+pub fn ZoomButtonsController_OnZoomListener::implement(on_visibility_changed? : (Bool) -> Unit raise?, on_zoom? : (Bool) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ZoomButtonsController_OnZoomListener::not_equal(Self, Self) -> Bool
 pub fn ZoomButtonsController_OnZoomListener::on_visibility_changed(Self, Bool) -> Unit
 pub fn ZoomButtonsController_OnZoomListener::on_zoom(Self, Bool) -> Unit

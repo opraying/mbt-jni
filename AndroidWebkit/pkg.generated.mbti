@@ -676,6 +676,7 @@ pub fn[T : @AndroidContent.IsContext] PluginStub::get_embedded_view(Self, Int32,
 pub fn[T : @AndroidContent.IsContext] PluginStub::get_full_screen_view(Self, Int32, T) -> @AndroidView.View?
 pub fn PluginStub::hash(Self) -> Int32
 pub fn PluginStub::hash_combine(Self, Hasher) -> Unit
+pub fn PluginStub::implement(get_embedded_view? : (Int32, @AndroidContent.Context?) -> @AndroidView.View? raise?, get_full_screen_view? : (Int32, @AndroidContent.Context?) -> @AndroidView.View? raise?) -> Self raise @JniRuntime.JniError
 pub fn PluginStub::not_equal(Self, Self) -> Bool
 pub fn PluginStub::output(Self, &Logger) -> Unit
 pub fn PluginStub::static_class_name() -> Bytes?

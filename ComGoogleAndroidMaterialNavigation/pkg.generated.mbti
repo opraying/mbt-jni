@@ -1886,6 +1886,7 @@ pub fn NavigationBarMenuItemView::equal(Self, Self) -> Bool
 pub fn NavigationBarMenuItemView::from_jobject(@JniRuntime.JObject) -> Self
 pub fn NavigationBarMenuItemView::hash(Self) -> Int32
 pub fn NavigationBarMenuItemView::hash_combine(Self, Hasher) -> Unit
+pub fn NavigationBarMenuItemView::implement(set_expanded? : (Bool) -> Unit raise?, is_expanded? : () -> Bool raise?, set_only_show_when_expanded? : (Bool) -> Unit raise?, is_only_visible_when_expanded? : () -> Bool raise?, initialize? : (@AndroidxAppcompatViewMenu.MenuItemImpl?, Int32) -> Unit raise?, item_data? : () -> @AndroidxAppcompatViewMenu.MenuItemImpl? raise?, set_title? : (@JavaLang.CharSequence?) -> Unit raise?, set_enabled? : (Bool) -> Unit raise?, set_checkable? : (Bool) -> Unit raise?, set_checked? : (Bool) -> Unit raise?, set_shortcut? : (Bool, UInt16) -> Unit raise?, set_icon? : (@AndroidGraphicsDrawable.Drawable?) -> Unit raise?, prefers_condensed_title? : () -> Bool raise?, shows_icon? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn NavigationBarMenuItemView::is_expanded(Self) -> Bool
 pub fn NavigationBarMenuItemView::is_only_visible_when_expanded(Self) -> Bool
 pub fn NavigationBarMenuItemView::not_equal(Self, Self) -> Bool

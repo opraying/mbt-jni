@@ -859,6 +859,7 @@ pub fn GetChars::from_jobject(@JniRuntime.JObject) -> Self
 pub fn GetChars::get_chars(Self, Int32, Int32, @JniRuntime.JCharArray, Int32) -> Unit
 pub fn GetChars::hash(Self) -> Int32
 pub fn GetChars::hash_combine(Self, Hasher) -> Unit
+pub fn GetChars::implement(get_chars? : (Int32, Int32, @JniRuntime.JCharArray?, Int32) -> Unit raise?, length? : () -> Int32 raise?, char_at? : (Int32) -> UInt16 raise?, sub_sequence~ : (Int32, Int32) -> @JavaLang.CharSequence raise?) -> Self raise @JniRuntime.JniError
 pub fn GetChars::is_empty(Self) -> Bool raise @JniRuntime.JniError
 pub fn GetChars::length(Self) -> Int32
 pub fn GetChars::not_equal(Self, Self) -> Bool
@@ -1635,6 +1636,7 @@ pub fn ParcelableSpan::equal(Self, Self) -> Bool
 pub fn ParcelableSpan::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ParcelableSpan::hash(Self) -> Int32
 pub fn ParcelableSpan::hash_combine(Self, Hasher) -> Unit
+pub fn ParcelableSpan::implement(span_type_id? : () -> Int32 raise?, describe_contents? : () -> Int32 raise?, write_to_parcel? : (@AndroidOs.Parcel, Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ParcelableSpan::not_equal(Self, Self) -> Bool
 pub fn ParcelableSpan::output(Self, &Logger) -> Unit
 pub fn ParcelableSpan::span_type_id(Self) -> Int32
@@ -1928,6 +1930,7 @@ pub fn SpanWatcher::equal(Self, Self) -> Bool
 pub fn SpanWatcher::from_jobject(@JniRuntime.JObject) -> Self
 pub fn SpanWatcher::hash(Self) -> Int32
 pub fn SpanWatcher::hash_combine(Self, Hasher) -> Unit
+pub fn SpanWatcher::implement(on_span_added? : (Spannable?, @JavaLang.Object?, Int32, Int32) -> Unit raise?, on_span_removed? : (Spannable?, @JavaLang.Object?, Int32, Int32) -> Unit raise?, on_span_changed? : (Spannable?, @JavaLang.Object?, Int32, Int32, Int32, Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn SpanWatcher::not_equal(Self, Self) -> Bool
 pub fn[T0 : IsSpannable, T1 : @JavaLang.IsObject] SpanWatcher::on_span_added(Self, T0, T1, Int32, Int32) -> Unit
 pub fn[T0 : IsSpannable, T1 : @JavaLang.IsObject] SpanWatcher::on_span_changed(Self, T0, T1, Int32, Int32, Int32, Int32) -> Unit
@@ -2372,6 +2375,7 @@ pub fn TextDirectionHeuristic::equal(Self, Self) -> Bool
 pub fn TextDirectionHeuristic::from_jobject(@JniRuntime.JObject) -> Self
 pub fn TextDirectionHeuristic::hash(Self) -> Int32
 pub fn TextDirectionHeuristic::hash_combine(Self, Hasher) -> Unit
+pub fn TextDirectionHeuristic::implement(is_rtl_array_char_int_int? : (@JniRuntime.JCharArray?, Int32, Int32) -> Bool raise?, is_rtl? : (@JavaLang.CharSequence?, Int32, Int32) -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn[T : @JavaLang.ToCharSequence] TextDirectionHeuristic::is_rtl(Self, T, Int32, Int32) -> Bool
 pub fn TextDirectionHeuristic::is_rtl_array_char_int_int(Self, @JniRuntime.JCharArray, Int32, Int32) -> Bool
 pub fn TextDirectionHeuristic::not_equal(Self, Self) -> Bool
@@ -2859,6 +2863,7 @@ pub fn TextWatcher::from_jobject(@JniRuntime.JObject) -> Self
 pub fn TextWatcher::hash(Self) -> Int32
 pub fn TextWatcher::hash_combine(Self, Hasher) -> Unit
 pub fn TextWatcher::impl_class_name() -> String
+pub fn TextWatcher::implement(before_text_changed? : (@JavaLang.CharSequence?, Int32, Int32, Int32) -> Unit raise?, on_text_changed? : (@JavaLang.CharSequence?, Int32, Int32, Int32) -> Unit raise?, after_text_changed? : (Editable?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn TextWatcher::not_equal(Self, Self) -> Bool
 pub fn[T : @JavaLang.ToCharSequence] TextWatcher::on_text_changed(Self, T, Int32, Int32, Int32) -> Unit
 pub fn TextWatcher::output(Self, &Logger) -> Unit

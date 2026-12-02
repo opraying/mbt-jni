@@ -418,6 +418,7 @@ pub fn Animation_AnimationListener::equal(Self, Self) -> Bool
 pub fn Animation_AnimationListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Animation_AnimationListener::hash(Self) -> Int32
 pub fn Animation_AnimationListener::hash_combine(Self, Hasher) -> Unit
+pub fn Animation_AnimationListener::implement(on_animation_start? : (Animation?) -> Unit raise?, on_animation_end? : (Animation?) -> Unit raise?, on_animation_repeat? : (Animation?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn Animation_AnimationListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsAnimation] Animation_AnimationListener::on_animation_end(Self, T) -> Unit
 pub fn[T : IsAnimation] Animation_AnimationListener::on_animation_repeat(Self, T) -> Unit

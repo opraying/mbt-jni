@@ -2368,6 +2368,7 @@ pub fn FragmentManager_BackStackEntry::from_jobject(@JniRuntime.JObject) -> Self
 pub fn FragmentManager_BackStackEntry::hash(Self) -> Int32
 pub fn FragmentManager_BackStackEntry::hash_combine(Self, Hasher) -> Unit
 pub fn FragmentManager_BackStackEntry::id(Self) -> Int32
+pub fn FragmentManager_BackStackEntry::implement(id? : () -> Int32 raise?, name? : () -> String? raise?, bread_crumb_title_res? : () -> Int32 raise?, bread_crumb_short_title_res? : () -> Int32 raise?, bread_crumb_title? : () -> @JavaLang.CharSequence? raise?, bread_crumb_short_title? : () -> @JavaLang.CharSequence? raise?) -> Self raise @JniRuntime.JniError
 pub fn FragmentManager_BackStackEntry::name(Self) -> String?
 pub fn FragmentManager_BackStackEntry::not_equal(Self, Self) -> Bool
 pub fn FragmentManager_BackStackEntry::output(Self, &Logger) -> Unit
@@ -2548,6 +2549,7 @@ pub fn FragmentResultOwner::equal(Self, Self) -> Bool
 pub fn FragmentResultOwner::from_jobject(@JniRuntime.JObject) -> Self
 pub fn FragmentResultOwner::hash(Self) -> Int32
 pub fn FragmentResultOwner::hash_combine(Self, Hasher) -> Unit
+pub fn FragmentResultOwner::implement(set_fragment_result? : (String, @AndroidOs.Bundle) -> Unit raise?, clear_fragment_result? : (String) -> Unit raise?, set_fragment_result_listener? : (String, @AndroidxLifecycle.LifecycleOwner, FragmentResultListener) -> Unit raise?, clear_fragment_result_listener? : (String) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn FragmentResultOwner::not_equal(Self, Self) -> Bool
 pub fn FragmentResultOwner::output(Self, &Logger) -> Unit
 pub fn[T : @AndroidOs.IsBundle] FragmentResultOwner::set_fragment_result(Self, String, T) -> Unit

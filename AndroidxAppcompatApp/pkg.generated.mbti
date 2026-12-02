@@ -252,6 +252,7 @@ pub fn ActionBarDrawerToggle_Delegate::equal(Self, Self) -> Bool
 pub fn ActionBarDrawerToggle_Delegate::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ActionBarDrawerToggle_Delegate::hash(Self) -> Int32
 pub fn ActionBarDrawerToggle_Delegate::hash_combine(Self, Hasher) -> Unit
+pub fn ActionBarDrawerToggle_Delegate::implement(set_action_bar_up_indicator? : (@AndroidGraphicsDrawable.Drawable?, Int32) -> Unit raise?, set_action_bar_description? : (Int32) -> Unit raise?, theme_up_indicator? : () -> @AndroidGraphicsDrawable.Drawable? raise?, action_bar_themed_context? : () -> @AndroidContent.Context? raise?, is_navigation_visible? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn ActionBarDrawerToggle_Delegate::is_navigation_visible(Self) -> Bool
 pub fn ActionBarDrawerToggle_Delegate::not_equal(Self, Self) -> Bool
 pub fn ActionBarDrawerToggle_Delegate::output(Self, &Logger) -> Unit
@@ -492,6 +493,7 @@ pub fn ActionBar_TabListener::equal(Self, Self) -> Bool
 pub fn ActionBar_TabListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ActionBar_TabListener::hash(Self) -> Int32
 pub fn ActionBar_TabListener::hash_combine(Self, Hasher) -> Unit
+pub fn ActionBar_TabListener::implement(on_tab_selected? : (ActionBar_Tab?, @AndroidxFragmentApp.FragmentTransaction?) -> Unit raise?, on_tab_unselected? : (ActionBar_Tab?, @AndroidxFragmentApp.FragmentTransaction?) -> Unit raise?, on_tab_reselected? : (ActionBar_Tab?, @AndroidxFragmentApp.FragmentTransaction?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ActionBar_TabListener::not_equal(Self, Self) -> Bool
 pub fn[T0 : IsActionBar_Tab, T1 : @AndroidxFragmentApp.IsFragmentTransaction] ActionBar_TabListener::on_tab_reselected(Self, T0, T1) -> Unit
 pub fn[T0 : IsActionBar_Tab, T1 : @AndroidxFragmentApp.IsFragmentTransaction] ActionBar_TabListener::on_tab_selected(Self, T0, T1) -> Unit
@@ -2471,6 +2473,7 @@ pub fn AppCompatCallback::equal(Self, Self) -> Bool
 pub fn AppCompatCallback::from_jobject(@JniRuntime.JObject) -> Self
 pub fn AppCompatCallback::hash(Self) -> Int32
 pub fn AppCompatCallback::hash_combine(Self, Hasher) -> Unit
+pub fn AppCompatCallback::implement(on_support_action_mode_started? : (@AndroidxAppcompatView.ActionMode?) -> Unit raise?, on_support_action_mode_finished? : (@AndroidxAppcompatView.ActionMode?) -> Unit raise?, on_window_starting_support_action_mode? : (@AndroidxAppcompatView.ActionMode_Callback?) -> @AndroidxAppcompatView.ActionMode? raise?) -> Self raise @JniRuntime.JniError
 pub fn AppCompatCallback::not_equal(Self, Self) -> Bool
 pub fn[T : @AndroidxAppcompatView.IsActionMode] AppCompatCallback::on_support_action_mode_finished(Self, T) -> Unit
 pub fn[T : @AndroidxAppcompatView.IsActionMode] AppCompatCallback::on_support_action_mode_started(Self, T) -> Unit

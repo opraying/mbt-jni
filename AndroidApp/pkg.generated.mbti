@@ -1428,6 +1428,7 @@ pub fn ActionBar_TabListener::equal(Self, Self) -> Bool
 pub fn ActionBar_TabListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ActionBar_TabListener::hash(Self) -> Int32
 pub fn ActionBar_TabListener::hash_combine(Self, Hasher) -> Unit
+pub fn ActionBar_TabListener::implement(on_tab_selected? : (ActionBar_Tab?, FragmentTransaction?) -> Unit raise?, on_tab_unselected? : (ActionBar_Tab?, FragmentTransaction?) -> Unit raise?, on_tab_reselected? : (ActionBar_Tab?, FragmentTransaction?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ActionBar_TabListener::not_equal(Self, Self) -> Bool
 pub fn[T0 : IsActionBar_Tab, T1 : IsFragmentTransaction] ActionBar_TabListener::on_tab_reselected(Self, T0, T1) -> Unit
 pub fn[T0 : IsActionBar_Tab, T1 : IsFragmentTransaction] ActionBar_TabListener::on_tab_selected(Self, T0, T1) -> Unit
@@ -1578,6 +1579,7 @@ pub fn[T : @JniRuntime.JavaObject] Activity::get_system_service_class(Self, @Jav
 pub fn[T : @JavaLang.IsClass] Activity::get_system_service_name(Self, T) -> String?
 pub fn Activity::get_text(Self, Int32) -> @JavaLang.CharSequence
 pub fn[T : @AndroidNet.IsUri] Activity::grant_uri_permission(Self, String, T, Int32) -> Unit
+pub fn Activity::has_permission(Self, String) -> Bool
 pub fn Activity::has_window_focus(Self) -> Bool
 pub fn Activity::hash(Self) -> Int32
 pub fn Activity::hash_combine(Self, Hasher) -> Unit
@@ -1778,7 +1780,9 @@ pub fn Activity::report_fully_drawn(Self) -> Unit
 pub fn[T : @AndroidView.IsDragEvent] Activity::request_drag_and_drop_permissions(Self, T) -> @AndroidView.DragAndDropPermissions?
 pub fn[T : @AndroidOs.IsOutcomeReceiver] Activity::request_fullscreen_mode(Self, Int32, T?) -> Unit raise @JniRuntime.JniError
 pub fn Activity::request_fullscreen_mode_available() -> Bool
+pub async fn Activity::request_permission_async(Self, String) -> Bool
 pub fn Activity::request_permissions(Self, @JniRuntime.JObjectArray[@JavaLang.JString], Int32) -> Unit
+pub async fn Activity::request_permissions_async(Self, ArrayView[String]) -> Map[String, Bool]
 pub fn Activity::request_permissions_int(Self, @JniRuntime.JObjectArray[@JavaLang.JString], Int32, Int32) -> Unit raise @JniRuntime.JniError
 pub fn Activity::request_permissions_int_available() -> Bool
 pub fn Activity::request_show_keyboard_shortcuts(Self) -> Unit
@@ -1886,6 +1890,7 @@ pub fn[T : @AndroidOs.IsBundle] Activity::start_activities_bundle(Self, @JniRunt
 pub fn[T : @AndroidContent.IsIntent] Activity::start_activity(Self, T) -> Unit
 pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] Activity::start_activity_bundle(Self, T0, T1?) -> Unit
 pub fn[T : @AndroidContent.IsIntent] Activity::start_activity_for_result(Self, T, Int32) -> Unit
+pub async fn[T : @AndroidContent.IsIntent] Activity::start_activity_for_result_async(Self, T) -> (Int32, @AndroidContent.Intent?)
 pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] Activity::start_activity_for_result_bundle(Self, T0, Int32, T2?) -> Unit
 pub fn[T0 : IsActivity, T1 : @AndroidContent.IsIntent] Activity::start_activity_from_child(Self, T0, T1, Int32) -> Unit
 pub fn[T0 : IsActivity, T1 : @AndroidContent.IsIntent, T3 : @AndroidOs.IsBundle] Activity::start_activity_from_child_bundle(Self, T0, T1, Int32, T3?) -> Unit
@@ -4503,6 +4508,7 @@ pub fn Application_ActivityLifecycleCallbacks::equal(Self, Self) -> Bool
 pub fn Application_ActivityLifecycleCallbacks::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Application_ActivityLifecycleCallbacks::hash(Self) -> Int32
 pub fn Application_ActivityLifecycleCallbacks::hash_combine(Self, Hasher) -> Unit
+pub fn Application_ActivityLifecycleCallbacks::implement(on_activity_created? : (Activity, @AndroidOs.Bundle?) -> Unit raise?, on_activity_started? : (Activity) -> Unit raise?, on_activity_resumed? : (Activity) -> Unit raise?, on_activity_paused? : (Activity) -> Unit raise?, on_activity_stopped? : (Activity) -> Unit raise?, on_activity_save_instance_state? : (Activity, @AndroidOs.Bundle) -> Unit raise?, on_activity_destroyed? : (Activity) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn Application_ActivityLifecycleCallbacks::not_equal(Self, Self) -> Bool
 pub fn[T0 : IsActivity, T1 : @AndroidOs.IsBundle] Application_ActivityLifecycleCallbacks::on_activity_created(Self, T0, T1?) -> Unit
 pub fn[T : IsActivity] Application_ActivityLifecycleCallbacks::on_activity_destroyed(Self, T) -> Unit
@@ -7370,6 +7376,7 @@ pub fn FragmentManager_BackStackEntry::from_jobject(@JniRuntime.JObject) -> Self
 pub fn FragmentManager_BackStackEntry::hash(Self) -> Int32
 pub fn FragmentManager_BackStackEntry::hash_combine(Self, Hasher) -> Unit
 pub fn FragmentManager_BackStackEntry::id(Self) -> Int32
+pub fn FragmentManager_BackStackEntry::implement(id? : () -> Int32 raise?, name? : () -> String? raise?, bread_crumb_title_res? : () -> Int32 raise?, bread_crumb_short_title_res? : () -> Int32 raise?, bread_crumb_title? : () -> @JavaLang.CharSequence? raise?, bread_crumb_short_title? : () -> @JavaLang.CharSequence? raise?) -> Self raise @JniRuntime.JniError
 pub fn FragmentManager_BackStackEntry::name(Self) -> String?
 pub fn FragmentManager_BackStackEntry::not_equal(Self, Self) -> Bool
 pub fn FragmentManager_BackStackEntry::output(Self, &Logger) -> Unit

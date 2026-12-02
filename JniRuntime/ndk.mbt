@@ -177,6 +177,15 @@ extern "C" fn jni_ndk_sensor_open(
 ) -> SensorStreamHandle = "jni_ndk_sensor_open"
 
 ///|
+#borrow(box)
+extern "C" fn jni_ndk_sensor_open_cb(
+  sensor_type : Int32,
+  sampling_period_us : Int32,
+  invoke : FuncRef[(LooperFdBox, Int32, Int32) -> Int32],
+  box : LooperFdBox,
+) -> SensorStreamHandle = "jni_ndk_sensor_open_cb"
+
+///|
 #borrow(handle, out_meta, out_ts, out_vals)
 extern "C" fn jni_ndk_sensor_poll(
   handle : SensorStreamHandle,
@@ -981,6 +990,88 @@ pub fn SensorStream::close(self : SensorStream) -> Unit {
 /// True once `close()` has run or the stream is inactive.
 pub fn SensorStream::is_closed(self : SensorStream) -> Bool {
   jni_ndk_sensor_is_closed(self.raw) != 0
+}
+
+///|
+/// Subscribe to event-driven `ASensorEventQueue` batches on the current thread's
+/// `ALooper` (`ALOOPER_POLL_CALLBACK`), sleeping at 0% CPU between kernel sensor
+/// wakeups. `on_events` receives each drained non-empty batch and returns `true`
+/// to stay subscribed or `false` to stop.
+///
+/// Raises `JniError::unavailable()` on non-Android hosts or `Missing` when the
+/// requested sensor is absent.
+pub fn SensorStream::subscribe(
+  sensor_type : Int32,
+  on_events : (Array[SensorEventSample]) -> Bool,
+  sampling_period_us~ : Int32 = 20000,
+) -> Subscription raise JniError {
+  require_ndk()
+  let stream_slot : @ref.Ref[SensorStream?] = @ref.Ref(None)
+  let box : LooperFdBox = {
+    handler: fn(_fd, _ev) {
+      match stream_slot.val {
+        Some(stream) => {
+          let batch = stream.poll_events(max_events=32)
+          if batch.length() == 0 {
+            true
+          } else {
+            on_events(batch)
+          }
+        }
+        None => false
+      }
+    },
+  }
+  let raw = jni_ndk_sensor_open_cb(
+    sensor_type,
+    sampling_period_us,
+    fn(b, fd, ev) { if (b.handler)(fd, ev) { 1 } else { 0 } },
+    box,
+  )
+  if jni_ndk_sensor_is_closed(raw) != 0 {
+    raise Missing
+  }
+  let stream : SensorStream = { raw, }
+  stream_slot.val = Some(stream)
+  Subscription::with_active(
+    fn() {
+      stream.close()
+      stream_slot.val = None
+    },
+    fn() { !stream.is_closed() },
+  )
+}
+
+///|
+/// Bridge an event-driven NDK `ASensorEventQueue` into a bounded
+/// `AsyncQueue[SensorEventSample]` (`discard_oldest` backpressure so stale
+/// readings drop without stalling the `ALooper` thread). Cancelling the
+/// returned `Subscription` disables the sensor and closes the queue.
+pub fn SensorStream::to_queue(
+  sensor_type : Int32,
+  sampling_period_us~ : Int32 = 20000,
+  capacity~ : Int32 = 64,
+) -> (AsyncQueue[SensorEventSample], Subscription) raise JniError {
+  let cap = if capacity > 0 { capacity } else { 64 }
+  let q : AsyncQueue[SensorEventSample] = AsyncQueue::discard_oldest(cap)
+  let sub = SensorStream::subscribe(
+    sensor_type,
+    fn(batch) {
+      for sample in batch {
+        ignore(q.try_put(sample) catch { _ => false })
+      }
+      true
+    },
+    sampling_period_us~,
+  )
+  let combined = Subscription::with_active(
+    fn() {
+      sub.cancel()
+      q.close()
+    },
+    fn() { sub.is_active() },
+  )
+  (q, combined)
 }
 
 ///|

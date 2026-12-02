@@ -2151,6 +2151,7 @@ pub fn ActionMode_Callback::equal(Self, Self) -> Bool
 pub fn ActionMode_Callback::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ActionMode_Callback::hash(Self) -> Int32
 pub fn ActionMode_Callback::hash_combine(Self, Hasher) -> Unit
+pub fn ActionMode_Callback::implement(on_create_action_mode? : (ActionMode?, Menu?) -> Bool raise?, on_prepare_action_mode? : (ActionMode?, Menu?) -> Bool raise?, on_action_item_clicked? : (ActionMode?, MenuItem?) -> Bool raise?, on_destroy_action_mode? : (ActionMode?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ActionMode_Callback::not_equal(Self, Self) -> Bool
 pub fn[T0 : IsActionMode, T1 : IsMenuItem] ActionMode_Callback::on_action_item_clicked(Self, T0, T1) -> Bool
 pub fn[T0 : IsActionMode, T1 : IsMenu] ActionMode_Callback::on_create_action_mode(Self, T0, T1) -> Bool
@@ -2275,6 +2276,7 @@ pub fn AttachedSurfaceControl::equal(Self, Self) -> Bool
 pub fn AttachedSurfaceControl::from_jobject(@JniRuntime.JObject) -> Self
 pub fn AttachedSurfaceControl::hash(Self) -> Int32
 pub fn AttachedSurfaceControl::hash_combine(Self, Hasher) -> Unit
+pub fn AttachedSurfaceControl::implement(build_reparent_transaction? : (SurfaceControl) -> SurfaceControl_Transaction? raise?, apply_transaction_on_draw? : (SurfaceControl_Transaction) -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn AttachedSurfaceControl::input_transfer_token(Self) -> @AndroidWindow.InputTransferToken raise @JniRuntime.JniError
 pub fn AttachedSurfaceControl::input_transfer_token_available() -> Bool
 pub fn AttachedSurfaceControl::not_equal(Self, Self) -> Bool
@@ -2472,6 +2474,7 @@ pub fn CollapsibleActionView::equal(Self, Self) -> Bool
 pub fn CollapsibleActionView::from_jobject(@JniRuntime.JObject) -> Self
 pub fn CollapsibleActionView::hash(Self) -> Int32
 pub fn CollapsibleActionView::hash_combine(Self, Hasher) -> Unit
+pub fn CollapsibleActionView::implement(on_action_view_expanded? : () -> Unit raise?, on_action_view_collapsed? : () -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn CollapsibleActionView::not_equal(Self, Self) -> Bool
 pub fn CollapsibleActionView::on_action_view_collapsed(Self) -> Unit
 pub fn CollapsibleActionView::on_action_view_expanded(Self) -> Unit
@@ -3332,6 +3335,7 @@ pub fn GestureDetector_OnDoubleTapListener::equal(Self, Self) -> Bool
 pub fn GestureDetector_OnDoubleTapListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn GestureDetector_OnDoubleTapListener::hash(Self) -> Int32
 pub fn GestureDetector_OnDoubleTapListener::hash_combine(Self, Hasher) -> Unit
+pub fn GestureDetector_OnDoubleTapListener::implement(on_single_tap_confirmed? : (MotionEvent) -> Bool raise?, on_double_tap? : (MotionEvent) -> Bool raise?, on_double_tap_event? : (MotionEvent) -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn GestureDetector_OnDoubleTapListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsMotionEvent] GestureDetector_OnDoubleTapListener::on_double_tap(Self, T) -> Bool
 pub fn[T : IsMotionEvent] GestureDetector_OnDoubleTapListener::on_double_tap_event(Self, T) -> Bool
@@ -3358,6 +3362,7 @@ pub fn GestureDetector_OnGestureListener::equal(Self, Self) -> Bool
 pub fn GestureDetector_OnGestureListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn GestureDetector_OnGestureListener::hash(Self) -> Int32
 pub fn GestureDetector_OnGestureListener::hash_combine(Self, Hasher) -> Unit
+pub fn GestureDetector_OnGestureListener::implement(on_down? : (MotionEvent) -> Bool raise?, on_show_press? : (MotionEvent) -> Unit raise?, on_single_tap_up? : (MotionEvent) -> Bool raise?, on_scroll? : (MotionEvent?, MotionEvent, Float, Float) -> Bool raise?, on_long_press? : (MotionEvent) -> Unit raise?, on_fling? : (MotionEvent?, MotionEvent, Float, Float) -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn GestureDetector_OnGestureListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsMotionEvent] GestureDetector_OnGestureListener::on_down(Self, T) -> Bool
 pub fn[T0 : IsMotionEvent, T1 : IsMotionEvent] GestureDetector_OnGestureListener::on_fling(Self, T0?, T1, Float, Float) -> Bool
@@ -3705,6 +3710,7 @@ pub fn InputQueue_Callback::equal(Self, Self) -> Bool
 pub fn InputQueue_Callback::from_jobject(@JniRuntime.JObject) -> Self
 pub fn InputQueue_Callback::hash(Self) -> Int32
 pub fn InputQueue_Callback::hash_combine(Self, Hasher) -> Unit
+pub fn InputQueue_Callback::implement(on_input_queue_created? : (InputQueue?) -> Unit raise?, on_input_queue_destroyed? : (InputQueue?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn InputQueue_Callback::not_equal(Self, Self) -> Bool
 pub fn[T : IsInputQueue] InputQueue_Callback::on_input_queue_created(Self, T) -> Unit
 pub fn[T : IsInputQueue] InputQueue_Callback::on_input_queue_destroyed(Self, T) -> Unit
@@ -3949,6 +3955,7 @@ pub fn KeyEvent_Callback::equal(Self, Self) -> Bool
 pub fn KeyEvent_Callback::from_jobject(@JniRuntime.JObject) -> Self
 pub fn KeyEvent_Callback::hash(Self) -> Int32
 pub fn KeyEvent_Callback::hash_combine(Self, Hasher) -> Unit
+pub fn KeyEvent_Callback::implement(on_key_down? : (Int32, KeyEvent?) -> Bool raise?, on_key_long_press? : (Int32, KeyEvent?) -> Bool raise?, on_key_up? : (Int32, KeyEvent?) -> Bool raise?, on_key_multiple? : (Int32, Int32, KeyEvent?) -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn KeyEvent_Callback::not_equal(Self, Self) -> Bool
 pub fn[T : IsKeyEvent] KeyEvent_Callback::on_key_down(Self, Int32, T) -> Bool
 pub fn[T : IsKeyEvent] KeyEvent_Callback::on_key_long_press(Self, Int32, T) -> Bool
@@ -4144,6 +4151,7 @@ pub fn LayoutInflater_Factory2::equal(Self, Self) -> Bool
 pub fn LayoutInflater_Factory2::from_jobject(@JniRuntime.JObject) -> Self
 pub fn LayoutInflater_Factory2::hash(Self) -> Int32
 pub fn LayoutInflater_Factory2::hash_combine(Self, Hasher) -> Unit
+pub fn LayoutInflater_Factory2::implement(on_create_view_view_string_context_attribute_set? : (View?, String, @AndroidContent.Context, @AndroidUtil.AttributeSet) -> View? raise?, on_create_view? : (String, @AndroidContent.Context, @AndroidUtil.AttributeSet) -> View? raise?) -> Self raise @JniRuntime.JniError
 pub fn LayoutInflater_Factory2::not_equal(Self, Self) -> Bool
 pub fn[T1 : @AndroidContent.IsContext, T2 : @AndroidUtil.IsAttributeSet] LayoutInflater_Factory2::on_create_view(Self, String, T1, T2) -> View?
 pub fn[T0 : IsView, T2 : @AndroidContent.IsContext, T3 : @AndroidUtil.IsAttributeSet] LayoutInflater_Factory2::on_create_view_view_string_context_attribute_set(Self, T0?, String, T2, T3) -> View?
@@ -4350,6 +4358,7 @@ pub fn MenuItem_OnActionExpandListener::equal(Self, Self) -> Bool
 pub fn MenuItem_OnActionExpandListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn MenuItem_OnActionExpandListener::hash(Self) -> Int32
 pub fn MenuItem_OnActionExpandListener::hash_combine(Self, Hasher) -> Unit
+pub fn MenuItem_OnActionExpandListener::implement(on_menu_item_action_expand? : (MenuItem) -> Bool raise?, on_menu_item_action_collapse? : (MenuItem) -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn MenuItem_OnActionExpandListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsMenuItem] MenuItem_OnActionExpandListener::on_menu_item_action_collapse(Self, T) -> Bool
 pub fn[T : IsMenuItem] MenuItem_OnActionExpandListener::on_menu_item_action_expand(Self, T) -> Bool
@@ -4998,6 +5007,7 @@ pub fn ScaleGestureDetector_OnScaleGestureListener::equal(Self, Self) -> Bool
 pub fn ScaleGestureDetector_OnScaleGestureListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ScaleGestureDetector_OnScaleGestureListener::hash(Self) -> Int32
 pub fn ScaleGestureDetector_OnScaleGestureListener::hash_combine(Self, Hasher) -> Unit
+pub fn ScaleGestureDetector_OnScaleGestureListener::implement(on_scale? : (ScaleGestureDetector) -> Bool raise?, on_scale_begin? : (ScaleGestureDetector) -> Bool raise?, on_scale_end? : (ScaleGestureDetector) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ScaleGestureDetector_OnScaleGestureListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsScaleGestureDetector] ScaleGestureDetector_OnScaleGestureListener::on_scale(Self, T) -> Bool
 pub fn[T : IsScaleGestureDetector] ScaleGestureDetector_OnScaleGestureListener::on_scale_begin(Self, T) -> Bool
@@ -5160,6 +5170,7 @@ pub fn ScrollFeedbackProvider::equal(Self, Self) -> Bool
 pub fn ScrollFeedbackProvider::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ScrollFeedbackProvider::hash(Self) -> Int32
 pub fn ScrollFeedbackProvider::hash_combine(Self, Hasher) -> Unit
+pub fn ScrollFeedbackProvider::implement(on_snap_to_item? : (Int32, Int32, Int32) -> Unit raise?, on_scroll_limit? : (Int32, Int32, Int32, Bool) -> Unit raise?, on_scroll_progress? : (Int32, Int32, Int32, Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ScrollFeedbackProvider::not_equal(Self, Self) -> Bool
 pub fn ScrollFeedbackProvider::on_scroll_limit(Self, Int32, Int32, Int32, Bool) -> Unit raise @JniRuntime.JniError
 pub fn ScrollFeedbackProvider::on_scroll_limit_available() -> Bool
@@ -5713,6 +5724,7 @@ pub fn SurfaceHolder::equal(Self, Self) -> Bool
 pub fn SurfaceHolder::from_jobject(@JniRuntime.JObject) -> Self
 pub fn SurfaceHolder::hash(Self) -> Int32
 pub fn SurfaceHolder::hash_combine(Self, Hasher) -> Unit
+pub fn SurfaceHolder::implement(add_callback? : (SurfaceHolder_Callback?) -> Unit raise?, remove_callback? : (SurfaceHolder_Callback?) -> Unit raise?, is_creating? : () -> Bool raise?, set_type? : (Int32) -> Unit raise?, set_fixed_size? : (Int32, Int32) -> Unit raise?, set_size_from_layout? : () -> Unit raise?, set_format? : (Int32) -> Unit raise?, set_keep_screen_on? : (Bool) -> Unit raise?, lock_canvas? : () -> @AndroidGraphics.Canvas? raise?, lock_canvas_rect? : (@AndroidGraphics.Rect?) -> @AndroidGraphics.Canvas? raise?, unlock_canvas_and_post? : (@AndroidGraphics.Canvas?) -> Unit raise?, surface_frame? : () -> @AndroidGraphics.Rect? raise?, surface? : () -> Surface? raise?) -> Self raise @JniRuntime.JniError
 pub fn SurfaceHolder::is_creating(Self) -> Bool
 pub fn SurfaceHolder::lock_canvas(Self) -> @AndroidGraphics.Canvas?
 pub fn[T : @AndroidGraphics.IsRect] SurfaceHolder::lock_canvas_rect(Self, T) -> @AndroidGraphics.Canvas?
@@ -5793,6 +5805,7 @@ pub fn SurfaceHolder_Callback::equal(Self, Self) -> Bool
 pub fn SurfaceHolder_Callback::from_jobject(@JniRuntime.JObject) -> Self
 pub fn SurfaceHolder_Callback::hash(Self) -> Int32
 pub fn SurfaceHolder_Callback::hash_combine(Self, Hasher) -> Unit
+pub fn SurfaceHolder_Callback::implement(surface_created? : (SurfaceHolder) -> Unit raise?, surface_changed? : (SurfaceHolder, Int32, Int32, Int32) -> Unit raise?, surface_destroyed? : (SurfaceHolder) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn SurfaceHolder_Callback::not_equal(Self, Self) -> Bool
 pub fn SurfaceHolder_Callback::output(Self, &Logger) -> Unit
 pub fn SurfaceHolder_Callback::static_class_name() -> Bytes?
@@ -5820,6 +5833,7 @@ pub fn SurfaceHolder_Callback2::equal(Self, Self) -> Bool
 pub fn SurfaceHolder_Callback2::from_jobject(@JniRuntime.JObject) -> Self
 pub fn SurfaceHolder_Callback2::hash(Self) -> Int32
 pub fn SurfaceHolder_Callback2::hash_combine(Self, Hasher) -> Unit
+pub fn SurfaceHolder_Callback2::implement(surface_redraw_needed? : (SurfaceHolder) -> Unit raise?, surface_created? : (SurfaceHolder) -> Unit raise?, surface_changed? : (SurfaceHolder, Int32, Int32, Int32) -> Unit raise?, surface_destroyed? : (SurfaceHolder) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn SurfaceHolder_Callback2::not_equal(Self, Self) -> Bool
 pub fn SurfaceHolder_Callback2::output(Self, &Logger) -> Unit
 pub fn SurfaceHolder_Callback2::static_class_name() -> Bytes?
@@ -7349,6 +7363,7 @@ pub fn TextureView_SurfaceTextureListener::equal(Self, Self) -> Bool
 pub fn TextureView_SurfaceTextureListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn TextureView_SurfaceTextureListener::hash(Self) -> Int32
 pub fn TextureView_SurfaceTextureListener::hash_combine(Self, Hasher) -> Unit
+pub fn TextureView_SurfaceTextureListener::implement(on_surface_texture_available? : (@AndroidGraphics.SurfaceTexture, Int32, Int32) -> Unit raise?, on_surface_texture_size_changed? : (@AndroidGraphics.SurfaceTexture, Int32, Int32) -> Unit raise?, on_surface_texture_destroyed? : (@AndroidGraphics.SurfaceTexture) -> Bool raise?, on_surface_texture_updated? : (@AndroidGraphics.SurfaceTexture) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn TextureView_SurfaceTextureListener::not_equal(Self, Self) -> Bool
 pub fn[T : @AndroidGraphics.IsSurfaceTexture] TextureView_SurfaceTextureListener::on_surface_texture_available(Self, T, Int32, Int32) -> Unit
 pub fn[T : @AndroidGraphics.IsSurfaceTexture] TextureView_SurfaceTextureListener::on_surface_texture_destroyed(Self, T) -> Bool
@@ -9854,6 +9869,7 @@ pub fn ViewGroup_OnHierarchyChangeListener::equal(Self, Self) -> Bool
 pub fn ViewGroup_OnHierarchyChangeListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ViewGroup_OnHierarchyChangeListener::hash(Self) -> Int32
 pub fn ViewGroup_OnHierarchyChangeListener::hash_combine(Self, Hasher) -> Unit
+pub fn ViewGroup_OnHierarchyChangeListener::implement(on_child_view_added? : (View?, View?) -> Unit raise?, on_child_view_removed? : (View?, View?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ViewGroup_OnHierarchyChangeListener::not_equal(Self, Self) -> Bool
 pub fn[T0 : IsView, T1 : IsView] ViewGroup_OnHierarchyChangeListener::on_child_view_added(Self, T0, T1) -> Unit
 pub fn[T0 : IsView, T1 : IsView] ViewGroup_OnHierarchyChangeListener::on_child_view_removed(Self, T0, T1) -> Unit
@@ -9880,6 +9896,7 @@ pub fn ViewManager::equal(Self, Self) -> Bool
 pub fn ViewManager::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ViewManager::hash(Self) -> Int32
 pub fn ViewManager::hash_combine(Self, Hasher) -> Unit
+pub fn ViewManager::implement(add_view? : (View?, ViewGroup_LayoutParams?) -> Unit raise?, update_view_layout? : (View?, ViewGroup_LayoutParams?) -> Unit raise?, remove_view? : (View?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ViewManager::not_equal(Self, Self) -> Bool
 pub fn ViewManager::output(Self, &Logger) -> Unit
 pub fn[T : IsView] ViewManager::remove_view(Self, T) -> Unit
@@ -11190,6 +11207,7 @@ pub fn ViewTreeObserver_OnWindowAttachListener::equal(Self, Self) -> Bool
 pub fn ViewTreeObserver_OnWindowAttachListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ViewTreeObserver_OnWindowAttachListener::hash(Self) -> Int32
 pub fn ViewTreeObserver_OnWindowAttachListener::hash_combine(Self, Hasher) -> Unit
+pub fn ViewTreeObserver_OnWindowAttachListener::implement(on_window_attached? : () -> Unit raise?, on_window_detached? : () -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ViewTreeObserver_OnWindowAttachListener::not_equal(Self, Self) -> Bool
 pub fn ViewTreeObserver_OnWindowAttachListener::on_window_attached(Self) -> Unit
 pub fn ViewTreeObserver_OnWindowAttachListener::on_window_detached(Self) -> Unit
@@ -11423,6 +11441,7 @@ pub fn View_OnAttachStateChangeListener::equal(Self, Self) -> Bool
 pub fn View_OnAttachStateChangeListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn View_OnAttachStateChangeListener::hash(Self) -> Int32
 pub fn View_OnAttachStateChangeListener::hash_combine(Self, Hasher) -> Unit
+pub fn View_OnAttachStateChangeListener::implement(on_view_attached_to_window? : (View) -> Unit raise?, on_view_detached_from_window? : (View) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn View_OnAttachStateChangeListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsView] View_OnAttachStateChangeListener::on_view_attached_to_window(Self, T) -> Unit
 pub fn[T : IsView] View_OnAttachStateChangeListener::on_view_detached_from_window(Self, T) -> Unit
@@ -12287,6 +12306,7 @@ pub fn WindowInsetsAnimationControlListener::equal(Self, Self) -> Bool
 pub fn WindowInsetsAnimationControlListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn WindowInsetsAnimationControlListener::hash(Self) -> Int32
 pub fn WindowInsetsAnimationControlListener::hash_combine(Self, Hasher) -> Unit
+pub fn WindowInsetsAnimationControlListener::implement(on_ready? : (WindowInsetsAnimationController, Int32) -> Unit raise?, on_finished? : (WindowInsetsAnimationController) -> Unit raise?, on_cancelled? : (WindowInsetsAnimationController?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn WindowInsetsAnimationControlListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsWindowInsetsAnimationController] WindowInsetsAnimationControlListener::on_cancelled(Self, T?) -> Unit raise @JniRuntime.JniError
 pub fn WindowInsetsAnimationControlListener::on_cancelled_available() -> Bool
@@ -12326,6 +12346,7 @@ pub fn WindowInsetsAnimationController::hash(Self) -> Int32
 pub fn WindowInsetsAnimationController::hash_combine(Self, Hasher) -> Unit
 pub fn WindowInsetsAnimationController::hidden_state_insets(Self) -> @AndroidGraphics.Insets raise @JniRuntime.JniError
 pub fn WindowInsetsAnimationController::hidden_state_insets_available() -> Bool
+pub fn WindowInsetsAnimationController::implement(hidden_state_insets~ : () -> @AndroidGraphics.Insets raise?, shown_state_insets~ : () -> @AndroidGraphics.Insets raise?, current_insets~ : () -> @AndroidGraphics.Insets raise?, current_fraction? : () -> Float raise?, current_alpha? : () -> Float raise?, types? : () -> Int32 raise?, set_insets_and_alpha? : (@AndroidGraphics.Insets?, Float, Float) -> Unit raise?, finish? : (Bool) -> Unit raise?, is_finished? : () -> Bool raise?, is_cancelled? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn WindowInsetsAnimationController::is_cancelled(Self) -> Bool raise @JniRuntime.JniError
 pub fn WindowInsetsAnimationController::is_cancelled_available() -> Bool
 pub fn WindowInsetsAnimationController::is_finished(Self) -> Bool raise @JniRuntime.JniError
@@ -12636,6 +12657,7 @@ pub fn WindowManager::equal(Self, Self) -> Bool
 pub fn WindowManager::from_jobject(@JniRuntime.JObject) -> Self
 pub fn WindowManager::hash(Self) -> Int32
 pub fn WindowManager::hash_combine(Self, Hasher) -> Unit
+pub fn WindowManager::implement(default_display? : () -> Display? raise?, remove_view_immediate? : (View?) -> Unit raise?, add_view? : (View?, ViewGroup_LayoutParams?) -> Unit raise?, update_view_layout? : (View?, ViewGroup_LayoutParams?) -> Unit raise?, remove_view? : (View?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn WindowManager::is_cross_window_blur_enabled(Self) -> Bool raise @JniRuntime.JniError
 pub fn WindowManager::is_cross_window_blur_enabled_available() -> Bool
 pub fn WindowManager::maximum_window_metrics(Self) -> WindowMetrics raise @JniRuntime.JniError

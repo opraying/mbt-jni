@@ -175,6 +175,7 @@ pub fn Animatable::equal(Self, Self) -> Bool
 pub fn Animatable::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Animatable::hash(Self) -> Int32
 pub fn Animatable::hash_combine(Self, Hasher) -> Unit
+pub fn Animatable::implement(start? : () -> Unit raise?, stop? : () -> Unit raise?, is_running? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn Animatable::is_running(Self) -> Bool
 pub fn Animatable::not_equal(Self, Self) -> Bool
 pub fn Animatable::output(Self, &Logger) -> Unit
@@ -203,6 +204,7 @@ pub fn Animatable2::equal(Self, Self) -> Bool
 pub fn Animatable2::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Animatable2::hash(Self) -> Int32
 pub fn Animatable2::hash_combine(Self, Hasher) -> Unit
+pub fn Animatable2::implement(register_animation_callback? : (Animatable2_AnimationCallback) -> Unit raise?, unregister_animation_callback? : (Animatable2_AnimationCallback) -> Bool raise?, clear_animation_callbacks? : () -> Unit raise?, start? : () -> Unit raise?, stop? : () -> Unit raise?, is_running? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn Animatable2::is_running(Self) -> Bool
 pub fn Animatable2::not_equal(Self, Self) -> Bool
 pub fn Animatable2::output(Self, &Logger) -> Unit
@@ -1501,6 +1503,7 @@ pub fn Drawable_Callback::equal(Self, Self) -> Bool
 pub fn Drawable_Callback::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Drawable_Callback::hash(Self) -> Int32
 pub fn Drawable_Callback::hash_combine(Self, Hasher) -> Unit
+pub fn Drawable_Callback::implement(invalidate_drawable? : (Drawable) -> Unit raise?, schedule_drawable? : (Drawable, @JavaLang.Runnable, Int64) -> Unit raise?, unschedule_drawable? : (Drawable, @JavaLang.Runnable) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn[T : IsDrawable] Drawable_Callback::invalidate_drawable(Self, T) -> Unit
 pub fn Drawable_Callback::not_equal(Self, Self) -> Bool
 pub fn Drawable_Callback::output(Self, &Logger) -> Unit

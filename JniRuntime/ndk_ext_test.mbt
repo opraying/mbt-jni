@@ -169,6 +169,26 @@ test "NDK §6 host stubs raise unavailable and return safe defaults" {
   }
   assert_true(sensor_open_unavail)
 
+  let mut sensor_sub_unavail = false
+  ignore(
+    @JniRuntime.SensorStream::subscribe(@JniRuntime.SENSOR_TYPE_ACCELEROMETER, fn(
+      _batch,
+    ) {
+      false
+    }),
+  ) catch {
+    e => sensor_sub_unavail = e.is_unavailable()
+  }
+  assert_true(sensor_sub_unavail)
+
+  let mut sensor_q_unavail = false
+  ignore(
+    @JniRuntime.SensorStream::to_queue(@JniRuntime.SENSOR_TYPE_ACCELEROMETER),
+  ) catch {
+    e => sensor_q_unavail = e.is_unavailable()
+  }
+  assert_true(sensor_q_unavail)
+
   let mut looper_watch_unavail = false
   ignore(
     @JniRuntime.looper_watch_fd(0, @JniRuntime.ALOOPER_EVENT_INPUT, fn(

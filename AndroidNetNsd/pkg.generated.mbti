@@ -163,6 +163,7 @@ pub fn NsdManager_DiscoveryListener::equal(Self, Self) -> Bool
 pub fn NsdManager_DiscoveryListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn NsdManager_DiscoveryListener::hash(Self) -> Int32
 pub fn NsdManager_DiscoveryListener::hash_combine(Self, Hasher) -> Unit
+pub fn NsdManager_DiscoveryListener::implement(on_start_discovery_failed? : (String?, Int32) -> Unit raise?, on_stop_discovery_failed? : (String?, Int32) -> Unit raise?, on_discovery_started? : (String?) -> Unit raise?, on_discovery_stopped? : (String?) -> Unit raise?, on_service_found? : (NsdServiceInfo?) -> Unit raise?, on_service_lost? : (NsdServiceInfo?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn NsdManager_DiscoveryListener::not_equal(Self, Self) -> Bool
 pub fn NsdManager_DiscoveryListener::on_discovery_started(Self, String) -> Unit
 pub fn NsdManager_DiscoveryListener::on_discovery_stopped(Self, String) -> Unit
@@ -192,6 +193,7 @@ pub fn NsdManager_RegistrationListener::equal(Self, Self) -> Bool
 pub fn NsdManager_RegistrationListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn NsdManager_RegistrationListener::hash(Self) -> Int32
 pub fn NsdManager_RegistrationListener::hash_combine(Self, Hasher) -> Unit
+pub fn NsdManager_RegistrationListener::implement(on_registration_failed? : (NsdServiceInfo?, Int32) -> Unit raise?, on_unregistration_failed? : (NsdServiceInfo?, Int32) -> Unit raise?, on_service_registered? : (NsdServiceInfo?) -> Unit raise?, on_service_unregistered? : (NsdServiceInfo?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn NsdManager_RegistrationListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsNsdServiceInfo] NsdManager_RegistrationListener::on_registration_failed(Self, T, Int32) -> Unit
 pub fn[T : IsNsdServiceInfo] NsdManager_RegistrationListener::on_service_registered(Self, T) -> Unit
@@ -219,6 +221,7 @@ pub fn NsdManager_ResolveListener::equal(Self, Self) -> Bool
 pub fn NsdManager_ResolveListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn NsdManager_ResolveListener::hash(Self) -> Int32
 pub fn NsdManager_ResolveListener::hash_combine(Self, Hasher) -> Unit
+pub fn NsdManager_ResolveListener::implement(on_resolve_failed? : (NsdServiceInfo?, Int32) -> Unit raise?, on_service_resolved? : (NsdServiceInfo?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn NsdManager_ResolveListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsNsdServiceInfo] NsdManager_ResolveListener::on_resolution_stopped(Self, T) -> Unit raise @JniRuntime.JniError
 pub fn NsdManager_ResolveListener::on_resolution_stopped_available() -> Bool
@@ -248,6 +251,7 @@ pub fn NsdManager_ServiceInfoCallback::equal(Self, Self) -> Bool
 pub fn NsdManager_ServiceInfoCallback::from_jobject(@JniRuntime.JObject) -> Self
 pub fn NsdManager_ServiceInfoCallback::hash(Self) -> Int32
 pub fn NsdManager_ServiceInfoCallback::hash_combine(Self, Hasher) -> Unit
+pub fn NsdManager_ServiceInfoCallback::implement(on_service_info_callback_registration_failed? : (Int32) -> Unit raise?, on_service_updated? : (NsdServiceInfo) -> Unit raise?, on_service_lost? : () -> Unit raise?, on_service_info_callback_unregistered? : () -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn NsdManager_ServiceInfoCallback::not_equal(Self, Self) -> Bool
 pub fn NsdManager_ServiceInfoCallback::on_service_info_callback_registration_failed(Self, Int32) -> Unit raise @JniRuntime.JniError
 pub fn NsdManager_ServiceInfoCallback::on_service_info_callback_registration_failed_available() -> Bool

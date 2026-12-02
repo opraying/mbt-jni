@@ -185,3 +185,73 @@ test "SAM emission generalizes multi-arg, primitives, Strings, non-void returns,
   assert_true(csrc.contains("@JniRuntime.JObjectArray[@JavaLang.JString]?"))
   assert_true(csrc.contains("@JniRuntime.jstring(__s)"))
 }
+
+///|
+test "Multi-method interface emission handles optional callbacks, primitive defaults, NonNull required callbacks, and raw JObject skip" {
+  let config = TransConfig::empty()
+  // Listener interface with 3 abstract methods (void + primitive + NonNull String return)
+  let listener = sam_iface(
+    "android/net/nsd/NsdManager$DiscoveryListener",
+    "NsdManager_DiscoveryListener",
+    [
+      sam_meth(
+        "android/net/nsd/NsdManager$DiscoveryListener", "onDiscoveryStarted", "(Ljava/lang/String;)V",
+        0x0401, "on_discovery_started",
+      ),
+      sam_meth(
+        "android/net/nsd/NsdManager$DiscoveryListener", "onServiceFound", "(Landroid/net/nsd/NsdServiceInfo;)V",
+        0x0401, "on_service_found",
+      ),
+      sam_meth(
+        "android/net/nsd/NsdManager$DiscoveryListener", "onStartDiscoveryFailed",
+        "(Ljava/lang/String;I)V", 0x0401, "on_start_discovery_failed",
+      ),
+    ],
+  )
+  assert_eq(interface_abstract_methods(listener).length(), 3)
+  let src = emit_sam(listener, config, ParamIndex::empty())
+  assert_true(src.contains("pub fn NsdManager_DiscoveryListener::implement("))
+  assert_true(src.contains("on_discovery_started? : (String?) -> Unit raise?"))
+  assert_true(
+    src.contains("on_service_found? : (NsdServiceInfo?) -> Unit raise?"),
+  )
+  assert_true(
+    src.contains("on_start_discovery_failed? : (String?, Int) -> Unit raise?"),
+  )
+  assert_true(src.contains("@JniRuntime.implement_sig"))
+  assert_true(src.contains("onStartDiscoveryFailed(Ljava/lang/String;I)V"))
+
+  // Primitive default returns + NonNull required return
+  let mixed = sam_iface("demo/MixedListener", "MixedListener", [
+    sam_meth("demo/MixedListener", "onCheck", "(I)Z", 0x0401, "on_check"),
+    sam_meth(
+      "demo/MixedListener",
+      "onTag",
+      "()Ljava/lang/String;",
+      0x0401,
+      "on_tag",
+      ret_null=NonNull,
+    ),
+  ])
+  let msrc = emit_sam(mixed, config, ParamIndex::empty())
+  assert_true(msrc.contains("on_check? : (Int) -> Bool raise?"))
+  assert_true(msrc.contains("on_tag~ : () -> String raise?"))
+  assert_true(msrc.contains("None => Some(@JniRuntime.box_bool(false))"))
+
+  // Raw @JniRuntime.JObject back-edge leak skips multi-method ::implement cleanly
+  let layered = TransConfig::parse(
+    "[layer]\norder = [\"android/view\", \"android/app\"]\n",
+  )
+  let raw_leak = sam_iface(
+    "android/view/BackEdgeListener",
+    "BackEdgeListener",
+    [
+      sam_meth(
+        "android/view/BackEdgeListener", "onA", "(Landroid/app/Activity;)V", 0x0401,
+        "on_a",
+      ),
+      sam_meth("android/view/BackEdgeListener", "onB", "()V", 0x0401, "on_b"),
+    ],
+  )
+  assert_eq(emit_sam(raw_leak, layered, ParamIndex::empty()), "")
+}

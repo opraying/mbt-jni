@@ -283,6 +283,7 @@ pub fn ConnectionlessHandwritingCallback::equal(Self, Self) -> Bool
 pub fn ConnectionlessHandwritingCallback::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ConnectionlessHandwritingCallback::hash(Self) -> Int32
 pub fn ConnectionlessHandwritingCallback::hash_combine(Self, Hasher) -> Unit
+pub fn ConnectionlessHandwritingCallback::implement(on_result? : (@JavaLang.CharSequence) -> Unit raise?, on_error? : (Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ConnectionlessHandwritingCallback::not_equal(Self, Self) -> Bool
 pub fn ConnectionlessHandwritingCallback::on_error(Self, Int32) -> Unit raise @JniRuntime.JniError
 pub fn ConnectionlessHandwritingCallback::on_error_available() -> Bool
@@ -1303,6 +1304,7 @@ pub fn InputMethod::from_jobject(@JniRuntime.JObject) -> Self
 pub fn InputMethod::hash(Self) -> Int32
 pub fn InputMethod::hash_combine(Self, Hasher) -> Unit
 pub fn[T : @AndroidOs.IsResultReceiver] InputMethod::hide_soft_input(Self, Int32, T) -> Unit
+pub fn InputMethod::implement(attach_token? : (@AndroidOs.IBinder?) -> Unit raise?, bind_input? : (InputBinding?) -> Unit raise?, unbind_input? : () -> Unit raise?, start_input? : (InputConnection?, EditorInfo?) -> Unit raise?, restart_input? : (InputConnection?, EditorInfo?) -> Unit raise?, create_session? : (InputMethod_SessionCallback?) -> Unit raise?, set_session_enabled? : (InputMethodSession?, Bool) -> Unit raise?, revoke_session? : (InputMethodSession?) -> Unit raise?, show_soft_input? : (Int32, @AndroidOs.ResultReceiver?) -> Unit raise?, hide_soft_input? : (Int32, @AndroidOs.ResultReceiver?) -> Unit raise?, change_input_method_subtype? : (InputMethodSubtype?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn InputMethod::not_equal(Self, Self) -> Bool
 pub fn InputMethod::output(Self, &Logger) -> Unit
 pub fn[T0 : IsInputConnection, T1 : IsEditorInfo] InputMethod::restart_input(Self, T0, T1) -> Unit

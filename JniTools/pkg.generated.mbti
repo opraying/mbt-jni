@@ -49,6 +49,8 @@ pub fn fast_invoke_1(@JniEncode.JType, @JniEncode.JType, Bool, Bool, Bool) -> St
 
 pub fn fast_invoke_n(@JniEncode.JType, Array[@JniEncode.JType], Bool, Bool, Bool) -> String?
 
+pub fn interface_abstract_methods(ClassIr) -> Array[RichMethod]
+
 pub fn invoke_name(@JniEncode.MethodDesc, Bool, Bool) -> String?
 
 pub fn is_checked_exception(Array[String]) -> Bool

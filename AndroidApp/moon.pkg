@@ -36,9 +36,14 @@ import {
 }
 
 import {
+  "moonbitlang/core/async",
   "opraying/jni/JniHarness",
 } for "test"
 
 supported_targets = "native"
 
 warnings = "-unused_type_variable"
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/async" ],
+)

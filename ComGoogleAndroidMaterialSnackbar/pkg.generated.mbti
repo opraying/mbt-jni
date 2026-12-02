@@ -260,6 +260,7 @@ pub fn BaseTransientBottomBar_ContentViewCallback::equal(Self, Self) -> Bool
 pub fn BaseTransientBottomBar_ContentViewCallback::from_jobject(@JniRuntime.JObject) -> Self
 pub fn BaseTransientBottomBar_ContentViewCallback::hash(Self) -> Int32
 pub fn BaseTransientBottomBar_ContentViewCallback::hash_combine(Self, Hasher) -> Unit
+pub fn BaseTransientBottomBar_ContentViewCallback::implement(animate_content_in? : (Int32, Int32) -> Unit raise?, animate_content_out? : (Int32, Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn BaseTransientBottomBar_ContentViewCallback::not_equal(Self, Self) -> Bool
 pub fn BaseTransientBottomBar_ContentViewCallback::output(Self, &Logger) -> Unit
 pub fn BaseTransientBottomBar_ContentViewCallback::static_class_name() -> Bytes?
@@ -1136,6 +1137,7 @@ pub fn ContentViewCallback::equal(Self, Self) -> Bool
 pub fn ContentViewCallback::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ContentViewCallback::hash(Self) -> Int32
 pub fn ContentViewCallback::hash_combine(Self, Hasher) -> Unit
+pub fn ContentViewCallback::implement(animate_content_in? : (Int32, Int32) -> Unit raise?, animate_content_out? : (Int32, Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ContentViewCallback::not_equal(Self, Self) -> Bool
 pub fn ContentViewCallback::output(Self, &Logger) -> Unit
 pub fn ContentViewCallback::static_class_name() -> Bytes?

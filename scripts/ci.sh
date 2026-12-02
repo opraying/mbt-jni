@@ -50,6 +50,9 @@ echo "==> 1d. moonfmt (tracked MoonBit sources)"
 echo "==> 2. host unit tests (JniEncode, JniTools, JniRuntime)"
 ./scripts/jni-build.sh test || fail=1
 
+echo "==> 2b. host C stub symbol parity check"
+node scripts/check-host-stubs.mjs || fail=1
+
 echo "==> 3. whole-module moon check --deny-warn --target native"
 ./scripts/jni-build.sh check || fail=1
 

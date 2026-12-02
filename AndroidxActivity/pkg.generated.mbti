@@ -1363,6 +1363,7 @@ pub fn OnBackPressedDispatcherOwner::equal(Self, Self) -> Bool
 pub fn OnBackPressedDispatcherOwner::from_jobject(@JniRuntime.JObject) -> Self
 pub fn OnBackPressedDispatcherOwner::hash(Self) -> Int32
 pub fn OnBackPressedDispatcherOwner::hash_combine(Self, Hasher) -> Unit
+pub fn OnBackPressedDispatcherOwner::implement(on_back_pressed_dispatcher~ : () -> OnBackPressedDispatcher raise?, lifecycle~ : () -> @AndroidxLifecycle.Lifecycle raise?) -> Self raise @JniRuntime.JniError
 pub fn OnBackPressedDispatcherOwner::lifecycle(Self) -> @AndroidxLifecycle.Lifecycle
 pub fn OnBackPressedDispatcherOwner::not_equal(Self, Self) -> Bool
 pub fn OnBackPressedDispatcherOwner::on_back_pressed_dispatcher(Self) -> OnBackPressedDispatcher

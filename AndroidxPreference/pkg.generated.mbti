@@ -3688,6 +3688,7 @@ pub fn[T : IsPreference] PreferenceGroup_PreferencePositionCallback::get_prefere
 pub fn PreferenceGroup_PreferencePositionCallback::get_preference_adapter_position_string(Self, String) -> Int32
 pub fn PreferenceGroup_PreferencePositionCallback::hash(Self) -> Int32
 pub fn PreferenceGroup_PreferencePositionCallback::hash_combine(Self, Hasher) -> Unit
+pub fn PreferenceGroup_PreferencePositionCallback::implement(get_preference_adapter_position_string? : (String) -> Int32 raise?, get_preference_adapter_position? : (Preference) -> Int32 raise?) -> Self raise @JniRuntime.JniError
 pub fn PreferenceGroup_PreferencePositionCallback::not_equal(Self, Self) -> Bool
 pub fn PreferenceGroup_PreferencePositionCallback::output(Self, &Logger) -> Unit
 pub fn PreferenceGroup_PreferencePositionCallback::static_class_name() -> Bytes?

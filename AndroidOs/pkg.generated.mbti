@@ -3349,6 +3349,7 @@ pub fn Parcelable::equal(Self, Self) -> Bool
 pub fn Parcelable::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Parcelable::hash(Self) -> Int32
 pub fn Parcelable::hash_combine(Self, Hasher) -> Unit
+pub fn Parcelable::implement(describe_contents? : () -> Int32 raise?, write_to_parcel? : (Parcel, Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn Parcelable::not_equal(Self, Self) -> Bool
 pub fn Parcelable::output(Self, &Logger) -> Unit
 pub fn Parcelable::static_class_name() -> Bytes?

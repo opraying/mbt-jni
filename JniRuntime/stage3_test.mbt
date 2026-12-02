@@ -82,3 +82,33 @@ test "on_application registers and replaces host closure cleanly" {
   @JniRuntime.on_application(on_low_memory=fn(_app) { () })
   assert_eq(@JniRuntime.host_handles(), before + 1)
 }
+
+///|
+test "async activity result and permission waiters use 16-bit codes and clean up on dispatch/cancel" {
+  let got_res : Ref[Int32] = { val: 0, }
+  let c1 = @JniRuntime.alloc_activity_result_waiter(fn(res, _data) {
+    got_res.val = res
+  })
+  assert_true(c1 >= 0x5F00 && c1 <= 0x7EFF)
+  let c2 = @JniRuntime.alloc_activity_result_waiter(fn(_res, _data) { () })
+  assert_true(c2 >= 0x5F00 && c2 <= 0x7EFF && c2 != c1)
+  @JniRuntime.cancel_activity_result_waiter(c2)
+  assert_false(@JniRuntime.dispatch_activity_result_host(c2, -1, None))
+  assert_true(@JniRuntime.dispatch_activity_result_host(c1, -1, None))
+  assert_eq(got_res.val, -1)
+  assert_false(@JniRuntime.dispatch_activity_result_host(c1, 0, None))
+
+  let perm_fired : Ref[Bool] = { val: false, }
+  let p1 = @JniRuntime.alloc_permission_result_waiter(fn(_perms, _grants) {
+    perm_fired.val = true
+  })
+  assert_true(p1 >= 0x5F00 && p1 <= 0x7EFF)
+  let dummy = @JniRuntime.null_object()
+  assert_true(@JniRuntime.dispatch_permission_result_host(p1, dummy, dummy))
+  assert_true(perm_fired.val)
+  assert_false(@JniRuntime.dispatch_permission_result_host(p1, dummy, dummy))
+
+  let p2 = @JniRuntime.alloc_permission_result_waiter(fn(_perms, _grants) { () })
+  @JniRuntime.cancel_permission_result_waiter(p2)
+  assert_false(@JniRuntime.dispatch_permission_result_host(p2, dummy, dummy))
+}

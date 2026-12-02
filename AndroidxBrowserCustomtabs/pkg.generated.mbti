@@ -1512,6 +1512,7 @@ pub fn PostMessageBackend::equal(Self, Self) -> Bool
 pub fn PostMessageBackend::from_jobject(@JniRuntime.JObject) -> Self
 pub fn PostMessageBackend::hash(Self) -> Int32
 pub fn PostMessageBackend::hash_combine(Self, Hasher) -> Unit
+pub fn PostMessageBackend::implement(on_post_message? : (String, @AndroidOs.Bundle?) -> Bool raise?, on_notify_message_channel_ready? : (@AndroidOs.Bundle?) -> Bool raise?, on_disconnect_channel? : (@AndroidContent.Context) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn PostMessageBackend::not_equal(Self, Self) -> Bool
 pub fn[T : @AndroidContent.IsContext] PostMessageBackend::on_disconnect_channel(Self, T) -> Unit
 pub fn[T : @AndroidOs.IsBundle] PostMessageBackend::on_notify_message_channel_ready(Self, T?) -> Bool

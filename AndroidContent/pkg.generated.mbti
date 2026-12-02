@@ -1986,6 +1986,7 @@ pub fn ComponentCallbacks::equal(Self, Self) -> Bool
 pub fn ComponentCallbacks::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ComponentCallbacks::hash(Self) -> Int32
 pub fn ComponentCallbacks::hash_combine(Self, Hasher) -> Unit
+pub fn ComponentCallbacks::implement(on_configuration_changed? : (@AndroidContentRes.Configuration) -> Unit raise?, on_low_memory? : () -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ComponentCallbacks::not_equal(Self, Self) -> Bool
 pub fn[T : @AndroidContentRes.IsConfiguration] ComponentCallbacks::on_configuration_changed(Self, T) -> Unit
 pub fn ComponentCallbacks::on_low_memory(Self) -> Unit
@@ -2012,6 +2013,7 @@ pub fn ComponentCallbacks2::equal(Self, Self) -> Bool
 pub fn ComponentCallbacks2::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ComponentCallbacks2::hash(Self) -> Int32
 pub fn ComponentCallbacks2::hash_combine(Self, Hasher) -> Unit
+pub fn ComponentCallbacks2::implement(on_trim_memory? : (Int32) -> Unit raise?, on_configuration_changed? : (@AndroidContentRes.Configuration) -> Unit raise?, on_low_memory? : () -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ComponentCallbacks2::not_equal(Self, Self) -> Bool
 pub fn[T : @AndroidContentRes.IsConfiguration] ComponentCallbacks2::on_configuration_changed(Self, T) -> Unit
 pub fn ComponentCallbacks2::on_low_memory(Self) -> Unit
@@ -3292,6 +3294,7 @@ pub fn DialogInterface::equal(Self, Self) -> Bool
 pub fn DialogInterface::from_jobject(@JniRuntime.JObject) -> Self
 pub fn DialogInterface::hash(Self) -> Int32
 pub fn DialogInterface::hash_combine(Self, Hasher) -> Unit
+pub fn DialogInterface::implement(cancel? : () -> Unit raise?, dismiss? : () -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn DialogInterface::not_equal(Self, Self) -> Bool
 pub fn DialogInterface::output(Self, &Logger) -> Unit
 pub fn DialogInterface::static_class_name() -> Bytes?
@@ -3497,6 +3500,7 @@ pub fn EntityIterator::from_jobject(@JniRuntime.JObject) -> Self
 pub fn EntityIterator::has_next(Self) -> Bool
 pub fn EntityIterator::hash(Self) -> Int32
 pub fn EntityIterator::hash_combine(Self, Hasher) -> Unit
+pub fn EntityIterator::implement(reset? : () -> Unit raise?, close? : () -> Unit raise?, has_next? : () -> Bool raise?, next? : () -> Entity? raise?) -> Self raise @JniRuntime.JniError
 pub fn EntityIterator::iter(Self) -> Iter[Entity?]
 pub fn EntityIterator::next(Self) -> Entity?
 pub fn EntityIterator::not_equal(Self, Self) -> Bool
@@ -4739,6 +4743,7 @@ pub fn ServiceConnection::equal(Self, Self) -> Bool
 pub fn ServiceConnection::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ServiceConnection::hash(Self) -> Int32
 pub fn ServiceConnection::hash_combine(Self, Hasher) -> Unit
+pub fn ServiceConnection::implement(on_service_connected? : (ComponentName?, @AndroidOs.IBinder?) -> Unit raise?, on_service_disconnected? : (ComponentName?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ServiceConnection::not_equal(Self, Self) -> Bool
 pub fn[T : IsComponentName] ServiceConnection::on_binding_died(Self, T) -> Unit
 pub fn[T : IsComponentName] ServiceConnection::on_null_binding(Self, T) -> Unit raise @JniRuntime.JniError

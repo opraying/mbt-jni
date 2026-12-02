@@ -212,6 +212,7 @@ pub fn StatefulAdapter::equal(Self, Self) -> Bool
 pub fn StatefulAdapter::from_jobject(@JniRuntime.JObject) -> Self
 pub fn StatefulAdapter::hash(Self) -> Int32
 pub fn StatefulAdapter::hash_combine(Self, Hasher) -> Unit
+pub fn StatefulAdapter::implement(save_state~ : () -> @AndroidOs.Parcelable raise?, restore_state? : (@AndroidOs.Parcelable) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn StatefulAdapter::not_equal(Self, Self) -> Bool
 pub fn StatefulAdapter::output(Self, &Logger) -> Unit
 pub fn[T : @AndroidOs.IsParcelable] StatefulAdapter::restore_state(Self, T) -> Unit

@@ -750,6 +750,7 @@ pub fn LeadingMarginSpan::from_jobject(@JniRuntime.JObject) -> Self
 pub fn LeadingMarginSpan::get_leading_margin(Self, Bool) -> Int32
 pub fn LeadingMarginSpan::hash(Self) -> Int32
 pub fn LeadingMarginSpan::hash_combine(Self, Hasher) -> Unit
+pub fn LeadingMarginSpan::implement(get_leading_margin? : (Bool) -> Int32 raise?, draw_leading_margin? : (@AndroidGraphics.Canvas?, @AndroidGraphics.Paint?, Int32, Int32, Int32, Int32, Int32, @JavaLang.CharSequence?, Int32, Int32, Bool, @AndroidText.Layout?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn LeadingMarginSpan::not_equal(Self, Self) -> Bool
 pub fn LeadingMarginSpan::output(Self, &Logger) -> Unit
 pub fn LeadingMarginSpan::static_class_name() -> Bytes?
@@ -779,6 +780,7 @@ pub fn LeadingMarginSpan_LeadingMarginSpan2::from_jobject(@JniRuntime.JObject) -
 pub fn LeadingMarginSpan_LeadingMarginSpan2::get_leading_margin(Self, Bool) -> Int32
 pub fn LeadingMarginSpan_LeadingMarginSpan2::hash(Self) -> Int32
 pub fn LeadingMarginSpan_LeadingMarginSpan2::hash_combine(Self, Hasher) -> Unit
+pub fn LeadingMarginSpan_LeadingMarginSpan2::implement(leading_margin_line_count? : () -> Int32 raise?, get_leading_margin? : (Bool) -> Int32 raise?, draw_leading_margin? : (@AndroidGraphics.Canvas?, @AndroidGraphics.Paint?, Int32, Int32, Int32, Int32, Int32, @JavaLang.CharSequence?, Int32, Int32, Bool, @AndroidText.Layout?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn LeadingMarginSpan_LeadingMarginSpan2::leading_margin_line_count(Self) -> Int32
 pub fn LeadingMarginSpan_LeadingMarginSpan2::not_equal(Self, Self) -> Bool
 pub fn LeadingMarginSpan_LeadingMarginSpan2::output(Self, &Logger) -> Unit
@@ -1047,6 +1049,7 @@ pub fn LineHeightSpan_WithDensity::equal(Self, Self) -> Bool
 pub fn LineHeightSpan_WithDensity::from_jobject(@JniRuntime.JObject) -> Self
 pub fn LineHeightSpan_WithDensity::hash(Self) -> Int32
 pub fn LineHeightSpan_WithDensity::hash_combine(Self, Hasher) -> Unit
+pub fn LineHeightSpan_WithDensity::implement(choose_height_text_paint? : (@JavaLang.CharSequence?, Int32, Int32, Int32, Int32, @AndroidGraphics.Paint_FontMetricsInt?, @AndroidText.TextPaint?) -> Unit raise?, choose_height? : (@JavaLang.CharSequence?, Int32, Int32, Int32, Int32, @AndroidGraphics.Paint_FontMetricsInt?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn LineHeightSpan_WithDensity::not_equal(Self, Self) -> Bool
 pub fn LineHeightSpan_WithDensity::output(Self, &Logger) -> Unit
 pub fn LineHeightSpan_WithDensity::static_class_name() -> Bytes?

@@ -1084,55 +1084,155 @@ int32_t jni_ndk_sensor_available(int32_t sensor_type) {
 }
 
 typedef struct {
+  _Atomic int32_t refs;
+  _Atomic int32_t active;
+  int32_t has_cb;
+  int32_t gil_held;
   ASensorManager *mgr;
   ALooper *looper;
   ASensorEventQueue *queue;
   const ASensor *sensor;
+  jni_looper_fd_fn invoke;
+  void *box;
+} jni_sensor_state_t;
+
+typedef struct {
+  jni_sensor_state_t *st;
 } jni_sensor_stream_t;
 
-static void sensor_stream_close_inner(jni_sensor_stream_t *s) {
-  if (s == NULL) {
+static void sensor_state_retain(jni_sensor_state_t *st) {
+  atomic_fetch_add_explicit(&st->refs, 1, memory_order_relaxed);
+}
+
+static void sensor_state_release(jni_sensor_state_t *st) {
+  if (atomic_fetch_sub_explicit(&st->refs, 1, memory_order_acq_rel) == 1) {
+    free(st);
+  }
+}
+
+static void sensor_state_close(jni_sensor_state_t *st, int release_gil) {
+  if (st == NULL) {
     return;
   }
-  if (s->queue != NULL) {
-    if (s->sensor != NULL) {
-      (void)ASensorEventQueue_disableSensor(s->queue, s->sensor);
-    }
-    if (s->mgr != NULL) {
-      (void)ASensorManager_destroyEventQueue(s->mgr, s->queue);
-    }
-    s->queue = NULL;
+  if (atomic_exchange_explicit(&st->active, 0, memory_order_acq_rel) == 0) {
+    return;
   }
-  if (s->looper != NULL) {
-    ALooper_release(s->looper);
-    s->looper = NULL;
+  if (st->queue != NULL) {
+    ASensorEventQueue *q = st->queue;
+    const ASensor *sensor = st->sensor;
+    ASensorManager *mgr = st->mgr;
+    st->queue = NULL;
+    if (release_gil) {
+      JNI_GIL_RELEASE_SCOPE;
+      if (sensor != NULL) {
+        (void)ASensorEventQueue_disableSensor(q, sensor);
+      }
+      if (mgr != NULL) {
+        (void)ASensorManager_destroyEventQueue(mgr, q);
+      }
+    } else {
+      if (sensor != NULL) {
+        (void)ASensorEventQueue_disableSensor(q, sensor);
+      }
+      if (mgr != NULL) {
+        (void)ASensorManager_destroyEventQueue(mgr, q);
+      }
+    }
   }
-  s->sensor = NULL;
-  s->mgr = NULL;
+  if (st->looper != NULL) {
+    ALooper *looper = st->looper;
+    st->looper = NULL;
+    ALooper_release(looper);
+  }
+  st->sensor = NULL;
+  st->mgr = NULL;
+  if (st->box != NULL) {
+    void *box = st->box;
+    st->box = NULL;
+    moonbit_decref(box);
+  }
+  if (st->gil_held) {
+    st->gil_held = 0;
+    jni_gil_source_dec();
+  }
+  if (st->has_cb) {
+    st->has_cb = 0;
+    sensor_state_release(st);
+  }
 }
 
 static void sensor_stream_finalize(void *p) {
-  sensor_stream_close_inner((jni_sensor_stream_t *)p);
+  jni_sensor_stream_t *s = (jni_sensor_stream_t *)p;
+  if (s != NULL && s->st != NULL) {
+    jni_sensor_state_t *st = s->st;
+    s->st = NULL;
+    sensor_state_close(st, 0);
+    sensor_state_release(st);
+  }
 }
 
-static void *make_sensor_stream_handle(ASensorManager *mgr, ALooper *looper,
-                                       ASensorEventQueue *queue,
-                                       const ASensor *sensor) {
+static void *make_sensor_stream_handle(jni_sensor_state_t *st) {
   jni_sensor_stream_t *s = (jni_sensor_stream_t *)moonbit_make_external_object(
       sensor_stream_finalize, sizeof(jni_sensor_stream_t));
-  s->mgr = mgr;
-  s->looper = looper;
-  s->queue = queue;
-  s->sensor = sensor;
+  s->st = st;
   return s;
 }
 
-void *jni_ndk_sensor_open(int32_t sensor_type, int32_t sampling_period_us) {
+static int sensor_looper_cb(int fd, int events, void *data) {
+  jni_sensor_state_t *st = (jni_sensor_state_t *)data;
+  int keep = 0;
+  if (st == NULL) {
+    return 0;
+  }
+  sensor_state_retain(st);
+  if (atomic_load_explicit(&st->active, memory_order_acquire) == 0) {
+    sensor_state_release(st);
+    return 0;
+  }
+  {
+    JNI_GIL_HOLD_SCOPE;
+    if (atomic_load_explicit(&st->active, memory_order_acquire) != 0 &&
+        st->invoke != NULL && st->box != NULL) {
+      void *box = st->box;
+      jni_looper_fd_fn invoke = st->invoke;
+      moonbit_incref(box);
+      keep = invoke(box, (int32_t)fd, (int32_t)events) != 0 ? 1 : 0;
+      moonbit_decref(box);
+      if (!keep) {
+        sensor_state_close(st, 0);
+      }
+    }
+  }
+  if (atomic_load_explicit(&st->active, memory_order_acquire) == 0) {
+    keep = 0;
+  }
+  sensor_state_release(st);
+  return keep;
+}
+
+static void *sensor_open_common(int32_t sensor_type, int32_t sampling_period_us,
+                                jni_looper_fd_fn invoke, void *box) {
   ASensorManager *mgr = NULL;
   ALooper *looper = NULL;
   const ASensor *sensor = NULL;
   ASensorEventQueue *queue = NULL;
+  jni_sensor_state_t *st = NULL;
+  int use_cb = (invoke != NULL && box != NULL) ? 1 : 0;
   int ok = 0;
+  st = (jni_sensor_state_t *)calloc(1, sizeof(jni_sensor_state_t));
+  if (st == NULL) {
+    return make_sensor_stream_handle(NULL);
+  }
+  atomic_init(&st->refs, use_cb ? 2 : 1);
+  atomic_init(&st->active, 1);
+  st->has_cb = use_cb;
+  if (use_cb) {
+    st->invoke = invoke;
+    st->box = box;
+    moonbit_incref(box);
+    jni_gil_source_inc();
+    st->gil_held = 1;
+  }
   {
     JNI_GIL_RELEASE_SCOPE;
     mgr = get_sensor_manager();
@@ -1140,11 +1240,24 @@ void *jni_ndk_sensor_open(int32_t sensor_type, int32_t sampling_period_us) {
       sensor = ASensorManager_getDefaultSensor(mgr, sensor_type);
     }
     if (sensor != NULL) {
-      looper = ALooper_prepare(ALOOPER_PREPARE_ALLOW_NON_CALLBACKS);
+      looper = use_cb ? ALooper_forThread()
+                      : ALooper_prepare(ALOOPER_PREPARE_ALLOW_NON_CALLBACKS);
+      if (looper == NULL && use_cb) {
+        looper = ALooper_prepare(ALOOPER_PREPARE_ALLOW_NON_CALLBACKS);
+      }
       if (looper != NULL) {
         ALooper_acquire(looper);
-        queue = ASensorManager_createEventQueue(mgr, looper, 1, NULL, NULL);
+        st->mgr = mgr;
+        st->looper = looper;
+        st->sensor = sensor;
+        if (use_cb) {
+          queue = ASensorManager_createEventQueue(
+              mgr, looper, ALOOPER_POLL_CALLBACK, sensor_looper_cb, st);
+        } else {
+          queue = ASensorManager_createEventQueue(mgr, looper, 1, NULL, NULL);
+        }
         if (queue != NULL) {
+          st->queue = queue;
           if (ASensorEventQueue_enableSensor(queue, sensor) >= 0) {
             int32_t min_delay = ASensor_getMinDelay(sensor);
             if (min_delay > 0 && sampling_period_us > 0) {
@@ -1154,11 +1267,13 @@ void *jni_ndk_sensor_open(int32_t sensor_type, int32_t sampling_period_us) {
             }
             ok = 1;
           } else {
+            st->queue = NULL;
             (void)ASensorManager_destroyEventQueue(mgr, queue);
             queue = NULL;
           }
         }
         if (!ok) {
+          st->looper = NULL;
           ALooper_release(looper);
           looper = NULL;
         }
@@ -1166,21 +1281,48 @@ void *jni_ndk_sensor_open(int32_t sensor_type, int32_t sampling_period_us) {
     }
   }
   if (!ok) {
-    return make_sensor_stream_handle(NULL, NULL, NULL, NULL);
+    atomic_store_explicit(&st->active, 0, memory_order_release);
+    if (st->box != NULL) {
+      void *b = st->box;
+      st->box = NULL;
+      moonbit_decref(b);
+    }
+    if (st->gil_held) {
+      st->gil_held = 0;
+      jni_gil_source_dec();
+    }
+    if (st->has_cb) {
+      st->has_cb = 0;
+      sensor_state_release(st);
+    }
+    sensor_state_release(st);
+    return make_sensor_stream_handle(NULL);
   }
-  return make_sensor_stream_handle(mgr, looper, queue, sensor);
+  return make_sensor_stream_handle(st);
+}
+
+void *jni_ndk_sensor_open(int32_t sensor_type, int32_t sampling_period_us) {
+  return sensor_open_common(sensor_type, sampling_period_us, NULL, NULL);
+}
+
+void *jni_ndk_sensor_open_cb(int32_t sensor_type, int32_t sampling_period_us,
+                             jni_looper_fd_fn invoke, void *box) {
+  return sensor_open_common(sensor_type, sampling_period_us, invoke, box);
 }
 
 int32_t jni_ndk_sensor_poll(void *handle, int32_t max_events,
                             int32_t *out_meta, int64_t *out_ts,
                             float *out_vals) {
   jni_sensor_stream_t *s = (jni_sensor_stream_t *)handle;
+  jni_sensor_state_t *st = s != NULL ? s->st : NULL;
   ASensorEvent stack_evs[32];
   ASensorEvent *evs = stack_evs;
   ssize_t got;
   ssize_t i;
   int32_t cap;
-  if (s == NULL || s->queue == NULL || max_events <= 0 || out_meta == NULL ||
+  if (st == NULL ||
+      atomic_load_explicit(&st->active, memory_order_acquire) == 0 ||
+      st->queue == NULL || max_events <= 0 || out_meta == NULL ||
       out_ts == NULL || out_vals == NULL) {
     return 0;
   }
@@ -1206,7 +1348,7 @@ int32_t jni_ndk_sensor_poll(void *handle, int32_t max_events,
   }
   {
     JNI_GIL_RELEASE_SCOPE;
-    got = ASensorEventQueue_getEvents(s->queue, evs, (size_t)cap);
+    got = ASensorEventQueue_getEvents(st->queue, evs, (size_t)cap);
   }
   if (got <= 0) {
     if (evs != stack_evs) {
@@ -1258,15 +1400,18 @@ int32_t jni_ndk_sensor_poll(void *handle, int32_t max_events,
 
 void jni_ndk_sensor_close(void *handle) {
   jni_sensor_stream_t *s = (jni_sensor_stream_t *)handle;
-  if (s != NULL && (s->queue != NULL || s->looper != NULL)) {
-    JNI_GIL_RELEASE_SCOPE;
-    sensor_stream_close_inner(s);
+  if (s != NULL && s->st != NULL) {
+    sensor_state_close(s->st, 1);
   }
 }
 
 int32_t jni_ndk_sensor_is_closed(void *handle) {
   jni_sensor_stream_t *s = (jni_sensor_stream_t *)handle;
-  return (s == NULL || s->queue == NULL) ? 1 : 0;
+  return (s == NULL || s->st == NULL ||
+          atomic_load_explicit(&s->st->active, memory_order_acquire) == 0 ||
+          s->st->queue == NULL)
+             ? 1
+             : 0;
 }
 
 /* ALooper FD watch (reference-counted state, GIL-safe callback) */
@@ -1655,6 +1800,15 @@ int32_t jni_ndk_sensor_available(int32_t sensor_type) {
 void *jni_ndk_sensor_open(int32_t sensor_type, int32_t sampling_period_us) {
   (void)sensor_type;
   (void)sampling_period_us;
+  return ndk_host_empty_handle();
+}
+
+void *jni_ndk_sensor_open_cb(int32_t sensor_type, int32_t sampling_period_us,
+                             jni_looper_fd_fn invoke, void *box) {
+  (void)sensor_type;
+  (void)sampling_period_us;
+  (void)invoke;
+  (void)box;
   return ndk_host_empty_handle();
 }
 

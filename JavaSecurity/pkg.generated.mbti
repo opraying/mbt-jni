@@ -1125,6 +1125,7 @@ pub fn Key::format(Self) -> String?
 pub fn Key::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Key::hash(Self) -> Int32
 pub fn Key::hash_combine(Self, Hasher) -> Unit
+pub fn Key::implement(algorithm? : () -> String? raise?, format? : () -> String? raise?, encoded? : () -> @JniRuntime.JByteArray? raise?) -> Self raise @JniRuntime.JniError
 pub fn Key::not_equal(Self, Self) -> Bool
 pub fn Key::output(Self, &Logger) -> Unit
 pub fn Key::static_class_name() -> Bytes?
@@ -1623,6 +1624,7 @@ pub fn KeyStore_Entry_Attribute::equal(Self, Self) -> Bool
 pub fn KeyStore_Entry_Attribute::from_jobject(@JniRuntime.JObject) -> Self
 pub fn KeyStore_Entry_Attribute::hash(Self) -> Int32
 pub fn KeyStore_Entry_Attribute::hash_combine(Self, Hasher) -> Unit
+pub fn KeyStore_Entry_Attribute::implement(name? : () -> String? raise?, value? : () -> String? raise?) -> Self raise @JniRuntime.JniError
 pub fn KeyStore_Entry_Attribute::name(Self) -> String?
 pub fn KeyStore_Entry_Attribute::not_equal(Self, Self) -> Bool
 pub fn KeyStore_Entry_Attribute::output(Self, &Logger) -> Unit
@@ -2197,6 +2199,7 @@ pub fn PrivateKey::format(Self) -> String?
 pub fn PrivateKey::from_jobject(@JniRuntime.JObject) -> Self
 pub fn PrivateKey::hash(Self) -> Int32
 pub fn PrivateKey::hash_combine(Self, Hasher) -> Unit
+pub fn PrivateKey::implement(algorithm? : () -> String? raise?, format? : () -> String? raise?, encoded? : () -> @JniRuntime.JByteArray? raise?) -> Self raise @JniRuntime.JniError
 pub fn PrivateKey::not_equal(Self, Self) -> Bool
 pub fn PrivateKey::output(Self, &Logger) -> Unit
 pub fn PrivateKey::static_class_name() -> Bytes?
@@ -2454,6 +2457,7 @@ pub fn PublicKey::format(Self) -> String?
 pub fn PublicKey::from_jobject(@JniRuntime.JObject) -> Self
 pub fn PublicKey::hash(Self) -> Int32
 pub fn PublicKey::hash_combine(Self, Hasher) -> Unit
+pub fn PublicKey::implement(algorithm? : () -> String? raise?, format? : () -> String? raise?, encoded? : () -> @JniRuntime.JByteArray? raise?) -> Self raise @JniRuntime.JniError
 pub fn PublicKey::not_equal(Self, Self) -> Bool
 pub fn PublicKey::output(Self, &Logger) -> Unit
 pub fn PublicKey::static_class_name() -> Bytes?

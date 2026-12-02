@@ -2058,6 +2058,7 @@ pub fn RunnableScheduler::equal(Self, Self) -> Bool
 pub fn RunnableScheduler::from_jobject(@JniRuntime.JObject) -> Self
 pub fn RunnableScheduler::hash(Self) -> Int32
 pub fn RunnableScheduler::hash_combine(Self, Hasher) -> Unit
+pub fn RunnableScheduler::implement(schedule_with_delay? : (Int64, @JavaLang.Runnable?) -> Unit raise?, cancel? : (@JavaLang.Runnable?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn RunnableScheduler::not_equal(Self, Self) -> Bool
 pub fn RunnableScheduler::output(Self, &@builtin.Logger) -> Unit
 pub fn[T : @JavaLang.IsRunnable] RunnableScheduler::schedule_with_delay(Self, Int64, T) -> Unit
@@ -2162,6 +2163,7 @@ pub fn Tracer::equal(Self, Self) -> Bool
 pub fn Tracer::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Tracer::hash(Self) -> Int32
 pub fn Tracer::hash_combine(Self, Hasher) -> Unit
+pub fn Tracer::implement(is_enabled? : () -> Bool raise?, begin_section? : (String) -> Unit raise?, end_section? : () -> Unit raise?, begin_async_section? : (String, Int32) -> Unit raise?, end_async_section? : (String, Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn Tracer::is_enabled(Self) -> Bool
 pub fn Tracer::not_equal(Self, Self) -> Bool
 pub fn Tracer::output(Self, &@builtin.Logger) -> Unit

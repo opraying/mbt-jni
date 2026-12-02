@@ -422,6 +422,7 @@ pub fn AccessibilityEventSource::equal(Self, Self) -> Bool
 pub fn AccessibilityEventSource::from_jobject(@JniRuntime.JObject) -> Self
 pub fn AccessibilityEventSource::hash(Self) -> Int32
 pub fn AccessibilityEventSource::hash_combine(Self, Hasher) -> Unit
+pub fn AccessibilityEventSource::implement(send_accessibility_event? : (Int32) -> Unit raise?, send_accessibility_event_unchecked? : (AccessibilityEvent?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn AccessibilityEventSource::not_equal(Self, Self) -> Bool
 pub fn AccessibilityEventSource::output(Self, &Logger) -> Unit
 pub fn AccessibilityEventSource::send_accessibility_event(Self, Int32) -> Unit

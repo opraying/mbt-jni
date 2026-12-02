@@ -87,7 +87,11 @@ pub fn adopt_object(NullableObject) -> JObject?
 
 pub async fn[X] all_async(ArrayView[async () -> X], max_concurrent? : Int32) -> Array[X]
 
+pub fn alloc_activity_result_waiter((Int32, JObject?) -> Unit) -> Int32
+
 pub fn alloc_object(JObject) -> JObject? raise JniError
+
+pub fn alloc_permission_result_waiter((JObject, JObject) -> Unit) -> Int32
 
 pub async fn[X] any_async(ArrayView[async () -> X], max_concurrent? : Int32, allow_failure? : Bool) -> X
 
@@ -237,6 +241,10 @@ pub fn call_suspend((JObject) -> JObject? raise, Int32) -> JObject? raise
 
 pub fn call_void(JObject, JMethod, Args) -> Unit
 
+pub fn cancel_activity_result_waiter(Int32) -> Unit
+
+pub fn cancel_permission_result_waiter(Int32) -> Unit
+
 pub fn[T : JavaObject] cast(JObject) -> T?
 
 pub fn char_array_get(JObject, Int32, FixedArray[UInt16]) -> Unit
@@ -265,7 +273,11 @@ pub fn direct_buffer_position(JObject) -> Int32
 
 pub fn direct_buffer_set_position_limit(JObject, Int32, Int32) -> Bool
 
+pub fn dispatch_activity_result_host(Int32, Int32, JObject?) -> Bool
+
 pub fn dispatch_main(() -> Unit) -> Unit
+
+pub fn dispatch_permission_result_host(Int32, JObject, JObject) -> Bool
 
 pub fn double_array_get(JObject, Int32, FixedArray[Double]) -> Unit
 
@@ -1325,6 +1337,8 @@ pub fn SensorStream::close(Self) -> Unit
 pub fn SensorStream::is_closed(Self) -> Bool
 pub fn SensorStream::open(Int32, sampling_period_us? : Int32) -> Self raise JniError
 pub fn SensorStream::poll_events(Self, max_events? : Int32) -> Array[SensorEventSample]
+pub fn SensorStream::subscribe(Int32, (Array[SensorEventSample]) -> Bool, sampling_period_us? : Int32) -> Subscription raise JniError
+pub fn SensorStream::to_queue(Int32, sampling_period_us? : Int32, capacity? : Int32) -> (AsyncQueue[SensorEventSample], Subscription) raise JniError
 
 pub struct Subscription {
   // private fields

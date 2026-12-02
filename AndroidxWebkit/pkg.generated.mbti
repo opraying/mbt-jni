@@ -1126,6 +1126,7 @@ pub fn PrerenderOperationCallback::equal(Self, Self) -> Bool
 pub fn PrerenderOperationCallback::from_jobject(@JniRuntime.JObject) -> Self
 pub fn PrerenderOperationCallback::hash(Self) -> Int32
 pub fn PrerenderOperationCallback::hash_combine(Self, Hasher) -> Unit
+pub fn PrerenderOperationCallback::implement(on_prerender_activated? : () -> Unit raise?, on_error? : (PrerenderException) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn PrerenderOperationCallback::not_equal(Self, Self) -> Bool
 pub fn[T : IsPrerenderException] PrerenderOperationCallback::on_error(Self, T) -> Unit
 pub fn PrerenderOperationCallback::on_prerender_activated(Self) -> Unit

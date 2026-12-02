@@ -1263,6 +1263,7 @@ pub fn SSLSessionBindingListener::equal(Self, Self) -> Bool
 pub fn SSLSessionBindingListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn SSLSessionBindingListener::hash(Self) -> Int32
 pub fn SSLSessionBindingListener::hash_combine(Self, Hasher) -> Unit
+pub fn SSLSessionBindingListener::implement(value_bound? : (SSLSessionBindingEvent?) -> Unit raise?, value_unbound? : (SSLSessionBindingEvent?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn SSLSessionBindingListener::not_equal(Self, Self) -> Bool
 pub fn SSLSessionBindingListener::output(Self, &Logger) -> Unit
 pub fn SSLSessionBindingListener::static_class_name() -> Bytes?

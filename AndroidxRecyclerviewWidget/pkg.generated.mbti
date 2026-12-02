@@ -1282,6 +1282,7 @@ pub fn ItemTouchUIUtil::equal(Self, Self) -> Bool
 pub fn ItemTouchUIUtil::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ItemTouchUIUtil::hash(Self) -> Int32
 pub fn ItemTouchUIUtil::hash_combine(Self, Hasher) -> Unit
+pub fn ItemTouchUIUtil::implement(on_draw? : (@AndroidGraphics.Canvas?, RecyclerView?, @AndroidView.View?, Float, Float, Int32, Bool) -> Unit raise?, on_draw_over? : (@AndroidGraphics.Canvas?, RecyclerView?, @AndroidView.View?, Float, Float, Int32, Bool) -> Unit raise?, clear_view? : (@AndroidView.View?) -> Unit raise?, on_selected? : (@AndroidView.View?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ItemTouchUIUtil::not_equal(Self, Self) -> Bool
 pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : IsRecyclerView, T2 : @AndroidView.IsView] ItemTouchUIUtil::on_draw(Self, T0, T1, T2, Float, Float, Int32, Bool) -> Unit
 pub fn[T0 : @AndroidGraphics.IsCanvas, T1 : IsRecyclerView, T2 : @AndroidView.IsView] ItemTouchUIUtil::on_draw_over(Self, T0, T1, T2, Float, Float, Int32, Bool) -> Unit
@@ -1722,6 +1723,7 @@ pub fn ListUpdateCallback::equal(Self, Self) -> Bool
 pub fn ListUpdateCallback::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ListUpdateCallback::hash(Self) -> Int32
 pub fn ListUpdateCallback::hash_combine(Self, Hasher) -> Unit
+pub fn ListUpdateCallback::implement(on_inserted? : (Int32, Int32) -> Unit raise?, on_removed? : (Int32, Int32) -> Unit raise?, on_moved? : (Int32, Int32) -> Unit raise?, on_changed? : (Int32, Int32, @JavaLang.Object?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ListUpdateCallback::not_equal(Self, Self) -> Bool
 pub fn[T : @JavaLang.IsObject] ListUpdateCallback::on_changed(Self, Int32, Int32, T?) -> Unit
 pub fn ListUpdateCallback::on_inserted(Self, Int32, Int32) -> Unit
@@ -3474,6 +3476,7 @@ pub fn RecyclerView_OnChildAttachStateChangeListener::equal(Self, Self) -> Bool
 pub fn RecyclerView_OnChildAttachStateChangeListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn RecyclerView_OnChildAttachStateChangeListener::hash(Self) -> Int32
 pub fn RecyclerView_OnChildAttachStateChangeListener::hash_combine(Self, Hasher) -> Unit
+pub fn RecyclerView_OnChildAttachStateChangeListener::implement(on_child_view_attached_to_window? : (@AndroidView.View) -> Unit raise?, on_child_view_detached_from_window? : (@AndroidView.View) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn RecyclerView_OnChildAttachStateChangeListener::not_equal(Self, Self) -> Bool
 pub fn[T : @AndroidView.IsView] RecyclerView_OnChildAttachStateChangeListener::on_child_view_attached_to_window(Self, T) -> Unit
 pub fn[T : @AndroidView.IsView] RecyclerView_OnChildAttachStateChangeListener::on_child_view_detached_from_window(Self, T) -> Unit
@@ -3524,6 +3527,7 @@ pub fn RecyclerView_OnItemTouchListener::equal(Self, Self) -> Bool
 pub fn RecyclerView_OnItemTouchListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn RecyclerView_OnItemTouchListener::hash(Self) -> Int32
 pub fn RecyclerView_OnItemTouchListener::hash_combine(Self, Hasher) -> Unit
+pub fn RecyclerView_OnItemTouchListener::implement(on_intercept_touch_event? : (RecyclerView, @AndroidView.MotionEvent) -> Bool raise?, on_touch_event? : (RecyclerView, @AndroidView.MotionEvent) -> Unit raise?, on_request_disallow_intercept_touch_event? : (Bool) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn RecyclerView_OnItemTouchListener::not_equal(Self, Self) -> Bool
 pub fn[T0 : IsRecyclerView, T1 : @AndroidView.IsMotionEvent] RecyclerView_OnItemTouchListener::on_intercept_touch_event(Self, T0, T1) -> Bool
 pub fn RecyclerView_OnItemTouchListener::on_request_disallow_intercept_touch_event(Self, Bool) -> Unit
@@ -4765,6 +4769,7 @@ pub fn ViewTypeStorage_ViewTypeLookup::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ViewTypeStorage_ViewTypeLookup::global_to_local(Self, Int32) -> Int32
 pub fn ViewTypeStorage_ViewTypeLookup::hash(Self) -> Int32
 pub fn ViewTypeStorage_ViewTypeLookup::hash_combine(Self, Hasher) -> Unit
+pub fn ViewTypeStorage_ViewTypeLookup::implement(local_to_global? : (Int32) -> Int32 raise?, global_to_local? : (Int32) -> Int32 raise?, dispose? : () -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ViewTypeStorage_ViewTypeLookup::local_to_global(Self, Int32) -> Int32
 pub fn ViewTypeStorage_ViewTypeLookup::not_equal(Self, Self) -> Bool
 pub fn ViewTypeStorage_ViewTypeLookup::output(Self, &Logger) -> Unit

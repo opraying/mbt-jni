@@ -562,6 +562,7 @@ pub fn FontScaleConverter::for_scale_available() -> Bool
 pub fn FontScaleConverter::from_jobject(@JniRuntime.JObject) -> Self
 pub fn FontScaleConverter::hash(Self) -> Int32
 pub fn FontScaleConverter::hash_combine(Self, Hasher) -> Unit
+pub fn FontScaleConverter::implement(convert_sp_to_dp? : (Float) -> Float raise?, convert_dp_to_sp? : (Float) -> Float raise?) -> Self raise @JniRuntime.JniError
 pub fn FontScaleConverter::is_non_linear_font_scaling_active(Float) -> Bool raise @JniRuntime.JniError
 pub fn FontScaleConverter::is_non_linear_font_scaling_active_available() -> Bool
 pub fn FontScaleConverter::not_equal(Self, Self) -> Bool

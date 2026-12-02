@@ -159,6 +159,118 @@ priv struct LifeBox {
 let life_box : @ref.Ref[LifeBox?] = @ref.Ref(None)
 
 ///|
+const ASYNC_REQ_CODE_MIN : Int32 = 0x5F00
+
+///|
+const ASYNC_REQ_CODE_MAX : Int32 = 0x7EFF
+
+///|
+let next_async_req_code : @ref.Ref[Int32] = @ref.Ref(ASYNC_REQ_CODE_MIN)
+
+///|
+let pending_activity_results : Map[Int32, (Int32, JObject?) -> Unit] = Map([])
+
+///|
+let pending_permission_results : Map[Int32, (JObject, JObject) -> Unit] = Map([])
+
+///|
+fn alloc_async_req_code() -> Int32 {
+  let span = ASYNC_REQ_CODE_MAX - ASYNC_REQ_CODE_MIN + 1
+  let mut tries = 0
+  while tries < span {
+    let code = next_async_req_code.val
+    next_async_req_code.val = if code >= ASYNC_REQ_CODE_MAX {
+      ASYNC_REQ_CODE_MIN
+    } else {
+      code + 1
+    }
+    if !pending_activity_results.contains(code) &&
+      !pending_permission_results.contains(code) {
+      return code
+    }
+    tries = tries + 1
+  }
+  let fallback = next_async_req_code.val
+  next_async_req_code.val = if fallback >= ASYNC_REQ_CODE_MAX {
+    ASYNC_REQ_CODE_MIN
+  } else {
+    fallback + 1
+  }
+  fallback
+}
+
+///|
+/// Register a one-shot waiter for `MbtActivity.onActivityResult` and return
+/// a fresh positive 16-bit request code (`0x5F00 .. 0x7EFF`).
+pub fn alloc_activity_result_waiter(
+  on_done : (Int32, JObject?) -> Unit,
+) -> Int32 {
+  let code = alloc_async_req_code()
+  pending_activity_results[code] = on_done
+  code
+}
+
+///|
+/// Remove a pending `onActivityResult` waiter if it has not yet completed.
+pub fn cancel_activity_result_waiter(request_code : Int32) -> Unit {
+  pending_activity_results.remove(request_code)
+}
+
+///|
+/// Dispatch an `onActivityResult` payload to a registered waiter, returning
+/// `true` if `request_code` matched an active waiter.
+pub fn dispatch_activity_result_host(
+  request_code : Int32,
+  result_code : Int32,
+  data : JObject?,
+) -> Bool {
+  match pending_activity_results.get(request_code) {
+    Some(cb) => {
+      pending_activity_results.remove(request_code)
+      cb(result_code, data)
+      true
+    }
+    None => false
+  }
+}
+
+///|
+/// Register a one-shot waiter for `MbtActivity.onRequestPermissionsResult` and
+/// return a fresh positive 16-bit request code (`0x5F00 .. 0x7EFF`).
+pub fn alloc_permission_result_waiter(
+  on_done : (JObject, JObject) -> Unit,
+) -> Int32 {
+  let code = alloc_async_req_code()
+  pending_permission_results[code] = on_done
+  code
+}
+
+///|
+/// Remove a pending `onRequestPermissionsResult` waiter if it has not yet
+/// completed.
+pub fn cancel_permission_result_waiter(request_code : Int32) -> Unit {
+  pending_permission_results.remove(request_code)
+}
+
+///|
+/// Dispatch an `onRequestPermissionsResult` payload to a registered waiter,
+/// returning `true` if `request_code` matched an active waiter.
+pub fn dispatch_permission_result_host(
+  request_code : Int32,
+  permissions : JObject,
+  grant_results : JObject,
+) -> Bool {
+  match pending_permission_results.get(request_code) {
+    Some(cb) => {
+      pending_permission_results.remove(request_code)
+      cb(permissions, grant_results)
+      true
+    }
+    None => false
+  }
+}
+
+///|
 fn run_life(f : (JObject) -> Unit, activity : JObject) -> Unit {
   f(activity)
 }
@@ -168,7 +280,40 @@ fn fire_life() -> Unit {
   let kind = jni_life_kind()
   match adopt_object(jni_life_self()) {
     None => ()
-    Some(activity) =>
+    Some(activity) => {
+      if kind == 10 {
+        let req_code = jni_life_i32(0)
+        let res_code = jni_life_i32(1)
+        let data = adopt_object(jni_life_obj(0))
+        if dispatch_activity_result_host(req_code, res_code, data) {
+          return
+        }
+        match life_box.val {
+          Some(box) =>
+            (box.life.on_activity_result)(activity, req_code, res_code, data)
+          None => ()
+        }
+        return
+      }
+      if kind == 11 {
+        let req_code = jni_life_i32(0)
+        match (adopt_object(jni_life_obj(0)), adopt_object(jni_life_obj(1))) {
+          (Some(perms), Some(grants)) => {
+            if dispatch_permission_result_host(req_code, perms, grants) {
+              return
+            }
+            match life_box.val {
+              Some(box) =>
+                (box.life.on_request_permissions_result)(
+                  activity, req_code, perms, grants,
+                )
+              None => ()
+            }
+          }
+          _ => ()
+        }
+        return
+      }
       match life_box.val {
         None => ()
         Some(box) => {
@@ -205,25 +350,6 @@ fn fire_life() -> Unit {
             match adopt_object(jni_life_obj(0)) {
               Some(bundle) => (life.on_restore_instance_state)(activity, bundle)
               None => ()
-            }
-          } else if kind == 10 {
-            (life.on_activity_result)(
-              activity,
-              jni_life_i32(0),
-              jni_life_i32(1),
-              adopt_object(jni_life_obj(0)),
-            )
-          } else if kind == 11 {
-            match
-              (adopt_object(jni_life_obj(0)), adopt_object(jni_life_obj(1))) {
-              (Some(perms), Some(grants)) =>
-                (life.on_request_permissions_result)(
-                  activity,
-                  jni_life_i32(0),
-                  perms,
-                  grants,
-                )
-              _ => ()
             }
           } else if kind == 12 {
             (life.on_new_intent)(activity, adopt_object(jni_life_obj(0)))
@@ -262,6 +388,7 @@ fn fire_life() -> Unit {
           }
         }
       }
+    }
   }
 }
 

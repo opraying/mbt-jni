@@ -830,6 +830,7 @@ pub fn[T] DnsResolver_Callback::equal(Self[T], Self[T]) -> Bool
 pub fn[T] DnsResolver_Callback::from_jobject(@JniRuntime.JObject) -> Self[T]
 pub fn[T] DnsResolver_Callback::hash(Self[T]) -> Int32
 pub fn[T] DnsResolver_Callback::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T : @JniRuntime.JavaObject] DnsResolver_Callback::implement(on_answer? : (T, Int32) -> Unit raise?, on_error? : (DnsResolver_DnsException) -> Unit raise?) -> Self[T] raise @JniRuntime.JniError
 pub fn[T] DnsResolver_Callback::not_equal(Self[T], Self[T]) -> Bool
 pub fn[T : @JniRuntime.JavaObject] DnsResolver_Callback::on_answer(Self[T], T, Int32) -> Unit raise @JniRuntime.JniError
 pub fn DnsResolver_Callback::on_answer_available() -> Bool

@@ -553,6 +553,7 @@ pub fn KeyListener::equal(Self, Self) -> Bool
 pub fn KeyListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn KeyListener::hash(Self) -> Int32
 pub fn KeyListener::hash_combine(Self, Hasher) -> Unit
+pub fn KeyListener::implement(input_type? : () -> Int32 raise?, on_key_down? : (@AndroidView.View?, @AndroidText.Editable?, Int32, @AndroidView.KeyEvent?) -> Bool raise?, on_key_up? : (@AndroidView.View?, @AndroidText.Editable?, Int32, @AndroidView.KeyEvent?) -> Bool raise?, on_key_other? : (@AndroidView.View?, @AndroidText.Editable?, @AndroidView.KeyEvent?) -> Bool raise?, clear_meta_key_state? : (@AndroidView.View?, @AndroidText.Editable?, Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn KeyListener::input_type(Self) -> Int32
 pub fn KeyListener::not_equal(Self, Self) -> Bool
 pub fn[T0 : @AndroidView.IsView, T1 : @AndroidText.IsEditable, T3 : @AndroidView.IsKeyEvent] KeyListener::on_key_down(Self, T0, T1, Int32, T3) -> Bool
@@ -681,6 +682,7 @@ pub fn MovementMethod::equal(Self, Self) -> Bool
 pub fn MovementMethod::from_jobject(@JniRuntime.JObject) -> Self
 pub fn MovementMethod::hash(Self) -> Int32
 pub fn MovementMethod::hash_combine(Self, Hasher) -> Unit
+pub fn MovementMethod::implement(initialize? : (@AndroidWidget.TextView?, @AndroidText.Spannable?) -> Unit raise?, on_key_down? : (@AndroidWidget.TextView?, @AndroidText.Spannable?, Int32, @AndroidView.KeyEvent?) -> Bool raise?, on_key_up? : (@AndroidWidget.TextView?, @AndroidText.Spannable?, Int32, @AndroidView.KeyEvent?) -> Bool raise?, on_key_other? : (@AndroidWidget.TextView?, @AndroidText.Spannable?, @AndroidView.KeyEvent?) -> Bool raise?, on_take_focus? : (@AndroidWidget.TextView?, @AndroidText.Spannable?, Int32) -> Unit raise?, on_trackball_event? : (@AndroidWidget.TextView?, @AndroidText.Spannable?, @AndroidView.MotionEvent?) -> Bool raise?, on_touch_event? : (@AndroidWidget.TextView?, @AndroidText.Spannable?, @AndroidView.MotionEvent?) -> Bool raise?, on_generic_motion_event? : (@AndroidWidget.TextView?, @AndroidText.Spannable?, @AndroidView.MotionEvent?) -> Bool raise?, can_select_arbitrarily? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable] MovementMethod::initialize(Self, T0, T1) -> Unit
 pub fn MovementMethod::not_equal(Self, Self) -> Bool
 pub fn[T0 : @AndroidWidget.IsTextView, T1 : @AndroidText.IsSpannable, T2 : @AndroidView.IsMotionEvent] MovementMethod::on_generic_motion_event(Self, T0, T1, T2) -> Bool
@@ -1167,6 +1169,7 @@ pub fn TransformationMethod::from_jobject(@JniRuntime.JObject) -> Self
 pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidView.IsView] TransformationMethod::get_transformation(Self, T0, T1) -> @JavaLang.CharSequence?
 pub fn TransformationMethod::hash(Self) -> Int32
 pub fn TransformationMethod::hash_combine(Self, Hasher) -> Unit
+pub fn TransformationMethod::implement(get_transformation? : (@JavaLang.CharSequence?, @AndroidView.View?) -> @JavaLang.CharSequence? raise?, on_focus_changed? : (@AndroidView.View?, @JavaLang.CharSequence?, Bool, Int32, @AndroidGraphics.Rect?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn TransformationMethod::not_equal(Self, Self) -> Bool
 pub fn[T0 : @AndroidView.IsView, T1 : @JavaLang.ToCharSequence, T4 : @AndroidGraphics.IsRect] TransformationMethod::on_focus_changed(Self, T0, T1, Bool, Int32, T4) -> Unit
 pub fn TransformationMethod::output(Self, &Logger) -> Unit

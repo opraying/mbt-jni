@@ -692,6 +692,7 @@ pub fn DifferentialMotionFlingTarget::equal(Self, Self) -> Bool
 pub fn DifferentialMotionFlingTarget::from_jobject(@JniRuntime.JObject) -> Self
 pub fn DifferentialMotionFlingTarget::hash(Self) -> Int32
 pub fn DifferentialMotionFlingTarget::hash_combine(Self, Hasher) -> Unit
+pub fn DifferentialMotionFlingTarget::implement(start_differential_motion_fling? : (Float) -> Bool raise?, stop_differential_motion_fling? : () -> Unit raise?, scaled_scroll_factor? : () -> Float raise?) -> Self raise @JniRuntime.JniError
 pub fn DifferentialMotionFlingTarget::not_equal(Self, Self) -> Bool
 pub fn DifferentialMotionFlingTarget::output(Self, &Logger) -> Unit
 pub fn DifferentialMotionFlingTarget::scaled_scroll_factor(Self) -> Float
@@ -1230,6 +1231,7 @@ pub fn MenuHost::equal(Self, Self) -> Bool
 pub fn MenuHost::from_jobject(@JniRuntime.JObject) -> Self
 pub fn MenuHost::hash(Self) -> Int32
 pub fn MenuHost::hash_combine(Self, Hasher) -> Unit
+pub fn MenuHost::implement(add_menu_provider? : (MenuProvider) -> Unit raise?, add_menu_provider_lifecycle_owner? : (MenuProvider, @AndroidxLifecycle.LifecycleOwner) -> Unit raise?, add_menu_provider_lifecycle_owner_state? : (MenuProvider, @AndroidxLifecycle.LifecycleOwner, @AndroidxLifecycle.Lifecycle_State) -> Unit raise?, remove_menu_provider? : (MenuProvider) -> Unit raise?, invalidate_menu? : () -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn MenuHost::invalidate_menu(Self) -> Unit
 pub fn MenuHost::not_equal(Self, Self) -> Bool
 pub fn MenuHost::output(Self, &Logger) -> Unit
@@ -1333,6 +1335,7 @@ pub fn MenuItemCompat_OnActionExpandListener::equal(Self, Self) -> Bool
 pub fn MenuItemCompat_OnActionExpandListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn MenuItemCompat_OnActionExpandListener::hash(Self) -> Int32
 pub fn MenuItemCompat_OnActionExpandListener::hash_combine(Self, Hasher) -> Unit
+pub fn MenuItemCompat_OnActionExpandListener::implement(on_menu_item_action_expand? : (@AndroidView.MenuItem?) -> Bool raise?, on_menu_item_action_collapse? : (@AndroidView.MenuItem?) -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn MenuItemCompat_OnActionExpandListener::not_equal(Self, Self) -> Bool
 pub fn[T : @AndroidView.IsMenuItem] MenuItemCompat_OnActionExpandListener::on_menu_item_action_collapse(Self, T) -> Bool
 pub fn[T : @AndroidView.IsMenuItem] MenuItemCompat_OnActionExpandListener::on_menu_item_action_expand(Self, T) -> Bool
@@ -1392,6 +1395,7 @@ pub fn MenuProvider::equal(Self, Self) -> Bool
 pub fn MenuProvider::from_jobject(@JniRuntime.JObject) -> Self
 pub fn MenuProvider::hash(Self) -> Int32
 pub fn MenuProvider::hash_combine(Self, Hasher) -> Unit
+pub fn MenuProvider::implement(on_create_menu? : (@AndroidView.Menu, @AndroidView.MenuInflater) -> Unit raise?, on_menu_item_selected? : (@AndroidView.MenuItem) -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn MenuProvider::not_equal(Self, Self) -> Bool
 pub fn[T0 : @AndroidView.IsMenu, T1 : @AndroidView.IsMenuInflater] MenuProvider::on_create_menu(Self, T0, T1) -> Unit
 pub fn[T : @AndroidView.IsMenu] MenuProvider::on_menu_closed(Self, T) -> Unit
@@ -1459,6 +1463,7 @@ pub fn NestedScrollingChild::from_jobject(@JniRuntime.JObject) -> Self
 pub fn NestedScrollingChild::has_nested_scrolling_parent(Self) -> Bool
 pub fn NestedScrollingChild::hash(Self) -> Int32
 pub fn NestedScrollingChild::hash_combine(Self, Hasher) -> Unit
+pub fn NestedScrollingChild::implement(set_nested_scrolling_enabled? : (Bool) -> Unit raise?, is_nested_scrolling_enabled? : () -> Bool raise?, start_nested_scroll? : (Int32) -> Bool raise?, stop_nested_scroll? : () -> Unit raise?, has_nested_scrolling_parent? : () -> Bool raise?, dispatch_nested_scroll? : (Int32, Int32, Int32, Int32, @JniRuntime.JIntArray?) -> Bool raise?, dispatch_nested_pre_scroll? : (Int32, Int32, @JniRuntime.JIntArray?, @JniRuntime.JIntArray?) -> Bool raise?, dispatch_nested_fling? : (Float, Float, Bool) -> Bool raise?, dispatch_nested_pre_fling? : (Float, Float) -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn NestedScrollingChild::is_nested_scrolling_enabled(Self) -> Bool
 pub fn NestedScrollingChild::not_equal(Self, Self) -> Bool
 pub fn NestedScrollingChild::output(Self, &Logger) -> Unit
@@ -1495,6 +1500,7 @@ pub fn NestedScrollingChild2::has_nested_scrolling_parent(Self) -> Bool
 pub fn NestedScrollingChild2::has_nested_scrolling_parent_int(Self, Int32) -> Bool
 pub fn NestedScrollingChild2::hash(Self) -> Int32
 pub fn NestedScrollingChild2::hash_combine(Self, Hasher) -> Unit
+pub fn NestedScrollingChild2::implement(start_nested_scroll_int? : (Int32, Int32) -> Bool raise?, stop_nested_scroll_int? : (Int32) -> Unit raise?, has_nested_scrolling_parent_int? : (Int32) -> Bool raise?, dispatch_nested_scroll_int? : (Int32, Int32, Int32, Int32, @JniRuntime.JIntArray?, Int32) -> Bool raise?, dispatch_nested_pre_scroll_int? : (Int32, Int32, @JniRuntime.JIntArray?, @JniRuntime.JIntArray?, Int32) -> Bool raise?, set_nested_scrolling_enabled? : (Bool) -> Unit raise?, is_nested_scrolling_enabled? : () -> Bool raise?, start_nested_scroll? : (Int32) -> Bool raise?, stop_nested_scroll? : () -> Unit raise?, has_nested_scrolling_parent? : () -> Bool raise?, dispatch_nested_scroll? : (Int32, Int32, Int32, Int32, @JniRuntime.JIntArray?) -> Bool raise?, dispatch_nested_pre_scroll? : (Int32, Int32, @JniRuntime.JIntArray?, @JniRuntime.JIntArray?) -> Bool raise?, dispatch_nested_fling? : (Float, Float, Bool) -> Bool raise?, dispatch_nested_pre_fling? : (Float, Float) -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn NestedScrollingChild2::is_nested_scrolling_enabled(Self) -> Bool
 pub fn NestedScrollingChild2::not_equal(Self, Self) -> Bool
 pub fn NestedScrollingChild2::output(Self, &Logger) -> Unit
@@ -1536,6 +1542,7 @@ pub fn NestedScrollingChild3::has_nested_scrolling_parent(Self) -> Bool
 pub fn NestedScrollingChild3::has_nested_scrolling_parent_int(Self, Int32) -> Bool
 pub fn NestedScrollingChild3::hash(Self) -> Int32
 pub fn NestedScrollingChild3::hash_combine(Self, Hasher) -> Unit
+pub fn NestedScrollingChild3::implement(dispatch_nested_scroll_int_array_int? : (Int32, Int32, Int32, Int32, @JniRuntime.JIntArray?, Int32, @JniRuntime.JIntArray) -> Unit raise?, start_nested_scroll_int? : (Int32, Int32) -> Bool raise?, stop_nested_scroll_int? : (Int32) -> Unit raise?, has_nested_scrolling_parent_int? : (Int32) -> Bool raise?, dispatch_nested_scroll_int? : (Int32, Int32, Int32, Int32, @JniRuntime.JIntArray?, Int32) -> Bool raise?, dispatch_nested_pre_scroll_int? : (Int32, Int32, @JniRuntime.JIntArray?, @JniRuntime.JIntArray?, Int32) -> Bool raise?, set_nested_scrolling_enabled? : (Bool) -> Unit raise?, is_nested_scrolling_enabled? : () -> Bool raise?, start_nested_scroll? : (Int32) -> Bool raise?, stop_nested_scroll? : () -> Unit raise?, has_nested_scrolling_parent? : () -> Bool raise?, dispatch_nested_scroll? : (Int32, Int32, Int32, Int32, @JniRuntime.JIntArray?) -> Bool raise?, dispatch_nested_pre_scroll? : (Int32, Int32, @JniRuntime.JIntArray?, @JniRuntime.JIntArray?) -> Bool raise?, dispatch_nested_fling? : (Float, Float, Bool) -> Bool raise?, dispatch_nested_pre_fling? : (Float, Float) -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn NestedScrollingChild3::is_nested_scrolling_enabled(Self) -> Bool
 pub fn NestedScrollingChild3::not_equal(Self, Self) -> Bool
 pub fn NestedScrollingChild3::output(Self, &Logger) -> Unit
@@ -1608,6 +1615,7 @@ pub fn NestedScrollingParent::equal(Self, Self) -> Bool
 pub fn NestedScrollingParent::from_jobject(@JniRuntime.JObject) -> Self
 pub fn NestedScrollingParent::hash(Self) -> Int32
 pub fn NestedScrollingParent::hash_combine(Self, Hasher) -> Unit
+pub fn NestedScrollingParent::implement(on_start_nested_scroll? : (@AndroidView.View, @AndroidView.View, Int32) -> Bool raise?, on_nested_scroll_accepted? : (@AndroidView.View, @AndroidView.View, Int32) -> Unit raise?, on_stop_nested_scroll? : (@AndroidView.View) -> Unit raise?, on_nested_scroll? : (@AndroidView.View, Int32, Int32, Int32, Int32) -> Unit raise?, on_nested_pre_scroll? : (@AndroidView.View, Int32, Int32, @JniRuntime.JIntArray) -> Unit raise?, on_nested_fling? : (@AndroidView.View, Float, Float, Bool) -> Bool raise?, on_nested_pre_fling? : (@AndroidView.View, Float, Float) -> Bool raise?, nested_scroll_axes? : () -> Int32 raise?) -> Self raise @JniRuntime.JniError
 pub fn NestedScrollingParent::nested_scroll_axes(Self) -> Int32
 pub fn NestedScrollingParent::not_equal(Self, Self) -> Bool
 pub fn[T : @AndroidView.IsView] NestedScrollingParent::on_nested_fling(Self, T, Float, Float, Bool) -> Bool
@@ -1640,6 +1648,7 @@ pub fn NestedScrollingParent2::equal(Self, Self) -> Bool
 pub fn NestedScrollingParent2::from_jobject(@JniRuntime.JObject) -> Self
 pub fn NestedScrollingParent2::hash(Self) -> Int32
 pub fn NestedScrollingParent2::hash_combine(Self, Hasher) -> Unit
+pub fn NestedScrollingParent2::implement(on_start_nested_scroll_int? : (@AndroidView.View, @AndroidView.View, Int32, Int32) -> Bool raise?, on_nested_scroll_accepted_int? : (@AndroidView.View, @AndroidView.View, Int32, Int32) -> Unit raise?, on_stop_nested_scroll_int? : (@AndroidView.View, Int32) -> Unit raise?, on_nested_scroll_int? : (@AndroidView.View, Int32, Int32, Int32, Int32, Int32) -> Unit raise?, on_nested_pre_scroll_int? : (@AndroidView.View, Int32, Int32, @JniRuntime.JIntArray, Int32) -> Unit raise?, on_start_nested_scroll? : (@AndroidView.View, @AndroidView.View, Int32) -> Bool raise?, on_nested_scroll_accepted? : (@AndroidView.View, @AndroidView.View, Int32) -> Unit raise?, on_stop_nested_scroll? : (@AndroidView.View) -> Unit raise?, on_nested_scroll? : (@AndroidView.View, Int32, Int32, Int32, Int32) -> Unit raise?, on_nested_pre_scroll? : (@AndroidView.View, Int32, Int32, @JniRuntime.JIntArray) -> Unit raise?, on_nested_fling? : (@AndroidView.View, Float, Float, Bool) -> Bool raise?, on_nested_pre_fling? : (@AndroidView.View, Float, Float) -> Bool raise?, nested_scroll_axes? : () -> Int32 raise?) -> Self raise @JniRuntime.JniError
 pub fn NestedScrollingParent2::nested_scroll_axes(Self) -> Int32
 pub fn NestedScrollingParent2::not_equal(Self, Self) -> Bool
 pub fn[T : @AndroidView.IsView] NestedScrollingParent2::on_nested_fling(Self, T, Float, Float, Bool) -> Bool
@@ -1679,6 +1688,7 @@ pub fn NestedScrollingParent3::equal(Self, Self) -> Bool
 pub fn NestedScrollingParent3::from_jobject(@JniRuntime.JObject) -> Self
 pub fn NestedScrollingParent3::hash(Self) -> Int32
 pub fn NestedScrollingParent3::hash_combine(Self, Hasher) -> Unit
+pub fn NestedScrollingParent3::implement(on_nested_scroll_int_array_int? : (@AndroidView.View, Int32, Int32, Int32, Int32, Int32, @JniRuntime.JIntArray) -> Unit raise?, on_start_nested_scroll_int? : (@AndroidView.View, @AndroidView.View, Int32, Int32) -> Bool raise?, on_nested_scroll_accepted_int? : (@AndroidView.View, @AndroidView.View, Int32, Int32) -> Unit raise?, on_stop_nested_scroll_int? : (@AndroidView.View, Int32) -> Unit raise?, on_nested_scroll_int? : (@AndroidView.View, Int32, Int32, Int32, Int32, Int32) -> Unit raise?, on_nested_pre_scroll_int? : (@AndroidView.View, Int32, Int32, @JniRuntime.JIntArray, Int32) -> Unit raise?, on_start_nested_scroll? : (@AndroidView.View, @AndroidView.View, Int32) -> Bool raise?, on_nested_scroll_accepted? : (@AndroidView.View, @AndroidView.View, Int32) -> Unit raise?, on_stop_nested_scroll? : (@AndroidView.View) -> Unit raise?, on_nested_scroll? : (@AndroidView.View, Int32, Int32, Int32, Int32) -> Unit raise?, on_nested_pre_scroll? : (@AndroidView.View, Int32, Int32, @JniRuntime.JIntArray) -> Unit raise?, on_nested_fling? : (@AndroidView.View, Float, Float, Bool) -> Bool raise?, on_nested_pre_fling? : (@AndroidView.View, Float, Float) -> Bool raise?, nested_scroll_axes? : () -> Int32 raise?) -> Self raise @JniRuntime.JniError
 pub fn NestedScrollingParent3::nested_scroll_axes(Self) -> Int32
 pub fn NestedScrollingParent3::not_equal(Self, Self) -> Bool
 pub fn[T : @AndroidView.IsView] NestedScrollingParent3::on_nested_fling(Self, T, Float, Float, Bool) -> Bool
@@ -1999,6 +2009,7 @@ pub fn ScrollingView::equal(Self, Self) -> Bool
 pub fn ScrollingView::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ScrollingView::hash(Self) -> Int32
 pub fn ScrollingView::hash_combine(Self, Hasher) -> Unit
+pub fn ScrollingView::implement(compute_horizontal_scroll_range? : () -> Int32 raise?, compute_horizontal_scroll_offset? : () -> Int32 raise?, compute_horizontal_scroll_extent? : () -> Int32 raise?, compute_vertical_scroll_range? : () -> Int32 raise?, compute_vertical_scroll_offset? : () -> Int32 raise?, compute_vertical_scroll_extent? : () -> Int32 raise?) -> Self raise @JniRuntime.JniError
 pub fn ScrollingView::not_equal(Self, Self) -> Bool
 pub fn ScrollingView::output(Self, &Logger) -> Unit
 pub fn ScrollingView::static_class_name() -> Bytes?
@@ -2048,6 +2059,7 @@ pub fn TintableBackgroundView::equal(Self, Self) -> Bool
 pub fn TintableBackgroundView::from_jobject(@JniRuntime.JObject) -> Self
 pub fn TintableBackgroundView::hash(Self) -> Int32
 pub fn TintableBackgroundView::hash_combine(Self, Hasher) -> Unit
+pub fn TintableBackgroundView::implement(set_support_background_tint_list? : (@AndroidContentRes.ColorStateList?) -> Unit raise?, support_background_tint_list? : () -> @AndroidContentRes.ColorStateList? raise?, set_support_background_tint_mode? : (@AndroidGraphics.PorterDuff_Mode?) -> Unit raise?, support_background_tint_mode? : () -> @AndroidGraphics.PorterDuff_Mode? raise?) -> Self raise @JniRuntime.JniError
 pub fn TintableBackgroundView::not_equal(Self, Self) -> Bool
 pub fn TintableBackgroundView::output(Self, &Logger) -> Unit
 pub fn[T : @AndroidContentRes.IsColorStateList] TintableBackgroundView::set_support_background_tint_list(Self, T?) -> Unit
@@ -2800,6 +2812,7 @@ pub fn ViewPropertyAnimatorListener::equal(Self, Self) -> Bool
 pub fn ViewPropertyAnimatorListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn ViewPropertyAnimatorListener::hash(Self) -> Int32
 pub fn ViewPropertyAnimatorListener::hash_combine(Self, Hasher) -> Unit
+pub fn ViewPropertyAnimatorListener::implement(on_animation_start? : (@AndroidView.View) -> Unit raise?, on_animation_end? : (@AndroidView.View) -> Unit raise?, on_animation_cancel? : (@AndroidView.View) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn ViewPropertyAnimatorListener::not_equal(Self, Self) -> Bool
 pub fn[T : @AndroidView.IsView] ViewPropertyAnimatorListener::on_animation_cancel(Self, T) -> Unit
 pub fn[T : @AndroidView.IsView] ViewPropertyAnimatorListener::on_animation_end(Self, T) -> Unit
@@ -3053,6 +3066,7 @@ pub fn WindowInsetsAnimationControlListenerCompat::equal(Self, Self) -> Bool
 pub fn WindowInsetsAnimationControlListenerCompat::from_jobject(@JniRuntime.JObject) -> Self
 pub fn WindowInsetsAnimationControlListenerCompat::hash(Self) -> Int32
 pub fn WindowInsetsAnimationControlListenerCompat::hash_combine(Self, Hasher) -> Unit
+pub fn WindowInsetsAnimationControlListenerCompat::implement(on_ready? : (WindowInsetsAnimationControllerCompat, Int32) -> Unit raise?, on_finished? : (WindowInsetsAnimationControllerCompat) -> Unit raise?, on_cancelled? : (WindowInsetsAnimationControllerCompat?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn WindowInsetsAnimationControlListenerCompat::not_equal(Self, Self) -> Bool
 pub fn[T : IsWindowInsetsAnimationControllerCompat] WindowInsetsAnimationControlListenerCompat::on_cancelled(Self, T?) -> Unit
 pub fn[T : IsWindowInsetsAnimationControllerCompat] WindowInsetsAnimationControlListenerCompat::on_finished(Self, T) -> Unit

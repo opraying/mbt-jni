@@ -873,6 +873,7 @@ pub fn SecretKey::format(Self) -> String?
 pub fn SecretKey::from_jobject(@JniRuntime.JObject) -> Self
 pub fn SecretKey::hash(Self) -> Int32
 pub fn SecretKey::hash_combine(Self, Hasher) -> Unit
+pub fn SecretKey::implement(algorithm? : () -> String? raise?, format? : () -> String? raise?, encoded? : () -> @JniRuntime.JByteArray? raise?) -> Self raise @JniRuntime.JniError
 pub fn SecretKey::not_equal(Self, Self) -> Bool
 pub fn SecretKey::output(Self, &Logger) -> Unit
 pub fn SecretKey::static_class_name() -> Bytes?

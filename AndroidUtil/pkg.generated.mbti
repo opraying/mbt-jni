@@ -826,6 +826,7 @@ pub fn DumpableContainer::equal(Self, Self) -> Bool
 pub fn DumpableContainer::from_jobject(@JniRuntime.JObject) -> Self
 pub fn DumpableContainer::hash(Self) -> Int32
 pub fn DumpableContainer::hash_combine(Self, Hasher) -> Unit
+pub fn DumpableContainer::implement(add_dumpable? : (Dumpable) -> Bool raise?, remove_dumpable? : (Dumpable) -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn DumpableContainer::not_equal(Self, Self) -> Bool
 pub fn DumpableContainer::output(Self, &Logger) -> Unit
 pub fn[T : IsDumpable] DumpableContainer::remove_dumpable(Self, T) -> Bool raise @JniRuntime.JniError

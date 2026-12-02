@@ -4942,6 +4942,7 @@ pub fn AudioRecord_OnRecordPositionUpdateListener::equal(Self, Self) -> Bool
 pub fn AudioRecord_OnRecordPositionUpdateListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn AudioRecord_OnRecordPositionUpdateListener::hash(Self) -> Int32
 pub fn AudioRecord_OnRecordPositionUpdateListener::hash_combine(Self, Hasher) -> Unit
+pub fn AudioRecord_OnRecordPositionUpdateListener::implement(on_marker_reached? : (AudioRecord?) -> Unit raise?, on_periodic_notification? : (AudioRecord?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn AudioRecord_OnRecordPositionUpdateListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsAudioRecord] AudioRecord_OnRecordPositionUpdateListener::on_marker_reached(Self, T) -> Unit
 pub fn[T : IsAudioRecord] AudioRecord_OnRecordPositionUpdateListener::on_periodic_notification(Self, T) -> Unit
@@ -5040,6 +5041,7 @@ pub fn AudioRecordingMonitor::equal(Self, Self) -> Bool
 pub fn AudioRecordingMonitor::from_jobject(@JniRuntime.JObject) -> Self
 pub fn AudioRecordingMonitor::hash(Self) -> Int32
 pub fn AudioRecordingMonitor::hash_combine(Self, Hasher) -> Unit
+pub fn AudioRecordingMonitor::implement(register_audio_recording_callback? : (@JavaUtilConcurrent.Executor, AudioManager_AudioRecordingCallback) -> Unit raise?, unregister_audio_recording_callback? : (AudioManager_AudioRecordingCallback) -> Unit raise?, active_recording_configuration? : () -> AudioRecordingConfiguration? raise?) -> Self raise @JniRuntime.JniError
 pub fn AudioRecordingMonitor::not_equal(Self, Self) -> Bool
 pub fn AudioRecordingMonitor::output(Self, &Logger) -> Unit
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsAudioManager_AudioRecordingCallback] AudioRecordingMonitor::register_audio_recording_callback(Self, T0, T1) -> Unit raise @JniRuntime.JniError
@@ -5068,6 +5070,7 @@ pub fn AudioRouting::equal(Self, Self) -> Bool
 pub fn AudioRouting::from_jobject(@JniRuntime.JObject) -> Self
 pub fn AudioRouting::hash(Self) -> Int32
 pub fn AudioRouting::hash_combine(Self, Hasher) -> Unit
+pub fn AudioRouting::implement(set_preferred_device? : (AudioDeviceInfo?) -> Bool raise?, preferred_device? : () -> AudioDeviceInfo? raise?, routed_device? : () -> AudioDeviceInfo? raise?, add_on_routing_changed_listener? : (AudioRouting_OnRoutingChangedListener?, @AndroidOs.Handler?) -> Unit raise?, remove_on_routing_changed_listener? : (AudioRouting_OnRoutingChangedListener?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn AudioRouting::not_equal(Self, Self) -> Bool
 pub fn AudioRouting::output(Self, &Logger) -> Unit
 pub fn AudioRouting::preferred_device(Self) -> AudioDeviceInfo?
@@ -5375,6 +5378,7 @@ pub fn AudioTrack_OnPlaybackPositionUpdateListener::equal(Self, Self) -> Bool
 pub fn AudioTrack_OnPlaybackPositionUpdateListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn AudioTrack_OnPlaybackPositionUpdateListener::hash(Self) -> Int32
 pub fn AudioTrack_OnPlaybackPositionUpdateListener::hash_combine(Self, Hasher) -> Unit
+pub fn AudioTrack_OnPlaybackPositionUpdateListener::implement(on_marker_reached? : (AudioTrack?) -> Unit raise?, on_periodic_notification? : (AudioTrack?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn AudioTrack_OnPlaybackPositionUpdateListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsAudioTrack] AudioTrack_OnPlaybackPositionUpdateListener::on_marker_reached(Self, T) -> Unit
 pub fn[T : IsAudioTrack] AudioTrack_OnPlaybackPositionUpdateListener::on_periodic_notification(Self, T) -> Unit
@@ -6198,6 +6202,7 @@ pub fn JetPlayer_OnJetEventListener::equal(Self, Self) -> Bool
 pub fn JetPlayer_OnJetEventListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn JetPlayer_OnJetEventListener::hash(Self) -> Int32
 pub fn JetPlayer_OnJetEventListener::hash_combine(Self, Hasher) -> Unit
+pub fn JetPlayer_OnJetEventListener::implement(on_jet_event? : (JetPlayer?, Int16, Byte, Byte, Byte, Byte) -> Unit raise?, on_jet_user_id_update? : (JetPlayer?, Int32, Int32) -> Unit raise?, on_jet_num_queued_segment_update? : (JetPlayer?, Int32) -> Unit raise?, on_jet_pause_update? : (JetPlayer?, Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn JetPlayer_OnJetEventListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsJetPlayer] JetPlayer_OnJetEventListener::on_jet_event(Self, T, Int16, Byte, Byte, Byte, Byte) -> Unit
 pub fn[T : IsJetPlayer] JetPlayer_OnJetEventListener::on_jet_num_queued_segment_update(Self, T, Int32) -> Unit
@@ -9283,6 +9288,7 @@ pub fn MediaParser_InputReader::equal(Self, Self) -> Bool
 pub fn MediaParser_InputReader::from_jobject(@JniRuntime.JObject) -> Self
 pub fn MediaParser_InputReader::hash(Self) -> Int32
 pub fn MediaParser_InputReader::hash_combine(Self, Hasher) -> Unit
+pub fn MediaParser_InputReader::implement(read? : (@JniRuntime.JByteArray, Int32, Int32) -> Int32 raise?, position? : () -> Int64 raise?, length? : () -> Int64 raise?) -> Self raise @JniRuntime.JniError
 pub fn MediaParser_InputReader::length(Self) -> Int64 raise @JniRuntime.JniError
 pub fn MediaParser_InputReader::length_available() -> Bool
 pub fn MediaParser_InputReader::not_equal(Self, Self) -> Bool
@@ -9312,6 +9318,7 @@ pub fn MediaParser_OutputConsumer::equal(Self, Self) -> Bool
 pub fn MediaParser_OutputConsumer::from_jobject(@JniRuntime.JObject) -> Self
 pub fn MediaParser_OutputConsumer::hash(Self) -> Int32
 pub fn MediaParser_OutputConsumer::hash_combine(Self, Hasher) -> Unit
+pub fn MediaParser_OutputConsumer::implement(on_seek_map_found? : (MediaParser_SeekMap) -> Unit raise?, on_track_count_found? : (Int32) -> Unit raise?, on_track_data_found? : (Int32, MediaParser_TrackData) -> Unit raise?, on_sample_data_found? : (Int32, MediaParser_InputReader) -> Unit raise?, on_sample_completed? : (Int32, Int64, Int32, Int32, Int32, MediaCodec_CryptoInfo?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn MediaParser_OutputConsumer::not_equal(Self, Self) -> Bool
 pub fn[T : IsMediaCodec_CryptoInfo] MediaParser_OutputConsumer::on_sample_completed(Self, Int32, Int64, Int32, Int32, Int32, T?) -> Unit raise @JniRuntime.JniError
 pub fn MediaParser_OutputConsumer::on_sample_completed_available() -> Bool
@@ -9452,6 +9459,7 @@ pub fn MediaParser_SeekableInputReader::equal(Self, Self) -> Bool
 pub fn MediaParser_SeekableInputReader::from_jobject(@JniRuntime.JObject) -> Self
 pub fn MediaParser_SeekableInputReader::hash(Self) -> Int32
 pub fn MediaParser_SeekableInputReader::hash_combine(Self, Hasher) -> Unit
+pub fn MediaParser_SeekableInputReader::implement(seek_to_position? : (Int64) -> Unit raise?, read? : (@JniRuntime.JByteArray, Int32, Int32) -> Int32 raise?, position? : () -> Int64 raise?, length? : () -> Int64 raise?) -> Self raise @JniRuntime.JniError
 pub fn MediaParser_SeekableInputReader::length(Self) -> Int64 raise @JniRuntime.JniError
 pub fn MediaParser_SeekableInputReader::not_equal(Self, Self) -> Bool
 pub fn MediaParser_SeekableInputReader::output(Self, &Logger) -> Unit
@@ -11571,6 +11579,7 @@ pub fn MediaScannerConnection_MediaScannerConnectionClient::equal(Self, Self) ->
 pub fn MediaScannerConnection_MediaScannerConnectionClient::from_jobject(@JniRuntime.JObject) -> Self
 pub fn MediaScannerConnection_MediaScannerConnectionClient::hash(Self) -> Int32
 pub fn MediaScannerConnection_MediaScannerConnectionClient::hash_combine(Self, Hasher) -> Unit
+pub fn MediaScannerConnection_MediaScannerConnectionClient::implement(on_media_scanner_connected? : () -> Unit raise?, on_scan_completed? : (String?, @AndroidNet.Uri?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn MediaScannerConnection_MediaScannerConnectionClient::not_equal(Self, Self) -> Bool
 pub fn MediaScannerConnection_MediaScannerConnectionClient::on_media_scanner_connected(Self) -> Unit
 pub fn[T : @AndroidNet.IsUri] MediaScannerConnection_MediaScannerConnectionClient::on_scan_completed(Self, String, T) -> Unit
@@ -12158,6 +12167,7 @@ pub fn MicrophoneDirection::equal(Self, Self) -> Bool
 pub fn MicrophoneDirection::from_jobject(@JniRuntime.JObject) -> Self
 pub fn MicrophoneDirection::hash(Self) -> Int32
 pub fn MicrophoneDirection::hash_combine(Self, Hasher) -> Unit
+pub fn MicrophoneDirection::implement(set_preferred_microphone_direction? : (Int32) -> Bool raise?, set_preferred_microphone_field_dimension? : (Float) -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn MicrophoneDirection::not_equal(Self, Self) -> Bool
 pub fn MicrophoneDirection::output(Self, &Logger) -> Unit
 pub fn MicrophoneDirection::set_preferred_microphone_direction(Self, Int32) -> Bool raise @JniRuntime.JniError
@@ -12618,6 +12628,7 @@ pub fn RemoteController_OnClientUpdateListener::equal(Self, Self) -> Bool
 pub fn RemoteController_OnClientUpdateListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn RemoteController_OnClientUpdateListener::hash(Self) -> Int32
 pub fn RemoteController_OnClientUpdateListener::hash_combine(Self, Hasher) -> Unit
+pub fn RemoteController_OnClientUpdateListener::implement(on_client_change? : (Bool) -> Unit raise?, on_client_playback_state_update? : (Int32) -> Unit raise?, on_client_playback_state_update_long_long_float? : (Int32, Int64, Int64, Float) -> Unit raise?, on_client_transport_control_update? : (Int32) -> Unit raise?, on_client_metadata_update? : (RemoteController_MetadataEditor?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn RemoteController_OnClientUpdateListener::not_equal(Self, Self) -> Bool
 pub fn RemoteController_OnClientUpdateListener::on_client_change(Self, Bool) -> Unit
 pub fn[T : IsRemoteController_MetadataEditor] RemoteController_OnClientUpdateListener::on_client_metadata_update(Self, T) -> Unit
@@ -13503,6 +13514,7 @@ pub fn Spatializer_OnSpatializerStateChangedListener::equal(Self, Self) -> Bool
 pub fn Spatializer_OnSpatializerStateChangedListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Spatializer_OnSpatializerStateChangedListener::hash(Self) -> Int32
 pub fn Spatializer_OnSpatializerStateChangedListener::hash_combine(Self, Hasher) -> Unit
+pub fn Spatializer_OnSpatializerStateChangedListener::implement(on_spatializer_enabled_changed? : (Spatializer, Bool) -> Unit raise?, on_spatializer_available_changed? : (Spatializer, Bool) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn Spatializer_OnSpatializerStateChangedListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsSpatializer] Spatializer_OnSpatializerStateChangedListener::on_spatializer_available_changed(Self, T, Bool) -> Unit raise @JniRuntime.JniError
 pub fn Spatializer_OnSpatializerStateChangedListener::on_spatializer_available_changed_available() -> Bool

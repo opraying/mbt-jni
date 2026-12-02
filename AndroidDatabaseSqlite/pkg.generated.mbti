@@ -1649,6 +1649,7 @@ pub fn SQLiteTransactionListener::equal(Self, Self) -> Bool
 pub fn SQLiteTransactionListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn SQLiteTransactionListener::hash(Self) -> Int32
 pub fn SQLiteTransactionListener::hash_combine(Self, Hasher) -> Unit
+pub fn SQLiteTransactionListener::implement(on_begin? : () -> Unit raise?, on_commit? : () -> Unit raise?, on_rollback? : () -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn SQLiteTransactionListener::not_equal(Self, Self) -> Bool
 pub fn SQLiteTransactionListener::on_begin(Self) -> Unit
 pub fn SQLiteTransactionListener::on_commit(Self) -> Unit

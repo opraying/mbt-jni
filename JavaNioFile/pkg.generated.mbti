@@ -902,6 +902,7 @@ pub fn[T] FileVisitor::equal(Self[T], Self[T]) -> Bool
 pub fn[T] FileVisitor::from_jobject(@JniRuntime.JObject) -> Self[T]
 pub fn[T] FileVisitor::hash(Self[T]) -> Int32
 pub fn[T] FileVisitor::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T : @JniRuntime.JavaObject] FileVisitor::implement(pre_visit_directory? : (T?, @JavaNioFileAttribute.BasicFileAttributes?) -> FileVisitResult? raise?, visit_file? : (T?, @JavaNioFileAttribute.BasicFileAttributes?) -> FileVisitResult? raise?, visit_file_failed? : (T?, @JavaIo.IOException?) -> FileVisitResult? raise?, post_visit_directory? : (T?, @JavaIo.IOException?) -> FileVisitResult? raise?) -> Self[T] raise @JniRuntime.JniError
 pub fn[T] FileVisitor::not_equal(Self[T], Self[T]) -> Bool
 pub fn[T] FileVisitor::output(Self[T], &Logger) -> Unit
 pub fn[T : @JniRuntime.JavaObject, W : @JavaIo.IsIOException] FileVisitor::post_visit_directory(Self[T], T, W) -> FileVisitResult? raise @JniRuntime.JniError
@@ -1870,6 +1871,7 @@ pub fn WatchService::equal(Self, Self) -> Bool
 pub fn WatchService::from_jobject(@JniRuntime.JObject) -> Self
 pub fn WatchService::hash(Self) -> Int32
 pub fn WatchService::hash_combine(Self, Hasher) -> Unit
+pub fn WatchService::implement(close? : () -> Unit raise?, poll? : () -> WatchKey? raise?, poll_long_time_unit? : (Int64, @JavaUtilConcurrent.TimeUnit?) -> WatchKey? raise?, take? : () -> WatchKey? raise?) -> Self raise @JniRuntime.JniError
 pub fn WatchService::not_equal(Self, Self) -> Bool
 pub fn WatchService::output(Self, &Logger) -> Unit
 pub fn WatchService::poll(Self) -> WatchKey?

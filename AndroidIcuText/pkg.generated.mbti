@@ -3229,6 +3229,7 @@ pub fn FormattedValue::equal(Self, Self) -> Bool
 pub fn FormattedValue::from_jobject(@JniRuntime.JObject) -> Self
 pub fn FormattedValue::hash(Self) -> Int32
 pub fn FormattedValue::hash_combine(Self, Hasher) -> Unit
+pub fn FormattedValue::implement(append_to? : (@JavaLang.Appendable?) -> @JavaLang.Appendable? raise?, next_position? : (ConstrainedFieldPosition?) -> Bool raise?, to_character_iterator? : () -> @JavaText.AttributedCharacterIterator? raise?, length? : () -> Int32 raise?, char_at? : (Int32) -> UInt16 raise?, sub_sequence~ : (Int32, Int32) -> @JavaLang.CharSequence raise?) -> Self raise @JniRuntime.JniError
 pub fn FormattedValue::is_empty(Self) -> Bool raise @JniRuntime.JniError
 pub fn FormattedValue::length(Self) -> Int32
 pub fn[T : IsConstrainedFieldPosition] FormattedValue::next_position(Self, T) -> Bool raise @JniRuntime.JniError
@@ -4925,6 +4926,7 @@ pub fn Replaceable::get_chars(Self, Int32, Int32, @JniRuntime.JCharArray, Int32)
 pub fn Replaceable::has_meta_data(Self) -> Bool
 pub fn Replaceable::hash(Self) -> Int32
 pub fn Replaceable::hash_combine(Self, Hasher) -> Unit
+pub fn Replaceable::implement(length? : () -> Int32 raise?, char_at? : (Int32) -> UInt16 raise?, char32at? : (Int32) -> Int32 raise?, get_chars? : (Int32, Int32, @JniRuntime.JCharArray?, Int32) -> Unit raise?, replace? : (Int32, Int32, String?) -> Unit raise?, replace_array_char_int_int? : (Int32, Int32, @JniRuntime.JCharArray?, Int32, Int32) -> Unit raise?, copy? : (Int32, Int32, Int32) -> Unit raise?, has_meta_data? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
 pub fn Replaceable::length(Self) -> Int32
 pub fn Replaceable::not_equal(Self, Self) -> Bool
 pub fn Replaceable::output(Self, &Logger) -> Unit
@@ -5391,6 +5393,7 @@ pub fn SymbolTable::from_jobject(@JniRuntime.JObject) -> Self
 pub fn SymbolTable::get_symbol_ref() -> UInt16
 pub fn SymbolTable::hash(Self) -> Int32
 pub fn SymbolTable::hash_combine(Self, Hasher) -> Unit
+pub fn SymbolTable::implement(lookup? : (String?) -> @JniRuntime.JCharArray? raise?, lookup_matcher? : (Int32) -> UnicodeMatcher? raise?, parse_reference? : (String?, @JavaText.ParsePosition?, Int32) -> String? raise?) -> Self raise @JniRuntime.JniError
 pub fn SymbolTable::lookup(Self, String) -> @JniRuntime.JCharArray?
 pub fn SymbolTable::lookup_matcher(Self, Int32) -> UnicodeMatcher?
 pub fn SymbolTable::not_equal(Self, Self) -> Bool
@@ -6000,6 +6003,7 @@ pub fn UnicodeMatcher::from_jobject(@JniRuntime.JObject) -> Self
 pub fn UnicodeMatcher::get_ether() -> UInt16
 pub fn UnicodeMatcher::hash(Self) -> Int32
 pub fn UnicodeMatcher::hash_combine(Self, Hasher) -> Unit
+pub fn UnicodeMatcher::implement(matches? : (Replaceable?, @JniRuntime.JIntArray?, Int32, Bool) -> Int32 raise?, to_pattern? : (Bool) -> String? raise?, matches_index_value? : (Int32) -> Bool raise?, add_match_set_to? : (UnicodeSet?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn[T : IsReplaceable] UnicodeMatcher::matches(Self, T, @JniRuntime.JIntArray, Int32, Bool) -> Int32
 pub fn UnicodeMatcher::matches_index_value(Self, Int32) -> Bool
 pub fn UnicodeMatcher::not_equal(Self, Self) -> Bool

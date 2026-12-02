@@ -4238,6 +4238,7 @@ pub fn OnUserLeaveHintProvider::equal(Self, Self) -> Bool
 pub fn OnUserLeaveHintProvider::from_jobject(@JniRuntime.JObject) -> Self
 pub fn OnUserLeaveHintProvider::hash(Self) -> Int32
 pub fn OnUserLeaveHintProvider::hash_combine(Self, Hasher) -> Unit
+pub fn OnUserLeaveHintProvider::implement(add_on_user_leave_hint_listener? : (@JavaLang.Runnable) -> Unit raise?, remove_on_user_leave_hint_listener? : (@JavaLang.Runnable) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn OnUserLeaveHintProvider::not_equal(Self, Self) -> Bool
 pub fn OnUserLeaveHintProvider::output(Self, &Logger) -> Unit
 pub fn[T : @JavaLang.IsRunnable] OnUserLeaveHintProvider::remove_on_user_leave_hint_listener(Self, T) -> Unit

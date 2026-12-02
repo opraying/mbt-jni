@@ -1732,6 +1732,7 @@ pub fn[T] TabLayout_BaseOnTabSelectedListener::equal(Self[T], Self[T]) -> Bool
 pub fn[T] TabLayout_BaseOnTabSelectedListener::from_jobject(@JniRuntime.JObject) -> Self[T]
 pub fn[T] TabLayout_BaseOnTabSelectedListener::hash(Self[T]) -> Int32
 pub fn[T] TabLayout_BaseOnTabSelectedListener::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T : @JniRuntime.JavaObject] TabLayout_BaseOnTabSelectedListener::implement(on_tab_selected? : (T?) -> Unit raise?, on_tab_unselected? : (T?) -> Unit raise?, on_tab_reselected? : (T?) -> Unit raise?) -> Self[T] raise @JniRuntime.JniError
 pub fn[T] TabLayout_BaseOnTabSelectedListener::not_equal(Self[T], Self[T]) -> Bool
 pub fn[T : @JniRuntime.JavaObject] TabLayout_BaseOnTabSelectedListener::on_tab_reselected(Self[T], T) -> Unit
 pub fn[T : @JniRuntime.JavaObject] TabLayout_BaseOnTabSelectedListener::on_tab_selected(Self[T], T) -> Unit
@@ -1813,6 +1814,7 @@ pub fn TabLayout_OnTabSelectedListener::from_jobject(@JniRuntime.JObject) -> Sel
 pub fn TabLayout_OnTabSelectedListener::hash(Self) -> Int32
 pub fn TabLayout_OnTabSelectedListener::hash_combine(Self, Hasher) -> Unit
 pub fn TabLayout_OnTabSelectedListener::impl_class_name() -> String
+pub fn TabLayout_OnTabSelectedListener::implement(on_tab_selected? : (TabLayout_Tab?) -> Unit raise?, on_tab_unselected? : (TabLayout_Tab?) -> Unit raise?, on_tab_reselected? : (TabLayout_Tab?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn TabLayout_OnTabSelectedListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsTabLayout_Tab] TabLayout_OnTabSelectedListener::on_tab_reselected(Self, T) -> Unit
 pub fn[T : IsTabLayout_Tab] TabLayout_OnTabSelectedListener::on_tab_selected(Self, T) -> Unit

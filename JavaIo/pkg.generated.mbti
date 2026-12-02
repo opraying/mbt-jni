@@ -589,6 +589,7 @@ pub fn DataInput::equal(Self, Self) -> Bool
 pub fn DataInput::from_jobject(@JniRuntime.JObject) -> Self
 pub fn DataInput::hash(Self) -> Int32
 pub fn DataInput::hash_combine(Self, Hasher) -> Unit
+pub fn DataInput::implement(read_fully? : (@JniRuntime.JByteArray?) -> Unit raise?, read_fully_int_int? : (@JniRuntime.JByteArray?, Int32, Int32) -> Unit raise?, skip_bytes? : (Int32) -> Int32 raise?, read_boolean? : () -> Bool raise?, read_byte? : () -> Byte raise?, read_unsigned_byte? : () -> Int32 raise?, read_short? : () -> Int16 raise?, read_unsigned_short? : () -> Int32 raise?, read_char? : () -> UInt16 raise?, read_int? : () -> Int32 raise?, read_long? : () -> Int64 raise?, read_float? : () -> Float raise?, read_double? : () -> Double raise?, read_line? : () -> String? raise?, read_utf? : () -> String? raise?) -> Self raise @JniRuntime.JniError
 pub fn DataInput::not_equal(Self, Self) -> Bool
 pub fn DataInput::output(Self, &Logger) -> Unit
 pub fn DataInput::read_boolean(Self) -> Bool raise @JniRuntime.JniError
@@ -691,6 +692,7 @@ pub fn DataOutput::equal(Self, Self) -> Bool
 pub fn DataOutput::from_jobject(@JniRuntime.JObject) -> Self
 pub fn DataOutput::hash(Self) -> Int32
 pub fn DataOutput::hash_combine(Self, Hasher) -> Unit
+pub fn DataOutput::implement(write_int? : (Int32) -> Unit raise?, write? : (@JniRuntime.JByteArray?) -> Unit raise?, write_int_int? : (@JniRuntime.JByteArray?, Int32, Int32) -> Unit raise?, write_boolean? : (Bool) -> Unit raise?, write_byte? : (Int32) -> Unit raise?, write_short? : (Int32) -> Unit raise?, write_char? : (Int32) -> Unit raise?, write_int_void? : (Int32) -> Unit raise?, write_long? : (Int64) -> Unit raise?, write_float? : (Float) -> Unit raise?, write_double? : (Double) -> Unit raise?, write_bytes? : (String?) -> Unit raise?, write_chars? : (String?) -> Unit raise?, write_utf? : (String?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn DataOutput::not_equal(Self, Self) -> Bool
 pub fn DataOutput::output(Self, &Logger) -> Unit
 pub fn DataOutput::static_class_name() -> Bytes?
@@ -828,6 +830,7 @@ pub fn Externalizable::equal(Self, Self) -> Bool
 pub fn Externalizable::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Externalizable::hash(Self) -> Int32
 pub fn Externalizable::hash_combine(Self, Hasher) -> Unit
+pub fn Externalizable::implement(write_external? : (ObjectOutput?) -> Unit raise?, read_external? : (ObjectInput?) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn Externalizable::not_equal(Self, Self) -> Bool
 pub fn Externalizable::output(Self, &Logger) -> Unit
 pub fn[T : IsObjectInput] Externalizable::read_external(Self, T) -> Unit raise @JniRuntime.JniError

@@ -141,6 +141,7 @@ pub fn Appendable::equal(Self, Self) -> Bool
 pub fn Appendable::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Appendable::hash(Self) -> Int32
 pub fn Appendable::hash_combine(Self, Hasher) -> Unit
+pub fn Appendable::implement(append~ : (CharSequence?) -> Self raise?, append_int_int~ : (CharSequence?, Int32, Int32) -> Self raise?, append_char~ : (UInt16) -> Self raise?) -> Self raise @JniRuntime.JniError
 pub fn Appendable::not_equal(Self, Self) -> Bool
 pub fn Appendable::output(Self, &Logger) -> Unit
 pub fn Appendable::static_class_name() -> Bytes?
@@ -475,6 +476,7 @@ pub fn CharSequence::equal(Self, Self) -> Bool
 pub fn CharSequence::from_jobject(@JniRuntime.JObject) -> Self
 pub fn CharSequence::hash(Self) -> Int32
 pub fn CharSequence::hash_combine(Self, Hasher) -> Unit
+pub fn CharSequence::implement(length? : () -> Int32 raise?, char_at? : (Int32) -> UInt16 raise?, sub_sequence~ : (Int32, Int32) -> Self raise?) -> Self raise @JniRuntime.JniError
 pub fn CharSequence::is_empty(Self) -> Bool raise @JniRuntime.JniError
 pub fn CharSequence::is_empty_available() -> Bool
 pub fn CharSequence::length(Self) -> Int32

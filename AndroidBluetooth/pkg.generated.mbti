@@ -2729,6 +2729,7 @@ pub fn BluetoothProfile_ServiceListener::equal(Self, Self) -> Bool
 pub fn BluetoothProfile_ServiceListener::from_jobject(@JniRuntime.JObject) -> Self
 pub fn BluetoothProfile_ServiceListener::hash(Self) -> Int32
 pub fn BluetoothProfile_ServiceListener::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothProfile_ServiceListener::implement(on_service_connected? : (Int32, BluetoothProfile?) -> Unit raise?, on_service_disconnected? : (Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
 pub fn BluetoothProfile_ServiceListener::not_equal(Self, Self) -> Bool
 pub fn[T : IsBluetoothProfile] BluetoothProfile_ServiceListener::on_service_connected(Self, Int32, T) -> Unit
 pub fn BluetoothProfile_ServiceListener::on_service_disconnected(Self, Int32) -> Unit
