@@ -1,0 +1,1 @@
+../generated/JavaLang/InstantiationException.generated.mbt

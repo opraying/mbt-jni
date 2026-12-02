@@ -1,0 +1,1 @@
+../generated/AndroidViewInputmethod/EditorBoundsInfo_Builder.generated.mbt

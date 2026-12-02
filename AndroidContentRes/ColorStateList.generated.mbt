@@ -1,0 +1,1 @@
+../generated/AndroidContentRes/ColorStateList.generated.mbt

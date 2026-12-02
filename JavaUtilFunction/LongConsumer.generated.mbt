@@ -1,0 +1,1 @@
+../generated/JavaUtilFunction/LongConsumer.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidDatabase/CrossProcessCursor.generated.mbt

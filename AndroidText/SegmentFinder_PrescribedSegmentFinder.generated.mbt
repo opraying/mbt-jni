@@ -1,0 +1,1 @@
+../generated/AndroidText/SegmentFinder_PrescribedSegmentFinder.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxTransition/TransitionSet.generated.mbt

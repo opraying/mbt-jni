@@ -1,0 +1,1 @@
+../generated/AndroidWidget/RatingBar.generated.mbt

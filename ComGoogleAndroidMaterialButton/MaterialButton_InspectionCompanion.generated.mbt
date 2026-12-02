@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialButton/MaterialButton_InspectionCompanion.generated.mbt

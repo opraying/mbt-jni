@@ -1,0 +1,1 @@
+../generated/AndroidMedia/ImageReader_OnImageAvailableListener.generated.mbt

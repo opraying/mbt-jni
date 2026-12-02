@@ -1,0 +1,1 @@
+../generated/AndroidApp/ApplicationErrorReport_AnrInfo.generated.mbt

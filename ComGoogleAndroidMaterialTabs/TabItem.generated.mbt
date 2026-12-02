@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialTabs/TabItem.generated.mbt

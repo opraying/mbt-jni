@@ -1,0 +1,1 @@
+../generated/AndroidProvider/Contacts_Intents.generated.mbt

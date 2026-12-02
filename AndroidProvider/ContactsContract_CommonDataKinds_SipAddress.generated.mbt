@@ -1,0 +1,1 @@
+../generated/AndroidProvider/ContactsContract_CommonDataKinds_SipAddress.generated.mbt

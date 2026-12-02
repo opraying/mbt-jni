@@ -1,0 +1,1 @@
+../generated/AndroidAppAppsearch/GenericDocument.generated.mbt

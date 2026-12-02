@@ -1,0 +1,1 @@
+../generated/AndroidxStartup/Initializer.generated.mbt

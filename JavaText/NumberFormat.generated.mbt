@@ -1,0 +1,1 @@
+../generated/JavaText/NumberFormat.generated.mbt

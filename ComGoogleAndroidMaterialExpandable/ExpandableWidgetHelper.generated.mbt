@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialExpandable/ExpandableWidgetHelper.generated.mbt

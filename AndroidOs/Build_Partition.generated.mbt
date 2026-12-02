@@ -1,0 +1,1 @@
+../generated/AndroidOs/Build_Partition.generated.mbt

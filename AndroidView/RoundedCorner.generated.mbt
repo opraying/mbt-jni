@@ -1,0 +1,1 @@
+../generated/AndroidView/RoundedCorner.generated.mbt

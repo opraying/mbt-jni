@@ -1,0 +1,1 @@
+../generated/AndroidxSwiperefreshlayoutWidget/SwipeRefreshLayout_OnChildScrollUpCallback.generated.mbt

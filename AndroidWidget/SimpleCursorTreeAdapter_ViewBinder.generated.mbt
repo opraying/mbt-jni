@@ -1,0 +1,1 @@
+../generated/AndroidWidget/SimpleCursorTreeAdapter_ViewBinder.generated.mbt

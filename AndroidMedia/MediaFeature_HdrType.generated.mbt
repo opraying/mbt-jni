@@ -1,0 +1,1 @@
+../generated/AndroidMedia/MediaFeature_HdrType.generated.mbt

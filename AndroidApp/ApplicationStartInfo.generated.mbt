@@ -1,0 +1,1 @@
+../generated/AndroidApp/ApplicationStartInfo.generated.mbt

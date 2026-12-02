@@ -1,0 +1,1 @@
+../generated/AndroidGraphicsDrawable/AnimationDrawable.generated.mbt

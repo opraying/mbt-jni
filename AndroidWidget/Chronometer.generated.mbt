@@ -1,0 +1,1 @@
+../generated/AndroidWidget/Chronometer.generated.mbt

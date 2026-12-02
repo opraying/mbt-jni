@@ -1,0 +1,1 @@
+../generated/AndroidxActivityResultContract/ActivityResultContracts_PickVisualMedia_ImageOnly.generated.mbt

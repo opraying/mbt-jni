@@ -1,0 +1,1 @@
+../generated/AndroidProvider/CallLog.generated.mbt

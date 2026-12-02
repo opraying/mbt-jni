@@ -1,0 +1,1 @@
+../generated/AndroidGraphics/YuvImage.generated.mbt

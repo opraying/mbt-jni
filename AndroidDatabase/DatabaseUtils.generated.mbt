@@ -1,0 +1,1 @@
+../generated/AndroidDatabase/DatabaseUtils.generated.mbt

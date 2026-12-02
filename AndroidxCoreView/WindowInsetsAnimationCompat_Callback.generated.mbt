@@ -1,0 +1,1 @@
+../generated/AndroidxCoreView/WindowInsetsAnimationCompat_Callback.generated.mbt

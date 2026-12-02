@@ -1,0 +1,1 @@
+../generated/AndroidxCoreOs/MessageCompat.generated.mbt

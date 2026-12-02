@@ -1,0 +1,1 @@
+../generated/AndroidxViewpagerWidget/PagerAdapter.generated.mbt

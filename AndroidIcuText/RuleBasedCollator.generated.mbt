@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/RuleBasedCollator.generated.mbt

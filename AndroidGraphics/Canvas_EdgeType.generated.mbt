@@ -1,0 +1,1 @@
+../generated/AndroidGraphics/Canvas_EdgeType.generated.mbt

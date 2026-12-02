@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/UCharacterIterator.generated.mbt

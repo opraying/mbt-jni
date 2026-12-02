@@ -1,0 +1,1 @@
+../generated/AndroidWidget/TabHost.generated.mbt

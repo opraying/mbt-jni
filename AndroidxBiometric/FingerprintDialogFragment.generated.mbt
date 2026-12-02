@@ -1,0 +1,1 @@
+../generated/AndroidxBiometric/FingerprintDialogFragment.generated.mbt

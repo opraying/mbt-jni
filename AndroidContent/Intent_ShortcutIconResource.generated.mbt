@@ -1,0 +1,1 @@
+../generated/AndroidContent/Intent_ShortcutIconResource.generated.mbt

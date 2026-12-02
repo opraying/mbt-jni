@@ -1,0 +1,1 @@
+../generated/AndroidxBrowserCustomtabs/ExperimentalInitialNavigationCanLeaveBrowser.generated.mbt

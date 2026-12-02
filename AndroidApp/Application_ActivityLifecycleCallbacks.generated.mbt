@@ -1,0 +1,1 @@
+../generated/AndroidApp/Application_ActivityLifecycleCallbacks.generated.mbt

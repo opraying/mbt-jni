@@ -1,0 +1,1 @@
+../generated/AndroidViewTranslation/ViewTranslationCallback.generated.mbt

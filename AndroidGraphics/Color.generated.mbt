@@ -1,0 +1,1 @@
+../generated/AndroidGraphics/Color.generated.mbt

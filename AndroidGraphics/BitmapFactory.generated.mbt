@@ -1,0 +1,1 @@
+../generated/AndroidGraphics/BitmapFactory.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxConstraintlayoutCoreWidgets/ConstraintAnchor_Type.generated.mbt

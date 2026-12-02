@@ -1,0 +1,1 @@
+../generated/AndroidNet/ConnectivityManager.generated.mbt

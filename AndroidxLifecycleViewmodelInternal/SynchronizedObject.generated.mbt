@@ -1,0 +1,1 @@
+../generated/AndroidxLifecycleViewmodelInternal/SynchronizedObject.generated.mbt

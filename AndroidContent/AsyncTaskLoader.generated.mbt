@@ -1,0 +1,1 @@
+../generated/AndroidContent/AsyncTaskLoader.generated.mbt

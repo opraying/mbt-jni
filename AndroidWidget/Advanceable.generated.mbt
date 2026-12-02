@@ -1,0 +1,1 @@
+../generated/AndroidWidget/Advanceable.generated.mbt

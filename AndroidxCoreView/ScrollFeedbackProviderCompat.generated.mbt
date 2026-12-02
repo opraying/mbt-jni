@@ -1,0 +1,1 @@
+../generated/AndroidxCoreView/ScrollFeedbackProviderCompat.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidApp/ComponentCaller.generated.mbt

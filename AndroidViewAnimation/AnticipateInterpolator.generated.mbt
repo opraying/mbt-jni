@@ -1,0 +1,1 @@
+../generated/AndroidViewAnimation/AnticipateInterpolator.generated.mbt

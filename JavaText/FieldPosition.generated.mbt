@@ -1,0 +1,1 @@
+../generated/JavaText/FieldPosition.generated.mbt

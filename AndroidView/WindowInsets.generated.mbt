@@ -1,0 +1,1 @@
+../generated/AndroidView/WindowInsets.generated.mbt

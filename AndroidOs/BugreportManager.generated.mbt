@@ -1,0 +1,1 @@
+../generated/AndroidOs/BugreportManager.generated.mbt

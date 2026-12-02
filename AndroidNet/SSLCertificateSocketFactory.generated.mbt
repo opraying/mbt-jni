@@ -1,0 +1,1 @@
+../generated/AndroidNet/SSLCertificateSocketFactory.generated.mbt

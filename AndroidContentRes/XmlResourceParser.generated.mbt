@@ -1,0 +1,1 @@
+../generated/AndroidContentRes/XmlResourceParser.generated.mbt

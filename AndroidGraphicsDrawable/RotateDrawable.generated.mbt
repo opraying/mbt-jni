@@ -1,0 +1,1 @@
+../generated/AndroidGraphicsDrawable/RotateDrawable.generated.mbt

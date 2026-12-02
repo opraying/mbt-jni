@@ -1,0 +1,1 @@
+../generated/AndroidxRecyclerviewWidget/RecyclerView_Adapter.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidText/EmojiConsistency.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidProvider/Telephony.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidWidget/AutoCompleteTextView_Validator.generated.mbt

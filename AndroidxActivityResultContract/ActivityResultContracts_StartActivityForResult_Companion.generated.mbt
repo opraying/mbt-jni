@@ -1,0 +1,1 @@
+../generated/AndroidxActivityResultContract/ActivityResultContracts_StartActivityForResult_Companion.generated.mbt

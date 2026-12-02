@@ -1,0 +1,1 @@
+../generated/JavaUtilFunction/BiFunction.generated.mbt

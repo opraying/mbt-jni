@@ -1,0 +1,1 @@
+../generated/AndroidGraphics/PixelFormat.generated.mbt

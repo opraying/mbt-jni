@@ -1,0 +1,1 @@
+../generated/AndroidContent/RestrictionEntry.generated.mbt

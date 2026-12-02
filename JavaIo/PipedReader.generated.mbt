@@ -1,0 +1,1 @@
+../generated/JavaIo/PipedReader.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxLifecycle/ViewModelStoreOwnerDefaults.generated.mbt

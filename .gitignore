@@ -13,12 +13,9 @@ scratchpad/**
 !scratchpad/.gitkeep
 scripts/logs/
 
-# Translator emit. Local: `./scripts/jni-build.sh generate` / `moon run JniGen`.
-# Git does not track generated stubs; `moon package` uses `.moonignore`, which
-# replaces this file and includes them.
-/generated/*
-!/generated/README.md
-**/*.generated.mbt
+# Generated bindings live in the `generated/` git submodule (`opraying/mbt-generated`,
+# branch `jni`). Package-level `<Pkg>/*.generated.mbt` are relative symlinks into
+# `../generated/<Pkg>/...` and ARE tracked by git.
 
 # Local caches and consumer SDK staging (scripts/pack-sdk.sh).
 /_cache/

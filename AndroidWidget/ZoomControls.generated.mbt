@@ -1,0 +1,1 @@
+../generated/AndroidWidget/ZoomControls.generated.mbt

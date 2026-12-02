@@ -1,0 +1,1 @@
+../generated/AndroidText/Html_TagHandler.generated.mbt

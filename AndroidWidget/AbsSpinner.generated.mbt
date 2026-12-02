@@ -1,0 +1,1 @@
+../generated/AndroidWidget/AbsSpinner.generated.mbt

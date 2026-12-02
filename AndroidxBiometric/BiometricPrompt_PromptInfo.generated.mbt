@@ -1,0 +1,1 @@
+../generated/AndroidxBiometric/BiometricPrompt_PromptInfo.generated.mbt

@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialShape/StateListCornerSize.generated.mbt

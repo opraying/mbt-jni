@@ -1,0 +1,1 @@
+../generated/AndroidxBrowserTrustedSharing/ShareData.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidText/AutoText.generated.mbt

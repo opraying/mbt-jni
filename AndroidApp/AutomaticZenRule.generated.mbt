@@ -1,0 +1,1 @@
+../generated/AndroidApp/AutomaticZenRule.generated.mbt

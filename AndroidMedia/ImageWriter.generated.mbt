@@ -1,0 +1,1 @@
+../generated/AndroidMedia/ImageWriter.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxBiometric/BiometricViewModel.generated.mbt

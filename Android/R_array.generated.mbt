@@ -1,0 +1,1 @@
+../generated/Android/R_array.generated.mbt

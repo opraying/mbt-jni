@@ -1,0 +1,1 @@
+../generated/AndroidxWebkit/RestrictionAllowlist_Builder.generated.mbt

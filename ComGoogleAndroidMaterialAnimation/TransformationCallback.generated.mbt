@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialAnimation/TransformationCallback.generated.mbt

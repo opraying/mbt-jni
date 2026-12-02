@@ -1,0 +1,1 @@
+../generated/AndroidGraphicsFonts/SystemFonts.generated.mbt

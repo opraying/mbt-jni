@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatWidget/AppCompatImageView_InspectionCompanion.generated.mbt

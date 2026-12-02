@@ -1,0 +1,1 @@
+../generated/AndroidText/Annotation.generated.mbt

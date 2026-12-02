@@ -1,0 +1,1 @@
+../generated/AndroidViewInputmethod/CorrectionInfo.generated.mbt

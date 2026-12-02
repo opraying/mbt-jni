@@ -1,0 +1,1 @@
+../generated/AndroidxViewpager2Widget/ViewPager2_PageTransformer.generated.mbt

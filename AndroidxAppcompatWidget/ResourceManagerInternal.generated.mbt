@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatWidget/ResourceManagerInternal.generated.mbt

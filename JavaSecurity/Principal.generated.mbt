@@ -1,0 +1,1 @@
+../generated/JavaSecurity/Principal.generated.mbt

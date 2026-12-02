@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/IDNA_Info.generated.mbt

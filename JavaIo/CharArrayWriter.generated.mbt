@@ -1,0 +1,1 @@
+../generated/JavaIo/CharArrayWriter.generated.mbt

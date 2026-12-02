@@ -1,0 +1,1 @@
+../generated/AndroidxWork/Logger_LogcatLogger.generated.mbt

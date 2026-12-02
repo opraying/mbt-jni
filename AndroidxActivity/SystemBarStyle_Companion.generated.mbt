@@ -1,0 +1,1 @@
+../generated/AndroidxActivity/SystemBarStyle_Companion.generated.mbt

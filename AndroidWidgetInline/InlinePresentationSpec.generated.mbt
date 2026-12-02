@@ -1,0 +1,1 @@
+../generated/AndroidWidgetInline/InlinePresentationSpec.generated.mbt

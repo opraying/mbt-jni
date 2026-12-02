@@ -1,0 +1,1 @@
+../generated/AndroidxBrowserTrusted/TrustedWebActivityService.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidDatabase/StaleDataException.generated.mbt

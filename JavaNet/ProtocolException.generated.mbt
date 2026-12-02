@@ -1,0 +1,1 @@
+../generated/JavaNet/ProtocolException.generated.mbt

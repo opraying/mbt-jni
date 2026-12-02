@@ -1,0 +1,1 @@
+../generated/AndroidContentRes/Resources_Theme.generated.mbt

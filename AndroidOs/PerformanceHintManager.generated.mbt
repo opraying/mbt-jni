@@ -1,0 +1,1 @@
+../generated/AndroidOs/PerformanceHintManager.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidGraphics/MeshSpecification_Varying.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidApp/WallpaperManager.generated.mbt

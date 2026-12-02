@@ -1,0 +1,1 @@
+../generated/AndroidOs/VibratorManager.generated.mbt

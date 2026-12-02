@@ -1,0 +1,1 @@
+../generated/AndroidProvider/MediaStore_MediaColumns.generated.mbt

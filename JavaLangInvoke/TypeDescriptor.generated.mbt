@@ -1,0 +1,1 @@
+../generated/JavaLangInvoke/TypeDescriptor.generated.mbt

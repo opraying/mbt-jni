@@ -1,0 +1,1 @@
+../generated/AndroidMedia/Image.generated.mbt

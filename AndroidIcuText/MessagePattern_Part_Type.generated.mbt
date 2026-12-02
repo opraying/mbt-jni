@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/MessagePattern_Part_Type.generated.mbt

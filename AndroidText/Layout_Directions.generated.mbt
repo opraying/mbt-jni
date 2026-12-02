@@ -1,0 +1,1 @@
+../generated/AndroidText/Layout_Directions.generated.mbt

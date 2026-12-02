@@ -1,0 +1,1 @@
+../generated/AndroidMedia/MediaSync.generated.mbt

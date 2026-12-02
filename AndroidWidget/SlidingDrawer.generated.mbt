@@ -1,0 +1,1 @@
+../generated/AndroidWidget/SlidingDrawer.generated.mbt

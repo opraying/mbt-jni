@@ -1,0 +1,1 @@
+../generated/AndroidxCoreWidget/TintableCheckedTextView.generated.mbt

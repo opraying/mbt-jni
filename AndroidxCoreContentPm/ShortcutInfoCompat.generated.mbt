@@ -1,0 +1,1 @@
+../generated/AndroidxCoreContentPm/ShortcutInfoCompat.generated.mbt

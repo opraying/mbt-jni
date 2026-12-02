@@ -1,0 +1,1 @@
+../generated/AndroidxCoreApp/CoreComponentActivity.generated.mbt

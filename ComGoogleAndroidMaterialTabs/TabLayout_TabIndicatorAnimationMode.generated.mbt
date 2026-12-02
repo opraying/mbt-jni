@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialTabs/TabLayout_TabIndicatorAnimationMode.generated.mbt

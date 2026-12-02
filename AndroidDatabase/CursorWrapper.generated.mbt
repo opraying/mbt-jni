@@ -1,0 +1,1 @@
+../generated/AndroidDatabase/CursorWrapper.generated.mbt

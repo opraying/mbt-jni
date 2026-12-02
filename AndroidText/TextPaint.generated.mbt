@@ -1,0 +1,1 @@
+../generated/AndroidText/TextPaint.generated.mbt

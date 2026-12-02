@@ -1,0 +1,1 @@
+../generated/AndroidDatabaseSqlite/SQLiteDatatypeMismatchException.generated.mbt

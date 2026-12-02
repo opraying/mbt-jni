@@ -1,0 +1,1 @@
+../generated/AndroidGraphics/Point.generated.mbt

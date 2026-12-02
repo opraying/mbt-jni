@@ -1,0 +1,1 @@
+../generated/AndroidTextStyle/EasyEditSpan.generated.mbt

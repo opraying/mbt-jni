@@ -1,0 +1,1 @@
+../generated/AndroidTextStyle/AlignmentSpan_Standard.generated.mbt

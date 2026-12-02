@@ -1,0 +1,1 @@
+../generated/AndroidGraphics/ColorSpace_Adaptation.generated.mbt

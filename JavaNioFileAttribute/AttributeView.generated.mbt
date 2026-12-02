@@ -1,0 +1,1 @@
+../generated/JavaNioFileAttribute/AttributeView.generated.mbt

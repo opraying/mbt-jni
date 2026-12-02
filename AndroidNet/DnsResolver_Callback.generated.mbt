@@ -1,0 +1,1 @@
+../generated/AndroidNet/DnsResolver_Callback.generated.mbt

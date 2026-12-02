@@ -1,0 +1,1 @@
+../generated/AndroidContentRes/ObbScanner.generated.mbt

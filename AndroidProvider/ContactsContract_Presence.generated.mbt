@@ -1,0 +1,1 @@
+../generated/AndroidProvider/ContactsContract_Presence.generated.mbt

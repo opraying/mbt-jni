@@ -1,0 +1,1 @@
+../generated/AndroidWidget/SimpleCursorAdapter_CursorToStringConverter.generated.mbt

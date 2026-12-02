@@ -1,0 +1,1 @@
+../generated/AndroidDatabaseSqlite/SQLiteDatabase_CursorFactory.generated.mbt

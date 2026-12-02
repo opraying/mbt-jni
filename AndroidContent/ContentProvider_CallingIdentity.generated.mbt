@@ -1,0 +1,1 @@
+../generated/AndroidContent/ContentProvider_CallingIdentity.generated.mbt

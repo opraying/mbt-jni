@@ -1,0 +1,1 @@
+../generated/AndroidGraphicsDrawable/ColorDrawable.generated.mbt

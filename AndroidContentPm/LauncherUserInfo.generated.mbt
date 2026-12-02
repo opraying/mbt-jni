@@ -1,0 +1,1 @@
+../generated/AndroidContentPm/LauncherUserInfo.generated.mbt

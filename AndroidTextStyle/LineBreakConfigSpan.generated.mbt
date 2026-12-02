@@ -1,0 +1,1 @@
+../generated/AndroidTextStyle/LineBreakConfigSpan.generated.mbt

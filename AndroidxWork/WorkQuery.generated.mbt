@@ -1,0 +1,1 @@
+../generated/AndroidxWork/WorkQuery.generated.mbt

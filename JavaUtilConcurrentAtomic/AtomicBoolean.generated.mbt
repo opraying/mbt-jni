@@ -1,0 +1,1 @@
+../generated/JavaUtilConcurrentAtomic/AtomicBoolean.generated.mbt

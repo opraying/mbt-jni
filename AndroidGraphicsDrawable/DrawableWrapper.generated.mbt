@@ -1,0 +1,1 @@
+../generated/AndroidGraphicsDrawable/DrawableWrapper.generated.mbt

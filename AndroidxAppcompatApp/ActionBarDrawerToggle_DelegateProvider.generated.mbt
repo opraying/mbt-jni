@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatApp/ActionBarDrawerToggle_DelegateProvider.generated.mbt

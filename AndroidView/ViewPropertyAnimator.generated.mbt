@@ -1,0 +1,1 @@
+../generated/AndroidView/ViewPropertyAnimator.generated.mbt

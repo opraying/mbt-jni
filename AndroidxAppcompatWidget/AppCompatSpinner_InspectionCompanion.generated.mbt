@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatWidget/AppCompatSpinner_InspectionCompanion.generated.mbt

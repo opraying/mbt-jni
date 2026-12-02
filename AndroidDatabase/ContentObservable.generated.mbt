@@ -1,0 +1,1 @@
+../generated/AndroidDatabase/ContentObservable.generated.mbt

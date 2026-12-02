@@ -1,0 +1,1 @@
+../generated/AndroidProvider/BaseColumns.generated.mbt

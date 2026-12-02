@@ -1,0 +1,1 @@
+../generated/JavaText/ParsePosition.generated.mbt

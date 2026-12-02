@@ -1,0 +1,1 @@
+../generated/AndroidContent/ComponentName.generated.mbt

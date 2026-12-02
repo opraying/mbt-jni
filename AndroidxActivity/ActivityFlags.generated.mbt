@@ -1,0 +1,1 @@
+../generated/AndroidxActivity/ActivityFlags.generated.mbt

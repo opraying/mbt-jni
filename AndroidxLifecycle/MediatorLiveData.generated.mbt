@@ -1,0 +1,1 @@
+../generated/AndroidxLifecycle/MediatorLiveData.generated.mbt

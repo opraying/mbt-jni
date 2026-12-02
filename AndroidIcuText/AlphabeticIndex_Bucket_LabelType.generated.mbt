@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/AlphabeticIndex_Bucket_LabelType.generated.mbt

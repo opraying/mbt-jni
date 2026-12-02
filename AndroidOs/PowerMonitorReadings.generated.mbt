@@ -1,0 +1,1 @@
+../generated/AndroidOs/PowerMonitorReadings.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidOs/HardwarePropertiesManager.generated.mbt

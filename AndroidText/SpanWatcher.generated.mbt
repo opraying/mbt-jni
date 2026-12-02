@@ -1,0 +1,1 @@
+../generated/AndroidText/SpanWatcher.generated.mbt

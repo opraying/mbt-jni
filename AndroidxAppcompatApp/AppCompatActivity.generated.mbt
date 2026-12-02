@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatApp/AppCompatActivity.generated.mbt

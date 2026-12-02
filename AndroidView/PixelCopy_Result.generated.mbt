@@ -1,0 +1,1 @@
+../generated/AndroidView/PixelCopy_Result.generated.mbt

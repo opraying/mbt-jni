@@ -1,0 +1,1 @@
+../generated/AndroidViewAccessibility/AccessibilityWindowInfo.generated.mbt

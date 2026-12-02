@@ -1,0 +1,1 @@
+../generated/AndroidText/TextUtils_EllipsizeCallback.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidApp/ExpandableListActivity.generated.mbt

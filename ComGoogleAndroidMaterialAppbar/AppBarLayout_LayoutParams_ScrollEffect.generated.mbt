@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialAppbar/AppBarLayout_LayoutParams_ScrollEffect.generated.mbt

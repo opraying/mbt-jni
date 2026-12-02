@@ -1,0 +1,1 @@
+../generated/AndroidDatabase/Cursor.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidDatabase/MatrixCursor_RowBuilder.generated.mbt

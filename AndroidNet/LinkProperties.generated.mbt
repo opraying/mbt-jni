@@ -1,0 +1,1 @@
+../generated/AndroidNet/LinkProperties.generated.mbt

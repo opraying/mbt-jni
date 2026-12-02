@@ -1,0 +1,1 @@
+../generated/AndroidHardware/BatteryState.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidGraphicsDrawable/ShapeDrawable.generated.mbt

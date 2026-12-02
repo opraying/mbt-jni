@@ -1,0 +1,1 @@
+../generated/AndroidView/SearchEvent.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxCoreApp/AppLaunchChecker.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidViewAccessibility/AccessibilityNodeInfo_TouchDelegateInfo.generated.mbt

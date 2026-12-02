@@ -1,0 +1,1 @@
+../generated/Android/Manifest_permission.generated.mbt

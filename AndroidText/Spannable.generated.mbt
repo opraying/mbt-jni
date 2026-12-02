@@ -1,0 +1,1 @@
+../generated/AndroidText/Spannable.generated.mbt

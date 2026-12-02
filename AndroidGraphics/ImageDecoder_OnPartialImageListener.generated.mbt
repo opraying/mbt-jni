@@ -1,0 +1,1 @@
+../generated/AndroidGraphics/ImageDecoder_OnPartialImageListener.generated.mbt

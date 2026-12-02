@@ -1,0 +1,1 @@
+../generated/AndroidView/ContentInfo_Builder.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxRecyclerviewWidget/GridLayoutManager_DefaultSpanSizeLookup.generated.mbt

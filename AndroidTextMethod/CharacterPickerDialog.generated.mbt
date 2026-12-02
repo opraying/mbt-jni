@@ -1,0 +1,1 @@
+../generated/AndroidTextMethod/CharacterPickerDialog.generated.mbt

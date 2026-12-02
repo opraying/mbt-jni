@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatWidget/AppCompatCheckedTextView.generated.mbt

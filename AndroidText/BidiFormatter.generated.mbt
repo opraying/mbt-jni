@@ -1,0 +1,1 @@
+../generated/AndroidText/BidiFormatter.generated.mbt

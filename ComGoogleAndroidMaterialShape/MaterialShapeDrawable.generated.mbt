@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialShape/MaterialShapeDrawable.generated.mbt

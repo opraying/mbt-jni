@@ -1,0 +1,1 @@
+../generated/AndroidNet/TelephonyNetworkSpecifier.generated.mbt

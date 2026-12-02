@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialNavigation/NavigationBarSubMenu.generated.mbt

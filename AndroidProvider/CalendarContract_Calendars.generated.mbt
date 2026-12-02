@@ -1,0 +1,1 @@
+../generated/AndroidProvider/CalendarContract_Calendars.generated.mbt

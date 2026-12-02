@@ -1,0 +1,1 @@
+../generated/AndroidxCollection/SparseArrayCompat.generated.mbt

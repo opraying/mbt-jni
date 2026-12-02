@@ -1,0 +1,1 @@
+../generated/AndroidApp/DownloadManager_Query.generated.mbt

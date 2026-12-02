@@ -1,0 +1,1 @@
+../generated/AndroidProvider/Telephony_CanonicalAddressesColumns.generated.mbt

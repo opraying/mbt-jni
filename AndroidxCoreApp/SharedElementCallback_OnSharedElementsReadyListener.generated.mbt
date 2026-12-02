@@ -1,0 +1,1 @@
+../generated/AndroidxCoreApp/SharedElementCallback_OnSharedElementsReadyListener.generated.mbt

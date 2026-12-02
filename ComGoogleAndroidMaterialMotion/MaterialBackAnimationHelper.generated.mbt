@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialMotion/MaterialBackAnimationHelper.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidWidget/SlidingDrawer_OnDrawerCloseListener.generated.mbt

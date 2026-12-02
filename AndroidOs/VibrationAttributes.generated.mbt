@@ -1,0 +1,1 @@
+../generated/AndroidOs/VibrationAttributes.generated.mbt

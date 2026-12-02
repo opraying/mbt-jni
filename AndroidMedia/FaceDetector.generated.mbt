@@ -1,0 +1,1 @@
+../generated/AndroidMedia/FaceDetector.generated.mbt

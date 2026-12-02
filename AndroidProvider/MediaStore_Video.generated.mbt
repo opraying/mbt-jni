@@ -1,0 +1,1 @@
+../generated/AndroidProvider/MediaStore_Video.generated.mbt

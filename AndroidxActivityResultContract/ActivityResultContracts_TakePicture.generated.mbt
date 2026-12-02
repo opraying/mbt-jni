@@ -1,0 +1,1 @@
+../generated/AndroidxActivityResultContract/ActivityResultContracts_TakePicture.generated.mbt

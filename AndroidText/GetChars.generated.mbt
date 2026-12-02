@@ -1,0 +1,1 @@
+../generated/AndroidText/GetChars.generated.mbt

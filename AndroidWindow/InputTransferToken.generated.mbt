@@ -1,0 +1,1 @@
+../generated/AndroidWindow/InputTransferToken.generated.mbt

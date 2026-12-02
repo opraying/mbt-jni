@@ -1,0 +1,1 @@
+../generated/AndroidApp/TabActivity.generated.mbt

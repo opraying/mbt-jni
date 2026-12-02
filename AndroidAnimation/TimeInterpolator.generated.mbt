@@ -1,0 +1,1 @@
+../generated/AndroidAnimation/TimeInterpolator.generated.mbt

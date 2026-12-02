@@ -1,0 +1,1 @@
+../generated/AndroidNet/NetworkRequest.generated.mbt

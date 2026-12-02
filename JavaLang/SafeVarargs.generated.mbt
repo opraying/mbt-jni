@@ -1,0 +1,1 @@
+../generated/JavaLang/SafeVarargs.generated.mbt

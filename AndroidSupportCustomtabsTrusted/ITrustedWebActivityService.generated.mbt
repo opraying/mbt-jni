@@ -1,0 +1,1 @@
+../generated/AndroidSupportCustomtabsTrusted/ITrustedWebActivityService.generated.mbt

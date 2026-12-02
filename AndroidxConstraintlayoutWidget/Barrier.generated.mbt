@@ -1,0 +1,1 @@
+../generated/AndroidxConstraintlayoutWidget/Barrier.generated.mbt

@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialBadge/BadgeDrawable.generated.mbt

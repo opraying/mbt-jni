@@ -1,0 +1,1 @@
+../generated/AndroidxBrowserTrusted/ScreenOrientation_LockType.generated.mbt

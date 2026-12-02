@@ -1,0 +1,1 @@
+../generated/AndroidNet/ConnectivityManager_NetworkCallback.generated.mbt

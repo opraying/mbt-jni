@@ -1,0 +1,1 @@
+../generated/AndroidxDynamicanimationAnimation/SpringAnimation.generated.mbt

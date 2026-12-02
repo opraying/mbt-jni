@@ -1,0 +1,1 @@
+../generated/AndroidProvider/CalendarContract_CalendarAlertsColumns.generated.mbt

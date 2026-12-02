@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialTextfield/TextInputLayout_EndIconMode.generated.mbt

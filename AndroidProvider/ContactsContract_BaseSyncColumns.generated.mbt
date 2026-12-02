@@ -1,0 +1,1 @@
+../generated/AndroidProvider/ContactsContract_BaseSyncColumns.generated.mbt

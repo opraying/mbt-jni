@@ -1,0 +1,1 @@
+../generated/AndroidxViewpager2Adapter/StatefulAdapter.generated.mbt

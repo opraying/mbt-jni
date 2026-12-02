@@ -1,0 +1,1 @@
+../generated/AndroidWidget/ViewSwitcher_ViewFactory.generated.mbt

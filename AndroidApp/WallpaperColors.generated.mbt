@@ -1,0 +1,1 @@
+../generated/AndroidApp/WallpaperColors.generated.mbt

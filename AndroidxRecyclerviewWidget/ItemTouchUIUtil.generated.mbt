@@ -1,0 +1,1 @@
+../generated/AndroidxRecyclerviewWidget/ItemTouchUIUtil.generated.mbt

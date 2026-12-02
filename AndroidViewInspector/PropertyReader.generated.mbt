@@ -1,0 +1,1 @@
+../generated/AndroidViewInspector/PropertyReader.generated.mbt

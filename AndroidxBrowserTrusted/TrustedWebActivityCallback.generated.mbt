@@ -1,0 +1,1 @@
+../generated/AndroidxBrowserTrusted/TrustedWebActivityCallback.generated.mbt

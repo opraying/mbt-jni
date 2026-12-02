@@ -1,0 +1,1 @@
+../generated/JavaUtilFunction/ToIntFunction.generated.mbt

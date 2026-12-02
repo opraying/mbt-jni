@@ -1,0 +1,1 @@
+../generated/AndroidGraphicsDrawable/RippleDrawable.generated.mbt

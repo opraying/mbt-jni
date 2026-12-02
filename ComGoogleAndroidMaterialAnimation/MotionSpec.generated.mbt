@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialAnimation/MotionSpec.generated.mbt

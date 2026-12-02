@@ -1,0 +1,1 @@
+../generated/AndroidApp/IntentService.generated.mbt

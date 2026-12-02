@@ -1,0 +1,1 @@
+../generated/JavaNet/Authenticator_RequestorType.generated.mbt

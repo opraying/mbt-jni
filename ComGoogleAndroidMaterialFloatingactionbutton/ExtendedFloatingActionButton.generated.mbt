@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialFloatingactionbutton/ExtendedFloatingActionButton.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidViewInputmethod/TextSnapshot.generated.mbt

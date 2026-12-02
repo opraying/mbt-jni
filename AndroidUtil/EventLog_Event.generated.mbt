@@ -1,0 +1,1 @@
+../generated/AndroidUtil/EventLog_Event.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidAccounts/Account.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidApp/Service.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidGraphicsDrawable/Animatable2_AnimationCallback.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidWidget/ListAdapter.generated.mbt

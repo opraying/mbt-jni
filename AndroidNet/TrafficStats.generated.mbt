@@ -1,0 +1,1 @@
+../generated/AndroidNet/TrafficStats.generated.mbt

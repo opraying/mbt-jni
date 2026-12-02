@@ -1,0 +1,1 @@
+../generated/JavaUtilFunction/DoubleConsumer.generated.mbt

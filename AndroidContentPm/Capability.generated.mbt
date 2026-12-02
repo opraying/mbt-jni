@@ -1,0 +1,1 @@
+../generated/AndroidContentPm/Capability.generated.mbt

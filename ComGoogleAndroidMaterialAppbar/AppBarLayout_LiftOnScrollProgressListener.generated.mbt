@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialAppbar/AppBarLayout_LiftOnScrollProgressListener.generated.mbt

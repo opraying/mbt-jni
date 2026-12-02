@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatWidget/ActivityChooserModel_OnChooseActivityListener.generated.mbt

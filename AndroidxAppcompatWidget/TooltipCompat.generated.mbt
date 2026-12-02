@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatWidget/TooltipCompat.generated.mbt

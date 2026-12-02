@@ -1,0 +1,1 @@
+../generated/AndroidViewInspector/PropertyMapper.generated.mbt

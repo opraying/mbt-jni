@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/Normalizer2_Mode.generated.mbt

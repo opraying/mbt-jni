@@ -85,6 +85,15 @@ for pkg_file in */moon.pkg; do
   COPY_LIST+=("${pkg}")
 done
 cp -a "${COPY_LIST[@]}" "${STAGE}/"
+rm -rf \
+  "${STAGE}/generated/.git" \
+  "${STAGE}/generated/.param-cache" \
+  "${STAGE}/generated/.param-part-"* \
+  "${STAGE}/generated/.refs-"* \
+  "${STAGE}/generated/.imports-"* \
+  "${STAGE}/generated/.run-stamp" \
+  "${STAGE}/generated/.layer-cache" \
+  2>/dev/null || true
 
 # Strip in-repo JniHarness device test references from staged packages so external
 # consumers resolve without JniHarness.

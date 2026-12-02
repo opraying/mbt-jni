@@ -1,0 +1,1 @@
+../generated/AndroidOs/PowerManager.generated.mbt

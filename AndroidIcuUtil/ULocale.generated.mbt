@@ -1,0 +1,1 @@
+../generated/AndroidIcuUtil/ULocale.generated.mbt

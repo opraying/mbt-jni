@@ -1,0 +1,1 @@
+../generated/AndroidText/AlteredCharSequence.generated.mbt

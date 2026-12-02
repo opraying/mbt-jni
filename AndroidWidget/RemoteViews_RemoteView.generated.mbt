@@ -1,0 +1,1 @@
+../generated/AndroidWidget/RemoteViews_RemoteView.generated.mbt

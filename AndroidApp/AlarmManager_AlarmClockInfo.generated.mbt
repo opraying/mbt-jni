@@ -1,0 +1,1 @@
+../generated/AndroidApp/AlarmManager_AlarmClockInfo.generated.mbt

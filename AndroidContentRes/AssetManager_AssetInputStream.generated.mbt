@@ -1,0 +1,1 @@
+../generated/AndroidContentRes/AssetManager_AssetInputStream.generated.mbt

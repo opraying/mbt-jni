@@ -1,0 +1,1 @@
+../generated/AndroidView/ScrollCaptureSession.generated.mbt

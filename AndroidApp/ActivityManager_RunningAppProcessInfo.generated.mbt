@@ -1,0 +1,1 @@
+../generated/AndroidApp/ActivityManager_RunningAppProcessInfo.generated.mbt

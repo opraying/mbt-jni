@@ -1,0 +1,1 @@
+../generated/AndroidProvider/MediaStore_Audio_Artists_Albums.generated.mbt

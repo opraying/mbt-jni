@@ -1,0 +1,1 @@
+../generated/AndroidxLifecycle/ViewModelProvider_AndroidViewModelFactory_Companion.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatWidget/ThemedSpinnerAdapter.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxCoreApp/BundleCompat.generated.mbt

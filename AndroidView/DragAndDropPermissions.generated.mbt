@@ -1,0 +1,1 @@
+../generated/AndroidView/DragAndDropPermissions.generated.mbt

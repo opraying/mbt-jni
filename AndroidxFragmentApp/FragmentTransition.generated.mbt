@@ -1,0 +1,1 @@
+../generated/AndroidxFragmentApp/FragmentTransition.generated.mbt

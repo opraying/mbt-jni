@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatWidget/TintTypedArray.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidWidget/AutoCompleteTextView.generated.mbt

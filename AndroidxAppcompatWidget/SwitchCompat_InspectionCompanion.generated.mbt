@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatWidget/SwitchCompat_InspectionCompanion.generated.mbt

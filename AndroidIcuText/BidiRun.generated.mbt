@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/BidiRun.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidContent/EntityIterator.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxCoreGraphics/Insets.generated.mbt

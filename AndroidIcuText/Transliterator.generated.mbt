@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/Transliterator.generated.mbt

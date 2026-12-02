@@ -1,0 +1,1 @@
+../generated/AndroidView/Window.generated.mbt

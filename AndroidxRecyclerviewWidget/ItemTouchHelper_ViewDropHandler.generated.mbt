@@ -1,0 +1,1 @@
+../generated/AndroidxRecyclerviewWidget/ItemTouchHelper_ViewDropHandler.generated.mbt

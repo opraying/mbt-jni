@@ -1,0 +1,1 @@
+../generated/AndroidViewAccessibility/AccessibilityNodeInfo_CollectionItemInfo_Builder.generated.mbt

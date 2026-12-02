@@ -1,0 +1,1 @@
+../generated/AndroidWidget/Filterable.generated.mbt

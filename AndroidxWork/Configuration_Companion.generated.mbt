@@ -1,0 +1,1 @@
+../generated/AndroidxWork/Configuration_Companion.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxFragmentApp/SpecialEffectsController_Effect.generated.mbt

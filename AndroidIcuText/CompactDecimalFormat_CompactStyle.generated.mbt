@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/CompactDecimalFormat_CompactStyle.generated.mbt

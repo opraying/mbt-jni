@@ -1,0 +1,1 @@
+../generated/AndroidxActivity/Api19Impl.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidOs/PowerManager_OnThermalStatusChangedListener.generated.mbt

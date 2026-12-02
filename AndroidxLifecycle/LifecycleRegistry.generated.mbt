@@ -1,0 +1,1 @@
+../generated/AndroidxLifecycle/LifecycleRegistry.generated.mbt

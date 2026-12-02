@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/AlphabeticIndex.generated.mbt

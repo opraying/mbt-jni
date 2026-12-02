@@ -1,0 +1,1 @@
+../generated/JavaNet/Proxy.generated.mbt

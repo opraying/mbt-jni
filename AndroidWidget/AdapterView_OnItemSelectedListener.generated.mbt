@@ -1,0 +1,1 @@
+../generated/AndroidWidget/AdapterView_OnItemSelectedListener.generated.mbt

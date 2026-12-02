@@ -1,0 +1,1 @@
+../generated/JavaSecurity/AuthProvider.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxSwiperefreshlayoutWidget/CircularProgressDrawable_ProgressDrawableSize.generated.mbt

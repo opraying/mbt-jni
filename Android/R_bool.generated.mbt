@@ -1,0 +1,1 @@
+../generated/Android/R_bool.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidTextMethod/LinkMovementMethod.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidAnimation/BidirectionalTypeConverter.generated.mbt

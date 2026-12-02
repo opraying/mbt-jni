@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialSnackbar/BaseTransientBottomBar.generated.mbt

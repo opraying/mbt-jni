@@ -1,0 +1,1 @@
+../generated/AndroidGraphicsDrawable/NinePatchDrawable.generated.mbt

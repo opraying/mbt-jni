@@ -1,0 +1,1 @@
+../generated/AndroidContentResLoader/ResourcesLoader.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidText/Layout_Alignment.generated.mbt

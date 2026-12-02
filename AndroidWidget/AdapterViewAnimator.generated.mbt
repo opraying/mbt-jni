@@ -1,0 +1,1 @@
+../generated/AndroidWidget/AdapterViewAnimator.generated.mbt

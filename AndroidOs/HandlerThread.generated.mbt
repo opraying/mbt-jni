@@ -1,0 +1,1 @@
+../generated/AndroidOs/HandlerThread.generated.mbt

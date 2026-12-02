@@ -1,0 +1,1 @@
+../generated/JavaText/Format_Field.generated.mbt

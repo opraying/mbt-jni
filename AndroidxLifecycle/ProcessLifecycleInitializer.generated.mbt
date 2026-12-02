@@ -1,0 +1,1 @@
+../generated/AndroidxLifecycle/ProcessLifecycleInitializer.generated.mbt

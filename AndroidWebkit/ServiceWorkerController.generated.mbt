@@ -1,0 +1,1 @@
+../generated/AndroidWebkit/ServiceWorkerController.generated.mbt

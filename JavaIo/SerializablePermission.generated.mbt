@@ -1,0 +1,1 @@
+../generated/JavaIo/SerializablePermission.generated.mbt

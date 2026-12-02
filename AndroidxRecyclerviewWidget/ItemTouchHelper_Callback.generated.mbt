@@ -1,0 +1,1 @@
+../generated/AndroidxRecyclerviewWidget/ItemTouchHelper_Callback.generated.mbt

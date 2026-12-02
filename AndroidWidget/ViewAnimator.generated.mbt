@@ -1,0 +1,1 @@
+../generated/AndroidWidget/ViewAnimator.generated.mbt

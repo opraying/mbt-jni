@@ -1,0 +1,1 @@
+../generated/AndroidContent/SyncStats.generated.mbt

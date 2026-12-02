@@ -1,0 +1,1 @@
+../generated/AndroidApp/SearchManager.generated.mbt

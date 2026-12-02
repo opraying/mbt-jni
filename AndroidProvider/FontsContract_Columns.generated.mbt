@@ -1,0 +1,1 @@
+../generated/AndroidProvider/FontsContract_Columns.generated.mbt

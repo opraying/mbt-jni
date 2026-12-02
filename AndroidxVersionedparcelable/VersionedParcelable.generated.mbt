@@ -1,0 +1,1 @@
+../generated/AndroidxVersionedparcelable/VersionedParcelable.generated.mbt

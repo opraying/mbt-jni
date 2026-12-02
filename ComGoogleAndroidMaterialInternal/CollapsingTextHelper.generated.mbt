@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialInternal/CollapsingTextHelper.generated.mbt

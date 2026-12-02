@@ -1,0 +1,1 @@
+../generated/AndroidUtil/Property.generated.mbt

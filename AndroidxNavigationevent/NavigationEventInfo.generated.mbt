@@ -1,0 +1,1 @@
+../generated/AndroidxNavigationevent/NavigationEventInfo.generated.mbt

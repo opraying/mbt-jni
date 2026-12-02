@@ -1,0 +1,1 @@
+../generated/AndroidApp/Notification_WearableExtender.generated.mbt

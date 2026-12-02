@@ -1,0 +1,1 @@
+../generated/JavaUtilFunction/IntToLongFunction.generated.mbt

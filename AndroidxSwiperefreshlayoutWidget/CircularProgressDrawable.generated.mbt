@@ -1,0 +1,1 @@
+../generated/AndroidxSwiperefreshlayoutWidget/CircularProgressDrawable.generated.mbt

@@ -1,0 +1,1 @@
+../generated/JavaIo/FileDescriptor.generated.mbt

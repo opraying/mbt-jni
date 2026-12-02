@@ -1,0 +1,1 @@
+../generated/AndroidTextStyle/UpdateAppearance.generated.mbt

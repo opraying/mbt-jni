@@ -1,0 +1,1 @@
+../generated/AndroidContentPm/ArchivedActivityInfo.generated.mbt

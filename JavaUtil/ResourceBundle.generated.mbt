@@ -1,0 +1,1 @@
+../generated/JavaUtil/ResourceBundle.generated.mbt

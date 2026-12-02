@@ -1,0 +1,1 @@
+../generated/AndroidAnimation/RectEvaluator.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/DateIntervalFormat.generated.mbt

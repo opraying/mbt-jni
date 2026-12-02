@@ -1,0 +1,1 @@
+../generated/AndroidView/ScaleGestureDetector_SimpleOnScaleGestureListener.generated.mbt

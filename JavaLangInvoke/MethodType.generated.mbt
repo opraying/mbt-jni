@@ -1,0 +1,1 @@
+../generated/JavaLangInvoke/MethodType.generated.mbt

@@ -1,0 +1,1 @@
+../generated/JavaLangAnnotation/Annotation.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidOs/TestLooperManager.generated.mbt

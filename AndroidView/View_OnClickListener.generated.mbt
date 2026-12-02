@@ -1,0 +1,1 @@
+../generated/AndroidView/View_OnClickListener.generated.mbt

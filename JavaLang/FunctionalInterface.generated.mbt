@@ -1,0 +1,1 @@
+../generated/JavaLang/FunctionalInterface.generated.mbt

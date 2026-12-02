@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatGraphicsDrawable/DrawerArrowDrawable.generated.mbt

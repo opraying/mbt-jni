@@ -1,0 +1,1 @@
+../generated/AndroidGraphics/Movie.generated.mbt

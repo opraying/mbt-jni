@@ -1,0 +1,1 @@
+../generated/AndroidView/ViewGroup.generated.mbt

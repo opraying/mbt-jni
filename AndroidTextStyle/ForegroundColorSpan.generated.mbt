@@ -1,0 +1,1 @@
+../generated/AndroidTextStyle/ForegroundColorSpan.generated.mbt

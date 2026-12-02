@@ -1,0 +1,1 @@
+../generated/AndroidWidget/Space.generated.mbt

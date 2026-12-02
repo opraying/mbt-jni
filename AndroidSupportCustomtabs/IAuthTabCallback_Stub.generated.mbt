@@ -1,0 +1,1 @@
+../generated/AndroidSupportCustomtabs/IAuthTabCallback_Stub.generated.mbt

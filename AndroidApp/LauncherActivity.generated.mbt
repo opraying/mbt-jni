@@ -1,0 +1,1 @@
+../generated/AndroidApp/LauncherActivity.generated.mbt

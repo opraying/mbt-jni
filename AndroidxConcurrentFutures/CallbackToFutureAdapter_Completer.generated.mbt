@@ -1,0 +1,1 @@
+../generated/AndroidxConcurrentFutures/CallbackToFutureAdapter_Completer.generated.mbt

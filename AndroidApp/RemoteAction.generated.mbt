@@ -1,0 +1,1 @@
+../generated/AndroidApp/RemoteAction.generated.mbt

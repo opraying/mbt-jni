@@ -1,0 +1,1 @@
+../generated/AndroidView/Choreographer_VsyncCallback.generated.mbt

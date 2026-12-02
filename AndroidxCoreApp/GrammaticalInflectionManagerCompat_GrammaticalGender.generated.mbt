@@ -1,0 +1,1 @@
+../generated/AndroidxCoreApp/GrammaticalInflectionManagerCompat_GrammaticalGender.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidViewInputmethod/TextAttribute.generated.mbt

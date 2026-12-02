@@ -1,0 +1,1 @@
+../generated/AndroidProvider/Settings_Panel.generated.mbt

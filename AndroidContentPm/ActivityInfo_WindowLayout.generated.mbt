@@ -1,0 +1,1 @@
+../generated/AndroidContentPm/ActivityInfo_WindowLayout.generated.mbt

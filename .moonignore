@@ -21,7 +21,8 @@
 /JniHostGen/
 /examples/
 
-# Generated bindings ship. Negatives ensure no earlier/later exclude drops them.
-!/generated/
-!/generated/**
+# Generated bindings ship via dereferenced `<Pkg>/*.generated.mbt` symlinks.
+# Exclude `/generated/` so the registry archive does not ship a duplicate copy
+# or local generator caches (`.param-cache`, `.run-stamp`, ...).
+/generated/
 !**/*.generated.mbt

@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialFloatingactionbutton/FloatingActionButton_BaseBehavior.generated.mbt

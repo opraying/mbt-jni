@@ -1,0 +1,1 @@
+../generated/AndroidView/KeyboardShortcutInfo.generated.mbt

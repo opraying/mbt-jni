@@ -1,0 +1,1 @@
+../generated/AndroidAppAssist/AssistContent.generated.mbt

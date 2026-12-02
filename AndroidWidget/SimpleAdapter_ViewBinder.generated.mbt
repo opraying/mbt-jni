@@ -1,0 +1,1 @@
+../generated/AndroidWidget/SimpleAdapter_ViewBinder.generated.mbt

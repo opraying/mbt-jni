@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialFloatingactionbutton/FloatingActionButton_OnVisibilityChangedListener.generated.mbt

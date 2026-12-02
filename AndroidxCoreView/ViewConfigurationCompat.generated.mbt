@@ -1,0 +1,1 @@
+../generated/AndroidxCoreView/ViewConfigurationCompat.generated.mbt

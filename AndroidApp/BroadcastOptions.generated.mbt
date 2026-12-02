@@ -1,0 +1,1 @@
+../generated/AndroidApp/BroadcastOptions.generated.mbt

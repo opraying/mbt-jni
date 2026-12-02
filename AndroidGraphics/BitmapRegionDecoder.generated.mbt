@@ -1,0 +1,1 @@
+../generated/AndroidGraphics/BitmapRegionDecoder.generated.mbt

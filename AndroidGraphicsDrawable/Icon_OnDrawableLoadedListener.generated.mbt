@@ -1,0 +1,1 @@
+../generated/AndroidGraphicsDrawable/Icon_OnDrawableLoadedListener.generated.mbt

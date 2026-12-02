@@ -1,0 +1,1 @@
+../generated/AndroidxCoreView/WindowInsetsCompat_Type.generated.mbt

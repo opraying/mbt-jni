@@ -1,0 +1,1 @@
+../generated/JavaNet/URLConnection.generated.mbt

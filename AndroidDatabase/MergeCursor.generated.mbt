@@ -1,0 +1,1 @@
+../generated/AndroidDatabase/MergeCursor.generated.mbt

@@ -1,0 +1,1 @@
+../generated/JavaIo/InvalidObjectException.generated.mbt

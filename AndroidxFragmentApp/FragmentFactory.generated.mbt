@@ -1,0 +1,1 @@
+../generated/AndroidxFragmentApp/FragmentFactory.generated.mbt

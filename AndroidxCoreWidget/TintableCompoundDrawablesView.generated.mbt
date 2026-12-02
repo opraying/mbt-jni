@@ -1,0 +1,1 @@
+../generated/AndroidxCoreWidget/TintableCompoundDrawablesView.generated.mbt

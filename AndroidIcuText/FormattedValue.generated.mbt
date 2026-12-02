@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/FormattedValue.generated.mbt

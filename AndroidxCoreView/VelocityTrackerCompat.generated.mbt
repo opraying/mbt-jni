@@ -1,0 +1,1 @@
+../generated/AndroidxCoreView/VelocityTrackerCompat.generated.mbt

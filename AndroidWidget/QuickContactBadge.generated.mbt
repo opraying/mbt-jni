@@ -1,0 +1,1 @@
+../generated/AndroidWidget/QuickContactBadge.generated.mbt

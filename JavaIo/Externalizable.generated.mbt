@@ -1,0 +1,1 @@
+../generated/JavaIo/Externalizable.generated.mbt

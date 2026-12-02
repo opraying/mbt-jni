@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatApp/AppLocalesMetadataHolderService.generated.mbt

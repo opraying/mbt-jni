@@ -1,0 +1,1 @@
+../generated/KotlinxCoroutines/CoroutineScope.generated.mbt

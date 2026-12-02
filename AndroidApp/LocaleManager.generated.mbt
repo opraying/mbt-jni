@@ -1,0 +1,1 @@
+../generated/AndroidApp/LocaleManager.generated.mbt

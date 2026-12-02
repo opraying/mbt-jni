@@ -1,0 +1,1 @@
+../generated/AndroidxCoreProvider/FontsContractCompat_FontInfo.generated.mbt

@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialInternal/CheckableImageButton.generated.mbt

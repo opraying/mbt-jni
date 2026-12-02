@@ -1,0 +1,1 @@
+../generated/AndroidxRecyclerviewWidget/RecyclerView_SimpleOnItemTouchListener.generated.mbt

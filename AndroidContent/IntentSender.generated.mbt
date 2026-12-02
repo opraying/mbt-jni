@@ -1,0 +1,1 @@
+../generated/AndroidContent/IntentSender.generated.mbt

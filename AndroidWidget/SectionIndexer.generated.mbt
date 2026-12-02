@@ -1,0 +1,1 @@
+../generated/AndroidWidget/SectionIndexer.generated.mbt

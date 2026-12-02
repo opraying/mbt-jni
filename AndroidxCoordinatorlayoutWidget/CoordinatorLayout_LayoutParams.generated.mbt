@@ -1,0 +1,1 @@
+../generated/AndroidxCoordinatorlayoutWidget/CoordinatorLayout_LayoutParams.generated.mbt

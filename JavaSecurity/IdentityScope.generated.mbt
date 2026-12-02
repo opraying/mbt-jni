@@ -1,0 +1,1 @@
+../generated/JavaSecurity/IdentityScope.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxConstraintlayoutWidget/ConstraintProperties.generated.mbt

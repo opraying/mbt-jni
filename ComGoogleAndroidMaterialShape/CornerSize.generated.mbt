@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialShape/CornerSize.generated.mbt

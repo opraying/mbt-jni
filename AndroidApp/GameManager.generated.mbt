@@ -1,0 +1,1 @@
+../generated/AndroidApp/GameManager.generated.mbt

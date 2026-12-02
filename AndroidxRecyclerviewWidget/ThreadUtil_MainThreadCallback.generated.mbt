@@ -1,0 +1,1 @@
+../generated/AndroidxRecyclerviewWidget/ThreadUtil_MainThreadCallback.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidWidget/Magnifier_Builder.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/LocaleDisplayNames_DialectHandling.generated.mbt

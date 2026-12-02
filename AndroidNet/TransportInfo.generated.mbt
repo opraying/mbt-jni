@@ -1,0 +1,1 @@
+../generated/AndroidNet/TransportInfo.generated.mbt

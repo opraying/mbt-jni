@@ -1,0 +1,1 @@
+../generated/JavaNet/PasswordAuthentication.generated.mbt

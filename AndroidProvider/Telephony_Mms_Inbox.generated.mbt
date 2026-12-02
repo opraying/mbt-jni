@@ -1,0 +1,1 @@
+../generated/AndroidProvider/Telephony_Mms_Inbox.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidContentPm/FeatureInfo.generated.mbt

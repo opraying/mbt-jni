@@ -1,0 +1,1 @@
+../generated/JavaSecurity/AllPermission.generated.mbt

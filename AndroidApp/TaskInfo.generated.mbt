@@ -1,0 +1,1 @@
+../generated/AndroidApp/TaskInfo.generated.mbt

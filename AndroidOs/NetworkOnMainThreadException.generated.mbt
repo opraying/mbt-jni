@@ -1,0 +1,1 @@
+../generated/AndroidOs/NetworkOnMainThreadException.generated.mbt

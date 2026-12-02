@@ -1,0 +1,1 @@
+../generated/AndroidView/SurfaceHolder_BadSurfaceTypeException.generated.mbt

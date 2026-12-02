@@ -1,0 +1,1 @@
+../generated/JavaText/DecimalFormat.generated.mbt

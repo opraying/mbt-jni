@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatWidget/AppCompatDrawableManager.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidWidget/TableRow.generated.mbt

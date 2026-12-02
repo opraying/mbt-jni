@@ -1,0 +1,1 @@
+../generated/AndroidWidget/CursorTreeAdapter.generated.mbt

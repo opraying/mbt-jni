@@ -1,0 +1,1 @@
+../generated/AndroidApp/ActivityGroup.generated.mbt

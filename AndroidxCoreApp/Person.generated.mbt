@@ -1,0 +1,1 @@
+../generated/AndroidxCoreApp/Person.generated.mbt

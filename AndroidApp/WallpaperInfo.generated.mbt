@@ -1,0 +1,1 @@
+../generated/AndroidApp/WallpaperInfo.generated.mbt

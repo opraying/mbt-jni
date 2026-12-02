@@ -1,0 +1,1 @@
+../generated/AndroidWindow/SplashScreen.generated.mbt

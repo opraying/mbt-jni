@@ -1,0 +1,1 @@
+../generated/AndroidProvider/ContactsContract_RawContacts_DisplayPhoto.generated.mbt

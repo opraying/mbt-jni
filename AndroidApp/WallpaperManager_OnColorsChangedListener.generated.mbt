@@ -1,0 +1,1 @@
+../generated/AndroidApp/WallpaperManager_OnColorsChangedListener.generated.mbt

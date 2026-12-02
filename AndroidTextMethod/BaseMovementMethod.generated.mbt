@@ -1,0 +1,1 @@
+../generated/AndroidTextMethod/BaseMovementMethod.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidTextMethod/TransformationMethod.generated.mbt

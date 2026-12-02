@@ -1,0 +1,1 @@
+../generated/AndroidView/SubMenu.generated.mbt

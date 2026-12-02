@@ -1,0 +1,1 @@
+../generated/AndroidView/ViewStructure_HtmlInfo.generated.mbt

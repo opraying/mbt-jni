@@ -1,0 +1,1 @@
+../generated/AndroidWidget/ImageView_ScaleType.generated.mbt

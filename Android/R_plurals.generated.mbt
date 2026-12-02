@@ -1,0 +1,1 @@
+../generated/Android/R_plurals.generated.mbt

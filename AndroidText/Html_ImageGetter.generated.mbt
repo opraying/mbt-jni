@@ -1,0 +1,1 @@
+../generated/AndroidText/Html_ImageGetter.generated.mbt

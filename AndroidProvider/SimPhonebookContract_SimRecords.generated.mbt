@@ -1,0 +1,1 @@
+../generated/AndroidProvider/SimPhonebookContract_SimRecords.generated.mbt

@@ -1,0 +1,1 @@
+../generated/JavaUtilFunction/Predicate.generated.mbt

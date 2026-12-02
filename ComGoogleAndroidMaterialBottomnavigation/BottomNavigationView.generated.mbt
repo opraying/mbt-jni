@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialBottomnavigation/BottomNavigationView.generated.mbt

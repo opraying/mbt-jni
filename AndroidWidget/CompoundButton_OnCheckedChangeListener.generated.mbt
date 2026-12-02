@@ -1,0 +1,1 @@
+../generated/AndroidWidget/CompoundButton_OnCheckedChangeListener.generated.mbt

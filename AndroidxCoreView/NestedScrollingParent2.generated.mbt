@@ -1,0 +1,1 @@
+../generated/AndroidxCoreView/NestedScrollingParent2.generated.mbt

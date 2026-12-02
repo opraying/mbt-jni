@@ -1,0 +1,1 @@
+../generated/AndroidxWebkit/ProxyConfig_ProxyRule.generated.mbt

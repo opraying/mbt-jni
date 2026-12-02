@@ -1,0 +1,1 @@
+../generated/AndroidProvider/CloudMediaProviderContract.generated.mbt

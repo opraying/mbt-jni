@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialNavigation/NavigationBarView_ItemIconGravity.generated.mbt

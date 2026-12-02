@@ -1,0 +1,1 @@
+../generated/AndroidxTransition/Fade.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidView/PointerIcon.generated.mbt

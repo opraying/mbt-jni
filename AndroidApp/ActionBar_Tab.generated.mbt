@@ -1,0 +1,1 @@
+../generated/AndroidApp/ActionBar_Tab.generated.mbt

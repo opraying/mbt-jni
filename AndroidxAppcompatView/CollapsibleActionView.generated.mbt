@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatView/CollapsibleActionView.generated.mbt

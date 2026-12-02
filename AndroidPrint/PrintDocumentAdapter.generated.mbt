@@ -1,0 +1,1 @@
+../generated/AndroidPrint/PrintDocumentAdapter.generated.mbt

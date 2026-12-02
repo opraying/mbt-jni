@@ -1,0 +1,1 @@
+../generated/AndroidxActivityResultContract/ActivityResultContracts_GetMultipleContents_Companion.generated.mbt

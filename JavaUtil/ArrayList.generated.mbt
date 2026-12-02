@@ -1,0 +1,1 @@
+../generated/JavaUtil/ArrayList.generated.mbt

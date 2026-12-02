@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/BidiClassifier.generated.mbt

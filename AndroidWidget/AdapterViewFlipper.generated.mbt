@@ -1,0 +1,1 @@
+../generated/AndroidWidget/AdapterViewFlipper.generated.mbt

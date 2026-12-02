@@ -1,0 +1,1 @@
+../generated/AndroidxCoreWidget/TintableCompoundButton.generated.mbt

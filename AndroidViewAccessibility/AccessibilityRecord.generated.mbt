@@ -1,0 +1,1 @@
+../generated/AndroidViewAccessibility/AccessibilityRecord.generated.mbt

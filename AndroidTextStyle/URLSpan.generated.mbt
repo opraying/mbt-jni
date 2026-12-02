@@ -1,0 +1,1 @@
+../generated/AndroidTextStyle/URLSpan.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidTextStyle/SubscriptSpan.generated.mbt

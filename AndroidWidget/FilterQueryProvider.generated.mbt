@@ -1,0 +1,1 @@
+../generated/AndroidWidget/FilterQueryProvider.generated.mbt

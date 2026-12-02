@@ -1,0 +1,1 @@
+../generated/AndroidText/WordSegmentFinder.generated.mbt

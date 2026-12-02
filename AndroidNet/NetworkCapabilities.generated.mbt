@@ -1,0 +1,1 @@
+../generated/AndroidNet/NetworkCapabilities.generated.mbt

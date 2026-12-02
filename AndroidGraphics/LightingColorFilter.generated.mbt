@@ -1,0 +1,1 @@
+../generated/AndroidGraphics/LightingColorFilter.generated.mbt

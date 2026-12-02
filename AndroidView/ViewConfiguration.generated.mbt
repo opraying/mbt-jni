@@ -1,0 +1,1 @@
+../generated/AndroidView/ViewConfiguration.generated.mbt

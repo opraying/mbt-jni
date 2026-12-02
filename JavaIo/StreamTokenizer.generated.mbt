@@ -1,0 +1,1 @@
+../generated/JavaIo/StreamTokenizer.generated.mbt

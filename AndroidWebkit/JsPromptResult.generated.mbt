@@ -1,0 +1,1 @@
+../generated/AndroidWebkit/JsPromptResult.generated.mbt

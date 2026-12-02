@@ -1,0 +1,1 @@
+../generated/AndroidContentPm/LauncherApps_ShortcutQuery.generated.mbt

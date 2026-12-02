@@ -1,0 +1,1 @@
+../generated/AndroidWidget/WrapperListAdapter.generated.mbt

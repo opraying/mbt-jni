@@ -1,0 +1,1 @@
+../generated/AndroidContentRes/AssetFileDescriptor.generated.mbt

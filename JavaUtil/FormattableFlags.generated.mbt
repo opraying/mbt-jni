@@ -1,0 +1,1 @@
+../generated/JavaUtil/FormattableFlags.generated.mbt

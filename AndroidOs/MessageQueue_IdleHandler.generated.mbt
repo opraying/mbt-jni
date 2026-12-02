@@ -1,0 +1,1 @@
+../generated/AndroidOs/MessageQueue_IdleHandler.generated.mbt

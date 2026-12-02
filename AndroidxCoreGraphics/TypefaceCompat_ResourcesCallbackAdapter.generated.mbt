@@ -1,0 +1,1 @@
+../generated/AndroidxCoreGraphics/TypefaceCompat_ResourcesCallbackAdapter.generated.mbt

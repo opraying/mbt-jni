@@ -1,0 +1,1 @@
+../generated/AndroidxLifecycle/CompositeGeneratedAdaptersObserver.generated.mbt

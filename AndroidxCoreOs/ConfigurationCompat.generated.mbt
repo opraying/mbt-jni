@@ -1,0 +1,1 @@
+../generated/AndroidxCoreOs/ConfigurationCompat.generated.mbt

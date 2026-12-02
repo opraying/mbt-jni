@@ -1,0 +1,1 @@
+../generated/AndroidProvider/Contacts_SettingsColumns.generated.mbt

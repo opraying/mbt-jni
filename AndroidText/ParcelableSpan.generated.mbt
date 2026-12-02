@@ -1,0 +1,1 @@
+../generated/AndroidText/ParcelableSpan.generated.mbt

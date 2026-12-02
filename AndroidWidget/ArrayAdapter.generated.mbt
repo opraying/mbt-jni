@@ -1,0 +1,1 @@
+../generated/AndroidWidget/ArrayAdapter.generated.mbt

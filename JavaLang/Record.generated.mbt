@@ -1,0 +1,1 @@
+../generated/JavaLang/Record.generated.mbt

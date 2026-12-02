@@ -1,0 +1,1 @@
+../generated/AndroidViewAnimation/Animation.generated.mbt

@@ -1,0 +1,1 @@
+../generated/JavaNet/ContentHandlerFactory.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxCoreContent/OnConfigurationChangedProvider.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidContent/ComponentCallbacks2.generated.mbt

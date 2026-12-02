@@ -1,0 +1,1 @@
+../generated/AndroidContentPm/PackageInfo.generated.mbt

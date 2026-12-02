@@ -1,0 +1,1 @@
+../generated/AndroidxActivity/ComponentActivity_NonConfigurationInstances.generated.mbt

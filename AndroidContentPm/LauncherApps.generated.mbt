@@ -1,0 +1,1 @@
+../generated/AndroidContentPm/LauncherApps.generated.mbt

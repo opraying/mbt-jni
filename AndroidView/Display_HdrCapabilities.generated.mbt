@@ -1,0 +1,1 @@
+../generated/AndroidView/Display_HdrCapabilities.generated.mbt

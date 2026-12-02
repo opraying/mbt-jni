@@ -1,0 +1,1 @@
+../generated/AndroidWidget/MediaController.generated.mbt

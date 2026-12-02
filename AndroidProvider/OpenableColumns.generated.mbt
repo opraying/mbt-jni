@@ -1,0 +1,1 @@
+../generated/AndroidProvider/OpenableColumns.generated.mbt

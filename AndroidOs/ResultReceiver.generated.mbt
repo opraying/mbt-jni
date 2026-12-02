@@ -1,0 +1,1 @@
+../generated/AndroidOs/ResultReceiver.generated.mbt

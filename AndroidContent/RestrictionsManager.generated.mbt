@@ -1,0 +1,1 @@
+../generated/AndroidContent/RestrictionsManager.generated.mbt

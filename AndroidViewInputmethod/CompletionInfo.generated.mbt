@@ -1,0 +1,1 @@
+../generated/AndroidViewInputmethod/CompletionInfo.generated.mbt

@@ -1,0 +1,1 @@
+../generated/JavaIo/ObjectStreamClass.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidApp/Instrumentation_ActivityMonitor.generated.mbt

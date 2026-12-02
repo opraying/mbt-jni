@@ -1,0 +1,1 @@
+../generated/AndroidApp/FragmentBreadCrumbs_OnBreadCrumbClickListener.generated.mbt

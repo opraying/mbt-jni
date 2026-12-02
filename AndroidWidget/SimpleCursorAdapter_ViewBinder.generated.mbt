@@ -1,0 +1,1 @@
+../generated/AndroidWidget/SimpleCursorAdapter_ViewBinder.generated.mbt

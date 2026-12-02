@@ -1,0 +1,1 @@
+../generated/AndroidWidget/AlphabetIndexer.generated.mbt

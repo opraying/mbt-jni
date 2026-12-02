@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialBottomnavigation/LabelVisibilityMode.generated.mbt

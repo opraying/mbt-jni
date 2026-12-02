@@ -1,0 +1,1 @@
+../generated/AndroidMedia/MicrophoneInfo_Coordinate3F.generated.mbt

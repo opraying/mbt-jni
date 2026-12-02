@@ -1,0 +1,1 @@
+../generated/AndroidWidget/ViewSwitcher.generated.mbt

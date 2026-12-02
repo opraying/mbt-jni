@@ -1,0 +1,1 @@
+../generated/AndroidOs/PowerManager_WakeLock.generated.mbt

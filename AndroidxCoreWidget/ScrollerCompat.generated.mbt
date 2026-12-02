@@ -1,0 +1,1 @@
+../generated/AndroidxCoreWidget/ScrollerCompat.generated.mbt

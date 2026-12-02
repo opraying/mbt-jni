@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/BreakIterator.generated.mbt

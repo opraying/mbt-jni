@@ -1,0 +1,1 @@
+../generated/AndroidxFragmentAppStrictmode/FragmentStrictMode_Policy.generated.mbt

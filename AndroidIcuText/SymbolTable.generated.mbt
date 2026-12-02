@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/SymbolTable.generated.mbt

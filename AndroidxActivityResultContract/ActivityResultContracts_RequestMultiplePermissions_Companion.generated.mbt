@@ -1,0 +1,1 @@
+../generated/AndroidxActivityResultContract/ActivityResultContracts_RequestMultiplePermissions_Companion.generated.mbt

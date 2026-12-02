@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialAppbar/CollapsingToolbarLayout_StaticLayoutBuilderConfigurer.generated.mbt

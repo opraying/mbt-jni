@@ -1,0 +1,1 @@
+../generated/JavaIo/DataInput.generated.mbt

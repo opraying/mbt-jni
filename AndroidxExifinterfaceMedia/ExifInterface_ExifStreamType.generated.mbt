@@ -1,0 +1,1 @@
+../generated/AndroidxExifinterfaceMedia/ExifInterface_ExifStreamType.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidViewAnimation/TranslateAnimation.generated.mbt

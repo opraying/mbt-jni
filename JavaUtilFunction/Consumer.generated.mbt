@@ -1,0 +1,1 @@
+../generated/JavaUtilFunction/Consumer.generated.mbt

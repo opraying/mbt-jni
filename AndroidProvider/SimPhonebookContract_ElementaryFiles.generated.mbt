@@ -1,0 +1,1 @@
+../generated/AndroidProvider/SimPhonebookContract_ElementaryFiles.generated.mbt

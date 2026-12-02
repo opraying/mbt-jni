@@ -1,0 +1,1 @@
+../generated/AndroidView/FrameStats.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidProvider/Settings_Global.generated.mbt

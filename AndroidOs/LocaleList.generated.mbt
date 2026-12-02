@@ -1,0 +1,1 @@
+../generated/AndroidOs/LocaleList.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidView/SurfaceHolder_Callback2.generated.mbt

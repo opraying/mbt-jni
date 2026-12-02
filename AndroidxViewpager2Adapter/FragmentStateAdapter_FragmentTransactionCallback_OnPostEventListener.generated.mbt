@@ -1,0 +1,1 @@
+../generated/AndroidxViewpager2Adapter/FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListener.generated.mbt

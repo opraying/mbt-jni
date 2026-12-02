@@ -1,0 +1,1 @@
+../generated/AndroidWidget/SimpleExpandableListAdapter.generated.mbt

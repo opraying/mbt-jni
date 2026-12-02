@@ -1,0 +1,1 @@
+../generated/AndroidNet/NetworkInfo_DetailedState.generated.mbt

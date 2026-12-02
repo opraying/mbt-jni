@@ -1,0 +1,1 @@
+../generated/JavaUtilFunction/BiPredicate.generated.mbt

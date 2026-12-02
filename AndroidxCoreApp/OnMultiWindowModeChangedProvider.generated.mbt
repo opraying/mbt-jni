@@ -1,0 +1,1 @@
+../generated/AndroidxCoreApp/OnMultiWindowModeChangedProvider.generated.mbt

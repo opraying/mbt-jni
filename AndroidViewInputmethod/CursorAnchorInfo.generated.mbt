@@ -1,0 +1,1 @@
+../generated/AndroidViewInputmethod/CursorAnchorInfo.generated.mbt

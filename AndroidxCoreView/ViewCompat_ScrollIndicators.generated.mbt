@@ -1,0 +1,1 @@
+../generated/AndroidxCoreView/ViewCompat_ScrollIndicators.generated.mbt

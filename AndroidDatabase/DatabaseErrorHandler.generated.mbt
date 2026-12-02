@@ -1,0 +1,1 @@
+../generated/AndroidDatabase/DatabaseErrorHandler.generated.mbt

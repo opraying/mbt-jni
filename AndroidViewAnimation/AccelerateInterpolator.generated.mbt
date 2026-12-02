@@ -1,0 +1,1 @@
+../generated/AndroidViewAnimation/AccelerateInterpolator.generated.mbt

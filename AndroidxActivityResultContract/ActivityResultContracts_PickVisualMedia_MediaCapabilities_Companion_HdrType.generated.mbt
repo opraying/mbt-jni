@@ -1,0 +1,1 @@
+../generated/AndroidxActivityResultContract/ActivityResultContracts_PickVisualMedia_MediaCapabilities_Companion_HdrType.generated.mbt

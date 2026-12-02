@@ -1,0 +1,1 @@
+../generated/AndroidContent/PeriodicSync.generated.mbt

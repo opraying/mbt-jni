@@ -1,0 +1,1 @@
+../generated/JavaUtilFunction/BiConsumer.generated.mbt

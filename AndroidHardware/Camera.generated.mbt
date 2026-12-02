@@ -1,0 +1,1 @@
+../generated/AndroidHardware/Camera.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidNet/EthernetNetworkSpecifier.generated.mbt

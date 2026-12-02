@@ -1,0 +1,1 @@
+../generated/AndroidWidget/Checkable.generated.mbt

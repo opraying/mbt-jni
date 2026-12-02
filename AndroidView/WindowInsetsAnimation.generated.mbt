@@ -1,0 +1,1 @@
+../generated/AndroidView/WindowInsetsAnimation.generated.mbt

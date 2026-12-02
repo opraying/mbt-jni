@@ -1,0 +1,1 @@
+../generated/AndroidOs/BatteryManager.generated.mbt

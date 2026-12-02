@@ -1,0 +1,1 @@
+../generated/AndroidContent/AsyncQueryHandler_WorkerHandler.generated.mbt

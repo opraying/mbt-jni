@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatWidget/EmojiCompatConfigurationView.generated.mbt

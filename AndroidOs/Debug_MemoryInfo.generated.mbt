@@ -1,0 +1,1 @@
+../generated/AndroidOs/Debug_MemoryInfo.generated.mbt

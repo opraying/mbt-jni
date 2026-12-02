@@ -1,0 +1,1 @@
+../generated/AndroidxCoreApp/CoreAppComponentFactory.generated.mbt

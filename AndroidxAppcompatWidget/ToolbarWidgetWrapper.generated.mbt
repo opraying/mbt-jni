@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatWidget/ToolbarWidgetWrapper.generated.mbt

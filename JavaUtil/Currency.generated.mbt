@@ -1,0 +1,1 @@
+../generated/JavaUtil/Currency.generated.mbt

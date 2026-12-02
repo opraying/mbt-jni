@@ -1,0 +1,1 @@
+../generated/AndroidApp/Instrumentation.generated.mbt

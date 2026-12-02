@@ -1,0 +1,1 @@
+../generated/AndroidWidget/TabWidget.generated.mbt

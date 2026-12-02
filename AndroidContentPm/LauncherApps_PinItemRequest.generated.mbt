@@ -1,0 +1,1 @@
+../generated/AndroidContentPm/LauncherApps_PinItemRequest.generated.mbt

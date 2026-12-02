@@ -1,0 +1,1 @@
+../generated/AndroidView/InputDevice.generated.mbt

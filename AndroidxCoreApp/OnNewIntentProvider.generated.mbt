@@ -1,0 +1,1 @@
+../generated/AndroidxCoreApp/OnNewIntentProvider.generated.mbt

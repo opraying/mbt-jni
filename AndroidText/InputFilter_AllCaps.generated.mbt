@@ -1,0 +1,1 @@
+../generated/AndroidText/InputFilter_AllCaps.generated.mbt

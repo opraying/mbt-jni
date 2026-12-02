@@ -1,0 +1,1 @@
+../generated/AndroidDatabase/AbstractCursor_SelfContentObserver.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidWidget/RemoteViews_DrawInstructions.generated.mbt

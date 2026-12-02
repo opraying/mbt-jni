@@ -1,0 +1,1 @@
+../generated/AndroidProvider/MediaStore_Images_Media.generated.mbt

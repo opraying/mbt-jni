@@ -1,0 +1,1 @@
+../generated/AndroidWidget/SimpleAdapter.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidOs/Messenger.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxBiometric/BiometricFragment.generated.mbt

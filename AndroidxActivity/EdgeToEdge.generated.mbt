@@ -1,0 +1,1 @@
+../generated/AndroidxActivity/EdgeToEdge.generated.mbt

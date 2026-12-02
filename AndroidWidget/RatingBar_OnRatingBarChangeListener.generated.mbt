@@ -1,0 +1,1 @@
+../generated/AndroidWidget/RatingBar_OnRatingBarChangeListener.generated.mbt

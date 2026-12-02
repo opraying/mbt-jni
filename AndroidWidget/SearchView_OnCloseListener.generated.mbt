@@ -1,0 +1,1 @@
+../generated/AndroidWidget/SearchView_OnCloseListener.generated.mbt

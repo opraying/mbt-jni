@@ -1,0 +1,1 @@
+../generated/AndroidTextMethod/ArrowKeyMovementMethod.generated.mbt

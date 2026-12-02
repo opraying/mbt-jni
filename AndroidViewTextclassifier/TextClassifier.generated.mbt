@@ -1,0 +1,1 @@
+../generated/AndroidViewTextclassifier/TextClassifier.generated.mbt

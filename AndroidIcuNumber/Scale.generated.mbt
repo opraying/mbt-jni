@@ -1,0 +1,1 @@
+../generated/AndroidIcuNumber/Scale.generated.mbt

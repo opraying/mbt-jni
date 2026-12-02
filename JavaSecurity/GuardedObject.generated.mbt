@@ -1,0 +1,1 @@
+../generated/JavaSecurity/GuardedObject.generated.mbt

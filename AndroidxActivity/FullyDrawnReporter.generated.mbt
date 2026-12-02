@@ -1,0 +1,1 @@
+../generated/AndroidxActivity/FullyDrawnReporter.generated.mbt

@@ -1,0 +1,1 @@
+../generated/KotlinxCoroutinesChannels/ProducerScope.generated.mbt

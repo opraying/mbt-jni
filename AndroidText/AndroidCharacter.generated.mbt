@@ -1,0 +1,1 @@
+../generated/AndroidText/AndroidCharacter.generated.mbt

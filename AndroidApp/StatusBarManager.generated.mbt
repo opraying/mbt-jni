@@ -1,0 +1,1 @@
+../generated/AndroidApp/StatusBarManager.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidTextMethod/HideReturnsTransformationMethod.generated.mbt

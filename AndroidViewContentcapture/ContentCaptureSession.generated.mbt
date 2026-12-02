@@ -1,0 +1,1 @@
+../generated/AndroidViewContentcapture/ContentCaptureSession.generated.mbt

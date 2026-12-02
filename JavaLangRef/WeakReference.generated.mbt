@@ -1,0 +1,1 @@
+../generated/JavaLangRef/WeakReference.generated.mbt

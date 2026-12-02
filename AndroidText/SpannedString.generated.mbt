@@ -1,0 +1,1 @@
+../generated/AndroidText/SpannedString.generated.mbt

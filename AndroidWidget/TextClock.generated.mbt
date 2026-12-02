@@ -1,0 +1,1 @@
+../generated/AndroidWidget/TextClock.generated.mbt

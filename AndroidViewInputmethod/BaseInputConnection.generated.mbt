@@ -1,0 +1,1 @@
+../generated/AndroidViewInputmethod/BaseInputConnection.generated.mbt

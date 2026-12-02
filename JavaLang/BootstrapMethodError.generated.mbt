@@ -1,0 +1,1 @@
+../generated/JavaLang/BootstrapMethodError.generated.mbt

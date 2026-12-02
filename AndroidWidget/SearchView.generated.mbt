@@ -1,0 +1,1 @@
+../generated/AndroidWidget/SearchView.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidViewInputmethod/ConnectionlessHandwritingCallback.generated.mbt

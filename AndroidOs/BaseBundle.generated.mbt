@@ -1,0 +1,1 @@
+../generated/AndroidOs/BaseBundle.generated.mbt

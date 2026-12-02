@@ -1,0 +1,1 @@
+../generated/AndroidApp/LauncherActivity_IconResizer.generated.mbt

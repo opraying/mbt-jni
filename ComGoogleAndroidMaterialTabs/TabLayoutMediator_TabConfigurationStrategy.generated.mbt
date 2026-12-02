@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialTabs/TabLayoutMediator_TabConfigurationStrategy.generated.mbt

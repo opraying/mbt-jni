@@ -1,0 +1,1 @@
+../generated/AndroidApp/ApplicationExitInfo.generated.mbt

@@ -1,0 +1,1 @@
+../generated/JavaText/ParseException.generated.mbt

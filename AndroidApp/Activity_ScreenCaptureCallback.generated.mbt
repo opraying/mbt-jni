@@ -1,0 +1,1 @@
+../generated/AndroidApp/Activity_ScreenCaptureCallback.generated.mbt

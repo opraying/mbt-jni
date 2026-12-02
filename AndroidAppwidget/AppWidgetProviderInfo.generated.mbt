@@ -1,0 +1,1 @@
+../generated/AndroidAppwidget/AppWidgetProviderInfo.generated.mbt

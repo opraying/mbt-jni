@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/Collator_ReorderCodes.generated.mbt

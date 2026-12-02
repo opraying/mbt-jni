@@ -1,0 +1,1 @@
+../generated/AndroidxActivityResult/ActivityResult.generated.mbt

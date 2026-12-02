@@ -1,0 +1,1 @@
+../generated/AndroidxCoreApp/ShareCompat.generated.mbt

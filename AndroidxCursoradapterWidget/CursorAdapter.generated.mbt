@@ -1,0 +1,1 @@
+../generated/AndroidxCursoradapterWidget/CursorAdapter.generated.mbt

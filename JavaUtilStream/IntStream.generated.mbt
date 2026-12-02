@@ -1,0 +1,1 @@
+../generated/JavaUtilStream/IntStream.generated.mbt

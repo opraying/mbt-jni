@@ -1,0 +1,1 @@
+../generated/AndroidWidget/HeaderViewListAdapter.generated.mbt

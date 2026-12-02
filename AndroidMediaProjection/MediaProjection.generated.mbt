@@ -1,0 +1,1 @@
+../generated/AndroidMediaProjection/MediaProjection.generated.mbt

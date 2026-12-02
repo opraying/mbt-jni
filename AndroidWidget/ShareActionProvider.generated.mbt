@@ -1,0 +1,1 @@
+../generated/AndroidWidget/ShareActionProvider.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidOs/MemoryFile.generated.mbt

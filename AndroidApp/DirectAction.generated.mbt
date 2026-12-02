@@ -1,0 +1,1 @@
+../generated/AndroidApp/DirectAction.generated.mbt

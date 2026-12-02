@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/ListFormatter_FormattedList.generated.mbt

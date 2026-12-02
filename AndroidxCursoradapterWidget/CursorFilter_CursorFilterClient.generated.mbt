@@ -1,0 +1,1 @@
+../generated/AndroidxCursoradapterWidget/CursorFilter_CursorFilterClient.generated.mbt

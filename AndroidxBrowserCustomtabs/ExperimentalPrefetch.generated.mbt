@@ -1,0 +1,1 @@
+../generated/AndroidxBrowserCustomtabs/ExperimentalPrefetch.generated.mbt

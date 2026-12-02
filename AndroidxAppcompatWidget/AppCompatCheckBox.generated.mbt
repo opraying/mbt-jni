@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatWidget/AppCompatCheckBox.generated.mbt

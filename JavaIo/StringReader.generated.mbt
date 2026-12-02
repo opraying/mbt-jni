@@ -1,0 +1,1 @@
+../generated/JavaIo/StringReader.generated.mbt

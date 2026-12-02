@@ -1,0 +1,1 @@
+../generated/AndroidxRecyclerviewWidget/RecyclerView_EdgeEffectFactory_EdgeDirection.generated.mbt

@@ -1,0 +1,1 @@
+../generated/JavaLang/ExceptionInInitializerError.generated.mbt

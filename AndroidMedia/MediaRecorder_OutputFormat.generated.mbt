@@ -1,0 +1,1 @@
+../generated/AndroidMedia/MediaRecorder_OutputFormat.generated.mbt

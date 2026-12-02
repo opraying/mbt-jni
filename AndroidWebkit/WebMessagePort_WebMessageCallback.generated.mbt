@@ -1,0 +1,1 @@
+../generated/AndroidWebkit/WebMessagePort_WebMessageCallback.generated.mbt

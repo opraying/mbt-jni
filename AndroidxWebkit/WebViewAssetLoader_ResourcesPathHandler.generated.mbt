@@ -1,0 +1,1 @@
+../generated/AndroidxWebkit/WebViewAssetLoader_ResourcesPathHandler.generated.mbt

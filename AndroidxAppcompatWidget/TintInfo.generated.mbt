@@ -1,0 +1,1 @@
+../generated/AndroidxAppcompatWidget/TintInfo.generated.mbt

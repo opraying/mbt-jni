@@ -1,0 +1,1 @@
+../generated/AndroidGraphics/ImageDecoder_ImageInfo.generated.mbt

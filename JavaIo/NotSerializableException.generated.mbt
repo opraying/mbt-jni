@@ -1,0 +1,1 @@
+../generated/JavaIo/NotSerializableException.generated.mbt

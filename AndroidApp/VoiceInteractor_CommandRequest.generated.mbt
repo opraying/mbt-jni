@@ -1,0 +1,1 @@
+../generated/AndroidApp/VoiceInteractor_CommandRequest.generated.mbt

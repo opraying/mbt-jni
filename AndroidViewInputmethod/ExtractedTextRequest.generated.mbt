@@ -1,0 +1,1 @@
+../generated/AndroidViewInputmethod/ExtractedTextRequest.generated.mbt

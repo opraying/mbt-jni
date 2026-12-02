@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/CollationKey.generated.mbt

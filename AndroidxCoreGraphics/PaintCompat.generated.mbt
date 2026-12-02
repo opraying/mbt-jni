@@ -1,0 +1,1 @@
+../generated/AndroidxCoreGraphics/PaintCompat.generated.mbt

@@ -1,0 +1,1 @@
+../generated/JavaIo/InvalidClassException.generated.mbt

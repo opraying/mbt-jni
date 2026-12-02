@@ -1,0 +1,1 @@
+../generated/AndroidAnimation/LayoutTransition.generated.mbt

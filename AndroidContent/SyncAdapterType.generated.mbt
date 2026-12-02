@@ -1,0 +1,1 @@
+../generated/AndroidContent/SyncAdapterType.generated.mbt

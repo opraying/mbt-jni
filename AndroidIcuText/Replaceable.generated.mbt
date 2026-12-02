@@ -1,0 +1,1 @@
+../generated/AndroidIcuText/Replaceable.generated.mbt

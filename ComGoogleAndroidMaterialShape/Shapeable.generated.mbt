@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialShape/Shapeable.generated.mbt

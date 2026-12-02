@@ -1,0 +1,1 @@
+../generated/AndroidProvider/ContactsContract_CommonDataKinds_Identity.generated.mbt

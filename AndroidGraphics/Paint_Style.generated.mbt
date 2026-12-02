@@ -1,0 +1,1 @@
+../generated/AndroidGraphics/Paint_Style.generated.mbt

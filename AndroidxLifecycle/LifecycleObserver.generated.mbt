@@ -1,0 +1,1 @@
+../generated/AndroidxLifecycle/LifecycleObserver.generated.mbt

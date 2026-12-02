@@ -1,0 +1,1 @@
+../generated/JavaText/AttributedCharacterIterator_Attribute.generated.mbt

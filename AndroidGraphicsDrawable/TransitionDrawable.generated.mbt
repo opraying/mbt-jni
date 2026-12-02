@@ -1,0 +1,1 @@
+../generated/AndroidGraphicsDrawable/TransitionDrawable.generated.mbt

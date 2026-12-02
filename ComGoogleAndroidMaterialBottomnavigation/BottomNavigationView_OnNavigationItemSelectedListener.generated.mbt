@@ -1,0 +1,1 @@
+../generated/ComGoogleAndroidMaterialBottomnavigation/BottomNavigationView_OnNavigationItemSelectedListener.generated.mbt

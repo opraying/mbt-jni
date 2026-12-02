@@ -1,0 +1,1 @@
+../generated/AndroidWidget/NumberPicker_Formatter.generated.mbt

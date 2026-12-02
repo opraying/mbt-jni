@@ -1,0 +1,1 @@
+../generated/AndroidMedia/MediaScannerConnection_MediaScannerConnectionClient.generated.mbt

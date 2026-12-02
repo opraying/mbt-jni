@@ -1,0 +1,1 @@
+../generated/AndroidViewInputmethod/InlineSuggestionsRequest.generated.mbt

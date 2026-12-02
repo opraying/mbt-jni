@@ -1,0 +1,1 @@
+../generated/AndroidxCoreApp/ActivityCompat_OnRequestPermissionsResultCallback.generated.mbt

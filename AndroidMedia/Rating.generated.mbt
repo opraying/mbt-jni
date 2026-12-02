@@ -1,0 +1,1 @@
+../generated/AndroidMedia/Rating.generated.mbt

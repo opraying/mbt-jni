@@ -1,0 +1,1 @@
+../generated/AndroidViewAnimation/ScaleAnimation.generated.mbt

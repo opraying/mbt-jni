@@ -1,0 +1,1 @@
+../generated/AndroidProvider/Contacts_People_ContactMethods.generated.mbt
