@@ -3176,6 +3176,24 @@ uint64_t jni_invoke_static_obj_bits_i32(void *cls, void *method, int32_t a0) { (
 uint64_t jni_invoke_static_obj_bits_obj(void *cls, void *method, void *a0) { (void)cls; (void)method; (void)a0; jni_host_only("jni_invoke_static_obj_bits_obj"); return 0; }
 int32_t jni_invoke_static_bool_obj(void *cls, void *method, void *a0) { (void)cls; (void)method; (void)a0; jni_host_only("jni_invoke_static_bool_obj"); return 0; }
 int32_t jni_invoke_static_i32_obj(void *cls, void *method, void *a0) { (void)cls; (void)method; (void)a0; jni_host_only("jni_invoke_static_i32_obj"); return 0; }
+void jni_invoke_void_i32_i32(void *recv, void *method, int32_t a0, int32_t a1) { (void)recv; (void)method; (void)a0; (void)a1; jni_host_only("jni_invoke_void_i32_i32"); }
+void jni_invoke_void_i32_f32(void *recv, void *method, int32_t a0, float a1) { (void)recv; (void)method; (void)a0; (void)a1; jni_host_only("jni_invoke_void_i32_f32"); }
+void jni_invoke_void_f32_f32(void *recv, void *method, float a0, float a1) { (void)recv; (void)method; (void)a0; (void)a1; jni_host_only("jni_invoke_void_f32_f32"); }
+void jni_invoke_void_i32_obj(void *recv, void *method, int32_t a0, void *a1) { (void)recv; (void)method; (void)a0; (void)a1; jni_host_only("jni_invoke_void_i32_obj"); }
+void jni_invoke_void_obj_i32(void *recv, void *method, void *a0, int32_t a1) { (void)recv; (void)method; (void)a0; (void)a1; jni_host_only("jni_invoke_void_obj_i32"); }
+void jni_invoke_void_obj_obj(void *recv, void *method, void *a0, void *a1) { (void)recv; (void)method; (void)a0; (void)a1; jni_host_only("jni_invoke_void_obj_obj"); }
+int32_t jni_invoke_i32_i32_i32(void *recv, void *method, int32_t a0, int32_t a1) { (void)recv; (void)method; (void)a0; (void)a1; jni_host_only("jni_invoke_i32_i32_i32"); return 0; }
+int32_t jni_invoke_i32_obj_i32(void *recv, void *method, void *a0, int32_t a1) { (void)recv; (void)method; (void)a0; (void)a1; jni_host_only("jni_invoke_i32_obj_i32"); return 0; }
+int32_t jni_invoke_bool_obj_bool(void *recv, void *method, void *a0, int32_t a1) { (void)recv; (void)method; (void)a0; (void)a1; jni_host_only("jni_invoke_bool_obj_bool"); return 0; }
+void *jni_invoke_obj_i32_i32(void *recv, void *method, int32_t a0, int32_t a1) { (void)recv; (void)method; (void)a0; (void)a1; jni_host_only("jni_invoke_obj_i32_i32"); return 0; }
+void *jni_invoke_obj_i32_obj(void *recv, void *method, int32_t a0, void *a1) { (void)recv; (void)method; (void)a0; (void)a1; jni_host_only("jni_invoke_obj_i32_obj"); return 0; }
+void *jni_invoke_obj_obj_obj(void *recv, void *method, void *a0, void *a1) { (void)recv; (void)method; (void)a0; (void)a1; jni_host_only("jni_invoke_obj_obj_obj"); return 0; }
+uint64_t jni_invoke_obj_bits_i32_i32(void *recv, void *method, int32_t a0, int32_t a1) { (void)recv; (void)method; (void)a0; (void)a1; jni_host_only("jni_invoke_obj_bits_i32_i32"); return 0; }
+uint64_t jni_invoke_obj_bits_obj_obj(void *recv, void *method, void *a0, void *a1) { (void)recv; (void)method; (void)a0; (void)a1; jni_host_only("jni_invoke_obj_bits_obj_obj"); return 0; }
+void jni_invoke_void_obj_i32_i32(void *recv, void *method, void *a0, int32_t a1, int32_t a2) { (void)recv; (void)method; (void)a0; (void)a1; (void)a2; jni_host_only("jni_invoke_void_obj_i32_i32"); }
+void jni_invoke_void_i32_i32_i32_i32(void *recv, void *method, int32_t a0, int32_t a1, int32_t a2, int32_t a3) { (void)recv; (void)method; (void)a0; (void)a1; (void)a2; (void)a3; jni_host_only("jni_invoke_void_i32_i32_i32_i32"); }
+void jni_invoke_void_f32_f32_f32_f32(void *recv, void *method, float a0, float a1, float a2, float a3) { (void)recv; (void)method; (void)a0; (void)a1; (void)a2; (void)a3; jni_host_only("jni_invoke_void_f32_f32_f32_f32"); }
+void jni_invoke_void_f32_f32_f32_f32_obj(void *recv, void *method, float a0, float a1, float a2, float a3, void *a4) { (void)recv; (void)method; (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; jni_host_only("jni_invoke_void_f32_f32_f32_f32_obj"); }
 void jni_invoke_nonvirtual_void(void *recv, void *cls, void *method, int32_t n, void *buf) {
   (void)recv; (void)cls; (void)method; (void)n; (void)buf;
   jni_host_only("jni_invoke_nonvirtual_void");
