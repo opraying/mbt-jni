@@ -41,6 +41,9 @@ pub const DRAW_OP_DRAW_LINE : Int32 = 20
 pub const DRAW_OP_DRAW_CIRCLE : Int32 = 21
 
 ///|
+pub const DRAW_OP_CLEAR_RECT : Int32 = 22
+
+///|
 pub const DRAW_OP_DRAW_TEXT : Int32 = 32
 
 ///|
@@ -277,6 +280,24 @@ pub fn DrawBatch::clip_round_rect(
   push_f32_le(self.buf, bottom)
   push_f32_le(self.buf, rx)
   push_f32_le(self.buf, ry)
+  self.ops = self.ops + 1
+}
+
+///|
+/// Clears the given rectangle to transparent (`PorterDuff.Mode.CLEAR`) inside
+/// the single-JNI `DrawBatch` buffer.
+pub fn DrawBatch::clear_rect(
+  self : DrawBatch,
+  left : Float,
+  top : Float,
+  right : Float,
+  bottom : Float,
+) -> Unit {
+  push_u8(self.buf, DRAW_OP_CLEAR_RECT)
+  push_f32_le(self.buf, left)
+  push_f32_le(self.buf, top)
+  push_f32_le(self.buf, right)
+  push_f32_le(self.buf, bottom)
   self.ops = self.ops + 1
 }
 

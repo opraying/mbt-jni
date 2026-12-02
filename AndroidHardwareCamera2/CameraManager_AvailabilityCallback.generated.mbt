@@ -1,0 +1,1 @@
+../generated/AndroidHardwareCamera2/CameraManager_AvailabilityCallback.generated.mbt

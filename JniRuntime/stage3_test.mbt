@@ -73,3 +73,12 @@ test "exit_process and pin_override_fast symbols typecheck cleanly on host" {
   assert_eq(@JniRuntime.handler_count() > 0, true)
   @JniRuntime.drop_override(handle)
 }
+
+///|
+test "on_application registers and replaces host closure cleanly" {
+  let before = @JniRuntime.host_handles()
+  @JniRuntime.on_application(on_create=fn(_app) { () })
+  assert_eq(@JniRuntime.host_handles(), before + 1)
+  @JniRuntime.on_application(on_low_memory=fn(_app) { () })
+  assert_eq(@JniRuntime.host_handles(), before + 1)
+}

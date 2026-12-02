@@ -1,0 +1,3069 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidBluetooth"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaTime",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const BluetoothA2dp_ACTION_CONNECTION_STATE_CHANGED : String = "android.bluetooth.a2dp.profile.action.CONNECTION_STATE_CHANGED"
+
+pub const BluetoothA2dp_ACTION_PLAYING_STATE_CHANGED : String = "android.bluetooth.a2dp.profile.action.PLAYING_STATE_CHANGED"
+
+pub const BluetoothA2dp_STATE_NOT_PLAYING : Int32 = 11
+
+pub const BluetoothA2dp_STATE_PLAYING : Int32 = 10
+
+pub const BluetoothAdapter_ACTION_CONNECTION_STATE_CHANGED : String = "android.bluetooth.adapter.action.CONNECTION_STATE_CHANGED"
+
+pub const BluetoothAdapter_ACTION_DISCOVERY_FINISHED : String = "android.bluetooth.adapter.action.DISCOVERY_FINISHED"
+
+pub const BluetoothAdapter_ACTION_DISCOVERY_STARTED : String = "android.bluetooth.adapter.action.DISCOVERY_STARTED"
+
+pub const BluetoothAdapter_ACTION_LOCAL_NAME_CHANGED : String = "android.bluetooth.adapter.action.LOCAL_NAME_CHANGED"
+
+pub const BluetoothAdapter_ACTION_REQUEST_DISCOVERABLE : String = "android.bluetooth.adapter.action.REQUEST_DISCOVERABLE"
+
+pub const BluetoothAdapter_ACTION_REQUEST_ENABLE : String = "android.bluetooth.adapter.action.REQUEST_ENABLE"
+
+pub const BluetoothAdapter_ACTION_SCAN_MODE_CHANGED : String = "android.bluetooth.adapter.action.SCAN_MODE_CHANGED"
+
+pub const BluetoothAdapter_ACTION_STATE_CHANGED : String = "android.bluetooth.adapter.action.STATE_CHANGED"
+
+pub const BluetoothAdapter_ERROR : Int32 = -2147483648
+
+pub const BluetoothAdapter_EXTRA_CONNECTION_STATE : String = "android.bluetooth.adapter.extra.CONNECTION_STATE"
+
+pub const BluetoothAdapter_EXTRA_DISCOVERABLE_DURATION : String = "android.bluetooth.adapter.extra.DISCOVERABLE_DURATION"
+
+pub const BluetoothAdapter_EXTRA_LOCAL_NAME : String = "android.bluetooth.adapter.extra.LOCAL_NAME"
+
+pub const BluetoothAdapter_EXTRA_PREVIOUS_CONNECTION_STATE : String = "android.bluetooth.adapter.extra.PREVIOUS_CONNECTION_STATE"
+
+pub const BluetoothAdapter_EXTRA_PREVIOUS_SCAN_MODE : String = "android.bluetooth.adapter.extra.PREVIOUS_SCAN_MODE"
+
+pub const BluetoothAdapter_EXTRA_PREVIOUS_STATE : String = "android.bluetooth.adapter.extra.PREVIOUS_STATE"
+
+pub const BluetoothAdapter_EXTRA_SCAN_MODE : String = "android.bluetooth.adapter.extra.SCAN_MODE"
+
+pub const BluetoothAdapter_EXTRA_STATE : String = "android.bluetooth.adapter.extra.STATE"
+
+pub const BluetoothAdapter_SCAN_MODE_CONNECTABLE : Int32 = 21
+
+pub const BluetoothAdapter_SCAN_MODE_CONNECTABLE_DISCOVERABLE : Int32 = 23
+
+pub const BluetoothAdapter_SCAN_MODE_NONE : Int32 = 20
+
+pub const BluetoothAdapter_STATE_CONNECTED : Int32 = 2
+
+pub const BluetoothAdapter_STATE_CONNECTING : Int32 = 1
+
+pub const BluetoothAdapter_STATE_DISCONNECTED : Int32 = 0
+
+pub const BluetoothAdapter_STATE_DISCONNECTING : Int32 = 3
+
+pub const BluetoothAdapter_STATE_OFF : Int32 = 10
+
+pub const BluetoothAdapter_STATE_ON : Int32 = 12
+
+pub const BluetoothAdapter_STATE_TURNING_OFF : Int32 = 13
+
+pub const BluetoothAdapter_STATE_TURNING_ON : Int32 = 11
+
+pub const BluetoothAssignedNumbers_AAMP_OF_AMERICA : Int32 = 190
+
+pub const BluetoothAssignedNumbers_ACCEL_SEMICONDUCTOR : Int32 = 74
+
+pub const BluetoothAssignedNumbers_ACE_SENSOR : Int32 = 188
+
+pub const BluetoothAssignedNumbers_ADIDAS : Int32 = 195
+
+pub const BluetoothAssignedNumbers_ADVANCED_PANMOBIL_SYSTEMS : Int32 = 145
+
+pub const BluetoothAssignedNumbers_AIROHA_TECHNOLOGY : Int32 = 148
+
+pub const BluetoothAssignedNumbers_ALCATEL : Int32 = 36
+
+pub const BluetoothAssignedNumbers_ALPWISE : Int32 = 154
+
+pub const BluetoothAssignedNumbers_AMICCOM_ELECTRONICS : Int32 = 192
+
+pub const BluetoothAssignedNumbers_APLIX : Int32 = 189
+
+pub const BluetoothAssignedNumbers_APPLE : Int32 = 76
+
+pub const BluetoothAssignedNumbers_APT_LICENSING : Int32 = 79
+
+pub const BluetoothAssignedNumbers_ARCHOS : Int32 = 207
+
+pub const BluetoothAssignedNumbers_ARP_DEVICES : Int32 = 168
+
+pub const BluetoothAssignedNumbers_ATHEROS_COMMUNICATIONS : Int32 = 69
+
+pub const BluetoothAssignedNumbers_ATMEL : Int32 = 19
+
+pub const BluetoothAssignedNumbers_AUSTCO_COMMUNICATION_SYSTEMS : Int32 = 213
+
+pub const BluetoothAssignedNumbers_AUTONET_MOBILE : Int32 = 127
+
+pub const BluetoothAssignedNumbers_AVAGO : Int32 = 78
+
+pub const BluetoothAssignedNumbers_AVM_BERLIN : Int32 = 31
+
+pub const BluetoothAssignedNumbers_A_AND_D_ENGINEERING : Int32 = 105
+
+pub const BluetoothAssignedNumbers_A_AND_R_CAMBRIDGE : Int32 = 124
+
+pub const BluetoothAssignedNumbers_BANDSPEED : Int32 = 32
+
+pub const BluetoothAssignedNumbers_BAND_XI_INTERNATIONAL : Int32 = 100
+
+pub const BluetoothAssignedNumbers_BDE_TECHNOLOGY : Int32 = 180
+
+pub const BluetoothAssignedNumbers_BEATS_ELECTRONICS : Int32 = 204
+
+pub const BluetoothAssignedNumbers_BEAUTIFUL_ENTERPRISE : Int32 = 108
+
+pub const BluetoothAssignedNumbers_BEKEY : Int32 = 178
+
+pub const BluetoothAssignedNumbers_BELKIN_INTERNATIONAL : Int32 = 92
+
+pub const BluetoothAssignedNumbers_BINAURIC : Int32 = 203
+
+pub const BluetoothAssignedNumbers_BIOSENTRONICS : Int32 = 219
+
+pub const BluetoothAssignedNumbers_BLUEGIGA : Int32 = 71
+
+pub const BluetoothAssignedNumbers_BLUERADIOS : Int32 = 133
+
+pub const BluetoothAssignedNumbers_BLUETOOTH_SIG : Int32 = 63
+
+pub const BluetoothAssignedNumbers_BLUETREK_TECHNOLOGIES : Int32 = 151
+
+pub const BluetoothAssignedNumbers_BOSE : Int32 = 158
+
+pub const BluetoothAssignedNumbers_BRIARTEK : Int32 = 109
+
+pub const BluetoothAssignedNumbers_BROADCOM : Int32 = 15
+
+pub const BluetoothAssignedNumbers_CAEN_RFID : Int32 = 170
+
+pub const BluetoothAssignedNumbers_CAMBRIDGE_SILICON_RADIO : Int32 = 10
+
+pub const BluetoothAssignedNumbers_CATC : Int32 = 52
+
+pub const BluetoothAssignedNumbers_CINETIX : Int32 = 175
+
+pub const BluetoothAssignedNumbers_CLARINOX_TECHNOLOGIES : Int32 = 179
+
+pub const BluetoothAssignedNumbers_COLORFY : Int32 = 156
+
+pub const BluetoothAssignedNumbers_COMMIL : Int32 = 51
+
+pub const BluetoothAssignedNumbers_CONEXANT_SYSTEMS : Int32 = 28
+
+pub const BluetoothAssignedNumbers_CONNECTBLUE : Int32 = 113
+
+pub const BluetoothAssignedNumbers_CONTINENTAL_AUTOMOTIVE : Int32 = 75
+
+pub const BluetoothAssignedNumbers_CONWISE_TECHNOLOGY : Int32 = 66
+
+pub const BluetoothAssignedNumbers_CREATIVE_TECHNOLOGY : Int32 = 118
+
+pub const BluetoothAssignedNumbers_C_TECHNOLOGIES : Int32 = 38
+
+pub const BluetoothAssignedNumbers_DANLERS : Int32 = 225
+
+pub const BluetoothAssignedNumbers_DELORME_PUBLISHING_COMPANY : Int32 = 128
+
+pub const BluetoothAssignedNumbers_DEXCOM : Int32 = 208
+
+pub const BluetoothAssignedNumbers_DIALOG_SEMICONDUCTOR : Int32 = 210
+
+pub const BluetoothAssignedNumbers_DIGIANSWER : Int32 = 12
+
+pub const BluetoothAssignedNumbers_ECLIPSE : Int32 = 53
+
+pub const BluetoothAssignedNumbers_ECOTEST : Int32 = 136
+
+pub const BluetoothAssignedNumbers_ELGATO_SYSTEMS : Int32 = 206
+
+pub const BluetoothAssignedNumbers_EM_MICROELECTRONIC_MARIN : Int32 = 90
+
+pub const BluetoothAssignedNumbers_EQUINOX_AG : Int32 = 134
+
+pub const BluetoothAssignedNumbers_ERICSSON_TECHNOLOGY : Int32 = 0
+
+pub const BluetoothAssignedNumbers_EVLUMA : Int32 = 201
+
+pub const BluetoothAssignedNumbers_FREE2MOVE : Int32 = 83
+
+pub const BluetoothAssignedNumbers_FUNAI_ELECTRIC : Int32 = 144
+
+pub const BluetoothAssignedNumbers_GARMIN_INTERNATIONAL : Int32 = 135
+
+pub const BluetoothAssignedNumbers_GCT_SEMICONDUCTOR : Int32 = 45
+
+pub const BluetoothAssignedNumbers_GELO : Int32 = 200
+
+pub const BluetoothAssignedNumbers_GENEQ : Int32 = 194
+
+pub const BluetoothAssignedNumbers_GENERAL_MOTORS : Int32 = 104
+
+pub const BluetoothAssignedNumbers_GENNUM : Int32 = 59
+
+pub const BluetoothAssignedNumbers_GEOFORCE : Int32 = 157
+
+pub const BluetoothAssignedNumbers_GIBSON_GUITARS : Int32 = 98
+
+pub const BluetoothAssignedNumbers_GN_NETCOM : Int32 = 103
+
+pub const BluetoothAssignedNumbers_GN_RESOUND : Int32 = 137
+
+pub const BluetoothAssignedNumbers_GOOGLE : Int32 = 224
+
+pub const BluetoothAssignedNumbers_GREEN_THROTTLE_GAMES : Int32 = 172
+
+pub const BluetoothAssignedNumbers_GROUP_SENSE : Int32 = 115
+
+pub const BluetoothAssignedNumbers_HANLYNN_TECHNOLOGIES : Int32 = 123
+
+pub const BluetoothAssignedNumbers_HARMAN_INTERNATIONAL : Int32 = 87
+
+pub const BluetoothAssignedNumbers_HEWLETT_PACKARD : Int32 = 101
+
+pub const BluetoothAssignedNumbers_HITACHI : Int32 = 41
+
+pub const BluetoothAssignedNumbers_HOSIDEN : Int32 = 221
+
+pub const BluetoothAssignedNumbers_IBM : Int32 = 3
+
+pub const BluetoothAssignedNumbers_INFINEON_TECHNOLOGIES : Int32 = 9
+
+pub const BluetoothAssignedNumbers_INGENIEUR_SYSTEMGRUPPE_ZAHN : Int32 = 171
+
+pub const BluetoothAssignedNumbers_INTEGRATED_SILICON_SOLUTION : Int32 = 65
+
+pub const BluetoothAssignedNumbers_INTEGRATED_SYSTEM_SOLUTION : Int32 = 57
+
+pub const BluetoothAssignedNumbers_INTEL : Int32 = 2
+
+pub const BluetoothAssignedNumbers_INVENTEL : Int32 = 30
+
+pub const BluetoothAssignedNumbers_IPEXTREME : Int32 = 61
+
+pub const BluetoothAssignedNumbers_I_TECH_DYNAMIC_GLOBAL_DISTRIBUTION : Int32 = 153
+
+pub const BluetoothAssignedNumbers_JAWBONE : Int32 = 138
+
+pub const BluetoothAssignedNumbers_JIANGSU_TOPPOWER_AUTOMOTIVE_ELECTRONICS : Int32 = 155
+
+pub const BluetoothAssignedNumbers_JOHNSON_CONTROLS : Int32 = 185
+
+pub const BluetoothAssignedNumbers_J_AND_M : Int32 = 82
+
+pub const BluetoothAssignedNumbers_KAWANTECH : Int32 = 212
+
+pub const BluetoothAssignedNumbers_KC_TECHNOLOGY : Int32 = 22
+
+pub const BluetoothAssignedNumbers_KENSINGTON_COMPUTER_PRODUCTS_GROUP : Int32 = 160
+
+pub const BluetoothAssignedNumbers_LAIRD_TECHNOLOGIES : Int32 = 119
+
+pub const BluetoothAssignedNumbers_LESSWIRE : Int32 = 121
+
+pub const BluetoothAssignedNumbers_LG_ELECTRONICS : Int32 = 196
+
+pub const BluetoothAssignedNumbers_LINAK : Int32 = 164
+
+pub const BluetoothAssignedNumbers_LUCENT : Int32 = 7
+
+pub const BluetoothAssignedNumbers_LUDUS_HELSINKI : Int32 = 132
+
+pub const BluetoothAssignedNumbers_MACRONIX : Int32 = 44
+
+pub const BluetoothAssignedNumbers_MAGNETI_MARELLI : Int32 = 169
+
+pub const BluetoothAssignedNumbers_MANSELLA : Int32 = 33
+
+pub const BluetoothAssignedNumbers_MARVELL : Int32 = 72
+
+pub const BluetoothAssignedNumbers_MATSUSHITA_ELECTRIC : Int32 = 58
+
+pub const BluetoothAssignedNumbers_MC10 : Int32 = 202
+
+pub const BluetoothAssignedNumbers_MEDIATEK : Int32 = 70
+
+pub const BluetoothAssignedNumbers_MESO_INTERNATIONAL : Int32 = 182
+
+pub const BluetoothAssignedNumbers_META_WATCH : Int32 = 163
+
+pub const BluetoothAssignedNumbers_MEWTEL_TECHNOLOGY : Int32 = 47
+
+pub const BluetoothAssignedNumbers_MICOMMAND : Int32 = 99
+
+pub const BluetoothAssignedNumbers_MICROCHIP_TECHNOLOGY : Int32 = 205
+
+pub const BluetoothAssignedNumbers_MICROSOFT : Int32 = 6
+
+pub const BluetoothAssignedNumbers_MINDTREE : Int32 = 106
+
+pub const BluetoothAssignedNumbers_MISFIT_WEARABLES : Int32 = 223
+
+pub const BluetoothAssignedNumbers_MITEL_SEMICONDUCTOR : Int32 = 16
+
+pub const BluetoothAssignedNumbers_MITSUBISHI_ELECTRIC : Int32 = 20
+
+pub const BluetoothAssignedNumbers_MOBILIAN_CORPORATION : Int32 = 55
+
+pub const BluetoothAssignedNumbers_MONSTER : Int32 = 112
+
+pub const BluetoothAssignedNumbers_MOTOROLA : Int32 = 8
+
+pub const BluetoothAssignedNumbers_MSTAR_SEMICONDUCTOR : Int32 = 122
+
+pub const BluetoothAssignedNumbers_MUZIK : Int32 = 222
+
+pub const BluetoothAssignedNumbers_NEC : Int32 = 34
+
+pub const BluetoothAssignedNumbers_NEC_LIGHTING : Int32 = 149
+
+pub const BluetoothAssignedNumbers_NEWLOGIC : Int32 = 23
+
+pub const BluetoothAssignedNumbers_NIKE : Int32 = 120
+
+pub const BluetoothAssignedNumbers_NINE_SOLUTIONS : Int32 = 102
+
+pub const BluetoothAssignedNumbers_NOKIA_MOBILE_PHONES : Int32 = 1
+
+pub const BluetoothAssignedNumbers_NORDIC_SEMICONDUCTOR : Int32 = 89
+
+pub const BluetoothAssignedNumbers_NORWOOD_SYSTEMS : Int32 = 46
+
+pub const BluetoothAssignedNumbers_ODM_TECHNOLOGY : Int32 = 150
+
+pub const BluetoothAssignedNumbers_OMEGAWAVE : Int32 = 174
+
+pub const BluetoothAssignedNumbers_ONSET_COMPUTER : Int32 = 197
+
+pub const BluetoothAssignedNumbers_OPEN_INTERFACE : Int32 = 39
+
+pub const BluetoothAssignedNumbers_OTL_DYNAMICS : Int32 = 165
+
+pub const BluetoothAssignedNumbers_PANDA_OCEAN : Int32 = 166
+
+pub const BluetoothAssignedNumbers_PARROT : Int32 = 67
+
+pub const BluetoothAssignedNumbers_PARTHUS_TECHNOLOGIES : Int32 = 14
+
+pub const BluetoothAssignedNumbers_PASSIF_SEMICONDUCTOR : Int32 = 176
+
+pub const BluetoothAssignedNumbers_PETER_SYSTEMTECHNIK : Int32 = 173
+
+pub const BluetoothAssignedNumbers_PHILIPS_SEMICONDUCTORS : Int32 = 37
+
+pub const BluetoothAssignedNumbers_PLANTRONICS : Int32 = 85
+
+pub const BluetoothAssignedNumbers_POLAR_ELECTRO : Int32 = 107
+
+pub const BluetoothAssignedNumbers_POLAR_ELECTRO_EUROPE : Int32 = 209
+
+pub const BluetoothAssignedNumbers_PROCTER_AND_GAMBLE : Int32 = 220
+
+pub const BluetoothAssignedNumbers_QUALCOMM : Int32 = 29
+
+pub const BluetoothAssignedNumbers_QUALCOMM_CONNECTED_EXPERIENCES : Int32 = 216
+
+pub const BluetoothAssignedNumbers_QUALCOMM_INNOVATION_CENTER : Int32 = 184
+
+pub const BluetoothAssignedNumbers_QUALCOMM_LABS : Int32 = 140
+
+pub const BluetoothAssignedNumbers_QUALCOMM_TECHNOLOGIES : Int32 = 215
+
+pub const BluetoothAssignedNumbers_QUINTIC : Int32 = 142
+
+pub const BluetoothAssignedNumbers_QUUPPA : Int32 = 199
+
+pub const BluetoothAssignedNumbers_RALINK_TECHNOLOGY : Int32 = 91
+
+pub const BluetoothAssignedNumbers_RDA_MICROELECTRONICS : Int32 = 97
+
+pub const BluetoothAssignedNumbers_REALTEK_SEMICONDUCTOR : Int32 = 93
+
+pub const BluetoothAssignedNumbers_RED_M : Int32 = 50
+
+pub const BluetoothAssignedNumbers_RENESAS_TECHNOLOGY : Int32 = 54
+
+pub const BluetoothAssignedNumbers_RESEARCH_IN_MOTION : Int32 = 60
+
+pub const BluetoothAssignedNumbers_RF_MICRO_DEVICES : Int32 = 40
+
+pub const BluetoothAssignedNumbers_RIVIERAWAVES : Int32 = 96
+
+pub const BluetoothAssignedNumbers_ROHDE_AND_SCHWARZ : Int32 = 25
+
+pub const BluetoothAssignedNumbers_RTX_TELECOM : Int32 = 21
+
+pub const BluetoothAssignedNumbers_SAMSUNG_ELECTRONICS : Int32 = 117
+
+pub const BluetoothAssignedNumbers_SARIS_CYCLING_GROUP : Int32 = 177
+
+pub const BluetoothAssignedNumbers_SEERS_TECHNOLOGY : Int32 = 125
+
+pub const BluetoothAssignedNumbers_SEIKO_EPSON : Int32 = 64
+
+pub const BluetoothAssignedNumbers_SELFLY : Int32 = 198
+
+pub const BluetoothAssignedNumbers_SEMILINK : Int32 = 226
+
+pub const BluetoothAssignedNumbers_SENNHEISER_COMMUNICATIONS : Int32 = 130
+
+pub const BluetoothAssignedNumbers_SHANGHAI_SUPER_SMART_ELECTRONICS : Int32 = 114
+
+pub const BluetoothAssignedNumbers_SHENZHEN_EXCELSECU_DATA_TECHNOLOGY : Int32 = 193
+
+pub const BluetoothAssignedNumbers_SIGNIA_TECHNOLOGIES : Int32 = 27
+
+pub const BluetoothAssignedNumbers_SILICON_WAVE : Int32 = 11
+
+pub const BluetoothAssignedNumbers_SIRF_TECHNOLOGY : Int32 = 80
+
+pub const BluetoothAssignedNumbers_SOCKET_MOBILE : Int32 = 68
+
+pub const BluetoothAssignedNumbers_SONY_ERICSSON : Int32 = 86
+
+pub const BluetoothAssignedNumbers_SOUND_ID : Int32 = 111
+
+pub const BluetoothAssignedNumbers_SPORTS_TRACKING_TECHNOLOGIES : Int32 = 126
+
+pub const BluetoothAssignedNumbers_SR_MEDIZINELEKTRONIK : Int32 = 161
+
+pub const BluetoothAssignedNumbers_STACCATO_COMMUNICATIONS : Int32 = 77
+
+pub const BluetoothAssignedNumbers_STALMART_TECHNOLOGY : Int32 = 191
+
+pub const BluetoothAssignedNumbers_STARKEY_LABORATORIES : Int32 = 186
+
+pub const BluetoothAssignedNumbers_STOLLMAN_E_PLUS_V : Int32 = 143
+
+pub const BluetoothAssignedNumbers_STONESTREET_ONE : Int32 = 94
+
+pub const BluetoothAssignedNumbers_ST_MICROELECTRONICS : Int32 = 48
+
+pub const BluetoothAssignedNumbers_SUMMIT_DATA_COMMUNICATIONS : Int32 = 110
+
+pub const BluetoothAssignedNumbers_SUUNTO : Int32 = 159
+
+pub const BluetoothAssignedNumbers_SWIRL_NETWORKS : Int32 = 181
+
+pub const BluetoothAssignedNumbers_SYMBOL_TECHNOLOGIES : Int32 = 42
+
+pub const BluetoothAssignedNumbers_SYNOPSYS : Int32 = 49
+
+pub const BluetoothAssignedNumbers_SYSTEMS_AND_CHIPS : Int32 = 62
+
+pub const BluetoothAssignedNumbers_S_POWER_ELECTRONICS : Int32 = 187
+
+pub const BluetoothAssignedNumbers_TAIXINGBANG_TECHNOLOGY : Int32 = 211
+
+pub const BluetoothAssignedNumbers_TENOVIS : Int32 = 43
+
+pub const BluetoothAssignedNumbers_TERAX : Int32 = 56
+
+pub const BluetoothAssignedNumbers_TEXAS_INSTRUMENTS : Int32 = 13
+
+pub const BluetoothAssignedNumbers_THINKOPTICS : Int32 = 146
+
+pub const BluetoothAssignedNumbers_THREECOM : Int32 = 5
+
+pub const BluetoothAssignedNumbers_THREE_DIJOY : Int32 = 84
+
+pub const BluetoothAssignedNumbers_THREE_DSP : Int32 = 73
+
+pub const BluetoothAssignedNumbers_TIMEKEEPING_SYSTEMS : Int32 = 131
+
+pub const BluetoothAssignedNumbers_TIMEX_GROUP_USA : Int32 = 214
+
+pub const BluetoothAssignedNumbers_TOPCORN_POSITIONING_SYSTEMS : Int32 = 139
+
+pub const BluetoothAssignedNumbers_TOSHIBA : Int32 = 4
+
+pub const BluetoothAssignedNumbers_TRANSILICA : Int32 = 24
+
+pub const BluetoothAssignedNumbers_TRELAB : Int32 = 183
+
+pub const BluetoothAssignedNumbers_TTPCOM : Int32 = 26
+
+pub const BluetoothAssignedNumbers_TXTR : Int32 = 218
+
+pub const BluetoothAssignedNumbers_TZERO_TECHNOLOGIES : Int32 = 81
+
+pub const BluetoothAssignedNumbers_UNIVERSAL_ELECTRONICS : Int32 = 147
+
+pub const BluetoothAssignedNumbers_VERTU : Int32 = 162
+
+pub const BluetoothAssignedNumbers_VISTEON : Int32 = 167
+
+pub const BluetoothAssignedNumbers_VIZIO : Int32 = 88
+
+pub const BluetoothAssignedNumbers_VOYETRA_TURTLE_BEACH : Int32 = 217
+
+pub const BluetoothAssignedNumbers_WAVEPLUS_TECHNOLOGY : Int32 = 35
+
+pub const BluetoothAssignedNumbers_WICENTRIC : Int32 = 95
+
+pub const BluetoothAssignedNumbers_WIDCOMM : Int32 = 17
+
+pub const BluetoothAssignedNumbers_WUXI_VIMICRO : Int32 = 129
+
+pub const BluetoothAssignedNumbers_ZEEVO : Int32 = 18
+
+pub const BluetoothAssignedNumbers_ZER01_TV : Int32 = 152
+
+pub const BluetoothAssignedNumbers_ZOMM : Int32 = 116
+
+pub const BluetoothAssignedNumbers_ZSCAN_SOFTWARE : Int32 = 141
+
+pub const BluetoothClass_Device_AUDIO_VIDEO_CAMCORDER : Int32 = 1076
+
+pub const BluetoothClass_Device_AUDIO_VIDEO_CAR_AUDIO : Int32 = 1056
+
+pub const BluetoothClass_Device_AUDIO_VIDEO_HANDSFREE : Int32 = 1032
+
+pub const BluetoothClass_Device_AUDIO_VIDEO_HEADPHONES : Int32 = 1048
+
+pub const BluetoothClass_Device_AUDIO_VIDEO_HIFI_AUDIO : Int32 = 1064
+
+pub const BluetoothClass_Device_AUDIO_VIDEO_LOUDSPEAKER : Int32 = 1044
+
+pub const BluetoothClass_Device_AUDIO_VIDEO_MICROPHONE : Int32 = 1040
+
+pub const BluetoothClass_Device_AUDIO_VIDEO_PORTABLE_AUDIO : Int32 = 1052
+
+pub const BluetoothClass_Device_AUDIO_VIDEO_SET_TOP_BOX : Int32 = 1060
+
+pub const BluetoothClass_Device_AUDIO_VIDEO_UNCATEGORIZED : Int32 = 1024
+
+pub const BluetoothClass_Device_AUDIO_VIDEO_VCR : Int32 = 1068
+
+pub const BluetoothClass_Device_AUDIO_VIDEO_VIDEO_CAMERA : Int32 = 1072
+
+pub const BluetoothClass_Device_AUDIO_VIDEO_VIDEO_CONFERENCING : Int32 = 1088
+
+pub const BluetoothClass_Device_AUDIO_VIDEO_VIDEO_DISPLAY_AND_LOUDSPEAKER : Int32 = 1084
+
+pub const BluetoothClass_Device_AUDIO_VIDEO_VIDEO_GAMING_TOY : Int32 = 1096
+
+pub const BluetoothClass_Device_AUDIO_VIDEO_VIDEO_MONITOR : Int32 = 1080
+
+pub const BluetoothClass_Device_AUDIO_VIDEO_WEARABLE_HEADSET : Int32 = 1028
+
+pub const BluetoothClass_Device_COMPUTER_DESKTOP : Int32 = 260
+
+pub const BluetoothClass_Device_COMPUTER_HANDHELD_PC_PDA : Int32 = 272
+
+pub const BluetoothClass_Device_COMPUTER_LAPTOP : Int32 = 268
+
+pub const BluetoothClass_Device_COMPUTER_PALM_SIZE_PC_PDA : Int32 = 276
+
+pub const BluetoothClass_Device_COMPUTER_SERVER : Int32 = 264
+
+pub const BluetoothClass_Device_COMPUTER_UNCATEGORIZED : Int32 = 256
+
+pub const BluetoothClass_Device_COMPUTER_WEARABLE : Int32 = 280
+
+pub const BluetoothClass_Device_HEALTH_BLOOD_PRESSURE : Int32 = 2308
+
+pub const BluetoothClass_Device_HEALTH_DATA_DISPLAY : Int32 = 2332
+
+pub const BluetoothClass_Device_HEALTH_GLUCOSE : Int32 = 2320
+
+pub const BluetoothClass_Device_HEALTH_PULSE_OXIMETER : Int32 = 2324
+
+pub const BluetoothClass_Device_HEALTH_PULSE_RATE : Int32 = 2328
+
+pub const BluetoothClass_Device_HEALTH_THERMOMETER : Int32 = 2312
+
+pub const BluetoothClass_Device_HEALTH_UNCATEGORIZED : Int32 = 2304
+
+pub const BluetoothClass_Device_HEALTH_WEIGHING : Int32 = 2316
+
+pub const BluetoothClass_Device_Major_AUDIO_VIDEO : Int32 = 1024
+
+pub const BluetoothClass_Device_Major_COMPUTER : Int32 = 256
+
+pub const BluetoothClass_Device_Major_HEALTH : Int32 = 2304
+
+pub const BluetoothClass_Device_Major_IMAGING : Int32 = 1536
+
+pub const BluetoothClass_Device_Major_MISC : Int32 = 0
+
+pub const BluetoothClass_Device_Major_NETWORKING : Int32 = 768
+
+pub const BluetoothClass_Device_Major_PERIPHERAL : Int32 = 1280
+
+pub const BluetoothClass_Device_Major_PHONE : Int32 = 512
+
+pub const BluetoothClass_Device_Major_TOY : Int32 = 2048
+
+pub const BluetoothClass_Device_Major_UNCATEGORIZED : Int32 = 7936
+
+pub const BluetoothClass_Device_Major_WEARABLE : Int32 = 1792
+
+pub const BluetoothClass_Device_PERIPHERAL_KEYBOARD : Int32 = 1344
+
+pub const BluetoothClass_Device_PERIPHERAL_KEYBOARD_POINTING : Int32 = 1472
+
+pub const BluetoothClass_Device_PERIPHERAL_NON_KEYBOARD_NON_POINTING : Int32 = 1280
+
+pub const BluetoothClass_Device_PERIPHERAL_POINTING : Int32 = 1408
+
+pub const BluetoothClass_Device_PHONE_CELLULAR : Int32 = 516
+
+pub const BluetoothClass_Device_PHONE_CORDLESS : Int32 = 520
+
+pub const BluetoothClass_Device_PHONE_ISDN : Int32 = 532
+
+pub const BluetoothClass_Device_PHONE_MODEM_OR_GATEWAY : Int32 = 528
+
+pub const BluetoothClass_Device_PHONE_SMART : Int32 = 524
+
+pub const BluetoothClass_Device_PHONE_UNCATEGORIZED : Int32 = 512
+
+pub const BluetoothClass_Device_TOY_CONTROLLER : Int32 = 2064
+
+pub const BluetoothClass_Device_TOY_DOLL_ACTION_FIGURE : Int32 = 2060
+
+pub const BluetoothClass_Device_TOY_GAME : Int32 = 2068
+
+pub const BluetoothClass_Device_TOY_ROBOT : Int32 = 2052
+
+pub const BluetoothClass_Device_TOY_UNCATEGORIZED : Int32 = 2048
+
+pub const BluetoothClass_Device_TOY_VEHICLE : Int32 = 2056
+
+pub const BluetoothClass_Device_WEARABLE_GLASSES : Int32 = 1812
+
+pub const BluetoothClass_Device_WEARABLE_HELMET : Int32 = 1808
+
+pub const BluetoothClass_Device_WEARABLE_JACKET : Int32 = 1804
+
+pub const BluetoothClass_Device_WEARABLE_PAGER : Int32 = 1800
+
+pub const BluetoothClass_Device_WEARABLE_UNCATEGORIZED : Int32 = 1792
+
+pub const BluetoothClass_Device_WEARABLE_WRIST_WATCH : Int32 = 1796
+
+pub const BluetoothClass_PROFILE_A2DP : Int32 = 1
+
+pub const BluetoothClass_PROFILE_HEADSET : Int32 = 0
+
+pub const BluetoothClass_PROFILE_HID : Int32 = 3
+
+pub const BluetoothClass_Service_AUDIO : Int32 = 2097152
+
+pub const BluetoothClass_Service_CAPTURE : Int32 = 524288
+
+pub const BluetoothClass_Service_INFORMATION : Int32 = 8388608
+
+pub const BluetoothClass_Service_LE_AUDIO : Int32 = 16384
+
+pub const BluetoothClass_Service_LIMITED_DISCOVERABILITY : Int32 = 8192
+
+pub const BluetoothClass_Service_NETWORKING : Int32 = 131072
+
+pub const BluetoothClass_Service_OBJECT_TRANSFER : Int32 = 1048576
+
+pub const BluetoothClass_Service_POSITIONING : Int32 = 65536
+
+pub const BluetoothClass_Service_RENDER : Int32 = 262144
+
+pub const BluetoothClass_Service_TELEPHONY : Int32 = 4194304
+
+pub const BluetoothCodecConfig_BITS_PER_SAMPLE_16 : Int32 = 1
+
+pub const BluetoothCodecConfig_BITS_PER_SAMPLE_24 : Int32 = 2
+
+pub const BluetoothCodecConfig_BITS_PER_SAMPLE_32 : Int32 = 4
+
+pub const BluetoothCodecConfig_BITS_PER_SAMPLE_NONE : Int32 = 0
+
+pub const BluetoothCodecConfig_CHANNEL_MODE_MONO : Int32 = 1
+
+pub const BluetoothCodecConfig_CHANNEL_MODE_NONE : Int32 = 0
+
+pub const BluetoothCodecConfig_CHANNEL_MODE_STEREO : Int32 = 2
+
+pub const BluetoothCodecConfig_CODEC_PRIORITY_DEFAULT : Int32 = 0
+
+pub const BluetoothCodecConfig_CODEC_PRIORITY_DISABLED : Int32 = -1
+
+pub const BluetoothCodecConfig_CODEC_PRIORITY_HIGHEST : Int32 = 1000000
+
+pub const BluetoothCodecConfig_SAMPLE_RATE_176400 : Int32 = 16
+
+pub const BluetoothCodecConfig_SAMPLE_RATE_192000 : Int32 = 32
+
+pub const BluetoothCodecConfig_SAMPLE_RATE_44100 : Int32 = 1
+
+pub const BluetoothCodecConfig_SAMPLE_RATE_48000 : Int32 = 2
+
+pub const BluetoothCodecConfig_SAMPLE_RATE_88200 : Int32 = 4
+
+pub const BluetoothCodecConfig_SAMPLE_RATE_96000 : Int32 = 8
+
+pub const BluetoothCodecConfig_SAMPLE_RATE_NONE : Int32 = 0
+
+pub const BluetoothCodecConfig_SOURCE_CODEC_TYPE_AAC : Int32 = 1
+
+pub const BluetoothCodecConfig_SOURCE_CODEC_TYPE_APTX : Int32 = 2
+
+pub const BluetoothCodecConfig_SOURCE_CODEC_TYPE_APTX_HD : Int32 = 3
+
+pub const BluetoothCodecConfig_SOURCE_CODEC_TYPE_INVALID : Int32 = 1000000
+
+pub const BluetoothCodecConfig_SOURCE_CODEC_TYPE_LC3 : Int32 = 5
+
+pub const BluetoothCodecConfig_SOURCE_CODEC_TYPE_LDAC : Int32 = 4
+
+pub const BluetoothCodecConfig_SOURCE_CODEC_TYPE_OPUS : Int32 = 6
+
+pub const BluetoothCodecConfig_SOURCE_CODEC_TYPE_SBC : Int32 = 0
+
+pub const BluetoothCodecStatus_EXTRA_CODEC_STATUS : String = "android.bluetooth.extra.CODEC_STATUS"
+
+pub const BluetoothCodecType_CODEC_ID_AAC : Int64 = 2
+
+pub const BluetoothCodecType_CODEC_ID_APTX : Int64 = 16797695
+
+pub const BluetoothCodecType_CODEC_ID_APTX_HD : Int64 = 604035071
+
+pub const BluetoothCodecType_CODEC_ID_LDAC : Int64 = -1442763265
+
+pub const BluetoothCodecType_CODEC_ID_OPUS : Int64 = 16834815
+
+pub const BluetoothCodecType_CODEC_ID_SBC : Int64 = 0
+
+pub const BluetoothCsipSetCoordinator_ACTION_CSIS_CONNECTION_STATE_CHANGED : String = "android.bluetooth.action.CSIS_CONNECTION_STATE_CHANGED"
+
+pub const BluetoothDevice_ACTION_ACL_CONNECTED : String = "android.bluetooth.device.action.ACL_CONNECTED"
+
+pub const BluetoothDevice_ACTION_ACL_DISCONNECTED : String = "android.bluetooth.device.action.ACL_DISCONNECTED"
+
+pub const BluetoothDevice_ACTION_ACL_DISCONNECT_REQUESTED : String = "android.bluetooth.device.action.ACL_DISCONNECT_REQUESTED"
+
+pub const BluetoothDevice_ACTION_ALIAS_CHANGED : String = "android.bluetooth.device.action.ALIAS_CHANGED"
+
+pub const BluetoothDevice_ACTION_BOND_STATE_CHANGED : String = "android.bluetooth.device.action.BOND_STATE_CHANGED"
+
+pub const BluetoothDevice_ACTION_CLASS_CHANGED : String = "android.bluetooth.device.action.CLASS_CHANGED"
+
+pub const BluetoothDevice_ACTION_FOUND : String = "android.bluetooth.device.action.FOUND"
+
+pub const BluetoothDevice_ACTION_NAME_CHANGED : String = "android.bluetooth.device.action.NAME_CHANGED"
+
+pub const BluetoothDevice_ACTION_PAIRING_REQUEST : String = "android.bluetooth.device.action.PAIRING_REQUEST"
+
+pub const BluetoothDevice_ACTION_UUID : String = "android.bluetooth.device.action.UUID"
+
+pub const BluetoothDevice_ADDRESS_TYPE_ANONYMOUS : Int32 = 255
+
+pub const BluetoothDevice_ADDRESS_TYPE_PUBLIC : Int32 = 0
+
+pub const BluetoothDevice_ADDRESS_TYPE_RANDOM : Int32 = 1
+
+pub const BluetoothDevice_ADDRESS_TYPE_UNKNOWN : Int32 = 65535
+
+pub const BluetoothDevice_BOND_BONDED : Int32 = 12
+
+pub const BluetoothDevice_BOND_BONDING : Int32 = 11
+
+pub const BluetoothDevice_BOND_NONE : Int32 = 10
+
+pub const BluetoothDevice_DEVICE_TYPE_CLASSIC : Int32 = 1
+
+pub const BluetoothDevice_DEVICE_TYPE_DUAL : Int32 = 3
+
+pub const BluetoothDevice_DEVICE_TYPE_LE : Int32 = 2
+
+pub const BluetoothDevice_DEVICE_TYPE_UNKNOWN : Int32 = 0
+
+pub const BluetoothDevice_ERROR : Int32 = -2147483648
+
+pub const BluetoothDevice_EXTRA_BOND_STATE : String = "android.bluetooth.device.extra.BOND_STATE"
+
+pub const BluetoothDevice_EXTRA_CLASS : String = "android.bluetooth.device.extra.CLASS"
+
+pub const BluetoothDevice_EXTRA_DEVICE : String = "android.bluetooth.device.extra.DEVICE"
+
+pub const BluetoothDevice_EXTRA_IS_COORDINATED_SET_MEMBER : String = "android.bluetooth.extra.IS_COORDINATED_SET_MEMBER"
+
+pub const BluetoothDevice_EXTRA_NAME : String = "android.bluetooth.device.extra.NAME"
+
+pub const BluetoothDevice_EXTRA_PAIRING_KEY : String = "android.bluetooth.device.extra.PAIRING_KEY"
+
+pub const BluetoothDevice_EXTRA_PAIRING_VARIANT : String = "android.bluetooth.device.extra.PAIRING_VARIANT"
+
+pub const BluetoothDevice_EXTRA_PREVIOUS_BOND_STATE : String = "android.bluetooth.device.extra.PREVIOUS_BOND_STATE"
+
+pub const BluetoothDevice_EXTRA_RSSI : String = "android.bluetooth.device.extra.RSSI"
+
+pub const BluetoothDevice_EXTRA_TRANSPORT : String = "android.bluetooth.device.extra.TRANSPORT"
+
+pub const BluetoothDevice_EXTRA_UUID : String = "android.bluetooth.device.extra.UUID"
+
+pub const BluetoothDevice_PAIRING_VARIANT_PASSKEY_CONFIRMATION : Int32 = 2
+
+pub const BluetoothDevice_PAIRING_VARIANT_PIN : Int32 = 0
+
+pub const BluetoothDevice_PHY_LE_1M : Int32 = 1
+
+pub const BluetoothDevice_PHY_LE_1M_MASK : Int32 = 1
+
+pub const BluetoothDevice_PHY_LE_2M : Int32 = 2
+
+pub const BluetoothDevice_PHY_LE_2M_MASK : Int32 = 2
+
+pub const BluetoothDevice_PHY_LE_CODED : Int32 = 3
+
+pub const BluetoothDevice_PHY_LE_CODED_MASK : Int32 = 4
+
+pub const BluetoothDevice_PHY_OPTION_NO_PREFERRED : Int32 = 0
+
+pub const BluetoothDevice_PHY_OPTION_S2 : Int32 = 1
+
+pub const BluetoothDevice_PHY_OPTION_S8 : Int32 = 2
+
+pub const BluetoothDevice_TRANSPORT_AUTO : Int32 = 0
+
+pub const BluetoothDevice_TRANSPORT_BREDR : Int32 = 1
+
+pub const BluetoothDevice_TRANSPORT_LE : Int32 = 2
+
+pub const BluetoothGattCharacteristic_FORMAT_FLOAT : Int32 = 52
+
+pub const BluetoothGattCharacteristic_FORMAT_SFLOAT : Int32 = 50
+
+pub const BluetoothGattCharacteristic_FORMAT_SINT16 : Int32 = 34
+
+pub const BluetoothGattCharacteristic_FORMAT_SINT32 : Int32 = 36
+
+pub const BluetoothGattCharacteristic_FORMAT_SINT8 : Int32 = 33
+
+pub const BluetoothGattCharacteristic_FORMAT_UINT16 : Int32 = 18
+
+pub const BluetoothGattCharacteristic_FORMAT_UINT32 : Int32 = 20
+
+pub const BluetoothGattCharacteristic_FORMAT_UINT8 : Int32 = 17
+
+pub const BluetoothGattCharacteristic_PERMISSION_READ : Int32 = 1
+
+pub const BluetoothGattCharacteristic_PERMISSION_READ_ENCRYPTED : Int32 = 2
+
+pub const BluetoothGattCharacteristic_PERMISSION_READ_ENCRYPTED_MITM : Int32 = 4
+
+pub const BluetoothGattCharacteristic_PERMISSION_WRITE : Int32 = 16
+
+pub const BluetoothGattCharacteristic_PERMISSION_WRITE_ENCRYPTED : Int32 = 32
+
+pub const BluetoothGattCharacteristic_PERMISSION_WRITE_ENCRYPTED_MITM : Int32 = 64
+
+pub const BluetoothGattCharacteristic_PERMISSION_WRITE_SIGNED : Int32 = 128
+
+pub const BluetoothGattCharacteristic_PERMISSION_WRITE_SIGNED_MITM : Int32 = 256
+
+pub const BluetoothGattCharacteristic_PROPERTY_BROADCAST : Int32 = 1
+
+pub const BluetoothGattCharacteristic_PROPERTY_EXTENDED_PROPS : Int32 = 128
+
+pub const BluetoothGattCharacteristic_PROPERTY_INDICATE : Int32 = 32
+
+pub const BluetoothGattCharacteristic_PROPERTY_NOTIFY : Int32 = 16
+
+pub const BluetoothGattCharacteristic_PROPERTY_READ : Int32 = 2
+
+pub const BluetoothGattCharacteristic_PROPERTY_SIGNED_WRITE : Int32 = 64
+
+pub const BluetoothGattCharacteristic_PROPERTY_WRITE : Int32 = 8
+
+pub const BluetoothGattCharacteristic_PROPERTY_WRITE_NO_RESPONSE : Int32 = 4
+
+pub const BluetoothGattCharacteristic_WRITE_TYPE_DEFAULT : Int32 = 2
+
+pub const BluetoothGattCharacteristic_WRITE_TYPE_NO_RESPONSE : Int32 = 1
+
+pub const BluetoothGattCharacteristic_WRITE_TYPE_SIGNED : Int32 = 4
+
+pub const BluetoothGattDescriptor_PERMISSION_READ : Int32 = 1
+
+pub const BluetoothGattDescriptor_PERMISSION_READ_ENCRYPTED : Int32 = 2
+
+pub const BluetoothGattDescriptor_PERMISSION_READ_ENCRYPTED_MITM : Int32 = 4
+
+pub const BluetoothGattDescriptor_PERMISSION_WRITE : Int32 = 16
+
+pub const BluetoothGattDescriptor_PERMISSION_WRITE_ENCRYPTED : Int32 = 32
+
+pub const BluetoothGattDescriptor_PERMISSION_WRITE_ENCRYPTED_MITM : Int32 = 64
+
+pub const BluetoothGattDescriptor_PERMISSION_WRITE_SIGNED : Int32 = 128
+
+pub const BluetoothGattDescriptor_PERMISSION_WRITE_SIGNED_MITM : Int32 = 256
+
+pub const BluetoothGattService_SERVICE_TYPE_PRIMARY : Int32 = 0
+
+pub const BluetoothGattService_SERVICE_TYPE_SECONDARY : Int32 = 1
+
+pub const BluetoothGatt_CONNECTION_PRIORITY_BALANCED : Int32 = 0
+
+pub const BluetoothGatt_CONNECTION_PRIORITY_DCK : Int32 = 3
+
+pub const BluetoothGatt_CONNECTION_PRIORITY_HIGH : Int32 = 1
+
+pub const BluetoothGatt_CONNECTION_PRIORITY_LOW_POWER : Int32 = 2
+
+pub const BluetoothGatt_GATT_CONNECTION_CONGESTED : Int32 = 143
+
+pub const BluetoothGatt_GATT_CONNECTION_TIMEOUT : Int32 = 147
+
+pub const BluetoothGatt_GATT_FAILURE : Int32 = 257
+
+pub const BluetoothGatt_GATT_INSUFFICIENT_AUTHENTICATION : Int32 = 5
+
+pub const BluetoothGatt_GATT_INSUFFICIENT_AUTHORIZATION : Int32 = 8
+
+pub const BluetoothGatt_GATT_INSUFFICIENT_ENCRYPTION : Int32 = 15
+
+pub const BluetoothGatt_GATT_INVALID_ATTRIBUTE_LENGTH : Int32 = 13
+
+pub const BluetoothGatt_GATT_INVALID_OFFSET : Int32 = 7
+
+pub const BluetoothGatt_GATT_READ_NOT_PERMITTED : Int32 = 2
+
+pub const BluetoothGatt_GATT_REQUEST_NOT_SUPPORTED : Int32 = 6
+
+pub const BluetoothGatt_GATT_SUCCESS : Int32 = 0
+
+pub const BluetoothGatt_GATT_WRITE_NOT_PERMITTED : Int32 = 3
+
+pub const BluetoothHeadset_ACTION_AUDIO_STATE_CHANGED : String = "android.bluetooth.headset.profile.action.AUDIO_STATE_CHANGED"
+
+pub const BluetoothHeadset_ACTION_CONNECTION_STATE_CHANGED : String = "android.bluetooth.headset.profile.action.CONNECTION_STATE_CHANGED"
+
+pub const BluetoothHeadset_ACTION_VENDOR_SPECIFIC_HEADSET_EVENT : String = "android.bluetooth.headset.action.VENDOR_SPECIFIC_HEADSET_EVENT"
+
+pub const BluetoothHeadset_AT_CMD_TYPE_ACTION : Int32 = 4
+
+pub const BluetoothHeadset_AT_CMD_TYPE_BASIC : Int32 = 3
+
+pub const BluetoothHeadset_AT_CMD_TYPE_READ : Int32 = 0
+
+pub const BluetoothHeadset_AT_CMD_TYPE_SET : Int32 = 2
+
+pub const BluetoothHeadset_AT_CMD_TYPE_TEST : Int32 = 1
+
+pub const BluetoothHeadset_EXTRA_VENDOR_SPECIFIC_HEADSET_EVENT_ARGS : String = "android.bluetooth.headset.extra.VENDOR_SPECIFIC_HEADSET_EVENT_ARGS"
+
+pub const BluetoothHeadset_EXTRA_VENDOR_SPECIFIC_HEADSET_EVENT_CMD : String = "android.bluetooth.headset.extra.VENDOR_SPECIFIC_HEADSET_EVENT_CMD"
+
+pub const BluetoothHeadset_EXTRA_VENDOR_SPECIFIC_HEADSET_EVENT_CMD_TYPE : String = "android.bluetooth.headset.extra.VENDOR_SPECIFIC_HEADSET_EVENT_CMD_TYPE"
+
+pub const BluetoothHeadset_STATE_AUDIO_CONNECTED : Int32 = 12
+
+pub const BluetoothHeadset_STATE_AUDIO_CONNECTING : Int32 = 11
+
+pub const BluetoothHeadset_STATE_AUDIO_DISCONNECTED : Int32 = 10
+
+pub const BluetoothHeadset_VENDOR_RESULT_CODE_COMMAND_ANDROID : String = "+ANDROID"
+
+pub const BluetoothHeadset_VENDOR_SPECIFIC_HEADSET_EVENT_COMPANY_ID_CATEGORY : String = "android.bluetooth.headset.intent.category.companyid"
+
+pub const BluetoothHealth_APP_CONFIG_REGISTRATION_FAILURE : Int32 = 1
+
+pub const BluetoothHealth_APP_CONFIG_REGISTRATION_SUCCESS : Int32 = 0
+
+pub const BluetoothHealth_APP_CONFIG_UNREGISTRATION_FAILURE : Int32 = 3
+
+pub const BluetoothHealth_APP_CONFIG_UNREGISTRATION_SUCCESS : Int32 = 2
+
+pub const BluetoothHealth_CHANNEL_TYPE_RELIABLE : Int32 = 10
+
+pub const BluetoothHealth_CHANNEL_TYPE_STREAMING : Int32 = 11
+
+pub const BluetoothHealth_SINK_ROLE : Int32 = 2
+
+pub const BluetoothHealth_SOURCE_ROLE : Int32 = 1
+
+pub const BluetoothHealth_STATE_CHANNEL_CONNECTED : Int32 = 2
+
+pub const BluetoothHealth_STATE_CHANNEL_CONNECTING : Int32 = 1
+
+pub const BluetoothHealth_STATE_CHANNEL_DISCONNECTED : Int32 = 0
+
+pub const BluetoothHealth_STATE_CHANNEL_DISCONNECTING : Int32 = 3
+
+pub const BluetoothHearingAid_ACTION_CONNECTION_STATE_CHANGED : String = "android.bluetooth.hearingaid.profile.action.CONNECTION_STATE_CHANGED"
+
+pub const BluetoothHidDeviceAppQosSettings_MAX : Int32 = -1
+
+pub const BluetoothHidDeviceAppQosSettings_SERVICE_BEST_EFFORT : Int32 = 1
+
+pub const BluetoothHidDeviceAppQosSettings_SERVICE_GUARANTEED : Int32 = 2
+
+pub const BluetoothHidDeviceAppQosSettings_SERVICE_NO_TRAFFIC : Int32 = 0
+
+pub const BluetoothHidDevice_ACTION_CONNECTION_STATE_CHANGED : String = "android.bluetooth.hiddevice.profile.action.CONNECTION_STATE_CHANGED"
+
+pub const BluetoothLeAudioCodecConfig_BITS_PER_SAMPLE_16 : Int32 = 1
+
+pub const BluetoothLeAudioCodecConfig_BITS_PER_SAMPLE_24 : Int32 = 2
+
+pub const BluetoothLeAudioCodecConfig_BITS_PER_SAMPLE_32 : Int32 = 8
+
+pub const BluetoothLeAudioCodecConfig_BITS_PER_SAMPLE_NONE : Int32 = 0
+
+pub const BluetoothLeAudioCodecConfig_CHANNEL_COUNT_1 : Int32 = 1
+
+pub const BluetoothLeAudioCodecConfig_CHANNEL_COUNT_2 : Int32 = 2
+
+pub const BluetoothLeAudioCodecConfig_CHANNEL_COUNT_NONE : Int32 = 0
+
+pub const BluetoothLeAudioCodecConfig_CODEC_PRIORITY_DEFAULT : Int32 = 0
+
+pub const BluetoothLeAudioCodecConfig_CODEC_PRIORITY_DISABLED : Int32 = -1
+
+pub const BluetoothLeAudioCodecConfig_CODEC_PRIORITY_HIGHEST : Int32 = 1000000
+
+pub const BluetoothLeAudioCodecConfig_FRAME_DURATION_10000 : Int32 = 2
+
+pub const BluetoothLeAudioCodecConfig_FRAME_DURATION_7500 : Int32 = 1
+
+pub const BluetoothLeAudioCodecConfig_FRAME_DURATION_NONE : Int32 = 0
+
+pub const BluetoothLeAudioCodecConfig_SAMPLE_RATE_11025 : Int32 = 2
+
+pub const BluetoothLeAudioCodecConfig_SAMPLE_RATE_16000 : Int32 = 4
+
+pub const BluetoothLeAudioCodecConfig_SAMPLE_RATE_176400 : Int32 = 1024
+
+pub const BluetoothLeAudioCodecConfig_SAMPLE_RATE_192000 : Int32 = 2048
+
+pub const BluetoothLeAudioCodecConfig_SAMPLE_RATE_22050 : Int32 = 8
+
+pub const BluetoothLeAudioCodecConfig_SAMPLE_RATE_24000 : Int32 = 16
+
+pub const BluetoothLeAudioCodecConfig_SAMPLE_RATE_32000 : Int32 = 32
+
+pub const BluetoothLeAudioCodecConfig_SAMPLE_RATE_384000 : Int32 = 4096
+
+pub const BluetoothLeAudioCodecConfig_SAMPLE_RATE_44100 : Int32 = 64
+
+pub const BluetoothLeAudioCodecConfig_SAMPLE_RATE_48000 : Int32 = 128
+
+pub const BluetoothLeAudioCodecConfig_SAMPLE_RATE_8000 : Int32 = 1
+
+pub const BluetoothLeAudioCodecConfig_SAMPLE_RATE_88200 : Int32 = 256
+
+pub const BluetoothLeAudioCodecConfig_SAMPLE_RATE_96000 : Int32 = 512
+
+pub const BluetoothLeAudioCodecConfig_SAMPLE_RATE_NONE : Int32 = 0
+
+pub const BluetoothLeAudioCodecConfig_SOURCE_CODEC_TYPE_INVALID : Int32 = 1000000
+
+pub const BluetoothLeAudioCodecConfig_SOURCE_CODEC_TYPE_LC3 : Int32 = 0
+
+pub const BluetoothLeAudioCodecStatus_EXTRA_LE_AUDIO_CODEC_STATUS : String = "android.bluetooth.extra.LE_AUDIO_CODEC_STATUS"
+
+pub const BluetoothLeAudio_ACTION_LE_AUDIO_CONNECTION_STATE_CHANGED : String = "android.bluetooth.action.LE_AUDIO_CONNECTION_STATE_CHANGED"
+
+pub const BluetoothLeAudio_GROUP_ID_INVALID : Int32 = -1
+
+pub const BluetoothProfile_A2DP : Int32 = 2
+
+pub const BluetoothProfile_CSIP_SET_COORDINATOR : Int32 = 25
+
+pub const BluetoothProfile_EXTRA_PREVIOUS_STATE : String = "android.bluetooth.profile.extra.PREVIOUS_STATE"
+
+pub const BluetoothProfile_EXTRA_STATE : String = "android.bluetooth.profile.extra.STATE"
+
+pub const BluetoothProfile_GATT : Int32 = 7
+
+pub const BluetoothProfile_GATT_SERVER : Int32 = 8
+
+pub const BluetoothProfile_HAP_CLIENT : Int32 = 28
+
+pub const BluetoothProfile_HEADSET : Int32 = 1
+
+pub const BluetoothProfile_HEALTH : Int32 = 3
+
+pub const BluetoothProfile_HEARING_AID : Int32 = 21
+
+pub const BluetoothProfile_HID_DEVICE : Int32 = 19
+
+pub const BluetoothProfile_LE_AUDIO : Int32 = 22
+
+pub const BluetoothProfile_SAP : Int32 = 10
+
+pub const BluetoothProfile_STATE_CONNECTED : Int32 = 2
+
+pub const BluetoothProfile_STATE_CONNECTING : Int32 = 1
+
+pub const BluetoothProfile_STATE_DISCONNECTED : Int32 = 0
+
+pub const BluetoothProfile_STATE_DISCONNECTING : Int32 = 3
+
+pub const BluetoothSocketException_BLUETOOTH_OFF_FAILURE : Int32 = 15
+
+pub const BluetoothSocketException_L2CAP_ACL_FAILURE : Int32 = 2
+
+pub const BluetoothSocketException_L2CAP_CLIENT_SECURITY_FAILURE : Int32 = 3
+
+pub const BluetoothSocketException_L2CAP_INSUFFICIENT_AUTHENTICATION : Int32 = 4
+
+pub const BluetoothSocketException_L2CAP_INSUFFICIENT_AUTHORIZATION : Int32 = 5
+
+pub const BluetoothSocketException_L2CAP_INSUFFICIENT_ENCRYPTION : Int32 = 7
+
+pub const BluetoothSocketException_L2CAP_INSUFFICIENT_ENCRYPT_KEY_SIZE : Int32 = 6
+
+pub const BluetoothSocketException_L2CAP_INVALID_PARAMETERS : Int32 = 11
+
+pub const BluetoothSocketException_L2CAP_INVALID_SOURCE_CID : Int32 = 8
+
+pub const BluetoothSocketException_L2CAP_NO_PSM_AVAILABLE : Int32 = 13
+
+pub const BluetoothSocketException_L2CAP_NO_RESOURCES : Int32 = 12
+
+pub const BluetoothSocketException_L2CAP_SOURCE_CID_ALREADY_ALLOCATED : Int32 = 9
+
+pub const BluetoothSocketException_L2CAP_TIMEOUT : Int32 = 14
+
+pub const BluetoothSocketException_L2CAP_UNACCEPTABLE_PARAMETERS : Int32 = 10
+
+pub const BluetoothSocketException_L2CAP_UNKNOWN : Int32 = 1
+
+pub const BluetoothSocketException_NULL_DEVICE : Int32 = 19
+
+pub const BluetoothSocketException_RPC_FAILURE : Int32 = 20
+
+pub const BluetoothSocketException_SOCKET_CLOSED : Int32 = 17
+
+pub const BluetoothSocketException_SOCKET_CONNECTION_FAILURE : Int32 = 18
+
+pub const BluetoothSocketException_SOCKET_MANAGER_FAILURE : Int32 = 16
+
+pub const BluetoothSocketException_UNIX_FILE_SOCKET_CREATION_FAILURE : Int32 = 21
+
+pub const BluetoothSocketException_UNSPECIFIED : Int32 = 0
+
+pub const BluetoothSocket_TYPE_L2CAP : Int32 = 3
+
+pub const BluetoothSocket_TYPE_RFCOMM : Int32 = 1
+
+pub const BluetoothSocket_TYPE_SCO : Int32 = 2
+
+pub const BluetoothStatusCodes_ERROR_BLUETOOTH_NOT_ALLOWED : Int32 = 2
+
+pub const BluetoothStatusCodes_ERROR_BLUETOOTH_NOT_ENABLED : Int32 = 1
+
+pub const BluetoothStatusCodes_ERROR_DEVICE_NOT_BONDED : Int32 = 3
+
+pub const BluetoothStatusCodes_ERROR_GATT_WRITE_NOT_ALLOWED : Int32 = 200
+
+pub const BluetoothStatusCodes_ERROR_GATT_WRITE_REQUEST_BUSY : Int32 = 201
+
+pub const BluetoothStatusCodes_ERROR_MISSING_BLUETOOTH_CONNECT_PERMISSION : Int32 = 6
+
+pub const BluetoothStatusCodes_ERROR_PROFILE_SERVICE_NOT_BOUND : Int32 = 9
+
+pub const BluetoothStatusCodes_ERROR_UNKNOWN : Int32 = 2147483647
+
+pub const BluetoothStatusCodes_FEATURE_NOT_CONFIGURED : Int32 = 30
+
+pub const BluetoothStatusCodes_FEATURE_NOT_SUPPORTED : Int32 = 11
+
+pub const BluetoothStatusCodes_FEATURE_SUPPORTED : Int32 = 10
+
+pub const BluetoothStatusCodes_SUCCESS : Int32 = 0
+
+// Errors
+
+// Types and methods
+pub struct BluetoothA2dp(@JniRuntime.JObject)
+pub fn BluetoothA2dp::as_bluetooth_a2dp(Self) -> Self
+pub fn BluetoothA2dp::as_bluetooth_profile(Self) -> BluetoothProfile
+pub fn BluetoothA2dp::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothA2dp::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothA2dp::cast(T) -> Self?
+pub fn BluetoothA2dp::connected_devices(Self) -> @JavaUtil.List[BluetoothDevice]?
+pub fn BluetoothA2dp::equal(Self, Self) -> Bool
+pub fn BluetoothA2dp::finalize(Self) -> Unit
+pub fn BluetoothA2dp::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsBluetoothDevice] BluetoothA2dp::get_connection_state(Self, T) -> Int32
+pub fn BluetoothA2dp::get_devices_matching_connection_states(Self, @JniRuntime.JIntArray) -> @JavaUtil.List[BluetoothDevice]?
+pub fn BluetoothA2dp::hash(Self) -> Int32
+pub fn BluetoothA2dp::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsBluetoothDevice] BluetoothA2dp::is_a2dp_playing(Self, T) -> Bool
+pub fn BluetoothA2dp::not_equal(Self, Self) -> Bool
+pub fn BluetoothA2dp::output(Self, &Logger) -> Unit
+pub fn BluetoothA2dp::static_class_name() -> Bytes?
+pub fn BluetoothA2dp::supported_codec_types(Self) -> @JavaUtil.Collection[BluetoothCodecType] raise @JniRuntime.JniError
+pub fn BluetoothA2dp::supported_codec_types_available() -> Bool
+pub fn BluetoothA2dp::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothA2dp::to_repr(Self) -> @debug.Repr
+pub fn BluetoothA2dp::to_string(Self) -> String
+pub impl Eq for BluetoothA2dp
+pub impl Hash for BluetoothA2dp
+pub impl Show for BluetoothA2dp
+pub impl @debug.Debug for BluetoothA2dp
+pub impl IsBluetoothA2dp for BluetoothA2dp
+pub impl IsBluetoothProfile for BluetoothA2dp
+pub impl @JavaLang.IsObject for BluetoothA2dp
+pub impl @JniRuntime.JavaObject for BluetoothA2dp
+
+pub struct BluetoothAdapter(@JniRuntime.JObject)
+pub fn BluetoothAdapter::address(Self) -> String?
+pub fn BluetoothAdapter::as_bluetooth_adapter(Self) -> Self
+pub fn BluetoothAdapter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothAdapter::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothAdapter::bluetooth_le_advertiser(Self) -> @JniRuntime.JObject?
+pub fn BluetoothAdapter::bluetooth_le_scanner(Self) -> @JniRuntime.JObject?
+pub fn BluetoothAdapter::bonded_devices(Self) -> @JavaUtil.Set[BluetoothDevice]?
+pub fn BluetoothAdapter::cancel_discovery(Self) -> Bool
+pub fn[T : @JniRuntime.JavaObject] BluetoothAdapter::cast(T) -> Self?
+pub fn BluetoothAdapter::check_bluetooth_address(String) -> Bool
+pub fn[T : IsBluetoothProfile] BluetoothAdapter::close_profile_proxy(Self, Int32, T) -> Unit
+pub fn BluetoothAdapter::default_adapter() -> Self?
+pub fn BluetoothAdapter::disable(Self) -> Bool
+pub fn BluetoothAdapter::discoverable_timeout(Self) -> @JavaTime.Duration? raise @JniRuntime.JniError
+pub fn BluetoothAdapter::discoverable_timeout_available() -> Bool
+pub fn BluetoothAdapter::enable(Self) -> Bool
+pub fn BluetoothAdapter::equal(Self, Self) -> Bool
+pub fn BluetoothAdapter::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothAdapter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothAdapter::get_profile_connection_state(Self, Int32) -> Int32
+pub fn[T0 : @AndroidContent.IsContext, T1 : IsBluetoothProfile_ServiceListener] BluetoothAdapter::get_profile_proxy(Self, T0, T1, Int32) -> Bool
+pub fn BluetoothAdapter::get_remote_device(Self, String) -> BluetoothDevice?
+pub fn BluetoothAdapter::get_remote_device_array_byte(Self, @JniRuntime.JByteArray) -> BluetoothDevice?
+pub fn BluetoothAdapter::get_remote_le_device(Self, String, Int32) -> BluetoothDevice raise @JniRuntime.JniError
+pub fn BluetoothAdapter::get_remote_le_device_available() -> Bool
+pub fn BluetoothAdapter::hash(Self) -> Int32
+pub fn BluetoothAdapter::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothAdapter::is_discovering(Self) -> Bool
+pub fn BluetoothAdapter::is_enabled(Self) -> Bool
+pub fn BluetoothAdapter::is_le2m_phy_supported(Self) -> Bool
+pub fn BluetoothAdapter::is_le_audio_broadcast_assistant_supported(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothAdapter::is_le_audio_broadcast_assistant_supported_available() -> Bool
+pub fn BluetoothAdapter::is_le_audio_broadcast_source_supported(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothAdapter::is_le_audio_broadcast_source_supported_available() -> Bool
+pub fn BluetoothAdapter::is_le_audio_supported(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothAdapter::is_le_audio_supported_available() -> Bool
+pub fn BluetoothAdapter::is_le_coded_phy_supported(Self) -> Bool
+pub fn BluetoothAdapter::is_le_extended_advertising_supported(Self) -> Bool
+pub fn BluetoothAdapter::is_le_periodic_advertising_supported(Self) -> Bool
+pub fn BluetoothAdapter::is_multiple_advertisement_supported(Self) -> Bool
+pub fn BluetoothAdapter::is_offloaded_filtering_supported(Self) -> Bool
+pub fn BluetoothAdapter::is_offloaded_scan_batching_supported(Self) -> Bool
+pub fn BluetoothAdapter::le_maximum_advertising_data_length(Self) -> Int32
+pub fn BluetoothAdapter::listen_using_insecure_l2cap_channel(Self) -> BluetoothServerSocket raise @JniRuntime.JniError
+pub fn BluetoothAdapter::listen_using_insecure_l2cap_channel_available() -> Bool
+pub fn[T : @JavaUtil.IsUUID] BluetoothAdapter::listen_using_insecure_rfcomm_with_service_record(Self, String, T) -> BluetoothServerSocket? raise @JniRuntime.JniError
+pub fn BluetoothAdapter::listen_using_l2cap_channel(Self) -> BluetoothServerSocket raise @JniRuntime.JniError
+pub fn BluetoothAdapter::listen_using_l2cap_channel_available() -> Bool
+pub fn[T : @JavaUtil.IsUUID] BluetoothAdapter::listen_using_rfcomm_with_service_record(Self, String, T) -> BluetoothServerSocket? raise @JniRuntime.JniError
+pub fn BluetoothAdapter::max_connected_audio_devices(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothAdapter::max_connected_audio_devices_available() -> Bool
+pub fn BluetoothAdapter::name(Self) -> String?
+pub fn BluetoothAdapter::not_equal(Self, Self) -> Bool
+pub fn BluetoothAdapter::output(Self, &Logger) -> Unit
+pub fn BluetoothAdapter::scan_mode(Self) -> Int32
+pub fn BluetoothAdapter::set_name(Self, String) -> Bool
+pub fn BluetoothAdapter::start_discovery(Self) -> Bool
+pub fn[T : IsBluetoothAdapter_LeScanCallback] BluetoothAdapter::start_le_scan(Self, T) -> Bool
+pub fn[T : IsBluetoothAdapter_LeScanCallback] BluetoothAdapter::start_le_scan_array_uuid_le_scan_callback(Self, @JniRuntime.JObjectArray[@JavaUtil.UUID], T) -> Bool
+pub fn BluetoothAdapter::state(Self) -> Int32
+pub fn BluetoothAdapter::static_class_name() -> Bytes?
+pub fn[T : IsBluetoothAdapter_LeScanCallback] BluetoothAdapter::stop_le_scan(Self, T) -> Unit
+pub fn BluetoothAdapter::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothAdapter::to_repr(Self) -> @debug.Repr
+pub fn BluetoothAdapter::to_string(Self) -> String
+pub impl Eq for BluetoothAdapter
+pub impl Hash for BluetoothAdapter
+pub impl Show for BluetoothAdapter
+pub impl @debug.Debug for BluetoothAdapter
+pub impl IsBluetoothAdapter for BluetoothAdapter
+pub impl @JavaLang.IsObject for BluetoothAdapter
+pub impl @JniRuntime.JavaObject for BluetoothAdapter
+
+pub struct BluetoothAdapter_LeScanCallback(@JniRuntime.JObject)
+pub fn BluetoothAdapter_LeScanCallback::as_bluetooth_adapter_le_scan_callback(Self) -> Self
+pub fn BluetoothAdapter_LeScanCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothAdapter_LeScanCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothAdapter_LeScanCallback::cast(T) -> Self?
+pub fn BluetoothAdapter_LeScanCallback::equal(Self, Self) -> Bool
+pub fn BluetoothAdapter_LeScanCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothAdapter_LeScanCallback::hash(Self) -> Int32
+pub fn BluetoothAdapter_LeScanCallback::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothAdapter_LeScanCallback::implement((BluetoothDevice?, Int32, @JniRuntime.JByteArray?) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn BluetoothAdapter_LeScanCallback::not_equal(Self, Self) -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothAdapter_LeScanCallback::on_le_scan(Self, T, Int32, @JniRuntime.JByteArray) -> Unit
+pub fn BluetoothAdapter_LeScanCallback::output(Self, &Logger) -> Unit
+pub fn BluetoothAdapter_LeScanCallback::static_class_name() -> Bytes?
+pub fn BluetoothAdapter_LeScanCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothAdapter_LeScanCallback::to_repr(Self) -> @debug.Repr
+pub fn BluetoothAdapter_LeScanCallback::to_string(Self) -> String
+pub impl Eq for BluetoothAdapter_LeScanCallback
+pub impl Hash for BluetoothAdapter_LeScanCallback
+pub impl Show for BluetoothAdapter_LeScanCallback
+pub impl @debug.Debug for BluetoothAdapter_LeScanCallback
+pub impl IsBluetoothAdapter_LeScanCallback for BluetoothAdapter_LeScanCallback
+pub impl @JavaLang.IsObject for BluetoothAdapter_LeScanCallback
+pub impl @JniRuntime.JavaObject for BluetoothAdapter_LeScanCallback
+
+pub struct BluetoothAssignedNumbers(@JniRuntime.JObject)
+pub fn BluetoothAssignedNumbers::as_bluetooth_assigned_numbers(Self) -> Self
+pub fn BluetoothAssignedNumbers::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothAssignedNumbers::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothAssignedNumbers::cast(T) -> Self?
+pub fn BluetoothAssignedNumbers::equal(Self, Self) -> Bool
+pub fn BluetoothAssignedNumbers::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothAssignedNumbers::hash(Self) -> Int32
+pub fn BluetoothAssignedNumbers::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothAssignedNumbers::not_equal(Self, Self) -> Bool
+pub fn BluetoothAssignedNumbers::output(Self, &Logger) -> Unit
+pub fn BluetoothAssignedNumbers::static_class_name() -> Bytes?
+pub fn BluetoothAssignedNumbers::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothAssignedNumbers::to_repr(Self) -> @debug.Repr
+pub fn BluetoothAssignedNumbers::to_string(Self) -> String
+pub impl Eq for BluetoothAssignedNumbers
+pub impl Hash for BluetoothAssignedNumbers
+pub impl Show for BluetoothAssignedNumbers
+pub impl @debug.Debug for BluetoothAssignedNumbers
+pub impl IsBluetoothAssignedNumbers for BluetoothAssignedNumbers
+pub impl @JavaLang.IsObject for BluetoothAssignedNumbers
+pub impl @JniRuntime.JavaObject for BluetoothAssignedNumbers
+
+pub struct BluetoothClass(@JniRuntime.JObject)
+pub fn BluetoothClass::as_bluetooth_class(Self) -> Self
+pub fn BluetoothClass::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothClass::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothClass::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] BluetoothClass::cast(T) -> Self?
+pub fn BluetoothClass::describe_contents(Self) -> Int32
+pub fn BluetoothClass::device_class(Self) -> Int32
+pub fn BluetoothClass::does_class_match(Self, Int32) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothClass::does_class_match_available() -> Bool
+pub fn BluetoothClass::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] BluetoothClass::equals(Self, T?) -> Bool
+pub fn BluetoothClass::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothClass::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn BluetoothClass::has_service(Self, Int32) -> Bool
+pub fn BluetoothClass::hash(Self) -> Int32
+pub fn BluetoothClass::hash_code(Self) -> Int32
+pub fn BluetoothClass::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothClass::major_device_class(Self) -> Int32
+pub fn BluetoothClass::not_equal(Self, Self) -> Bool
+pub fn BluetoothClass::output(Self, &Logger) -> Unit
+pub fn BluetoothClass::static_class_name() -> Bytes?
+pub fn BluetoothClass::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothClass::to_repr(Self) -> @debug.Repr
+pub fn BluetoothClass::to_string(Self) -> String
+pub fn BluetoothClass::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] BluetoothClass::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for BluetoothClass
+pub impl Hash for BluetoothClass
+pub impl Show for BluetoothClass
+pub impl @debug.Debug for BluetoothClass
+pub impl IsBluetoothClass for BluetoothClass
+pub impl @AndroidOs.IsParcelable for BluetoothClass
+pub impl @JavaLang.IsObject for BluetoothClass
+pub impl @JniRuntime.JavaObject for BluetoothClass
+
+pub struct BluetoothClass_Device(@JniRuntime.JObject)
+pub fn BluetoothClass_Device::as_bluetooth_class_device(Self) -> Self
+pub fn BluetoothClass_Device::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothClass_Device::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothClass_Device::cast(T) -> Self?
+pub fn BluetoothClass_Device::equal(Self, Self) -> Bool
+pub fn BluetoothClass_Device::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothClass_Device::hash(Self) -> Int32
+pub fn BluetoothClass_Device::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothClass_Device::new() -> Self
+pub fn BluetoothClass_Device::not_equal(Self, Self) -> Bool
+pub fn BluetoothClass_Device::output(Self, &Logger) -> Unit
+pub fn BluetoothClass_Device::static_class_name() -> Bytes?
+pub fn BluetoothClass_Device::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothClass_Device::to_repr(Self) -> @debug.Repr
+pub fn BluetoothClass_Device::to_string(Self) -> String
+pub impl Eq for BluetoothClass_Device
+pub impl Hash for BluetoothClass_Device
+pub impl Show for BluetoothClass_Device
+pub impl @debug.Debug for BluetoothClass_Device
+pub impl IsBluetoothClass_Device for BluetoothClass_Device
+pub impl @JavaLang.IsObject for BluetoothClass_Device
+pub impl @JniRuntime.JavaObject for BluetoothClass_Device
+
+pub struct BluetoothClass_Device_Major(@JniRuntime.JObject)
+pub fn BluetoothClass_Device_Major::as_bluetooth_class_device_major(Self) -> Self
+pub fn BluetoothClass_Device_Major::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothClass_Device_Major::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothClass_Device_Major::cast(T) -> Self?
+pub fn BluetoothClass_Device_Major::equal(Self, Self) -> Bool
+pub fn BluetoothClass_Device_Major::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothClass_Device_Major::hash(Self) -> Int32
+pub fn BluetoothClass_Device_Major::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothClass_Device_Major::new() -> Self
+pub fn BluetoothClass_Device_Major::not_equal(Self, Self) -> Bool
+pub fn BluetoothClass_Device_Major::output(Self, &Logger) -> Unit
+pub fn BluetoothClass_Device_Major::static_class_name() -> Bytes?
+pub fn BluetoothClass_Device_Major::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothClass_Device_Major::to_repr(Self) -> @debug.Repr
+pub fn BluetoothClass_Device_Major::to_string(Self) -> String
+pub impl Eq for BluetoothClass_Device_Major
+pub impl Hash for BluetoothClass_Device_Major
+pub impl Show for BluetoothClass_Device_Major
+pub impl @debug.Debug for BluetoothClass_Device_Major
+pub impl IsBluetoothClass_Device_Major for BluetoothClass_Device_Major
+pub impl @JavaLang.IsObject for BluetoothClass_Device_Major
+pub impl @JniRuntime.JavaObject for BluetoothClass_Device_Major
+
+pub struct BluetoothClass_Service(@JniRuntime.JObject)
+pub fn BluetoothClass_Service::as_bluetooth_class_service(Self) -> Self
+pub fn BluetoothClass_Service::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothClass_Service::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothClass_Service::cast(T) -> Self?
+pub fn BluetoothClass_Service::equal(Self, Self) -> Bool
+pub fn BluetoothClass_Service::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothClass_Service::hash(Self) -> Int32
+pub fn BluetoothClass_Service::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothClass_Service::new() -> Self
+pub fn BluetoothClass_Service::not_equal(Self, Self) -> Bool
+pub fn BluetoothClass_Service::output(Self, &Logger) -> Unit
+pub fn BluetoothClass_Service::static_class_name() -> Bytes?
+pub fn BluetoothClass_Service::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothClass_Service::to_repr(Self) -> @debug.Repr
+pub fn BluetoothClass_Service::to_string(Self) -> String
+pub impl Eq for BluetoothClass_Service
+pub impl Hash for BluetoothClass_Service
+pub impl Show for BluetoothClass_Service
+pub impl @debug.Debug for BluetoothClass_Service
+pub impl IsBluetoothClass_Service for BluetoothClass_Service
+pub impl @JavaLang.IsObject for BluetoothClass_Service
+pub impl @JniRuntime.JavaObject for BluetoothClass_Service
+
+pub struct BluetoothCodecConfig(@JniRuntime.JObject)
+pub fn BluetoothCodecConfig::as_bluetooth_codec_config(Self) -> Self
+pub fn BluetoothCodecConfig::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothCodecConfig::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothCodecConfig::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn BluetoothCodecConfig::bits_per_sample(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig::bits_per_sample_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] BluetoothCodecConfig::cast(T) -> Self?
+pub fn BluetoothCodecConfig::channel_mode(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig::channel_mode_available() -> Bool
+pub fn BluetoothCodecConfig::codec_priority(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig::codec_priority_available() -> Bool
+pub fn BluetoothCodecConfig::codec_specific1(Self) -> Int64 raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig::codec_specific1_available() -> Bool
+pub fn BluetoothCodecConfig::codec_specific2(Self) -> Int64 raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig::codec_specific2_available() -> Bool
+pub fn BluetoothCodecConfig::codec_specific3(Self) -> Int64 raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig::codec_specific3_available() -> Bool
+pub fn BluetoothCodecConfig::codec_specific4(Self) -> Int64 raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig::codec_specific4_available() -> Bool
+pub fn BluetoothCodecConfig::codec_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig::codec_type_available() -> Bool
+pub fn BluetoothCodecConfig::creator_available() -> Bool
+pub fn BluetoothCodecConfig::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig::describe_contents_available() -> Bool
+pub fn BluetoothCodecConfig::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] BluetoothCodecConfig::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig::equals_available() -> Bool
+pub fn BluetoothCodecConfig::extended_codec_type(Self) -> BluetoothCodecType? raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig::extended_codec_type_available() -> Bool
+pub fn BluetoothCodecConfig::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothCodecConfig::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig::hash(Self) -> Int32
+pub fn BluetoothCodecConfig::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig::hash_code_available() -> Bool
+pub fn BluetoothCodecConfig::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothCodecConfig::is_mandatory_codec(Self) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig::is_mandatory_codec_available() -> Bool
+pub fn BluetoothCodecConfig::not_equal(Self, Self) -> Bool
+pub fn BluetoothCodecConfig::output(Self, &Logger) -> Unit
+pub fn BluetoothCodecConfig::sample_rate(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig::sample_rate_available() -> Bool
+pub fn BluetoothCodecConfig::static_class_name() -> Bytes?
+pub fn BluetoothCodecConfig::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothCodecConfig::to_repr(Self) -> @debug.Repr
+pub fn BluetoothCodecConfig::to_string(Self) -> String
+pub fn BluetoothCodecConfig::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] BluetoothCodecConfig::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig::write_to_parcel_available() -> Bool
+pub impl Eq for BluetoothCodecConfig
+pub impl Hash for BluetoothCodecConfig
+pub impl Show for BluetoothCodecConfig
+pub impl @debug.Debug for BluetoothCodecConfig
+pub impl IsBluetoothCodecConfig for BluetoothCodecConfig
+pub impl @AndroidOs.IsParcelable for BluetoothCodecConfig
+pub impl @JavaLang.IsObject for BluetoothCodecConfig
+pub impl @JniRuntime.JavaObject for BluetoothCodecConfig
+
+pub struct BluetoothCodecConfig_Builder(@JniRuntime.JObject)
+pub fn BluetoothCodecConfig_Builder::as_bluetooth_codec_config_builder(Self) -> Self
+pub fn BluetoothCodecConfig_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothCodecConfig_Builder::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothCodecConfig_Builder::build(Self) -> BluetoothCodecConfig raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] BluetoothCodecConfig_Builder::cast(T) -> Self?
+pub fn BluetoothCodecConfig_Builder::equal(Self, Self) -> Bool
+pub fn BluetoothCodecConfig_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothCodecConfig_Builder::hash(Self) -> Int32
+pub fn BluetoothCodecConfig_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothCodecConfig_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig_Builder::new_available() -> Bool
+pub fn BluetoothCodecConfig_Builder::not_equal(Self, Self) -> Bool
+pub fn BluetoothCodecConfig_Builder::output(Self, &Logger) -> Unit
+pub fn BluetoothCodecConfig_Builder::set_bits_per_sample(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig_Builder::set_bits_per_sample_available() -> Bool
+pub fn BluetoothCodecConfig_Builder::set_channel_mode(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig_Builder::set_channel_mode_available() -> Bool
+pub fn BluetoothCodecConfig_Builder::set_codec_priority(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig_Builder::set_codec_priority_available() -> Bool
+pub fn BluetoothCodecConfig_Builder::set_codec_specific1(Self, Int64) -> Self raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig_Builder::set_codec_specific1_available() -> Bool
+pub fn BluetoothCodecConfig_Builder::set_codec_specific2(Self, Int64) -> Self raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig_Builder::set_codec_specific2_available() -> Bool
+pub fn BluetoothCodecConfig_Builder::set_codec_specific3(Self, Int64) -> Self raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig_Builder::set_codec_specific3_available() -> Bool
+pub fn BluetoothCodecConfig_Builder::set_codec_specific4(Self, Int64) -> Self raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig_Builder::set_codec_specific4_available() -> Bool
+pub fn BluetoothCodecConfig_Builder::set_codec_type(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig_Builder::set_codec_type_available() -> Bool
+pub fn[T : IsBluetoothCodecType] BluetoothCodecConfig_Builder::set_extended_codec_type(Self, T?) -> Self raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig_Builder::set_extended_codec_type_available() -> Bool
+pub fn BluetoothCodecConfig_Builder::set_sample_rate(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn BluetoothCodecConfig_Builder::set_sample_rate_available() -> Bool
+pub fn BluetoothCodecConfig_Builder::static_class_name() -> Bytes?
+pub fn BluetoothCodecConfig_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothCodecConfig_Builder::to_repr(Self) -> @debug.Repr
+pub fn BluetoothCodecConfig_Builder::to_string(Self) -> String
+pub impl Eq for BluetoothCodecConfig_Builder
+pub impl Hash for BluetoothCodecConfig_Builder
+pub impl Show for BluetoothCodecConfig_Builder
+pub impl @debug.Debug for BluetoothCodecConfig_Builder
+pub impl IsBluetoothCodecConfig_Builder for BluetoothCodecConfig_Builder
+pub impl @JavaLang.IsObject for BluetoothCodecConfig_Builder
+pub impl @JniRuntime.JavaObject for BluetoothCodecConfig_Builder
+
+pub struct BluetoothCodecStatus(@JniRuntime.JObject)
+pub fn BluetoothCodecStatus::as_bluetooth_codec_status(Self) -> Self
+pub fn BluetoothCodecStatus::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothCodecStatus::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothCodecStatus::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] BluetoothCodecStatus::cast(T) -> Self?
+pub fn BluetoothCodecStatus::codec_config(Self) -> BluetoothCodecConfig? raise @JniRuntime.JniError
+pub fn BluetoothCodecStatus::codec_config_available() -> Bool
+pub fn BluetoothCodecStatus::codecs_local_capabilities(Self) -> @JavaUtil.List[BluetoothCodecConfig] raise @JniRuntime.JniError
+pub fn BluetoothCodecStatus::codecs_local_capabilities_available() -> Bool
+pub fn BluetoothCodecStatus::codecs_selectable_capabilities(Self) -> @JavaUtil.List[BluetoothCodecConfig] raise @JniRuntime.JniError
+pub fn BluetoothCodecStatus::codecs_selectable_capabilities_available() -> Bool
+pub fn BluetoothCodecStatus::creator_available() -> Bool
+pub fn BluetoothCodecStatus::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothCodecStatus::describe_contents_available() -> Bool
+pub fn BluetoothCodecStatus::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] BluetoothCodecStatus::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothCodecStatus::equals_available() -> Bool
+pub fn BluetoothCodecStatus::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothCodecStatus::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn BluetoothCodecStatus::hash(Self) -> Int32
+pub fn BluetoothCodecStatus::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothCodecStatus::hash_code_available() -> Bool
+pub fn BluetoothCodecStatus::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsBluetoothCodecConfig] BluetoothCodecStatus::is_codec_config_selectable(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothCodecStatus::is_codec_config_selectable_available() -> Bool
+pub fn BluetoothCodecStatus::not_equal(Self, Self) -> Bool
+pub fn BluetoothCodecStatus::output(Self, &Logger) -> Unit
+pub fn BluetoothCodecStatus::static_class_name() -> Bytes?
+pub fn BluetoothCodecStatus::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothCodecStatus::to_repr(Self) -> @debug.Repr
+pub fn BluetoothCodecStatus::to_string(Self) -> String
+pub fn BluetoothCodecStatus::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn BluetoothCodecStatus::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] BluetoothCodecStatus::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothCodecStatus::write_to_parcel_available() -> Bool
+pub impl Eq for BluetoothCodecStatus
+pub impl Hash for BluetoothCodecStatus
+pub impl Show for BluetoothCodecStatus
+pub impl @debug.Debug for BluetoothCodecStatus
+pub impl IsBluetoothCodecStatus for BluetoothCodecStatus
+pub impl @AndroidOs.IsParcelable for BluetoothCodecStatus
+pub impl @JavaLang.IsObject for BluetoothCodecStatus
+pub impl @JniRuntime.JavaObject for BluetoothCodecStatus
+
+pub struct BluetoothCodecStatus_Builder(@JniRuntime.JObject)
+pub fn BluetoothCodecStatus_Builder::as_bluetooth_codec_status_builder(Self) -> Self
+pub fn BluetoothCodecStatus_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothCodecStatus_Builder::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothCodecStatus_Builder::build(Self) -> BluetoothCodecStatus raise @JniRuntime.JniError
+pub fn BluetoothCodecStatus_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] BluetoothCodecStatus_Builder::cast(T) -> Self?
+pub fn BluetoothCodecStatus_Builder::equal(Self, Self) -> Bool
+pub fn BluetoothCodecStatus_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothCodecStatus_Builder::hash(Self) -> Int32
+pub fn BluetoothCodecStatus_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothCodecStatus_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn BluetoothCodecStatus_Builder::new_available() -> Bool
+pub fn BluetoothCodecStatus_Builder::not_equal(Self, Self) -> Bool
+pub fn BluetoothCodecStatus_Builder::output(Self, &Logger) -> Unit
+pub fn[T : IsBluetoothCodecConfig] BluetoothCodecStatus_Builder::set_codec_config(Self, T) -> Self raise @JniRuntime.JniError
+pub fn BluetoothCodecStatus_Builder::set_codec_config_available() -> Bool
+pub fn[T : @JavaUtil.IsList] BluetoothCodecStatus_Builder::set_codecs_local_capabilities(Self, T) -> Self raise @JniRuntime.JniError
+pub fn BluetoothCodecStatus_Builder::set_codecs_local_capabilities_available() -> Bool
+pub fn[T : @JavaUtil.IsList] BluetoothCodecStatus_Builder::set_codecs_selectable_capabilities(Self, T) -> Self raise @JniRuntime.JniError
+pub fn BluetoothCodecStatus_Builder::set_codecs_selectable_capabilities_available() -> Bool
+pub fn BluetoothCodecStatus_Builder::static_class_name() -> Bytes?
+pub fn BluetoothCodecStatus_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothCodecStatus_Builder::to_repr(Self) -> @debug.Repr
+pub fn BluetoothCodecStatus_Builder::to_string(Self) -> String
+pub impl Eq for BluetoothCodecStatus_Builder
+pub impl Hash for BluetoothCodecStatus_Builder
+pub impl Show for BluetoothCodecStatus_Builder
+pub impl @debug.Debug for BluetoothCodecStatus_Builder
+pub impl IsBluetoothCodecStatus_Builder for BluetoothCodecStatus_Builder
+pub impl @JavaLang.IsObject for BluetoothCodecStatus_Builder
+pub impl @JniRuntime.JavaObject for BluetoothCodecStatus_Builder
+
+pub struct BluetoothCodecType(@JniRuntime.JObject)
+pub fn BluetoothCodecType::as_bluetooth_codec_type(Self) -> Self
+pub fn BluetoothCodecType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothCodecType::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothCodecType::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] BluetoothCodecType::cast(T) -> Self?
+pub fn BluetoothCodecType::codec_id(Self) -> Int64 raise @JniRuntime.JniError
+pub fn BluetoothCodecType::codec_id_available() -> Bool
+pub fn BluetoothCodecType::codec_name(Self) -> String raise @JniRuntime.JniError
+pub fn BluetoothCodecType::codec_name_available() -> Bool
+pub fn BluetoothCodecType::creator_available() -> Bool
+pub fn BluetoothCodecType::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothCodecType::describe_contents_available() -> Bool
+pub fn BluetoothCodecType::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] BluetoothCodecType::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothCodecType::equals_available() -> Bool
+pub fn BluetoothCodecType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothCodecType::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn BluetoothCodecType::hash(Self) -> Int32
+pub fn BluetoothCodecType::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothCodecType::hash_code_available() -> Bool
+pub fn BluetoothCodecType::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothCodecType::is_mandatory_codec(Self) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothCodecType::is_mandatory_codec_available() -> Bool
+pub fn BluetoothCodecType::not_equal(Self, Self) -> Bool
+pub fn BluetoothCodecType::output(Self, &Logger) -> Unit
+pub fn BluetoothCodecType::static_class_name() -> Bytes?
+pub fn BluetoothCodecType::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothCodecType::to_repr(Self) -> @debug.Repr
+pub fn BluetoothCodecType::to_string(Self) -> String
+pub fn BluetoothCodecType::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn BluetoothCodecType::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] BluetoothCodecType::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothCodecType::write_to_parcel_available() -> Bool
+pub impl Eq for BluetoothCodecType
+pub impl Hash for BluetoothCodecType
+pub impl Show for BluetoothCodecType
+pub impl @debug.Debug for BluetoothCodecType
+pub impl IsBluetoothCodecType for BluetoothCodecType
+pub impl @AndroidOs.IsParcelable for BluetoothCodecType
+pub impl @JavaLang.IsObject for BluetoothCodecType
+pub impl @JniRuntime.JavaObject for BluetoothCodecType
+
+pub struct BluetoothCsipSetCoordinator(@JniRuntime.JObject)
+pub fn BluetoothCsipSetCoordinator::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn BluetoothCsipSetCoordinator::as_bluetooth_csip_set_coordinator(Self) -> Self
+pub fn BluetoothCsipSetCoordinator::as_bluetooth_profile(Self) -> BluetoothProfile
+pub fn BluetoothCsipSetCoordinator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothCsipSetCoordinator::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothCsipSetCoordinator::cast(T) -> Self?
+pub fn BluetoothCsipSetCoordinator::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothCsipSetCoordinator::close_available() -> Bool
+pub fn BluetoothCsipSetCoordinator::connected_devices(Self) -> @JavaUtil.List[BluetoothDevice] raise @JniRuntime.JniError
+pub fn BluetoothCsipSetCoordinator::connected_devices_available() -> Bool
+pub fn BluetoothCsipSetCoordinator::equal(Self, Self) -> Bool
+pub fn BluetoothCsipSetCoordinator::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothCsipSetCoordinator::finalize_available() -> Bool
+pub fn BluetoothCsipSetCoordinator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsBluetoothDevice] BluetoothCsipSetCoordinator::get_connection_state(Self, T?) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothCsipSetCoordinator::get_connection_state_available() -> Bool
+pub fn BluetoothCsipSetCoordinator::get_devices_matching_connection_states(Self, @JniRuntime.JIntArray) -> @JavaUtil.List[BluetoothDevice] raise @JniRuntime.JniError
+pub fn BluetoothCsipSetCoordinator::get_devices_matching_connection_states_available() -> Bool
+pub fn BluetoothCsipSetCoordinator::hash(Self) -> Int32
+pub fn BluetoothCsipSetCoordinator::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothCsipSetCoordinator::not_equal(Self, Self) -> Bool
+pub fn BluetoothCsipSetCoordinator::output(Self, &Logger) -> Unit
+pub fn BluetoothCsipSetCoordinator::static_class_name() -> Bytes?
+pub fn BluetoothCsipSetCoordinator::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothCsipSetCoordinator::to_repr(Self) -> @debug.Repr
+pub fn BluetoothCsipSetCoordinator::to_string(Self) -> String
+pub impl Eq for BluetoothCsipSetCoordinator
+pub impl Hash for BluetoothCsipSetCoordinator
+pub impl Show for BluetoothCsipSetCoordinator
+pub impl @debug.Debug for BluetoothCsipSetCoordinator
+pub impl IsBluetoothCsipSetCoordinator for BluetoothCsipSetCoordinator
+pub impl IsBluetoothProfile for BluetoothCsipSetCoordinator
+pub impl @JavaLang.IsAutoCloseable for BluetoothCsipSetCoordinator
+pub impl @JavaLang.IsObject for BluetoothCsipSetCoordinator
+pub impl @JniRuntime.JavaObject for BluetoothCsipSetCoordinator
+
+pub struct BluetoothDevice(@JniRuntime.JObject)
+pub fn BluetoothDevice::address(Self) -> String?
+pub fn BluetoothDevice::address_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothDevice::address_type_available() -> Bool
+pub fn BluetoothDevice::as_bluetooth_device(Self) -> Self
+pub fn BluetoothDevice::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothDevice::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothDevice::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn BluetoothDevice::bluetooth_class(Self) -> BluetoothClass?
+pub fn BluetoothDevice::bond_state(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] BluetoothDevice::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T2 : IsBluetoothGattCallback] BluetoothDevice::connect_gatt(Self, T0, Bool, T2) -> BluetoothGatt?
+pub fn[T0 : @AndroidContent.IsContext, T2 : IsBluetoothGattCallback] BluetoothDevice::connect_gatt_int(Self, T0, Bool, T2, Int32) -> BluetoothGatt?
+pub fn[T0 : @AndroidContent.IsContext, T2 : IsBluetoothGattCallback] BluetoothDevice::connect_gatt_int_int(Self, T0, Bool, T2, Int32, Int32) -> BluetoothGatt?
+pub fn[T0 : @AndroidContent.IsContext, T2 : IsBluetoothGattCallback, T5 : @AndroidOs.IsHandler] BluetoothDevice::connect_gatt_int_int_handler(Self, T0, Bool, T2, Int32, Int32, T5) -> BluetoothGatt?
+pub fn BluetoothDevice::create_bond(Self) -> Bool
+pub fn BluetoothDevice::create_insecure_l2cap_channel(Self, Int32) -> BluetoothSocket raise @JniRuntime.JniError
+pub fn BluetoothDevice::create_insecure_l2cap_channel_available() -> Bool
+pub fn[T : @JavaUtil.IsUUID] BluetoothDevice::create_insecure_rfcomm_socket_to_service_record(Self, T) -> BluetoothSocket? raise @JniRuntime.JniError
+pub fn BluetoothDevice::create_l2cap_channel(Self, Int32) -> BluetoothSocket raise @JniRuntime.JniError
+pub fn BluetoothDevice::create_l2cap_channel_available() -> Bool
+pub fn[T : @JavaUtil.IsUUID] BluetoothDevice::create_rfcomm_socket_to_service_record(Self, T) -> BluetoothSocket? raise @JniRuntime.JniError
+pub fn BluetoothDevice::describe_contents(Self) -> Int32
+pub fn BluetoothDevice::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] BluetoothDevice::equals(Self, T?) -> Bool
+pub fn BluetoothDevice::fetch_uuids_with_sdp(Self) -> Bool
+pub fn BluetoothDevice::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothDevice::get_alias(Self) -> String? raise @JniRuntime.JniError
+pub fn BluetoothDevice::get_alias_available() -> Bool
+pub fn BluetoothDevice::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn BluetoothDevice::get_type(Self) -> Int32
+pub fn BluetoothDevice::hash(Self) -> Int32
+pub fn BluetoothDevice::hash_code(Self) -> Int32
+pub fn BluetoothDevice::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothDevice::name(Self) -> String?
+pub fn BluetoothDevice::not_equal(Self, Self) -> Bool
+pub fn BluetoothDevice::output(Self, &Logger) -> Unit
+pub fn BluetoothDevice::set_alias(Self, String?) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothDevice::set_alias_available() -> Bool
+pub fn BluetoothDevice::set_pairing_confirmation(Self, Bool) -> Bool
+pub fn BluetoothDevice::set_pin(Self, @JniRuntime.JByteArray) -> Bool
+pub fn BluetoothDevice::static_class_name() -> Bytes?
+pub fn BluetoothDevice::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothDevice::to_repr(Self) -> @debug.Repr
+pub fn BluetoothDevice::to_string(Self) -> String
+pub fn BluetoothDevice::to_string_(Self) -> String?
+pub fn BluetoothDevice::uuids(Self) -> @JniRuntime.JObjectArray[@AndroidOs.ParcelUuid]?
+pub fn[T : @AndroidOs.IsParcel] BluetoothDevice::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for BluetoothDevice
+pub impl Hash for BluetoothDevice
+pub impl Show for BluetoothDevice
+pub impl @debug.Debug for BluetoothDevice
+pub impl IsBluetoothDevice for BluetoothDevice
+pub impl @AndroidOs.IsParcelable for BluetoothDevice
+pub impl @JavaLang.IsObject for BluetoothDevice
+pub impl @JniRuntime.JavaObject for BluetoothDevice
+
+pub struct BluetoothGatt(@JniRuntime.JObject)
+pub fn[T : IsBluetoothDevice] BluetoothGatt::abort_reliable_write(Self, T) -> Unit
+pub fn BluetoothGatt::abort_reliable_write_noargs(Self) -> Unit
+pub fn BluetoothGatt::as_bluetooth_gatt(Self) -> Self
+pub fn BluetoothGatt::as_bluetooth_profile(Self) -> BluetoothProfile
+pub fn BluetoothGatt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothGatt::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothGatt::begin_reliable_write(Self) -> Bool
+pub fn[T : @JniRuntime.JavaObject] BluetoothGatt::cast(T) -> Self?
+pub fn BluetoothGatt::close(Self) -> Unit
+pub fn BluetoothGatt::connect(Self) -> Bool
+pub fn BluetoothGatt::connected_devices(Self) -> @JavaUtil.List[BluetoothDevice]?
+pub fn BluetoothGatt::device(Self) -> BluetoothDevice?
+pub fn BluetoothGatt::disconnect(Self) -> Unit
+pub fn BluetoothGatt::discover_services(Self) -> Bool
+pub fn BluetoothGatt::equal(Self, Self) -> Bool
+pub fn BluetoothGatt::execute_reliable_write(Self) -> Bool
+pub fn BluetoothGatt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsBluetoothDevice] BluetoothGatt::get_connection_state(Self, T) -> Int32
+pub fn BluetoothGatt::get_devices_matching_connection_states(Self, @JniRuntime.JIntArray) -> @JavaUtil.List[BluetoothDevice]?
+pub fn[T : @JavaUtil.IsUUID] BluetoothGatt::get_service(Self, T) -> BluetoothGattService?
+pub fn BluetoothGatt::hash(Self) -> Int32
+pub fn BluetoothGatt::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothGatt::not_equal(Self, Self) -> Bool
+pub fn BluetoothGatt::output(Self, &Logger) -> Unit
+pub fn[T : IsBluetoothGattCharacteristic] BluetoothGatt::read_characteristic(Self, T) -> Bool
+pub fn[T : IsBluetoothGattDescriptor] BluetoothGatt::read_descriptor(Self, T) -> Bool
+pub fn BluetoothGatt::read_phy(Self) -> Unit
+pub fn BluetoothGatt::read_remote_rssi(Self) -> Bool
+pub fn BluetoothGatt::request_connection_priority(Self, Int32) -> Bool
+pub fn BluetoothGatt::request_mtu(Self, Int32) -> Bool
+pub fn BluetoothGatt::services(Self) -> @JavaUtil.List[BluetoothGattService]?
+pub fn[T : IsBluetoothGattCharacteristic] BluetoothGatt::set_characteristic_notification(Self, T, Bool) -> Bool
+pub fn BluetoothGatt::set_preferred_phy(Self, Int32, Int32, Int32) -> Unit
+pub fn BluetoothGatt::static_class_name() -> Bytes?
+pub fn BluetoothGatt::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothGatt::to_repr(Self) -> @debug.Repr
+pub fn BluetoothGatt::to_string(Self) -> String
+pub fn[T : IsBluetoothGattCharacteristic] BluetoothGatt::write_characteristic(Self, T) -> Bool
+pub fn[T : IsBluetoothGattCharacteristic] BluetoothGatt::write_characteristic_array_byte_int(Self, T, @JniRuntime.JByteArray, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothGatt::write_characteristic_array_byte_int_available() -> Bool
+pub fn[T : IsBluetoothGattDescriptor] BluetoothGatt::write_descriptor(Self, T) -> Bool
+pub fn[T : IsBluetoothGattDescriptor] BluetoothGatt::write_descriptor_array_byte(Self, T, @JniRuntime.JByteArray) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothGatt::write_descriptor_array_byte_available() -> Bool
+pub impl Eq for BluetoothGatt
+pub impl Hash for BluetoothGatt
+pub impl Show for BluetoothGatt
+pub impl @debug.Debug for BluetoothGatt
+pub impl IsBluetoothGatt for BluetoothGatt
+pub impl IsBluetoothProfile for BluetoothGatt
+pub impl @JavaLang.IsObject for BluetoothGatt
+pub impl @JniRuntime.JavaObject for BluetoothGatt
+
+pub struct BluetoothGattCallback(@JniRuntime.JObject)
+pub fn BluetoothGattCallback::as_bluetooth_gatt_callback(Self) -> Self
+pub fn BluetoothGattCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothGattCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothGattCallback::cast(T) -> Self?
+pub fn BluetoothGattCallback::equal(Self, Self) -> Bool
+pub fn BluetoothGattCallback::from_impl(&BluetoothGattCallbackImpl) -> Self raise @JniRuntime.JniError
+pub fn BluetoothGattCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothGattCallback::hash(Self) -> Int32
+pub fn BluetoothGattCallback::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothGattCallback::impl_class_name() -> String
+pub fn BluetoothGattCallback::new() -> Self
+pub fn BluetoothGattCallback::not_equal(Self, Self) -> Bool
+pub fn[T0 : IsBluetoothGatt, T1 : IsBluetoothGattCharacteristic] BluetoothGattCallback::on_characteristic_changed(Self, T0, T1) -> Unit
+pub fn[T0 : IsBluetoothGatt, T1 : IsBluetoothGattCharacteristic] BluetoothGattCallback::on_characteristic_changed_array_byte(Self, T0, T1, @JniRuntime.JByteArray) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothGattCallback::on_characteristic_changed_array_byte_available() -> Bool
+pub fn[T0 : IsBluetoothGatt, T1 : IsBluetoothGattCharacteristic] BluetoothGattCallback::on_characteristic_read(Self, T0, T1, Int32) -> Unit
+pub fn[T0 : IsBluetoothGatt, T1 : IsBluetoothGattCharacteristic] BluetoothGattCallback::on_characteristic_read_array_byte_int(Self, T0, T1, @JniRuntime.JByteArray, Int32) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothGattCallback::on_characteristic_read_array_byte_int_available() -> Bool
+pub fn[T0 : IsBluetoothGatt, T1 : IsBluetoothGattCharacteristic] BluetoothGattCallback::on_characteristic_write(Self, T0, T1, Int32) -> Unit
+pub fn[T : IsBluetoothGatt] BluetoothGattCallback::on_connection_state_change(Self, T, Int32, Int32) -> Unit
+pub fn[T0 : IsBluetoothGatt, T1 : IsBluetoothGattDescriptor] BluetoothGattCallback::on_descriptor_read(Self, T0, T1, Int32) -> Unit
+pub fn[T0 : IsBluetoothGatt, T1 : IsBluetoothGattDescriptor] BluetoothGattCallback::on_descriptor_read_array_byte(Self, T0, T1, Int32, @JniRuntime.JByteArray) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothGattCallback::on_descriptor_read_array_byte_available() -> Bool
+pub fn[T0 : IsBluetoothGatt, T1 : IsBluetoothGattDescriptor] BluetoothGattCallback::on_descriptor_write(Self, T0, T1, Int32) -> Unit
+pub fn[T : IsBluetoothGatt] BluetoothGattCallback::on_mtu_changed(Self, T, Int32, Int32) -> Unit
+pub fn[T : IsBluetoothGatt] BluetoothGattCallback::on_phy_read(Self, T, Int32, Int32, Int32) -> Unit
+pub fn[T : IsBluetoothGatt] BluetoothGattCallback::on_phy_update(Self, T, Int32, Int32, Int32) -> Unit
+pub fn[T : IsBluetoothGatt] BluetoothGattCallback::on_read_remote_rssi(Self, T, Int32, Int32) -> Unit
+pub fn[T : IsBluetoothGatt] BluetoothGattCallback::on_reliable_write_completed(Self, T, Int32) -> Unit
+pub fn[T : IsBluetoothGatt] BluetoothGattCallback::on_service_changed(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothGattCallback::on_service_changed_available() -> Bool
+pub fn[T : IsBluetoothGatt] BluetoothGattCallback::on_services_discovered(Self, T, Int32) -> Unit
+pub fn BluetoothGattCallback::output(Self, &Logger) -> Unit
+pub fn BluetoothGattCallback::register_impl_factory((Self) -> &BluetoothGattCallbackImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothGattCallback::replace_impl_factory((Self) -> &BluetoothGattCallbackImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothGattCallback::static_class_name() -> Bytes?
+pub fn BluetoothGattCallback::super_on_characteristic_changed(Self, BluetoothGatt?, BluetoothGattCharacteristic?) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothGattCallback::super_on_characteristic_read(Self, BluetoothGatt?, BluetoothGattCharacteristic?, Int32) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothGattCallback::super_on_characteristic_write(Self, BluetoothGatt?, BluetoothGattCharacteristic?, Int32) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothGattCallback::super_on_connection_state_change(Self, BluetoothGatt?, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothGattCallback::super_on_descriptor_write(Self, BluetoothGatt?, BluetoothGattDescriptor?, Int32) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothGattCallback::super_on_mtu_changed(Self, BluetoothGatt?, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothGattCallback::super_on_services_discovered(Self, BluetoothGatt?, Int32) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothGattCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothGattCallback::to_repr(Self) -> @debug.Repr
+pub fn BluetoothGattCallback::to_string(Self) -> String
+pub impl Eq for BluetoothGattCallback
+pub impl Hash for BluetoothGattCallback
+pub impl Show for BluetoothGattCallback
+pub impl @debug.Debug for BluetoothGattCallback
+pub impl IsBluetoothGattCallback for BluetoothGattCallback
+pub impl @JavaLang.IsObject for BluetoothGattCallback
+pub impl @JniRuntime.JavaObject for BluetoothGattCallback
+
+pub struct BluetoothGattCharacteristic(@JniRuntime.JObject)
+pub fn[T : IsBluetoothGattDescriptor] BluetoothGattCharacteristic::add_descriptor(Self, T) -> Bool
+pub fn BluetoothGattCharacteristic::as_bluetooth_gatt_characteristic(Self) -> Self
+pub fn BluetoothGattCharacteristic::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothGattCharacteristic::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothGattCharacteristic::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] BluetoothGattCharacteristic::cast(T) -> Self?
+pub fn BluetoothGattCharacteristic::describe_contents(Self) -> Int32
+pub fn BluetoothGattCharacteristic::descriptors(Self) -> @JavaUtil.List[BluetoothGattDescriptor]?
+pub fn BluetoothGattCharacteristic::equal(Self, Self) -> Bool
+pub fn BluetoothGattCharacteristic::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothGattCharacteristic::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn[T : @JavaUtil.IsUUID] BluetoothGattCharacteristic::get_descriptor(Self, T) -> BluetoothGattDescriptor?
+pub fn BluetoothGattCharacteristic::get_float_value(Self, Int32, Int32) -> @JavaLang.JFloat?
+pub fn BluetoothGattCharacteristic::get_int_value(Self, Int32, Int32) -> @JavaLang.Integer?
+pub fn BluetoothGattCharacteristic::get_m_descriptors(Self) -> @JavaUtil.List[@JniRuntime.JObject]?
+pub fn BluetoothGattCharacteristic::get_string_value(Self, Int32) -> String?
+pub fn BluetoothGattCharacteristic::hash(Self) -> Int32
+pub fn BluetoothGattCharacteristic::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothGattCharacteristic::instance_id(Self) -> Int32
+pub fn[T : @JavaUtil.IsUUID] BluetoothGattCharacteristic::new(T, Int32, Int32) -> Self
+pub fn BluetoothGattCharacteristic::not_equal(Self, Self) -> Bool
+pub fn BluetoothGattCharacteristic::output(Self, &Logger) -> Unit
+pub fn BluetoothGattCharacteristic::permissions(Self) -> Int32
+pub fn BluetoothGattCharacteristic::properties(Self) -> Int32
+pub fn BluetoothGattCharacteristic::service(Self) -> BluetoothGattService?
+pub fn BluetoothGattCharacteristic::set_m_descriptors(Self, @JavaUtil.List[@JniRuntime.JObject]) -> Unit
+pub fn BluetoothGattCharacteristic::set_value(Self, String) -> Bool
+pub fn BluetoothGattCharacteristic::set_value_array_byte(Self, @JniRuntime.JByteArray) -> Bool
+pub fn BluetoothGattCharacteristic::set_value_int_int_int(Self, Int32, Int32, Int32) -> Bool
+pub fn BluetoothGattCharacteristic::set_value_int_int_int_int(Self, Int32, Int32, Int32, Int32) -> Bool
+pub fn BluetoothGattCharacteristic::set_write_type(Self, Int32) -> Unit
+pub fn BluetoothGattCharacteristic::static_class_name() -> Bytes?
+pub fn BluetoothGattCharacteristic::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothGattCharacteristic::to_repr(Self) -> @debug.Repr
+pub fn BluetoothGattCharacteristic::to_string(Self) -> String
+pub fn BluetoothGattCharacteristic::uuid(Self) -> @JavaUtil.UUID?
+pub fn BluetoothGattCharacteristic::value(Self) -> @JniRuntime.JByteArray?
+pub fn[T : @AndroidOs.IsParcel] BluetoothGattCharacteristic::write_to_parcel(Self, T, Int32) -> Unit
+pub fn BluetoothGattCharacteristic::write_type(Self) -> Int32
+pub impl Eq for BluetoothGattCharacteristic
+pub impl Hash for BluetoothGattCharacteristic
+pub impl Show for BluetoothGattCharacteristic
+pub impl @debug.Debug for BluetoothGattCharacteristic
+pub impl IsBluetoothGattCharacteristic for BluetoothGattCharacteristic
+pub impl @AndroidOs.IsParcelable for BluetoothGattCharacteristic
+pub impl @JavaLang.IsObject for BluetoothGattCharacteristic
+pub impl @JniRuntime.JavaObject for BluetoothGattCharacteristic
+
+pub struct BluetoothGattDescriptor(@JniRuntime.JObject)
+pub fn BluetoothGattDescriptor::as_bluetooth_gatt_descriptor(Self) -> Self
+pub fn BluetoothGattDescriptor::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothGattDescriptor::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothGattDescriptor::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] BluetoothGattDescriptor::cast(T) -> Self?
+pub fn BluetoothGattDescriptor::characteristic(Self) -> BluetoothGattCharacteristic?
+pub fn BluetoothGattDescriptor::describe_contents(Self) -> Int32
+pub fn BluetoothGattDescriptor::equal(Self, Self) -> Bool
+pub fn BluetoothGattDescriptor::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothGattDescriptor::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn BluetoothGattDescriptor::get_disable_notification_value() -> @JniRuntime.JByteArray?
+pub fn BluetoothGattDescriptor::get_enable_indication_value() -> @JniRuntime.JByteArray?
+pub fn BluetoothGattDescriptor::get_enable_notification_value() -> @JniRuntime.JByteArray?
+pub fn BluetoothGattDescriptor::hash(Self) -> Int32
+pub fn BluetoothGattDescriptor::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaUtil.IsUUID] BluetoothGattDescriptor::new(T, Int32) -> Self
+pub fn BluetoothGattDescriptor::not_equal(Self, Self) -> Bool
+pub fn BluetoothGattDescriptor::output(Self, &Logger) -> Unit
+pub fn BluetoothGattDescriptor::permissions(Self) -> Int32
+pub fn BluetoothGattDescriptor::set_value(Self, @JniRuntime.JByteArray) -> Bool
+pub fn BluetoothGattDescriptor::static_class_name() -> Bytes?
+pub fn BluetoothGattDescriptor::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothGattDescriptor::to_repr(Self) -> @debug.Repr
+pub fn BluetoothGattDescriptor::to_string(Self) -> String
+pub fn BluetoothGattDescriptor::uuid(Self) -> @JavaUtil.UUID?
+pub fn BluetoothGattDescriptor::value(Self) -> @JniRuntime.JByteArray?
+pub fn[T : @AndroidOs.IsParcel] BluetoothGattDescriptor::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for BluetoothGattDescriptor
+pub impl Hash for BluetoothGattDescriptor
+pub impl Show for BluetoothGattDescriptor
+pub impl @debug.Debug for BluetoothGattDescriptor
+pub impl IsBluetoothGattDescriptor for BluetoothGattDescriptor
+pub impl @AndroidOs.IsParcelable for BluetoothGattDescriptor
+pub impl @JavaLang.IsObject for BluetoothGattDescriptor
+pub impl @JniRuntime.JavaObject for BluetoothGattDescriptor
+
+pub struct BluetoothGattServer(@JniRuntime.JObject)
+pub fn[T : IsBluetoothGattService] BluetoothGattServer::add_service(Self, T) -> Bool
+pub fn BluetoothGattServer::as_bluetooth_gatt_server(Self) -> Self
+pub fn BluetoothGattServer::as_bluetooth_profile(Self) -> BluetoothProfile
+pub fn BluetoothGattServer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothGattServer::as_object(Self) -> @JavaLang.Object
+pub fn[T : IsBluetoothDevice] BluetoothGattServer::cancel_connection(Self, T) -> Unit
+pub fn[T : @JniRuntime.JavaObject] BluetoothGattServer::cast(T) -> Self?
+pub fn BluetoothGattServer::clear_services(Self) -> Unit
+pub fn BluetoothGattServer::close(Self) -> Unit
+pub fn[T : IsBluetoothDevice] BluetoothGattServer::connect(Self, T, Bool) -> Bool
+pub fn BluetoothGattServer::connected_devices(Self) -> @JavaUtil.List[BluetoothDevice]?
+pub fn BluetoothGattServer::equal(Self, Self) -> Bool
+pub fn BluetoothGattServer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsBluetoothDevice] BluetoothGattServer::get_connection_state(Self, T) -> Int32
+pub fn BluetoothGattServer::get_devices_matching_connection_states(Self, @JniRuntime.JIntArray) -> @JavaUtil.List[BluetoothDevice]?
+pub fn[T : @JavaUtil.IsUUID] BluetoothGattServer::get_service(Self, T) -> BluetoothGattService?
+pub fn BluetoothGattServer::hash(Self) -> Int32
+pub fn BluetoothGattServer::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothGattServer::not_equal(Self, Self) -> Bool
+pub fn[T0 : IsBluetoothDevice, T1 : IsBluetoothGattCharacteristic] BluetoothGattServer::notify_characteristic_changed(Self, T0, T1, Bool) -> Bool
+pub fn[T0 : IsBluetoothDevice, T1 : IsBluetoothGattCharacteristic] BluetoothGattServer::notify_characteristic_changed_array_byte(Self, T0, T1, Bool, @JniRuntime.JByteArray) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothGattServer::notify_characteristic_changed_array_byte_available() -> Bool
+pub fn BluetoothGattServer::output(Self, &Logger) -> Unit
+pub fn[T : IsBluetoothDevice] BluetoothGattServer::read_phy(Self, T) -> Unit
+pub fn[T : IsBluetoothGattService] BluetoothGattServer::remove_service(Self, T) -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothGattServer::send_response(Self, T, Int32, Int32, Int32, @JniRuntime.JByteArray) -> Bool
+pub fn BluetoothGattServer::services(Self) -> @JavaUtil.List[BluetoothGattService]?
+pub fn[T : IsBluetoothDevice] BluetoothGattServer::set_preferred_phy(Self, T, Int32, Int32, Int32) -> Unit
+pub fn BluetoothGattServer::static_class_name() -> Bytes?
+pub fn BluetoothGattServer::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothGattServer::to_repr(Self) -> @debug.Repr
+pub fn BluetoothGattServer::to_string(Self) -> String
+pub impl Eq for BluetoothGattServer
+pub impl Hash for BluetoothGattServer
+pub impl Show for BluetoothGattServer
+pub impl @debug.Debug for BluetoothGattServer
+pub impl IsBluetoothGattServer for BluetoothGattServer
+pub impl IsBluetoothProfile for BluetoothGattServer
+pub impl @JavaLang.IsObject for BluetoothGattServer
+pub impl @JniRuntime.JavaObject for BluetoothGattServer
+
+pub struct BluetoothGattServerCallback(@JniRuntime.JObject)
+pub fn BluetoothGattServerCallback::as_bluetooth_gatt_server_callback(Self) -> Self
+pub fn BluetoothGattServerCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothGattServerCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothGattServerCallback::cast(T) -> Self?
+pub fn BluetoothGattServerCallback::equal(Self, Self) -> Bool
+pub fn BluetoothGattServerCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothGattServerCallback::hash(Self) -> Int32
+pub fn BluetoothGattServerCallback::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothGattServerCallback::new() -> Self
+pub fn BluetoothGattServerCallback::not_equal(Self, Self) -> Bool
+pub fn[T0 : IsBluetoothDevice, T3 : IsBluetoothGattCharacteristic] BluetoothGattServerCallback::on_characteristic_read_request(Self, T0, Int32, Int32, T3) -> Unit
+pub fn[T0 : IsBluetoothDevice, T2 : IsBluetoothGattCharacteristic] BluetoothGattServerCallback::on_characteristic_write_request(Self, T0, Int32, T2, Bool, Bool, Int32, @JniRuntime.JByteArray) -> Unit
+pub fn[T : IsBluetoothDevice] BluetoothGattServerCallback::on_connection_state_change(Self, T, Int32, Int32) -> Unit
+pub fn[T0 : IsBluetoothDevice, T3 : IsBluetoothGattDescriptor] BluetoothGattServerCallback::on_descriptor_read_request(Self, T0, Int32, Int32, T3) -> Unit
+pub fn[T0 : IsBluetoothDevice, T2 : IsBluetoothGattDescriptor] BluetoothGattServerCallback::on_descriptor_write_request(Self, T0, Int32, T2, Bool, Bool, Int32, @JniRuntime.JByteArray) -> Unit
+pub fn[T : IsBluetoothDevice] BluetoothGattServerCallback::on_execute_write(Self, T, Int32, Bool) -> Unit
+pub fn[T : IsBluetoothDevice] BluetoothGattServerCallback::on_mtu_changed(Self, T, Int32) -> Unit
+pub fn[T : IsBluetoothDevice] BluetoothGattServerCallback::on_notification_sent(Self, T, Int32) -> Unit
+pub fn[T : IsBluetoothDevice] BluetoothGattServerCallback::on_phy_read(Self, T, Int32, Int32, Int32) -> Unit
+pub fn[T : IsBluetoothDevice] BluetoothGattServerCallback::on_phy_update(Self, T, Int32, Int32, Int32) -> Unit
+pub fn[T : IsBluetoothGattService] BluetoothGattServerCallback::on_service_added(Self, Int32, T) -> Unit
+pub fn BluetoothGattServerCallback::output(Self, &Logger) -> Unit
+pub fn BluetoothGattServerCallback::static_class_name() -> Bytes?
+pub fn BluetoothGattServerCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothGattServerCallback::to_repr(Self) -> @debug.Repr
+pub fn BluetoothGattServerCallback::to_string(Self) -> String
+pub impl Eq for BluetoothGattServerCallback
+pub impl Hash for BluetoothGattServerCallback
+pub impl Show for BluetoothGattServerCallback
+pub impl @debug.Debug for BluetoothGattServerCallback
+pub impl IsBluetoothGattServerCallback for BluetoothGattServerCallback
+pub impl @JavaLang.IsObject for BluetoothGattServerCallback
+pub impl @JniRuntime.JavaObject for BluetoothGattServerCallback
+
+pub struct BluetoothGattService(@JniRuntime.JObject)
+pub fn[T : IsBluetoothGattCharacteristic] BluetoothGattService::add_characteristic(Self, T) -> Bool
+pub fn[T : IsBluetoothGattService] BluetoothGattService::add_service(Self, T) -> Bool
+pub fn BluetoothGattService::as_bluetooth_gatt_service(Self) -> Self
+pub fn BluetoothGattService::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothGattService::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothGattService::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] BluetoothGattService::cast(T) -> Self?
+pub fn BluetoothGattService::characteristics(Self) -> @JavaUtil.List[BluetoothGattCharacteristic]?
+pub fn BluetoothGattService::describe_contents(Self) -> Int32
+pub fn BluetoothGattService::equal(Self, Self) -> Bool
+pub fn BluetoothGattService::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaUtil.IsUUID] BluetoothGattService::get_characteristic(Self, T) -> BluetoothGattCharacteristic?
+pub fn BluetoothGattService::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn BluetoothGattService::get_m_characteristics(Self) -> @JavaUtil.List[@JniRuntime.JObject]?
+pub fn BluetoothGattService::get_m_included_services(Self) -> @JavaUtil.List[@JniRuntime.JObject]?
+pub fn BluetoothGattService::get_type(Self) -> Int32
+pub fn BluetoothGattService::hash(Self) -> Int32
+pub fn BluetoothGattService::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothGattService::included_services(Self) -> @JavaUtil.List[Self]?
+pub fn BluetoothGattService::instance_id(Self) -> Int32
+pub fn[T : @JavaUtil.IsUUID] BluetoothGattService::new(T, Int32) -> Self
+pub fn BluetoothGattService::not_equal(Self, Self) -> Bool
+pub fn BluetoothGattService::output(Self, &Logger) -> Unit
+pub fn BluetoothGattService::set_m_characteristics(Self, @JavaUtil.List[@JniRuntime.JObject]) -> Unit
+pub fn BluetoothGattService::set_m_included_services(Self, @JavaUtil.List[@JniRuntime.JObject]) -> Unit
+pub fn BluetoothGattService::static_class_name() -> Bytes?
+pub fn BluetoothGattService::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothGattService::to_repr(Self) -> @debug.Repr
+pub fn BluetoothGattService::to_string(Self) -> String
+pub fn BluetoothGattService::uuid(Self) -> @JavaUtil.UUID?
+pub fn[T : @AndroidOs.IsParcel] BluetoothGattService::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for BluetoothGattService
+pub impl Hash for BluetoothGattService
+pub impl Show for BluetoothGattService
+pub impl @debug.Debug for BluetoothGattService
+pub impl IsBluetoothGattService for BluetoothGattService
+pub impl @AndroidOs.IsParcelable for BluetoothGattService
+pub impl @JavaLang.IsObject for BluetoothGattService
+pub impl @JniRuntime.JavaObject for BluetoothGattService
+
+pub struct BluetoothHeadset(@JniRuntime.JObject)
+pub fn BluetoothHeadset::as_bluetooth_headset(Self) -> Self
+pub fn BluetoothHeadset::as_bluetooth_profile(Self) -> BluetoothProfile
+pub fn BluetoothHeadset::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothHeadset::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothHeadset::cast(T) -> Self?
+pub fn BluetoothHeadset::connected_devices(Self) -> @JavaUtil.List[BluetoothDevice]?
+pub fn BluetoothHeadset::equal(Self, Self) -> Bool
+pub fn BluetoothHeadset::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothHeadset::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsBluetoothDevice] BluetoothHeadset::get_connection_state(Self, T) -> Int32
+pub fn BluetoothHeadset::get_devices_matching_connection_states(Self, @JniRuntime.JIntArray) -> @JavaUtil.List[BluetoothDevice]?
+pub fn BluetoothHeadset::hash(Self) -> Int32
+pub fn BluetoothHeadset::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsBluetoothDevice] BluetoothHeadset::is_audio_connected(Self, T) -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothHeadset::is_noise_reduction_supported(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothHeadset::is_noise_reduction_supported_available() -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothHeadset::is_voice_recognition_supported(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothHeadset::is_voice_recognition_supported_available() -> Bool
+pub fn BluetoothHeadset::not_equal(Self, Self) -> Bool
+pub fn BluetoothHeadset::output(Self, &Logger) -> Unit
+pub fn[T : IsBluetoothDevice] BluetoothHeadset::send_vendor_specific_result_code(Self, T, String, String) -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothHeadset::start_voice_recognition(Self, T) -> Bool
+pub fn BluetoothHeadset::static_class_name() -> Bytes?
+pub fn[T : IsBluetoothDevice] BluetoothHeadset::stop_voice_recognition(Self, T) -> Bool
+pub fn BluetoothHeadset::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothHeadset::to_repr(Self) -> @debug.Repr
+pub fn BluetoothHeadset::to_string(Self) -> String
+pub impl Eq for BluetoothHeadset
+pub impl Hash for BluetoothHeadset
+pub impl Show for BluetoothHeadset
+pub impl @debug.Debug for BluetoothHeadset
+pub impl IsBluetoothHeadset for BluetoothHeadset
+pub impl IsBluetoothProfile for BluetoothHeadset
+pub impl @JavaLang.IsObject for BluetoothHeadset
+pub impl @JniRuntime.JavaObject for BluetoothHeadset
+
+pub struct BluetoothHealth(@JniRuntime.JObject)
+pub fn BluetoothHealth::as_bluetooth_health(Self) -> Self
+pub fn BluetoothHealth::as_bluetooth_profile(Self) -> BluetoothProfile
+pub fn BluetoothHealth::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothHealth::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothHealth::cast(T) -> Self?
+pub fn[T0 : IsBluetoothDevice, T1 : IsBluetoothHealthAppConfiguration] BluetoothHealth::connect_channel_to_source(Self, T0, T1) -> Bool
+pub fn BluetoothHealth::connected_devices(Self) -> @JavaUtil.List[BluetoothDevice]?
+pub fn[T0 : IsBluetoothDevice, T1 : IsBluetoothHealthAppConfiguration] BluetoothHealth::disconnect_channel(Self, T0, T1, Int32) -> Bool
+pub fn BluetoothHealth::equal(Self, Self) -> Bool
+pub fn BluetoothHealth::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsBluetoothDevice] BluetoothHealth::get_connection_state(Self, T) -> Int32
+pub fn BluetoothHealth::get_devices_matching_connection_states(Self, @JniRuntime.JIntArray) -> @JavaUtil.List[BluetoothDevice]?
+pub fn[T0 : IsBluetoothDevice, T1 : IsBluetoothHealthAppConfiguration] BluetoothHealth::get_main_channel_fd(Self, T0, T1) -> @AndroidOs.ParcelFileDescriptor?
+pub fn BluetoothHealth::hash(Self) -> Int32
+pub fn BluetoothHealth::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothHealth::not_equal(Self, Self) -> Bool
+pub fn BluetoothHealth::output(Self, &Logger) -> Unit
+pub fn[T : IsBluetoothHealthCallback] BluetoothHealth::register_sink_app_configuration(Self, String, Int32, T) -> Bool
+pub fn BluetoothHealth::static_class_name() -> Bytes?
+pub fn BluetoothHealth::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothHealth::to_repr(Self) -> @debug.Repr
+pub fn BluetoothHealth::to_string(Self) -> String
+pub fn[T : IsBluetoothHealthAppConfiguration] BluetoothHealth::unregister_app_configuration(Self, T) -> Bool
+pub impl Eq for BluetoothHealth
+pub impl Hash for BluetoothHealth
+pub impl Show for BluetoothHealth
+pub impl @debug.Debug for BluetoothHealth
+pub impl IsBluetoothHealth for BluetoothHealth
+pub impl IsBluetoothProfile for BluetoothHealth
+pub impl @JavaLang.IsObject for BluetoothHealth
+pub impl @JniRuntime.JavaObject for BluetoothHealth
+
+pub struct BluetoothHealthAppConfiguration(@JniRuntime.JObject)
+pub fn BluetoothHealthAppConfiguration::as_bluetooth_health_app_configuration(Self) -> Self
+pub fn BluetoothHealthAppConfiguration::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothHealthAppConfiguration::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothHealthAppConfiguration::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] BluetoothHealthAppConfiguration::cast(T) -> Self?
+pub fn BluetoothHealthAppConfiguration::data_type(Self) -> Int32
+pub fn BluetoothHealthAppConfiguration::describe_contents(Self) -> Int32
+pub fn BluetoothHealthAppConfiguration::equal(Self, Self) -> Bool
+pub fn BluetoothHealthAppConfiguration::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothHealthAppConfiguration::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn BluetoothHealthAppConfiguration::hash(Self) -> Int32
+pub fn BluetoothHealthAppConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothHealthAppConfiguration::name(Self) -> String?
+pub fn BluetoothHealthAppConfiguration::not_equal(Self, Self) -> Bool
+pub fn BluetoothHealthAppConfiguration::output(Self, &Logger) -> Unit
+pub fn BluetoothHealthAppConfiguration::role(Self) -> Int32
+pub fn BluetoothHealthAppConfiguration::static_class_name() -> Bytes?
+pub fn BluetoothHealthAppConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothHealthAppConfiguration::to_repr(Self) -> @debug.Repr
+pub fn BluetoothHealthAppConfiguration::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] BluetoothHealthAppConfiguration::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for BluetoothHealthAppConfiguration
+pub impl Hash for BluetoothHealthAppConfiguration
+pub impl Show for BluetoothHealthAppConfiguration
+pub impl @debug.Debug for BluetoothHealthAppConfiguration
+pub impl IsBluetoothHealthAppConfiguration for BluetoothHealthAppConfiguration
+pub impl @AndroidOs.IsParcelable for BluetoothHealthAppConfiguration
+pub impl @JavaLang.IsObject for BluetoothHealthAppConfiguration
+pub impl @JniRuntime.JavaObject for BluetoothHealthAppConfiguration
+
+pub struct BluetoothHealthCallback(@JniRuntime.JObject)
+pub fn BluetoothHealthCallback::as_bluetooth_health_callback(Self) -> Self
+pub fn BluetoothHealthCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothHealthCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothHealthCallback::cast(T) -> Self?
+pub fn BluetoothHealthCallback::equal(Self, Self) -> Bool
+pub fn BluetoothHealthCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothHealthCallback::hash(Self) -> Int32
+pub fn BluetoothHealthCallback::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothHealthCallback::new() -> Self
+pub fn BluetoothHealthCallback::not_equal(Self, Self) -> Bool
+pub fn[T : IsBluetoothHealthAppConfiguration] BluetoothHealthCallback::on_health_app_configuration_status_change(Self, T, Int32) -> Unit
+pub fn[T0 : IsBluetoothHealthAppConfiguration, T1 : IsBluetoothDevice, T4 : @AndroidOs.IsParcelFileDescriptor] BluetoothHealthCallback::on_health_channel_state_change(Self, T0, T1, Int32, Int32, T4, Int32) -> Unit
+pub fn BluetoothHealthCallback::output(Self, &Logger) -> Unit
+pub fn BluetoothHealthCallback::static_class_name() -> Bytes?
+pub fn BluetoothHealthCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothHealthCallback::to_repr(Self) -> @debug.Repr
+pub fn BluetoothHealthCallback::to_string(Self) -> String
+pub impl Eq for BluetoothHealthCallback
+pub impl Hash for BluetoothHealthCallback
+pub impl Show for BluetoothHealthCallback
+pub impl @debug.Debug for BluetoothHealthCallback
+pub impl IsBluetoothHealthCallback for BluetoothHealthCallback
+pub impl @JavaLang.IsObject for BluetoothHealthCallback
+pub impl @JniRuntime.JavaObject for BluetoothHealthCallback
+
+pub struct BluetoothHearingAid(@JniRuntime.JObject)
+pub fn BluetoothHearingAid::as_bluetooth_hearing_aid(Self) -> Self
+pub fn BluetoothHearingAid::as_bluetooth_profile(Self) -> BluetoothProfile
+pub fn BluetoothHearingAid::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothHearingAid::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothHearingAid::cast(T) -> Self?
+pub fn BluetoothHearingAid::connected_devices(Self) -> @JavaUtil.List[BluetoothDevice] raise @JniRuntime.JniError
+pub fn BluetoothHearingAid::connected_devices_available() -> Bool
+pub fn BluetoothHearingAid::equal(Self, Self) -> Bool
+pub fn BluetoothHearingAid::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsBluetoothDevice] BluetoothHearingAid::get_connection_state(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothHearingAid::get_connection_state_available() -> Bool
+pub fn BluetoothHearingAid::get_devices_matching_connection_states(Self, @JniRuntime.JIntArray) -> @JavaUtil.List[BluetoothDevice] raise @JniRuntime.JniError
+pub fn BluetoothHearingAid::get_devices_matching_connection_states_available() -> Bool
+pub fn BluetoothHearingAid::hash(Self) -> Int32
+pub fn BluetoothHearingAid::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothHearingAid::not_equal(Self, Self) -> Bool
+pub fn BluetoothHearingAid::output(Self, &Logger) -> Unit
+pub fn BluetoothHearingAid::static_class_name() -> Bytes?
+pub fn BluetoothHearingAid::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothHearingAid::to_repr(Self) -> @debug.Repr
+pub fn BluetoothHearingAid::to_string(Self) -> String
+pub impl Eq for BluetoothHearingAid
+pub impl Hash for BluetoothHearingAid
+pub impl Show for BluetoothHearingAid
+pub impl @debug.Debug for BluetoothHearingAid
+pub impl IsBluetoothHearingAid for BluetoothHearingAid
+pub impl IsBluetoothProfile for BluetoothHearingAid
+pub impl @JavaLang.IsObject for BluetoothHearingAid
+pub impl @JniRuntime.JavaObject for BluetoothHearingAid
+
+pub struct BluetoothHidDevice(@JniRuntime.JObject)
+pub fn BluetoothHidDevice::as_bluetooth_hid_device(Self) -> Self
+pub fn BluetoothHidDevice::as_bluetooth_profile(Self) -> BluetoothProfile
+pub fn BluetoothHidDevice::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothHidDevice::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothHidDevice::cast(T) -> Self?
+pub fn[T : IsBluetoothDevice] BluetoothHidDevice::connect(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::connect_available() -> Bool
+pub fn BluetoothHidDevice::connected_devices(Self) -> @JavaUtil.List[BluetoothDevice]? raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::connected_devices_available() -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothHidDevice::disconnect(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::disconnect_available() -> Bool
+pub fn BluetoothHidDevice::equal(Self, Self) -> Bool
+pub fn BluetoothHidDevice::error_rsp_invalid_param_available() -> Bool
+pub fn BluetoothHidDevice::error_rsp_invalid_rpt_id_available() -> Bool
+pub fn BluetoothHidDevice::error_rsp_not_ready_available() -> Bool
+pub fn BluetoothHidDevice::error_rsp_success_available() -> Bool
+pub fn BluetoothHidDevice::error_rsp_unknown_available() -> Bool
+pub fn BluetoothHidDevice::error_rsp_unsupported_req_available() -> Bool
+pub fn BluetoothHidDevice::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsBluetoothDevice] BluetoothHidDevice::get_connection_state(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_connection_state_available() -> Bool
+pub fn BluetoothHidDevice::get_devices_matching_connection_states(Self, @JniRuntime.JIntArray) -> @JavaUtil.List[BluetoothDevice]? raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_devices_matching_connection_states_available() -> Bool
+pub fn BluetoothHidDevice::get_error_rsp_invalid_param() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_error_rsp_invalid_rpt_id() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_error_rsp_not_ready() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_error_rsp_success() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_error_rsp_unknown() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_error_rsp_unsupported_req() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_protocol_boot_mode() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_protocol_report_mode() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_report_type_feature() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_report_type_input() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_report_type_output() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_subclass1_combo() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_subclass1_keyboard() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_subclass1_mouse() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_subclass1_none() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_subclass2_card_reader() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_subclass2_digitizer_tablet() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_subclass2_gamepad() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_subclass2_joystick() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_subclass2_remote_control() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_subclass2_sensing_device() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::get_subclass2_uncategorized() -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::hash(Self) -> Int32
+pub fn BluetoothHidDevice::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothHidDevice::not_equal(Self, Self) -> Bool
+pub fn BluetoothHidDevice::output(Self, &Logger) -> Unit
+pub fn BluetoothHidDevice::protocol_boot_mode_available() -> Bool
+pub fn BluetoothHidDevice::protocol_report_mode_available() -> Bool
+pub fn[T0 : IsBluetoothHidDeviceAppSdpSettings, T1 : IsBluetoothHidDeviceAppQosSettings, T2 : IsBluetoothHidDeviceAppQosSettings, T3 : @JavaUtilConcurrent.IsExecutor, T4 : IsBluetoothHidDevice_Callback] BluetoothHidDevice::register_app(Self, T0, T1, T2, T3, T4) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::register_app_available() -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothHidDevice::reply_report(Self, T, Byte, Byte, @JniRuntime.JByteArray) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::reply_report_available() -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothHidDevice::report_error(Self, T, Byte) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::report_error_available() -> Bool
+pub fn BluetoothHidDevice::report_type_feature_available() -> Bool
+pub fn BluetoothHidDevice::report_type_input_available() -> Bool
+pub fn BluetoothHidDevice::report_type_output_available() -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothHidDevice::send_report(Self, T, Int32, @JniRuntime.JByteArray) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::send_report_available() -> Bool
+pub fn BluetoothHidDevice::static_class_name() -> Bytes?
+pub fn BluetoothHidDevice::subclass1_combo_available() -> Bool
+pub fn BluetoothHidDevice::subclass1_keyboard_available() -> Bool
+pub fn BluetoothHidDevice::subclass1_mouse_available() -> Bool
+pub fn BluetoothHidDevice::subclass1_none_available() -> Bool
+pub fn BluetoothHidDevice::subclass2_card_reader_available() -> Bool
+pub fn BluetoothHidDevice::subclass2_digitizer_tablet_available() -> Bool
+pub fn BluetoothHidDevice::subclass2_gamepad_available() -> Bool
+pub fn BluetoothHidDevice::subclass2_joystick_available() -> Bool
+pub fn BluetoothHidDevice::subclass2_remote_control_available() -> Bool
+pub fn BluetoothHidDevice::subclass2_sensing_device_available() -> Bool
+pub fn BluetoothHidDevice::subclass2_uncategorized_available() -> Bool
+pub fn BluetoothHidDevice::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothHidDevice::to_repr(Self) -> @debug.Repr
+pub fn BluetoothHidDevice::to_string(Self) -> String
+pub fn BluetoothHidDevice::unregister_app(Self) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothHidDevice::unregister_app_available() -> Bool
+pub impl Eq for BluetoothHidDevice
+pub impl Hash for BluetoothHidDevice
+pub impl Show for BluetoothHidDevice
+pub impl @debug.Debug for BluetoothHidDevice
+pub impl IsBluetoothHidDevice for BluetoothHidDevice
+pub impl IsBluetoothProfile for BluetoothHidDevice
+pub impl @JavaLang.IsObject for BluetoothHidDevice
+pub impl @JniRuntime.JavaObject for BluetoothHidDevice
+
+pub struct BluetoothHidDeviceAppQosSettings(@JniRuntime.JObject)
+pub fn BluetoothHidDeviceAppQosSettings::as_bluetooth_hid_device_app_qos_settings(Self) -> Self
+pub fn BluetoothHidDeviceAppQosSettings::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothHidDeviceAppQosSettings::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothHidDeviceAppQosSettings::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] BluetoothHidDeviceAppQosSettings::cast(T) -> Self?
+pub fn BluetoothHidDeviceAppQosSettings::creator_available() -> Bool
+pub fn BluetoothHidDeviceAppQosSettings::delay_variation(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppQosSettings::delay_variation_available() -> Bool
+pub fn BluetoothHidDeviceAppQosSettings::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppQosSettings::describe_contents_available() -> Bool
+pub fn BluetoothHidDeviceAppQosSettings::equal(Self, Self) -> Bool
+pub fn BluetoothHidDeviceAppQosSettings::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothHidDeviceAppQosSettings::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppQosSettings::hash(Self) -> Int32
+pub fn BluetoothHidDeviceAppQosSettings::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothHidDeviceAppQosSettings::latency(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppQosSettings::latency_available() -> Bool
+pub fn BluetoothHidDeviceAppQosSettings::new(Int32, Int32, Int32, Int32, Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppQosSettings::new_available() -> Bool
+pub fn BluetoothHidDeviceAppQosSettings::not_equal(Self, Self) -> Bool
+pub fn BluetoothHidDeviceAppQosSettings::output(Self, &Logger) -> Unit
+pub fn BluetoothHidDeviceAppQosSettings::peak_bandwidth(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppQosSettings::peak_bandwidth_available() -> Bool
+pub fn BluetoothHidDeviceAppQosSettings::service_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppQosSettings::service_type_available() -> Bool
+pub fn BluetoothHidDeviceAppQosSettings::static_class_name() -> Bytes?
+pub fn BluetoothHidDeviceAppQosSettings::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothHidDeviceAppQosSettings::to_repr(Self) -> @debug.Repr
+pub fn BluetoothHidDeviceAppQosSettings::to_string(Self) -> String
+pub fn BluetoothHidDeviceAppQosSettings::token_bucket_size(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppQosSettings::token_bucket_size_available() -> Bool
+pub fn BluetoothHidDeviceAppQosSettings::token_rate(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppQosSettings::token_rate_available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] BluetoothHidDeviceAppQosSettings::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppQosSettings::write_to_parcel_available() -> Bool
+pub impl Eq for BluetoothHidDeviceAppQosSettings
+pub impl Hash for BluetoothHidDeviceAppQosSettings
+pub impl Show for BluetoothHidDeviceAppQosSettings
+pub impl @debug.Debug for BluetoothHidDeviceAppQosSettings
+pub impl IsBluetoothHidDeviceAppQosSettings for BluetoothHidDeviceAppQosSettings
+pub impl @AndroidOs.IsParcelable for BluetoothHidDeviceAppQosSettings
+pub impl @JavaLang.IsObject for BluetoothHidDeviceAppQosSettings
+pub impl @JniRuntime.JavaObject for BluetoothHidDeviceAppQosSettings
+
+pub struct BluetoothHidDeviceAppSdpSettings(@JniRuntime.JObject)
+pub fn BluetoothHidDeviceAppSdpSettings::as_bluetooth_hid_device_app_sdp_settings(Self) -> Self
+pub fn BluetoothHidDeviceAppSdpSettings::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothHidDeviceAppSdpSettings::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothHidDeviceAppSdpSettings::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] BluetoothHidDeviceAppSdpSettings::cast(T) -> Self?
+pub fn BluetoothHidDeviceAppSdpSettings::creator_available() -> Bool
+pub fn BluetoothHidDeviceAppSdpSettings::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppSdpSettings::describe_contents_available() -> Bool
+pub fn BluetoothHidDeviceAppSdpSettings::description(Self) -> String? raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppSdpSettings::description_available() -> Bool
+pub fn BluetoothHidDeviceAppSdpSettings::descriptors(Self) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppSdpSettings::descriptors_available() -> Bool
+pub fn BluetoothHidDeviceAppSdpSettings::equal(Self, Self) -> Bool
+pub fn BluetoothHidDeviceAppSdpSettings::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothHidDeviceAppSdpSettings::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppSdpSettings::hash(Self) -> Int32
+pub fn BluetoothHidDeviceAppSdpSettings::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothHidDeviceAppSdpSettings::name(Self) -> String? raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppSdpSettings::name_available() -> Bool
+pub fn BluetoothHidDeviceAppSdpSettings::new(String, String, String, Byte, @JniRuntime.JByteArray) -> Self raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppSdpSettings::new_available() -> Bool
+pub fn BluetoothHidDeviceAppSdpSettings::not_equal(Self, Self) -> Bool
+pub fn BluetoothHidDeviceAppSdpSettings::output(Self, &Logger) -> Unit
+pub fn BluetoothHidDeviceAppSdpSettings::provider(Self) -> String? raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppSdpSettings::provider_available() -> Bool
+pub fn BluetoothHidDeviceAppSdpSettings::static_class_name() -> Bytes?
+pub fn BluetoothHidDeviceAppSdpSettings::subclass(Self) -> Byte raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppSdpSettings::subclass_available() -> Bool
+pub fn BluetoothHidDeviceAppSdpSettings::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothHidDeviceAppSdpSettings::to_repr(Self) -> @debug.Repr
+pub fn BluetoothHidDeviceAppSdpSettings::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] BluetoothHidDeviceAppSdpSettings::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothHidDeviceAppSdpSettings::write_to_parcel_available() -> Bool
+pub impl Eq for BluetoothHidDeviceAppSdpSettings
+pub impl Hash for BluetoothHidDeviceAppSdpSettings
+pub impl Show for BluetoothHidDeviceAppSdpSettings
+pub impl @debug.Debug for BluetoothHidDeviceAppSdpSettings
+pub impl IsBluetoothHidDeviceAppSdpSettings for BluetoothHidDeviceAppSdpSettings
+pub impl @AndroidOs.IsParcelable for BluetoothHidDeviceAppSdpSettings
+pub impl @JavaLang.IsObject for BluetoothHidDeviceAppSdpSettings
+pub impl @JniRuntime.JavaObject for BluetoothHidDeviceAppSdpSettings
+
+pub struct BluetoothHidDevice_Callback(@JniRuntime.JObject)
+pub fn BluetoothHidDevice_Callback::as_bluetooth_hid_device_callback(Self) -> Self
+pub fn BluetoothHidDevice_Callback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothHidDevice_Callback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothHidDevice_Callback::cast(T) -> Self?
+pub fn BluetoothHidDevice_Callback::equal(Self, Self) -> Bool
+pub fn BluetoothHidDevice_Callback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothHidDevice_Callback::hash(Self) -> Int32
+pub fn BluetoothHidDevice_Callback::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothHidDevice_Callback::new() -> Self raise @JniRuntime.JniError
+pub fn BluetoothHidDevice_Callback::new_available() -> Bool
+pub fn BluetoothHidDevice_Callback::not_equal(Self, Self) -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothHidDevice_Callback::on_app_status_changed(Self, T, Bool) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothHidDevice_Callback::on_app_status_changed_available() -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothHidDevice_Callback::on_connection_state_changed(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothHidDevice_Callback::on_connection_state_changed_available() -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothHidDevice_Callback::on_get_report(Self, T, Byte, Byte, Int32) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothHidDevice_Callback::on_get_report_available() -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothHidDevice_Callback::on_interrupt_data(Self, T, Byte, @JniRuntime.JByteArray) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothHidDevice_Callback::on_interrupt_data_available() -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothHidDevice_Callback::on_set_protocol(Self, T, Byte) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothHidDevice_Callback::on_set_protocol_available() -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothHidDevice_Callback::on_set_report(Self, T, Byte, Byte, @JniRuntime.JByteArray) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothHidDevice_Callback::on_set_report_available() -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothHidDevice_Callback::on_virtual_cable_unplug(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothHidDevice_Callback::on_virtual_cable_unplug_available() -> Bool
+pub fn BluetoothHidDevice_Callback::output(Self, &Logger) -> Unit
+pub fn BluetoothHidDevice_Callback::static_class_name() -> Bytes?
+pub fn BluetoothHidDevice_Callback::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothHidDevice_Callback::to_repr(Self) -> @debug.Repr
+pub fn BluetoothHidDevice_Callback::to_string(Self) -> String
+pub impl Eq for BluetoothHidDevice_Callback
+pub impl Hash for BluetoothHidDevice_Callback
+pub impl Show for BluetoothHidDevice_Callback
+pub impl @debug.Debug for BluetoothHidDevice_Callback
+pub impl IsBluetoothHidDevice_Callback for BluetoothHidDevice_Callback
+pub impl @JavaLang.IsObject for BluetoothHidDevice_Callback
+pub impl @JniRuntime.JavaObject for BluetoothHidDevice_Callback
+
+pub struct BluetoothLeAudio(@JniRuntime.JObject)
+pub fn BluetoothLeAudio::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn BluetoothLeAudio::as_bluetooth_le_audio(Self) -> Self
+pub fn BluetoothLeAudio::as_bluetooth_profile(Self) -> BluetoothProfile
+pub fn BluetoothLeAudio::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothLeAudio::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothLeAudio::cast(T) -> Self?
+pub fn BluetoothLeAudio::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothLeAudio::close_available() -> Bool
+pub fn BluetoothLeAudio::connected_devices(Self) -> @JavaUtil.List[BluetoothDevice] raise @JniRuntime.JniError
+pub fn BluetoothLeAudio::connected_devices_available() -> Bool
+pub fn BluetoothLeAudio::equal(Self, Self) -> Bool
+pub fn BluetoothLeAudio::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothLeAudio::finalize_available() -> Bool
+pub fn BluetoothLeAudio::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothLeAudio::get_connected_group_lead_device(Self, Int32) -> BluetoothDevice? raise @JniRuntime.JniError
+pub fn BluetoothLeAudio::get_connected_group_lead_device_available() -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothLeAudio::get_connection_state(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothLeAudio::get_connection_state_available() -> Bool
+pub fn BluetoothLeAudio::get_devices_matching_connection_states(Self, @JniRuntime.JIntArray) -> @JavaUtil.List[BluetoothDevice] raise @JniRuntime.JniError
+pub fn BluetoothLeAudio::get_devices_matching_connection_states_available() -> Bool
+pub fn[T : IsBluetoothDevice] BluetoothLeAudio::get_group_id(Self, T) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothLeAudio::get_group_id_available() -> Bool
+pub fn BluetoothLeAudio::hash(Self) -> Int32
+pub fn BluetoothLeAudio::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothLeAudio::not_equal(Self, Self) -> Bool
+pub fn BluetoothLeAudio::output(Self, &Logger) -> Unit
+pub fn BluetoothLeAudio::static_class_name() -> Bytes?
+pub fn BluetoothLeAudio::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothLeAudio::to_repr(Self) -> @debug.Repr
+pub fn BluetoothLeAudio::to_string(Self) -> String
+pub impl Eq for BluetoothLeAudio
+pub impl Hash for BluetoothLeAudio
+pub impl Show for BluetoothLeAudio
+pub impl @debug.Debug for BluetoothLeAudio
+pub impl IsBluetoothLeAudio for BluetoothLeAudio
+pub impl IsBluetoothProfile for BluetoothLeAudio
+pub impl @JavaLang.IsAutoCloseable for BluetoothLeAudio
+pub impl @JavaLang.IsObject for BluetoothLeAudio
+pub impl @JniRuntime.JavaObject for BluetoothLeAudio
+
+pub struct BluetoothLeAudioCodecConfig(@JniRuntime.JObject)
+pub fn BluetoothLeAudioCodecConfig::as_bluetooth_le_audio_codec_config(Self) -> Self
+pub fn BluetoothLeAudioCodecConfig::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothLeAudioCodecConfig::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothLeAudioCodecConfig::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn BluetoothLeAudioCodecConfig::bits_per_sample(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig::bits_per_sample_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] BluetoothLeAudioCodecConfig::cast(T) -> Self?
+pub fn BluetoothLeAudioCodecConfig::channel_count(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig::channel_count_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig::codec_name(Self) -> String raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig::codec_name_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig::codec_priority(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig::codec_priority_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig::codec_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig::codec_type_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig::creator_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig::describe_contents_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] BluetoothLeAudioCodecConfig::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig::equals_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig::frame_duration(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig::frame_duration_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothLeAudioCodecConfig::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig::hash(Self) -> Int32
+pub fn BluetoothLeAudioCodecConfig::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig::hash_code_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothLeAudioCodecConfig::max_octets_per_frame(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig::max_octets_per_frame_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig::min_octets_per_frame(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig::min_octets_per_frame_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig::not_equal(Self, Self) -> Bool
+pub fn BluetoothLeAudioCodecConfig::octets_per_frame(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig::octets_per_frame_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig::output(Self, &Logger) -> Unit
+pub fn BluetoothLeAudioCodecConfig::sample_rate(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig::sample_rate_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig::static_class_name() -> Bytes?
+pub fn BluetoothLeAudioCodecConfig::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothLeAudioCodecConfig::to_repr(Self) -> @debug.Repr
+pub fn BluetoothLeAudioCodecConfig::to_string(Self) -> String
+pub fn BluetoothLeAudioCodecConfig::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] BluetoothLeAudioCodecConfig::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig::write_to_parcel_available() -> Bool
+pub impl Eq for BluetoothLeAudioCodecConfig
+pub impl Hash for BluetoothLeAudioCodecConfig
+pub impl Show for BluetoothLeAudioCodecConfig
+pub impl @debug.Debug for BluetoothLeAudioCodecConfig
+pub impl IsBluetoothLeAudioCodecConfig for BluetoothLeAudioCodecConfig
+pub impl @AndroidOs.IsParcelable for BluetoothLeAudioCodecConfig
+pub impl @JavaLang.IsObject for BluetoothLeAudioCodecConfig
+pub impl @JniRuntime.JavaObject for BluetoothLeAudioCodecConfig
+
+pub struct BluetoothLeAudioCodecConfig_Builder(@JniRuntime.JObject)
+pub fn BluetoothLeAudioCodecConfig_Builder::as_bluetooth_le_audio_codec_config_builder(Self) -> Self
+pub fn BluetoothLeAudioCodecConfig_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothLeAudioCodecConfig_Builder::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothLeAudioCodecConfig_Builder::build(Self) -> BluetoothLeAudioCodecConfig raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] BluetoothLeAudioCodecConfig_Builder::cast(T) -> Self?
+pub fn BluetoothLeAudioCodecConfig_Builder::equal(Self, Self) -> Bool
+pub fn BluetoothLeAudioCodecConfig_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothLeAudioCodecConfig_Builder::hash(Self) -> Int32
+pub fn BluetoothLeAudioCodecConfig_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothLeAudioCodecConfig_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig_Builder::new_available() -> Bool
+pub fn[T : IsBluetoothLeAudioCodecConfig] BluetoothLeAudioCodecConfig_Builder::new_bluetooth_le_audio_codec_config(T) -> Self raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig_Builder::new_bluetooth_le_audio_codec_config_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig_Builder::not_equal(Self, Self) -> Bool
+pub fn BluetoothLeAudioCodecConfig_Builder::output(Self, &Logger) -> Unit
+pub fn BluetoothLeAudioCodecConfig_Builder::set_bits_per_sample(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig_Builder::set_bits_per_sample_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig_Builder::set_channel_count(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig_Builder::set_channel_count_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig_Builder::set_codec_priority(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig_Builder::set_codec_priority_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig_Builder::set_codec_type(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig_Builder::set_codec_type_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig_Builder::set_frame_duration(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig_Builder::set_frame_duration_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig_Builder::set_max_octets_per_frame(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig_Builder::set_max_octets_per_frame_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig_Builder::set_min_octets_per_frame(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig_Builder::set_min_octets_per_frame_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig_Builder::set_octets_per_frame(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig_Builder::set_octets_per_frame_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig_Builder::set_sample_rate(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecConfig_Builder::set_sample_rate_available() -> Bool
+pub fn BluetoothLeAudioCodecConfig_Builder::static_class_name() -> Bytes?
+pub fn BluetoothLeAudioCodecConfig_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothLeAudioCodecConfig_Builder::to_repr(Self) -> @debug.Repr
+pub fn BluetoothLeAudioCodecConfig_Builder::to_string(Self) -> String
+pub impl Eq for BluetoothLeAudioCodecConfig_Builder
+pub impl Hash for BluetoothLeAudioCodecConfig_Builder
+pub impl Show for BluetoothLeAudioCodecConfig_Builder
+pub impl @debug.Debug for BluetoothLeAudioCodecConfig_Builder
+pub impl IsBluetoothLeAudioCodecConfig_Builder for BluetoothLeAudioCodecConfig_Builder
+pub impl @JavaLang.IsObject for BluetoothLeAudioCodecConfig_Builder
+pub impl @JniRuntime.JavaObject for BluetoothLeAudioCodecConfig_Builder
+
+pub struct BluetoothLeAudioCodecStatus(@JniRuntime.JObject)
+pub fn BluetoothLeAudioCodecStatus::as_bluetooth_le_audio_codec_status(Self) -> Self
+pub fn BluetoothLeAudioCodecStatus::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothLeAudioCodecStatus::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothLeAudioCodecStatus::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] BluetoothLeAudioCodecStatus::cast(T) -> Self?
+pub fn BluetoothLeAudioCodecStatus::creator_available() -> Bool
+pub fn BluetoothLeAudioCodecStatus::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecStatus::describe_contents_available() -> Bool
+pub fn BluetoothLeAudioCodecStatus::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] BluetoothLeAudioCodecStatus::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecStatus::equals_available() -> Bool
+pub fn BluetoothLeAudioCodecStatus::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothLeAudioCodecStatus::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecStatus::hash(Self) -> Int32
+pub fn BluetoothLeAudioCodecStatus::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecStatus::hash_code_available() -> Bool
+pub fn BluetoothLeAudioCodecStatus::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothLeAudioCodecStatus::input_codec_config(Self) -> BluetoothLeAudioCodecConfig? raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecStatus::input_codec_config_available() -> Bool
+pub fn BluetoothLeAudioCodecStatus::input_codec_local_capabilities(Self) -> @JavaUtil.List[BluetoothLeAudioCodecConfig] raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecStatus::input_codec_local_capabilities_available() -> Bool
+pub fn BluetoothLeAudioCodecStatus::input_codec_selectable_capabilities(Self) -> @JavaUtil.List[BluetoothLeAudioCodecConfig] raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecStatus::input_codec_selectable_capabilities_available() -> Bool
+pub fn[T : IsBluetoothLeAudioCodecConfig] BluetoothLeAudioCodecStatus::is_input_codec_config_selectable(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecStatus::is_input_codec_config_selectable_available() -> Bool
+pub fn[T : IsBluetoothLeAudioCodecConfig] BluetoothLeAudioCodecStatus::is_output_codec_config_selectable(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecStatus::is_output_codec_config_selectable_available() -> Bool
+pub fn[T0 : IsBluetoothLeAudioCodecConfig, T1 : IsBluetoothLeAudioCodecConfig, T2 : @JavaUtil.IsList, T3 : @JavaUtil.IsList, T4 : @JavaUtil.IsList, T5 : @JavaUtil.IsList] BluetoothLeAudioCodecStatus::new(T0?, T1?, T2, T3, T4, T5) -> Self raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecStatus::new_available() -> Bool
+pub fn BluetoothLeAudioCodecStatus::not_equal(Self, Self) -> Bool
+pub fn BluetoothLeAudioCodecStatus::output(Self, &Logger) -> Unit
+pub fn BluetoothLeAudioCodecStatus::output_codec_config(Self) -> BluetoothLeAudioCodecConfig? raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecStatus::output_codec_config_available() -> Bool
+pub fn BluetoothLeAudioCodecStatus::output_codec_local_capabilities(Self) -> @JavaUtil.List[BluetoothLeAudioCodecConfig] raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecStatus::output_codec_local_capabilities_available() -> Bool
+pub fn BluetoothLeAudioCodecStatus::output_codec_selectable_capabilities(Self) -> @JavaUtil.List[BluetoothLeAudioCodecConfig] raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecStatus::output_codec_selectable_capabilities_available() -> Bool
+pub fn BluetoothLeAudioCodecStatus::static_class_name() -> Bytes?
+pub fn BluetoothLeAudioCodecStatus::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothLeAudioCodecStatus::to_repr(Self) -> @debug.Repr
+pub fn BluetoothLeAudioCodecStatus::to_string(Self) -> String
+pub fn BluetoothLeAudioCodecStatus::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecStatus::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] BluetoothLeAudioCodecStatus::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothLeAudioCodecStatus::write_to_parcel_available() -> Bool
+pub impl Eq for BluetoothLeAudioCodecStatus
+pub impl Hash for BluetoothLeAudioCodecStatus
+pub impl Show for BluetoothLeAudioCodecStatus
+pub impl @debug.Debug for BluetoothLeAudioCodecStatus
+pub impl IsBluetoothLeAudioCodecStatus for BluetoothLeAudioCodecStatus
+pub impl @AndroidOs.IsParcelable for BluetoothLeAudioCodecStatus
+pub impl @JavaLang.IsObject for BluetoothLeAudioCodecStatus
+pub impl @JniRuntime.JavaObject for BluetoothLeAudioCodecStatus
+
+pub struct BluetoothManager(@JniRuntime.JObject)
+pub fn BluetoothManager::adapter(Self) -> BluetoothAdapter?
+pub fn BluetoothManager::as_bluetooth_manager(Self) -> Self
+pub fn BluetoothManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothManager::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothManager::cast(T) -> Self?
+pub fn BluetoothManager::equal(Self, Self) -> Bool
+pub fn BluetoothManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothManager::get_connected_devices(Self, Int32) -> @JavaUtil.List[BluetoothDevice]?
+pub fn[T : IsBluetoothDevice] BluetoothManager::get_connection_state(Self, T, Int32) -> Int32
+pub fn BluetoothManager::get_devices_matching_connection_states(Self, Int32, @JniRuntime.JIntArray) -> @JavaUtil.List[BluetoothDevice]?
+pub fn BluetoothManager::hash(Self) -> Int32
+pub fn BluetoothManager::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothManager::not_equal(Self, Self) -> Bool
+pub fn[T0 : @AndroidContent.IsContext, T1 : IsBluetoothGattServerCallback] BluetoothManager::open_gatt_server(Self, T0, T1) -> BluetoothGattServer?
+pub fn BluetoothManager::output(Self, &Logger) -> Unit
+pub fn BluetoothManager::static_class_name() -> Bytes?
+pub fn BluetoothManager::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothManager::to_repr(Self) -> @debug.Repr
+pub fn BluetoothManager::to_string(Self) -> String
+pub impl Eq for BluetoothManager
+pub impl Hash for BluetoothManager
+pub impl Show for BluetoothManager
+pub impl @debug.Debug for BluetoothManager
+pub impl IsBluetoothManager for BluetoothManager
+pub impl @JavaLang.IsObject for BluetoothManager
+pub impl @JniRuntime.JavaObject for BluetoothManager
+
+pub struct BluetoothProfile(@JniRuntime.JObject)
+pub fn BluetoothProfile::as_bluetooth_profile(Self) -> Self
+pub fn BluetoothProfile::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothProfile::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothProfile::cast(T) -> Self?
+pub fn BluetoothProfile::connected_devices(Self) -> @JavaUtil.List[BluetoothDevice]?
+pub fn BluetoothProfile::equal(Self, Self) -> Bool
+pub fn BluetoothProfile::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsBluetoothDevice] BluetoothProfile::get_connection_state(Self, T) -> Int32
+pub fn BluetoothProfile::get_devices_matching_connection_states(Self, @JniRuntime.JIntArray) -> @JavaUtil.List[BluetoothDevice]?
+pub fn BluetoothProfile::hash(Self) -> Int32
+pub fn BluetoothProfile::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothProfile::not_equal(Self, Self) -> Bool
+pub fn BluetoothProfile::output(Self, &Logger) -> Unit
+pub fn BluetoothProfile::static_class_name() -> Bytes?
+pub fn BluetoothProfile::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothProfile::to_repr(Self) -> @debug.Repr
+pub fn BluetoothProfile::to_string(Self) -> String
+pub impl Eq for BluetoothProfile
+pub impl Hash for BluetoothProfile
+pub impl Show for BluetoothProfile
+pub impl @debug.Debug for BluetoothProfile
+pub impl IsBluetoothProfile for BluetoothProfile
+pub impl @JavaLang.IsObject for BluetoothProfile
+pub impl @JniRuntime.JavaObject for BluetoothProfile
+
+pub struct BluetoothProfile_ServiceListener(@JniRuntime.JObject)
+pub fn BluetoothProfile_ServiceListener::as_bluetooth_profile_service_listener(Self) -> Self
+pub fn BluetoothProfile_ServiceListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothProfile_ServiceListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothProfile_ServiceListener::cast(T) -> Self?
+pub fn BluetoothProfile_ServiceListener::equal(Self, Self) -> Bool
+pub fn BluetoothProfile_ServiceListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothProfile_ServiceListener::hash(Self) -> Int32
+pub fn BluetoothProfile_ServiceListener::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothProfile_ServiceListener::not_equal(Self, Self) -> Bool
+pub fn[T : IsBluetoothProfile] BluetoothProfile_ServiceListener::on_service_connected(Self, Int32, T) -> Unit
+pub fn BluetoothProfile_ServiceListener::on_service_disconnected(Self, Int32) -> Unit
+pub fn BluetoothProfile_ServiceListener::output(Self, &Logger) -> Unit
+pub fn BluetoothProfile_ServiceListener::static_class_name() -> Bytes?
+pub fn BluetoothProfile_ServiceListener::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothProfile_ServiceListener::to_repr(Self) -> @debug.Repr
+pub fn BluetoothProfile_ServiceListener::to_string(Self) -> String
+pub impl Eq for BluetoothProfile_ServiceListener
+pub impl Hash for BluetoothProfile_ServiceListener
+pub impl Show for BluetoothProfile_ServiceListener
+pub impl @debug.Debug for BluetoothProfile_ServiceListener
+pub impl IsBluetoothProfile_ServiceListener for BluetoothProfile_ServiceListener
+pub impl @JavaLang.IsObject for BluetoothProfile_ServiceListener
+pub impl @JniRuntime.JavaObject for BluetoothProfile_ServiceListener
+
+pub struct BluetoothServerSocket(@JniRuntime.JObject)
+pub fn BluetoothServerSocket::accept(Self) -> BluetoothSocket? raise @JniRuntime.JniError
+pub fn BluetoothServerSocket::accept_int(Self, Int32) -> BluetoothSocket? raise @JniRuntime.JniError
+pub fn BluetoothServerSocket::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn BluetoothServerSocket::as_bluetooth_server_socket(Self) -> Self
+pub fn BluetoothServerSocket::as_closeable(Self) -> @JavaIo.Closeable
+pub fn BluetoothServerSocket::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothServerSocket::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothServerSocket::cast(T) -> Self?
+pub fn BluetoothServerSocket::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothServerSocket::equal(Self, Self) -> Bool
+pub fn BluetoothServerSocket::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothServerSocket::hash(Self) -> Int32
+pub fn BluetoothServerSocket::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothServerSocket::not_equal(Self, Self) -> Bool
+pub fn BluetoothServerSocket::output(Self, &Logger) -> Unit
+pub fn BluetoothServerSocket::psm(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothServerSocket::psm_available() -> Bool
+pub fn BluetoothServerSocket::static_class_name() -> Bytes?
+pub fn BluetoothServerSocket::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothServerSocket::to_repr(Self) -> @debug.Repr
+pub fn BluetoothServerSocket::to_string(Self) -> String
+pub fn BluetoothServerSocket::to_string_(Self) -> String?
+pub impl Eq for BluetoothServerSocket
+pub impl Hash for BluetoothServerSocket
+pub impl Show for BluetoothServerSocket
+pub impl @debug.Debug for BluetoothServerSocket
+pub impl IsBluetoothServerSocket for BluetoothServerSocket
+pub impl @JavaIo.IsCloseable for BluetoothServerSocket
+pub impl @JavaLang.IsAutoCloseable for BluetoothServerSocket
+pub impl @JavaLang.IsObject for BluetoothServerSocket
+pub impl @JniRuntime.JavaObject for BluetoothServerSocket
+
+pub struct BluetoothSocket(@JniRuntime.JObject)
+pub fn BluetoothSocket::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn BluetoothSocket::as_bluetooth_socket(Self) -> Self
+pub fn BluetoothSocket::as_closeable(Self) -> @JavaIo.Closeable
+pub fn BluetoothSocket::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothSocket::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothSocket::cast(T) -> Self?
+pub fn BluetoothSocket::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothSocket::connect(Self) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothSocket::connection_type(Self) -> Int32
+pub fn BluetoothSocket::equal(Self, Self) -> Bool
+pub fn BluetoothSocket::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn BluetoothSocket::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothSocket::hash(Self) -> Int32
+pub fn BluetoothSocket::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothSocket::input_stream(Self) -> @JavaIo.InputStream? raise @JniRuntime.JniError
+pub fn BluetoothSocket::is_connected(Self) -> Bool
+pub fn BluetoothSocket::max_receive_packet_size(Self) -> Int32
+pub fn BluetoothSocket::max_transmit_packet_size(Self) -> Int32
+pub fn BluetoothSocket::not_equal(Self, Self) -> Bool
+pub fn BluetoothSocket::output(Self, &Logger) -> Unit
+pub fn BluetoothSocket::output_stream(Self) -> @JavaIo.OutputStream? raise @JniRuntime.JniError
+pub fn BluetoothSocket::remote_device(Self) -> BluetoothDevice?
+pub fn BluetoothSocket::static_class_name() -> Bytes?
+pub fn BluetoothSocket::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothSocket::to_repr(Self) -> @debug.Repr
+pub fn BluetoothSocket::to_string(Self) -> String
+pub fn BluetoothSocket::to_string_(Self) -> String?
+pub impl Eq for BluetoothSocket
+pub impl Hash for BluetoothSocket
+pub impl Show for BluetoothSocket
+pub impl @debug.Debug for BluetoothSocket
+pub impl IsBluetoothSocket for BluetoothSocket
+pub impl @JavaIo.IsCloseable for BluetoothSocket
+pub impl @JavaLang.IsAutoCloseable for BluetoothSocket
+pub impl @JavaLang.IsObject for BluetoothSocket
+pub impl @JniRuntime.JavaObject for BluetoothSocket
+
+pub struct BluetoothSocketException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] BluetoothSocketException::add_suppressed(Self, T) -> Unit
+pub fn BluetoothSocketException::as_bluetooth_socket_exception(Self) -> Self
+pub fn BluetoothSocketException::as_exception(Self) -> @JavaLang.Exception
+pub fn BluetoothSocketException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn BluetoothSocketException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothSocketException::as_object(Self) -> @JavaLang.Object
+pub fn BluetoothSocketException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn BluetoothSocketException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] BluetoothSocketException::cast(T) -> Self?
+pub fn BluetoothSocketException::cause(Self) -> @JavaLang.Throwable?
+pub fn BluetoothSocketException::equal(Self, Self) -> Bool
+pub fn BluetoothSocketException::error_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BluetoothSocketException::error_code_available() -> Bool
+pub fn BluetoothSocketException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn BluetoothSocketException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothSocketException::hash(Self) -> Int32
+pub fn BluetoothSocketException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] BluetoothSocketException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn BluetoothSocketException::localized_message(Self) -> String?
+pub fn BluetoothSocketException::message(Self) -> String?
+pub fn BluetoothSocketException::new(Int32) -> Self raise @JniRuntime.JniError
+pub fn BluetoothSocketException::new_available() -> Bool
+pub fn BluetoothSocketException::new_string(Int32, String) -> Self raise @JniRuntime.JniError
+pub fn BluetoothSocketException::new_string_available() -> Bool
+pub fn BluetoothSocketException::not_equal(Self, Self) -> Bool
+pub fn BluetoothSocketException::output(Self, &Logger) -> Unit
+pub fn BluetoothSocketException::print_stack_trace(Self) -> Unit
+pub fn BluetoothSocketException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn BluetoothSocketException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn BluetoothSocketException::static_class_name() -> Bytes?
+pub fn BluetoothSocketException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn BluetoothSocketException::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothSocketException::to_repr(Self) -> @debug.Repr
+pub fn BluetoothSocketException::to_string(Self) -> String
+pub fn BluetoothSocketException::to_string_(Self) -> String
+pub impl Eq for BluetoothSocketException
+pub impl Hash for BluetoothSocketException
+pub impl Show for BluetoothSocketException
+pub impl @debug.Debug for BluetoothSocketException
+pub impl IsBluetoothSocketException for BluetoothSocketException
+pub impl @JavaIo.IsIOException for BluetoothSocketException
+pub impl @JavaIo.IsSerializable for BluetoothSocketException
+pub impl @JavaLang.IsException for BluetoothSocketException
+pub impl @JavaLang.IsObject for BluetoothSocketException
+pub impl @JavaLang.IsThrowable for BluetoothSocketException
+pub impl @JniRuntime.JavaObject for BluetoothSocketException
+
+pub struct BluetoothStatusCodes(@JniRuntime.JObject)
+pub fn BluetoothStatusCodes::as_bluetooth_status_codes(Self) -> Self
+pub fn BluetoothStatusCodes::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothStatusCodes::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothStatusCodes::cast(T) -> Self?
+pub fn BluetoothStatusCodes::equal(Self, Self) -> Bool
+pub fn BluetoothStatusCodes::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothStatusCodes::hash(Self) -> Int32
+pub fn BluetoothStatusCodes::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothStatusCodes::not_equal(Self, Self) -> Bool
+pub fn BluetoothStatusCodes::output(Self, &Logger) -> Unit
+pub fn BluetoothStatusCodes::static_class_name() -> Bytes?
+pub fn BluetoothStatusCodes::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothStatusCodes::to_repr(Self) -> @debug.Repr
+pub fn BluetoothStatusCodes::to_string(Self) -> String
+pub impl Eq for BluetoothStatusCodes
+pub impl Hash for BluetoothStatusCodes
+pub impl Show for BluetoothStatusCodes
+pub impl @debug.Debug for BluetoothStatusCodes
+pub impl IsBluetoothStatusCodes for BluetoothStatusCodes
+pub impl @JavaLang.IsObject for BluetoothStatusCodes
+pub impl @JniRuntime.JavaObject for BluetoothStatusCodes
+
+// Type aliases
+
+// Traits
+pub(open) trait BluetoothGattCallbackImpl {
+  fn on_connection_state_change(Self, BluetoothGattCallback, BluetoothGatt?, Int32, Int32) -> Unit raise = _
+  fn on_services_discovered(Self, BluetoothGattCallback, BluetoothGatt?, Int32) -> Unit raise = _
+  fn on_characteristic_read(Self, BluetoothGattCallback, BluetoothGatt?, BluetoothGattCharacteristic?, Int32) -> Unit raise = _
+  fn on_characteristic_write(Self, BluetoothGattCallback, BluetoothGatt?, BluetoothGattCharacteristic?, Int32) -> Unit raise = _
+  fn on_characteristic_changed(Self, BluetoothGattCallback, BluetoothGatt?, BluetoothGattCharacteristic?) -> Unit raise = _
+  fn on_descriptor_write(Self, BluetoothGattCallback, BluetoothGatt?, BluetoothGattDescriptor?, Int32) -> Unit raise = _
+  fn on_mtu_changed(Self, BluetoothGattCallback, BluetoothGatt?, Int32, Int32) -> Unit raise = _
+}
+
+pub(open) trait IsBluetoothA2dp {
+  fn as_bluetooth_a2dp(Self) -> BluetoothA2dp
+}
+
+pub(open) trait IsBluetoothAdapter {
+  fn as_bluetooth_adapter(Self) -> BluetoothAdapter
+}
+
+pub(open) trait IsBluetoothAdapter_LeScanCallback {
+  fn as_bluetooth_adapter_le_scan_callback(Self) -> BluetoothAdapter_LeScanCallback
+}
+
+pub(open) trait IsBluetoothAssignedNumbers {
+  fn as_bluetooth_assigned_numbers(Self) -> BluetoothAssignedNumbers
+}
+
+pub(open) trait IsBluetoothClass {
+  fn as_bluetooth_class(Self) -> BluetoothClass
+}
+
+pub(open) trait IsBluetoothClass_Device {
+  fn as_bluetooth_class_device(Self) -> BluetoothClass_Device
+}
+
+pub(open) trait IsBluetoothClass_Device_Major {
+  fn as_bluetooth_class_device_major(Self) -> BluetoothClass_Device_Major
+}
+
+pub(open) trait IsBluetoothClass_Service {
+  fn as_bluetooth_class_service(Self) -> BluetoothClass_Service
+}
+
+pub(open) trait IsBluetoothCodecConfig {
+  fn as_bluetooth_codec_config(Self) -> BluetoothCodecConfig
+}
+
+pub(open) trait IsBluetoothCodecConfig_Builder {
+  fn as_bluetooth_codec_config_builder(Self) -> BluetoothCodecConfig_Builder
+}
+
+pub(open) trait IsBluetoothCodecStatus {
+  fn as_bluetooth_codec_status(Self) -> BluetoothCodecStatus
+}
+
+pub(open) trait IsBluetoothCodecStatus_Builder {
+  fn as_bluetooth_codec_status_builder(Self) -> BluetoothCodecStatus_Builder
+}
+
+pub(open) trait IsBluetoothCodecType {
+  fn as_bluetooth_codec_type(Self) -> BluetoothCodecType
+}
+
+pub(open) trait IsBluetoothCsipSetCoordinator {
+  fn as_bluetooth_csip_set_coordinator(Self) -> BluetoothCsipSetCoordinator
+}
+
+pub(open) trait IsBluetoothDevice {
+  fn as_bluetooth_device(Self) -> BluetoothDevice
+}
+
+pub(open) trait IsBluetoothGatt {
+  fn as_bluetooth_gatt(Self) -> BluetoothGatt
+}
+
+pub(open) trait IsBluetoothGattCallback {
+  fn as_bluetooth_gatt_callback(Self) -> BluetoothGattCallback
+}
+
+pub(open) trait IsBluetoothGattCharacteristic {
+  fn as_bluetooth_gatt_characteristic(Self) -> BluetoothGattCharacteristic
+}
+
+pub(open) trait IsBluetoothGattDescriptor {
+  fn as_bluetooth_gatt_descriptor(Self) -> BluetoothGattDescriptor
+}
+
+pub(open) trait IsBluetoothGattServer {
+  fn as_bluetooth_gatt_server(Self) -> BluetoothGattServer
+}
+
+pub(open) trait IsBluetoothGattServerCallback {
+  fn as_bluetooth_gatt_server_callback(Self) -> BluetoothGattServerCallback
+}
+
+pub(open) trait IsBluetoothGattService {
+  fn as_bluetooth_gatt_service(Self) -> BluetoothGattService
+}
+
+pub(open) trait IsBluetoothHeadset {
+  fn as_bluetooth_headset(Self) -> BluetoothHeadset
+}
+
+pub(open) trait IsBluetoothHealth {
+  fn as_bluetooth_health(Self) -> BluetoothHealth
+}
+
+pub(open) trait IsBluetoothHealthAppConfiguration {
+  fn as_bluetooth_health_app_configuration(Self) -> BluetoothHealthAppConfiguration
+}
+
+pub(open) trait IsBluetoothHealthCallback {
+  fn as_bluetooth_health_callback(Self) -> BluetoothHealthCallback
+}
+
+pub(open) trait IsBluetoothHearingAid {
+  fn as_bluetooth_hearing_aid(Self) -> BluetoothHearingAid
+}
+
+pub(open) trait IsBluetoothHidDevice {
+  fn as_bluetooth_hid_device(Self) -> BluetoothHidDevice
+}
+
+pub(open) trait IsBluetoothHidDeviceAppQosSettings {
+  fn as_bluetooth_hid_device_app_qos_settings(Self) -> BluetoothHidDeviceAppQosSettings
+}
+
+pub(open) trait IsBluetoothHidDeviceAppSdpSettings {
+  fn as_bluetooth_hid_device_app_sdp_settings(Self) -> BluetoothHidDeviceAppSdpSettings
+}
+
+pub(open) trait IsBluetoothHidDevice_Callback {
+  fn as_bluetooth_hid_device_callback(Self) -> BluetoothHidDevice_Callback
+}
+
+pub(open) trait IsBluetoothLeAudio {
+  fn as_bluetooth_le_audio(Self) -> BluetoothLeAudio
+}
+
+pub(open) trait IsBluetoothLeAudioCodecConfig {
+  fn as_bluetooth_le_audio_codec_config(Self) -> BluetoothLeAudioCodecConfig
+}
+
+pub(open) trait IsBluetoothLeAudioCodecConfig_Builder {
+  fn as_bluetooth_le_audio_codec_config_builder(Self) -> BluetoothLeAudioCodecConfig_Builder
+}
+
+pub(open) trait IsBluetoothLeAudioCodecStatus {
+  fn as_bluetooth_le_audio_codec_status(Self) -> BluetoothLeAudioCodecStatus
+}
+
+pub(open) trait IsBluetoothManager {
+  fn as_bluetooth_manager(Self) -> BluetoothManager
+}
+
+pub(open) trait IsBluetoothProfile {
+  fn as_bluetooth_profile(Self) -> BluetoothProfile
+}
+
+pub(open) trait IsBluetoothProfile_ServiceListener {
+  fn as_bluetooth_profile_service_listener(Self) -> BluetoothProfile_ServiceListener
+}
+
+pub(open) trait IsBluetoothServerSocket {
+  fn as_bluetooth_server_socket(Self) -> BluetoothServerSocket
+}
+
+pub(open) trait IsBluetoothSocket {
+  fn as_bluetooth_socket(Self) -> BluetoothSocket
+}
+
+pub(open) trait IsBluetoothSocketException {
+  fn as_bluetooth_socket_exception(Self) -> BluetoothSocketException
+}
+
+pub(open) trait IsBluetoothStatusCodes {
+  fn as_bluetooth_status_codes(Self) -> BluetoothStatusCodes
+}

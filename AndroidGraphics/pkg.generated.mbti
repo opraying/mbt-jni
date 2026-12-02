@@ -57,6 +57,8 @@ pub const Color_WHITE : Int32 = -1
 
 pub const Color_YELLOW : Int32 = -256
 
+pub const DRAW_OP_CLEAR_RECT : Int32 = 22
+
 pub const DRAW_OP_CLIP_RECT : Int32 = 6
 
 pub const DRAW_OP_CLIP_ROUND_RECT : Int32 = 7
@@ -1934,6 +1936,7 @@ pub struct DrawBatch {
 }
 pub fn DrawBatch::byte_length(Self) -> Int32
 pub fn DrawBatch::clear(Self) -> Unit
+pub fn DrawBatch::clear_rect(Self, Float, Float, Float, Float) -> Unit
 pub fn DrawBatch::clip_rect(Self, Float, Float, Float, Float) -> Unit
 pub fn DrawBatch::clip_round_rect(Self, Float, Float, Float, Float, Float, Float) -> Unit
 pub fn DrawBatch::draw_bitmap_rgba(Self, Bytes, Int32, Int32, Float, Float, Float, Float, alpha? : Int32) -> Bool

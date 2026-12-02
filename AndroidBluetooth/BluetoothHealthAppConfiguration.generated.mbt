@@ -1,0 +1,1 @@
+../generated/AndroidBluetooth/BluetoothHealthAppConfiguration.generated.mbt

@@ -1,6 +1,19 @@
 ///|
+fn note_callback_error(caught : Error) -> Unit {
+  match caught {
+    JniError::Exception(_) as jerr =>
+      match jerr.throwable() {
+        Some(ex) => jni_note_raise_obj(ex)
+        None => jni_note_raise(jerr.to_string())
+      }
+    other => jni_note_raise(other.to_string())
+  }
+}
+
+///|
 /// Pins `handler` behind one native handle (`MbtHandler.nativeInvoke`).
-/// A `raise` from `handler` becomes a Java `RuntimeException`.
+/// A `raise` from `handler` rethrows the original Java `Throwable` when it is
+/// a `JniError::Exception`, or throws a `RuntimeException` with the error text.
 fn pin_named(handler : (String, Array[JObject?]) -> JObject? raise) -> Int64 {
   let adapted = fn(
     name : String,
@@ -24,7 +37,7 @@ fn pin_named(handler : (String, Array[JObject?]) -> JObject? raise) -> Int64 {
       }
     } catch {
       caught => {
-        jni_note_raise(caught.to_string())
+        note_callback_error(caught)
         jni_nullable_null()
       }
     }
@@ -506,6 +519,10 @@ extern "C" fn jni_nullable_null() -> NullableObject = "jni_nullable_null"
 ///|
 #borrow(text)
 extern "C" fn jni_note_raise(text : String) -> Unit = "jni_note_raise"
+
+///|
+#borrow(obj)
+extern "C" fn jni_note_raise_obj(obj : JObject) -> Unit = "jni_note_raise_obj"
 
 ///|
 #borrow(closure)

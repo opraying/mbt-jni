@@ -440,3 +440,126 @@ test "MbtActivity back interception, config, new callbacks, and >32 adapters" {
     "back_legacy,back_handled,cfg_legacy,cfg_with,trim,focus,low_mem,restart,dispatch_key,",
   )
 }
+
+///|
+test "device: MbtApplication lifecycle hooks and MbtHandler bootstrap idempotence" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let app_events = @ref.Ref("")
+  let trim_level = @ref.Ref(0)
+  let cfg_seen = @ref.Ref(false)
+  @JniRuntime.on_application(
+    on_attach_base_context=fn(_app) {
+      app_events.val = app_events.val + "attach,"
+    },
+    on_create=fn(_app) { app_events.val = app_events.val + "create," },
+    on_trim_memory=fn(_app, level) {
+      trim_level.val = level
+      app_events.val = app_events.val + "trim,"
+    },
+    on_low_memory=fn(_app) { app_events.val = app_events.val + "low," },
+    on_configuration_changed=fn(_app, cfg) {
+      ignore(cfg)
+      cfg_seen.val = true
+      app_events.val = app_events.val + "cfg,"
+    },
+  )
+  let done = @ref.Ref(0)
+  let failed = @ref.Ref(0)
+  @JniRuntime.dispatch_main(fn() {
+    let app_ctor = @JniRuntime.MemberCell::make(
+      b"mbt/runtime/MbtApplication", b"<init>", b"()V", false,
+    )
+    match app_ctor.invoke_new(@JniRuntime.Args::make(0)) {
+      None => failed.val = 1
+      Some(app_obj) => {
+        let activity_m = @JniRuntime.lookup_member(
+          b"research/mbt/testharness/Probe", b"activity", b"()Landroid/app/Activity;",
+          true,
+        )
+        match activity_m.invoke_static_obj(@JniRuntime.Args::make(0)) {
+          None => failed.val = 2
+          Some(act) => {
+            let attach_m = @JniRuntime.MemberCell::make(
+              b"mbt/runtime/MbtApplication", b"attachBaseContext", b"(Landroid/content/Context;)V",
+              false,
+            )
+            let aa = attach_m.borrow_args(1)
+            aa.set_obj(0, act)
+            attach_m.invoke_void(app_obj, aa)
+            @JniRuntime.keepalive(act)
+            attach_m.release_args()
+
+            let create_m = @JniRuntime.MemberCell::make(
+              b"mbt/runtime/MbtApplication", b"onCreate", b"()V", false,
+            )
+            create_m.invoke_void(app_obj, @JniRuntime.Args::make(0))
+
+            let trim_m = @JniRuntime.MemberCell::make(
+              b"mbt/runtime/MbtApplication", b"onTrimMemory", b"(I)V", false,
+            )
+            let ta = trim_m.borrow_args(1)
+            ta.set_i32(0, 60)
+            trim_m.invoke_void(app_obj, ta)
+            trim_m.release_args()
+
+            let low_m = @JniRuntime.MemberCell::make(
+              b"mbt/runtime/MbtApplication", b"onLowMemory", b"()V", false,
+            )
+            low_m.invoke_void(app_obj, @JniRuntime.Args::make(0))
+
+            let cfg_ctor = @JniRuntime.MemberCell::make(
+              b"android/content/res/Configuration", b"<init>", b"()V", false,
+            )
+            let cfg_obj = cfg_ctor
+              .invoke_new(@JniRuntime.Args::make(0))
+              .unwrap()
+            let cfg_m = @JniRuntime.MemberCell::make(
+              b"mbt/runtime/MbtApplication", b"onConfigurationChanged", b"(Landroid/content/res/Configuration;)V",
+              false,
+            )
+            let ca = cfg_m.borrow_args(1)
+            ca.set_obj(0, cfg_obj)
+            cfg_m.invoke_void(app_obj, ca)
+            @JniRuntime.keepalive(cfg_obj)
+            cfg_m.release_args()
+
+            // Verify MbtHandler.ensureLoaded & bootstrap idempotence under CheckJNI.
+            let ensure_m = @JniRuntime.MemberCell::make(
+              b"mbt/runtime/MbtHandler", b"ensureLoaded", b"(Ljava/lang/String;)V",
+              true,
+            )
+            let lib = @JniRuntime.jstring("mbt_device").unwrap()
+            let ea = ensure_m.borrow_args(1)
+            ea.set_obj(0, lib)
+            ensure_m.invoke_static_void(ea)
+            @JniRuntime.keepalive(lib)
+            ensure_m.release_args()
+
+            let boot_m = @JniRuntime.MemberCell::make(
+              b"mbt/runtime/MbtHandler", b"bootstrap", b"(Ljava/lang/Object;)V",
+              true,
+            )
+            let ba = boot_m.borrow_args(1)
+            ba.set_obj(0, app_obj)
+            boot_m.invoke_static_void(ba)
+            boot_m.invoke_static_void(ba)
+            @JniRuntime.keepalive(app_obj)
+            boot_m.release_args()
+          }
+        }
+      }
+    }
+    done.val = 1
+  })
+  let mut spins = 0
+  while done.val == 0 && spins < 100 {
+    @JniHarness.sleep_ms(20)
+    spins = spins + 1
+  }
+  assert_eq(failed.val, 0)
+  assert_eq(trim_level.val, 60)
+  assert_true(cfg_seen.val)
+  assert_eq(app_events.val, "attach,create,trim,low,cfg,")
+}

@@ -1,0 +1,1120 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidBluetoothLe"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidBluetooth",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const AdvertiseCallback_ADVERTISE_FAILED_ALREADY_STARTED : Int32 = 3
+
+pub const AdvertiseCallback_ADVERTISE_FAILED_DATA_TOO_LARGE : Int32 = 1
+
+pub const AdvertiseCallback_ADVERTISE_FAILED_FEATURE_UNSUPPORTED : Int32 = 5
+
+pub const AdvertiseCallback_ADVERTISE_FAILED_INTERNAL_ERROR : Int32 = 4
+
+pub const AdvertiseCallback_ADVERTISE_FAILED_TOO_MANY_ADVERTISERS : Int32 = 2
+
+pub const AdvertiseSettings_ADVERTISE_MODE_BALANCED : Int32 = 1
+
+pub const AdvertiseSettings_ADVERTISE_MODE_LOW_LATENCY : Int32 = 2
+
+pub const AdvertiseSettings_ADVERTISE_MODE_LOW_POWER : Int32 = 0
+
+pub const AdvertiseSettings_ADVERTISE_TX_POWER_HIGH : Int32 = 3
+
+pub const AdvertiseSettings_ADVERTISE_TX_POWER_LOW : Int32 = 1
+
+pub const AdvertiseSettings_ADVERTISE_TX_POWER_MEDIUM : Int32 = 2
+
+pub const AdvertiseSettings_ADVERTISE_TX_POWER_ULTRA_LOW : Int32 = 0
+
+pub const AdvertisingSetCallback_ADVERTISE_FAILED_ALREADY_STARTED : Int32 = 3
+
+pub const AdvertisingSetCallback_ADVERTISE_FAILED_DATA_TOO_LARGE : Int32 = 1
+
+pub const AdvertisingSetCallback_ADVERTISE_FAILED_FEATURE_UNSUPPORTED : Int32 = 5
+
+pub const AdvertisingSetCallback_ADVERTISE_FAILED_INTERNAL_ERROR : Int32 = 4
+
+pub const AdvertisingSetCallback_ADVERTISE_FAILED_TOO_MANY_ADVERTISERS : Int32 = 2
+
+pub const AdvertisingSetCallback_ADVERTISE_SUCCESS : Int32 = 0
+
+pub const AdvertisingSetParameters_INTERVAL_HIGH : Int32 = 1600
+
+pub const AdvertisingSetParameters_INTERVAL_LOW : Int32 = 160
+
+pub const AdvertisingSetParameters_INTERVAL_MAX : Int32 = 16777215
+
+pub const AdvertisingSetParameters_INTERVAL_MEDIUM : Int32 = 400
+
+pub const AdvertisingSetParameters_INTERVAL_MIN : Int32 = 160
+
+pub const AdvertisingSetParameters_TX_POWER_HIGH : Int32 = 1
+
+pub const AdvertisingSetParameters_TX_POWER_LOW : Int32 = -15
+
+pub const AdvertisingSetParameters_TX_POWER_MAX : Int32 = 1
+
+pub const AdvertisingSetParameters_TX_POWER_MEDIUM : Int32 = -7
+
+pub const AdvertisingSetParameters_TX_POWER_MIN : Int32 = -127
+
+pub const AdvertisingSetParameters_TX_POWER_ULTRA_LOW : Int32 = -21
+
+pub const BluetoothLeScanner_EXTRA_CALLBACK_TYPE : String = "android.bluetooth.le.extra.CALLBACK_TYPE"
+
+pub const BluetoothLeScanner_EXTRA_ERROR_CODE : String = "android.bluetooth.le.extra.ERROR_CODE"
+
+pub const BluetoothLeScanner_EXTRA_LIST_SCAN_RESULT : String = "android.bluetooth.le.extra.LIST_SCAN_RESULT"
+
+pub const ScanCallback_SCAN_FAILED_ALREADY_STARTED : Int32 = 1
+
+pub const ScanCallback_SCAN_FAILED_APPLICATION_REGISTRATION_FAILED : Int32 = 2
+
+pub const ScanCallback_SCAN_FAILED_FEATURE_UNSUPPORTED : Int32 = 4
+
+pub const ScanCallback_SCAN_FAILED_INTERNAL_ERROR : Int32 = 3
+
+pub const ScanCallback_SCAN_FAILED_OUT_OF_HARDWARE_RESOURCES : Int32 = 5
+
+pub const ScanCallback_SCAN_FAILED_SCANNING_TOO_FREQUENTLY : Int32 = 6
+
+pub const ScanRecord_DATA_TYPE_3D_INFORMATION_DATA : Int32 = 61
+
+pub const ScanRecord_DATA_TYPE_ADVERTISING_INTERVAL : Int32 = 26
+
+pub const ScanRecord_DATA_TYPE_ADVERTISING_INTERVAL_LONG : Int32 = 47
+
+pub const ScanRecord_DATA_TYPE_APPEARANCE : Int32 = 25
+
+pub const ScanRecord_DATA_TYPE_BIG_INFO : Int32 = 44
+
+pub const ScanRecord_DATA_TYPE_BROADCAST_CODE : Int32 = 45
+
+pub const ScanRecord_DATA_TYPE_CHANNEL_MAP_UPDATE_INDICATION : Int32 = 40
+
+pub const ScanRecord_DATA_TYPE_CLASS_OF_DEVICE : Int32 = 13
+
+pub const ScanRecord_DATA_TYPE_DEVICE_ID : Int32 = 16
+
+pub const ScanRecord_DATA_TYPE_FLAGS : Int32 = 1
+
+pub const ScanRecord_DATA_TYPE_INDOOR_POSITIONING : Int32 = 37
+
+pub const ScanRecord_DATA_TYPE_LE_BLUETOOTH_DEVICE_ADDRESS : Int32 = 27
+
+pub const ScanRecord_DATA_TYPE_LE_ROLE : Int32 = 28
+
+pub const ScanRecord_DATA_TYPE_LE_SECURE_CONNECTIONS_CONFIRMATION_VALUE : Int32 = 34
+
+pub const ScanRecord_DATA_TYPE_LE_SECURE_CONNECTIONS_RANDOM_VALUE : Int32 = 35
+
+pub const ScanRecord_DATA_TYPE_LE_SUPPORTED_FEATURES : Int32 = 39
+
+pub const ScanRecord_DATA_TYPE_LOCAL_NAME_COMPLETE : Int32 = 9
+
+pub const ScanRecord_DATA_TYPE_LOCAL_NAME_SHORT : Int32 = 8
+
+pub const ScanRecord_DATA_TYPE_MANUFACTURER_SPECIFIC_DATA : Int32 = 255
+
+pub const ScanRecord_DATA_TYPE_MESH_BEACON : Int32 = 43
+
+pub const ScanRecord_DATA_TYPE_MESH_MESSAGE : Int32 = 42
+
+pub const ScanRecord_DATA_TYPE_NONE : Int32 = -1
+
+pub const ScanRecord_DATA_TYPE_PB_ADV : Int32 = 41
+
+pub const ScanRecord_DATA_TYPE_PUBLIC_TARGET_ADDRESS : Int32 = 23
+
+pub const ScanRecord_DATA_TYPE_RANDOM_TARGET_ADDRESS : Int32 = 24
+
+pub const ScanRecord_DATA_TYPE_RESOLVABLE_SET_IDENTIFIER : Int32 = 46
+
+pub const ScanRecord_DATA_TYPE_SECURITY_MANAGER_OUT_OF_BAND_FLAGS : Int32 = 17
+
+pub const ScanRecord_DATA_TYPE_SERVICE_DATA_128_BIT : Int32 = 33
+
+pub const ScanRecord_DATA_TYPE_SERVICE_DATA_16_BIT : Int32 = 22
+
+pub const ScanRecord_DATA_TYPE_SERVICE_DATA_32_BIT : Int32 = 32
+
+pub const ScanRecord_DATA_TYPE_SERVICE_SOLICITATION_UUIDS_128_BIT : Int32 = 21
+
+pub const ScanRecord_DATA_TYPE_SERVICE_SOLICITATION_UUIDS_16_BIT : Int32 = 20
+
+pub const ScanRecord_DATA_TYPE_SERVICE_SOLICITATION_UUIDS_32_BIT : Int32 = 31
+
+pub const ScanRecord_DATA_TYPE_SERVICE_UUIDS_128_BIT_COMPLETE : Int32 = 7
+
+pub const ScanRecord_DATA_TYPE_SERVICE_UUIDS_128_BIT_PARTIAL : Int32 = 6
+
+pub const ScanRecord_DATA_TYPE_SERVICE_UUIDS_16_BIT_COMPLETE : Int32 = 3
+
+pub const ScanRecord_DATA_TYPE_SERVICE_UUIDS_16_BIT_PARTIAL : Int32 = 2
+
+pub const ScanRecord_DATA_TYPE_SERVICE_UUIDS_32_BIT_COMPLETE : Int32 = 5
+
+pub const ScanRecord_DATA_TYPE_SERVICE_UUIDS_32_BIT_PARTIAL : Int32 = 4
+
+pub const ScanRecord_DATA_TYPE_SIMPLE_PAIRING_HASH_C : Int32 = 14
+
+pub const ScanRecord_DATA_TYPE_SIMPLE_PAIRING_HASH_C_256 : Int32 = 29
+
+pub const ScanRecord_DATA_TYPE_SIMPLE_PAIRING_RANDOMIZER_R : Int32 = 15
+
+pub const ScanRecord_DATA_TYPE_SIMPLE_PAIRING_RANDOMIZER_R_256 : Int32 = 30
+
+pub const ScanRecord_DATA_TYPE_SLAVE_CONNECTION_INTERVAL_RANGE : Int32 = 18
+
+pub const ScanRecord_DATA_TYPE_TRANSPORT_DISCOVERY_DATA : Int32 = 38
+
+pub const ScanRecord_DATA_TYPE_TX_POWER_LEVEL : Int32 = 10
+
+pub const ScanRecord_DATA_TYPE_URI : Int32 = 36
+
+pub const ScanResult_DATA_COMPLETE : Int32 = 0
+
+pub const ScanResult_DATA_TRUNCATED : Int32 = 2
+
+pub const ScanResult_PERIODIC_INTERVAL_NOT_PRESENT : Int32 = 0
+
+pub const ScanResult_PHY_UNUSED : Int32 = 0
+
+pub const ScanResult_SID_NOT_PRESENT : Int32 = 255
+
+pub const ScanResult_TX_POWER_NOT_PRESENT : Int32 = 127
+
+pub const ScanSettings_AUTO_BATCH_MIN_REPORT_DELAY_MILLIS : Int64 = 600000
+
+pub const ScanSettings_CALLBACK_TYPE_ALL_MATCHES : Int32 = 1
+
+pub const ScanSettings_CALLBACK_TYPE_ALL_MATCHES_AUTO_BATCH : Int32 = 8
+
+pub const ScanSettings_CALLBACK_TYPE_FIRST_MATCH : Int32 = 2
+
+pub const ScanSettings_CALLBACK_TYPE_MATCH_LOST : Int32 = 4
+
+pub const ScanSettings_MATCH_MODE_AGGRESSIVE : Int32 = 1
+
+pub const ScanSettings_MATCH_MODE_STICKY : Int32 = 2
+
+pub const ScanSettings_MATCH_NUM_FEW_ADVERTISEMENT : Int32 = 2
+
+pub const ScanSettings_MATCH_NUM_MAX_ADVERTISEMENT : Int32 = 3
+
+pub const ScanSettings_MATCH_NUM_ONE_ADVERTISEMENT : Int32 = 1
+
+pub const ScanSettings_PHY_LE_ALL_SUPPORTED : Int32 = 255
+
+pub const ScanSettings_SCAN_MODE_BALANCED : Int32 = 1
+
+pub const ScanSettings_SCAN_MODE_LOW_LATENCY : Int32 = 2
+
+pub const ScanSettings_SCAN_MODE_LOW_POWER : Int32 = 0
+
+pub const ScanSettings_SCAN_MODE_OPPORTUNISTIC : Int32 = -1
+
+// Errors
+
+// Types and methods
+pub struct AdvertiseCallback(@JniRuntime.JObject)
+pub fn AdvertiseCallback::as_advertise_callback(Self) -> Self
+pub fn AdvertiseCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AdvertiseCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AdvertiseCallback::cast(T) -> Self?
+pub fn AdvertiseCallback::equal(Self, Self) -> Bool
+pub fn AdvertiseCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AdvertiseCallback::hash(Self) -> Int32
+pub fn AdvertiseCallback::hash_combine(Self, Hasher) -> Unit
+pub fn AdvertiseCallback::new() -> Self
+pub fn AdvertiseCallback::not_equal(Self, Self) -> Bool
+pub fn AdvertiseCallback::on_start_failure(Self, Int32) -> Unit
+pub fn[T : IsAdvertiseSettings] AdvertiseCallback::on_start_success(Self, T) -> Unit
+pub fn AdvertiseCallback::output(Self, &Logger) -> Unit
+pub fn AdvertiseCallback::static_class_name() -> Bytes?
+pub fn AdvertiseCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn AdvertiseCallback::to_repr(Self) -> @debug.Repr
+pub fn AdvertiseCallback::to_string(Self) -> String
+pub impl Eq for AdvertiseCallback
+pub impl Hash for AdvertiseCallback
+pub impl Show for AdvertiseCallback
+pub impl @debug.Debug for AdvertiseCallback
+pub impl IsAdvertiseCallback for AdvertiseCallback
+pub impl @JavaLang.IsObject for AdvertiseCallback
+pub impl @JniRuntime.JavaObject for AdvertiseCallback
+
+pub struct AdvertiseData(@JniRuntime.JObject)
+pub fn AdvertiseData::as_advertise_data(Self) -> Self
+pub fn AdvertiseData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AdvertiseData::as_object(Self) -> @JavaLang.Object
+pub fn AdvertiseData::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] AdvertiseData::cast(T) -> Self?
+pub fn AdvertiseData::describe_contents(Self) -> Int32
+pub fn AdvertiseData::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] AdvertiseData::equals(Self, T?) -> Bool
+pub fn AdvertiseData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AdvertiseData::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn AdvertiseData::hash(Self) -> Int32
+pub fn AdvertiseData::hash_code(Self) -> Int32
+pub fn AdvertiseData::hash_combine(Self, Hasher) -> Unit
+pub fn AdvertiseData::include_device_name(Self) -> Bool
+pub fn AdvertiseData::include_tx_power_level(Self) -> Bool
+pub fn AdvertiseData::manufacturer_specific_data(Self) -> @AndroidUtil.SparseArray[@JniRuntime.JObject]?
+pub fn AdvertiseData::not_equal(Self, Self) -> Bool
+pub fn AdvertiseData::output(Self, &Logger) -> Unit
+pub fn AdvertiseData::service_data(Self) -> @JavaUtil.Map[@AndroidOs.ParcelUuid, @JniRuntime.JObject]?
+pub fn AdvertiseData::service_solicitation_uuids(Self) -> @JavaUtil.List[@AndroidOs.ParcelUuid] raise @JniRuntime.JniError
+pub fn AdvertiseData::service_solicitation_uuids_available() -> Bool
+pub fn AdvertiseData::service_uuids(Self) -> @JavaUtil.List[@AndroidOs.ParcelUuid]?
+pub fn AdvertiseData::static_class_name() -> Bytes?
+pub fn AdvertiseData::tap(Self, (Self) -> Unit) -> Self
+pub fn AdvertiseData::to_repr(Self) -> @debug.Repr
+pub fn AdvertiseData::to_string(Self) -> String
+pub fn AdvertiseData::to_string_(Self) -> String?
+pub fn AdvertiseData::transport_discovery_data(Self) -> @JavaUtil.List[TransportDiscoveryData] raise @JniRuntime.JniError
+pub fn AdvertiseData::transport_discovery_data_available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] AdvertiseData::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for AdvertiseData
+pub impl Hash for AdvertiseData
+pub impl Show for AdvertiseData
+pub impl @debug.Debug for AdvertiseData
+pub impl IsAdvertiseData for AdvertiseData
+pub impl @AndroidOs.IsParcelable for AdvertiseData
+pub impl @JavaLang.IsObject for AdvertiseData
+pub impl @JniRuntime.JavaObject for AdvertiseData
+
+pub struct AdvertiseData_Builder(@JniRuntime.JObject)
+pub fn AdvertiseData_Builder::add_manufacturer_data(Self, Int32, @JniRuntime.JByteArray) -> Self
+pub fn[T : @AndroidOs.IsParcelUuid] AdvertiseData_Builder::add_service_data(Self, T, @JniRuntime.JByteArray) -> Self
+pub fn[T : @AndroidOs.IsParcelUuid] AdvertiseData_Builder::add_service_solicitation_uuid(Self, T) -> Self raise @JniRuntime.JniError
+pub fn AdvertiseData_Builder::add_service_solicitation_uuid_available() -> Bool
+pub fn[T : @AndroidOs.IsParcelUuid] AdvertiseData_Builder::add_service_uuid(Self, T) -> Self
+pub fn[T : IsTransportDiscoveryData] AdvertiseData_Builder::add_transport_discovery_data(Self, T) -> Self raise @JniRuntime.JniError
+pub fn AdvertiseData_Builder::add_transport_discovery_data_available() -> Bool
+pub fn AdvertiseData_Builder::as_advertise_data_builder(Self) -> Self
+pub fn AdvertiseData_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AdvertiseData_Builder::as_object(Self) -> @JavaLang.Object
+pub fn AdvertiseData_Builder::build(Self) -> AdvertiseData?
+pub fn[T : @JniRuntime.JavaObject] AdvertiseData_Builder::cast(T) -> Self?
+pub fn AdvertiseData_Builder::equal(Self, Self) -> Bool
+pub fn AdvertiseData_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AdvertiseData_Builder::hash(Self) -> Int32
+pub fn AdvertiseData_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn AdvertiseData_Builder::new() -> Self
+pub fn AdvertiseData_Builder::not_equal(Self, Self) -> Bool
+pub fn AdvertiseData_Builder::output(Self, &Logger) -> Unit
+pub fn AdvertiseData_Builder::set_include_device_name(Self, Bool) -> Self
+pub fn AdvertiseData_Builder::set_include_tx_power_level(Self, Bool) -> Self
+pub fn AdvertiseData_Builder::static_class_name() -> Bytes?
+pub fn AdvertiseData_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn AdvertiseData_Builder::to_repr(Self) -> @debug.Repr
+pub fn AdvertiseData_Builder::to_string(Self) -> String
+pub impl Eq for AdvertiseData_Builder
+pub impl Hash for AdvertiseData_Builder
+pub impl Show for AdvertiseData_Builder
+pub impl @debug.Debug for AdvertiseData_Builder
+pub impl IsAdvertiseData_Builder for AdvertiseData_Builder
+pub impl @JavaLang.IsObject for AdvertiseData_Builder
+pub impl @JniRuntime.JavaObject for AdvertiseData_Builder
+
+pub struct AdvertiseSettings(@JniRuntime.JObject)
+pub fn AdvertiseSettings::as_advertise_settings(Self) -> Self
+pub fn AdvertiseSettings::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AdvertiseSettings::as_object(Self) -> @JavaLang.Object
+pub fn AdvertiseSettings::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] AdvertiseSettings::cast(T) -> Self?
+pub fn AdvertiseSettings::describe_contents(Self) -> Int32
+pub fn AdvertiseSettings::equal(Self, Self) -> Bool
+pub fn AdvertiseSettings::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AdvertiseSettings::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn AdvertiseSettings::hash(Self) -> Int32
+pub fn AdvertiseSettings::hash_combine(Self, Hasher) -> Unit
+pub fn AdvertiseSettings::is_connectable(Self) -> Bool
+pub fn AdvertiseSettings::is_discoverable(Self) -> Bool raise @JniRuntime.JniError
+pub fn AdvertiseSettings::is_discoverable_available() -> Bool
+pub fn AdvertiseSettings::mode(Self) -> Int32
+pub fn AdvertiseSettings::not_equal(Self, Self) -> Bool
+pub fn AdvertiseSettings::output(Self, &Logger) -> Unit
+pub fn AdvertiseSettings::static_class_name() -> Bytes?
+pub fn AdvertiseSettings::tap(Self, (Self) -> Unit) -> Self
+pub fn AdvertiseSettings::timeout(Self) -> Int32
+pub fn AdvertiseSettings::to_repr(Self) -> @debug.Repr
+pub fn AdvertiseSettings::to_string(Self) -> String
+pub fn AdvertiseSettings::to_string_(Self) -> String?
+pub fn AdvertiseSettings::tx_power_level(Self) -> Int32
+pub fn[T : @AndroidOs.IsParcel] AdvertiseSettings::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for AdvertiseSettings
+pub impl Hash for AdvertiseSettings
+pub impl Show for AdvertiseSettings
+pub impl @debug.Debug for AdvertiseSettings
+pub impl IsAdvertiseSettings for AdvertiseSettings
+pub impl @AndroidOs.IsParcelable for AdvertiseSettings
+pub impl @JavaLang.IsObject for AdvertiseSettings
+pub impl @JniRuntime.JavaObject for AdvertiseSettings
+
+pub struct AdvertiseSettings_Builder(@JniRuntime.JObject)
+pub fn AdvertiseSettings_Builder::as_advertise_settings_builder(Self) -> Self
+pub fn AdvertiseSettings_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AdvertiseSettings_Builder::as_object(Self) -> @JavaLang.Object
+pub fn AdvertiseSettings_Builder::build(Self) -> AdvertiseSettings?
+pub fn[T : @JniRuntime.JavaObject] AdvertiseSettings_Builder::cast(T) -> Self?
+pub fn AdvertiseSettings_Builder::equal(Self, Self) -> Bool
+pub fn AdvertiseSettings_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AdvertiseSettings_Builder::hash(Self) -> Int32
+pub fn AdvertiseSettings_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn AdvertiseSettings_Builder::new() -> Self
+pub fn AdvertiseSettings_Builder::not_equal(Self, Self) -> Bool
+pub fn AdvertiseSettings_Builder::output(Self, &Logger) -> Unit
+pub fn AdvertiseSettings_Builder::set_advertise_mode(Self, Int32) -> Self
+pub fn AdvertiseSettings_Builder::set_connectable(Self, Bool) -> Self
+pub fn AdvertiseSettings_Builder::set_discoverable(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn AdvertiseSettings_Builder::set_discoverable_available() -> Bool
+pub fn AdvertiseSettings_Builder::set_timeout(Self, Int32) -> Self
+pub fn AdvertiseSettings_Builder::set_tx_power_level(Self, Int32) -> Self
+pub fn AdvertiseSettings_Builder::static_class_name() -> Bytes?
+pub fn AdvertiseSettings_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn AdvertiseSettings_Builder::to_repr(Self) -> @debug.Repr
+pub fn AdvertiseSettings_Builder::to_string(Self) -> String
+pub impl Eq for AdvertiseSettings_Builder
+pub impl Hash for AdvertiseSettings_Builder
+pub impl Show for AdvertiseSettings_Builder
+pub impl @debug.Debug for AdvertiseSettings_Builder
+pub impl IsAdvertiseSettings_Builder for AdvertiseSettings_Builder
+pub impl @JavaLang.IsObject for AdvertiseSettings_Builder
+pub impl @JniRuntime.JavaObject for AdvertiseSettings_Builder
+
+pub struct AdvertisingSet(@JniRuntime.JObject)
+pub fn AdvertisingSet::as_advertising_set(Self) -> Self
+pub fn AdvertisingSet::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AdvertisingSet::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AdvertisingSet::cast(T) -> Self?
+pub fn AdvertisingSet::enable_advertising(Self, Bool, Int32, Int32) -> Unit
+pub fn AdvertisingSet::equal(Self, Self) -> Bool
+pub fn AdvertisingSet::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AdvertisingSet::hash(Self) -> Int32
+pub fn AdvertisingSet::hash_combine(Self, Hasher) -> Unit
+pub fn AdvertisingSet::not_equal(Self, Self) -> Bool
+pub fn AdvertisingSet::output(Self, &Logger) -> Unit
+pub fn[T : IsAdvertiseData] AdvertisingSet::set_advertising_data(Self, T) -> Unit
+pub fn[T : IsAdvertisingSetParameters] AdvertisingSet::set_advertising_parameters(Self, T) -> Unit
+pub fn[T : IsAdvertiseData] AdvertisingSet::set_periodic_advertising_data(Self, T) -> Unit
+pub fn AdvertisingSet::set_periodic_advertising_enabled(Self, Bool) -> Unit
+pub fn[T : IsPeriodicAdvertisingParameters] AdvertisingSet::set_periodic_advertising_parameters(Self, T) -> Unit
+pub fn[T : IsAdvertiseData] AdvertisingSet::set_scan_response_data(Self, T) -> Unit
+pub fn AdvertisingSet::static_class_name() -> Bytes?
+pub fn AdvertisingSet::tap(Self, (Self) -> Unit) -> Self
+pub fn AdvertisingSet::to_repr(Self) -> @debug.Repr
+pub fn AdvertisingSet::to_string(Self) -> String
+pub impl Eq for AdvertisingSet
+pub impl Hash for AdvertisingSet
+pub impl Show for AdvertisingSet
+pub impl @debug.Debug for AdvertisingSet
+pub impl IsAdvertisingSet for AdvertisingSet
+pub impl @JavaLang.IsObject for AdvertisingSet
+pub impl @JniRuntime.JavaObject for AdvertisingSet
+
+pub struct AdvertisingSetCallback(@JniRuntime.JObject)
+pub fn AdvertisingSetCallback::as_advertising_set_callback(Self) -> Self
+pub fn AdvertisingSetCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AdvertisingSetCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] AdvertisingSetCallback::cast(T) -> Self?
+pub fn AdvertisingSetCallback::equal(Self, Self) -> Bool
+pub fn AdvertisingSetCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AdvertisingSetCallback::hash(Self) -> Int32
+pub fn AdvertisingSetCallback::hash_combine(Self, Hasher) -> Unit
+pub fn AdvertisingSetCallback::new() -> Self
+pub fn AdvertisingSetCallback::not_equal(Self, Self) -> Bool
+pub fn[T : IsAdvertisingSet] AdvertisingSetCallback::on_advertising_data_set(Self, T, Int32) -> Unit
+pub fn[T : IsAdvertisingSet] AdvertisingSetCallback::on_advertising_enabled(Self, T, Bool, Int32) -> Unit
+pub fn[T : IsAdvertisingSet] AdvertisingSetCallback::on_advertising_parameters_updated(Self, T, Int32, Int32) -> Unit
+pub fn[T : IsAdvertisingSet] AdvertisingSetCallback::on_advertising_set_started(Self, T, Int32, Int32) -> Unit
+pub fn[T : IsAdvertisingSet] AdvertisingSetCallback::on_advertising_set_stopped(Self, T) -> Unit
+pub fn[T : IsAdvertisingSet] AdvertisingSetCallback::on_periodic_advertising_data_set(Self, T, Int32) -> Unit
+pub fn[T : IsAdvertisingSet] AdvertisingSetCallback::on_periodic_advertising_enabled(Self, T, Bool, Int32) -> Unit
+pub fn[T : IsAdvertisingSet] AdvertisingSetCallback::on_periodic_advertising_parameters_updated(Self, T, Int32) -> Unit
+pub fn[T : IsAdvertisingSet] AdvertisingSetCallback::on_scan_response_data_set(Self, T, Int32) -> Unit
+pub fn AdvertisingSetCallback::output(Self, &Logger) -> Unit
+pub fn AdvertisingSetCallback::static_class_name() -> Bytes?
+pub fn AdvertisingSetCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn AdvertisingSetCallback::to_repr(Self) -> @debug.Repr
+pub fn AdvertisingSetCallback::to_string(Self) -> String
+pub impl Eq for AdvertisingSetCallback
+pub impl Hash for AdvertisingSetCallback
+pub impl Show for AdvertisingSetCallback
+pub impl @debug.Debug for AdvertisingSetCallback
+pub impl IsAdvertisingSetCallback for AdvertisingSetCallback
+pub impl @JavaLang.IsObject for AdvertisingSetCallback
+pub impl @JniRuntime.JavaObject for AdvertisingSetCallback
+
+pub struct AdvertisingSetParameters(@JniRuntime.JObject)
+pub fn AdvertisingSetParameters::as_advertising_set_parameters(Self) -> Self
+pub fn AdvertisingSetParameters::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AdvertisingSetParameters::as_object(Self) -> @JavaLang.Object
+pub fn AdvertisingSetParameters::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] AdvertisingSetParameters::cast(T) -> Self?
+pub fn AdvertisingSetParameters::describe_contents(Self) -> Int32
+pub fn AdvertisingSetParameters::equal(Self, Self) -> Bool
+pub fn AdvertisingSetParameters::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AdvertisingSetParameters::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn AdvertisingSetParameters::hash(Self) -> Int32
+pub fn AdvertisingSetParameters::hash_combine(Self, Hasher) -> Unit
+pub fn AdvertisingSetParameters::include_tx_power(Self) -> Bool
+pub fn AdvertisingSetParameters::interval(Self) -> Int32
+pub fn AdvertisingSetParameters::is_anonymous(Self) -> Bool
+pub fn AdvertisingSetParameters::is_connectable(Self) -> Bool
+pub fn AdvertisingSetParameters::is_discoverable(Self) -> Bool raise @JniRuntime.JniError
+pub fn AdvertisingSetParameters::is_discoverable_available() -> Bool
+pub fn AdvertisingSetParameters::is_legacy(Self) -> Bool
+pub fn AdvertisingSetParameters::is_scannable(Self) -> Bool
+pub fn AdvertisingSetParameters::not_equal(Self, Self) -> Bool
+pub fn AdvertisingSetParameters::output(Self, &Logger) -> Unit
+pub fn AdvertisingSetParameters::primary_phy(Self) -> Int32
+pub fn AdvertisingSetParameters::secondary_phy(Self) -> Int32
+pub fn AdvertisingSetParameters::static_class_name() -> Bytes?
+pub fn AdvertisingSetParameters::tap(Self, (Self) -> Unit) -> Self
+pub fn AdvertisingSetParameters::to_repr(Self) -> @debug.Repr
+pub fn AdvertisingSetParameters::to_string(Self) -> String
+pub fn AdvertisingSetParameters::to_string_(Self) -> String?
+pub fn AdvertisingSetParameters::tx_power_level(Self) -> Int32
+pub fn[T : @AndroidOs.IsParcel] AdvertisingSetParameters::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for AdvertisingSetParameters
+pub impl Hash for AdvertisingSetParameters
+pub impl Show for AdvertisingSetParameters
+pub impl @debug.Debug for AdvertisingSetParameters
+pub impl IsAdvertisingSetParameters for AdvertisingSetParameters
+pub impl @AndroidOs.IsParcelable for AdvertisingSetParameters
+pub impl @JavaLang.IsObject for AdvertisingSetParameters
+pub impl @JniRuntime.JavaObject for AdvertisingSetParameters
+
+pub struct AdvertisingSetParameters_Builder(@JniRuntime.JObject)
+pub fn AdvertisingSetParameters_Builder::as_advertising_set_parameters_builder(Self) -> Self
+pub fn AdvertisingSetParameters_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AdvertisingSetParameters_Builder::as_object(Self) -> @JavaLang.Object
+pub fn AdvertisingSetParameters_Builder::build(Self) -> AdvertisingSetParameters?
+pub fn[T : @JniRuntime.JavaObject] AdvertisingSetParameters_Builder::cast(T) -> Self?
+pub fn AdvertisingSetParameters_Builder::equal(Self, Self) -> Bool
+pub fn AdvertisingSetParameters_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AdvertisingSetParameters_Builder::hash(Self) -> Int32
+pub fn AdvertisingSetParameters_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn AdvertisingSetParameters_Builder::new() -> Self
+pub fn AdvertisingSetParameters_Builder::not_equal(Self, Self) -> Bool
+pub fn AdvertisingSetParameters_Builder::output(Self, &Logger) -> Unit
+pub fn AdvertisingSetParameters_Builder::set_anonymous(Self, Bool) -> Self
+pub fn AdvertisingSetParameters_Builder::set_connectable(Self, Bool) -> Self
+pub fn AdvertisingSetParameters_Builder::set_discoverable(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn AdvertisingSetParameters_Builder::set_discoverable_available() -> Bool
+pub fn AdvertisingSetParameters_Builder::set_include_tx_power(Self, Bool) -> Self
+pub fn AdvertisingSetParameters_Builder::set_interval(Self, Int32) -> Self
+pub fn AdvertisingSetParameters_Builder::set_legacy_mode(Self, Bool) -> Self
+pub fn AdvertisingSetParameters_Builder::set_primary_phy(Self, Int32) -> Self
+pub fn AdvertisingSetParameters_Builder::set_scannable(Self, Bool) -> Self
+pub fn AdvertisingSetParameters_Builder::set_secondary_phy(Self, Int32) -> Self
+pub fn AdvertisingSetParameters_Builder::set_tx_power_level(Self, Int32) -> Self
+pub fn AdvertisingSetParameters_Builder::static_class_name() -> Bytes?
+pub fn AdvertisingSetParameters_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn AdvertisingSetParameters_Builder::to_repr(Self) -> @debug.Repr
+pub fn AdvertisingSetParameters_Builder::to_string(Self) -> String
+pub impl Eq for AdvertisingSetParameters_Builder
+pub impl Hash for AdvertisingSetParameters_Builder
+pub impl Show for AdvertisingSetParameters_Builder
+pub impl @debug.Debug for AdvertisingSetParameters_Builder
+pub impl IsAdvertisingSetParameters_Builder for AdvertisingSetParameters_Builder
+pub impl @JavaLang.IsObject for AdvertisingSetParameters_Builder
+pub impl @JniRuntime.JavaObject for AdvertisingSetParameters_Builder
+
+pub struct BluetoothLeAdvertiser(@JniRuntime.JObject)
+pub fn BluetoothLeAdvertiser::as_bluetooth_le_advertiser(Self) -> Self
+pub fn BluetoothLeAdvertiser::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothLeAdvertiser::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothLeAdvertiser::cast(T) -> Self?
+pub fn BluetoothLeAdvertiser::equal(Self, Self) -> Bool
+pub fn BluetoothLeAdvertiser::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothLeAdvertiser::hash(Self) -> Int32
+pub fn BluetoothLeAdvertiser::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothLeAdvertiser::not_equal(Self, Self) -> Bool
+pub fn BluetoothLeAdvertiser::output(Self, &Logger) -> Unit
+pub fn[T0 : IsAdvertiseSettings, T1 : IsAdvertiseData, T2 : IsAdvertiseCallback] BluetoothLeAdvertiser::start_advertising(Self, T0, T1, T2) -> Unit
+pub fn[T0 : IsAdvertiseSettings, T1 : IsAdvertiseData, T2 : IsAdvertiseData, T3 : IsAdvertiseCallback] BluetoothLeAdvertiser::start_advertising_advertise_data_advertise_callback(Self, T0, T1, T2, T3) -> Unit
+pub fn[T0 : IsAdvertisingSetParameters, T1 : IsAdvertiseData, T2 : IsAdvertiseData, T3 : IsPeriodicAdvertisingParameters, T4 : IsAdvertiseData, T5 : IsAdvertisingSetCallback] BluetoothLeAdvertiser::start_advertising_set(Self, T0, T1, T2, T3, T4, T5) -> Unit
+pub fn[T0 : IsAdvertisingSetParameters, T1 : IsAdvertiseData, T2 : IsAdvertiseData, T3 : IsPeriodicAdvertisingParameters, T4 : IsAdvertiseData, T5 : IsAdvertisingSetCallback, T6 : @AndroidOs.IsHandler] BluetoothLeAdvertiser::start_advertising_set_handler(Self, T0, T1, T2, T3, T4, T5, T6) -> Unit
+pub fn[T0 : IsAdvertisingSetParameters, T1 : IsAdvertiseData, T2 : IsAdvertiseData, T3 : IsPeriodicAdvertisingParameters, T4 : IsAdvertiseData, T7 : IsAdvertisingSetCallback] BluetoothLeAdvertiser::start_advertising_set_int_int_advertising_set_callback(Self, T0, T1, T2, T3, T4, Int32, Int32, T7) -> Unit
+pub fn[T0 : IsAdvertisingSetParameters, T1 : IsAdvertiseData, T2 : IsAdvertiseData, T3 : IsPeriodicAdvertisingParameters, T4 : IsAdvertiseData, T7 : IsAdvertisingSetCallback, T8 : @AndroidOs.IsHandler] BluetoothLeAdvertiser::start_advertising_set_int_int_advertising_set_callback_handler(Self, T0, T1, T2, T3, T4, Int32, Int32, T7, T8) -> Unit
+pub fn BluetoothLeAdvertiser::static_class_name() -> Bytes?
+pub fn[T : IsAdvertiseCallback] BluetoothLeAdvertiser::stop_advertising(Self, T) -> Unit
+pub fn[T : IsAdvertisingSetCallback] BluetoothLeAdvertiser::stop_advertising_set(Self, T) -> Unit
+pub fn BluetoothLeAdvertiser::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothLeAdvertiser::to_repr(Self) -> @debug.Repr
+pub fn BluetoothLeAdvertiser::to_string(Self) -> String
+pub impl Eq for BluetoothLeAdvertiser
+pub impl Hash for BluetoothLeAdvertiser
+pub impl Show for BluetoothLeAdvertiser
+pub impl @debug.Debug for BluetoothLeAdvertiser
+pub impl IsBluetoothLeAdvertiser for BluetoothLeAdvertiser
+pub impl @JavaLang.IsObject for BluetoothLeAdvertiser
+pub impl @JniRuntime.JavaObject for BluetoothLeAdvertiser
+
+pub struct BluetoothLeScanner(@JniRuntime.JObject)
+pub fn BluetoothLeScanner::as_bluetooth_le_scanner(Self) -> Self
+pub fn BluetoothLeScanner::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BluetoothLeScanner::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BluetoothLeScanner::cast(T) -> Self?
+pub fn BluetoothLeScanner::equal(Self, Self) -> Bool
+pub fn[T : IsScanCallback] BluetoothLeScanner::flush_pending_scan_results(Self, T) -> Unit
+pub fn BluetoothLeScanner::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BluetoothLeScanner::hash(Self) -> Int32
+pub fn BluetoothLeScanner::hash_combine(Self, Hasher) -> Unit
+pub fn BluetoothLeScanner::not_equal(Self, Self) -> Bool
+pub fn BluetoothLeScanner::output(Self, &Logger) -> Unit
+pub fn[T : IsScanCallback] BluetoothLeScanner::start_scan(Self, T) -> Unit
+pub fn[T0 : @JavaUtil.IsList, T1 : IsScanSettings] BluetoothLeScanner::start_scan_list_scan_settings_pending_intent(Self, T0?, T1?, @JniRuntime.JObject) -> Int32
+pub fn[T0 : @JavaUtil.IsList, T1 : IsScanSettings, T2 : IsScanCallback] BluetoothLeScanner::start_scan_list_scan_settings_scan_callback(Self, T0, T1, T2) -> Unit
+pub fn BluetoothLeScanner::static_class_name() -> Bytes?
+pub fn[T : IsScanCallback] BluetoothLeScanner::stop_scan(Self, T) -> Unit
+pub fn BluetoothLeScanner::stop_scan_pending_intent(Self, @JniRuntime.JObject) -> Unit
+pub fn BluetoothLeScanner::tap(Self, (Self) -> Unit) -> Self
+pub fn BluetoothLeScanner::to_repr(Self) -> @debug.Repr
+pub fn BluetoothLeScanner::to_string(Self) -> String
+pub impl Eq for BluetoothLeScanner
+pub impl Hash for BluetoothLeScanner
+pub impl Show for BluetoothLeScanner
+pub impl @debug.Debug for BluetoothLeScanner
+pub impl IsBluetoothLeScanner for BluetoothLeScanner
+pub impl @JavaLang.IsObject for BluetoothLeScanner
+pub impl @JniRuntime.JavaObject for BluetoothLeScanner
+
+pub struct PeriodicAdvertisingParameters(@JniRuntime.JObject)
+pub fn PeriodicAdvertisingParameters::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PeriodicAdvertisingParameters::as_object(Self) -> @JavaLang.Object
+pub fn PeriodicAdvertisingParameters::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn PeriodicAdvertisingParameters::as_periodic_advertising_parameters(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PeriodicAdvertisingParameters::cast(T) -> Self?
+pub fn PeriodicAdvertisingParameters::describe_contents(Self) -> Int32
+pub fn PeriodicAdvertisingParameters::equal(Self, Self) -> Bool
+pub fn PeriodicAdvertisingParameters::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PeriodicAdvertisingParameters::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]?
+pub fn PeriodicAdvertisingParameters::hash(Self) -> Int32
+pub fn PeriodicAdvertisingParameters::hash_combine(Self, Hasher) -> Unit
+pub fn PeriodicAdvertisingParameters::include_tx_power(Self) -> Bool
+pub fn PeriodicAdvertisingParameters::interval(Self) -> Int32
+pub fn PeriodicAdvertisingParameters::not_equal(Self, Self) -> Bool
+pub fn PeriodicAdvertisingParameters::output(Self, &Logger) -> Unit
+pub fn PeriodicAdvertisingParameters::static_class_name() -> Bytes?
+pub fn PeriodicAdvertisingParameters::tap(Self, (Self) -> Unit) -> Self
+pub fn PeriodicAdvertisingParameters::to_repr(Self) -> @debug.Repr
+pub fn PeriodicAdvertisingParameters::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] PeriodicAdvertisingParameters::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for PeriodicAdvertisingParameters
+pub impl Hash for PeriodicAdvertisingParameters
+pub impl Show for PeriodicAdvertisingParameters
+pub impl @debug.Debug for PeriodicAdvertisingParameters
+pub impl IsPeriodicAdvertisingParameters for PeriodicAdvertisingParameters
+pub impl @AndroidOs.IsParcelable for PeriodicAdvertisingParameters
+pub impl @JavaLang.IsObject for PeriodicAdvertisingParameters
+pub impl @JniRuntime.JavaObject for PeriodicAdvertisingParameters
+
+pub struct PeriodicAdvertisingParameters_Builder(@JniRuntime.JObject)
+pub fn PeriodicAdvertisingParameters_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PeriodicAdvertisingParameters_Builder::as_object(Self) -> @JavaLang.Object
+pub fn PeriodicAdvertisingParameters_Builder::as_periodic_advertising_parameters_builder(Self) -> Self
+pub fn PeriodicAdvertisingParameters_Builder::build(Self) -> PeriodicAdvertisingParameters?
+pub fn[T : @JniRuntime.JavaObject] PeriodicAdvertisingParameters_Builder::cast(T) -> Self?
+pub fn PeriodicAdvertisingParameters_Builder::equal(Self, Self) -> Bool
+pub fn PeriodicAdvertisingParameters_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PeriodicAdvertisingParameters_Builder::hash(Self) -> Int32
+pub fn PeriodicAdvertisingParameters_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn PeriodicAdvertisingParameters_Builder::new() -> Self
+pub fn PeriodicAdvertisingParameters_Builder::not_equal(Self, Self) -> Bool
+pub fn PeriodicAdvertisingParameters_Builder::output(Self, &Logger) -> Unit
+pub fn PeriodicAdvertisingParameters_Builder::set_include_tx_power(Self, Bool) -> Self
+pub fn PeriodicAdvertisingParameters_Builder::set_interval(Self, Int32) -> Self
+pub fn PeriodicAdvertisingParameters_Builder::static_class_name() -> Bytes?
+pub fn PeriodicAdvertisingParameters_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn PeriodicAdvertisingParameters_Builder::to_repr(Self) -> @debug.Repr
+pub fn PeriodicAdvertisingParameters_Builder::to_string(Self) -> String
+pub impl Eq for PeriodicAdvertisingParameters_Builder
+pub impl Hash for PeriodicAdvertisingParameters_Builder
+pub impl Show for PeriodicAdvertisingParameters_Builder
+pub impl @debug.Debug for PeriodicAdvertisingParameters_Builder
+pub impl IsPeriodicAdvertisingParameters_Builder for PeriodicAdvertisingParameters_Builder
+pub impl @JavaLang.IsObject for PeriodicAdvertisingParameters_Builder
+pub impl @JniRuntime.JavaObject for PeriodicAdvertisingParameters_Builder
+
+pub struct ScanCallback(@JniRuntime.JObject)
+pub fn ScanCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ScanCallback::as_object(Self) -> @JavaLang.Object
+pub fn ScanCallback::as_scan_callback(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ScanCallback::cast(T) -> Self?
+pub fn ScanCallback::equal(Self, Self) -> Bool
+pub fn ScanCallback::from_impl(&ScanCallbackImpl) -> Self raise @JniRuntime.JniError
+pub fn ScanCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ScanCallback::hash(Self) -> Int32
+pub fn ScanCallback::hash_combine(Self, Hasher) -> Unit
+pub fn ScanCallback::impl_class_name() -> String
+pub fn ScanCallback::new() -> Self
+pub fn ScanCallback::not_equal(Self, Self) -> Bool
+pub fn[T : @JavaUtil.IsList] ScanCallback::on_batch_scan_results(Self, T) -> Unit
+pub fn ScanCallback::on_scan_failed(Self, Int32) -> Unit
+pub fn[T : IsScanResult] ScanCallback::on_scan_result(Self, Int32, T) -> Unit
+pub fn ScanCallback::output(Self, &Logger) -> Unit
+pub fn ScanCallback::register_impl_factory((Self) -> &ScanCallbackImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn ScanCallback::replace_impl_factory((Self) -> &ScanCallbackImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn ScanCallback::static_class_name() -> Bytes?
+pub fn ScanCallback::super_on_batch_scan_results(Self, @JavaUtil.List[@JniRuntime.JObject]?) -> Unit raise @JniRuntime.JniError
+pub fn ScanCallback::super_on_scan_failed(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ScanCallback::super_on_scan_result(Self, Int32, ScanResult?) -> Unit raise @JniRuntime.JniError
+pub fn ScanCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn ScanCallback::to_repr(Self) -> @debug.Repr
+pub fn ScanCallback::to_string(Self) -> String
+pub impl Eq for ScanCallback
+pub impl Hash for ScanCallback
+pub impl Show for ScanCallback
+pub impl @debug.Debug for ScanCallback
+pub impl IsScanCallback for ScanCallback
+pub impl @JavaLang.IsObject for ScanCallback
+pub impl @JniRuntime.JavaObject for ScanCallback
+
+pub struct ScanFilter(@JniRuntime.JObject)
+pub fn ScanFilter::advertising_data(Self) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn ScanFilter::advertising_data_available() -> Bool
+pub fn ScanFilter::advertising_data_mask(Self) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn ScanFilter::advertising_data_mask_available() -> Bool
+pub fn ScanFilter::advertising_data_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ScanFilter::advertising_data_type_available() -> Bool
+pub fn ScanFilter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ScanFilter::as_object(Self) -> @JavaLang.Object
+pub fn ScanFilter::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn ScanFilter::as_scan_filter(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ScanFilter::cast(T) -> Self?
+pub fn ScanFilter::describe_contents(Self) -> Int32
+pub fn ScanFilter::device_address(Self) -> String?
+pub fn ScanFilter::device_name(Self) -> String?
+pub fn ScanFilter::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] ScanFilter::equals(Self, T?) -> Bool
+pub fn ScanFilter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ScanFilter::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn ScanFilter::hash(Self) -> Int32
+pub fn ScanFilter::hash_code(Self) -> Int32
+pub fn ScanFilter::hash_combine(Self, Hasher) -> Unit
+pub fn ScanFilter::manufacturer_data(Self) -> @JniRuntime.JByteArray?
+pub fn ScanFilter::manufacturer_data_mask(Self) -> @JniRuntime.JByteArray?
+pub fn ScanFilter::manufacturer_id(Self) -> Int32
+pub fn[T : IsScanResult] ScanFilter::matches(Self, T) -> Bool
+pub fn ScanFilter::not_equal(Self, Self) -> Bool
+pub fn ScanFilter::output(Self, &Logger) -> Unit
+pub fn ScanFilter::service_data(Self) -> @JniRuntime.JByteArray?
+pub fn ScanFilter::service_data_mask(Self) -> @JniRuntime.JByteArray?
+pub fn ScanFilter::service_data_uuid(Self) -> @AndroidOs.ParcelUuid?
+pub fn ScanFilter::service_solicitation_uuid(Self) -> @AndroidOs.ParcelUuid? raise @JniRuntime.JniError
+pub fn ScanFilter::service_solicitation_uuid_available() -> Bool
+pub fn ScanFilter::service_solicitation_uuid_mask(Self) -> @AndroidOs.ParcelUuid? raise @JniRuntime.JniError
+pub fn ScanFilter::service_solicitation_uuid_mask_available() -> Bool
+pub fn ScanFilter::service_uuid(Self) -> @AndroidOs.ParcelUuid?
+pub fn ScanFilter::service_uuid_mask(Self) -> @AndroidOs.ParcelUuid?
+pub fn ScanFilter::static_class_name() -> Bytes?
+pub fn ScanFilter::tap(Self, (Self) -> Unit) -> Self
+pub fn ScanFilter::to_repr(Self) -> @debug.Repr
+pub fn ScanFilter::to_string(Self) -> String
+pub fn ScanFilter::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] ScanFilter::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for ScanFilter
+pub impl Hash for ScanFilter
+pub impl Show for ScanFilter
+pub impl @debug.Debug for ScanFilter
+pub impl IsScanFilter for ScanFilter
+pub impl @AndroidOs.IsParcelable for ScanFilter
+pub impl @JavaLang.IsObject for ScanFilter
+pub impl @JniRuntime.JavaObject for ScanFilter
+
+pub struct ScanFilter_Builder(@JniRuntime.JObject)
+pub fn ScanFilter_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ScanFilter_Builder::as_object(Self) -> @JavaLang.Object
+pub fn ScanFilter_Builder::as_scan_filter_builder(Self) -> Self
+pub fn ScanFilter_Builder::build(Self) -> ScanFilter?
+pub fn[T : @JniRuntime.JavaObject] ScanFilter_Builder::cast(T) -> Self?
+pub fn ScanFilter_Builder::equal(Self, Self) -> Bool
+pub fn ScanFilter_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ScanFilter_Builder::hash(Self) -> Int32
+pub fn ScanFilter_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn ScanFilter_Builder::new() -> Self
+pub fn ScanFilter_Builder::not_equal(Self, Self) -> Bool
+pub fn ScanFilter_Builder::output(Self, &Logger) -> Unit
+pub fn ScanFilter_Builder::set_advertising_data_type(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn ScanFilter_Builder::set_advertising_data_type_available() -> Bool
+pub fn ScanFilter_Builder::set_advertising_data_type_with_data(Self, Int32, @JniRuntime.JByteArray, @JniRuntime.JByteArray) -> Self raise @JniRuntime.JniError
+pub fn ScanFilter_Builder::set_advertising_data_type_with_data_available() -> Bool
+pub fn ScanFilter_Builder::set_device_address(Self, String) -> Self
+pub fn ScanFilter_Builder::set_device_name(Self, String) -> Self
+pub fn ScanFilter_Builder::set_manufacturer_data(Self, Int32, @JniRuntime.JByteArray) -> Self
+pub fn ScanFilter_Builder::set_manufacturer_data_array_byte(Self, Int32, @JniRuntime.JByteArray, @JniRuntime.JByteArray) -> Self
+pub fn[T : @AndroidOs.IsParcelUuid] ScanFilter_Builder::set_service_data(Self, T, @JniRuntime.JByteArray) -> Self
+pub fn[T : @AndroidOs.IsParcelUuid] ScanFilter_Builder::set_service_data_array_byte(Self, T, @JniRuntime.JByteArray, @JniRuntime.JByteArray) -> Self
+pub fn[T : @AndroidOs.IsParcelUuid] ScanFilter_Builder::set_service_solicitation_uuid(Self, T?) -> Self raise @JniRuntime.JniError
+pub fn ScanFilter_Builder::set_service_solicitation_uuid_available() -> Bool
+pub fn[T0 : @AndroidOs.IsParcelUuid, T1 : @AndroidOs.IsParcelUuid] ScanFilter_Builder::set_service_solicitation_uuid_parcel_uuid(Self, T0?, T1?) -> Self raise @JniRuntime.JniError
+pub fn ScanFilter_Builder::set_service_solicitation_uuid_parcel_uuid_available() -> Bool
+pub fn[T : @AndroidOs.IsParcelUuid] ScanFilter_Builder::set_service_uuid(Self, T) -> Self
+pub fn[T0 : @AndroidOs.IsParcelUuid, T1 : @AndroidOs.IsParcelUuid] ScanFilter_Builder::set_service_uuid_parcel_uuid(Self, T0, T1) -> Self
+pub fn ScanFilter_Builder::static_class_name() -> Bytes?
+pub fn ScanFilter_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn ScanFilter_Builder::to_repr(Self) -> @debug.Repr
+pub fn ScanFilter_Builder::to_string(Self) -> String
+pub impl Eq for ScanFilter_Builder
+pub impl Hash for ScanFilter_Builder
+pub impl Show for ScanFilter_Builder
+pub impl @debug.Debug for ScanFilter_Builder
+pub impl IsScanFilter_Builder for ScanFilter_Builder
+pub impl @JavaLang.IsObject for ScanFilter_Builder
+pub impl @JniRuntime.JavaObject for ScanFilter_Builder
+
+pub struct ScanRecord(@JniRuntime.JObject)
+pub fn ScanRecord::advertise_flags(Self) -> Int32
+pub fn ScanRecord::advertising_data_map(Self) -> @JavaUtil.Map[@JavaLang.Integer, @JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn ScanRecord::advertising_data_map_available() -> Bool
+pub fn ScanRecord::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ScanRecord::as_object(Self) -> @JavaLang.Object
+pub fn ScanRecord::as_scan_record(Self) -> Self
+pub fn ScanRecord::bytes(Self) -> @JniRuntime.JByteArray?
+pub fn[T : @JniRuntime.JavaObject] ScanRecord::cast(T) -> Self?
+pub fn ScanRecord::device_name(Self) -> String?
+pub fn ScanRecord::equal(Self, Self) -> Bool
+pub fn ScanRecord::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ScanRecord::get_manufacturer_specific_data(Self, Int32) -> @JniRuntime.JByteArray?
+pub fn[T : @AndroidOs.IsParcelUuid] ScanRecord::get_service_data(Self, T) -> @JniRuntime.JByteArray?
+pub fn ScanRecord::hash(Self) -> Int32
+pub fn ScanRecord::hash_combine(Self, Hasher) -> Unit
+pub fn ScanRecord::manufacturer_specific_data(Self) -> @AndroidUtil.SparseArray[@JniRuntime.JObject]?
+pub fn ScanRecord::not_equal(Self, Self) -> Bool
+pub fn ScanRecord::output(Self, &Logger) -> Unit
+pub fn ScanRecord::service_data(Self) -> @JavaUtil.Map[@AndroidOs.ParcelUuid, @JniRuntime.JObject]?
+pub fn ScanRecord::service_solicitation_uuids(Self) -> @JavaUtil.List[@AndroidOs.ParcelUuid] raise @JniRuntime.JniError
+pub fn ScanRecord::service_solicitation_uuids_available() -> Bool
+pub fn ScanRecord::service_uuids(Self) -> @JavaUtil.List[@AndroidOs.ParcelUuid]?
+pub fn ScanRecord::static_class_name() -> Bytes?
+pub fn ScanRecord::tap(Self, (Self) -> Unit) -> Self
+pub fn ScanRecord::to_repr(Self) -> @debug.Repr
+pub fn ScanRecord::to_string(Self) -> String
+pub fn ScanRecord::to_string_(Self) -> String?
+pub fn ScanRecord::tx_power_level(Self) -> Int32
+pub impl Eq for ScanRecord
+pub impl Hash for ScanRecord
+pub impl Show for ScanRecord
+pub impl @debug.Debug for ScanRecord
+pub impl IsScanRecord for ScanRecord
+pub impl @JavaLang.IsObject for ScanRecord
+pub impl @JniRuntime.JavaObject for ScanRecord
+
+pub struct ScanResult(@JniRuntime.JObject)
+pub fn ScanResult::advertising_sid(Self) -> Int32
+pub fn ScanResult::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ScanResult::as_object(Self) -> @JavaLang.Object
+pub fn ScanResult::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn ScanResult::as_scan_result(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ScanResult::cast(T) -> Self?
+pub fn ScanResult::data_status(Self) -> Int32
+pub fn ScanResult::describe_contents(Self) -> Int32
+pub fn ScanResult::device(Self) -> @AndroidBluetooth.BluetoothDevice?
+pub fn ScanResult::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] ScanResult::equals(Self, T?) -> Bool
+pub fn ScanResult::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ScanResult::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn ScanResult::hash(Self) -> Int32
+pub fn ScanResult::hash_code(Self) -> Int32
+pub fn ScanResult::hash_combine(Self, Hasher) -> Unit
+pub fn ScanResult::is_connectable(Self) -> Bool
+pub fn ScanResult::is_legacy(Self) -> Bool
+pub fn[T0 : @AndroidBluetooth.IsBluetoothDevice, T1 : IsScanRecord] ScanResult::new(T0, T1, Int32, Int64) -> Self
+pub fn[T0 : @AndroidBluetooth.IsBluetoothDevice, T8 : IsScanRecord] ScanResult::new_int_int_int_int_int_int_int_scan_record_long(T0, Int32, Int32, Int32, Int32, Int32, Int32, Int32, T8, Int64) -> Self
+pub fn ScanResult::not_equal(Self, Self) -> Bool
+pub fn ScanResult::output(Self, &Logger) -> Unit
+pub fn ScanResult::periodic_advertising_interval(Self) -> Int32
+pub fn ScanResult::primary_phy(Self) -> Int32
+pub fn ScanResult::rssi(Self) -> Int32
+pub fn ScanResult::scan_record(Self) -> ScanRecord?
+pub fn ScanResult::secondary_phy(Self) -> Int32
+pub fn ScanResult::static_class_name() -> Bytes?
+pub fn ScanResult::tap(Self, (Self) -> Unit) -> Self
+pub fn ScanResult::timestamp_nanos(Self) -> Int64
+pub fn ScanResult::to_repr(Self) -> @debug.Repr
+pub fn ScanResult::to_string(Self) -> String
+pub fn ScanResult::to_string_(Self) -> String?
+pub fn ScanResult::tx_power(Self) -> Int32
+pub fn[T : @AndroidOs.IsParcel] ScanResult::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for ScanResult
+pub impl Hash for ScanResult
+pub impl Show for ScanResult
+pub impl @debug.Debug for ScanResult
+pub impl IsScanResult for ScanResult
+pub impl @AndroidOs.IsParcelable for ScanResult
+pub impl @JavaLang.IsObject for ScanResult
+pub impl @JniRuntime.JavaObject for ScanResult
+
+pub struct ScanSettings(@JniRuntime.JObject)
+pub fn ScanSettings::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ScanSettings::as_object(Self) -> @JavaLang.Object
+pub fn ScanSettings::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn ScanSettings::as_scan_settings(Self) -> Self
+pub fn ScanSettings::callback_type(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] ScanSettings::cast(T) -> Self?
+pub fn ScanSettings::describe_contents(Self) -> Int32
+pub fn ScanSettings::equal(Self, Self) -> Bool
+pub fn ScanSettings::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ScanSettings::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn ScanSettings::hash(Self) -> Int32
+pub fn ScanSettings::hash_combine(Self, Hasher) -> Unit
+pub fn ScanSettings::legacy(Self) -> Bool
+pub fn ScanSettings::not_equal(Self, Self) -> Bool
+pub fn ScanSettings::output(Self, &Logger) -> Unit
+pub fn ScanSettings::phy(Self) -> Int32
+pub fn ScanSettings::report_delay_millis(Self) -> Int64
+pub fn ScanSettings::scan_mode(Self) -> Int32
+pub fn ScanSettings::scan_result_type(Self) -> Int32
+pub fn ScanSettings::static_class_name() -> Bytes?
+pub fn ScanSettings::tap(Self, (Self) -> Unit) -> Self
+pub fn ScanSettings::to_repr(Self) -> @debug.Repr
+pub fn ScanSettings::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] ScanSettings::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for ScanSettings
+pub impl Hash for ScanSettings
+pub impl Show for ScanSettings
+pub impl @debug.Debug for ScanSettings
+pub impl IsScanSettings for ScanSettings
+pub impl @AndroidOs.IsParcelable for ScanSettings
+pub impl @JavaLang.IsObject for ScanSettings
+pub impl @JniRuntime.JavaObject for ScanSettings
+
+pub struct ScanSettings_Builder(@JniRuntime.JObject)
+pub fn ScanSettings_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ScanSettings_Builder::as_object(Self) -> @JavaLang.Object
+pub fn ScanSettings_Builder::as_scan_settings_builder(Self) -> Self
+pub fn ScanSettings_Builder::build(Self) -> ScanSettings?
+pub fn[T : @JniRuntime.JavaObject] ScanSettings_Builder::cast(T) -> Self?
+pub fn ScanSettings_Builder::equal(Self, Self) -> Bool
+pub fn ScanSettings_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ScanSettings_Builder::hash(Self) -> Int32
+pub fn ScanSettings_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn ScanSettings_Builder::new() -> Self
+pub fn ScanSettings_Builder::not_equal(Self, Self) -> Bool
+pub fn ScanSettings_Builder::output(Self, &Logger) -> Unit
+pub fn ScanSettings_Builder::set_callback_type(Self, Int32) -> Self
+pub fn ScanSettings_Builder::set_legacy(Self, Bool) -> Self
+pub fn ScanSettings_Builder::set_match_mode(Self, Int32) -> Self
+pub fn ScanSettings_Builder::set_num_of_matches(Self, Int32) -> Self
+pub fn ScanSettings_Builder::set_phy(Self, Int32) -> Self
+pub fn ScanSettings_Builder::set_report_delay(Self, Int64) -> Self
+pub fn ScanSettings_Builder::set_scan_mode(Self, Int32) -> Self
+pub fn ScanSettings_Builder::static_class_name() -> Bytes?
+pub fn ScanSettings_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn ScanSettings_Builder::to_repr(Self) -> @debug.Repr
+pub fn ScanSettings_Builder::to_string(Self) -> String
+pub impl Eq for ScanSettings_Builder
+pub impl Hash for ScanSettings_Builder
+pub impl Show for ScanSettings_Builder
+pub impl @debug.Debug for ScanSettings_Builder
+pub impl IsScanSettings_Builder for ScanSettings_Builder
+pub impl @JavaLang.IsObject for ScanSettings_Builder
+pub impl @JniRuntime.JavaObject for ScanSettings_Builder
+
+pub struct TransportBlock(@JniRuntime.JObject)
+pub fn TransportBlock::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TransportBlock::as_object(Self) -> @JavaLang.Object
+pub fn TransportBlock::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn TransportBlock::as_transport_block(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TransportBlock::cast(T) -> Self?
+pub fn TransportBlock::creator_available() -> Bool
+pub fn TransportBlock::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TransportBlock::describe_contents_available() -> Bool
+pub fn TransportBlock::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] TransportBlock::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn TransportBlock::equals_available() -> Bool
+pub fn TransportBlock::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TransportBlock::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn TransportBlock::hash(Self) -> Int32
+pub fn TransportBlock::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TransportBlock::hash_code_available() -> Bool
+pub fn TransportBlock::hash_combine(Self, Hasher) -> Unit
+pub fn TransportBlock::new(Int32, Int32, Int32, @JniRuntime.JByteArray?) -> Self raise @JniRuntime.JniError
+pub fn TransportBlock::new_available() -> Bool
+pub fn TransportBlock::not_equal(Self, Self) -> Bool
+pub fn TransportBlock::org_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TransportBlock::org_id_available() -> Bool
+pub fn TransportBlock::output(Self, &Logger) -> Unit
+pub fn TransportBlock::static_class_name() -> Bytes?
+pub fn TransportBlock::tap(Self, (Self) -> Unit) -> Self
+pub fn TransportBlock::tds_flags(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TransportBlock::tds_flags_available() -> Bool
+pub fn TransportBlock::to_byte_array(Self) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn TransportBlock::to_byte_array_available() -> Bool
+pub fn TransportBlock::to_repr(Self) -> @debug.Repr
+pub fn TransportBlock::to_string(Self) -> String
+pub fn TransportBlock::total_bytes(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TransportBlock::total_bytes_available() -> Bool
+pub fn TransportBlock::transport_data(Self) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn TransportBlock::transport_data_available() -> Bool
+pub fn TransportBlock::transport_data_length(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TransportBlock::transport_data_length_available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] TransportBlock::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn TransportBlock::write_to_parcel_available() -> Bool
+pub impl Eq for TransportBlock
+pub impl Hash for TransportBlock
+pub impl Show for TransportBlock
+pub impl @debug.Debug for TransportBlock
+pub impl IsTransportBlock for TransportBlock
+pub impl @AndroidOs.IsParcelable for TransportBlock
+pub impl @JavaLang.IsObject for TransportBlock
+pub impl @JniRuntime.JavaObject for TransportBlock
+
+pub struct TransportDiscoveryData(@JniRuntime.JObject)
+pub fn TransportDiscoveryData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TransportDiscoveryData::as_object(Self) -> @JavaLang.Object
+pub fn TransportDiscoveryData::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn TransportDiscoveryData::as_transport_discovery_data(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TransportDiscoveryData::cast(T) -> Self?
+pub fn TransportDiscoveryData::creator_available() -> Bool
+pub fn TransportDiscoveryData::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TransportDiscoveryData::describe_contents_available() -> Bool
+pub fn TransportDiscoveryData::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] TransportDiscoveryData::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn TransportDiscoveryData::equals_available() -> Bool
+pub fn TransportDiscoveryData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TransportDiscoveryData::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn TransportDiscoveryData::hash(Self) -> Int32
+pub fn TransportDiscoveryData::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TransportDiscoveryData::hash_code_available() -> Bool
+pub fn TransportDiscoveryData::hash_combine(Self, Hasher) -> Unit
+pub fn TransportDiscoveryData::new(@JniRuntime.JByteArray) -> Self raise @JniRuntime.JniError
+pub fn TransportDiscoveryData::new_available() -> Bool
+pub fn[T : @JavaUtil.IsList] TransportDiscoveryData::new_int_list(Int32, T) -> Self raise @JniRuntime.JniError
+pub fn TransportDiscoveryData::new_int_list_available() -> Bool
+pub fn TransportDiscoveryData::not_equal(Self, Self) -> Bool
+pub fn TransportDiscoveryData::output(Self, &Logger) -> Unit
+pub fn TransportDiscoveryData::static_class_name() -> Bytes?
+pub fn TransportDiscoveryData::tap(Self, (Self) -> Unit) -> Self
+pub fn TransportDiscoveryData::to_byte_array(Self) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn TransportDiscoveryData::to_byte_array_available() -> Bool
+pub fn TransportDiscoveryData::to_repr(Self) -> @debug.Repr
+pub fn TransportDiscoveryData::to_string(Self) -> String
+pub fn TransportDiscoveryData::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn TransportDiscoveryData::to_string__available() -> Bool
+pub fn TransportDiscoveryData::total_bytes(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TransportDiscoveryData::total_bytes_available() -> Bool
+pub fn TransportDiscoveryData::transport_blocks(Self) -> @JavaUtil.List[TransportBlock] raise @JniRuntime.JniError
+pub fn TransportDiscoveryData::transport_blocks_available() -> Bool
+pub fn TransportDiscoveryData::transport_data_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TransportDiscoveryData::transport_data_type_available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] TransportDiscoveryData::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn TransportDiscoveryData::write_to_parcel_available() -> Bool
+pub impl Eq for TransportDiscoveryData
+pub impl Hash for TransportDiscoveryData
+pub impl Show for TransportDiscoveryData
+pub impl @debug.Debug for TransportDiscoveryData
+pub impl IsTransportDiscoveryData for TransportDiscoveryData
+pub impl @AndroidOs.IsParcelable for TransportDiscoveryData
+pub impl @JavaLang.IsObject for TransportDiscoveryData
+pub impl @JniRuntime.JavaObject for TransportDiscoveryData
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAdvertiseCallback {
+  fn as_advertise_callback(Self) -> AdvertiseCallback
+}
+
+pub(open) trait IsAdvertiseData {
+  fn as_advertise_data(Self) -> AdvertiseData
+}
+
+pub(open) trait IsAdvertiseData_Builder {
+  fn as_advertise_data_builder(Self) -> AdvertiseData_Builder
+}
+
+pub(open) trait IsAdvertiseSettings {
+  fn as_advertise_settings(Self) -> AdvertiseSettings
+}
+
+pub(open) trait IsAdvertiseSettings_Builder {
+  fn as_advertise_settings_builder(Self) -> AdvertiseSettings_Builder
+}
+
+pub(open) trait IsAdvertisingSet {
+  fn as_advertising_set(Self) -> AdvertisingSet
+}
+
+pub(open) trait IsAdvertisingSetCallback {
+  fn as_advertising_set_callback(Self) -> AdvertisingSetCallback
+}
+
+pub(open) trait IsAdvertisingSetParameters {
+  fn as_advertising_set_parameters(Self) -> AdvertisingSetParameters
+}
+
+pub(open) trait IsAdvertisingSetParameters_Builder {
+  fn as_advertising_set_parameters_builder(Self) -> AdvertisingSetParameters_Builder
+}
+
+pub(open) trait IsBluetoothLeAdvertiser {
+  fn as_bluetooth_le_advertiser(Self) -> BluetoothLeAdvertiser
+}
+
+pub(open) trait IsBluetoothLeScanner {
+  fn as_bluetooth_le_scanner(Self) -> BluetoothLeScanner
+}
+
+pub(open) trait IsPeriodicAdvertisingParameters {
+  fn as_periodic_advertising_parameters(Self) -> PeriodicAdvertisingParameters
+}
+
+pub(open) trait IsPeriodicAdvertisingParameters_Builder {
+  fn as_periodic_advertising_parameters_builder(Self) -> PeriodicAdvertisingParameters_Builder
+}
+
+pub(open) trait IsScanCallback {
+  fn as_scan_callback(Self) -> ScanCallback
+}
+
+pub(open) trait IsScanFilter {
+  fn as_scan_filter(Self) -> ScanFilter
+}
+
+pub(open) trait IsScanFilter_Builder {
+  fn as_scan_filter_builder(Self) -> ScanFilter_Builder
+}
+
+pub(open) trait IsScanRecord {
+  fn as_scan_record(Self) -> ScanRecord
+}
+
+pub(open) trait IsScanResult {
+  fn as_scan_result(Self) -> ScanResult
+}
+
+pub(open) trait IsScanSettings {
+  fn as_scan_settings(Self) -> ScanSettings
+}
+
+pub(open) trait IsScanSettings_Builder {
+  fn as_scan_settings_builder(Self) -> ScanSettings_Builder
+}
+
+pub(open) trait IsTransportBlock {
+  fn as_transport_block(Self) -> TransportBlock
+}
+
+pub(open) trait IsTransportDiscoveryData {
+  fn as_transport_discovery_data(Self) -> TransportDiscoveryData
+}
+
+pub(open) trait ScanCallbackImpl {
+  fn on_scan_result(Self, ScanCallback, Int32, ScanResult?) -> Unit raise = _
+  fn on_batch_scan_results(Self, ScanCallback, @JavaUtil.List[@JniRuntime.JObject]?) -> Unit raise = _
+  fn on_scan_failed(Self, ScanCallback, Int32) -> Unit raise = _
+}

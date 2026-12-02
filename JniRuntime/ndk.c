@@ -1,17 +1,31 @@
+#include <stdatomic.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "moonbit.h"
 
+typedef void (*jni_vsync_fn)(void *box, int64_t frame_time_ns);
+typedef int32_t (*jni_looper_fd_fn)(void *box, int32_t fd, int32_t events);
+
 #ifdef __ANDROID__
 
+#include <dlfcn.h>
 #include <limits.h>
+#include <pthread.h>
+#include <time.h>
 #include <unistd.h>
 #include <android/asset_manager.h>
 #include <android/asset_manager_jni.h>
+#include <android/bitmap.h>
+#include <android/choreographer.h>
+#include <android/hardware_buffer.h>
+#include <android/hardware_buffer_jni.h>
+#include <android/looper.h>
 #include <android/native_window.h>
 #include <android/native_window_jni.h>
+#include <android/sensor.h>
+#include <android/sharedmem.h>
 
 #include "runtime.h"
 
@@ -245,7 +259,1222 @@ void jni_ndk_native_window_release(uint64_t window_ptr) {
   }
 }
 
+/* --------------------------------------------------------------------------
+ * 1. AChoreographer VSync (API 24+ with dlsym upgrade to postFrameCallback64)
+ * -------------------------------------------------------------------------- */
+
+typedef void (*jni_choreo_post64_fn)(AChoreographer *,
+                                     AChoreographer_frameCallback64, void *);
+
+static jni_choreo_post64_fn g_choreo_post64 = NULL;
+static pthread_once_t g_choreo_once = PTHREAD_ONCE_INIT;
+
+static void init_choreo_api(void) {
+  void *sym = dlsym(RTLD_DEFAULT, "AChoreographer_postFrameCallback64");
+  if (sym != NULL) {
+    memcpy(&g_choreo_post64, &sym, sizeof(g_choreo_post64));
+  }
+}
+
+typedef struct {
+  jni_vsync_fn invoke;
+  void *box;
+} jni_vsync_ctx_t;
+
+static void dispatch_vsync_ctx(jni_vsync_ctx_t *ctx, int64_t frame_time_ns) {
+  jni_vsync_fn invoke;
+  void *box;
+  if (ctx == NULL) {
+    return;
+  }
+  invoke = ctx->invoke;
+  box = ctx->box;
+  free(ctx);
+  {
+    JNI_GIL_HOLD_SCOPE;
+    if (invoke != NULL && box != NULL) {
+      invoke(box, frame_time_ns);
+    }
+    if (box != NULL) {
+      moonbit_decref(box);
+    }
+  }
+  jni_gil_source_dec();
+}
+
+static void vsync_cb64(int64_t frame_time_ns, void *data) {
+  dispatch_vsync_ctx((jni_vsync_ctx_t *)data, frame_time_ns);
+}
+
+static void vsync_cb32(long frame_time_ns, void *data) {
+  int64_t ts;
+  if (sizeof(long) >= 8) {
+    ts = (int64_t)frame_time_ns;
+  } else {
+    struct timespec now_ts;
+    int64_t now_ns;
+    uint32_t low;
+    int64_t reconstructed;
+    clock_gettime(CLOCK_MONOTONIC, &now_ts);
+    now_ns = (int64_t)now_ts.tv_sec * 1000000000LL + (int64_t)now_ts.tv_nsec;
+    low = (uint32_t)(unsigned long)frame_time_ns;
+    reconstructed = (now_ns & ~(int64_t)0xFFFFFFFFLL) | (int64_t)low;
+    if (reconstructed - now_ns > 0x80000000LL) {
+      reconstructed -= 0x100000000LL;
+    } else if (now_ns - reconstructed > 0x80000000LL) {
+      reconstructed += 0x100000000LL;
+    }
+    ts = reconstructed;
+  }
+  dispatch_vsync_ctx((jni_vsync_ctx_t *)data, ts);
+}
+
+int32_t jni_ndk_post_vsync(jni_vsync_fn invoke, void *box) {
+  AChoreographer *ch;
+  jni_vsync_ctx_t *ctx;
+  if (invoke == NULL || box == NULL) {
+    return -1;
+  }
+  pthread_once(&g_choreo_once, init_choreo_api);
+  ch = AChoreographer_getInstance();
+  if (ch == NULL) {
+    return -1;
+  }
+  ctx = (jni_vsync_ctx_t *)calloc(1, sizeof(jni_vsync_ctx_t));
+  if (ctx == NULL) {
+    return -1;
+  }
+  moonbit_incref(box);
+  ctx->invoke = invoke;
+  ctx->box = box;
+  jni_gil_source_inc();
+  if (g_choreo_post64 != NULL) {
+    g_choreo_post64(ch, vsync_cb64, ctx);
+  } else {
+    AChoreographer_postFrameCallback(ch, vsync_cb32, ctx);
+  }
+  return 0;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. AndroidBitmap (dlopen libjnigraphics.so) & ANativeWindow CPU presenter
+ * -------------------------------------------------------------------------- */
+
+typedef struct {
+  int ready;
+  void *lib;
+  int (*getInfo)(JNIEnv *, jobject, AndroidBitmapInfo *);
+  int (*lockPixels)(JNIEnv *, jobject, void **);
+  int (*unlockPixels)(JNIEnv *, jobject);
+} jni_jnigraphics_api_t;
+
+static jni_jnigraphics_api_t g_jnigraphics;
+static pthread_once_t g_jnigraphics_once = PTHREAD_ONCE_INIT;
+
+static int load_ndk_sym(void *lib, const char *name, void *slot, size_t sz) {
+  void *sym = dlsym(lib, name);
+  if (sym == NULL) {
+    return 0;
+  }
+  memcpy(slot, &sym, sz);
+  return 1;
+}
+
+static void init_jnigraphics_api(void) {
+  void *lib = dlopen("libjnigraphics.so", RTLD_NOW | RTLD_LOCAL);
+  if (lib == NULL) {
+    return;
+  }
+  if (!load_ndk_sym(lib, "AndroidBitmap_getInfo", &g_jnigraphics.getInfo,
+                    sizeof(g_jnigraphics.getInfo)) ||
+      !load_ndk_sym(lib, "AndroidBitmap_lockPixels", &g_jnigraphics.lockPixels,
+                    sizeof(g_jnigraphics.lockPixels)) ||
+      !load_ndk_sym(lib, "AndroidBitmap_unlockPixels",
+                    &g_jnigraphics.unlockPixels,
+                    sizeof(g_jnigraphics.unlockPixels))) {
+    dlclose(lib);
+    memset(&g_jnigraphics, 0, sizeof(g_jnigraphics));
+    return;
+  }
+  g_jnigraphics.lib = lib;
+  g_jnigraphics.ready = 1;
+}
+
+static const jni_jnigraphics_api_t *ensure_jnigraphics(void) {
+  pthread_once(&g_jnigraphics_once, init_jnigraphics_api);
+  return g_jnigraphics.ready ? &g_jnigraphics : NULL;
+}
+
+static void write_bitmap_info_out(const AndroidBitmapInfo *info,
+                                  int32_t *out_info) {
+  out_info[0] = (int32_t)info->width;
+  out_info[1] = (int32_t)info->height;
+  out_info[2] = (int32_t)info->stride;
+  out_info[3] = (int32_t)info->format;
+  out_info[4] = (int32_t)info->flags;
+}
+
+int32_t jni_ndk_bitmap_info(void *bitmap, int32_t *out_info) {
+  const jni_jnigraphics_api_t *api = ensure_jnigraphics();
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jobject bmp;
+  AndroidBitmapInfo info;
+  int rc;
+  if (api == NULL) {
+    return -3;
+  }
+  if (env == NULL || bitmap == NULL || out_info == NULL) {
+    return -1;
+  }
+  bmp = peer(bitmap);
+  if (bmp == NULL) {
+    return -1;
+  }
+  memset(&info, 0, sizeof(info));
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    rc = api->getInfo(env, bmp, &info);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    jni_capture_exception(env);
+    return -2;
+  }
+  if (rc != ANDROID_BITMAP_RESULT_SUCCESS) {
+    return -1;
+  }
+  write_bitmap_info_out(&info, out_info);
+  return 0;
+}
+
+int32_t jni_ndk_bitmap_read_pixels(void *bitmap, uint8_t *dst,
+                                   int32_t dst_offset, int32_t *out_info) {
+  const jni_jnigraphics_api_t *api = ensure_jnigraphics();
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jobject bmp;
+  AndroidBitmapInfo info;
+  void *pixels = NULL;
+  int rc;
+  int32_t dst_len;
+  int64_t total_bytes;
+  if (api == NULL) {
+    return -3;
+  }
+  if (env == NULL || bitmap == NULL || dst == NULL || out_info == NULL ||
+      dst_offset < 0) {
+    return -1;
+  }
+  dst_len = (int32_t)Moonbit_array_length(dst);
+  if (dst_offset > dst_len) {
+    return -1;
+  }
+  bmp = peer(bitmap);
+  if (bmp == NULL) {
+    return -1;
+  }
+  memset(&info, 0, sizeof(info));
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    rc = api->getInfo(env, bmp, &info);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    jni_capture_exception(env);
+    return -2;
+  }
+  if (rc != ANDROID_BITMAP_RESULT_SUCCESS) {
+    return -1;
+  }
+  total_bytes = (int64_t)info.stride * (int64_t)info.height;
+  if (total_bytes < 0 || total_bytes > (int64_t)(dst_len - dst_offset)) {
+    return -1;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    rc = api->lockPixels(env, bmp, &pixels);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    jni_capture_exception(env);
+    return -2;
+  }
+  if (rc != ANDROID_BITMAP_RESULT_SUCCESS ||
+      (total_bytes > 0 && pixels == NULL)) {
+    return -1;
+  }
+  if (total_bytes > 0) {
+    memcpy(dst + dst_offset, pixels, (size_t)total_bytes);
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    (void)api->unlockPixels(env, bmp);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    jni_capture_exception(env);
+    return -2;
+  }
+  write_bitmap_info_out(&info, out_info);
+  return 0;
+}
+
+int32_t jni_ndk_bitmap_write_pixels(void *bitmap, moonbit_bytes_t src,
+                                    int32_t src_offset, int32_t src_len,
+                                    int32_t *out_info) {
+  const jni_jnigraphics_api_t *api = ensure_jnigraphics();
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jobject bmp;
+  AndroidBitmapInfo info;
+  void *pixels = NULL;
+  int rc;
+  int32_t backing_len;
+  int64_t total_bytes;
+  if (api == NULL) {
+    return -3;
+  }
+  if (env == NULL || bitmap == NULL || src == NULL || out_info == NULL ||
+      src_offset < 0 || src_len < 0) {
+    return -1;
+  }
+  backing_len = (int32_t)Moonbit_array_length(src);
+  if (src_offset > backing_len || src_len > backing_len - src_offset) {
+    return -1;
+  }
+  bmp = peer(bitmap);
+  if (bmp == NULL) {
+    return -1;
+  }
+  memset(&info, 0, sizeof(info));
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    rc = api->getInfo(env, bmp, &info);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    jni_capture_exception(env);
+    return -2;
+  }
+  if (rc != ANDROID_BITMAP_RESULT_SUCCESS) {
+    return -1;
+  }
+  total_bytes = (int64_t)info.stride * (int64_t)info.height;
+  if (total_bytes < 0 || total_bytes > (int64_t)src_len) {
+    return -1;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    rc = api->lockPixels(env, bmp, &pixels);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    jni_capture_exception(env);
+    return -2;
+  }
+  if (rc != ANDROID_BITMAP_RESULT_SUCCESS ||
+      (total_bytes > 0 && pixels == NULL)) {
+    return -1;
+  }
+  if (total_bytes > 0) {
+    memcpy(pixels, src + src_offset, (size_t)total_bytes);
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    (void)api->unlockPixels(env, bmp);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    jni_capture_exception(env);
+    return -2;
+  }
+  write_bitmap_info_out(&info, out_info);
+  return 0;
+}
+
+int32_t jni_ndk_bitmap_blit_direct(void *bitmap, void *dst_buf,
+                                   int32_t *out_info) {
+  const jni_jnigraphics_api_t *api = ensure_jnigraphics();
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jobject bmp;
+  jobject buf_obj;
+  void *dst_ptr = NULL;
+  jlong dst_cap = -1;
+  AndroidBitmapInfo info;
+  void *pixels = NULL;
+  int rc;
+  int64_t total_bytes;
+  if (api == NULL) {
+    return -3;
+  }
+  if (env == NULL || bitmap == NULL || dst_buf == NULL || out_info == NULL) {
+    return -1;
+  }
+  bmp = peer(bitmap);
+  buf_obj = peer(dst_buf);
+  if (bmp == NULL || buf_obj == NULL) {
+    return -1;
+  }
+  dst_ptr = (*env)->GetDirectBufferAddress(env, buf_obj);
+  dst_cap = (*env)->GetDirectBufferCapacity(env, buf_obj);
+  if ((*env)->ExceptionCheck(env)) {
+    jni_capture_exception(env);
+    return -2;
+  }
+  if (dst_ptr == NULL || dst_cap < 0) {
+    return -1;
+  }
+  memset(&info, 0, sizeof(info));
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    rc = api->getInfo(env, bmp, &info);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    jni_capture_exception(env);
+    return -2;
+  }
+  if (rc != ANDROID_BITMAP_RESULT_SUCCESS) {
+    return -1;
+  }
+  total_bytes = (int64_t)info.stride * (int64_t)info.height;
+  if (total_bytes < 0 || total_bytes > (int64_t)dst_cap) {
+    return -1;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    rc = api->lockPixels(env, bmp, &pixels);
+    if (rc == ANDROID_BITMAP_RESULT_SUCCESS) {
+      if (total_bytes > 0 && pixels != NULL) {
+        memcpy(dst_ptr, pixels, (size_t)total_bytes);
+      }
+      (void)api->unlockPixels(env, bmp);
+    }
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    jni_capture_exception(env);
+    return -2;
+  }
+  if (rc != ANDROID_BITMAP_RESULT_SUCCESS ||
+      (total_bytes > 0 && pixels == NULL)) {
+    return -1;
+  }
+  write_bitmap_info_out(&info, out_info);
+  return 0;
+}
+
+int32_t jni_ndk_native_window_present_rgba(uint64_t window_ptr,
+                                           moonbit_bytes_t src,
+                                           int32_t src_offset, int32_t src_len,
+                                           int32_t width, int32_t height,
+                                           int32_t src_stride_bytes) {
+  ANativeWindow *win = (ANativeWindow *)(uintptr_t)window_ptr;
+  ANativeWindow_Buffer buf;
+  int32_t backing_len;
+  int64_t row_bytes;
+  int64_t needed;
+  int32_t rc;
+  int32_t copy_w;
+  int32_t copy_h;
+  int32_t y;
+  uint8_t *dst_base;
+  const uint8_t *src_base;
+  if (win == NULL || src == NULL || src_offset < 0 || src_len < 0 ||
+      width <= 0 || height <= 0) {
+    return -1;
+  }
+  backing_len = (int32_t)Moonbit_array_length(src);
+  if (src_offset > backing_len || src_len > backing_len - src_offset) {
+    return -1;
+  }
+  row_bytes = (int64_t)width * 4LL;
+  if ((int64_t)src_stride_bytes < row_bytes) {
+    return -1;
+  }
+  needed = (int64_t)(height - 1) * (int64_t)src_stride_bytes + row_bytes;
+  if (needed > (int64_t)src_len) {
+    return -1;
+  }
+  memset(&buf, 0, sizeof(buf));
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    if (ANativeWindow_getWidth(win) != width ||
+        ANativeWindow_getHeight(win) != height ||
+        ANativeWindow_getFormat(win) != AHARDWAREBUFFER_FORMAT_R8G8B8A8_UNORM) {
+      (void)ANativeWindow_setBuffersGeometry(
+          win, width, height, AHARDWAREBUFFER_FORMAT_R8G8B8A8_UNORM);
+    }
+    rc = ANativeWindow_lock(win, &buf, NULL);
+  }
+  if (rc != 0 || buf.bits == NULL) {
+    return -1;
+  }
+  if (buf.format != AHARDWAREBUFFER_FORMAT_R8G8B8A8_UNORM &&
+      buf.format != AHARDWAREBUFFER_FORMAT_R8G8B8X8_UNORM) {
+    JNI_GIL_RELEASE_SCOPE;
+    (void)ANativeWindow_unlockAndPost(win);
+    return -1;
+  }
+  copy_w = width < buf.width ? width : buf.width;
+  copy_h = height < buf.height ? height : buf.height;
+  dst_base = (uint8_t *)buf.bits;
+  src_base = (const uint8_t *)(src + src_offset);
+  if (copy_w > 0 && copy_h > 0 && buf.stride >= copy_w) {
+    size_t copy_row_bytes = (size_t)copy_w * 4U;
+    size_t dst_row_stride = (size_t)buf.stride * 4U;
+    size_t src_row_stride = (size_t)src_stride_bytes;
+    for (y = 0; y < copy_h; y++) {
+      memcpy(dst_base + (size_t)y * dst_row_stride,
+             src_base + (size_t)y * src_row_stride, copy_row_bytes);
+    }
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    rc = ANativeWindow_unlockAndPost(win);
+  }
+  return rc == 0 ? 0 : -1;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. AHardwareBuffer (API 26+)
+ * -------------------------------------------------------------------------- */
+
+typedef struct {
+  AHardwareBuffer *hb;
+} jni_hwbuf_t;
+
+static void hwbuf_finalize(void *p) {
+  jni_hwbuf_t *o = (jni_hwbuf_t *)p;
+  if (o != NULL && o->hb != NULL) {
+    AHardwareBuffer *hb = o->hb;
+    o->hb = NULL;
+    AHardwareBuffer_release(hb);
+  }
+}
+
+static void *make_hwbuf_handle(AHardwareBuffer *hb) {
+  jni_hwbuf_t *o = (jni_hwbuf_t *)moonbit_make_external_object(
+      hwbuf_finalize, sizeof(jni_hwbuf_t));
+  o->hb = hb;
+  return o;
+}
+
+static int32_t hwbuf_bytes_per_pixel(uint32_t format) {
+  switch (format) {
+  case AHARDWAREBUFFER_FORMAT_R8G8B8A8_UNORM:
+  case AHARDWAREBUFFER_FORMAT_R8G8B8X8_UNORM:
+  case AHARDWAREBUFFER_FORMAT_R10G10B10A2_UNORM:
+  case AHARDWAREBUFFER_FORMAT_D24_UNORM:
+  case AHARDWAREBUFFER_FORMAT_D24_UNORM_S8_UINT:
+  case AHARDWAREBUFFER_FORMAT_D32_FLOAT:
+  case AHARDWAREBUFFER_FORMAT_R16G16_UINT:
+    return 4;
+  case AHARDWAREBUFFER_FORMAT_R8G8B8_UNORM:
+    return 3;
+  case AHARDWAREBUFFER_FORMAT_R5G6B5_UNORM:
+  case AHARDWAREBUFFER_FORMAT_D16_UNORM:
+  case AHARDWAREBUFFER_FORMAT_R16_UINT:
+    return 2;
+  case AHARDWAREBUFFER_FORMAT_R16G16B16A16_FLOAT:
+  case AHARDWAREBUFFER_FORMAT_R10G10B10A10_UNORM:
+    return 8;
+  case AHARDWAREBUFFER_FORMAT_S8_UINT:
+  case AHARDWAREBUFFER_FORMAT_R8_UNORM:
+    return 1;
+  default:
+    return 0;
+  }
+}
+
+static int hwbuf_compute_layout(const AHardwareBuffer_Desc *desc,
+                                uint64_t *out_row_bytes,
+                                uint64_t *out_stride_bytes,
+                                uint64_t *out_rows) {
+  if (desc->layers != 1U || desc->width == 0U || desc->height == 0U) {
+    return 0;
+  }
+  if (desc->format == AHARDWAREBUFFER_FORMAT_BLOB) {
+    if (desc->height != 1U) {
+      return 0;
+    }
+    *out_row_bytes = (uint64_t)desc->width;
+    *out_stride_bytes =
+        (uint64_t)(desc->stride >= desc->width ? desc->stride : desc->width);
+    *out_rows = 1ULL;
+    return 1;
+  }
+  {
+    int32_t bpp = hwbuf_bytes_per_pixel(desc->format);
+    uint64_t stride_px =
+        desc->stride >= desc->width ? (uint64_t)desc->stride : (uint64_t)desc->width;
+    if (bpp <= 0) {
+      return 0;
+    }
+    *out_row_bytes = (uint64_t)desc->width * (uint64_t)bpp;
+    *out_stride_bytes = stride_px * (uint64_t)bpp;
+    *out_rows = (uint64_t)desc->height;
+    return 1;
+  }
+}
+
+void *jni_ndk_hwbuf_alloc(int32_t width, int32_t height, int32_t layers,
+                          int32_t format, uint64_t usage) {
+  AHardwareBuffer_Desc desc;
+  AHardwareBuffer *hb = NULL;
+  int rc;
+  if (width <= 0 || height <= 0 || layers <= 0 || format <= 0) {
+    return make_hwbuf_handle(NULL);
+  }
+  memset(&desc, 0, sizeof(desc));
+  desc.width = (uint32_t)width;
+  desc.height = (uint32_t)height;
+  desc.layers = (uint32_t)layers;
+  desc.format = (uint32_t)format;
+  desc.usage = usage;
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    rc = AHardwareBuffer_allocate(&desc, &hb);
+  }
+  if (rc != 0 || hb == NULL) {
+    return make_hwbuf_handle(NULL);
+  }
+  return make_hwbuf_handle(hb);
+}
+
+void *jni_ndk_hwbuf_from_java(void *hb_obj) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jobject obj;
+  AHardwareBuffer *hb = NULL;
+  if (env == NULL || hb_obj == NULL) {
+    return make_hwbuf_handle(NULL);
+  }
+  obj = peer(hb_obj);
+  if (obj == NULL) {
+    return make_hwbuf_handle(NULL);
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    hb = AHardwareBuffer_fromHardwareBuffer(env, obj);
+    if (hb != NULL) {
+      AHardwareBuffer_acquire(hb);
+    }
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    jni_capture_exception(env);
+    if (hb != NULL) {
+      AHardwareBuffer_release(hb);
+      hb = NULL;
+    }
+  }
+  return make_hwbuf_handle(hb);
+}
+
+void *jni_ndk_hwbuf_to_java(void *handle) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jni_hwbuf_t *o = (jni_hwbuf_t *)handle;
+  AHardwareBuffer *hb;
+  jobject local = NULL;
+  if (env == NULL || o == NULL || o->hb == NULL) {
+    return NULL;
+  }
+  hb = o->hb;
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    local = AHardwareBuffer_toHardwareBuffer(env, hb);
+  }
+  if ((*env)->ExceptionCheck(env)) {
+    jni_capture_exception(env);
+    if (local != NULL) {
+      (*env)->DeleteLocalRef(env, local);
+    }
+    return NULL;
+  }
+  if (local == NULL) {
+    return NULL;
+  }
+  return jni_promote(env, local);
+}
+
+int32_t jni_ndk_hwbuf_describe(void *handle, int32_t *out_i32,
+                               uint64_t *out_u64) {
+  jni_hwbuf_t *o = (jni_hwbuf_t *)handle;
+  AHardwareBuffer_Desc desc;
+  if (o == NULL || o->hb == NULL || out_i32 == NULL || out_u64 == NULL) {
+    return -1;
+  }
+  memset(&desc, 0, sizeof(desc));
+  AHardwareBuffer_describe(o->hb, &desc);
+  out_i32[0] = (int32_t)desc.width;
+  out_i32[1] = (int32_t)desc.height;
+  out_i32[2] = (int32_t)desc.layers;
+  out_i32[3] = (int32_t)desc.format;
+  out_i32[4] = (int32_t)desc.stride;
+  out_u64[0] = desc.usage;
+  return 0;
+}
+
+uint64_t jni_ndk_hwbuf_raw_ptr(void *handle) {
+  jni_hwbuf_t *o = (jni_hwbuf_t *)handle;
+  if (o == NULL || o->hb == NULL) {
+    return 0ULL;
+  }
+  return (uint64_t)(uintptr_t)o->hb;
+}
+
+int32_t jni_ndk_hwbuf_read_bytes(void *handle, uint8_t *dst,
+                                 int32_t dst_offset) {
+  jni_hwbuf_t *o = (jni_hwbuf_t *)handle;
+  AHardwareBuffer *hb;
+  AHardwareBuffer_Desc desc;
+  uint64_t row_bytes = 0;
+  uint64_t stride_bytes = 0;
+  uint64_t rows = 0;
+  uint64_t total_bytes;
+  uint64_t avail;
+  uint64_t to_copy;
+  uint64_t lock_usage;
+  void *vaddr = NULL;
+  int rc;
+  int32_t dst_len;
+  uint64_t copied = 0;
+  uint64_t r;
+  if (o == NULL || o->hb == NULL || dst == NULL || dst_offset < 0) {
+    return -1;
+  }
+  dst_len = (int32_t)Moonbit_array_length(dst);
+  if (dst_offset > dst_len) {
+    return -1;
+  }
+  hb = o->hb;
+  memset(&desc, 0, sizeof(desc));
+  AHardwareBuffer_describe(hb, &desc);
+  if (!hwbuf_compute_layout(&desc, &row_bytes, &stride_bytes, &rows)) {
+    return -1;
+  }
+  total_bytes = row_bytes * rows;
+  avail = (uint64_t)(dst_len - dst_offset);
+  to_copy = avail < total_bytes ? avail : total_bytes;
+  if (to_copy > (uint64_t)INT32_MAX) {
+    to_copy = (uint64_t)INT32_MAX;
+  }
+  if (to_copy == 0ULL) {
+    return 0;
+  }
+  lock_usage = desc.usage & AHARDWAREBUFFER_USAGE_CPU_READ_MASK;
+  if (lock_usage == 0ULL) {
+    lock_usage = AHARDWAREBUFFER_USAGE_CPU_READ_RARELY;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    rc = AHardwareBuffer_lock(hb, lock_usage, -1, NULL, &vaddr);
+  }
+  if (rc != 0 || vaddr == NULL) {
+    return -1;
+  }
+  for (r = 0; r < rows && copied < to_copy; r++) {
+    uint64_t rem = to_copy - copied;
+    uint64_t chunk = rem < row_bytes ? rem : row_bytes;
+    memcpy(dst + dst_offset + copied,
+           (const uint8_t *)vaddr + r * stride_bytes, (size_t)chunk);
+    copied += chunk;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    (void)AHardwareBuffer_unlock(hb, NULL);
+  }
+  return (int32_t)copied;
+}
+
+int32_t jni_ndk_hwbuf_write_bytes(void *handle, moonbit_bytes_t src,
+                                  int32_t src_offset, int32_t src_len) {
+  jni_hwbuf_t *o = (jni_hwbuf_t *)handle;
+  AHardwareBuffer *hb;
+  AHardwareBuffer_Desc desc;
+  uint64_t row_bytes = 0;
+  uint64_t stride_bytes = 0;
+  uint64_t rows = 0;
+  uint64_t total_bytes;
+  uint64_t to_copy;
+  uint64_t lock_usage;
+  void *vaddr = NULL;
+  int rc;
+  int32_t backing_len;
+  uint64_t copied = 0;
+  uint64_t r;
+  if (o == NULL || o->hb == NULL || src == NULL || src_offset < 0 ||
+      src_len < 0) {
+    return -1;
+  }
+  backing_len = (int32_t)Moonbit_array_length(src);
+  if (src_offset > backing_len || src_len > backing_len - src_offset) {
+    return -1;
+  }
+  hb = o->hb;
+  memset(&desc, 0, sizeof(desc));
+  AHardwareBuffer_describe(hb, &desc);
+  if (!hwbuf_compute_layout(&desc, &row_bytes, &stride_bytes, &rows)) {
+    return -1;
+  }
+  total_bytes = row_bytes * rows;
+  to_copy = (uint64_t)src_len < total_bytes ? (uint64_t)src_len : total_bytes;
+  if (to_copy > (uint64_t)INT32_MAX) {
+    to_copy = (uint64_t)INT32_MAX;
+  }
+  if (to_copy == 0ULL) {
+    return 0;
+  }
+  lock_usage = desc.usage & AHARDWAREBUFFER_USAGE_CPU_WRITE_MASK;
+  if (lock_usage == 0ULL) {
+    lock_usage = AHARDWAREBUFFER_USAGE_CPU_WRITE_RARELY;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    rc = AHardwareBuffer_lock(hb, lock_usage, -1, NULL, &vaddr);
+  }
+  if (rc != 0 || vaddr == NULL) {
+    return -1;
+  }
+  for (r = 0; r < rows && copied < to_copy; r++) {
+    uint64_t rem = to_copy - copied;
+    uint64_t chunk = rem < row_bytes ? rem : row_bytes;
+    memcpy((uint8_t *)vaddr + r * stride_bytes,
+           src + src_offset + copied, (size_t)chunk);
+    copied += chunk;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    (void)AHardwareBuffer_unlock(hb, NULL);
+  }
+  return (int32_t)copied;
+}
+
+void jni_ndk_hwbuf_close(void *handle) {
+  jni_hwbuf_t *o = (jni_hwbuf_t *)handle;
+  if (o != NULL && o->hb != NULL) {
+    AHardwareBuffer *hb = o->hb;
+    o->hb = NULL;
+    JNI_GIL_RELEASE_SCOPE;
+    AHardwareBuffer_release(hb);
+  }
+}
+
+int32_t jni_ndk_hwbuf_is_closed(void *handle) {
+  jni_hwbuf_t *o = (jni_hwbuf_t *)handle;
+  return (o == NULL || o->hb == NULL) ? 1 : 0;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. ASensorManager & ALooper
+ * -------------------------------------------------------------------------- */
+
+static ASensorManager *get_sensor_manager(void) {
+  ASensorManager *mgr = ASensorManager_getInstanceForPackage("opraying.jni");
+  if (mgr == NULL) {
+    typedef ASensorManager *(*get_inst_fn)(void);
+    get_inst_fn fn = NULL;
+    void *sym = dlsym(RTLD_DEFAULT, "ASensorManager_getInstance");
+    if (sym != NULL) {
+      memcpy(&fn, &sym, sizeof(fn));
+      mgr = fn();
+    }
+  }
+  return mgr;
+}
+
+int32_t jni_ndk_sensor_available(int32_t sensor_type) {
+  ASensorManager *mgr;
+  const ASensor *sensor;
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    mgr = get_sensor_manager();
+    sensor = mgr != NULL ? ASensorManager_getDefaultSensor(mgr, sensor_type)
+                         : NULL;
+  }
+  return sensor != NULL ? 1 : 0;
+}
+
+typedef struct {
+  ASensorManager *mgr;
+  ALooper *looper;
+  ASensorEventQueue *queue;
+  const ASensor *sensor;
+} jni_sensor_stream_t;
+
+static void sensor_stream_close_inner(jni_sensor_stream_t *s) {
+  if (s == NULL) {
+    return;
+  }
+  if (s->queue != NULL) {
+    if (s->sensor != NULL) {
+      (void)ASensorEventQueue_disableSensor(s->queue, s->sensor);
+    }
+    if (s->mgr != NULL) {
+      (void)ASensorManager_destroyEventQueue(s->mgr, s->queue);
+    }
+    s->queue = NULL;
+  }
+  if (s->looper != NULL) {
+    ALooper_release(s->looper);
+    s->looper = NULL;
+  }
+  s->sensor = NULL;
+  s->mgr = NULL;
+}
+
+static void sensor_stream_finalize(void *p) {
+  sensor_stream_close_inner((jni_sensor_stream_t *)p);
+}
+
+static void *make_sensor_stream_handle(ASensorManager *mgr, ALooper *looper,
+                                       ASensorEventQueue *queue,
+                                       const ASensor *sensor) {
+  jni_sensor_stream_t *s = (jni_sensor_stream_t *)moonbit_make_external_object(
+      sensor_stream_finalize, sizeof(jni_sensor_stream_t));
+  s->mgr = mgr;
+  s->looper = looper;
+  s->queue = queue;
+  s->sensor = sensor;
+  return s;
+}
+
+void *jni_ndk_sensor_open(int32_t sensor_type, int32_t sampling_period_us) {
+  ASensorManager *mgr = NULL;
+  ALooper *looper = NULL;
+  const ASensor *sensor = NULL;
+  ASensorEventQueue *queue = NULL;
+  int ok = 0;
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    mgr = get_sensor_manager();
+    if (mgr != NULL) {
+      sensor = ASensorManager_getDefaultSensor(mgr, sensor_type);
+    }
+    if (sensor != NULL) {
+      looper = ALooper_prepare(ALOOPER_PREPARE_ALLOW_NON_CALLBACKS);
+      if (looper != NULL) {
+        ALooper_acquire(looper);
+        queue = ASensorManager_createEventQueue(mgr, looper, 1, NULL, NULL);
+        if (queue != NULL) {
+          if (ASensorEventQueue_enableSensor(queue, sensor) >= 0) {
+            int32_t min_delay = ASensor_getMinDelay(sensor);
+            if (min_delay > 0 && sampling_period_us > 0) {
+              int32_t eff = sampling_period_us > min_delay ? sampling_period_us
+                                                           : min_delay;
+              (void)ASensorEventQueue_setEventRate(queue, sensor, eff);
+            }
+            ok = 1;
+          } else {
+            (void)ASensorManager_destroyEventQueue(mgr, queue);
+            queue = NULL;
+          }
+        }
+        if (!ok) {
+          ALooper_release(looper);
+          looper = NULL;
+        }
+      }
+    }
+  }
+  if (!ok) {
+    return make_sensor_stream_handle(NULL, NULL, NULL, NULL);
+  }
+  return make_sensor_stream_handle(mgr, looper, queue, sensor);
+}
+
+int32_t jni_ndk_sensor_poll(void *handle, int32_t max_events,
+                            int32_t *out_meta, int64_t *out_ts,
+                            float *out_vals) {
+  jni_sensor_stream_t *s = (jni_sensor_stream_t *)handle;
+  ASensorEvent stack_evs[32];
+  ASensorEvent *evs = stack_evs;
+  ssize_t got;
+  ssize_t i;
+  int32_t cap;
+  if (s == NULL || s->queue == NULL || max_events <= 0 || out_meta == NULL ||
+      out_ts == NULL || out_vals == NULL) {
+    return 0;
+  }
+  cap = max_events;
+  if ((int32_t)Moonbit_array_length(out_ts) < cap) {
+    cap = (int32_t)Moonbit_array_length(out_ts);
+  }
+  if ((int32_t)(Moonbit_array_length(out_meta) / 2) < cap) {
+    cap = (int32_t)(Moonbit_array_length(out_meta) / 2);
+  }
+  if ((int32_t)(Moonbit_array_length(out_vals) / 4) < cap) {
+    cap = (int32_t)(Moonbit_array_length(out_vals) / 4);
+  }
+  if (cap <= 0) {
+    return 0;
+  }
+  if (cap > 32) {
+    evs = (ASensorEvent *)calloc((size_t)cap, sizeof(ASensorEvent));
+    if (evs == NULL) {
+      evs = stack_evs;
+      cap = 32;
+    }
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    got = ASensorEventQueue_getEvents(s->queue, evs, (size_t)cap);
+  }
+  if (got <= 0) {
+    if (evs != stack_evs) {
+      free(evs);
+    }
+    return 0;
+  }
+  if (got > (ssize_t)cap) {
+    got = (ssize_t)cap;
+  }
+  for (i = 0; i < got; i++) {
+    const ASensorEvent *e = &evs[i];
+    int32_t acc = 0;
+    float x = 0.0f;
+    float y = 0.0f;
+    float z = 0.0f;
+    float w = 0.0f;
+    if (e->type == ASENSOR_TYPE_STEP_COUNTER) {
+      x = (float)e->u64.step_counter;
+    } else if (e->type == ASENSOR_TYPE_HEART_RATE) {
+      x = e->heart_rate.bpm;
+      acc = (int32_t)e->heart_rate.status;
+    } else {
+      x = e->data[0];
+      y = e->data[1];
+      z = e->data[2];
+      w = e->data[3];
+      if (e->type == ASENSOR_TYPE_ACCELEROMETER ||
+          e->type == ASENSOR_TYPE_MAGNETIC_FIELD ||
+          e->type == ASENSOR_TYPE_GYROSCOPE ||
+          e->type == ASENSOR_TYPE_GRAVITY ||
+          e->type == ASENSOR_TYPE_LINEAR_ACCELERATION) {
+        acc = (int32_t)e->vector.status;
+      }
+    }
+    out_meta[i * 2] = e->type;
+    out_meta[i * 2 + 1] = acc;
+    out_ts[i] = e->timestamp;
+    out_vals[i * 4 + 0] = x;
+    out_vals[i * 4 + 1] = y;
+    out_vals[i * 4 + 2] = z;
+    out_vals[i * 4 + 3] = w;
+  }
+  if (evs != stack_evs) {
+    free(evs);
+  }
+  return (int32_t)got;
+}
+
+void jni_ndk_sensor_close(void *handle) {
+  jni_sensor_stream_t *s = (jni_sensor_stream_t *)handle;
+  if (s != NULL && (s->queue != NULL || s->looper != NULL)) {
+    JNI_GIL_RELEASE_SCOPE;
+    sensor_stream_close_inner(s);
+  }
+}
+
+int32_t jni_ndk_sensor_is_closed(void *handle) {
+  jni_sensor_stream_t *s = (jni_sensor_stream_t *)handle;
+  return (s == NULL || s->queue == NULL) ? 1 : 0;
+}
+
+/* ALooper FD watch (reference-counted state, GIL-safe callback) */
+
+typedef struct {
+  _Atomic int32_t refs;
+  _Atomic int32_t active;
+  int32_t gil_held;
+  int fd;
+  ALooper *looper;
+  jni_looper_fd_fn invoke;
+  void *box;
+} jni_looper_watch_state_t;
+
+typedef struct {
+  jni_looper_watch_state_t *st;
+} jni_looper_watch_obj_t;
+
+static void looper_watch_retain(jni_looper_watch_state_t *st) {
+  atomic_fetch_add_explicit(&st->refs, 1, memory_order_relaxed);
+}
+
+static void looper_watch_release(jni_looper_watch_state_t *st) {
+  if (atomic_fetch_sub_explicit(&st->refs, 1, memory_order_acq_rel) == 1) {
+    free(st);
+  }
+}
+
+static void looper_watch_close_state(jni_looper_watch_state_t *st,
+                                     int remove_fd) {
+  if (st == NULL) {
+    return;
+  }
+  if (atomic_exchange_explicit(&st->active, 0, memory_order_acq_rel) == 0) {
+    return;
+  }
+  if (st->looper != NULL) {
+    if (remove_fd && st->fd >= 0) {
+      ALooper_removeFd(st->looper, st->fd);
+    }
+    ALooper_release(st->looper);
+    st->looper = NULL;
+  }
+  if (st->box != NULL) {
+    void *box = st->box;
+    st->box = NULL;
+    moonbit_decref(box);
+  }
+  if (st->gil_held) {
+    st->gil_held = 0;
+    jni_gil_source_dec();
+  }
+  looper_watch_release(st);
+}
+
+static void looper_watch_finalize(void *p) {
+  jni_looper_watch_obj_t *obj = (jni_looper_watch_obj_t *)p;
+  if (obj != NULL && obj->st != NULL) {
+    jni_looper_watch_state_t *st = obj->st;
+    obj->st = NULL;
+    looper_watch_close_state(st, 1);
+    looper_watch_release(st);
+  }
+}
+
+static int looper_watch_cb(int fd, int events, void *data) {
+  jni_looper_watch_state_t *st = (jni_looper_watch_state_t *)data;
+  int keep = 0;
+  if (st == NULL) {
+    return 0;
+  }
+  looper_watch_retain(st);
+  if (atomic_load_explicit(&st->active, memory_order_acquire) == 0) {
+    looper_watch_release(st);
+    return 0;
+  }
+  {
+    JNI_GIL_HOLD_SCOPE;
+    if (atomic_load_explicit(&st->active, memory_order_acquire) != 0 &&
+        st->invoke != NULL && st->box != NULL) {
+      void *box = st->box;
+      jni_looper_fd_fn invoke = st->invoke;
+      moonbit_incref(box);
+      keep = invoke(box, (int32_t)fd, (int32_t)events) != 0 ? 1 : 0;
+      moonbit_decref(box);
+      if (!keep) {
+        looper_watch_close_state(st, 0);
+      }
+    }
+  }
+  if (atomic_load_explicit(&st->active, memory_order_acquire) == 0) {
+    keep = 0;
+  }
+  looper_watch_release(st);
+  return keep;
+}
+
+void *jni_ndk_looper_watch_fd(int32_t fd, int32_t events,
+                              jni_looper_fd_fn invoke, void *box) {
+  jni_looper_watch_obj_t *obj =
+      (jni_looper_watch_obj_t *)moonbit_make_external_object(
+          looper_watch_finalize, sizeof(jni_looper_watch_obj_t));
+  ALooper *looper;
+  jni_looper_watch_state_t *st;
+  obj->st = NULL;
+  if (fd < 0 || invoke == NULL || box == NULL) {
+    return obj;
+  }
+  looper = ALooper_forThread();
+  if (looper == NULL) {
+    return obj;
+  }
+  st = (jni_looper_watch_state_t *)calloc(1, sizeof(jni_looper_watch_state_t));
+  if (st == NULL) {
+    return obj;
+  }
+  atomic_init(&st->refs, 2); /* handle ref + ALooper registration ref */
+  atomic_init(&st->active, 1);
+  st->fd = (int)fd;
+  st->invoke = invoke;
+  moonbit_incref(box);
+  st->box = box;
+  jni_gil_source_inc();
+  st->gil_held = 1;
+  ALooper_acquire(looper);
+  st->looper = looper;
+  if (ALooper_addFd(looper, (int)fd, ALOOPER_POLL_CALLBACK, (int)events,
+                    looper_watch_cb, st) == -1) {
+    st->looper = NULL;
+    ALooper_release(looper);
+    st->gil_held = 0;
+    jni_gil_source_dec();
+    st->box = NULL;
+    moonbit_decref(box);
+    atomic_store_explicit(&st->active, 0, memory_order_release);
+    free(st);
+    return obj;
+  }
+  obj->st = st;
+  return obj;
+}
+
+int32_t jni_ndk_looper_watch_is_active(void *handle) {
+  jni_looper_watch_obj_t *obj = (jni_looper_watch_obj_t *)handle;
+  if (obj == NULL || obj->st == NULL) {
+    return 0;
+  }
+  return atomic_load_explicit(&obj->st->active, memory_order_acquire) != 0 ? 1
+                                                                           : 0;
+}
+
+void jni_ndk_looper_watch_close(void *handle) {
+  jni_looper_watch_obj_t *obj = (jni_looper_watch_obj_t *)handle;
+  if (obj != NULL && obj->st != NULL) {
+    looper_watch_close_state(obj->st, 1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 5. ASharedMemory (API 26+)
+ * -------------------------------------------------------------------------- */
+
+int32_t jni_ndk_shared_memory_create(moonbit_bytes_t name, int32_t size) {
+  int fd;
+  if (name == NULL || size <= 0) {
+    return -1;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    fd = ASharedMemory_create((const char *)name, (size_t)size);
+  }
+  return fd >= 0 ? (int32_t)fd : -1;
+}
+
+int64_t jni_ndk_shared_memory_size(int32_t fd) {
+  size_t sz;
+  if (fd < 0) {
+    return -1LL;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    sz = ASharedMemory_getSize((int)fd);
+  }
+  return (int64_t)sz;
+}
+
+int32_t jni_ndk_shared_memory_set_prot(int32_t fd, int32_t prot) {
+  int rc;
+  if (fd < 0) {
+    return 0;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    rc = ASharedMemory_setProt((int)fd, (int)prot);
+  }
+  return rc == 0 ? 1 : 0;
+}
+
 #else
+
+static void ndk_host_noop_finalize(void *p) { (void)p; }
+
+static void *ndk_host_empty_handle(void) {
+  void **p = (void **)moonbit_make_external_object(ndk_host_noop_finalize,
+                                                   sizeof(void *));
+  *p = NULL;
+  return p;
+}
 
 int32_t jni_ndk_supported(void) { return 0; }
 
@@ -305,5 +1534,179 @@ int32_t jni_ndk_native_window_set_buffers_geometry(uint64_t window_ptr,
 }
 
 void jni_ndk_native_window_release(uint64_t window_ptr) { (void)window_ptr; }
+
+int32_t jni_ndk_post_vsync(jni_vsync_fn invoke, void *box) {
+  (void)invoke;
+  (void)box;
+  return -1;
+}
+
+int32_t jni_ndk_bitmap_info(void *bitmap, int32_t *out_info) {
+  (void)bitmap;
+  (void)out_info;
+  return -3;
+}
+
+int32_t jni_ndk_bitmap_read_pixels(void *bitmap, uint8_t *dst,
+                                   int32_t dst_offset, int32_t *out_info) {
+  (void)bitmap;
+  (void)dst;
+  (void)dst_offset;
+  (void)out_info;
+  return -3;
+}
+
+int32_t jni_ndk_bitmap_write_pixels(void *bitmap, moonbit_bytes_t src,
+                                    int32_t src_offset, int32_t src_len,
+                                    int32_t *out_info) {
+  (void)bitmap;
+  (void)src;
+  (void)src_offset;
+  (void)src_len;
+  (void)out_info;
+  return -3;
+}
+
+int32_t jni_ndk_bitmap_blit_direct(void *bitmap, void *dst_buf,
+                                   int32_t *out_info) {
+  (void)bitmap;
+  (void)dst_buf;
+  (void)out_info;
+  return -3;
+}
+
+int32_t jni_ndk_native_window_present_rgba(uint64_t window_ptr,
+                                           moonbit_bytes_t src,
+                                           int32_t src_offset, int32_t src_len,
+                                           int32_t width, int32_t height,
+                                           int32_t src_stride_bytes) {
+  (void)window_ptr;
+  (void)src;
+  (void)src_offset;
+  (void)src_len;
+  (void)width;
+  (void)height;
+  (void)src_stride_bytes;
+  return -1;
+}
+
+void *jni_ndk_hwbuf_alloc(int32_t width, int32_t height, int32_t layers,
+                          int32_t format, uint64_t usage) {
+  (void)width;
+  (void)height;
+  (void)layers;
+  (void)format;
+  (void)usage;
+  return ndk_host_empty_handle();
+}
+
+void *jni_ndk_hwbuf_from_java(void *hb_obj) {
+  (void)hb_obj;
+  return ndk_host_empty_handle();
+}
+
+void *jni_ndk_hwbuf_to_java(void *handle) {
+  (void)handle;
+  return NULL;
+}
+
+int32_t jni_ndk_hwbuf_describe(void *handle, int32_t *out_i32,
+                               uint64_t *out_u64) {
+  (void)handle;
+  (void)out_i32;
+  (void)out_u64;
+  return -1;
+}
+
+uint64_t jni_ndk_hwbuf_raw_ptr(void *handle) {
+  (void)handle;
+  return 0ULL;
+}
+
+int32_t jni_ndk_hwbuf_read_bytes(void *handle, uint8_t *dst,
+                                 int32_t dst_offset) {
+  (void)handle;
+  (void)dst;
+  (void)dst_offset;
+  return -1;
+}
+
+int32_t jni_ndk_hwbuf_write_bytes(void *handle, moonbit_bytes_t src,
+                                  int32_t src_offset, int32_t src_len) {
+  (void)handle;
+  (void)src;
+  (void)src_offset;
+  (void)src_len;
+  return -1;
+}
+
+void jni_ndk_hwbuf_close(void *handle) { (void)handle; }
+
+int32_t jni_ndk_hwbuf_is_closed(void *handle) {
+  (void)handle;
+  return 1;
+}
+
+int32_t jni_ndk_sensor_available(int32_t sensor_type) {
+  (void)sensor_type;
+  return 0;
+}
+
+void *jni_ndk_sensor_open(int32_t sensor_type, int32_t sampling_period_us) {
+  (void)sensor_type;
+  (void)sampling_period_us;
+  return ndk_host_empty_handle();
+}
+
+int32_t jni_ndk_sensor_poll(void *handle, int32_t max_events,
+                            int32_t *out_meta, int64_t *out_ts,
+                            float *out_vals) {
+  (void)handle;
+  (void)max_events;
+  (void)out_meta;
+  (void)out_ts;
+  (void)out_vals;
+  return 0;
+}
+
+void jni_ndk_sensor_close(void *handle) { (void)handle; }
+
+int32_t jni_ndk_sensor_is_closed(void *handle) {
+  (void)handle;
+  return 1;
+}
+
+void *jni_ndk_looper_watch_fd(int32_t fd, int32_t events,
+                              jni_looper_fd_fn invoke, void *box) {
+  (void)fd;
+  (void)events;
+  (void)invoke;
+  (void)box;
+  return ndk_host_empty_handle();
+}
+
+int32_t jni_ndk_looper_watch_is_active(void *handle) {
+  (void)handle;
+  return 0;
+}
+
+void jni_ndk_looper_watch_close(void *handle) { (void)handle; }
+
+int32_t jni_ndk_shared_memory_create(moonbit_bytes_t name, int32_t size) {
+  (void)name;
+  (void)size;
+  return -1;
+}
+
+int64_t jni_ndk_shared_memory_size(int32_t fd) {
+  (void)fd;
+  return -1LL;
+}
+
+int32_t jni_ndk_shared_memory_set_prot(int32_t fd, int32_t prot) {
+  (void)fd;
+  (void)prot;
+  return 0;
+}
 
 #endif

@@ -1,0 +1,1 @@
+../generated/AndroidHardwareCamera2/CaptureRequest_Builder.generated.mbt

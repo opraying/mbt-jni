@@ -32,7 +32,7 @@ mkdir -p "$JNI_ROOT/out"
 "$MOON_CC" -shared -o "$SO" \
   -Wl,-z,max-page-size=16384 -Wl,-u,JNI_OnLoad -Wl,-u,jni_mbt_bench \
   -Wl,--whole-archive "$ARCHIVE" -Wl,--no-whole-archive \
-  -llog -lm
+  -Wl,--no-undefined -llog -landroid -lm -ldl
 APK="$JNI_ROOT/out/jni-bench.apk"
 "$SCRIPT_DIR/pack-apk.sh" \
   "$JNI_ROOT/examples/bench/AndroidManifest.xml" \

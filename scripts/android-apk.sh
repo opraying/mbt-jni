@@ -47,7 +47,7 @@ for ABI in $ABIS; do
     "$MOON_CC" -shared -o "$SO" \
     -Wl,--whole-archive "$ARCHIVE" -Wl,--no-whole-archive \
     -Wl,--wrap=moonbit_panic -Wl,--export-dynamic \
-    -llog -lm -ldl
+    -Wl,--no-undefined -llog -landroid -lm -ldl
   BEFORE=$(wc -c < "$SO" | tr -d ' ')
   if [ "${JNI_STRIP:-1}" = "1" ] && [ -x "$STRIP" ]; then
     "$STRIP" --strip-unneeded "$SO"

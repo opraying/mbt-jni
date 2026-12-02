@@ -37,6 +37,44 @@ static host_fn g_restore_invoke;
 static void *g_restore_closure;
 static void *g_state_bundle;
 
+static host_fn g_app_life_invoke;
+static void *g_app_life_closure;
+static int32_t g_app_life_kind;
+static void *g_app_life_self;
+static int32_t g_app_life_i32;
+static void *g_app_life_obj;
+
+int32_t jni_app_life_kind(void) { return g_app_life_kind; }
+
+void *jni_app_life_self(void) {
+  if (g_app_life_self != NULL) {
+    moonbit_incref(g_app_life_self);
+  }
+  return g_app_life_self;
+}
+
+int32_t jni_app_life_i32(void) { return g_app_life_i32; }
+
+void *jni_app_life_obj(void) {
+  if (g_app_life_obj != NULL) {
+    moonbit_incref(g_app_life_obj);
+  }
+  return g_app_life_obj;
+}
+
+void jni_set_app_life(host_fn invoke, void *closure) {
+  if (g_app_life_closure != NULL) {
+    moonbit_decref(g_app_life_closure);
+    g_host_handles -= 1;
+  }
+  if (closure != NULL) {
+    moonbit_incref(closure);
+    g_host_handles += 1;
+  }
+  g_app_life_invoke = invoke;
+  g_app_life_closure = closure;
+}
+
 void jni_set_state_hooks(host_fn save_invoke, void *save_closure,
                          host_fn restore_invoke, void *restore_closure) {
   if (g_save_closure != NULL) {
@@ -252,6 +290,93 @@ static void ensure_moonbit(void) {
   }
   moonbit_init();
   g_runtime_ready = 1;
+}
+
+void jni_bootstrap_from_java(JNIEnv *env, jobject owner) {
+  int nested = jni_in_native();
+  if (!nested) {
+    jni_env_enter(env);
+  }
+  jni_bind_loader_from_object(env, owner);
+  {
+    JNI_GIL_HOLD_SCOPE;
+    ensure_moonbit();
+  }
+  if (!nested) {
+    jni_entry_exit(env);
+  }
+}
+
+static void call_app_life(JNIEnv *env, int32_t kind, jobject app_obj,
+                          int32_t i0, jobject o0) {
+  int nested = jni_in_native();
+  if (!nested) {
+    jni_env_enter(env);
+  }
+  jni_bind_loader_from_object(env, o0 != NULL ? o0 : app_obj);
+  {
+    JNI_GIL_HOLD_SCOPE;
+    int32_t prev_kind = g_app_life_kind;
+    void *prev_self = g_app_life_self;
+    int32_t prev_i0 = g_app_life_i32;
+    void *prev_o0 = g_app_life_obj;
+    void *promoted = NULL;
+    void *po0 = NULL;
+    ensure_moonbit();
+    g_app_life_kind = kind;
+    g_app_life_i32 = i0;
+    if (app_obj != NULL) {
+      jobject copy = (*env)->NewLocalRef(env, app_obj);
+      promoted = jni_promote(env, copy);
+    }
+    if (o0 != NULL) {
+      jobject copy = (*env)->NewLocalRef(env, o0);
+      po0 = jni_promote(env, copy);
+    }
+    g_app_life_self = promoted;
+    g_app_life_obj = po0;
+    if (g_app_life_invoke != NULL) {
+      g_app_life_invoke(g_app_life_closure);
+    }
+    g_app_life_self = prev_self;
+    g_app_life_kind = prev_kind;
+    g_app_life_i32 = prev_i0;
+    g_app_life_obj = prev_o0;
+    if (po0 != NULL) {
+      moonbit_decref(po0);
+    }
+    if (promoted != NULL) {
+      moonbit_decref(promoted);
+    }
+  }
+  if (!nested) {
+    jni_entry_exit(env);
+  }
+}
+
+static void Java_nAppAttach(JNIEnv *env, jclass cls, jobject self, jobject base) {
+  (void)cls;
+  call_app_life(env, 0, self, 0, base);
+}
+
+static void Java_nAppCreate(JNIEnv *env, jclass cls, jobject self) {
+  (void)cls;
+  call_app_life(env, 1, self, 0, NULL);
+}
+
+static void Java_nAppTrim(JNIEnv *env, jclass cls, jobject self, jint level) {
+  (void)cls;
+  call_app_life(env, 2, self, (int32_t)level, NULL);
+}
+
+static void Java_nAppLow(JNIEnv *env, jclass cls, jobject self) {
+  (void)cls;
+  call_app_life(env, 3, self, 0, NULL);
+}
+
+static void Java_nAppConfig(JNIEnv *env, jclass cls, jobject self, jobject cfg) {
+  (void)cls;
+  call_app_life(env, 4, self, 0, cfg);
 }
 
 static jobject g_create_bundle;
@@ -1034,6 +1159,25 @@ void jni_register_host(JNIEnv *env) {
   bench[1].signature = "()I";
   bench[1].fnPtr = (void *)Java_fast;
   add_natives(env, "mbt/runtime/MbtBench", bench, 2);
+  {
+    JNINativeMethod app[5];
+    app[0].name = "nAppAttach";
+    app[0].signature = "(Lmbt/runtime/MbtApplication;Landroid/content/Context;)V";
+    app[0].fnPtr = (void *)Java_nAppAttach;
+    app[1].name = "nAppCreate";
+    app[1].signature = "(Lmbt/runtime/MbtApplication;)V";
+    app[1].fnPtr = (void *)Java_nAppCreate;
+    app[2].name = "nAppTrim";
+    app[2].signature = "(Lmbt/runtime/MbtApplication;I)V";
+    app[2].fnPtr = (void *)Java_nAppTrim;
+    app[3].name = "nAppLow";
+    app[3].signature = "(Lmbt/runtime/MbtApplication;)V";
+    app[3].fnPtr = (void *)Java_nAppLow;
+    app[4].name = "nAppConfig";
+    app[4].signature = "(Lmbt/runtime/MbtApplication;Landroid/content/res/Configuration;)V";
+    app[4].fnPtr = (void *)Java_nAppConfig;
+    add_natives(env, "mbt/runtime/MbtApplication", app, 5);
+  }
 }
 
 void *jni_new_adapter(int64_t handle) {
@@ -1082,6 +1226,11 @@ void jni_release_adapter(void *adapter) {
 #else
 
 void jni_register_host(void *env) { (void)env; }
+
+void jni_bootstrap_from_java(void *env, void *owner) {
+  (void)env;
+  (void)owner;
+}
 
 void *jni_new_adapter(int64_t handle) {
   (void)handle;

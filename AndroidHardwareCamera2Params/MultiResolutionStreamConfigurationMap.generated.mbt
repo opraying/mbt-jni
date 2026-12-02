@@ -1,0 +1,1 @@
+../generated/AndroidHardwareCamera2Params/MultiResolutionStreamConfigurationMap.generated.mbt

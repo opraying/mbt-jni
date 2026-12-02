@@ -26,27 +26,49 @@ typedef struct {
 
 static int32_t g_handler_count;
 static _Thread_local int g_raised;
-static _Thread_local char g_raise_msg[240];
+static _Thread_local uint16_t g_raise_utf16[512];
+static _Thread_local int32_t g_raise_len;
+static _Thread_local void *g_raised_obj;
 
 int32_t jni_handler_count(void) {
   return __atomic_load_n(&g_handler_count, __ATOMIC_RELAXED);
 }
 
+static void clear_raised_state_locked(void) {
+  g_raised = 0;
+  g_raise_len = 0;
+  if (g_raised_obj != NULL) {
+    moonbit_decref(g_raised_obj);
+    g_raised_obj = NULL;
+  }
+}
+
 void jni_note_raise(uint16_t *text) {
   int32_t n;
   int32_t i;
-  int k = 0;
+  int32_t limit = (int32_t)(sizeof(g_raise_utf16) / sizeof(g_raise_utf16[0]));
+  clear_raised_state_locked();
   g_raised = 1;
   if (text == NULL) {
-    g_raise_msg[0] = 0;
     return;
   }
   n = Moonbit_array_length(text);
-  for (i = 0; i < n && k < (int)sizeof(g_raise_msg) - 1; i++) {
-    uint16_t ch = text[i];
-    g_raise_msg[k++] = ch < 128 ? (char)ch : '?';
+  if (n > limit) {
+    n = limit;
   }
-  g_raise_msg[k] = 0;
+  for (i = 0; i < n; i++) {
+    g_raise_utf16[i] = text[i];
+  }
+  g_raise_len = n;
+}
+
+void jni_note_raise_obj(void *ex_obj) {
+  clear_raised_state_locked();
+  g_raised = 1;
+  if (ex_obj != NULL) {
+    moonbit_incref(ex_obj);
+    g_raised_obj = ex_obj;
+  }
 }
 
 extern void jni_gil_source_inc(void);
@@ -280,9 +302,10 @@ static jboolean native_invoke_lz(JNIEnv *env, jclass cls, jlong handle,
                                  jstring name, jobject self, jobject obj0);
 static void native_release(JNIEnv *env, jclass cls, jlong handle);
 static void native_free(JNIEnv *env, jclass cls, jlong ptr);
+static void native_bootstrap(JNIEnv *env, jclass cls, jobject owner);
 
 static int register_handler(JNIEnv *env) {
-  JNINativeMethod methods[10];
+  JNINativeMethod methods[11];
   jclass local;
   if (g_natives_registered) {
     return 1;
@@ -324,7 +347,10 @@ static int register_handler(JNIEnv *env) {
   methods[9].signature =
       "(JLjava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)Z";
   methods[9].fnPtr = (void *)native_invoke_lz;
-  if ((*env)->RegisterNatives(env, local, methods, 10) != 0) {
+  methods[10].name = "nativeBootstrap";
+  methods[10].signature = "(Ljava/lang/Object;)V";
+  methods[10].fnPtr = (void *)native_bootstrap;
+  if ((*env)->RegisterNatives(env, local, methods, 11) != 0) {
     (*env)->ExceptionClear(env);
     (*env)->DeleteLocalRef(env, local);
     return 0;
@@ -388,8 +414,7 @@ static void *call_handler(JNIEnv *env, jlong handle, jstring name, jobjectArray 
     packed[i] = (int64_t)(intptr_t)wrapped;
   }
   text = moon_string(env, name);
-  g_raised = 0;
-  g_raise_msg[0] = 0;
+  clear_raised_state_locked();
   if (handler->closure != NULL) {
     moonbit_incref(handler->closure);
   }
@@ -416,11 +441,44 @@ static void *call_handler(JNIEnv *env, jlong handle, jstring name, jobjectArray 
   return result;
 }
 
+static void throw_raised_to_java(JNIEnv *env, jthrowable raised_local) {
+  if (raised_local != NULL) {
+    (*env)->Throw(env, raised_local);
+    (*env)->DeleteLocalRef(env, raised_local);
+    return;
+  }
+  jclass runtime = (*env)->FindClass(env, "java/lang/RuntimeException");
+  if (runtime == NULL) {
+    return;
+  }
+  if (g_raise_len > 0) {
+    jstring jmsg = (*env)->NewString(env, g_raise_utf16, (jsize)g_raise_len);
+    jmethodID ctor = (*env)->GetMethodID(env, runtime, "<init>",
+                                         "(Ljava/lang/String;)V");
+    if (jmsg != NULL && ctor != NULL) {
+      jobject ex = (*env)->NewObject(env, runtime, ctor, jmsg);
+      (*env)->DeleteLocalRef(env, jmsg);
+      if (ex != NULL) {
+        (*env)->Throw(env, (jthrowable)ex);
+        (*env)->DeleteLocalRef(env, ex);
+        (*env)->DeleteLocalRef(env, runtime);
+        return;
+      }
+    } else if (jmsg != NULL) {
+      (*env)->DeleteLocalRef(env, jmsg);
+    }
+  }
+  (*env)->ThrowNew(env, runtime, "jni");
+  (*env)->DeleteLocalRef(env, runtime);
+}
+
 static jobject native_invoke(JNIEnv *env, jclass cls, jlong handle, jstring name,
                              jobjectArray args) {
   int nested = jni_in_native();
   void *result;
   jobject local = NULL;
+  jthrowable raised_local = NULL;
+  int did_raise = 0;
   (void)cls;
   if (!nested) {
     jni_env_enter(env);
@@ -435,17 +493,25 @@ static jobject native_invoke(JNIEnv *env, jclass cls, jlong handle, jstring name
       }
       moonbit_decref(result);
     }
+    if (g_raised) {
+      did_raise = 1;
+      if (g_raised_obj != NULL) {
+        jobject global_ex = unwrap_obj(g_raised_obj);
+        if (global_ex != NULL) {
+          raised_local = (jthrowable)(*env)->NewLocalRef(env, global_ex);
+        }
+        moonbit_decref(g_raised_obj);
+        g_raised_obj = NULL;
+      }
+      g_raised = 0;
+    }
   }
-  if (g_raised) {
-    jclass runtime;
+  if (did_raise) {
     if (!nested) {
       jni_leave_native();
     }
-    runtime = (*env)->FindClass(env, "java/lang/RuntimeException");
-    if (runtime != NULL) {
-      (*env)->ThrowNew(env, runtime, g_raise_msg[0] ? g_raise_msg : "jni");
-      (*env)->DeleteLocalRef(env, runtime);
-    }
+    throw_raised_to_java(env, raised_local);
+    g_raise_len = 0;
   } else if (!nested) {
     jni_entry_exit(env);
   }
@@ -479,8 +545,7 @@ static int32_t call_fast_handler(JNIEnv *env, jlong handle, jstring name,
       }
     }
     text = moon_string(env, name);
-    g_raised = 0;
-    g_raise_msg[0] = 0;
+    clear_raised_state_locked();
     if (handler->fast_closure != NULL) {
       moonbit_incref(handler->fast_closure);
     }
@@ -579,6 +644,8 @@ static int32_t run_fast_invoke(JNIEnv *env, jlong handle, jstring name,
                                int32_t has_obj0, int32_t a0_is_bool) {
   int nested = jni_in_native();
   int32_t ret;
+  jthrowable raised_local = NULL;
+  int did_raise = 0;
   if (!nested) {
     jni_env_enter(env);
   }
@@ -586,17 +653,25 @@ static int32_t run_fast_invoke(JNIEnv *env, jlong handle, jstring name,
     JNI_GIL_HOLD_SCOPE;
     ret = call_fast_handler(env, handle, name, self, obj0, a0, a1, a2, a3, a4,
                             need_bool_ret, arity, has_obj0, a0_is_bool);
+    if (g_raised) {
+      did_raise = 1;
+      if (g_raised_obj != NULL) {
+        jobject global_ex = unwrap_obj(g_raised_obj);
+        if (global_ex != NULL) {
+          raised_local = (jthrowable)(*env)->NewLocalRef(env, global_ex);
+        }
+        moonbit_decref(g_raised_obj);
+        g_raised_obj = NULL;
+      }
+      g_raised = 0;
+    }
   }
-  if (g_raised) {
-    jclass runtime;
+  if (did_raise) {
     if (!nested) {
       jni_leave_native();
     }
-    runtime = (*env)->FindClass(env, "java/lang/RuntimeException");
-    if (runtime != NULL) {
-      (*env)->ThrowNew(env, runtime, g_raise_msg[0] ? g_raise_msg : "jni");
-      (*env)->DeleteLocalRef(env, runtime);
-    }
+    throw_raised_to_java(env, raised_local);
+    g_raise_len = 0;
   } else if (!nested) {
     jni_entry_exit(env);
   }
@@ -669,6 +744,11 @@ static void native_free(JNIEnv *env, jclass cls, jlong ptr) {
   if (ptr != 0) {
     free((void *)(uintptr_t)ptr);
   }
+}
+
+static void native_bootstrap(JNIEnv *env, jclass cls, jobject owner) {
+  (void)cls;
+  jni_bootstrap_from_java(env, owner);
 }
 
 int32_t jni_track_native(JNIEnv *env, jobject owner, void *ptr) {
@@ -1168,7 +1248,7 @@ void jni_async_poll(int32_t timeout_ms) { wait_wake(timeout_ms); }
 #endif
 
 /* Blocking wait for a CallBox (JNI lock released): 1 once complete. */
-extern int32_t jni_call_box_arm(void *p, int32_t fd);
+extern int32_t jni_call_box_arm(void *p, uint64_t fd);
 extern void jni_call_box_disarm(void *p);
 extern int32_t jni_call_box_is_ready(void *p);
 
@@ -1188,7 +1268,7 @@ int32_t jni_call_box_wait_ms(void *box, int32_t timeout_ms) {
 #ifdef __ANDROID__
   token = jni_gil_release();
 #endif
-  if (jni_call_box_arm(box, fds[1]) == 0) {
+  if (jni_call_box_arm(box, (uint64_t)(uint32_t)fds[1]) == 0) {
     pfd.fd = fds[0];
     pfd.events = POLLIN;
     (void)poll(&pfd, 1, timeout_ms);

@@ -1,0 +1,1197 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidHardwareCamera2Params"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/AndroidView",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const BlackLevelPattern_COUNT : Int32 = 4
+
+pub const ColorSpaceProfiles_UNSPECIFIED : Int32 = -1
+
+pub const DeviceStateSensorOrientationMap_FOLDED : Int64 = 4
+
+pub const DeviceStateSensorOrientationMap_NORMAL : Int64 = 0
+
+pub const DynamicRangeProfiles_DOLBY_VISION_10B_HDR_OEM : Int64 = 64
+
+pub const DynamicRangeProfiles_DOLBY_VISION_10B_HDR_OEM_PO : Int64 = 128
+
+pub const DynamicRangeProfiles_DOLBY_VISION_10B_HDR_REF : Int64 = 16
+
+pub const DynamicRangeProfiles_DOLBY_VISION_10B_HDR_REF_PO : Int64 = 32
+
+pub const DynamicRangeProfiles_DOLBY_VISION_8B_HDR_OEM : Int64 = 1024
+
+pub const DynamicRangeProfiles_DOLBY_VISION_8B_HDR_OEM_PO : Int64 = 2048
+
+pub const DynamicRangeProfiles_DOLBY_VISION_8B_HDR_REF : Int64 = 256
+
+pub const DynamicRangeProfiles_DOLBY_VISION_8B_HDR_REF_PO : Int64 = 512
+
+pub const DynamicRangeProfiles_HDR10 : Int64 = 4
+
+pub const DynamicRangeProfiles_HDR10_PLUS : Int64 = 8
+
+pub const DynamicRangeProfiles_HLG10 : Int64 = 2
+
+pub const DynamicRangeProfiles_PUBLIC_MAX : Int64 = 4096
+
+pub const DynamicRangeProfiles_STANDARD : Int64 = 1
+
+pub const Face_ID_UNSUPPORTED : Int32 = -1
+
+pub const Face_SCORE_MAX : Int32 = 100
+
+pub const Face_SCORE_MIN : Int32 = 1
+
+pub const MeteringRectangle_METERING_WEIGHT_DONT_CARE : Int32 = 0
+
+pub const MeteringRectangle_METERING_WEIGHT_MAX : Int32 = 1000
+
+pub const MeteringRectangle_METERING_WEIGHT_MIN : Int32 = 0
+
+pub const OutputConfiguration_MIRROR_MODE_AUTO : Int32 = 0
+
+pub const OutputConfiguration_MIRROR_MODE_H : Int32 = 2
+
+pub const OutputConfiguration_MIRROR_MODE_NONE : Int32 = 1
+
+pub const OutputConfiguration_MIRROR_MODE_V : Int32 = 3
+
+pub const OutputConfiguration_SURFACE_GROUP_ID_NONE : Int32 = -1
+
+pub const OutputConfiguration_TIMESTAMP_BASE_CHOREOGRAPHER_SYNCED : Int32 = 4
+
+pub const OutputConfiguration_TIMESTAMP_BASE_DEFAULT : Int32 = 0
+
+pub const OutputConfiguration_TIMESTAMP_BASE_MONOTONIC : Int32 = 2
+
+pub const OutputConfiguration_TIMESTAMP_BASE_REALTIME : Int32 = 3
+
+pub const OutputConfiguration_TIMESTAMP_BASE_SENSOR : Int32 = 1
+
+pub const RecommendedStreamConfigurationMap_USECASE_10BIT_OUTPUT : Int32 = 8
+
+pub const RecommendedStreamConfigurationMap_USECASE_LOW_LATENCY_SNAPSHOT : Int32 = 6
+
+pub const RecommendedStreamConfigurationMap_USECASE_PREVIEW : Int32 = 0
+
+pub const RecommendedStreamConfigurationMap_USECASE_RAW : Int32 = 5
+
+pub const RecommendedStreamConfigurationMap_USECASE_RECORD : Int32 = 1
+
+pub const RecommendedStreamConfigurationMap_USECASE_SNAPSHOT : Int32 = 3
+
+pub const RecommendedStreamConfigurationMap_USECASE_VIDEO_SNAPSHOT : Int32 = 2
+
+pub const RecommendedStreamConfigurationMap_USECASE_ZSL : Int32 = 4
+
+pub const RggbChannelVector_BLUE : Int32 = 3
+
+pub const RggbChannelVector_COUNT : Int32 = 4
+
+pub const RggbChannelVector_GREEN_EVEN : Int32 = 1
+
+pub const RggbChannelVector_GREEN_ODD : Int32 = 2
+
+pub const RggbChannelVector_RED : Int32 = 0
+
+pub const SessionConfiguration_SESSION_HIGH_SPEED : Int32 = 1
+
+pub const SessionConfiguration_SESSION_REGULAR : Int32 = 0
+
+pub const TonemapCurve_CHANNEL_BLUE : Int32 = 2
+
+pub const TonemapCurve_CHANNEL_GREEN : Int32 = 1
+
+pub const TonemapCurve_CHANNEL_RED : Int32 = 0
+
+pub const TonemapCurve_POINT_SIZE : Int32 = 2
+
+// Errors
+
+// Types and methods
+pub struct BlackLevelPattern(@JniRuntime.JObject)
+pub fn BlackLevelPattern::as_black_level_pattern(Self) -> Self
+pub fn BlackLevelPattern::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BlackLevelPattern::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BlackLevelPattern::cast(T) -> Self?
+pub fn BlackLevelPattern::copy_to(Self, @JniRuntime.JIntArray, Int32) -> Unit
+pub fn BlackLevelPattern::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] BlackLevelPattern::equals(Self, T?) -> Bool
+pub fn BlackLevelPattern::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BlackLevelPattern::get_offset_for_index(Self, Int32, Int32) -> Int32
+pub fn BlackLevelPattern::hash(Self) -> Int32
+pub fn BlackLevelPattern::hash_code(Self) -> Int32
+pub fn BlackLevelPattern::hash_combine(Self, Hasher) -> Unit
+pub fn BlackLevelPattern::new(@JniRuntime.JIntArray) -> Self raise @JniRuntime.JniError
+pub fn BlackLevelPattern::new_available() -> Bool
+pub fn BlackLevelPattern::not_equal(Self, Self) -> Bool
+pub fn BlackLevelPattern::output(Self, &Logger) -> Unit
+pub fn BlackLevelPattern::static_class_name() -> Bytes?
+pub fn BlackLevelPattern::tap(Self, (Self) -> Unit) -> Self
+pub fn BlackLevelPattern::to_repr(Self) -> @debug.Repr
+pub fn BlackLevelPattern::to_string(Self) -> String
+pub fn BlackLevelPattern::to_string_(Self) -> String?
+pub impl Eq for BlackLevelPattern
+pub impl Hash for BlackLevelPattern
+pub impl Show for BlackLevelPattern
+pub impl @debug.Debug for BlackLevelPattern
+pub impl IsBlackLevelPattern for BlackLevelPattern
+pub impl @JavaLang.IsObject for BlackLevelPattern
+pub impl @JniRuntime.JavaObject for BlackLevelPattern
+
+pub struct Capability(@JniRuntime.JObject)
+pub fn Capability::as_capability(Self) -> Self
+pub fn Capability::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Capability::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Capability::cast(T) -> Self?
+pub fn Capability::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Capability::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn Capability::equals_available() -> Bool
+pub fn Capability::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Capability::hash(Self) -> Int32
+pub fn Capability::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Capability::hash_code_available() -> Bool
+pub fn Capability::hash_combine(Self, Hasher) -> Unit
+pub fn Capability::max_streaming_size(Self) -> @AndroidUtil.Size raise @JniRuntime.JniError
+pub fn Capability::max_streaming_size_available() -> Bool
+pub fn Capability::mode(Self) -> Int32 raise @JniRuntime.JniError
+pub fn Capability::mode_available() -> Bool
+pub fn[T1 : @AndroidUtil.IsSize, T2 : @AndroidUtil.IsRange] Capability::new(Int32, T1, T2) -> Self raise @JniRuntime.JniError
+pub fn Capability::new_available() -> Bool
+pub fn Capability::not_equal(Self, Self) -> Bool
+pub fn Capability::output(Self, &Logger) -> Unit
+pub fn Capability::static_class_name() -> Bytes?
+pub fn Capability::tap(Self, (Self) -> Unit) -> Self
+pub fn Capability::to_repr(Self) -> @debug.Repr
+pub fn Capability::to_string(Self) -> String
+pub fn Capability::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn Capability::to_string__available() -> Bool
+pub fn Capability::zoom_ratio_range(Self) -> @AndroidUtil.Range[@JavaLang.JFloat] raise @JniRuntime.JniError
+pub fn Capability::zoom_ratio_range_available() -> Bool
+pub impl Eq for Capability
+pub impl Hash for Capability
+pub impl Show for Capability
+pub impl @debug.Debug for Capability
+pub impl IsCapability for Capability
+pub impl @JavaLang.IsObject for Capability
+pub impl @JniRuntime.JavaObject for Capability
+
+pub struct ColorSpaceProfiles(@JniRuntime.JObject)
+pub fn ColorSpaceProfiles::as_color_space_profiles(Self) -> Self
+pub fn ColorSpaceProfiles::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ColorSpaceProfiles::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ColorSpaceProfiles::cast(T) -> Self?
+pub fn ColorSpaceProfiles::equal(Self, Self) -> Bool
+pub fn ColorSpaceProfiles::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ColorSpaceProfiles::get_supported_color_spaces(Self, Int32) -> @JavaUtil.Set[@AndroidGraphics.ColorSpace_Named] raise @JniRuntime.JniError
+pub fn ColorSpaceProfiles::get_supported_color_spaces_available() -> Bool
+pub fn ColorSpaceProfiles::get_supported_color_spaces_for_dynamic_range(Self, Int32, Int64) -> @JavaUtil.Set[@AndroidGraphics.ColorSpace_Named] raise @JniRuntime.JniError
+pub fn ColorSpaceProfiles::get_supported_color_spaces_for_dynamic_range_available() -> Bool
+pub fn[T : @AndroidGraphics.IsColorSpace_Named] ColorSpaceProfiles::get_supported_dynamic_range_profiles(Self, T, Int32) -> @JavaUtil.Set[@JavaLang.Long] raise @JniRuntime.JniError
+pub fn ColorSpaceProfiles::get_supported_dynamic_range_profiles_available() -> Bool
+pub fn[T : @AndroidGraphics.IsColorSpace_Named] ColorSpaceProfiles::get_supported_image_formats_for_color_space(Self, T) -> @JavaUtil.Set[@JavaLang.Integer] raise @JniRuntime.JniError
+pub fn ColorSpaceProfiles::get_supported_image_formats_for_color_space_available() -> Bool
+pub fn ColorSpaceProfiles::hash(Self) -> Int32
+pub fn ColorSpaceProfiles::hash_combine(Self, Hasher) -> Unit
+pub fn ColorSpaceProfiles::new(@JniRuntime.JLongArray) -> Self raise @JniRuntime.JniError
+pub fn ColorSpaceProfiles::new_available() -> Bool
+pub fn ColorSpaceProfiles::not_equal(Self, Self) -> Bool
+pub fn ColorSpaceProfiles::output(Self, &Logger) -> Unit
+pub fn ColorSpaceProfiles::static_class_name() -> Bytes?
+pub fn ColorSpaceProfiles::tap(Self, (Self) -> Unit) -> Self
+pub fn ColorSpaceProfiles::to_repr(Self) -> @debug.Repr
+pub fn ColorSpaceProfiles::to_string(Self) -> String
+pub impl Eq for ColorSpaceProfiles
+pub impl Hash for ColorSpaceProfiles
+pub impl Show for ColorSpaceProfiles
+pub impl @debug.Debug for ColorSpaceProfiles
+pub impl IsColorSpaceProfiles for ColorSpaceProfiles
+pub impl @JavaLang.IsObject for ColorSpaceProfiles
+pub impl @JniRuntime.JavaObject for ColorSpaceProfiles
+
+pub struct ColorSpaceTransform(@JniRuntime.JObject)
+pub fn ColorSpaceTransform::as_color_space_transform(Self) -> Self
+pub fn ColorSpaceTransform::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ColorSpaceTransform::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ColorSpaceTransform::cast(T) -> Self?
+pub fn ColorSpaceTransform::copy_elements(Self, @JniRuntime.JIntArray, Int32) -> Unit
+pub fn ColorSpaceTransform::copy_elements_array_rational_int(Self, @JniRuntime.JObjectArray[@AndroidUtil.Rational], Int32) -> Unit
+pub fn ColorSpaceTransform::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] ColorSpaceTransform::equals(Self, T) -> Bool
+pub fn ColorSpaceTransform::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ColorSpaceTransform::get_element(Self, Int32, Int32) -> @AndroidUtil.Rational?
+pub fn ColorSpaceTransform::hash(Self) -> Int32
+pub fn ColorSpaceTransform::hash_code(Self) -> Int32
+pub fn ColorSpaceTransform::hash_combine(Self, Hasher) -> Unit
+pub fn ColorSpaceTransform::new(@JniRuntime.JIntArray) -> Self
+pub fn ColorSpaceTransform::new_array_rational(@JniRuntime.JObjectArray[@AndroidUtil.Rational]) -> Self
+pub fn ColorSpaceTransform::not_equal(Self, Self) -> Bool
+pub fn ColorSpaceTransform::output(Self, &Logger) -> Unit
+pub fn ColorSpaceTransform::static_class_name() -> Bytes?
+pub fn ColorSpaceTransform::tap(Self, (Self) -> Unit) -> Self
+pub fn ColorSpaceTransform::to_repr(Self) -> @debug.Repr
+pub fn ColorSpaceTransform::to_string(Self) -> String
+pub fn ColorSpaceTransform::to_string_(Self) -> String?
+pub impl Eq for ColorSpaceTransform
+pub impl Hash for ColorSpaceTransform
+pub impl Show for ColorSpaceTransform
+pub impl @debug.Debug for ColorSpaceTransform
+pub impl IsColorSpaceTransform for ColorSpaceTransform
+pub impl @JavaLang.IsObject for ColorSpaceTransform
+pub impl @JniRuntime.JavaObject for ColorSpaceTransform
+
+pub struct DeviceStateSensorOrientationMap(@JniRuntime.JObject)
+pub fn DeviceStateSensorOrientationMap::as_device_state_sensor_orientation_map(Self) -> Self
+pub fn DeviceStateSensorOrientationMap::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DeviceStateSensorOrientationMap::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DeviceStateSensorOrientationMap::cast(T) -> Self?
+pub fn DeviceStateSensorOrientationMap::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] DeviceStateSensorOrientationMap::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn DeviceStateSensorOrientationMap::equals_available() -> Bool
+pub fn DeviceStateSensorOrientationMap::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DeviceStateSensorOrientationMap::get_sensor_orientation(Self, Int64) -> Int32 raise @JniRuntime.JniError
+pub fn DeviceStateSensorOrientationMap::get_sensor_orientation_available() -> Bool
+pub fn DeviceStateSensorOrientationMap::hash(Self) -> Int32
+pub fn DeviceStateSensorOrientationMap::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn DeviceStateSensorOrientationMap::hash_code_available() -> Bool
+pub fn DeviceStateSensorOrientationMap::hash_combine(Self, Hasher) -> Unit
+pub fn DeviceStateSensorOrientationMap::not_equal(Self, Self) -> Bool
+pub fn DeviceStateSensorOrientationMap::output(Self, &Logger) -> Unit
+pub fn DeviceStateSensorOrientationMap::static_class_name() -> Bytes?
+pub fn DeviceStateSensorOrientationMap::tap(Self, (Self) -> Unit) -> Self
+pub fn DeviceStateSensorOrientationMap::to_repr(Self) -> @debug.Repr
+pub fn DeviceStateSensorOrientationMap::to_string(Self) -> String
+pub impl Eq for DeviceStateSensorOrientationMap
+pub impl Hash for DeviceStateSensorOrientationMap
+pub impl Show for DeviceStateSensorOrientationMap
+pub impl @debug.Debug for DeviceStateSensorOrientationMap
+pub impl IsDeviceStateSensorOrientationMap for DeviceStateSensorOrientationMap
+pub impl @JavaLang.IsObject for DeviceStateSensorOrientationMap
+pub impl @JniRuntime.JavaObject for DeviceStateSensorOrientationMap
+
+pub struct DeviceStateSensorOrientationMap_Builder(@JniRuntime.JObject)
+pub fn DeviceStateSensorOrientationMap_Builder::add_orientation_for_state(Self, Int64, Int64) -> Self raise @JniRuntime.JniError
+pub fn DeviceStateSensorOrientationMap_Builder::add_orientation_for_state_available() -> Bool
+pub fn DeviceStateSensorOrientationMap_Builder::as_device_state_sensor_orientation_map_builder(Self) -> Self
+pub fn DeviceStateSensorOrientationMap_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DeviceStateSensorOrientationMap_Builder::as_object(Self) -> @JavaLang.Object
+pub fn DeviceStateSensorOrientationMap_Builder::build(Self) -> DeviceStateSensorOrientationMap raise @JniRuntime.JniError
+pub fn DeviceStateSensorOrientationMap_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] DeviceStateSensorOrientationMap_Builder::cast(T) -> Self?
+pub fn DeviceStateSensorOrientationMap_Builder::equal(Self, Self) -> Bool
+pub fn DeviceStateSensorOrientationMap_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DeviceStateSensorOrientationMap_Builder::hash(Self) -> Int32
+pub fn DeviceStateSensorOrientationMap_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn DeviceStateSensorOrientationMap_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn DeviceStateSensorOrientationMap_Builder::new_available() -> Bool
+pub fn DeviceStateSensorOrientationMap_Builder::not_equal(Self, Self) -> Bool
+pub fn DeviceStateSensorOrientationMap_Builder::output(Self, &Logger) -> Unit
+pub fn DeviceStateSensorOrientationMap_Builder::static_class_name() -> Bytes?
+pub fn DeviceStateSensorOrientationMap_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn DeviceStateSensorOrientationMap_Builder::to_repr(Self) -> @debug.Repr
+pub fn DeviceStateSensorOrientationMap_Builder::to_string(Self) -> String
+pub impl Eq for DeviceStateSensorOrientationMap_Builder
+pub impl Hash for DeviceStateSensorOrientationMap_Builder
+pub impl Show for DeviceStateSensorOrientationMap_Builder
+pub impl @debug.Debug for DeviceStateSensorOrientationMap_Builder
+pub impl IsDeviceStateSensorOrientationMap_Builder for DeviceStateSensorOrientationMap_Builder
+pub impl @JavaLang.IsObject for DeviceStateSensorOrientationMap_Builder
+pub impl @JniRuntime.JavaObject for DeviceStateSensorOrientationMap_Builder
+
+pub struct DynamicRangeProfiles(@JniRuntime.JObject)
+pub fn DynamicRangeProfiles::as_dynamic_range_profiles(Self) -> Self
+pub fn DynamicRangeProfiles::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DynamicRangeProfiles::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DynamicRangeProfiles::cast(T) -> Self?
+pub fn DynamicRangeProfiles::equal(Self, Self) -> Bool
+pub fn DynamicRangeProfiles::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DynamicRangeProfiles::get_profile_capture_request_constraints(Self, Int64) -> @JavaUtil.Set[@JavaLang.Long] raise @JniRuntime.JniError
+pub fn DynamicRangeProfiles::get_profile_capture_request_constraints_available() -> Bool
+pub fn DynamicRangeProfiles::hash(Self) -> Int32
+pub fn DynamicRangeProfiles::hash_combine(Self, Hasher) -> Unit
+pub fn DynamicRangeProfiles::is_extra_latency_present(Self, Int64) -> Bool raise @JniRuntime.JniError
+pub fn DynamicRangeProfiles::is_extra_latency_present_available() -> Bool
+pub fn DynamicRangeProfiles::new(@JniRuntime.JLongArray) -> Self raise @JniRuntime.JniError
+pub fn DynamicRangeProfiles::new_available() -> Bool
+pub fn DynamicRangeProfiles::not_equal(Self, Self) -> Bool
+pub fn DynamicRangeProfiles::output(Self, &Logger) -> Unit
+pub fn DynamicRangeProfiles::static_class_name() -> Bytes?
+pub fn DynamicRangeProfiles::supported_profiles(Self) -> @JavaUtil.Set[@JavaLang.Long] raise @JniRuntime.JniError
+pub fn DynamicRangeProfiles::supported_profiles_available() -> Bool
+pub fn DynamicRangeProfiles::tap(Self, (Self) -> Unit) -> Self
+pub fn DynamicRangeProfiles::to_repr(Self) -> @debug.Repr
+pub fn DynamicRangeProfiles::to_string(Self) -> String
+pub impl Eq for DynamicRangeProfiles
+pub impl Hash for DynamicRangeProfiles
+pub impl Show for DynamicRangeProfiles
+pub impl @debug.Debug for DynamicRangeProfiles
+pub impl IsDynamicRangeProfiles for DynamicRangeProfiles
+pub impl @JavaLang.IsObject for DynamicRangeProfiles
+pub impl @JniRuntime.JavaObject for DynamicRangeProfiles
+
+pub struct ExtensionSessionConfiguration(@JniRuntime.JObject)
+pub fn ExtensionSessionConfiguration::as_extension_session_configuration(Self) -> Self
+pub fn ExtensionSessionConfiguration::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ExtensionSessionConfiguration::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ExtensionSessionConfiguration::cast(T) -> Self?
+pub fn ExtensionSessionConfiguration::clear_color_space(Self) -> Unit raise @JniRuntime.JniError
+pub fn ExtensionSessionConfiguration::clear_color_space_available() -> Bool
+pub fn ExtensionSessionConfiguration::color_space(Self) -> @AndroidGraphics.ColorSpace? raise @JniRuntime.JniError
+pub fn ExtensionSessionConfiguration::color_space_available() -> Bool
+pub fn ExtensionSessionConfiguration::equal(Self, Self) -> Bool
+pub fn ExtensionSessionConfiguration::executor(Self) -> @JavaUtilConcurrent.Executor raise @JniRuntime.JniError
+pub fn ExtensionSessionConfiguration::executor_available() -> Bool
+pub fn ExtensionSessionConfiguration::extension(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ExtensionSessionConfiguration::extension_available() -> Bool
+pub fn ExtensionSessionConfiguration::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ExtensionSessionConfiguration::hash(Self) -> Int32
+pub fn ExtensionSessionConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn[T1 : @JavaUtil.IsList, T2 : @JavaUtilConcurrent.IsExecutor] ExtensionSessionConfiguration::new(Int32, T1, T2, @JniRuntime.JObject) -> Self raise @JniRuntime.JniError
+pub fn ExtensionSessionConfiguration::new_available() -> Bool
+pub fn ExtensionSessionConfiguration::not_equal(Self, Self) -> Bool
+pub fn ExtensionSessionConfiguration::output(Self, &Logger) -> Unit
+pub fn ExtensionSessionConfiguration::output_configurations(Self) -> @JavaUtil.List[OutputConfiguration] raise @JniRuntime.JniError
+pub fn ExtensionSessionConfiguration::output_configurations_available() -> Bool
+pub fn ExtensionSessionConfiguration::postview_output_configuration(Self) -> OutputConfiguration? raise @JniRuntime.JniError
+pub fn ExtensionSessionConfiguration::postview_output_configuration_available() -> Bool
+pub fn[T : @AndroidGraphics.IsColorSpace_Named] ExtensionSessionConfiguration::set_color_space(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ExtensionSessionConfiguration::set_color_space_available() -> Bool
+pub fn[T : IsOutputConfiguration] ExtensionSessionConfiguration::set_postview_output_configuration(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ExtensionSessionConfiguration::set_postview_output_configuration_available() -> Bool
+pub fn ExtensionSessionConfiguration::state_callback(Self) -> @JniRuntime.JObject raise @JniRuntime.JniError
+pub fn ExtensionSessionConfiguration::state_callback_available() -> Bool
+pub fn ExtensionSessionConfiguration::static_class_name() -> Bytes?
+pub fn ExtensionSessionConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn ExtensionSessionConfiguration::to_repr(Self) -> @debug.Repr
+pub fn ExtensionSessionConfiguration::to_string(Self) -> String
+pub impl Eq for ExtensionSessionConfiguration
+pub impl Hash for ExtensionSessionConfiguration
+pub impl Show for ExtensionSessionConfiguration
+pub impl @debug.Debug for ExtensionSessionConfiguration
+pub impl IsExtensionSessionConfiguration for ExtensionSessionConfiguration
+pub impl @JavaLang.IsObject for ExtensionSessionConfiguration
+pub impl @JniRuntime.JavaObject for ExtensionSessionConfiguration
+
+pub struct Face(@JniRuntime.JObject)
+pub fn Face::as_face(Self) -> Self
+pub fn Face::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Face::as_object(Self) -> @JavaLang.Object
+pub fn Face::bounds(Self) -> @AndroidGraphics.Rect?
+pub fn[T : @JniRuntime.JavaObject] Face::cast(T) -> Self?
+pub fn Face::equal(Self, Self) -> Bool
+pub fn Face::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Face::hash(Self) -> Int32
+pub fn Face::hash_combine(Self, Hasher) -> Unit
+pub fn Face::id(Self) -> Int32
+pub fn Face::left_eye_position(Self) -> @AndroidGraphics.Point?
+pub fn Face::mouth_position(Self) -> @AndroidGraphics.Point?
+pub fn Face::not_equal(Self, Self) -> Bool
+pub fn Face::output(Self, &Logger) -> Unit
+pub fn Face::right_eye_position(Self) -> @AndroidGraphics.Point?
+pub fn Face::score(Self) -> Int32
+pub fn Face::static_class_name() -> Bytes?
+pub fn Face::tap(Self, (Self) -> Unit) -> Self
+pub fn Face::to_repr(Self) -> @debug.Repr
+pub fn Face::to_string(Self) -> String
+pub fn Face::to_string_(Self) -> String?
+pub impl Eq for Face
+pub impl Hash for Face
+pub impl Show for Face
+pub impl @debug.Debug for Face
+pub impl IsFace for Face
+pub impl @JavaLang.IsObject for Face
+pub impl @JniRuntime.JavaObject for Face
+
+pub struct Face_Builder(@JniRuntime.JObject)
+pub fn Face_Builder::as_face_builder(Self) -> Self
+pub fn Face_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Face_Builder::as_object(Self) -> @JavaLang.Object
+pub fn Face_Builder::build(Self) -> Face raise @JniRuntime.JniError
+pub fn Face_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] Face_Builder::cast(T) -> Self?
+pub fn Face_Builder::equal(Self, Self) -> Bool
+pub fn Face_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Face_Builder::hash(Self) -> Int32
+pub fn Face_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn Face_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn Face_Builder::new_available() -> Bool
+pub fn[T : IsFace] Face_Builder::new_face(T) -> Self raise @JniRuntime.JniError
+pub fn Face_Builder::new_face_available() -> Bool
+pub fn Face_Builder::not_equal(Self, Self) -> Bool
+pub fn Face_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidGraphics.IsRect] Face_Builder::set_bounds(Self, T) -> Self raise @JniRuntime.JniError
+pub fn Face_Builder::set_bounds_available() -> Bool
+pub fn Face_Builder::set_id(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn Face_Builder::set_id_available() -> Bool
+pub fn[T : @AndroidGraphics.IsPoint] Face_Builder::set_left_eye_position(Self, T) -> Self raise @JniRuntime.JniError
+pub fn Face_Builder::set_left_eye_position_available() -> Bool
+pub fn[T : @AndroidGraphics.IsPoint] Face_Builder::set_mouth_position(Self, T) -> Self raise @JniRuntime.JniError
+pub fn Face_Builder::set_mouth_position_available() -> Bool
+pub fn[T : @AndroidGraphics.IsPoint] Face_Builder::set_right_eye_position(Self, T) -> Self raise @JniRuntime.JniError
+pub fn Face_Builder::set_right_eye_position_available() -> Bool
+pub fn Face_Builder::set_score(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn Face_Builder::set_score_available() -> Bool
+pub fn Face_Builder::static_class_name() -> Bytes?
+pub fn Face_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn Face_Builder::to_repr(Self) -> @debug.Repr
+pub fn Face_Builder::to_string(Self) -> String
+pub impl Eq for Face_Builder
+pub impl Hash for Face_Builder
+pub impl Show for Face_Builder
+pub impl @debug.Debug for Face_Builder
+pub impl IsFace_Builder for Face_Builder
+pub impl @JavaLang.IsObject for Face_Builder
+pub impl @JniRuntime.JavaObject for Face_Builder
+
+pub struct InputConfiguration(@JniRuntime.JObject)
+pub fn InputConfiguration::as_input_configuration(Self) -> Self
+pub fn InputConfiguration::as_jobject(Self) -> @JniRuntime.JObject
+pub fn InputConfiguration::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] InputConfiguration::cast(T) -> Self?
+pub fn InputConfiguration::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] InputConfiguration::equals(Self, T?) -> Bool
+pub fn InputConfiguration::format(Self) -> Int32
+pub fn InputConfiguration::from_jobject(@JniRuntime.JObject) -> Self
+pub fn InputConfiguration::hash(Self) -> Int32
+pub fn InputConfiguration::hash_code(Self) -> Int32
+pub fn InputConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn InputConfiguration::height(Self) -> Int32
+pub fn InputConfiguration::is_multi_resolution(Self) -> Bool raise @JniRuntime.JniError
+pub fn InputConfiguration::is_multi_resolution_available() -> Bool
+pub fn InputConfiguration::new(Int32, Int32, Int32) -> Self
+pub fn[T : @JavaUtil.IsCollection] InputConfiguration::new_collection_int(T, Int32) -> Self raise @JniRuntime.JniError
+pub fn InputConfiguration::new_collection_int_available() -> Bool
+pub fn InputConfiguration::not_equal(Self, Self) -> Bool
+pub fn InputConfiguration::output(Self, &Logger) -> Unit
+pub fn InputConfiguration::static_class_name() -> Bytes?
+pub fn InputConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn InputConfiguration::to_repr(Self) -> @debug.Repr
+pub fn InputConfiguration::to_string(Self) -> String
+pub fn InputConfiguration::to_string_(Self) -> String?
+pub fn InputConfiguration::width(Self) -> Int32
+pub impl Eq for InputConfiguration
+pub impl Hash for InputConfiguration
+pub impl Show for InputConfiguration
+pub impl @debug.Debug for InputConfiguration
+pub impl IsInputConfiguration for InputConfiguration
+pub impl @JavaLang.IsObject for InputConfiguration
+pub impl @JniRuntime.JavaObject for InputConfiguration
+
+pub struct LensIntrinsicsSample(@JniRuntime.JObject)
+pub fn LensIntrinsicsSample::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LensIntrinsicsSample::as_lens_intrinsics_sample(Self) -> Self
+pub fn LensIntrinsicsSample::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LensIntrinsicsSample::cast(T) -> Self?
+pub fn LensIntrinsicsSample::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] LensIntrinsicsSample::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn LensIntrinsicsSample::equals_available() -> Bool
+pub fn LensIntrinsicsSample::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LensIntrinsicsSample::hash(Self) -> Int32
+pub fn LensIntrinsicsSample::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn LensIntrinsicsSample::hash_code_available() -> Bool
+pub fn LensIntrinsicsSample::hash_combine(Self, Hasher) -> Unit
+pub fn LensIntrinsicsSample::lens_intrinsics(Self) -> @JniRuntime.JFloatArray raise @JniRuntime.JniError
+pub fn LensIntrinsicsSample::lens_intrinsics_available() -> Bool
+pub fn LensIntrinsicsSample::new(Int64, @JniRuntime.JFloatArray) -> Self raise @JniRuntime.JniError
+pub fn LensIntrinsicsSample::new_available() -> Bool
+pub fn LensIntrinsicsSample::not_equal(Self, Self) -> Bool
+pub fn LensIntrinsicsSample::output(Self, &Logger) -> Unit
+pub fn LensIntrinsicsSample::static_class_name() -> Bytes?
+pub fn LensIntrinsicsSample::tap(Self, (Self) -> Unit) -> Self
+pub fn LensIntrinsicsSample::timestamp_nanos(Self) -> Int64 raise @JniRuntime.JniError
+pub fn LensIntrinsicsSample::timestamp_nanos_available() -> Bool
+pub fn LensIntrinsicsSample::to_repr(Self) -> @debug.Repr
+pub fn LensIntrinsicsSample::to_string(Self) -> String
+pub fn LensIntrinsicsSample::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn LensIntrinsicsSample::to_string__available() -> Bool
+pub impl Eq for LensIntrinsicsSample
+pub impl Hash for LensIntrinsicsSample
+pub impl Show for LensIntrinsicsSample
+pub impl @debug.Debug for LensIntrinsicsSample
+pub impl IsLensIntrinsicsSample for LensIntrinsicsSample
+pub impl @JavaLang.IsObject for LensIntrinsicsSample
+pub impl @JniRuntime.JavaObject for LensIntrinsicsSample
+
+pub struct LensShadingMap(@JniRuntime.JObject)
+pub fn LensShadingMap::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LensShadingMap::as_lens_shading_map(Self) -> Self
+pub fn LensShadingMap::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LensShadingMap::cast(T) -> Self?
+pub fn LensShadingMap::column_count(Self) -> Int32
+pub fn LensShadingMap::copy_gain_factors(Self, @JniRuntime.JFloatArray, Int32) -> Unit
+pub fn LensShadingMap::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] LensShadingMap::equals(Self, T) -> Bool
+pub fn LensShadingMap::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LensShadingMap::gain_factor_count(Self) -> Int32
+pub fn LensShadingMap::get_gain_factor(Self, Int32, Int32, Int32) -> Float
+pub fn LensShadingMap::get_gain_factor_vector(Self, Int32, Int32) -> RggbChannelVector?
+pub fn LensShadingMap::get_minimum_gain_factor() -> Float
+pub fn LensShadingMap::hash(Self) -> Int32
+pub fn LensShadingMap::hash_code(Self) -> Int32
+pub fn LensShadingMap::hash_combine(Self, Hasher) -> Unit
+pub fn LensShadingMap::not_equal(Self, Self) -> Bool
+pub fn LensShadingMap::output(Self, &Logger) -> Unit
+pub fn LensShadingMap::row_count(Self) -> Int32
+pub fn LensShadingMap::static_class_name() -> Bytes?
+pub fn LensShadingMap::tap(Self, (Self) -> Unit) -> Self
+pub fn LensShadingMap::to_repr(Self) -> @debug.Repr
+pub fn LensShadingMap::to_string(Self) -> String
+pub fn LensShadingMap::to_string_(Self) -> String?
+pub impl Eq for LensShadingMap
+pub impl Hash for LensShadingMap
+pub impl Show for LensShadingMap
+pub impl @debug.Debug for LensShadingMap
+pub impl IsLensShadingMap for LensShadingMap
+pub impl @JavaLang.IsObject for LensShadingMap
+pub impl @JniRuntime.JavaObject for LensShadingMap
+
+pub struct MandatoryStreamCombination(@JniRuntime.JObject)
+pub fn MandatoryStreamCombination::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MandatoryStreamCombination::as_mandatory_stream_combination(Self) -> Self
+pub fn MandatoryStreamCombination::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MandatoryStreamCombination::cast(T) -> Self?
+pub fn MandatoryStreamCombination::description(Self) -> @JavaLang.CharSequence raise @JniRuntime.JniError
+pub fn MandatoryStreamCombination::description_available() -> Bool
+pub fn MandatoryStreamCombination::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] MandatoryStreamCombination::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn MandatoryStreamCombination::equals_available() -> Bool
+pub fn MandatoryStreamCombination::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MandatoryStreamCombination::hash(Self) -> Int32
+pub fn MandatoryStreamCombination::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MandatoryStreamCombination::hash_code_available() -> Bool
+pub fn MandatoryStreamCombination::hash_combine(Self, Hasher) -> Unit
+pub fn MandatoryStreamCombination::is_reprocessable(Self) -> Bool raise @JniRuntime.JniError
+pub fn MandatoryStreamCombination::is_reprocessable_available() -> Bool
+pub fn MandatoryStreamCombination::not_equal(Self, Self) -> Bool
+pub fn MandatoryStreamCombination::output(Self, &Logger) -> Unit
+pub fn MandatoryStreamCombination::static_class_name() -> Bytes?
+pub fn MandatoryStreamCombination::streams_information(Self) -> @JavaUtil.List[MandatoryStreamCombination_MandatoryStreamInformation] raise @JniRuntime.JniError
+pub fn MandatoryStreamCombination::streams_information_available() -> Bool
+pub fn MandatoryStreamCombination::tap(Self, (Self) -> Unit) -> Self
+pub fn MandatoryStreamCombination::to_repr(Self) -> @debug.Repr
+pub fn MandatoryStreamCombination::to_string(Self) -> String
+pub impl Eq for MandatoryStreamCombination
+pub impl Hash for MandatoryStreamCombination
+pub impl Show for MandatoryStreamCombination
+pub impl @debug.Debug for MandatoryStreamCombination
+pub impl IsMandatoryStreamCombination for MandatoryStreamCombination
+pub impl @JavaLang.IsObject for MandatoryStreamCombination
+pub impl @JniRuntime.JavaObject for MandatoryStreamCombination
+
+pub struct MandatoryStreamCombination_MandatoryStreamInformation(@JniRuntime.JObject)
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::as_mandatory_stream_combination_mandatory_stream_information(Self) -> Self
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::as_object(Self) -> @JavaLang.Object
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::available_sizes(Self) -> @JavaUtil.List[@AndroidUtil.Size] raise @JniRuntime.JniError
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::available_sizes_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] MandatoryStreamCombination_MandatoryStreamInformation::cast(T) -> Self?
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] MandatoryStreamCombination_MandatoryStreamInformation::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::equals_available() -> Bool
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::format(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::format_available() -> Bool
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::get10bit_format(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::get10bit_format_available() -> Bool
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::hash(Self) -> Int32
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::hash_code_available() -> Bool
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::hash_combine(Self, Hasher) -> Unit
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::is10bit_capable(Self) -> Bool raise @JniRuntime.JniError
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::is10bit_capable_available() -> Bool
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::is_input(Self) -> Bool raise @JniRuntime.JniError
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::is_input_available() -> Bool
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::is_maximum_size(Self) -> Bool raise @JniRuntime.JniError
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::is_maximum_size_available() -> Bool
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::is_ultra_high_resolution(Self) -> Bool raise @JniRuntime.JniError
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::is_ultra_high_resolution_available() -> Bool
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::not_equal(Self, Self) -> Bool
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::output(Self, &Logger) -> Unit
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::static_class_name() -> Bytes?
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::stream_use_case(Self) -> Int64 raise @JniRuntime.JniError
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::stream_use_case_available() -> Bool
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::tap(Self, (Self) -> Unit) -> Self
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::to_repr(Self) -> @debug.Repr
+pub fn MandatoryStreamCombination_MandatoryStreamInformation::to_string(Self) -> String
+pub impl Eq for MandatoryStreamCombination_MandatoryStreamInformation
+pub impl Hash for MandatoryStreamCombination_MandatoryStreamInformation
+pub impl Show for MandatoryStreamCombination_MandatoryStreamInformation
+pub impl @debug.Debug for MandatoryStreamCombination_MandatoryStreamInformation
+pub impl IsMandatoryStreamCombination_MandatoryStreamInformation for MandatoryStreamCombination_MandatoryStreamInformation
+pub impl @JavaLang.IsObject for MandatoryStreamCombination_MandatoryStreamInformation
+pub impl @JniRuntime.JavaObject for MandatoryStreamCombination_MandatoryStreamInformation
+
+pub struct MeteringRectangle(@JniRuntime.JObject)
+pub fn MeteringRectangle::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MeteringRectangle::as_metering_rectangle(Self) -> Self
+pub fn MeteringRectangle::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MeteringRectangle::cast(T) -> Self?
+pub fn MeteringRectangle::equal(Self, Self) -> Bool
+pub fn[T : IsMeteringRectangle] MeteringRectangle::equals(Self, T) -> Bool
+pub fn[T : @JavaLang.IsObject] MeteringRectangle::equals_object(Self, T) -> Bool
+pub fn MeteringRectangle::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MeteringRectangle::hash(Self) -> Int32
+pub fn MeteringRectangle::hash_code(Self) -> Int32
+pub fn MeteringRectangle::hash_combine(Self, Hasher) -> Unit
+pub fn MeteringRectangle::height(Self) -> Int32
+pub fn MeteringRectangle::metering_weight(Self) -> Int32
+pub fn[T : @AndroidGraphics.IsRect] MeteringRectangle::new(T, Int32) -> Self
+pub fn MeteringRectangle::new_int_int_int_int_int(Int32, Int32, Int32, Int32, Int32) -> Self
+pub fn[T0 : @AndroidGraphics.IsPoint, T1 : @AndroidUtil.IsSize] MeteringRectangle::new_point_size_int(T0, T1, Int32) -> Self
+pub fn MeteringRectangle::not_equal(Self, Self) -> Bool
+pub fn MeteringRectangle::output(Self, &Logger) -> Unit
+pub fn MeteringRectangle::rect(Self) -> @AndroidGraphics.Rect?
+pub fn MeteringRectangle::size(Self) -> @AndroidUtil.Size?
+pub fn MeteringRectangle::static_class_name() -> Bytes?
+pub fn MeteringRectangle::tap(Self, (Self) -> Unit) -> Self
+pub fn MeteringRectangle::to_repr(Self) -> @debug.Repr
+pub fn MeteringRectangle::to_string(Self) -> String
+pub fn MeteringRectangle::to_string_(Self) -> String?
+pub fn MeteringRectangle::upper_left_point(Self) -> @AndroidGraphics.Point?
+pub fn MeteringRectangle::width(Self) -> Int32
+pub fn MeteringRectangle::x(Self) -> Int32
+pub fn MeteringRectangle::y(Self) -> Int32
+pub impl Eq for MeteringRectangle
+pub impl Hash for MeteringRectangle
+pub impl Show for MeteringRectangle
+pub impl @debug.Debug for MeteringRectangle
+pub impl IsMeteringRectangle for MeteringRectangle
+pub impl @JavaLang.IsObject for MeteringRectangle
+pub impl @JniRuntime.JavaObject for MeteringRectangle
+
+pub struct MultiResolutionStreamConfigurationMap(@JniRuntime.JObject)
+pub fn MultiResolutionStreamConfigurationMap::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MultiResolutionStreamConfigurationMap::as_multi_resolution_stream_configuration_map(Self) -> Self
+pub fn MultiResolutionStreamConfigurationMap::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MultiResolutionStreamConfigurationMap::cast(T) -> Self?
+pub fn MultiResolutionStreamConfigurationMap::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] MultiResolutionStreamConfigurationMap::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn MultiResolutionStreamConfigurationMap::equals_available() -> Bool
+pub fn MultiResolutionStreamConfigurationMap::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MultiResolutionStreamConfigurationMap::get_input_info(Self, Int32) -> @JavaUtil.Collection[MultiResolutionStreamInfo] raise @JniRuntime.JniError
+pub fn MultiResolutionStreamConfigurationMap::get_input_info_available() -> Bool
+pub fn MultiResolutionStreamConfigurationMap::get_output_info(Self, Int32) -> @JavaUtil.Collection[MultiResolutionStreamInfo] raise @JniRuntime.JniError
+pub fn MultiResolutionStreamConfigurationMap::get_output_info_available() -> Bool
+pub fn MultiResolutionStreamConfigurationMap::hash(Self) -> Int32
+pub fn MultiResolutionStreamConfigurationMap::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MultiResolutionStreamConfigurationMap::hash_code_available() -> Bool
+pub fn MultiResolutionStreamConfigurationMap::hash_combine(Self, Hasher) -> Unit
+pub fn MultiResolutionStreamConfigurationMap::input_formats(Self) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn MultiResolutionStreamConfigurationMap::input_formats_available() -> Bool
+pub fn MultiResolutionStreamConfigurationMap::not_equal(Self, Self) -> Bool
+pub fn MultiResolutionStreamConfigurationMap::output(Self, &Logger) -> Unit
+pub fn MultiResolutionStreamConfigurationMap::output_formats(Self) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn MultiResolutionStreamConfigurationMap::output_formats_available() -> Bool
+pub fn MultiResolutionStreamConfigurationMap::static_class_name() -> Bytes?
+pub fn MultiResolutionStreamConfigurationMap::tap(Self, (Self) -> Unit) -> Self
+pub fn MultiResolutionStreamConfigurationMap::to_repr(Self) -> @debug.Repr
+pub fn MultiResolutionStreamConfigurationMap::to_string(Self) -> String
+pub fn MultiResolutionStreamConfigurationMap::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn MultiResolutionStreamConfigurationMap::to_string__available() -> Bool
+pub impl Eq for MultiResolutionStreamConfigurationMap
+pub impl Hash for MultiResolutionStreamConfigurationMap
+pub impl Show for MultiResolutionStreamConfigurationMap
+pub impl @debug.Debug for MultiResolutionStreamConfigurationMap
+pub impl IsMultiResolutionStreamConfigurationMap for MultiResolutionStreamConfigurationMap
+pub impl @JavaLang.IsObject for MultiResolutionStreamConfigurationMap
+pub impl @JniRuntime.JavaObject for MultiResolutionStreamConfigurationMap
+
+pub struct MultiResolutionStreamInfo(@JniRuntime.JObject)
+pub fn MultiResolutionStreamInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MultiResolutionStreamInfo::as_multi_resolution_stream_info(Self) -> Self
+pub fn MultiResolutionStreamInfo::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MultiResolutionStreamInfo::cast(T) -> Self?
+pub fn MultiResolutionStreamInfo::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] MultiResolutionStreamInfo::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn MultiResolutionStreamInfo::equals_available() -> Bool
+pub fn MultiResolutionStreamInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MultiResolutionStreamInfo::hash(Self) -> Int32
+pub fn MultiResolutionStreamInfo::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MultiResolutionStreamInfo::hash_code_available() -> Bool
+pub fn MultiResolutionStreamInfo::hash_combine(Self, Hasher) -> Unit
+pub fn MultiResolutionStreamInfo::height(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MultiResolutionStreamInfo::height_available() -> Bool
+pub fn MultiResolutionStreamInfo::new(Int32, Int32, String) -> Self raise @JniRuntime.JniError
+pub fn MultiResolutionStreamInfo::new_available() -> Bool
+pub fn MultiResolutionStreamInfo::not_equal(Self, Self) -> Bool
+pub fn MultiResolutionStreamInfo::output(Self, &Logger) -> Unit
+pub fn MultiResolutionStreamInfo::physical_camera_id(Self) -> String raise @JniRuntime.JniError
+pub fn MultiResolutionStreamInfo::physical_camera_id_available() -> Bool
+pub fn MultiResolutionStreamInfo::static_class_name() -> Bytes?
+pub fn MultiResolutionStreamInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn MultiResolutionStreamInfo::to_repr(Self) -> @debug.Repr
+pub fn MultiResolutionStreamInfo::to_string(Self) -> String
+pub fn MultiResolutionStreamInfo::width(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MultiResolutionStreamInfo::width_available() -> Bool
+pub impl Eq for MultiResolutionStreamInfo
+pub impl Hash for MultiResolutionStreamInfo
+pub impl Show for MultiResolutionStreamInfo
+pub impl @debug.Debug for MultiResolutionStreamInfo
+pub impl IsMultiResolutionStreamInfo for MultiResolutionStreamInfo
+pub impl @JavaLang.IsObject for MultiResolutionStreamInfo
+pub impl @JniRuntime.JavaObject for MultiResolutionStreamInfo
+
+pub struct OisSample(@JniRuntime.JObject)
+pub fn OisSample::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OisSample::as_object(Self) -> @JavaLang.Object
+pub fn OisSample::as_ois_sample(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] OisSample::cast(T) -> Self?
+pub fn OisSample::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] OisSample::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn OisSample::equals_available() -> Bool
+pub fn OisSample::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OisSample::hash(Self) -> Int32
+pub fn OisSample::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn OisSample::hash_code_available() -> Bool
+pub fn OisSample::hash_combine(Self, Hasher) -> Unit
+pub fn OisSample::new(Int64, Float, Float) -> Self raise @JniRuntime.JniError
+pub fn OisSample::new_available() -> Bool
+pub fn OisSample::not_equal(Self, Self) -> Bool
+pub fn OisSample::output(Self, &Logger) -> Unit
+pub fn OisSample::static_class_name() -> Bytes?
+pub fn OisSample::tap(Self, (Self) -> Unit) -> Self
+pub fn OisSample::timestamp(Self) -> Int64 raise @JniRuntime.JniError
+pub fn OisSample::timestamp_available() -> Bool
+pub fn OisSample::to_repr(Self) -> @debug.Repr
+pub fn OisSample::to_string(Self) -> String
+pub fn OisSample::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn OisSample::to_string__available() -> Bool
+pub fn OisSample::xshift(Self) -> Float raise @JniRuntime.JniError
+pub fn OisSample::xshift_available() -> Bool
+pub fn OisSample::yshift(Self) -> Float raise @JniRuntime.JniError
+pub fn OisSample::yshift_available() -> Bool
+pub impl Eq for OisSample
+pub impl Hash for OisSample
+pub impl Show for OisSample
+pub impl @debug.Debug for OisSample
+pub impl IsOisSample for OisSample
+pub impl @JavaLang.IsObject for OisSample
+pub impl @JniRuntime.JavaObject for OisSample
+
+pub struct OutputConfiguration(@JniRuntime.JObject)
+pub fn OutputConfiguration::add_sensor_pixel_mode_used(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn OutputConfiguration::add_sensor_pixel_mode_used_available() -> Bool
+pub fn[T : @AndroidView.IsSurface] OutputConfiguration::add_surface(Self, T) -> Unit
+pub fn OutputConfiguration::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OutputConfiguration::as_object(Self) -> @JavaLang.Object
+pub fn OutputConfiguration::as_output_configuration(Self) -> Self
+pub fn OutputConfiguration::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] OutputConfiguration::cast(T) -> Self?
+pub fn OutputConfiguration::create_instances_for_multi_resolution_output(@JniRuntime.JObject) -> @JavaUtil.Collection[Self] raise @JniRuntime.JniError
+pub fn OutputConfiguration::create_instances_for_multi_resolution_output_available() -> Bool
+pub fn[T : @JavaUtil.IsCollection] OutputConfiguration::create_instances_for_multi_resolution_output_collection_int(T, Int32) -> @JavaUtil.List[Self] raise @JniRuntime.JniError
+pub fn OutputConfiguration::create_instances_for_multi_resolution_output_collection_int_available() -> Bool
+pub fn OutputConfiguration::describe_contents(Self) -> Int32
+pub fn OutputConfiguration::dynamic_range_profile(Self) -> Int64 raise @JniRuntime.JniError
+pub fn OutputConfiguration::dynamic_range_profile_available() -> Bool
+pub fn OutputConfiguration::enable_surface_sharing(Self) -> Unit
+pub fn OutputConfiguration::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] OutputConfiguration::equals(Self, T?) -> Bool
+pub fn OutputConfiguration::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OutputConfiguration::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn OutputConfiguration::hash(Self) -> Int32
+pub fn OutputConfiguration::hash_code(Self) -> Int32
+pub fn OutputConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn OutputConfiguration::is_readout_timestamp_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn OutputConfiguration::is_readout_timestamp_enabled_available() -> Bool
+pub fn OutputConfiguration::max_shared_surface_count(Self) -> Int32 raise @JniRuntime.JniError
+pub fn OutputConfiguration::max_shared_surface_count_available() -> Bool
+pub fn OutputConfiguration::mirror_mode(Self) -> Int32 raise @JniRuntime.JniError
+pub fn OutputConfiguration::mirror_mode_available() -> Bool
+pub fn[T : @AndroidView.IsSurface] OutputConfiguration::new(T) -> Self
+pub fn[T : @AndroidUtil.IsSize] OutputConfiguration::new_int_int_size(Int32, Int32, T) -> Self raise @JniRuntime.JniError
+pub fn OutputConfiguration::new_int_int_size_available() -> Bool
+pub fn[T : @AndroidUtil.IsSize] OutputConfiguration::new_int_int_size_long(Int32, Int32, T, Int64) -> Self raise @JniRuntime.JniError
+pub fn OutputConfiguration::new_int_int_size_long_available() -> Bool
+pub fn[T : @AndroidUtil.IsSize] OutputConfiguration::new_int_size(Int32, T) -> Self raise @JniRuntime.JniError
+pub fn OutputConfiguration::new_int_size_available() -> Bool
+pub fn[T : @AndroidUtil.IsSize] OutputConfiguration::new_int_size_long(Int32, T, Int64) -> Self raise @JniRuntime.JniError
+pub fn OutputConfiguration::new_int_size_long_available() -> Bool
+pub fn[T : @AndroidView.IsSurface] OutputConfiguration::new_int_surface(Int32, T) -> Self
+pub fn[T0 : @AndroidUtil.IsSize, T1 : @JavaLang.IsClass] OutputConfiguration::new_size_class(T0, T1) -> Self
+pub fn OutputConfiguration::not_equal(Self, Self) -> Bool
+pub fn OutputConfiguration::output(Self, &Logger) -> Unit
+pub fn OutputConfiguration::remove_sensor_pixel_mode_used(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn OutputConfiguration::remove_sensor_pixel_mode_used_available() -> Bool
+pub fn[T : @AndroidView.IsSurface] OutputConfiguration::remove_surface(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn OutputConfiguration::remove_surface_available() -> Bool
+pub fn OutputConfiguration::set_dynamic_range_profile(Self, Int64) -> Unit raise @JniRuntime.JniError
+pub fn OutputConfiguration::set_dynamic_range_profile_available() -> Bool
+pub fn OutputConfiguration::set_mirror_mode(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn OutputConfiguration::set_mirror_mode_available() -> Bool
+pub fn OutputConfiguration::set_physical_camera_id(Self, String?) -> Unit raise @JniRuntime.JniError
+pub fn OutputConfiguration::set_physical_camera_id_available() -> Bool
+pub fn OutputConfiguration::set_readout_timestamp_enabled(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn OutputConfiguration::set_readout_timestamp_enabled_available() -> Bool
+pub fn OutputConfiguration::set_stream_use_case(Self, Int64) -> Unit raise @JniRuntime.JniError
+pub fn OutputConfiguration::set_stream_use_case_available() -> Bool
+pub fn[T : @JavaUtil.IsCollection] OutputConfiguration::set_surfaces_for_multi_resolution_output(T, @JniRuntime.JObject) -> Unit raise @JniRuntime.JniError
+pub fn OutputConfiguration::set_surfaces_for_multi_resolution_output_available() -> Bool
+pub fn OutputConfiguration::set_timestamp_base(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn OutputConfiguration::set_timestamp_base_available() -> Bool
+pub fn OutputConfiguration::static_class_name() -> Bytes?
+pub fn OutputConfiguration::stream_use_case(Self) -> Int64 raise @JniRuntime.JniError
+pub fn OutputConfiguration::stream_use_case_available() -> Bool
+pub fn OutputConfiguration::surface(Self) -> @AndroidView.Surface?
+pub fn OutputConfiguration::surface_group_id(Self) -> Int32
+pub fn OutputConfiguration::surfaces(Self) -> @JavaUtil.List[@AndroidView.Surface]
+pub fn OutputConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn OutputConfiguration::timestamp_base(Self) -> Int32 raise @JniRuntime.JniError
+pub fn OutputConfiguration::timestamp_base_available() -> Bool
+pub fn OutputConfiguration::to_repr(Self) -> @debug.Repr
+pub fn OutputConfiguration::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] OutputConfiguration::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for OutputConfiguration
+pub impl Hash for OutputConfiguration
+pub impl Show for OutputConfiguration
+pub impl @debug.Debug for OutputConfiguration
+pub impl IsOutputConfiguration for OutputConfiguration
+pub impl @AndroidOs.IsParcelable for OutputConfiguration
+pub impl @JavaLang.IsObject for OutputConfiguration
+pub impl @JniRuntime.JavaObject for OutputConfiguration
+
+pub struct RecommendedStreamConfigurationMap(@JniRuntime.JObject)
+pub fn RecommendedStreamConfigurationMap::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RecommendedStreamConfigurationMap::as_object(Self) -> @JavaLang.Object
+pub fn RecommendedStreamConfigurationMap::as_recommended_stream_configuration_map(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] RecommendedStreamConfigurationMap::cast(T) -> Self?
+pub fn RecommendedStreamConfigurationMap::equal(Self, Self) -> Bool
+pub fn RecommendedStreamConfigurationMap::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RecommendedStreamConfigurationMap::get_high_resolution_output_sizes(Self, Int32) -> @JavaUtil.Set[@AndroidUtil.Size]? raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::get_high_resolution_output_sizes_available() -> Bool
+pub fn[T : @AndroidUtil.IsSize] RecommendedStreamConfigurationMap::get_high_speed_video_fps_ranges_for(Self, T) -> @JavaUtil.Set[@AndroidUtil.Range[@JavaLang.Integer]]? raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::get_high_speed_video_fps_ranges_for_available() -> Bool
+pub fn[T : @AndroidUtil.IsRange] RecommendedStreamConfigurationMap::get_high_speed_video_sizes_for(Self, T) -> @JavaUtil.Set[@AndroidUtil.Size]? raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::get_high_speed_video_sizes_for_available() -> Bool
+pub fn RecommendedStreamConfigurationMap::get_input_sizes(Self, Int32) -> @JavaUtil.Set[@AndroidUtil.Size]? raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::get_input_sizes_available() -> Bool
+pub fn[T0 : @JavaLang.IsClass, T1 : @AndroidUtil.IsSize] RecommendedStreamConfigurationMap::get_output_min_frame_duration(Self, T0, T1) -> Int64 raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::get_output_min_frame_duration_available() -> Bool
+pub fn[T : @AndroidUtil.IsSize] RecommendedStreamConfigurationMap::get_output_min_frame_duration_int_size(Self, Int32, T) -> Int64 raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::get_output_min_frame_duration_int_size_available() -> Bool
+pub fn[W : @JavaLang.IsClass] RecommendedStreamConfigurationMap::get_output_sizes(Self, W) -> @JavaUtil.Set[@AndroidUtil.Size]? raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::get_output_sizes_available() -> Bool
+pub fn RecommendedStreamConfigurationMap::get_output_sizes_int(Self, Int32) -> @JavaUtil.Set[@AndroidUtil.Size]? raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::get_output_sizes_int_available() -> Bool
+pub fn[T0 : @JavaLang.IsClass, T1 : @AndroidUtil.IsSize] RecommendedStreamConfigurationMap::get_output_stall_duration(Self, T0, T1) -> Int64 raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::get_output_stall_duration_available() -> Bool
+pub fn[T : @AndroidUtil.IsSize] RecommendedStreamConfigurationMap::get_output_stall_duration_int_size(Self, Int32, T) -> Int64 raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::get_output_stall_duration_int_size_available() -> Bool
+pub fn RecommendedStreamConfigurationMap::get_valid_output_formats_for_input(Self, Int32) -> @JavaUtil.Set[@JavaLang.Integer]? raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::get_valid_output_formats_for_input_available() -> Bool
+pub fn RecommendedStreamConfigurationMap::hash(Self) -> Int32
+pub fn RecommendedStreamConfigurationMap::hash_combine(Self, Hasher) -> Unit
+pub fn RecommendedStreamConfigurationMap::high_speed_video_fps_ranges(Self) -> @JavaUtil.Set[@AndroidUtil.Range[@JavaLang.Integer]]? raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::high_speed_video_fps_ranges_available() -> Bool
+pub fn RecommendedStreamConfigurationMap::high_speed_video_sizes(Self) -> @JavaUtil.Set[@AndroidUtil.Size]? raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::high_speed_video_sizes_available() -> Bool
+pub fn RecommendedStreamConfigurationMap::input_formats(Self) -> @JavaUtil.Set[@JavaLang.Integer]? raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::input_formats_available() -> Bool
+pub fn[T : @AndroidView.IsSurface] RecommendedStreamConfigurationMap::is_output_supported_for(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::is_output_supported_for_available() -> Bool
+pub fn RecommendedStreamConfigurationMap::is_output_supported_for_int(Self, Int32) -> Bool raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::is_output_supported_for_int_available() -> Bool
+pub fn RecommendedStreamConfigurationMap::not_equal(Self, Self) -> Bool
+pub fn RecommendedStreamConfigurationMap::output(Self, &Logger) -> Unit
+pub fn RecommendedStreamConfigurationMap::output_formats(Self) -> @JavaUtil.Set[@JavaLang.Integer] raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::output_formats_available() -> Bool
+pub fn RecommendedStreamConfigurationMap::recommended_use_case(Self) -> Int32 raise @JniRuntime.JniError
+pub fn RecommendedStreamConfigurationMap::recommended_use_case_available() -> Bool
+pub fn RecommendedStreamConfigurationMap::static_class_name() -> Bytes?
+pub fn RecommendedStreamConfigurationMap::tap(Self, (Self) -> Unit) -> Self
+pub fn RecommendedStreamConfigurationMap::to_repr(Self) -> @debug.Repr
+pub fn RecommendedStreamConfigurationMap::to_string(Self) -> String
+pub impl Eq for RecommendedStreamConfigurationMap
+pub impl Hash for RecommendedStreamConfigurationMap
+pub impl Show for RecommendedStreamConfigurationMap
+pub impl @debug.Debug for RecommendedStreamConfigurationMap
+pub impl IsRecommendedStreamConfigurationMap for RecommendedStreamConfigurationMap
+pub impl @JavaLang.IsObject for RecommendedStreamConfigurationMap
+pub impl @JniRuntime.JavaObject for RecommendedStreamConfigurationMap
+
+pub struct RggbChannelVector(@JniRuntime.JObject)
+pub fn RggbChannelVector::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RggbChannelVector::as_object(Self) -> @JavaLang.Object
+pub fn RggbChannelVector::as_rggb_channel_vector(Self) -> Self
+pub fn RggbChannelVector::blue(Self) -> Float
+pub fn[T : @JniRuntime.JavaObject] RggbChannelVector::cast(T) -> Self?
+pub fn RggbChannelVector::copy_to(Self, @JniRuntime.JFloatArray, Int32) -> Unit
+pub fn RggbChannelVector::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] RggbChannelVector::equals(Self, T) -> Bool
+pub fn RggbChannelVector::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RggbChannelVector::get_component(Self, Int32) -> Float
+pub fn RggbChannelVector::green_even(Self) -> Float
+pub fn RggbChannelVector::green_odd(Self) -> Float
+pub fn RggbChannelVector::hash(Self) -> Int32
+pub fn RggbChannelVector::hash_code(Self) -> Int32
+pub fn RggbChannelVector::hash_combine(Self, Hasher) -> Unit
+pub fn RggbChannelVector::new(Float, Float, Float, Float) -> Self
+pub fn RggbChannelVector::not_equal(Self, Self) -> Bool
+pub fn RggbChannelVector::output(Self, &Logger) -> Unit
+pub fn RggbChannelVector::red(Self) -> Float
+pub fn RggbChannelVector::static_class_name() -> Bytes?
+pub fn RggbChannelVector::tap(Self, (Self) -> Unit) -> Self
+pub fn RggbChannelVector::to_repr(Self) -> @debug.Repr
+pub fn RggbChannelVector::to_string(Self) -> String
+pub fn RggbChannelVector::to_string_(Self) -> String?
+pub impl Eq for RggbChannelVector
+pub impl Hash for RggbChannelVector
+pub impl Show for RggbChannelVector
+pub impl @debug.Debug for RggbChannelVector
+pub impl IsRggbChannelVector for RggbChannelVector
+pub impl @JavaLang.IsObject for RggbChannelVector
+pub impl @JniRuntime.JavaObject for RggbChannelVector
+
+pub struct SessionConfiguration(@JniRuntime.JObject)
+pub fn SessionConfiguration::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SessionConfiguration::as_object(Self) -> @JavaLang.Object
+pub fn SessionConfiguration::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn SessionConfiguration::as_session_configuration(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SessionConfiguration::cast(T) -> Self?
+pub fn SessionConfiguration::clear_color_space(Self) -> Unit raise @JniRuntime.JniError
+pub fn SessionConfiguration::clear_color_space_available() -> Bool
+pub fn SessionConfiguration::color_space(Self) -> @AndroidGraphics.ColorSpace? raise @JniRuntime.JniError
+pub fn SessionConfiguration::color_space_available() -> Bool
+pub fn SessionConfiguration::creator_available() -> Bool
+pub fn SessionConfiguration::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SessionConfiguration::describe_contents_available() -> Bool
+pub fn SessionConfiguration::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] SessionConfiguration::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn SessionConfiguration::equals_available() -> Bool
+pub fn SessionConfiguration::executor(Self) -> @JavaUtilConcurrent.Executor? raise @JniRuntime.JniError
+pub fn SessionConfiguration::executor_available() -> Bool
+pub fn SessionConfiguration::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SessionConfiguration::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn SessionConfiguration::hash(Self) -> Int32
+pub fn SessionConfiguration::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SessionConfiguration::hash_code_available() -> Bool
+pub fn SessionConfiguration::hash_combine(Self, Hasher) -> Unit
+pub fn SessionConfiguration::input_configuration(Self) -> InputConfiguration? raise @JniRuntime.JniError
+pub fn SessionConfiguration::input_configuration_available() -> Bool
+pub fn[T1 : @JavaUtil.IsList, T2 : @JavaUtilConcurrent.IsExecutor] SessionConfiguration::new(Int32, T1, T2, @JniRuntime.JObject) -> Self raise @JniRuntime.JniError
+pub fn SessionConfiguration::new_available() -> Bool
+pub fn[T : @JavaUtil.IsList] SessionConfiguration::new_ret_void(Int32, T) -> Self raise @JniRuntime.JniError
+pub fn SessionConfiguration::new_ret_void_available() -> Bool
+pub fn SessionConfiguration::not_equal(Self, Self) -> Bool
+pub fn SessionConfiguration::output(Self, &Logger) -> Unit
+pub fn SessionConfiguration::output_configurations(Self) -> @JavaUtil.List[OutputConfiguration]? raise @JniRuntime.JniError
+pub fn SessionConfiguration::output_configurations_available() -> Bool
+pub fn SessionConfiguration::session_parameters(Self) -> @JniRuntime.JObject? raise @JniRuntime.JniError
+pub fn SessionConfiguration::session_parameters_available() -> Bool
+pub fn SessionConfiguration::session_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SessionConfiguration::session_type_available() -> Bool
+pub fn[T : @AndroidGraphics.IsColorSpace_Named] SessionConfiguration::set_color_space(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SessionConfiguration::set_color_space_available() -> Bool
+pub fn[T : IsInputConfiguration] SessionConfiguration::set_input_configuration(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SessionConfiguration::set_input_configuration_available() -> Bool
+pub fn SessionConfiguration::set_session_parameters(Self, @JniRuntime.JObject) -> Unit raise @JniRuntime.JniError
+pub fn SessionConfiguration::set_session_parameters_available() -> Bool
+pub fn[T : @JavaUtilConcurrent.IsExecutor] SessionConfiguration::set_state_callback(Self, T, @JniRuntime.JObject) -> Unit raise @JniRuntime.JniError
+pub fn SessionConfiguration::set_state_callback_available() -> Bool
+pub fn SessionConfiguration::state_callback(Self) -> @JniRuntime.JObject? raise @JniRuntime.JniError
+pub fn SessionConfiguration::state_callback_available() -> Bool
+pub fn SessionConfiguration::static_class_name() -> Bytes?
+pub fn SessionConfiguration::tap(Self, (Self) -> Unit) -> Self
+pub fn SessionConfiguration::to_repr(Self) -> @debug.Repr
+pub fn SessionConfiguration::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] SessionConfiguration::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SessionConfiguration::write_to_parcel_available() -> Bool
+pub impl Eq for SessionConfiguration
+pub impl Hash for SessionConfiguration
+pub impl Show for SessionConfiguration
+pub impl @debug.Debug for SessionConfiguration
+pub impl IsSessionConfiguration for SessionConfiguration
+pub impl @AndroidOs.IsParcelable for SessionConfiguration
+pub impl @JavaLang.IsObject for SessionConfiguration
+pub impl @JniRuntime.JavaObject for SessionConfiguration
+
+pub struct StreamConfigurationMap(@JniRuntime.JObject)
+pub fn StreamConfigurationMap::as_jobject(Self) -> @JniRuntime.JObject
+pub fn StreamConfigurationMap::as_object(Self) -> @JavaLang.Object
+pub fn StreamConfigurationMap::as_stream_configuration_map(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] StreamConfigurationMap::cast(T) -> Self?
+pub fn StreamConfigurationMap::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] StreamConfigurationMap::equals(Self, T) -> Bool
+pub fn StreamConfigurationMap::from_jobject(@JniRuntime.JObject) -> Self
+pub fn StreamConfigurationMap::get_high_resolution_output_sizes(Self, Int32) -> @JniRuntime.JObjectArray[@AndroidUtil.Size]?
+pub fn[T : @AndroidUtil.IsSize] StreamConfigurationMap::get_high_speed_video_fps_ranges_for(Self, T) -> @JniRuntime.JObjectArray[@AndroidUtil.Range[@JavaLang.Integer]]?
+pub fn[T : @AndroidUtil.IsRange] StreamConfigurationMap::get_high_speed_video_sizes_for(Self, T) -> @JniRuntime.JObjectArray[@AndroidUtil.Size]?
+pub fn StreamConfigurationMap::get_input_sizes(Self, Int32) -> @JniRuntime.JObjectArray[@AndroidUtil.Size]?
+pub fn[T0 : @JavaLang.IsClass, T1 : @AndroidUtil.IsSize] StreamConfigurationMap::get_output_min_frame_duration(Self, T0, T1) -> Int64
+pub fn[T : @AndroidUtil.IsSize] StreamConfigurationMap::get_output_min_frame_duration_int_size(Self, Int32, T) -> Int64
+pub fn[W : @JavaLang.IsClass] StreamConfigurationMap::get_output_sizes(Self, W) -> @JniRuntime.JObjectArray[@AndroidUtil.Size]?
+pub fn StreamConfigurationMap::get_output_sizes_int(Self, Int32) -> @JniRuntime.JObjectArray[@AndroidUtil.Size]?
+pub fn[T0 : @JavaLang.IsClass, T1 : @AndroidUtil.IsSize] StreamConfigurationMap::get_output_stall_duration(Self, T0, T1) -> Int64
+pub fn[T : @AndroidUtil.IsSize] StreamConfigurationMap::get_output_stall_duration_int_size(Self, Int32, T) -> Int64
+pub fn StreamConfigurationMap::get_valid_output_formats_for_input(Self, Int32) -> @JniRuntime.JIntArray?
+pub fn StreamConfigurationMap::hash(Self) -> Int32
+pub fn StreamConfigurationMap::hash_code(Self) -> Int32
+pub fn StreamConfigurationMap::hash_combine(Self, Hasher) -> Unit
+pub fn StreamConfigurationMap::high_speed_video_fps_ranges(Self) -> @JniRuntime.JObjectArray[@AndroidUtil.Range[@JavaLang.Integer]]?
+pub fn StreamConfigurationMap::high_speed_video_sizes(Self) -> @JniRuntime.JObjectArray[@AndroidUtil.Size]?
+pub fn StreamConfigurationMap::input_formats(Self) -> @JniRuntime.JIntArray?
+pub fn[T : @AndroidView.IsSurface] StreamConfigurationMap::is_output_supported_for(Self, T) -> Bool
+pub fn[W : @JavaLang.IsClass] StreamConfigurationMap::is_output_supported_for_class(W) -> Bool
+pub fn StreamConfigurationMap::is_output_supported_for_int(Self, Int32) -> Bool
+pub fn StreamConfigurationMap::not_equal(Self, Self) -> Bool
+pub fn StreamConfigurationMap::output(Self, &Logger) -> Unit
+pub fn StreamConfigurationMap::output_formats(Self) -> @JniRuntime.JIntArray?
+pub fn StreamConfigurationMap::static_class_name() -> Bytes?
+pub fn StreamConfigurationMap::tap(Self, (Self) -> Unit) -> Self
+pub fn StreamConfigurationMap::to_repr(Self) -> @debug.Repr
+pub fn StreamConfigurationMap::to_string(Self) -> String
+pub fn StreamConfigurationMap::to_string_(Self) -> String?
+pub impl Eq for StreamConfigurationMap
+pub impl Hash for StreamConfigurationMap
+pub impl Show for StreamConfigurationMap
+pub impl @debug.Debug for StreamConfigurationMap
+pub impl IsStreamConfigurationMap for StreamConfigurationMap
+pub impl @JavaLang.IsObject for StreamConfigurationMap
+pub impl @JniRuntime.JavaObject for StreamConfigurationMap
+
+pub struct TonemapCurve(@JniRuntime.JObject)
+pub fn TonemapCurve::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TonemapCurve::as_object(Self) -> @JavaLang.Object
+pub fn TonemapCurve::as_tonemap_curve(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TonemapCurve::cast(T) -> Self?
+pub fn TonemapCurve::copy_color_curve(Self, Int32, @JniRuntime.JFloatArray, Int32) -> Unit
+pub fn TonemapCurve::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] TonemapCurve::equals(Self, T?) -> Bool
+pub fn TonemapCurve::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TonemapCurve::get_level_black() -> Float
+pub fn TonemapCurve::get_level_white() -> Float
+pub fn TonemapCurve::get_point(Self, Int32, Int32) -> @AndroidGraphics.PointF?
+pub fn TonemapCurve::get_point_count(Self, Int32) -> Int32
+pub fn TonemapCurve::hash(Self) -> Int32
+pub fn TonemapCurve::hash_code(Self) -> Int32
+pub fn TonemapCurve::hash_combine(Self, Hasher) -> Unit
+pub fn TonemapCurve::new(@JniRuntime.JFloatArray, @JniRuntime.JFloatArray, @JniRuntime.JFloatArray) -> Self
+pub fn TonemapCurve::not_equal(Self, Self) -> Bool
+pub fn TonemapCurve::output(Self, &Logger) -> Unit
+pub fn TonemapCurve::static_class_name() -> Bytes?
+pub fn TonemapCurve::tap(Self, (Self) -> Unit) -> Self
+pub fn TonemapCurve::to_repr(Self) -> @debug.Repr
+pub fn TonemapCurve::to_string(Self) -> String
+pub fn TonemapCurve::to_string_(Self) -> String?
+pub impl Eq for TonemapCurve
+pub impl Hash for TonemapCurve
+pub impl Show for TonemapCurve
+pub impl @debug.Debug for TonemapCurve
+pub impl IsTonemapCurve for TonemapCurve
+pub impl @JavaLang.IsObject for TonemapCurve
+pub impl @JniRuntime.JavaObject for TonemapCurve
+
+// Type aliases
+
+// Traits
+pub(open) trait IsBlackLevelPattern {
+  fn as_black_level_pattern(Self) -> BlackLevelPattern
+}
+
+pub(open) trait IsCapability {
+  fn as_capability(Self) -> Capability
+}
+
+pub(open) trait IsColorSpaceProfiles {
+  fn as_color_space_profiles(Self) -> ColorSpaceProfiles
+}
+
+pub(open) trait IsColorSpaceTransform {
+  fn as_color_space_transform(Self) -> ColorSpaceTransform
+}
+
+pub(open) trait IsDeviceStateSensorOrientationMap {
+  fn as_device_state_sensor_orientation_map(Self) -> DeviceStateSensorOrientationMap
+}
+
+pub(open) trait IsDeviceStateSensorOrientationMap_Builder {
+  fn as_device_state_sensor_orientation_map_builder(Self) -> DeviceStateSensorOrientationMap_Builder
+}
+
+pub(open) trait IsDynamicRangeProfiles {
+  fn as_dynamic_range_profiles(Self) -> DynamicRangeProfiles
+}
+
+pub(open) trait IsExtensionSessionConfiguration {
+  fn as_extension_session_configuration(Self) -> ExtensionSessionConfiguration
+}
+
+pub(open) trait IsFace {
+  fn as_face(Self) -> Face
+}
+
+pub(open) trait IsFace_Builder {
+  fn as_face_builder(Self) -> Face_Builder
+}
+
+pub(open) trait IsInputConfiguration {
+  fn as_input_configuration(Self) -> InputConfiguration
+}
+
+pub(open) trait IsLensIntrinsicsSample {
+  fn as_lens_intrinsics_sample(Self) -> LensIntrinsicsSample
+}
+
+pub(open) trait IsLensShadingMap {
+  fn as_lens_shading_map(Self) -> LensShadingMap
+}
+
+pub(open) trait IsMandatoryStreamCombination {
+  fn as_mandatory_stream_combination(Self) -> MandatoryStreamCombination
+}
+
+pub(open) trait IsMandatoryStreamCombination_MandatoryStreamInformation {
+  fn as_mandatory_stream_combination_mandatory_stream_information(Self) -> MandatoryStreamCombination_MandatoryStreamInformation
+}
+
+pub(open) trait IsMeteringRectangle {
+  fn as_metering_rectangle(Self) -> MeteringRectangle
+}
+
+pub(open) trait IsMultiResolutionStreamConfigurationMap {
+  fn as_multi_resolution_stream_configuration_map(Self) -> MultiResolutionStreamConfigurationMap
+}
+
+pub(open) trait IsMultiResolutionStreamInfo {
+  fn as_multi_resolution_stream_info(Self) -> MultiResolutionStreamInfo
+}
+
+pub(open) trait IsOisSample {
+  fn as_ois_sample(Self) -> OisSample
+}
+
+pub(open) trait IsOutputConfiguration {
+  fn as_output_configuration(Self) -> OutputConfiguration
+}
+
+pub(open) trait IsRecommendedStreamConfigurationMap {
+  fn as_recommended_stream_configuration_map(Self) -> RecommendedStreamConfigurationMap
+}
+
+pub(open) trait IsRggbChannelVector {
+  fn as_rggb_channel_vector(Self) -> RggbChannelVector
+}
+
+pub(open) trait IsSessionConfiguration {
+  fn as_session_configuration(Self) -> SessionConfiguration
+}
+
+pub(open) trait IsStreamConfigurationMap {
+  fn as_stream_configuration_map(Self) -> StreamConfigurationMap
+}
+
+pub(open) trait IsTonemapCurve {
+  fn as_tonemap_curve(Self) -> TonemapCurve
+}

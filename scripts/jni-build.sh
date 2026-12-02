@@ -62,7 +62,7 @@ strip_pkg_prefix() {
   echo "${p}"
 }
 
-DEFAULT_GEN_PKGS=(JavaLang Android AndroidOs AndroidContent AndroidContentPm AndroidView AndroidViewAccessibility AndroidViewAnimation AndroidViewInputmethod AndroidWindow AndroidWidget AndroidApp AndroidAnimation AndroidGraphics AndroidGraphicsFonts AndroidUtil JavaUtil JavaIo JavaNet JavaNio JavaNioCharset JavaNioFile JavaxNetSsl JavaSecurity JavaxCrypto JavaxCryptoSpec AndroidSecurityKeystore AndroidIcuText AndroidIcuNumber OrgJson AndroidText AndroidTextStyle AndroidTextMethod AndroidGraphicsDrawable AndroidContentRes AndroidNet AndroidWebkit AndroidMedia AndroidProvider AndroidDatabase AndroidDatabaseSqlite)
+DEFAULT_GEN_PKGS=(JavaLang Android AndroidOs AndroidContent AndroidContentPm AndroidView AndroidViewAccessibility AndroidViewAnimation AndroidViewInputmethod AndroidWindow AndroidWidget AndroidApp AndroidAnimation AndroidGraphics AndroidGraphicsFonts AndroidUtil JavaUtil JavaIo JavaNet JavaNio JavaNioCharset JavaNioFile JavaxNetSsl JavaSecurity JavaxCrypto JavaxCryptoSpec AndroidSecurityKeystore AndroidIcuText AndroidIcuNumber OrgJson AndroidText AndroidTextStyle AndroidTextMethod AndroidGraphicsDrawable AndroidContentRes AndroidNet AndroidNetNsd AndroidWebkit AndroidMedia AndroidProvider AndroidDatabase AndroidDatabaseSqlite AndroidBluetooth AndroidBluetoothLe AndroidHardwareCamera2 AndroidHardwareCamera2Params)
 
 case "${CMD}" in
   generate)
@@ -268,7 +268,7 @@ files = [
 assert files, "publish-check: moon package --list returned empty"
 leaks = [f for f in files if f.startswith(("JniTools/", "JniGen/", "JniHostGen/", "examples/"))]
 assert not leaks, f"publish-check: excluded paths leaked into package: {leaks[:10]}"
-assert any(f.startswith("generated/") for f in files), "publish-check: generated/ missing from moon package --list"
+assert any(f.startswith("generated/") or f.endswith(".generated.mbt") for f in files), "publish-check: generated bindings missing from moon package --list"
 print(f"publish-check: ok ({len(files)} files in moon package --list)")
 '
     rm -rf _build/publish-check

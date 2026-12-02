@@ -1,0 +1,1 @@
+../generated/AndroidBluetooth/BluetoothAdapter_LeScanCallback.generated.mbt

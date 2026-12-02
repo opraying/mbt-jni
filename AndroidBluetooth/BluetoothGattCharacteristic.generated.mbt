@@ -1,0 +1,1 @@
+../generated/AndroidBluetooth/BluetoothGattCharacteristic.generated.mbt

@@ -37,10 +37,31 @@ let m_future_cancel : MemberCell = MemberCell::make(
 )
 
 ///|
-let m_time_unit : MemberCell = MemberCell::make(
-  b"java/util/concurrent/TimeUnit", b"valueOf", b"(Ljava/lang/String;)Ljava/util/concurrent/TimeUnit;",
+let f_time_unit_milliseconds : FieldCell = FieldCell::make(
+  b"java/util/concurrent/TimeUnit", b"MILLISECONDS", b"Ljava/util/concurrent/TimeUnit;",
   true,
 )
+
+///|
+let cached_time_unit_ms : @ref.Ref[JObject?] = @ref.Ref(None)
+
+///|
+fn time_unit_milliseconds() -> JObject raise JniError {
+  match cached_time_unit_ms.val {
+    Some(unit) => unit
+    None =>
+      match f_time_unit_milliseconds.get_static_obj() {
+        Some(unit) => {
+          cached_time_unit_ms.val = Some(unit)
+          unit
+        }
+        None => {
+          check_jni()
+          raise Missing
+        }
+      }
+  }
+}
 
 ///|
 let m_run : MemberCell = MemberCell::make(
@@ -105,28 +126,13 @@ pub fn future_get(
   future : JObject,
   timeout_ms : Int64,
 ) -> JObject? raise JniError {
-  let millis = match jstring("MILLISECONDS") {
-    Some(name) => name
-    None => raise Missing
-  }
-  let unit_args = m_time_unit.borrow_args(1)
-  unit_args.set_obj(0, millis)
-  let unit = m_time_unit.invoke_static_obj(unit_args)
-  m_time_unit.release_args()
-  keepalive(millis)
-  let unit = match unit {
-    Some(u) => u
-    None => {
-      check_jni()
-      raise Missing
-    }
-  }
+  let unit = time_unit_milliseconds()
   let args = m_future_get.borrow_args(2)
+  defer m_future_get.release_args()
+  defer keepalive(unit)
   args.set_i64(0, timeout_ms)
   args.set_obj(1, unit)
   let value = m_future_get.invoke_obj(future, args)
-  m_future_get.release_args()
-  keepalive(unit)
   check_jni()
   value
 }

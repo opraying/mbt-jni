@@ -1,0 +1,1 @@
+../generated/AndroidBluetooth/BluetoothHidDeviceAppQosSettings.generated.mbt

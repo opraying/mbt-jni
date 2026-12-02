@@ -1,0 +1,1 @@
+../generated/AndroidBluetooth/BluetoothAssignedNumbers.generated.mbt

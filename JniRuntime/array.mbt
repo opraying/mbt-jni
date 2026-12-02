@@ -64,6 +64,219 @@ extern "C" fn jni_byte_array_set_one(
 ) -> Unit = "jni_byte_array_set_one"
 
 ///|
+#borrow(array_obj)
+extern "C" fn jni_prim_array_get_one_bool(
+  array_obj : JObject,
+  index : Int32,
+) -> Int32 = "jni_prim_array_get_one_bool"
+
+///|
+#borrow(array_obj)
+extern "C" fn jni_prim_array_set_one_bool(
+  array_obj : JObject,
+  index : Int32,
+  value : Int32,
+) -> Unit = "jni_prim_array_set_one_bool"
+
+///|
+#borrow(array_obj)
+extern "C" fn jni_prim_array_get_one_char(
+  array_obj : JObject,
+  index : Int32,
+) -> Int32 = "jni_prim_array_get_one_char"
+
+///|
+#borrow(array_obj)
+extern "C" fn jni_prim_array_set_one_char(
+  array_obj : JObject,
+  index : Int32,
+  value : Int32,
+) -> Unit = "jni_prim_array_set_one_char"
+
+///|
+#borrow(array_obj)
+extern "C" fn jni_prim_array_get_one_short(
+  array_obj : JObject,
+  index : Int32,
+) -> Int32 = "jni_prim_array_get_one_short"
+
+///|
+#borrow(array_obj)
+extern "C" fn jni_prim_array_set_one_short(
+  array_obj : JObject,
+  index : Int32,
+  value : Int32,
+) -> Unit = "jni_prim_array_set_one_short"
+
+///|
+#borrow(array_obj)
+extern "C" fn jni_prim_array_get_one_int(
+  array_obj : JObject,
+  index : Int32,
+) -> Int32 = "jni_prim_array_get_one_int"
+
+///|
+#borrow(array_obj)
+extern "C" fn jni_prim_array_set_one_int(
+  array_obj : JObject,
+  index : Int32,
+  value : Int32,
+) -> Unit = "jni_prim_array_set_one_int"
+
+///|
+#borrow(array_obj)
+extern "C" fn jni_prim_array_get_one_long(
+  array_obj : JObject,
+  index : Int32,
+) -> Int64 = "jni_prim_array_get_one_long"
+
+///|
+#borrow(array_obj)
+extern "C" fn jni_prim_array_set_one_long(
+  array_obj : JObject,
+  index : Int32,
+  value : Int64,
+) -> Unit = "jni_prim_array_set_one_long"
+
+///|
+#borrow(array_obj)
+extern "C" fn jni_prim_array_get_one_float(
+  array_obj : JObject,
+  index : Int32,
+) -> Float = "jni_prim_array_get_one_float"
+
+///|
+#borrow(array_obj)
+extern "C" fn jni_prim_array_set_one_float(
+  array_obj : JObject,
+  index : Int32,
+  value : Float,
+) -> Unit = "jni_prim_array_set_one_float"
+
+///|
+#borrow(array_obj)
+extern "C" fn jni_prim_array_get_one_double(
+  array_obj : JObject,
+  index : Int32,
+) -> Double = "jni_prim_array_get_one_double"
+
+///|
+#borrow(array_obj)
+extern "C" fn jni_prim_array_set_one_double(
+  array_obj : JObject,
+  index : Int32,
+  value : Double,
+) -> Unit = "jni_prim_array_set_one_double"
+
+///|
+#borrow(array_obj, buf)
+extern "C" fn jni_array_region_slice_bytes(
+  array_obj : JObject,
+  kind : Int32,
+  start : Int32,
+  buf : Bytes,
+  buf_offset : Int32,
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_array_region_slice_bytes"
+
+///|
+#borrow(array_obj, buf)
+extern "C" fn jni_array_region_slice_u8(
+  array_obj : JObject,
+  kind : Int32,
+  start : Int32,
+  buf : FixedArray[Byte],
+  buf_offset : Int32,
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_array_region_slice_u8"
+
+///|
+#borrow(array_obj, buf)
+extern "C" fn jni_array_region_slice_u16(
+  array_obj : JObject,
+  kind : Int32,
+  start : Int32,
+  buf : FixedArray[UInt16],
+  buf_offset : Int32,
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_array_region_slice_u16"
+
+///|
+#borrow(array_obj, buf)
+extern "C" fn jni_array_region_slice_i16(
+  array_obj : JObject,
+  kind : Int32,
+  start : Int32,
+  buf : FixedArray[Int16],
+  buf_offset : Int32,
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_array_region_slice_i16"
+
+///|
+#borrow(array_obj, buf)
+extern "C" fn jni_array_region_slice_i32(
+  array_obj : JObject,
+  kind : Int32,
+  start : Int32,
+  buf : FixedArray[Int32],
+  buf_offset : Int32,
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_array_region_slice_i32"
+
+///|
+#borrow(array_obj, buf)
+extern "C" fn jni_array_region_slice_i64(
+  array_obj : JObject,
+  kind : Int32,
+  start : Int32,
+  buf : FixedArray[Int64],
+  buf_offset : Int32,
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_array_region_slice_i64"
+
+///|
+#borrow(array_obj, buf)
+extern "C" fn jni_array_region_slice_f32(
+  array_obj : JObject,
+  kind : Int32,
+  start : Int32,
+  buf : FixedArray[Float],
+  buf_offset : Int32,
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_array_region_slice_f32"
+
+///|
+#borrow(array_obj, buf)
+extern "C" fn jni_array_region_slice_f64(
+  array_obj : JObject,
+  kind : Int32,
+  start : Int32,
+  buf : FixedArray[Double],
+  buf_offset : Int32,
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_array_region_slice_f64"
+
+///|
+#borrow(array_obj, buf_obj)
+extern "C" fn jni_prim_array_blit_direct_buffer(
+  array_obj : JObject,
+  kind : Int32,
+  arr_offset : Int32,
+  buf_obj : JObject,
+  buf_byte_offset : Int32,
+  elem_count : Int32,
+  to_buf : Int32,
+) -> Int32 = "jni_prim_array_blit_direct_buffer"
+
+///|
 #borrow(array_obj, buf)
 extern "C" fn jni_array_region_i32(
   array_obj : JObject,
@@ -492,6 +705,88 @@ pub fn direct_buffer_capacity(buf : JObject) -> Int64 {
 }
 
 ///|
+let m_buffer_position : MemberCell = MemberCell::make(
+  b"java/nio/Buffer", b"position", b"()I", false,
+)
+
+///|
+let m_buffer_limit : MemberCell = MemberCell::make(
+  b"java/nio/Buffer", b"limit", b"()I", false,
+)
+
+///|
+let m_buffer_set_position : MemberCell = MemberCell::make(
+  b"java/nio/Buffer", b"position", b"(I)Ljava/nio/Buffer;", false,
+)
+
+///|
+let m_buffer_set_limit : MemberCell = MemberCell::make(
+  b"java/nio/Buffer", b"limit", b"(I)Ljava/nio/Buffer;", false,
+)
+
+///|
+/// Returns `Buffer.position()` for a Java `java.nio.Buffer` (or `0` on host).
+pub fn direct_buffer_position(buf : JObject) -> Int32 {
+  if !is_android() {
+    return 0
+  }
+  m_buffer_position.invoke_i32_0(buf)
+}
+
+///|
+/// Returns `Buffer.limit()` for a Java `java.nio.Buffer` (or `0` on host).
+pub fn direct_buffer_limit(buf : JObject) -> Int32 {
+  if !is_android() {
+    return 0
+  }
+  m_buffer_limit.invoke_i32_0(buf)
+}
+
+///|
+/// Updates `Buffer.limit(limit)` then `Buffer.position(position)` on a Java `java.nio.Buffer`.
+/// Returns `false` if `position < 0`, `limit < position`, `limit` exceeds capacity, or on host.
+pub fn direct_buffer_set_position_limit(
+  buf : JObject,
+  position : Int32,
+  limit : Int32,
+) -> Bool {
+  if !is_android() || position < 0 || limit < position {
+    return false
+  }
+  let cap = jni_direct_buffer_capacity(buf)
+  if cap >= 0L && limit.to_int64() > cap {
+    return false
+  }
+  match m_buffer_set_limit.invoke_obj_i32(buf, limit) {
+    None => {
+      if jni_failed() != 0 {
+        ignore(jni_take_exception())
+      }
+      return false
+    }
+    Some(_) => ()
+  }
+  if jni_failed() != 0 {
+    ignore(jni_take_exception())
+    return false
+  }
+  match m_buffer_set_position.invoke_obj_i32(buf, position) {
+    None => {
+      if jni_failed() != 0 {
+        ignore(jni_take_exception())
+      }
+      return false
+    }
+    Some(_) => ()
+  }
+  if jni_failed() != 0 {
+    ignore(jni_take_exception())
+    return false
+  }
+  true
+}
+
+///|
 /// Copies `len` bytes from `src[src_start..]` into a direct `ByteBuffer` at `offset` (`memcpy`).
 pub fn direct_buffer_copy_from_bytes(
   buf : JObject,
@@ -537,7 +832,7 @@ pub struct DirectBuffer {
 ///|
 /// Allocates a zeroed native buffer of `capacity` bytes and wraps it in a direct `ByteBuffer`.
 pub fn DirectBuffer::alloc(capacity : Int32) -> DirectBuffer? {
-  if capacity < 0 {
+  if capacity < 0 || !is_android() {
     return None
   }
   match adopt_object(jni_alloc_direct_buffer(capacity.to_int64())) {
@@ -551,6 +846,23 @@ pub fn DirectBuffer::alloc(capacity : Int32) -> DirectBuffer? {
       }
     }
   }
+}
+
+///|
+/// Wraps an existing Java-owned direct `java.nio.ByteBuffer` (such as from
+/// `MediaCodec`, `Camera2` `Image.Plane`, `AudioRecord`, or `FileChannel`)
+/// without taking ownership of its backing memory.
+/// Returns `None` when `buf` is not a direct buffer or its capacity exceeds `Int32`.
+pub fn DirectBuffer::wrap(buf : JObject) -> DirectBuffer? {
+  let addr = jni_direct_buffer_address(buf)
+  if addr == 0UL {
+    return None
+  }
+  let cap = jni_direct_buffer_capacity(buf)
+  if cap < 0L || cap > 2147483647L {
+    return None
+  }
+  Some({ obj: buf, addr, cap: cap.to_int(), })
 }
 
 ///|
@@ -678,4 +990,41 @@ pub fn DirectBuffer::to_bytes(
   } else {
     None
   }
+}
+
+///|
+/// Returns the Java `ByteBuffer.position()` cursor.
+pub fn DirectBuffer::position(self : DirectBuffer) -> Int32 {
+  direct_buffer_position(self.obj)
+}
+
+///|
+/// Returns the Java `ByteBuffer.limit()` cursor.
+pub fn DirectBuffer::limit(self : DirectBuffer) -> Int32 {
+  direct_buffer_limit(self.obj)
+}
+
+///|
+/// Sets both `limit` and `position` on the underlying Java `ByteBuffer`.
+/// Returns `false` if the range is out of `[0, capacity]` or on host.
+pub fn DirectBuffer::set_position_limit(
+  self : DirectBuffer,
+  position : Int32,
+  limit : Int32,
+) -> Bool {
+  if position < 0 || limit < position || limit > self.cap {
+    return false
+  }
+  direct_buffer_set_position_limit(self.obj, position, limit)
+}
+
+///|
+/// Copies the active Java buffer window `[position .. limit)` into a fresh `Bytes`.
+pub fn DirectBuffer::remaining_bytes(self : DirectBuffer) -> Bytes? {
+  let pos = self.position()
+  let lim = self.limit()
+  if pos < 0 || lim < pos || lim > self.cap {
+    return None
+  }
+  self.to_bytes(offset=pos, len=lim - pos)
 }

@@ -1,0 +1,1 @@
+../generated/AndroidBluetooth/BluetoothProfile.generated.mbt

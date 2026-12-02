@@ -1,0 +1,1 @@
+../generated/AndroidHardwareCamera2Params/MandatoryStreamCombination_MandatoryStreamInformation.generated.mbt

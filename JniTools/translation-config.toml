@@ -122,6 +122,11 @@ class = []
 "androidx/biometric/BiometricPrompt$AuthenticationCallback" = ["onAuthenticationError", "onAuthenticationSucceeded", "onAuthenticationFailed"]
 "com/google/android/material/tabs/TabLayout$OnTabSelectedListener" = []
 "com/google/android/material/navigation/NavigationBarView$OnItemSelectedListener" = []
+"android/bluetooth/BluetoothGattCallback" = ["onConnectionStateChange", "onServicesDiscovered", "onCharacteristicRead", "onCharacteristicWrite", "onCharacteristicChanged", "onDescriptorWrite", "onMtuChanged"]
+"android/bluetooth/le/ScanCallback" = ["onScanResult", "onBatchScanResults", "onScanFailed"]
+"android/hardware/camera2/CameraDevice$StateCallback" = ["onClosed"]
+"android/hardware/camera2/CameraCaptureSession$StateCallback" = []
+"android/hardware/camera2/CameraCaptureSession$CaptureCallback" = ["onCaptureCompleted", "onCaptureFailed"]
 
 # Void overrides in `[subclass]` that should NOT auto-call `super` before
 # MoonBit; default impl calls `super_<method>`, letting MoonBit control order.

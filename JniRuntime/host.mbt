@@ -266,6 +266,88 @@ fn fire_life() -> Unit {
 }
 
 ///|
+/// Process-wide `mbt.runtime.MbtApplication` callbacks (runs on cold process
+/// launch even when Android/Wear OS starts a `Service`, `BroadcastReceiver`,
+/// `Worker`, or `TileService` without launching `MbtActivity`).
+priv struct AppLifeBox {
+  on_attach_base_context : (JObject) -> Unit
+  on_create : (JObject) -> Unit
+  on_trim_memory : (JObject, Int32) -> Unit
+  on_low_memory : (JObject) -> Unit
+  on_configuration_changed : (JObject, JObject) -> Unit
+}
+
+///|
+let app_life_box : @ref.Ref[AppLifeBox?] = @ref.Ref(None)
+
+///|
+fn fire_app_life() -> Unit {
+  let kind = jni_app_life_kind()
+  match adopt_object(jni_app_life_self()) {
+    None => ()
+    Some(app_obj) =>
+      match app_life_box.val {
+        None => ()
+        Some(box) =>
+          if kind == 0 {
+            (box.on_attach_base_context)(app_obj)
+          } else if kind == 1 {
+            (box.on_create)(app_obj)
+          } else if kind == 2 {
+            (box.on_trim_memory)(app_obj, jni_app_life_i32())
+          } else if kind == 3 {
+            (box.on_low_memory)(app_obj)
+          } else if kind == 4 {
+            match adopt_object(jni_app_life_obj()) {
+              Some(cfg) => (box.on_configuration_changed)(app_obj, cfg)
+              None => ()
+            }
+          }
+      }
+  }
+}
+
+///|
+/// Registers process-wide `mbt.runtime.MbtApplication` lifecycle hooks.
+/// Suitable for initializing WorkManager/Wear OS services, channels, and
+/// subclass factories on cold process startup before any Activity runs.
+pub fn on_application(
+  on_attach_base_context~ : (JObject) -> Unit = noop_activity,
+  on_create~ : (JObject) -> Unit = noop_activity,
+  on_trim_memory~ : (JObject, Int32) -> Unit = noop_activity_int_arg,
+  on_low_memory~ : (JObject) -> Unit = noop_activity,
+  on_configuration_changed~ : (JObject, JObject) -> Unit = noop_activity_obj,
+) -> Unit {
+  app_life_box.val = Some({
+    on_attach_base_context,
+    on_create,
+    on_trim_memory,
+    on_low_memory,
+    on_configuration_changed,
+  })
+  jni_set_app_life(fn(call) { call() }, fire_app_life)
+}
+
+///|
+extern "C" fn jni_app_life_kind() -> Int32 = "jni_app_life_kind"
+
+///|
+extern "C" fn jni_app_life_self() -> NullableObject = "jni_app_life_self"
+
+///|
+extern "C" fn jni_app_life_i32() -> Int32 = "jni_app_life_i32"
+
+///|
+extern "C" fn jni_app_life_obj() -> NullableObject = "jni_app_life_obj"
+
+///|
+#borrow(closure)
+extern "C" fn jni_set_app_life(
+  invoke : FuncRef[(() -> Unit) -> Unit],
+  closure : () -> Unit,
+) -> Unit = "jni_set_app_life"
+
+///|
 /// Installs `life` as the process-wide `MbtActivity` callbacks.
 pub fn app(life : Life) -> Unit {
   life_box.val = Some({ life, })

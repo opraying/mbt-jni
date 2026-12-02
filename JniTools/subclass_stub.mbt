@@ -435,11 +435,33 @@ fn stub_method(builder : ClassBuilder, spec : StubSpec, m : StubMethod) -> Unit 
 ///|
 /// The `.class` bytes of one stub.
 pub fn stub_class(spec : StubSpec) -> Bytes {
+  stub_class_with_lib(spec, "")
+}
+
+///|
+/// Like `stub_class`, and when `lib_name != ""` emits `<clinit>()V` invoking
+/// `MbtHandler.ensureLoaded(lib_name)` so cold-started manifest components
+/// (`Service`, `BroadcastReceiver`, `Worker`, Wear OS `TileService`, etc.)
+/// load the native library before `MbtHandler.adopt` runs.
+pub fn stub_class_with_lib(spec : StubSpec, lib_name : String) -> Bytes {
   let builder = ClassBuilder::new(spec.name, spec.super_name)
   for iface in spec.interfaces {
     builder.add_interface(iface)
   }
   builder.add_field(ACC_PRIVATE, "handle", "J")
+  if lib_name != "" {
+    let lib = builder.string_ref(lib_name)
+    let ensure = builder.method_ref(
+      HANDLER,
+      "ensureLoaded",
+      "(Ljava/lang/String;)V",
+    )
+    let clinit = ClassBytes::new()
+    ldc_w(clinit, lib)
+    invokestatic(clinit, ensure)
+    clinit.op(0xB1)
+    builder.add_code(ACC_STATIC, "<clinit>", "()V", clinit, 2, 0)
+  }
   for ctor in spec.ctors {
     stub_ctor(builder, spec, ctor, true)
     stub_ctor(builder, spec, ctor, false)

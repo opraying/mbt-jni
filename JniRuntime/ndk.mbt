@@ -48,6 +48,190 @@ extern "C" fn jni_ndk_native_window_set_buffers_geometry(
 extern "C" fn jni_ndk_native_window_release(window_ptr : UInt64) -> Unit = "jni_ndk_native_window_release"
 
 ///|
+priv struct VSyncBox {
+  handler : (Int64) -> Unit
+}
+
+///|
+#borrow(box)
+extern "C" fn jni_ndk_post_vsync(
+  invoke : FuncRef[(VSyncBox, Int64) -> Unit],
+  box : VSyncBox,
+) -> Int32 = "jni_ndk_post_vsync"
+
+///|
+#borrow(bitmap, out_info)
+extern "C" fn jni_ndk_bitmap_info(
+  bitmap : JObject,
+  out_info : FixedArray[Int32],
+) -> Int32 = "jni_ndk_bitmap_info"
+
+///|
+#borrow(bitmap, dst, out_info)
+extern "C" fn jni_ndk_bitmap_read_pixels(
+  bitmap : JObject,
+  dst : FixedArray[Byte],
+  dst_offset : Int32,
+  out_info : FixedArray[Int32],
+) -> Int32 = "jni_ndk_bitmap_read_pixels"
+
+///|
+#borrow(bitmap, src, out_info)
+extern "C" fn jni_ndk_bitmap_write_pixels(
+  bitmap : JObject,
+  src : Bytes,
+  src_offset : Int32,
+  src_len : Int32,
+  out_info : FixedArray[Int32],
+) -> Int32 = "jni_ndk_bitmap_write_pixels"
+
+///|
+#borrow(bitmap, dst_buf, out_info)
+extern "C" fn jni_ndk_bitmap_blit_direct(
+  bitmap : JObject,
+  dst_buf : JObject,
+  out_info : FixedArray[Int32],
+) -> Int32 = "jni_ndk_bitmap_blit_direct"
+
+///|
+#borrow(src)
+extern "C" fn jni_ndk_native_window_present_rgba(
+  window_ptr : UInt64,
+  src : Bytes,
+  src_offset : Int32,
+  src_len : Int32,
+  width : Int32,
+  height : Int32,
+  src_stride_bytes : Int32,
+) -> Int32 = "jni_ndk_native_window_present_rgba"
+
+///|
+priv type HardwareBufferHandle
+
+///|
+extern "C" fn jni_ndk_hwbuf_alloc(
+  width : Int32,
+  height : Int32,
+  layers : Int32,
+  format : Int32,
+  usage : UInt64,
+) -> HardwareBufferHandle = "jni_ndk_hwbuf_alloc"
+
+///|
+#borrow(hb_obj)
+extern "C" fn jni_ndk_hwbuf_from_java(hb_obj : JObject) -> HardwareBufferHandle = "jni_ndk_hwbuf_from_java"
+
+///|
+#borrow(handle)
+extern "C" fn jni_ndk_hwbuf_to_java(
+  handle : HardwareBufferHandle,
+) -> NullableObject = "jni_ndk_hwbuf_to_java"
+
+///|
+#borrow(handle, out_i32, out_u64)
+extern "C" fn jni_ndk_hwbuf_describe(
+  handle : HardwareBufferHandle,
+  out_i32 : FixedArray[Int32],
+  out_u64 : FixedArray[UInt64],
+) -> Int32 = "jni_ndk_hwbuf_describe"
+
+///|
+#borrow(handle)
+extern "C" fn jni_ndk_hwbuf_raw_ptr(handle : HardwareBufferHandle) -> UInt64 = "jni_ndk_hwbuf_raw_ptr"
+
+///|
+#borrow(handle, dst)
+extern "C" fn jni_ndk_hwbuf_read_bytes(
+  handle : HardwareBufferHandle,
+  dst : FixedArray[Byte],
+  dst_offset : Int32,
+) -> Int32 = "jni_ndk_hwbuf_read_bytes"
+
+///|
+#borrow(handle, src)
+extern "C" fn jni_ndk_hwbuf_write_bytes(
+  handle : HardwareBufferHandle,
+  src : Bytes,
+  src_offset : Int32,
+  src_len : Int32,
+) -> Int32 = "jni_ndk_hwbuf_write_bytes"
+
+///|
+#borrow(handle)
+extern "C" fn jni_ndk_hwbuf_close(handle : HardwareBufferHandle) -> Unit = "jni_ndk_hwbuf_close"
+
+///|
+#borrow(handle)
+extern "C" fn jni_ndk_hwbuf_is_closed(handle : HardwareBufferHandle) -> Int32 = "jni_ndk_hwbuf_is_closed"
+
+///|
+extern "C" fn jni_ndk_sensor_available(sensor_type : Int32) -> Int32 = "jni_ndk_sensor_available"
+
+///|
+priv type SensorStreamHandle
+
+///|
+extern "C" fn jni_ndk_sensor_open(
+  sensor_type : Int32,
+  sampling_period_us : Int32,
+) -> SensorStreamHandle = "jni_ndk_sensor_open"
+
+///|
+#borrow(handle, out_meta, out_ts, out_vals)
+extern "C" fn jni_ndk_sensor_poll(
+  handle : SensorStreamHandle,
+  max_events : Int32,
+  out_meta : FixedArray[Int32],
+  out_ts : FixedArray[Int64],
+  out_vals : FixedArray[Float],
+) -> Int32 = "jni_ndk_sensor_poll"
+
+///|
+#borrow(handle)
+extern "C" fn jni_ndk_sensor_close(handle : SensorStreamHandle) -> Unit = "jni_ndk_sensor_close"
+
+///|
+#borrow(handle)
+extern "C" fn jni_ndk_sensor_is_closed(handle : SensorStreamHandle) -> Int32 = "jni_ndk_sensor_is_closed"
+
+///|
+priv struct LooperFdBox {
+  handler : (Int32, Int32) -> Bool
+}
+
+///|
+priv type LooperWatchHandle
+
+///|
+#borrow(box)
+extern "C" fn jni_ndk_looper_watch_fd(
+  fd : Int32,
+  events : Int32,
+  invoke : FuncRef[(LooperFdBox, Int32, Int32) -> Int32],
+  box : LooperFdBox,
+) -> LooperWatchHandle = "jni_ndk_looper_watch_fd"
+
+///|
+#borrow(handle)
+extern "C" fn jni_ndk_looper_watch_is_active(
+  handle : LooperWatchHandle,
+) -> Int32 = "jni_ndk_looper_watch_is_active"
+
+///|
+#borrow(handle)
+extern "C" fn jni_ndk_looper_watch_close(handle : LooperWatchHandle) -> Unit = "jni_ndk_looper_watch_close"
+
+///|
+#borrow(name)
+extern "C" fn jni_ndk_shared_memory_create(name : Bytes, size : Int32) -> Int32 = "jni_ndk_shared_memory_create"
+
+///|
+extern "C" fn jni_ndk_shared_memory_size(fd : Int32) -> Int64 = "jni_ndk_shared_memory_size"
+
+///|
+extern "C" fn jni_ndk_shared_memory_set_prot(fd : Int32, prot : Int32) -> Int32 = "jni_ndk_shared_memory_set_prot"
+
+///|
 fn ndk_c_utf8(path : String) -> Bytes? {
   let buf : Array[Byte] = []
   for c in path {
@@ -89,8 +273,8 @@ pub fn asset_manager_from_java(
   asset_manager : JObject,
 ) -> UInt64 raise JniError {
   require_ndk()
+  defer keepalive(asset_manager)
   let ptr = jni_ndk_asset_manager_from_java(asset_manager)
-  keepalive(asset_manager)
   if ptr == 0UL {
     check_jni()
     raise Missing
@@ -107,13 +291,13 @@ pub fn asset_open_fd(
   path : String,
 ) -> (Int32, Int64, Int64) raise JniError {
   require_ndk()
+  defer keepalive(asset_manager)
   let c_path = match ndk_c_utf8(path) {
     Some(b) => b
     None => raise Missing
   }
   let meta : FixedArray[Int64] = FixedArray::make(2, 0L)
   let fd = jni_ndk_asset_open_fd(asset_manager, c_path, meta)
-  keepalive(asset_manager)
   if fd < 0 {
     check_jni()
     raise Missing
@@ -129,13 +313,13 @@ pub fn asset_read_bytes(
   path : String,
 ) -> Bytes raise JniError {
   require_ndk()
+  defer keepalive(asset_manager)
   let c_path = match ndk_c_utf8(path) {
     Some(b) => b
     None => raise Missing
   }
   let ok : FixedArray[Int32] = FixedArray::make(1, 0)
   let bytes = jni_ndk_asset_read_bytes(asset_manager, c_path, ok)
-  keepalive(asset_manager)
   if ok[0] == 0 {
     check_jni()
     raise Missing
@@ -148,8 +332,8 @@ pub fn asset_read_bytes(
 /// Release with `native_window_release` when finished.
 pub fn native_window_from_surface(surface : JObject) -> UInt64 raise JniError {
   require_ndk()
+  defer keepalive(surface)
   let ptr = jni_ndk_native_window_from_surface(surface)
-  keepalive(surface)
   if ptr == 0UL {
     check_jni()
     raise Missing
@@ -190,4 +374,695 @@ pub fn native_window_set_buffers_geometry(
 /// `ANativeWindow_release`. Safe no-op when `window_ptr == 0UL`.
 pub fn native_window_release(window_ptr : UInt64) -> Unit {
   jni_ndk_native_window_release(window_ptr)
+}
+
+// ---------------------------------------------------------------------------
+// 1. AChoreographer VSync
+// ---------------------------------------------------------------------------
+
+///|
+/// Post a one-shot `AChoreographer` VSync frame callback on the current Looper
+/// thread. Receives the `CLOCK_MONOTONIC` frame timestamp in nanoseconds.
+/// Raises `JniError::unavailable()` on non-Android hosts or `Missing` when the
+/// calling thread has no `ALooper`.
+pub fn post_vsync_frame(on_frame : (Int64) -> Unit) -> Unit raise JniError {
+  require_ndk()
+  let box : VSyncBox = { handler: on_frame, }
+  if jni_ndk_post_vsync(fn(b, ts) { (b.handler)(ts) }, box) != 0 {
+    raise Missing
+  }
+}
+
+///|
+/// Subscribe to continuous `AChoreographer` VSync frames on the current Looper
+/// thread. Reposts automatically while the `Subscription` is active and
+/// `on_frame(frame_time_ns)` returns `true`.
+pub fn on_vsync_frames(
+  on_frame : (Int64) -> Bool,
+) -> Subscription raise JniError {
+  require_ndk()
+  let active = @ref.Ref(true)
+  fn schedule_next() -> Unit raise JniError {
+    post_vsync_frame(fn(frame_ns) {
+      if !active.val {
+        return
+      }
+      let keep = on_frame(frame_ns)
+      if keep && active.val {
+        schedule_next() catch {
+          _ => active.val = false
+        }
+      } else {
+        active.val = false
+      }
+    })
+  }
+  schedule_next()
+  Subscription::with_active(fn() { active.val = false }, fn() { active.val })
+}
+
+///|
+/// Suspend the current `@async` coroutine until the next `AChoreographer` VSync
+/// tick on Android's main Looper, returning the `CLOCK_MONOTONIC` frame
+/// timestamp in nanoseconds.
+pub async fn await_vsync_frame() -> Int64 {
+  require_ndk()
+  let box = CallBox::new()
+  let ts_slot : @ref.Ref[Int64?] = @ref.Ref(None)
+  let err_slot : @ref.Ref[JniError?] = @ref.Ref(None)
+  let cancelled = @ref.Ref(false)
+  errdefer {
+    cancelled.val = true
+  }
+  dispatch_main(fn() {
+    if cancelled.val {
+      box.complete()
+      jni_async_wake()
+      return
+    }
+    post_vsync_frame(fn(frame_ns) {
+      if !cancelled.val {
+        ts_slot.val = Some(frame_ns)
+      }
+      box.complete()
+      jni_async_wake()
+    }) catch {
+      e => {
+        err_slot.val = Some(e)
+        box.complete()
+        jni_async_wake()
+      }
+    }
+  })
+  box.wait()
+  match err_slot.val {
+    Some(e) => raise e
+    None =>
+      match ts_slot.val {
+        Some(ts) => ts
+        None => raise JniError::cancelled()
+      }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 2. AndroidBitmap & ANativeWindow CPU Presenter
+// ---------------------------------------------------------------------------
+
+///|
+/// Metadata returned by `AndroidBitmap_getInfo` (`libjnigraphics.so`).
+pub(all) struct BitmapInfo {
+  width : Int32
+  height : Int32
+  stride : Int32
+  format : Int32
+  flags : Int32
+}
+
+///|
+pub impl Eq for BitmapInfo with fn equal(self, other) {
+  self.width == other.width &&
+  self.height == other.height &&
+  self.stride == other.stride &&
+  self.format == other.format &&
+  self.flags == other.flags
+}
+
+///|
+pub extend BitmapInfo with Eq::{equal, not_equal}
+
+///|
+pub impl Show for BitmapInfo with fn output(self, logger) {
+  logger.write_string(
+    "BitmapInfo(width=\{self.width}, height=\{self.height}, stride=\{self.stride}, format=\{self.format}, flags=\{self.flags})",
+  )
+}
+
+///|
+pub extend BitmapInfo with Show::{output, to_string}
+
+///|
+pub impl Debug for BitmapInfo with fn to_repr(self) {
+  Repr::opaque_("BitmapInfo", Repr::literal(self.to_string()))
+}
+
+///|
+pub extend BitmapInfo with Debug::{to_repr}
+
+///|
+fn bitmap_info_from_array(raw : FixedArray[Int32]) -> BitmapInfo {
+  {
+    width: raw[0],
+    height: raw[1],
+    stride: raw[2],
+    format: raw[3],
+    flags: raw[4],
+  }
+}
+
+///|
+fn check_bitmap_rc(rc : Int32) -> Unit raise JniError {
+  if rc == -3 {
+    raise JniError::unavailable()
+  }
+  if rc != 0 {
+    check_jni()
+    raise Missing
+  }
+}
+
+///|
+/// Query width, height, row stride (bytes), pixel format, and flags of an
+/// `android.graphics.Bitmap` via dynamically loaded `libjnigraphics.so`.
+pub fn bitmap_info(bitmap : JObject) -> BitmapInfo raise JniError {
+  require_ndk()
+  defer keepalive(bitmap)
+  let raw : FixedArray[Int32] = FixedArray::make(5, 0)
+  let rc = jni_ndk_bitmap_info(bitmap, raw)
+  check_bitmap_rc(rc)
+  bitmap_info_from_array(raw)
+}
+
+///|
+/// Lock an `android.graphics.Bitmap`'s native pixel memory and copy all
+/// `stride * height` bytes into `dst[dst_offset..]`.
+pub fn bitmap_read_pixels(
+  bitmap : JObject,
+  dst : FixedArray[Byte],
+  dst_offset~ : Int32 = 0,
+) -> BitmapInfo raise JniError {
+  require_ndk()
+  defer keepalive(bitmap)
+  if dst_offset < 0 || dst_offset > dst.length() {
+    raise Missing
+  }
+  let raw : FixedArray[Int32] = FixedArray::make(5, 0)
+  let rc = jni_ndk_bitmap_read_pixels(bitmap, dst, dst_offset, raw)
+  check_bitmap_rc(rc)
+  bitmap_info_from_array(raw)
+}
+
+///|
+/// Lock an `android.graphics.Bitmap`'s native pixel memory and overwrite all
+/// `stride * height` bytes from `src` (zero-copy `BytesView` slice).
+pub fn bitmap_write_pixels(
+  bitmap : JObject,
+  src : BytesView,
+) -> BitmapInfo raise JniError {
+  require_ndk()
+  defer keepalive(bitmap)
+  let raw : FixedArray[Int32] = FixedArray::make(5, 0)
+  let rc = jni_ndk_bitmap_write_pixels(
+    bitmap,
+    src.data(),
+    src.start_offset(),
+    src.length(),
+    raw,
+  )
+  check_bitmap_rc(rc)
+  bitmap_info_from_array(raw)
+}
+
+///|
+/// Lock an `android.graphics.Bitmap` and `memcpy` its pixels directly into a
+/// `DirectBuffer` without touching the MoonBit heap.
+pub fn bitmap_blit_to_direct_buffer(
+  bitmap : JObject,
+  dst : DirectBuffer,
+) -> BitmapInfo raise JniError {
+  require_ndk()
+  defer keepalive(bitmap)
+  let dst_obj = dst.as_jobject()
+  defer keepalive(dst_obj)
+  let raw : FixedArray[Int32] = FixedArray::make(5, 0)
+  let rc = jni_ndk_bitmap_blit_direct(bitmap, dst_obj, raw)
+  check_bitmap_rc(rc)
+  bitmap_info_from_array(raw)
+}
+
+///|
+/// Present an RGBA8888 CPU pixel buffer onto an `ANativeWindow*` via
+/// `ANativeWindow_lock` -> stride-aware row `memcpy` -> `ANativeWindow_unlockAndPost`.
+pub fn native_window_present_rgba(
+  window_ptr : UInt64,
+  pixels : BytesView,
+  width : Int32,
+  height : Int32,
+  src_stride_bytes? : Int32,
+) -> Unit raise JniError {
+  require_ndk()
+  if window_ptr == 0UL || width <= 0 || height <= 0 {
+    raise Missing
+  }
+  let row_bytes = width.to_int64() * 4L
+  let stride = match src_stride_bytes {
+    Some(s) => s
+    None => width * 4
+  }
+  if stride.to_int64() < row_bytes {
+    raise Missing
+  }
+  let needed = (height - 1).to_int64() * stride.to_int64() + row_bytes
+  if needed > pixels.length().to_int64() {
+    raise Missing
+  }
+  if jni_ndk_native_window_present_rgba(
+      window_ptr,
+      pixels.data(),
+      pixels.start_offset(),
+      pixels.length(),
+      width,
+      height,
+      stride,
+    ) !=
+    0 {
+    raise Missing
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 3. AHardwareBuffer (API 26+)
+// ---------------------------------------------------------------------------
+
+///|
+/// Description of an Android `AHardwareBuffer` (`AHardwareBuffer_Desc`).
+pub(all) struct HardwareBufferDesc {
+  width : Int32
+  height : Int32
+  layers : Int32
+  format : Int32
+  usage : UInt64
+  stride : Int32
+}
+
+///|
+pub impl Eq for HardwareBufferDesc with fn equal(self, other) {
+  self.width == other.width &&
+  self.height == other.height &&
+  self.layers == other.layers &&
+  self.format == other.format &&
+  self.usage == other.usage &&
+  self.stride == other.stride
+}
+
+///|
+pub extend HardwareBufferDesc with Eq::{equal, not_equal}
+
+///|
+pub impl Show for HardwareBufferDesc with fn output(self, logger) {
+  logger.write_string(
+    "HardwareBufferDesc(width=\{self.width}, height=\{self.height}, layers=\{self.layers}, format=\{self.format}, usage=\{self.usage}, stride=\{self.stride})",
+  )
+}
+
+///|
+pub extend HardwareBufferDesc with Show::{output, to_string}
+
+///|
+pub impl Debug for HardwareBufferDesc with fn to_repr(self) {
+  Repr::opaque_("HardwareBufferDesc", Repr::literal(self.to_string()))
+}
+
+///|
+pub extend HardwareBufferDesc with Debug::{to_repr}
+
+///|
+/// Reference-counted wrapper over an Android NDK `AHardwareBuffer*` (API 26+).
+/// Calls `AHardwareBuffer_release` on `close()` or garbage collection.
+pub struct HardwareBuffer {
+  priv raw : HardwareBufferHandle
+}
+
+///|
+/// Allocate a new native `AHardwareBuffer` with the given dimensions, pixel
+/// format (`AHARDWAREBUFFER_FORMAT_*`), usage mask (`AHARDWAREBUFFER_USAGE_*`),
+/// and layer count.
+pub fn HardwareBuffer::alloc(
+  width : Int32,
+  height : Int32,
+  format : Int32,
+  usage : UInt64,
+  layers~ : Int32 = 1,
+) -> HardwareBuffer raise JniError {
+  require_ndk()
+  if width <= 0 || height <= 0 || layers <= 0 || format <= 0 {
+    raise Missing
+  }
+  let raw = jni_ndk_hwbuf_alloc(width, height, layers, format, usage)
+  if jni_ndk_hwbuf_is_closed(raw) != 0 {
+    raise Missing
+  }
+  { raw, }
+}
+
+///|
+/// Adopt a Java `android.hardware.HardwareBuffer` into an owned native
+/// `HardwareBuffer` (`AHardwareBuffer_fromHardwareBuffer` + `acquire`).
+pub fn HardwareBuffer::from_java(
+  hb_obj : JObject,
+) -> HardwareBuffer raise JniError {
+  require_ndk()
+  defer keepalive(hb_obj)
+  let raw = jni_ndk_hwbuf_from_java(hb_obj)
+  if jni_ndk_hwbuf_is_closed(raw) != 0 {
+    check_jni()
+    raise Missing
+  }
+  { raw, }
+}
+
+///|
+/// Wrap this native `AHardwareBuffer` in a new Java
+/// `android.hardware.HardwareBuffer` (`AHardwareBuffer_toHardwareBuffer`).
+pub fn HardwareBuffer::to_java(self : HardwareBuffer) -> JObject raise JniError {
+  require_ndk()
+  if self.is_closed() {
+    raise Missing
+  }
+  match adopt_object(jni_ndk_hwbuf_to_java(self.raw)) {
+    Some(obj) => obj
+    None => {
+      check_jni()
+      raise Missing
+    }
+  }
+}
+
+///|
+/// Return the `AHardwareBuffer_Desc` metadata for this buffer, or a zeroed
+/// `HardwareBufferDesc` if the handle is closed.
+pub fn HardwareBuffer::describe(self : HardwareBuffer) -> HardwareBufferDesc {
+  let out_i32 : FixedArray[Int32] = FixedArray::make(5, 0)
+  let out_u64 : FixedArray[UInt64] = FixedArray::make(1, 0UL)
+  if jni_ndk_hwbuf_describe(self.raw, out_i32, out_u64) != 0 {
+    return { width: 0, height: 0, layers: 0, format: 0, usage: 0UL, stride: 0, }
+  }
+  {
+    width: out_i32[0],
+    height: out_i32[1],
+    layers: out_i32[2],
+    format: out_i32[3],
+    usage: out_u64[0],
+    stride: out_i32[4],
+  }
+}
+
+///|
+/// Underlying `AHardwareBuffer*` address (as `UInt64`), or `0UL` when closed.
+pub fn HardwareBuffer::raw_ptr(self : HardwareBuffer) -> UInt64 {
+  jni_ndk_hwbuf_raw_ptr(self.raw)
+}
+
+///|
+/// Lock this `AHardwareBuffer` for CPU reading and copy its tightly packed
+/// bytes into `dst[dst_offset..]`. Returns the number of bytes read.
+pub fn HardwareBuffer::read_bytes(
+  self : HardwareBuffer,
+  dst : FixedArray[Byte],
+  dst_offset~ : Int32 = 0,
+) -> Int32 raise JniError {
+  require_ndk()
+  if self.is_closed() || dst_offset < 0 || dst_offset > dst.length() {
+    raise Missing
+  }
+  let n = jni_ndk_hwbuf_read_bytes(self.raw, dst, dst_offset)
+  if n < 0 {
+    raise Missing
+  }
+  n
+}
+
+///|
+/// Lock this `AHardwareBuffer` for CPU writing and copy bytes from `src`
+/// (zero-copy `BytesView`) into the buffer. Returns the number of bytes written.
+pub fn HardwareBuffer::write_bytes(
+  self : HardwareBuffer,
+  src : BytesView,
+) -> Int32 raise JniError {
+  require_ndk()
+  if self.is_closed() {
+    raise Missing
+  }
+  let n = jni_ndk_hwbuf_write_bytes(
+    self.raw,
+    src.data(),
+    src.start_offset(),
+    src.length(),
+  )
+  if n < 0 {
+    raise Missing
+  }
+  n
+}
+
+///|
+/// Release the underlying `AHardwareBuffer` immediately (idempotent).
+pub fn HardwareBuffer::close(self : HardwareBuffer) -> Unit {
+  jni_ndk_hwbuf_close(self.raw)
+}
+
+///|
+/// True once `close()` has run or the underlying pointer is null.
+pub fn HardwareBuffer::is_closed(self : HardwareBuffer) -> Bool {
+  jni_ndk_hwbuf_is_closed(self.raw) != 0
+}
+
+// ---------------------------------------------------------------------------
+// 4. ASensorManager & ALooper
+// ---------------------------------------------------------------------------
+
+///|
+/// Android NDK `ASENSOR_TYPE_ACCELEROMETER` (`1`).
+pub const SENSOR_TYPE_ACCELEROMETER : Int32 = 1
+
+///|
+/// Android NDK `ASENSOR_TYPE_MAGNETIC_FIELD` (`2`).
+pub const SENSOR_TYPE_MAGNETIC_FIELD : Int32 = 2
+
+///|
+/// Android NDK `ASENSOR_TYPE_GYROSCOPE` (`4`).
+pub const SENSOR_TYPE_GYROSCOPE : Int32 = 4
+
+///|
+/// Android NDK `ASENSOR_TYPE_LIGHT` (`5`).
+pub const SENSOR_TYPE_LIGHT : Int32 = 5
+
+///|
+/// Android NDK `ASENSOR_TYPE_PROXIMITY` (`8`).
+pub const SENSOR_TYPE_PROXIMITY : Int32 = 8
+
+///|
+/// Android NDK `ASENSOR_TYPE_STEP_COUNTER` (`19`).
+pub const SENSOR_TYPE_STEP_COUNTER : Int32 = 19
+
+///|
+/// Android NDK `ASENSOR_TYPE_HEART_RATE` (`21`).
+pub const SENSOR_TYPE_HEART_RATE : Int32 = 21
+
+///|
+/// One decoded sample from an NDK `ASensorEventQueue`.
+pub(all) struct SensorEventSample {
+  sensor_type : Int32
+  timestamp_ns : Int64
+  accuracy : Int32
+  x : Float
+  y : Float
+  z : Float
+  w : Float
+}
+
+///|
+pub impl Eq for SensorEventSample with fn equal(self, other) {
+  self.sensor_type == other.sensor_type &&
+  self.timestamp_ns == other.timestamp_ns &&
+  self.accuracy == other.accuracy &&
+  self.x == other.x &&
+  self.y == other.y &&
+  self.z == other.z &&
+  self.w == other.w
+}
+
+///|
+pub extend SensorEventSample with Eq::{equal, not_equal}
+
+///|
+pub impl Show for SensorEventSample with fn output(self, logger) {
+  logger.write_string(
+    "SensorEventSample(type=\{self.sensor_type}, ts=\{self.timestamp_ns}, acc=\{self.accuracy}, x=\{self.x}, y=\{self.y}, z=\{self.z}, w=\{self.w})",
+  )
+}
+
+///|
+pub extend SensorEventSample with Show::{output, to_string}
+
+///|
+pub impl Debug for SensorEventSample with fn to_repr(self) {
+  Repr::opaque_("SensorEventSample", Repr::literal(self.to_string()))
+}
+
+///|
+pub extend SensorEventSample with Debug::{to_repr}
+
+///|
+/// Return `true` if the device exposes a default sensor for `sensor_type`
+/// (`ASensorManager_getDefaultSensor`). Returns `false` on non-Android hosts.
+pub fn sensor_available(sensor_type : Int32) -> Bool {
+  jni_ndk_sensor_available(sensor_type) != 0
+}
+
+///|
+/// Reference-counted wrapper over an enabled Android NDK `ASensorEventQueue`.
+/// Disables the sensor and destroys the event queue on `close()` or GC.
+pub struct SensorStream {
+  priv raw : SensorStreamHandle
+}
+
+///|
+/// Open and enable the default sensor of `sensor_type` with an optional
+/// sampling period in microseconds (default `20000` us = 50 Hz).
+pub fn SensorStream::open(
+  sensor_type : Int32,
+  sampling_period_us~ : Int32 = 20000,
+) -> SensorStream raise JniError {
+  require_ndk()
+  let raw = jni_ndk_sensor_open(sensor_type, sampling_period_us)
+  if jni_ndk_sensor_is_closed(raw) != 0 {
+    raise Missing
+  }
+  { raw, }
+}
+
+///|
+/// Non-blocking drain of up to `max_events` pending sensor samples from the
+/// underlying `ASensorEventQueue`. Returns an empty array if closed or no
+/// events are queued.
+pub fn SensorStream::poll_events(
+  self : SensorStream,
+  max_events~ : Int32 = 16,
+) -> Array[SensorEventSample] {
+  if self.is_closed() || max_events <= 0 {
+    return []
+  }
+  let out_meta : FixedArray[Int32] = FixedArray::make(max_events * 2, 0)
+  let out_ts : FixedArray[Int64] = FixedArray::make(max_events, 0L)
+  let out_vals : FixedArray[Float] = FixedArray::make(max_events * 4, 0.0)
+  let count = jni_ndk_sensor_poll(
+    self.raw,
+    max_events,
+    out_meta,
+    out_ts,
+    out_vals,
+  )
+  if count <= 0 {
+    return []
+  }
+  let out : Array[SensorEventSample] = Array(capacity=count)
+  for i = 0; i < count; i = i + 1 {
+    out.push({
+      sensor_type: out_meta[i * 2],
+      timestamp_ns: out_ts[i],
+      accuracy: out_meta[i * 2 + 1],
+      x: out_vals[i * 4 + 0],
+      y: out_vals[i * 4 + 1],
+      z: out_vals[i * 4 + 2],
+      w: out_vals[i * 4 + 3],
+    })
+  }
+  out
+}
+
+///|
+/// Disable the sensor and destroy its `ASensorEventQueue` (idempotent).
+pub fn SensorStream::close(self : SensorStream) -> Unit {
+  jni_ndk_sensor_close(self.raw)
+}
+
+///|
+/// True once `close()` has run or the stream is inactive.
+pub fn SensorStream::is_closed(self : SensorStream) -> Bool {
+  jni_ndk_sensor_is_closed(self.raw) != 0
+}
+
+///|
+/// `ALooper` event flag: file descriptor is readable (`ALOOPER_EVENT_INPUT`).
+pub const ALOOPER_EVENT_INPUT : Int32 = 1
+
+///|
+/// `ALooper` event flag: file descriptor is writable (`ALOOPER_EVENT_OUTPUT`).
+pub const ALOOPER_EVENT_OUTPUT : Int32 = 2
+
+///|
+/// `ALooper` event flag: error condition on fd (`ALOOPER_EVENT_ERROR`).
+pub const ALOOPER_EVENT_ERROR : Int32 = 4
+
+///|
+/// `ALooper` event flag: peer closed fd (`ALOOPER_EVENT_HANGUP`).
+pub const ALOOPER_EVENT_HANGUP : Int32 = 8
+
+///|
+/// Watch `fd` on the current thread's `ALooper` (`ALooper_forThread` +
+/// `ALooper_addFd`). Invokes `cb(fd, triggered_events)` with the JNI GIL held;
+/// returning `false` or cancelling the returned `Subscription` unregisters `fd`.
+pub fn looper_watch_fd(
+  fd : Int32,
+  events : Int32,
+  cb : (Int32, Int32) -> Bool,
+) -> Subscription raise JniError {
+  require_ndk()
+  if fd < 0 {
+    raise Missing
+  }
+  let box : LooperFdBox = { handler: cb, }
+  let handle = jni_ndk_looper_watch_fd(
+    fd,
+    events,
+    fn(b, f, ev) { if (b.handler)(f, ev) { 1 } else { 0 } },
+    box,
+  )
+  if jni_ndk_looper_watch_is_active(handle) == 0 {
+    raise Missing
+  }
+  Subscription::with_active(fn() { jni_ndk_looper_watch_close(handle) }, fn() {
+    jni_ndk_looper_watch_is_active(handle) != 0
+  })
+}
+
+// ---------------------------------------------------------------------------
+// 5. ASharedMemory (API 26+)
+// ---------------------------------------------------------------------------
+
+///|
+/// Create a named anonymous shared memory region (`ASharedMemory_create`) of
+/// `size` bytes, returning its native file descriptor. Caller owns the fd.
+pub fn shared_memory_create(
+  name : String,
+  size : Int32,
+) -> Int32 raise JniError {
+  require_ndk()
+  if size <= 0 {
+    raise Missing
+  }
+  let c_name = match ndk_c_utf8(name) {
+    Some(b) => b
+    None => raise Missing
+  }
+  let fd = jni_ndk_shared_memory_create(c_name, size)
+  if fd < 0 {
+    raise Missing
+  }
+  fd
+}
+
+///|
+/// Query the size in bytes of an `ASharedMemory` file descriptor
+/// (`ASharedMemory_getSize`). Returns `-1L` when `fd < 0` or on non-Android hosts.
+pub fn shared_memory_size(fd : Int32) -> Int64 {
+  jni_ndk_shared_memory_size(fd)
+}
+
+///|
+/// Restrict memory protection flags on an `ASharedMemory` file descriptor
+/// (`ASharedMemory_setProt`, e.g. `PROT_READ = 1`). Returns `false` on error or host.
+pub fn shared_memory_set_prot(fd : Int32, prot : Int32) -> Bool {
+  jni_ndk_shared_memory_set_prot(fd, prot) != 0
 }

@@ -4,6 +4,8 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
@@ -35,6 +37,7 @@ public final class MbtCanvasBridge {
     private static final int OP_STROKE_ROUND_RECT = 19;
     private static final int OP_DRAW_LINE = 20;
     private static final int OP_DRAW_CIRCLE = 21;
+    private static final int OP_CLEAR_RECT = 22;
 
     private static final int OP_DRAW_TEXT = 32;
     private static final int OP_DRAW_BITMAP_RGBA = 33;
@@ -55,6 +58,7 @@ public final class MbtCanvasBridge {
     private static final class Scratch {
         final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         final Paint strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        final Paint clearPaint = new Paint();
         final TextPaint textPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         final Paint bitmapPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
         final Path clipPath = new Path();
@@ -66,6 +70,8 @@ public final class MbtCanvasBridge {
         Scratch() {
             fillPaint.setStyle(Paint.Style.FILL);
             strokePaint.setStyle(Paint.Style.STROKE);
+            clearPaint.setStyle(Paint.Style.FILL);
+            clearPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
         }
 
         byte[] ensureUtf8(int len) {
@@ -312,6 +318,17 @@ public final class MbtCanvasBridge {
                             s.fillPaint.setColor(argb);
                             canvas.drawCircle(cx, cy, r, s.fillPaint);
                         }
+                        break;
+                    }
+                    case OP_CLEAR_RECT: {
+                        if (view.remaining() < 16) {
+                            return -1;
+                        }
+                        float l = view.getFloat();
+                        float t = view.getFloat();
+                        float r = view.getFloat();
+                        float b = view.getFloat();
+                        canvas.drawRect(l, t, r, b, s.clearPaint);
                         break;
                     }
                     case OP_DRAW_TEXT: {

@@ -67,7 +67,7 @@ mkdir -p "$WORK/classes" "$WORK/host/stubs"
   $(find JniRuntime/java -name '*.java')
 STUBS=$(ls generated/stubs/*.stub 2>/dev/null | tr '\n' ' ' || true)
 env -u MOON_CC -u MOON_AR -u JNI_TARGET \
-  JNI_HOST_DIR="$WORK/host" JNI_LIB_NAME=check JNI_STUBS="$STUBS" \
+  JNI_HOST_DIR="$WORK/host" JNI_LIB_NAME=check JNI_STUB_LOAD_LIB=1 JNI_STUBS="$STUBS" \
   moon run --target native JniHostGen >/dev/null
 # shellcheck disable=SC2046
 "$JAVA_HOME/bin/javap" -v -p $(find "$WORK/classes" "$WORK/host" -name '*.class') > "$WORK/javap.txt"

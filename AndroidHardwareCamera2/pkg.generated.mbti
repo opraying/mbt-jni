@@ -1,0 +1,2246 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidHardwareCamera2"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidHardwareCamera2Params",
+  "opraying/jni/AndroidLocation",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/AndroidView",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaNio",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const CameraAccessException_CAMERA_DISABLED : Int32 = 1
+
+pub const CameraAccessException_CAMERA_DISCONNECTED : Int32 = 2
+
+pub const CameraAccessException_CAMERA_ERROR : Int32 = 3
+
+pub const CameraAccessException_CAMERA_IN_USE : Int32 = 4
+
+pub const CameraAccessException_MAX_CAMERAS_IN_USE : Int32 = 5
+
+pub const CameraDevice_AUDIO_RESTRICTION_NONE : Int32 = 0
+
+pub const CameraDevice_AUDIO_RESTRICTION_VIBRATION : Int32 = 1
+
+pub const CameraDevice_AUDIO_RESTRICTION_VIBRATION_SOUND : Int32 = 3
+
+pub const CameraDevice_StateCallback_ERROR_CAMERA_DEVICE : Int32 = 4
+
+pub const CameraDevice_StateCallback_ERROR_CAMERA_DISABLED : Int32 = 3
+
+pub const CameraDevice_StateCallback_ERROR_CAMERA_IN_USE : Int32 = 1
+
+pub const CameraDevice_StateCallback_ERROR_CAMERA_SERVICE : Int32 = 5
+
+pub const CameraDevice_StateCallback_ERROR_MAX_CAMERAS_IN_USE : Int32 = 2
+
+pub const CameraDevice_TEMPLATE_MANUAL : Int32 = 6
+
+pub const CameraDevice_TEMPLATE_PREVIEW : Int32 = 1
+
+pub const CameraDevice_TEMPLATE_RECORD : Int32 = 3
+
+pub const CameraDevice_TEMPLATE_STILL_CAPTURE : Int32 = 2
+
+pub const CameraDevice_TEMPLATE_VIDEO_SNAPSHOT : Int32 = 4
+
+pub const CameraDevice_TEMPLATE_ZERO_SHUTTER_LAG : Int32 = 5
+
+pub const CameraExtensionCharacteristics_EXTENSION_AUTOMATIC : Int32 = 0
+
+pub const CameraExtensionCharacteristics_EXTENSION_BEAUTY : Int32 = 1
+
+pub const CameraExtensionCharacteristics_EXTENSION_BOKEH : Int32 = 2
+
+pub const CameraExtensionCharacteristics_EXTENSION_FACE_RETOUCH : Int32 = 1
+
+pub const CameraExtensionCharacteristics_EXTENSION_HDR : Int32 = 3
+
+pub const CameraExtensionCharacteristics_EXTENSION_NIGHT : Int32 = 4
+
+pub const CameraMetadata_AUTOMOTIVE_LENS_FACING_EXTERIOR_FRONT : Int32 = 1
+
+pub const CameraMetadata_AUTOMOTIVE_LENS_FACING_EXTERIOR_LEFT : Int32 = 3
+
+pub const CameraMetadata_AUTOMOTIVE_LENS_FACING_EXTERIOR_OTHER : Int32 = 0
+
+pub const CameraMetadata_AUTOMOTIVE_LENS_FACING_EXTERIOR_REAR : Int32 = 2
+
+pub const CameraMetadata_AUTOMOTIVE_LENS_FACING_EXTERIOR_RIGHT : Int32 = 4
+
+pub const CameraMetadata_AUTOMOTIVE_LENS_FACING_INTERIOR_OTHER : Int32 = 5
+
+pub const CameraMetadata_AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_1_CENTER : Int32 = 7
+
+pub const CameraMetadata_AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_1_LEFT : Int32 = 6
+
+pub const CameraMetadata_AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_1_RIGHT : Int32 = 8
+
+pub const CameraMetadata_AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_2_CENTER : Int32 = 10
+
+pub const CameraMetadata_AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_2_LEFT : Int32 = 9
+
+pub const CameraMetadata_AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_2_RIGHT : Int32 = 11
+
+pub const CameraMetadata_AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_3_CENTER : Int32 = 13
+
+pub const CameraMetadata_AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_3_LEFT : Int32 = 12
+
+pub const CameraMetadata_AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_3_RIGHT : Int32 = 14
+
+pub const CameraMetadata_AUTOMOTIVE_LOCATION_EXTERIOR_FRONT : Int32 = 2
+
+pub const CameraMetadata_AUTOMOTIVE_LOCATION_EXTERIOR_LEFT : Int32 = 4
+
+pub const CameraMetadata_AUTOMOTIVE_LOCATION_EXTERIOR_OTHER : Int32 = 1
+
+pub const CameraMetadata_AUTOMOTIVE_LOCATION_EXTERIOR_REAR : Int32 = 3
+
+pub const CameraMetadata_AUTOMOTIVE_LOCATION_EXTERIOR_RIGHT : Int32 = 5
+
+pub const CameraMetadata_AUTOMOTIVE_LOCATION_EXTRA_FRONT : Int32 = 7
+
+pub const CameraMetadata_AUTOMOTIVE_LOCATION_EXTRA_LEFT : Int32 = 9
+
+pub const CameraMetadata_AUTOMOTIVE_LOCATION_EXTRA_OTHER : Int32 = 6
+
+pub const CameraMetadata_AUTOMOTIVE_LOCATION_EXTRA_REAR : Int32 = 8
+
+pub const CameraMetadata_AUTOMOTIVE_LOCATION_EXTRA_RIGHT : Int32 = 10
+
+pub const CameraMetadata_AUTOMOTIVE_LOCATION_INTERIOR : Int32 = 0
+
+pub const CameraMetadata_COLOR_CORRECTION_ABERRATION_MODE_FAST : Int32 = 1
+
+pub const CameraMetadata_COLOR_CORRECTION_ABERRATION_MODE_HIGH_QUALITY : Int32 = 2
+
+pub const CameraMetadata_COLOR_CORRECTION_ABERRATION_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_COLOR_CORRECTION_MODE_FAST : Int32 = 1
+
+pub const CameraMetadata_COLOR_CORRECTION_MODE_HIGH_QUALITY : Int32 = 2
+
+pub const CameraMetadata_COLOR_CORRECTION_MODE_TRANSFORM_MATRIX : Int32 = 0
+
+pub const CameraMetadata_CONTROL_AE_ANTIBANDING_MODE_50HZ : Int32 = 1
+
+pub const CameraMetadata_CONTROL_AE_ANTIBANDING_MODE_60HZ : Int32 = 2
+
+pub const CameraMetadata_CONTROL_AE_ANTIBANDING_MODE_AUTO : Int32 = 3
+
+pub const CameraMetadata_CONTROL_AE_ANTIBANDING_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_CONTROL_AE_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_CONTROL_AE_MODE_ON : Int32 = 1
+
+pub const CameraMetadata_CONTROL_AE_MODE_ON_ALWAYS_FLASH : Int32 = 3
+
+pub const CameraMetadata_CONTROL_AE_MODE_ON_AUTO_FLASH : Int32 = 2
+
+pub const CameraMetadata_CONTROL_AE_MODE_ON_AUTO_FLASH_REDEYE : Int32 = 4
+
+pub const CameraMetadata_CONTROL_AE_MODE_ON_EXTERNAL_FLASH : Int32 = 5
+
+pub const CameraMetadata_CONTROL_AE_MODE_ON_LOW_LIGHT_BOOST_BRIGHTNESS_PRIORITY : Int32 = 6
+
+pub const CameraMetadata_CONTROL_AE_PRECAPTURE_TRIGGER_CANCEL : Int32 = 2
+
+pub const CameraMetadata_CONTROL_AE_PRECAPTURE_TRIGGER_IDLE : Int32 = 0
+
+pub const CameraMetadata_CONTROL_AE_PRECAPTURE_TRIGGER_START : Int32 = 1
+
+pub const CameraMetadata_CONTROL_AE_STATE_CONVERGED : Int32 = 2
+
+pub const CameraMetadata_CONTROL_AE_STATE_FLASH_REQUIRED : Int32 = 4
+
+pub const CameraMetadata_CONTROL_AE_STATE_INACTIVE : Int32 = 0
+
+pub const CameraMetadata_CONTROL_AE_STATE_LOCKED : Int32 = 3
+
+pub const CameraMetadata_CONTROL_AE_STATE_PRECAPTURE : Int32 = 5
+
+pub const CameraMetadata_CONTROL_AE_STATE_SEARCHING : Int32 = 1
+
+pub const CameraMetadata_CONTROL_AF_MODE_AUTO : Int32 = 1
+
+pub const CameraMetadata_CONTROL_AF_MODE_CONTINUOUS_PICTURE : Int32 = 4
+
+pub const CameraMetadata_CONTROL_AF_MODE_CONTINUOUS_VIDEO : Int32 = 3
+
+pub const CameraMetadata_CONTROL_AF_MODE_EDOF : Int32 = 5
+
+pub const CameraMetadata_CONTROL_AF_MODE_MACRO : Int32 = 2
+
+pub const CameraMetadata_CONTROL_AF_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_CONTROL_AF_SCENE_CHANGE_DETECTED : Int32 = 1
+
+pub const CameraMetadata_CONTROL_AF_SCENE_CHANGE_NOT_DETECTED : Int32 = 0
+
+pub const CameraMetadata_CONTROL_AF_STATE_ACTIVE_SCAN : Int32 = 3
+
+pub const CameraMetadata_CONTROL_AF_STATE_FOCUSED_LOCKED : Int32 = 4
+
+pub const CameraMetadata_CONTROL_AF_STATE_INACTIVE : Int32 = 0
+
+pub const CameraMetadata_CONTROL_AF_STATE_NOT_FOCUSED_LOCKED : Int32 = 5
+
+pub const CameraMetadata_CONTROL_AF_STATE_PASSIVE_FOCUSED : Int32 = 2
+
+pub const CameraMetadata_CONTROL_AF_STATE_PASSIVE_SCAN : Int32 = 1
+
+pub const CameraMetadata_CONTROL_AF_STATE_PASSIVE_UNFOCUSED : Int32 = 6
+
+pub const CameraMetadata_CONTROL_AF_TRIGGER_CANCEL : Int32 = 2
+
+pub const CameraMetadata_CONTROL_AF_TRIGGER_IDLE : Int32 = 0
+
+pub const CameraMetadata_CONTROL_AF_TRIGGER_START : Int32 = 1
+
+pub const CameraMetadata_CONTROL_AUTOFRAMING_OFF : Int32 = 0
+
+pub const CameraMetadata_CONTROL_AUTOFRAMING_ON : Int32 = 1
+
+pub const CameraMetadata_CONTROL_AUTOFRAMING_STATE_CONVERGED : Int32 = 2
+
+pub const CameraMetadata_CONTROL_AUTOFRAMING_STATE_FRAMING : Int32 = 1
+
+pub const CameraMetadata_CONTROL_AUTOFRAMING_STATE_INACTIVE : Int32 = 0
+
+pub const CameraMetadata_CONTROL_AWB_MODE_AUTO : Int32 = 1
+
+pub const CameraMetadata_CONTROL_AWB_MODE_CLOUDY_DAYLIGHT : Int32 = 6
+
+pub const CameraMetadata_CONTROL_AWB_MODE_DAYLIGHT : Int32 = 5
+
+pub const CameraMetadata_CONTROL_AWB_MODE_FLUORESCENT : Int32 = 3
+
+pub const CameraMetadata_CONTROL_AWB_MODE_INCANDESCENT : Int32 = 2
+
+pub const CameraMetadata_CONTROL_AWB_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_CONTROL_AWB_MODE_SHADE : Int32 = 8
+
+pub const CameraMetadata_CONTROL_AWB_MODE_TWILIGHT : Int32 = 7
+
+pub const CameraMetadata_CONTROL_AWB_MODE_WARM_FLUORESCENT : Int32 = 4
+
+pub const CameraMetadata_CONTROL_AWB_STATE_CONVERGED : Int32 = 2
+
+pub const CameraMetadata_CONTROL_AWB_STATE_INACTIVE : Int32 = 0
+
+pub const CameraMetadata_CONTROL_AWB_STATE_LOCKED : Int32 = 3
+
+pub const CameraMetadata_CONTROL_AWB_STATE_SEARCHING : Int32 = 1
+
+pub const CameraMetadata_CONTROL_CAPTURE_INTENT_CUSTOM : Int32 = 0
+
+pub const CameraMetadata_CONTROL_CAPTURE_INTENT_MANUAL : Int32 = 6
+
+pub const CameraMetadata_CONTROL_CAPTURE_INTENT_MOTION_TRACKING : Int32 = 7
+
+pub const CameraMetadata_CONTROL_CAPTURE_INTENT_PREVIEW : Int32 = 1
+
+pub const CameraMetadata_CONTROL_CAPTURE_INTENT_STILL_CAPTURE : Int32 = 2
+
+pub const CameraMetadata_CONTROL_CAPTURE_INTENT_VIDEO_RECORD : Int32 = 3
+
+pub const CameraMetadata_CONTROL_CAPTURE_INTENT_VIDEO_SNAPSHOT : Int32 = 4
+
+pub const CameraMetadata_CONTROL_CAPTURE_INTENT_ZERO_SHUTTER_LAG : Int32 = 5
+
+pub const CameraMetadata_CONTROL_EFFECT_MODE_AQUA : Int32 = 8
+
+pub const CameraMetadata_CONTROL_EFFECT_MODE_BLACKBOARD : Int32 = 7
+
+pub const CameraMetadata_CONTROL_EFFECT_MODE_MONO : Int32 = 1
+
+pub const CameraMetadata_CONTROL_EFFECT_MODE_NEGATIVE : Int32 = 2
+
+pub const CameraMetadata_CONTROL_EFFECT_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_CONTROL_EFFECT_MODE_POSTERIZE : Int32 = 5
+
+pub const CameraMetadata_CONTROL_EFFECT_MODE_SEPIA : Int32 = 4
+
+pub const CameraMetadata_CONTROL_EFFECT_MODE_SOLARIZE : Int32 = 3
+
+pub const CameraMetadata_CONTROL_EFFECT_MODE_WHITEBOARD : Int32 = 6
+
+pub const CameraMetadata_CONTROL_EXTENDED_SCENE_MODE_BOKEH_CONTINUOUS : Int32 = 2
+
+pub const CameraMetadata_CONTROL_EXTENDED_SCENE_MODE_BOKEH_STILL_CAPTURE : Int32 = 1
+
+pub const CameraMetadata_CONTROL_EXTENDED_SCENE_MODE_DISABLED : Int32 = 0
+
+pub const CameraMetadata_CONTROL_LOW_LIGHT_BOOST_STATE_ACTIVE : Int32 = 1
+
+pub const CameraMetadata_CONTROL_LOW_LIGHT_BOOST_STATE_INACTIVE : Int32 = 0
+
+pub const CameraMetadata_CONTROL_MODE_AUTO : Int32 = 1
+
+pub const CameraMetadata_CONTROL_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_CONTROL_MODE_OFF_KEEP_STATE : Int32 = 3
+
+pub const CameraMetadata_CONTROL_MODE_USE_EXTENDED_SCENE_MODE : Int32 = 4
+
+pub const CameraMetadata_CONTROL_MODE_USE_SCENE_MODE : Int32 = 2
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_ACTION : Int32 = 2
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_BARCODE : Int32 = 16
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_BEACH : Int32 = 8
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_CANDLELIGHT : Int32 = 15
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_DISABLED : Int32 = 0
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_FACE_PRIORITY : Int32 = 1
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_FIREWORKS : Int32 = 12
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_HDR : Int32 = 18
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_HIGH_SPEED_VIDEO : Int32 = 17
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_LANDSCAPE : Int32 = 4
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_NIGHT : Int32 = 5
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_NIGHT_PORTRAIT : Int32 = 6
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_PARTY : Int32 = 14
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_PORTRAIT : Int32 = 3
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_SNOW : Int32 = 9
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_SPORTS : Int32 = 13
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_STEADYPHOTO : Int32 = 11
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_SUNSET : Int32 = 10
+
+pub const CameraMetadata_CONTROL_SCENE_MODE_THEATRE : Int32 = 7
+
+pub const CameraMetadata_CONTROL_SETTINGS_OVERRIDE_OFF : Int32 = 0
+
+pub const CameraMetadata_CONTROL_SETTINGS_OVERRIDE_ZOOM : Int32 = 1
+
+pub const CameraMetadata_CONTROL_VIDEO_STABILIZATION_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_CONTROL_VIDEO_STABILIZATION_MODE_ON : Int32 = 1
+
+pub const CameraMetadata_CONTROL_VIDEO_STABILIZATION_MODE_PREVIEW_STABILIZATION : Int32 = 2
+
+pub const CameraMetadata_DISTORTION_CORRECTION_MODE_FAST : Int32 = 1
+
+pub const CameraMetadata_DISTORTION_CORRECTION_MODE_HIGH_QUALITY : Int32 = 2
+
+pub const CameraMetadata_DISTORTION_CORRECTION_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_EDGE_MODE_FAST : Int32 = 1
+
+pub const CameraMetadata_EDGE_MODE_HIGH_QUALITY : Int32 = 2
+
+pub const CameraMetadata_EDGE_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_EDGE_MODE_ZERO_SHUTTER_LAG : Int32 = 3
+
+pub const CameraMetadata_FLASH_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_FLASH_MODE_SINGLE : Int32 = 1
+
+pub const CameraMetadata_FLASH_MODE_TORCH : Int32 = 2
+
+pub const CameraMetadata_FLASH_STATE_CHARGING : Int32 = 1
+
+pub const CameraMetadata_FLASH_STATE_FIRED : Int32 = 3
+
+pub const CameraMetadata_FLASH_STATE_PARTIAL : Int32 = 4
+
+pub const CameraMetadata_FLASH_STATE_READY : Int32 = 2
+
+pub const CameraMetadata_FLASH_STATE_UNAVAILABLE : Int32 = 0
+
+pub const CameraMetadata_HOT_PIXEL_MODE_FAST : Int32 = 1
+
+pub const CameraMetadata_HOT_PIXEL_MODE_HIGH_QUALITY : Int32 = 2
+
+pub const CameraMetadata_HOT_PIXEL_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_INFO_SUPPORTED_HARDWARE_LEVEL_3 : Int32 = 3
+
+pub const CameraMetadata_INFO_SUPPORTED_HARDWARE_LEVEL_EXTERNAL : Int32 = 4
+
+pub const CameraMetadata_INFO_SUPPORTED_HARDWARE_LEVEL_FULL : Int32 = 1
+
+pub const CameraMetadata_INFO_SUPPORTED_HARDWARE_LEVEL_LEGACY : Int32 = 2
+
+pub const CameraMetadata_INFO_SUPPORTED_HARDWARE_LEVEL_LIMITED : Int32 = 0
+
+pub const CameraMetadata_LENS_FACING_BACK : Int32 = 1
+
+pub const CameraMetadata_LENS_FACING_EXTERNAL : Int32 = 2
+
+pub const CameraMetadata_LENS_FACING_FRONT : Int32 = 0
+
+pub const CameraMetadata_LENS_INFO_FOCUS_DISTANCE_CALIBRATION_APPROXIMATE : Int32 = 1
+
+pub const CameraMetadata_LENS_INFO_FOCUS_DISTANCE_CALIBRATION_CALIBRATED : Int32 = 2
+
+pub const CameraMetadata_LENS_INFO_FOCUS_DISTANCE_CALIBRATION_UNCALIBRATED : Int32 = 0
+
+pub const CameraMetadata_LENS_OPTICAL_STABILIZATION_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_LENS_OPTICAL_STABILIZATION_MODE_ON : Int32 = 1
+
+pub const CameraMetadata_LENS_POSE_REFERENCE_AUTOMOTIVE : Int32 = 3
+
+pub const CameraMetadata_LENS_POSE_REFERENCE_GYROSCOPE : Int32 = 1
+
+pub const CameraMetadata_LENS_POSE_REFERENCE_PRIMARY_CAMERA : Int32 = 0
+
+pub const CameraMetadata_LENS_POSE_REFERENCE_UNDEFINED : Int32 = 2
+
+pub const CameraMetadata_LENS_STATE_MOVING : Int32 = 1
+
+pub const CameraMetadata_LENS_STATE_STATIONARY : Int32 = 0
+
+pub const CameraMetadata_LOGICAL_MULTI_CAMERA_SENSOR_SYNC_TYPE_APPROXIMATE : Int32 = 0
+
+pub const CameraMetadata_LOGICAL_MULTI_CAMERA_SENSOR_SYNC_TYPE_CALIBRATED : Int32 = 1
+
+pub const CameraMetadata_NOISE_REDUCTION_MODE_FAST : Int32 = 1
+
+pub const CameraMetadata_NOISE_REDUCTION_MODE_HIGH_QUALITY : Int32 = 2
+
+pub const CameraMetadata_NOISE_REDUCTION_MODE_MINIMAL : Int32 = 3
+
+pub const CameraMetadata_NOISE_REDUCTION_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_NOISE_REDUCTION_MODE_ZERO_SHUTTER_LAG : Int32 = 4
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_BACKWARD_COMPATIBLE : Int32 = 0
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_BURST_CAPTURE : Int32 = 6
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_COLOR_SPACE_PROFILES : Int32 = 20
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_CONSTRAINED_HIGH_SPEED_VIDEO : Int32 = 9
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_DEPTH_OUTPUT : Int32 = 8
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_DYNAMIC_RANGE_TEN_BIT : Int32 = 18
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_LOGICAL_MULTI_CAMERA : Int32 = 11
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_MANUAL_POST_PROCESSING : Int32 = 2
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_MANUAL_SENSOR : Int32 = 1
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_MONOCHROME : Int32 = 12
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_MOTION_TRACKING : Int32 = 10
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_OFFLINE_PROCESSING : Int32 = 15
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_PRIVATE_REPROCESSING : Int32 = 4
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_RAW : Int32 = 3
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_READ_SENSOR_SETTINGS : Int32 = 5
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_REMOSAIC_REPROCESSING : Int32 = 17
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_SECURE_IMAGE_DATA : Int32 = 13
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_STREAM_USE_CASE : Int32 = 19
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_SYSTEM_CAMERA : Int32 = 14
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_ULTRA_HIGH_RESOLUTION_SENSOR : Int32 = 16
+
+pub const CameraMetadata_REQUEST_AVAILABLE_CAPABILITIES_YUV_REPROCESSING : Int32 = 7
+
+pub const CameraMetadata_SCALER_AVAILABLE_STREAM_USE_CASES_CROPPED_RAW : Int32 = 6
+
+pub const CameraMetadata_SCALER_AVAILABLE_STREAM_USE_CASES_DEFAULT : Int32 = 0
+
+pub const CameraMetadata_SCALER_AVAILABLE_STREAM_USE_CASES_PREVIEW : Int32 = 1
+
+pub const CameraMetadata_SCALER_AVAILABLE_STREAM_USE_CASES_PREVIEW_VIDEO_STILL : Int32 = 4
+
+pub const CameraMetadata_SCALER_AVAILABLE_STREAM_USE_CASES_STILL_CAPTURE : Int32 = 2
+
+pub const CameraMetadata_SCALER_AVAILABLE_STREAM_USE_CASES_VIDEO_CALL : Int32 = 5
+
+pub const CameraMetadata_SCALER_AVAILABLE_STREAM_USE_CASES_VIDEO_RECORD : Int32 = 3
+
+pub const CameraMetadata_SCALER_CROPPING_TYPE_CENTER_ONLY : Int32 = 0
+
+pub const CameraMetadata_SCALER_CROPPING_TYPE_FREEFORM : Int32 = 1
+
+pub const CameraMetadata_SCALER_ROTATE_AND_CROP_180 : Int32 = 2
+
+pub const CameraMetadata_SCALER_ROTATE_AND_CROP_270 : Int32 = 3
+
+pub const CameraMetadata_SCALER_ROTATE_AND_CROP_90 : Int32 = 1
+
+pub const CameraMetadata_SCALER_ROTATE_AND_CROP_AUTO : Int32 = 4
+
+pub const CameraMetadata_SCALER_ROTATE_AND_CROP_NONE : Int32 = 0
+
+pub const CameraMetadata_SENSOR_INFO_COLOR_FILTER_ARRANGEMENT_BGGR : Int32 = 3
+
+pub const CameraMetadata_SENSOR_INFO_COLOR_FILTER_ARRANGEMENT_GBRG : Int32 = 2
+
+pub const CameraMetadata_SENSOR_INFO_COLOR_FILTER_ARRANGEMENT_GRBG : Int32 = 1
+
+pub const CameraMetadata_SENSOR_INFO_COLOR_FILTER_ARRANGEMENT_MONO : Int32 = 5
+
+pub const CameraMetadata_SENSOR_INFO_COLOR_FILTER_ARRANGEMENT_NIR : Int32 = 6
+
+pub const CameraMetadata_SENSOR_INFO_COLOR_FILTER_ARRANGEMENT_RGB : Int32 = 4
+
+pub const CameraMetadata_SENSOR_INFO_COLOR_FILTER_ARRANGEMENT_RGGB : Int32 = 0
+
+pub const CameraMetadata_SENSOR_INFO_TIMESTAMP_SOURCE_REALTIME : Int32 = 1
+
+pub const CameraMetadata_SENSOR_INFO_TIMESTAMP_SOURCE_UNKNOWN : Int32 = 0
+
+pub const CameraMetadata_SENSOR_PIXEL_MODE_DEFAULT : Int32 = 0
+
+pub const CameraMetadata_SENSOR_PIXEL_MODE_MAXIMUM_RESOLUTION : Int32 = 1
+
+pub const CameraMetadata_SENSOR_READOUT_TIMESTAMP_HARDWARE : Int32 = 1
+
+pub const CameraMetadata_SENSOR_READOUT_TIMESTAMP_NOT_SUPPORTED : Int32 = 0
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_CLOUDY_WEATHER : Int32 = 10
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_COOL_WHITE_FLUORESCENT : Int32 = 14
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_D50 : Int32 = 23
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_D55 : Int32 = 20
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_D65 : Int32 = 21
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_D75 : Int32 = 22
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_DAYLIGHT : Int32 = 1
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_DAYLIGHT_FLUORESCENT : Int32 = 12
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_DAY_WHITE_FLUORESCENT : Int32 = 13
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_FINE_WEATHER : Int32 = 9
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_FLASH : Int32 = 4
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_FLUORESCENT : Int32 = 2
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_ISO_STUDIO_TUNGSTEN : Int32 = 24
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_SHADE : Int32 = 11
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_STANDARD_A : Int32 = 17
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_STANDARD_B : Int32 = 18
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_STANDARD_C : Int32 = 19
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_TUNGSTEN : Int32 = 3
+
+pub const CameraMetadata_SENSOR_REFERENCE_ILLUMINANT1_WHITE_FLUORESCENT : Int32 = 15
+
+pub const CameraMetadata_SENSOR_TEST_PATTERN_MODE_COLOR_BARS : Int32 = 2
+
+pub const CameraMetadata_SENSOR_TEST_PATTERN_MODE_COLOR_BARS_FADE_TO_GRAY : Int32 = 3
+
+pub const CameraMetadata_SENSOR_TEST_PATTERN_MODE_CUSTOM1 : Int32 = 256
+
+pub const CameraMetadata_SENSOR_TEST_PATTERN_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_SENSOR_TEST_PATTERN_MODE_PN9 : Int32 = 4
+
+pub const CameraMetadata_SENSOR_TEST_PATTERN_MODE_SOLID_COLOR : Int32 = 1
+
+pub const CameraMetadata_SHADING_MODE_FAST : Int32 = 1
+
+pub const CameraMetadata_SHADING_MODE_HIGH_QUALITY : Int32 = 2
+
+pub const CameraMetadata_SHADING_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_STATISTICS_FACE_DETECT_MODE_FULL : Int32 = 2
+
+pub const CameraMetadata_STATISTICS_FACE_DETECT_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_STATISTICS_FACE_DETECT_MODE_SIMPLE : Int32 = 1
+
+pub const CameraMetadata_STATISTICS_LENS_SHADING_MAP_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_STATISTICS_LENS_SHADING_MAP_MODE_ON : Int32 = 1
+
+pub const CameraMetadata_STATISTICS_OIS_DATA_MODE_OFF : Int32 = 0
+
+pub const CameraMetadata_STATISTICS_OIS_DATA_MODE_ON : Int32 = 1
+
+pub const CameraMetadata_STATISTICS_SCENE_FLICKER_50HZ : Int32 = 1
+
+pub const CameraMetadata_STATISTICS_SCENE_FLICKER_60HZ : Int32 = 2
+
+pub const CameraMetadata_STATISTICS_SCENE_FLICKER_NONE : Int32 = 0
+
+pub const CameraMetadata_SYNC_MAX_LATENCY_PER_FRAME_CONTROL : Int32 = 0
+
+pub const CameraMetadata_SYNC_MAX_LATENCY_UNKNOWN : Int32 = -1
+
+pub const CameraMetadata_TONEMAP_MODE_CONTRAST_CURVE : Int32 = 0
+
+pub const CameraMetadata_TONEMAP_MODE_FAST : Int32 = 1
+
+pub const CameraMetadata_TONEMAP_MODE_GAMMA_VALUE : Int32 = 3
+
+pub const CameraMetadata_TONEMAP_MODE_HIGH_QUALITY : Int32 = 2
+
+pub const CameraMetadata_TONEMAP_MODE_PRESET_CURVE : Int32 = 4
+
+pub const CameraMetadata_TONEMAP_PRESET_CURVE_REC709 : Int32 = 1
+
+pub const CameraMetadata_TONEMAP_PRESET_CURVE_SRGB : Int32 = 0
+
+pub const CameraOfflineSession_CameraOfflineSessionCallback_STATUS_INTERNAL_ERROR : Int32 = 0
+
+pub const CaptureFailure_REASON_ERROR : Int32 = 0
+
+pub const CaptureFailure_REASON_FLUSHED : Int32 = 1
+
+pub const DngCreator_MAX_THUMBNAIL_DIMENSION : Int32 = 256
+
+// Errors
+
+// Types and methods
+pub struct CameraAccessException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] CameraAccessException::add_suppressed(Self, T) -> Unit
+pub fn CameraAccessException::as_android_exception(Self) -> @AndroidUtil.AndroidException
+pub fn CameraAccessException::as_camera_access_exception(Self) -> Self
+pub fn CameraAccessException::as_exception(Self) -> @JavaLang.Exception
+pub fn CameraAccessException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraAccessException::as_object(Self) -> @JavaLang.Object
+pub fn CameraAccessException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn CameraAccessException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] CameraAccessException::cast(T) -> Self?
+pub fn CameraAccessException::cause(Self) -> @JavaLang.Throwable?
+pub fn CameraAccessException::equal(Self, Self) -> Bool
+pub fn CameraAccessException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn CameraAccessException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CameraAccessException::hash(Self) -> Int32
+pub fn CameraAccessException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] CameraAccessException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn CameraAccessException::localized_message(Self) -> String?
+pub fn CameraAccessException::message(Self) -> String?
+pub fn CameraAccessException::new(Int32) -> Self
+pub fn CameraAccessException::new_string(Int32, String) -> Self
+pub fn[T : @JavaLang.IsThrowable] CameraAccessException::new_string_throwable(Int32, String, T) -> Self
+pub fn[T : @JavaLang.IsThrowable] CameraAccessException::new_throwable(Int32, T) -> Self
+pub fn CameraAccessException::not_equal(Self, Self) -> Bool
+pub fn CameraAccessException::output(Self, &Logger) -> Unit
+pub fn CameraAccessException::print_stack_trace(Self) -> Unit
+pub fn CameraAccessException::reason(Self) -> Int32
+pub fn CameraAccessException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn CameraAccessException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn CameraAccessException::static_class_name() -> Bytes?
+pub fn CameraAccessException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn CameraAccessException::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraAccessException::to_repr(Self) -> @debug.Repr
+pub fn CameraAccessException::to_string(Self) -> String
+pub fn CameraAccessException::to_string_(Self) -> String
+pub impl Eq for CameraAccessException
+pub impl Hash for CameraAccessException
+pub impl Show for CameraAccessException
+pub impl @debug.Debug for CameraAccessException
+pub impl IsCameraAccessException for CameraAccessException
+pub impl @AndroidUtil.IsAndroidException for CameraAccessException
+pub impl @JavaIo.IsSerializable for CameraAccessException
+pub impl @JavaLang.IsException for CameraAccessException
+pub impl @JavaLang.IsObject for CameraAccessException
+pub impl @JavaLang.IsThrowable for CameraAccessException
+pub impl @JniRuntime.JavaObject for CameraAccessException
+
+pub struct CameraCaptureSession(@JniRuntime.JObject)
+pub fn CameraCaptureSession::abort_captures(Self) -> Unit raise @JniRuntime.JniError
+pub fn CameraCaptureSession::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn CameraCaptureSession::as_camera_capture_session(Self) -> Self
+pub fn CameraCaptureSession::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraCaptureSession::as_object(Self) -> @JavaLang.Object
+pub fn[T0 : IsCaptureRequest, T1 : IsCameraCaptureSession_CaptureCallback, T2 : @AndroidOs.IsHandler] CameraCaptureSession::capture(Self, T0, T1?, T2?) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @JavaUtil.IsList, T1 : IsCameraCaptureSession_CaptureCallback, T2 : @AndroidOs.IsHandler] CameraCaptureSession::capture_burst(Self, T0, T1?, T2?) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @JavaUtil.IsList, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraCaptureSession_CaptureCallback] CameraCaptureSession::capture_burst_requests(Self, T0, T1, T2) -> Int32 raise @JniRuntime.JniError
+pub fn CameraCaptureSession::capture_burst_requests_available() -> Bool
+pub fn[T0 : IsCaptureRequest, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraCaptureSession_CaptureCallback] CameraCaptureSession::capture_single_request(Self, T0, T1, T2) -> Int32 raise @JniRuntime.JniError
+pub fn CameraCaptureSession::capture_single_request_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] CameraCaptureSession::cast(T) -> Self?
+pub fn CameraCaptureSession::close(Self) -> Unit
+pub fn CameraCaptureSession::device(Self) -> CameraDevice
+pub fn CameraCaptureSession::equal(Self, Self) -> Bool
+pub fn[T : @JavaUtil.IsList] CameraCaptureSession::finalize_output_configurations(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn CameraCaptureSession::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CameraCaptureSession::hash(Self) -> Int32
+pub fn CameraCaptureSession::hash_combine(Self, Hasher) -> Unit
+pub fn CameraCaptureSession::input_surface(Self) -> @AndroidView.Surface?
+pub fn CameraCaptureSession::is_reprocessable(Self) -> Bool
+pub fn CameraCaptureSession::new() -> Self
+pub fn CameraCaptureSession::not_equal(Self, Self) -> Bool
+pub fn CameraCaptureSession::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidView.IsSurface] CameraCaptureSession::prepare(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @JavaUtil.IsList, T1 : IsCameraCaptureSession_CaptureCallback, T2 : @AndroidOs.IsHandler] CameraCaptureSession::set_repeating_burst(Self, T0, T1?, T2?) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @JavaUtil.IsList, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraCaptureSession_CaptureCallback] CameraCaptureSession::set_repeating_burst_requests(Self, T0, T1, T2) -> Int32 raise @JniRuntime.JniError
+pub fn CameraCaptureSession::set_repeating_burst_requests_available() -> Bool
+pub fn[T0 : IsCaptureRequest, T1 : IsCameraCaptureSession_CaptureCallback, T2 : @AndroidOs.IsHandler] CameraCaptureSession::set_repeating_request(Self, T0, T1?, T2?) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : IsCaptureRequest, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraCaptureSession_CaptureCallback] CameraCaptureSession::set_single_repeating_request(Self, T0, T1, T2) -> Int32 raise @JniRuntime.JniError
+pub fn CameraCaptureSession::set_single_repeating_request_available() -> Bool
+pub fn CameraCaptureSession::static_class_name() -> Bytes?
+pub fn CameraCaptureSession::stop_repeating(Self) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsSurface] CameraCaptureSession::supports_offline_processing(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn CameraCaptureSession::supports_offline_processing_available() -> Bool
+pub fn[T0 : @JavaUtil.IsCollection, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraOfflineSession_CameraOfflineSessionCallback] CameraCaptureSession::switch_to_offline(Self, T0, T1, T2) -> CameraOfflineSession? raise @JniRuntime.JniError
+pub fn CameraCaptureSession::switch_to_offline_available() -> Bool
+pub fn CameraCaptureSession::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraCaptureSession::to_repr(Self) -> @debug.Repr
+pub fn CameraCaptureSession::to_string(Self) -> String
+pub fn[T : @AndroidHardwareCamera2Params.IsOutputConfiguration] CameraCaptureSession::update_output_configuration(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn CameraCaptureSession::update_output_configuration_available() -> Bool
+pub impl Eq for CameraCaptureSession
+pub impl Hash for CameraCaptureSession
+pub impl Show for CameraCaptureSession
+pub impl @debug.Debug for CameraCaptureSession
+pub impl IsCameraCaptureSession for CameraCaptureSession
+pub impl @JavaLang.IsAutoCloseable for CameraCaptureSession
+pub impl @JavaLang.IsObject for CameraCaptureSession
+pub impl @JniRuntime.JavaObject for CameraCaptureSession
+
+pub struct CameraCaptureSession_CaptureCallback(@JniRuntime.JObject)
+pub fn CameraCaptureSession_CaptureCallback::as_camera_capture_session_capture_callback(Self) -> Self
+pub fn CameraCaptureSession_CaptureCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraCaptureSession_CaptureCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CameraCaptureSession_CaptureCallback::cast(T) -> Self?
+pub fn CameraCaptureSession_CaptureCallback::equal(Self, Self) -> Bool
+pub fn CameraCaptureSession_CaptureCallback::from_impl(&CameraCaptureSession_CaptureCallbackImpl) -> Self raise @JniRuntime.JniError
+pub fn CameraCaptureSession_CaptureCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CameraCaptureSession_CaptureCallback::hash(Self) -> Int32
+pub fn CameraCaptureSession_CaptureCallback::hash_combine(Self, Hasher) -> Unit
+pub fn CameraCaptureSession_CaptureCallback::impl_class_name() -> String
+pub fn CameraCaptureSession_CaptureCallback::new() -> Self
+pub fn CameraCaptureSession_CaptureCallback::not_equal(Self, Self) -> Bool
+pub fn[T0 : IsCameraCaptureSession, T1 : IsCaptureRequest, T2 : @AndroidView.IsSurface] CameraCaptureSession_CaptureCallback::on_capture_buffer_lost(Self, T0, T1, T2, Int64) -> Unit
+pub fn[T0 : IsCameraCaptureSession, T1 : IsCaptureRequest, T2 : IsTotalCaptureResult] CameraCaptureSession_CaptureCallback::on_capture_completed(Self, T0, T1, T2) -> Unit
+pub fn[T0 : IsCameraCaptureSession, T1 : IsCaptureRequest, T2 : IsCaptureFailure] CameraCaptureSession_CaptureCallback::on_capture_failed(Self, T0, T1, T2) -> Unit
+pub fn[T0 : IsCameraCaptureSession, T1 : IsCaptureRequest, T2 : IsCaptureResult] CameraCaptureSession_CaptureCallback::on_capture_progressed(Self, T0, T1, T2) -> Unit
+pub fn[T : IsCameraCaptureSession] CameraCaptureSession_CaptureCallback::on_capture_sequence_aborted(Self, T, Int32) -> Unit
+pub fn[T : IsCameraCaptureSession] CameraCaptureSession_CaptureCallback::on_capture_sequence_completed(Self, T, Int32, Int64) -> Unit
+pub fn[T0 : IsCameraCaptureSession, T1 : IsCaptureRequest] CameraCaptureSession_CaptureCallback::on_capture_started(Self, T0, T1, Int64, Int64) -> Unit
+pub fn[T0 : IsCameraCaptureSession, T1 : IsCaptureRequest] CameraCaptureSession_CaptureCallback::on_readout_started(Self, T0, T1, Int64, Int64) -> Unit raise @JniRuntime.JniError
+pub fn CameraCaptureSession_CaptureCallback::on_readout_started_available() -> Bool
+pub fn CameraCaptureSession_CaptureCallback::output(Self, &Logger) -> Unit
+pub fn CameraCaptureSession_CaptureCallback::register_impl_factory((Self) -> &CameraCaptureSession_CaptureCallbackImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn CameraCaptureSession_CaptureCallback::replace_impl_factory((Self) -> &CameraCaptureSession_CaptureCallbackImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn CameraCaptureSession_CaptureCallback::static_class_name() -> Bytes?
+pub fn CameraCaptureSession_CaptureCallback::super_on_capture_completed(Self, CameraCaptureSession, CaptureRequest, TotalCaptureResult) -> Unit raise @JniRuntime.JniError
+pub fn CameraCaptureSession_CaptureCallback::super_on_capture_failed(Self, CameraCaptureSession, CaptureRequest, CaptureFailure) -> Unit raise @JniRuntime.JniError
+pub fn CameraCaptureSession_CaptureCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraCaptureSession_CaptureCallback::to_repr(Self) -> @debug.Repr
+pub fn CameraCaptureSession_CaptureCallback::to_string(Self) -> String
+pub impl Eq for CameraCaptureSession_CaptureCallback
+pub impl Hash for CameraCaptureSession_CaptureCallback
+pub impl Show for CameraCaptureSession_CaptureCallback
+pub impl @debug.Debug for CameraCaptureSession_CaptureCallback
+pub impl IsCameraCaptureSession_CaptureCallback for CameraCaptureSession_CaptureCallback
+pub impl @JavaLang.IsObject for CameraCaptureSession_CaptureCallback
+pub impl @JniRuntime.JavaObject for CameraCaptureSession_CaptureCallback
+
+pub struct CameraCaptureSession_StateCallback(@JniRuntime.JObject)
+pub fn CameraCaptureSession_StateCallback::as_camera_capture_session_state_callback(Self) -> Self
+pub fn CameraCaptureSession_StateCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraCaptureSession_StateCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CameraCaptureSession_StateCallback::cast(T) -> Self?
+pub fn CameraCaptureSession_StateCallback::equal(Self, Self) -> Bool
+pub fn CameraCaptureSession_StateCallback::from_impl(&CameraCaptureSession_StateCallbackImpl) -> Self raise @JniRuntime.JniError
+pub fn CameraCaptureSession_StateCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CameraCaptureSession_StateCallback::hash(Self) -> Int32
+pub fn CameraCaptureSession_StateCallback::hash_combine(Self, Hasher) -> Unit
+pub fn CameraCaptureSession_StateCallback::impl_class_name() -> String
+pub fn CameraCaptureSession_StateCallback::new() -> Self
+pub fn CameraCaptureSession_StateCallback::not_equal(Self, Self) -> Bool
+pub fn[T : IsCameraCaptureSession] CameraCaptureSession_StateCallback::on_active(Self, T) -> Unit
+pub fn[T : IsCameraCaptureSession] CameraCaptureSession_StateCallback::on_capture_queue_empty(Self, T) -> Unit
+pub fn[T : IsCameraCaptureSession] CameraCaptureSession_StateCallback::on_closed(Self, T) -> Unit
+pub fn[T : IsCameraCaptureSession] CameraCaptureSession_StateCallback::on_configure_failed(Self, T) -> Unit
+pub fn[T : IsCameraCaptureSession] CameraCaptureSession_StateCallback::on_configured(Self, T) -> Unit
+pub fn[T : IsCameraCaptureSession] CameraCaptureSession_StateCallback::on_ready(Self, T) -> Unit
+pub fn[T0 : IsCameraCaptureSession, T1 : @AndroidView.IsSurface] CameraCaptureSession_StateCallback::on_surface_prepared(Self, T0, T1) -> Unit
+pub fn CameraCaptureSession_StateCallback::output(Self, &Logger) -> Unit
+pub fn CameraCaptureSession_StateCallback::register_impl_factory((Self) -> &CameraCaptureSession_StateCallbackImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn CameraCaptureSession_StateCallback::replace_impl_factory((Self) -> &CameraCaptureSession_StateCallbackImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn CameraCaptureSession_StateCallback::static_class_name() -> Bytes?
+pub fn CameraCaptureSession_StateCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraCaptureSession_StateCallback::to_repr(Self) -> @debug.Repr
+pub fn CameraCaptureSession_StateCallback::to_string(Self) -> String
+pub impl Eq for CameraCaptureSession_StateCallback
+pub impl Hash for CameraCaptureSession_StateCallback
+pub impl Show for CameraCaptureSession_StateCallback
+pub impl @debug.Debug for CameraCaptureSession_StateCallback
+pub impl IsCameraCaptureSession_StateCallback for CameraCaptureSession_StateCallback
+pub impl @JavaLang.IsObject for CameraCaptureSession_StateCallback
+pub impl @JniRuntime.JavaObject for CameraCaptureSession_StateCallback
+
+pub struct CameraCharacteristics(@JniRuntime.JObject)
+pub fn CameraCharacteristics::as_camera_characteristics(Self) -> Self
+pub fn CameraCharacteristics::as_camera_metadata(Self) -> CameraMetadata[@JniRuntime.JObject]
+pub fn CameraCharacteristics::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraCharacteristics::as_object(Self) -> @JavaLang.Object
+pub fn CameraCharacteristics::automotive_lens_facing_available() -> Bool
+pub fn CameraCharacteristics::automotive_location_available() -> Bool
+pub fn CameraCharacteristics::available_capture_request_keys(Self) -> @JavaUtil.List[CaptureRequest_Key[@JniRuntime.JObject]]
+pub fn CameraCharacteristics::available_capture_result_keys(Self) -> @JavaUtil.List[CaptureResult_Key[@JniRuntime.JObject]]
+pub fn CameraCharacteristics::available_physical_camera_request_keys(Self) -> @JavaUtil.List[CaptureRequest_Key[@JniRuntime.JObject]]? raise @JniRuntime.JniError
+pub fn CameraCharacteristics::available_physical_camera_request_keys_available() -> Bool
+pub fn CameraCharacteristics::available_session_characteristics_keys(Self) -> @JavaUtil.List[CameraCharacteristics_Key[@JniRuntime.JObject]] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::available_session_characteristics_keys_available() -> Bool
+pub fn CameraCharacteristics::available_session_keys(Self) -> @JavaUtil.List[CaptureRequest_Key[@JniRuntime.JObject]]? raise @JniRuntime.JniError
+pub fn CameraCharacteristics::available_session_keys_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] CameraCharacteristics::cast(T) -> Self?
+pub fn CameraCharacteristics::control_autoframing_available_available() -> Bool
+pub fn CameraCharacteristics::control_available_extended_scene_mode_capabilities_available() -> Bool
+pub fn CameraCharacteristics::control_available_settings_overrides_available() -> Bool
+pub fn CameraCharacteristics::control_low_light_boost_info_luminance_range_available() -> Bool
+pub fn CameraCharacteristics::control_zoom_ratio_range_available() -> Bool
+pub fn CameraCharacteristics::distortion_correction_available_modes_available() -> Bool
+pub fn CameraCharacteristics::equal(Self, Self) -> Bool
+pub fn CameraCharacteristics::flash_info_strength_default_level_available() -> Bool
+pub fn CameraCharacteristics::flash_info_strength_maximum_level_available() -> Bool
+pub fn CameraCharacteristics::flash_single_strength_default_level_available() -> Bool
+pub fn CameraCharacteristics::flash_single_strength_max_level_available() -> Bool
+pub fn CameraCharacteristics::flash_torch_strength_default_level_available() -> Bool
+pub fn CameraCharacteristics::flash_torch_strength_max_level_available() -> Bool
+pub fn CameraCharacteristics::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JniRuntime.JavaObject] CameraCharacteristics::get(Self, CameraCharacteristics_Key[T]) -> T?
+pub fn CameraCharacteristics::get_automotive_lens_facing() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_automotive_location() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_color_correction_available_aberration_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_ae_available_antibanding_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_ae_available_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_ae_available_target_fps_ranges() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_ae_compensation_range() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_ae_compensation_step() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_ae_lock_available() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_af_available_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_autoframing_available() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_control_available_effects() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_available_extended_scene_mode_capabilities() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_control_available_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_available_scene_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_available_settings_overrides() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_control_available_video_stabilization_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_awb_available_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_awb_lock_available() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_low_light_boost_info_luminance_range() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_control_max_regions_ae() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_max_regions_af() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_max_regions_awb() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_post_raw_sensitivity_boost_range() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_control_zoom_ratio_range() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_depth_depth_is_exclusive() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_distortion_correction_available_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_edge_available_edge_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_flash_info_available() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_flash_info_strength_default_level() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_flash_info_strength_maximum_level() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_flash_single_strength_default_level() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_flash_single_strength_max_level() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_flash_torch_strength_default_level() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_flash_torch_strength_max_level() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_hot_pixel_available_hot_pixel_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_info_device_state_sensor_orientation_map() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_info_session_configuration_query_version() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_info_supported_hardware_level() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_info_version() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_jpeg_available_thumbnail_sizes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_lens_distortion() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_lens_distortion_maximum_resolution() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_lens_facing() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_lens_info_available_apertures() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_lens_info_available_filter_densities() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_lens_info_available_focal_lengths() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_lens_info_available_optical_stabilization() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_lens_info_focus_distance_calibration() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_lens_info_hyperfocal_distance() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_lens_info_minimum_focus_distance() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_lens_intrinsic_calibration() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_lens_intrinsic_calibration_maximum_resolution() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_lens_pose_reference() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_lens_pose_rotation() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_lens_pose_translation() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_lens_radial_distortion() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_logical_multi_camera_sensor_sync_type() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_noise_reduction_available_noise_reduction_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_recommended_stream_configuration_map(Self, Int32) -> @AndroidHardwareCamera2Params.RecommendedStreamConfigurationMap? raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_recommended_stream_configuration_map_available() -> Bool
+pub fn CameraCharacteristics::get_reprocess_max_capture_stall() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_request_available_capabilities() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_request_available_color_space_profiles() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_request_available_dynamic_range_profiles() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_request_max_num_input_streams() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_request_max_num_output_proc() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_request_max_num_output_proc_stalling() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_request_max_num_output_raw() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_request_partial_result_count() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_request_pipeline_max_depth() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_request_recommended_ten_bit_dynamic_range_profile() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_scaler_available_max_digital_zoom() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_scaler_available_rotate_and_crop_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_scaler_available_stream_use_cases() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_scaler_cropping_type() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_scaler_default_secure_image_size() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_scaler_mandatory_concurrent_stream_combinations() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_scaler_mandatory_maximum_resolution_stream_combinations() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_scaler_mandatory_preview_stabilization_output_stream_combinations() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_scaler_mandatory_stream_combinations() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_scaler_mandatory_ten_bit_output_stream_combinations() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_scaler_mandatory_use_case_stream_combinations() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_scaler_multi_resolution_stream_configuration_map() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_scaler_stream_configuration_map() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_scaler_stream_configuration_map_maximum_resolution() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_sensor_available_test_pattern_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_black_level_pattern() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_calibration_transform1() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_calibration_transform2() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_color_transform1() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_color_transform2() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_forward_matrix1() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_forward_matrix2() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_info_active_array_size() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_info_active_array_size_maximum_resolution() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_sensor_info_binning_factor() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_sensor_info_color_filter_arrangement() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_info_exposure_time_range() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_info_lens_shading_applied() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_info_max_frame_duration() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_info_physical_size() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_info_pixel_array_size() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_info_pixel_array_size_maximum_resolution() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_sensor_info_pre_correction_active_array_size() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_info_pre_correction_active_array_size_maximum_resolution() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_sensor_info_sensitivity_range() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_info_timestamp_source() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_info_white_level() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_max_analog_sensitivity() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_optical_black_regions() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_orientation() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_readout_timestamp() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_sensor_reference_illuminant1() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sensor_reference_illuminant2() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_shading_available_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_statistics_info_available_face_detect_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_statistics_info_available_hot_pixel_map_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_statistics_info_available_lens_shading_map_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_statistics_info_available_ois_data_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::get_statistics_info_max_face_count() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_sync_max_latency() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_tonemap_available_tone_map_modes() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::get_tonemap_max_curve_points() -> CameraCharacteristics_Key[@JniRuntime.JObject]
+pub fn CameraCharacteristics::hash(Self) -> Int32
+pub fn CameraCharacteristics::hash_combine(Self, Hasher) -> Unit
+pub fn CameraCharacteristics::info_device_state_sensor_orientation_map_available() -> Bool
+pub fn CameraCharacteristics::info_session_configuration_query_version_available() -> Bool
+pub fn CameraCharacteristics::info_version_available() -> Bool
+pub fn CameraCharacteristics::keys(Self) -> @JavaUtil.List[CameraCharacteristics_Key[@JniRuntime.JObject]]
+pub fn CameraCharacteristics::keys_needing_permission(Self) -> @JavaUtil.List[CameraCharacteristics_Key[@JniRuntime.JObject]] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::keys_needing_permission_available() -> Bool
+pub fn CameraCharacteristics::lens_distortion_available() -> Bool
+pub fn CameraCharacteristics::lens_distortion_maximum_resolution_available() -> Bool
+pub fn CameraCharacteristics::lens_intrinsic_calibration_maximum_resolution_available() -> Bool
+pub fn CameraCharacteristics::lens_pose_reference_available() -> Bool
+pub fn CameraCharacteristics::logical_multi_camera_sensor_sync_type_available() -> Bool
+pub fn CameraCharacteristics::not_equal(Self, Self) -> Bool
+pub fn CameraCharacteristics::output(Self, &Logger) -> Unit
+pub fn CameraCharacteristics::physical_camera_ids(Self) -> @JavaUtil.Set[@JavaLang.JString] raise @JniRuntime.JniError
+pub fn CameraCharacteristics::physical_camera_ids_available() -> Bool
+pub fn CameraCharacteristics::request_available_color_space_profiles_available() -> Bool
+pub fn CameraCharacteristics::request_available_dynamic_range_profiles_available() -> Bool
+pub fn CameraCharacteristics::request_recommended_ten_bit_dynamic_range_profile_available() -> Bool
+pub fn CameraCharacteristics::scaler_available_rotate_and_crop_modes_available() -> Bool
+pub fn CameraCharacteristics::scaler_available_stream_use_cases_available() -> Bool
+pub fn CameraCharacteristics::scaler_default_secure_image_size_available() -> Bool
+pub fn CameraCharacteristics::scaler_mandatory_concurrent_stream_combinations_available() -> Bool
+pub fn CameraCharacteristics::scaler_mandatory_maximum_resolution_stream_combinations_available() -> Bool
+pub fn CameraCharacteristics::scaler_mandatory_preview_stabilization_output_stream_combinations_available() -> Bool
+pub fn CameraCharacteristics::scaler_mandatory_stream_combinations_available() -> Bool
+pub fn CameraCharacteristics::scaler_mandatory_ten_bit_output_stream_combinations_available() -> Bool
+pub fn CameraCharacteristics::scaler_mandatory_use_case_stream_combinations_available() -> Bool
+pub fn CameraCharacteristics::scaler_multi_resolution_stream_configuration_map_available() -> Bool
+pub fn CameraCharacteristics::scaler_stream_configuration_map_maximum_resolution_available() -> Bool
+pub fn CameraCharacteristics::sensor_info_active_array_size_maximum_resolution_available() -> Bool
+pub fn CameraCharacteristics::sensor_info_binning_factor_available() -> Bool
+pub fn CameraCharacteristics::sensor_info_pixel_array_size_maximum_resolution_available() -> Bool
+pub fn CameraCharacteristics::sensor_info_pre_correction_active_array_size_maximum_resolution_available() -> Bool
+pub fn CameraCharacteristics::sensor_readout_timestamp_available() -> Bool
+pub fn CameraCharacteristics::static_class_name() -> Bytes?
+pub fn CameraCharacteristics::statistics_info_available_ois_data_modes_available() -> Bool
+pub fn CameraCharacteristics::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraCharacteristics::to_repr(Self) -> @debug.Repr
+pub fn CameraCharacteristics::to_string(Self) -> String
+pub impl Eq for CameraCharacteristics
+pub impl Hash for CameraCharacteristics
+pub impl Show for CameraCharacteristics
+pub impl @debug.Debug for CameraCharacteristics
+pub impl IsCameraCharacteristics for CameraCharacteristics
+pub impl IsCameraMetadata for CameraCharacteristics
+pub impl @JavaLang.IsObject for CameraCharacteristics
+pub impl @JniRuntime.JavaObject for CameraCharacteristics
+
+pub struct CameraCharacteristics_Key[T](@JniRuntime.JObject)
+pub fn[T] CameraCharacteristics_Key::as_camera_characteristics_key(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] CameraCharacteristics_Key::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] CameraCharacteristics_Key::as_object(Self[T]) -> @JavaLang.Object
+pub fn[W : @JniRuntime.JavaObject, T] CameraCharacteristics_Key::cast(W) -> Self[T]?
+pub fn[T] CameraCharacteristics_Key::equal(Self[T], Self[T]) -> Bool
+pub fn[T, W : @JavaLang.IsObject] CameraCharacteristics_Key::equals(Self[T], W) -> Bool
+pub fn[T] CameraCharacteristics_Key::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] CameraCharacteristics_Key::hash(Self[T]) -> Int32
+pub fn[T] CameraCharacteristics_Key::hash_code(Self[T]) -> Int32
+pub fn[T] CameraCharacteristics_Key::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] CameraCharacteristics_Key::name(Self[T]) -> String
+pub fn[T, W : @JavaLang.IsClass] CameraCharacteristics_Key::new(String, W) -> Self[T] raise @JniRuntime.JniError
+pub fn CameraCharacteristics_Key::new_available() -> Bool
+pub fn[T] CameraCharacteristics_Key::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] CameraCharacteristics_Key::output(Self[T], &Logger) -> Unit
+pub fn[T] CameraCharacteristics_Key::static_class_name() -> Bytes?
+pub fn[T] CameraCharacteristics_Key::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] CameraCharacteristics_Key::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] CameraCharacteristics_Key::to_string(Self[T]) -> String
+pub fn[T] CameraCharacteristics_Key::to_string_(Self[T]) -> String
+pub impl[T] Eq for CameraCharacteristics_Key[T]
+pub impl[T] Hash for CameraCharacteristics_Key[T]
+pub impl[T] Show for CameraCharacteristics_Key[T]
+pub impl[T] @debug.Debug for CameraCharacteristics_Key[T]
+pub impl[T] IsCameraCharacteristics_Key for CameraCharacteristics_Key[T]
+pub impl[T] @JavaLang.IsObject for CameraCharacteristics_Key[T]
+pub impl[T] @JniRuntime.JavaObject for CameraCharacteristics_Key[T]
+
+pub struct CameraConstrainedHighSpeedCaptureSession(@JniRuntime.JObject)
+pub fn CameraConstrainedHighSpeedCaptureSession::abort_captures(Self) -> Unit raise @JniRuntime.JniError
+pub fn CameraConstrainedHighSpeedCaptureSession::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn CameraConstrainedHighSpeedCaptureSession::as_camera_capture_session(Self) -> CameraCaptureSession
+pub fn CameraConstrainedHighSpeedCaptureSession::as_camera_constrained_high_speed_capture_session(Self) -> Self
+pub fn CameraConstrainedHighSpeedCaptureSession::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraConstrainedHighSpeedCaptureSession::as_object(Self) -> @JavaLang.Object
+pub fn[T0 : IsCaptureRequest, T1 : IsCameraCaptureSession_CaptureCallback, T2 : @AndroidOs.IsHandler] CameraConstrainedHighSpeedCaptureSession::capture(Self, T0, T1?, T2?) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @JavaUtil.IsList, T1 : IsCameraCaptureSession_CaptureCallback, T2 : @AndroidOs.IsHandler] CameraConstrainedHighSpeedCaptureSession::capture_burst(Self, T0, T1?, T2?) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @JavaUtil.IsList, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraCaptureSession_CaptureCallback] CameraConstrainedHighSpeedCaptureSession::capture_burst_requests(Self, T0, T1, T2) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : IsCaptureRequest, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraCaptureSession_CaptureCallback] CameraConstrainedHighSpeedCaptureSession::capture_single_request(Self, T0, T1, T2) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] CameraConstrainedHighSpeedCaptureSession::cast(T) -> Self?
+pub fn CameraConstrainedHighSpeedCaptureSession::close(Self) -> Unit
+pub fn[T : IsCaptureRequest] CameraConstrainedHighSpeedCaptureSession::create_high_speed_request_list(Self, T) -> @JavaUtil.List[CaptureRequest] raise @JniRuntime.JniError
+pub fn CameraConstrainedHighSpeedCaptureSession::device(Self) -> CameraDevice
+pub fn CameraConstrainedHighSpeedCaptureSession::equal(Self, Self) -> Bool
+pub fn[T : @JavaUtil.IsList] CameraConstrainedHighSpeedCaptureSession::finalize_output_configurations(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn CameraConstrainedHighSpeedCaptureSession::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CameraConstrainedHighSpeedCaptureSession::hash(Self) -> Int32
+pub fn CameraConstrainedHighSpeedCaptureSession::hash_combine(Self, Hasher) -> Unit
+pub fn CameraConstrainedHighSpeedCaptureSession::input_surface(Self) -> @AndroidView.Surface?
+pub fn CameraConstrainedHighSpeedCaptureSession::is_reprocessable(Self) -> Bool
+pub fn CameraConstrainedHighSpeedCaptureSession::new() -> Self
+pub fn CameraConstrainedHighSpeedCaptureSession::not_equal(Self, Self) -> Bool
+pub fn CameraConstrainedHighSpeedCaptureSession::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidView.IsSurface] CameraConstrainedHighSpeedCaptureSession::prepare(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @JavaUtil.IsList, T1 : IsCameraCaptureSession_CaptureCallback, T2 : @AndroidOs.IsHandler] CameraConstrainedHighSpeedCaptureSession::set_repeating_burst(Self, T0, T1?, T2?) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @JavaUtil.IsList, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraCaptureSession_CaptureCallback] CameraConstrainedHighSpeedCaptureSession::set_repeating_burst_requests(Self, T0, T1, T2) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : IsCaptureRequest, T1 : IsCameraCaptureSession_CaptureCallback, T2 : @AndroidOs.IsHandler] CameraConstrainedHighSpeedCaptureSession::set_repeating_request(Self, T0, T1?, T2?) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : IsCaptureRequest, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraCaptureSession_CaptureCallback] CameraConstrainedHighSpeedCaptureSession::set_single_repeating_request(Self, T0, T1, T2) -> Int32 raise @JniRuntime.JniError
+pub fn CameraConstrainedHighSpeedCaptureSession::static_class_name() -> Bytes?
+pub fn CameraConstrainedHighSpeedCaptureSession::stop_repeating(Self) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsSurface] CameraConstrainedHighSpeedCaptureSession::supports_offline_processing(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @JavaUtil.IsCollection, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraOfflineSession_CameraOfflineSessionCallback] CameraConstrainedHighSpeedCaptureSession::switch_to_offline(Self, T0, T1, T2) -> CameraOfflineSession? raise @JniRuntime.JniError
+pub fn CameraConstrainedHighSpeedCaptureSession::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraConstrainedHighSpeedCaptureSession::to_repr(Self) -> @debug.Repr
+pub fn CameraConstrainedHighSpeedCaptureSession::to_string(Self) -> String
+pub fn[T : @AndroidHardwareCamera2Params.IsOutputConfiguration] CameraConstrainedHighSpeedCaptureSession::update_output_configuration(Self, T) -> Unit raise @JniRuntime.JniError
+pub impl Eq for CameraConstrainedHighSpeedCaptureSession
+pub impl Hash for CameraConstrainedHighSpeedCaptureSession
+pub impl Show for CameraConstrainedHighSpeedCaptureSession
+pub impl @debug.Debug for CameraConstrainedHighSpeedCaptureSession
+pub impl IsCameraCaptureSession for CameraConstrainedHighSpeedCaptureSession
+pub impl IsCameraConstrainedHighSpeedCaptureSession for CameraConstrainedHighSpeedCaptureSession
+pub impl @JavaLang.IsAutoCloseable for CameraConstrainedHighSpeedCaptureSession
+pub impl @JavaLang.IsObject for CameraConstrainedHighSpeedCaptureSession
+pub impl @JniRuntime.JavaObject for CameraConstrainedHighSpeedCaptureSession
+
+pub struct CameraDevice(@JniRuntime.JObject)
+pub fn CameraDevice::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn CameraDevice::as_camera_device(Self) -> Self
+pub fn CameraDevice::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraDevice::as_object(Self) -> @JavaLang.Object
+pub fn CameraDevice::camera_audio_restriction(Self) -> Int32 raise @JniRuntime.JniError
+pub fn CameraDevice::camera_audio_restriction_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] CameraDevice::cast(T) -> Self?
+pub fn CameraDevice::close(Self) -> Unit
+pub fn CameraDevice::create_capture_request(Self, Int32) -> CaptureRequest_Builder raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsSet] CameraDevice::create_capture_request_set(Self, Int32, T) -> CaptureRequest_Builder raise @JniRuntime.JniError
+pub fn CameraDevice::create_capture_request_set_available() -> Bool
+pub fn[T0 : @JavaUtil.IsList, T1 : IsCameraCaptureSession_StateCallback, T2 : @AndroidOs.IsHandler] CameraDevice::create_capture_session(Self, T0, T1, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @JavaUtil.IsList, T1 : IsCameraCaptureSession_StateCallback, T2 : @AndroidOs.IsHandler] CameraDevice::create_capture_session_by_output_configurations(Self, T0, T1, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidHardwareCamera2Params.IsSessionConfiguration] CameraDevice::create_capture_session_session_configuration(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn CameraDevice::create_capture_session_session_configuration_available() -> Bool
+pub fn[T0 : @JavaUtil.IsList, T1 : IsCameraCaptureSession_StateCallback, T2 : @AndroidOs.IsHandler] CameraDevice::create_constrained_high_speed_capture_session(Self, T0, T1, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidHardwareCamera2Params.IsExtensionSessionConfiguration] CameraDevice::create_extension_session(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn CameraDevice::create_extension_session_available() -> Bool
+pub fn[T : IsTotalCaptureResult] CameraDevice::create_reprocess_capture_request(Self, T) -> CaptureRequest_Builder raise @JniRuntime.JniError
+pub fn[T0 : @AndroidHardwareCamera2Params.IsInputConfiguration, T1 : @JavaUtil.IsList, T2 : IsCameraCaptureSession_StateCallback, T3 : @AndroidOs.IsHandler] CameraDevice::create_reprocessable_capture_session(Self, T0, T1, T2, T3?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidHardwareCamera2Params.IsInputConfiguration, T1 : @JavaUtil.IsList, T2 : IsCameraCaptureSession_StateCallback, T3 : @AndroidOs.IsHandler] CameraDevice::create_reprocessable_capture_session_by_configurations(Self, T0, T1, T2, T3?) -> Unit raise @JniRuntime.JniError
+pub fn CameraDevice::equal(Self, Self) -> Bool
+pub fn CameraDevice::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CameraDevice::hash(Self) -> Int32
+pub fn CameraDevice::hash_combine(Self, Hasher) -> Unit
+pub fn CameraDevice::id(Self) -> String
+pub fn[T : @AndroidHardwareCamera2Params.IsSessionConfiguration] CameraDevice::is_session_configuration_supported(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn CameraDevice::is_session_configuration_supported_available() -> Bool
+pub fn CameraDevice::not_equal(Self, Self) -> Bool
+pub fn CameraDevice::output(Self, &Logger) -> Unit
+pub fn CameraDevice::set_camera_audio_restriction(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn CameraDevice::set_camera_audio_restriction_available() -> Bool
+pub fn CameraDevice::static_class_name() -> Bytes?
+pub fn CameraDevice::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraDevice::to_repr(Self) -> @debug.Repr
+pub fn CameraDevice::to_string(Self) -> String
+pub impl Eq for CameraDevice
+pub impl Hash for CameraDevice
+pub impl Show for CameraDevice
+pub impl @debug.Debug for CameraDevice
+pub impl IsCameraDevice for CameraDevice
+pub impl @JavaLang.IsAutoCloseable for CameraDevice
+pub impl @JavaLang.IsObject for CameraDevice
+pub impl @JniRuntime.JavaObject for CameraDevice
+
+pub struct CameraDevice_CameraDeviceSetup(@JniRuntime.JObject)
+pub fn CameraDevice_CameraDeviceSetup::as_camera_device_camera_device_setup(Self) -> Self
+pub fn CameraDevice_CameraDeviceSetup::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraDevice_CameraDeviceSetup::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CameraDevice_CameraDeviceSetup::cast(T) -> Self?
+pub fn CameraDevice_CameraDeviceSetup::create_capture_request(Self, Int32) -> CaptureRequest_Builder raise @JniRuntime.JniError
+pub fn CameraDevice_CameraDeviceSetup::create_capture_request_available() -> Bool
+pub fn CameraDevice_CameraDeviceSetup::equal(Self, Self) -> Bool
+pub fn CameraDevice_CameraDeviceSetup::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidHardwareCamera2Params.IsSessionConfiguration] CameraDevice_CameraDeviceSetup::get_session_characteristics(Self, T) -> CameraCharacteristics raise @JniRuntime.JniError
+pub fn CameraDevice_CameraDeviceSetup::get_session_characteristics_available() -> Bool
+pub fn CameraDevice_CameraDeviceSetup::hash(Self) -> Int32
+pub fn CameraDevice_CameraDeviceSetup::hash_combine(Self, Hasher) -> Unit
+pub fn CameraDevice_CameraDeviceSetup::id(Self) -> String raise @JniRuntime.JniError
+pub fn CameraDevice_CameraDeviceSetup::id_available() -> Bool
+pub fn[T : @AndroidHardwareCamera2Params.IsSessionConfiguration] CameraDevice_CameraDeviceSetup::is_session_configuration_supported(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn CameraDevice_CameraDeviceSetup::is_session_configuration_supported_available() -> Bool
+pub fn CameraDevice_CameraDeviceSetup::not_equal(Self, Self) -> Bool
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsCameraDevice_StateCallback] CameraDevice_CameraDeviceSetup::open_camera(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn CameraDevice_CameraDeviceSetup::open_camera_available() -> Bool
+pub fn CameraDevice_CameraDeviceSetup::output(Self, &Logger) -> Unit
+pub fn CameraDevice_CameraDeviceSetup::static_class_name() -> Bytes?
+pub fn CameraDevice_CameraDeviceSetup::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraDevice_CameraDeviceSetup::to_repr(Self) -> @debug.Repr
+pub fn CameraDevice_CameraDeviceSetup::to_string(Self) -> String
+pub impl Eq for CameraDevice_CameraDeviceSetup
+pub impl Hash for CameraDevice_CameraDeviceSetup
+pub impl Show for CameraDevice_CameraDeviceSetup
+pub impl @debug.Debug for CameraDevice_CameraDeviceSetup
+pub impl IsCameraDevice_CameraDeviceSetup for CameraDevice_CameraDeviceSetup
+pub impl @JavaLang.IsObject for CameraDevice_CameraDeviceSetup
+pub impl @JniRuntime.JavaObject for CameraDevice_CameraDeviceSetup
+
+pub struct CameraDevice_StateCallback(@JniRuntime.JObject)
+pub fn CameraDevice_StateCallback::as_camera_device_state_callback(Self) -> Self
+pub fn CameraDevice_StateCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraDevice_StateCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CameraDevice_StateCallback::cast(T) -> Self?
+pub fn CameraDevice_StateCallback::equal(Self, Self) -> Bool
+pub fn CameraDevice_StateCallback::from_impl(&CameraDevice_StateCallbackImpl) -> Self raise @JniRuntime.JniError
+pub fn CameraDevice_StateCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CameraDevice_StateCallback::hash(Self) -> Int32
+pub fn CameraDevice_StateCallback::hash_combine(Self, Hasher) -> Unit
+pub fn CameraDevice_StateCallback::impl_class_name() -> String
+pub fn CameraDevice_StateCallback::new() -> Self
+pub fn CameraDevice_StateCallback::not_equal(Self, Self) -> Bool
+pub fn[T : IsCameraDevice] CameraDevice_StateCallback::on_closed(Self, T) -> Unit
+pub fn[T : IsCameraDevice] CameraDevice_StateCallback::on_disconnected(Self, T) -> Unit
+pub fn[T : IsCameraDevice] CameraDevice_StateCallback::on_error(Self, T, Int32) -> Unit
+pub fn[T : IsCameraDevice] CameraDevice_StateCallback::on_opened(Self, T) -> Unit
+pub fn CameraDevice_StateCallback::output(Self, &Logger) -> Unit
+pub fn CameraDevice_StateCallback::register_impl_factory((Self) -> &CameraDevice_StateCallbackImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn CameraDevice_StateCallback::replace_impl_factory((Self) -> &CameraDevice_StateCallbackImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn CameraDevice_StateCallback::static_class_name() -> Bytes?
+pub fn CameraDevice_StateCallback::super_on_closed(Self, CameraDevice) -> Unit raise @JniRuntime.JniError
+pub fn CameraDevice_StateCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraDevice_StateCallback::to_repr(Self) -> @debug.Repr
+pub fn CameraDevice_StateCallback::to_string(Self) -> String
+pub impl Eq for CameraDevice_StateCallback
+pub impl Hash for CameraDevice_StateCallback
+pub impl Show for CameraDevice_StateCallback
+pub impl @debug.Debug for CameraDevice_StateCallback
+pub impl IsCameraDevice_StateCallback for CameraDevice_StateCallback
+pub impl @JavaLang.IsObject for CameraDevice_StateCallback
+pub impl @JniRuntime.JavaObject for CameraDevice_StateCallback
+
+pub struct CameraExtensionCharacteristics(@JniRuntime.JObject)
+pub fn CameraExtensionCharacteristics::as_camera_extension_characteristics(Self) -> Self
+pub fn CameraExtensionCharacteristics::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraExtensionCharacteristics::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CameraExtensionCharacteristics::cast(T) -> Self?
+pub fn CameraExtensionCharacteristics::equal(Self, Self) -> Bool
+pub fn CameraExtensionCharacteristics::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JniRuntime.JavaObject] CameraExtensionCharacteristics::get(Self, Int32, CameraCharacteristics_Key[T]) -> T? raise @JniRuntime.JniError
+pub fn CameraExtensionCharacteristics::get_available() -> Bool
+pub fn CameraExtensionCharacteristics::get_available_capture_request_keys(Self, Int32) -> @JavaUtil.Set[CaptureRequest_Key[@JniRuntime.JObject]] raise @JniRuntime.JniError
+pub fn CameraExtensionCharacteristics::get_available_capture_request_keys_available() -> Bool
+pub fn CameraExtensionCharacteristics::get_available_capture_result_keys(Self, Int32) -> @JavaUtil.Set[CaptureResult_Key[@JniRuntime.JObject]] raise @JniRuntime.JniError
+pub fn CameraExtensionCharacteristics::get_available_capture_result_keys_available() -> Bool
+pub fn[T : @AndroidUtil.IsSize] CameraExtensionCharacteristics::get_estimated_capture_latency_range_millis(Self, Int32, T, Int32) -> @AndroidUtil.Range[@JavaLang.Long]? raise @JniRuntime.JniError
+pub fn CameraExtensionCharacteristics::get_estimated_capture_latency_range_millis_available() -> Bool
+pub fn[W : @JavaLang.IsClass] CameraExtensionCharacteristics::get_extension_supported_sizes(Self, Int32, W) -> @JavaUtil.List[@AndroidUtil.Size] raise @JniRuntime.JniError
+pub fn CameraExtensionCharacteristics::get_extension_supported_sizes_available() -> Bool
+pub fn CameraExtensionCharacteristics::get_extension_supported_sizes_int(Self, Int32, Int32) -> @JavaUtil.List[@AndroidUtil.Size] raise @JniRuntime.JniError
+pub fn CameraExtensionCharacteristics::get_extension_supported_sizes_int_available() -> Bool
+pub fn CameraExtensionCharacteristics::get_keys(Self, Int32) -> @JavaUtil.Set[CameraCharacteristics_Key[@JniRuntime.JObject]] raise @JniRuntime.JniError
+pub fn CameraExtensionCharacteristics::get_keys_available() -> Bool
+pub fn[T : @AndroidUtil.IsSize] CameraExtensionCharacteristics::get_postview_supported_sizes(Self, Int32, T, Int32) -> @JavaUtil.List[@AndroidUtil.Size] raise @JniRuntime.JniError
+pub fn CameraExtensionCharacteristics::get_postview_supported_sizes_available() -> Bool
+pub fn CameraExtensionCharacteristics::hash(Self) -> Int32
+pub fn CameraExtensionCharacteristics::hash_combine(Self, Hasher) -> Unit
+pub fn CameraExtensionCharacteristics::is_capture_process_progress_available(Self, Int32) -> Bool raise @JniRuntime.JniError
+pub fn CameraExtensionCharacteristics::is_capture_process_progress_available_available() -> Bool
+pub fn CameraExtensionCharacteristics::is_postview_available(Self, Int32) -> Bool raise @JniRuntime.JniError
+pub fn CameraExtensionCharacteristics::is_postview_available_available() -> Bool
+pub fn CameraExtensionCharacteristics::not_equal(Self, Self) -> Bool
+pub fn CameraExtensionCharacteristics::output(Self, &Logger) -> Unit
+pub fn CameraExtensionCharacteristics::static_class_name() -> Bytes?
+pub fn CameraExtensionCharacteristics::supported_extensions(Self) -> @JavaUtil.List[@JavaLang.Integer] raise @JniRuntime.JniError
+pub fn CameraExtensionCharacteristics::supported_extensions_available() -> Bool
+pub fn CameraExtensionCharacteristics::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraExtensionCharacteristics::to_repr(Self) -> @debug.Repr
+pub fn CameraExtensionCharacteristics::to_string(Self) -> String
+pub impl Eq for CameraExtensionCharacteristics
+pub impl Hash for CameraExtensionCharacteristics
+pub impl Show for CameraExtensionCharacteristics
+pub impl @debug.Debug for CameraExtensionCharacteristics
+pub impl IsCameraExtensionCharacteristics for CameraExtensionCharacteristics
+pub impl @JavaLang.IsObject for CameraExtensionCharacteristics
+pub impl @JniRuntime.JavaObject for CameraExtensionCharacteristics
+
+pub struct CameraExtensionSession(@JniRuntime.JObject)
+pub fn CameraExtensionSession::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn CameraExtensionSession::as_camera_extension_session(Self) -> Self
+pub fn CameraExtensionSession::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraExtensionSession::as_object(Self) -> @JavaLang.Object
+pub fn[T0 : IsCaptureRequest, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraExtensionSession_ExtensionCaptureCallback] CameraExtensionSession::capture(Self, T0, T1, T2) -> Int32 raise @JniRuntime.JniError
+pub fn CameraExtensionSession::capture_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] CameraExtensionSession::cast(T) -> Self?
+pub fn CameraExtensionSession::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn CameraExtensionSession::close_available() -> Bool
+pub fn CameraExtensionSession::device(Self) -> CameraDevice raise @JniRuntime.JniError
+pub fn CameraExtensionSession::device_available() -> Bool
+pub fn CameraExtensionSession::equal(Self, Self) -> Bool
+pub fn CameraExtensionSession::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CameraExtensionSession::hash(Self) -> Int32
+pub fn CameraExtensionSession::hash_combine(Self, Hasher) -> Unit
+pub fn CameraExtensionSession::not_equal(Self, Self) -> Bool
+pub fn CameraExtensionSession::output(Self, &Logger) -> Unit
+pub fn CameraExtensionSession::realtime_still_capture_latency(Self) -> CameraExtensionSession_StillCaptureLatency? raise @JniRuntime.JniError
+pub fn CameraExtensionSession::realtime_still_capture_latency_available() -> Bool
+pub fn[T0 : IsCaptureRequest, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraExtensionSession_ExtensionCaptureCallback] CameraExtensionSession::set_repeating_request(Self, T0, T1, T2) -> Int32 raise @JniRuntime.JniError
+pub fn CameraExtensionSession::set_repeating_request_available() -> Bool
+pub fn CameraExtensionSession::static_class_name() -> Bytes?
+pub fn CameraExtensionSession::stop_repeating(Self) -> Unit raise @JniRuntime.JniError
+pub fn CameraExtensionSession::stop_repeating_available() -> Bool
+pub fn CameraExtensionSession::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraExtensionSession::to_repr(Self) -> @debug.Repr
+pub fn CameraExtensionSession::to_string(Self) -> String
+pub impl Eq for CameraExtensionSession
+pub impl Hash for CameraExtensionSession
+pub impl Show for CameraExtensionSession
+pub impl @debug.Debug for CameraExtensionSession
+pub impl IsCameraExtensionSession for CameraExtensionSession
+pub impl @JavaLang.IsAutoCloseable for CameraExtensionSession
+pub impl @JavaLang.IsObject for CameraExtensionSession
+pub impl @JniRuntime.JavaObject for CameraExtensionSession
+
+pub struct CameraExtensionSession_ExtensionCaptureCallback(@JniRuntime.JObject)
+pub fn CameraExtensionSession_ExtensionCaptureCallback::as_camera_extension_session_extension_capture_callback(Self) -> Self
+pub fn CameraExtensionSession_ExtensionCaptureCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraExtensionSession_ExtensionCaptureCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CameraExtensionSession_ExtensionCaptureCallback::cast(T) -> Self?
+pub fn CameraExtensionSession_ExtensionCaptureCallback::equal(Self, Self) -> Bool
+pub fn CameraExtensionSession_ExtensionCaptureCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CameraExtensionSession_ExtensionCaptureCallback::hash(Self) -> Int32
+pub fn CameraExtensionSession_ExtensionCaptureCallback::hash_combine(Self, Hasher) -> Unit
+pub fn CameraExtensionSession_ExtensionCaptureCallback::new() -> Self raise @JniRuntime.JniError
+pub fn CameraExtensionSession_ExtensionCaptureCallback::new_available() -> Bool
+pub fn CameraExtensionSession_ExtensionCaptureCallback::not_equal(Self, Self) -> Bool
+pub fn[T0 : IsCameraExtensionSession, T1 : IsCaptureRequest] CameraExtensionSession_ExtensionCaptureCallback::on_capture_failed(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn CameraExtensionSession_ExtensionCaptureCallback::on_capture_failed_available() -> Bool
+pub fn[T0 : IsCameraExtensionSession, T1 : IsCaptureRequest] CameraExtensionSession_ExtensionCaptureCallback::on_capture_failed_int(Self, T0, T1, Int32) -> Unit raise @JniRuntime.JniError
+pub fn CameraExtensionSession_ExtensionCaptureCallback::on_capture_failed_int_available() -> Bool
+pub fn[T0 : IsCameraExtensionSession, T1 : IsCaptureRequest] CameraExtensionSession_ExtensionCaptureCallback::on_capture_process_progressed(Self, T0, T1, Int32) -> Unit raise @JniRuntime.JniError
+pub fn CameraExtensionSession_ExtensionCaptureCallback::on_capture_process_progressed_available() -> Bool
+pub fn[T0 : IsCameraExtensionSession, T1 : IsCaptureRequest] CameraExtensionSession_ExtensionCaptureCallback::on_capture_process_started(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn CameraExtensionSession_ExtensionCaptureCallback::on_capture_process_started_available() -> Bool
+pub fn[T0 : IsCameraExtensionSession, T1 : IsCaptureRequest, T2 : IsTotalCaptureResult] CameraExtensionSession_ExtensionCaptureCallback::on_capture_result_available(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn CameraExtensionSession_ExtensionCaptureCallback::on_capture_result_available_available() -> Bool
+pub fn[T : IsCameraExtensionSession] CameraExtensionSession_ExtensionCaptureCallback::on_capture_sequence_aborted(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn CameraExtensionSession_ExtensionCaptureCallback::on_capture_sequence_aborted_available() -> Bool
+pub fn[T : IsCameraExtensionSession] CameraExtensionSession_ExtensionCaptureCallback::on_capture_sequence_completed(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn CameraExtensionSession_ExtensionCaptureCallback::on_capture_sequence_completed_available() -> Bool
+pub fn[T0 : IsCameraExtensionSession, T1 : IsCaptureRequest] CameraExtensionSession_ExtensionCaptureCallback::on_capture_started(Self, T0, T1, Int64) -> Unit raise @JniRuntime.JniError
+pub fn CameraExtensionSession_ExtensionCaptureCallback::on_capture_started_available() -> Bool
+pub fn CameraExtensionSession_ExtensionCaptureCallback::output(Self, &Logger) -> Unit
+pub fn CameraExtensionSession_ExtensionCaptureCallback::static_class_name() -> Bytes?
+pub fn CameraExtensionSession_ExtensionCaptureCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraExtensionSession_ExtensionCaptureCallback::to_repr(Self) -> @debug.Repr
+pub fn CameraExtensionSession_ExtensionCaptureCallback::to_string(Self) -> String
+pub impl Eq for CameraExtensionSession_ExtensionCaptureCallback
+pub impl Hash for CameraExtensionSession_ExtensionCaptureCallback
+pub impl Show for CameraExtensionSession_ExtensionCaptureCallback
+pub impl @debug.Debug for CameraExtensionSession_ExtensionCaptureCallback
+pub impl IsCameraExtensionSession_ExtensionCaptureCallback for CameraExtensionSession_ExtensionCaptureCallback
+pub impl @JavaLang.IsObject for CameraExtensionSession_ExtensionCaptureCallback
+pub impl @JniRuntime.JavaObject for CameraExtensionSession_ExtensionCaptureCallback
+
+pub struct CameraExtensionSession_StateCallback(@JniRuntime.JObject)
+pub fn CameraExtensionSession_StateCallback::as_camera_extension_session_state_callback(Self) -> Self
+pub fn CameraExtensionSession_StateCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraExtensionSession_StateCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CameraExtensionSession_StateCallback::cast(T) -> Self?
+pub fn CameraExtensionSession_StateCallback::equal(Self, Self) -> Bool
+pub fn CameraExtensionSession_StateCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CameraExtensionSession_StateCallback::hash(Self) -> Int32
+pub fn CameraExtensionSession_StateCallback::hash_combine(Self, Hasher) -> Unit
+pub fn CameraExtensionSession_StateCallback::new() -> Self raise @JniRuntime.JniError
+pub fn CameraExtensionSession_StateCallback::new_available() -> Bool
+pub fn CameraExtensionSession_StateCallback::not_equal(Self, Self) -> Bool
+pub fn[T : IsCameraExtensionSession] CameraExtensionSession_StateCallback::on_closed(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn CameraExtensionSession_StateCallback::on_closed_available() -> Bool
+pub fn[T : IsCameraExtensionSession] CameraExtensionSession_StateCallback::on_configure_failed(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn CameraExtensionSession_StateCallback::on_configure_failed_available() -> Bool
+pub fn[T : IsCameraExtensionSession] CameraExtensionSession_StateCallback::on_configured(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn CameraExtensionSession_StateCallback::on_configured_available() -> Bool
+pub fn CameraExtensionSession_StateCallback::output(Self, &Logger) -> Unit
+pub fn CameraExtensionSession_StateCallback::static_class_name() -> Bytes?
+pub fn CameraExtensionSession_StateCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraExtensionSession_StateCallback::to_repr(Self) -> @debug.Repr
+pub fn CameraExtensionSession_StateCallback::to_string(Self) -> String
+pub impl Eq for CameraExtensionSession_StateCallback
+pub impl Hash for CameraExtensionSession_StateCallback
+pub impl Show for CameraExtensionSession_StateCallback
+pub impl @debug.Debug for CameraExtensionSession_StateCallback
+pub impl IsCameraExtensionSession_StateCallback for CameraExtensionSession_StateCallback
+pub impl @JavaLang.IsObject for CameraExtensionSession_StateCallback
+pub impl @JniRuntime.JavaObject for CameraExtensionSession_StateCallback
+
+pub struct CameraExtensionSession_StillCaptureLatency(@JniRuntime.JObject)
+pub fn CameraExtensionSession_StillCaptureLatency::as_camera_extension_session_still_capture_latency(Self) -> Self
+pub fn CameraExtensionSession_StillCaptureLatency::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraExtensionSession_StillCaptureLatency::as_object(Self) -> @JavaLang.Object
+pub fn CameraExtensionSession_StillCaptureLatency::capture_latency(Self) -> Int64 raise @JniRuntime.JniError
+pub fn CameraExtensionSession_StillCaptureLatency::capture_latency_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] CameraExtensionSession_StillCaptureLatency::cast(T) -> Self?
+pub fn CameraExtensionSession_StillCaptureLatency::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] CameraExtensionSession_StillCaptureLatency::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn CameraExtensionSession_StillCaptureLatency::equals_available() -> Bool
+pub fn CameraExtensionSession_StillCaptureLatency::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CameraExtensionSession_StillCaptureLatency::hash(Self) -> Int32
+pub fn CameraExtensionSession_StillCaptureLatency::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn CameraExtensionSession_StillCaptureLatency::hash_code_available() -> Bool
+pub fn CameraExtensionSession_StillCaptureLatency::hash_combine(Self, Hasher) -> Unit
+pub fn CameraExtensionSession_StillCaptureLatency::new(Int64, Int64) -> Self raise @JniRuntime.JniError
+pub fn CameraExtensionSession_StillCaptureLatency::new_available() -> Bool
+pub fn CameraExtensionSession_StillCaptureLatency::not_equal(Self, Self) -> Bool
+pub fn CameraExtensionSession_StillCaptureLatency::output(Self, &Logger) -> Unit
+pub fn CameraExtensionSession_StillCaptureLatency::processing_latency(Self) -> Int64 raise @JniRuntime.JniError
+pub fn CameraExtensionSession_StillCaptureLatency::processing_latency_available() -> Bool
+pub fn CameraExtensionSession_StillCaptureLatency::static_class_name() -> Bytes?
+pub fn CameraExtensionSession_StillCaptureLatency::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraExtensionSession_StillCaptureLatency::to_repr(Self) -> @debug.Repr
+pub fn CameraExtensionSession_StillCaptureLatency::to_string(Self) -> String
+pub fn CameraExtensionSession_StillCaptureLatency::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn CameraExtensionSession_StillCaptureLatency::to_string__available() -> Bool
+pub impl Eq for CameraExtensionSession_StillCaptureLatency
+pub impl Hash for CameraExtensionSession_StillCaptureLatency
+pub impl Show for CameraExtensionSession_StillCaptureLatency
+pub impl @debug.Debug for CameraExtensionSession_StillCaptureLatency
+pub impl IsCameraExtensionSession_StillCaptureLatency for CameraExtensionSession_StillCaptureLatency
+pub impl @JavaLang.IsObject for CameraExtensionSession_StillCaptureLatency
+pub impl @JniRuntime.JavaObject for CameraExtensionSession_StillCaptureLatency
+
+pub struct CameraManager(@JniRuntime.JObject)
+pub fn CameraManager::as_camera_manager(Self) -> Self
+pub fn CameraManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraManager::as_object(Self) -> @JavaLang.Object
+pub fn CameraManager::camera_id_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString] raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] CameraManager::cast(T) -> Self?
+pub fn CameraManager::concurrent_camera_ids(Self) -> @JavaUtil.Set[@JavaUtil.Set[@JavaLang.JString]] raise @JniRuntime.JniError
+pub fn CameraManager::concurrent_camera_ids_available() -> Bool
+pub fn CameraManager::equal(Self, Self) -> Bool
+pub fn CameraManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CameraManager::get_camera_characteristics(Self, String) -> CameraCharacteristics raise @JniRuntime.JniError
+pub fn CameraManager::get_camera_device_setup(Self, String) -> CameraDevice_CameraDeviceSetup raise @JniRuntime.JniError
+pub fn CameraManager::get_camera_device_setup_available() -> Bool
+pub fn CameraManager::get_camera_extension_characteristics(Self, String) -> CameraExtensionCharacteristics raise @JniRuntime.JniError
+pub fn CameraManager::get_camera_extension_characteristics_available() -> Bool
+pub fn CameraManager::get_torch_strength_level(Self, String) -> Int32 raise @JniRuntime.JniError
+pub fn CameraManager::get_torch_strength_level_available() -> Bool
+pub fn CameraManager::hash(Self) -> Int32
+pub fn CameraManager::hash_combine(Self, Hasher) -> Unit
+pub fn CameraManager::is_camera_device_setup_supported(Self, String) -> Bool raise @JniRuntime.JniError
+pub fn CameraManager::is_camera_device_setup_supported_available() -> Bool
+pub fn[T : @JavaUtil.IsMap] CameraManager::is_concurrent_session_configuration_supported(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn CameraManager::is_concurrent_session_configuration_supported_available() -> Bool
+pub fn CameraManager::not_equal(Self, Self) -> Bool
+pub fn[T1 : IsCameraDevice_StateCallback, T2 : @AndroidOs.IsHandler] CameraManager::open_camera(Self, String, T1, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraDevice_StateCallback] CameraManager::open_camera_executor_state_callback(Self, String, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn CameraManager::open_camera_executor_state_callback_available() -> Bool
+pub fn CameraManager::output(Self, &Logger) -> Unit
+pub fn[T0 : IsCameraManager_AvailabilityCallback, T1 : @AndroidOs.IsHandler] CameraManager::register_availability_callback(Self, T0, T1?) -> Unit
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsCameraManager_AvailabilityCallback] CameraManager::register_availability_callback_executor_availability_callback(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn CameraManager::register_availability_callback_executor_availability_callback_available() -> Bool
+pub fn[T0 : IsCameraManager_TorchCallback, T1 : @AndroidOs.IsHandler] CameraManager::register_torch_callback(Self, T0, T1?) -> Unit
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsCameraManager_TorchCallback] CameraManager::register_torch_callback_executor_torch_callback(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn CameraManager::register_torch_callback_executor_torch_callback_available() -> Bool
+pub fn CameraManager::set_torch_mode(Self, String, Bool) -> Unit raise @JniRuntime.JniError
+pub fn CameraManager::static_class_name() -> Bytes?
+pub fn CameraManager::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraManager::to_repr(Self) -> @debug.Repr
+pub fn CameraManager::to_string(Self) -> String
+pub fn CameraManager::turn_on_torch_with_strength_level(Self, String, Int32) -> Unit raise @JniRuntime.JniError
+pub fn CameraManager::turn_on_torch_with_strength_level_available() -> Bool
+pub fn[T : IsCameraManager_AvailabilityCallback] CameraManager::unregister_availability_callback(Self, T) -> Unit
+pub fn[T : IsCameraManager_TorchCallback] CameraManager::unregister_torch_callback(Self, T) -> Unit
+pub impl Eq for CameraManager
+pub impl Hash for CameraManager
+pub impl Show for CameraManager
+pub impl @debug.Debug for CameraManager
+pub impl IsCameraManager for CameraManager
+pub impl @JavaLang.IsObject for CameraManager
+pub impl @JniRuntime.JavaObject for CameraManager
+
+pub struct CameraManager_AvailabilityCallback(@JniRuntime.JObject)
+pub fn CameraManager_AvailabilityCallback::as_camera_manager_availability_callback(Self) -> Self
+pub fn CameraManager_AvailabilityCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraManager_AvailabilityCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CameraManager_AvailabilityCallback::cast(T) -> Self?
+pub fn CameraManager_AvailabilityCallback::equal(Self, Self) -> Bool
+pub fn CameraManager_AvailabilityCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CameraManager_AvailabilityCallback::hash(Self) -> Int32
+pub fn CameraManager_AvailabilityCallback::hash_combine(Self, Hasher) -> Unit
+pub fn CameraManager_AvailabilityCallback::new() -> Self
+pub fn CameraManager_AvailabilityCallback::not_equal(Self, Self) -> Bool
+pub fn CameraManager_AvailabilityCallback::on_camera_access_priorities_changed(Self) -> Unit raise @JniRuntime.JniError
+pub fn CameraManager_AvailabilityCallback::on_camera_access_priorities_changed_available() -> Bool
+pub fn CameraManager_AvailabilityCallback::on_camera_available(Self, String) -> Unit
+pub fn CameraManager_AvailabilityCallback::on_camera_unavailable(Self, String) -> Unit
+pub fn CameraManager_AvailabilityCallback::on_physical_camera_available(Self, String, String) -> Unit raise @JniRuntime.JniError
+pub fn CameraManager_AvailabilityCallback::on_physical_camera_available_available() -> Bool
+pub fn CameraManager_AvailabilityCallback::on_physical_camera_unavailable(Self, String, String) -> Unit raise @JniRuntime.JniError
+pub fn CameraManager_AvailabilityCallback::on_physical_camera_unavailable_available() -> Bool
+pub fn CameraManager_AvailabilityCallback::output(Self, &Logger) -> Unit
+pub fn CameraManager_AvailabilityCallback::static_class_name() -> Bytes?
+pub fn CameraManager_AvailabilityCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraManager_AvailabilityCallback::to_repr(Self) -> @debug.Repr
+pub fn CameraManager_AvailabilityCallback::to_string(Self) -> String
+pub impl Eq for CameraManager_AvailabilityCallback
+pub impl Hash for CameraManager_AvailabilityCallback
+pub impl Show for CameraManager_AvailabilityCallback
+pub impl @debug.Debug for CameraManager_AvailabilityCallback
+pub impl IsCameraManager_AvailabilityCallback for CameraManager_AvailabilityCallback
+pub impl @JavaLang.IsObject for CameraManager_AvailabilityCallback
+pub impl @JniRuntime.JavaObject for CameraManager_AvailabilityCallback
+
+pub struct CameraManager_TorchCallback(@JniRuntime.JObject)
+pub fn CameraManager_TorchCallback::as_camera_manager_torch_callback(Self) -> Self
+pub fn CameraManager_TorchCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraManager_TorchCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CameraManager_TorchCallback::cast(T) -> Self?
+pub fn CameraManager_TorchCallback::equal(Self, Self) -> Bool
+pub fn CameraManager_TorchCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CameraManager_TorchCallback::hash(Self) -> Int32
+pub fn CameraManager_TorchCallback::hash_combine(Self, Hasher) -> Unit
+pub fn CameraManager_TorchCallback::new() -> Self
+pub fn CameraManager_TorchCallback::not_equal(Self, Self) -> Bool
+pub fn CameraManager_TorchCallback::on_torch_mode_changed(Self, String, Bool) -> Unit
+pub fn CameraManager_TorchCallback::on_torch_mode_unavailable(Self, String) -> Unit
+pub fn CameraManager_TorchCallback::on_torch_strength_level_changed(Self, String, Int32) -> Unit raise @JniRuntime.JniError
+pub fn CameraManager_TorchCallback::on_torch_strength_level_changed_available() -> Bool
+pub fn CameraManager_TorchCallback::output(Self, &Logger) -> Unit
+pub fn CameraManager_TorchCallback::static_class_name() -> Bytes?
+pub fn CameraManager_TorchCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraManager_TorchCallback::to_repr(Self) -> @debug.Repr
+pub fn CameraManager_TorchCallback::to_string(Self) -> String
+pub impl Eq for CameraManager_TorchCallback
+pub impl Hash for CameraManager_TorchCallback
+pub impl Show for CameraManager_TorchCallback
+pub impl @debug.Debug for CameraManager_TorchCallback
+pub impl IsCameraManager_TorchCallback for CameraManager_TorchCallback
+pub impl @JavaLang.IsObject for CameraManager_TorchCallback
+pub impl @JniRuntime.JavaObject for CameraManager_TorchCallback
+
+pub struct CameraMetadata[TTKey](@JniRuntime.JObject)
+pub fn[TTKey] CameraMetadata::as_camera_metadata(Self[TTKey]) -> Self[@JniRuntime.JObject]
+pub fn[TTKey] CameraMetadata::as_jobject(Self[TTKey]) -> @JniRuntime.JObject
+pub fn[TTKey] CameraMetadata::as_object(Self[TTKey]) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject, TTKey] CameraMetadata::cast(T) -> Self[TTKey]?
+pub fn[TTKey] CameraMetadata::equal(Self[TTKey], Self[TTKey]) -> Bool
+pub fn[TTKey] CameraMetadata::from_jobject(@JniRuntime.JObject) -> Self[TTKey]
+pub fn[TTKey] CameraMetadata::hash(Self[TTKey]) -> Int32
+pub fn[TTKey] CameraMetadata::hash_combine(Self[TTKey], Hasher) -> Unit
+pub fn[TTKey] CameraMetadata::keys(Self[TTKey]) -> @JavaUtil.List[TTKey]
+pub fn[TTKey] CameraMetadata::not_equal(Self[TTKey], Self[TTKey]) -> Bool
+pub fn[TTKey] CameraMetadata::output(Self[TTKey], &Logger) -> Unit
+pub fn[TTKey] CameraMetadata::static_class_name() -> Bytes?
+pub fn[TTKey] CameraMetadata::tap(Self[TTKey], (Self[TTKey]) -> Unit) -> Self[TTKey]
+pub fn[TTKey] CameraMetadata::to_repr(Self[TTKey]) -> @debug.Repr
+pub fn[TTKey] CameraMetadata::to_string(Self[TTKey]) -> String
+pub impl[TTKey] Eq for CameraMetadata[TTKey]
+pub impl[TTKey] Hash for CameraMetadata[TTKey]
+pub impl[TTKey] Show for CameraMetadata[TTKey]
+pub impl[TTKey] @debug.Debug for CameraMetadata[TTKey]
+pub impl[TTKey] IsCameraMetadata for CameraMetadata[TTKey]
+pub impl[TTKey] @JavaLang.IsObject for CameraMetadata[TTKey]
+pub impl[TTKey] @JniRuntime.JavaObject for CameraMetadata[TTKey]
+
+pub struct CameraOfflineSession(@JniRuntime.JObject)
+pub fn CameraOfflineSession::abort_captures(Self) -> Unit raise @JniRuntime.JniError
+pub fn CameraOfflineSession::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn CameraOfflineSession::as_camera_capture_session(Self) -> CameraCaptureSession
+pub fn CameraOfflineSession::as_camera_offline_session(Self) -> Self
+pub fn CameraOfflineSession::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraOfflineSession::as_object(Self) -> @JavaLang.Object
+pub fn[T0 : IsCaptureRequest, T1 : IsCameraCaptureSession_CaptureCallback, T2 : @AndroidOs.IsHandler] CameraOfflineSession::capture(Self, T0, T1?, T2?) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @JavaUtil.IsList, T1 : IsCameraCaptureSession_CaptureCallback, T2 : @AndroidOs.IsHandler] CameraOfflineSession::capture_burst(Self, T0, T1?, T2?) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @JavaUtil.IsList, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraCaptureSession_CaptureCallback] CameraOfflineSession::capture_burst_requests(Self, T0, T1, T2) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : IsCaptureRequest, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraCaptureSession_CaptureCallback] CameraOfflineSession::capture_single_request(Self, T0, T1, T2) -> Int32 raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] CameraOfflineSession::cast(T) -> Self?
+pub fn CameraOfflineSession::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn CameraOfflineSession::close_available() -> Bool
+pub fn CameraOfflineSession::device(Self) -> CameraDevice
+pub fn CameraOfflineSession::equal(Self, Self) -> Bool
+pub fn[T : @JavaUtil.IsList] CameraOfflineSession::finalize_output_configurations(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn CameraOfflineSession::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CameraOfflineSession::hash(Self) -> Int32
+pub fn CameraOfflineSession::hash_combine(Self, Hasher) -> Unit
+pub fn CameraOfflineSession::input_surface(Self) -> @AndroidView.Surface?
+pub fn CameraOfflineSession::is_reprocessable(Self) -> Bool
+pub fn CameraOfflineSession::new() -> Self raise @JniRuntime.JniError
+pub fn CameraOfflineSession::new_available() -> Bool
+pub fn CameraOfflineSession::not_equal(Self, Self) -> Bool
+pub fn CameraOfflineSession::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidView.IsSurface] CameraOfflineSession::prepare(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @JavaUtil.IsList, T1 : IsCameraCaptureSession_CaptureCallback, T2 : @AndroidOs.IsHandler] CameraOfflineSession::set_repeating_burst(Self, T0, T1?, T2?) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @JavaUtil.IsList, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraCaptureSession_CaptureCallback] CameraOfflineSession::set_repeating_burst_requests(Self, T0, T1, T2) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : IsCaptureRequest, T1 : IsCameraCaptureSession_CaptureCallback, T2 : @AndroidOs.IsHandler] CameraOfflineSession::set_repeating_request(Self, T0, T1?, T2?) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : IsCaptureRequest, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraCaptureSession_CaptureCallback] CameraOfflineSession::set_single_repeating_request(Self, T0, T1, T2) -> Int32 raise @JniRuntime.JniError
+pub fn CameraOfflineSession::static_class_name() -> Bytes?
+pub fn CameraOfflineSession::stop_repeating(Self) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidView.IsSurface] CameraOfflineSession::supports_offline_processing(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @JavaUtil.IsCollection, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsCameraOfflineSession_CameraOfflineSessionCallback] CameraOfflineSession::switch_to_offline(Self, T0, T1, T2) -> Self? raise @JniRuntime.JniError
+pub fn CameraOfflineSession::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraOfflineSession::to_repr(Self) -> @debug.Repr
+pub fn CameraOfflineSession::to_string(Self) -> String
+pub fn[T : @AndroidHardwareCamera2Params.IsOutputConfiguration] CameraOfflineSession::update_output_configuration(Self, T) -> Unit raise @JniRuntime.JniError
+pub impl Eq for CameraOfflineSession
+pub impl Hash for CameraOfflineSession
+pub impl Show for CameraOfflineSession
+pub impl @debug.Debug for CameraOfflineSession
+pub impl IsCameraCaptureSession for CameraOfflineSession
+pub impl IsCameraOfflineSession for CameraOfflineSession
+pub impl @JavaLang.IsAutoCloseable for CameraOfflineSession
+pub impl @JavaLang.IsObject for CameraOfflineSession
+pub impl @JniRuntime.JavaObject for CameraOfflineSession
+
+pub struct CameraOfflineSession_CameraOfflineSessionCallback(@JniRuntime.JObject)
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::as_camera_offline_session_camera_offline_session_callback(Self) -> Self
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CameraOfflineSession_CameraOfflineSessionCallback::cast(T) -> Self?
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::equal(Self, Self) -> Bool
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::hash(Self) -> Int32
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::hash_combine(Self, Hasher) -> Unit
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::new() -> Self raise @JniRuntime.JniError
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::new_available() -> Bool
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::not_equal(Self, Self) -> Bool
+pub fn[T : IsCameraOfflineSession] CameraOfflineSession_CameraOfflineSessionCallback::on_closed(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::on_closed_available() -> Bool
+pub fn[T : IsCameraOfflineSession] CameraOfflineSession_CameraOfflineSessionCallback::on_error(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::on_error_available() -> Bool
+pub fn[T : IsCameraOfflineSession] CameraOfflineSession_CameraOfflineSessionCallback::on_idle(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::on_idle_available() -> Bool
+pub fn[T : IsCameraOfflineSession] CameraOfflineSession_CameraOfflineSessionCallback::on_ready(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::on_ready_available() -> Bool
+pub fn[T : IsCameraOfflineSession] CameraOfflineSession_CameraOfflineSessionCallback::on_switch_failed(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::on_switch_failed_available() -> Bool
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::output(Self, &Logger) -> Unit
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::static_class_name() -> Bytes?
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::to_repr(Self) -> @debug.Repr
+pub fn CameraOfflineSession_CameraOfflineSessionCallback::to_string(Self) -> String
+pub impl Eq for CameraOfflineSession_CameraOfflineSessionCallback
+pub impl Hash for CameraOfflineSession_CameraOfflineSessionCallback
+pub impl Show for CameraOfflineSession_CameraOfflineSessionCallback
+pub impl @debug.Debug for CameraOfflineSession_CameraOfflineSessionCallback
+pub impl IsCameraOfflineSession_CameraOfflineSessionCallback for CameraOfflineSession_CameraOfflineSessionCallback
+pub impl @JavaLang.IsObject for CameraOfflineSession_CameraOfflineSessionCallback
+pub impl @JniRuntime.JavaObject for CameraOfflineSession_CameraOfflineSessionCallback
+
+pub struct CaptureFailure(@JniRuntime.JObject)
+pub fn CaptureFailure::as_capture_failure(Self) -> Self
+pub fn CaptureFailure::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CaptureFailure::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CaptureFailure::cast(T) -> Self?
+pub fn CaptureFailure::equal(Self, Self) -> Bool
+pub fn CaptureFailure::frame_number(Self) -> Int64
+pub fn CaptureFailure::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CaptureFailure::hash(Self) -> Int32
+pub fn CaptureFailure::hash_combine(Self, Hasher) -> Unit
+pub fn CaptureFailure::not_equal(Self, Self) -> Bool
+pub fn CaptureFailure::output(Self, &Logger) -> Unit
+pub fn CaptureFailure::physical_camera_id(Self) -> String? raise @JniRuntime.JniError
+pub fn CaptureFailure::physical_camera_id_available() -> Bool
+pub fn CaptureFailure::reason(Self) -> Int32
+pub fn CaptureFailure::request(Self) -> CaptureRequest
+pub fn CaptureFailure::sequence_id(Self) -> Int32
+pub fn CaptureFailure::static_class_name() -> Bytes?
+pub fn CaptureFailure::tap(Self, (Self) -> Unit) -> Self
+pub fn CaptureFailure::to_repr(Self) -> @debug.Repr
+pub fn CaptureFailure::to_string(Self) -> String
+pub fn CaptureFailure::was_image_captured(Self) -> Bool
+pub impl Eq for CaptureFailure
+pub impl Hash for CaptureFailure
+pub impl Show for CaptureFailure
+pub impl @debug.Debug for CaptureFailure
+pub impl IsCaptureFailure for CaptureFailure
+pub impl @JavaLang.IsObject for CaptureFailure
+pub impl @JniRuntime.JavaObject for CaptureFailure
+
+pub struct CaptureRequest(@JniRuntime.JObject)
+pub fn CaptureRequest::as_camera_metadata(Self) -> CameraMetadata[@JniRuntime.JObject]
+pub fn CaptureRequest::as_capture_request(Self) -> Self
+pub fn CaptureRequest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CaptureRequest::as_object(Self) -> @JavaLang.Object
+pub fn CaptureRequest::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] CaptureRequest::cast(T) -> Self?
+pub fn CaptureRequest::control_autoframing_available() -> Bool
+pub fn CaptureRequest::control_extended_scene_mode_available() -> Bool
+pub fn CaptureRequest::control_settings_override_available() -> Bool
+pub fn CaptureRequest::control_zoom_ratio_available() -> Bool
+pub fn CaptureRequest::describe_contents(Self) -> Int32
+pub fn CaptureRequest::distortion_correction_mode_available() -> Bool
+pub fn CaptureRequest::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] CaptureRequest::equals(Self, T?) -> Bool
+pub fn CaptureRequest::extension_strength_available() -> Bool
+pub fn CaptureRequest::finalize(Self) -> Unit
+pub fn CaptureRequest::flash_strength_level_available() -> Bool
+pub fn CaptureRequest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JniRuntime.JavaObject] CaptureRequest::get(Self, CaptureRequest_Key[T]) -> T?
+pub fn CaptureRequest::get_black_level_lock() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_color_correction_aberration_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_color_correction_gains() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_color_correction_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_color_correction_transform() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_ae_antibanding_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_ae_exposure_compensation() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_ae_lock() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_ae_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_ae_precapture_trigger() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_ae_regions() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_ae_target_fps_range() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_af_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_af_regions() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_af_trigger() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_autoframing() -> CaptureRequest_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureRequest::get_control_awb_lock() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_awb_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_awb_regions() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_capture_intent() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_effect_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_enable_zsl() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_extended_scene_mode() -> CaptureRequest_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureRequest::get_control_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_post_raw_sensitivity_boost() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_scene_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_settings_override() -> CaptureRequest_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureRequest::get_control_video_stabilization_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_control_zoom_ratio() -> CaptureRequest_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureRequest::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn CaptureRequest::get_distortion_correction_mode() -> CaptureRequest_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureRequest::get_edge_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_extension_strength() -> CaptureRequest_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureRequest::get_flash_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_flash_strength_level() -> CaptureRequest_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureRequest::get_hot_pixel_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_jpeg_gps_location() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_jpeg_orientation() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_jpeg_quality() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_jpeg_thumbnail_quality() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_jpeg_thumbnail_size() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_lens_aperture() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_lens_filter_density() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_lens_focal_length() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_lens_focus_distance() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_lens_optical_stabilization_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_noise_reduction_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_reprocess_effective_exposure_factor() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_scaler_crop_region() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_scaler_rotate_and_crop() -> CaptureRequest_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureRequest::get_sensor_exposure_time() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_sensor_frame_duration() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_sensor_pixel_mode() -> CaptureRequest_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureRequest::get_sensor_sensitivity() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_sensor_test_pattern_data() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_sensor_test_pattern_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_shading_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_statistics_face_detect_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_statistics_hot_pixel_map_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_statistics_lens_shading_map_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_statistics_ois_data_mode() -> CaptureRequest_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureRequest::get_tonemap_curve() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_tonemap_gamma() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_tonemap_mode() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::get_tonemap_preset_curve() -> CaptureRequest_Key[@JniRuntime.JObject]
+pub fn CaptureRequest::hash(Self) -> Int32
+pub fn CaptureRequest::hash_code(Self) -> Int32
+pub fn CaptureRequest::hash_combine(Self, Hasher) -> Unit
+pub fn CaptureRequest::is_reprocess(Self) -> Bool
+pub fn CaptureRequest::keys(Self) -> @JavaUtil.List[CaptureRequest_Key[@JniRuntime.JObject]]
+pub fn CaptureRequest::not_equal(Self, Self) -> Bool
+pub fn CaptureRequest::output(Self, &Logger) -> Unit
+pub fn CaptureRequest::scaler_rotate_and_crop_available() -> Bool
+pub fn CaptureRequest::sensor_pixel_mode_available() -> Bool
+pub fn CaptureRequest::static_class_name() -> Bytes?
+pub fn CaptureRequest::statistics_ois_data_mode_available() -> Bool
+pub fn CaptureRequest::tag(Self) -> @JavaLang.Object?
+pub fn CaptureRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn CaptureRequest::to_repr(Self) -> @debug.Repr
+pub fn CaptureRequest::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] CaptureRequest::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for CaptureRequest
+pub impl Hash for CaptureRequest
+pub impl Show for CaptureRequest
+pub impl @debug.Debug for CaptureRequest
+pub impl IsCameraMetadata for CaptureRequest
+pub impl IsCaptureRequest for CaptureRequest
+pub impl @AndroidOs.IsParcelable for CaptureRequest
+pub impl @JavaLang.IsObject for CaptureRequest
+pub impl @JniRuntime.JavaObject for CaptureRequest
+
+pub struct CaptureRequest_Builder(@JniRuntime.JObject)
+pub fn[T : @AndroidView.IsSurface] CaptureRequest_Builder::add_target(Self, T) -> Unit
+pub fn CaptureRequest_Builder::as_capture_request_builder(Self) -> Self
+pub fn CaptureRequest_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CaptureRequest_Builder::as_object(Self) -> @JavaLang.Object
+pub fn CaptureRequest_Builder::build(Self) -> CaptureRequest
+pub fn[T : @JniRuntime.JavaObject] CaptureRequest_Builder::cast(T) -> Self?
+pub fn CaptureRequest_Builder::equal(Self, Self) -> Bool
+pub fn CaptureRequest_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JniRuntime.JavaObject] CaptureRequest_Builder::get(Self, CaptureRequest_Key[T]) -> T?
+pub fn[T : @JniRuntime.JavaObject] CaptureRequest_Builder::get_physical_camera_key(Self, CaptureRequest_Key[T], String) -> T? raise @JniRuntime.JniError
+pub fn CaptureRequest_Builder::get_physical_camera_key_available() -> Bool
+pub fn CaptureRequest_Builder::hash(Self) -> Int32
+pub fn CaptureRequest_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn CaptureRequest_Builder::not_equal(Self, Self) -> Bool
+pub fn CaptureRequest_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidView.IsSurface] CaptureRequest_Builder::remove_target(Self, T) -> Unit
+pub fn[T : @JniRuntime.JavaObject, W : IsCaptureRequest_Key] CaptureRequest_Builder::set(Self, W, T) -> Unit
+pub fn[T : @JniRuntime.JavaObject, W : IsCaptureRequest_Key] CaptureRequest_Builder::set_physical_camera_key(Self, W, T, String) -> Self raise @JniRuntime.JniError
+pub fn CaptureRequest_Builder::set_physical_camera_key_available() -> Bool
+pub fn[T : @JavaLang.IsObject] CaptureRequest_Builder::set_tag(Self, T?) -> Unit
+pub fn CaptureRequest_Builder::static_class_name() -> Bytes?
+pub fn CaptureRequest_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn CaptureRequest_Builder::to_repr(Self) -> @debug.Repr
+pub fn CaptureRequest_Builder::to_string(Self) -> String
+pub impl Eq for CaptureRequest_Builder
+pub impl Hash for CaptureRequest_Builder
+pub impl Show for CaptureRequest_Builder
+pub impl @debug.Debug for CaptureRequest_Builder
+pub impl IsCaptureRequest_Builder for CaptureRequest_Builder
+pub impl @JavaLang.IsObject for CaptureRequest_Builder
+pub impl @JniRuntime.JavaObject for CaptureRequest_Builder
+
+pub struct CaptureRequest_Key[T](@JniRuntime.JObject)
+pub fn[T] CaptureRequest_Key::as_capture_request_key(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] CaptureRequest_Key::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] CaptureRequest_Key::as_object(Self[T]) -> @JavaLang.Object
+pub fn[W : @JniRuntime.JavaObject, T] CaptureRequest_Key::cast(W) -> Self[T]?
+pub fn[T] CaptureRequest_Key::equal(Self[T], Self[T]) -> Bool
+pub fn[T, W : @JavaLang.IsObject] CaptureRequest_Key::equals(Self[T], W) -> Bool
+pub fn[T] CaptureRequest_Key::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] CaptureRequest_Key::hash(Self[T]) -> Int32
+pub fn[T] CaptureRequest_Key::hash_code(Self[T]) -> Int32
+pub fn[T] CaptureRequest_Key::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] CaptureRequest_Key::name(Self[T]) -> String
+pub fn[T, W : @JavaLang.IsClass] CaptureRequest_Key::new(String, W) -> Self[T] raise @JniRuntime.JniError
+pub fn CaptureRequest_Key::new_available() -> Bool
+pub fn[T] CaptureRequest_Key::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] CaptureRequest_Key::output(Self[T], &Logger) -> Unit
+pub fn[T] CaptureRequest_Key::static_class_name() -> Bytes?
+pub fn[T] CaptureRequest_Key::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] CaptureRequest_Key::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] CaptureRequest_Key::to_string(Self[T]) -> String
+pub fn[T] CaptureRequest_Key::to_string_(Self[T]) -> String
+pub impl[T] Eq for CaptureRequest_Key[T]
+pub impl[T] Hash for CaptureRequest_Key[T]
+pub impl[T] Show for CaptureRequest_Key[T]
+pub impl[T] @debug.Debug for CaptureRequest_Key[T]
+pub impl[T] IsCaptureRequest_Key for CaptureRequest_Key[T]
+pub impl[T] @JavaLang.IsObject for CaptureRequest_Key[T]
+pub impl[T] @JniRuntime.JavaObject for CaptureRequest_Key[T]
+
+pub struct CaptureResult(@JniRuntime.JObject)
+pub fn CaptureResult::as_camera_metadata(Self) -> CameraMetadata[@JniRuntime.JObject]
+pub fn CaptureResult::as_capture_result(Self) -> Self
+pub fn CaptureResult::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CaptureResult::as_object(Self) -> @JavaLang.Object
+pub fn CaptureResult::camera_id(Self) -> String raise @JniRuntime.JniError
+pub fn CaptureResult::camera_id_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] CaptureResult::cast(T) -> Self?
+pub fn CaptureResult::control_af_scene_change_available() -> Bool
+pub fn CaptureResult::control_autoframing_available() -> Bool
+pub fn CaptureResult::control_autoframing_state_available() -> Bool
+pub fn CaptureResult::control_extended_scene_mode_available() -> Bool
+pub fn CaptureResult::control_low_light_boost_state_available() -> Bool
+pub fn CaptureResult::control_settings_override_available() -> Bool
+pub fn CaptureResult::control_zoom_ratio_available() -> Bool
+pub fn CaptureResult::distortion_correction_mode_available() -> Bool
+pub fn CaptureResult::equal(Self, Self) -> Bool
+pub fn CaptureResult::extension_current_type_available() -> Bool
+pub fn CaptureResult::extension_strength_available() -> Bool
+pub fn CaptureResult::flash_strength_level_available() -> Bool
+pub fn CaptureResult::frame_number(Self) -> Int64
+pub fn CaptureResult::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JniRuntime.JavaObject] CaptureResult::get(Self, CaptureResult_Key[T]) -> T?
+pub fn CaptureResult::get_black_level_lock() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_color_correction_aberration_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_color_correction_gains() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_color_correction_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_color_correction_transform() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_ae_antibanding_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_ae_exposure_compensation() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_ae_lock() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_ae_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_ae_precapture_trigger() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_ae_regions() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_ae_state() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_ae_target_fps_range() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_af_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_af_regions() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_af_scene_change() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_control_af_state() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_af_trigger() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_autoframing() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_control_autoframing_state() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_control_awb_lock() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_awb_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_awb_regions() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_awb_state() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_capture_intent() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_effect_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_enable_zsl() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_extended_scene_mode() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_control_low_light_boost_state() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_control_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_post_raw_sensitivity_boost() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_scene_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_settings_override() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_control_video_stabilization_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_control_zoom_ratio() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_distortion_correction_mode() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_edge_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_extension_current_type() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_extension_strength() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_flash_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_flash_state() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_flash_strength_level() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_hot_pixel_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_jpeg_gps_location() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_jpeg_orientation() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_jpeg_quality() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_jpeg_thumbnail_quality() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_jpeg_thumbnail_size() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_lens_aperture() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_lens_distortion() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_lens_filter_density() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_lens_focal_length() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_lens_focus_distance() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_lens_focus_range() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_lens_intrinsic_calibration() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_lens_optical_stabilization_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_lens_pose_rotation() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_lens_pose_translation() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_lens_radial_distortion() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_lens_state() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_logical_multi_camera_active_physical_id() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_logical_multi_camera_active_physical_sensor_crop_region() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_noise_reduction_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_reprocess_effective_exposure_factor() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_request_pipeline_depth() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_scaler_crop_region() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_scaler_raw_crop_region() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_scaler_rotate_and_crop() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_sensor_dynamic_black_level() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_sensor_dynamic_white_level() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_sensor_exposure_time() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_sensor_frame_duration() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_sensor_green_split() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_sensor_neutral_color_point() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_sensor_noise_profile() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_sensor_pixel_mode() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_sensor_raw_binning_factor_used() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_sensor_rolling_shutter_skew() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_sensor_sensitivity() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_sensor_test_pattern_data() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_sensor_test_pattern_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_sensor_timestamp() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_shading_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_statistics_face_detect_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_statistics_faces() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_statistics_hot_pixel_map() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_statistics_hot_pixel_map_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_statistics_lens_intrinsics_samples() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_statistics_lens_shading_correction_map() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_statistics_lens_shading_map_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_statistics_ois_data_mode() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_statistics_ois_samples() -> CaptureResult_Key[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn CaptureResult::get_statistics_scene_flicker() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_tonemap_curve() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_tonemap_gamma() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_tonemap_mode() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::get_tonemap_preset_curve() -> CaptureResult_Key[@JniRuntime.JObject]
+pub fn CaptureResult::hash(Self) -> Int32
+pub fn CaptureResult::hash_combine(Self, Hasher) -> Unit
+pub fn CaptureResult::keys(Self) -> @JavaUtil.List[CaptureResult_Key[@JniRuntime.JObject]]
+pub fn CaptureResult::lens_distortion_available() -> Bool
+pub fn CaptureResult::logical_multi_camera_active_physical_id_available() -> Bool
+pub fn CaptureResult::logical_multi_camera_active_physical_sensor_crop_region_available() -> Bool
+pub fn CaptureResult::not_equal(Self, Self) -> Bool
+pub fn CaptureResult::output(Self, &Logger) -> Unit
+pub fn CaptureResult::request(Self) -> CaptureRequest
+pub fn CaptureResult::scaler_raw_crop_region_available() -> Bool
+pub fn CaptureResult::scaler_rotate_and_crop_available() -> Bool
+pub fn CaptureResult::sensor_pixel_mode_available() -> Bool
+pub fn CaptureResult::sensor_raw_binning_factor_used_available() -> Bool
+pub fn CaptureResult::sequence_id(Self) -> Int32
+pub fn CaptureResult::static_class_name() -> Bytes?
+pub fn CaptureResult::statistics_lens_intrinsics_samples_available() -> Bool
+pub fn CaptureResult::statistics_ois_data_mode_available() -> Bool
+pub fn CaptureResult::statistics_ois_samples_available() -> Bool
+pub fn CaptureResult::tap(Self, (Self) -> Unit) -> Self
+pub fn CaptureResult::to_repr(Self) -> @debug.Repr
+pub fn CaptureResult::to_string(Self) -> String
+pub impl Eq for CaptureResult
+pub impl Hash for CaptureResult
+pub impl Show for CaptureResult
+pub impl @debug.Debug for CaptureResult
+pub impl IsCameraMetadata for CaptureResult
+pub impl IsCaptureResult for CaptureResult
+pub impl @JavaLang.IsObject for CaptureResult
+pub impl @JniRuntime.JavaObject for CaptureResult
+
+pub struct CaptureResult_Key[T](@JniRuntime.JObject)
+pub fn[T] CaptureResult_Key::as_capture_result_key(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] CaptureResult_Key::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] CaptureResult_Key::as_object(Self[T]) -> @JavaLang.Object
+pub fn[W : @JniRuntime.JavaObject, T] CaptureResult_Key::cast(W) -> Self[T]?
+pub fn[T] CaptureResult_Key::equal(Self[T], Self[T]) -> Bool
+pub fn[T, W : @JavaLang.IsObject] CaptureResult_Key::equals(Self[T], W) -> Bool
+pub fn[T] CaptureResult_Key::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] CaptureResult_Key::hash(Self[T]) -> Int32
+pub fn[T] CaptureResult_Key::hash_code(Self[T]) -> Int32
+pub fn[T] CaptureResult_Key::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] CaptureResult_Key::name(Self[T]) -> String
+pub fn[T, W : @JavaLang.IsClass] CaptureResult_Key::new(String, W) -> Self[T] raise @JniRuntime.JniError
+pub fn CaptureResult_Key::new_available() -> Bool
+pub fn[T] CaptureResult_Key::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] CaptureResult_Key::output(Self[T], &Logger) -> Unit
+pub fn[T] CaptureResult_Key::static_class_name() -> Bytes?
+pub fn[T] CaptureResult_Key::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] CaptureResult_Key::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] CaptureResult_Key::to_string(Self[T]) -> String
+pub fn[T] CaptureResult_Key::to_string_(Self[T]) -> String
+pub impl[T] Eq for CaptureResult_Key[T]
+pub impl[T] Hash for CaptureResult_Key[T]
+pub impl[T] Show for CaptureResult_Key[T]
+pub impl[T] @debug.Debug for CaptureResult_Key[T]
+pub impl[T] IsCaptureResult_Key for CaptureResult_Key[T]
+pub impl[T] @JavaLang.IsObject for CaptureResult_Key[T]
+pub impl[T] @JniRuntime.JavaObject for CaptureResult_Key[T]
+
+pub struct DngCreator(@JniRuntime.JObject)
+pub fn DngCreator::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn DngCreator::as_dng_creator(Self) -> Self
+pub fn DngCreator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DngCreator::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DngCreator::cast(T) -> Self?
+pub fn DngCreator::close(Self) -> Unit
+pub fn DngCreator::equal(Self, Self) -> Bool
+pub fn DngCreator::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn DngCreator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DngCreator::hash(Self) -> Int32
+pub fn DngCreator::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsCameraCharacteristics, T1 : IsCaptureResult] DngCreator::new(T0, T1) -> Self
+pub fn DngCreator::not_equal(Self, Self) -> Bool
+pub fn DngCreator::output(Self, &Logger) -> Unit
+pub fn DngCreator::set_description(Self, String) -> Self
+pub fn[T : @AndroidLocation.IsLocation] DngCreator::set_location(Self, T) -> Self
+pub fn DngCreator::set_orientation(Self, Int32) -> Self
+pub fn[T : @AndroidGraphics.IsBitmap] DngCreator::set_thumbnail(Self, T) -> Self
+pub fn DngCreator::set_thumbnail_image(Self, @JniRuntime.JObject) -> Self
+pub fn DngCreator::static_class_name() -> Bytes?
+pub fn DngCreator::tap(Self, (Self) -> Unit) -> Self
+pub fn DngCreator::to_repr(Self) -> @debug.Repr
+pub fn DngCreator::to_string(Self) -> String
+pub fn[T0 : @JavaIo.IsOutputStream, T1 : @AndroidUtil.IsSize, T2 : @JavaNio.IsByteBuffer] DngCreator::write_byte_buffer(Self, T0, T1, T2, Int64) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaIo.IsOutputStream] DngCreator::write_image(Self, T, @JniRuntime.JObject) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @JavaIo.IsOutputStream, T1 : @AndroidUtil.IsSize, T2 : @JavaIo.IsInputStream] DngCreator::write_input_stream(Self, T0, T1, T2, Int64) -> Unit raise @JniRuntime.JniError
+pub impl Eq for DngCreator
+pub impl Hash for DngCreator
+pub impl Show for DngCreator
+pub impl @debug.Debug for DngCreator
+pub impl IsDngCreator for DngCreator
+pub impl @JavaLang.IsAutoCloseable for DngCreator
+pub impl @JavaLang.IsObject for DngCreator
+pub impl @JniRuntime.JavaObject for DngCreator
+
+pub struct MultiResolutionImageReader(@JniRuntime.JObject)
+pub fn MultiResolutionImageReader::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn MultiResolutionImageReader::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MultiResolutionImageReader::as_multi_resolution_image_reader(Self) -> Self
+pub fn MultiResolutionImageReader::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MultiResolutionImageReader::cast(T) -> Self?
+pub fn MultiResolutionImageReader::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn MultiResolutionImageReader::close_available() -> Bool
+pub fn MultiResolutionImageReader::equal(Self, Self) -> Bool
+pub fn MultiResolutionImageReader::finalize(Self) -> Unit raise @JniRuntime.JniError
+pub fn MultiResolutionImageReader::finalize_available() -> Bool
+pub fn MultiResolutionImageReader::flush(Self) -> Unit raise @JniRuntime.JniError
+pub fn MultiResolutionImageReader::flush_available() -> Bool
+pub fn MultiResolutionImageReader::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MultiResolutionImageReader::get_stream_info_for_image_reader(Self, @JniRuntime.JObject) -> @AndroidHardwareCamera2Params.MultiResolutionStreamInfo raise @JniRuntime.JniError
+pub fn MultiResolutionImageReader::get_stream_info_for_image_reader_available() -> Bool
+pub fn MultiResolutionImageReader::hash(Self) -> Int32
+pub fn MultiResolutionImageReader::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaUtil.IsCollection] MultiResolutionImageReader::new(T, Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn MultiResolutionImageReader::new_available() -> Bool
+pub fn MultiResolutionImageReader::not_equal(Self, Self) -> Bool
+pub fn MultiResolutionImageReader::output(Self, &Logger) -> Unit
+pub fn[T : @JavaUtilConcurrent.IsExecutor] MultiResolutionImageReader::set_on_image_available_listener(Self, @JniRuntime.JObject?, T?) -> Unit raise @JniRuntime.JniError
+pub fn MultiResolutionImageReader::set_on_image_available_listener_available() -> Bool
+pub fn MultiResolutionImageReader::static_class_name() -> Bytes?
+pub fn MultiResolutionImageReader::surface(Self) -> @AndroidView.Surface raise @JniRuntime.JniError
+pub fn MultiResolutionImageReader::surface_available() -> Bool
+pub fn MultiResolutionImageReader::tap(Self, (Self) -> Unit) -> Self
+pub fn MultiResolutionImageReader::to_repr(Self) -> @debug.Repr
+pub fn MultiResolutionImageReader::to_string(Self) -> String
+pub impl Eq for MultiResolutionImageReader
+pub impl Hash for MultiResolutionImageReader
+pub impl Show for MultiResolutionImageReader
+pub impl @debug.Debug for MultiResolutionImageReader
+pub impl IsMultiResolutionImageReader for MultiResolutionImageReader
+pub impl @JavaLang.IsAutoCloseable for MultiResolutionImageReader
+pub impl @JavaLang.IsObject for MultiResolutionImageReader
+pub impl @JniRuntime.JavaObject for MultiResolutionImageReader
+
+pub struct TotalCaptureResult(@JniRuntime.JObject)
+pub fn TotalCaptureResult::as_camera_metadata(Self) -> CameraMetadata[@JniRuntime.JObject]
+pub fn TotalCaptureResult::as_capture_result(Self) -> CaptureResult
+pub fn TotalCaptureResult::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TotalCaptureResult::as_object(Self) -> @JavaLang.Object
+pub fn TotalCaptureResult::as_total_capture_result(Self) -> Self
+pub fn TotalCaptureResult::camera_id(Self) -> String raise @JniRuntime.JniError
+pub fn[T : @JniRuntime.JavaObject] TotalCaptureResult::cast(T) -> Self?
+pub fn TotalCaptureResult::equal(Self, Self) -> Bool
+pub fn TotalCaptureResult::frame_number(Self) -> Int64
+pub fn TotalCaptureResult::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JniRuntime.JavaObject] TotalCaptureResult::get(Self, CaptureResult_Key[T]) -> T?
+pub fn TotalCaptureResult::hash(Self) -> Int32
+pub fn TotalCaptureResult::hash_combine(Self, Hasher) -> Unit
+pub fn TotalCaptureResult::keys(Self) -> @JavaUtil.List[CaptureResult_Key[@JniRuntime.JObject]]
+pub fn TotalCaptureResult::not_equal(Self, Self) -> Bool
+pub fn TotalCaptureResult::output(Self, &Logger) -> Unit
+pub fn TotalCaptureResult::partial_results(Self) -> @JavaUtil.List[CaptureResult]
+pub fn TotalCaptureResult::physical_camera_results(Self) -> @JavaUtil.Map[@JavaLang.JString, CaptureResult]? raise @JniRuntime.JniError
+pub fn TotalCaptureResult::physical_camera_results_available() -> Bool
+pub fn TotalCaptureResult::physical_camera_total_results(Self) -> @JavaUtil.Map[@JavaLang.JString, Self] raise @JniRuntime.JniError
+pub fn TotalCaptureResult::physical_camera_total_results_available() -> Bool
+pub fn TotalCaptureResult::request(Self) -> CaptureRequest
+pub fn TotalCaptureResult::sequence_id(Self) -> Int32
+pub fn TotalCaptureResult::static_class_name() -> Bytes?
+pub fn TotalCaptureResult::tap(Self, (Self) -> Unit) -> Self
+pub fn TotalCaptureResult::to_repr(Self) -> @debug.Repr
+pub fn TotalCaptureResult::to_string(Self) -> String
+pub impl Eq for TotalCaptureResult
+pub impl Hash for TotalCaptureResult
+pub impl Show for TotalCaptureResult
+pub impl @debug.Debug for TotalCaptureResult
+pub impl IsCameraMetadata for TotalCaptureResult
+pub impl IsCaptureResult for TotalCaptureResult
+pub impl IsTotalCaptureResult for TotalCaptureResult
+pub impl @JavaLang.IsObject for TotalCaptureResult
+pub impl @JniRuntime.JavaObject for TotalCaptureResult
+
+// Type aliases
+
+// Traits
+pub(open) trait CameraCaptureSession_CaptureCallbackImpl {
+  fn on_capture_completed(Self, CameraCaptureSession_CaptureCallback, CameraCaptureSession, CaptureRequest, TotalCaptureResult) -> Unit raise = _
+  fn on_capture_failed(Self, CameraCaptureSession_CaptureCallback, CameraCaptureSession, CaptureRequest, CaptureFailure) -> Unit raise = _
+}
+
+pub(open) trait CameraCaptureSession_StateCallbackImpl {
+  fn on_configured(Self, CameraCaptureSession_StateCallback, CameraCaptureSession) -> Unit raise
+  fn on_configure_failed(Self, CameraCaptureSession_StateCallback, CameraCaptureSession) -> Unit raise
+}
+
+pub(open) trait CameraDevice_StateCallbackImpl {
+  fn on_opened(Self, CameraDevice_StateCallback, CameraDevice) -> Unit raise
+  fn on_closed(Self, CameraDevice_StateCallback, CameraDevice) -> Unit raise = _
+  fn on_disconnected(Self, CameraDevice_StateCallback, CameraDevice) -> Unit raise
+  fn on_error(Self, CameraDevice_StateCallback, CameraDevice, Int32) -> Unit raise
+}
+
+pub(open) trait IsCameraAccessException {
+  fn as_camera_access_exception(Self) -> CameraAccessException
+}
+
+pub(open) trait IsCameraCaptureSession {
+  fn as_camera_capture_session(Self) -> CameraCaptureSession
+}
+
+pub(open) trait IsCameraCaptureSession_CaptureCallback {
+  fn as_camera_capture_session_capture_callback(Self) -> CameraCaptureSession_CaptureCallback
+}
+
+pub(open) trait IsCameraCaptureSession_StateCallback {
+  fn as_camera_capture_session_state_callback(Self) -> CameraCaptureSession_StateCallback
+}
+
+pub(open) trait IsCameraCharacteristics {
+  fn as_camera_characteristics(Self) -> CameraCharacteristics
+}
+
+pub(open) trait IsCameraCharacteristics_Key {
+  fn as_camera_characteristics_key(Self) -> CameraCharacteristics_Key[@JniRuntime.JObject]
+}
+
+pub(open) trait IsCameraConstrainedHighSpeedCaptureSession {
+  fn as_camera_constrained_high_speed_capture_session(Self) -> CameraConstrainedHighSpeedCaptureSession
+}
+
+pub(open) trait IsCameraDevice {
+  fn as_camera_device(Self) -> CameraDevice
+}
+
+pub(open) trait IsCameraDevice_CameraDeviceSetup {
+  fn as_camera_device_camera_device_setup(Self) -> CameraDevice_CameraDeviceSetup
+}
+
+pub(open) trait IsCameraDevice_StateCallback {
+  fn as_camera_device_state_callback(Self) -> CameraDevice_StateCallback
+}
+
+pub(open) trait IsCameraExtensionCharacteristics {
+  fn as_camera_extension_characteristics(Self) -> CameraExtensionCharacteristics
+}
+
+pub(open) trait IsCameraExtensionSession {
+  fn as_camera_extension_session(Self) -> CameraExtensionSession
+}
+
+pub(open) trait IsCameraExtensionSession_ExtensionCaptureCallback {
+  fn as_camera_extension_session_extension_capture_callback(Self) -> CameraExtensionSession_ExtensionCaptureCallback
+}
+
+pub(open) trait IsCameraExtensionSession_StateCallback {
+  fn as_camera_extension_session_state_callback(Self) -> CameraExtensionSession_StateCallback
+}
+
+pub(open) trait IsCameraExtensionSession_StillCaptureLatency {
+  fn as_camera_extension_session_still_capture_latency(Self) -> CameraExtensionSession_StillCaptureLatency
+}
+
+pub(open) trait IsCameraManager {
+  fn as_camera_manager(Self) -> CameraManager
+}
+
+pub(open) trait IsCameraManager_AvailabilityCallback {
+  fn as_camera_manager_availability_callback(Self) -> CameraManager_AvailabilityCallback
+}
+
+pub(open) trait IsCameraManager_TorchCallback {
+  fn as_camera_manager_torch_callback(Self) -> CameraManager_TorchCallback
+}
+
+pub(open) trait IsCameraMetadata {
+  fn as_camera_metadata(Self) -> CameraMetadata[@JniRuntime.JObject]
+}
+
+pub(open) trait IsCameraOfflineSession {
+  fn as_camera_offline_session(Self) -> CameraOfflineSession
+}
+
+pub(open) trait IsCameraOfflineSession_CameraOfflineSessionCallback {
+  fn as_camera_offline_session_camera_offline_session_callback(Self) -> CameraOfflineSession_CameraOfflineSessionCallback
+}
+
+pub(open) trait IsCaptureFailure {
+  fn as_capture_failure(Self) -> CaptureFailure
+}
+
+pub(open) trait IsCaptureRequest {
+  fn as_capture_request(Self) -> CaptureRequest
+}
+
+pub(open) trait IsCaptureRequest_Builder {
+  fn as_capture_request_builder(Self) -> CaptureRequest_Builder
+}
+
+pub(open) trait IsCaptureRequest_Key {
+  fn as_capture_request_key(Self) -> CaptureRequest_Key[@JniRuntime.JObject]
+}
+
+pub(open) trait IsCaptureResult {
+  fn as_capture_result(Self) -> CaptureResult
+}
+
+pub(open) trait IsCaptureResult_Key {
+  fn as_capture_result_key(Self) -> CaptureResult_Key[@JniRuntime.JObject]
+}
+
+pub(open) trait IsDngCreator {
+  fn as_dng_creator(Self) -> DngCreator
+}
+
+pub(open) trait IsMultiResolutionImageReader {
+  fn as_multi_resolution_image_reader(Self) -> MultiResolutionImageReader
+}
+
+pub(open) trait IsTotalCaptureResult {
+  fn as_total_capture_result(Self) -> TotalCaptureResult
+}

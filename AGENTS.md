@@ -20,7 +20,7 @@ MoonBit bindings to JNI and the Android SDK (`opraying/jni`, `native` target). U
 
 - **Generated bindings & package READMEs**: Stubs live in the `generated/` submodule (`opraying/mbt-generated`, branch `jni`) and are linked as tracked `<Pkg>/*.generated.mbt` symlinks. Never edit `generated/` or `<Pkg>/README.md` by hand; after regenerating, commit inside `generated/` (local `.param-cache`/`.run-stamp` stay gitignored inside the submodule) and bump the submodule pointer.
 - **No direct `JNIEnv` calls from `.mbt`**: All JNI calls go through `JniRuntime` C trampolines; checked Java exceptions raise `JniError`.
-- **minSdk 33 & link flags**: Never use Java APIs above minSdk 33 in `JniRuntime/java` or emitted bytecode (`./scripts/check-min-sdk.sh` enforces it); guard higher-API bindings with `@JniRuntime.require_api`. Keep `-llog`/`-landroid` in `scripts/prebuild.py`, never in `moon.pkg`.
+- **minSdk 26 & link flags**: Never use Java APIs above minSdk 26 in `JniRuntime/java` or emitted bytecode (`./scripts/check-min-sdk.sh` enforces it); guard higher-API bindings with `@JniRuntime.require_api`. Keep `-llog`/`-landroid` in `scripts/prebuild.py`, never in `moon.pkg`.
 - **UI thread & async**: The Activity entry returns the UI thread; blocking calls suspend on `CallBox` inside `@async` (`start_async`), and UI mutations marshal back via `run_on_main`.
 - **Device acceptance & androidx**: Never treat host-only debug tests as runtime acceptance (device tests run under CheckJNI in `--release`). Never crawl Maven POMs from a REPL; use local `JNI_ANDROIDX_DIRS` (`fetch-androidx.sh`).
 - **Single-process checking & loop bans**: Always run `./scripts/jni-build.sh check` (one `moon check` process). Never loop `for p in ...; moon check "$p"` or `generate "$p"`, never `rm -rf _build` to switch ABIs (`--target-dir` isolates ABIs), and never run `ci.sh` per file save.
@@ -55,5 +55,5 @@ MoonBit bindings to JNI and the Android SDK (`opraying/jni`, `native` target). U
 
 ## Platform Notes
 
-- **Android toolchain**: Set `JNI_ANDROID_ENV` to export Android SDK/NDK/JDK 17, then `source scripts/env.sh`. `ANDROID_MIN_API` (33) must match `min_sdk` in `JniTools/translation-config.toml`; `ANDROID_API` (35) is compile/target SDK. Cross-compiles use `MOON_CC=scripts/android-cc/cc` with per-ABI `--target-dir` (`_build/android-{arm64,x86_64,armv7}`). `scripts/android-test.sh` runs `*_device_test.mbt` on `ANDROID_SERIAL` (default `emulator-5554`).
+- **Android toolchain**: Set `JNI_ANDROID_ENV` to export Android SDK/NDK/JDK 17, then `source scripts/env.sh`. `ANDROID_MIN_API` (26) must match `min_sdk` in `JniTools/translation-config.toml`; `ANDROID_API` (35) is compile/target SDK. Cross-compiles use `MOON_CC=scripts/android-cc/cc` with per-ABI `--target-dir` (`_build/android-{arm64,x86_64,armv7}`). `scripts/android-test.sh` runs `*_device_test.mbt` on `ANDROID_SERIAL` (default `emulator-5554`).
 - **Extras**: `./scripts/jni-build.sh bench`, `./scripts/api-snapshot.sh save|diff`, `./scripts/test-sdk-consumer.sh`.

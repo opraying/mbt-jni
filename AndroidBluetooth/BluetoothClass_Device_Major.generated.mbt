@@ -1,0 +1,1 @@
+../generated/AndroidBluetooth/BluetoothClass_Device_Major.generated.mbt

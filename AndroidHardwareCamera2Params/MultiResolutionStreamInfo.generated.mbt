@@ -1,0 +1,1 @@
+../generated/AndroidHardwareCamera2Params/MultiResolutionStreamInfo.generated.mbt

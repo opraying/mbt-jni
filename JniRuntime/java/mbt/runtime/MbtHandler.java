@@ -24,8 +24,30 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class MbtHandler implements InvocationHandler {
     /** Guarded by itself. One factory per stub class. */
     private static final HashMap<String, Factory> FACTORIES = new HashMap<>();
+    private static boolean libLoaded;
+    private static boolean bootstrapped;
     private final long handle;
     private final boolean withSig;
+
+    /** Idempotently loads the app's MoonBit native shared library. */
+    public static synchronized void ensureLoaded(String libName) {
+        if (!libLoaded && libName != null && !libName.isEmpty()) {
+            libLoaded = true;
+            System.loadLibrary(libName);
+        }
+    }
+
+    /** Idempotently binds the ClassLoader and runs MoonBit init before stub adoption. */
+    public static void bootstrap(Object owner) {
+        if (!bootstrapped) {
+            synchronized (MbtHandler.class) {
+                if (!bootstrapped) {
+                    bootstrapped = true;
+                    nativeBootstrap(owner);
+                }
+            }
+        }
+    }
 
     private MbtHandler(long handle, boolean withSig) {
         this.handle = handle;
@@ -202,6 +224,7 @@ public final class MbtHandler implements InvocationHandler {
 
     /** A stub constructor called by Java code: the factory pins the MoonBit side. */
     public static long adopt(String stub, Object self) {
+        bootstrap(self);
         Factory factory;
         synchronized (FACTORIES) {
             factory = FACTORIES.get(stub);
@@ -282,6 +305,8 @@ public final class MbtHandler implements InvocationHandler {
     private static native void release(long handle);
 
     private static native void nativeFree(long ptr);
+
+    private static native void nativeBootstrap(Object owner);
 
     /** A registered factory handle; `users`/`retired` are guarded by FACTORIES. */
     private static final class Factory {

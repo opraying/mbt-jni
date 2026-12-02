@@ -71,12 +71,18 @@ if [ ! -x "$ANDROID_CC" ] || [ ! -x "$ANDROID_AR" ]; then
   return 1 2>/dev/null || exit 1
 fi
 
-# d8 rejects newer JDKs. Prefer an explicit JAVA_HOME, else Homebrew JDK 17.
+# d8 rejects newer JDKs. Prefer an explicit JAVA_HOME, else Homebrew / Linux / PATH javac.
 if [ -z "${JAVA_HOME:-}" ]; then
   if [ -x /opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home/bin/java ]; then
     JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
   elif [ -x /usr/lib/jvm/java-17-openjdk/bin/java ]; then
     JAVA_HOME=/usr/lib/jvm/java-17-openjdk
+  else
+    _javac=$(command -v javac 2>/dev/null || true)
+    if [ -n "$_javac" ] && [ -x "$_javac" ]; then
+      JAVA_HOME=$(python3 -c 'import os,sys; print(os.path.dirname(os.path.dirname(os.path.realpath(sys.argv[1]))))' "$_javac" 2>/dev/null || true)
+    fi
+    unset _javac
   fi
 fi
 if [ -z "${JAVA_HOME:-}" ] || [ ! -x "$JAVA_HOME/bin/java" ]; then

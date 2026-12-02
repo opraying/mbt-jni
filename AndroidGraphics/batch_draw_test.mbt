@@ -11,6 +11,7 @@ test "DrawBatch encodes all opcodes in little-endian binary format" {
   batch.clip_rect(0.0, 0.0, 100.0, 100.0)
   batch.clip_round_rect(2.0, 2.0, 98.0, 98.0, 8.0, 8.0)
   batch.fill_rect(4.0, 4.0, 40.0, 40.0, 0xFFFF0000)
+  batch.clear_rect(4.0, 4.0, 12.0, 12.0)
   batch.stroke_rect(6.0, 6.0, 42.0, 42.0, 2.0, 0xFF00FF00)
   batch.fill_round_rect(10.0, 10.0, 50.0, 50.0, 4.0, 4.0, 0xFF0000FF)
   batch.stroke_round_rect(12.0, 12.0, 52.0, 52.0, 4.0, 4.0, 1.5, 0xFFFFFFFF)
@@ -44,7 +45,7 @@ test "DrawBatch encodes all opcodes in little-endian binary format" {
   assert_eq(batch.op_count(), ops_before_bad)
   batch.restore()
 
-  assert_eq(batch.op_count(), 15)
+  assert_eq(batch.op_count(), 16)
   let bytes = batch.to_bytes()
   assert_eq(bytes.length(), batch.byte_length())
   // First op is SAVE (1), last op is RESTORE (2).
@@ -63,6 +64,12 @@ test "DrawBatch encodes all opcodes in little-endian binary format" {
   batch.clear()
   assert_eq(batch.byte_length(), 0)
   assert_eq(batch.op_count(), 0)
+
+  batch.clear_rect(1.0, 2.0, 3.0, 4.0)
+  assert_eq(batch.op_count(), 1)
+  assert_eq(batch.byte_length(), 17)
+  let cbytes = batch.to_bytes()
+  assert_eq(cbytes[0].to_int(), @AndroidGraphics.DRAW_OP_CLEAR_RECT)
 }
 
 ///|

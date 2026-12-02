@@ -1,0 +1,1 @@
+../generated/AndroidNetNsd/NsdManager.generated.mbt

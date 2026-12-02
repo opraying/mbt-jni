@@ -1,0 +1,1 @@
+../generated/AndroidHardwareCamera2/CameraCharacteristics_Key.generated.mbt

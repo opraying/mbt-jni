@@ -409,6 +409,108 @@ pub fn mbt_activity_class(lib_name : String) -> Bytes {
 }
 
 ///|
+const APPLICATION : String = "mbt/runtime/MbtApplication"
+
+///|
+fn app_life_method(
+  builder : ClassBuilder,
+  name : String,
+  descriptor : String,
+  native_name : String,
+  native_desc : String,
+  param_kinds : Array[Char],
+) -> Unit {
+  let super_m = builder.method_ref("android/app/Application", name, descriptor)
+  let native_m = builder.method_ref(APPLICATION, native_name, native_desc)
+  let locals = 1 + param_kinds.length()
+  let stack = if locals + 2 > 6 { locals + 2 } else { 6 }
+  let code = ClassBytes::new()
+  aload(code, 0)
+  load_param_list(code, param_kinds, 1)
+  invokespecial(code, super_m)
+  aload(code, 0)
+  load_param_list(code, param_kinds, 1)
+  invokestatic(code, native_m)
+  code.op(0xB1)
+  builder.add_code(ACC_PUBLIC, name, descriptor, code, stack, locals)
+  builder.add_native(
+    ACC_PRIVATE | ACC_STATIC | ACC_NATIVE,
+    native_name,
+    native_desc,
+    false,
+  )
+}
+
+///|
+/// Process-level `mbt.runtime.MbtApplication` host class (`extends android.app.Application`).
+/// Loads the MoonBit `.so` in `<clinit>` and triggers cold-start bootstrap in
+/// `attachBaseContext` / `onCreate` so background Services, BroadcastReceivers,
+/// Workers, and Wear OS TileServices/WatchFaceServices initialize cleanly
+/// without requiring `MbtActivity`.
+pub fn mbt_application_class(lib_name : String) -> Bytes {
+  let builder = ClassBuilder::new(APPLICATION, "android/app/Application")
+  let lib = builder.string_ref(lib_name)
+  let ensure = builder.method_ref(
+    "mbt/runtime/MbtHandler", "ensureLoaded", "(Ljava/lang/String;)V",
+  )
+  let clinit = ClassBytes::new()
+  clinit.op(0x13)
+  clinit.u16(lib)
+  invokestatic(clinit, ensure)
+  clinit.op(0xB1)
+  builder.add_code(ACC_STATIC, "<clinit>", "()V", clinit, 2, 0)
+  let init_super = builder.method_ref(
+    "android/app/Application", "<init>", "()V",
+  )
+  let init = ClassBytes::new()
+  aload(init, 0)
+  invokespecial(init, init_super)
+  init.op(0xB1)
+  builder.add_code(ACC_PUBLIC, "<init>", "()V", init, 1, 1)
+  app_life_method(
+    builder,
+    "attachBaseContext",
+    "(Landroid/content/Context;)V",
+    "nAppAttach",
+    "(Lmbt/runtime/MbtApplication;Landroid/content/Context;)V",
+    ['L'],
+  )
+  app_life_method(
+    builder,
+    "onCreate",
+    "()V",
+    "nAppCreate",
+    "(Lmbt/runtime/MbtApplication;)V",
+    [],
+  )
+  app_life_method(
+    builder,
+    "onTrimMemory",
+    "(I)V",
+    "nAppTrim",
+    "(Lmbt/runtime/MbtApplication;I)V",
+    ['I'],
+  )
+  app_life_method(
+    builder,
+    "onLowMemory",
+    "()V",
+    "nAppLow",
+    "(Lmbt/runtime/MbtApplication;)V",
+    [],
+  )
+  app_life_method(
+    builder,
+    "onConfigurationChanged",
+    "(Landroid/content/res/Configuration;)V",
+    "nAppConfig",
+    "(Lmbt/runtime/MbtApplication;Landroid/content/res/Configuration;)V",
+    ['L'],
+  )
+  builder.emit()
+}
+
+///|
 pub fn mbt_adapter_class() -> Bytes {
   let builder = ClassBuilder::new(ADAPTER, "android/widget/BaseAdapter")
   builder.add_field(ACC_PUBLIC, "handle", "J")

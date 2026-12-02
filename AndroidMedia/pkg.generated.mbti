@@ -3501,6 +3501,8 @@ pub const VolumeShaper_Configuration_INTERPOLATOR_TYPE_LINEAR : Int32 = 1
 
 pub const VolumeShaper_Configuration_INTERPOLATOR_TYPE_STEP : Int32 = 0
 
+pub fn audio_input_supported() -> Bool
+
 pub fn audio_output_supported() -> Bool
 
 // Errors
@@ -3956,6 +3958,25 @@ pub fn AudioFrameClock::output(Self, &Logger) -> Unit
 pub fn AudioFrameClock::to_string(Self) -> String
 pub impl Eq for AudioFrameClock
 pub impl Show for AudioFrameClock
+
+pub struct AudioInputStream {
+  // private fields
+}
+pub fn AudioInputStream::available_read_frames(Self) -> Int32
+pub fn AudioInputStream::channels(Self) -> Int32
+pub fn AudioInputStream::close(Self) -> Unit
+pub fn AudioInputStream::frames_per_burst(Self) -> Int32
+pub fn AudioInputStream::is_closed(Self) -> Bool
+pub fn AudioInputStream::open(sample_rate? : Int32, channels? : Int32, ring_capacity_frames? : Int32, low_latency? : Bool, input_preset? : Int32) -> Self raise @JniRuntime.JniError
+pub fn AudioInputStream::overrun_count(Self) -> Int32
+pub fn AudioInputStream::pause(Self) -> Unit raise @JniRuntime.JniError
+pub fn AudioInputStream::pull_f32_bytes(Self, FixedArray[Byte], byte_offset? : Int32, frame_count? : Int32) -> Int32 raise @JniRuntime.JniError
+pub fn AudioInputStream::pull_f32_samples(Self, FixedArray[Float], frame_offset? : Int32, frame_count? : Int32) -> Int32 raise @JniRuntime.JniError
+pub fn AudioInputStream::ring_capacity_frames(Self) -> Int32
+pub fn AudioInputStream::sample_rate(Self) -> Int32
+pub fn AudioInputStream::start(Self) -> Unit raise @JniRuntime.JniError
+pub fn AudioInputStream::state(Self) -> Int32
+pub fn AudioInputStream::stop(Self) -> Unit raise @JniRuntime.JniError
 
 pub struct AudioManager(@JniRuntime.JObject)
 pub fn[T : IsAudioManager_OnAudioFocusChangeListener] AudioManager::abandon_audio_focus(Self, T) -> Int32

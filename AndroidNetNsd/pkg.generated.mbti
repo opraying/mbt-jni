@@ -1,0 +1,359 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidNetNsd"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaNet",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const NsdManager_ACTION_NSD_STATE_CHANGED : String = "android.net.nsd.STATE_CHANGED"
+
+pub const NsdManager_EXTRA_NSD_STATE : String = "nsd_state"
+
+pub const NsdManager_FAILURE_ALREADY_ACTIVE : Int32 = 3
+
+pub const NsdManager_FAILURE_BAD_PARAMETERS : Int32 = 6
+
+pub const NsdManager_FAILURE_INTERNAL_ERROR : Int32 = 0
+
+pub const NsdManager_FAILURE_MAX_LIMIT : Int32 = 4
+
+pub const NsdManager_FAILURE_OPERATION_NOT_RUNNING : Int32 = 5
+
+pub const NsdManager_NSD_STATE_DISABLED : Int32 = 1
+
+pub const NsdManager_NSD_STATE_ENABLED : Int32 = 2
+
+pub const NsdManager_PROTOCOL_DNS_SD : Int32 = 1
+
+// Errors
+
+// Types and methods
+pub struct DiscoveryRequest(@JniRuntime.JObject)
+pub fn DiscoveryRequest::as_discovery_request(Self) -> Self
+pub fn DiscoveryRequest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DiscoveryRequest::as_object(Self) -> @JavaLang.Object
+pub fn DiscoveryRequest::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] DiscoveryRequest::cast(T) -> Self?
+pub fn DiscoveryRequest::creator_available() -> Bool
+pub fn DiscoveryRequest::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn DiscoveryRequest::describe_contents_available() -> Bool
+pub fn DiscoveryRequest::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] DiscoveryRequest::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn DiscoveryRequest::equals_available() -> Bool
+pub fn DiscoveryRequest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DiscoveryRequest::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn DiscoveryRequest::hash(Self) -> Int32
+pub fn DiscoveryRequest::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn DiscoveryRequest::hash_code_available() -> Bool
+pub fn DiscoveryRequest::hash_combine(Self, Hasher) -> Unit
+pub fn DiscoveryRequest::network(Self) -> @AndroidNet.Network? raise @JniRuntime.JniError
+pub fn DiscoveryRequest::network_available() -> Bool
+pub fn DiscoveryRequest::not_equal(Self, Self) -> Bool
+pub fn DiscoveryRequest::output(Self, &Logger) -> Unit
+pub fn DiscoveryRequest::service_type(Self) -> String raise @JniRuntime.JniError
+pub fn DiscoveryRequest::service_type_available() -> Bool
+pub fn DiscoveryRequest::static_class_name() -> Bytes?
+pub fn DiscoveryRequest::subtype(Self) -> String? raise @JniRuntime.JniError
+pub fn DiscoveryRequest::subtype_available() -> Bool
+pub fn DiscoveryRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn DiscoveryRequest::to_repr(Self) -> @debug.Repr
+pub fn DiscoveryRequest::to_string(Self) -> String
+pub fn DiscoveryRequest::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn DiscoveryRequest::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] DiscoveryRequest::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn DiscoveryRequest::write_to_parcel_available() -> Bool
+pub impl Eq for DiscoveryRequest
+pub impl Hash for DiscoveryRequest
+pub impl Show for DiscoveryRequest
+pub impl @debug.Debug for DiscoveryRequest
+pub impl IsDiscoveryRequest for DiscoveryRequest
+pub impl @AndroidOs.IsParcelable for DiscoveryRequest
+pub impl @JavaLang.IsObject for DiscoveryRequest
+pub impl @JniRuntime.JavaObject for DiscoveryRequest
+
+pub struct DiscoveryRequest_Builder(@JniRuntime.JObject)
+pub fn DiscoveryRequest_Builder::as_discovery_request_builder(Self) -> Self
+pub fn DiscoveryRequest_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DiscoveryRequest_Builder::as_object(Self) -> @JavaLang.Object
+pub fn DiscoveryRequest_Builder::build(Self) -> DiscoveryRequest raise @JniRuntime.JniError
+pub fn DiscoveryRequest_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] DiscoveryRequest_Builder::cast(T) -> Self?
+pub fn DiscoveryRequest_Builder::equal(Self, Self) -> Bool
+pub fn DiscoveryRequest_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DiscoveryRequest_Builder::hash(Self) -> Int32
+pub fn DiscoveryRequest_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn DiscoveryRequest_Builder::new(String) -> Self raise @JniRuntime.JniError
+pub fn DiscoveryRequest_Builder::new_available() -> Bool
+pub fn DiscoveryRequest_Builder::not_equal(Self, Self) -> Bool
+pub fn DiscoveryRequest_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidNet.IsNetwork] DiscoveryRequest_Builder::set_network(Self, T?) -> Self raise @JniRuntime.JniError
+pub fn DiscoveryRequest_Builder::set_network_available() -> Bool
+pub fn DiscoveryRequest_Builder::set_subtype(Self, String?) -> Self raise @JniRuntime.JniError
+pub fn DiscoveryRequest_Builder::set_subtype_available() -> Bool
+pub fn DiscoveryRequest_Builder::static_class_name() -> Bytes?
+pub fn DiscoveryRequest_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn DiscoveryRequest_Builder::to_repr(Self) -> @debug.Repr
+pub fn DiscoveryRequest_Builder::to_string(Self) -> String
+pub impl Eq for DiscoveryRequest_Builder
+pub impl Hash for DiscoveryRequest_Builder
+pub impl Show for DiscoveryRequest_Builder
+pub impl @debug.Debug for DiscoveryRequest_Builder
+pub impl IsDiscoveryRequest_Builder for DiscoveryRequest_Builder
+pub impl @JavaLang.IsObject for DiscoveryRequest_Builder
+pub impl @JniRuntime.JavaObject for DiscoveryRequest_Builder
+
+pub struct NsdManager(@JniRuntime.JObject)
+pub fn NsdManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NsdManager::as_nsd_manager(Self) -> Self
+pub fn NsdManager::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NsdManager::cast(T) -> Self?
+pub fn[T : IsNsdManager_DiscoveryListener] NsdManager::discover_services(Self, String, Int32, T) -> Unit
+pub fn[T0 : IsDiscoveryRequest, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsNsdManager_DiscoveryListener] NsdManager::discover_services_discovery_request_executor_discovery_listener(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn NsdManager::discover_services_discovery_request_executor_discovery_listener_available() -> Bool
+pub fn[T2 : @AndroidNet.IsNetwork, T3 : @JavaUtilConcurrent.IsExecutor, T4 : IsNsdManager_DiscoveryListener] NsdManager::discover_services_network_executor_discovery_listener(Self, String, Int32, T2?, T3, T4) -> Unit raise @JniRuntime.JniError
+pub fn NsdManager::discover_services_network_executor_discovery_listener_available() -> Bool
+pub fn[T2 : @AndroidNet.IsNetworkRequest, T3 : @JavaUtilConcurrent.IsExecutor, T4 : IsNsdManager_DiscoveryListener] NsdManager::discover_services_network_request_executor_discovery_listener(Self, String, Int32, T2, T3, T4) -> Unit raise @JniRuntime.JniError
+pub fn NsdManager::discover_services_network_request_executor_discovery_listener_available() -> Bool
+pub fn NsdManager::equal(Self, Self) -> Bool
+pub fn NsdManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NsdManager::hash(Self) -> Int32
+pub fn NsdManager::hash_combine(Self, Hasher) -> Unit
+pub fn NsdManager::not_equal(Self, Self) -> Bool
+pub fn NsdManager::output(Self, &Logger) -> Unit
+pub fn[T0 : IsNsdServiceInfo, T2 : IsNsdManager_RegistrationListener] NsdManager::register_service(Self, T0, Int32, T2) -> Unit
+pub fn[T0 : IsNsdServiceInfo, T2 : @JavaUtilConcurrent.IsExecutor, T3 : IsNsdManager_RegistrationListener] NsdManager::register_service_executor_registration_listener(Self, T0, Int32, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn NsdManager::register_service_executor_registration_listener_available() -> Bool
+pub fn[T0 : IsNsdServiceInfo, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsNsdManager_ServiceInfoCallback] NsdManager::register_service_info_callback(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn NsdManager::register_service_info_callback_available() -> Bool
+pub fn[T0 : IsNsdServiceInfo, T1 : IsNsdManager_ResolveListener] NsdManager::resolve_service(Self, T0, T1) -> Unit
+pub fn[T0 : IsNsdServiceInfo, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsNsdManager_ResolveListener] NsdManager::resolve_service_executor_resolve_listener(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn NsdManager::resolve_service_executor_resolve_listener_available() -> Bool
+pub fn NsdManager::static_class_name() -> Bytes?
+pub fn[T : IsNsdManager_DiscoveryListener] NsdManager::stop_service_discovery(Self, T) -> Unit
+pub fn[T : IsNsdManager_ResolveListener] NsdManager::stop_service_resolution(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn NsdManager::stop_service_resolution_available() -> Bool
+pub fn NsdManager::tap(Self, (Self) -> Unit) -> Self
+pub fn NsdManager::to_repr(Self) -> @debug.Repr
+pub fn NsdManager::to_string(Self) -> String
+pub fn[T : IsNsdManager_RegistrationListener] NsdManager::unregister_service(Self, T) -> Unit
+pub fn[T : IsNsdManager_ServiceInfoCallback] NsdManager::unregister_service_info_callback(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn NsdManager::unregister_service_info_callback_available() -> Bool
+pub impl Eq for NsdManager
+pub impl Hash for NsdManager
+pub impl Show for NsdManager
+pub impl @debug.Debug for NsdManager
+pub impl IsNsdManager for NsdManager
+pub impl @JavaLang.IsObject for NsdManager
+pub impl @JniRuntime.JavaObject for NsdManager
+
+pub struct NsdManager_DiscoveryListener(@JniRuntime.JObject)
+pub fn NsdManager_DiscoveryListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NsdManager_DiscoveryListener::as_nsd_manager_discovery_listener(Self) -> Self
+pub fn NsdManager_DiscoveryListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NsdManager_DiscoveryListener::cast(T) -> Self?
+pub fn NsdManager_DiscoveryListener::equal(Self, Self) -> Bool
+pub fn NsdManager_DiscoveryListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NsdManager_DiscoveryListener::hash(Self) -> Int32
+pub fn NsdManager_DiscoveryListener::hash_combine(Self, Hasher) -> Unit
+pub fn NsdManager_DiscoveryListener::not_equal(Self, Self) -> Bool
+pub fn NsdManager_DiscoveryListener::on_discovery_started(Self, String) -> Unit
+pub fn NsdManager_DiscoveryListener::on_discovery_stopped(Self, String) -> Unit
+pub fn[T : IsNsdServiceInfo] NsdManager_DiscoveryListener::on_service_found(Self, T) -> Unit
+pub fn[T : IsNsdServiceInfo] NsdManager_DiscoveryListener::on_service_lost(Self, T) -> Unit
+pub fn NsdManager_DiscoveryListener::on_start_discovery_failed(Self, String, Int32) -> Unit
+pub fn NsdManager_DiscoveryListener::on_stop_discovery_failed(Self, String, Int32) -> Unit
+pub fn NsdManager_DiscoveryListener::output(Self, &Logger) -> Unit
+pub fn NsdManager_DiscoveryListener::static_class_name() -> Bytes?
+pub fn NsdManager_DiscoveryListener::tap(Self, (Self) -> Unit) -> Self
+pub fn NsdManager_DiscoveryListener::to_repr(Self) -> @debug.Repr
+pub fn NsdManager_DiscoveryListener::to_string(Self) -> String
+pub impl Eq for NsdManager_DiscoveryListener
+pub impl Hash for NsdManager_DiscoveryListener
+pub impl Show for NsdManager_DiscoveryListener
+pub impl @debug.Debug for NsdManager_DiscoveryListener
+pub impl IsNsdManager_DiscoveryListener for NsdManager_DiscoveryListener
+pub impl @JavaLang.IsObject for NsdManager_DiscoveryListener
+pub impl @JniRuntime.JavaObject for NsdManager_DiscoveryListener
+
+pub struct NsdManager_RegistrationListener(@JniRuntime.JObject)
+pub fn NsdManager_RegistrationListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NsdManager_RegistrationListener::as_nsd_manager_registration_listener(Self) -> Self
+pub fn NsdManager_RegistrationListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NsdManager_RegistrationListener::cast(T) -> Self?
+pub fn NsdManager_RegistrationListener::equal(Self, Self) -> Bool
+pub fn NsdManager_RegistrationListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NsdManager_RegistrationListener::hash(Self) -> Int32
+pub fn NsdManager_RegistrationListener::hash_combine(Self, Hasher) -> Unit
+pub fn NsdManager_RegistrationListener::not_equal(Self, Self) -> Bool
+pub fn[T : IsNsdServiceInfo] NsdManager_RegistrationListener::on_registration_failed(Self, T, Int32) -> Unit
+pub fn[T : IsNsdServiceInfo] NsdManager_RegistrationListener::on_service_registered(Self, T) -> Unit
+pub fn[T : IsNsdServiceInfo] NsdManager_RegistrationListener::on_service_unregistered(Self, T) -> Unit
+pub fn[T : IsNsdServiceInfo] NsdManager_RegistrationListener::on_unregistration_failed(Self, T, Int32) -> Unit
+pub fn NsdManager_RegistrationListener::output(Self, &Logger) -> Unit
+pub fn NsdManager_RegistrationListener::static_class_name() -> Bytes?
+pub fn NsdManager_RegistrationListener::tap(Self, (Self) -> Unit) -> Self
+pub fn NsdManager_RegistrationListener::to_repr(Self) -> @debug.Repr
+pub fn NsdManager_RegistrationListener::to_string(Self) -> String
+pub impl Eq for NsdManager_RegistrationListener
+pub impl Hash for NsdManager_RegistrationListener
+pub impl Show for NsdManager_RegistrationListener
+pub impl @debug.Debug for NsdManager_RegistrationListener
+pub impl IsNsdManager_RegistrationListener for NsdManager_RegistrationListener
+pub impl @JavaLang.IsObject for NsdManager_RegistrationListener
+pub impl @JniRuntime.JavaObject for NsdManager_RegistrationListener
+
+pub struct NsdManager_ResolveListener(@JniRuntime.JObject)
+pub fn NsdManager_ResolveListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NsdManager_ResolveListener::as_nsd_manager_resolve_listener(Self) -> Self
+pub fn NsdManager_ResolveListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NsdManager_ResolveListener::cast(T) -> Self?
+pub fn NsdManager_ResolveListener::equal(Self, Self) -> Bool
+pub fn NsdManager_ResolveListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NsdManager_ResolveListener::hash(Self) -> Int32
+pub fn NsdManager_ResolveListener::hash_combine(Self, Hasher) -> Unit
+pub fn NsdManager_ResolveListener::not_equal(Self, Self) -> Bool
+pub fn[T : IsNsdServiceInfo] NsdManager_ResolveListener::on_resolution_stopped(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn NsdManager_ResolveListener::on_resolution_stopped_available() -> Bool
+pub fn[T : IsNsdServiceInfo] NsdManager_ResolveListener::on_resolve_failed(Self, T, Int32) -> Unit
+pub fn[T : IsNsdServiceInfo] NsdManager_ResolveListener::on_service_resolved(Self, T) -> Unit
+pub fn[T : IsNsdServiceInfo] NsdManager_ResolveListener::on_stop_resolution_failed(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn NsdManager_ResolveListener::on_stop_resolution_failed_available() -> Bool
+pub fn NsdManager_ResolveListener::output(Self, &Logger) -> Unit
+pub fn NsdManager_ResolveListener::static_class_name() -> Bytes?
+pub fn NsdManager_ResolveListener::tap(Self, (Self) -> Unit) -> Self
+pub fn NsdManager_ResolveListener::to_repr(Self) -> @debug.Repr
+pub fn NsdManager_ResolveListener::to_string(Self) -> String
+pub impl Eq for NsdManager_ResolveListener
+pub impl Hash for NsdManager_ResolveListener
+pub impl Show for NsdManager_ResolveListener
+pub impl @debug.Debug for NsdManager_ResolveListener
+pub impl IsNsdManager_ResolveListener for NsdManager_ResolveListener
+pub impl @JavaLang.IsObject for NsdManager_ResolveListener
+pub impl @JniRuntime.JavaObject for NsdManager_ResolveListener
+
+pub struct NsdManager_ServiceInfoCallback(@JniRuntime.JObject)
+pub fn NsdManager_ServiceInfoCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NsdManager_ServiceInfoCallback::as_nsd_manager_service_info_callback(Self) -> Self
+pub fn NsdManager_ServiceInfoCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NsdManager_ServiceInfoCallback::cast(T) -> Self?
+pub fn NsdManager_ServiceInfoCallback::equal(Self, Self) -> Bool
+pub fn NsdManager_ServiceInfoCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NsdManager_ServiceInfoCallback::hash(Self) -> Int32
+pub fn NsdManager_ServiceInfoCallback::hash_combine(Self, Hasher) -> Unit
+pub fn NsdManager_ServiceInfoCallback::not_equal(Self, Self) -> Bool
+pub fn NsdManager_ServiceInfoCallback::on_service_info_callback_registration_failed(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn NsdManager_ServiceInfoCallback::on_service_info_callback_registration_failed_available() -> Bool
+pub fn NsdManager_ServiceInfoCallback::on_service_info_callback_unregistered(Self) -> Unit raise @JniRuntime.JniError
+pub fn NsdManager_ServiceInfoCallback::on_service_info_callback_unregistered_available() -> Bool
+pub fn NsdManager_ServiceInfoCallback::on_service_lost(Self) -> Unit raise @JniRuntime.JniError
+pub fn NsdManager_ServiceInfoCallback::on_service_lost_available() -> Bool
+pub fn[T : IsNsdServiceInfo] NsdManager_ServiceInfoCallback::on_service_updated(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn NsdManager_ServiceInfoCallback::on_service_updated_available() -> Bool
+pub fn NsdManager_ServiceInfoCallback::output(Self, &Logger) -> Unit
+pub fn NsdManager_ServiceInfoCallback::static_class_name() -> Bytes?
+pub fn NsdManager_ServiceInfoCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn NsdManager_ServiceInfoCallback::to_repr(Self) -> @debug.Repr
+pub fn NsdManager_ServiceInfoCallback::to_string(Self) -> String
+pub impl Eq for NsdManager_ServiceInfoCallback
+pub impl Hash for NsdManager_ServiceInfoCallback
+pub impl Show for NsdManager_ServiceInfoCallback
+pub impl @debug.Debug for NsdManager_ServiceInfoCallback
+pub impl IsNsdManager_ServiceInfoCallback for NsdManager_ServiceInfoCallback
+pub impl @JavaLang.IsObject for NsdManager_ServiceInfoCallback
+pub impl @JniRuntime.JavaObject for NsdManager_ServiceInfoCallback
+
+pub struct NsdServiceInfo(@JniRuntime.JObject)
+pub fn NsdServiceInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NsdServiceInfo::as_nsd_service_info(Self) -> Self
+pub fn NsdServiceInfo::as_object(Self) -> @JavaLang.Object
+pub fn NsdServiceInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn NsdServiceInfo::attributes(Self) -> @JavaUtil.Map[@JavaLang.JString, @JniRuntime.JObject]?
+pub fn[T : @JniRuntime.JavaObject] NsdServiceInfo::cast(T) -> Self?
+pub fn NsdServiceInfo::describe_contents(Self) -> Int32
+pub fn NsdServiceInfo::equal(Self, Self) -> Bool
+pub fn NsdServiceInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NsdServiceInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn NsdServiceInfo::hash(Self) -> Int32
+pub fn NsdServiceInfo::hash_combine(Self, Hasher) -> Unit
+pub fn NsdServiceInfo::host(Self) -> @JavaNet.InetAddress?
+pub fn NsdServiceInfo::host_addresses(Self) -> @JavaUtil.List[@JavaNet.InetAddress] raise @JniRuntime.JniError
+pub fn NsdServiceInfo::host_addresses_available() -> Bool
+pub fn NsdServiceInfo::network(Self) -> @AndroidNet.Network? raise @JniRuntime.JniError
+pub fn NsdServiceInfo::network_available() -> Bool
+pub fn NsdServiceInfo::new() -> Self
+pub fn NsdServiceInfo::not_equal(Self, Self) -> Bool
+pub fn NsdServiceInfo::output(Self, &Logger) -> Unit
+pub fn NsdServiceInfo::port(Self) -> Int32
+pub fn NsdServiceInfo::remove_attribute(Self, String) -> Unit
+pub fn NsdServiceInfo::service_name(Self) -> String?
+pub fn NsdServiceInfo::service_type(Self) -> String?
+pub fn NsdServiceInfo::set_attribute(Self, String, String) -> Unit
+pub fn[T : @JavaNet.IsInetAddress] NsdServiceInfo::set_host(Self, T) -> Unit
+pub fn[T : @JavaUtil.IsList] NsdServiceInfo::set_host_addresses(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn NsdServiceInfo::set_host_addresses_available() -> Bool
+pub fn[T : @AndroidNet.IsNetwork] NsdServiceInfo::set_network(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn NsdServiceInfo::set_network_available() -> Bool
+pub fn NsdServiceInfo::set_port(Self, Int32) -> Unit
+pub fn NsdServiceInfo::set_service_name(Self, String) -> Unit
+pub fn NsdServiceInfo::set_service_type(Self, String) -> Unit
+pub fn[T : @JavaUtil.IsSet] NsdServiceInfo::set_subtypes(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn NsdServiceInfo::set_subtypes_available() -> Bool
+pub fn NsdServiceInfo::static_class_name() -> Bytes?
+pub fn NsdServiceInfo::subtypes(Self) -> @JavaUtil.Set[@JavaLang.JString] raise @JniRuntime.JniError
+pub fn NsdServiceInfo::subtypes_available() -> Bool
+pub fn NsdServiceInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn NsdServiceInfo::to_repr(Self) -> @debug.Repr
+pub fn NsdServiceInfo::to_string(Self) -> String
+pub fn NsdServiceInfo::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] NsdServiceInfo::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for NsdServiceInfo
+pub impl Hash for NsdServiceInfo
+pub impl Show for NsdServiceInfo
+pub impl @debug.Debug for NsdServiceInfo
+pub impl IsNsdServiceInfo for NsdServiceInfo
+pub impl @AndroidOs.IsParcelable for NsdServiceInfo
+pub impl @JavaLang.IsObject for NsdServiceInfo
+pub impl @JniRuntime.JavaObject for NsdServiceInfo
+
+// Type aliases
+
+// Traits
+pub(open) trait IsDiscoveryRequest {
+  fn as_discovery_request(Self) -> DiscoveryRequest
+}
+
+pub(open) trait IsDiscoveryRequest_Builder {
+  fn as_discovery_request_builder(Self) -> DiscoveryRequest_Builder
+}
+
+pub(open) trait IsNsdManager {
+  fn as_nsd_manager(Self) -> NsdManager
+}
+
+pub(open) trait IsNsdManager_DiscoveryListener {
+  fn as_nsd_manager_discovery_listener(Self) -> NsdManager_DiscoveryListener
+}
+
+pub(open) trait IsNsdManager_RegistrationListener {
+  fn as_nsd_manager_registration_listener(Self) -> NsdManager_RegistrationListener
+}
+
+pub(open) trait IsNsdManager_ResolveListener {
+  fn as_nsd_manager_resolve_listener(Self) -> NsdManager_ResolveListener
+}
+
+pub(open) trait IsNsdManager_ServiceInfoCallback {
+  fn as_nsd_manager_service_info_callback(Self) -> NsdManager_ServiceInfoCallback
+}
+
+pub(open) trait IsNsdServiceInfo {
+  fn as_nsd_service_info(Self) -> NsdServiceInfo
+}

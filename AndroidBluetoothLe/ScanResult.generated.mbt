@@ -1,0 +1,1 @@
+../generated/AndroidBluetoothLe/ScanResult.generated.mbt

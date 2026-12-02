@@ -1,0 +1,1 @@
+../generated/AndroidHardwareCamera2Params/Face_Builder.generated.mbt

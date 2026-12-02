@@ -1,0 +1,1 @@
+../generated/AndroidHardwareCamera2Params/DynamicRangeProfiles.generated.mbt

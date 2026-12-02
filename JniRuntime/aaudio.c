@@ -328,6 +328,10 @@ typedef struct {
   int64_t (*streamGetFramesRead)(AAudioStream *);
   aaudio_result_t (*streamGetTimestamp)(AAudioStream *, clockid_t, int64_t *,
                                         int64_t *);
+  aaudio_stream_state_t (*streamGetState)(AAudioStream *);
+  aaudio_result_t (*streamWaitForStateChange)(AAudioStream *,
+                                              aaudio_stream_state_t,
+                                              aaudio_stream_state_t *, int64_t);
 } jni_aaudio_api_t;
 
 static jni_aaudio_api_t g_aaudio;
@@ -422,6 +426,11 @@ static void init_aaudio_api(void) {
   (void)load_sym(lib, "AAudioStreamBuilder_setContentType",
                  &g_aaudio.builderSetContentType,
                  sizeof(g_aaudio.builderSetContentType));
+  (void)load_sym(lib, "AAudioStream_getState", &g_aaudio.streamGetState,
+                 sizeof(g_aaudio.streamGetState));
+  (void)load_sym(lib, "AAudioStream_waitForStateChange",
+                 &g_aaudio.streamWaitForStateChange,
+                 sizeof(g_aaudio.streamWaitForStateChange));
   g_aaudio.lib = lib;
   g_aaudio.ready = 1;
 }
@@ -606,6 +615,15 @@ int32_t jni_aaudio_pause(uint64_t handle) {
   {
     JNI_GIL_RELEASE_SCOPE;
     res = api->streamRequestPause(ctx->stream);
+    if (res == AAUDIO_OK && api->streamGetState != NULL &&
+        api->streamWaitForStateChange != NULL) {
+      aaudio_stream_state_t st = api->streamGetState(ctx->stream);
+      if (st == AAUDIO_STREAM_STATE_PAUSING) {
+        aaudio_stream_state_t next = st;
+        (void)api->streamWaitForStateChange(ctx->stream, st, &next,
+                                            200LL * 1000000LL);
+      }
+    }
   }
   if (res != AAUDIO_OK) {
     return (int32_t)res;

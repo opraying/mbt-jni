@@ -1,0 +1,1 @@
+../generated/AndroidHardwareCamera2/CameraOfflineSession_CameraOfflineSessionCallback.generated.mbt

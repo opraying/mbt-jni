@@ -54,6 +54,10 @@ void jni_write_bytes(moonbit_string_t path, moonbit_bytes_t data) {
 }
 moonbit_string_t jni_stub_list(void) { return from_env("JNI_STUBS", ""); }
 
+moonbit_string_t jni_stub_load_lib(void) {
+  return from_env("JNI_STUB_LOAD_LIB", "");
+}
+
 /* ASCII text of one file ("" when unreadable). */
 moonbit_string_t jni_read_text(moonbit_string_t path) {
   char narrow[512];

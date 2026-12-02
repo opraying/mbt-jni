@@ -1,0 +1,1 @@
+../generated/AndroidBluetooth/BluetoothGattCallback.generated.mbt

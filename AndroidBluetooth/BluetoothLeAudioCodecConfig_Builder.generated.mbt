@@ -1,0 +1,1 @@
+../generated/AndroidBluetooth/BluetoothLeAudioCodecConfig_Builder.generated.mbt

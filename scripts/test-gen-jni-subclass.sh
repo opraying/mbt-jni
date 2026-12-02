@@ -251,3 +251,17 @@ mkdir -p "${WORK}/classes/mbt/sub/DemoPkg"
 cp "${CLASS_FILE}" "${WORK}/classes/mbt/sub/DemoPkg/DemoWorker.class"
 javac -cp "${WORK}/classes" -d "${WORK}/classes" "${WORK}/java_src/HostVerify.java"
 java -cp "${WORK}/classes" HostVerify
+
+# 4. Also verify standalone --emit-classes (zero JniTools dependency) executes on host JVM
+mkdir -p "${WORK}/standalone_classes"
+node "${ROOT}/scripts/gen-jni-subclass.mjs" \
+  "${WORK}/pkg/demo_view.mbt" \
+  --pkg DemoPkg \
+  --stub-dir "${WORK}/stubs" \
+  --out-dir "${WORK}/pkg" \
+  --emit-classes "${WORK}/standalone_classes"
+test -f "${WORK}/standalone_classes/mbt/sub/DemoPkg/DemoWorker.class"
+javap -v -p -c "${WORK}/standalone_classes/mbt/sub/DemoPkg/DemoWorker.class" > "${WORK}/javap_standalone.txt"
+grep -q "MbtHandler.callZIIIIV:" "${WORK}/javap_standalone.txt"
+cp "${WORK}/standalone_classes/mbt/sub/DemoPkg/DemoWorker.class" "${WORK}/classes/mbt/sub/DemoPkg/DemoWorker.class"
+java -cp "${WORK}/classes" HostVerify

@@ -14,6 +14,15 @@ void jni_env_leave(void);
 /* Capture the app ClassLoader from an Activity or Application. */
 void jni_bind_app(JNIEnv *env, jobject context);
 
+/* Capture the app ClassLoader from any Context or arbitrary app-loaded object. */
+void jni_bind_loader_from_object(JNIEnv *env, jobject owner);
+
+/* Idempotent cold-start bootstrap from any Java entry (Application/stub adopt). */
+void jni_bootstrap_from_java(JNIEnv *env, jobject owner);
+
+/* Stash a local jthrowable as the current call's pending JNI exception. */
+void jni_stash_throwable_local(JNIEnv *env, jthrowable local_ex);
+
 /* Rethrow a stashed unchecked exception into Java, then clear the thread env. */
 void jni_entry_exit(JNIEnv *env);
 

@@ -98,6 +98,14 @@ fi
 # downstream MoonBit packages and C stubs (not only JniRuntime).
 if [[ "${is_compile}" -eq 1 ]]; then
   pic+=(-ffunction-sections -fdata-sections)
+  if [[ "${api}" -lt 28 ]]; then
+    for arg in "$@"; do
+      if [[ "${arg}" == */lib/runtime/env.c ]]; then
+        pic+=(-include "${SCRIPT_DIR}/android26-compat.h")
+        break
+      fi
+    done
+  fi
 else
   pic+=(-Wl,-z,max-page-size="${page}" -Wl,--gc-sections)
 fi

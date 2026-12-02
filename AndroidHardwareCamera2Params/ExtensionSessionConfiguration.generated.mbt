@@ -1,0 +1,1 @@
+../generated/AndroidHardwareCamera2Params/ExtensionSessionConfiguration.generated.mbt

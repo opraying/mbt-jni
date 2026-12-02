@@ -45,11 +45,23 @@ for spec in "$JNI_ROOT"/generated/stubs/*.stub; do
   esac
   STUBS="$STUBS $spec"
 done
+# Optional app-defined @jni_subclass stubs (space-separated .stub files or directories).
+if [ -n "${JNI_EXTRA_STUBS:-}" ]; then
+  for item in $JNI_EXTRA_STUBS; do
+    if [ -d "$item" ]; then
+      for spec in "$item"/*.stub; do
+        [ -f "$spec" ] && STUBS="$STUBS $spec"
+      done
+    elif [ -f "$item" ]; then
+      STUBS="$STUBS $item"
+    fi
+  done
+fi
 # Host tools must not inherit the Android cross compiler.
 (
   cd "$JNI_ROOT"
   env -u MOON_CC -u MOON_AR -u JNI_TARGET \
-    JNI_HOST_DIR="$HOST_DIR" JNI_LIB_NAME="$LIB_NAME" JNI_STUBS="$STUBS" \
+    JNI_HOST_DIR="$HOST_DIR" JNI_LIB_NAME="$LIB_NAME" JNI_STUB_LOAD_LIB=1 JNI_STUBS="$STUBS" \
     moon run --target native JniHostGen
 )
 

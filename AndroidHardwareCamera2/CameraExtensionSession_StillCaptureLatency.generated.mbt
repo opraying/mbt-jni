@@ -1,0 +1,1 @@
+../generated/AndroidHardwareCamera2/CameraExtensionSession_StillCaptureLatency.generated.mbt

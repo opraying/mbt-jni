@@ -1,0 +1,1 @@
+../generated/AndroidBluetooth/BluetoothHidDevice.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidBluetoothLe/PeriodicAdvertisingParameters.generated.mbt

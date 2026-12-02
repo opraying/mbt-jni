@@ -1,0 +1,1 @@
+../generated/AndroidBluetooth/BluetoothHealth.generated.mbt

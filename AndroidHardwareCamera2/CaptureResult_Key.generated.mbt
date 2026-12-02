@@ -1,0 +1,1 @@
+../generated/AndroidHardwareCamera2/CaptureResult_Key.generated.mbt

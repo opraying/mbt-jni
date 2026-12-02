@@ -1,0 +1,1 @@
+../generated/AndroidNetNsd/NsdManager_ServiceInfoCallback.generated.mbt

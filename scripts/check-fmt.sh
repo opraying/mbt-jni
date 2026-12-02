@@ -30,7 +30,10 @@ fail_dir="$(mktemp -d)"
 trap 'rm -rf "${list}" "${fail_dir}"' EXIT
 
 git ls-files -c -o --exclude-standard | while IFS= read -r f; do
-  [[ -f "${f}" ]] || continue
+  [[ -f "${f}" && ! -L "${f}" ]] || continue
+  case "${f}" in
+    */testdata/* | *.generated.mbt) continue ;;
+  esac
   base="${f##*/}"
   case "${base}" in
     *.mbt | *.mbtx | moon.pkg | moon.mod) printf '%s\n' "${f}" ;;

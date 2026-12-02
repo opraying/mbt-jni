@@ -1,0 +1,1 @@
+../generated/AndroidHardwareCamera2/CameraCaptureSession_StateCallback.generated.mbt

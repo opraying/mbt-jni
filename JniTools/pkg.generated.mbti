@@ -59,6 +59,8 @@ pub fn mbt_activity_class(String) -> Bytes
 
 pub fn mbt_adapter_class() -> Bytes
 
+pub fn mbt_application_class(String) -> Bytes
+
 pub fn mbt_bench_class() -> Bytes
 
 pub fn moon_simple_name(String) -> String
@@ -80,6 +82,8 @@ pub fn set_resolve_stamp(String) -> Unit
 pub fn setter_name(@JniEncode.JType) -> String?
 
 pub fn stub_class(StubSpec) -> Bytes
+
+pub fn stub_class_with_lib(StubSpec, String) -> Bytes
 
 pub fn stub_name(String) -> String
 

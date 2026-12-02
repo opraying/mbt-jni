@@ -17,6 +17,14 @@ pub const AAUDIO_STATE_PAUSED : Int32 = 2
 
 pub const AAUDIO_STATE_RUNNING : Int32 = 1
 
+pub const ALOOPER_EVENT_ERROR : Int32 = 4
+
+pub const ALOOPER_EVENT_HANGUP : Int32 = 8
+
+pub const ALOOPER_EVENT_INPUT : Int32 = 1
+
+pub const ALOOPER_EVENT_OUTPUT : Int32 = 2
+
 pub const BYTE_OP_ADD_CLAMP : Int32 = 2
 
 pub const BYTE_OP_COPY : Int32 = 0
@@ -47,6 +55,30 @@ pub const F32_OP_SCALE_BIAS : Int32 = 0
 
 pub const F32_OP_SOFT_CLIP_TANH : Int32 = 3
 
+pub const REF_TYPE_GLOBAL : Int32 = 2
+
+pub const REF_TYPE_INVALID : Int32 = 0
+
+pub const REF_TYPE_LOCAL : Int32 = 1
+
+pub const REF_TYPE_WEAK_GLOBAL : Int32 = 3
+
+pub const SENSOR_TYPE_ACCELEROMETER : Int32 = 1
+
+pub const SENSOR_TYPE_GYROSCOPE : Int32 = 4
+
+pub const SENSOR_TYPE_HEART_RATE : Int32 = 21
+
+pub const SENSOR_TYPE_LIGHT : Int32 = 5
+
+pub const SENSOR_TYPE_MAGNETIC_FIELD : Int32 = 2
+
+pub const SENSOR_TYPE_PROXIMITY : Int32 = 8
+
+pub const SENSOR_TYPE_STEP_COUNTER : Int32 = 19
+
+pub fn aaudio_input_supported() -> Bool
+
 pub fn aaudio_supported() -> Bool
 
 pub fn abort_null() -> Unit
@@ -54,6 +86,8 @@ pub fn abort_null() -> Unit
 pub fn adopt_object(NullableObject) -> JObject?
 
 pub async fn[X] all_async(ArrayView[async () -> X], max_concurrent? : Int32) -> Array[X]
+
+pub fn alloc_object(JObject) -> JObject? raise JniError
 
 pub async fn[X] any_async(ArrayView[async () -> X], max_concurrent? : Int32, allow_failure? : Bool) -> X
 
@@ -69,9 +103,23 @@ pub fn asset_open_fd(JObject, String) -> (Int32, Int64, Int64) raise JniError
 
 pub fn asset_read_bytes(JObject, String) -> Bytes raise JniError
 
+pub async fn await_java_future(JObject) -> JObject?
+
+pub async fn await_outcome((JObject) -> Unit raise) -> JObject?
+
 pub async fn await_suspend((JObject) -> JObject? raise) -> JObject?
 
+pub async fn await_vsync_frame() -> Int64
+
 pub fn base_adapter(() -> Int32, (Int32) -> JObject?, (Int32) -> Int64, (Int32, JObject?, JObject?) -> JObject?) -> JObject?
+
+pub fn bitmap_blit_to_direct_buffer(JObject, DirectBuffer) -> BitmapInfo raise JniError
+
+pub fn bitmap_info(JObject) -> BitmapInfo raise JniError
+
+pub fn bitmap_read_pixels(JObject, FixedArray[Byte], dst_offset? : Int32) -> BitmapInfo raise JniError
+
+pub fn bitmap_write_pixels(JObject, BytesView) -> BitmapInfo raise JniError
 
 pub fn boolean_array_get(JObject, Int32, Bytes) -> Unit
 
@@ -137,6 +185,8 @@ pub fn call_i32(JObject, JMethod, Args) -> Int32
 
 pub fn call_i64(JObject, JMethod, Args) -> Int64
 
+pub fn call_local(JObject, JMethod, Args) -> JLocal
+
 pub fn call_nonvirtual_bool(JObject, JObject, JMethod, Args) -> Bool
 
 pub fn call_nonvirtual_byte(JObject, JObject, JMethod, Args) -> Byte
@@ -177,6 +227,8 @@ pub fn call_static_i32(JObject, JMethod, Args) -> Int32
 
 pub fn call_static_i64(JObject, JMethod, Args) -> Int64
 
+pub fn call_static_local(JObject, JMethod, Args) -> JLocal
+
 pub fn call_static_obj(JObject, JMethod, Args) -> JObject?
 
 pub fn call_static_void(JObject, JMethod, Args) -> Unit
@@ -193,6 +245,10 @@ pub fn char_array_set(JObject, Int32, FixedArray[UInt16]) -> Unit
 
 pub fn check_jni() -> Unit raise JniError
 
+pub async fn completable_await(JObject) -> JObject?
+
+pub fn completable_on_done(JObject, (JObject?, JObject?) -> Unit) -> Unit raise JniError
+
 pub fn device_api() -> Int32
 
 pub fn direct_buffer_address(JObject) -> UInt64
@@ -202,6 +258,12 @@ pub fn direct_buffer_capacity(JObject) -> Int64
 pub fn direct_buffer_copy_from_bytes(JObject, Int64, Bytes, src_start? : Int32, len? : Int32) -> Bool
 
 pub fn direct_buffer_copy_to_bytes(JObject, Int64, Bytes, dst_start? : Int32, len? : Int32) -> Bool
+
+pub fn direct_buffer_limit(JObject) -> Int32
+
+pub fn direct_buffer_position(JObject) -> Int32
+
+pub fn direct_buffer_set_position_limit(JObject, Int32, Int32) -> Bool
 
 pub fn dispatch_main(() -> Unit) -> Unit
 
@@ -213,17 +275,31 @@ pub fn drain_wakers() -> Int32
 
 pub fn drop_override(Int64) -> Unit
 
+pub fn ensure_local_capacity(Int32) -> Unit raise JniError
+
 pub fn exit_process(Int32) -> Unit
 
 pub fn ffi_nop() -> Unit
 
 pub fn field_available(Bytes, Bytes, Bytes, Bool) -> Bool
 
+pub fn field_get_local(FieldCell, JObject) -> JLocal
+
+pub fn field_get_static_local(FieldCell) -> JLocal
+
 pub fn find_class(Bytes) -> JObject?
 
 pub fn float_array_get(JObject, Int32, FixedArray[Float]) -> Unit
 
 pub fn float_array_set(JObject, Int32, FixedArray[Float]) -> Unit
+
+pub fn flow_collect(JObject, (JObject?) -> Unit, on_error? : (JniError) -> Unit, on_complete? : () -> Unit) -> Subscription raise JniError
+
+pub fn flow_to_queue(JObject, capacity? : Int32) -> (AsyncQueue[JObject?], Subscription) raise JniError
+
+pub fn from_reflected_field(JObject) -> JField
+
+pub fn from_reflected_method(JObject) -> JMethod
 
 pub async fn future_await(JObject) -> JObject?
 
@@ -238,6 +314,8 @@ pub fn get_method(JObject, Bytes, Bytes) -> JMethod
 pub fn get_object_class(JObject) -> JObject?
 
 pub fn get_static_method(JObject, Bytes, Bytes) -> JMethod
+
+pub fn get_superclass(JObject) -> JObject?
 
 pub fn gil_ping() -> Unit
 
@@ -267,6 +345,10 @@ pub fn int_array_set(JObject, Int32, FixedArray[Int32]) -> Unit
 
 pub fn is_android() -> Bool
 
+pub fn is_assignable_from(JObject, JObject) -> Bool
+
+pub fn is_instance_of_class(JObject, JObject) -> Bool
+
 pub fn is_main_thread() -> Bool
 
 pub fn java_enumeration_iter(JObject) -> Iter[JObject?]
@@ -287,11 +369,17 @@ pub fn life((JObject) -> Unit, (JObject) -> Unit, (JObject) -> Unit, (JObject) -
 
 pub fn live_globals() -> Int32
 
+pub fn load_dex_bytes(BytesView, parent_loader? : JObject) -> JObject raise JniError
+
+pub fn load_dex_class(JObject, String) -> JObject raise JniError
+
 pub fn long_array_get(JObject, Int32, FixedArray[Int64]) -> Unit
 
 pub fn long_array_set(JObject, Int32, FixedArray[Int64]) -> Unit
 
 pub fn lookup_member(Bytes, Bytes, Bytes, Bool) -> Member
+
+pub fn looper_watch_fd(Int32, Int32, (Int32, Int32) -> Bool) -> Subscription raise JniError
 
 pub fn member_available(Bytes, Bytes, Bytes, Bool) -> Bool
 
@@ -302,6 +390,8 @@ pub fn native_window_format(UInt64) -> Int32
 pub fn native_window_from_surface(JObject) -> UInt64 raise JniError
 
 pub fn native_window_height(UInt64) -> Int32
+
+pub fn native_window_present_rgba(UInt64, BytesView, Int32, Int32, src_stride_bytes? : Int32) -> Unit raise JniError
 
 pub fn native_window_release(UInt64) -> Unit
 
@@ -329,6 +419,8 @@ pub fn new_object(JObject, JMethod, Args) -> JObject?
 
 pub fn new_object_array(JObject, Int32, JObject?) -> JObject?
 
+pub fn new_object_local(JObject, JMethod, Args) -> JLocal
+
 pub fn new_short_array(Int32) -> JObject?
 
 pub fn new_string(Bytes) -> JObject?
@@ -341,7 +433,15 @@ pub fn object_array_get(JObject, Int32) -> JObject?
 
 pub fn object_array_set(JObject, Int32, JObject?) -> Unit
 
+pub fn object_ref_type(JObject) -> Int32
+
+pub fn on_application(on_attach_base_context? : (JObject) -> Unit, on_create? : (JObject) -> Unit, on_trim_memory? : (JObject, Int32) -> Unit, on_low_memory? : (JObject) -> Unit, on_configuration_changed? : (JObject, JObject) -> Unit) -> Unit
+
 pub fn on_timeout(Int32, () -> Unit, once? : Bool) -> Subscription
+
+pub fn on_vsync_frames((Int64) -> Bool) -> Subscription raise JniError
+
+pub fn outcome_receiver((JObject?) -> Unit, (JObject) -> Unit) -> JObject raise JniError
 
 pub fn parallel_bytes_checksum(Bytes, byte_offset? : Int32, byte_len? : Int32, min_chunk_bytes? : Int32) -> UInt32
 
@@ -351,9 +451,19 @@ pub fn parallel_for_bytes(Bytes, FixedArray[Byte], Int32, param0? : Int32, byte_
 
 pub fn parallel_for_bytes_mut(FixedArray[Byte], Int32, param0? : Int32, byte_offset? : Int32, byte_len? : Int32, min_chunk_bytes? : Int32) -> Int32
 
+pub fn parcel_fd_adopt(Int32) -> JObject raise JniError
+
+pub fn parcel_fd_close(JObject) -> Unit raise JniError
+
+pub fn parcel_fd_detach(JObject) -> Int32 raise JniError
+
+pub fn parcel_fd_get(JObject) -> Int32 raise JniError
+
 pub fn pin_override((JObject, String, Array[JObject?]) -> JObject? raise) -> Int64
 
 pub fn pin_override_fast((JObject, String, Array[JObject?]) -> JObject? raise, (JObject, String, JObject?, Int32, Int32, Int32, Int32, Int32) -> Int32 raise) -> Int64
+
+pub fn post_vsync_frame((Int64) -> Unit) -> Unit raise JniError
 
 pub fn prepare_async_thread() -> Unit
 
@@ -365,6 +475,8 @@ pub fn replace_override_factory(String, (JObject) -> Int64 raise) -> Unit raise 
 
 pub fn require_api(Int32) -> Unit raise JniError
 
+pub fn rethrow(JObject) -> Unit
+
 pub fn run_async(async () -> Unit) -> Unit
 
 pub async fn[T] run_blocking(() -> T raise JniError) -> T raise JniError
@@ -374,7 +486,15 @@ pub fn run_on_main(() -> Unit) -> Unit raise JniError
 
 pub fn runnable(() -> Unit) -> JObject raise JniError
 
+pub fn sensor_available(Int32) -> Bool
+
 pub fn set_state_hooks((JObject) -> Unit, (JObject) -> Unit) -> Unit
+
+pub fn shared_memory_create(String, Int32) -> Int32 raise JniError
+
+pub fn shared_memory_set_prot(Int32, Int32) -> Bool
+
+pub fn shared_memory_size(Int32) -> Int64
 
 pub fn short_array_get(JObject, Int32, FixedArray[Int16]) -> Unit
 
@@ -384,6 +504,12 @@ pub async fn sleep_ms(Int32) -> Unit noraise
 
 #deprecated
 pub fn start_async(async () -> Unit) -> Unit
+
+pub fn throw_new(Bytes, String) -> Unit
+
+pub fn to_reflected_field(JObject, JField, Bool) -> JObject?
+
+pub fn to_reflected_method(JObject, JMethod, Bool) -> JObject?
 
 pub fn unbox_bool(JObject?) -> Bool
 
@@ -408,6 +534,8 @@ pub async fn with_async_scope(async (AsyncScope) -> Unit) -> Unit
 pub fn[R] with_gil_released(() -> R raise?) -> R raise?
 
 pub fn[T] with_local_frame(Int32, () -> T raise?) -> T raise
+
+pub fn[R] with_monitor(JObject, () -> R raise?) -> R raise
 
 pub async fn[X] with_timeout(Int32, async () -> X) -> X raise JniError
 
@@ -443,6 +571,25 @@ pub impl Show for JniError
 pub impl @debug.Debug for JniError
 
 // Types and methods
+pub struct AAudioInputStream {
+  // private fields
+}
+pub fn AAudioInputStream::available_read_frames(Self) -> Int32
+pub fn AAudioInputStream::channels(Self) -> Int32
+pub fn AAudioInputStream::close(Self) -> Unit
+pub fn AAudioInputStream::frames_per_burst(Self) -> Int32
+pub fn AAudioInputStream::is_closed(Self) -> Bool
+pub fn AAudioInputStream::open(sample_rate? : Int32, channels? : Int32, ring_capacity_frames? : Int32, low_latency? : Bool, input_preset? : Int32) -> Self raise JniError
+pub fn AAudioInputStream::overrun_count(Self) -> Int32
+pub fn AAudioInputStream::pause(Self) -> Unit raise JniError
+pub fn AAudioInputStream::read_f32_bytes(Self, FixedArray[Byte], byte_offset? : Int32, frame_count? : Int32) -> Int32 raise JniError
+pub fn AAudioInputStream::read_f32_samples(Self, FixedArray[Float], frame_offset? : Int32, frame_count? : Int32) -> Int32 raise JniError
+pub fn AAudioInputStream::ring_capacity_frames(Self) -> Int32
+pub fn AAudioInputStream::sample_rate(Self) -> Int32
+pub fn AAudioInputStream::start(Self) -> Unit raise JniError
+pub fn AAudioInputStream::state(Self) -> Int32
+pub fn AAudioInputStream::stop(Self) -> Unit raise JniError
+
 pub struct AAudioOutputStream {
   // private fields
 }
@@ -538,6 +685,22 @@ pub fn AudioFrameClock::to_string(Self) -> String
 pub impl Eq for AudioFrameClock
 pub impl Show for AudioFrameClock
 
+pub(all) struct BitmapInfo {
+  width : Int32
+  height : Int32
+  stride : Int32
+  format : Int32
+  flags : Int32
+}
+pub fn BitmapInfo::equal(Self, Self) -> Bool
+pub fn BitmapInfo::not_equal(Self, Self) -> Bool
+pub fn BitmapInfo::output(Self, &Logger) -> Unit
+pub fn BitmapInfo::to_repr(Self) -> @debug.Repr
+pub fn BitmapInfo::to_string(Self) -> String
+pub impl Eq for BitmapInfo
+pub impl Show for BitmapInfo
+pub impl @debug.Debug for BitmapInfo
+
 pub type CallBox
 pub fn CallBox::complete(Self) -> Unit
 pub fn CallBox::is_ready(Self) -> Bool
@@ -555,8 +718,13 @@ pub fn DirectBuffer::as_jobject(Self) -> JObject
 pub fn DirectBuffer::capacity(Self) -> Int32
 pub fn DirectBuffer::from_bytes(Bytes) -> Self?
 pub fn DirectBuffer::from_bytes_view(BytesView) -> Self?
+pub fn DirectBuffer::limit(Self) -> Int32
+pub fn DirectBuffer::position(Self) -> Int32
 pub fn DirectBuffer::read_bytes(Self, Int32, Bytes, start? : Int32, len? : Int32) -> Bool
+pub fn DirectBuffer::remaining_bytes(Self) -> Bytes?
+pub fn DirectBuffer::set_position_limit(Self, Int32, Int32) -> Bool
 pub fn DirectBuffer::to_bytes(Self, offset? : Int32, len? : Int32) -> Bytes?
+pub fn DirectBuffer::wrap(JObject) -> Self?
 pub fn DirectBuffer::write_bytes(Self, Int32, Bytes, start? : Int32, len? : Int32) -> Bool
 pub fn DirectBuffer::write_bytes_view(Self, Int32, BytesView) -> Bool
 
@@ -613,6 +781,36 @@ pub fn GilLoop::poll(Self, timeout? : Int32) -> Unit raise
 pub fn GilLoop::terminate(Self) -> Unit raise
 pub impl @external_loop_integration.ExternalEventLoop for GilLoop
 
+pub struct HardwareBuffer {
+  // private fields
+}
+pub fn HardwareBuffer::alloc(Int32, Int32, Int32, UInt64, layers? : Int32) -> Self raise JniError
+pub fn HardwareBuffer::close(Self) -> Unit
+pub fn HardwareBuffer::describe(Self) -> HardwareBufferDesc
+pub fn HardwareBuffer::from_java(JObject) -> Self raise JniError
+pub fn HardwareBuffer::is_closed(Self) -> Bool
+pub fn HardwareBuffer::raw_ptr(Self) -> UInt64
+pub fn HardwareBuffer::read_bytes(Self, FixedArray[Byte], dst_offset? : Int32) -> Int32 raise JniError
+pub fn HardwareBuffer::to_java(Self) -> JObject raise JniError
+pub fn HardwareBuffer::write_bytes(Self, BytesView) -> Int32 raise JniError
+
+pub(all) struct HardwareBufferDesc {
+  width : Int32
+  height : Int32
+  layers : Int32
+  format : Int32
+  usage : UInt64
+  stride : Int32
+}
+pub fn HardwareBufferDesc::equal(Self, Self) -> Bool
+pub fn HardwareBufferDesc::not_equal(Self, Self) -> Bool
+pub fn HardwareBufferDesc::output(Self, &Logger) -> Unit
+pub fn HardwareBufferDesc::to_repr(Self) -> @debug.Repr
+pub fn HardwareBufferDesc::to_string(Self) -> String
+pub impl Eq for HardwareBufferDesc
+pub impl Show for HardwareBufferDesc
+pub impl @debug.Debug for HardwareBufferDesc
+
 pub struct JBooleanArray(JObject)
 pub fn JBooleanArray::as_jobject(Self) -> JObject
 pub fn JBooleanArray::equal(Self, Self) -> Bool
@@ -629,11 +827,13 @@ pub fn JBooleanArray::make(Int32) -> Self?
 pub fn JBooleanArray::not_equal(Self, Self) -> Bool
 pub fn JBooleanArray::of(ArrayView[Bool]) -> Self raise JniError
 pub fn JBooleanArray::output(Self, &Logger) -> Unit
+pub fn JBooleanArray::read_into(Self, Int32, FixedArray[Bool], dst_offset? : Int32, len? : Int32) -> Int32
 #alias("_[_]=_")
 pub fn JBooleanArray::set(Self, Int32, Bool) -> Unit
 pub fn JBooleanArray::to_array(Self) -> FixedArray[Bool]
 pub fn JBooleanArray::to_repr(Self) -> @debug.Repr
 pub fn JBooleanArray::to_string(Self) -> String
+pub fn JBooleanArray::write_from(Self, Int32, FixedArray[Bool], src_offset? : Int32, len? : Int32) -> Int32
 pub impl Eq for JBooleanArray
 pub impl Hash for JBooleanArray
 pub impl Show for JBooleanArray
@@ -641,6 +841,8 @@ pub impl @debug.Debug for JBooleanArray
 
 pub struct JByteArray(JObject)
 pub fn JByteArray::as_jobject(Self) -> JObject
+pub fn JByteArray::blit_from_direct_buffer(Self, Int32, DirectBuffer, Int32, Int32) -> Bool
+pub fn JByteArray::blit_to_direct_buffer(Self, Int32, DirectBuffer, Int32, Int32) -> Bool
 #alias("_[_:_]")
 pub fn JByteArray::clamped_view(Self, start? : Int32, end? : Int32) -> Bytes
 pub fn JByteArray::equal(Self, Self) -> Bool
@@ -659,6 +861,7 @@ pub fn JByteArray::make(Int32) -> Self?
 pub fn JByteArray::not_equal(Self, Self) -> Bool
 pub fn JByteArray::of_bytes(BytesView) -> Self raise JniError
 pub fn JByteArray::output(Self, &Logger) -> Unit
+pub fn JByteArray::read_into_bytes(Self, Int32, FixedArray[Byte], dst_offset? : Int32, len? : Int32) -> Int32
 #alias("_[_]=_")
 pub fn JByteArray::set(Self, Int32, Byte) -> Unit
 pub fn JByteArray::to_array(Self) -> FixedArray[Byte]
@@ -666,6 +869,7 @@ pub fn JByteArray::to_bytes(Self) -> Bytes
 pub fn JByteArray::to_bytes_checked(Self) -> Bytes raise JniError
 pub fn JByteArray::to_repr(Self) -> @debug.Repr
 pub fn JByteArray::to_string(Self) -> String
+pub fn JByteArray::write_from_view(Self, Int32, BytesView) -> Int32
 pub impl Eq for JByteArray
 pub impl Hash for JByteArray
 pub impl Show for JByteArray
@@ -686,11 +890,13 @@ pub fn JCharArray::length(Self) -> Int32
 pub fn JCharArray::make(Int32) -> Self?
 pub fn JCharArray::not_equal(Self, Self) -> Bool
 pub fn JCharArray::output(Self, &Logger) -> Unit
+pub fn JCharArray::read_into(Self, Int32, FixedArray[UInt16], dst_offset? : Int32, len? : Int32) -> Int32
 #alias("_[_]=_")
 pub fn JCharArray::set(Self, Int32, UInt16) -> Unit
 pub fn JCharArray::to_array(Self) -> FixedArray[UInt16]
 pub fn JCharArray::to_repr(Self) -> @debug.Repr
 pub fn JCharArray::to_string(Self) -> String
+pub fn JCharArray::write_from(Self, Int32, FixedArray[UInt16], src_offset? : Int32, len? : Int32) -> Int32
 pub impl Eq for JCharArray
 pub impl Hash for JCharArray
 pub impl Show for JCharArray
@@ -712,11 +918,13 @@ pub fn JDoubleArray::make(Int32) -> Self?
 pub fn JDoubleArray::not_equal(Self, Self) -> Bool
 pub fn JDoubleArray::of(ArrayView[Double]) -> Self raise JniError
 pub fn JDoubleArray::output(Self, &Logger) -> Unit
+pub fn JDoubleArray::read_into(Self, Int32, FixedArray[Double], dst_offset? : Int32, len? : Int32) -> Int32
 #alias("_[_]=_")
 pub fn JDoubleArray::set(Self, Int32, Double) -> Unit
 pub fn JDoubleArray::to_array(Self) -> FixedArray[Double]
 pub fn JDoubleArray::to_repr(Self) -> @debug.Repr
 pub fn JDoubleArray::to_string(Self) -> String
+pub fn JDoubleArray::write_from(Self, Int32, FixedArray[Double], src_offset? : Int32, len? : Int32) -> Int32
 pub impl Eq for JDoubleArray
 pub impl Hash for JDoubleArray
 pub impl Show for JDoubleArray
@@ -727,6 +935,8 @@ pub type JField
 
 pub struct JFloatArray(JObject)
 pub fn JFloatArray::as_jobject(Self) -> JObject
+pub fn JFloatArray::blit_from_direct_buffer(Self, Int32, DirectBuffer, Int32, Int32) -> Bool
+pub fn JFloatArray::blit_to_direct_buffer(Self, Int32, DirectBuffer, Int32, Int32) -> Bool
 pub fn JFloatArray::equal(Self, Self) -> Bool
 pub fn JFloatArray::from_array(FixedArray[Float]) -> Self?
 pub fn JFloatArray::from_jobject(JObject) -> Self
@@ -741,11 +951,13 @@ pub fn JFloatArray::make(Int32) -> Self?
 pub fn JFloatArray::not_equal(Self, Self) -> Bool
 pub fn JFloatArray::of(ArrayView[Float]) -> Self raise JniError
 pub fn JFloatArray::output(Self, &Logger) -> Unit
+pub fn JFloatArray::read_into(Self, Int32, FixedArray[Float], dst_offset? : Int32, len? : Int32) -> Int32
 #alias("_[_]=_")
 pub fn JFloatArray::set(Self, Int32, Float) -> Unit
 pub fn JFloatArray::to_array(Self) -> FixedArray[Float]
 pub fn JFloatArray::to_repr(Self) -> @debug.Repr
 pub fn JFloatArray::to_string(Self) -> String
+pub fn JFloatArray::write_from(Self, Int32, FixedArray[Float], src_offset? : Int32, len? : Int32) -> Int32
 pub impl Eq for JFloatArray
 pub impl Hash for JFloatArray
 pub impl Show for JFloatArray
@@ -769,11 +981,13 @@ pub fn JIntArray::make(Int32) -> Self?
 pub fn JIntArray::not_equal(Self, Self) -> Bool
 pub fn JIntArray::of(ArrayView[Int32]) -> Self raise JniError
 pub fn JIntArray::output(Self, &Logger) -> Unit
+pub fn JIntArray::read_into(Self, Int32, FixedArray[Int32], dst_offset? : Int32, len? : Int32) -> Int32
 #alias("_[_]=_")
 pub fn JIntArray::set(Self, Int32, Int32) -> Unit
 pub fn JIntArray::to_array(Self) -> FixedArray[Int32]
 pub fn JIntArray::to_repr(Self) -> @debug.Repr
 pub fn JIntArray::to_string(Self) -> String
+pub fn JIntArray::write_from(Self, Int32, FixedArray[Int32], src_offset? : Int32, len? : Int32) -> Int32
 pub impl Eq for JIntArray
 pub impl Hash for JIntArray
 pub impl Show for JIntArray
@@ -781,6 +995,9 @@ pub impl @debug.Debug for JIntArray
 
 #external
 pub type JLocal
+pub fn JLocal::delete(Self) -> Unit
+pub fn JLocal::from_jobject(JObject) -> Self
+pub fn JLocal::is_null(Self) -> Bool
 pub fn JLocal::promote(Self) -> JObject?
 
 pub struct JLongArray(JObject)
@@ -799,11 +1016,13 @@ pub fn JLongArray::make(Int32) -> Self?
 pub fn JLongArray::not_equal(Self, Self) -> Bool
 pub fn JLongArray::of(ArrayView[Int64]) -> Self raise JniError
 pub fn JLongArray::output(Self, &Logger) -> Unit
+pub fn JLongArray::read_into(Self, Int32, FixedArray[Int64], dst_offset? : Int32, len? : Int32) -> Int32
 #alias("_[_]=_")
 pub fn JLongArray::set(Self, Int32, Int64) -> Unit
 pub fn JLongArray::to_array(Self) -> FixedArray[Int64]
 pub fn JLongArray::to_repr(Self) -> @debug.Repr
 pub fn JLongArray::to_string(Self) -> String
+pub fn JLongArray::write_from(Self, Int32, FixedArray[Int64], src_offset? : Int32, len? : Int32) -> Int32
 pub impl Eq for JLongArray
 pub impl Hash for JLongArray
 pub impl Show for JLongArray
@@ -869,11 +1088,13 @@ pub fn JShortArray::length(Self) -> Int32
 pub fn JShortArray::make(Int32) -> Self?
 pub fn JShortArray::not_equal(Self, Self) -> Bool
 pub fn JShortArray::output(Self, &Logger) -> Unit
+pub fn JShortArray::read_into(Self, Int32, FixedArray[Int16], dst_offset? : Int32, len? : Int32) -> Int32
 #alias("_[_]=_")
 pub fn JShortArray::set(Self, Int32, Int16) -> Unit
 pub fn JShortArray::to_array(Self) -> FixedArray[Int16]
 pub fn JShortArray::to_repr(Self) -> @debug.Repr
 pub fn JShortArray::to_string(Self) -> String
+pub fn JShortArray::write_from(Self, Int32, FixedArray[Int16], src_offset? : Int32, len? : Int32) -> Int32
 pub impl Eq for JShortArray
 pub impl Hash for JShortArray
 pub impl Show for JShortArray
@@ -1078,6 +1299,32 @@ pub fn MemberCell::release_args(Self) -> Unit
 
 #external
 pub type NullableObject
+
+pub(all) struct SensorEventSample {
+  sensor_type : Int32
+  timestamp_ns : Int64
+  accuracy : Int32
+  x : Float
+  y : Float
+  z : Float
+  w : Float
+}
+pub fn SensorEventSample::equal(Self, Self) -> Bool
+pub fn SensorEventSample::not_equal(Self, Self) -> Bool
+pub fn SensorEventSample::output(Self, &Logger) -> Unit
+pub fn SensorEventSample::to_repr(Self) -> @debug.Repr
+pub fn SensorEventSample::to_string(Self) -> String
+pub impl Eq for SensorEventSample
+pub impl Show for SensorEventSample
+pub impl @debug.Debug for SensorEventSample
+
+pub struct SensorStream {
+  // private fields
+}
+pub fn SensorStream::close(Self) -> Unit
+pub fn SensorStream::is_closed(Self) -> Bool
+pub fn SensorStream::open(Int32, sampling_period_us? : Int32) -> Self raise JniError
+pub fn SensorStream::poll_events(Self, max_events? : Int32) -> Array[SensorEventSample]
 
 pub struct Subscription {
   // private fields

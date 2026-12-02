@@ -286,3 +286,26 @@ test "implement_sig dispatches by descriptor and handles Object methods" {
   assert_eq(res, -1)
   assert_eq(seen.val, "compare(Ljava/lang/Object;Ljava/lang/Object;)I")
 }
+
+///|
+test "callback raising JniError::Exception rethrows exact Java Throwable" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  let task = @JniRuntime.implement([b"java/lang/Runnable"], (_name, _args) => {
+    let ctor = @JniRuntime.lookup_member(
+      b"java/lang/IllegalStateException", b"<init>", b"(Ljava/lang/String;)V", false,
+    )
+    let msg = @JniRuntime.jstring("exact-throwable-你好").unwrap()
+    let a = @JniRuntime.Args::make(1)
+    a.set_obj(0, msg)
+    let ex = ctor.invoke_new(a).unwrap()
+    @JniRuntime.keepalive(msg)
+    raise @JniRuntime.JniError::Exception(ex)
+    None
+  })
+  let text = probe_string(
+    b"callRunnable", b"(Ljava/lang/Runnable;)Ljava/lang/String;", task,
+  )
+  assert_eq(text, "java.lang.IllegalStateException")
+}

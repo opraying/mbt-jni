@@ -1,0 +1,1 @@
+../generated/AndroidNetNsd/DiscoveryRequest.generated.mbt

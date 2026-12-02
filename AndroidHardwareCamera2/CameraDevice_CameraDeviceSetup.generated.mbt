@@ -1,0 +1,1 @@
+../generated/AndroidHardwareCamera2/CameraDevice_CameraDeviceSetup.generated.mbt

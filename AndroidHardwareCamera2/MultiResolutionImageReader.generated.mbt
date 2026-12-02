@@ -1,0 +1,1 @@
+../generated/AndroidHardwareCamera2/MultiResolutionImageReader.generated.mbt

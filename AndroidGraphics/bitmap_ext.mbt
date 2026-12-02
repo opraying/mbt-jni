@@ -40,20 +40,14 @@ pub fn Bitmap::from_rgba_bytes(
   )
   @JniRuntime.check_jni()
   errdefer bmp.recycle()
-  let arr = match @JniRuntime.JByteArray::from_bytes(rgba) {
-    Some(a) => a
-    None => raise @JniRuntime.Missing
-  }
-  let buf = @JavaNio.ByteBuffer::wrap(arr)
-  @JniRuntime.check_jni()
-  bmp.copy_pixels_from_buffer(buf)
-  @JniRuntime.check_jni()
+  ignore(@JniRuntime.bitmap_write_pixels(bmp.as_jobject(), rgba[:]))
   bmp
 }
 
 ///|
 /// Copy pixels from `self` into tightly packed RGBA8888 bytes (`width * height * 4`).
-/// Converts non-`ARGB_8888` bitmaps via a temporary `ARGB_8888` copy.
+/// Converts non-`ARGB_8888` bitmaps via a temporary `ARGB_8888` copy and reads
+/// pixels directly through NDK `libjnigraphics.so` without Java heap copies.
 ///
 /// Raises `@JniRuntime.JniError::unavailable()` on non-Android hosts without a JVM.
 pub fn Bitmap::to_rgba_bytes(self : Bitmap) -> Bytes raise @JniRuntime.JniError {
@@ -86,15 +80,31 @@ pub fn Bitmap::to_rgba_bytes(self : Bitmap) -> Bytes raise @JniRuntime.JniError 
     self
   }
   defer (if needs_copy { src.recycle() })
-  let arr = match @JniRuntime.JByteArray::make(byte_len) {
-    Some(a) => a
-    None => raise @JniRuntime.Missing
+  let row_bytes = w * 4
+  let info = @JniRuntime.bitmap_info(src.as_jobject())
+  if info.stride == row_bytes {
+    let dst = FixedArray::make(byte_len, b'\x00')
+    ignore(@JniRuntime.bitmap_read_pixels(src.as_jobject(), dst))
+    Bytes::from_array(dst[:])
+  } else {
+    let total_stride = info.stride.to_int64() * h.to_int64()
+    if info.stride < row_bytes ||
+      total_stride <= 0L ||
+      total_stride > 0x7FFF_FFFFL {
+      raise @JniRuntime.Missing
+    }
+    let raw = FixedArray::make(total_stride.to_int(), b'\x00')
+    ignore(@JniRuntime.bitmap_read_pixels(src.as_jobject(), raw))
+    let dst = FixedArray::make(byte_len, b'\x00')
+    for y = 0; y < h; y = y + 1 {
+      let src_base = y * info.stride
+      let dst_base = y * row_bytes
+      for x = 0; x < row_bytes; x = x + 1 {
+        dst[dst_base + x] = raw[src_base + x]
+      }
+    }
+    Bytes::from_array(dst[:])
   }
-  let buf = @JavaNio.ByteBuffer::wrap(arr)
-  @JniRuntime.check_jni()
-  src.copy_pixels_to_buffer(buf)
-  @JniRuntime.check_jni()
-  arr.to_bytes()
 }
 
 ///|

@@ -40,6 +40,8 @@ function usage() {
 Options:
   --stub-dir <dir>       Directory for .stub StubSpec files (default: generated/stubs)
   --out-dir <dir>        Directory for .jni_subclass.mbt files (default: beside input)
+  --emit-classes <dir>   Also emit standalone JVM .class files directly into <dir>
+  --lib-name <name>      With --emit-classes, emit <clinit> MbtHandler.ensureLoaded(<name>)
   --class-prefix <pfx>   JVM class prefix (default: mbt/sub/<pkg>)
   --pkg <name>           Package name override for stub naming
   --check                Exit non-zero if outputs differ from disk
@@ -53,6 +55,8 @@ function parseArgs(argv) {
     inputs: [],
     stubDir: "generated/stubs",
     outDir: null,
+    emitClasses: null,
+    libName: "",
     classPrefix: null,
     pkg: null,
     check: false,
@@ -67,6 +71,10 @@ function parseArgs(argv) {
       opts.stubDir = argv[++i];
     } else if (a === "--out-dir") {
       opts.outDir = argv[++i];
+    } else if (a === "--emit-classes") {
+      opts.emitClasses = argv[++i];
+    } else if (a === "--lib-name") {
+      opts.libName = argv[++i] || "";
     } else if (a === "--class-prefix") {
       opts.classPrefix = argv[++i];
     } else if (a === "--pkg") {
@@ -860,6 +868,272 @@ function writeOrCheck(filePath, content, opts) {
   return true;
 }
 
+function writeBinaryOrCheck(filePath, buf, opts) {
+  if (fs.existsSync(filePath)) {
+    const existing = fs.readFileSync(filePath);
+    if (existing.equals(buf)) return false;
+  }
+  if (opts.check) {
+    throw new Error(`Out of date: ${filePath}`);
+  }
+  if (!opts.dryRun) {
+    fs.mkdirSync(path.dirname(filePath), { recursive: true });
+    fs.writeFileSync(filePath, buf);
+  }
+  return true;
+}
+
+/**
+ * Standalone JVM version-49 .class writer mirroring JniTools/subclass_stub.mbt.
+ * Lets downstream opraying/jni consumers emit .class bytecode for d8 without JniTools.
+ */
+function emitStubClassBytes(stubInternal, item, libName) {
+  const HANDLER = "mbt/runtime/MbtHandler";
+  const cpEntries = [];
+  const cpMap = new Map();
+  const addCp = (key, bytes) => {
+    const hit = cpMap.get(key);
+    if (hit !== undefined) return hit;
+    const idx = cpEntries.length + 1;
+    cpEntries.push(bytes);
+    cpMap.set(key, idx);
+    return idx;
+  };
+  const u16Bytes = (v) => [(v >> 8) & 0xff, v & 0xff];
+  const u32Bytes = (v) => [(v >>> 24) & 0xff, (v >>> 16) & 0xff, (v >>> 8) & 0xff, v & 0xff];
+  const cpUtf8 = (s) => {
+    const utf8 = Buffer.from(s, "utf8");
+    return addCp(`U:${s}`, Buffer.concat([Buffer.from([1, ...u16Bytes(utf8.length)]), utf8]));
+  };
+  const cpClass = (name) => {
+    const ni = cpUtf8(name);
+    return addCp(`C:${name}`, Buffer.from([7, ...u16Bytes(ni)]));
+  };
+  const cpString = (s) => {
+    const ui = cpUtf8(s);
+    return addCp(`S:${s}`, Buffer.from([8, ...u16Bytes(ui)]));
+  };
+  const cpNat = (name, desc) => {
+    const ni = cpUtf8(name);
+    const di = cpUtf8(desc);
+    return addCp(`N:${name}:${desc}`, Buffer.from([12, ...u16Bytes(ni), ...u16Bytes(di)]));
+  };
+  const cpFieldRef = (cls, name, desc) => {
+    const ci = cpClass(cls);
+    const nat = cpNat(name, desc);
+    return addCp(`F:${cls}:${name}:${desc}`, Buffer.from([9, ...u16Bytes(ci), ...u16Bytes(nat)]));
+  };
+  const cpMethodRef = (cls, name, desc) => {
+    const ci = cpClass(cls);
+    const nat = cpNat(name, desc);
+    return addCp(`M:${cls}:${name}:${desc}`, Buffer.from([10, ...u16Bytes(ci), ...u16Bytes(nat)]));
+  };
+
+  const thisCls = cpClass(stubInternal);
+  const superCls = cpClass(item.superName);
+  const ifaceIdxs = item.interfaces.map((i) => cpClass(i));
+  const codeAttrName = cpUtf8("Code");
+  const rvaAttrName = cpUtf8("RuntimeVisibleAnnotations");
+  const handleField = cpFieldRef(stubInternal, "handle", "J");
+  const fields = [{ flags: 0x0002, name: cpUtf8("handle"), desc: cpUtf8("J") }];
+  const methods = [];
+
+  const slotSize = (d) => (d === "J" || d === "D" ? 2 : 1);
+  const pushOpLoad = (code, d, slot) => {
+    if (d === "Z" || d === "B" || d === "C" || d === "S" || d === "I") code.push(0x15, slot);
+    else if (d === "J") code.push(0x16, slot);
+    else if (d === "F") code.push(0x17, slot);
+    else if (d === "D") code.push(0x18, slot);
+    else code.push(0x19, slot);
+  };
+  const pushInt = (code, v) => {
+    if (v >= 0 && v <= 5) code.push(0x03 + v);
+    else if (v < 128) code.push(0x10, v & 0xff);
+    else code.push(0x11, ...u16Bytes(v));
+  };
+  const pushLdcW = (code, idx) => code.push(0x13, ...u16Bytes(idx));
+  const addCodeMethod = (flags, name, desc, codeArr, maxStack, maxLocals, annotations = []) => {
+    const attrs = [];
+    const codeBody = Buffer.from([
+      ...u16Bytes(maxStack),
+      ...u16Bytes(maxLocals),
+      ...u32Bytes(codeArr.length),
+      ...codeArr,
+      0, 0, // exception_table_length
+      0, 0, // attributes_count
+    ]);
+    attrs.push(Buffer.concat([Buffer.from([...u16Bytes(codeAttrName), ...u32Bytes(codeBody.length)]), codeBody]));
+    if (annotations.length > 0) {
+      const annBytes = [...u16Bytes(annotations.length)];
+      for (const a of annotations) {
+        annBytes.push(...u16Bytes(cpUtf8(a)), 0, 0);
+      }
+      const rvaBody = Buffer.from(annBytes);
+      attrs.push(Buffer.concat([Buffer.from([...u16Bytes(rvaAttrName), ...u32Bytes(rvaBody.length)]), rvaBody]));
+    }
+    methods.push({ flags, name: cpUtf8(name), desc: cpUtf8(desc), attrs });
+  };
+
+  if (libName) {
+    const clinit = [];
+    pushLdcW(clinit, cpString(libName));
+    clinit.push(0xb8, ...u16Bytes(cpMethodRef(HANDLER, "ensureLoaded", "(Ljava/lang/String;)V")));
+    clinit.push(0xb1);
+    addCodeMethod(0x0008, "<clinit>", "()V", clinit, 2, 0);
+  }
+
+  const trackRef = cpMethodRef(HANDLER, "track", "(Ljava/lang/Object;J)V");
+  const adoptRef = cpMethodRef(HANDLER, "adopt", "(Ljava/lang/String;Ljava/lang/Object;)J");
+
+  for (const ctorDesc of item.ctors) {
+    const parsed = parseDescriptor(ctorDesc);
+    for (const withHandle of [true, false]) {
+      const code = [0x2a]; // aload_0
+      let slot = withHandle ? 3 : 1;
+      for (const ad of parsed.args) {
+        pushOpLoad(code, ad, slot);
+        slot += slotSize(ad);
+      }
+      const used = slot - (withHandle ? 3 : 1);
+      code.push(0xb7, ...u16Bytes(cpMethodRef(item.superName, "<init>", ctorDesc)));
+      if (withHandle) {
+        code.push(0x2a, 0x1f, 0xb5, ...u16Bytes(handleField)); // aload_0; lload_1; putfield
+      } else {
+        code.push(0x2a);
+        pushLdcW(code, cpString(stubInternal));
+        code.push(0x2a, 0xb8, ...u16Bytes(adoptRef), 0xb5, ...u16Bytes(handleField));
+      }
+      code.push(0x2a, 0x2a, 0xb4, ...u16Bytes(handleField), 0xb8, ...u16Bytes(trackRef), 0xb1);
+      const desc = withHandle ? `(J${ctorDesc.slice(1)}` : ctorDesc;
+      addCodeMethod(0x0001, "<init>", desc, code, Math.max(4, used + 1), (withHandle ? 3 : 1) + used);
+    }
+  }
+
+  const fastHelperFor = (args, ret) => {
+    if (ret === "V") {
+      if (args.length === 0) return ["callV", "(JLjava/lang/String;Ljava/lang/Object;)V"];
+      if (args.length === 1 && args[0] === "I") return ["callIV", "(JLjava/lang/String;Ljava/lang/Object;I)V"];
+      if (args.length === 2 && args[0] === "I" && args[1] === "I") return ["callIIV", "(JLjava/lang/String;Ljava/lang/Object;II)V"];
+      if (args.length === 4 && args.every((a) => a === "I")) return ["callIIIIV", "(JLjava/lang/String;Ljava/lang/Object;IIII)V"];
+      if (args.length === 5 && args[0] === "Z" && args.slice(1).every((a) => a === "I")) {
+        return ["callZIIIIV", "(JLjava/lang/String;Ljava/lang/Object;ZIIII)V"];
+      }
+      if (args.length === 1 && (args[0].startsWith("L") || args[0].startsWith("["))) {
+        return ["callLV", "(JLjava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V"];
+      }
+    } else if (ret === "Z") {
+      if (args.length === 1 && (args[0].startsWith("L") || args[0].startsWith("["))) {
+        return ["callLZ", "(JLjava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)Z"];
+      }
+    }
+    return null;
+  };
+  const boxMap = {
+    Z: ["java/lang/Boolean", "(Z)Ljava/lang/Boolean;"],
+    B: ["java/lang/Byte", "(B)Ljava/lang/Byte;"],
+    C: ["java/lang/Character", "(C)Ljava/lang/Character;"],
+    S: ["java/lang/Short", "(S)Ljava/lang/Short;"],
+    I: ["java/lang/Integer", "(I)Ljava/lang/Integer;"],
+    J: ["java/lang/Long", "(J)Ljava/lang/Long;"],
+    F: ["java/lang/Float", "(F)Ljava/lang/Float;"],
+    D: ["java/lang/Double", "(D)Ljava/lang/Double;"],
+  };
+  const unboxMap = {
+    Z: ["toBool", "(Ljava/lang/Object;)Z", 0xac],
+    B: ["toByte", "(Ljava/lang/Object;)B", 0xac],
+    C: ["toChar", "(Ljava/lang/Object;)C", 0xac],
+    S: ["toShort", "(Ljava/lang/Object;)S", 0xac],
+    I: ["toInt", "(Ljava/lang/Object;)I", 0xac],
+    J: ["toLong", "(Ljava/lang/Object;)J", 0xad],
+    F: ["toFloat", "(Ljava/lang/Object;)F", 0xae],
+    D: ["toDouble", "(Ljava/lang/Object;)D", 0xaf],
+  };
+
+  for (const m of item.methods) {
+    const parsed = parseDescriptor(m.descriptor);
+    const code = [];
+    let used = 0;
+    for (const ad of parsed.args) used += slotSize(ad);
+    if (m.callSuper) {
+      code.push(0x2a);
+      let s = 1;
+      for (const ad of parsed.args) {
+        pushOpLoad(code, ad, s);
+        s += slotSize(ad);
+      }
+      code.push(0xb7, ...u16Bytes(cpMethodRef(item.superName, m.name, m.descriptor)));
+    }
+    const fast = fastHelperFor(parsed.args, parsed.ret);
+    if (fast) {
+      code.push(0x2a, 0xb4, ...u16Bytes(handleField));
+      pushLdcW(code, cpString(m.key));
+      code.push(0x2a);
+      let s = 1;
+      for (const ad of parsed.args) {
+        pushOpLoad(code, ad, s);
+        s += slotSize(ad);
+      }
+      code.push(0xb8, ...u16Bytes(cpMethodRef(HANDLER, fast[0], fast[1])));
+      code.push(parsed.ret === "Z" ? 0xac : 0xb1);
+      addCodeMethod(0x0001, m.name, m.descriptor, code, Math.max(8, used + 4), used + 1, m.annotations);
+      continue;
+    }
+    const callRef = cpMethodRef(HANDLER, "call", "(JLjava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;");
+    const objCls = cpClass("java/lang/Object");
+    code.push(0x2a, 0xb4, ...u16Bytes(handleField));
+    pushLdcW(code, cpString(m.key));
+    pushInt(code, parsed.args.length + 1);
+    code.push(0xbd, ...u16Bytes(objCls), 0x59, 0x03, 0x2a, 0x53); // anewarray; dup; iconst_0; aload_0; aastore
+    let s = 1;
+    for (let idx = 0; idx < parsed.args.length; idx++) {
+      const ad = parsed.args[idx];
+      code.push(0x59);
+      pushInt(code, idx + 1);
+      pushOpLoad(code, ad, s);
+      if (boxMap[ad]) {
+        code.push(0xb8, ...u16Bytes(cpMethodRef(boxMap[ad][0], "valueOf", boxMap[ad][1])));
+      }
+      code.push(0x53);
+      s += slotSize(ad);
+    }
+    code.push(0xb8, ...u16Bytes(callRef));
+    if (parsed.ret === "V") {
+      code.push(0x57, 0xb1);
+    } else if (unboxMap[parsed.ret]) {
+      const [uname, udesc, retOp] = unboxMap[parsed.ret];
+      code.push(0xb8, ...u16Bytes(cpMethodRef(HANDLER, uname, udesc)), retOp);
+    } else {
+      const internal = parsed.ret.startsWith("L") && parsed.ret.endsWith(";")
+        ? parsed.ret.slice(1, -1)
+        : parsed.ret;
+      code.push(0xc0, ...u16Bytes(cpClass(internal)), 0xb0);
+    }
+    addCodeMethod(0x0001, m.name, m.descriptor, code, Math.max(8, used + 1), used + 1, m.annotations);
+  }
+
+  const chunks = [
+    Buffer.from([0xca, 0xfe, 0xba, 0xbe, 0x00, 0x00, 0x00, 0x31]), // magic + version 49
+    Buffer.from(u16Bytes(cpEntries.length + 1)),
+    ...cpEntries,
+    Buffer.from([
+      ...u16Bytes(0x0021), // ACC_PUBLIC | ACC_SUPER
+      ...u16Bytes(thisCls),
+      ...u16Bytes(superCls),
+      ...u16Bytes(ifaceIdxs.length),
+      ...ifaceIdxs.flatMap((i) => u16Bytes(i)),
+      ...u16Bytes(fields.length),
+      ...fields.flatMap((f) => [...u16Bytes(f.flags), ...u16Bytes(f.name), ...u16Bytes(f.desc), 0, 0]),
+      ...u16Bytes(methods.length),
+    ]),
+  ];
+  for (const m of methods) {
+    chunks.push(Buffer.from([...u16Bytes(m.flags), ...u16Bytes(m.name), ...u16Bytes(m.desc), ...u16Bytes(m.attrs.length)]));
+    chunks.push(...m.attrs);
+  }
+  chunks.push(Buffer.from([0, 0])); // class attributes_count
+  return Buffer.concat(chunks);
+}
+
 function main() {
   const opts = parseArgs(process.argv.slice(2));
   const files = collectMbtFiles(opts.inputs);
@@ -879,6 +1153,11 @@ function main() {
       const stubText = formatStubText(stubInternal, item);
       const stubPath = path.join(opts.stubDir, `${pkgBase}__${item.name}.stub`);
       writeOrCheck(stubPath, stubText, opts);
+      if (opts.emitClasses) {
+        const classPath = path.join(opts.emitClasses, `${stubInternal}.class`);
+        const classBuf = emitStubClassBytes(stubInternal, item, opts.libName);
+        writeBinaryOrCheck(classPath, classBuf, opts);
+      }
     }
 
     const stem = path.basename(file, ".mbt");

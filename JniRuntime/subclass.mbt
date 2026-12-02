@@ -80,7 +80,7 @@ pub fn pin_override_fast(
       }
     } catch {
       caught => {
-        jni_note_raise(caught.to_string())
+        note_callback_error(caught)
         jni_nullable_null()
       }
     }
@@ -107,7 +107,7 @@ pub fn pin_override_fast(
     }
     dispatch_fast(host, name, obj0, a0, a1, a2, a3, a4) catch {
       caught => {
-        jni_note_raise(caught.to_string())
+        note_callback_error(caught)
         0
       }
     }

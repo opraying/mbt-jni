@@ -60,10 +60,10 @@ pub fn JBooleanArray::is_empty(self : JBooleanArray) -> Bool {
 /// Element `index`. Aborts when `index` is out of bounds.
 #alias("_[_]")
 pub fn JBooleanArray::get(self : JBooleanArray, index : Int32) -> Bool {
-  check_index(index, self.length())
-  let one = Bytes::make(1, b'\x00')
-  boolean_array_get(self.0, index, one)
-  one[0] != b'\x00'
+  if index < 0 {
+    check_index(index, self.length())
+  }
+  jni_prim_array_get_one_bool(self.0, index) != 0
 }
 
 ///|
@@ -74,9 +74,92 @@ pub fn JBooleanArray::set(
   index : Int32,
   value : Bool,
 ) -> Unit {
-  check_index(index, self.length())
-  let one = Bytes::make(1, if value { b'\x01' } else { b'\x00' })
-  boolean_array_set(self.0, index, one)
+  if index < 0 {
+    check_index(index, self.length())
+  }
+  jni_prim_array_set_one_bool(self.0, index, if value { 1 } else { 0 })
+}
+
+///|
+/// Copies up to `len` booleans (default remaining in `dst` from `dst_offset`)
+/// starting at `src_offset` into `dst[dst_offset..]`. Returns the number of
+/// elements copied, clamping to both array bounds.
+pub fn JBooleanArray::read_into(
+  self : JBooleanArray,
+  src_offset : Int32,
+  dst : FixedArray[Bool],
+  dst_offset~ : Int32 = 0,
+  len? : Int32,
+) -> Int32 {
+  if src_offset < 0 || dst_offset < 0 || dst_offset >= dst.length() {
+    return 0
+  }
+  let dst_avail = dst.length() - dst_offset
+  let requested = match len {
+    Some(v) => v
+    None => dst_avail
+  }
+  if requested <= 0 {
+    return 0
+  }
+  let max_n = if requested < dst_avail { requested } else { dst_avail }
+  let arr_len = self.length()
+  if src_offset >= arr_len {
+    return 0
+  }
+  let arr_avail = arr_len - src_offset
+  let n = if max_n < arr_avail { max_n } else { arr_avail }
+  if n <= 0 {
+    return 0
+  }
+  let raw = Bytes::make(n, b'\x00')
+  let copied = jni_array_region_slice_bytes(self.0, 0, src_offset, raw, 0, n, 0)
+  for i in 0..<copied {
+    dst[dst_offset + i] = raw[i] != b'\x00'
+  }
+  copied
+}
+
+///|
+/// Copies up to `len` booleans (default remaining in `src` from `src_offset`)
+/// from `src[src_offset..]` into `self` starting at `dst_offset`. Returns the
+/// number of elements written, clamping to both array bounds.
+pub fn JBooleanArray::write_from(
+  self : JBooleanArray,
+  dst_offset : Int32,
+  src : FixedArray[Bool],
+  src_offset~ : Int32 = 0,
+  len? : Int32,
+) -> Int32 {
+  if dst_offset < 0 || src_offset < 0 || src_offset >= src.length() {
+    return 0
+  }
+  let src_avail = src.length() - src_offset
+  let requested = match len {
+    Some(v) => v
+    None => src_avail
+  }
+  if requested <= 0 {
+    return 0
+  }
+  let max_n = if requested < src_avail { requested } else { src_avail }
+  let arr_len = self.length()
+  if dst_offset >= arr_len {
+    return 0
+  }
+  let arr_avail = arr_len - dst_offset
+  let n = if max_n < arr_avail { max_n } else { arr_avail }
+  if n <= 0 {
+    return 0
+  }
+  let raw = Bytes::makei(n, i => {
+    if src[src_offset + i] {
+      b'\x01'
+    } else {
+      b'\x00'
+    }
+  })
+  jni_array_region_slice_bytes(self.0, 0, dst_offset, raw, 0, n, 1)
 }
 
 ///|
@@ -214,7 +297,9 @@ pub fn JByteArray::is_empty(self : JByteArray) -> Bool {
 /// Element `index`. Aborts when `index` is out of bounds.
 #alias("_[_]")
 pub fn JByteArray::get(self : JByteArray, index : Int32) -> Byte {
-  check_index(index, self.length())
+  if index < 0 {
+    check_index(index, self.length())
+  }
   jni_byte_array_get_one(self.0, index).to_byte()
 }
 
@@ -222,8 +307,118 @@ pub fn JByteArray::get(self : JByteArray, index : Int32) -> Byte {
 /// Store `value` at `index`. Aborts when `index` is out of bounds.
 #alias("_[_]=_")
 pub fn JByteArray::set(self : JByteArray, index : Int32, value : Byte) -> Unit {
-  check_index(index, self.length())
+  if index < 0 {
+    check_index(index, self.length())
+  }
   jni_byte_array_set_one(self.0, index, value.to_int())
+}
+
+///|
+/// Copies up to `len` bytes (default remaining in `dst` from `dst_offset`)
+/// starting at `src_offset` directly into `dst[dst_offset..]` without intermediate
+/// allocation. Returns the number of bytes copied, clamping to both array bounds.
+pub fn JByteArray::read_into_bytes(
+  self : JByteArray,
+  src_offset : Int32,
+  dst : FixedArray[Byte],
+  dst_offset~ : Int32 = 0,
+  len? : Int32,
+) -> Int32 {
+  if src_offset < 0 || dst_offset < 0 || dst_offset >= dst.length() {
+    return 0
+  }
+  let dst_avail = dst.length() - dst_offset
+  let requested = match len {
+    Some(v) => v
+    None => dst_avail
+  }
+  if requested <= 0 {
+    return 0
+  }
+  let max_n = if requested < dst_avail { requested } else { dst_avail }
+  jni_array_region_slice_u8(self.0, 1, src_offset, dst, dst_offset, max_n, 0)
+}
+
+///|
+/// Copies bytes from `src` directly into `self` starting at `dst_offset` without
+/// intermediate allocation. Returns the number of bytes written, clamping to `self`'s bounds.
+pub fn JByteArray::write_from_view(
+  self : JByteArray,
+  dst_offset : Int32,
+  src : BytesView,
+) -> Int32 {
+  if dst_offset < 0 || src.length() <= 0 {
+    return 0
+  }
+  jni_array_region_slice_bytes(
+    self.0,
+    1,
+    dst_offset,
+    src.data(),
+    src.start_offset(),
+    src.length(),
+    1,
+  )
+}
+
+///|
+/// Zero-copy critical blit from `self[src_offset .. src_offset + len)` into
+/// `dst[dst_offset .. dst_offset + len)` using `GetPrimitiveArrayCritical` + `memcpy`.
+/// Returns `false` if any offset or length is out of bounds or on host.
+pub fn JByteArray::blit_to_direct_buffer(
+  self : JByteArray,
+  src_offset : Int32,
+  dst : DirectBuffer,
+  dst_offset : Int32,
+  len : Int32,
+) -> Bool {
+  if src_offset < 0 ||
+    dst_offset < 0 ||
+    len < 0 ||
+    dst_offset > dst.cap ||
+    len > dst.cap - dst_offset {
+    return false
+  }
+  jni_prim_array_blit_direct_buffer(
+    self.0,
+    1,
+    src_offset,
+    dst.obj,
+    dst_offset,
+    len,
+    1,
+  ) !=
+  0
+}
+
+///|
+/// Zero-copy critical blit from `src[src_offset .. src_offset + len)` into
+/// `self[dst_offset .. dst_offset + len)` using `GetPrimitiveArrayCritical` + `memcpy`.
+/// Returns `false` if any offset or length is out of bounds or on host.
+pub fn JByteArray::blit_from_direct_buffer(
+  self : JByteArray,
+  dst_offset : Int32,
+  src : DirectBuffer,
+  src_offset : Int32,
+  len : Int32,
+) -> Bool {
+  if dst_offset < 0 ||
+    src_offset < 0 ||
+    len < 0 ||
+    src_offset > src.cap ||
+    len > src.cap - src_offset {
+    return false
+  }
+  jni_prim_array_blit_direct_buffer(
+    self.0,
+    1,
+    dst_offset,
+    src.obj,
+    src_offset,
+    len,
+    0,
+  ) !=
+  0
 }
 
 ///|
@@ -411,10 +606,10 @@ pub fn JCharArray::is_empty(self : JCharArray) -> Bool {
 /// Element `index`. Aborts when `index` is out of bounds.
 #alias("_[_]")
 pub fn JCharArray::get(self : JCharArray, index : Int32) -> UInt16 {
-  check_index(index, self.length())
-  let one : FixedArray[UInt16] = FixedArray::make(1, 0)
-  char_array_get(self.0, index, one)
-  one[0]
+  if index < 0 {
+    check_index(index, self.length())
+  }
+  jni_prim_array_get_one_char(self.0, index).to_uint16()
 }
 
 ///|
@@ -425,8 +620,60 @@ pub fn JCharArray::set(
   index : Int32,
   value : UInt16,
 ) -> Unit {
-  check_index(index, self.length())
-  char_array_set(self.0, index, FixedArray::make(1, value))
+  if index < 0 {
+    check_index(index, self.length())
+  }
+  jni_prim_array_set_one_char(self.0, index, value.to_int())
+}
+
+///|
+/// Copies up to `len` UTF-16 code units (default remaining in `dst` from `dst_offset`)
+/// starting at `src_offset` into `dst[dst_offset..]`. Returns the number of elements copied.
+pub fn JCharArray::read_into(
+  self : JCharArray,
+  src_offset : Int32,
+  dst : FixedArray[UInt16],
+  dst_offset~ : Int32 = 0,
+  len? : Int32,
+) -> Int32 {
+  if src_offset < 0 || dst_offset < 0 || dst_offset >= dst.length() {
+    return 0
+  }
+  let dst_avail = dst.length() - dst_offset
+  let requested = match len {
+    Some(v) => v
+    None => dst_avail
+  }
+  if requested <= 0 {
+    return 0
+  }
+  let max_n = if requested < dst_avail { requested } else { dst_avail }
+  jni_array_region_slice_u16(self.0, 2, src_offset, dst, dst_offset, max_n, 0)
+}
+
+///|
+/// Copies up to `len` UTF-16 code units (default remaining in `src` from `src_offset`)
+/// from `src[src_offset..]` into `self` starting at `dst_offset`. Returns the number written.
+pub fn JCharArray::write_from(
+  self : JCharArray,
+  dst_offset : Int32,
+  src : FixedArray[UInt16],
+  src_offset~ : Int32 = 0,
+  len? : Int32,
+) -> Int32 {
+  if dst_offset < 0 || src_offset < 0 || src_offset >= src.length() {
+    return 0
+  }
+  let src_avail = src.length() - src_offset
+  let requested = match len {
+    Some(v) => v
+    None => src_avail
+  }
+  if requested <= 0 {
+    return 0
+  }
+  let max_n = if requested < src_avail { requested } else { src_avail }
+  jni_array_region_slice_u16(self.0, 2, dst_offset, src, src_offset, max_n, 1)
 }
 
 ///|
@@ -542,10 +789,10 @@ pub fn JShortArray::is_empty(self : JShortArray) -> Bool {
 /// Element `index`. Aborts when `index` is out of bounds.
 #alias("_[_]")
 pub fn JShortArray::get(self : JShortArray, index : Int32) -> Int16 {
-  check_index(index, self.length())
-  let one : FixedArray[Int16] = FixedArray::make(1, 0)
-  short_array_get(self.0, index, one)
-  one[0]
+  if index < 0 {
+    check_index(index, self.length())
+  }
+  Int16::from_int(jni_prim_array_get_one_short(self.0, index))
 }
 
 ///|
@@ -556,8 +803,60 @@ pub fn JShortArray::set(
   index : Int32,
   value : Int16,
 ) -> Unit {
-  check_index(index, self.length())
-  short_array_set(self.0, index, FixedArray::make(1, value))
+  if index < 0 {
+    check_index(index, self.length())
+  }
+  jni_prim_array_set_one_short(self.0, index, value.to_int())
+}
+
+///|
+/// Copies up to `len` shorts (default remaining in `dst` from `dst_offset`)
+/// starting at `src_offset` into `dst[dst_offset..]`. Returns the number of elements copied.
+pub fn JShortArray::read_into(
+  self : JShortArray,
+  src_offset : Int32,
+  dst : FixedArray[Int16],
+  dst_offset~ : Int32 = 0,
+  len? : Int32,
+) -> Int32 {
+  if src_offset < 0 || dst_offset < 0 || dst_offset >= dst.length() {
+    return 0
+  }
+  let dst_avail = dst.length() - dst_offset
+  let requested = match len {
+    Some(v) => v
+    None => dst_avail
+  }
+  if requested <= 0 {
+    return 0
+  }
+  let max_n = if requested < dst_avail { requested } else { dst_avail }
+  jni_array_region_slice_i16(self.0, 3, src_offset, dst, dst_offset, max_n, 0)
+}
+
+///|
+/// Copies up to `len` shorts (default remaining in `src` from `src_offset`)
+/// from `src[src_offset..]` into `self` starting at `dst_offset`. Returns the number written.
+pub fn JShortArray::write_from(
+  self : JShortArray,
+  dst_offset : Int32,
+  src : FixedArray[Int16],
+  src_offset~ : Int32 = 0,
+  len? : Int32,
+) -> Int32 {
+  if dst_offset < 0 || src_offset < 0 || src_offset >= src.length() {
+    return 0
+  }
+  let src_avail = src.length() - src_offset
+  let requested = match len {
+    Some(v) => v
+    None => src_avail
+  }
+  if requested <= 0 {
+    return 0
+  }
+  let max_n = if requested < src_avail { requested } else { src_avail }
+  jni_array_region_slice_i16(self.0, 3, dst_offset, src, src_offset, max_n, 1)
 }
 
 ///|
@@ -673,18 +972,70 @@ pub fn JIntArray::is_empty(self : JIntArray) -> Bool {
 /// Element `index`. Aborts when `index` is out of bounds.
 #alias("_[_]")
 pub fn JIntArray::get(self : JIntArray, index : Int32) -> Int32 {
-  check_index(index, self.length())
-  let one : FixedArray[Int32] = FixedArray::make(1, 0)
-  int_array_get(self.0, index, one)
-  one[0]
+  if index < 0 {
+    check_index(index, self.length())
+  }
+  jni_prim_array_get_one_int(self.0, index)
 }
 
 ///|
 /// Store `value` at `index`. Aborts when `index` is out of bounds.
 #alias("_[_]=_")
 pub fn JIntArray::set(self : JIntArray, index : Int32, value : Int32) -> Unit {
-  check_index(index, self.length())
-  int_array_set(self.0, index, FixedArray::make(1, value))
+  if index < 0 {
+    check_index(index, self.length())
+  }
+  jni_prim_array_set_one_int(self.0, index, value)
+}
+
+///|
+/// Copies up to `len` ints (default remaining in `dst` from `dst_offset`)
+/// starting at `src_offset` into `dst[dst_offset..]`. Returns the number of elements copied.
+pub fn JIntArray::read_into(
+  self : JIntArray,
+  src_offset : Int32,
+  dst : FixedArray[Int32],
+  dst_offset~ : Int32 = 0,
+  len? : Int32,
+) -> Int32 {
+  if src_offset < 0 || dst_offset < 0 || dst_offset >= dst.length() {
+    return 0
+  }
+  let dst_avail = dst.length() - dst_offset
+  let requested = match len {
+    Some(v) => v
+    None => dst_avail
+  }
+  if requested <= 0 {
+    return 0
+  }
+  let max_n = if requested < dst_avail { requested } else { dst_avail }
+  jni_array_region_slice_i32(self.0, 4, src_offset, dst, dst_offset, max_n, 0)
+}
+
+///|
+/// Copies up to `len` ints (default remaining in `src` from `src_offset`)
+/// from `src[src_offset..]` into `self` starting at `dst_offset`. Returns the number written.
+pub fn JIntArray::write_from(
+  self : JIntArray,
+  dst_offset : Int32,
+  src : FixedArray[Int32],
+  src_offset~ : Int32 = 0,
+  len? : Int32,
+) -> Int32 {
+  if dst_offset < 0 || src_offset < 0 || src_offset >= src.length() {
+    return 0
+  }
+  let src_avail = src.length() - src_offset
+  let requested = match len {
+    Some(v) => v
+    None => src_avail
+  }
+  if requested <= 0 {
+    return 0
+  }
+  let max_n = if requested < src_avail { requested } else { src_avail }
+  jni_array_region_slice_i32(self.0, 4, dst_offset, src, src_offset, max_n, 1)
 }
 
 ///|
@@ -813,18 +1164,70 @@ pub fn JLongArray::is_empty(self : JLongArray) -> Bool {
 /// Element `index`. Aborts when `index` is out of bounds.
 #alias("_[_]")
 pub fn JLongArray::get(self : JLongArray, index : Int32) -> Int64 {
-  check_index(index, self.length())
-  let one : FixedArray[Int64] = FixedArray::make(1, 0)
-  long_array_get(self.0, index, one)
-  one[0]
+  if index < 0 {
+    check_index(index, self.length())
+  }
+  jni_prim_array_get_one_long(self.0, index)
 }
 
 ///|
 /// Store `value` at `index`. Aborts when `index` is out of bounds.
 #alias("_[_]=_")
 pub fn JLongArray::set(self : JLongArray, index : Int32, value : Int64) -> Unit {
-  check_index(index, self.length())
-  long_array_set(self.0, index, FixedArray::make(1, value))
+  if index < 0 {
+    check_index(index, self.length())
+  }
+  jni_prim_array_set_one_long(self.0, index, value)
+}
+
+///|
+/// Copies up to `len` longs (default remaining in `dst` from `dst_offset`)
+/// starting at `src_offset` into `dst[dst_offset..]`. Returns the number of elements copied.
+pub fn JLongArray::read_into(
+  self : JLongArray,
+  src_offset : Int32,
+  dst : FixedArray[Int64],
+  dst_offset~ : Int32 = 0,
+  len? : Int32,
+) -> Int32 {
+  if src_offset < 0 || dst_offset < 0 || dst_offset >= dst.length() {
+    return 0
+  }
+  let dst_avail = dst.length() - dst_offset
+  let requested = match len {
+    Some(v) => v
+    None => dst_avail
+  }
+  if requested <= 0 {
+    return 0
+  }
+  let max_n = if requested < dst_avail { requested } else { dst_avail }
+  jni_array_region_slice_i64(self.0, 5, src_offset, dst, dst_offset, max_n, 0)
+}
+
+///|
+/// Copies up to `len` longs (default remaining in `src` from `src_offset`)
+/// from `src[src_offset..]` into `self` starting at `dst_offset`. Returns the number written.
+pub fn JLongArray::write_from(
+  self : JLongArray,
+  dst_offset : Int32,
+  src : FixedArray[Int64],
+  src_offset~ : Int32 = 0,
+  len? : Int32,
+) -> Int32 {
+  if dst_offset < 0 || src_offset < 0 || src_offset >= src.length() {
+    return 0
+  }
+  let src_avail = src.length() - src_offset
+  let requested = match len {
+    Some(v) => v
+    None => src_avail
+  }
+  if requested <= 0 {
+    return 0
+  }
+  let max_n = if requested < src_avail { requested } else { src_avail }
+  jni_array_region_slice_i64(self.0, 5, dst_offset, src, src_offset, max_n, 1)
 }
 
 ///|
@@ -953,10 +1356,10 @@ pub fn JFloatArray::is_empty(self : JFloatArray) -> Bool {
 /// Element `index`. Aborts when `index` is out of bounds.
 #alias("_[_]")
 pub fn JFloatArray::get(self : JFloatArray, index : Int32) -> Float {
-  check_index(index, self.length())
-  let one : FixedArray[Float] = FixedArray::make(1, 0)
-  float_array_get(self.0, index, one)
-  one[0]
+  if index < 0 {
+    check_index(index, self.length())
+  }
+  jni_prim_array_get_one_float(self.0, index)
 }
 
 ///|
@@ -967,8 +1370,128 @@ pub fn JFloatArray::set(
   index : Int32,
   value : Float,
 ) -> Unit {
-  check_index(index, self.length())
-  float_array_set(self.0, index, FixedArray::make(1, value))
+  if index < 0 {
+    check_index(index, self.length())
+  }
+  jni_prim_array_set_one_float(self.0, index, value)
+}
+
+///|
+/// Copies up to `len` floats (default remaining in `dst` from `dst_offset`)
+/// starting at `src_offset` into `dst[dst_offset..]`. Returns the number of elements copied.
+pub fn JFloatArray::read_into(
+  self : JFloatArray,
+  src_offset : Int32,
+  dst : FixedArray[Float],
+  dst_offset~ : Int32 = 0,
+  len? : Int32,
+) -> Int32 {
+  if src_offset < 0 || dst_offset < 0 || dst_offset >= dst.length() {
+    return 0
+  }
+  let dst_avail = dst.length() - dst_offset
+  let requested = match len {
+    Some(v) => v
+    None => dst_avail
+  }
+  if requested <= 0 {
+    return 0
+  }
+  let max_n = if requested < dst_avail { requested } else { dst_avail }
+  jni_array_region_slice_f32(self.0, 6, src_offset, dst, dst_offset, max_n, 0)
+}
+
+///|
+/// Copies up to `len` floats (default remaining in `src` from `src_offset`)
+/// from `src[src_offset..]` into `self` starting at `dst_offset`. Returns the number written.
+pub fn JFloatArray::write_from(
+  self : JFloatArray,
+  dst_offset : Int32,
+  src : FixedArray[Float],
+  src_offset~ : Int32 = 0,
+  len? : Int32,
+) -> Int32 {
+  if dst_offset < 0 || src_offset < 0 || src_offset >= src.length() {
+    return 0
+  }
+  let src_avail = src.length() - src_offset
+  let requested = match len {
+    Some(v) => v
+    None => src_avail
+  }
+  if requested <= 0 {
+    return 0
+  }
+  let max_n = if requested < src_avail { requested } else { src_avail }
+  jni_array_region_slice_f32(self.0, 6, dst_offset, src, src_offset, max_n, 1)
+}
+
+///|
+/// Zero-copy critical blit of `elem_count` floats from `self[src_offset..]`
+/// into `dst` starting at `dst_byte_offset` (`elem_count * 4` bytes) using
+/// `GetPrimitiveArrayCritical` + `memcpy`.
+/// Returns `false` if any offset or count is out of bounds or on host.
+pub fn JFloatArray::blit_to_direct_buffer(
+  self : JFloatArray,
+  src_offset : Int32,
+  dst : DirectBuffer,
+  dst_byte_offset : Int32,
+  elem_count : Int32,
+) -> Bool {
+  if src_offset < 0 ||
+    dst_byte_offset < 0 ||
+    elem_count < 0 ||
+    dst_byte_offset > dst.cap {
+    return false
+  }
+  let byte_len = elem_count.to_int64() * 4L
+  if byte_len > (dst.cap - dst_byte_offset).to_int64() {
+    return false
+  }
+  jni_prim_array_blit_direct_buffer(
+    self.0,
+    6,
+    src_offset,
+    dst.obj,
+    dst_byte_offset,
+    elem_count,
+    1,
+  ) !=
+  0
+}
+
+///|
+/// Zero-copy critical blit of `elem_count` floats from `src` starting at
+/// `src_byte_offset` (`elem_count * 4` bytes) into `self[dst_offset..]` using
+/// `GetPrimitiveArrayCritical` + `memcpy`.
+/// Returns `false` if any offset or count is out of bounds or on host.
+pub fn JFloatArray::blit_from_direct_buffer(
+  self : JFloatArray,
+  dst_offset : Int32,
+  src : DirectBuffer,
+  src_byte_offset : Int32,
+  elem_count : Int32,
+) -> Bool {
+  if dst_offset < 0 ||
+    src_byte_offset < 0 ||
+    elem_count < 0 ||
+    src_byte_offset > src.cap {
+    return false
+  }
+  let byte_len = elem_count.to_int64() * 4L
+  if byte_len > (src.cap - src_byte_offset).to_int64() {
+    return false
+  }
+  jni_prim_array_blit_direct_buffer(
+    self.0,
+    6,
+    dst_offset,
+    src.obj,
+    src_byte_offset,
+    elem_count,
+    0,
+  ) !=
+  0
 }
 
 ///|
@@ -1097,10 +1620,10 @@ pub fn JDoubleArray::is_empty(self : JDoubleArray) -> Bool {
 /// Element `index`. Aborts when `index` is out of bounds.
 #alias("_[_]")
 pub fn JDoubleArray::get(self : JDoubleArray, index : Int32) -> Double {
-  check_index(index, self.length())
-  let one : FixedArray[Double] = FixedArray::make(1, 0)
-  double_array_get(self.0, index, one)
-  one[0]
+  if index < 0 {
+    check_index(index, self.length())
+  }
+  jni_prim_array_get_one_double(self.0, index)
 }
 
 ///|
@@ -1111,8 +1634,60 @@ pub fn JDoubleArray::set(
   index : Int32,
   value : Double,
 ) -> Unit {
-  check_index(index, self.length())
-  double_array_set(self.0, index, FixedArray::make(1, value))
+  if index < 0 {
+    check_index(index, self.length())
+  }
+  jni_prim_array_set_one_double(self.0, index, value)
+}
+
+///|
+/// Copies up to `len` doubles (default remaining in `dst` from `dst_offset`)
+/// starting at `src_offset` into `dst[dst_offset..]`. Returns the number of elements copied.
+pub fn JDoubleArray::read_into(
+  self : JDoubleArray,
+  src_offset : Int32,
+  dst : FixedArray[Double],
+  dst_offset~ : Int32 = 0,
+  len? : Int32,
+) -> Int32 {
+  if src_offset < 0 || dst_offset < 0 || dst_offset >= dst.length() {
+    return 0
+  }
+  let dst_avail = dst.length() - dst_offset
+  let requested = match len {
+    Some(v) => v
+    None => dst_avail
+  }
+  if requested <= 0 {
+    return 0
+  }
+  let max_n = if requested < dst_avail { requested } else { dst_avail }
+  jni_array_region_slice_f64(self.0, 7, src_offset, dst, dst_offset, max_n, 0)
+}
+
+///|
+/// Copies up to `len` doubles (default remaining in `src` from `src_offset`)
+/// from `src[src_offset..]` into `self` starting at `dst_offset`. Returns the number written.
+pub fn JDoubleArray::write_from(
+  self : JDoubleArray,
+  dst_offset : Int32,
+  src : FixedArray[Double],
+  src_offset~ : Int32 = 0,
+  len? : Int32,
+) -> Int32 {
+  if dst_offset < 0 || src_offset < 0 || src_offset >= src.length() {
+    return 0
+  }
+  let src_avail = src.length() - src_offset
+  let requested = match len {
+    Some(v) => v
+    None => src_avail
+  }
+  if requested <= 0 {
+    return 0
+  }
+  let max_n = if requested < src_avail { requested } else { src_avail }
+  jni_array_region_slice_f64(self.0, 7, dst_offset, src, src_offset, max_n, 1)
 }
 
 ///|
