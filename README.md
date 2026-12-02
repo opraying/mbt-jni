@@ -38,6 +38,17 @@ fn row_view(
 
 `JniRuntime` is the runtime: the environment, local frames, and errors. Generated packages are the SDK classes. Typed helpers accept MoonBit strings and raise `JniError` instead of returning a bare status code.
 
+## Hand-written sources
+
+Most top-level Android/Java/AndroidX directories are generated bindings linked from the [`generated/`](generated/) submodule (`opraying/mbt-generated`, branch `jni`). Focus edits on the hand-written core and generator:
+
+- [JniEncode/](JniEncode/) — JVM type and method descriptor encoding.
+- [JniRuntime/](JniRuntime/) — JNI environment, local/global reference frames, exceptions, and native audio/OS helpers.
+- [JniTools/](JniTools/), [JniGen/](JniGen/), and [JniHostGen/](JniHostGen/) — bytecode/SDK parser and MoonBit binding generator (`JniTools/TRANSLATOR.md`).
+- [JniUi/](JniUi/) and [JniHarness/](JniHarness/) — declarative view mount helpers and device-test harness.
+- Primary typed overlays (non-`*.generated.mbt` files): [AndroidView/](AndroidView/), [AndroidGraphics/](AndroidGraphics/), [JavaNet/](JavaNet/).
+- [scripts/](scripts/) — build/APK/CI entry points ([`jni-build.sh`](scripts/jni-build.sh), [`env.sh`](scripts/env.sh), [`prebuild.mjs`](scripts/prebuild.mjs)).
+
 ## License
 
 Apache-2.0. Copyright the opraying contributors.
