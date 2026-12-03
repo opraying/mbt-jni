@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidServiceWallpaper"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct WallpaperService(@JniRuntime.JObject)
+pub fn WallpaperService::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WallpaperService::as_wallpaper_service(Self) -> Self
+pub fn WallpaperService::equal(Self, Self) -> Bool
+pub fn WallpaperService::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WallpaperService::hash(Self) -> Int32
+pub fn WallpaperService::hash_combine(Self, Hasher) -> Unit
+pub fn WallpaperService::not_equal(Self, Self) -> Bool
+pub fn WallpaperService::output(Self, &Logger) -> Unit
+pub fn WallpaperService::static_class_name() -> Bytes?
+pub fn WallpaperService::tap(Self, (Self) -> Unit) -> Self
+pub fn WallpaperService::to_repr(Self) -> @debug.Repr
+pub fn WallpaperService::to_string(Self) -> String
+pub impl Eq for WallpaperService
+pub impl Hash for WallpaperService
+pub impl Show for WallpaperService
+pub impl @debug.Debug for WallpaperService
+pub impl IsWallpaperService for WallpaperService
+pub impl @JniRuntime.JavaObject for WallpaperService
+
+pub struct WallpaperService_Engine(@JniRuntime.JObject)
+pub fn WallpaperService_Engine::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WallpaperService_Engine::as_wallpaper_service_engine(Self) -> Self
+pub fn WallpaperService_Engine::equal(Self, Self) -> Bool
+pub fn WallpaperService_Engine::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WallpaperService_Engine::hash(Self) -> Int32
+pub fn WallpaperService_Engine::hash_combine(Self, Hasher) -> Unit
+pub fn WallpaperService_Engine::not_equal(Self, Self) -> Bool
+pub fn WallpaperService_Engine::output(Self, &Logger) -> Unit
+pub fn WallpaperService_Engine::static_class_name() -> Bytes?
+pub fn WallpaperService_Engine::tap(Self, (Self) -> Unit) -> Self
+pub fn WallpaperService_Engine::to_repr(Self) -> @debug.Repr
+pub fn WallpaperService_Engine::to_string(Self) -> String
+pub impl Eq for WallpaperService_Engine
+pub impl Hash for WallpaperService_Engine
+pub impl Show for WallpaperService_Engine
+pub impl @debug.Debug for WallpaperService_Engine
+pub impl IsWallpaperService_Engine for WallpaperService_Engine
+pub impl @JniRuntime.JavaObject for WallpaperService_Engine
+
+// Type aliases
+
+// Traits
+pub(open) trait IsWallpaperService {
+  fn as_wallpaper_service(Self) -> WallpaperService
+}
+
+pub(open) trait IsWallpaperService_Engine {
+  fn as_wallpaper_service_engine(Self) -> WallpaperService_Engine
+}

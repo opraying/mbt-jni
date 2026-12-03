@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/LayoutElementProto_BoxOrBuilder.generated.mbt

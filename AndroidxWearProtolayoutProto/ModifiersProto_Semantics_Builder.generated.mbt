@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/ModifiersProto_Semantics_Builder.generated.mbt

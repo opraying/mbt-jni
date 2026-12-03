@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceStyle/UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxWearWidget/CurvedTextView.generated.mbt

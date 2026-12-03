@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceComplicationsData/DefaultComplicationDataSourcePolicyWireFormatParcelizer.generated.mbt

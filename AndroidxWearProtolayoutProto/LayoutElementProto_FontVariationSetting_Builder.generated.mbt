@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/LayoutElementProto_FontVariationSetting_Builder.generated.mbt

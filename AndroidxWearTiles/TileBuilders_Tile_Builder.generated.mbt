@@ -1,0 +1,1 @@
+../generated/AndroidxWearTiles/TileBuilders_Tile_Builder.generated.mbt

@@ -3505,6 +3505,8 @@ pub fn audio_input_supported() -> Bool
 
 pub fn audio_output_supported() -> Bool
 
+pub fn native_mediacodec_supported() -> Bool
+
 // Errors
 
 // Types and methods
@@ -7160,6 +7162,24 @@ pub impl @debug.Debug for MediaCodecList
 pub impl IsMediaCodecList for MediaCodecList
 pub impl @JavaLang.IsObject for MediaCodecList
 pub impl @JniRuntime.JavaObject for MediaCodecList
+
+pub struct MediaCodecStream {
+  // private fields
+}
+pub fn MediaCodecStream::close(Self) -> Unit
+pub fn MediaCodecStream::configure_video(Self, String, Int32, Int32, surface_window_ptr? : UInt64, bitrate? : Int32, frame_rate? : Int32, i_frame_interval? : Int32, color_format? : Int32, encoder? : Bool) -> Unit raise @JniRuntime.JniError
+pub fn MediaCodecStream::create_decoder(String) -> Self raise @JniRuntime.JniError
+pub fn MediaCodecStream::create_encoder(String) -> Self raise @JniRuntime.JniError
+pub fn MediaCodecStream::dequeue_input_buffer(Self, Int64) -> Int32 raise @JniRuntime.JniError
+pub fn MediaCodecStream::dequeue_output_buffer(Self, Int64) -> @JniRuntime.CodecOutput raise @JniRuntime.JniError
+pub fn MediaCodecStream::flush(Self) -> Unit raise @JniRuntime.JniError
+pub fn MediaCodecStream::is_closed(Self) -> Bool
+pub fn MediaCodecStream::output_video_format(Self) -> @JniRuntime.VideoFormatInfo raise @JniRuntime.JniError
+pub fn MediaCodecStream::queue_input_buffer(Self, Int32, BytesView, Int64, flags? : Int32) -> Unit raise @JniRuntime.JniError
+pub fn MediaCodecStream::read_output_buffer(Self, Int32, FixedArray[Byte], dst_offset? : Int32, max_len? : Int32) -> Int32 raise @JniRuntime.JniError
+pub fn MediaCodecStream::release_output_buffer(Self, Int32, render? : Bool) -> Unit raise @JniRuntime.JniError
+pub fn MediaCodecStream::start(Self) -> Unit raise @JniRuntime.JniError
+pub fn MediaCodecStream::stop(Self) -> Unit raise @JniRuntime.JniError
 
 pub struct MediaCodec_BufferInfo(@JniRuntime.JObject)
 pub fn MediaCodec_BufferInfo::as_jobject(Self) -> @JniRuntime.JObject

@@ -66,3 +66,17 @@ pub fn[R] with_gil_released(f : () -> R raise?) -> R raise? {
   defer jni_gil_restore(token)
   f()
 }
+
+///|
+extern "C" fn jni_is_realtime_thread() -> Int32 = "jni_is_realtime_thread"
+
+///|
+/// Returns `true` when the current thread runs under a real-time scheduling
+/// policy (`SCHED_FIFO` or `SCHED_RR`, such as an Android AAudio real-time
+/// audio callback thread). Never enter the MoonBit runtime or acquire the GIL
+/// on a real-time thread; set `JNI_ABORT_ON_RT_GIL=1` during testing to abort
+/// loudly if a real-time thread attempts to acquire the GIL. Always returns
+/// `false` on non-Android host targets.
+pub fn is_realtime_thread() -> Bool {
+  jni_is_realtime_thread() != 0
+}

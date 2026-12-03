@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceStyle/WireSizeAndDimensions.generated.mbt

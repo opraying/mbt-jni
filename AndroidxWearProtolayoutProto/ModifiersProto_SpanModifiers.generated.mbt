@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/ModifiersProto_SpanModifiers.generated.mbt

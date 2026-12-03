@@ -1,0 +1,1 @@
+../generated/AndroidxWearWidget/ConfirmationOverlay_OverlayType.generated.mbt

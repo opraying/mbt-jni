@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/LayoutElementBuilders_StrokeCapProp_Builder.generated.mbt

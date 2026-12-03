@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/ModifiersProto_Clickable_Builder.generated.mbt

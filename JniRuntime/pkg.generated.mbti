@@ -55,6 +55,12 @@ pub const F32_OP_SCALE_BIAS : Int32 = 0
 
 pub const F32_OP_SOFT_CLIP_TANH : Int32 = 3
 
+pub const MOTION_AXIS_HSCROLL : Int32 = 10
+
+pub const MOTION_AXIS_SCROLL : Int32 = 26
+
+pub const MOTION_AXIS_VSCROLL : Int32 = 9
+
 pub const REF_TYPE_GLOBAL : Int32 = 2
 
 pub const REF_TYPE_INVALID : Int32 = 0
@@ -363,6 +369,8 @@ pub fn is_instance_of_class(JObject, JObject) -> Bool
 
 pub fn is_main_thread() -> Bool
 
+pub fn is_realtime_thread() -> Bool
+
 pub fn java_enumeration_iter(JObject) -> Iter[JObject?]
 
 pub fn java_iterable_iter(JObject) -> Iter[JObject?]
@@ -381,10 +389,6 @@ pub fn life((JObject) -> Unit, (JObject) -> Unit, (JObject) -> Unit, (JObject) -
 
 pub fn live_globals() -> Int32
 
-pub fn load_dex_bytes(BytesView, parent_loader? : JObject) -> JObject raise JniError
-
-pub fn load_dex_class(JObject, String) -> JObject raise JniError
-
 pub fn long_array_get(JObject, Int32, FixedArray[Int64]) -> Unit
 
 pub fn long_array_set(JObject, Int32, FixedArray[Int64]) -> Unit
@@ -393,9 +397,13 @@ pub fn lookup_member(Bytes, Bytes, Bytes, Bool) -> Member
 
 pub fn looper_watch_fd(Int32, Int32, (Int32, Int32) -> Bool) -> Subscription raise JniError
 
+pub fn mediacodec_supported() -> Bool
+
 pub fn member_available(Bytes, Bytes, Bytes, Bool) -> Bool
 
 pub fn mono_ns() -> Int64
+
+pub fn motion_event_batch(JObject, include_history? : Bool) -> MotionEventBatch raise JniError
 
 pub fn native_window_format(UInt64) -> Int32
 
@@ -718,6 +726,21 @@ pub fn CallBox::complete(Self) -> Unit
 pub fn CallBox::is_ready(Self) -> Bool
 pub fn CallBox::new() -> Self
 pub async fn CallBox::wait(Self) -> Unit
+
+pub(all) enum CodecOutput {
+  Buffer(index~ : Int32, offset~ : Int32, size~ : Int32, presentation_time_us~ : Int64, flags~ : Int32)
+  TryAgainLater
+  FormatChanged
+  BuffersChanged
+}
+pub fn CodecOutput::equal(Self, Self) -> Bool
+pub fn CodecOutput::not_equal(Self, Self) -> Bool
+pub fn CodecOutput::output(Self, &Logger) -> Unit
+pub fn CodecOutput::to_repr(Self) -> @debug.Repr
+pub fn CodecOutput::to_string(Self) -> String
+pub impl Eq for CodecOutput
+pub impl Show for CodecOutput
+pub impl @debug.Debug for CodecOutput
 
 pub struct DirectBuffer {
   obj : JObject
@@ -1309,6 +1332,62 @@ pub fn MemberCell::invoke_void_obj_obj(Self, JObject, JObject, JObject) -> Unit
 pub fn MemberCell::make(Bytes, Bytes, Bytes, Bool) -> Self
 pub fn MemberCell::release_args(Self) -> Unit
 
+pub(all) struct MotionEventBatch {
+  action_masked : Int32
+  action_index : Int32
+  event_time_ms : Int64
+  button_state : Int32
+  meta_state : Int32
+  vscroll : Float
+  hscroll : Float
+  rotary_scroll : Float
+  pointers : Array[MotionPointerSample]
+  history_xy : Array[Float]
+}
+pub fn MotionEventBatch::equal(Self, Self) -> Bool
+pub fn MotionEventBatch::not_equal(Self, Self) -> Bool
+pub fn MotionEventBatch::output(Self, &Logger) -> Unit
+pub fn MotionEventBatch::to_repr(Self) -> @debug.Repr
+pub fn MotionEventBatch::to_string(Self) -> String
+pub impl Eq for MotionEventBatch
+pub impl Show for MotionEventBatch
+pub impl @debug.Debug for MotionEventBatch
+
+pub(all) struct MotionPointerSample {
+  pointer_id : Int32
+  x : Float
+  y : Float
+  pressure : Float
+  size : Float
+  tool_type : Int32
+}
+pub fn MotionPointerSample::equal(Self, Self) -> Bool
+pub fn MotionPointerSample::not_equal(Self, Self) -> Bool
+pub fn MotionPointerSample::output(Self, &Logger) -> Unit
+pub fn MotionPointerSample::to_repr(Self) -> @debug.Repr
+pub fn MotionPointerSample::to_string(Self) -> String
+pub impl Eq for MotionPointerSample
+pub impl Show for MotionPointerSample
+pub impl @debug.Debug for MotionPointerSample
+
+pub struct NativeMediaCodec {
+  // private fields
+}
+pub fn NativeMediaCodec::close(Self) -> Unit
+pub fn NativeMediaCodec::configure_video(Self, String, Int32, Int32, surface_window_ptr? : UInt64, bitrate? : Int32, frame_rate? : Int32, i_frame_interval? : Int32, color_format? : Int32, encoder? : Bool) -> Unit raise JniError
+pub fn NativeMediaCodec::create_decoder(String) -> Self raise JniError
+pub fn NativeMediaCodec::create_encoder(String) -> Self raise JniError
+pub fn NativeMediaCodec::dequeue_input_buffer(Self, Int64) -> Int32 raise JniError
+pub fn NativeMediaCodec::dequeue_output_buffer(Self, Int64) -> CodecOutput raise JniError
+pub fn NativeMediaCodec::flush(Self) -> Unit raise JniError
+pub fn NativeMediaCodec::is_closed(Self) -> Bool
+pub fn NativeMediaCodec::output_video_format(Self) -> VideoFormatInfo raise JniError
+pub fn NativeMediaCodec::queue_input_buffer(Self, Int32, BytesView, Int64, flags? : Int32) -> Unit raise JniError
+pub fn NativeMediaCodec::read_output_buffer(Self, Int32, FixedArray[Byte], dst_offset? : Int32, max_len? : Int32) -> Int32 raise JniError
+pub fn NativeMediaCodec::release_output_buffer(Self, Int32, render? : Bool) -> Unit raise JniError
+pub fn NativeMediaCodec::start(Self) -> Unit raise JniError
+pub fn NativeMediaCodec::stop(Self) -> Unit raise JniError
+
 #external
 pub type NullableObject
 
@@ -1349,6 +1428,22 @@ pub fn Subscription::empty() -> Self
 pub fn Subscription::is_active(Self) -> Bool
 pub fn Subscription::new(() -> Unit) -> Self
 pub fn Subscription::with_active(() -> Unit, () -> Bool) -> Self
+
+pub(all) struct VideoFormatInfo {
+  width : Int32
+  height : Int32
+  stride : Int32
+  slice_height : Int32
+  color_format : Int32
+}
+pub fn VideoFormatInfo::equal(Self, Self) -> Bool
+pub fn VideoFormatInfo::not_equal(Self, Self) -> Bool
+pub fn VideoFormatInfo::output(Self, &Logger) -> Unit
+pub fn VideoFormatInfo::to_repr(Self) -> @debug.Repr
+pub fn VideoFormatInfo::to_string(Self) -> String
+pub impl Eq for VideoFormatInfo
+pub impl Show for VideoFormatInfo
+pub impl @debug.Debug for VideoFormatInfo
 
 pub struct WeakRef[T] {
   // private fields

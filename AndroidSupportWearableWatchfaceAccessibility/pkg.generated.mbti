@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidSupportWearableWatchfaceAccessibility"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ContentDescriptionLabel(@JniRuntime.JObject)
+pub fn ContentDescriptionLabel::as_content_description_label(Self) -> Self
+pub fn ContentDescriptionLabel::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ContentDescriptionLabel::equal(Self, Self) -> Bool
+pub fn ContentDescriptionLabel::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ContentDescriptionLabel::hash(Self) -> Int32
+pub fn ContentDescriptionLabel::hash_combine(Self, Hasher) -> Unit
+pub fn ContentDescriptionLabel::not_equal(Self, Self) -> Bool
+pub fn ContentDescriptionLabel::output(Self, &Logger) -> Unit
+pub fn ContentDescriptionLabel::static_class_name() -> Bytes?
+pub fn ContentDescriptionLabel::tap(Self, (Self) -> Unit) -> Self
+pub fn ContentDescriptionLabel::to_repr(Self) -> @debug.Repr
+pub fn ContentDescriptionLabel::to_string(Self) -> String
+pub impl Eq for ContentDescriptionLabel
+pub impl Hash for ContentDescriptionLabel
+pub impl Show for ContentDescriptionLabel
+pub impl @debug.Debug for ContentDescriptionLabel
+pub impl IsContentDescriptionLabel for ContentDescriptionLabel
+pub impl @JniRuntime.JavaObject for ContentDescriptionLabel
+
+// Type aliases
+
+// Traits
+pub(open) trait IsContentDescriptionLabel {
+  fn as_content_description_label(Self) -> ContentDescriptionLabel
+}

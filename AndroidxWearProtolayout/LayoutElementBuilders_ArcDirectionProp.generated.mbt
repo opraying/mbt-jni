@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/LayoutElementBuilders_ArcDirectionProp.generated.mbt

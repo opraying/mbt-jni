@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/IndentingPrintWriter.generated.mbt

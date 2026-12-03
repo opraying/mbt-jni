@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/ActionProto_AndroidBooleanExtra.generated.mbt

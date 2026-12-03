@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/LayoutElementBuilders_ArcAnchorTypeProp_Builder.generated.mbt

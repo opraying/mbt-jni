@@ -1,0 +1,1 @@
+../generated/AndroidxWearWidget/CircledImageView.generated.mbt

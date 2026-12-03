@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceControl/IInteractiveWatchFace_Stub.generated.mbt

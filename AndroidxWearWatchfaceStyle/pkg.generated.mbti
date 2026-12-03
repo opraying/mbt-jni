@@ -1,0 +1,2188 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxWearWatchfaceStyle"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidxWearWatchfaceComplications",
+  "opraying/jni/AndroidxWearWatchfaceStyleData",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JniRuntime",
+  "opraying/jni/KotlinJvmInternalMarkers",
+  "opraying/jni/KotlinxCoroutinesFlow",
+  "opraying/jni/OrgXmlpullV1",
+}
+
+// Values
+pub const UserStyleSetting_CustomValueUserStyleSetting_CUSTOM_VALUE_USER_STYLE_SETTING_ID : String = "CustomValue"
+
+pub const UserStyleSetting_Id_MAX_LENGTH : Int32 = 40
+
+pub const UserStyleSetting_LargeCustomValueUserStyleSetting_CUSTOM_VALUE_USER_STYLE_SETTING_ID : String = "CustomValue"
+
+pub const UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_MAX_SIZE : Int32 = 125000
+
+pub const UserStyleSetting_Option_Id_MAX_LENGTH : Int32 = 1024
+
+pub const UserStyleSetting_WatchFaceEditorData_ICON_KEY : String = "ICON"
+
+// Errors
+
+// Types and methods
+pub struct CurrentUserStyleRepository(@JniRuntime.JObject)
+pub fn CurrentUserStyleRepository::as_current_user_style_repository(Self) -> Self
+pub fn CurrentUserStyleRepository::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CurrentUserStyleRepository::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CurrentUserStyleRepository::cast(T) -> Self?
+pub fn CurrentUserStyleRepository::equal(Self, Self) -> Bool
+pub fn CurrentUserStyleRepository::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CurrentUserStyleRepository::hash(Self) -> Int32
+pub fn CurrentUserStyleRepository::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsUserStyleSchema] CurrentUserStyleRepository::new(T) -> Self
+pub fn CurrentUserStyleRepository::not_equal(Self, Self) -> Bool
+pub fn CurrentUserStyleRepository::output(Self, &Logger) -> Unit
+pub fn CurrentUserStyleRepository::schema(Self) -> UserStyleSchema
+pub fn CurrentUserStyleRepository::static_class_name() -> Bytes?
+pub fn CurrentUserStyleRepository::tap(Self, (Self) -> Unit) -> Self
+pub fn CurrentUserStyleRepository::to_repr(Self) -> @debug.Repr
+pub fn CurrentUserStyleRepository::to_string(Self) -> String
+pub fn[T : IsUserStyle] CurrentUserStyleRepository::update_user_style(Self, T) -> Unit
+pub fn[T : IsUserStyle] CurrentUserStyleRepository::update_user_style_for_screenshot(Self, T) -> @JavaLang.AutoCloseable
+pub fn CurrentUserStyleRepository::user_style(Self) -> @KotlinxCoroutinesFlow.StateFlow[UserStyle]
+pub impl Eq for CurrentUserStyleRepository
+pub impl Hash for CurrentUserStyleRepository
+pub impl Show for CurrentUserStyleRepository
+pub impl @debug.Debug for CurrentUserStyleRepository
+pub impl IsCurrentUserStyleRepository for CurrentUserStyleRepository
+pub impl @JavaLang.IsObject for CurrentUserStyleRepository
+pub impl @JniRuntime.JavaObject for CurrentUserStyleRepository
+
+pub struct DisplayText(@JniRuntime.JObject)
+pub fn DisplayText::as_display_text(Self) -> Self
+pub fn DisplayText::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DisplayText::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DisplayText::cast(T) -> Self?
+pub fn DisplayText::equal(Self, Self) -> Bool
+pub fn DisplayText::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DisplayText::hash(Self) -> Int32
+pub fn DisplayText::hash_combine(Self, Hasher) -> Unit
+pub fn DisplayText::not_equal(Self, Self) -> Bool
+pub fn DisplayText::output(Self, &Logger) -> Unit
+pub fn DisplayText::static_class_name() -> Bytes?
+pub fn DisplayText::tap(Self, (Self) -> Unit) -> Self
+pub fn DisplayText::to_char_sequence(Self) -> @JavaLang.CharSequence
+pub fn DisplayText::to_repr(Self) -> @debug.Repr
+pub fn DisplayText::to_string(Self) -> String
+pub fn DisplayText::to_string_(Self) -> String
+pub impl Eq for DisplayText
+pub impl Hash for DisplayText
+pub impl Show for DisplayText
+pub impl @debug.Debug for DisplayText
+pub impl IsDisplayText for DisplayText
+pub impl @JavaLang.IsObject for DisplayText
+pub impl @JniRuntime.JavaObject for DisplayText
+
+pub struct DisplayText_CharSequenceDisplayText(@JniRuntime.JObject)
+pub fn DisplayText_CharSequenceDisplayText::as_display_text(Self) -> DisplayText
+pub fn DisplayText_CharSequenceDisplayText::as_display_text_char_sequence_display_text(Self) -> Self
+pub fn DisplayText_CharSequenceDisplayText::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DisplayText_CharSequenceDisplayText::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DisplayText_CharSequenceDisplayText::cast(T) -> Self?
+pub fn DisplayText_CharSequenceDisplayText::equal(Self, Self) -> Bool
+pub fn DisplayText_CharSequenceDisplayText::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DisplayText_CharSequenceDisplayText::hash(Self) -> Int32
+pub fn DisplayText_CharSequenceDisplayText::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] DisplayText_CharSequenceDisplayText::new(T) -> Self
+pub fn DisplayText_CharSequenceDisplayText::not_equal(Self, Self) -> Bool
+pub fn DisplayText_CharSequenceDisplayText::output(Self, &Logger) -> Unit
+pub fn DisplayText_CharSequenceDisplayText::static_class_name() -> Bytes?
+pub fn DisplayText_CharSequenceDisplayText::tap(Self, (Self) -> Unit) -> Self
+pub fn DisplayText_CharSequenceDisplayText::to_char_sequence(Self) -> @JavaLang.CharSequence
+pub fn DisplayText_CharSequenceDisplayText::to_repr(Self) -> @debug.Repr
+pub fn DisplayText_CharSequenceDisplayText::to_string(Self) -> String
+pub fn DisplayText_CharSequenceDisplayText::to_string_(Self) -> String
+pub impl Eq for DisplayText_CharSequenceDisplayText
+pub impl Hash for DisplayText_CharSequenceDisplayText
+pub impl Show for DisplayText_CharSequenceDisplayText
+pub impl @debug.Debug for DisplayText_CharSequenceDisplayText
+pub impl IsDisplayText for DisplayText_CharSequenceDisplayText
+pub impl IsDisplayText_CharSequenceDisplayText for DisplayText_CharSequenceDisplayText
+pub impl @JavaLang.IsObject for DisplayText_CharSequenceDisplayText
+pub impl @JniRuntime.JavaObject for DisplayText_CharSequenceDisplayText
+
+pub struct DisplayText_ResourceDisplayText(@JniRuntime.JObject)
+pub fn DisplayText_ResourceDisplayText::as_display_text(Self) -> DisplayText
+pub fn DisplayText_ResourceDisplayText::as_display_text_resource_display_text(Self) -> Self
+pub fn DisplayText_ResourceDisplayText::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DisplayText_ResourceDisplayText::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DisplayText_ResourceDisplayText::cast(T) -> Self?
+pub fn DisplayText_ResourceDisplayText::equal(Self, Self) -> Bool
+pub fn DisplayText_ResourceDisplayText::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DisplayText_ResourceDisplayText::hash(Self) -> Int32
+pub fn DisplayText_ResourceDisplayText::hash_combine(Self, Hasher) -> Unit
+pub fn DisplayText_ResourceDisplayText::id(Self) -> Int32
+pub fn[T : @AndroidContentRes.IsResources] DisplayText_ResourceDisplayText::new(T, Int32) -> Self
+pub fn DisplayText_ResourceDisplayText::not_equal(Self, Self) -> Bool
+pub fn DisplayText_ResourceDisplayText::output(Self, &Logger) -> Unit
+pub fn DisplayText_ResourceDisplayText::resources(Self) -> @AndroidContentRes.Resources
+pub fn DisplayText_ResourceDisplayText::static_class_name() -> Bytes?
+pub fn DisplayText_ResourceDisplayText::tap(Self, (Self) -> Unit) -> Self
+pub fn DisplayText_ResourceDisplayText::to_char_sequence(Self) -> String
+pub fn DisplayText_ResourceDisplayText::to_repr(Self) -> @debug.Repr
+pub fn DisplayText_ResourceDisplayText::to_string(Self) -> String
+pub fn DisplayText_ResourceDisplayText::to_string_(Self) -> String
+pub impl Eq for DisplayText_ResourceDisplayText
+pub impl Hash for DisplayText_ResourceDisplayText
+pub impl Show for DisplayText_ResourceDisplayText
+pub impl @debug.Debug for DisplayText_ResourceDisplayText
+pub impl IsDisplayText for DisplayText_ResourceDisplayText
+pub impl IsDisplayText_ResourceDisplayText for DisplayText_ResourceDisplayText
+pub impl @JavaLang.IsObject for DisplayText_ResourceDisplayText
+pub impl @JniRuntime.JavaObject for DisplayText_ResourceDisplayText
+
+pub struct DisplayText_ResourceDisplayTextWithIndex(@JniRuntime.JObject)
+pub fn DisplayText_ResourceDisplayTextWithIndex::as_display_text(Self) -> DisplayText
+pub fn DisplayText_ResourceDisplayTextWithIndex::as_display_text_resource_display_text(Self) -> DisplayText_ResourceDisplayText
+pub fn DisplayText_ResourceDisplayTextWithIndex::as_display_text_resource_display_text_with_index(Self) -> Self
+pub fn DisplayText_ResourceDisplayTextWithIndex::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DisplayText_ResourceDisplayTextWithIndex::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DisplayText_ResourceDisplayTextWithIndex::cast(T) -> Self?
+pub fn DisplayText_ResourceDisplayTextWithIndex::equal(Self, Self) -> Bool
+pub fn DisplayText_ResourceDisplayTextWithIndex::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DisplayText_ResourceDisplayTextWithIndex::hash(Self) -> Int32
+pub fn DisplayText_ResourceDisplayTextWithIndex::hash_combine(Self, Hasher) -> Unit
+pub fn DisplayText_ResourceDisplayTextWithIndex::id(Self) -> Int32
+pub fn[T : @AndroidContentRes.IsResources] DisplayText_ResourceDisplayTextWithIndex::new(T, Int32) -> Self
+pub fn DisplayText_ResourceDisplayTextWithIndex::not_equal(Self, Self) -> Bool
+pub fn DisplayText_ResourceDisplayTextWithIndex::output(Self, &Logger) -> Unit
+pub fn DisplayText_ResourceDisplayTextWithIndex::resources(Self) -> @AndroidContentRes.Resources
+pub fn DisplayText_ResourceDisplayTextWithIndex::set_index(Self, Int32) -> Unit
+pub fn DisplayText_ResourceDisplayTextWithIndex::static_class_name() -> Bytes?
+pub fn DisplayText_ResourceDisplayTextWithIndex::tap(Self, (Self) -> Unit) -> Self
+pub fn DisplayText_ResourceDisplayTextWithIndex::to_char_sequence(Self) -> String
+pub fn DisplayText_ResourceDisplayTextWithIndex::to_repr(Self) -> @debug.Repr
+pub fn DisplayText_ResourceDisplayTextWithIndex::to_string(Self) -> String
+pub fn DisplayText_ResourceDisplayTextWithIndex::to_string_(Self) -> String
+pub impl Eq for DisplayText_ResourceDisplayTextWithIndex
+pub impl Hash for DisplayText_ResourceDisplayTextWithIndex
+pub impl Show for DisplayText_ResourceDisplayTextWithIndex
+pub impl @debug.Debug for DisplayText_ResourceDisplayTextWithIndex
+pub impl IsDisplayText for DisplayText_ResourceDisplayTextWithIndex
+pub impl IsDisplayText_ResourceDisplayText for DisplayText_ResourceDisplayTextWithIndex
+pub impl IsDisplayText_ResourceDisplayTextWithIndex for DisplayText_ResourceDisplayTextWithIndex
+pub impl @JavaLang.IsObject for DisplayText_ResourceDisplayTextWithIndex
+pub impl @JniRuntime.JavaObject for DisplayText_ResourceDisplayTextWithIndex
+
+pub struct IconHelper(@JniRuntime.JObject)
+pub fn IconHelper::as_icon_helper(Self) -> Self
+pub fn IconHelper::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IconHelper::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] IconHelper::cast(T) -> Self?
+pub fn IconHelper::equal(Self, Self) -> Bool
+pub fn IconHelper::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IconHelper::get_companion() -> IconHelper_Companion
+pub fn IconHelper::hash(Self) -> Int32
+pub fn IconHelper::hash_combine(Self, Hasher) -> Unit
+pub fn IconHelper::new() -> Self
+pub fn IconHelper::not_equal(Self, Self) -> Bool
+pub fn IconHelper::output(Self, &Logger) -> Unit
+pub fn IconHelper::static_class_name() -> Bytes?
+pub fn IconHelper::tap(Self, (Self) -> Unit) -> Self
+pub fn IconHelper::to_repr(Self) -> @debug.Repr
+pub fn IconHelper::to_string(Self) -> String
+pub impl Eq for IconHelper
+pub impl Hash for IconHelper
+pub impl Show for IconHelper
+pub impl @debug.Debug for IconHelper
+pub impl IsIconHelper for IconHelper
+pub impl @JavaLang.IsObject for IconHelper
+pub impl @JniRuntime.JavaObject for IconHelper
+
+pub struct IconHelper_Companion(@JniRuntime.JObject)
+pub fn IconHelper_Companion::as_icon_helper_companion(Self) -> Self
+pub fn IconHelper_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IconHelper_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] IconHelper_Companion::cast(T) -> Self?
+pub fn IconHelper_Companion::equal(Self, Self) -> Bool
+pub fn IconHelper_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidGraphicsDrawable.IsIcon, T1 : @AndroidContent.IsContext] IconHelper_Companion::get_wire_size_and_dimensions(Self, T0, T1) -> WireSizeAndDimensions?
+pub fn IconHelper_Companion::hash(Self) -> Int32
+pub fn IconHelper_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn IconHelper_Companion::not_equal(Self, Self) -> Bool
+pub fn IconHelper_Companion::output(Self, &Logger) -> Unit
+pub fn IconHelper_Companion::static_class_name() -> Bytes?
+pub fn IconHelper_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn IconHelper_Companion::to_repr(Self) -> @debug.Repr
+pub fn IconHelper_Companion::to_string(Self) -> String
+pub fn[T0 : @AndroidGraphicsDrawable.IsIcon, T1 : @JavaIo.IsDataOutputStream] IconHelper_Companion::write_to_data_output_stream(Self, T0, T1) -> Unit
+pub impl Eq for IconHelper_Companion
+pub impl Hash for IconHelper_Companion
+pub impl Show for IconHelper_Companion
+pub impl @debug.Debug for IconHelper_Companion
+pub impl IsIconHelper_Companion for IconHelper_Companion
+pub impl @JavaLang.IsObject for IconHelper_Companion
+pub impl @JniRuntime.JavaObject for IconHelper_Companion
+
+pub struct MutableUserStyle(@JniRuntime.JObject)
+pub fn MutableUserStyle::as_iterable(Self) -> @JavaLang.Iterable[@JniRuntime.JObject]
+pub fn MutableUserStyle::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MutableUserStyle::as_k_mapped_marker(Self) -> @KotlinJvmInternalMarkers.KMappedMarker
+pub fn MutableUserStyle::as_mutable_user_style(Self) -> Self
+pub fn MutableUserStyle::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MutableUserStyle::cast(T) -> Self?
+pub fn MutableUserStyle::equal(Self, Self) -> Bool
+pub fn[T : @JavaUtilFunction.IsConsumer] MutableUserStyle::for_each(Self, T) -> Unit
+pub fn MutableUserStyle::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsUserStyleSetting_Id] MutableUserStyle::get(Self, T) -> UserStyleSetting_Option?
+pub fn[T : IsUserStyleSetting] MutableUserStyle::get_user_style_setting(Self, T) -> UserStyleSetting_Option?
+pub fn MutableUserStyle::hash(Self) -> Int32
+pub fn MutableUserStyle::hash_combine(Self, Hasher) -> Unit
+pub fn MutableUserStyle::iter(Self) -> Iter[@JavaUtil.Map_Entry[UserStyleSetting, UserStyleSetting_Option]?]
+pub fn MutableUserStyle::iterator(Self) -> @JavaUtil.Iterator[@JavaUtil.Map_Entry[UserStyleSetting, UserStyleSetting_Option]]
+pub fn[T : IsUserStyle] MutableUserStyle::new(T) -> Self
+pub fn MutableUserStyle::not_equal(Self, Self) -> Bool
+pub fn MutableUserStyle::output(Self, &Logger) -> Unit
+pub fn[T0 : IsUserStyleSetting_Id, T1 : IsUserStyleSetting_Option_Id] MutableUserStyle::set(Self, T0, T1) -> Unit
+pub fn[T0 : IsUserStyleSetting_Id, T1 : IsUserStyleSetting_Option] MutableUserStyle::set_option(Self, T0, T1) -> Unit
+pub fn[T0 : IsUserStyleSetting, T1 : IsUserStyleSetting_Option_Id] MutableUserStyle::set_user_style_setting_id(Self, T0, T1) -> Unit
+pub fn[T0 : IsUserStyleSetting, T1 : IsUserStyleSetting_Option] MutableUserStyle::set_user_style_setting_option(Self, T0, T1) -> Unit
+pub fn MutableUserStyle::size(Self) -> Int32
+pub fn MutableUserStyle::static_class_name() -> Bytes?
+pub fn MutableUserStyle::tap(Self, (Self) -> Unit) -> Self
+pub fn MutableUserStyle::to_repr(Self) -> @debug.Repr
+pub fn MutableUserStyle::to_string(Self) -> String
+pub fn MutableUserStyle::to_string_(Self) -> String
+pub fn MutableUserStyle::to_user_style(Self) -> UserStyle
+pub impl Eq for MutableUserStyle
+pub impl Hash for MutableUserStyle
+pub impl Show for MutableUserStyle
+pub impl @debug.Debug for MutableUserStyle
+pub impl IsMutableUserStyle for MutableUserStyle
+pub impl @JavaLang.IsIterable for MutableUserStyle
+pub impl @JavaLang.IsObject for MutableUserStyle
+pub impl @JniRuntime.JavaObject for MutableUserStyle
+pub impl @KotlinJvmInternalMarkers.IsKMappedMarker for MutableUserStyle
+
+pub struct UserStyle(@JniRuntime.JObject)
+pub fn UserStyle::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyle::as_k_mapped_marker(Self) -> @KotlinJvmInternalMarkers.KMappedMarker
+pub fn UserStyle::as_map(Self) -> @JavaUtil.Map[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn UserStyle::as_object(Self) -> @JavaLang.Object
+pub fn UserStyle::as_user_style(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyle::cast(T) -> Self?
+pub fn UserStyle::clear(Self) -> Unit
+pub fn[T0 : IsUserStyleSetting, T1 : @JavaUtilFunction.IsBiFunction] UserStyle::compute(Self, T0, T1) -> UserStyleSetting_Option?
+pub fn[T0 : IsUserStyleSetting, T1 : @JavaUtilFunction.IsFunction] UserStyle::compute_if_absent(Self, T0, T1) -> UserStyleSetting_Option?
+pub fn[T0 : IsUserStyleSetting, T1 : @JavaUtilFunction.IsBiFunction] UserStyle::compute_if_present(Self, T0, T1) -> UserStyleSetting_Option?
+pub fn[T : IsUserStyleSetting] UserStyle::contains_key(Self, T) -> Bool
+pub fn[T : IsUserStyleSetting_Option] UserStyle::contains_value(Self, T) -> Bool
+pub fn UserStyle::entries(Self) -> @JavaUtil.Set[@JavaUtil.Map_Entry[UserStyleSetting, UserStyleSetting_Option]]
+pub fn UserStyle::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyle::equals(Self, T?) -> Bool
+pub fn[T : @JavaUtilFunction.IsBiConsumer] UserStyle::for_each(Self, T) -> Unit
+pub fn UserStyle::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsUserStyleSetting_Id] UserStyle::get(Self, T) -> UserStyleSetting_Option?
+pub fn UserStyle::get_companion() -> UserStyle_Companion
+pub fn[T0 : @JavaLang.IsObject, T1 : IsUserStyleSetting_Option] UserStyle::get_or_default(Self, T0?, T1?) -> UserStyleSetting_Option?
+pub fn[T : IsUserStyleSetting] UserStyle::get_user_style_setting(Self, T) -> UserStyleSetting_Option?
+pub fn UserStyle::hash(Self) -> Int32
+pub fn UserStyle::hash_code(Self) -> Int32
+pub fn UserStyle::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyle::is_empty(Self) -> Bool
+pub fn UserStyle::iter2(Self) -> Iter2[UserStyleSetting?, UserStyleSetting_Option?]
+pub fn UserStyle::keys(Self) -> @JavaUtil.Set[UserStyleSetting]
+pub fn[T0 : IsUserStyleSetting, T1 : IsUserStyleSetting_Option, T2 : @JavaUtilFunction.IsBiFunction] UserStyle::merge(Self, T0, T1, T2) -> UserStyleSetting_Option?
+pub fn[T : IsUserStyle] UserStyle::new(T) -> Self
+pub fn[T : IsUserStyleSchema] UserStyle::new_array_byte_user_style_schema(@JniRuntime.JByteArray, T) -> Self
+pub fn[T : @JavaUtil.IsMap] UserStyle::new_map(T) -> Self
+pub fn[T0 : IsUserStyleData, T1 : IsUserStyleSchema] UserStyle::new_user_style_data_user_style_schema(T0, T1) -> Self
+pub fn UserStyle::not_equal(Self, Self) -> Bool
+pub fn UserStyle::output(Self, &Logger) -> Unit
+pub fn[T0 : IsUserStyleSetting, T1 : IsUserStyleSetting_Option] UserStyle::put(Self, T0, T1) -> UserStyleSetting_Option?
+pub fn[T : @JavaUtil.IsMap] UserStyle::put_all(Self, T) -> Unit
+pub fn[T0 : IsUserStyleSetting, T1 : IsUserStyleSetting_Option] UserStyle::put_if_absent(Self, T0, T1) -> UserStyleSetting_Option?
+pub fn[T : @JavaLang.IsObject] UserStyle::remove(Self, T) -> UserStyleSetting_Option?
+pub fn[T0 : @JavaLang.IsObject, T1 : @JavaLang.IsObject] UserStyle::remove_object(Self, T0, T1) -> Bool
+pub fn[T0 : IsUserStyleSetting, T1 : IsUserStyleSetting_Option] UserStyle::replace(Self, T0, T1) -> UserStyleSetting_Option?
+pub fn[T : @JavaUtilFunction.IsBiFunction] UserStyle::replace_all(Self, T) -> Unit
+pub fn[T0 : IsUserStyleSetting, T1 : IsUserStyleSetting_Option, T2 : IsUserStyleSetting_Option] UserStyle::replace_option(Self, T0, T1, T2) -> Bool
+pub fn UserStyle::size(Self) -> Int32
+pub fn UserStyle::static_class_name() -> Bytes?
+pub fn UserStyle::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyle::to_mutable_user_style(Self) -> MutableUserStyle
+pub fn UserStyle::to_repr(Self) -> @debug.Repr
+pub fn UserStyle::to_string(Self) -> String
+pub fn UserStyle::to_string_(Self) -> String
+pub fn UserStyle::to_user_style_data(Self) -> UserStyleData
+pub fn UserStyle::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.UserStyleWireFormat
+pub fn UserStyle::values(Self) -> @JavaUtil.Collection[UserStyleSetting_Option]
+pub impl Eq for UserStyle
+pub impl Hash for UserStyle
+pub impl Show for UserStyle
+pub impl @debug.Debug for UserStyle
+pub impl IsUserStyle for UserStyle
+pub impl @JavaLang.IsObject for UserStyle
+pub impl @JavaUtil.IsMap for UserStyle
+pub impl @JniRuntime.JavaObject for UserStyle
+pub impl @KotlinJvmInternalMarkers.IsKMappedMarker for UserStyle
+
+pub struct UserStyleData(@JniRuntime.JObject)
+pub fn UserStyleData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleData::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleData::as_user_style_data(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleData::cast(T) -> Self?
+pub fn UserStyleData::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleData::equals(Self, T?) -> Bool
+pub fn UserStyleData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleData::hash(Self) -> Int32
+pub fn UserStyleData::hash_code(Self) -> Int32
+pub fn UserStyleData::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsUserStyleWireFormat] UserStyleData::new(T) -> Self
+pub fn[T : @JavaUtil.IsMap] UserStyleData::new_map(T) -> Self
+pub fn UserStyleData::not_equal(Self, Self) -> Bool
+pub fn UserStyleData::output(Self, &Logger) -> Unit
+pub fn UserStyleData::static_class_name() -> Bytes?
+pub fn UserStyleData::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleData::to_repr(Self) -> @debug.Repr
+pub fn UserStyleData::to_string(Self) -> String
+pub fn UserStyleData::to_string_(Self) -> String
+pub fn UserStyleData::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.UserStyleWireFormat
+pub fn UserStyleData::user_style_map(Self) -> @JavaUtil.Map[@JavaLang.JString, @JniRuntime.JObject]
+pub impl Eq for UserStyleData
+pub impl Hash for UserStyleData
+pub impl Show for UserStyleData
+pub impl @debug.Debug for UserStyleData
+pub impl IsUserStyleData for UserStyleData
+pub impl @JavaLang.IsObject for UserStyleData
+pub impl @JniRuntime.JavaObject for UserStyleData
+
+pub struct UserStyleFlavor(@JniRuntime.JObject)
+pub fn UserStyleFlavor::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleFlavor::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleFlavor::as_user_style_flavor(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleFlavor::cast(T) -> Self?
+pub fn UserStyleFlavor::complications(Self) -> @JavaUtil.Map[@JavaLang.Integer, @AndroidxWearWatchfaceComplications.DefaultComplicationDataSourcePolicy]
+pub fn UserStyleFlavor::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleFlavor::equals(Self, T?) -> Bool
+pub fn UserStyleFlavor::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleFlavor::get_companion() -> UserStyleFlavor_Companion
+pub fn UserStyleFlavor::hash(Self) -> Int32
+pub fn UserStyleFlavor::hash_code(Self) -> Int32
+pub fn UserStyleFlavor::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleFlavor::id(Self) -> String
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsUserStyleFlavorWireFormat] UserStyleFlavor::new(T) -> Self
+pub fn[T1 : IsUserStyleData, T2 : @JavaUtil.IsMap] UserStyleFlavor::new_string_user_style_data_map(String, T1, T2) -> Self
+pub fn[T1 : IsUserStyle, T2 : @JavaUtil.IsMap] UserStyleFlavor::new_string_user_style_map(String, T1, T2) -> Self
+pub fn UserStyleFlavor::not_equal(Self, Self) -> Bool
+pub fn UserStyleFlavor::output(Self, &Logger) -> Unit
+pub fn UserStyleFlavor::static_class_name() -> Bytes?
+pub fn UserStyleFlavor::style(Self) -> UserStyleData
+pub fn UserStyleFlavor::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleFlavor::to_repr(Self) -> @debug.Repr
+pub fn UserStyleFlavor::to_string(Self) -> String
+pub fn UserStyleFlavor::to_string_(Self) -> String
+pub fn UserStyleFlavor::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.UserStyleFlavorWireFormat
+pub impl Eq for UserStyleFlavor
+pub impl Hash for UserStyleFlavor
+pub impl Show for UserStyleFlavor
+pub impl @debug.Debug for UserStyleFlavor
+pub impl IsUserStyleFlavor for UserStyleFlavor
+pub impl @JavaLang.IsObject for UserStyleFlavor
+pub impl @JniRuntime.JavaObject for UserStyleFlavor
+
+pub struct UserStyleFlavor_Companion(@JniRuntime.JObject)
+pub fn UserStyleFlavor_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleFlavor_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleFlavor_Companion::as_user_style_flavor_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleFlavor_Companion::cast(T) -> Self?
+pub fn UserStyleFlavor_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleFlavor_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleFlavor_Companion::hash(Self) -> Int32
+pub fn UserStyleFlavor_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @AndroidContentRes.IsXmlResourceParser, T2 : IsUserStyleSchema] UserStyleFlavor_Companion::inflate(Self, T0, T1, T2) -> UserStyleFlavor raise @JniRuntime.JniError
+pub fn UserStyleFlavor_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleFlavor_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleFlavor_Companion::static_class_name() -> Bytes?
+pub fn UserStyleFlavor_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleFlavor_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleFlavor_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleFlavor_Companion
+pub impl Hash for UserStyleFlavor_Companion
+pub impl Show for UserStyleFlavor_Companion
+pub impl @debug.Debug for UserStyleFlavor_Companion
+pub impl IsUserStyleFlavor_Companion for UserStyleFlavor_Companion
+pub impl @JavaLang.IsObject for UserStyleFlavor_Companion
+pub impl @JniRuntime.JavaObject for UserStyleFlavor_Companion
+
+pub struct UserStyleFlavors(@JniRuntime.JObject)
+pub fn UserStyleFlavors::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleFlavors::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleFlavors::as_user_style_flavors(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleFlavors::cast(T) -> Self?
+pub fn UserStyleFlavors::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleFlavors::equals(Self, T?) -> Bool
+pub fn UserStyleFlavors::flavors(Self) -> @JavaUtil.List[UserStyleFlavor]
+pub fn UserStyleFlavors::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleFlavors::get_companion() -> UserStyleFlavors_Companion
+pub fn UserStyleFlavors::hash(Self) -> Int32
+pub fn UserStyleFlavors::hash_code(Self) -> Int32
+pub fn UserStyleFlavors::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleFlavors::new() -> Self
+pub fn[T : @JavaUtil.IsList] UserStyleFlavors::new_list(T) -> Self
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsUserStyleFlavorsWireFormat] UserStyleFlavors::new_user_style_flavors_wire_format(T) -> Self
+pub fn UserStyleFlavors::not_equal(Self, Self) -> Bool
+pub fn UserStyleFlavors::output(Self, &Logger) -> Unit
+pub fn UserStyleFlavors::static_class_name() -> Bytes?
+pub fn UserStyleFlavors::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleFlavors::to_repr(Self) -> @debug.Repr
+pub fn UserStyleFlavors::to_string(Self) -> String
+pub fn UserStyleFlavors::to_string_(Self) -> String
+pub fn UserStyleFlavors::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.UserStyleFlavorsWireFormat
+pub impl Eq for UserStyleFlavors
+pub impl Hash for UserStyleFlavors
+pub impl Show for UserStyleFlavors
+pub impl @debug.Debug for UserStyleFlavors
+pub impl IsUserStyleFlavors for UserStyleFlavors
+pub impl @JavaLang.IsObject for UserStyleFlavors
+pub impl @JniRuntime.JavaObject for UserStyleFlavors
+
+pub struct UserStyleFlavors_Companion(@JniRuntime.JObject)
+pub fn UserStyleFlavors_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleFlavors_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleFlavors_Companion::as_user_style_flavors_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleFlavors_Companion::cast(T) -> Self?
+pub fn UserStyleFlavors_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleFlavors_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleFlavors_Companion::hash(Self) -> Int32
+pub fn UserStyleFlavors_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @AndroidContentRes.IsXmlResourceParser, T2 : IsUserStyleSchema] UserStyleFlavors_Companion::inflate(Self, T0, T1, T2) -> UserStyleFlavors raise @JniRuntime.JniError
+pub fn UserStyleFlavors_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleFlavors_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleFlavors_Companion::static_class_name() -> Bytes?
+pub fn UserStyleFlavors_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleFlavors_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleFlavors_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleFlavors_Companion
+pub impl Hash for UserStyleFlavors_Companion
+pub impl Show for UserStyleFlavors_Companion
+pub impl @debug.Debug for UserStyleFlavors_Companion
+pub impl IsUserStyleFlavors_Companion for UserStyleFlavors_Companion
+pub impl @JavaLang.IsObject for UserStyleFlavors_Companion
+pub impl @JniRuntime.JavaObject for UserStyleFlavors_Companion
+
+pub struct UserStyleSchema(@JniRuntime.JObject)
+pub fn UserStyleSchema::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSchema::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSchema::as_user_style_schema(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSchema::cast(T) -> Self?
+pub fn UserStyleSchema::default_user_style(Self) -> UserStyle
+pub fn UserStyleSchema::digest_hash(Self) -> @JniRuntime.JByteArray
+pub fn UserStyleSchema::equal(Self, Self) -> Bool
+pub fn[T : IsUserStyle] UserStyleSchema::find_complication_slots_option_for_user_style(Self, T) -> UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption?
+pub fn UserStyleSchema::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsUserStyleSetting_Id] UserStyleSchema::get(Self, T) -> UserStyleSetting?
+pub fn UserStyleSchema::get_companion() -> UserStyleSchema_Companion
+pub fn UserStyleSchema::hash(Self) -> Int32
+pub fn UserStyleSchema::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsUserStyleSchemaWireFormat] UserStyleSchema::new(T) -> Self
+pub fn[T : @JavaUtil.IsList] UserStyleSchema::new_list(T) -> Self
+pub fn UserStyleSchema::not_equal(Self, Self) -> Bool
+pub fn UserStyleSchema::output(Self, &Logger) -> Unit
+pub fn UserStyleSchema::root_user_style_settings(Self) -> @JavaUtil.List[UserStyleSetting]
+pub fn UserStyleSchema::static_class_name() -> Bytes?
+pub fn UserStyleSchema::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSchema::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSchema::to_string(Self) -> String
+pub fn UserStyleSchema::to_string_(Self) -> String
+pub fn UserStyleSchema::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.UserStyleSchemaWireFormat
+pub fn UserStyleSchema::user_style_settings(Self) -> @JavaUtil.List[UserStyleSetting]
+pub impl Eq for UserStyleSchema
+pub impl Hash for UserStyleSchema
+pub impl Show for UserStyleSchema
+pub impl @debug.Debug for UserStyleSchema
+pub impl IsUserStyleSchema for UserStyleSchema
+pub impl @JavaLang.IsObject for UserStyleSchema
+pub impl @JniRuntime.JavaObject for UserStyleSchema
+
+pub struct UserStyleSchema_Companion(@JniRuntime.JObject)
+pub fn UserStyleSchema_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSchema_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSchema_Companion::as_user_style_schema_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSchema_Companion::cast(T) -> Self?
+pub fn UserStyleSchema_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSchema_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSchema_Companion::hash(Self) -> Int32
+pub fn UserStyleSchema_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @AndroidContentRes.IsXmlResourceParser] UserStyleSchema_Companion::inflate(Self, T0, T1, Float, Float) -> UserStyleSchema raise @JniRuntime.JniError
+pub fn UserStyleSchema_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSchema_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSchema_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSchema_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSchema_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSchema_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSchema_Companion
+pub impl Hash for UserStyleSchema_Companion
+pub impl Show for UserStyleSchema_Companion
+pub impl @debug.Debug for UserStyleSchema_Companion
+pub impl IsUserStyleSchema_Companion for UserStyleSchema_Companion
+pub impl @JavaLang.IsObject for UserStyleSchema_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSchema_Companion
+
+pub struct UserStyleSetting(@JniRuntime.JObject)
+pub fn UserStyleSetting::affected_watch_face_layers(Self) -> @JavaUtil.Collection[WatchFaceLayer]
+pub fn UserStyleSetting::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting::as_user_style_setting(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting::cast(T) -> Self?
+pub fn UserStyleSetting::default_option(Self) -> UserStyleSetting_Option
+pub fn UserStyleSetting::default_option_index(Self) -> Int32
+pub fn UserStyleSetting::description(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting::display_name(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting::equals(Self, T?) -> Bool
+pub fn[T : @AndroidContent.IsContext] UserStyleSetting::estimate_wire_size_in_bytes_and_validate_icon_dimensions(Self, T, Int32, Int32) -> Int32
+pub fn UserStyleSetting::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting::get_companion() -> UserStyleSetting_Companion
+pub fn[T : IsUserStyleSetting_Option_Id] UserStyleSetting::get_option_for_id(Self, T) -> UserStyleSetting_Option
+pub fn UserStyleSetting::hash(Self) -> Int32
+pub fn UserStyleSetting::hash_code(Self) -> Int32
+pub fn UserStyleSetting::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting::icon(Self) -> @AndroidGraphicsDrawable.Icon?
+pub fn UserStyleSetting::id(Self) -> UserStyleSetting_Id
+pub fn UserStyleSetting::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting::options(Self) -> @JavaUtil.List[UserStyleSetting_Option]
+pub fn UserStyleSetting::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting::static_class_name() -> Bytes?
+pub fn UserStyleSetting::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting::to_string(Self) -> String
+pub fn UserStyleSetting::to_string_(Self) -> String
+pub fn UserStyleSetting::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.UserStyleSettingWireFormat
+pub fn UserStyleSetting::watch_face_editor_data(Self) -> UserStyleSetting_WatchFaceEditorData?
+pub fn UserStyleSetting::wire_format_options_list(Self) -> @JavaUtil.List[@AndroidxWearWatchfaceStyleData.OptionWireFormat]
+pub impl Eq for UserStyleSetting
+pub impl Hash for UserStyleSetting
+pub impl Show for UserStyleSetting
+pub impl @debug.Debug for UserStyleSetting
+pub impl IsUserStyleSetting for UserStyleSetting
+pub impl @JavaLang.IsObject for UserStyleSetting
+pub impl @JniRuntime.JavaObject for UserStyleSetting
+
+pub struct UserStyleSettingKt(@JniRuntime.JObject)
+pub fn UserStyleSettingKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSettingKt::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSettingKt::as_resource_id(Int32) -> @JavaLang.Integer?
+pub fn UserStyleSettingKt::as_user_style_setting_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSettingKt::cast(T) -> Self?
+pub fn UserStyleSettingKt::equal(Self, Self) -> Bool
+pub fn UserStyleSettingKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @AndroidContentRes.IsXmlResourceParser] UserStyleSettingKt::get_int_ref_attribute(T0, T1, String) -> @JavaLang.Integer?
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @AndroidContentRes.IsXmlResourceParser] UserStyleSettingKt::get_string_ref_attribute(T0, T1, String) -> String?
+pub fn[T0 : @AndroidGraphicsDrawable.IsIcon, T1 : @AndroidContent.IsContext] UserStyleSettingKt::get_wire_size_and_dimensions(T0, T1) -> WireSizeAndDimensions
+pub fn UserStyleSettingKt::hash(Self) -> Int32
+pub fn UserStyleSettingKt::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @OrgXmlpullV1.IsXmlPullParser] UserStyleSettingKt::move_to_start(T, String) -> Unit
+pub fn UserStyleSettingKt::not_equal(Self, Self) -> Bool
+pub fn UserStyleSettingKt::output(Self, &Logger) -> Unit
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @JavaUtil.IsList] UserStyleSettingKt::require_unique_option_ids(T0, T1) -> Unit
+pub fn UserStyleSettingKt::static_class_name() -> Bytes?
+pub fn UserStyleSettingKt::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSettingKt::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSettingKt::to_string(Self) -> String
+pub fn[T0 : @AndroidGraphicsDrawable.IsIcon, T1 : @JavaIo.IsDataOutputStream] UserStyleSettingKt::write(T0, T1) -> Unit
+pub impl Eq for UserStyleSettingKt
+pub impl Hash for UserStyleSettingKt
+pub impl Show for UserStyleSettingKt
+pub impl @debug.Debug for UserStyleSettingKt
+pub impl IsUserStyleSettingKt for UserStyleSettingKt
+pub impl @JavaLang.IsObject for UserStyleSettingKt
+pub impl @JniRuntime.JavaObject for UserStyleSettingKt
+
+pub struct UserStyleSetting_BooleanUserStyleSetting(@JniRuntime.JObject)
+pub fn UserStyleSetting_BooleanUserStyleSetting::affected_watch_face_layers(Self) -> @JavaUtil.Collection[WatchFaceLayer]
+pub fn UserStyleSetting_BooleanUserStyleSetting::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_BooleanUserStyleSetting::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_BooleanUserStyleSetting::as_user_style_setting(Self) -> UserStyleSetting
+pub fn UserStyleSetting_BooleanUserStyleSetting::as_user_style_setting_boolean_user_style_setting(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_BooleanUserStyleSetting::cast(T) -> Self?
+pub fn UserStyleSetting_BooleanUserStyleSetting::default_option(Self) -> UserStyleSetting_Option
+pub fn UserStyleSetting_BooleanUserStyleSetting::default_option_index(Self) -> Int32
+pub fn UserStyleSetting_BooleanUserStyleSetting::default_value(Self) -> Bool
+pub fn UserStyleSetting_BooleanUserStyleSetting::description(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting_BooleanUserStyleSetting::display_name(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting_BooleanUserStyleSetting::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_BooleanUserStyleSetting::equals(Self, T?) -> Bool
+pub fn[T : @AndroidContent.IsContext] UserStyleSetting_BooleanUserStyleSetting::estimate_wire_size_in_bytes_and_validate_icon_dimensions(Self, T, Int32, Int32) -> Int32
+pub fn UserStyleSetting_BooleanUserStyleSetting::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_BooleanUserStyleSetting::get_companion() -> UserStyleSetting_BooleanUserStyleSetting_Companion
+pub fn[T : IsUserStyleSetting_Option_Id] UserStyleSetting_BooleanUserStyleSetting::get_option_for_id(Self, T) -> UserStyleSetting_Option
+pub fn UserStyleSetting_BooleanUserStyleSetting::hash(Self) -> Int32
+pub fn UserStyleSetting_BooleanUserStyleSetting::hash_code(Self) -> Int32
+pub fn UserStyleSetting_BooleanUserStyleSetting::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_BooleanUserStyleSetting::icon(Self) -> @AndroidGraphicsDrawable.Icon?
+pub fn UserStyleSetting_BooleanUserStyleSetting::id(Self) -> UserStyleSetting_Id
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsBooleanUserStyleSettingWireFormat] UserStyleSetting_BooleanUserStyleSetting::new(T) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @JavaLang.ToCharSequence, T2 : @JavaLang.ToCharSequence, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : @JavaUtil.IsCollection] UserStyleSetting_BooleanUserStyleSetting::new_id_char_sequence_char_sequence_icon_collection_bool(T0, T1, T2, T3?, T4, Bool) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @JavaLang.ToCharSequence, T2 : @JavaLang.ToCharSequence, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : @JavaUtil.IsCollection, T6 : IsUserStyleSetting_WatchFaceEditorData] UserStyleSetting_BooleanUserStyleSetting::new_id_char_sequence_char_sequence_icon_collection_bool_watch_face_editor_data(T0, T1, T2, T3?, T4, Bool, T6?) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : IsDisplayText, T2 : IsDisplayText, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : IsUserStyleSetting_WatchFaceEditorData, T5 : @JavaUtil.IsCollection] UserStyleSetting_BooleanUserStyleSetting::new_id_display_text_display_text_icon_watch_face_editor_data_collection_bool(T0, T1, T2, T3?, T4?, T5, Bool) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @AndroidContentRes.IsResources, T4 : @AndroidGraphicsDrawable.IsIcon, T5 : @JavaUtil.IsCollection] UserStyleSetting_BooleanUserStyleSetting::new_id_resources_int_int_icon_collection_bool(T0, T1, Int32, Int32, T4?, T5, Bool) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @AndroidContentRes.IsResources, T4 : @AndroidGraphicsDrawable.IsIcon, T5 : @JavaUtil.IsCollection, T7 : IsUserStyleSetting_WatchFaceEditorData] UserStyleSetting_BooleanUserStyleSetting::new_id_resources_int_int_icon_collection_bool_watch_face_editor_data(T0, T1, Int32, Int32, T4?, T5, Bool, T7?) -> Self
+pub fn UserStyleSetting_BooleanUserStyleSetting::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_BooleanUserStyleSetting::options(Self) -> @JavaUtil.List[UserStyleSetting_Option]
+pub fn UserStyleSetting_BooleanUserStyleSetting::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_BooleanUserStyleSetting::static_class_name() -> Bytes?
+pub fn UserStyleSetting_BooleanUserStyleSetting::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_BooleanUserStyleSetting::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_BooleanUserStyleSetting::to_string(Self) -> String
+pub fn UserStyleSetting_BooleanUserStyleSetting::to_string_(Self) -> String
+pub fn UserStyleSetting_BooleanUserStyleSetting::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.BooleanUserStyleSettingWireFormat
+pub fn UserStyleSetting_BooleanUserStyleSetting::watch_face_editor_data(Self) -> UserStyleSetting_WatchFaceEditorData?
+pub fn UserStyleSetting_BooleanUserStyleSetting::wire_format_options_list(Self) -> @JavaUtil.List[@AndroidxWearWatchfaceStyleData.OptionWireFormat]
+pub impl Eq for UserStyleSetting_BooleanUserStyleSetting
+pub impl Hash for UserStyleSetting_BooleanUserStyleSetting
+pub impl Show for UserStyleSetting_BooleanUserStyleSetting
+pub impl @debug.Debug for UserStyleSetting_BooleanUserStyleSetting
+pub impl IsUserStyleSetting for UserStyleSetting_BooleanUserStyleSetting
+pub impl IsUserStyleSetting_BooleanUserStyleSetting for UserStyleSetting_BooleanUserStyleSetting
+pub impl @JavaLang.IsObject for UserStyleSetting_BooleanUserStyleSetting
+pub impl @JniRuntime.JavaObject for UserStyleSetting_BooleanUserStyleSetting
+
+pub struct UserStyleSetting_BooleanUserStyleSetting_BooleanOption(@JniRuntime.JObject)
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::as_user_style_setting_boolean_user_style_setting_boolean_option(Self) -> Self
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::as_user_style_setting_option(Self) -> UserStyleSetting_Option
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_BooleanUserStyleSetting_BooleanOption::cast(T) -> Self?
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::child_settings(Self) -> @JavaUtil.Collection[UserStyleSetting]
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_BooleanUserStyleSetting_BooleanOption::equals(Self, T?) -> Bool
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::from(Bool) -> Self
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::get_companion() -> UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::get_false() -> Self
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::get_true() -> Self
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::hash(Self) -> Int32
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::hash_code(Self) -> Int32
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::id(Self) -> UserStyleSetting_Option_Id
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::static_class_name() -> Bytes?
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::to_string(Self) -> String
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::to_string_(Self) -> String
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.BooleanOptionWireFormat
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption::value(Self) -> Bool
+pub impl Eq for UserStyleSetting_BooleanUserStyleSetting_BooleanOption
+pub impl Hash for UserStyleSetting_BooleanUserStyleSetting_BooleanOption
+pub impl Show for UserStyleSetting_BooleanUserStyleSetting_BooleanOption
+pub impl @debug.Debug for UserStyleSetting_BooleanUserStyleSetting_BooleanOption
+pub impl IsUserStyleSetting_BooleanUserStyleSetting_BooleanOption for UserStyleSetting_BooleanUserStyleSetting_BooleanOption
+pub impl IsUserStyleSetting_Option for UserStyleSetting_BooleanUserStyleSetting_BooleanOption
+pub impl @JavaLang.IsObject for UserStyleSetting_BooleanUserStyleSetting_BooleanOption
+pub impl @JniRuntime.JavaObject for UserStyleSetting_BooleanUserStyleSetting_BooleanOption
+
+pub struct UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion(@JniRuntime.JObject)
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion::as_user_style_setting_boolean_user_style_setting_boolean_option_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion::cast(T) -> Self?
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion::from(Self, Bool) -> UserStyleSetting_BooleanUserStyleSetting_BooleanOption
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion::hash(Self) -> Int32
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion
+pub impl Hash for UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion
+pub impl Show for UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion
+pub impl @debug.Debug for UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion
+pub impl IsUserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion for UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion
+pub impl @JavaLang.IsObject for UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion
+
+pub struct UserStyleSetting_BooleanUserStyleSetting_Companion(@JniRuntime.JObject)
+pub fn UserStyleSetting_BooleanUserStyleSetting_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_BooleanUserStyleSetting_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_BooleanUserStyleSetting_Companion::as_user_style_setting_boolean_user_style_setting_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_BooleanUserStyleSetting_Companion::cast(T) -> Self?
+pub fn UserStyleSetting_BooleanUserStyleSetting_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_BooleanUserStyleSetting_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_BooleanUserStyleSetting_Companion::hash(Self) -> Int32
+pub fn UserStyleSetting_BooleanUserStyleSetting_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @AndroidContentRes.IsXmlResourceParser] UserStyleSetting_BooleanUserStyleSetting_Companion::inflate(Self, T0, T1) -> UserStyleSetting_BooleanUserStyleSetting
+pub fn UserStyleSetting_BooleanUserStyleSetting_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_BooleanUserStyleSetting_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_BooleanUserStyleSetting_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSetting_BooleanUserStyleSetting_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_BooleanUserStyleSetting_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_BooleanUserStyleSetting_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_BooleanUserStyleSetting_Companion
+pub impl Hash for UserStyleSetting_BooleanUserStyleSetting_Companion
+pub impl Show for UserStyleSetting_BooleanUserStyleSetting_Companion
+pub impl @debug.Debug for UserStyleSetting_BooleanUserStyleSetting_Companion
+pub impl IsUserStyleSetting_BooleanUserStyleSetting_Companion for UserStyleSetting_BooleanUserStyleSetting_Companion
+pub impl @JavaLang.IsObject for UserStyleSetting_BooleanUserStyleSetting_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSetting_BooleanUserStyleSetting_Companion
+
+pub struct UserStyleSetting_Companion(@JniRuntime.JObject)
+pub fn UserStyleSetting_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_Companion::as_user_style_setting_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_Companion::cast(T) -> Self?
+pub fn UserStyleSetting_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_Companion::hash(Self) -> Int32
+pub fn UserStyleSetting_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSetting_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_Companion
+pub impl Hash for UserStyleSetting_Companion
+pub impl Show for UserStyleSetting_Companion
+pub impl @debug.Debug for UserStyleSetting_Companion
+pub impl IsUserStyleSetting_Companion for UserStyleSetting_Companion
+pub impl @JavaLang.IsObject for UserStyleSetting_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSetting_Companion
+
+pub struct UserStyleSetting_Companion_Params(@JniRuntime.JObject)
+pub fn UserStyleSetting_Companion_Params::affected_watch_face_layers(Self) -> @JavaUtil.Collection[WatchFaceLayer]
+pub fn UserStyleSetting_Companion_Params::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_Companion_Params::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_Companion_Params::as_user_style_setting_companion_params(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_Companion_Params::cast(T) -> Self?
+pub fn UserStyleSetting_Companion_Params::default_option_index(Self) -> @JavaLang.Integer?
+pub fn UserStyleSetting_Companion_Params::description(Self) -> DisplayText
+pub fn UserStyleSetting_Companion_Params::display_name(Self) -> DisplayText
+pub fn UserStyleSetting_Companion_Params::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_Companion_Params::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_Companion_Params::hash(Self) -> Int32
+pub fn UserStyleSetting_Companion_Params::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_Companion_Params::icon(Self) -> @AndroidGraphicsDrawable.Icon?
+pub fn UserStyleSetting_Companion_Params::id(Self) -> UserStyleSetting_Id
+pub fn[T0 : IsUserStyleSetting_Id, T1 : IsDisplayText, T2 : IsDisplayText, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : IsUserStyleSetting_WatchFaceEditorData, T5 : @JavaUtil.IsList, T6 : @JavaLang.IsInteger, T7 : @JavaUtil.IsCollection] UserStyleSetting_Companion_Params::new(T0, T1, T2, T3?, T4?, T5, T6?, T7) -> Self
+pub fn UserStyleSetting_Companion_Params::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_Companion_Params::options(Self) -> @JavaUtil.List[UserStyleSetting_Option]
+pub fn UserStyleSetting_Companion_Params::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_Companion_Params::static_class_name() -> Bytes?
+pub fn UserStyleSetting_Companion_Params::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_Companion_Params::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_Companion_Params::to_string(Self) -> String
+pub fn UserStyleSetting_Companion_Params::watch_face_editor_data(Self) -> UserStyleSetting_WatchFaceEditorData?
+pub impl Eq for UserStyleSetting_Companion_Params
+pub impl Hash for UserStyleSetting_Companion_Params
+pub impl Show for UserStyleSetting_Companion_Params
+pub impl @debug.Debug for UserStyleSetting_Companion_Params
+pub impl IsUserStyleSetting_Companion_Params for UserStyleSetting_Companion_Params
+pub impl @JavaLang.IsObject for UserStyleSetting_Companion_Params
+pub impl @JniRuntime.JavaObject for UserStyleSetting_Companion_Params
+
+pub struct UserStyleSetting_ComplicationSlotsUserStyleSetting(@JniRuntime.JObject)
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::affected_watch_face_layers(Self) -> @JavaUtil.Collection[WatchFaceLayer]
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::as_user_style_setting(Self) -> UserStyleSetting
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::as_user_style_setting_complication_slots_user_style_setting(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_ComplicationSlotsUserStyleSetting::cast(T) -> Self?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::default_option(Self) -> UserStyleSetting_Option
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::default_option_index(Self) -> Int32
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::description(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::display_name(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_ComplicationSlotsUserStyleSetting::equals(Self, T?) -> Bool
+pub fn[T : @AndroidContent.IsContext] UserStyleSetting_ComplicationSlotsUserStyleSetting::estimate_wire_size_in_bytes_and_validate_icon_dimensions(Self, T, Int32, Int32) -> Int32
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::get_companion() -> UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion
+pub fn[T : IsUserStyleSetting_Option_Id] UserStyleSetting_ComplicationSlotsUserStyleSetting::get_option_for_id(Self, T) -> UserStyleSetting_Option
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::hash(Self) -> Int32
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::hash_code(Self) -> Int32
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::icon(Self) -> @AndroidGraphicsDrawable.Icon?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::id(Self) -> UserStyleSetting_Id
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsComplicationsUserStyleSettingWireFormat] UserStyleSetting_ComplicationSlotsUserStyleSetting::new(T) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @JavaLang.ToCharSequence, T2 : @JavaLang.ToCharSequence, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : @JavaUtil.IsList, T5 : @JavaUtil.IsCollection] UserStyleSetting_ComplicationSlotsUserStyleSetting::new_id_char_sequence_char_sequence_icon_list_collection(T0, T1, T2, T3?, T4, T5) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @JavaLang.ToCharSequence, T2 : @JavaLang.ToCharSequence, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : @JavaUtil.IsList, T5 : @JavaUtil.IsCollection, T6 : IsUserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption] UserStyleSetting_ComplicationSlotsUserStyleSetting::new_id_char_sequence_char_sequence_icon_list_collection_complication_slots_option(T0, T1, T2, T3?, T4, T5, T6) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @JavaLang.ToCharSequence, T2 : @JavaLang.ToCharSequence, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : @JavaUtil.IsList, T5 : @JavaUtil.IsCollection, T6 : IsUserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption, T7 : IsUserStyleSetting_WatchFaceEditorData] UserStyleSetting_ComplicationSlotsUserStyleSetting::new_id_char_sequence_char_sequence_icon_list_collection_complication_slots_option_watch_face_editor_data(T0, T1, T2, T3?, T4, T5, T6, T7?) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : IsDisplayText, T2 : IsDisplayText, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : IsUserStyleSetting_WatchFaceEditorData, T5 : @JavaUtil.IsList, T6 : @JavaUtil.IsCollection] UserStyleSetting_ComplicationSlotsUserStyleSetting::new_id_display_text_display_text_icon_watch_face_editor_data_list_collection_int(T0, T1, T2, T3?, T4?, T5, T6, Int32) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @AndroidContentRes.IsResources, T4 : @AndroidGraphicsDrawable.IsIcon, T5 : @JavaUtil.IsList, T6 : @JavaUtil.IsCollection] UserStyleSetting_ComplicationSlotsUserStyleSetting::new_id_resources_int_int_icon_list_collection(T0, T1, Int32, Int32, T4?, T5, T6) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @AndroidContentRes.IsResources, T4 : @AndroidGraphicsDrawable.IsIcon, T5 : @JavaUtil.IsList, T6 : @JavaUtil.IsCollection, T7 : IsUserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption] UserStyleSetting_ComplicationSlotsUserStyleSetting::new_id_resources_int_int_icon_list_collection_complication_slots_option(T0, T1, Int32, Int32, T4?, T5, T6, T7) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @AndroidContentRes.IsResources, T4 : @AndroidGraphicsDrawable.IsIcon, T5 : @JavaUtil.IsList, T6 : @JavaUtil.IsCollection, T7 : IsUserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption, T8 : IsUserStyleSetting_WatchFaceEditorData] UserStyleSetting_ComplicationSlotsUserStyleSetting::new_id_resources_int_int_icon_list_collection_complication_slots_option_watch_face_editor_data(T0, T1, Int32, Int32, T4?, T5, T6, T7, T8?) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::options(Self) -> @JavaUtil.List[UserStyleSetting_Option]
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::static_class_name() -> Bytes?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::to_string(Self) -> String
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::to_string_(Self) -> String
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.ComplicationsUserStyleSettingWireFormat
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::watch_face_editor_data(Self) -> UserStyleSetting_WatchFaceEditorData?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting::wire_format_options_list(Self) -> @JavaUtil.List[@AndroidxWearWatchfaceStyleData.OptionWireFormat]
+pub impl Eq for UserStyleSetting_ComplicationSlotsUserStyleSetting
+pub impl Hash for UserStyleSetting_ComplicationSlotsUserStyleSetting
+pub impl Show for UserStyleSetting_ComplicationSlotsUserStyleSetting
+pub impl @debug.Debug for UserStyleSetting_ComplicationSlotsUserStyleSetting
+pub impl IsUserStyleSetting for UserStyleSetting_ComplicationSlotsUserStyleSetting
+pub impl IsUserStyleSetting_ComplicationSlotsUserStyleSetting for UserStyleSetting_ComplicationSlotsUserStyleSetting
+pub impl @JavaLang.IsObject for UserStyleSetting_ComplicationSlotsUserStyleSetting
+pub impl @JniRuntime.JavaObject for UserStyleSetting_ComplicationSlotsUserStyleSetting
+
+pub struct UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion(@JniRuntime.JObject)
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion::as_user_style_setting_complication_slots_user_style_setting_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion::cast(T) -> Self?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion::hash(Self) -> Int32
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @AndroidContentRes.IsXmlResourceParser] UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion::inflate(Self, T0, T1, Float, Float) -> UserStyleSetting_ComplicationSlotsUserStyleSetting
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion
+pub impl Hash for UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion
+pub impl Show for UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion
+pub impl @debug.Debug for UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion
+pub impl IsUserStyleSetting_ComplicationSlotsUserStyleSetting_Companion for UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion
+pub impl @JavaLang.IsObject for UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion
+
+pub struct UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay(@JniRuntime.JObject)
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::accessibility_traversal_index(Self) -> @JavaLang.Integer?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::as_user_style_setting_complication_slots_user_style_setting_complication_slot_overlay(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::cast(T) -> Self?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::complication_slot_bounds(Self) -> @AndroidxWearWatchfaceComplications.ComplicationSlotBounds?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::complication_slot_id(Self) -> Int32
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::equals(Self, T?) -> Bool
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::get_companion() -> UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::hash(Self) -> Int32
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::hash_code(Self) -> Int32
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::is_enabled(Self) -> @JavaLang.Boolean?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::name_resource_id(Self) -> @JavaLang.Integer?
+pub fn[T0 : @AndroidxWearWatchfaceStyleData.IsComplicationOverlayWireFormat, T1 : @JavaUtil.IsMap, T2 : @JavaLang.IsInteger, T3 : @JavaLang.IsInteger] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::new(T0, T1?, T2?, T3?) -> Self
+pub fn[T1 : @JavaLang.IsBoolean, T2 : @AndroidxWearWatchfaceComplications.IsComplicationSlotBounds, T3 : @JavaLang.IsInteger] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::new_int_boolean_complication_slot_bounds_integer(Int32, T1?, T2?, T3?) -> Self
+pub fn[T1 : @JavaLang.IsBoolean, T2 : @AndroidxWearWatchfaceComplications.IsComplicationSlotBounds, T3 : @JavaLang.IsInteger, T4 : @JavaLang.IsInteger, T5 : @JavaLang.IsInteger] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::new_int_boolean_complication_slot_bounds_integer_integer_integer(Int32, T1?, T2?, T3?, T4?, T5?) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::screen_reader_name_resource_id(Self) -> @JavaLang.Integer?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::static_class_name() -> Bytes?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::to_string(Self) -> String
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay::to_string_(Self) -> String
+pub impl Eq for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay
+pub impl Hash for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay
+pub impl Show for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay
+pub impl @debug.Debug for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay
+pub impl IsUserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay
+pub impl @JavaLang.IsObject for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay
+pub impl @JniRuntime.JavaObject for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay
+
+pub struct UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder(@JniRuntime.JObject)
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::as_user_style_setting_complication_slots_user_style_setting_complication_slot_overlay_builder(Self) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::build(Self) -> UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::cast(T) -> Self?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::hash(Self) -> Int32
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::new(Int32) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::set_accessibility_traversal_index(Self, Int32) -> Self
+pub fn[T : @AndroidxWearWatchfaceComplications.IsComplicationSlotBounds] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::set_complication_slot_bounds(Self, T) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::set_enabled(Self, Bool) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::set_name_resource_id(Self, Int32) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::set_screen_reader_name_resource_id(Self, Int32) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::static_class_name() -> Bytes?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder
+pub impl Hash for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder
+pub impl Show for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder
+pub impl @debug.Debug for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder
+pub impl IsUserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder
+pub impl @JavaLang.IsObject for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder
+pub impl @JniRuntime.JavaObject for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder
+
+pub struct UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion(@JniRuntime.JObject)
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion::as_user_style_setting_complication_slots_user_style_setting_complication_slot_overlay_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion::cast(T) -> Self?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion::hash(Self) -> Int32
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @AndroidContentRes.IsXmlResourceParser] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion::inflate(Self, T0, T1, Float, Float) -> UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion
+pub impl Hash for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion
+pub impl Show for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion
+pub impl @debug.Debug for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion
+pub impl IsUserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion
+pub impl @JavaLang.IsObject for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion
+
+pub struct UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption(@JniRuntime.JObject)
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::as_user_style_setting_complication_slots_user_style_setting_complication_slots_option(Self) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::as_user_style_setting_option(Self) -> UserStyleSetting_Option
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::cast(T) -> Self?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::child_settings(Self) -> @JavaUtil.Collection[UserStyleSetting]
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::complication_slot_overlays(Self) -> @JavaUtil.Collection[UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay]
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::display_name(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::equals(Self, T?) -> Bool
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::get_companion() -> UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::hash(Self) -> Int32
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::hash_code(Self) -> Int32
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::icon(Self) -> @AndroidGraphicsDrawable.Icon?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::id(Self) -> UserStyleSetting_Option_Id
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsComplicationsOptionWireFormat] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::new(T) -> Self
+pub fn[T0 : IsUserStyleSetting_Option_Id, T1 : @JavaLang.ToCharSequence, T2 : @JavaLang.ToCharSequence, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : @JavaUtil.IsCollection] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::new_id_char_sequence_char_sequence_icon_collection(T0, T1, T2, T3?, T4) -> Self
+pub fn[T0 : IsUserStyleSetting_Option_Id, T1 : @JavaLang.ToCharSequence, T2 : @JavaLang.ToCharSequence, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : @JavaUtil.IsCollection, T5 : IsUserStyleSetting_WatchFaceEditorData] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::new_id_char_sequence_char_sequence_icon_collection_watch_face_editor_data(T0, T1, T2, T3?, T4, T5?) -> Self
+pub fn[T0 : IsUserStyleSetting_Option_Id, T1 : IsDisplayText, T2 : IsDisplayText, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : IsUserStyleSetting_WatchFaceEditorData, T5 : @JavaUtil.IsCollection] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::new_id_display_text_display_text_icon_watch_face_editor_data_collection(T0, T1, T2, T3?, T4?, T5) -> Self
+pub fn[T0 : IsUserStyleSetting_Option_Id, T1 : @AndroidContentRes.IsResources, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : @JavaUtil.IsCollection] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::new_id_resources_int_icon_collection(T0, T1, Int32, T3?, T4) -> Self
+pub fn[T0 : IsUserStyleSetting_Option_Id, T1 : @AndroidContentRes.IsResources, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : @JavaUtil.IsCollection, T5 : IsUserStyleSetting_WatchFaceEditorData] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::new_id_resources_int_icon_collection_watch_face_editor_data(T0, T1, Int32, T3?, T4, T5?) -> Self
+pub fn[T0 : IsUserStyleSetting_Option_Id, T1 : @AndroidContentRes.IsResources, T4 : @AndroidGraphicsDrawable.IsIcon, T5 : @JavaUtil.IsCollection] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::new_id_resources_int_int_icon_collection(T0, T1, Int32, Int32, T4?, T5) -> Self
+pub fn[T0 : IsUserStyleSetting_Option_Id, T1 : @AndroidContentRes.IsResources, T4 : @AndroidGraphicsDrawable.IsIcon, T5 : @JavaUtil.IsCollection, T6 : IsUserStyleSetting_WatchFaceEditorData] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::new_id_resources_int_int_icon_collection_watch_face_editor_data(T0, T1, Int32, Int32, T4?, T5, T6?) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::screen_reader_name(Self) -> @JavaLang.CharSequence?
+pub fn[T : IsDisplayText] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::set_screen_reader_name_internal(Self, T?) -> Unit
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::static_class_name() -> Bytes?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::to_string(Self) -> String
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::to_string_(Self) -> String
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.ComplicationsOptionWireFormat
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption::watch_face_editor_data(Self) -> UserStyleSetting_WatchFaceEditorData?
+pub impl Eq for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption
+pub impl Hash for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption
+pub impl Show for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption
+pub impl @debug.Debug for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption
+pub impl IsUserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption
+pub impl IsUserStyleSetting_Option for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption
+pub impl @JavaLang.IsObject for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption
+pub impl @JniRuntime.JavaObject for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption
+
+pub struct UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion(@JniRuntime.JObject)
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion::as_user_style_setting_complication_slots_user_style_setting_complication_slots_option_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion::cast(T) -> Self?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion::hash(Self) -> Int32
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @AndroidContentRes.IsXmlResourceParser] UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion::inflate(Self, T0, T1, Float, Float) -> UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion
+pub impl Hash for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion
+pub impl Show for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion
+pub impl @debug.Debug for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion
+pub impl IsUserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion
+pub impl @JavaLang.IsObject for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion
+
+pub struct UserStyleSetting_CustomValueUserStyleSetting(@JniRuntime.JObject)
+pub fn UserStyleSetting_CustomValueUserStyleSetting::affected_watch_face_layers(Self) -> @JavaUtil.Collection[WatchFaceLayer]
+pub fn UserStyleSetting_CustomValueUserStyleSetting::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_CustomValueUserStyleSetting::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_CustomValueUserStyleSetting::as_user_style_setting(Self) -> UserStyleSetting
+pub fn UserStyleSetting_CustomValueUserStyleSetting::as_user_style_setting_custom_value_user_style_setting(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_CustomValueUserStyleSetting::cast(T) -> Self?
+pub fn UserStyleSetting_CustomValueUserStyleSetting::default_option(Self) -> UserStyleSetting_Option
+pub fn UserStyleSetting_CustomValueUserStyleSetting::default_option_index(Self) -> Int32
+pub fn UserStyleSetting_CustomValueUserStyleSetting::description(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting_CustomValueUserStyleSetting::display_name(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting_CustomValueUserStyleSetting::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_CustomValueUserStyleSetting::equals(Self, T?) -> Bool
+pub fn[T : @AndroidContent.IsContext] UserStyleSetting_CustomValueUserStyleSetting::estimate_wire_size_in_bytes_and_validate_icon_dimensions(Self, T, Int32, Int32) -> Int32
+pub fn UserStyleSetting_CustomValueUserStyleSetting::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_CustomValueUserStyleSetting::get_companion() -> UserStyleSetting_CustomValueUserStyleSetting_Companion
+pub fn[T : IsUserStyleSetting_Option_Id] UserStyleSetting_CustomValueUserStyleSetting::get_option_for_id(Self, T) -> UserStyleSetting_Option
+pub fn UserStyleSetting_CustomValueUserStyleSetting::hash(Self) -> Int32
+pub fn UserStyleSetting_CustomValueUserStyleSetting::hash_code(Self) -> Int32
+pub fn UserStyleSetting_CustomValueUserStyleSetting::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_CustomValueUserStyleSetting::icon(Self) -> @AndroidGraphicsDrawable.Icon?
+pub fn UserStyleSetting_CustomValueUserStyleSetting::id(Self) -> UserStyleSetting_Id
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsCustomValueUserStyleSettingWireFormat] UserStyleSetting_CustomValueUserStyleSetting::new(T) -> Self
+pub fn[T : @JavaUtil.IsCollection] UserStyleSetting_CustomValueUserStyleSetting::new_collection_array_byte(T, @JniRuntime.JByteArray) -> Self
+pub fn UserStyleSetting_CustomValueUserStyleSetting::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_CustomValueUserStyleSetting::options(Self) -> @JavaUtil.List[UserStyleSetting_Option]
+pub fn UserStyleSetting_CustomValueUserStyleSetting::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_CustomValueUserStyleSetting::static_class_name() -> Bytes?
+pub fn UserStyleSetting_CustomValueUserStyleSetting::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_CustomValueUserStyleSetting::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_CustomValueUserStyleSetting::to_string(Self) -> String
+pub fn UserStyleSetting_CustomValueUserStyleSetting::to_string_(Self) -> String
+pub fn UserStyleSetting_CustomValueUserStyleSetting::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.CustomValueUserStyleSettingWireFormat
+pub fn UserStyleSetting_CustomValueUserStyleSetting::watch_face_editor_data(Self) -> UserStyleSetting_WatchFaceEditorData?
+pub fn UserStyleSetting_CustomValueUserStyleSetting::wire_format_options_list(Self) -> @JavaUtil.List[@AndroidxWearWatchfaceStyleData.OptionWireFormat]
+pub impl Eq for UserStyleSetting_CustomValueUserStyleSetting
+pub impl Hash for UserStyleSetting_CustomValueUserStyleSetting
+pub impl Show for UserStyleSetting_CustomValueUserStyleSetting
+pub impl @debug.Debug for UserStyleSetting_CustomValueUserStyleSetting
+pub impl IsUserStyleSetting for UserStyleSetting_CustomValueUserStyleSetting
+pub impl IsUserStyleSetting_CustomValueUserStyleSetting for UserStyleSetting_CustomValueUserStyleSetting
+pub impl @JavaLang.IsObject for UserStyleSetting_CustomValueUserStyleSetting
+pub impl @JniRuntime.JavaObject for UserStyleSetting_CustomValueUserStyleSetting
+
+pub struct UserStyleSetting_CustomValueUserStyleSetting_Companion(@JniRuntime.JObject)
+pub fn UserStyleSetting_CustomValueUserStyleSetting_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_CustomValueUserStyleSetting_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_CustomValueUserStyleSetting_Companion::as_user_style_setting_custom_value_user_style_setting_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_CustomValueUserStyleSetting_Companion::cast(T) -> Self?
+pub fn UserStyleSetting_CustomValueUserStyleSetting_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_CustomValueUserStyleSetting_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_CustomValueUserStyleSetting_Companion::hash(Self) -> Int32
+pub fn UserStyleSetting_CustomValueUserStyleSetting_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_CustomValueUserStyleSetting_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_CustomValueUserStyleSetting_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_CustomValueUserStyleSetting_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSetting_CustomValueUserStyleSetting_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_CustomValueUserStyleSetting_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_CustomValueUserStyleSetting_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_CustomValueUserStyleSetting_Companion
+pub impl Hash for UserStyleSetting_CustomValueUserStyleSetting_Companion
+pub impl Show for UserStyleSetting_CustomValueUserStyleSetting_Companion
+pub impl @debug.Debug for UserStyleSetting_CustomValueUserStyleSetting_Companion
+pub impl IsUserStyleSetting_CustomValueUserStyleSetting_Companion for UserStyleSetting_CustomValueUserStyleSetting_Companion
+pub impl @JavaLang.IsObject for UserStyleSetting_CustomValueUserStyleSetting_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSetting_CustomValueUserStyleSetting_Companion
+
+pub struct UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption(@JniRuntime.JObject)
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::as_user_style_setting_custom_value_user_style_setting_custom_value_option(Self) -> Self
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::as_user_style_setting_option(Self) -> UserStyleSetting_Option
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::cast(T) -> Self?
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::child_settings(Self) -> @JavaUtil.Collection[UserStyleSetting]
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::custom_value(Self) -> @JniRuntime.JByteArray
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::equals(Self, T?) -> Bool
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::hash(Self) -> Int32
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::hash_code(Self) -> Int32
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::id(Self) -> UserStyleSetting_Option_Id
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsCustomValueOptionWireFormat] UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::new(T) -> Self
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::new_array_byte(@JniRuntime.JByteArray) -> Self
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::static_class_name() -> Bytes?
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::to_string(Self) -> String
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::to_string_(Self) -> String
+pub fn UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.CustomValueOptionWireFormat
+pub impl Eq for UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption
+pub impl Hash for UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption
+pub impl Show for UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption
+pub impl @debug.Debug for UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption
+pub impl IsUserStyleSetting_CustomValueUserStyleSetting_CustomValueOption for UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption
+pub impl IsUserStyleSetting_Option for UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption
+pub impl @JavaLang.IsObject for UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption
+pub impl @JniRuntime.JavaObject for UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption
+
+pub struct UserStyleSetting_DoubleRangeUserStyleSetting(@JniRuntime.JObject)
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::affected_watch_face_layers(Self) -> @JavaUtil.Collection[WatchFaceLayer]
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::as_user_style_setting(Self) -> UserStyleSetting
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::as_user_style_setting_double_range_user_style_setting(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_DoubleRangeUserStyleSetting::cast(T) -> Self?
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::default_option(Self) -> UserStyleSetting_Option
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::default_option_index(Self) -> Int32
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::default_value(Self) -> Double
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::description(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::display_name(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_DoubleRangeUserStyleSetting::equals(Self, T?) -> Bool
+pub fn[T : @AndroidContent.IsContext] UserStyleSetting_DoubleRangeUserStyleSetting::estimate_wire_size_in_bytes_and_validate_icon_dimensions(Self, T, Int32, Int32) -> Int32
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::get_companion() -> UserStyleSetting_DoubleRangeUserStyleSetting_Companion
+pub fn[T : IsUserStyleSetting_Option_Id] UserStyleSetting_DoubleRangeUserStyleSetting::get_option_for_id(Self, T) -> UserStyleSetting_Option
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::hash(Self) -> Int32
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::hash_code(Self) -> Int32
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::icon(Self) -> @AndroidGraphicsDrawable.Icon?
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::id(Self) -> UserStyleSetting_Id
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::maximum_value(Self) -> Double
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::minimum_value(Self) -> Double
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsDoubleRangeUserStyleSettingWireFormat] UserStyleSetting_DoubleRangeUserStyleSetting::new(T) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @JavaLang.ToCharSequence, T2 : @JavaLang.ToCharSequence, T3 : @AndroidGraphicsDrawable.IsIcon, T6 : @JavaUtil.IsCollection] UserStyleSetting_DoubleRangeUserStyleSetting::new_id_char_sequence_char_sequence_icon_double_double_collection_double(T0, T1, T2, T3?, Double, Double, T6, Double) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @JavaLang.ToCharSequence, T2 : @JavaLang.ToCharSequence, T3 : @AndroidGraphicsDrawable.IsIcon, T6 : @JavaUtil.IsCollection, T8 : IsUserStyleSetting_WatchFaceEditorData] UserStyleSetting_DoubleRangeUserStyleSetting::new_id_char_sequence_char_sequence_icon_double_double_collection_double_watch_face_editor_data(T0, T1, T2, T3?, Double, Double, T6, Double, T8?) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : IsDisplayText, T2 : IsDisplayText, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : IsUserStyleSetting_WatchFaceEditorData, T7 : @JavaUtil.IsCollection] UserStyleSetting_DoubleRangeUserStyleSetting::new_id_display_text_display_text_icon_watch_face_editor_data_double_double_collection_double(T0, T1, T2, T3?, T4?, Double, Double, T7, Double) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @AndroidContentRes.IsResources, T4 : @AndroidGraphicsDrawable.IsIcon, T7 : @JavaUtil.IsCollection] UserStyleSetting_DoubleRangeUserStyleSetting::new_id_resources_int_int_icon_double_double_collection_double(T0, T1, Int32, Int32, T4?, Double, Double, T7, Double) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @AndroidContentRes.IsResources, T4 : @AndroidGraphicsDrawable.IsIcon, T7 : @JavaUtil.IsCollection, T9 : IsUserStyleSetting_WatchFaceEditorData] UserStyleSetting_DoubleRangeUserStyleSetting::new_id_resources_int_int_icon_double_double_collection_double_watch_face_editor_data(T0, T1, Int32, Int32, T4?, Double, Double, T7, Double, T9?) -> Self
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::options(Self) -> @JavaUtil.List[UserStyleSetting_Option]
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::static_class_name() -> Bytes?
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::to_string(Self) -> String
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::to_string_(Self) -> String
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.DoubleRangeUserStyleSettingWireFormat
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::watch_face_editor_data(Self) -> UserStyleSetting_WatchFaceEditorData?
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting::wire_format_options_list(Self) -> @JavaUtil.List[@AndroidxWearWatchfaceStyleData.OptionWireFormat]
+pub impl Eq for UserStyleSetting_DoubleRangeUserStyleSetting
+pub impl Hash for UserStyleSetting_DoubleRangeUserStyleSetting
+pub impl Show for UserStyleSetting_DoubleRangeUserStyleSetting
+pub impl @debug.Debug for UserStyleSetting_DoubleRangeUserStyleSetting
+pub impl IsUserStyleSetting for UserStyleSetting_DoubleRangeUserStyleSetting
+pub impl IsUserStyleSetting_DoubleRangeUserStyleSetting for UserStyleSetting_DoubleRangeUserStyleSetting
+pub impl @JavaLang.IsObject for UserStyleSetting_DoubleRangeUserStyleSetting
+pub impl @JniRuntime.JavaObject for UserStyleSetting_DoubleRangeUserStyleSetting
+
+pub struct UserStyleSetting_DoubleRangeUserStyleSetting_Companion(@JniRuntime.JObject)
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_Companion::as_user_style_setting_double_range_user_style_setting_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_DoubleRangeUserStyleSetting_Companion::cast(T) -> Self?
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_Companion::hash(Self) -> Int32
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @AndroidContentRes.IsXmlResourceParser] UserStyleSetting_DoubleRangeUserStyleSetting_Companion::inflate(Self, T0, T1) -> UserStyleSetting_DoubleRangeUserStyleSetting
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_DoubleRangeUserStyleSetting_Companion
+pub impl Hash for UserStyleSetting_DoubleRangeUserStyleSetting_Companion
+pub impl Show for UserStyleSetting_DoubleRangeUserStyleSetting_Companion
+pub impl @debug.Debug for UserStyleSetting_DoubleRangeUserStyleSetting_Companion
+pub impl IsUserStyleSetting_DoubleRangeUserStyleSetting_Companion for UserStyleSetting_DoubleRangeUserStyleSetting_Companion
+pub impl @JavaLang.IsObject for UserStyleSetting_DoubleRangeUserStyleSetting_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSetting_DoubleRangeUserStyleSetting_Companion
+
+pub struct UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption(@JniRuntime.JObject)
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::as_user_style_setting_double_range_user_style_setting_double_range_option(Self) -> Self
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::as_user_style_setting_option(Self) -> UserStyleSetting_Option
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::cast(T) -> Self?
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::child_settings(Self) -> @JavaUtil.Collection[UserStyleSetting]
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::equals(Self, T?) -> Bool
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::hash(Self) -> Int32
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::hash_code(Self) -> Int32
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::id(Self) -> UserStyleSetting_Option_Id
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsDoubleRangeOptionWireFormat] UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::new(T) -> Self
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::new_double(Double) -> Self
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::static_class_name() -> Bytes?
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::to_string(Self) -> String
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::to_string_(Self) -> String
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.DoubleRangeOptionWireFormat
+pub fn UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption::value(Self) -> Double
+pub impl Eq for UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption
+pub impl Hash for UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption
+pub impl Show for UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption
+pub impl @debug.Debug for UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption
+pub impl IsUserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption for UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption
+pub impl IsUserStyleSetting_Option for UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption
+pub impl @JavaLang.IsObject for UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption
+pub impl @JniRuntime.JavaObject for UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption
+
+pub struct UserStyleSetting_Id(@JniRuntime.JObject)
+pub fn UserStyleSetting_Id::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_Id::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_Id::as_user_style_setting_id(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_Id::cast(T) -> Self?
+pub fn UserStyleSetting_Id::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_Id::equals(Self, T?) -> Bool
+pub fn UserStyleSetting_Id::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_Id::get_companion() -> UserStyleSetting_Id_Companion
+pub fn UserStyleSetting_Id::hash(Self) -> Int32
+pub fn UserStyleSetting_Id::hash_code(Self) -> Int32
+pub fn UserStyleSetting_Id::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_Id::new(String) -> Self
+pub fn UserStyleSetting_Id::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_Id::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_Id::static_class_name() -> Bytes?
+pub fn UserStyleSetting_Id::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_Id::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_Id::to_string(Self) -> String
+pub fn UserStyleSetting_Id::to_string_(Self) -> String
+pub fn UserStyleSetting_Id::value(Self) -> String
+pub impl Eq for UserStyleSetting_Id
+pub impl Hash for UserStyleSetting_Id
+pub impl Show for UserStyleSetting_Id
+pub impl @debug.Debug for UserStyleSetting_Id
+pub impl IsUserStyleSetting_Id for UserStyleSetting_Id
+pub impl @JavaLang.IsObject for UserStyleSetting_Id
+pub impl @JniRuntime.JavaObject for UserStyleSetting_Id
+
+pub struct UserStyleSetting_Id_Companion(@JniRuntime.JObject)
+pub fn UserStyleSetting_Id_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_Id_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_Id_Companion::as_user_style_setting_id_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_Id_Companion::cast(T) -> Self?
+pub fn UserStyleSetting_Id_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_Id_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_Id_Companion::hash(Self) -> Int32
+pub fn UserStyleSetting_Id_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_Id_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_Id_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_Id_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSetting_Id_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_Id_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_Id_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_Id_Companion
+pub impl Hash for UserStyleSetting_Id_Companion
+pub impl Show for UserStyleSetting_Id_Companion
+pub impl @debug.Debug for UserStyleSetting_Id_Companion
+pub impl IsUserStyleSetting_Id_Companion for UserStyleSetting_Id_Companion
+pub impl @JavaLang.IsObject for UserStyleSetting_Id_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSetting_Id_Companion
+
+pub struct UserStyleSetting_LargeCustomValueUserStyleSetting(@JniRuntime.JObject)
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::affected_watch_face_layers(Self) -> @JavaUtil.Collection[WatchFaceLayer]
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::as_user_style_setting(Self) -> UserStyleSetting
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::as_user_style_setting_large_custom_value_user_style_setting(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_LargeCustomValueUserStyleSetting::cast(T) -> Self?
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::default_option(Self) -> UserStyleSetting_Option
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::default_option_index(Self) -> Int32
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::description(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::display_name(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_LargeCustomValueUserStyleSetting::equals(Self, T?) -> Bool
+pub fn[T : @AndroidContent.IsContext] UserStyleSetting_LargeCustomValueUserStyleSetting::estimate_wire_size_in_bytes_and_validate_icon_dimensions(Self, T, Int32, Int32) -> Int32
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::get_companion() -> UserStyleSetting_LargeCustomValueUserStyleSetting_Companion
+pub fn[T : IsUserStyleSetting_Option_Id] UserStyleSetting_LargeCustomValueUserStyleSetting::get_option_for_id(Self, T) -> UserStyleSetting_Option
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::hash(Self) -> Int32
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::hash_code(Self) -> Int32
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::icon(Self) -> @AndroidGraphicsDrawable.Icon?
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::id(Self) -> UserStyleSetting_Id
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsCustomValueUserStyleSetting2WireFormat] UserStyleSetting_LargeCustomValueUserStyleSetting::new(T) -> Self
+pub fn[T : @JavaUtil.IsCollection] UserStyleSetting_LargeCustomValueUserStyleSetting::new_collection_array_byte(T, @JniRuntime.JByteArray) -> Self
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::options(Self) -> @JavaUtil.List[UserStyleSetting_Option]
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::static_class_name() -> Bytes?
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::to_string(Self) -> String
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::to_string_(Self) -> String
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.CustomValueUserStyleSetting2WireFormat
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::watch_face_editor_data(Self) -> UserStyleSetting_WatchFaceEditorData?
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting::wire_format_options_list(Self) -> @JavaUtil.List[@AndroidxWearWatchfaceStyleData.OptionWireFormat]
+pub impl Eq for UserStyleSetting_LargeCustomValueUserStyleSetting
+pub impl Hash for UserStyleSetting_LargeCustomValueUserStyleSetting
+pub impl Show for UserStyleSetting_LargeCustomValueUserStyleSetting
+pub impl @debug.Debug for UserStyleSetting_LargeCustomValueUserStyleSetting
+pub impl IsUserStyleSetting for UserStyleSetting_LargeCustomValueUserStyleSetting
+pub impl IsUserStyleSetting_LargeCustomValueUserStyleSetting for UserStyleSetting_LargeCustomValueUserStyleSetting
+pub impl @JavaLang.IsObject for UserStyleSetting_LargeCustomValueUserStyleSetting
+pub impl @JniRuntime.JavaObject for UserStyleSetting_LargeCustomValueUserStyleSetting
+
+pub struct UserStyleSetting_LargeCustomValueUserStyleSetting_Companion(@JniRuntime.JObject)
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_Companion::as_user_style_setting_large_custom_value_user_style_setting_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_LargeCustomValueUserStyleSetting_Companion::cast(T) -> Self?
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_Companion::hash(Self) -> Int32
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_LargeCustomValueUserStyleSetting_Companion
+pub impl Hash for UserStyleSetting_LargeCustomValueUserStyleSetting_Companion
+pub impl Show for UserStyleSetting_LargeCustomValueUserStyleSetting_Companion
+pub impl @debug.Debug for UserStyleSetting_LargeCustomValueUserStyleSetting_Companion
+pub impl IsUserStyleSetting_LargeCustomValueUserStyleSetting_Companion for UserStyleSetting_LargeCustomValueUserStyleSetting_Companion
+pub impl @JavaLang.IsObject for UserStyleSetting_LargeCustomValueUserStyleSetting_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSetting_LargeCustomValueUserStyleSetting_Companion
+
+pub struct UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption(@JniRuntime.JObject)
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::as_user_style_setting_large_custom_value_user_style_setting_custom_value_option(Self) -> Self
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::as_user_style_setting_option(Self) -> UserStyleSetting_Option
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::cast(T) -> Self?
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::child_settings(Self) -> @JavaUtil.Collection[UserStyleSetting]
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::custom_value(Self) -> @JniRuntime.JByteArray
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::equals(Self, T?) -> Bool
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::get_companion() -> UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::hash(Self) -> Int32
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::hash_code(Self) -> Int32
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::id(Self) -> UserStyleSetting_Option_Id
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsCustomValueOption2WireFormat] UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::new(T) -> Self
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::new_array_byte(@JniRuntime.JByteArray) -> Self
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::static_class_name() -> Bytes?
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::to_string(Self) -> String
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::to_string_(Self) -> String
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.CustomValueOption2WireFormat
+pub impl Eq for UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption
+pub impl Hash for UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption
+pub impl Show for UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption
+pub impl @debug.Debug for UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption
+pub impl IsUserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption for UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption
+pub impl IsUserStyleSetting_Option for UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption
+pub impl @JavaLang.IsObject for UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption
+pub impl @JniRuntime.JavaObject for UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption
+
+pub struct UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion(@JniRuntime.JObject)
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion::as_user_style_setting_large_custom_value_user_style_setting_custom_value_option_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion::cast(T) -> Self?
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion::hash(Self) -> Int32
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion
+pub impl Hash for UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion
+pub impl Show for UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion
+pub impl @debug.Debug for UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion
+pub impl IsUserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion for UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion
+pub impl @JavaLang.IsObject for UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion
+
+pub struct UserStyleSetting_ListUserStyleSetting(@JniRuntime.JObject)
+pub fn UserStyleSetting_ListUserStyleSetting::affected_watch_face_layers(Self) -> @JavaUtil.Collection[WatchFaceLayer]
+pub fn UserStyleSetting_ListUserStyleSetting::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_ListUserStyleSetting::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_ListUserStyleSetting::as_user_style_setting(Self) -> UserStyleSetting
+pub fn UserStyleSetting_ListUserStyleSetting::as_user_style_setting_list_user_style_setting(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_ListUserStyleSetting::cast(T) -> Self?
+pub fn UserStyleSetting_ListUserStyleSetting::default_option(Self) -> UserStyleSetting_Option
+pub fn UserStyleSetting_ListUserStyleSetting::default_option_index(Self) -> Int32
+pub fn UserStyleSetting_ListUserStyleSetting::description(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting_ListUserStyleSetting::display_name(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting_ListUserStyleSetting::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_ListUserStyleSetting::equals(Self, T?) -> Bool
+pub fn[T : @AndroidContent.IsContext] UserStyleSetting_ListUserStyleSetting::estimate_wire_size_in_bytes_and_validate_icon_dimensions(Self, T, Int32, Int32) -> Int32
+pub fn UserStyleSetting_ListUserStyleSetting::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_ListUserStyleSetting::get_companion() -> UserStyleSetting_ListUserStyleSetting_Companion
+pub fn[T : IsUserStyleSetting_Option_Id] UserStyleSetting_ListUserStyleSetting::get_option_for_id(Self, T) -> UserStyleSetting_Option
+pub fn UserStyleSetting_ListUserStyleSetting::hash(Self) -> Int32
+pub fn UserStyleSetting_ListUserStyleSetting::hash_code(Self) -> Int32
+pub fn UserStyleSetting_ListUserStyleSetting::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_ListUserStyleSetting::icon(Self) -> @AndroidGraphicsDrawable.Icon?
+pub fn UserStyleSetting_ListUserStyleSetting::id(Self) -> UserStyleSetting_Id
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsListUserStyleSettingWireFormat] UserStyleSetting_ListUserStyleSetting::new(T) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @JavaLang.ToCharSequence, T2 : @JavaLang.ToCharSequence, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : @JavaUtil.IsList, T5 : @JavaUtil.IsCollection] UserStyleSetting_ListUserStyleSetting::new_id_char_sequence_char_sequence_icon_list_collection(T0, T1, T2, T3?, T4, T5) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @JavaLang.ToCharSequence, T2 : @JavaLang.ToCharSequence, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : @JavaUtil.IsList, T5 : @JavaUtil.IsCollection, T6 : IsUserStyleSetting_ListUserStyleSetting_ListOption] UserStyleSetting_ListUserStyleSetting::new_id_char_sequence_char_sequence_icon_list_collection_list_option(T0, T1, T2, T3?, T4, T5, T6) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @JavaLang.ToCharSequence, T2 : @JavaLang.ToCharSequence, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : @JavaUtil.IsList, T5 : @JavaUtil.IsCollection, T6 : IsUserStyleSetting_ListUserStyleSetting_ListOption, T7 : IsUserStyleSetting_WatchFaceEditorData] UserStyleSetting_ListUserStyleSetting::new_id_char_sequence_char_sequence_icon_list_collection_list_option_watch_face_editor_data(T0, T1, T2, T3?, T4, T5, T6, T7?) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : IsDisplayText, T2 : IsDisplayText, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : IsUserStyleSetting_WatchFaceEditorData, T5 : @JavaUtil.IsList, T6 : @JavaUtil.IsCollection] UserStyleSetting_ListUserStyleSetting::new_id_display_text_display_text_icon_watch_face_editor_data_list_collection_int(T0, T1, T2, T3?, T4?, T5, T6, Int32) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @AndroidContentRes.IsResources, T4 : @AndroidGraphicsDrawable.IsIcon, T5 : @JavaUtil.IsList, T6 : @JavaUtil.IsCollection] UserStyleSetting_ListUserStyleSetting::new_id_resources_int_int_icon_list_collection(T0, T1, Int32, Int32, T4?, T5, T6) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @AndroidContentRes.IsResources, T4 : @AndroidGraphicsDrawable.IsIcon, T5 : @JavaUtil.IsList, T6 : @JavaUtil.IsCollection, T7 : IsUserStyleSetting_ListUserStyleSetting_ListOption] UserStyleSetting_ListUserStyleSetting::new_id_resources_int_int_icon_list_collection_list_option(T0, T1, Int32, Int32, T4?, T5, T6, T7) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @AndroidContentRes.IsResources, T4 : @AndroidGraphicsDrawable.IsIcon, T5 : @JavaUtil.IsList, T6 : @JavaUtil.IsCollection, T7 : IsUserStyleSetting_ListUserStyleSetting_ListOption, T8 : IsUserStyleSetting_WatchFaceEditorData] UserStyleSetting_ListUserStyleSetting::new_id_resources_int_int_icon_list_collection_list_option_watch_face_editor_data(T0, T1, Int32, Int32, T4?, T5, T6, T7, T8?) -> Self
+pub fn UserStyleSetting_ListUserStyleSetting::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_ListUserStyleSetting::options(Self) -> @JavaUtil.List[UserStyleSetting_Option]
+pub fn UserStyleSetting_ListUserStyleSetting::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_ListUserStyleSetting::static_class_name() -> Bytes?
+pub fn UserStyleSetting_ListUserStyleSetting::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_ListUserStyleSetting::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_ListUserStyleSetting::to_string(Self) -> String
+pub fn UserStyleSetting_ListUserStyleSetting::to_string_(Self) -> String
+pub fn UserStyleSetting_ListUserStyleSetting::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.ListUserStyleSettingWireFormat
+pub fn UserStyleSetting_ListUserStyleSetting::watch_face_editor_data(Self) -> UserStyleSetting_WatchFaceEditorData?
+pub fn UserStyleSetting_ListUserStyleSetting::wire_format_options_list(Self) -> @JavaUtil.List[@AndroidxWearWatchfaceStyleData.OptionWireFormat]
+pub impl Eq for UserStyleSetting_ListUserStyleSetting
+pub impl Hash for UserStyleSetting_ListUserStyleSetting
+pub impl Show for UserStyleSetting_ListUserStyleSetting
+pub impl @debug.Debug for UserStyleSetting_ListUserStyleSetting
+pub impl IsUserStyleSetting for UserStyleSetting_ListUserStyleSetting
+pub impl IsUserStyleSetting_ListUserStyleSetting for UserStyleSetting_ListUserStyleSetting
+pub impl @JavaLang.IsObject for UserStyleSetting_ListUserStyleSetting
+pub impl @JniRuntime.JavaObject for UserStyleSetting_ListUserStyleSetting
+
+pub struct UserStyleSetting_ListUserStyleSetting_Companion(@JniRuntime.JObject)
+pub fn UserStyleSetting_ListUserStyleSetting_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_ListUserStyleSetting_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_ListUserStyleSetting_Companion::as_user_style_setting_list_user_style_setting_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_ListUserStyleSetting_Companion::cast(T) -> Self?
+pub fn UserStyleSetting_ListUserStyleSetting_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_ListUserStyleSetting_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_ListUserStyleSetting_Companion::hash(Self) -> Int32
+pub fn UserStyleSetting_ListUserStyleSetting_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @AndroidContentRes.IsXmlResourceParser, T2 : @JavaUtil.IsMap] UserStyleSetting_ListUserStyleSetting_Companion::inflate(Self, T0, T1, T2) -> UserStyleSetting_ListUserStyleSetting
+pub fn UserStyleSetting_ListUserStyleSetting_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_ListUserStyleSetting_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_ListUserStyleSetting_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSetting_ListUserStyleSetting_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_ListUserStyleSetting_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_ListUserStyleSetting_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_ListUserStyleSetting_Companion
+pub impl Hash for UserStyleSetting_ListUserStyleSetting_Companion
+pub impl Show for UserStyleSetting_ListUserStyleSetting_Companion
+pub impl @debug.Debug for UserStyleSetting_ListUserStyleSetting_Companion
+pub impl IsUserStyleSetting_ListUserStyleSetting_Companion for UserStyleSetting_ListUserStyleSetting_Companion
+pub impl @JavaLang.IsObject for UserStyleSetting_ListUserStyleSetting_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSetting_ListUserStyleSetting_Companion
+
+pub struct UserStyleSetting_ListUserStyleSetting_ListOption(@JniRuntime.JObject)
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::as_user_style_setting_list_user_style_setting_list_option(Self) -> Self
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::as_user_style_setting_option(Self) -> UserStyleSetting_Option
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_ListUserStyleSetting_ListOption::cast(T) -> Self?
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::child_settings(Self) -> @JavaUtil.Collection[UserStyleSetting]
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::display_name(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_ListUserStyleSetting_ListOption::equals(Self, T?) -> Bool
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::get_companion() -> UserStyleSetting_ListUserStyleSetting_ListOption_Companion
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::hash(Self) -> Int32
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::hash_code(Self) -> Int32
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::icon(Self) -> @AndroidGraphicsDrawable.Icon?
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::id(Self) -> UserStyleSetting_Option_Id
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsListOptionWireFormat] UserStyleSetting_ListUserStyleSetting_ListOption::new(T) -> Self
+pub fn[T0 : IsUserStyleSetting_Option_Id, T1 : @JavaLang.ToCharSequence, T2 : @JavaLang.ToCharSequence, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : @JavaUtil.IsCollection, T5 : IsUserStyleSetting_WatchFaceEditorData] UserStyleSetting_ListUserStyleSetting_ListOption::new_id_char_sequence_char_sequence_icon_collection_watch_face_editor_data(T0, T1, T2, T3?, T4, T5?) -> Self
+pub fn[T0 : IsUserStyleSetting_Option_Id, T1 : IsDisplayText, T2 : IsDisplayText, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : IsUserStyleSetting_WatchFaceEditorData, T5 : @JavaUtil.IsCollection] UserStyleSetting_ListUserStyleSetting_ListOption::new_id_display_text_display_text_icon_watch_face_editor_data_collection(T0, T1, T2, T3?, T4?, T5) -> Self
+pub fn[T0 : IsUserStyleSetting_Option_Id, T1 : @AndroidContentRes.IsResources, T3 : @AndroidGraphicsDrawable.IsIcon] UserStyleSetting_ListUserStyleSetting_ListOption::new_id_resources_int_icon(T0, T1, Int32, T3?) -> Self
+pub fn[T0 : IsUserStyleSetting_Option_Id, T1 : @AndroidContentRes.IsResources, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : @JavaUtil.IsCollection, T5 : IsUserStyleSetting_WatchFaceEditorData] UserStyleSetting_ListUserStyleSetting_ListOption::new_id_resources_int_icon_collection_watch_face_editor_data(T0, T1, Int32, T3?, T4, T5?) -> Self
+pub fn[T0 : IsUserStyleSetting_Option_Id, T1 : @AndroidContentRes.IsResources, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : IsUserStyleSetting_WatchFaceEditorData] UserStyleSetting_ListUserStyleSetting_ListOption::new_id_resources_int_icon_watch_face_editor_data(T0, T1, Int32, T3?, T4?) -> Self
+pub fn[T0 : IsUserStyleSetting_Option_Id, T1 : @AndroidContentRes.IsResources, T4 : @AndroidGraphicsDrawable.IsIcon] UserStyleSetting_ListUserStyleSetting_ListOption::new_id_resources_int_int_icon(T0, T1, Int32, Int32, T4?) -> Self
+pub fn[T0 : IsUserStyleSetting_Option_Id, T1 : @AndroidContentRes.IsResources, T4 : @AndroidGraphicsDrawable.IsIcon, T5 : @JavaUtil.IsCollection] UserStyleSetting_ListUserStyleSetting_ListOption::new_id_resources_int_int_icon_collection(T0, T1, Int32, Int32, T4?, T5) -> Self
+pub fn[T0 : IsUserStyleSetting_Option_Id, T1 : @AndroidContentRes.IsResources, T4 : @AndroidGraphicsDrawable.IsIcon, T5 : @JavaUtil.IsCollection, T6 : IsUserStyleSetting_WatchFaceEditorData] UserStyleSetting_ListUserStyleSetting_ListOption::new_id_resources_int_int_icon_collection_watch_face_editor_data(T0, T1, Int32, Int32, T4?, T5, T6?) -> Self
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::screen_reader_name(Self) -> @JavaLang.CharSequence?
+pub fn[T : IsDisplayText] UserStyleSetting_ListUserStyleSetting_ListOption::set_screen_reader_name_internal(Self, T?) -> Unit
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::static_class_name() -> Bytes?
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::to_string(Self) -> String
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::to_string_(Self) -> String
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.ListOptionWireFormat
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption::watch_face_editor_data(Self) -> UserStyleSetting_WatchFaceEditorData?
+pub impl Eq for UserStyleSetting_ListUserStyleSetting_ListOption
+pub impl Hash for UserStyleSetting_ListUserStyleSetting_ListOption
+pub impl Show for UserStyleSetting_ListUserStyleSetting_ListOption
+pub impl @debug.Debug for UserStyleSetting_ListUserStyleSetting_ListOption
+pub impl IsUserStyleSetting_ListUserStyleSetting_ListOption for UserStyleSetting_ListUserStyleSetting_ListOption
+pub impl IsUserStyleSetting_Option for UserStyleSetting_ListUserStyleSetting_ListOption
+pub impl @JavaLang.IsObject for UserStyleSetting_ListUserStyleSetting_ListOption
+pub impl @JniRuntime.JavaObject for UserStyleSetting_ListUserStyleSetting_ListOption
+
+pub struct UserStyleSetting_ListUserStyleSetting_ListOption_Companion(@JniRuntime.JObject)
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption_Companion::as_user_style_setting_list_user_style_setting_list_option_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_ListUserStyleSetting_ListOption_Companion::cast(T) -> Self?
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption_Companion::hash(Self) -> Int32
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @AndroidContentRes.IsXmlResourceParser, T2 : @JavaUtil.IsMap] UserStyleSetting_ListUserStyleSetting_ListOption_Companion::inflate(Self, T0, T1, T2) -> UserStyleSetting_ListUserStyleSetting_ListOption
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_ListUserStyleSetting_ListOption_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_ListUserStyleSetting_ListOption_Companion
+pub impl Hash for UserStyleSetting_ListUserStyleSetting_ListOption_Companion
+pub impl Show for UserStyleSetting_ListUserStyleSetting_ListOption_Companion
+pub impl @debug.Debug for UserStyleSetting_ListUserStyleSetting_ListOption_Companion
+pub impl IsUserStyleSetting_ListUserStyleSetting_ListOption_Companion for UserStyleSetting_ListUserStyleSetting_ListOption_Companion
+pub impl @JavaLang.IsObject for UserStyleSetting_ListUserStyleSetting_ListOption_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSetting_ListUserStyleSetting_ListOption_Companion
+
+pub struct UserStyleSetting_LongRangeUserStyleSetting(@JniRuntime.JObject)
+pub fn UserStyleSetting_LongRangeUserStyleSetting::affected_watch_face_layers(Self) -> @JavaUtil.Collection[WatchFaceLayer]
+pub fn UserStyleSetting_LongRangeUserStyleSetting::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_LongRangeUserStyleSetting::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_LongRangeUserStyleSetting::as_user_style_setting(Self) -> UserStyleSetting
+pub fn UserStyleSetting_LongRangeUserStyleSetting::as_user_style_setting_long_range_user_style_setting(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_LongRangeUserStyleSetting::cast(T) -> Self?
+pub fn UserStyleSetting_LongRangeUserStyleSetting::default_option(Self) -> UserStyleSetting_Option
+pub fn UserStyleSetting_LongRangeUserStyleSetting::default_option_index(Self) -> Int32
+pub fn UserStyleSetting_LongRangeUserStyleSetting::default_value(Self) -> Int64
+pub fn UserStyleSetting_LongRangeUserStyleSetting::description(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting_LongRangeUserStyleSetting::display_name(Self) -> @JavaLang.CharSequence
+pub fn UserStyleSetting_LongRangeUserStyleSetting::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_LongRangeUserStyleSetting::equals(Self, T?) -> Bool
+pub fn[T : @AndroidContent.IsContext] UserStyleSetting_LongRangeUserStyleSetting::estimate_wire_size_in_bytes_and_validate_icon_dimensions(Self, T, Int32, Int32) -> Int32
+pub fn UserStyleSetting_LongRangeUserStyleSetting::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_LongRangeUserStyleSetting::get_companion() -> UserStyleSetting_LongRangeUserStyleSetting_Companion
+pub fn[T : IsUserStyleSetting_Option_Id] UserStyleSetting_LongRangeUserStyleSetting::get_option_for_id(Self, T) -> UserStyleSetting_Option
+pub fn UserStyleSetting_LongRangeUserStyleSetting::hash(Self) -> Int32
+pub fn UserStyleSetting_LongRangeUserStyleSetting::hash_code(Self) -> Int32
+pub fn UserStyleSetting_LongRangeUserStyleSetting::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_LongRangeUserStyleSetting::icon(Self) -> @AndroidGraphicsDrawable.Icon?
+pub fn UserStyleSetting_LongRangeUserStyleSetting::id(Self) -> UserStyleSetting_Id
+pub fn UserStyleSetting_LongRangeUserStyleSetting::maximum_value(Self) -> Int64
+pub fn UserStyleSetting_LongRangeUserStyleSetting::minimum_value(Self) -> Int64
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsLongRangeUserStyleSettingWireFormat] UserStyleSetting_LongRangeUserStyleSetting::new(T) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @JavaLang.ToCharSequence, T2 : @JavaLang.ToCharSequence, T3 : @AndroidGraphicsDrawable.IsIcon, T6 : @JavaUtil.IsCollection] UserStyleSetting_LongRangeUserStyleSetting::new_id_char_sequence_char_sequence_icon_long_long_collection_long(T0, T1, T2, T3?, Int64, Int64, T6, Int64) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @JavaLang.ToCharSequence, T2 : @JavaLang.ToCharSequence, T3 : @AndroidGraphicsDrawable.IsIcon, T6 : @JavaUtil.IsCollection, T8 : IsUserStyleSetting_WatchFaceEditorData] UserStyleSetting_LongRangeUserStyleSetting::new_id_char_sequence_char_sequence_icon_long_long_collection_long_watch_face_editor_data(T0, T1, T2, T3?, Int64, Int64, T6, Int64, T8?) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : IsDisplayText, T2 : IsDisplayText, T3 : @AndroidGraphicsDrawable.IsIcon, T4 : IsUserStyleSetting_WatchFaceEditorData, T7 : @JavaUtil.IsCollection] UserStyleSetting_LongRangeUserStyleSetting::new_id_display_text_display_text_icon_watch_face_editor_data_long_long_collection_long(T0, T1, T2, T3?, T4?, Int64, Int64, T7, Int64) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @AndroidContentRes.IsResources, T4 : @AndroidGraphicsDrawable.IsIcon, T7 : @JavaUtil.IsCollection] UserStyleSetting_LongRangeUserStyleSetting::new_id_resources_int_int_icon_long_long_collection_long(T0, T1, Int32, Int32, T4?, Int64, Int64, T7, Int64) -> Self
+pub fn[T0 : IsUserStyleSetting_Id, T1 : @AndroidContentRes.IsResources, T4 : @AndroidGraphicsDrawable.IsIcon, T7 : @JavaUtil.IsCollection, T9 : IsUserStyleSetting_WatchFaceEditorData] UserStyleSetting_LongRangeUserStyleSetting::new_id_resources_int_int_icon_long_long_collection_long_watch_face_editor_data(T0, T1, Int32, Int32, T4?, Int64, Int64, T7, Int64, T9?) -> Self
+pub fn UserStyleSetting_LongRangeUserStyleSetting::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_LongRangeUserStyleSetting::options(Self) -> @JavaUtil.List[UserStyleSetting_Option]
+pub fn UserStyleSetting_LongRangeUserStyleSetting::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_LongRangeUserStyleSetting::static_class_name() -> Bytes?
+pub fn UserStyleSetting_LongRangeUserStyleSetting::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_LongRangeUserStyleSetting::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_LongRangeUserStyleSetting::to_string(Self) -> String
+pub fn UserStyleSetting_LongRangeUserStyleSetting::to_string_(Self) -> String
+pub fn UserStyleSetting_LongRangeUserStyleSetting::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.LongRangeUserStyleSettingWireFormat
+pub fn UserStyleSetting_LongRangeUserStyleSetting::watch_face_editor_data(Self) -> UserStyleSetting_WatchFaceEditorData?
+pub fn UserStyleSetting_LongRangeUserStyleSetting::wire_format_options_list(Self) -> @JavaUtil.List[@AndroidxWearWatchfaceStyleData.OptionWireFormat]
+pub impl Eq for UserStyleSetting_LongRangeUserStyleSetting
+pub impl Hash for UserStyleSetting_LongRangeUserStyleSetting
+pub impl Show for UserStyleSetting_LongRangeUserStyleSetting
+pub impl @debug.Debug for UserStyleSetting_LongRangeUserStyleSetting
+pub impl IsUserStyleSetting for UserStyleSetting_LongRangeUserStyleSetting
+pub impl IsUserStyleSetting_LongRangeUserStyleSetting for UserStyleSetting_LongRangeUserStyleSetting
+pub impl @JavaLang.IsObject for UserStyleSetting_LongRangeUserStyleSetting
+pub impl @JniRuntime.JavaObject for UserStyleSetting_LongRangeUserStyleSetting
+
+pub struct UserStyleSetting_LongRangeUserStyleSetting_Companion(@JniRuntime.JObject)
+pub fn UserStyleSetting_LongRangeUserStyleSetting_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_LongRangeUserStyleSetting_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_LongRangeUserStyleSetting_Companion::as_user_style_setting_long_range_user_style_setting_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_LongRangeUserStyleSetting_Companion::cast(T) -> Self?
+pub fn UserStyleSetting_LongRangeUserStyleSetting_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_LongRangeUserStyleSetting_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_LongRangeUserStyleSetting_Companion::hash(Self) -> Int32
+pub fn UserStyleSetting_LongRangeUserStyleSetting_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @AndroidContentRes.IsXmlResourceParser] UserStyleSetting_LongRangeUserStyleSetting_Companion::inflate(Self, T0, T1) -> UserStyleSetting_LongRangeUserStyleSetting
+pub fn UserStyleSetting_LongRangeUserStyleSetting_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_LongRangeUserStyleSetting_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_LongRangeUserStyleSetting_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSetting_LongRangeUserStyleSetting_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_LongRangeUserStyleSetting_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_LongRangeUserStyleSetting_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_LongRangeUserStyleSetting_Companion
+pub impl Hash for UserStyleSetting_LongRangeUserStyleSetting_Companion
+pub impl Show for UserStyleSetting_LongRangeUserStyleSetting_Companion
+pub impl @debug.Debug for UserStyleSetting_LongRangeUserStyleSetting_Companion
+pub impl IsUserStyleSetting_LongRangeUserStyleSetting_Companion for UserStyleSetting_LongRangeUserStyleSetting_Companion
+pub impl @JavaLang.IsObject for UserStyleSetting_LongRangeUserStyleSetting_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSetting_LongRangeUserStyleSetting_Companion
+
+pub struct UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption(@JniRuntime.JObject)
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::as_user_style_setting_long_range_user_style_setting_long_range_option(Self) -> Self
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::as_user_style_setting_option(Self) -> UserStyleSetting_Option
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::cast(T) -> Self?
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::child_settings(Self) -> @JavaUtil.Collection[UserStyleSetting]
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::equals(Self, T?) -> Bool
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::hash(Self) -> Int32
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::hash_code(Self) -> Int32
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::id(Self) -> UserStyleSetting_Option_Id
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsLongRangeOptionWireFormat] UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::new(T) -> Self
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::new_long(Int64) -> Self
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::static_class_name() -> Bytes?
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::to_string(Self) -> String
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::to_string_(Self) -> String
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.LongRangeOptionWireFormat
+pub fn UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption::value(Self) -> Int64
+pub impl Eq for UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption
+pub impl Hash for UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption
+pub impl Show for UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption
+pub impl @debug.Debug for UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption
+pub impl IsUserStyleSetting_LongRangeUserStyleSetting_LongRangeOption for UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption
+pub impl IsUserStyleSetting_Option for UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption
+pub impl @JavaLang.IsObject for UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption
+pub impl @JniRuntime.JavaObject for UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption
+
+pub struct UserStyleSetting_Option(@JniRuntime.JObject)
+pub fn UserStyleSetting_Option::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_Option::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_Option::as_user_style_setting_option(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_Option::cast(T) -> Self?
+pub fn UserStyleSetting_Option::child_settings(Self) -> @JavaUtil.Collection[UserStyleSetting]
+pub fn UserStyleSetting_Option::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_Option::equals(Self, T?) -> Bool
+pub fn UserStyleSetting_Option::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_Option::get_companion() -> UserStyleSetting_Option_Companion
+pub fn UserStyleSetting_Option::hash(Self) -> Int32
+pub fn UserStyleSetting_Option::hash_code(Self) -> Int32
+pub fn UserStyleSetting_Option::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_Option::id(Self) -> UserStyleSetting_Option_Id
+pub fn[T : IsUserStyleSetting_Option_Id] UserStyleSetting_Option::new(T) -> Self
+pub fn[T0 : IsUserStyleSetting_Option_Id, T1 : @JavaUtil.IsCollection] UserStyleSetting_Option::new_collection(T0, T1) -> Self
+pub fn UserStyleSetting_Option::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_Option::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_Option::static_class_name() -> Bytes?
+pub fn UserStyleSetting_Option::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_Option::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_Option::to_string(Self) -> String
+pub fn UserStyleSetting_Option::to_string_(Self) -> String
+pub fn UserStyleSetting_Option::to_wire_format(Self) -> @AndroidxWearWatchfaceStyleData.OptionWireFormat
+pub impl Eq for UserStyleSetting_Option
+pub impl Hash for UserStyleSetting_Option
+pub impl Show for UserStyleSetting_Option
+pub impl @debug.Debug for UserStyleSetting_Option
+pub impl IsUserStyleSetting_Option for UserStyleSetting_Option
+pub impl @JavaLang.IsObject for UserStyleSetting_Option
+pub impl @JniRuntime.JavaObject for UserStyleSetting_Option
+
+pub struct UserStyleSetting_Option_Companion(@JniRuntime.JObject)
+pub fn UserStyleSetting_Option_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_Option_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_Option_Companion::as_user_style_setting_option_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_Option_Companion::cast(T) -> Self?
+pub fn[T : @AndroidxWearWatchfaceStyleData.IsOptionWireFormat] UserStyleSetting_Option_Companion::create_from_wire_format(Self, T) -> UserStyleSetting_Option
+pub fn UserStyleSetting_Option_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_Option_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_Option_Companion::hash(Self) -> Int32
+pub fn UserStyleSetting_Option_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_Option_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_Option_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_Option_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSetting_Option_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_Option_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_Option_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_Option_Companion
+pub impl Hash for UserStyleSetting_Option_Companion
+pub impl Show for UserStyleSetting_Option_Companion
+pub impl @debug.Debug for UserStyleSetting_Option_Companion
+pub impl IsUserStyleSetting_Option_Companion for UserStyleSetting_Option_Companion
+pub impl @JavaLang.IsObject for UserStyleSetting_Option_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSetting_Option_Companion
+
+pub struct UserStyleSetting_Option_Id(@JniRuntime.JObject)
+pub fn UserStyleSetting_Option_Id::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_Option_Id::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_Option_Id::as_user_style_setting_option_id(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_Option_Id::cast(T) -> Self?
+pub fn UserStyleSetting_Option_Id::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] UserStyleSetting_Option_Id::equals(Self, T?) -> Bool
+pub fn UserStyleSetting_Option_Id::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_Option_Id::get_companion() -> UserStyleSetting_Option_Id_Companion
+pub fn UserStyleSetting_Option_Id::hash(Self) -> Int32
+pub fn UserStyleSetting_Option_Id::hash_code(Self) -> Int32
+pub fn UserStyleSetting_Option_Id::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_Option_Id::new(String) -> Self
+pub fn UserStyleSetting_Option_Id::new_array_byte(@JniRuntime.JByteArray) -> Self
+pub fn UserStyleSetting_Option_Id::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_Option_Id::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_Option_Id::static_class_name() -> Bytes?
+pub fn UserStyleSetting_Option_Id::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_Option_Id::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_Option_Id::to_string(Self) -> String
+pub fn UserStyleSetting_Option_Id::to_string_(Self) -> String
+pub fn UserStyleSetting_Option_Id::value(Self) -> @JniRuntime.JByteArray
+pub impl Eq for UserStyleSetting_Option_Id
+pub impl Hash for UserStyleSetting_Option_Id
+pub impl Show for UserStyleSetting_Option_Id
+pub impl @debug.Debug for UserStyleSetting_Option_Id
+pub impl IsUserStyleSetting_Option_Id for UserStyleSetting_Option_Id
+pub impl @JavaLang.IsObject for UserStyleSetting_Option_Id
+pub impl @JniRuntime.JavaObject for UserStyleSetting_Option_Id
+
+pub struct UserStyleSetting_Option_Id_Companion(@JniRuntime.JObject)
+pub fn UserStyleSetting_Option_Id_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_Option_Id_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_Option_Id_Companion::as_user_style_setting_option_id_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_Option_Id_Companion::cast(T) -> Self?
+pub fn UserStyleSetting_Option_Id_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_Option_Id_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_Option_Id_Companion::hash(Self) -> Int32
+pub fn UserStyleSetting_Option_Id_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_Option_Id_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_Option_Id_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_Option_Id_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSetting_Option_Id_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_Option_Id_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_Option_Id_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_Option_Id_Companion
+pub impl Hash for UserStyleSetting_Option_Id_Companion
+pub impl Show for UserStyleSetting_Option_Id_Companion
+pub impl @debug.Debug for UserStyleSetting_Option_Id_Companion
+pub impl IsUserStyleSetting_Option_Id_Companion for UserStyleSetting_Option_Id_Companion
+pub impl @JavaLang.IsObject for UserStyleSetting_Option_Id_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSetting_Option_Id_Companion
+
+pub struct UserStyleSetting_WatchFaceEditorData(@JniRuntime.JObject)
+pub fn UserStyleSetting_WatchFaceEditorData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_WatchFaceEditorData::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_WatchFaceEditorData::as_user_style_setting_watch_face_editor_data(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_WatchFaceEditorData::cast(T) -> Self?
+pub fn UserStyleSetting_WatchFaceEditorData::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_WatchFaceEditorData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_WatchFaceEditorData::get_companion() -> UserStyleSetting_WatchFaceEditorData_Companion
+pub fn UserStyleSetting_WatchFaceEditorData::hash(Self) -> Int32
+pub fn UserStyleSetting_WatchFaceEditorData::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyleSetting_WatchFaceEditorData::icon(Self) -> @AndroidGraphicsDrawable.Icon?
+pub fn[T : @AndroidGraphicsDrawable.IsIcon] UserStyleSetting_WatchFaceEditorData::new(T?) -> Self
+pub fn[T : @AndroidOs.IsBundle] UserStyleSetting_WatchFaceEditorData::new_bundle(T) -> Self
+pub fn UserStyleSetting_WatchFaceEditorData::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_WatchFaceEditorData::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_WatchFaceEditorData::static_class_name() -> Bytes?
+pub fn UserStyleSetting_WatchFaceEditorData::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_WatchFaceEditorData::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_WatchFaceEditorData::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_WatchFaceEditorData
+pub impl Hash for UserStyleSetting_WatchFaceEditorData
+pub impl Show for UserStyleSetting_WatchFaceEditorData
+pub impl @debug.Debug for UserStyleSetting_WatchFaceEditorData
+pub impl IsUserStyleSetting_WatchFaceEditorData for UserStyleSetting_WatchFaceEditorData
+pub impl @JavaLang.IsObject for UserStyleSetting_WatchFaceEditorData
+pub impl @JniRuntime.JavaObject for UserStyleSetting_WatchFaceEditorData
+
+pub struct UserStyleSetting_WatchFaceEditorData_Companion(@JniRuntime.JObject)
+pub fn UserStyleSetting_WatchFaceEditorData_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyleSetting_WatchFaceEditorData_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyleSetting_WatchFaceEditorData_Companion::as_user_style_setting_watch_face_editor_data_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_WatchFaceEditorData_Companion::cast(T) -> Self?
+pub fn UserStyleSetting_WatchFaceEditorData_Companion::equal(Self, Self) -> Bool
+pub fn UserStyleSetting_WatchFaceEditorData_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyleSetting_WatchFaceEditorData_Companion::hash(Self) -> Int32
+pub fn UserStyleSetting_WatchFaceEditorData_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @AndroidContentRes.IsXmlResourceParser] UserStyleSetting_WatchFaceEditorData_Companion::inflate(Self, T0, T1) -> UserStyleSetting_WatchFaceEditorData
+pub fn UserStyleSetting_WatchFaceEditorData_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyleSetting_WatchFaceEditorData_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyleSetting_WatchFaceEditorData_Companion::static_class_name() -> Bytes?
+pub fn UserStyleSetting_WatchFaceEditorData_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyleSetting_WatchFaceEditorData_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyleSetting_WatchFaceEditorData_Companion::to_string(Self) -> String
+pub impl Eq for UserStyleSetting_WatchFaceEditorData_Companion
+pub impl Hash for UserStyleSetting_WatchFaceEditorData_Companion
+pub impl Show for UserStyleSetting_WatchFaceEditorData_Companion
+pub impl @debug.Debug for UserStyleSetting_WatchFaceEditorData_Companion
+pub impl IsUserStyleSetting_WatchFaceEditorData_Companion for UserStyleSetting_WatchFaceEditorData_Companion
+pub impl @JavaLang.IsObject for UserStyleSetting_WatchFaceEditorData_Companion
+pub impl @JniRuntime.JavaObject for UserStyleSetting_WatchFaceEditorData_Companion
+
+pub struct UserStyle_Companion(@JniRuntime.JObject)
+pub fn UserStyle_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UserStyle_Companion::as_object(Self) -> @JavaLang.Object
+pub fn UserStyle_Companion::as_user_style_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UserStyle_Companion::cast(T) -> Self?
+pub fn UserStyle_Companion::equal(Self, Self) -> Bool
+pub fn UserStyle_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UserStyle_Companion::hash(Self) -> Int32
+pub fn UserStyle_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn UserStyle_Companion::not_equal(Self, Self) -> Bool
+pub fn UserStyle_Companion::output(Self, &Logger) -> Unit
+pub fn UserStyle_Companion::static_class_name() -> Bytes?
+pub fn UserStyle_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn UserStyle_Companion::to_repr(Self) -> @debug.Repr
+pub fn UserStyle_Companion::to_string(Self) -> String
+pub impl Eq for UserStyle_Companion
+pub impl Hash for UserStyle_Companion
+pub impl Show for UserStyle_Companion
+pub impl @debug.Debug for UserStyle_Companion
+pub impl IsUserStyle_Companion for UserStyle_Companion
+pub impl @JavaLang.IsObject for UserStyle_Companion
+pub impl @JniRuntime.JavaObject for UserStyle_Companion
+
+pub struct WatchFaceLayer(@JniRuntime.JObject)
+pub fn WatchFaceLayer::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn WatchFaceLayer::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn WatchFaceLayer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WatchFaceLayer::as_object(Self) -> @JavaLang.Object
+pub fn WatchFaceLayer::as_serializable(Self) -> @JavaIo.Serializable
+pub fn WatchFaceLayer::as_watch_face_layer(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WatchFaceLayer::cast(T) -> Self?
+pub fn WatchFaceLayer::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsWatchFaceLayer] WatchFaceLayer::compare_to(Self, T) -> Int32
+pub fn WatchFaceLayer::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn WatchFaceLayer::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] WatchFaceLayer::equals(Self, T?) -> Bool
+pub fn WatchFaceLayer::finalize(Self) -> Unit
+pub fn WatchFaceLayer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WatchFaceLayer::get_all_watch_face_layers() -> @JavaUtil.Set[@JniRuntime.JObject]
+pub fn WatchFaceLayer::get_base() -> Self
+pub fn WatchFaceLayer::get_companion() -> WatchFaceLayer_Companion
+pub fn WatchFaceLayer::get_complications() -> Self
+pub fn WatchFaceLayer::get_complications_overlay() -> Self
+pub fn WatchFaceLayer::hash(Self) -> Int32
+pub fn WatchFaceLayer::hash_code(Self) -> Int32
+pub fn WatchFaceLayer::hash_combine(Self, Hasher) -> Unit
+pub fn WatchFaceLayer::name(Self) -> String
+pub fn WatchFaceLayer::not_equal(Self, Self) -> Bool
+pub fn WatchFaceLayer::ordinal(Self) -> Int32
+pub fn WatchFaceLayer::output(Self, &Logger) -> Unit
+pub fn WatchFaceLayer::static_class_name() -> Bytes?
+pub fn WatchFaceLayer::tap(Self, (Self) -> Unit) -> Self
+pub fn WatchFaceLayer::to_repr(Self) -> @debug.Repr
+pub fn WatchFaceLayer::to_string(Self) -> String
+pub fn WatchFaceLayer::to_string_(Self) -> String
+pub fn WatchFaceLayer::value_of(String) -> Self?
+pub fn WatchFaceLayer::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for WatchFaceLayer
+pub impl Hash for WatchFaceLayer
+pub impl Show for WatchFaceLayer
+pub impl @debug.Debug for WatchFaceLayer
+pub impl IsWatchFaceLayer for WatchFaceLayer
+pub impl @JavaIo.IsSerializable for WatchFaceLayer
+pub impl @JavaLang.IsComparable for WatchFaceLayer
+pub impl @JavaLang.IsEnum for WatchFaceLayer
+pub impl @JavaLang.IsObject for WatchFaceLayer
+pub impl @JniRuntime.JavaObject for WatchFaceLayer
+
+pub struct WatchFaceLayer_Companion(@JniRuntime.JObject)
+pub fn WatchFaceLayer_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WatchFaceLayer_Companion::as_object(Self) -> @JavaLang.Object
+pub fn WatchFaceLayer_Companion::as_watch_face_layer_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WatchFaceLayer_Companion::cast(T) -> Self?
+pub fn WatchFaceLayer_Companion::equal(Self, Self) -> Bool
+pub fn WatchFaceLayer_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WatchFaceLayer_Companion::hash(Self) -> Int32
+pub fn WatchFaceLayer_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn WatchFaceLayer_Companion::not_equal(Self, Self) -> Bool
+pub fn WatchFaceLayer_Companion::output(Self, &Logger) -> Unit
+pub fn WatchFaceLayer_Companion::static_class_name() -> Bytes?
+pub fn WatchFaceLayer_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn WatchFaceLayer_Companion::to_repr(Self) -> @debug.Repr
+pub fn WatchFaceLayer_Companion::to_string(Self) -> String
+pub impl Eq for WatchFaceLayer_Companion
+pub impl Hash for WatchFaceLayer_Companion
+pub impl Show for WatchFaceLayer_Companion
+pub impl @debug.Debug for WatchFaceLayer_Companion
+pub impl IsWatchFaceLayer_Companion for WatchFaceLayer_Companion
+pub impl @JavaLang.IsObject for WatchFaceLayer_Companion
+pub impl @JniRuntime.JavaObject for WatchFaceLayer_Companion
+
+pub struct WireSizeAndDimensions(@JniRuntime.JObject)
+pub fn WireSizeAndDimensions::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WireSizeAndDimensions::as_object(Self) -> @JavaLang.Object
+pub fn WireSizeAndDimensions::as_wire_size_and_dimensions(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WireSizeAndDimensions::cast(T) -> Self?
+pub fn WireSizeAndDimensions::equal(Self, Self) -> Bool
+pub fn WireSizeAndDimensions::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WireSizeAndDimensions::hash(Self) -> Int32
+pub fn WireSizeAndDimensions::hash_combine(Self, Hasher) -> Unit
+pub fn WireSizeAndDimensions::height(Self) -> Int32
+pub fn[T : @JavaLang.IsInteger] WireSizeAndDimensions::new(T?, Int32, Int32) -> Self
+pub fn WireSizeAndDimensions::not_equal(Self, Self) -> Bool
+pub fn WireSizeAndDimensions::output(Self, &Logger) -> Unit
+pub fn WireSizeAndDimensions::static_class_name() -> Bytes?
+pub fn WireSizeAndDimensions::tap(Self, (Self) -> Unit) -> Self
+pub fn WireSizeAndDimensions::to_repr(Self) -> @debug.Repr
+pub fn WireSizeAndDimensions::to_string(Self) -> String
+pub fn WireSizeAndDimensions::width(Self) -> Int32
+pub fn WireSizeAndDimensions::wire_size_bytes(Self) -> @JavaLang.Integer?
+pub impl Eq for WireSizeAndDimensions
+pub impl Hash for WireSizeAndDimensions
+pub impl Show for WireSizeAndDimensions
+pub impl @debug.Debug for WireSizeAndDimensions
+pub impl IsWireSizeAndDimensions for WireSizeAndDimensions
+pub impl @JavaLang.IsObject for WireSizeAndDimensions
+pub impl @JniRuntime.JavaObject for WireSizeAndDimensions
+
+// Type aliases
+
+// Traits
+pub(open) trait IsCurrentUserStyleRepository {
+  fn as_current_user_style_repository(Self) -> CurrentUserStyleRepository
+}
+
+pub(open) trait IsDisplayText {
+  fn as_display_text(Self) -> DisplayText
+}
+
+pub(open) trait IsDisplayText_CharSequenceDisplayText {
+  fn as_display_text_char_sequence_display_text(Self) -> DisplayText_CharSequenceDisplayText
+}
+
+pub(open) trait IsDisplayText_ResourceDisplayText {
+  fn as_display_text_resource_display_text(Self) -> DisplayText_ResourceDisplayText
+}
+
+pub(open) trait IsDisplayText_ResourceDisplayTextWithIndex {
+  fn as_display_text_resource_display_text_with_index(Self) -> DisplayText_ResourceDisplayTextWithIndex
+}
+
+pub(open) trait IsIconHelper {
+  fn as_icon_helper(Self) -> IconHelper
+}
+
+pub(open) trait IsIconHelper_Companion {
+  fn as_icon_helper_companion(Self) -> IconHelper_Companion
+}
+
+pub(open) trait IsMutableUserStyle {
+  fn as_mutable_user_style(Self) -> MutableUserStyle
+}
+
+pub(open) trait IsUserStyle {
+  fn as_user_style(Self) -> UserStyle
+}
+
+pub(open) trait IsUserStyleData {
+  fn as_user_style_data(Self) -> UserStyleData
+}
+
+pub(open) trait IsUserStyleFlavor {
+  fn as_user_style_flavor(Self) -> UserStyleFlavor
+}
+
+pub(open) trait IsUserStyleFlavor_Companion {
+  fn as_user_style_flavor_companion(Self) -> UserStyleFlavor_Companion
+}
+
+pub(open) trait IsUserStyleFlavors {
+  fn as_user_style_flavors(Self) -> UserStyleFlavors
+}
+
+pub(open) trait IsUserStyleFlavors_Companion {
+  fn as_user_style_flavors_companion(Self) -> UserStyleFlavors_Companion
+}
+
+pub(open) trait IsUserStyleSchema {
+  fn as_user_style_schema(Self) -> UserStyleSchema
+}
+
+pub(open) trait IsUserStyleSchema_Companion {
+  fn as_user_style_schema_companion(Self) -> UserStyleSchema_Companion
+}
+
+pub(open) trait IsUserStyleSetting {
+  fn as_user_style_setting(Self) -> UserStyleSetting
+}
+
+pub(open) trait IsUserStyleSettingKt {
+  fn as_user_style_setting_kt(Self) -> UserStyleSettingKt
+}
+
+pub(open) trait IsUserStyleSetting_BooleanUserStyleSetting {
+  fn as_user_style_setting_boolean_user_style_setting(Self) -> UserStyleSetting_BooleanUserStyleSetting
+}
+
+pub(open) trait IsUserStyleSetting_BooleanUserStyleSetting_BooleanOption {
+  fn as_user_style_setting_boolean_user_style_setting_boolean_option(Self) -> UserStyleSetting_BooleanUserStyleSetting_BooleanOption
+}
+
+pub(open) trait IsUserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion {
+  fn as_user_style_setting_boolean_user_style_setting_boolean_option_companion(Self) -> UserStyleSetting_BooleanUserStyleSetting_BooleanOption_Companion
+}
+
+pub(open) trait IsUserStyleSetting_BooleanUserStyleSetting_Companion {
+  fn as_user_style_setting_boolean_user_style_setting_companion(Self) -> UserStyleSetting_BooleanUserStyleSetting_Companion
+}
+
+pub(open) trait IsUserStyleSetting_Companion {
+  fn as_user_style_setting_companion(Self) -> UserStyleSetting_Companion
+}
+
+pub(open) trait IsUserStyleSetting_Companion_Params {
+  fn as_user_style_setting_companion_params(Self) -> UserStyleSetting_Companion_Params
+}
+
+pub(open) trait IsUserStyleSetting_ComplicationSlotsUserStyleSetting {
+  fn as_user_style_setting_complication_slots_user_style_setting(Self) -> UserStyleSetting_ComplicationSlotsUserStyleSetting
+}
+
+pub(open) trait IsUserStyleSetting_ComplicationSlotsUserStyleSetting_Companion {
+  fn as_user_style_setting_complication_slots_user_style_setting_companion(Self) -> UserStyleSetting_ComplicationSlotsUserStyleSetting_Companion
+}
+
+pub(open) trait IsUserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay {
+  fn as_user_style_setting_complication_slots_user_style_setting_complication_slot_overlay(Self) -> UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay
+}
+
+pub(open) trait IsUserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder {
+  fn as_user_style_setting_complication_slots_user_style_setting_complication_slot_overlay_builder(Self) -> UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Builder
+}
+
+pub(open) trait IsUserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion {
+  fn as_user_style_setting_complication_slots_user_style_setting_complication_slot_overlay_companion(Self) -> UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotOverlay_Companion
+}
+
+pub(open) trait IsUserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption {
+  fn as_user_style_setting_complication_slots_user_style_setting_complication_slots_option(Self) -> UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption
+}
+
+pub(open) trait IsUserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion {
+  fn as_user_style_setting_complication_slots_user_style_setting_complication_slots_option_companion(Self) -> UserStyleSetting_ComplicationSlotsUserStyleSetting_ComplicationSlotsOption_Companion
+}
+
+pub(open) trait IsUserStyleSetting_CustomValueUserStyleSetting {
+  fn as_user_style_setting_custom_value_user_style_setting(Self) -> UserStyleSetting_CustomValueUserStyleSetting
+}
+
+pub(open) trait IsUserStyleSetting_CustomValueUserStyleSetting_Companion {
+  fn as_user_style_setting_custom_value_user_style_setting_companion(Self) -> UserStyleSetting_CustomValueUserStyleSetting_Companion
+}
+
+pub(open) trait IsUserStyleSetting_CustomValueUserStyleSetting_CustomValueOption {
+  fn as_user_style_setting_custom_value_user_style_setting_custom_value_option(Self) -> UserStyleSetting_CustomValueUserStyleSetting_CustomValueOption
+}
+
+pub(open) trait IsUserStyleSetting_DoubleRangeUserStyleSetting {
+  fn as_user_style_setting_double_range_user_style_setting(Self) -> UserStyleSetting_DoubleRangeUserStyleSetting
+}
+
+pub(open) trait IsUserStyleSetting_DoubleRangeUserStyleSetting_Companion {
+  fn as_user_style_setting_double_range_user_style_setting_companion(Self) -> UserStyleSetting_DoubleRangeUserStyleSetting_Companion
+}
+
+pub(open) trait IsUserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption {
+  fn as_user_style_setting_double_range_user_style_setting_double_range_option(Self) -> UserStyleSetting_DoubleRangeUserStyleSetting_DoubleRangeOption
+}
+
+pub(open) trait IsUserStyleSetting_Id {
+  fn as_user_style_setting_id(Self) -> UserStyleSetting_Id
+}
+
+pub(open) trait IsUserStyleSetting_Id_Companion {
+  fn as_user_style_setting_id_companion(Self) -> UserStyleSetting_Id_Companion
+}
+
+pub(open) trait IsUserStyleSetting_LargeCustomValueUserStyleSetting {
+  fn as_user_style_setting_large_custom_value_user_style_setting(Self) -> UserStyleSetting_LargeCustomValueUserStyleSetting
+}
+
+pub(open) trait IsUserStyleSetting_LargeCustomValueUserStyleSetting_Companion {
+  fn as_user_style_setting_large_custom_value_user_style_setting_companion(Self) -> UserStyleSetting_LargeCustomValueUserStyleSetting_Companion
+}
+
+pub(open) trait IsUserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption {
+  fn as_user_style_setting_large_custom_value_user_style_setting_custom_value_option(Self) -> UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption
+}
+
+pub(open) trait IsUserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion {
+  fn as_user_style_setting_large_custom_value_user_style_setting_custom_value_option_companion(Self) -> UserStyleSetting_LargeCustomValueUserStyleSetting_CustomValueOption_Companion
+}
+
+pub(open) trait IsUserStyleSetting_ListUserStyleSetting {
+  fn as_user_style_setting_list_user_style_setting(Self) -> UserStyleSetting_ListUserStyleSetting
+}
+
+pub(open) trait IsUserStyleSetting_ListUserStyleSetting_Companion {
+  fn as_user_style_setting_list_user_style_setting_companion(Self) -> UserStyleSetting_ListUserStyleSetting_Companion
+}
+
+pub(open) trait IsUserStyleSetting_ListUserStyleSetting_ListOption {
+  fn as_user_style_setting_list_user_style_setting_list_option(Self) -> UserStyleSetting_ListUserStyleSetting_ListOption
+}
+
+pub(open) trait IsUserStyleSetting_ListUserStyleSetting_ListOption_Companion {
+  fn as_user_style_setting_list_user_style_setting_list_option_companion(Self) -> UserStyleSetting_ListUserStyleSetting_ListOption_Companion
+}
+
+pub(open) trait IsUserStyleSetting_LongRangeUserStyleSetting {
+  fn as_user_style_setting_long_range_user_style_setting(Self) -> UserStyleSetting_LongRangeUserStyleSetting
+}
+
+pub(open) trait IsUserStyleSetting_LongRangeUserStyleSetting_Companion {
+  fn as_user_style_setting_long_range_user_style_setting_companion(Self) -> UserStyleSetting_LongRangeUserStyleSetting_Companion
+}
+
+pub(open) trait IsUserStyleSetting_LongRangeUserStyleSetting_LongRangeOption {
+  fn as_user_style_setting_long_range_user_style_setting_long_range_option(Self) -> UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption
+}
+
+pub(open) trait IsUserStyleSetting_Option {
+  fn as_user_style_setting_option(Self) -> UserStyleSetting_Option
+}
+
+pub(open) trait IsUserStyleSetting_Option_Companion {
+  fn as_user_style_setting_option_companion(Self) -> UserStyleSetting_Option_Companion
+}
+
+pub(open) trait IsUserStyleSetting_Option_Id {
+  fn as_user_style_setting_option_id(Self) -> UserStyleSetting_Option_Id
+}
+
+pub(open) trait IsUserStyleSetting_Option_Id_Companion {
+  fn as_user_style_setting_option_id_companion(Self) -> UserStyleSetting_Option_Id_Companion
+}
+
+pub(open) trait IsUserStyleSetting_WatchFaceEditorData {
+  fn as_user_style_setting_watch_face_editor_data(Self) -> UserStyleSetting_WatchFaceEditorData
+}
+
+pub(open) trait IsUserStyleSetting_WatchFaceEditorData_Companion {
+  fn as_user_style_setting_watch_face_editor_data_companion(Self) -> UserStyleSetting_WatchFaceEditorData_Companion
+}
+
+pub(open) trait IsUserStyle_Companion {
+  fn as_user_style_companion(Self) -> UserStyle_Companion
+}
+
+pub(open) trait IsWatchFaceLayer {
+  fn as_watch_face_layer(Self) -> WatchFaceLayer
+}
+
+pub(open) trait IsWatchFaceLayer_Companion {
+  fn as_watch_face_layer_companion(Self) -> WatchFaceLayer_Companion
+}
+
+pub(open) trait IsWireSizeAndDimensions {
+  fn as_wire_size_and_dimensions(Self) -> WireSizeAndDimensions
+}

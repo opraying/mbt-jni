@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceControl/IRemoteWatchFaceView_Stub.generated.mbt

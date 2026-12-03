@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/ResourceBuilders_ImageResource_Builder.generated.mbt

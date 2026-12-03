@@ -242,3 +242,76 @@ pub fn View::apply_system_bar_padding(
   self.request_apply_insets()
   sub
 }
+
+///|
+priv struct ImeAnimCallback {
+  on_progress : (Int32, Float) -> Unit
+}
+
+///|
+impl WindowInsetsAnimation_CallbackImpl for ImeAnimCallback with fn on_progress(
+  self,
+  _host,
+  insets,
+  running_animations,
+) {
+  let ime_mask = WindowInsets_Type::ime()
+  let ime_bottom = insets.get_insets(ime_mask).get_bottom()
+  let mut fraction : Float = 0.0
+  let count = running_animations.size()
+  for i in 0..<count {
+    match running_animations.get(i) {
+      Some(obj) =>
+        match WindowInsetsAnimation::cast(obj) {
+          Some(anim) =>
+            if (anim.type_mask() & ime_mask) != 0 {
+              fraction = anim.interpolated_fraction()
+              break
+            }
+          None => ()
+        }
+      None => ()
+    }
+  }
+  (self.on_progress)(ime_bottom, fraction)
+  insets
+}
+
+///|
+/// Registers a `WindowInsetsAnimation.Callback` (API 30+) on `self` that
+/// invokes `on_progress(ime_bottom_px, interpolated_fraction)` on each frame
+/// of a soft-keyboard (IME) transition, returning a `Subscription` whose
+/// `cancel()` detaches the callback.
+/// Returns `Subscription::empty()` safely on non-Android hosts and API < 30.
+pub fn View::on_ime_animation(
+  self : View,
+  on_progress : (Int32, Float) -> Unit,
+) -> @JniRuntime.Subscription {
+  if !@JniRuntime.is_android() ||
+    !WindowInsetsAnimation_Callback::from_impl_available() ||
+    !View::set_window_insets_animation_callback_available() {
+    return @JniRuntime.Subscription::empty()
+  }
+  let weak = @JniRuntime.WeakRef::new(self)
+  try {
+    let cb : ImeAnimCallback = { on_progress, }
+    let callback = WindowInsetsAnimation_Callback::from_impl(
+      cb,
+      WindowInsetsAnimation_Callback_DISPATCH_MODE_CONTINUE_ON_SUBTREE,
+    )
+    self.set_window_insets_animation_callback(Some(callback))
+    @JniRuntime.Subscription::new(fn() {
+      match weak.get() {
+        Some(view) =>
+          view.set_window_insets_animation_callback(
+            (None : WindowInsetsAnimation_Callback?),
+          ) catch {
+            _ => ()
+          }
+        None => ()
+      }
+    })
+  } catch {
+    _ => @JniRuntime.Subscription::empty()
+  }
+}

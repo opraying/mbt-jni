@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/LayoutElementBuilders_SpanImage_Builder.generated.mbt

@@ -31,9 +31,33 @@ pub impl @debug.Debug for IdentityCredential
 pub impl IsIdentityCredential for IdentityCredential
 pub impl @JniRuntime.JavaObject for IdentityCredential
 
+pub struct PresentationSession(@JniRuntime.JObject)
+pub fn PresentationSession::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PresentationSession::as_presentation_session(Self) -> Self
+pub fn PresentationSession::equal(Self, Self) -> Bool
+pub fn PresentationSession::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PresentationSession::hash(Self) -> Int32
+pub fn PresentationSession::hash_combine(Self, Hasher) -> Unit
+pub fn PresentationSession::not_equal(Self, Self) -> Bool
+pub fn PresentationSession::output(Self, &Logger) -> Unit
+pub fn PresentationSession::static_class_name() -> Bytes?
+pub fn PresentationSession::tap(Self, (Self) -> Unit) -> Self
+pub fn PresentationSession::to_repr(Self) -> @debug.Repr
+pub fn PresentationSession::to_string(Self) -> String
+pub impl Eq for PresentationSession
+pub impl Hash for PresentationSession
+pub impl Show for PresentationSession
+pub impl @debug.Debug for PresentationSession
+pub impl IsPresentationSession for PresentationSession
+pub impl @JniRuntime.JavaObject for PresentationSession
+
 // Type aliases
 
 // Traits
 pub(open) trait IsIdentityCredential {
   fn as_identity_credential(Self) -> IdentityCredential
+}
+
+pub(open) trait IsPresentationSession {
+  fn as_presentation_session(Self) -> PresentationSession
 }

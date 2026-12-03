@@ -43,6 +43,7 @@ void jni_gil_restore_ptr(int32_t *token);
 int32_t jni_gil_hold(void);
 void jni_gil_unhold(int32_t acquired);
 void jni_gil_unhold_ptr(int32_t *acquired);
+int32_t jni_is_realtime_thread(void);
 
 #define JNI_GIL_RELEASE_SCOPE                                                  \
   int32_t jni_gil_tok_ __attribute__((cleanup(jni_gil_restore_ptr), unused)) = \

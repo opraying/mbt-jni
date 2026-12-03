@@ -1,0 +1,1 @@
+../generated/AndroidxWearWidget/ArcLayout_LayoutParams_VerticalAlignment.generated.mbt

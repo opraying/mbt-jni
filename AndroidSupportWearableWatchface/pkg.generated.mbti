@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidSupportWearableWatchface"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct IWatchFaceService(@JniRuntime.JObject)
+pub fn IWatchFaceService::as_i_watch_face_service(Self) -> Self
+pub fn IWatchFaceService::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IWatchFaceService::equal(Self, Self) -> Bool
+pub fn IWatchFaceService::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IWatchFaceService::hash(Self) -> Int32
+pub fn IWatchFaceService::hash_combine(Self, Hasher) -> Unit
+pub fn IWatchFaceService::not_equal(Self, Self) -> Bool
+pub fn IWatchFaceService::output(Self, &Logger) -> Unit
+pub fn IWatchFaceService::static_class_name() -> Bytes?
+pub fn IWatchFaceService::tap(Self, (Self) -> Unit) -> Self
+pub fn IWatchFaceService::to_repr(Self) -> @debug.Repr
+pub fn IWatchFaceService::to_string(Self) -> String
+pub impl Eq for IWatchFaceService
+pub impl Hash for IWatchFaceService
+pub impl Show for IWatchFaceService
+pub impl @debug.Debug for IWatchFaceService
+pub impl IsIWatchFaceService for IWatchFaceService
+pub impl @JniRuntime.JavaObject for IWatchFaceService
+
+pub struct WatchFaceStyle(@JniRuntime.JObject)
+pub fn WatchFaceStyle::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WatchFaceStyle::as_watch_face_style(Self) -> Self
+pub fn WatchFaceStyle::equal(Self, Self) -> Bool
+pub fn WatchFaceStyle::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WatchFaceStyle::hash(Self) -> Int32
+pub fn WatchFaceStyle::hash_combine(Self, Hasher) -> Unit
+pub fn WatchFaceStyle::not_equal(Self, Self) -> Bool
+pub fn WatchFaceStyle::output(Self, &Logger) -> Unit
+pub fn WatchFaceStyle::static_class_name() -> Bytes?
+pub fn WatchFaceStyle::tap(Self, (Self) -> Unit) -> Self
+pub fn WatchFaceStyle::to_repr(Self) -> @debug.Repr
+pub fn WatchFaceStyle::to_string(Self) -> String
+pub impl Eq for WatchFaceStyle
+pub impl Hash for WatchFaceStyle
+pub impl Show for WatchFaceStyle
+pub impl @debug.Debug for WatchFaceStyle
+pub impl IsWatchFaceStyle for WatchFaceStyle
+pub impl @JniRuntime.JavaObject for WatchFaceStyle
+
+// Type aliases
+
+// Traits
+pub(open) trait IsIWatchFaceService {
+  fn as_i_watch_face_service(Self) -> IWatchFaceService
+}
+
+pub(open) trait IsWatchFaceStyle {
+  fn as_watch_face_style(Self) -> WatchFaceStyle
+}

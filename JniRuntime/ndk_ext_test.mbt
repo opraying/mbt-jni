@@ -210,6 +210,38 @@ test "NDK §6 host stubs raise unavailable and return safe defaults" {
 
   assert_true(@JniRuntime.shared_memory_size(-1) < 0L)
   assert_true(!@JniRuntime.shared_memory_set_prot(-1, 1))
+
+  assert_eq(@JniRuntime.MOTION_AXIS_VSCROLL, 9)
+  assert_eq(@JniRuntime.MOTION_AXIS_HSCROLL, 10)
+  assert_eq(@JniRuntime.MOTION_AXIS_SCROLL, 26)
+  let mut motion_unavail = false
+  ignore(@JniRuntime.motion_event_batch(obj, include_history=true)) catch {
+    e => motion_unavail = e.is_unavailable()
+  }
+  assert_true(motion_unavail)
+  let sample : @JniRuntime.MotionPointerSample = {
+    pointer_id: 0,
+    x: 12.5,
+    y: 34.0,
+    pressure: 1.0,
+    size: 0.25,
+    tool_type: 1,
+  }
+  let batch : @JniRuntime.MotionEventBatch = {
+    action_masked: 2,
+    action_index: 0,
+    event_time_ms: 99L,
+    button_state: 0,
+    meta_state: 0,
+    vscroll: 0.0,
+    hscroll: 0.0,
+    rotary_scroll: 1.5,
+    pointers: [sample],
+    history_xy: [10.0, 30.0],
+  }
+  assert_eq(batch, batch)
+  assert_true(batch.to_string().contains("MotionEventBatch"))
+  assert_true(sample.to_repr().to_string().contains("MotionPointerSample"))
 }
 
 ///|

@@ -17,6 +17,7 @@ Usage:
   ./scripts/jni-build.sh extern-abi
   ./scripts/jni-build.sh publish-check
   ./scripts/jni-build.sh apk      [example]
+  ./scripts/jni-build.sh aab      [example]
   ./scripts/jni-build.sh apk-smoke [-s SERIAL]... [--no-build] [example ...]
   ./scripts/jni-build.sh check-abi [ABI ...]
   ./scripts/jni-build.sh device-test [android-test.sh args...]
@@ -34,6 +35,7 @@ Subcommands:
   publish-check
                Run check-tree, 0-warning check, stub presence, and .moonignore dry run.
   apk          Build multi-ABI Android APK via scripts/android-apk.sh.
+  aab          Build multi-ABI Android App Bundle (.aab) via scripts/android-aab.sh.
   apk-smoke    Build, install and drive every example on each online emulator
                (CheckJNI on, bounded timeouts) via scripts/apk-smoke.sh.
   check-abi    Build + strict-link the runtime for arm64-v8a, x86_64 and
@@ -62,7 +64,7 @@ strip_pkg_prefix() {
   echo "${p}"
 }
 
-DEFAULT_GEN_PKGS=(JavaLang Android AndroidOs AndroidContent AndroidContentPm AndroidView AndroidViewAccessibility AndroidViewAnimation AndroidViewInputmethod AndroidWindow AndroidWidget AndroidApp AndroidAnimation AndroidGraphics AndroidGraphicsFonts AndroidUtil JavaUtil JavaIo JavaNet JavaNio JavaNioCharset JavaNioFile JavaxNetSsl JavaSecurity JavaxCrypto JavaxCryptoSpec AndroidSecurityKeystore AndroidIcuText AndroidIcuNumber OrgJson AndroidText AndroidTextStyle AndroidTextMethod AndroidGraphicsDrawable AndroidContentRes AndroidNet AndroidNetNsd AndroidWebkit AndroidMedia AndroidProvider AndroidDatabase AndroidDatabaseSqlite AndroidBluetooth AndroidBluetoothLe AndroidHardwareCamera2 AndroidHardwareCamera2Params)
+DEFAULT_GEN_PKGS=(JavaLang Android AndroidOs AndroidContent AndroidContentPm AndroidView AndroidViewAccessibility AndroidViewAnimation AndroidViewInputmethod AndroidWindow AndroidWidget AndroidApp AndroidAnimation AndroidGraphics AndroidGraphicsFonts AndroidUtil JavaUtil JavaIo JavaNet JavaNio JavaNioCharset JavaNioFile JavaxNetSsl JavaSecurity JavaxCrypto JavaxCryptoSpec AndroidSecurityKeystore AndroidIcuText AndroidIcuNumber OrgJson AndroidText AndroidTextStyle AndroidTextMethod AndroidGraphicsDrawable AndroidContentRes AndroidNet AndroidNetNsd AndroidWebkit AndroidMedia AndroidProvider AndroidDatabase AndroidDatabaseSqlite AndroidBluetooth AndroidBluetoothLe AndroidHardwareBiometrics AndroidHardwareCamera2 AndroidHardwareCamera2Params)
 
 case "${CMD}" in
   generate)
@@ -189,6 +191,9 @@ case "${CMD}" in
     ;;
   apk)
     exec ./scripts/android-apk.sh "$@"
+    ;;
+  aab)
+    exec ./scripts/android-aab.sh "$@"
     ;;
   apk-smoke)
     exec ./scripts/apk-smoke.sh "$@"

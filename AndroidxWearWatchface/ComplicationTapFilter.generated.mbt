@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/ComplicationTapFilter.generated.mbt

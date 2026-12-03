@@ -11,6 +11,26 @@ import {
 // Errors
 
 // Types and methods
+pub struct AbstractResolvableFuture[V](@JniRuntime.JObject)
+pub fn[V] AbstractResolvableFuture::as_abstract_resolvable_future(Self[V]) -> Self[@JniRuntime.JObject]
+pub fn[V] AbstractResolvableFuture::as_jobject(Self[V]) -> @JniRuntime.JObject
+pub fn[V] AbstractResolvableFuture::equal(Self[V], Self[V]) -> Bool
+pub fn[V] AbstractResolvableFuture::from_jobject(@JniRuntime.JObject) -> Self[V]
+pub fn[V] AbstractResolvableFuture::hash(Self[V]) -> Int32
+pub fn[V] AbstractResolvableFuture::hash_combine(Self[V], Hasher) -> Unit
+pub fn[V] AbstractResolvableFuture::not_equal(Self[V], Self[V]) -> Bool
+pub fn[V] AbstractResolvableFuture::output(Self[V], &Logger) -> Unit
+pub fn[V] AbstractResolvableFuture::static_class_name() -> Bytes?
+pub fn[V] AbstractResolvableFuture::tap(Self[V], (Self[V]) -> Unit) -> Self[V]
+pub fn[V] AbstractResolvableFuture::to_repr(Self[V]) -> @debug.Repr
+pub fn[V] AbstractResolvableFuture::to_string(Self[V]) -> String
+pub impl[V] Eq for AbstractResolvableFuture[V]
+pub impl[V] Hash for AbstractResolvableFuture[V]
+pub impl[V] Show for AbstractResolvableFuture[V]
+pub impl[V] @debug.Debug for AbstractResolvableFuture[V]
+pub impl[V] IsAbstractResolvableFuture for AbstractResolvableFuture[V]
+pub impl[V] @JniRuntime.JavaObject for AbstractResolvableFuture[V]
+
 pub struct CallbackToFutureAdapter_Completer[T](@JniRuntime.JObject)
 pub fn[T] CallbackToFutureAdapter_Completer::as_callback_to_future_adapter_completer(Self[T]) -> Self[@JniRuntime.JObject]
 pub fn[T] CallbackToFutureAdapter_Completer::as_jobject(Self[T]) -> @JniRuntime.JObject
@@ -31,9 +51,39 @@ pub impl[T] @debug.Debug for CallbackToFutureAdapter_Completer[T]
 pub impl[T] IsCallbackToFutureAdapter_Completer for CallbackToFutureAdapter_Completer[T]
 pub impl[T] @JniRuntime.JavaObject for CallbackToFutureAdapter_Completer[T]
 
+pub struct ResolvableFuture[V](@JniRuntime.JObject)
+pub fn[V] ResolvableFuture::as_abstract_resolvable_future(Self[V]) -> AbstractResolvableFuture[@JniRuntime.JObject]
+pub fn[V] ResolvableFuture::as_jobject(Self[V]) -> @JniRuntime.JObject
+pub fn[V] ResolvableFuture::as_resolvable_future(Self[V]) -> Self[@JniRuntime.JObject]
+pub fn[V] ResolvableFuture::equal(Self[V], Self[V]) -> Bool
+pub fn[V] ResolvableFuture::from_jobject(@JniRuntime.JObject) -> Self[V]
+pub fn[V] ResolvableFuture::hash(Self[V]) -> Int32
+pub fn[V] ResolvableFuture::hash_combine(Self[V], Hasher) -> Unit
+pub fn[V] ResolvableFuture::not_equal(Self[V], Self[V]) -> Bool
+pub fn[V] ResolvableFuture::output(Self[V], &Logger) -> Unit
+pub fn[V] ResolvableFuture::static_class_name() -> Bytes?
+pub fn[V] ResolvableFuture::tap(Self[V], (Self[V]) -> Unit) -> Self[V]
+pub fn[V] ResolvableFuture::to_repr(Self[V]) -> @debug.Repr
+pub fn[V] ResolvableFuture::to_string(Self[V]) -> String
+pub impl[V] Eq for ResolvableFuture[V]
+pub impl[V] Hash for ResolvableFuture[V]
+pub impl[V] Show for ResolvableFuture[V]
+pub impl[V] @debug.Debug for ResolvableFuture[V]
+pub impl[V] IsAbstractResolvableFuture for ResolvableFuture[V]
+pub impl[V] IsResolvableFuture for ResolvableFuture[V]
+pub impl[V] @JniRuntime.JavaObject for ResolvableFuture[V]
+
 // Type aliases
 
 // Traits
+pub(open) trait IsAbstractResolvableFuture {
+  fn as_abstract_resolvable_future(Self) -> AbstractResolvableFuture[@JniRuntime.JObject]
+}
+
 pub(open) trait IsCallbackToFutureAdapter_Completer {
   fn as_callback_to_future_adapter_completer(Self) -> CallbackToFutureAdapter_Completer[@JniRuntime.JObject]
+}
+
+pub(open) trait IsResolvableFuture {
+  fn as_resolvable_future(Self) -> ResolvableFuture[@JniRuntime.JObject]
 }

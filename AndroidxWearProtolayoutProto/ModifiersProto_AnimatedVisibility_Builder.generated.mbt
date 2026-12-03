@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/ModifiersProto_AnimatedVisibility_Builder.generated.mbt

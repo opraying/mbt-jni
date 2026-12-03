@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/LayoutElementProto_ArcLine_Builder.generated.mbt

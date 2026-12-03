@@ -31,9 +31,57 @@ pub impl @debug.Debug for DeviceProductInfo
 pub impl IsDeviceProductInfo for DeviceProductInfo
 pub impl @JniRuntime.JavaObject for DeviceProductInfo
 
+pub struct DisplayManager(@JniRuntime.JObject)
+pub fn DisplayManager::as_display_manager(Self) -> Self
+pub fn DisplayManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DisplayManager::equal(Self, Self) -> Bool
+pub fn DisplayManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DisplayManager::hash(Self) -> Int32
+pub fn DisplayManager::hash_combine(Self, Hasher) -> Unit
+pub fn DisplayManager::not_equal(Self, Self) -> Bool
+pub fn DisplayManager::output(Self, &Logger) -> Unit
+pub fn DisplayManager::static_class_name() -> Bytes?
+pub fn DisplayManager::tap(Self, (Self) -> Unit) -> Self
+pub fn DisplayManager::to_repr(Self) -> @debug.Repr
+pub fn DisplayManager::to_string(Self) -> String
+pub impl Eq for DisplayManager
+pub impl Hash for DisplayManager
+pub impl Show for DisplayManager
+pub impl @debug.Debug for DisplayManager
+pub impl IsDisplayManager for DisplayManager
+pub impl @JniRuntime.JavaObject for DisplayManager
+
+pub struct DisplayManager_DisplayListener(@JniRuntime.JObject)
+pub fn DisplayManager_DisplayListener::as_display_manager_display_listener(Self) -> Self
+pub fn DisplayManager_DisplayListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DisplayManager_DisplayListener::equal(Self, Self) -> Bool
+pub fn DisplayManager_DisplayListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DisplayManager_DisplayListener::hash(Self) -> Int32
+pub fn DisplayManager_DisplayListener::hash_combine(Self, Hasher) -> Unit
+pub fn DisplayManager_DisplayListener::not_equal(Self, Self) -> Bool
+pub fn DisplayManager_DisplayListener::output(Self, &Logger) -> Unit
+pub fn DisplayManager_DisplayListener::static_class_name() -> Bytes?
+pub fn DisplayManager_DisplayListener::tap(Self, (Self) -> Unit) -> Self
+pub fn DisplayManager_DisplayListener::to_repr(Self) -> @debug.Repr
+pub fn DisplayManager_DisplayListener::to_string(Self) -> String
+pub impl Eq for DisplayManager_DisplayListener
+pub impl Hash for DisplayManager_DisplayListener
+pub impl Show for DisplayManager_DisplayListener
+pub impl @debug.Debug for DisplayManager_DisplayListener
+pub impl IsDisplayManager_DisplayListener for DisplayManager_DisplayListener
+pub impl @JniRuntime.JavaObject for DisplayManager_DisplayListener
+
 // Type aliases
 
 // Traits
 pub(open) trait IsDeviceProductInfo {
   fn as_device_product_info(Self) -> DeviceProductInfo
+}
+
+pub(open) trait IsDisplayManager {
+  fn as_display_manager(Self) -> DisplayManager
+}
+
+pub(open) trait IsDisplayManager_DisplayListener {
+  fn as_display_manager_display_listener(Self) -> DisplayManager_DisplayListener
 }

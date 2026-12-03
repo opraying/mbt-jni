@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxWearWatchfaceComplications"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ComplicationDataSourceInfo(@JniRuntime.JObject)
+pub fn ComplicationDataSourceInfo::as_complication_data_source_info(Self) -> Self
+pub fn ComplicationDataSourceInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationDataSourceInfo::equal(Self, Self) -> Bool
+pub fn ComplicationDataSourceInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationDataSourceInfo::hash(Self) -> Int32
+pub fn ComplicationDataSourceInfo::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationDataSourceInfo::not_equal(Self, Self) -> Bool
+pub fn ComplicationDataSourceInfo::output(Self, &Logger) -> Unit
+pub fn ComplicationDataSourceInfo::static_class_name() -> Bytes?
+pub fn ComplicationDataSourceInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationDataSourceInfo::to_repr(Self) -> @debug.Repr
+pub fn ComplicationDataSourceInfo::to_string(Self) -> String
+pub impl Eq for ComplicationDataSourceInfo
+pub impl Hash for ComplicationDataSourceInfo
+pub impl Show for ComplicationDataSourceInfo
+pub impl @debug.Debug for ComplicationDataSourceInfo
+pub impl IsComplicationDataSourceInfo for ComplicationDataSourceInfo
+pub impl @JniRuntime.JavaObject for ComplicationDataSourceInfo
+
+pub struct ComplicationSlotBounds(@JniRuntime.JObject)
+pub fn ComplicationSlotBounds::as_complication_slot_bounds(Self) -> Self
+pub fn ComplicationSlotBounds::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationSlotBounds::equal(Self, Self) -> Bool
+pub fn ComplicationSlotBounds::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationSlotBounds::hash(Self) -> Int32
+pub fn ComplicationSlotBounds::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationSlotBounds::not_equal(Self, Self) -> Bool
+pub fn ComplicationSlotBounds::output(Self, &Logger) -> Unit
+pub fn ComplicationSlotBounds::static_class_name() -> Bytes?
+pub fn ComplicationSlotBounds::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationSlotBounds::to_repr(Self) -> @debug.Repr
+pub fn ComplicationSlotBounds::to_string(Self) -> String
+pub impl Eq for ComplicationSlotBounds
+pub impl Hash for ComplicationSlotBounds
+pub impl Show for ComplicationSlotBounds
+pub impl @debug.Debug for ComplicationSlotBounds
+pub impl IsComplicationSlotBounds for ComplicationSlotBounds
+pub impl @JniRuntime.JavaObject for ComplicationSlotBounds
+
+pub struct DefaultComplicationDataSourcePolicy(@JniRuntime.JObject)
+pub fn DefaultComplicationDataSourcePolicy::as_default_complication_data_source_policy(Self) -> Self
+pub fn DefaultComplicationDataSourcePolicy::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DefaultComplicationDataSourcePolicy::equal(Self, Self) -> Bool
+pub fn DefaultComplicationDataSourcePolicy::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DefaultComplicationDataSourcePolicy::hash(Self) -> Int32
+pub fn DefaultComplicationDataSourcePolicy::hash_combine(Self, Hasher) -> Unit
+pub fn DefaultComplicationDataSourcePolicy::not_equal(Self, Self) -> Bool
+pub fn DefaultComplicationDataSourcePolicy::output(Self, &Logger) -> Unit
+pub fn DefaultComplicationDataSourcePolicy::static_class_name() -> Bytes?
+pub fn DefaultComplicationDataSourcePolicy::tap(Self, (Self) -> Unit) -> Self
+pub fn DefaultComplicationDataSourcePolicy::to_repr(Self) -> @debug.Repr
+pub fn DefaultComplicationDataSourcePolicy::to_string(Self) -> String
+pub impl Eq for DefaultComplicationDataSourcePolicy
+pub impl Hash for DefaultComplicationDataSourcePolicy
+pub impl Show for DefaultComplicationDataSourcePolicy
+pub impl @debug.Debug for DefaultComplicationDataSourcePolicy
+pub impl IsDefaultComplicationDataSourcePolicy for DefaultComplicationDataSourcePolicy
+pub impl @JniRuntime.JavaObject for DefaultComplicationDataSourcePolicy
+
+// Type aliases
+
+// Traits
+pub(open) trait IsComplicationDataSourceInfo {
+  fn as_complication_data_source_info(Self) -> ComplicationDataSourceInfo
+}
+
+pub(open) trait IsComplicationSlotBounds {
+  fn as_complication_slot_bounds(Self) -> ComplicationSlotBounds
+}
+
+pub(open) trait IsDefaultComplicationDataSourcePolicy {
+  fn as_default_complication_data_source_policy(Self) -> DefaultComplicationDataSourcePolicy
+}

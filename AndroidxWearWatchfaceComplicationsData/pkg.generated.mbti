@@ -1,0 +1,2857 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxWearWatchfaceComplicationsData"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidApp",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidIcuUtil",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidSupportWearableComplications",
+  "opraying/jni/AndroidxVersionedparcelable",
+  "opraying/jni/AndroidxWearProtolayoutExpression",
+  "opraying/jni/AndroidxWearProtolayoutExpressionPipeline",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaLangAnnotation",
+  "opraying/jni/JavaTime",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JniRuntime",
+  "opraying/jni/KotlinCoroutines",
+  "opraying/jni/KotlinxCoroutinesFlow",
+}
+
+// Values
+pub const ComplicationDisplayPolicies_ALWAYS_DISPLAY : Int32 = 0
+
+pub const ComplicationDisplayPolicies_DO_NOT_SHOW_WHEN_DEVICE_LOCKED : Int32 = 1
+
+pub const ComplicationPersistencePolicies_CACHING_ALLOWED : Int32 = 0
+
+pub const ComplicationPersistencePolicies_DO_NOT_PERSIST : Int32 = 1
+
+pub const DataKt_TAG : String = "Data.kt"
+
+pub const ImageKt_PLACEHOLDER_IMAGE_RESOURCE_ID : Int32 = -1
+
+pub const RangedValueComplicationData_TYPE_PERCENTAGE : Int32 = 2
+
+pub const RangedValueComplicationData_TYPE_RATING : Int32 = 1
+
+pub const RangedValueComplicationData_TYPE_UNDEFINED : Int32 = 0
+
+// Errors
+
+// Types and methods
+pub struct ColorRamp(@JniRuntime.JObject)
+pub fn ColorRamp::as_color_ramp(Self) -> Self
+pub fn ColorRamp::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ColorRamp::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ColorRamp::cast(T) -> Self?
+pub fn ColorRamp::colors(Self) -> @JniRuntime.JIntArray
+pub fn ColorRamp::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] ColorRamp::equals(Self, T?) -> Bool
+pub fn ColorRamp::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ColorRamp::hash(Self) -> Int32
+pub fn ColorRamp::hash_code(Self) -> Int32
+pub fn ColorRamp::hash_combine(Self, Hasher) -> Unit
+pub fn ColorRamp::is_interpolated(Self) -> Bool
+pub fn ColorRamp::new(@JniRuntime.JIntArray, Bool) -> Self
+pub fn ColorRamp::not_equal(Self, Self) -> Bool
+pub fn ColorRamp::output(Self, &Logger) -> Unit
+pub fn ColorRamp::static_class_name() -> Bytes?
+pub fn ColorRamp::tap(Self, (Self) -> Unit) -> Self
+pub fn ColorRamp::to_repr(Self) -> @debug.Repr
+pub fn ColorRamp::to_string(Self) -> String
+pub fn ColorRamp::to_string_(Self) -> String
+pub impl Eq for ColorRamp
+pub impl Hash for ColorRamp
+pub impl Show for ColorRamp
+pub impl @debug.Debug for ColorRamp
+pub impl IsColorRamp for ColorRamp
+pub impl @JavaLang.IsObject for ColorRamp
+pub impl @JniRuntime.JavaObject for ColorRamp
+
+pub struct ComplicationData(@JniRuntime.JObject)
+pub fn ComplicationData::as_complication_data(Self) -> Self
+pub fn ComplicationData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationData::as_object(Self) -> @JavaLang.Object
+pub fn ComplicationData::as_wire_complication_data(Self) -> @AndroidSupportWearableComplications.ComplicationData
+pub fn[T : @JniRuntime.JavaObject] ComplicationData::cast(T) -> Self?
+pub fn ComplicationData::data_source(Self) -> @AndroidContent.ComponentName?
+pub fn ComplicationData::display_policy(Self) -> Int32
+pub fn ComplicationData::dynamic_value_invalidation_fallback(Self) -> Self?
+pub fn ComplicationData::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] ComplicationData::equals(Self, T?) -> Bool
+pub fn[T : IsComplicationData] ComplicationData::equals_unevaluated(Self, T) -> Bool
+pub fn ComplicationData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidContent.IsContext] ComplicationData::get_content_description(Self, T) -> @AndroidSupportWearableComplications.TimeDependentText?
+pub fn[T : @JavaTime.IsInstant] ComplicationData::get_next_change_instant(Self, T) -> @JavaTime.Instant
+pub fn ComplicationData::get_type(Self) -> ComplicationType
+pub fn ComplicationData::has_placeholder_fields(Self) -> Bool
+pub fn ComplicationData::hash(Self) -> Int32
+pub fn ComplicationData::hash_code(Self) -> Int32
+pub fn ComplicationData::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationData::is_tap_action_lost_due_to_serialization(Self) -> Bool
+pub fn ComplicationData::not_equal(Self, Self) -> Bool
+pub fn ComplicationData::output(Self, &Logger) -> Unit
+pub fn ComplicationData::persistence_policy(Self) -> Int32
+pub fn ComplicationData::set_tap_action_lost_due_to_serialization(Self, Bool) -> Unit
+pub fn ComplicationData::static_class_name() -> Bytes?
+pub fn ComplicationData::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationData::tap_action(Self) -> @AndroidApp.PendingIntent?
+pub fn ComplicationData::to_repr(Self) -> @debug.Repr
+pub fn ComplicationData::to_string(Self) -> String
+pub fn ComplicationData::valid_time_range(Self) -> TimeRange
+pub fn ComplicationData::validate(Self) -> Unit
+pub impl Eq for ComplicationData
+pub impl Hash for ComplicationData
+pub impl Show for ComplicationData
+pub impl @debug.Debug for ComplicationData
+pub impl IsComplicationData for ComplicationData
+pub impl @JavaLang.IsObject for ComplicationData
+pub impl @JniRuntime.JavaObject for ComplicationData
+
+pub struct ComplicationDataEvaluator(@JniRuntime.JObject)
+pub fn ComplicationDataEvaluator::as_complication_data_evaluator(Self) -> Self
+pub fn ComplicationDataEvaluator::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationDataEvaluator::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ComplicationDataEvaluator::cast(T) -> Self?
+pub fn ComplicationDataEvaluator::equal(Self, Self) -> Bool
+pub fn[T : @AndroidSupportWearableComplications.IsComplicationData] ComplicationDataEvaluator::evaluate(Self, T) -> @KotlinxCoroutinesFlow.Flow[@AndroidSupportWearableComplications.ComplicationData]
+pub fn ComplicationDataEvaluator::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationDataEvaluator::get_companion() -> ComplicationDataEvaluator_Companion
+pub fn ComplicationDataEvaluator::hash(Self) -> Int32
+pub fn ComplicationDataEvaluator::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationDataEvaluator::new() -> Self
+pub fn[T0 : @AndroidxWearProtolayoutExpressionPipeline.IsStateStore, T1 : @AndroidxWearProtolayoutExpressionPipeline.IsPlatformTimeUpdateNotifier, T2 : @JavaUtil.IsMap] ComplicationDataEvaluator::new_state_store_platform_time_update_notifier_map_bool(T0?, T1?, T2, Bool) -> Self
+pub fn[T0 : @AndroidxWearProtolayoutExpressionPipeline.IsStateStore, T1 : @AndroidxWearProtolayoutExpressionPipeline.IsPlatformTimeUpdateNotifier, T2 : @JavaUtil.IsMap, T4 : @JavaUtilFunction.IsSupplier] ComplicationDataEvaluator::new_state_store_platform_time_update_notifier_map_bool_supplier(T0?, T1?, T2, Bool, T4?) -> Self
+pub fn ComplicationDataEvaluator::not_equal(Self, Self) -> Bool
+pub fn ComplicationDataEvaluator::output(Self, &Logger) -> Unit
+pub fn ComplicationDataEvaluator::static_class_name() -> Bytes?
+pub fn ComplicationDataEvaluator::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationDataEvaluator::to_repr(Self) -> @debug.Repr
+pub fn ComplicationDataEvaluator::to_string(Self) -> String
+pub impl Eq for ComplicationDataEvaluator
+pub impl Hash for ComplicationDataEvaluator
+pub impl Show for ComplicationDataEvaluator
+pub impl @debug.Debug for ComplicationDataEvaluator
+pub impl IsComplicationDataEvaluator for ComplicationDataEvaluator
+pub impl @JavaLang.IsObject for ComplicationDataEvaluator
+pub impl @JniRuntime.JavaObject for ComplicationDataEvaluator
+
+pub struct ComplicationDataEvaluatorKt(@JniRuntime.JObject)
+pub fn ComplicationDataEvaluatorKt::as_complication_data_evaluator_kt(Self) -> Self
+pub fn[T : @KotlinCoroutines.IsCoroutineContext] ComplicationDataEvaluatorKt::as_executor(T) -> @JavaUtilConcurrent.Executor
+pub fn ComplicationDataEvaluatorKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationDataEvaluatorKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ComplicationDataEvaluatorKt::cast(T) -> Self?
+pub fn ComplicationDataEvaluatorKt::equal(Self, Self) -> Bool
+pub fn ComplicationDataEvaluatorKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationDataEvaluatorKt::hash(Self) -> Int32
+pub fn ComplicationDataEvaluatorKt::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationDataEvaluatorKt::not_equal(Self, Self) -> Bool
+pub fn ComplicationDataEvaluatorKt::output(Self, &Logger) -> Unit
+pub fn ComplicationDataEvaluatorKt::static_class_name() -> Bytes?
+pub fn ComplicationDataEvaluatorKt::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationDataEvaluatorKt::to_repr(Self) -> @debug.Repr
+pub fn ComplicationDataEvaluatorKt::to_string(Self) -> String
+pub impl Eq for ComplicationDataEvaluatorKt
+pub impl Hash for ComplicationDataEvaluatorKt
+pub impl Show for ComplicationDataEvaluatorKt
+pub impl @debug.Debug for ComplicationDataEvaluatorKt
+pub impl IsComplicationDataEvaluatorKt for ComplicationDataEvaluatorKt
+pub impl @JavaLang.IsObject for ComplicationDataEvaluatorKt
+pub impl @JniRuntime.JavaObject for ComplicationDataEvaluatorKt
+
+pub struct ComplicationDataEvaluator_Companion(@JniRuntime.JObject)
+pub fn ComplicationDataEvaluator_Companion::as_complication_data_evaluator_companion(Self) -> Self
+pub fn ComplicationDataEvaluator_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationDataEvaluator_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ComplicationDataEvaluator_Companion::cast(T) -> Self?
+pub fn ComplicationDataEvaluator_Companion::equal(Self, Self) -> Bool
+pub fn ComplicationDataEvaluator_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationDataEvaluator_Companion::hash(Self) -> Int32
+pub fn ComplicationDataEvaluator_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationDataEvaluator_Companion::invalid_data(Self) -> @AndroidSupportWearableComplications.ComplicationData
+pub fn ComplicationDataEvaluator_Companion::not_equal(Self, Self) -> Bool
+pub fn ComplicationDataEvaluator_Companion::output(Self, &Logger) -> Unit
+pub fn ComplicationDataEvaluator_Companion::static_class_name() -> Bytes?
+pub fn ComplicationDataEvaluator_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationDataEvaluator_Companion::to_repr(Self) -> @debug.Repr
+pub fn ComplicationDataEvaluator_Companion::to_string(Self) -> String
+pub impl Eq for ComplicationDataEvaluator_Companion
+pub impl Hash for ComplicationDataEvaluator_Companion
+pub impl Show for ComplicationDataEvaluator_Companion
+pub impl @debug.Debug for ComplicationDataEvaluator_Companion
+pub impl IsComplicationDataEvaluator_Companion for ComplicationDataEvaluator_Companion
+pub impl @JavaLang.IsObject for ComplicationDataEvaluator_Companion
+pub impl @JniRuntime.JavaObject for ComplicationDataEvaluator_Companion
+
+pub struct ComplicationData_BaseBuilder[TBuilderT, TBuiltT](@JniRuntime.JObject)
+pub fn[TBuilderT, TBuiltT] ComplicationData_BaseBuilder::as_complication_data_base_builder(Self[TBuilderT, TBuiltT]) -> Self[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn[TBuilderT, TBuiltT] ComplicationData_BaseBuilder::as_jobject(Self[TBuilderT, TBuiltT]) -> @JniRuntime.JObject
+pub fn[TBuilderT, TBuiltT] ComplicationData_BaseBuilder::as_object(Self[TBuilderT, TBuiltT]) -> @JavaLang.Object
+pub fn[TBuilderT, TBuiltT : @JniRuntime.JavaObject] ComplicationData_BaseBuilder::build(Self[TBuilderT, TBuiltT]) -> TBuiltT?
+pub fn[T : @JniRuntime.JavaObject, TBuilderT, TBuiltT] ComplicationData_BaseBuilder::cast(T) -> Self[TBuilderT, TBuiltT]?
+pub fn[TBuilderT, TBuiltT] ComplicationData_BaseBuilder::equal(Self[TBuilderT, TBuiltT], Self[TBuilderT, TBuiltT]) -> Bool
+pub fn[TBuilderT, TBuiltT] ComplicationData_BaseBuilder::from_jobject(@JniRuntime.JObject) -> Self[TBuilderT, TBuiltT]
+pub fn[TBuilderT, TBuiltT] ComplicationData_BaseBuilder::hash(Self[TBuilderT, TBuiltT]) -> Int32
+pub fn[TBuilderT, TBuiltT] ComplicationData_BaseBuilder::hash_combine(Self[TBuilderT, TBuiltT], Hasher) -> Unit
+pub fn[TBuilderT, TBuiltT] ComplicationData_BaseBuilder::not_equal(Self[TBuilderT, TBuiltT], Self[TBuilderT, TBuiltT]) -> Bool
+pub fn[TBuilderT, TBuiltT] ComplicationData_BaseBuilder::output(Self[TBuilderT, TBuiltT], &Logger) -> Unit
+pub fn[TBuilderT : @JniRuntime.JavaObject, TBuiltT, T : @AndroidContent.IsComponentName] ComplicationData_BaseBuilder::set_data_source(Self[TBuilderT, TBuiltT], T?) -> TBuilderT
+pub fn[TBuilderT : @JniRuntime.JavaObject, TBuiltT] ComplicationData_BaseBuilder::set_display_policy(Self[TBuilderT, TBuiltT], Int32) -> TBuilderT
+pub fn[TBuilderT : @JniRuntime.JavaObject, TBuiltT : @JniRuntime.JavaObject] ComplicationData_BaseBuilder::set_dynamic_value_invalidation_fallback(Self[TBuilderT, TBuiltT], TBuiltT?) -> TBuilderT
+pub fn[TBuilderT : @JniRuntime.JavaObject, TBuiltT] ComplicationData_BaseBuilder::set_persistence_policy(Self[TBuilderT, TBuiltT], Int32) -> TBuilderT
+pub fn[TBuilderT, TBuiltT] ComplicationData_BaseBuilder::static_class_name() -> Bytes?
+pub fn[TBuilderT, TBuiltT] ComplicationData_BaseBuilder::tap(Self[TBuilderT, TBuiltT], (Self[TBuilderT, TBuiltT]) -> Unit) -> Self[TBuilderT, TBuiltT]
+pub fn[TBuilderT, TBuiltT] ComplicationData_BaseBuilder::to_repr(Self[TBuilderT, TBuiltT]) -> @debug.Repr
+pub fn[TBuilderT, TBuiltT] ComplicationData_BaseBuilder::to_string(Self[TBuilderT, TBuiltT]) -> String
+pub impl[TBuilderT, TBuiltT] Eq for ComplicationData_BaseBuilder[TBuilderT, TBuiltT]
+pub impl[TBuilderT, TBuiltT] Hash for ComplicationData_BaseBuilder[TBuilderT, TBuiltT]
+pub impl[TBuilderT, TBuiltT] Show for ComplicationData_BaseBuilder[TBuilderT, TBuiltT]
+pub impl[TBuilderT, TBuiltT] @debug.Debug for ComplicationData_BaseBuilder[TBuilderT, TBuiltT]
+pub impl[TBuilderT, TBuiltT] IsComplicationData_BaseBuilder for ComplicationData_BaseBuilder[TBuilderT, TBuiltT]
+pub impl[TBuilderT, TBuiltT] @JavaLang.IsObject for ComplicationData_BaseBuilder[TBuilderT, TBuiltT]
+pub impl[TBuilderT, TBuiltT] @JniRuntime.JavaObject for ComplicationData_BaseBuilder[TBuilderT, TBuiltT]
+
+pub struct ComplicationDisplayPolicies(@JniRuntime.JObject)
+pub fn ComplicationDisplayPolicies::as_complication_display_policies(Self) -> Self
+pub fn ComplicationDisplayPolicies::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationDisplayPolicies::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ComplicationDisplayPolicies::cast(T) -> Self?
+pub fn ComplicationDisplayPolicies::equal(Self, Self) -> Bool
+pub fn ComplicationDisplayPolicies::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationDisplayPolicies::get_instance() -> Self
+pub fn ComplicationDisplayPolicies::hash(Self) -> Int32
+pub fn ComplicationDisplayPolicies::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationDisplayPolicies::not_equal(Self, Self) -> Bool
+pub fn ComplicationDisplayPolicies::output(Self, &Logger) -> Unit
+pub fn ComplicationDisplayPolicies::static_class_name() -> Bytes?
+pub fn ComplicationDisplayPolicies::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationDisplayPolicies::to_repr(Self) -> @debug.Repr
+pub fn ComplicationDisplayPolicies::to_string(Self) -> String
+pub impl Eq for ComplicationDisplayPolicies
+pub impl Hash for ComplicationDisplayPolicies
+pub impl Show for ComplicationDisplayPolicies
+pub impl @debug.Debug for ComplicationDisplayPolicies
+pub impl IsComplicationDisplayPolicies for ComplicationDisplayPolicies
+pub impl @JavaLang.IsObject for ComplicationDisplayPolicies
+pub impl @JniRuntime.JavaObject for ComplicationDisplayPolicies
+
+pub struct ComplicationDisplayPolicy(@JniRuntime.JObject)
+pub fn ComplicationDisplayPolicy::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ComplicationDisplayPolicy::as_complication_display_policy(Self) -> Self
+pub fn ComplicationDisplayPolicy::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationDisplayPolicy::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ComplicationDisplayPolicy::cast(T) -> Self?
+pub fn ComplicationDisplayPolicy::equal(Self, Self) -> Bool
+pub fn ComplicationDisplayPolicy::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationDisplayPolicy::hash(Self) -> Int32
+pub fn ComplicationDisplayPolicy::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationDisplayPolicy::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ComplicationDisplayPolicy::not_equal(Self, Self) -> Bool
+pub fn ComplicationDisplayPolicy::output(Self, &Logger) -> Unit
+pub fn ComplicationDisplayPolicy::static_class_name() -> Bytes?
+pub fn ComplicationDisplayPolicy::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationDisplayPolicy::to_repr(Self) -> @debug.Repr
+pub fn ComplicationDisplayPolicy::to_string(Self) -> String
+pub impl Eq for ComplicationDisplayPolicy
+pub impl Hash for ComplicationDisplayPolicy
+pub impl Show for ComplicationDisplayPolicy
+pub impl @debug.Debug for ComplicationDisplayPolicy
+pub impl IsComplicationDisplayPolicy for ComplicationDisplayPolicy
+pub impl @JavaLang.IsObject for ComplicationDisplayPolicy
+pub impl @JavaLangAnnotation.IsAnnotation for ComplicationDisplayPolicy
+pub impl @JniRuntime.JavaObject for ComplicationDisplayPolicy
+
+pub struct ComplicationExperimental(@JniRuntime.JObject)
+pub fn ComplicationExperimental::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ComplicationExperimental::as_complication_experimental(Self) -> Self
+pub fn ComplicationExperimental::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationExperimental::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ComplicationExperimental::cast(T) -> Self?
+pub fn ComplicationExperimental::equal(Self, Self) -> Bool
+pub fn ComplicationExperimental::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationExperimental::hash(Self) -> Int32
+pub fn ComplicationExperimental::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationExperimental::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ComplicationExperimental::not_equal(Self, Self) -> Bool
+pub fn ComplicationExperimental::output(Self, &Logger) -> Unit
+pub fn ComplicationExperimental::static_class_name() -> Bytes?
+pub fn ComplicationExperimental::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationExperimental::to_repr(Self) -> @debug.Repr
+pub fn ComplicationExperimental::to_string(Self) -> String
+pub impl Eq for ComplicationExperimental
+pub impl Hash for ComplicationExperimental
+pub impl Show for ComplicationExperimental
+pub impl @debug.Debug for ComplicationExperimental
+pub impl IsComplicationExperimental for ComplicationExperimental
+pub impl @JavaLang.IsObject for ComplicationExperimental
+pub impl @JavaLangAnnotation.IsAnnotation for ComplicationExperimental
+pub impl @JniRuntime.JavaObject for ComplicationExperimental
+
+pub struct ComplicationPersistencePolicies(@JniRuntime.JObject)
+pub fn ComplicationPersistencePolicies::as_complication_persistence_policies(Self) -> Self
+pub fn ComplicationPersistencePolicies::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationPersistencePolicies::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ComplicationPersistencePolicies::cast(T) -> Self?
+pub fn ComplicationPersistencePolicies::equal(Self, Self) -> Bool
+pub fn ComplicationPersistencePolicies::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationPersistencePolicies::get_instance() -> Self
+pub fn ComplicationPersistencePolicies::hash(Self) -> Int32
+pub fn ComplicationPersistencePolicies::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationPersistencePolicies::not_equal(Self, Self) -> Bool
+pub fn ComplicationPersistencePolicies::output(Self, &Logger) -> Unit
+pub fn ComplicationPersistencePolicies::static_class_name() -> Bytes?
+pub fn ComplicationPersistencePolicies::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationPersistencePolicies::to_repr(Self) -> @debug.Repr
+pub fn ComplicationPersistencePolicies::to_string(Self) -> String
+pub impl Eq for ComplicationPersistencePolicies
+pub impl Hash for ComplicationPersistencePolicies
+pub impl Show for ComplicationPersistencePolicies
+pub impl @debug.Debug for ComplicationPersistencePolicies
+pub impl IsComplicationPersistencePolicies for ComplicationPersistencePolicies
+pub impl @JavaLang.IsObject for ComplicationPersistencePolicies
+pub impl @JniRuntime.JavaObject for ComplicationPersistencePolicies
+
+pub struct ComplicationPersistencePolicy(@JniRuntime.JObject)
+pub fn ComplicationPersistencePolicy::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn ComplicationPersistencePolicy::as_complication_persistence_policy(Self) -> Self
+pub fn ComplicationPersistencePolicy::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationPersistencePolicy::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ComplicationPersistencePolicy::cast(T) -> Self?
+pub fn ComplicationPersistencePolicy::equal(Self, Self) -> Bool
+pub fn ComplicationPersistencePolicy::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationPersistencePolicy::hash(Self) -> Int32
+pub fn ComplicationPersistencePolicy::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationPersistencePolicy::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn ComplicationPersistencePolicy::not_equal(Self, Self) -> Bool
+pub fn ComplicationPersistencePolicy::output(Self, &Logger) -> Unit
+pub fn ComplicationPersistencePolicy::static_class_name() -> Bytes?
+pub fn ComplicationPersistencePolicy::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationPersistencePolicy::to_repr(Self) -> @debug.Repr
+pub fn ComplicationPersistencePolicy::to_string(Self) -> String
+pub impl Eq for ComplicationPersistencePolicy
+pub impl Hash for ComplicationPersistencePolicy
+pub impl Show for ComplicationPersistencePolicy
+pub impl @debug.Debug for ComplicationPersistencePolicy
+pub impl IsComplicationPersistencePolicy for ComplicationPersistencePolicy
+pub impl @JavaLang.IsObject for ComplicationPersistencePolicy
+pub impl @JavaLangAnnotation.IsAnnotation for ComplicationPersistencePolicy
+pub impl @JniRuntime.JavaObject for ComplicationPersistencePolicy
+
+pub struct ComplicationText(@JniRuntime.JObject)
+pub fn ComplicationText::as_complication_text(Self) -> Self
+pub fn ComplicationText::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationText::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ComplicationText::cast(T) -> Self?
+pub fn ComplicationText::equal(Self, Self) -> Bool
+pub fn ComplicationText::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationText::get_companion() -> ComplicationText_Companion
+pub fn ComplicationText::get_empty() -> Self
+pub fn[T : @JavaTime.IsInstant] ComplicationText::get_next_change_time(Self, T) -> @JavaTime.Instant
+pub fn ComplicationText::get_placeholder() -> Self
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @JavaTime.IsInstant] ComplicationText::get_text_at(Self, T0, T1) -> @JavaLang.CharSequence
+pub fn ComplicationText::hash(Self) -> Int32
+pub fn ComplicationText::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationText::implement(get_text_at~ : (@AndroidContentRes.Resources, @JavaTime.Instant) -> @JavaLang.CharSequence raise?, returns_same_text? : (@JavaTime.Instant, @JavaTime.Instant) -> Bool raise?, get_next_change_time~ : (@JavaTime.Instant) -> @JavaTime.Instant raise?, is_always_empty? : () -> Bool raise?, time_dependent_text~ : () -> @AndroidSupportWearableComplications.TimeDependentText raise?, to_wire_complication_text~ : () -> @AndroidSupportWearableComplications.ComplicationText raise?) -> Self raise @JniRuntime.JniError
+pub fn ComplicationText::is_always_empty(Self) -> Bool
+pub fn ComplicationText::is_placeholder(Self) -> Bool
+pub fn ComplicationText::not_equal(Self, Self) -> Bool
+pub fn ComplicationText::output(Self, &Logger) -> Unit
+pub fn[T0 : @JavaTime.IsInstant, T1 : @JavaTime.IsInstant] ComplicationText::returns_same_text(Self, T0, T1) -> Bool
+pub fn ComplicationText::static_class_name() -> Bytes?
+pub fn ComplicationText::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationText::time_dependent_text(Self) -> @AndroidSupportWearableComplications.TimeDependentText
+pub fn ComplicationText::to_repr(Self) -> @debug.Repr
+pub fn ComplicationText::to_string(Self) -> String
+pub fn ComplicationText::to_wire_complication_text(Self) -> @AndroidSupportWearableComplications.ComplicationText
+pub impl Eq for ComplicationText
+pub impl Hash for ComplicationText
+pub impl Show for ComplicationText
+pub impl @debug.Debug for ComplicationText
+pub impl IsComplicationText for ComplicationText
+pub impl @JavaLang.IsObject for ComplicationText
+pub impl @JniRuntime.JavaObject for ComplicationText
+
+pub struct ComplicationText_Companion(@JniRuntime.JObject)
+pub fn ComplicationText_Companion::as_complication_text_companion(Self) -> Self
+pub fn ComplicationText_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationText_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ComplicationText_Companion::cast(T) -> Self?
+pub fn ComplicationText_Companion::equal(Self, Self) -> Bool
+pub fn ComplicationText_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationText_Companion::hash(Self) -> Int32
+pub fn ComplicationText_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationText_Companion::not_equal(Self, Self) -> Bool
+pub fn ComplicationText_Companion::output(Self, &Logger) -> Unit
+pub fn ComplicationText_Companion::static_class_name() -> Bytes?
+pub fn ComplicationText_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationText_Companion::to_repr(Self) -> @debug.Repr
+pub fn ComplicationText_Companion::to_string(Self) -> String
+pub impl Eq for ComplicationText_Companion
+pub impl Hash for ComplicationText_Companion
+pub impl Show for ComplicationText_Companion
+pub impl @debug.Debug for ComplicationText_Companion
+pub impl IsComplicationText_Companion for ComplicationText_Companion
+pub impl @JavaLang.IsObject for ComplicationText_Companion
+pub impl @JniRuntime.JavaObject for ComplicationText_Companion
+
+pub struct ComplicationType(@JniRuntime.JObject)
+pub fn ComplicationType::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn ComplicationType::as_complication_type(Self) -> Self
+pub fn ComplicationType::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn ComplicationType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationType::as_object(Self) -> @JavaLang.Object
+pub fn ComplicationType::as_serializable(Self) -> @JavaIo.Serializable
+pub fn[T : @JniRuntime.JavaObject] ComplicationType::cast(T) -> Self?
+pub fn ComplicationType::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsComplicationType] ComplicationType::compare_to(Self, T) -> Int32
+pub fn ComplicationType::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn ComplicationType::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] ComplicationType::equals(Self, T?) -> Bool
+pub fn ComplicationType::finalize(Self) -> Unit
+pub fn ComplicationType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationType::from_wire_type(Int32) -> Self
+pub fn ComplicationType::from_wire_type_list(@JniRuntime.JIntArray) -> @JavaUtil.List[Self]
+pub fn ComplicationType::from_wire_types(@JniRuntime.JIntArray) -> @JniRuntime.JObjectArray[Self]
+pub fn ComplicationType::get_companion() -> ComplicationType_Companion
+pub fn ComplicationType::get_empty() -> Self
+pub fn ComplicationType::get_goal_progress() -> Self
+pub fn ComplicationType::get_long_text() -> Self
+pub fn ComplicationType::get_monochromatic_image() -> Self
+pub fn ComplicationType::get_no_data() -> Self
+pub fn ComplicationType::get_no_permission() -> Self
+pub fn ComplicationType::get_not_configured() -> Self
+pub fn ComplicationType::get_photo_image() -> Self
+pub fn ComplicationType::get_ranged_value() -> Self
+pub fn ComplicationType::get_short_text() -> Self
+pub fn ComplicationType::get_small_image() -> Self
+pub fn ComplicationType::get_weighted_elements() -> Self
+pub fn ComplicationType::hash(Self) -> Int32
+pub fn ComplicationType::hash_code(Self) -> Int32
+pub fn ComplicationType::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationType::name(Self) -> String
+pub fn ComplicationType::not_equal(Self, Self) -> Bool
+pub fn ComplicationType::ordinal(Self) -> Int32
+pub fn ComplicationType::output(Self, &Logger) -> Unit
+pub fn ComplicationType::static_class_name() -> Bytes?
+pub fn ComplicationType::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationType::to_repr(Self) -> @debug.Repr
+pub fn ComplicationType::to_string(Self) -> String
+pub fn ComplicationType::to_string_(Self) -> String
+pub fn ComplicationType::to_wire_complication_type(Self) -> Int32
+pub fn[T : @JavaUtil.IsCollection] ComplicationType::to_wire_types(T) -> @JniRuntime.JIntArray
+pub fn ComplicationType::value_of(String) -> Self?
+pub fn ComplicationType::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for ComplicationType
+pub impl Hash for ComplicationType
+pub impl Show for ComplicationType
+pub impl @debug.Debug for ComplicationType
+pub impl IsComplicationType for ComplicationType
+pub impl @JavaIo.IsSerializable for ComplicationType
+pub impl @JavaLang.IsComparable for ComplicationType
+pub impl @JavaLang.IsEnum for ComplicationType
+pub impl @JavaLang.IsObject for ComplicationType
+pub impl @JniRuntime.JavaObject for ComplicationType
+
+pub struct ComplicationType_Companion(@JniRuntime.JObject)
+pub fn ComplicationType_Companion::as_complication_type_companion(Self) -> Self
+pub fn ComplicationType_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationType_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ComplicationType_Companion::cast(T) -> Self?
+pub fn ComplicationType_Companion::equal(Self, Self) -> Bool
+pub fn ComplicationType_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationType_Companion::from_wire_type(Self, Int32) -> ComplicationType
+pub fn ComplicationType_Companion::from_wire_type_list(Self, @JniRuntime.JIntArray) -> @JavaUtil.List[ComplicationType]
+pub fn ComplicationType_Companion::from_wire_types(Self, @JniRuntime.JIntArray) -> @JniRuntime.JObjectArray[ComplicationType]
+pub fn ComplicationType_Companion::hash(Self) -> Int32
+pub fn ComplicationType_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationType_Companion::not_equal(Self, Self) -> Bool
+pub fn ComplicationType_Companion::output(Self, &Logger) -> Unit
+pub fn ComplicationType_Companion::static_class_name() -> Bytes?
+pub fn ComplicationType_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationType_Companion::to_repr(Self) -> @debug.Repr
+pub fn ComplicationType_Companion::to_string(Self) -> String
+pub fn[T : @JavaUtil.IsCollection] ComplicationType_Companion::to_wire_types(Self, T) -> @JniRuntime.JIntArray
+pub impl Eq for ComplicationType_Companion
+pub impl Hash for ComplicationType_Companion
+pub impl Show for ComplicationType_Companion
+pub impl @debug.Debug for ComplicationType_Companion
+pub impl IsComplicationType_Companion for ComplicationType_Companion
+pub impl @JavaLang.IsObject for ComplicationType_Companion
+pub impl @JniRuntime.JavaObject for ComplicationType_Companion
+
+pub struct CountDownTimeReference(@JniRuntime.JObject)
+pub fn CountDownTimeReference::as_count_down_time_reference(Self) -> Self
+pub fn CountDownTimeReference::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CountDownTimeReference::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CountDownTimeReference::cast(T) -> Self?
+pub fn CountDownTimeReference::equal(Self, Self) -> Bool
+pub fn CountDownTimeReference::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CountDownTimeReference::hash(Self) -> Int32
+pub fn CountDownTimeReference::hash_combine(Self, Hasher) -> Unit
+pub fn CountDownTimeReference::instant(Self) -> @JavaTime.Instant
+pub fn[T : @JavaTime.IsInstant] CountDownTimeReference::new(T) -> Self
+pub fn CountDownTimeReference::not_equal(Self, Self) -> Bool
+pub fn CountDownTimeReference::output(Self, &Logger) -> Unit
+pub fn CountDownTimeReference::static_class_name() -> Bytes?
+pub fn CountDownTimeReference::tap(Self, (Self) -> Unit) -> Self
+pub fn CountDownTimeReference::to_repr(Self) -> @debug.Repr
+pub fn CountDownTimeReference::to_string(Self) -> String
+pub impl Eq for CountDownTimeReference
+pub impl Hash for CountDownTimeReference
+pub impl Show for CountDownTimeReference
+pub impl @debug.Debug for CountDownTimeReference
+pub impl IsCountDownTimeReference for CountDownTimeReference
+pub impl @JavaLang.IsObject for CountDownTimeReference
+pub impl @JniRuntime.JavaObject for CountDownTimeReference
+
+pub struct CountUpTimeReference(@JniRuntime.JObject)
+pub fn CountUpTimeReference::as_count_up_time_reference(Self) -> Self
+pub fn CountUpTimeReference::as_jobject(Self) -> @JniRuntime.JObject
+pub fn CountUpTimeReference::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] CountUpTimeReference::cast(T) -> Self?
+pub fn CountUpTimeReference::equal(Self, Self) -> Bool
+pub fn CountUpTimeReference::from_jobject(@JniRuntime.JObject) -> Self
+pub fn CountUpTimeReference::hash(Self) -> Int32
+pub fn CountUpTimeReference::hash_combine(Self, Hasher) -> Unit
+pub fn CountUpTimeReference::instant(Self) -> @JavaTime.Instant
+pub fn[T : @JavaTime.IsInstant] CountUpTimeReference::new(T) -> Self
+pub fn CountUpTimeReference::not_equal(Self, Self) -> Bool
+pub fn CountUpTimeReference::output(Self, &Logger) -> Unit
+pub fn CountUpTimeReference::static_class_name() -> Bytes?
+pub fn CountUpTimeReference::tap(Self, (Self) -> Unit) -> Self
+pub fn CountUpTimeReference::to_repr(Self) -> @debug.Repr
+pub fn CountUpTimeReference::to_string(Self) -> String
+pub impl Eq for CountUpTimeReference
+pub impl Hash for CountUpTimeReference
+pub impl Show for CountUpTimeReference
+pub impl @debug.Debug for CountUpTimeReference
+pub impl IsCountUpTimeReference for CountUpTimeReference
+pub impl @JavaLang.IsObject for CountUpTimeReference
+pub impl @JniRuntime.JavaObject for CountUpTimeReference
+
+pub struct DataKt(@JniRuntime.JObject)
+pub fn[T0 : @AndroidSupportWearableComplications.IsComplicationTextTemplate_Builder, T1 : IsComplicationText, T2 : IsComplicationText] DataKt::add_text_and_title(T0, T1?, T2?) -> @AndroidSupportWearableComplications.ComplicationTextTemplate_Builder
+pub fn DataKt::as_data_kt(Self) -> Self
+pub fn DataKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DataKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : IsComplicationType] DataKt::as_plain_wire_complication_data(T) -> @AndroidSupportWearableComplications.ComplicationData
+pub fn[T : @AndroidSupportWearableComplications.IsComplicationTextTemplate_Builder] DataKt::build_or_null(T) -> @AndroidSupportWearableComplications.TimeDependentText?
+pub fn[T : @JniRuntime.JavaObject] DataKt::cast(T) -> Self?
+pub fn[T : IsComplicationText] DataKt::empty_to_null(T) -> ComplicationText?
+pub fn DataKt::equal(Self, Self) -> Bool
+pub fn DataKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DataKt::hash(Self) -> Int32
+pub fn DataKt::hash_combine(Self, Hasher) -> Unit
+pub fn DataKt::not_equal(Self, Self) -> Bool
+pub fn DataKt::output(Self, &Logger) -> Unit
+pub fn[T0 : IsTimeRange, T1 : @AndroidSupportWearableComplications.IsComplicationData_Builder] DataKt::set_valid_time_range(T0?, T1) -> Unit
+pub fn DataKt::static_class_name() -> Bytes?
+pub fn DataKt::tap(Self, (Self) -> Unit) -> Self
+pub fn[T : @AndroidSupportWearableComplications.IsComplicationData] DataKt::to_api_complication_data(T) -> ComplicationData
+pub fn[T : @AndroidSupportWearableComplications.IsComplicationData] DataKt::to_placeholder_complication_data(T) -> ComplicationData?
+pub fn DataKt::to_repr(Self) -> @debug.Repr
+pub fn DataKt::to_string(Self) -> String
+pub fn[W : @AndroidSupportWearableComplications.IsComplicationData] DataKt::to_typed_api_complication_data(W) -> ComplicationData
+pub impl Eq for DataKt
+pub impl Hash for DataKt
+pub impl Show for DataKt
+pub impl @debug.Debug for DataKt
+pub impl IsDataKt for DataKt
+pub impl @JavaLang.IsObject for DataKt
+pub impl @JniRuntime.JavaObject for DataKt
+
+pub struct DefaultComplicationDataSourcePolicyWireFormat(@JniRuntime.JObject)
+pub fn DefaultComplicationDataSourcePolicyWireFormat::as_default_complication_data_source_policy_wire_format(Self) -> Self
+pub fn DefaultComplicationDataSourcePolicyWireFormat::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DefaultComplicationDataSourcePolicyWireFormat::as_object(Self) -> @JavaLang.Object
+pub fn DefaultComplicationDataSourcePolicyWireFormat::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn DefaultComplicationDataSourcePolicyWireFormat::as_versioned_parcelable(Self) -> @AndroidxVersionedparcelable.VersionedParcelable
+pub fn[T : @JniRuntime.JavaObject] DefaultComplicationDataSourcePolicyWireFormat::cast(T) -> Self?
+pub fn DefaultComplicationDataSourcePolicyWireFormat::describe_contents(Self) -> Int32
+pub fn DefaultComplicationDataSourcePolicyWireFormat::equal(Self, Self) -> Bool
+pub fn DefaultComplicationDataSourcePolicyWireFormat::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DefaultComplicationDataSourcePolicyWireFormat::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]?
+pub fn DefaultComplicationDataSourcePolicyWireFormat::get_m_default_data_sources_to_try(Self) -> @JavaUtil.List[@JniRuntime.JObject]
+pub fn DefaultComplicationDataSourcePolicyWireFormat::get_m_default_type(Self) -> Int32
+pub fn DefaultComplicationDataSourcePolicyWireFormat::get_m_fallback_system_data_source(Self) -> Int32
+pub fn DefaultComplicationDataSourcePolicyWireFormat::get_m_primary_data_source_default_type(Self) -> Int32
+pub fn DefaultComplicationDataSourcePolicyWireFormat::get_m_secondary_data_source_default_type(Self) -> Int32
+pub fn DefaultComplicationDataSourcePolicyWireFormat::hash(Self) -> Int32
+pub fn DefaultComplicationDataSourcePolicyWireFormat::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaUtil.IsList] DefaultComplicationDataSourcePolicyWireFormat::new(T, Int32, Int32, Int32, Int32) -> Self
+pub fn DefaultComplicationDataSourcePolicyWireFormat::not_equal(Self, Self) -> Bool
+pub fn DefaultComplicationDataSourcePolicyWireFormat::output(Self, &Logger) -> Unit
+pub fn DefaultComplicationDataSourcePolicyWireFormat::set_m_default_data_sources_to_try(Self, @JavaUtil.List[@JniRuntime.JObject]) -> Unit
+pub fn DefaultComplicationDataSourcePolicyWireFormat::set_m_default_type(Self, Int32) -> Unit
+pub fn DefaultComplicationDataSourcePolicyWireFormat::set_m_fallback_system_data_source(Self, Int32) -> Unit
+pub fn DefaultComplicationDataSourcePolicyWireFormat::set_m_primary_data_source_default_type(Self, Int32) -> Unit
+pub fn DefaultComplicationDataSourcePolicyWireFormat::set_m_secondary_data_source_default_type(Self, Int32) -> Unit
+pub fn DefaultComplicationDataSourcePolicyWireFormat::static_class_name() -> Bytes?
+pub fn DefaultComplicationDataSourcePolicyWireFormat::tap(Self, (Self) -> Unit) -> Self
+pub fn DefaultComplicationDataSourcePolicyWireFormat::to_repr(Self) -> @debug.Repr
+pub fn DefaultComplicationDataSourcePolicyWireFormat::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] DefaultComplicationDataSourcePolicyWireFormat::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for DefaultComplicationDataSourcePolicyWireFormat
+pub impl Hash for DefaultComplicationDataSourcePolicyWireFormat
+pub impl Show for DefaultComplicationDataSourcePolicyWireFormat
+pub impl @debug.Debug for DefaultComplicationDataSourcePolicyWireFormat
+pub impl @AndroidOs.IsParcelable for DefaultComplicationDataSourcePolicyWireFormat
+pub impl @AndroidxVersionedparcelable.IsVersionedParcelable for DefaultComplicationDataSourcePolicyWireFormat
+pub impl IsDefaultComplicationDataSourcePolicyWireFormat for DefaultComplicationDataSourcePolicyWireFormat
+pub impl @JavaLang.IsObject for DefaultComplicationDataSourcePolicyWireFormat
+pub impl @JniRuntime.JavaObject for DefaultComplicationDataSourcePolicyWireFormat
+
+pub struct DefaultComplicationDataSourcePolicyWireFormatParcelizer(@JniRuntime.JObject)
+pub fn DefaultComplicationDataSourcePolicyWireFormatParcelizer::as_default_complication_data_source_policy_wire_format_parcelizer(Self) -> Self
+pub fn DefaultComplicationDataSourcePolicyWireFormatParcelizer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DefaultComplicationDataSourcePolicyWireFormatParcelizer::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DefaultComplicationDataSourcePolicyWireFormatParcelizer::cast(T) -> Self?
+pub fn DefaultComplicationDataSourcePolicyWireFormatParcelizer::equal(Self, Self) -> Bool
+pub fn DefaultComplicationDataSourcePolicyWireFormatParcelizer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn DefaultComplicationDataSourcePolicyWireFormatParcelizer::hash(Self) -> Int32
+pub fn DefaultComplicationDataSourcePolicyWireFormatParcelizer::hash_combine(Self, Hasher) -> Unit
+pub fn DefaultComplicationDataSourcePolicyWireFormatParcelizer::new() -> Self
+pub fn DefaultComplicationDataSourcePolicyWireFormatParcelizer::not_equal(Self, Self) -> Bool
+pub fn DefaultComplicationDataSourcePolicyWireFormatParcelizer::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidxVersionedparcelable.IsVersionedParcel] DefaultComplicationDataSourcePolicyWireFormatParcelizer::read(T) -> DefaultComplicationDataSourcePolicyWireFormat?
+pub fn DefaultComplicationDataSourcePolicyWireFormatParcelizer::static_class_name() -> Bytes?
+pub fn DefaultComplicationDataSourcePolicyWireFormatParcelizer::tap(Self, (Self) -> Unit) -> Self
+pub fn DefaultComplicationDataSourcePolicyWireFormatParcelizer::to_repr(Self) -> @debug.Repr
+pub fn DefaultComplicationDataSourcePolicyWireFormatParcelizer::to_string(Self) -> String
+pub fn[T0 : IsDefaultComplicationDataSourcePolicyWireFormat, T1 : @AndroidxVersionedparcelable.IsVersionedParcel] DefaultComplicationDataSourcePolicyWireFormatParcelizer::write(T0, T1) -> Unit
+pub impl Eq for DefaultComplicationDataSourcePolicyWireFormatParcelizer
+pub impl Hash for DefaultComplicationDataSourcePolicyWireFormatParcelizer
+pub impl Show for DefaultComplicationDataSourcePolicyWireFormatParcelizer
+pub impl @debug.Debug for DefaultComplicationDataSourcePolicyWireFormatParcelizer
+pub impl IsDefaultComplicationDataSourcePolicyWireFormatParcelizer for DefaultComplicationDataSourcePolicyWireFormatParcelizer
+pub impl @JavaLang.IsObject for DefaultComplicationDataSourcePolicyWireFormatParcelizer
+pub impl @JniRuntime.JavaObject for DefaultComplicationDataSourcePolicyWireFormatParcelizer
+
+pub struct DynamicComplicationText(@JniRuntime.JObject)
+pub fn DynamicComplicationText::as_complication_text(Self) -> ComplicationText
+pub fn DynamicComplicationText::as_dynamic_complication_text(Self) -> Self
+pub fn DynamicComplicationText::as_jobject(Self) -> @JniRuntime.JObject
+pub fn DynamicComplicationText::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] DynamicComplicationText::cast(T) -> Self?
+pub fn DynamicComplicationText::dynamic_value(Self) -> @AndroidxWearProtolayoutExpression.DynamicBuilders_DynamicString
+pub fn DynamicComplicationText::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] DynamicComplicationText::equals(Self, T?) -> Bool
+pub fn DynamicComplicationText::fallback_value(Self) -> @JavaLang.CharSequence
+pub fn DynamicComplicationText::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaTime.IsInstant] DynamicComplicationText::get_next_change_time(Self, T) -> @JavaTime.Instant
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @JavaTime.IsInstant] DynamicComplicationText::get_text_at(Self, T0, T1) -> @JavaLang.CharSequence
+pub fn DynamicComplicationText::hash(Self) -> Int32
+pub fn DynamicComplicationText::hash_code(Self) -> Int32
+pub fn DynamicComplicationText::hash_combine(Self, Hasher) -> Unit
+pub fn DynamicComplicationText::is_always_empty(Self) -> Bool
+pub fn DynamicComplicationText::is_placeholder(Self) -> Bool
+pub fn[T0 : @AndroidxWearProtolayoutExpression.IsDynamicBuilders_DynamicString, T1 : @JavaLang.ToCharSequence] DynamicComplicationText::new(T0, T1) -> Self
+pub fn DynamicComplicationText::not_equal(Self, Self) -> Bool
+pub fn DynamicComplicationText::output(Self, &Logger) -> Unit
+pub fn[T0 : @JavaTime.IsInstant, T1 : @JavaTime.IsInstant] DynamicComplicationText::returns_same_text(Self, T0, T1) -> Bool
+pub fn DynamicComplicationText::static_class_name() -> Bytes?
+pub fn DynamicComplicationText::tap(Self, (Self) -> Unit) -> Self
+pub fn DynamicComplicationText::time_dependent_text(Self) -> @AndroidSupportWearableComplications.TimeDependentText
+pub fn DynamicComplicationText::to_repr(Self) -> @debug.Repr
+pub fn DynamicComplicationText::to_string(Self) -> String
+pub fn DynamicComplicationText::to_string_(Self) -> String
+pub fn DynamicComplicationText::to_wire_complication_text(Self) -> @AndroidSupportWearableComplications.ComplicationText
+pub impl Eq for DynamicComplicationText
+pub impl Hash for DynamicComplicationText
+pub impl Show for DynamicComplicationText
+pub impl @debug.Debug for DynamicComplicationText
+pub impl IsComplicationText for DynamicComplicationText
+pub impl IsDynamicComplicationText for DynamicComplicationText
+pub impl @JavaLang.IsObject for DynamicComplicationText
+pub impl @JniRuntime.JavaObject for DynamicComplicationText
+
+pub struct EmptyComplicationData(@JniRuntime.JObject)
+pub fn EmptyComplicationData::as_complication_data(Self) -> ComplicationData
+pub fn EmptyComplicationData::as_empty_complication_data(Self) -> Self
+pub fn EmptyComplicationData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EmptyComplicationData::as_object(Self) -> @JavaLang.Object
+pub fn EmptyComplicationData::as_wire_complication_data(Self) -> @AndroidSupportWearableComplications.ComplicationData
+pub fn[T : @JniRuntime.JavaObject] EmptyComplicationData::cast(T) -> Self?
+pub fn EmptyComplicationData::data_source(Self) -> @AndroidContent.ComponentName?
+pub fn EmptyComplicationData::display_policy(Self) -> Int32
+pub fn EmptyComplicationData::dynamic_value_invalidation_fallback(Self) -> ComplicationData?
+pub fn EmptyComplicationData::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] EmptyComplicationData::equals(Self, T?) -> Bool
+pub fn[T : IsComplicationData] EmptyComplicationData::equals_unevaluated(Self, T) -> Bool
+pub fn EmptyComplicationData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EmptyComplicationData::get_companion() -> EmptyComplicationData_Companion
+pub fn[T : @AndroidContent.IsContext] EmptyComplicationData::get_content_description(Self, T) -> @AndroidSupportWearableComplications.TimeDependentText?
+pub fn[T : @JavaTime.IsInstant] EmptyComplicationData::get_next_change_instant(Self, T) -> @JavaTime.Instant
+pub fn EmptyComplicationData::get_type() -> ComplicationType
+pub fn EmptyComplicationData::has_placeholder_fields(Self) -> Bool
+pub fn EmptyComplicationData::hash(Self) -> Int32
+pub fn EmptyComplicationData::hash_code(Self) -> Int32
+pub fn EmptyComplicationData::hash_combine(Self, Hasher) -> Unit
+pub fn EmptyComplicationData::is_tap_action_lost_due_to_serialization(Self) -> Bool
+pub fn EmptyComplicationData::new() -> Self
+pub fn EmptyComplicationData::not_equal(Self, Self) -> Bool
+pub fn EmptyComplicationData::output(Self, &Logger) -> Unit
+pub fn EmptyComplicationData::persistence_policy(Self) -> Int32
+pub fn EmptyComplicationData::set_tap_action_lost_due_to_serialization(Self, Bool) -> Unit
+pub fn EmptyComplicationData::static_class_name() -> Bytes?
+pub fn EmptyComplicationData::tap(Self, (Self) -> Unit) -> Self
+pub fn EmptyComplicationData::tap_action(Self) -> @AndroidApp.PendingIntent?
+pub fn EmptyComplicationData::to_repr(Self) -> @debug.Repr
+pub fn EmptyComplicationData::to_string(Self) -> String
+pub fn EmptyComplicationData::to_string_(Self) -> String
+pub fn EmptyComplicationData::valid_time_range(Self) -> TimeRange
+pub fn EmptyComplicationData::validate(Self) -> Unit
+pub impl Eq for EmptyComplicationData
+pub impl Hash for EmptyComplicationData
+pub impl Show for EmptyComplicationData
+pub impl @debug.Debug for EmptyComplicationData
+pub impl IsComplicationData for EmptyComplicationData
+pub impl IsEmptyComplicationData for EmptyComplicationData
+pub impl @JavaLang.IsObject for EmptyComplicationData
+pub impl @JniRuntime.JavaObject for EmptyComplicationData
+
+pub struct EmptyComplicationData_Companion(@JniRuntime.JObject)
+pub fn EmptyComplicationData_Companion::as_empty_complication_data_companion(Self) -> Self
+pub fn EmptyComplicationData_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EmptyComplicationData_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] EmptyComplicationData_Companion::cast(T) -> Self?
+pub fn EmptyComplicationData_Companion::equal(Self, Self) -> Bool
+pub fn EmptyComplicationData_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EmptyComplicationData_Companion::hash(Self) -> Int32
+pub fn EmptyComplicationData_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn EmptyComplicationData_Companion::not_equal(Self, Self) -> Bool
+pub fn EmptyComplicationData_Companion::output(Self, &Logger) -> Unit
+pub fn EmptyComplicationData_Companion::static_class_name() -> Bytes?
+pub fn EmptyComplicationData_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn EmptyComplicationData_Companion::to_repr(Self) -> @debug.Repr
+pub fn EmptyComplicationData_Companion::to_string(Self) -> String
+pub impl Eq for EmptyComplicationData_Companion
+pub impl Hash for EmptyComplicationData_Companion
+pub impl Show for EmptyComplicationData_Companion
+pub impl @debug.Debug for EmptyComplicationData_Companion
+pub impl IsEmptyComplicationData_Companion for EmptyComplicationData_Companion
+pub impl @JavaLang.IsObject for EmptyComplicationData_Companion
+pub impl @JniRuntime.JavaObject for EmptyComplicationData_Companion
+
+pub struct GoalProgressComplicationData(@JniRuntime.JObject)
+pub fn GoalProgressComplicationData::as_complication_data(Self) -> ComplicationData
+pub fn GoalProgressComplicationData::as_goal_progress_complication_data(Self) -> Self
+pub fn GoalProgressComplicationData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GoalProgressComplicationData::as_object(Self) -> @JavaLang.Object
+pub fn GoalProgressComplicationData::as_wire_complication_data(Self) -> @AndroidSupportWearableComplications.ComplicationData
+pub fn[T : @JniRuntime.JavaObject] GoalProgressComplicationData::cast(T) -> Self?
+pub fn GoalProgressComplicationData::color_ramp(Self) -> ColorRamp?
+pub fn GoalProgressComplicationData::content_description(Self) -> ComplicationText?
+pub fn GoalProgressComplicationData::data_source(Self) -> @AndroidContent.ComponentName?
+pub fn GoalProgressComplicationData::display_policy(Self) -> Int32
+pub fn GoalProgressComplicationData::dynamic_value(Self) -> @AndroidxWearProtolayoutExpression.DynamicBuilders_DynamicFloat?
+pub fn GoalProgressComplicationData::dynamic_value_invalidation_fallback(Self) -> ComplicationData?
+pub fn GoalProgressComplicationData::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] GoalProgressComplicationData::equals(Self, T?) -> Bool
+pub fn[T : IsComplicationData] GoalProgressComplicationData::equals_unevaluated(Self, T) -> Bool
+pub fn GoalProgressComplicationData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GoalProgressComplicationData::get_companion() -> GoalProgressComplicationData_Companion
+pub fn[T : @AndroidContent.IsContext] GoalProgressComplicationData::get_content_description(Self, T) -> @AndroidSupportWearableComplications.TimeDependentText?
+pub fn[T : @JavaTime.IsInstant] GoalProgressComplicationData::get_next_change_instant(Self, T) -> @JavaTime.Instant
+pub fn GoalProgressComplicationData::get_placeholder() -> Float
+pub fn GoalProgressComplicationData::get_type() -> ComplicationType
+pub fn GoalProgressComplicationData::has_placeholder_fields(Self) -> Bool
+pub fn GoalProgressComplicationData::hash(Self) -> Int32
+pub fn GoalProgressComplicationData::hash_code(Self) -> Int32
+pub fn GoalProgressComplicationData::hash_combine(Self, Hasher) -> Unit
+pub fn GoalProgressComplicationData::is_tap_action_lost_due_to_serialization(Self) -> Bool
+pub fn GoalProgressComplicationData::monochromatic_image(Self) -> MonochromaticImage?
+pub fn[T1 : @AndroidxWearProtolayoutExpression.IsDynamicBuilders_DynamicFloat, T3 : IsMonochromaticImage, T4 : IsSmallImage, T5 : IsComplicationText, T6 : IsComplicationText, T7 : IsComplicationText, T8 : @AndroidApp.IsPendingIntent, T9 : IsTimeRange, T10 : @AndroidSupportWearableComplications.IsComplicationData, T11 : @AndroidContent.IsComponentName, T12 : IsColorRamp, T15 : IsGoalProgressComplicationData] GoalProgressComplicationData::new(Float, T1?, Float, T3?, T4?, T5?, T6?, T7?, T8?, T9?, T10?, T11?, T12?, Int32, Int32, T15?) -> Self
+pub fn GoalProgressComplicationData::not_equal(Self, Self) -> Bool
+pub fn GoalProgressComplicationData::output(Self, &Logger) -> Unit
+pub fn GoalProgressComplicationData::persistence_policy(Self) -> Int32
+pub fn GoalProgressComplicationData::set_tap_action_lost_due_to_serialization(Self, Bool) -> Unit
+pub fn GoalProgressComplicationData::small_image(Self) -> SmallImage?
+pub fn GoalProgressComplicationData::static_class_name() -> Bytes?
+pub fn GoalProgressComplicationData::tap(Self, (Self) -> Unit) -> Self
+pub fn GoalProgressComplicationData::tap_action(Self) -> @AndroidApp.PendingIntent?
+pub fn GoalProgressComplicationData::target_value(Self) -> Float
+pub fn GoalProgressComplicationData::text(Self) -> ComplicationText?
+pub fn GoalProgressComplicationData::title(Self) -> ComplicationText?
+pub fn GoalProgressComplicationData::to_repr(Self) -> @debug.Repr
+pub fn GoalProgressComplicationData::to_string(Self) -> String
+pub fn GoalProgressComplicationData::to_string_(Self) -> String
+pub fn GoalProgressComplicationData::valid_time_range(Self) -> TimeRange
+pub fn GoalProgressComplicationData::validate(Self) -> Unit
+pub fn GoalProgressComplicationData::value(Self) -> Float
+pub impl Eq for GoalProgressComplicationData
+pub impl Hash for GoalProgressComplicationData
+pub impl Show for GoalProgressComplicationData
+pub impl @debug.Debug for GoalProgressComplicationData
+pub impl IsComplicationData for GoalProgressComplicationData
+pub impl IsGoalProgressComplicationData for GoalProgressComplicationData
+pub impl @JavaLang.IsObject for GoalProgressComplicationData
+pub impl @JniRuntime.JavaObject for GoalProgressComplicationData
+
+pub struct GoalProgressComplicationData_Builder(@JniRuntime.JObject)
+pub fn GoalProgressComplicationData_Builder::as_complication_data_base_builder(Self) -> ComplicationData_BaseBuilder[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn GoalProgressComplicationData_Builder::as_goal_progress_complication_data_builder(Self) -> Self
+pub fn GoalProgressComplicationData_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GoalProgressComplicationData_Builder::as_object(Self) -> @JavaLang.Object
+pub fn GoalProgressComplicationData_Builder::build(Self) -> GoalProgressComplicationData
+pub fn[T : @JniRuntime.JavaObject] GoalProgressComplicationData_Builder::cast(T) -> Self?
+pub fn GoalProgressComplicationData_Builder::equal(Self, Self) -> Bool
+pub fn GoalProgressComplicationData_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GoalProgressComplicationData_Builder::hash(Self) -> Int32
+pub fn GoalProgressComplicationData_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsComplicationText] GoalProgressComplicationData_Builder::new(Float, Float, T) -> Self
+pub fn[T1 : @AndroidxWearProtolayoutExpression.IsDynamicBuilders_DynamicFloat, T3 : IsComplicationText] GoalProgressComplicationData_Builder::new_dynamic_float_float_complication_text(Float, T1?, Float, T3) -> Self
+pub fn[T0 : @AndroidxWearProtolayoutExpression.IsDynamicBuilders_DynamicFloat, T3 : IsComplicationText] GoalProgressComplicationData_Builder::new_dynamic_float_float_float_complication_text(T0, Float, Float, T3) -> Self
+pub fn GoalProgressComplicationData_Builder::not_equal(Self, Self) -> Bool
+pub fn GoalProgressComplicationData_Builder::output(Self, &Logger) -> Unit
+pub fn[T : IsColorRamp] GoalProgressComplicationData_Builder::set_color_ramp(Self, T?) -> Self
+pub fn[T : @AndroidContent.IsComponentName] GoalProgressComplicationData_Builder::set_data_source(Self, T?) -> Self
+pub fn GoalProgressComplicationData_Builder::set_display_policy(Self, Int32) -> Self
+pub fn[T : IsGoalProgressComplicationData] GoalProgressComplicationData_Builder::set_dynamic_value_invalidation_fallback(Self, T?) -> Self
+pub fn[T : IsMonochromaticImage] GoalProgressComplicationData_Builder::set_monochromatic_image(Self, T?) -> Self
+pub fn GoalProgressComplicationData_Builder::set_persistence_policy(Self, Int32) -> Self
+pub fn[T : IsSmallImage] GoalProgressComplicationData_Builder::set_small_image(Self, T?) -> Self
+pub fn[T : @AndroidApp.IsPendingIntent] GoalProgressComplicationData_Builder::set_tap_action(Self, T?) -> Self
+pub fn[T : IsComplicationText] GoalProgressComplicationData_Builder::set_text(Self, T?) -> Self
+pub fn[T : IsComplicationText] GoalProgressComplicationData_Builder::set_title(Self, T?) -> Self
+pub fn[T : IsTimeRange] GoalProgressComplicationData_Builder::set_valid_time_range(Self, T?) -> Self
+pub fn GoalProgressComplicationData_Builder::static_class_name() -> Bytes?
+pub fn GoalProgressComplicationData_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn GoalProgressComplicationData_Builder::to_repr(Self) -> @debug.Repr
+pub fn GoalProgressComplicationData_Builder::to_string(Self) -> String
+pub impl Eq for GoalProgressComplicationData_Builder
+pub impl Hash for GoalProgressComplicationData_Builder
+pub impl Show for GoalProgressComplicationData_Builder
+pub impl @debug.Debug for GoalProgressComplicationData_Builder
+pub impl IsComplicationData_BaseBuilder for GoalProgressComplicationData_Builder
+pub impl IsGoalProgressComplicationData_Builder for GoalProgressComplicationData_Builder
+pub impl @JavaLang.IsObject for GoalProgressComplicationData_Builder
+pub impl @JniRuntime.JavaObject for GoalProgressComplicationData_Builder
+
+pub struct GoalProgressComplicationData_Companion(@JniRuntime.JObject)
+pub fn GoalProgressComplicationData_Companion::as_goal_progress_complication_data_companion(Self) -> Self
+pub fn GoalProgressComplicationData_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GoalProgressComplicationData_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] GoalProgressComplicationData_Companion::cast(T) -> Self?
+pub fn GoalProgressComplicationData_Companion::equal(Self, Self) -> Bool
+pub fn GoalProgressComplicationData_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GoalProgressComplicationData_Companion::hash(Self) -> Int32
+pub fn GoalProgressComplicationData_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn GoalProgressComplicationData_Companion::not_equal(Self, Self) -> Bool
+pub fn GoalProgressComplicationData_Companion::output(Self, &Logger) -> Unit
+pub fn GoalProgressComplicationData_Companion::static_class_name() -> Bytes?
+pub fn GoalProgressComplicationData_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn GoalProgressComplicationData_Companion::to_repr(Self) -> @debug.Repr
+pub fn GoalProgressComplicationData_Companion::to_string(Self) -> String
+pub impl Eq for GoalProgressComplicationData_Companion
+pub impl Hash for GoalProgressComplicationData_Companion
+pub impl Show for GoalProgressComplicationData_Companion
+pub impl @debug.Debug for GoalProgressComplicationData_Companion
+pub impl IsGoalProgressComplicationData_Companion for GoalProgressComplicationData_Companion
+pub impl @JavaLang.IsObject for GoalProgressComplicationData_Companion
+pub impl @JniRuntime.JavaObject for GoalProgressComplicationData_Companion
+
+pub struct ImageKt(@JniRuntime.JObject)
+pub fn ImageKt::as_image_kt(Self) -> Self
+pub fn ImageKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ImageKt::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ImageKt::cast(T) -> Self?
+pub fn ImageKt::create_placeholder_icon() -> @AndroidGraphicsDrawable.Icon
+pub fn ImageKt::equal(Self, Self) -> Bool
+pub fn ImageKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ImageKt::hash(Self) -> Int32
+pub fn ImageKt::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsIcon] ImageKt::is_placeholder(T) -> Bool
+pub fn ImageKt::not_equal(Self, Self) -> Bool
+pub fn ImageKt::output(Self, &Logger) -> Unit
+pub fn ImageKt::static_class_name() -> Bytes?
+pub fn ImageKt::tap(Self, (Self) -> Unit) -> Self
+pub fn ImageKt::to_repr(Self) -> @debug.Repr
+pub fn ImageKt::to_string(Self) -> String
+pub impl Eq for ImageKt
+pub impl Hash for ImageKt
+pub impl Show for ImageKt
+pub impl @debug.Debug for ImageKt
+pub impl IsImageKt for ImageKt
+pub impl @JavaLang.IsObject for ImageKt
+pub impl @JniRuntime.JavaObject for ImageKt
+
+pub struct LongTextComplicationData(@JniRuntime.JObject)
+pub fn LongTextComplicationData::as_complication_data(Self) -> ComplicationData
+pub fn LongTextComplicationData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LongTextComplicationData::as_long_text_complication_data(Self) -> Self
+pub fn LongTextComplicationData::as_object(Self) -> @JavaLang.Object
+pub fn LongTextComplicationData::as_wire_complication_data(Self) -> @AndroidSupportWearableComplications.ComplicationData
+pub fn[T : @JniRuntime.JavaObject] LongTextComplicationData::cast(T) -> Self?
+pub fn LongTextComplicationData::content_description(Self) -> ComplicationText?
+pub fn LongTextComplicationData::data_source(Self) -> @AndroidContent.ComponentName?
+pub fn LongTextComplicationData::display_policy(Self) -> Int32
+pub fn LongTextComplicationData::dynamic_value_invalidation_fallback(Self) -> ComplicationData?
+pub fn LongTextComplicationData::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] LongTextComplicationData::equals(Self, T?) -> Bool
+pub fn[T : IsComplicationData] LongTextComplicationData::equals_unevaluated(Self, T) -> Bool
+pub fn LongTextComplicationData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LongTextComplicationData::get_companion() -> LongTextComplicationData_Companion
+pub fn[T : @AndroidContent.IsContext] LongTextComplicationData::get_content_description(Self, T) -> @AndroidSupportWearableComplications.TimeDependentText?
+pub fn[T : @JavaTime.IsInstant] LongTextComplicationData::get_next_change_instant(Self, T) -> @JavaTime.Instant
+pub fn LongTextComplicationData::get_type() -> ComplicationType
+pub fn LongTextComplicationData::has_placeholder_fields(Self) -> Bool
+pub fn LongTextComplicationData::hash(Self) -> Int32
+pub fn LongTextComplicationData::hash_code(Self) -> Int32
+pub fn LongTextComplicationData::hash_combine(Self, Hasher) -> Unit
+pub fn LongTextComplicationData::is_tap_action_lost_due_to_serialization(Self) -> Bool
+pub fn LongTextComplicationData::monochromatic_image(Self) -> MonochromaticImage?
+pub fn[T0 : IsComplicationText, T1 : IsComplicationText, T2 : IsMonochromaticImage, T3 : IsSmallImage, T4 : IsComplicationText, T5 : @AndroidApp.IsPendingIntent, T6 : IsTimeRange, T7 : @AndroidSupportWearableComplications.IsComplicationData, T8 : @AndroidContent.IsComponentName, T11 : IsLongTextComplicationData] LongTextComplicationData::new(T0, T1?, T2?, T3?, T4?, T5?, T6?, T7?, T8?, Int32, Int32, T11?) -> Self
+pub fn LongTextComplicationData::not_equal(Self, Self) -> Bool
+pub fn LongTextComplicationData::output(Self, &Logger) -> Unit
+pub fn LongTextComplicationData::persistence_policy(Self) -> Int32
+pub fn LongTextComplicationData::set_tap_action_lost_due_to_serialization(Self, Bool) -> Unit
+pub fn LongTextComplicationData::small_image(Self) -> SmallImage?
+pub fn LongTextComplicationData::static_class_name() -> Bytes?
+pub fn LongTextComplicationData::tap(Self, (Self) -> Unit) -> Self
+pub fn LongTextComplicationData::tap_action(Self) -> @AndroidApp.PendingIntent?
+pub fn LongTextComplicationData::text(Self) -> ComplicationText
+pub fn LongTextComplicationData::title(Self) -> ComplicationText?
+pub fn LongTextComplicationData::to_repr(Self) -> @debug.Repr
+pub fn LongTextComplicationData::to_string(Self) -> String
+pub fn LongTextComplicationData::to_string_(Self) -> String
+pub fn LongTextComplicationData::valid_time_range(Self) -> TimeRange
+pub fn LongTextComplicationData::validate(Self) -> Unit
+pub impl Eq for LongTextComplicationData
+pub impl Hash for LongTextComplicationData
+pub impl Show for LongTextComplicationData
+pub impl @debug.Debug for LongTextComplicationData
+pub impl IsComplicationData for LongTextComplicationData
+pub impl IsLongTextComplicationData for LongTextComplicationData
+pub impl @JavaLang.IsObject for LongTextComplicationData
+pub impl @JniRuntime.JavaObject for LongTextComplicationData
+
+pub struct LongTextComplicationData_Builder(@JniRuntime.JObject)
+pub fn LongTextComplicationData_Builder::as_complication_data_base_builder(Self) -> ComplicationData_BaseBuilder[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn LongTextComplicationData_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LongTextComplicationData_Builder::as_long_text_complication_data_builder(Self) -> Self
+pub fn LongTextComplicationData_Builder::as_object(Self) -> @JavaLang.Object
+pub fn LongTextComplicationData_Builder::build(Self) -> LongTextComplicationData
+pub fn[T : @JniRuntime.JavaObject] LongTextComplicationData_Builder::cast(T) -> Self?
+pub fn LongTextComplicationData_Builder::equal(Self, Self) -> Bool
+pub fn LongTextComplicationData_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LongTextComplicationData_Builder::hash(Self) -> Int32
+pub fn LongTextComplicationData_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsComplicationText, T1 : IsComplicationText] LongTextComplicationData_Builder::new(T0, T1) -> Self
+pub fn LongTextComplicationData_Builder::not_equal(Self, Self) -> Bool
+pub fn LongTextComplicationData_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsComponentName] LongTextComplicationData_Builder::set_data_source(Self, T?) -> Self
+pub fn LongTextComplicationData_Builder::set_display_policy(Self, Int32) -> Self
+pub fn[T : IsLongTextComplicationData] LongTextComplicationData_Builder::set_dynamic_value_invalidation_fallback(Self, T?) -> Self
+pub fn[T : IsMonochromaticImage] LongTextComplicationData_Builder::set_monochromatic_image(Self, T?) -> Self
+pub fn LongTextComplicationData_Builder::set_persistence_policy(Self, Int32) -> Self
+pub fn[T : IsSmallImage] LongTextComplicationData_Builder::set_small_image(Self, T?) -> Self
+pub fn[T : @AndroidApp.IsPendingIntent] LongTextComplicationData_Builder::set_tap_action(Self, T?) -> Self
+pub fn[T : IsComplicationText] LongTextComplicationData_Builder::set_title(Self, T?) -> Self
+pub fn[T : IsTimeRange] LongTextComplicationData_Builder::set_valid_time_range(Self, T?) -> Self
+pub fn LongTextComplicationData_Builder::static_class_name() -> Bytes?
+pub fn LongTextComplicationData_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn LongTextComplicationData_Builder::to_repr(Self) -> @debug.Repr
+pub fn LongTextComplicationData_Builder::to_string(Self) -> String
+pub impl Eq for LongTextComplicationData_Builder
+pub impl Hash for LongTextComplicationData_Builder
+pub impl Show for LongTextComplicationData_Builder
+pub impl @debug.Debug for LongTextComplicationData_Builder
+pub impl IsComplicationData_BaseBuilder for LongTextComplicationData_Builder
+pub impl IsLongTextComplicationData_Builder for LongTextComplicationData_Builder
+pub impl @JavaLang.IsObject for LongTextComplicationData_Builder
+pub impl @JniRuntime.JavaObject for LongTextComplicationData_Builder
+
+pub struct LongTextComplicationData_Companion(@JniRuntime.JObject)
+pub fn LongTextComplicationData_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LongTextComplicationData_Companion::as_long_text_complication_data_companion(Self) -> Self
+pub fn LongTextComplicationData_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LongTextComplicationData_Companion::cast(T) -> Self?
+pub fn LongTextComplicationData_Companion::equal(Self, Self) -> Bool
+pub fn LongTextComplicationData_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LongTextComplicationData_Companion::hash(Self) -> Int32
+pub fn LongTextComplicationData_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn LongTextComplicationData_Companion::not_equal(Self, Self) -> Bool
+pub fn LongTextComplicationData_Companion::output(Self, &Logger) -> Unit
+pub fn LongTextComplicationData_Companion::static_class_name() -> Bytes?
+pub fn LongTextComplicationData_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn LongTextComplicationData_Companion::to_repr(Self) -> @debug.Repr
+pub fn LongTextComplicationData_Companion::to_string(Self) -> String
+pub impl Eq for LongTextComplicationData_Companion
+pub impl Hash for LongTextComplicationData_Companion
+pub impl Show for LongTextComplicationData_Companion
+pub impl @debug.Debug for LongTextComplicationData_Companion
+pub impl IsLongTextComplicationData_Companion for LongTextComplicationData_Companion
+pub impl @JavaLang.IsObject for LongTextComplicationData_Companion
+pub impl @JniRuntime.JavaObject for LongTextComplicationData_Companion
+
+pub struct MonochromaticImage(@JniRuntime.JObject)
+pub fn MonochromaticImage::ambient_image(Self) -> @AndroidGraphicsDrawable.Icon?
+pub fn MonochromaticImage::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MonochromaticImage::as_monochromatic_image(Self) -> Self
+pub fn MonochromaticImage::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MonochromaticImage::cast(T) -> Self?
+pub fn MonochromaticImage::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] MonochromaticImage::equals(Self, T?) -> Bool
+pub fn MonochromaticImage::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MonochromaticImage::get_companion() -> MonochromaticImage_Companion
+pub fn MonochromaticImage::get_placeholder() -> Self
+pub fn MonochromaticImage::hash(Self) -> Int32
+pub fn MonochromaticImage::hash_code(Self) -> Int32
+pub fn MonochromaticImage::hash_combine(Self, Hasher) -> Unit
+pub fn MonochromaticImage::image(Self) -> @AndroidGraphicsDrawable.Icon
+pub fn MonochromaticImage::is_placeholder(Self) -> Bool
+pub fn[T0 : @AndroidGraphicsDrawable.IsIcon, T1 : @AndroidGraphicsDrawable.IsIcon] MonochromaticImage::new(T0, T1?) -> Self
+pub fn MonochromaticImage::not_equal(Self, Self) -> Bool
+pub fn MonochromaticImage::output(Self, &Logger) -> Unit
+pub fn MonochromaticImage::static_class_name() -> Bytes?
+pub fn MonochromaticImage::tap(Self, (Self) -> Unit) -> Self
+pub fn MonochromaticImage::to_repr(Self) -> @debug.Repr
+pub fn MonochromaticImage::to_string(Self) -> String
+pub fn MonochromaticImage::to_string_(Self) -> String
+pub impl Eq for MonochromaticImage
+pub impl Hash for MonochromaticImage
+pub impl Show for MonochromaticImage
+pub impl @debug.Debug for MonochromaticImage
+pub impl IsMonochromaticImage for MonochromaticImage
+pub impl @JavaLang.IsObject for MonochromaticImage
+pub impl @JniRuntime.JavaObject for MonochromaticImage
+
+pub struct MonochromaticImageComplicationData(@JniRuntime.JObject)
+pub fn MonochromaticImageComplicationData::as_complication_data(Self) -> ComplicationData
+pub fn MonochromaticImageComplicationData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MonochromaticImageComplicationData::as_monochromatic_image_complication_data(Self) -> Self
+pub fn MonochromaticImageComplicationData::as_object(Self) -> @JavaLang.Object
+pub fn MonochromaticImageComplicationData::as_wire_complication_data(Self) -> @AndroidSupportWearableComplications.ComplicationData
+pub fn[T : @JniRuntime.JavaObject] MonochromaticImageComplicationData::cast(T) -> Self?
+pub fn MonochromaticImageComplicationData::content_description(Self) -> ComplicationText?
+pub fn MonochromaticImageComplicationData::data_source(Self) -> @AndroidContent.ComponentName?
+pub fn MonochromaticImageComplicationData::display_policy(Self) -> Int32
+pub fn MonochromaticImageComplicationData::dynamic_value_invalidation_fallback(Self) -> ComplicationData?
+pub fn MonochromaticImageComplicationData::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] MonochromaticImageComplicationData::equals(Self, T?) -> Bool
+pub fn[T : IsComplicationData] MonochromaticImageComplicationData::equals_unevaluated(Self, T) -> Bool
+pub fn MonochromaticImageComplicationData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MonochromaticImageComplicationData::get_companion() -> MonochromaticImageComplicationData_Companion
+pub fn[T : @AndroidContent.IsContext] MonochromaticImageComplicationData::get_content_description(Self, T) -> @AndroidSupportWearableComplications.TimeDependentText?
+pub fn[T : @JavaTime.IsInstant] MonochromaticImageComplicationData::get_next_change_instant(Self, T) -> @JavaTime.Instant
+pub fn MonochromaticImageComplicationData::get_type() -> ComplicationType
+pub fn MonochromaticImageComplicationData::has_placeholder_fields(Self) -> Bool
+pub fn MonochromaticImageComplicationData::hash(Self) -> Int32
+pub fn MonochromaticImageComplicationData::hash_code(Self) -> Int32
+pub fn MonochromaticImageComplicationData::hash_combine(Self, Hasher) -> Unit
+pub fn MonochromaticImageComplicationData::is_tap_action_lost_due_to_serialization(Self) -> Bool
+pub fn MonochromaticImageComplicationData::monochromatic_image(Self) -> MonochromaticImage
+pub fn[T0 : IsMonochromaticImage, T1 : IsComplicationText, T2 : @AndroidApp.IsPendingIntent, T3 : IsTimeRange, T4 : @AndroidSupportWearableComplications.IsComplicationData, T5 : @AndroidContent.IsComponentName, T8 : IsMonochromaticImageComplicationData] MonochromaticImageComplicationData::new(T0, T1?, T2?, T3?, T4?, T5?, Int32, Int32, T8?) -> Self
+pub fn MonochromaticImageComplicationData::not_equal(Self, Self) -> Bool
+pub fn MonochromaticImageComplicationData::output(Self, &Logger) -> Unit
+pub fn MonochromaticImageComplicationData::persistence_policy(Self) -> Int32
+pub fn MonochromaticImageComplicationData::set_tap_action_lost_due_to_serialization(Self, Bool) -> Unit
+pub fn MonochromaticImageComplicationData::static_class_name() -> Bytes?
+pub fn MonochromaticImageComplicationData::tap(Self, (Self) -> Unit) -> Self
+pub fn MonochromaticImageComplicationData::tap_action(Self) -> @AndroidApp.PendingIntent?
+pub fn MonochromaticImageComplicationData::to_repr(Self) -> @debug.Repr
+pub fn MonochromaticImageComplicationData::to_string(Self) -> String
+pub fn MonochromaticImageComplicationData::to_string_(Self) -> String
+pub fn MonochromaticImageComplicationData::valid_time_range(Self) -> TimeRange
+pub fn MonochromaticImageComplicationData::validate(Self) -> Unit
+pub impl Eq for MonochromaticImageComplicationData
+pub impl Hash for MonochromaticImageComplicationData
+pub impl Show for MonochromaticImageComplicationData
+pub impl @debug.Debug for MonochromaticImageComplicationData
+pub impl IsComplicationData for MonochromaticImageComplicationData
+pub impl IsMonochromaticImageComplicationData for MonochromaticImageComplicationData
+pub impl @JavaLang.IsObject for MonochromaticImageComplicationData
+pub impl @JniRuntime.JavaObject for MonochromaticImageComplicationData
+
+pub struct MonochromaticImageComplicationData_Builder(@JniRuntime.JObject)
+pub fn MonochromaticImageComplicationData_Builder::as_complication_data_base_builder(Self) -> ComplicationData_BaseBuilder[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn MonochromaticImageComplicationData_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MonochromaticImageComplicationData_Builder::as_monochromatic_image_complication_data_builder(Self) -> Self
+pub fn MonochromaticImageComplicationData_Builder::as_object(Self) -> @JavaLang.Object
+pub fn MonochromaticImageComplicationData_Builder::build(Self) -> MonochromaticImageComplicationData
+pub fn[T : @JniRuntime.JavaObject] MonochromaticImageComplicationData_Builder::cast(T) -> Self?
+pub fn MonochromaticImageComplicationData_Builder::equal(Self, Self) -> Bool
+pub fn MonochromaticImageComplicationData_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MonochromaticImageComplicationData_Builder::hash(Self) -> Int32
+pub fn MonochromaticImageComplicationData_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsMonochromaticImage, T1 : IsComplicationText] MonochromaticImageComplicationData_Builder::new(T0, T1) -> Self
+pub fn MonochromaticImageComplicationData_Builder::not_equal(Self, Self) -> Bool
+pub fn MonochromaticImageComplicationData_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsComponentName] MonochromaticImageComplicationData_Builder::set_data_source(Self, T?) -> Self
+pub fn MonochromaticImageComplicationData_Builder::set_display_policy(Self, Int32) -> Self
+pub fn[T : IsMonochromaticImageComplicationData] MonochromaticImageComplicationData_Builder::set_dynamic_value_invalidation_fallback(Self, T?) -> Self
+pub fn MonochromaticImageComplicationData_Builder::set_persistence_policy(Self, Int32) -> Self
+pub fn[T : @AndroidApp.IsPendingIntent] MonochromaticImageComplicationData_Builder::set_tap_action(Self, T?) -> Self
+pub fn[T : IsTimeRange] MonochromaticImageComplicationData_Builder::set_valid_time_range(Self, T?) -> Self
+pub fn MonochromaticImageComplicationData_Builder::static_class_name() -> Bytes?
+pub fn MonochromaticImageComplicationData_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn MonochromaticImageComplicationData_Builder::to_repr(Self) -> @debug.Repr
+pub fn MonochromaticImageComplicationData_Builder::to_string(Self) -> String
+pub impl Eq for MonochromaticImageComplicationData_Builder
+pub impl Hash for MonochromaticImageComplicationData_Builder
+pub impl Show for MonochromaticImageComplicationData_Builder
+pub impl @debug.Debug for MonochromaticImageComplicationData_Builder
+pub impl IsComplicationData_BaseBuilder for MonochromaticImageComplicationData_Builder
+pub impl IsMonochromaticImageComplicationData_Builder for MonochromaticImageComplicationData_Builder
+pub impl @JavaLang.IsObject for MonochromaticImageComplicationData_Builder
+pub impl @JniRuntime.JavaObject for MonochromaticImageComplicationData_Builder
+
+pub struct MonochromaticImageComplicationData_Companion(@JniRuntime.JObject)
+pub fn MonochromaticImageComplicationData_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MonochromaticImageComplicationData_Companion::as_monochromatic_image_complication_data_companion(Self) -> Self
+pub fn MonochromaticImageComplicationData_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MonochromaticImageComplicationData_Companion::cast(T) -> Self?
+pub fn MonochromaticImageComplicationData_Companion::equal(Self, Self) -> Bool
+pub fn MonochromaticImageComplicationData_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MonochromaticImageComplicationData_Companion::hash(Self) -> Int32
+pub fn MonochromaticImageComplicationData_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn MonochromaticImageComplicationData_Companion::not_equal(Self, Self) -> Bool
+pub fn MonochromaticImageComplicationData_Companion::output(Self, &Logger) -> Unit
+pub fn MonochromaticImageComplicationData_Companion::static_class_name() -> Bytes?
+pub fn MonochromaticImageComplicationData_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn MonochromaticImageComplicationData_Companion::to_repr(Self) -> @debug.Repr
+pub fn MonochromaticImageComplicationData_Companion::to_string(Self) -> String
+pub impl Eq for MonochromaticImageComplicationData_Companion
+pub impl Hash for MonochromaticImageComplicationData_Companion
+pub impl Show for MonochromaticImageComplicationData_Companion
+pub impl @debug.Debug for MonochromaticImageComplicationData_Companion
+pub impl IsMonochromaticImageComplicationData_Companion for MonochromaticImageComplicationData_Companion
+pub impl @JavaLang.IsObject for MonochromaticImageComplicationData_Companion
+pub impl @JniRuntime.JavaObject for MonochromaticImageComplicationData_Companion
+
+pub struct MonochromaticImage_Builder(@JniRuntime.JObject)
+pub fn MonochromaticImage_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MonochromaticImage_Builder::as_monochromatic_image_builder(Self) -> Self
+pub fn MonochromaticImage_Builder::as_object(Self) -> @JavaLang.Object
+pub fn MonochromaticImage_Builder::build(Self) -> MonochromaticImage
+pub fn[T : @JniRuntime.JavaObject] MonochromaticImage_Builder::cast(T) -> Self?
+pub fn MonochromaticImage_Builder::equal(Self, Self) -> Bool
+pub fn MonochromaticImage_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MonochromaticImage_Builder::hash(Self) -> Int32
+pub fn MonochromaticImage_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsIcon] MonochromaticImage_Builder::new(T) -> Self
+pub fn MonochromaticImage_Builder::not_equal(Self, Self) -> Bool
+pub fn MonochromaticImage_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsIcon] MonochromaticImage_Builder::set_ambient_image(Self, T?) -> Self
+pub fn MonochromaticImage_Builder::static_class_name() -> Bytes?
+pub fn MonochromaticImage_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn MonochromaticImage_Builder::to_repr(Self) -> @debug.Repr
+pub fn MonochromaticImage_Builder::to_string(Self) -> String
+pub impl Eq for MonochromaticImage_Builder
+pub impl Hash for MonochromaticImage_Builder
+pub impl Show for MonochromaticImage_Builder
+pub impl @debug.Debug for MonochromaticImage_Builder
+pub impl IsMonochromaticImage_Builder for MonochromaticImage_Builder
+pub impl @JavaLang.IsObject for MonochromaticImage_Builder
+pub impl @JniRuntime.JavaObject for MonochromaticImage_Builder
+
+pub struct MonochromaticImage_Companion(@JniRuntime.JObject)
+pub fn MonochromaticImage_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MonochromaticImage_Companion::as_monochromatic_image_companion(Self) -> Self
+pub fn MonochromaticImage_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MonochromaticImage_Companion::cast(T) -> Self?
+pub fn MonochromaticImage_Companion::equal(Self, Self) -> Bool
+pub fn MonochromaticImage_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MonochromaticImage_Companion::hash(Self) -> Int32
+pub fn MonochromaticImage_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn MonochromaticImage_Companion::not_equal(Self, Self) -> Bool
+pub fn MonochromaticImage_Companion::output(Self, &Logger) -> Unit
+pub fn MonochromaticImage_Companion::static_class_name() -> Bytes?
+pub fn MonochromaticImage_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn MonochromaticImage_Companion::to_repr(Self) -> @debug.Repr
+pub fn MonochromaticImage_Companion::to_string(Self) -> String
+pub impl Eq for MonochromaticImage_Companion
+pub impl Hash for MonochromaticImage_Companion
+pub impl Show for MonochromaticImage_Companion
+pub impl @debug.Debug for MonochromaticImage_Companion
+pub impl IsMonochromaticImage_Companion for MonochromaticImage_Companion
+pub impl @JavaLang.IsObject for MonochromaticImage_Companion
+pub impl @JniRuntime.JavaObject for MonochromaticImage_Companion
+
+pub struct NoDataComplicationData(@JniRuntime.JObject)
+pub fn NoDataComplicationData::as_complication_data(Self) -> ComplicationData
+pub fn NoDataComplicationData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NoDataComplicationData::as_no_data_complication_data(Self) -> Self
+pub fn NoDataComplicationData::as_object(Self) -> @JavaLang.Object
+pub fn NoDataComplicationData::as_wire_complication_data(Self) -> @AndroidSupportWearableComplications.ComplicationData
+pub fn[T : @JniRuntime.JavaObject] NoDataComplicationData::cast(T) -> Self?
+pub fn NoDataComplicationData::content_description(Self) -> ComplicationText?
+pub fn NoDataComplicationData::data_source(Self) -> @AndroidContent.ComponentName?
+pub fn NoDataComplicationData::display_policy(Self) -> Int32
+pub fn NoDataComplicationData::dynamic_value_invalidation_fallback(Self) -> ComplicationData?
+pub fn NoDataComplicationData::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] NoDataComplicationData::equals(Self, T?) -> Bool
+pub fn[T : IsComplicationData] NoDataComplicationData::equals_unevaluated(Self, T) -> Bool
+pub fn NoDataComplicationData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NoDataComplicationData::get_companion() -> NoDataComplicationData_Companion
+pub fn[T : @AndroidContent.IsContext] NoDataComplicationData::get_content_description(Self, T) -> @AndroidSupportWearableComplications.TimeDependentText?
+pub fn[T : @JavaTime.IsInstant] NoDataComplicationData::get_next_change_instant(Self, T) -> @JavaTime.Instant
+pub fn NoDataComplicationData::get_type() -> ComplicationType
+pub fn NoDataComplicationData::has_placeholder_fields(Self) -> Bool
+pub fn NoDataComplicationData::hash(Self) -> Int32
+pub fn NoDataComplicationData::hash_code(Self) -> Int32
+pub fn NoDataComplicationData::hash_combine(Self, Hasher) -> Unit
+pub fn NoDataComplicationData::is_tap_action_lost_due_to_serialization(Self) -> Bool
+pub fn NoDataComplicationData::new() -> Self
+pub fn[T : IsComplicationData] NoDataComplicationData::new_complication_data(T) -> Self
+pub fn[T0 : IsComplicationData, T1 : @AndroidSupportWearableComplications.IsComplicationData] NoDataComplicationData::new_complication_data_complication_data(T0?, T1?) -> Self
+pub fn NoDataComplicationData::not_equal(Self, Self) -> Bool
+pub fn NoDataComplicationData::output(Self, &Logger) -> Unit
+pub fn NoDataComplicationData::persistence_policy(Self) -> Int32
+pub fn NoDataComplicationData::placeholder(Self) -> ComplicationData?
+pub fn NoDataComplicationData::set_tap_action_lost_due_to_serialization(Self, Bool) -> Unit
+pub fn NoDataComplicationData::static_class_name() -> Bytes?
+pub fn NoDataComplicationData::tap(Self, (Self) -> Unit) -> Self
+pub fn NoDataComplicationData::tap_action(Self) -> @AndroidApp.PendingIntent?
+pub fn NoDataComplicationData::to_repr(Self) -> @debug.Repr
+pub fn NoDataComplicationData::to_string(Self) -> String
+pub fn NoDataComplicationData::to_string_(Self) -> String
+pub fn NoDataComplicationData::valid_time_range(Self) -> TimeRange
+pub fn NoDataComplicationData::validate(Self) -> Unit
+pub impl Eq for NoDataComplicationData
+pub impl Hash for NoDataComplicationData
+pub impl Show for NoDataComplicationData
+pub impl @debug.Debug for NoDataComplicationData
+pub impl IsComplicationData for NoDataComplicationData
+pub impl IsNoDataComplicationData for NoDataComplicationData
+pub impl @JavaLang.IsObject for NoDataComplicationData
+pub impl @JniRuntime.JavaObject for NoDataComplicationData
+
+pub struct NoDataComplicationData_Companion(@JniRuntime.JObject)
+pub fn NoDataComplicationData_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NoDataComplicationData_Companion::as_no_data_complication_data_companion(Self) -> Self
+pub fn NoDataComplicationData_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NoDataComplicationData_Companion::cast(T) -> Self?
+pub fn NoDataComplicationData_Companion::equal(Self, Self) -> Bool
+pub fn NoDataComplicationData_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NoDataComplicationData_Companion::hash(Self) -> Int32
+pub fn NoDataComplicationData_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn NoDataComplicationData_Companion::not_equal(Self, Self) -> Bool
+pub fn NoDataComplicationData_Companion::output(Self, &Logger) -> Unit
+pub fn NoDataComplicationData_Companion::static_class_name() -> Bytes?
+pub fn NoDataComplicationData_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn NoDataComplicationData_Companion::to_repr(Self) -> @debug.Repr
+pub fn NoDataComplicationData_Companion::to_string(Self) -> String
+pub impl Eq for NoDataComplicationData_Companion
+pub impl Hash for NoDataComplicationData_Companion
+pub impl Show for NoDataComplicationData_Companion
+pub impl @debug.Debug for NoDataComplicationData_Companion
+pub impl IsNoDataComplicationData_Companion for NoDataComplicationData_Companion
+pub impl @JavaLang.IsObject for NoDataComplicationData_Companion
+pub impl @JniRuntime.JavaObject for NoDataComplicationData_Companion
+
+pub struct NoPermissionComplicationData(@JniRuntime.JObject)
+pub fn NoPermissionComplicationData::as_complication_data(Self) -> ComplicationData
+pub fn NoPermissionComplicationData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NoPermissionComplicationData::as_no_permission_complication_data(Self) -> Self
+pub fn NoPermissionComplicationData::as_object(Self) -> @JavaLang.Object
+pub fn NoPermissionComplicationData::as_wire_complication_data(Self) -> @AndroidSupportWearableComplications.ComplicationData
+pub fn[T : @JniRuntime.JavaObject] NoPermissionComplicationData::cast(T) -> Self?
+pub fn NoPermissionComplicationData::data_source(Self) -> @AndroidContent.ComponentName?
+pub fn NoPermissionComplicationData::display_policy(Self) -> Int32
+pub fn NoPermissionComplicationData::dynamic_value_invalidation_fallback(Self) -> ComplicationData?
+pub fn NoPermissionComplicationData::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] NoPermissionComplicationData::equals(Self, T?) -> Bool
+pub fn[T : IsComplicationData] NoPermissionComplicationData::equals_unevaluated(Self, T) -> Bool
+pub fn NoPermissionComplicationData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NoPermissionComplicationData::get_companion() -> NoPermissionComplicationData_Companion
+pub fn[T : @AndroidContent.IsContext] NoPermissionComplicationData::get_content_description(Self, T) -> @AndroidSupportWearableComplications.TimeDependentText?
+pub fn[T : @JavaTime.IsInstant] NoPermissionComplicationData::get_next_change_instant(Self, T) -> @JavaTime.Instant
+pub fn NoPermissionComplicationData::get_type() -> ComplicationType
+pub fn NoPermissionComplicationData::has_placeholder_fields(Self) -> Bool
+pub fn NoPermissionComplicationData::hash(Self) -> Int32
+pub fn NoPermissionComplicationData::hash_code(Self) -> Int32
+pub fn NoPermissionComplicationData::hash_combine(Self, Hasher) -> Unit
+pub fn NoPermissionComplicationData::is_tap_action_lost_due_to_serialization(Self) -> Bool
+pub fn NoPermissionComplicationData::monochromatic_image(Self) -> MonochromaticImage?
+pub fn[T0 : IsComplicationText, T1 : IsComplicationText, T2 : IsMonochromaticImage, T3 : IsSmallImage, T4 : @AndroidSupportWearableComplications.IsComplicationData, T5 : @AndroidContent.IsComponentName] NoPermissionComplicationData::new(T0?, T1?, T2?, T3?, T4?, T5?, Int32, Int32) -> Self
+pub fn NoPermissionComplicationData::not_equal(Self, Self) -> Bool
+pub fn NoPermissionComplicationData::output(Self, &Logger) -> Unit
+pub fn NoPermissionComplicationData::persistence_policy(Self) -> Int32
+pub fn NoPermissionComplicationData::set_tap_action_lost_due_to_serialization(Self, Bool) -> Unit
+pub fn NoPermissionComplicationData::small_image(Self) -> SmallImage?
+pub fn NoPermissionComplicationData::static_class_name() -> Bytes?
+pub fn NoPermissionComplicationData::tap(Self, (Self) -> Unit) -> Self
+pub fn NoPermissionComplicationData::tap_action(Self) -> @AndroidApp.PendingIntent?
+pub fn NoPermissionComplicationData::text(Self) -> ComplicationText?
+pub fn NoPermissionComplicationData::title(Self) -> ComplicationText?
+pub fn NoPermissionComplicationData::to_repr(Self) -> @debug.Repr
+pub fn NoPermissionComplicationData::to_string(Self) -> String
+pub fn NoPermissionComplicationData::to_string_(Self) -> String
+pub fn NoPermissionComplicationData::valid_time_range(Self) -> TimeRange
+pub fn NoPermissionComplicationData::validate(Self) -> Unit
+pub impl Eq for NoPermissionComplicationData
+pub impl Hash for NoPermissionComplicationData
+pub impl Show for NoPermissionComplicationData
+pub impl @debug.Debug for NoPermissionComplicationData
+pub impl IsComplicationData for NoPermissionComplicationData
+pub impl IsNoPermissionComplicationData for NoPermissionComplicationData
+pub impl @JavaLang.IsObject for NoPermissionComplicationData
+pub impl @JniRuntime.JavaObject for NoPermissionComplicationData
+
+pub struct NoPermissionComplicationData_Builder(@JniRuntime.JObject)
+pub fn NoPermissionComplicationData_Builder::as_complication_data_base_builder(Self) -> ComplicationData_BaseBuilder[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn NoPermissionComplicationData_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NoPermissionComplicationData_Builder::as_no_permission_complication_data_builder(Self) -> Self
+pub fn NoPermissionComplicationData_Builder::as_object(Self) -> @JavaLang.Object
+pub fn NoPermissionComplicationData_Builder::build(Self) -> NoPermissionComplicationData
+pub fn[T : @JniRuntime.JavaObject] NoPermissionComplicationData_Builder::cast(T) -> Self?
+pub fn NoPermissionComplicationData_Builder::equal(Self, Self) -> Bool
+pub fn NoPermissionComplicationData_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NoPermissionComplicationData_Builder::hash(Self) -> Int32
+pub fn NoPermissionComplicationData_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn NoPermissionComplicationData_Builder::new() -> Self
+pub fn NoPermissionComplicationData_Builder::not_equal(Self, Self) -> Bool
+pub fn NoPermissionComplicationData_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsComponentName] NoPermissionComplicationData_Builder::set_data_source(Self, T?) -> Self
+pub fn NoPermissionComplicationData_Builder::set_display_policy(Self, Int32) -> Self
+pub fn[T : IsNoPermissionComplicationData] NoPermissionComplicationData_Builder::set_dynamic_value_invalidation_fallback(Self, T?) -> Self
+pub fn[T : IsMonochromaticImage] NoPermissionComplicationData_Builder::set_monochromatic_image(Self, T?) -> Self
+pub fn NoPermissionComplicationData_Builder::set_persistence_policy(Self, Int32) -> Self
+pub fn[T : IsSmallImage] NoPermissionComplicationData_Builder::set_small_image(Self, T?) -> Self
+pub fn[T : IsComplicationText] NoPermissionComplicationData_Builder::set_text(Self, T?) -> Self
+pub fn[T : IsComplicationText] NoPermissionComplicationData_Builder::set_title(Self, T?) -> Self
+pub fn NoPermissionComplicationData_Builder::static_class_name() -> Bytes?
+pub fn NoPermissionComplicationData_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn NoPermissionComplicationData_Builder::to_repr(Self) -> @debug.Repr
+pub fn NoPermissionComplicationData_Builder::to_string(Self) -> String
+pub impl Eq for NoPermissionComplicationData_Builder
+pub impl Hash for NoPermissionComplicationData_Builder
+pub impl Show for NoPermissionComplicationData_Builder
+pub impl @debug.Debug for NoPermissionComplicationData_Builder
+pub impl IsComplicationData_BaseBuilder for NoPermissionComplicationData_Builder
+pub impl IsNoPermissionComplicationData_Builder for NoPermissionComplicationData_Builder
+pub impl @JavaLang.IsObject for NoPermissionComplicationData_Builder
+pub impl @JniRuntime.JavaObject for NoPermissionComplicationData_Builder
+
+pub struct NoPermissionComplicationData_Companion(@JniRuntime.JObject)
+pub fn NoPermissionComplicationData_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NoPermissionComplicationData_Companion::as_no_permission_complication_data_companion(Self) -> Self
+pub fn NoPermissionComplicationData_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NoPermissionComplicationData_Companion::cast(T) -> Self?
+pub fn NoPermissionComplicationData_Companion::equal(Self, Self) -> Bool
+pub fn NoPermissionComplicationData_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NoPermissionComplicationData_Companion::hash(Self) -> Int32
+pub fn NoPermissionComplicationData_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn NoPermissionComplicationData_Companion::not_equal(Self, Self) -> Bool
+pub fn NoPermissionComplicationData_Companion::output(Self, &Logger) -> Unit
+pub fn NoPermissionComplicationData_Companion::static_class_name() -> Bytes?
+pub fn NoPermissionComplicationData_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn NoPermissionComplicationData_Companion::to_repr(Self) -> @debug.Repr
+pub fn NoPermissionComplicationData_Companion::to_string(Self) -> String
+pub impl Eq for NoPermissionComplicationData_Companion
+pub impl Hash for NoPermissionComplicationData_Companion
+pub impl Show for NoPermissionComplicationData_Companion
+pub impl @debug.Debug for NoPermissionComplicationData_Companion
+pub impl IsNoPermissionComplicationData_Companion for NoPermissionComplicationData_Companion
+pub impl @JavaLang.IsObject for NoPermissionComplicationData_Companion
+pub impl @JniRuntime.JavaObject for NoPermissionComplicationData_Companion
+
+pub struct NotConfiguredComplicationData(@JniRuntime.JObject)
+pub fn NotConfiguredComplicationData::as_complication_data(Self) -> ComplicationData
+pub fn NotConfiguredComplicationData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NotConfiguredComplicationData::as_not_configured_complication_data(Self) -> Self
+pub fn NotConfiguredComplicationData::as_object(Self) -> @JavaLang.Object
+pub fn NotConfiguredComplicationData::as_wire_complication_data(Self) -> @AndroidSupportWearableComplications.ComplicationData
+pub fn[T : @JniRuntime.JavaObject] NotConfiguredComplicationData::cast(T) -> Self?
+pub fn NotConfiguredComplicationData::data_source(Self) -> @AndroidContent.ComponentName?
+pub fn NotConfiguredComplicationData::display_policy(Self) -> Int32
+pub fn NotConfiguredComplicationData::dynamic_value_invalidation_fallback(Self) -> ComplicationData?
+pub fn NotConfiguredComplicationData::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] NotConfiguredComplicationData::equals(Self, T?) -> Bool
+pub fn[T : IsComplicationData] NotConfiguredComplicationData::equals_unevaluated(Self, T) -> Bool
+pub fn NotConfiguredComplicationData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NotConfiguredComplicationData::get_companion() -> NotConfiguredComplicationData_Companion
+pub fn[T : @AndroidContent.IsContext] NotConfiguredComplicationData::get_content_description(Self, T) -> @AndroidSupportWearableComplications.TimeDependentText?
+pub fn[T : @JavaTime.IsInstant] NotConfiguredComplicationData::get_next_change_instant(Self, T) -> @JavaTime.Instant
+pub fn NotConfiguredComplicationData::get_type() -> ComplicationType
+pub fn NotConfiguredComplicationData::has_placeholder_fields(Self) -> Bool
+pub fn NotConfiguredComplicationData::hash(Self) -> Int32
+pub fn NotConfiguredComplicationData::hash_code(Self) -> Int32
+pub fn NotConfiguredComplicationData::hash_combine(Self, Hasher) -> Unit
+pub fn NotConfiguredComplicationData::is_tap_action_lost_due_to_serialization(Self) -> Bool
+pub fn NotConfiguredComplicationData::new() -> Self
+pub fn NotConfiguredComplicationData::not_equal(Self, Self) -> Bool
+pub fn NotConfiguredComplicationData::output(Self, &Logger) -> Unit
+pub fn NotConfiguredComplicationData::persistence_policy(Self) -> Int32
+pub fn NotConfiguredComplicationData::set_tap_action_lost_due_to_serialization(Self, Bool) -> Unit
+pub fn NotConfiguredComplicationData::static_class_name() -> Bytes?
+pub fn NotConfiguredComplicationData::tap(Self, (Self) -> Unit) -> Self
+pub fn NotConfiguredComplicationData::tap_action(Self) -> @AndroidApp.PendingIntent?
+pub fn NotConfiguredComplicationData::to_repr(Self) -> @debug.Repr
+pub fn NotConfiguredComplicationData::to_string(Self) -> String
+pub fn NotConfiguredComplicationData::to_string_(Self) -> String
+pub fn NotConfiguredComplicationData::valid_time_range(Self) -> TimeRange
+pub fn NotConfiguredComplicationData::validate(Self) -> Unit
+pub impl Eq for NotConfiguredComplicationData
+pub impl Hash for NotConfiguredComplicationData
+pub impl Show for NotConfiguredComplicationData
+pub impl @debug.Debug for NotConfiguredComplicationData
+pub impl IsComplicationData for NotConfiguredComplicationData
+pub impl IsNotConfiguredComplicationData for NotConfiguredComplicationData
+pub impl @JavaLang.IsObject for NotConfiguredComplicationData
+pub impl @JniRuntime.JavaObject for NotConfiguredComplicationData
+
+pub struct NotConfiguredComplicationData_Companion(@JniRuntime.JObject)
+pub fn NotConfiguredComplicationData_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NotConfiguredComplicationData_Companion::as_not_configured_complication_data_companion(Self) -> Self
+pub fn NotConfiguredComplicationData_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NotConfiguredComplicationData_Companion::cast(T) -> Self?
+pub fn NotConfiguredComplicationData_Companion::equal(Self, Self) -> Bool
+pub fn NotConfiguredComplicationData_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NotConfiguredComplicationData_Companion::hash(Self) -> Int32
+pub fn NotConfiguredComplicationData_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn NotConfiguredComplicationData_Companion::not_equal(Self, Self) -> Bool
+pub fn NotConfiguredComplicationData_Companion::output(Self, &Logger) -> Unit
+pub fn NotConfiguredComplicationData_Companion::static_class_name() -> Bytes?
+pub fn NotConfiguredComplicationData_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn NotConfiguredComplicationData_Companion::to_repr(Self) -> @debug.Repr
+pub fn NotConfiguredComplicationData_Companion::to_string(Self) -> String
+pub impl Eq for NotConfiguredComplicationData_Companion
+pub impl Hash for NotConfiguredComplicationData_Companion
+pub impl Show for NotConfiguredComplicationData_Companion
+pub impl @debug.Debug for NotConfiguredComplicationData_Companion
+pub impl IsNotConfiguredComplicationData_Companion for NotConfiguredComplicationData_Companion
+pub impl @JavaLang.IsObject for NotConfiguredComplicationData_Companion
+pub impl @JniRuntime.JavaObject for NotConfiguredComplicationData_Companion
+
+pub struct PhotoImageComplicationData(@JniRuntime.JObject)
+pub fn PhotoImageComplicationData::as_complication_data(Self) -> ComplicationData
+pub fn PhotoImageComplicationData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PhotoImageComplicationData::as_object(Self) -> @JavaLang.Object
+pub fn PhotoImageComplicationData::as_photo_image_complication_data(Self) -> Self
+pub fn PhotoImageComplicationData::as_wire_complication_data(Self) -> @AndroidSupportWearableComplications.ComplicationData
+pub fn[T : @JniRuntime.JavaObject] PhotoImageComplicationData::cast(T) -> Self?
+pub fn PhotoImageComplicationData::content_description(Self) -> ComplicationText?
+pub fn PhotoImageComplicationData::data_source(Self) -> @AndroidContent.ComponentName?
+pub fn PhotoImageComplicationData::display_policy(Self) -> Int32
+pub fn PhotoImageComplicationData::dynamic_value_invalidation_fallback(Self) -> ComplicationData?
+pub fn PhotoImageComplicationData::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] PhotoImageComplicationData::equals(Self, T?) -> Bool
+pub fn[T : IsComplicationData] PhotoImageComplicationData::equals_unevaluated(Self, T) -> Bool
+pub fn PhotoImageComplicationData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PhotoImageComplicationData::get_companion() -> PhotoImageComplicationData_Companion
+pub fn[T : @AndroidContent.IsContext] PhotoImageComplicationData::get_content_description(Self, T) -> @AndroidSupportWearableComplications.TimeDependentText?
+pub fn[T : @JavaTime.IsInstant] PhotoImageComplicationData::get_next_change_instant(Self, T) -> @JavaTime.Instant
+pub fn PhotoImageComplicationData::get_placeholder() -> @AndroidGraphicsDrawable.Icon
+pub fn PhotoImageComplicationData::get_type() -> ComplicationType
+pub fn PhotoImageComplicationData::has_placeholder_fields(Self) -> Bool
+pub fn PhotoImageComplicationData::hash(Self) -> Int32
+pub fn PhotoImageComplicationData::hash_code(Self) -> Int32
+pub fn PhotoImageComplicationData::hash_combine(Self, Hasher) -> Unit
+pub fn PhotoImageComplicationData::is_tap_action_lost_due_to_serialization(Self) -> Bool
+pub fn[T0 : @AndroidGraphicsDrawable.IsIcon, T1 : IsComplicationText, T2 : @AndroidApp.IsPendingIntent, T3 : IsTimeRange, T4 : @AndroidSupportWearableComplications.IsComplicationData, T5 : @AndroidContent.IsComponentName, T8 : IsPhotoImageComplicationData] PhotoImageComplicationData::new(T0, T1?, T2?, T3?, T4?, T5?, Int32, Int32, T8?) -> Self
+pub fn PhotoImageComplicationData::not_equal(Self, Self) -> Bool
+pub fn PhotoImageComplicationData::output(Self, &Logger) -> Unit
+pub fn PhotoImageComplicationData::persistence_policy(Self) -> Int32
+pub fn PhotoImageComplicationData::photo_image(Self) -> @AndroidGraphicsDrawable.Icon
+pub fn PhotoImageComplicationData::set_tap_action_lost_due_to_serialization(Self, Bool) -> Unit
+pub fn PhotoImageComplicationData::static_class_name() -> Bytes?
+pub fn PhotoImageComplicationData::tap(Self, (Self) -> Unit) -> Self
+pub fn PhotoImageComplicationData::tap_action(Self) -> @AndroidApp.PendingIntent?
+pub fn PhotoImageComplicationData::to_repr(Self) -> @debug.Repr
+pub fn PhotoImageComplicationData::to_string(Self) -> String
+pub fn PhotoImageComplicationData::to_string_(Self) -> String
+pub fn PhotoImageComplicationData::valid_time_range(Self) -> TimeRange
+pub fn PhotoImageComplicationData::validate(Self) -> Unit
+pub impl Eq for PhotoImageComplicationData
+pub impl Hash for PhotoImageComplicationData
+pub impl Show for PhotoImageComplicationData
+pub impl @debug.Debug for PhotoImageComplicationData
+pub impl IsComplicationData for PhotoImageComplicationData
+pub impl IsPhotoImageComplicationData for PhotoImageComplicationData
+pub impl @JavaLang.IsObject for PhotoImageComplicationData
+pub impl @JniRuntime.JavaObject for PhotoImageComplicationData
+
+pub struct PhotoImageComplicationData_Builder(@JniRuntime.JObject)
+pub fn PhotoImageComplicationData_Builder::as_complication_data_base_builder(Self) -> ComplicationData_BaseBuilder[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn PhotoImageComplicationData_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PhotoImageComplicationData_Builder::as_object(Self) -> @JavaLang.Object
+pub fn PhotoImageComplicationData_Builder::as_photo_image_complication_data_builder(Self) -> Self
+pub fn PhotoImageComplicationData_Builder::build(Self) -> PhotoImageComplicationData
+pub fn[T : @JniRuntime.JavaObject] PhotoImageComplicationData_Builder::cast(T) -> Self?
+pub fn PhotoImageComplicationData_Builder::equal(Self, Self) -> Bool
+pub fn PhotoImageComplicationData_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PhotoImageComplicationData_Builder::hash(Self) -> Int32
+pub fn PhotoImageComplicationData_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidGraphicsDrawable.IsIcon, T1 : IsComplicationText] PhotoImageComplicationData_Builder::new(T0, T1) -> Self
+pub fn PhotoImageComplicationData_Builder::not_equal(Self, Self) -> Bool
+pub fn PhotoImageComplicationData_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsComponentName] PhotoImageComplicationData_Builder::set_data_source(Self, T?) -> Self
+pub fn PhotoImageComplicationData_Builder::set_display_policy(Self, Int32) -> Self
+pub fn[T : IsPhotoImageComplicationData] PhotoImageComplicationData_Builder::set_dynamic_value_invalidation_fallback(Self, T?) -> Self
+pub fn PhotoImageComplicationData_Builder::set_persistence_policy(Self, Int32) -> Self
+pub fn[T : @AndroidApp.IsPendingIntent] PhotoImageComplicationData_Builder::set_tap_action(Self, T?) -> Self
+pub fn[T : IsTimeRange] PhotoImageComplicationData_Builder::set_valid_time_range(Self, T?) -> Self
+pub fn PhotoImageComplicationData_Builder::static_class_name() -> Bytes?
+pub fn PhotoImageComplicationData_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn PhotoImageComplicationData_Builder::to_repr(Self) -> @debug.Repr
+pub fn PhotoImageComplicationData_Builder::to_string(Self) -> String
+pub impl Eq for PhotoImageComplicationData_Builder
+pub impl Hash for PhotoImageComplicationData_Builder
+pub impl Show for PhotoImageComplicationData_Builder
+pub impl @debug.Debug for PhotoImageComplicationData_Builder
+pub impl IsComplicationData_BaseBuilder for PhotoImageComplicationData_Builder
+pub impl IsPhotoImageComplicationData_Builder for PhotoImageComplicationData_Builder
+pub impl @JavaLang.IsObject for PhotoImageComplicationData_Builder
+pub impl @JniRuntime.JavaObject for PhotoImageComplicationData_Builder
+
+pub struct PhotoImageComplicationData_Companion(@JniRuntime.JObject)
+pub fn PhotoImageComplicationData_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PhotoImageComplicationData_Companion::as_object(Self) -> @JavaLang.Object
+pub fn PhotoImageComplicationData_Companion::as_photo_image_complication_data_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PhotoImageComplicationData_Companion::cast(T) -> Self?
+pub fn PhotoImageComplicationData_Companion::equal(Self, Self) -> Bool
+pub fn PhotoImageComplicationData_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PhotoImageComplicationData_Companion::hash(Self) -> Int32
+pub fn PhotoImageComplicationData_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn PhotoImageComplicationData_Companion::not_equal(Self, Self) -> Bool
+pub fn PhotoImageComplicationData_Companion::output(Self, &Logger) -> Unit
+pub fn PhotoImageComplicationData_Companion::static_class_name() -> Bytes?
+pub fn PhotoImageComplicationData_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn PhotoImageComplicationData_Companion::to_repr(Self) -> @debug.Repr
+pub fn PhotoImageComplicationData_Companion::to_string(Self) -> String
+pub impl Eq for PhotoImageComplicationData_Companion
+pub impl Hash for PhotoImageComplicationData_Companion
+pub impl Show for PhotoImageComplicationData_Companion
+pub impl @debug.Debug for PhotoImageComplicationData_Companion
+pub impl IsPhotoImageComplicationData_Companion for PhotoImageComplicationData_Companion
+pub impl @JavaLang.IsObject for PhotoImageComplicationData_Companion
+pub impl @JniRuntime.JavaObject for PhotoImageComplicationData_Companion
+
+pub struct PlainComplicationText(@JniRuntime.JObject)
+pub fn PlainComplicationText::as_complication_text(Self) -> ComplicationText
+pub fn PlainComplicationText::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PlainComplicationText::as_object(Self) -> @JavaLang.Object
+pub fn PlainComplicationText::as_plain_complication_text(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PlainComplicationText::cast(T) -> Self?
+pub fn PlainComplicationText::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] PlainComplicationText::equals(Self, T?) -> Bool
+pub fn PlainComplicationText::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaTime.IsInstant] PlainComplicationText::get_next_change_time(Self, T) -> @JavaTime.Instant
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @JavaTime.IsInstant] PlainComplicationText::get_text_at(Self, T0, T1) -> @JavaLang.CharSequence
+pub fn PlainComplicationText::hash(Self) -> Int32
+pub fn PlainComplicationText::hash_code(Self) -> Int32
+pub fn PlainComplicationText::hash_combine(Self, Hasher) -> Unit
+pub fn PlainComplicationText::is_always_empty(Self) -> Bool
+pub fn PlainComplicationText::is_placeholder(Self) -> Bool
+pub fn[T : @AndroidSupportWearableComplications.IsComplicationText] PlainComplicationText::new(T) -> Self
+pub fn PlainComplicationText::not_equal(Self, Self) -> Bool
+pub fn PlainComplicationText::output(Self, &Logger) -> Unit
+pub fn[T0 : @JavaTime.IsInstant, T1 : @JavaTime.IsInstant] PlainComplicationText::returns_same_text(Self, T0, T1) -> Bool
+pub fn PlainComplicationText::static_class_name() -> Bytes?
+pub fn PlainComplicationText::tap(Self, (Self) -> Unit) -> Self
+pub fn PlainComplicationText::time_dependent_text(Self) -> @AndroidSupportWearableComplications.TimeDependentText
+pub fn PlainComplicationText::to_repr(Self) -> @debug.Repr
+pub fn PlainComplicationText::to_string(Self) -> String
+pub fn PlainComplicationText::to_string_(Self) -> String
+pub fn PlainComplicationText::to_wire_complication_text(Self) -> @AndroidSupportWearableComplications.ComplicationText
+pub impl Eq for PlainComplicationText
+pub impl Hash for PlainComplicationText
+pub impl Show for PlainComplicationText
+pub impl @debug.Debug for PlainComplicationText
+pub impl IsComplicationText for PlainComplicationText
+pub impl IsPlainComplicationText for PlainComplicationText
+pub impl @JavaLang.IsObject for PlainComplicationText
+pub impl @JniRuntime.JavaObject for PlainComplicationText
+
+pub struct PlainComplicationText_Builder(@JniRuntime.JObject)
+pub fn PlainComplicationText_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PlainComplicationText_Builder::as_object(Self) -> @JavaLang.Object
+pub fn PlainComplicationText_Builder::as_plain_complication_text_builder(Self) -> Self
+pub fn PlainComplicationText_Builder::build(Self) -> PlainComplicationText
+pub fn[T : @JniRuntime.JavaObject] PlainComplicationText_Builder::cast(T) -> Self?
+pub fn PlainComplicationText_Builder::equal(Self, Self) -> Bool
+pub fn PlainComplicationText_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PlainComplicationText_Builder::hash(Self) -> Int32
+pub fn PlainComplicationText_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] PlainComplicationText_Builder::new(T) -> Self
+pub fn PlainComplicationText_Builder::not_equal(Self, Self) -> Bool
+pub fn PlainComplicationText_Builder::output(Self, &Logger) -> Unit
+pub fn PlainComplicationText_Builder::static_class_name() -> Bytes?
+pub fn PlainComplicationText_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn PlainComplicationText_Builder::to_repr(Self) -> @debug.Repr
+pub fn PlainComplicationText_Builder::to_string(Self) -> String
+pub impl Eq for PlainComplicationText_Builder
+pub impl Hash for PlainComplicationText_Builder
+pub impl Show for PlainComplicationText_Builder
+pub impl @debug.Debug for PlainComplicationText_Builder
+pub impl IsPlainComplicationText_Builder for PlainComplicationText_Builder
+pub impl @JavaLang.IsObject for PlainComplicationText_Builder
+pub impl @JniRuntime.JavaObject for PlainComplicationText_Builder
+
+pub struct RangedValueComplicationData(@JniRuntime.JObject)
+pub fn RangedValueComplicationData::as_complication_data(Self) -> ComplicationData
+pub fn RangedValueComplicationData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RangedValueComplicationData::as_object(Self) -> @JavaLang.Object
+pub fn RangedValueComplicationData::as_ranged_value_complication_data(Self) -> Self
+pub fn RangedValueComplicationData::as_wire_complication_data(Self) -> @AndroidSupportWearableComplications.ComplicationData
+pub fn[T : @JniRuntime.JavaObject] RangedValueComplicationData::cast(T) -> Self?
+pub fn RangedValueComplicationData::color_ramp(Self) -> ColorRamp?
+pub fn RangedValueComplicationData::content_description(Self) -> ComplicationText?
+pub fn RangedValueComplicationData::data_source(Self) -> @AndroidContent.ComponentName?
+pub fn RangedValueComplicationData::display_policy(Self) -> Int32
+pub fn RangedValueComplicationData::dynamic_value(Self) -> @AndroidxWearProtolayoutExpression.DynamicBuilders_DynamicFloat?
+pub fn RangedValueComplicationData::dynamic_value_invalidation_fallback(Self) -> ComplicationData?
+pub fn RangedValueComplicationData::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] RangedValueComplicationData::equals(Self, T?) -> Bool
+pub fn[T : IsComplicationData] RangedValueComplicationData::equals_unevaluated(Self, T) -> Bool
+pub fn RangedValueComplicationData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RangedValueComplicationData::get_companion() -> RangedValueComplicationData_Companion
+pub fn[T : @AndroidContent.IsContext] RangedValueComplicationData::get_content_description(Self, T) -> @AndroidSupportWearableComplications.TimeDependentText?
+pub fn[T : @JavaTime.IsInstant] RangedValueComplicationData::get_next_change_instant(Self, T) -> @JavaTime.Instant
+pub fn RangedValueComplicationData::get_placeholder() -> Float
+pub fn RangedValueComplicationData::get_type() -> ComplicationType
+pub fn RangedValueComplicationData::has_placeholder_fields(Self) -> Bool
+pub fn RangedValueComplicationData::hash(Self) -> Int32
+pub fn RangedValueComplicationData::hash_code(Self) -> Int32
+pub fn RangedValueComplicationData::hash_combine(Self, Hasher) -> Unit
+pub fn RangedValueComplicationData::is_tap_action_lost_due_to_serialization(Self) -> Bool
+pub fn RangedValueComplicationData::max(Self) -> Float
+pub fn RangedValueComplicationData::min(Self) -> Float
+pub fn RangedValueComplicationData::monochromatic_image(Self) -> MonochromaticImage?
+pub fn[T1 : @AndroidxWearProtolayoutExpression.IsDynamicBuilders_DynamicFloat, T4 : IsMonochromaticImage, T5 : IsSmallImage, T6 : IsComplicationText, T7 : IsComplicationText, T8 : IsComplicationText, T9 : @AndroidApp.IsPendingIntent, T10 : IsTimeRange, T11 : @AndroidSupportWearableComplications.IsComplicationData, T12 : @AndroidContent.IsComponentName, T13 : IsColorRamp, T17 : IsRangedValueComplicationData] RangedValueComplicationData::new(Float, T1?, Float, Float, T4?, T5?, T6?, T7?, T8?, T9?, T10?, T11?, T12?, T13?, Int32, Int32, Int32, T17?) -> Self
+pub fn RangedValueComplicationData::not_equal(Self, Self) -> Bool
+pub fn RangedValueComplicationData::output(Self, &Logger) -> Unit
+pub fn RangedValueComplicationData::persistence_policy(Self) -> Int32
+pub fn RangedValueComplicationData::set_tap_action_lost_due_to_serialization(Self, Bool) -> Unit
+pub fn RangedValueComplicationData::small_image(Self) -> SmallImage?
+pub fn RangedValueComplicationData::static_class_name() -> Bytes?
+pub fn RangedValueComplicationData::tap(Self, (Self) -> Unit) -> Self
+pub fn RangedValueComplicationData::tap_action(Self) -> @AndroidApp.PendingIntent?
+pub fn RangedValueComplicationData::text(Self) -> ComplicationText?
+pub fn RangedValueComplicationData::title(Self) -> ComplicationText?
+pub fn RangedValueComplicationData::to_repr(Self) -> @debug.Repr
+pub fn RangedValueComplicationData::to_string(Self) -> String
+pub fn RangedValueComplicationData::to_string_(Self) -> String
+pub fn RangedValueComplicationData::valid_time_range(Self) -> TimeRange
+pub fn RangedValueComplicationData::validate(Self) -> Unit
+pub fn RangedValueComplicationData::value(Self) -> Float
+pub fn RangedValueComplicationData::value_type(Self) -> Int32
+pub impl Eq for RangedValueComplicationData
+pub impl Hash for RangedValueComplicationData
+pub impl Show for RangedValueComplicationData
+pub impl @debug.Debug for RangedValueComplicationData
+pub impl IsComplicationData for RangedValueComplicationData
+pub impl IsRangedValueComplicationData for RangedValueComplicationData
+pub impl @JavaLang.IsObject for RangedValueComplicationData
+pub impl @JniRuntime.JavaObject for RangedValueComplicationData
+
+pub struct RangedValueComplicationData_Builder(@JniRuntime.JObject)
+pub fn RangedValueComplicationData_Builder::as_complication_data_base_builder(Self) -> ComplicationData_BaseBuilder[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn RangedValueComplicationData_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RangedValueComplicationData_Builder::as_object(Self) -> @JavaLang.Object
+pub fn RangedValueComplicationData_Builder::as_ranged_value_complication_data_builder(Self) -> Self
+pub fn RangedValueComplicationData_Builder::build(Self) -> RangedValueComplicationData
+pub fn[T : @JniRuntime.JavaObject] RangedValueComplicationData_Builder::cast(T) -> Self?
+pub fn RangedValueComplicationData_Builder::equal(Self, Self) -> Bool
+pub fn RangedValueComplicationData_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RangedValueComplicationData_Builder::hash(Self) -> Int32
+pub fn RangedValueComplicationData_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsComplicationText] RangedValueComplicationData_Builder::new(Float, Float, Float, T) -> Self
+pub fn[T1 : @AndroidxWearProtolayoutExpression.IsDynamicBuilders_DynamicFloat, T4 : IsComplicationText] RangedValueComplicationData_Builder::new_dynamic_float_float_float_complication_text(Float, T1?, Float, Float, T4) -> Self
+pub fn[T0 : @AndroidxWearProtolayoutExpression.IsDynamicBuilders_DynamicFloat, T4 : IsComplicationText] RangedValueComplicationData_Builder::new_dynamic_float_float_float_float_complication_text(T0, Float, Float, Float, T4) -> Self
+pub fn RangedValueComplicationData_Builder::not_equal(Self, Self) -> Bool
+pub fn RangedValueComplicationData_Builder::output(Self, &Logger) -> Unit
+pub fn[T : IsColorRamp] RangedValueComplicationData_Builder::set_color_ramp(Self, T?) -> Self
+pub fn[T : @AndroidContent.IsComponentName] RangedValueComplicationData_Builder::set_data_source(Self, T?) -> Self
+pub fn RangedValueComplicationData_Builder::set_display_policy(Self, Int32) -> Self
+pub fn[T : IsRangedValueComplicationData] RangedValueComplicationData_Builder::set_dynamic_value_invalidation_fallback(Self, T?) -> Self
+pub fn[T : IsMonochromaticImage] RangedValueComplicationData_Builder::set_monochromatic_image(Self, T?) -> Self
+pub fn RangedValueComplicationData_Builder::set_persistence_policy(Self, Int32) -> Self
+pub fn[T : IsSmallImage] RangedValueComplicationData_Builder::set_small_image(Self, T?) -> Self
+pub fn[T : @AndroidApp.IsPendingIntent] RangedValueComplicationData_Builder::set_tap_action(Self, T?) -> Self
+pub fn[T : IsComplicationText] RangedValueComplicationData_Builder::set_text(Self, T?) -> Self
+pub fn[T : IsComplicationText] RangedValueComplicationData_Builder::set_title(Self, T?) -> Self
+pub fn[T : IsTimeRange] RangedValueComplicationData_Builder::set_valid_time_range(Self, T?) -> Self
+pub fn RangedValueComplicationData_Builder::set_value_type(Self, Int32) -> Self
+pub fn RangedValueComplicationData_Builder::static_class_name() -> Bytes?
+pub fn RangedValueComplicationData_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn RangedValueComplicationData_Builder::to_repr(Self) -> @debug.Repr
+pub fn RangedValueComplicationData_Builder::to_string(Self) -> String
+pub impl Eq for RangedValueComplicationData_Builder
+pub impl Hash for RangedValueComplicationData_Builder
+pub impl Show for RangedValueComplicationData_Builder
+pub impl @debug.Debug for RangedValueComplicationData_Builder
+pub impl IsComplicationData_BaseBuilder for RangedValueComplicationData_Builder
+pub impl IsRangedValueComplicationData_Builder for RangedValueComplicationData_Builder
+pub impl @JavaLang.IsObject for RangedValueComplicationData_Builder
+pub impl @JniRuntime.JavaObject for RangedValueComplicationData_Builder
+
+pub struct RangedValueComplicationData_Companion(@JniRuntime.JObject)
+pub fn RangedValueComplicationData_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RangedValueComplicationData_Companion::as_object(Self) -> @JavaLang.Object
+pub fn RangedValueComplicationData_Companion::as_ranged_value_complication_data_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] RangedValueComplicationData_Companion::cast(T) -> Self?
+pub fn RangedValueComplicationData_Companion::equal(Self, Self) -> Bool
+pub fn RangedValueComplicationData_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RangedValueComplicationData_Companion::hash(Self) -> Int32
+pub fn RangedValueComplicationData_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn RangedValueComplicationData_Companion::not_equal(Self, Self) -> Bool
+pub fn RangedValueComplicationData_Companion::output(Self, &Logger) -> Unit
+pub fn RangedValueComplicationData_Companion::static_class_name() -> Bytes?
+pub fn RangedValueComplicationData_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn RangedValueComplicationData_Companion::to_repr(Self) -> @debug.Repr
+pub fn RangedValueComplicationData_Companion::to_string(Self) -> String
+pub impl Eq for RangedValueComplicationData_Companion
+pub impl Hash for RangedValueComplicationData_Companion
+pub impl Show for RangedValueComplicationData_Companion
+pub impl @debug.Debug for RangedValueComplicationData_Companion
+pub impl IsRangedValueComplicationData_Companion for RangedValueComplicationData_Companion
+pub impl @JavaLang.IsObject for RangedValueComplicationData_Companion
+pub impl @JniRuntime.JavaObject for RangedValueComplicationData_Companion
+
+pub struct RangedValueComplicationData_RangedValueType(@JniRuntime.JObject)
+pub fn RangedValueComplicationData_RangedValueType::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn RangedValueComplicationData_RangedValueType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RangedValueComplicationData_RangedValueType::as_object(Self) -> @JavaLang.Object
+pub fn RangedValueComplicationData_RangedValueType::as_ranged_value_complication_data_ranged_value_type(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] RangedValueComplicationData_RangedValueType::cast(T) -> Self?
+pub fn RangedValueComplicationData_RangedValueType::equal(Self, Self) -> Bool
+pub fn RangedValueComplicationData_RangedValueType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RangedValueComplicationData_RangedValueType::hash(Self) -> Int32
+pub fn RangedValueComplicationData_RangedValueType::hash_combine(Self, Hasher) -> Unit
+pub fn RangedValueComplicationData_RangedValueType::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn RangedValueComplicationData_RangedValueType::not_equal(Self, Self) -> Bool
+pub fn RangedValueComplicationData_RangedValueType::output(Self, &Logger) -> Unit
+pub fn RangedValueComplicationData_RangedValueType::static_class_name() -> Bytes?
+pub fn RangedValueComplicationData_RangedValueType::tap(Self, (Self) -> Unit) -> Self
+pub fn RangedValueComplicationData_RangedValueType::to_repr(Self) -> @debug.Repr
+pub fn RangedValueComplicationData_RangedValueType::to_string(Self) -> String
+pub impl Eq for RangedValueComplicationData_RangedValueType
+pub impl Hash for RangedValueComplicationData_RangedValueType
+pub impl Show for RangedValueComplicationData_RangedValueType
+pub impl @debug.Debug for RangedValueComplicationData_RangedValueType
+pub impl IsRangedValueComplicationData_RangedValueType for RangedValueComplicationData_RangedValueType
+pub impl @JavaLang.IsObject for RangedValueComplicationData_RangedValueType
+pub impl @JavaLangAnnotation.IsAnnotation for RangedValueComplicationData_RangedValueType
+pub impl @JniRuntime.JavaObject for RangedValueComplicationData_RangedValueType
+
+pub struct ShortTextComplicationData(@JniRuntime.JObject)
+pub fn ShortTextComplicationData::as_complication_data(Self) -> ComplicationData
+pub fn ShortTextComplicationData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ShortTextComplicationData::as_object(Self) -> @JavaLang.Object
+pub fn ShortTextComplicationData::as_short_text_complication_data(Self) -> Self
+pub fn ShortTextComplicationData::as_wire_complication_data(Self) -> @AndroidSupportWearableComplications.ComplicationData
+pub fn[T : @JniRuntime.JavaObject] ShortTextComplicationData::cast(T) -> Self?
+pub fn ShortTextComplicationData::content_description(Self) -> ComplicationText?
+pub fn ShortTextComplicationData::data_source(Self) -> @AndroidContent.ComponentName?
+pub fn ShortTextComplicationData::display_policy(Self) -> Int32
+pub fn ShortTextComplicationData::dynamic_value_invalidation_fallback(Self) -> ComplicationData?
+pub fn ShortTextComplicationData::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] ShortTextComplicationData::equals(Self, T?) -> Bool
+pub fn[T : IsComplicationData] ShortTextComplicationData::equals_unevaluated(Self, T) -> Bool
+pub fn ShortTextComplicationData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ShortTextComplicationData::get_companion() -> ShortTextComplicationData_Companion
+pub fn[T : @AndroidContent.IsContext] ShortTextComplicationData::get_content_description(Self, T) -> @AndroidSupportWearableComplications.TimeDependentText?
+pub fn ShortTextComplicationData::get_max_text_length() -> Int32
+pub fn[T : @JavaTime.IsInstant] ShortTextComplicationData::get_next_change_instant(Self, T) -> @JavaTime.Instant
+pub fn ShortTextComplicationData::get_type() -> ComplicationType
+pub fn ShortTextComplicationData::has_placeholder_fields(Self) -> Bool
+pub fn ShortTextComplicationData::hash(Self) -> Int32
+pub fn ShortTextComplicationData::hash_code(Self) -> Int32
+pub fn ShortTextComplicationData::hash_combine(Self, Hasher) -> Unit
+pub fn ShortTextComplicationData::is_tap_action_lost_due_to_serialization(Self) -> Bool
+pub fn ShortTextComplicationData::monochromatic_image(Self) -> MonochromaticImage?
+pub fn[T0 : IsComplicationText, T1 : IsComplicationText, T2 : IsMonochromaticImage, T3 : IsSmallImage, T4 : IsComplicationText, T5 : @AndroidApp.IsPendingIntent, T6 : IsTimeRange, T7 : @AndroidSupportWearableComplications.IsComplicationData, T8 : @AndroidContent.IsComponentName, T11 : IsShortTextComplicationData] ShortTextComplicationData::new(T0, T1?, T2?, T3?, T4?, T5?, T6?, T7?, T8?, Int32, Int32, T11?) -> Self
+pub fn ShortTextComplicationData::not_equal(Self, Self) -> Bool
+pub fn ShortTextComplicationData::output(Self, &Logger) -> Unit
+pub fn ShortTextComplicationData::persistence_policy(Self) -> Int32
+pub fn ShortTextComplicationData::set_tap_action_lost_due_to_serialization(Self, Bool) -> Unit
+pub fn ShortTextComplicationData::small_image(Self) -> SmallImage?
+pub fn ShortTextComplicationData::static_class_name() -> Bytes?
+pub fn ShortTextComplicationData::tap(Self, (Self) -> Unit) -> Self
+pub fn ShortTextComplicationData::tap_action(Self) -> @AndroidApp.PendingIntent?
+pub fn ShortTextComplicationData::text(Self) -> ComplicationText
+pub fn ShortTextComplicationData::title(Self) -> ComplicationText?
+pub fn ShortTextComplicationData::to_repr(Self) -> @debug.Repr
+pub fn ShortTextComplicationData::to_string(Self) -> String
+pub fn ShortTextComplicationData::to_string_(Self) -> String
+pub fn ShortTextComplicationData::valid_time_range(Self) -> TimeRange
+pub fn ShortTextComplicationData::validate(Self) -> Unit
+pub impl Eq for ShortTextComplicationData
+pub impl Hash for ShortTextComplicationData
+pub impl Show for ShortTextComplicationData
+pub impl @debug.Debug for ShortTextComplicationData
+pub impl IsComplicationData for ShortTextComplicationData
+pub impl IsShortTextComplicationData for ShortTextComplicationData
+pub impl @JavaLang.IsObject for ShortTextComplicationData
+pub impl @JniRuntime.JavaObject for ShortTextComplicationData
+
+pub struct ShortTextComplicationData_Builder(@JniRuntime.JObject)
+pub fn ShortTextComplicationData_Builder::as_complication_data_base_builder(Self) -> ComplicationData_BaseBuilder[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn ShortTextComplicationData_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ShortTextComplicationData_Builder::as_object(Self) -> @JavaLang.Object
+pub fn ShortTextComplicationData_Builder::as_short_text_complication_data_builder(Self) -> Self
+pub fn ShortTextComplicationData_Builder::build(Self) -> ShortTextComplicationData
+pub fn[T : @JniRuntime.JavaObject] ShortTextComplicationData_Builder::cast(T) -> Self?
+pub fn ShortTextComplicationData_Builder::equal(Self, Self) -> Bool
+pub fn ShortTextComplicationData_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ShortTextComplicationData_Builder::hash(Self) -> Int32
+pub fn ShortTextComplicationData_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsComplicationText, T1 : IsComplicationText] ShortTextComplicationData_Builder::new(T0, T1) -> Self
+pub fn ShortTextComplicationData_Builder::not_equal(Self, Self) -> Bool
+pub fn ShortTextComplicationData_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsComponentName] ShortTextComplicationData_Builder::set_data_source(Self, T?) -> Self
+pub fn ShortTextComplicationData_Builder::set_display_policy(Self, Int32) -> Self
+pub fn[T : IsShortTextComplicationData] ShortTextComplicationData_Builder::set_dynamic_value_invalidation_fallback(Self, T?) -> Self
+pub fn[T : IsMonochromaticImage] ShortTextComplicationData_Builder::set_monochromatic_image(Self, T?) -> Self
+pub fn ShortTextComplicationData_Builder::set_persistence_policy(Self, Int32) -> Self
+pub fn[T : IsSmallImage] ShortTextComplicationData_Builder::set_small_image(Self, T?) -> Self
+pub fn[T : @AndroidApp.IsPendingIntent] ShortTextComplicationData_Builder::set_tap_action(Self, T?) -> Self
+pub fn[T : IsComplicationText] ShortTextComplicationData_Builder::set_title(Self, T?) -> Self
+pub fn[T : IsTimeRange] ShortTextComplicationData_Builder::set_valid_time_range(Self, T?) -> Self
+pub fn ShortTextComplicationData_Builder::static_class_name() -> Bytes?
+pub fn ShortTextComplicationData_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn ShortTextComplicationData_Builder::to_repr(Self) -> @debug.Repr
+pub fn ShortTextComplicationData_Builder::to_string(Self) -> String
+pub impl Eq for ShortTextComplicationData_Builder
+pub impl Hash for ShortTextComplicationData_Builder
+pub impl Show for ShortTextComplicationData_Builder
+pub impl @debug.Debug for ShortTextComplicationData_Builder
+pub impl IsComplicationData_BaseBuilder for ShortTextComplicationData_Builder
+pub impl IsShortTextComplicationData_Builder for ShortTextComplicationData_Builder
+pub impl @JavaLang.IsObject for ShortTextComplicationData_Builder
+pub impl @JniRuntime.JavaObject for ShortTextComplicationData_Builder
+
+pub struct ShortTextComplicationData_Companion(@JniRuntime.JObject)
+pub fn ShortTextComplicationData_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ShortTextComplicationData_Companion::as_object(Self) -> @JavaLang.Object
+pub fn ShortTextComplicationData_Companion::as_short_text_complication_data_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] ShortTextComplicationData_Companion::cast(T) -> Self?
+pub fn ShortTextComplicationData_Companion::equal(Self, Self) -> Bool
+pub fn ShortTextComplicationData_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ShortTextComplicationData_Companion::hash(Self) -> Int32
+pub fn ShortTextComplicationData_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn ShortTextComplicationData_Companion::not_equal(Self, Self) -> Bool
+pub fn ShortTextComplicationData_Companion::output(Self, &Logger) -> Unit
+pub fn ShortTextComplicationData_Companion::static_class_name() -> Bytes?
+pub fn ShortTextComplicationData_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn ShortTextComplicationData_Companion::to_repr(Self) -> @debug.Repr
+pub fn ShortTextComplicationData_Companion::to_string(Self) -> String
+pub impl Eq for ShortTextComplicationData_Companion
+pub impl Hash for ShortTextComplicationData_Companion
+pub impl Show for ShortTextComplicationData_Companion
+pub impl @debug.Debug for ShortTextComplicationData_Companion
+pub impl IsShortTextComplicationData_Companion for ShortTextComplicationData_Companion
+pub impl @JavaLang.IsObject for ShortTextComplicationData_Companion
+pub impl @JniRuntime.JavaObject for ShortTextComplicationData_Companion
+
+pub struct SmallImage(@JniRuntime.JObject)
+pub fn SmallImage::ambient_image(Self) -> @AndroidGraphicsDrawable.Icon?
+pub fn SmallImage::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SmallImage::as_object(Self) -> @JavaLang.Object
+pub fn SmallImage::as_small_image(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SmallImage::cast(T) -> Self?
+pub fn SmallImage::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] SmallImage::equals(Self, T?) -> Bool
+pub fn SmallImage::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SmallImage::get_companion() -> SmallImage_Companion
+pub fn SmallImage::get_placeholder() -> Self
+pub fn SmallImage::get_type(Self) -> SmallImageType
+pub fn SmallImage::hash(Self) -> Int32
+pub fn SmallImage::hash_code(Self) -> Int32
+pub fn SmallImage::hash_combine(Self, Hasher) -> Unit
+pub fn SmallImage::image(Self) -> @AndroidGraphicsDrawable.Icon
+pub fn SmallImage::is_placeholder(Self) -> Bool
+pub fn[T0 : @AndroidGraphicsDrawable.IsIcon, T1 : IsSmallImageType, T2 : @AndroidGraphicsDrawable.IsIcon] SmallImage::new(T0, T1, T2?) -> Self
+pub fn SmallImage::not_equal(Self, Self) -> Bool
+pub fn SmallImage::output(Self, &Logger) -> Unit
+pub fn SmallImage::static_class_name() -> Bytes?
+pub fn SmallImage::tap(Self, (Self) -> Unit) -> Self
+pub fn SmallImage::to_repr(Self) -> @debug.Repr
+pub fn SmallImage::to_string(Self) -> String
+pub fn SmallImage::to_string_(Self) -> String
+pub impl Eq for SmallImage
+pub impl Hash for SmallImage
+pub impl Show for SmallImage
+pub impl @debug.Debug for SmallImage
+pub impl IsSmallImage for SmallImage
+pub impl @JavaLang.IsObject for SmallImage
+pub impl @JniRuntime.JavaObject for SmallImage
+
+pub struct SmallImageComplicationData(@JniRuntime.JObject)
+pub fn SmallImageComplicationData::as_complication_data(Self) -> ComplicationData
+pub fn SmallImageComplicationData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SmallImageComplicationData::as_object(Self) -> @JavaLang.Object
+pub fn SmallImageComplicationData::as_small_image_complication_data(Self) -> Self
+pub fn SmallImageComplicationData::as_wire_complication_data(Self) -> @AndroidSupportWearableComplications.ComplicationData
+pub fn[T : @JniRuntime.JavaObject] SmallImageComplicationData::cast(T) -> Self?
+pub fn SmallImageComplicationData::content_description(Self) -> ComplicationText?
+pub fn SmallImageComplicationData::data_source(Self) -> @AndroidContent.ComponentName?
+pub fn SmallImageComplicationData::display_policy(Self) -> Int32
+pub fn SmallImageComplicationData::dynamic_value_invalidation_fallback(Self) -> ComplicationData?
+pub fn SmallImageComplicationData::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] SmallImageComplicationData::equals(Self, T?) -> Bool
+pub fn[T : IsComplicationData] SmallImageComplicationData::equals_unevaluated(Self, T) -> Bool
+pub fn SmallImageComplicationData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SmallImageComplicationData::get_companion() -> SmallImageComplicationData_Companion
+pub fn[T : @AndroidContent.IsContext] SmallImageComplicationData::get_content_description(Self, T) -> @AndroidSupportWearableComplications.TimeDependentText?
+pub fn[T : @JavaTime.IsInstant] SmallImageComplicationData::get_next_change_instant(Self, T) -> @JavaTime.Instant
+pub fn SmallImageComplicationData::get_type() -> ComplicationType
+pub fn SmallImageComplicationData::has_placeholder_fields(Self) -> Bool
+pub fn SmallImageComplicationData::hash(Self) -> Int32
+pub fn SmallImageComplicationData::hash_code(Self) -> Int32
+pub fn SmallImageComplicationData::hash_combine(Self, Hasher) -> Unit
+pub fn SmallImageComplicationData::is_tap_action_lost_due_to_serialization(Self) -> Bool
+pub fn[T0 : IsSmallImage, T1 : IsComplicationText, T2 : @AndroidApp.IsPendingIntent, T3 : IsTimeRange, T4 : @AndroidSupportWearableComplications.IsComplicationData, T5 : @AndroidContent.IsComponentName, T8 : IsSmallImageComplicationData] SmallImageComplicationData::new(T0, T1?, T2?, T3?, T4?, T5?, Int32, Int32, T8?) -> Self
+pub fn SmallImageComplicationData::not_equal(Self, Self) -> Bool
+pub fn SmallImageComplicationData::output(Self, &Logger) -> Unit
+pub fn SmallImageComplicationData::persistence_policy(Self) -> Int32
+pub fn SmallImageComplicationData::set_tap_action_lost_due_to_serialization(Self, Bool) -> Unit
+pub fn SmallImageComplicationData::small_image(Self) -> SmallImage
+pub fn SmallImageComplicationData::static_class_name() -> Bytes?
+pub fn SmallImageComplicationData::tap(Self, (Self) -> Unit) -> Self
+pub fn SmallImageComplicationData::tap_action(Self) -> @AndroidApp.PendingIntent?
+pub fn SmallImageComplicationData::to_repr(Self) -> @debug.Repr
+pub fn SmallImageComplicationData::to_string(Self) -> String
+pub fn SmallImageComplicationData::to_string_(Self) -> String
+pub fn SmallImageComplicationData::valid_time_range(Self) -> TimeRange
+pub fn SmallImageComplicationData::validate(Self) -> Unit
+pub impl Eq for SmallImageComplicationData
+pub impl Hash for SmallImageComplicationData
+pub impl Show for SmallImageComplicationData
+pub impl @debug.Debug for SmallImageComplicationData
+pub impl IsComplicationData for SmallImageComplicationData
+pub impl IsSmallImageComplicationData for SmallImageComplicationData
+pub impl @JavaLang.IsObject for SmallImageComplicationData
+pub impl @JniRuntime.JavaObject for SmallImageComplicationData
+
+pub struct SmallImageComplicationData_Builder(@JniRuntime.JObject)
+pub fn SmallImageComplicationData_Builder::as_complication_data_base_builder(Self) -> ComplicationData_BaseBuilder[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn SmallImageComplicationData_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SmallImageComplicationData_Builder::as_object(Self) -> @JavaLang.Object
+pub fn SmallImageComplicationData_Builder::as_small_image_complication_data_builder(Self) -> Self
+pub fn SmallImageComplicationData_Builder::build(Self) -> SmallImageComplicationData
+pub fn[T : @JniRuntime.JavaObject] SmallImageComplicationData_Builder::cast(T) -> Self?
+pub fn SmallImageComplicationData_Builder::equal(Self, Self) -> Bool
+pub fn SmallImageComplicationData_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SmallImageComplicationData_Builder::hash(Self) -> Int32
+pub fn SmallImageComplicationData_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsSmallImage, T1 : IsComplicationText] SmallImageComplicationData_Builder::new(T0, T1) -> Self
+pub fn SmallImageComplicationData_Builder::not_equal(Self, Self) -> Bool
+pub fn SmallImageComplicationData_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsComponentName] SmallImageComplicationData_Builder::set_data_source(Self, T?) -> Self
+pub fn SmallImageComplicationData_Builder::set_display_policy(Self, Int32) -> Self
+pub fn[T : IsSmallImageComplicationData] SmallImageComplicationData_Builder::set_dynamic_value_invalidation_fallback(Self, T?) -> Self
+pub fn SmallImageComplicationData_Builder::set_persistence_policy(Self, Int32) -> Self
+pub fn[T : @AndroidApp.IsPendingIntent] SmallImageComplicationData_Builder::set_tap_action(Self, T?) -> Self
+pub fn[T : IsTimeRange] SmallImageComplicationData_Builder::set_valid_time_range(Self, T?) -> Self
+pub fn SmallImageComplicationData_Builder::static_class_name() -> Bytes?
+pub fn SmallImageComplicationData_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn SmallImageComplicationData_Builder::to_repr(Self) -> @debug.Repr
+pub fn SmallImageComplicationData_Builder::to_string(Self) -> String
+pub impl Eq for SmallImageComplicationData_Builder
+pub impl Hash for SmallImageComplicationData_Builder
+pub impl Show for SmallImageComplicationData_Builder
+pub impl @debug.Debug for SmallImageComplicationData_Builder
+pub impl IsComplicationData_BaseBuilder for SmallImageComplicationData_Builder
+pub impl IsSmallImageComplicationData_Builder for SmallImageComplicationData_Builder
+pub impl @JavaLang.IsObject for SmallImageComplicationData_Builder
+pub impl @JniRuntime.JavaObject for SmallImageComplicationData_Builder
+
+pub struct SmallImageComplicationData_Companion(@JniRuntime.JObject)
+pub fn SmallImageComplicationData_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SmallImageComplicationData_Companion::as_object(Self) -> @JavaLang.Object
+pub fn SmallImageComplicationData_Companion::as_small_image_complication_data_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SmallImageComplicationData_Companion::cast(T) -> Self?
+pub fn SmallImageComplicationData_Companion::equal(Self, Self) -> Bool
+pub fn SmallImageComplicationData_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SmallImageComplicationData_Companion::hash(Self) -> Int32
+pub fn SmallImageComplicationData_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn SmallImageComplicationData_Companion::not_equal(Self, Self) -> Bool
+pub fn SmallImageComplicationData_Companion::output(Self, &Logger) -> Unit
+pub fn SmallImageComplicationData_Companion::static_class_name() -> Bytes?
+pub fn SmallImageComplicationData_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn SmallImageComplicationData_Companion::to_repr(Self) -> @debug.Repr
+pub fn SmallImageComplicationData_Companion::to_string(Self) -> String
+pub impl Eq for SmallImageComplicationData_Companion
+pub impl Hash for SmallImageComplicationData_Companion
+pub impl Show for SmallImageComplicationData_Companion
+pub impl @debug.Debug for SmallImageComplicationData_Companion
+pub impl IsSmallImageComplicationData_Companion for SmallImageComplicationData_Companion
+pub impl @JavaLang.IsObject for SmallImageComplicationData_Companion
+pub impl @JniRuntime.JavaObject for SmallImageComplicationData_Companion
+
+pub struct SmallImageType(@JniRuntime.JObject)
+pub fn SmallImageType::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn SmallImageType::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn SmallImageType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SmallImageType::as_object(Self) -> @JavaLang.Object
+pub fn SmallImageType::as_serializable(Self) -> @JavaIo.Serializable
+pub fn SmallImageType::as_small_image_type(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SmallImageType::cast(T) -> Self?
+pub fn SmallImageType::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsSmallImageType] SmallImageType::compare_to(Self, T) -> Int32
+pub fn SmallImageType::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn SmallImageType::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] SmallImageType::equals(Self, T?) -> Bool
+pub fn SmallImageType::finalize(Self) -> Unit
+pub fn SmallImageType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SmallImageType::get_icon() -> Self
+pub fn SmallImageType::get_photo() -> Self
+pub fn SmallImageType::hash(Self) -> Int32
+pub fn SmallImageType::hash_code(Self) -> Int32
+pub fn SmallImageType::hash_combine(Self, Hasher) -> Unit
+pub fn SmallImageType::name(Self) -> String
+pub fn SmallImageType::not_equal(Self, Self) -> Bool
+pub fn SmallImageType::ordinal(Self) -> Int32
+pub fn SmallImageType::output(Self, &Logger) -> Unit
+pub fn SmallImageType::static_class_name() -> Bytes?
+pub fn SmallImageType::tap(Self, (Self) -> Unit) -> Self
+pub fn SmallImageType::to_repr(Self) -> @debug.Repr
+pub fn SmallImageType::to_string(Self) -> String
+pub fn SmallImageType::to_string_(Self) -> String
+pub fn SmallImageType::value_of(String) -> Self?
+pub fn SmallImageType::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for SmallImageType
+pub impl Hash for SmallImageType
+pub impl Show for SmallImageType
+pub impl @debug.Debug for SmallImageType
+pub impl IsSmallImageType for SmallImageType
+pub impl @JavaIo.IsSerializable for SmallImageType
+pub impl @JavaLang.IsComparable for SmallImageType
+pub impl @JavaLang.IsEnum for SmallImageType
+pub impl @JavaLang.IsObject for SmallImageType
+pub impl @JniRuntime.JavaObject for SmallImageType
+
+pub struct SmallImage_Builder(@JniRuntime.JObject)
+pub fn SmallImage_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SmallImage_Builder::as_object(Self) -> @JavaLang.Object
+pub fn SmallImage_Builder::as_small_image_builder(Self) -> Self
+pub fn SmallImage_Builder::build(Self) -> SmallImage
+pub fn[T : @JniRuntime.JavaObject] SmallImage_Builder::cast(T) -> Self?
+pub fn SmallImage_Builder::equal(Self, Self) -> Bool
+pub fn SmallImage_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SmallImage_Builder::hash(Self) -> Int32
+pub fn SmallImage_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidGraphicsDrawable.IsIcon, T1 : IsSmallImageType] SmallImage_Builder::new(T0, T1) -> Self
+pub fn SmallImage_Builder::not_equal(Self, Self) -> Bool
+pub fn SmallImage_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidGraphicsDrawable.IsIcon] SmallImage_Builder::set_ambient_image(Self, T?) -> Self
+pub fn SmallImage_Builder::static_class_name() -> Bytes?
+pub fn SmallImage_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn SmallImage_Builder::to_repr(Self) -> @debug.Repr
+pub fn SmallImage_Builder::to_string(Self) -> String
+pub impl Eq for SmallImage_Builder
+pub impl Hash for SmallImage_Builder
+pub impl Show for SmallImage_Builder
+pub impl @debug.Debug for SmallImage_Builder
+pub impl IsSmallImage_Builder for SmallImage_Builder
+pub impl @JavaLang.IsObject for SmallImage_Builder
+pub impl @JniRuntime.JavaObject for SmallImage_Builder
+
+pub struct SmallImage_Companion(@JniRuntime.JObject)
+pub fn SmallImage_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SmallImage_Companion::as_object(Self) -> @JavaLang.Object
+pub fn SmallImage_Companion::as_small_image_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] SmallImage_Companion::cast(T) -> Self?
+pub fn SmallImage_Companion::equal(Self, Self) -> Bool
+pub fn SmallImage_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SmallImage_Companion::hash(Self) -> Int32
+pub fn SmallImage_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn SmallImage_Companion::not_equal(Self, Self) -> Bool
+pub fn SmallImage_Companion::output(Self, &Logger) -> Unit
+pub fn SmallImage_Companion::static_class_name() -> Bytes?
+pub fn SmallImage_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn SmallImage_Companion::to_repr(Self) -> @debug.Repr
+pub fn SmallImage_Companion::to_string(Self) -> String
+pub impl Eq for SmallImage_Companion
+pub impl Hash for SmallImage_Companion
+pub impl Show for SmallImage_Companion
+pub impl @debug.Debug for SmallImage_Companion
+pub impl IsSmallImage_Companion for SmallImage_Companion
+pub impl @JavaLang.IsObject for SmallImage_Companion
+pub impl @JniRuntime.JavaObject for SmallImage_Companion
+
+pub struct TextKt(@JniRuntime.JObject)
+pub fn[T : @AndroidIcuUtil.IsTimeZone] TextKt::as_java_time_zone(T) -> @JavaUtil.TimeZone
+pub fn TextKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextKt::as_object(Self) -> @JavaLang.Object
+pub fn TextKt::as_text_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextKt::cast(T) -> Self?
+pub fn TextKt::equal(Self, Self) -> Bool
+pub fn TextKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextKt::hash(Self) -> Int32
+pub fn TextKt::hash_combine(Self, Hasher) -> Unit
+pub fn TextKt::not_equal(Self, Self) -> Bool
+pub fn TextKt::output(Self, &Logger) -> Unit
+pub fn TextKt::static_class_name() -> Bytes?
+pub fn TextKt::tap(Self, (Self) -> Unit) -> Self
+pub fn[T : @AndroidSupportWearableComplications.IsTimeDependentText] TextKt::to_api_complication_text(T) -> ComplicationText
+pub fn[T : @AndroidSupportWearableComplications.IsComplicationText] TextKt::to_api_complication_text_complication_text_bool(T, Bool) -> ComplicationText
+pub fn TextKt::to_repr(Self) -> @debug.Repr
+pub fn TextKt::to_string(Self) -> String
+pub impl Eq for TextKt
+pub impl Hash for TextKt
+pub impl Show for TextKt
+pub impl @debug.Debug for TextKt
+pub impl IsTextKt for TextKt
+pub impl @JavaLang.IsObject for TextKt
+pub impl @JniRuntime.JavaObject for TextKt
+
+pub struct TimeDifferenceComplicationText(@JniRuntime.JObject)
+pub fn TimeDifferenceComplicationText::as_complication_text(Self) -> ComplicationText
+pub fn TimeDifferenceComplicationText::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeDifferenceComplicationText::as_object(Self) -> @JavaLang.Object
+pub fn TimeDifferenceComplicationText::as_time_difference_complication_text(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TimeDifferenceComplicationText::cast(T) -> Self?
+pub fn TimeDifferenceComplicationText::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] TimeDifferenceComplicationText::equals(Self, T?) -> Bool
+pub fn TimeDifferenceComplicationText::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaTime.IsInstant] TimeDifferenceComplicationText::get_next_change_time(Self, T) -> @JavaTime.Instant
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @JavaTime.IsInstant] TimeDifferenceComplicationText::get_text_at(Self, T0, T1) -> @JavaLang.CharSequence
+pub fn TimeDifferenceComplicationText::hash(Self) -> Int32
+pub fn TimeDifferenceComplicationText::hash_code(Self) -> Int32
+pub fn TimeDifferenceComplicationText::hash_combine(Self, Hasher) -> Unit
+pub fn TimeDifferenceComplicationText::is_always_empty(Self) -> Bool
+pub fn TimeDifferenceComplicationText::is_placeholder(Self) -> Bool
+pub fn TimeDifferenceComplicationText::minimum_time_unit(Self) -> @JavaUtilConcurrent.TimeUnit?
+pub fn[T : @AndroidSupportWearableComplications.IsComplicationText] TimeDifferenceComplicationText::new(T) -> Self
+pub fn TimeDifferenceComplicationText::not_equal(Self, Self) -> Bool
+pub fn TimeDifferenceComplicationText::output(Self, &Logger) -> Unit
+pub fn[T0 : @JavaTime.IsInstant, T1 : @JavaTime.IsInstant] TimeDifferenceComplicationText::returns_same_text(Self, T0, T1) -> Bool
+pub fn TimeDifferenceComplicationText::static_class_name() -> Bytes?
+pub fn TimeDifferenceComplicationText::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeDifferenceComplicationText::time_dependent_text(Self) -> @AndroidSupportWearableComplications.TimeDependentText
+pub fn TimeDifferenceComplicationText::to_repr(Self) -> @debug.Repr
+pub fn TimeDifferenceComplicationText::to_string(Self) -> String
+pub fn TimeDifferenceComplicationText::to_string_(Self) -> String
+pub fn TimeDifferenceComplicationText::to_wire_complication_text(Self) -> @AndroidSupportWearableComplications.ComplicationText
+pub impl Eq for TimeDifferenceComplicationText
+pub impl Hash for TimeDifferenceComplicationText
+pub impl Show for TimeDifferenceComplicationText
+pub impl @debug.Debug for TimeDifferenceComplicationText
+pub impl IsComplicationText for TimeDifferenceComplicationText
+pub impl IsTimeDifferenceComplicationText for TimeDifferenceComplicationText
+pub impl @JavaLang.IsObject for TimeDifferenceComplicationText
+pub impl @JniRuntime.JavaObject for TimeDifferenceComplicationText
+
+pub struct TimeDifferenceComplicationText_Builder(@JniRuntime.JObject)
+pub fn TimeDifferenceComplicationText_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeDifferenceComplicationText_Builder::as_object(Self) -> @JavaLang.Object
+pub fn TimeDifferenceComplicationText_Builder::as_time_difference_complication_text_builder(Self) -> Self
+pub fn TimeDifferenceComplicationText_Builder::build(Self) -> TimeDifferenceComplicationText
+pub fn[T : @JniRuntime.JavaObject] TimeDifferenceComplicationText_Builder::cast(T) -> Self?
+pub fn TimeDifferenceComplicationText_Builder::equal(Self, Self) -> Bool
+pub fn TimeDifferenceComplicationText_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimeDifferenceComplicationText_Builder::hash(Self) -> Int32
+pub fn TimeDifferenceComplicationText_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsTimeDifferenceStyle, T1 : IsCountDownTimeReference] TimeDifferenceComplicationText_Builder::new(T0, T1) -> Self
+pub fn[T0 : IsTimeDifferenceStyle, T1 : IsCountUpTimeReference] TimeDifferenceComplicationText_Builder::new_count_up_time_reference(T0, T1) -> Self
+pub fn TimeDifferenceComplicationText_Builder::not_equal(Self, Self) -> Bool
+pub fn TimeDifferenceComplicationText_Builder::output(Self, &Logger) -> Unit
+pub fn TimeDifferenceComplicationText_Builder::set_display_as_now(Self, Bool) -> Self
+pub fn[T : @JavaUtilConcurrent.IsTimeUnit] TimeDifferenceComplicationText_Builder::set_minimum_time_unit(Self, T?) -> Self
+pub fn[T : @JavaLang.ToCharSequence] TimeDifferenceComplicationText_Builder::set_text(Self, T) -> Self
+pub fn TimeDifferenceComplicationText_Builder::static_class_name() -> Bytes?
+pub fn TimeDifferenceComplicationText_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeDifferenceComplicationText_Builder::to_repr(Self) -> @debug.Repr
+pub fn TimeDifferenceComplicationText_Builder::to_string(Self) -> String
+pub impl Eq for TimeDifferenceComplicationText_Builder
+pub impl Hash for TimeDifferenceComplicationText_Builder
+pub impl Show for TimeDifferenceComplicationText_Builder
+pub impl @debug.Debug for TimeDifferenceComplicationText_Builder
+pub impl IsTimeDifferenceComplicationText_Builder for TimeDifferenceComplicationText_Builder
+pub impl @JavaLang.IsObject for TimeDifferenceComplicationText_Builder
+pub impl @JniRuntime.JavaObject for TimeDifferenceComplicationText_Builder
+
+pub struct TimeDifferenceStyle(@JniRuntime.JObject)
+pub fn TimeDifferenceStyle::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn TimeDifferenceStyle::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn TimeDifferenceStyle::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeDifferenceStyle::as_object(Self) -> @JavaLang.Object
+pub fn TimeDifferenceStyle::as_serializable(Self) -> @JavaIo.Serializable
+pub fn TimeDifferenceStyle::as_time_difference_style(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TimeDifferenceStyle::cast(T) -> Self?
+pub fn TimeDifferenceStyle::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsTimeDifferenceStyle] TimeDifferenceStyle::compare_to(Self, T) -> Int32
+pub fn TimeDifferenceStyle::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn TimeDifferenceStyle::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] TimeDifferenceStyle::equals(Self, T?) -> Bool
+pub fn TimeDifferenceStyle::finalize(Self) -> Unit
+pub fn TimeDifferenceStyle::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimeDifferenceStyle::get_short_dual_unit() -> Self
+pub fn TimeDifferenceStyle::get_short_single_unit() -> Self
+pub fn TimeDifferenceStyle::get_short_words_single_unit() -> Self
+pub fn TimeDifferenceStyle::get_stopwatch() -> Self
+pub fn TimeDifferenceStyle::get_words_single_unit() -> Self
+pub fn TimeDifferenceStyle::hash(Self) -> Int32
+pub fn TimeDifferenceStyle::hash_code(Self) -> Int32
+pub fn TimeDifferenceStyle::hash_combine(Self, Hasher) -> Unit
+pub fn TimeDifferenceStyle::name(Self) -> String
+pub fn TimeDifferenceStyle::not_equal(Self, Self) -> Bool
+pub fn TimeDifferenceStyle::ordinal(Self) -> Int32
+pub fn TimeDifferenceStyle::output(Self, &Logger) -> Unit
+pub fn TimeDifferenceStyle::static_class_name() -> Bytes?
+pub fn TimeDifferenceStyle::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeDifferenceStyle::to_repr(Self) -> @debug.Repr
+pub fn TimeDifferenceStyle::to_string(Self) -> String
+pub fn TimeDifferenceStyle::to_string_(Self) -> String
+pub fn TimeDifferenceStyle::value_of(String) -> Self?
+pub fn TimeDifferenceStyle::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for TimeDifferenceStyle
+pub impl Hash for TimeDifferenceStyle
+pub impl Show for TimeDifferenceStyle
+pub impl @debug.Debug for TimeDifferenceStyle
+pub impl IsTimeDifferenceStyle for TimeDifferenceStyle
+pub impl @JavaIo.IsSerializable for TimeDifferenceStyle
+pub impl @JavaLang.IsComparable for TimeDifferenceStyle
+pub impl @JavaLang.IsEnum for TimeDifferenceStyle
+pub impl @JavaLang.IsObject for TimeDifferenceStyle
+pub impl @JniRuntime.JavaObject for TimeDifferenceStyle
+
+pub struct TimeFormatComplicationText(@JniRuntime.JObject)
+pub fn TimeFormatComplicationText::as_complication_text(Self) -> ComplicationText
+pub fn TimeFormatComplicationText::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeFormatComplicationText::as_object(Self) -> @JavaLang.Object
+pub fn TimeFormatComplicationText::as_time_format_complication_text(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TimeFormatComplicationText::cast(T) -> Self?
+pub fn TimeFormatComplicationText::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] TimeFormatComplicationText::equals(Self, T?) -> Bool
+pub fn TimeFormatComplicationText::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaTime.IsInstant] TimeFormatComplicationText::get_next_change_time(Self, T) -> @JavaTime.Instant
+pub fn[T0 : @AndroidContentRes.IsResources, T1 : @JavaTime.IsInstant] TimeFormatComplicationText::get_text_at(Self, T0, T1) -> @JavaLang.CharSequence
+pub fn TimeFormatComplicationText::hash(Self) -> Int32
+pub fn TimeFormatComplicationText::hash_code(Self) -> Int32
+pub fn TimeFormatComplicationText::hash_combine(Self, Hasher) -> Unit
+pub fn TimeFormatComplicationText::is_always_empty(Self) -> Bool
+pub fn TimeFormatComplicationText::is_placeholder(Self) -> Bool
+pub fn[T : @AndroidSupportWearableComplications.IsComplicationText] TimeFormatComplicationText::new(T) -> Self
+pub fn TimeFormatComplicationText::not_equal(Self, Self) -> Bool
+pub fn TimeFormatComplicationText::output(Self, &Logger) -> Unit
+pub fn[T0 : @JavaTime.IsInstant, T1 : @JavaTime.IsInstant] TimeFormatComplicationText::returns_same_text(Self, T0, T1) -> Bool
+pub fn TimeFormatComplicationText::static_class_name() -> Bytes?
+pub fn TimeFormatComplicationText::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeFormatComplicationText::time_dependent_text(Self) -> @AndroidSupportWearableComplications.TimeDependentText
+pub fn TimeFormatComplicationText::to_repr(Self) -> @debug.Repr
+pub fn TimeFormatComplicationText::to_string(Self) -> String
+pub fn TimeFormatComplicationText::to_string_(Self) -> String
+pub fn TimeFormatComplicationText::to_wire_complication_text(Self) -> @AndroidSupportWearableComplications.ComplicationText
+pub impl Eq for TimeFormatComplicationText
+pub impl Hash for TimeFormatComplicationText
+pub impl Show for TimeFormatComplicationText
+pub impl @debug.Debug for TimeFormatComplicationText
+pub impl IsComplicationText for TimeFormatComplicationText
+pub impl IsTimeFormatComplicationText for TimeFormatComplicationText
+pub impl @JavaLang.IsObject for TimeFormatComplicationText
+pub impl @JniRuntime.JavaObject for TimeFormatComplicationText
+
+pub struct TimeFormatComplicationText_Builder(@JniRuntime.JObject)
+pub fn TimeFormatComplicationText_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeFormatComplicationText_Builder::as_object(Self) -> @JavaLang.Object
+pub fn TimeFormatComplicationText_Builder::as_time_format_complication_text_builder(Self) -> Self
+pub fn TimeFormatComplicationText_Builder::build(Self) -> TimeFormatComplicationText
+pub fn[T : @JniRuntime.JavaObject] TimeFormatComplicationText_Builder::cast(T) -> Self?
+pub fn TimeFormatComplicationText_Builder::equal(Self, Self) -> Bool
+pub fn TimeFormatComplicationText_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimeFormatComplicationText_Builder::hash(Self) -> Int32
+pub fn TimeFormatComplicationText_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn TimeFormatComplicationText_Builder::new(String) -> Self
+pub fn TimeFormatComplicationText_Builder::not_equal(Self, Self) -> Bool
+pub fn TimeFormatComplicationText_Builder::output(Self, &Logger) -> Unit
+pub fn[T : IsTimeFormatStyle] TimeFormatComplicationText_Builder::set_style(Self, T) -> Self
+pub fn[T : @JavaLang.ToCharSequence] TimeFormatComplicationText_Builder::set_text(Self, T) -> Self
+pub fn[T : @AndroidIcuUtil.IsTimeZone] TimeFormatComplicationText_Builder::set_time_zone(Self, T) -> Self
+pub fn TimeFormatComplicationText_Builder::static_class_name() -> Bytes?
+pub fn TimeFormatComplicationText_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeFormatComplicationText_Builder::to_repr(Self) -> @debug.Repr
+pub fn TimeFormatComplicationText_Builder::to_string(Self) -> String
+pub impl Eq for TimeFormatComplicationText_Builder
+pub impl Hash for TimeFormatComplicationText_Builder
+pub impl Show for TimeFormatComplicationText_Builder
+pub impl @debug.Debug for TimeFormatComplicationText_Builder
+pub impl IsTimeFormatComplicationText_Builder for TimeFormatComplicationText_Builder
+pub impl @JavaLang.IsObject for TimeFormatComplicationText_Builder
+pub impl @JniRuntime.JavaObject for TimeFormatComplicationText_Builder
+
+pub struct TimeFormatStyle(@JniRuntime.JObject)
+pub fn TimeFormatStyle::as_comparable(Self) -> @JavaLang.Comparable[@JniRuntime.JObject]
+pub fn TimeFormatStyle::as_enum(Self) -> @JavaLang.Enum[@JniRuntime.JObject]
+pub fn TimeFormatStyle::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeFormatStyle::as_object(Self) -> @JavaLang.Object
+pub fn TimeFormatStyle::as_serializable(Self) -> @JavaIo.Serializable
+pub fn TimeFormatStyle::as_time_format_style(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TimeFormatStyle::cast(T) -> Self?
+pub fn TimeFormatStyle::clone(Self) -> @JavaLang.Object raise @JniRuntime.JniError
+pub fn[T : IsTimeFormatStyle] TimeFormatStyle::compare_to(Self, T) -> Int32
+pub fn TimeFormatStyle::declaring_class(Self) -> @JavaLang.Class[Self]
+pub fn TimeFormatStyle::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] TimeFormatStyle::equals(Self, T?) -> Bool
+pub fn TimeFormatStyle::finalize(Self) -> Unit
+pub fn TimeFormatStyle::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimeFormatStyle::get_default() -> Self
+pub fn TimeFormatStyle::get_lower_case() -> Self
+pub fn TimeFormatStyle::get_upper_case() -> Self
+pub fn TimeFormatStyle::hash(Self) -> Int32
+pub fn TimeFormatStyle::hash_code(Self) -> Int32
+pub fn TimeFormatStyle::hash_combine(Self, Hasher) -> Unit
+pub fn TimeFormatStyle::name(Self) -> String
+pub fn TimeFormatStyle::not_equal(Self, Self) -> Bool
+pub fn TimeFormatStyle::ordinal(Self) -> Int32
+pub fn TimeFormatStyle::output(Self, &Logger) -> Unit
+pub fn TimeFormatStyle::static_class_name() -> Bytes?
+pub fn TimeFormatStyle::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeFormatStyle::to_repr(Self) -> @debug.Repr
+pub fn TimeFormatStyle::to_string(Self) -> String
+pub fn TimeFormatStyle::to_string_(Self) -> String
+pub fn TimeFormatStyle::value_of(String) -> Self?
+pub fn TimeFormatStyle::values() -> @JniRuntime.JObjectArray[Self]?
+pub impl Eq for TimeFormatStyle
+pub impl Hash for TimeFormatStyle
+pub impl Show for TimeFormatStyle
+pub impl @debug.Debug for TimeFormatStyle
+pub impl IsTimeFormatStyle for TimeFormatStyle
+pub impl @JavaIo.IsSerializable for TimeFormatStyle
+pub impl @JavaLang.IsComparable for TimeFormatStyle
+pub impl @JavaLang.IsEnum for TimeFormatStyle
+pub impl @JavaLang.IsObject for TimeFormatStyle
+pub impl @JniRuntime.JavaObject for TimeFormatStyle
+
+pub struct TimeRange(@JniRuntime.JObject)
+pub fn[T : @JavaTime.IsInstant] TimeRange::after(T) -> Self
+pub fn TimeRange::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeRange::as_object(Self) -> @JavaLang.Object
+pub fn TimeRange::as_time_range(Self) -> Self
+pub fn[T : @JavaTime.IsInstant] TimeRange::before(T) -> Self
+pub fn[T0 : @JavaTime.IsInstant, T1 : @JavaTime.IsInstant] TimeRange::between(T0, T1) -> Self
+pub fn[T : @JniRuntime.JavaObject] TimeRange::cast(T) -> Self?
+pub fn[T : @JavaTime.IsInstant] TimeRange::contains(Self, T) -> Bool
+pub fn TimeRange::end_date_time_millis(Self) -> @JavaTime.Instant
+pub fn TimeRange::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] TimeRange::equals(Self, T?) -> Bool
+pub fn TimeRange::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimeRange::get_always() -> Self
+pub fn TimeRange::get_companion() -> TimeRange_Companion
+pub fn TimeRange::hash(Self) -> Int32
+pub fn TimeRange::hash_code(Self) -> Int32
+pub fn TimeRange::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @JavaTime.IsInstant, T1 : @JavaTime.IsInstant] TimeRange::new(T0, T1) -> Self
+pub fn TimeRange::not_equal(Self, Self) -> Bool
+pub fn TimeRange::output(Self, &Logger) -> Unit
+pub fn TimeRange::start_date_time_millis(Self) -> @JavaTime.Instant
+pub fn TimeRange::static_class_name() -> Bytes?
+pub fn TimeRange::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeRange::to_repr(Self) -> @debug.Repr
+pub fn TimeRange::to_string(Self) -> String
+pub fn TimeRange::to_string_(Self) -> String
+pub impl Eq for TimeRange
+pub impl Hash for TimeRange
+pub impl Show for TimeRange
+pub impl @debug.Debug for TimeRange
+pub impl IsTimeRange for TimeRange
+pub impl @JavaLang.IsObject for TimeRange
+pub impl @JniRuntime.JavaObject for TimeRange
+
+pub struct TimeRange_Companion(@JniRuntime.JObject)
+pub fn[T : @JavaTime.IsInstant] TimeRange_Companion::after(Self, T) -> TimeRange
+pub fn TimeRange_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeRange_Companion::as_object(Self) -> @JavaLang.Object
+pub fn TimeRange_Companion::as_time_range_companion(Self) -> Self
+pub fn[T : @JavaTime.IsInstant] TimeRange_Companion::before(Self, T) -> TimeRange
+pub fn[T0 : @JavaTime.IsInstant, T1 : @JavaTime.IsInstant] TimeRange_Companion::between(Self, T0, T1) -> TimeRange
+pub fn[T : @JniRuntime.JavaObject] TimeRange_Companion::cast(T) -> Self?
+pub fn TimeRange_Companion::equal(Self, Self) -> Bool
+pub fn TimeRange_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimeRange_Companion::hash(Self) -> Int32
+pub fn TimeRange_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn TimeRange_Companion::not_equal(Self, Self) -> Bool
+pub fn TimeRange_Companion::output(Self, &Logger) -> Unit
+pub fn TimeRange_Companion::static_class_name() -> Bytes?
+pub fn TimeRange_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeRange_Companion::to_repr(Self) -> @debug.Repr
+pub fn TimeRange_Companion::to_string(Self) -> String
+pub impl Eq for TimeRange_Companion
+pub impl Hash for TimeRange_Companion
+pub impl Show for TimeRange_Companion
+pub impl @debug.Debug for TimeRange_Companion
+pub impl IsTimeRange_Companion for TimeRange_Companion
+pub impl @JavaLang.IsObject for TimeRange_Companion
+pub impl @JniRuntime.JavaObject for TimeRange_Companion
+
+pub struct TypeKt(@JniRuntime.JObject)
+pub fn TypeKt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TypeKt::as_object(Self) -> @JavaLang.Object
+pub fn TypeKt::as_type_kt(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TypeKt::cast(T) -> Self?
+pub fn TypeKt::equal(Self, Self) -> Bool
+pub fn TypeKt::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TypeKt::hash(Self) -> Int32
+pub fn TypeKt::hash_combine(Self, Hasher) -> Unit
+pub fn TypeKt::not_equal(Self, Self) -> Bool
+pub fn TypeKt::output(Self, &Logger) -> Unit
+pub fn TypeKt::static_class_name() -> Bytes?
+pub fn TypeKt::tap(Self, (Self) -> Unit) -> Self
+pub fn TypeKt::to_api_complication_types(@JniRuntime.JIntArray) -> @JniRuntime.JObjectArray[ComplicationType]
+pub fn TypeKt::to_repr(Self) -> @debug.Repr
+pub fn TypeKt::to_string(Self) -> String
+pub fn[T : @JavaUtil.IsCollection] TypeKt::to_wire_types(T) -> @JniRuntime.JIntArray
+pub impl Eq for TypeKt
+pub impl Hash for TypeKt
+pub impl Show for TypeKt
+pub impl @debug.Debug for TypeKt
+pub impl IsTypeKt for TypeKt
+pub impl @JavaLang.IsObject for TypeKt
+pub impl @JniRuntime.JavaObject for TypeKt
+
+pub struct WeightedElementsComplicationData(@JniRuntime.JObject)
+pub fn WeightedElementsComplicationData::as_complication_data(Self) -> ComplicationData
+pub fn WeightedElementsComplicationData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WeightedElementsComplicationData::as_object(Self) -> @JavaLang.Object
+pub fn WeightedElementsComplicationData::as_weighted_elements_complication_data(Self) -> Self
+pub fn WeightedElementsComplicationData::as_wire_complication_data(Self) -> @AndroidSupportWearableComplications.ComplicationData
+pub fn[T : @JniRuntime.JavaObject] WeightedElementsComplicationData::cast(T) -> Self?
+pub fn WeightedElementsComplicationData::content_description(Self) -> ComplicationText?
+pub fn WeightedElementsComplicationData::data_source(Self) -> @AndroidContent.ComponentName?
+pub fn WeightedElementsComplicationData::display_policy(Self) -> Int32
+pub fn WeightedElementsComplicationData::dynamic_value_invalidation_fallback(Self) -> ComplicationData?
+pub fn WeightedElementsComplicationData::element_background_color(Self) -> Int32
+pub fn WeightedElementsComplicationData::elements(Self) -> @JavaUtil.List[WeightedElementsComplicationData_Element]
+pub fn WeightedElementsComplicationData::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] WeightedElementsComplicationData::equals(Self, T?) -> Bool
+pub fn[T : IsComplicationData] WeightedElementsComplicationData::equals_unevaluated(Self, T) -> Bool
+pub fn WeightedElementsComplicationData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WeightedElementsComplicationData::get_companion() -> WeightedElementsComplicationData_Companion
+pub fn[T : @AndroidContent.IsContext] WeightedElementsComplicationData::get_content_description(Self, T) -> @AndroidSupportWearableComplications.TimeDependentText?
+pub fn[T : @JavaTime.IsInstant] WeightedElementsComplicationData::get_next_change_instant(Self, T) -> @JavaTime.Instant
+pub fn WeightedElementsComplicationData::get_placeholder() -> @JavaUtil.List[@JniRuntime.JObject]
+pub fn WeightedElementsComplicationData::get_type() -> ComplicationType
+pub fn WeightedElementsComplicationData::has_placeholder_fields(Self) -> Bool
+pub fn WeightedElementsComplicationData::hash(Self) -> Int32
+pub fn WeightedElementsComplicationData::hash_code(Self) -> Int32
+pub fn WeightedElementsComplicationData::hash_combine(Self, Hasher) -> Unit
+pub fn WeightedElementsComplicationData::is_tap_action_lost_due_to_serialization(Self) -> Bool
+pub fn WeightedElementsComplicationData::max_elements() -> Int32
+pub fn WeightedElementsComplicationData::monochromatic_image(Self) -> MonochromaticImage?
+pub fn[T0 : @JavaUtil.IsList, T2 : IsMonochromaticImage, T3 : IsSmallImage, T4 : IsComplicationText, T5 : IsComplicationText, T6 : IsComplicationText, T7 : @AndroidApp.IsPendingIntent, T8 : IsTimeRange, T9 : @AndroidSupportWearableComplications.IsComplicationData, T10 : @AndroidContent.IsComponentName, T13 : IsWeightedElementsComplicationData] WeightedElementsComplicationData::new(T0, Int32, T2?, T3?, T4?, T5?, T6?, T7?, T8?, T9?, T10?, Int32, Int32, T13?) -> Self
+pub fn WeightedElementsComplicationData::not_equal(Self, Self) -> Bool
+pub fn WeightedElementsComplicationData::output(Self, &Logger) -> Unit
+pub fn WeightedElementsComplicationData::persistence_policy(Self) -> Int32
+pub fn WeightedElementsComplicationData::set_tap_action_lost_due_to_serialization(Self, Bool) -> Unit
+pub fn WeightedElementsComplicationData::small_image(Self) -> SmallImage?
+pub fn WeightedElementsComplicationData::static_class_name() -> Bytes?
+pub fn WeightedElementsComplicationData::tap(Self, (Self) -> Unit) -> Self
+pub fn WeightedElementsComplicationData::tap_action(Self) -> @AndroidApp.PendingIntent?
+pub fn WeightedElementsComplicationData::text(Self) -> ComplicationText?
+pub fn WeightedElementsComplicationData::title(Self) -> ComplicationText?
+pub fn WeightedElementsComplicationData::to_repr(Self) -> @debug.Repr
+pub fn WeightedElementsComplicationData::to_string(Self) -> String
+pub fn WeightedElementsComplicationData::to_string_(Self) -> String
+pub fn WeightedElementsComplicationData::valid_time_range(Self) -> TimeRange
+pub fn WeightedElementsComplicationData::validate(Self) -> Unit
+pub impl Eq for WeightedElementsComplicationData
+pub impl Hash for WeightedElementsComplicationData
+pub impl Show for WeightedElementsComplicationData
+pub impl @debug.Debug for WeightedElementsComplicationData
+pub impl IsComplicationData for WeightedElementsComplicationData
+pub impl IsWeightedElementsComplicationData for WeightedElementsComplicationData
+pub impl @JavaLang.IsObject for WeightedElementsComplicationData
+pub impl @JniRuntime.JavaObject for WeightedElementsComplicationData
+
+pub struct WeightedElementsComplicationData_Builder(@JniRuntime.JObject)
+pub fn WeightedElementsComplicationData_Builder::as_complication_data_base_builder(Self) -> ComplicationData_BaseBuilder[@JniRuntime.JObject, @JniRuntime.JObject]
+pub fn WeightedElementsComplicationData_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WeightedElementsComplicationData_Builder::as_object(Self) -> @JavaLang.Object
+pub fn WeightedElementsComplicationData_Builder::as_weighted_elements_complication_data_builder(Self) -> Self
+pub fn WeightedElementsComplicationData_Builder::build(Self) -> WeightedElementsComplicationData
+pub fn[T : @JniRuntime.JavaObject] WeightedElementsComplicationData_Builder::cast(T) -> Self?
+pub fn WeightedElementsComplicationData_Builder::equal(Self, Self) -> Bool
+pub fn WeightedElementsComplicationData_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WeightedElementsComplicationData_Builder::hash(Self) -> Int32
+pub fn WeightedElementsComplicationData_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @JavaUtil.IsList, T1 : IsComplicationText] WeightedElementsComplicationData_Builder::new(T0, T1) -> Self
+pub fn WeightedElementsComplicationData_Builder::not_equal(Self, Self) -> Bool
+pub fn WeightedElementsComplicationData_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidContent.IsComponentName] WeightedElementsComplicationData_Builder::set_data_source(Self, T?) -> Self
+pub fn WeightedElementsComplicationData_Builder::set_display_policy(Self, Int32) -> Self
+pub fn[T : IsWeightedElementsComplicationData] WeightedElementsComplicationData_Builder::set_dynamic_value_invalidation_fallback(Self, T?) -> Self
+pub fn WeightedElementsComplicationData_Builder::set_element_background_color(Self, Int32) -> Self
+pub fn[T : IsMonochromaticImage] WeightedElementsComplicationData_Builder::set_monochromatic_image(Self, T?) -> Self
+pub fn WeightedElementsComplicationData_Builder::set_persistence_policy(Self, Int32) -> Self
+pub fn[T : IsSmallImage] WeightedElementsComplicationData_Builder::set_small_image(Self, T?) -> Self
+pub fn[T : @AndroidApp.IsPendingIntent] WeightedElementsComplicationData_Builder::set_tap_action(Self, T?) -> Self
+pub fn[T : IsComplicationText] WeightedElementsComplicationData_Builder::set_text(Self, T?) -> Self
+pub fn[T : IsComplicationText] WeightedElementsComplicationData_Builder::set_title(Self, T?) -> Self
+pub fn[T : IsTimeRange] WeightedElementsComplicationData_Builder::set_valid_time_range(Self, T?) -> Self
+pub fn WeightedElementsComplicationData_Builder::static_class_name() -> Bytes?
+pub fn WeightedElementsComplicationData_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn WeightedElementsComplicationData_Builder::to_repr(Self) -> @debug.Repr
+pub fn WeightedElementsComplicationData_Builder::to_string(Self) -> String
+pub impl Eq for WeightedElementsComplicationData_Builder
+pub impl Hash for WeightedElementsComplicationData_Builder
+pub impl Show for WeightedElementsComplicationData_Builder
+pub impl @debug.Debug for WeightedElementsComplicationData_Builder
+pub impl IsComplicationData_BaseBuilder for WeightedElementsComplicationData_Builder
+pub impl IsWeightedElementsComplicationData_Builder for WeightedElementsComplicationData_Builder
+pub impl @JavaLang.IsObject for WeightedElementsComplicationData_Builder
+pub impl @JniRuntime.JavaObject for WeightedElementsComplicationData_Builder
+
+pub struct WeightedElementsComplicationData_Companion(@JniRuntime.JObject)
+pub fn WeightedElementsComplicationData_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WeightedElementsComplicationData_Companion::as_object(Self) -> @JavaLang.Object
+pub fn WeightedElementsComplicationData_Companion::as_weighted_elements_complication_data_companion(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WeightedElementsComplicationData_Companion::cast(T) -> Self?
+pub fn WeightedElementsComplicationData_Companion::equal(Self, Self) -> Bool
+pub fn WeightedElementsComplicationData_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WeightedElementsComplicationData_Companion::hash(Self) -> Int32
+pub fn WeightedElementsComplicationData_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn WeightedElementsComplicationData_Companion::max_elements(Self) -> Int32
+pub fn WeightedElementsComplicationData_Companion::not_equal(Self, Self) -> Bool
+pub fn WeightedElementsComplicationData_Companion::output(Self, &Logger) -> Unit
+pub fn WeightedElementsComplicationData_Companion::static_class_name() -> Bytes?
+pub fn WeightedElementsComplicationData_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn WeightedElementsComplicationData_Companion::to_repr(Self) -> @debug.Repr
+pub fn WeightedElementsComplicationData_Companion::to_string(Self) -> String
+pub impl Eq for WeightedElementsComplicationData_Companion
+pub impl Hash for WeightedElementsComplicationData_Companion
+pub impl Show for WeightedElementsComplicationData_Companion
+pub impl @debug.Debug for WeightedElementsComplicationData_Companion
+pub impl IsWeightedElementsComplicationData_Companion for WeightedElementsComplicationData_Companion
+pub impl @JavaLang.IsObject for WeightedElementsComplicationData_Companion
+pub impl @JniRuntime.JavaObject for WeightedElementsComplicationData_Companion
+
+pub struct WeightedElementsComplicationData_Element(@JniRuntime.JObject)
+pub fn WeightedElementsComplicationData_Element::as_jobject(Self) -> @JniRuntime.JObject
+pub fn WeightedElementsComplicationData_Element::as_object(Self) -> @JavaLang.Object
+pub fn WeightedElementsComplicationData_Element::as_weighted_elements_complication_data_element(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] WeightedElementsComplicationData_Element::cast(T) -> Self?
+pub fn WeightedElementsComplicationData_Element::color(Self) -> Int32
+pub fn WeightedElementsComplicationData_Element::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] WeightedElementsComplicationData_Element::equals(Self, T?) -> Bool
+pub fn WeightedElementsComplicationData_Element::from_jobject(@JniRuntime.JObject) -> Self
+pub fn WeightedElementsComplicationData_Element::hash(Self) -> Int32
+pub fn WeightedElementsComplicationData_Element::hash_code(Self) -> Int32
+pub fn WeightedElementsComplicationData_Element::hash_combine(Self, Hasher) -> Unit
+pub fn WeightedElementsComplicationData_Element::new(Float, Int32) -> Self
+pub fn WeightedElementsComplicationData_Element::not_equal(Self, Self) -> Bool
+pub fn WeightedElementsComplicationData_Element::output(Self, &Logger) -> Unit
+pub fn WeightedElementsComplicationData_Element::static_class_name() -> Bytes?
+pub fn WeightedElementsComplicationData_Element::tap(Self, (Self) -> Unit) -> Self
+pub fn WeightedElementsComplicationData_Element::to_repr(Self) -> @debug.Repr
+pub fn WeightedElementsComplicationData_Element::to_string(Self) -> String
+pub fn WeightedElementsComplicationData_Element::to_string_(Self) -> String
+pub fn WeightedElementsComplicationData_Element::weight(Self) -> Float
+pub impl Eq for WeightedElementsComplicationData_Element
+pub impl Hash for WeightedElementsComplicationData_Element
+pub impl Show for WeightedElementsComplicationData_Element
+pub impl @debug.Debug for WeightedElementsComplicationData_Element
+pub impl IsWeightedElementsComplicationData_Element for WeightedElementsComplicationData_Element
+pub impl @JavaLang.IsObject for WeightedElementsComplicationData_Element
+pub impl @JniRuntime.JavaObject for WeightedElementsComplicationData_Element
+
+// Type aliases
+
+// Traits
+pub(open) trait IsColorRamp {
+  fn as_color_ramp(Self) -> ColorRamp
+}
+
+pub(open) trait IsComplicationData {
+  fn as_complication_data(Self) -> ComplicationData
+}
+
+pub(open) trait IsComplicationDataEvaluator {
+  fn as_complication_data_evaluator(Self) -> ComplicationDataEvaluator
+}
+
+pub(open) trait IsComplicationDataEvaluatorKt {
+  fn as_complication_data_evaluator_kt(Self) -> ComplicationDataEvaluatorKt
+}
+
+pub(open) trait IsComplicationDataEvaluator_Companion {
+  fn as_complication_data_evaluator_companion(Self) -> ComplicationDataEvaluator_Companion
+}
+
+pub(open) trait IsComplicationData_BaseBuilder {
+  fn as_complication_data_base_builder(Self) -> ComplicationData_BaseBuilder[@JniRuntime.JObject, @JniRuntime.JObject]
+}
+
+pub(open) trait IsComplicationDisplayPolicies {
+  fn as_complication_display_policies(Self) -> ComplicationDisplayPolicies
+}
+
+pub(open) trait IsComplicationDisplayPolicy {
+  fn as_complication_display_policy(Self) -> ComplicationDisplayPolicy
+}
+
+pub(open) trait IsComplicationExperimental {
+  fn as_complication_experimental(Self) -> ComplicationExperimental
+}
+
+pub(open) trait IsComplicationPersistencePolicies {
+  fn as_complication_persistence_policies(Self) -> ComplicationPersistencePolicies
+}
+
+pub(open) trait IsComplicationPersistencePolicy {
+  fn as_complication_persistence_policy(Self) -> ComplicationPersistencePolicy
+}
+
+pub(open) trait IsComplicationText {
+  fn as_complication_text(Self) -> ComplicationText
+}
+
+pub(open) trait IsComplicationText_Companion {
+  fn as_complication_text_companion(Self) -> ComplicationText_Companion
+}
+
+pub(open) trait IsComplicationType {
+  fn as_complication_type(Self) -> ComplicationType
+}
+
+pub(open) trait IsComplicationType_Companion {
+  fn as_complication_type_companion(Self) -> ComplicationType_Companion
+}
+
+pub(open) trait IsCountDownTimeReference {
+  fn as_count_down_time_reference(Self) -> CountDownTimeReference
+}
+
+pub(open) trait IsCountUpTimeReference {
+  fn as_count_up_time_reference(Self) -> CountUpTimeReference
+}
+
+pub(open) trait IsDataKt {
+  fn as_data_kt(Self) -> DataKt
+}
+
+pub(open) trait IsDefaultComplicationDataSourcePolicyWireFormat {
+  fn as_default_complication_data_source_policy_wire_format(Self) -> DefaultComplicationDataSourcePolicyWireFormat
+}
+
+pub(open) trait IsDefaultComplicationDataSourcePolicyWireFormatParcelizer {
+  fn as_default_complication_data_source_policy_wire_format_parcelizer(Self) -> DefaultComplicationDataSourcePolicyWireFormatParcelizer
+}
+
+pub(open) trait IsDynamicComplicationText {
+  fn as_dynamic_complication_text(Self) -> DynamicComplicationText
+}
+
+pub(open) trait IsEmptyComplicationData {
+  fn as_empty_complication_data(Self) -> EmptyComplicationData
+}
+
+pub(open) trait IsEmptyComplicationData_Companion {
+  fn as_empty_complication_data_companion(Self) -> EmptyComplicationData_Companion
+}
+
+pub(open) trait IsGoalProgressComplicationData {
+  fn as_goal_progress_complication_data(Self) -> GoalProgressComplicationData
+}
+
+pub(open) trait IsGoalProgressComplicationData_Builder {
+  fn as_goal_progress_complication_data_builder(Self) -> GoalProgressComplicationData_Builder
+}
+
+pub(open) trait IsGoalProgressComplicationData_Companion {
+  fn as_goal_progress_complication_data_companion(Self) -> GoalProgressComplicationData_Companion
+}
+
+pub(open) trait IsImageKt {
+  fn as_image_kt(Self) -> ImageKt
+}
+
+pub(open) trait IsLongTextComplicationData {
+  fn as_long_text_complication_data(Self) -> LongTextComplicationData
+}
+
+pub(open) trait IsLongTextComplicationData_Builder {
+  fn as_long_text_complication_data_builder(Self) -> LongTextComplicationData_Builder
+}
+
+pub(open) trait IsLongTextComplicationData_Companion {
+  fn as_long_text_complication_data_companion(Self) -> LongTextComplicationData_Companion
+}
+
+pub(open) trait IsMonochromaticImage {
+  fn as_monochromatic_image(Self) -> MonochromaticImage
+}
+
+pub(open) trait IsMonochromaticImageComplicationData {
+  fn as_monochromatic_image_complication_data(Self) -> MonochromaticImageComplicationData
+}
+
+pub(open) trait IsMonochromaticImageComplicationData_Builder {
+  fn as_monochromatic_image_complication_data_builder(Self) -> MonochromaticImageComplicationData_Builder
+}
+
+pub(open) trait IsMonochromaticImageComplicationData_Companion {
+  fn as_monochromatic_image_complication_data_companion(Self) -> MonochromaticImageComplicationData_Companion
+}
+
+pub(open) trait IsMonochromaticImage_Builder {
+  fn as_monochromatic_image_builder(Self) -> MonochromaticImage_Builder
+}
+
+pub(open) trait IsMonochromaticImage_Companion {
+  fn as_monochromatic_image_companion(Self) -> MonochromaticImage_Companion
+}
+
+pub(open) trait IsNoDataComplicationData {
+  fn as_no_data_complication_data(Self) -> NoDataComplicationData
+}
+
+pub(open) trait IsNoDataComplicationData_Companion {
+  fn as_no_data_complication_data_companion(Self) -> NoDataComplicationData_Companion
+}
+
+pub(open) trait IsNoPermissionComplicationData {
+  fn as_no_permission_complication_data(Self) -> NoPermissionComplicationData
+}
+
+pub(open) trait IsNoPermissionComplicationData_Builder {
+  fn as_no_permission_complication_data_builder(Self) -> NoPermissionComplicationData_Builder
+}
+
+pub(open) trait IsNoPermissionComplicationData_Companion {
+  fn as_no_permission_complication_data_companion(Self) -> NoPermissionComplicationData_Companion
+}
+
+pub(open) trait IsNotConfiguredComplicationData {
+  fn as_not_configured_complication_data(Self) -> NotConfiguredComplicationData
+}
+
+pub(open) trait IsNotConfiguredComplicationData_Companion {
+  fn as_not_configured_complication_data_companion(Self) -> NotConfiguredComplicationData_Companion
+}
+
+pub(open) trait IsPhotoImageComplicationData {
+  fn as_photo_image_complication_data(Self) -> PhotoImageComplicationData
+}
+
+pub(open) trait IsPhotoImageComplicationData_Builder {
+  fn as_photo_image_complication_data_builder(Self) -> PhotoImageComplicationData_Builder
+}
+
+pub(open) trait IsPhotoImageComplicationData_Companion {
+  fn as_photo_image_complication_data_companion(Self) -> PhotoImageComplicationData_Companion
+}
+
+pub(open) trait IsPlainComplicationText {
+  fn as_plain_complication_text(Self) -> PlainComplicationText
+}
+
+pub(open) trait IsPlainComplicationText_Builder {
+  fn as_plain_complication_text_builder(Self) -> PlainComplicationText_Builder
+}
+
+pub(open) trait IsRangedValueComplicationData {
+  fn as_ranged_value_complication_data(Self) -> RangedValueComplicationData
+}
+
+pub(open) trait IsRangedValueComplicationData_Builder {
+  fn as_ranged_value_complication_data_builder(Self) -> RangedValueComplicationData_Builder
+}
+
+pub(open) trait IsRangedValueComplicationData_Companion {
+  fn as_ranged_value_complication_data_companion(Self) -> RangedValueComplicationData_Companion
+}
+
+pub(open) trait IsRangedValueComplicationData_RangedValueType {
+  fn as_ranged_value_complication_data_ranged_value_type(Self) -> RangedValueComplicationData_RangedValueType
+}
+
+pub(open) trait IsShortTextComplicationData {
+  fn as_short_text_complication_data(Self) -> ShortTextComplicationData
+}
+
+pub(open) trait IsShortTextComplicationData_Builder {
+  fn as_short_text_complication_data_builder(Self) -> ShortTextComplicationData_Builder
+}
+
+pub(open) trait IsShortTextComplicationData_Companion {
+  fn as_short_text_complication_data_companion(Self) -> ShortTextComplicationData_Companion
+}
+
+pub(open) trait IsSmallImage {
+  fn as_small_image(Self) -> SmallImage
+}
+
+pub(open) trait IsSmallImageComplicationData {
+  fn as_small_image_complication_data(Self) -> SmallImageComplicationData
+}
+
+pub(open) trait IsSmallImageComplicationData_Builder {
+  fn as_small_image_complication_data_builder(Self) -> SmallImageComplicationData_Builder
+}
+
+pub(open) trait IsSmallImageComplicationData_Companion {
+  fn as_small_image_complication_data_companion(Self) -> SmallImageComplicationData_Companion
+}
+
+pub(open) trait IsSmallImageType {
+  fn as_small_image_type(Self) -> SmallImageType
+}
+
+pub(open) trait IsSmallImage_Builder {
+  fn as_small_image_builder(Self) -> SmallImage_Builder
+}
+
+pub(open) trait IsSmallImage_Companion {
+  fn as_small_image_companion(Self) -> SmallImage_Companion
+}
+
+pub(open) trait IsTextKt {
+  fn as_text_kt(Self) -> TextKt
+}
+
+pub(open) trait IsTimeDifferenceComplicationText {
+  fn as_time_difference_complication_text(Self) -> TimeDifferenceComplicationText
+}
+
+pub(open) trait IsTimeDifferenceComplicationText_Builder {
+  fn as_time_difference_complication_text_builder(Self) -> TimeDifferenceComplicationText_Builder
+}
+
+pub(open) trait IsTimeDifferenceStyle {
+  fn as_time_difference_style(Self) -> TimeDifferenceStyle
+}
+
+pub(open) trait IsTimeFormatComplicationText {
+  fn as_time_format_complication_text(Self) -> TimeFormatComplicationText
+}
+
+pub(open) trait IsTimeFormatComplicationText_Builder {
+  fn as_time_format_complication_text_builder(Self) -> TimeFormatComplicationText_Builder
+}
+
+pub(open) trait IsTimeFormatStyle {
+  fn as_time_format_style(Self) -> TimeFormatStyle
+}
+
+pub(open) trait IsTimeRange {
+  fn as_time_range(Self) -> TimeRange
+}
+
+pub(open) trait IsTimeRange_Companion {
+  fn as_time_range_companion(Self) -> TimeRange_Companion
+}
+
+pub(open) trait IsTypeKt {
+  fn as_type_kt(Self) -> TypeKt
+}
+
+pub(open) trait IsWeightedElementsComplicationData {
+  fn as_weighted_elements_complication_data(Self) -> WeightedElementsComplicationData
+}
+
+pub(open) trait IsWeightedElementsComplicationData_Builder {
+  fn as_weighted_elements_complication_data_builder(Self) -> WeightedElementsComplicationData_Builder
+}
+
+pub(open) trait IsWeightedElementsComplicationData_Companion {
+  fn as_weighted_elements_complication_data_companion(Self) -> WeightedElementsComplicationData_Companion
+}
+
+pub(open) trait IsWeightedElementsComplicationData_Element {
+  fn as_weighted_elements_complication_data_element(Self) -> WeightedElementsComplicationData_Element
+}

@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutExpressionProto/DynamicProto_StateColorSourceOrBuilder.generated.mbt

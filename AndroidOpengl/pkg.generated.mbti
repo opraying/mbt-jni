@@ -1,0 +1,143 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidOpengl"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct EGLConfig(@JniRuntime.JObject)
+pub fn EGLConfig::as_egl_config(Self) -> Self
+pub fn EGLConfig::as_egl_object_handle(Self) -> EGLObjectHandle
+pub fn EGLConfig::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EGLConfig::equal(Self, Self) -> Bool
+pub fn EGLConfig::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EGLConfig::hash(Self) -> Int32
+pub fn EGLConfig::hash_combine(Self, Hasher) -> Unit
+pub fn EGLConfig::not_equal(Self, Self) -> Bool
+pub fn EGLConfig::output(Self, &Logger) -> Unit
+pub fn EGLConfig::static_class_name() -> Bytes?
+pub fn EGLConfig::tap(Self, (Self) -> Unit) -> Self
+pub fn EGLConfig::to_repr(Self) -> @debug.Repr
+pub fn EGLConfig::to_string(Self) -> String
+pub impl Eq for EGLConfig
+pub impl Hash for EGLConfig
+pub impl Show for EGLConfig
+pub impl @debug.Debug for EGLConfig
+pub impl IsEGLConfig for EGLConfig
+pub impl IsEGLObjectHandle for EGLConfig
+pub impl @JniRuntime.JavaObject for EGLConfig
+
+pub struct EGLContext(@JniRuntime.JObject)
+pub fn EGLContext::as_egl_context(Self) -> Self
+pub fn EGLContext::as_egl_object_handle(Self) -> EGLObjectHandle
+pub fn EGLContext::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EGLContext::equal(Self, Self) -> Bool
+pub fn EGLContext::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EGLContext::hash(Self) -> Int32
+pub fn EGLContext::hash_combine(Self, Hasher) -> Unit
+pub fn EGLContext::not_equal(Self, Self) -> Bool
+pub fn EGLContext::output(Self, &Logger) -> Unit
+pub fn EGLContext::static_class_name() -> Bytes?
+pub fn EGLContext::tap(Self, (Self) -> Unit) -> Self
+pub fn EGLContext::to_repr(Self) -> @debug.Repr
+pub fn EGLContext::to_string(Self) -> String
+pub impl Eq for EGLContext
+pub impl Hash for EGLContext
+pub impl Show for EGLContext
+pub impl @debug.Debug for EGLContext
+pub impl IsEGLContext for EGLContext
+pub impl IsEGLObjectHandle for EGLContext
+pub impl @JniRuntime.JavaObject for EGLContext
+
+pub struct EGLDisplay(@JniRuntime.JObject)
+pub fn EGLDisplay::as_egl_display(Self) -> Self
+pub fn EGLDisplay::as_egl_object_handle(Self) -> EGLObjectHandle
+pub fn EGLDisplay::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EGLDisplay::equal(Self, Self) -> Bool
+pub fn EGLDisplay::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EGLDisplay::hash(Self) -> Int32
+pub fn EGLDisplay::hash_combine(Self, Hasher) -> Unit
+pub fn EGLDisplay::not_equal(Self, Self) -> Bool
+pub fn EGLDisplay::output(Self, &Logger) -> Unit
+pub fn EGLDisplay::static_class_name() -> Bytes?
+pub fn EGLDisplay::tap(Self, (Self) -> Unit) -> Self
+pub fn EGLDisplay::to_repr(Self) -> @debug.Repr
+pub fn EGLDisplay::to_string(Self) -> String
+pub impl Eq for EGLDisplay
+pub impl Hash for EGLDisplay
+pub impl Show for EGLDisplay
+pub impl @debug.Debug for EGLDisplay
+pub impl IsEGLDisplay for EGLDisplay
+pub impl IsEGLObjectHandle for EGLDisplay
+pub impl @JniRuntime.JavaObject for EGLDisplay
+
+pub struct EGLObjectHandle(@JniRuntime.JObject)
+pub fn EGLObjectHandle::as_egl_object_handle(Self) -> Self
+pub fn EGLObjectHandle::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EGLObjectHandle::equal(Self, Self) -> Bool
+pub fn EGLObjectHandle::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EGLObjectHandle::hash(Self) -> Int32
+pub fn EGLObjectHandle::hash_combine(Self, Hasher) -> Unit
+pub fn EGLObjectHandle::not_equal(Self, Self) -> Bool
+pub fn EGLObjectHandle::output(Self, &Logger) -> Unit
+pub fn EGLObjectHandle::static_class_name() -> Bytes?
+pub fn EGLObjectHandle::tap(Self, (Self) -> Unit) -> Self
+pub fn EGLObjectHandle::to_repr(Self) -> @debug.Repr
+pub fn EGLObjectHandle::to_string(Self) -> String
+pub impl Eq for EGLObjectHandle
+pub impl Hash for EGLObjectHandle
+pub impl Show for EGLObjectHandle
+pub impl @debug.Debug for EGLObjectHandle
+pub impl IsEGLObjectHandle for EGLObjectHandle
+pub impl @JniRuntime.JavaObject for EGLObjectHandle
+
+pub struct EGLSurface(@JniRuntime.JObject)
+pub fn EGLSurface::as_egl_object_handle(Self) -> EGLObjectHandle
+pub fn EGLSurface::as_egl_surface(Self) -> Self
+pub fn EGLSurface::as_jobject(Self) -> @JniRuntime.JObject
+pub fn EGLSurface::equal(Self, Self) -> Bool
+pub fn EGLSurface::from_jobject(@JniRuntime.JObject) -> Self
+pub fn EGLSurface::hash(Self) -> Int32
+pub fn EGLSurface::hash_combine(Self, Hasher) -> Unit
+pub fn EGLSurface::not_equal(Self, Self) -> Bool
+pub fn EGLSurface::output(Self, &Logger) -> Unit
+pub fn EGLSurface::static_class_name() -> Bytes?
+pub fn EGLSurface::tap(Self, (Self) -> Unit) -> Self
+pub fn EGLSurface::to_repr(Self) -> @debug.Repr
+pub fn EGLSurface::to_string(Self) -> String
+pub impl Eq for EGLSurface
+pub impl Hash for EGLSurface
+pub impl Show for EGLSurface
+pub impl @debug.Debug for EGLSurface
+pub impl IsEGLObjectHandle for EGLSurface
+pub impl IsEGLSurface for EGLSurface
+pub impl @JniRuntime.JavaObject for EGLSurface
+
+// Type aliases
+
+// Traits
+pub(open) trait IsEGLConfig {
+  fn as_egl_config(Self) -> EGLConfig
+}
+
+pub(open) trait IsEGLContext {
+  fn as_egl_context(Self) -> EGLContext
+}
+
+pub(open) trait IsEGLDisplay {
+  fn as_egl_display(Self) -> EGLDisplay
+}
+
+pub(open) trait IsEGLObjectHandle {
+  fn as_egl_object_handle(Self) -> EGLObjectHandle
+}
+
+pub(open) trait IsEGLSurface {
+  fn as_egl_surface(Self) -> EGLSurface
+}

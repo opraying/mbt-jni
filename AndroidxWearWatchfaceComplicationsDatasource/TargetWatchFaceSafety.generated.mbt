@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceComplicationsDatasource/TargetWatchFaceSafety.generated.mbt

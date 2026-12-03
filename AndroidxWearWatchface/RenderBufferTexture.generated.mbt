@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/RenderBufferTexture.generated.mbt

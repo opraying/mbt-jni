@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/TypesProto_BoolPropOrBuilder.generated.mbt

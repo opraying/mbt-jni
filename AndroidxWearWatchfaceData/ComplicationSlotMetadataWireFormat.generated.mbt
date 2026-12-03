@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceData/ComplicationSlotMetadataWireFormat.generated.mbt

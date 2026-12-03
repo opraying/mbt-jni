@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/FingerprintProto_NodeFingerprintOrBuilder.generated.mbt

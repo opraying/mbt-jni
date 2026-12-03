@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/LayoutElementProto_TextOverflowProp_Builder.generated.mbt

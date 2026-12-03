@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/TimelineBuilders_TimelineEntry.generated.mbt

@@ -1,0 +1,620 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidxWearWatchfaceComplicationsDatasource"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidApp",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/AndroidxWearWatchfaceComplicationsData",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaLangAnnotation",
+  "opraying/jni/JavaTime",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const ComplicationDataSourceService_ACTION_COMPLICATION_UPDATE_REQUEST : String = "android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"
+
+pub const ComplicationDataSourceService_CATEGORY_DATA_SOURCE_CONFIG : String = "android.support.wearable.complications.category.PROVIDER_CONFIG"
+
+pub const ComplicationDataSourceService_EXTRA_CONFIG_COMPLICATION_ID : String = "android.support.wearable.complications.EXTRA_CONFIG_COMPLICATION_ID"
+
+pub const ComplicationDataSourceService_EXTRA_CONFIG_COMPLICATION_TYPE : String = "android.support.wearable.complications.EXTRA_CONFIG_COMPLICATION_TYPE"
+
+pub const ComplicationDataSourceService_EXTRA_CONFIG_DATA_SOURCE_COMPONENT : String = "android.support.wearable.complications.EXTRA_CONFIG_PROVIDER_COMPONENT"
+
+pub const ComplicationDataSourceService_METADATA_KEY_DATA_SOURCE_CONFIG_ACTION : String = "android.support.wearable.complications.PROVIDER_CONFIG_ACTION"
+
+pub const ComplicationDataSourceService_METADATA_KEY_DATA_SOURCE_DEFAULT_CONFIG_SUPPORTED : String = "androidx.watchface.complications.datasource.DEFAULT_CONFIG_SUPPORTED"
+
+pub const ComplicationDataSourceService_METADATA_KEY_HIDDEN : String = "android.support.wearable.complications.HIDDEN"
+
+pub const ComplicationDataSourceService_METADATA_KEY_IMMEDIATE_UPDATE_PERIOD_MILLISECONDS : String = "androidx.wear.watchface.complications.data.source.IMMEDIATE_UPDATE_PERIOD_MILLISECONDS"
+
+pub const ComplicationDataSourceService_METADATA_KEY_SAFE_WATCH_FACES : String = "android.support.wearable.complications.SAFE_WATCH_FACES"
+
+pub const ComplicationDataSourceService_METADATA_KEY_SAFE_WATCH_FACE_SUPPORTED_TYPES : String = "androidx.wear.watchface.complications.datasource.SAFE_WATCH_FACE_SUPPORTED_TYPES"
+
+pub const ComplicationDataSourceService_METADATA_KEY_SUPPORTED_TYPES : String = "android.support.wearable.complications.SUPPORTED_TYPES"
+
+pub const ComplicationDataSourceService_METADATA_KEY_UPDATE_PERIOD_SECONDS : String = "android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+
+pub const ComplicationDataSourceUpdateRequester_ACTION_REQUEST_UPDATE : String = "android.support.wearable.complications.ACTION_REQUEST_UPDATE"
+
+pub const ComplicationDataSourceUpdateRequester_ACTION_REQUEST_UPDATE_ALL : String = "android.support.wearable.complications.ACTION_REQUEST_UPDATE_ALL"
+
+pub const ComplicationDataSourceUpdateRequester_Companion_ACTION_REQUEST_UPDATE : String = "android.support.wearable.complications.ACTION_REQUEST_UPDATE"
+
+pub const ComplicationDataSourceUpdateRequester_Companion_ACTION_REQUEST_UPDATE_ALL : String = "android.support.wearable.complications.ACTION_REQUEST_UPDATE_ALL"
+
+pub const ComplicationDataSourceUpdateRequester_Companion_EXTRA_COMPLICATION_IDS : String = "android.support.wearable.complications.EXTRA_COMPLICATION_IDS"
+
+pub const ComplicationDataSourceUpdateRequester_Companion_EXTRA_PROVIDER_COMPONENT : String = "android.support.wearable.complications.EXTRA_PROVIDER_COMPONENT"
+
+pub const ComplicationDataSourceUpdateRequester_Companion_UPDATE_REQUEST_RECEIVER_PACKAGE : String = "com.google.android.wearable.app"
+
+pub const ComplicationDataSourceUpdateRequester_EXTRA_COMPLICATION_IDS : String = "android.support.wearable.complications.EXTRA_COMPLICATION_IDS"
+
+pub const ComplicationDataSourceUpdateRequester_EXTRA_PROVIDER_COMPONENT : String = "android.support.wearable.complications.EXTRA_PROVIDER_COMPONENT"
+
+pub const ComplicationDataSourceUpdateRequester_UPDATE_REQUEST_RECEIVER_PACKAGE : String = "com.google.android.wearable.app"
+
+pub const TargetWatchFaceSafety_SAFE : Int32 = 1
+
+pub const TargetWatchFaceSafety_UNKNOWN : Int32 = 0
+
+pub const TargetWatchFaceSafety_UNSAFE : Int32 = 2
+
+// Errors
+
+// Types and methods
+pub struct ComplicationDataSourceService(@JniRuntime.JObject)
+pub fn ComplicationDataSourceService::application(Self) -> @AndroidApp.Application?
+pub fn ComplicationDataSourceService::application_context(Self) -> @AndroidContent.Context
+pub fn ComplicationDataSourceService::as_complication_data_source_service(Self) -> Self
+pub fn ComplicationDataSourceService::as_component_callbacks(Self) -> @AndroidContent.ComponentCallbacks
+pub fn ComplicationDataSourceService::as_component_callbacks2(Self) -> @AndroidContent.ComponentCallbacks2
+pub fn ComplicationDataSourceService::as_context(Self) -> @AndroidContent.Context
+pub fn ComplicationDataSourceService::as_context_wrapper(Self) -> @AndroidContent.ContextWrapper
+pub fn ComplicationDataSourceService::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationDataSourceService::as_object(Self) -> @JavaLang.Object
+pub fn ComplicationDataSourceService::as_service(Self) -> @AndroidApp.Service
+pub fn ComplicationDataSourceService::assets(Self) -> @AndroidContentRes.AssetManager
+pub fn[T : @AndroidContent.IsContext] ComplicationDataSourceService::attach_base_context(Self, T) -> Unit
+pub fn ComplicationDataSourceService::attribution_source(Self) -> @AndroidContent.AttributionSource raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::attribution_tag(Self) -> String? raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::base_context(Self) -> @AndroidContent.Context?
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] ComplicationDataSourceService::bind_isolated_service(Self, T0, Int32, String, T3, T4) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] ComplicationDataSourceService::bind_isolated_service_bind_service_flags_string_executor_service_connection(Self, T0, T1, String, T3, T4) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection] ComplicationDataSourceService::bind_service(Self, T0, T1, Int32) -> Bool
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T3 : @AndroidOs.IsUserHandle] ComplicationDataSourceService::bind_service_as_user(Self, T0, T1, Int32, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags, T3 : @AndroidOs.IsUserHandle] ComplicationDataSourceService::bind_service_as_user_bind_service_flags_user_handle(Self, T0, T1, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags] ComplicationDataSourceService::bind_service_bind_service_flags(Self, T0, T1, T2) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] ComplicationDataSourceService::bind_service_bind_service_flags_executor_service_connection(Self, T0, T1, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] ComplicationDataSourceService::bind_service_int_executor_service_connection(Self, T0, Int32, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::cache_dir(Self) -> @JavaIo.File
+pub fn[T : @JniRuntime.JavaObject] ComplicationDataSourceService::cast(T) -> Self?
+pub fn ComplicationDataSourceService::check_calling_or_self_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] ComplicationDataSourceService::check_calling_or_self_uri_permission(Self, T, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] ComplicationDataSourceService::check_calling_or_self_uri_permissions(Self, T, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::check_calling_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] ComplicationDataSourceService::check_calling_uri_permission(Self, T, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] ComplicationDataSourceService::check_calling_uri_permissions(Self, T, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] ComplicationDataSourceService::check_content_uri_permission_full(Self, T, Int32, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::check_permission(Self, String, Int32, Int32) -> Int32
+pub fn ComplicationDataSourceService::check_self_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] ComplicationDataSourceService::check_uri_permission(Self, T, Int32, Int32, Int32) -> Int32
+pub fn[T : @AndroidNet.IsUri] ComplicationDataSourceService::check_uri_permission_string_string_int_int_int(Self, T?, String?, String?, Int32, Int32, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] ComplicationDataSourceService::check_uri_permissions(Self, T, Int32, Int32, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::class_loader(Self) -> @JavaLang.ClassLoader
+pub fn ComplicationDataSourceService::clear_wallpaper(Self) -> Unit raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::code_cache_dir(Self) -> @JavaIo.File?
+pub fn ComplicationDataSourceService::content_resolver(Self) -> @AndroidContent.ContentResolver
+pub fn ComplicationDataSourceService::create_attribution_context(Self, String?) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsConfiguration] ComplicationDataSourceService::create_configuration_context(Self, T) -> @AndroidContent.Context?
+pub fn[T : @AndroidContent.IsContextParams] ComplicationDataSourceService::create_context(Self, T) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::create_context_for_split(Self, String) -> @AndroidContent.Context? raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::create_device_context(Self, Int32) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::create_device_protected_storage_context(Self) -> @AndroidContent.Context?
+pub fn ComplicationDataSourceService::create_main_thread_handler(Self) -> @AndroidOs.Handler
+pub fn ComplicationDataSourceService::create_package_context(Self, String, Int32) -> @AndroidContent.Context? raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] ComplicationDataSourceService::create_window_context(Self, Int32, T?) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::data_dir(Self) -> @JavaIo.File?
+pub fn ComplicationDataSourceService::database_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn ComplicationDataSourceService::delete_database(Self, String) -> Bool
+pub fn ComplicationDataSourceService::delete_file(Self, String) -> Bool
+pub fn ComplicationDataSourceService::delete_shared_preferences(Self, String) -> Bool
+pub fn ComplicationDataSourceService::device_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn[T0 : @JavaIo.IsFileDescriptor, T1 : @JavaIo.IsPrintWriter] ComplicationDataSourceService::dump(Self, T0, T1, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit
+pub fn ComplicationDataSourceService::enforce_calling_or_self_permission(Self, String, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] ComplicationDataSourceService::enforce_calling_or_self_uri_permission(Self, T, Int32, String) -> Unit
+pub fn ComplicationDataSourceService::enforce_calling_permission(Self, String, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] ComplicationDataSourceService::enforce_calling_uri_permission(Self, T, Int32, String) -> Unit
+pub fn ComplicationDataSourceService::enforce_permission(Self, String, Int32, Int32, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] ComplicationDataSourceService::enforce_uri_permission(Self, T, Int32, Int32, Int32, String) -> Unit
+pub fn[T : @AndroidNet.IsUri] ComplicationDataSourceService::enforce_uri_permission_string_string_int_int_int_string(Self, T?, String?, String?, Int32, Int32, Int32, String?) -> Unit
+pub fn ComplicationDataSourceService::equal(Self, Self) -> Bool
+pub fn ComplicationDataSourceService::external_cache_dir(Self) -> @JavaIo.File?
+pub fn ComplicationDataSourceService::external_cache_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn ComplicationDataSourceService::external_media_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn ComplicationDataSourceService::file_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn ComplicationDataSourceService::files_dir(Self) -> @JavaIo.File
+pub fn ComplicationDataSourceService::foreground_service_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::from_impl(&ComplicationDataSourceServiceImpl) -> Self raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationDataSourceService::get_color(Self, Int32) -> Int32
+pub fn ComplicationDataSourceService::get_color_state_list(Self, Int32) -> @AndroidContentRes.ColorStateList
+pub fn ComplicationDataSourceService::get_companion() -> ComplicationDataSourceService_Companion
+pub fn ComplicationDataSourceService::get_database_path(Self, String) -> @JavaIo.File?
+pub fn ComplicationDataSourceService::get_dir(Self, String, Int32) -> @JavaIo.File?
+pub fn ComplicationDataSourceService::get_drawable(Self, Int32) -> @AndroidGraphicsDrawable.Drawable?
+pub fn ComplicationDataSourceService::get_external_files_dir(Self, String?) -> @JavaIo.File?
+pub fn ComplicationDataSourceService::get_external_files_dirs(Self, String) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn ComplicationDataSourceService::get_file_stream_path(Self, String) -> @JavaIo.File?
+pub fn[T : @AndroidxWearWatchfaceComplicationsData.IsComplicationType] ComplicationDataSourceService::get_preview_data(Self, T) -> @AndroidxWearWatchfaceComplicationsData.ComplicationData?
+pub fn ComplicationDataSourceService::get_shared_preferences(Self, String, Int32) -> @AndroidContent.SharedPreferences
+pub fn ComplicationDataSourceService::get_string(Self, Int32) -> String
+pub fn ComplicationDataSourceService::get_string_array_object(Self, Int32, @JniRuntime.JObjectArray[@JavaLang.Object]) -> String
+pub fn ComplicationDataSourceService::get_system_service(Self, String) -> @JavaLang.Object?
+pub fn[T : @JniRuntime.JavaObject] ComplicationDataSourceService::get_system_service_class(Self, @JavaLang.Class[T]) -> T?
+pub fn[T : @JavaLang.IsClass] ComplicationDataSourceService::get_system_service_name(Self, T) -> String?
+pub fn ComplicationDataSourceService::get_text(Self, Int32) -> @JavaLang.CharSequence
+pub fn[T : @AndroidNet.IsUri] ComplicationDataSourceService::grant_uri_permission(Self, String, T, Int32) -> Unit
+pub fn ComplicationDataSourceService::hash(Self) -> Int32
+pub fn ComplicationDataSourceService::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationDataSourceService::impl_class_name() -> String
+pub fn ComplicationDataSourceService::is_device_protected_storage(Self) -> Bool
+pub fn ComplicationDataSourceService::is_restricted(Self) -> Bool
+pub fn ComplicationDataSourceService::is_ui_context(Self) -> Bool raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::main_executor(Self) -> @JavaUtilConcurrent.Executor? raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::main_looper(Self) -> @AndroidOs.Looper
+pub fn[T : @AndroidContent.IsContext] ComplicationDataSourceService::move_database_from(Self, T, String) -> Bool
+pub fn[T : @AndroidContent.IsContext] ComplicationDataSourceService::move_shared_preferences_from(Self, T, String) -> Bool
+pub fn ComplicationDataSourceService::new() -> Self
+pub fn ComplicationDataSourceService::no_backup_files_dir(Self) -> @JavaIo.File?
+pub fn ComplicationDataSourceService::not_equal(Self, Self) -> Bool
+pub fn ComplicationDataSourceService::obb_dir(Self) -> @JavaIo.File?
+pub fn ComplicationDataSourceService::obb_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn ComplicationDataSourceService::obtain_styled_attributes(Self, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidUtil.IsAttributeSet] ComplicationDataSourceService::obtain_styled_attributes_attribute_set_array_int(Self, T?, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidUtil.IsAttributeSet] ComplicationDataSourceService::obtain_styled_attributes_attribute_set_array_int_int_int(Self, T?, @JniRuntime.JIntArray, Int32, Int32) -> @AndroidContentRes.TypedArray
+pub fn ComplicationDataSourceService::obtain_styled_attributes_int_array_int(Self, Int32, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidContent.IsIntent] ComplicationDataSourceService::on_bind(Self, T) -> @AndroidOs.IBinder?
+pub fn[T : @AndroidxWearWatchfaceComplicationsData.IsComplicationType] ComplicationDataSourceService::on_complication_activated(Self, Int32, T) -> Unit
+pub fn ComplicationDataSourceService::on_complication_deactivated(Self, Int32) -> Unit
+pub fn[T0 : IsComplicationRequest, T1 : IsComplicationDataSourceService_ComplicationRequestListener] ComplicationDataSourceService::on_complication_request(Self, T0, T1) -> Unit
+pub fn[T : @AndroidContentRes.IsConfiguration] ComplicationDataSourceService::on_configuration_changed(Self, T) -> Unit
+pub fn ComplicationDataSourceService::on_create(Self) -> Unit
+pub fn ComplicationDataSourceService::on_destroy(Self) -> Unit
+pub fn ComplicationDataSourceService::on_low_memory(Self) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ComplicationDataSourceService::on_rebind(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ComplicationDataSourceService::on_start(Self, T, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ComplicationDataSourceService::on_start_command(Self, T, Int32, Int32) -> Int32
+pub fn ComplicationDataSourceService::on_start_immediate_complication_requests(Self, Int32) -> Unit
+pub fn ComplicationDataSourceService::on_stop_immediate_complication_requests(Self, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ComplicationDataSourceService::on_task_removed(Self, T) -> Unit
+pub fn ComplicationDataSourceService::on_timeout(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::on_timeout_int(Self, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::on_trim_memory(Self, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ComplicationDataSourceService::on_unbind(Self, T) -> Bool
+pub fn ComplicationDataSourceService::op_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::open_file_input(Self, String) -> @JavaIo.FileInputStream? raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::open_file_output(Self, String, Int32) -> @JavaIo.FileOutputStream? raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::output(Self, &Logger) -> Unit
+pub fn ComplicationDataSourceService::package_code_path(Self) -> String?
+pub fn ComplicationDataSourceService::package_name(Self) -> String
+pub fn ComplicationDataSourceService::package_resource_path(Self) -> String?
+pub fn ComplicationDataSourceService::params(Self) -> @AndroidContent.ContextParams? raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::peek_wallpaper(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn[T : @AndroidContent.IsComponentCallbacks] ComplicationDataSourceService::register_component_callbacks(Self, T) -> Unit
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsIntConsumer] ComplicationDataSourceService::register_device_id_change_listener(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::register_impl_factory((Self) -> &ComplicationDataSourceServiceImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] ComplicationDataSourceService::register_receiver(Self, T0?, T1) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] ComplicationDataSourceService::register_receiver_int(Self, T0?, T1, Int32) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] ComplicationDataSourceService::register_receiver_string_handler(Self, T0?, T1, String?, T3?) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] ComplicationDataSourceService::register_receiver_string_handler_int(Self, T0?, T1, String?, T3?, Int32) -> @AndroidContent.Intent?
+pub fn[T : @AndroidContent.IsIntent] ComplicationDataSourceService::remove_sticky_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] ComplicationDataSourceService::remove_sticky_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn ComplicationDataSourceService::replace_impl_factory((Self) -> &ComplicationDataSourceServiceImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::resources(Self) -> @AndroidContentRes.Resources
+pub fn ComplicationDataSourceService::revoke_self_permission_on_kill(Self, String) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsCollection] ComplicationDataSourceService::revoke_self_permissions_on_kill(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] ComplicationDataSourceService::revoke_uri_permission(Self, T, Int32) -> Unit
+pub fn[T : @AndroidNet.IsUri] ComplicationDataSourceService::revoke_uri_permission_string_uri_int(Self, String, T, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ComplicationDataSourceService::send_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] ComplicationDataSourceService::send_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] ComplicationDataSourceService::send_broadcast_as_user_string(Self, T0, T1, String) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ComplicationDataSourceService::send_broadcast_string(Self, T, String?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] ComplicationDataSourceService::send_broadcast_string_bundle(Self, T0, String?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] ComplicationDataSourceService::send_broadcast_with_multiple_permissions(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] ComplicationDataSourceService::send_ordered_broadcast(Self, T, String?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] ComplicationDataSourceService::send_ordered_broadcast_as_user(Self, T0, T1, String?, T3?, T4?, Int32, String?, T7?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] ComplicationDataSourceService::send_ordered_broadcast_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, T2?, T3?, Int32, String?, T6?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] ComplicationDataSourceService::send_ordered_broadcast_bundle(Self, T0, String?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] ComplicationDataSourceService::send_ordered_broadcast_bundle_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, T2?, T3?, T4?, Int32, String?, T7?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T4 : @AndroidContent.IsBroadcastReceiver, T5 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle, T8 : @AndroidOs.IsBundle] ComplicationDataSourceService::send_ordered_broadcast_int_string_string_broadcast_receiver_handler_string_bundle_bundle(Self, T0, Int32, String?, String?, T4?, T5?, String?, T7?, T8?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] ComplicationDataSourceService::send_ordered_broadcast_string_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, String?, T3?, T4?, Int32, String?, T7?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] ComplicationDataSourceService::send_sticky_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] ComplicationDataSourceService::send_sticky_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] ComplicationDataSourceService::send_sticky_broadcast_bundle(Self, T0, T1?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsBroadcastReceiver, T2 : @AndroidOs.IsHandler, T5 : @AndroidOs.IsBundle] ComplicationDataSourceService::send_sticky_ordered_broadcast(Self, T0, T1?, T2?, Int32, String?, T5?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] ComplicationDataSourceService::send_sticky_ordered_broadcast_as_user(Self, T0, T1, T2?, T3?, Int32, String?, T6?) -> Unit
+pub fn ComplicationDataSourceService::set_theme(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBitmap] ComplicationDataSourceService::set_wallpaper(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaIo.IsInputStream] ComplicationDataSourceService::set_wallpaper_input_stream(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::start_activities(Self, @JniRuntime.JObjectArray[@AndroidContent.Intent]) -> Unit
+pub fn[T : @AndroidOs.IsBundle] ComplicationDataSourceService::start_activities_bundle(Self, @JniRuntime.JObjectArray[@AndroidContent.Intent], T?) -> Unit
+pub fn[T : @AndroidContent.IsIntent] ComplicationDataSourceService::start_activity(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] ComplicationDataSourceService::start_activity_bundle(Self, T0, T1?) -> Unit
+pub fn[T : @AndroidApp.IsNotification] ComplicationDataSourceService::start_foreground(Self, Int32, T) -> Unit
+pub fn[T : @AndroidApp.IsNotification] ComplicationDataSourceService::start_foreground_int(Self, Int32, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] ComplicationDataSourceService::start_foreground_service(Self, T) -> @AndroidContent.ComponentName?
+pub fn[T0 : @AndroidContent.IsComponentName, T2 : @AndroidOs.IsBundle] ComplicationDataSourceService::start_instrumentation(Self, T0, String?, T2?) -> Bool
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent] ComplicationDataSourceService::start_intent_sender(Self, T0, T1?, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent, T5 : @AndroidOs.IsBundle] ComplicationDataSourceService::start_intent_sender_bundle(Self, T0, T1?, Int32, Int32, Int32, T5?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] ComplicationDataSourceService::start_service(Self, T) -> @AndroidContent.ComponentName?
+pub fn ComplicationDataSourceService::static_class_name() -> Bytes?
+pub fn ComplicationDataSourceService::stop_foreground(Self, Bool) -> Unit
+pub fn ComplicationDataSourceService::stop_foreground_int(Self, Int32) -> Unit
+pub fn ComplicationDataSourceService::stop_self(Self) -> Unit
+pub fn ComplicationDataSourceService::stop_self_int(Self, Int32) -> Unit
+pub fn ComplicationDataSourceService::stop_self_result(Self, Int32) -> Bool
+pub fn[T : @AndroidContent.IsIntent] ComplicationDataSourceService::stop_service(Self, T) -> Bool
+pub fn ComplicationDataSourceService::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationDataSourceService::theme(Self) -> @AndroidContentRes.Resources_Theme
+pub fn ComplicationDataSourceService::to_repr(Self) -> @debug.Repr
+pub fn ComplicationDataSourceService::to_string(Self) -> String
+pub fn[T : @AndroidContent.IsServiceConnection] ComplicationDataSourceService::unbind_service(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsComponentCallbacks] ComplicationDataSourceService::unregister_component_callbacks(Self, T) -> Unit
+pub fn[T : @JavaUtilFunction.IsIntConsumer] ComplicationDataSourceService::unregister_device_id_change_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsBroadcastReceiver] ComplicationDataSourceService::unregister_receiver(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsServiceConnection] ComplicationDataSourceService::update_service_group(Self, T, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService::wallpaper(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn ComplicationDataSourceService::wallpaper_desired_minimum_height(Self) -> Int32
+pub fn ComplicationDataSourceService::wallpaper_desired_minimum_width(Self) -> Int32
+pub impl Eq for ComplicationDataSourceService
+pub impl Hash for ComplicationDataSourceService
+pub impl Show for ComplicationDataSourceService
+pub impl @debug.Debug for ComplicationDataSourceService
+pub impl @AndroidApp.IsService for ComplicationDataSourceService
+pub impl @AndroidContent.IsComponentCallbacks for ComplicationDataSourceService
+pub impl @AndroidContent.IsComponentCallbacks2 for ComplicationDataSourceService
+pub impl @AndroidContent.IsContext for ComplicationDataSourceService
+pub impl @AndroidContent.IsContextWrapper for ComplicationDataSourceService
+pub impl IsComplicationDataSourceService for ComplicationDataSourceService
+pub impl @JavaLang.IsObject for ComplicationDataSourceService
+pub impl @JniRuntime.JavaObject for ComplicationDataSourceService
+
+pub struct ComplicationDataSourceService_Companion(@JniRuntime.JObject)
+pub fn ComplicationDataSourceService_Companion::as_complication_data_source_service_companion(Self) -> Self
+pub fn ComplicationDataSourceService_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationDataSourceService_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ComplicationDataSourceService_Companion::cast(T) -> Self?
+pub fn ComplicationDataSourceService_Companion::equal(Self, Self) -> Bool
+pub fn ComplicationDataSourceService_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationDataSourceService_Companion::hash(Self) -> Int32
+pub fn ComplicationDataSourceService_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationDataSourceService_Companion::not_equal(Self, Self) -> Bool
+pub fn ComplicationDataSourceService_Companion::output(Self, &Logger) -> Unit
+pub fn ComplicationDataSourceService_Companion::static_class_name() -> Bytes?
+pub fn ComplicationDataSourceService_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationDataSourceService_Companion::to_repr(Self) -> @debug.Repr
+pub fn ComplicationDataSourceService_Companion::to_string(Self) -> String
+pub impl Eq for ComplicationDataSourceService_Companion
+pub impl Hash for ComplicationDataSourceService_Companion
+pub impl Show for ComplicationDataSourceService_Companion
+pub impl @debug.Debug for ComplicationDataSourceService_Companion
+pub impl IsComplicationDataSourceService_Companion for ComplicationDataSourceService_Companion
+pub impl @JavaLang.IsObject for ComplicationDataSourceService_Companion
+pub impl @JniRuntime.JavaObject for ComplicationDataSourceService_Companion
+
+pub struct ComplicationDataSourceService_ComplicationRequestListener(@JniRuntime.JObject)
+pub fn ComplicationDataSourceService_ComplicationRequestListener::as_complication_data_source_service_complication_request_listener(Self) -> Self
+pub fn ComplicationDataSourceService_ComplicationRequestListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationDataSourceService_ComplicationRequestListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ComplicationDataSourceService_ComplicationRequestListener::cast(T) -> Self?
+pub fn ComplicationDataSourceService_ComplicationRequestListener::equal(Self, Self) -> Bool
+pub fn ComplicationDataSourceService_ComplicationRequestListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationDataSourceService_ComplicationRequestListener::hash(Self) -> Int32
+pub fn ComplicationDataSourceService_ComplicationRequestListener::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationDataSourceService_ComplicationRequestListener::implement((@AndroidxWearWatchfaceComplicationsData.ComplicationData?) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService_ComplicationRequestListener::not_equal(Self, Self) -> Bool
+pub fn[T : @AndroidxWearWatchfaceComplicationsData.IsComplicationData] ComplicationDataSourceService_ComplicationRequestListener::on_complication_data(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn[T : IsComplicationDataTimeline] ComplicationDataSourceService_ComplicationRequestListener::on_complication_data_timeline(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn ComplicationDataSourceService_ComplicationRequestListener::output(Self, &Logger) -> Unit
+pub fn ComplicationDataSourceService_ComplicationRequestListener::static_class_name() -> Bytes?
+pub fn ComplicationDataSourceService_ComplicationRequestListener::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationDataSourceService_ComplicationRequestListener::to_repr(Self) -> @debug.Repr
+pub fn ComplicationDataSourceService_ComplicationRequestListener::to_string(Self) -> String
+pub impl Eq for ComplicationDataSourceService_ComplicationRequestListener
+pub impl Hash for ComplicationDataSourceService_ComplicationRequestListener
+pub impl Show for ComplicationDataSourceService_ComplicationRequestListener
+pub impl @debug.Debug for ComplicationDataSourceService_ComplicationRequestListener
+pub impl IsComplicationDataSourceService_ComplicationRequestListener for ComplicationDataSourceService_ComplicationRequestListener
+pub impl @JavaLang.IsObject for ComplicationDataSourceService_ComplicationRequestListener
+pub impl @JniRuntime.JavaObject for ComplicationDataSourceService_ComplicationRequestListener
+
+pub struct ComplicationDataSourceUpdateRequester(@JniRuntime.JObject)
+pub fn ComplicationDataSourceUpdateRequester::as_complication_data_source_update_requester(Self) -> Self
+pub fn ComplicationDataSourceUpdateRequester::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationDataSourceUpdateRequester::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ComplicationDataSourceUpdateRequester::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContent.IsComponentName] ComplicationDataSourceUpdateRequester::create(T0, T1) -> Self
+pub fn ComplicationDataSourceUpdateRequester::equal(Self, Self) -> Bool
+pub fn ComplicationDataSourceUpdateRequester::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationDataSourceUpdateRequester::get_companion() -> ComplicationDataSourceUpdateRequester_Companion
+pub fn ComplicationDataSourceUpdateRequester::hash(Self) -> Int32
+pub fn ComplicationDataSourceUpdateRequester::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationDataSourceUpdateRequester::implement(request_update_all? : () -> Unit raise?, request_update? : (@JniRuntime.JIntArray) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn ComplicationDataSourceUpdateRequester::not_equal(Self, Self) -> Bool
+pub fn ComplicationDataSourceUpdateRequester::output(Self, &Logger) -> Unit
+pub fn ComplicationDataSourceUpdateRequester::request_update(Self, @JniRuntime.JIntArray) -> Unit
+pub fn ComplicationDataSourceUpdateRequester::request_update_all(Self) -> Unit
+pub fn ComplicationDataSourceUpdateRequester::static_class_name() -> Bytes?
+pub fn ComplicationDataSourceUpdateRequester::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationDataSourceUpdateRequester::to_repr(Self) -> @debug.Repr
+pub fn ComplicationDataSourceUpdateRequester::to_string(Self) -> String
+pub impl Eq for ComplicationDataSourceUpdateRequester
+pub impl Hash for ComplicationDataSourceUpdateRequester
+pub impl Show for ComplicationDataSourceUpdateRequester
+pub impl @debug.Debug for ComplicationDataSourceUpdateRequester
+pub impl IsComplicationDataSourceUpdateRequester for ComplicationDataSourceUpdateRequester
+pub impl @JavaLang.IsObject for ComplicationDataSourceUpdateRequester
+pub impl @JniRuntime.JavaObject for ComplicationDataSourceUpdateRequester
+
+pub struct ComplicationDataSourceUpdateRequester_Companion(@JniRuntime.JObject)
+pub fn ComplicationDataSourceUpdateRequester_Companion::as_complication_data_source_update_requester_companion(Self) -> Self
+pub fn ComplicationDataSourceUpdateRequester_Companion::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationDataSourceUpdateRequester_Companion::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ComplicationDataSourceUpdateRequester_Companion::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContent.IsComponentName] ComplicationDataSourceUpdateRequester_Companion::create(Self, T0, T1) -> ComplicationDataSourceUpdateRequester
+pub fn ComplicationDataSourceUpdateRequester_Companion::equal(Self, Self) -> Bool
+pub fn ComplicationDataSourceUpdateRequester_Companion::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationDataSourceUpdateRequester_Companion::hash(Self) -> Int32
+pub fn ComplicationDataSourceUpdateRequester_Companion::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationDataSourceUpdateRequester_Companion::not_equal(Self, Self) -> Bool
+pub fn ComplicationDataSourceUpdateRequester_Companion::output(Self, &Logger) -> Unit
+pub fn ComplicationDataSourceUpdateRequester_Companion::static_class_name() -> Bytes?
+pub fn ComplicationDataSourceUpdateRequester_Companion::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationDataSourceUpdateRequester_Companion::to_repr(Self) -> @debug.Repr
+pub fn ComplicationDataSourceUpdateRequester_Companion::to_string(Self) -> String
+pub impl Eq for ComplicationDataSourceUpdateRequester_Companion
+pub impl Hash for ComplicationDataSourceUpdateRequester_Companion
+pub impl Show for ComplicationDataSourceUpdateRequester_Companion
+pub impl @debug.Debug for ComplicationDataSourceUpdateRequester_Companion
+pub impl IsComplicationDataSourceUpdateRequester_Companion for ComplicationDataSourceUpdateRequester_Companion
+pub impl @JavaLang.IsObject for ComplicationDataSourceUpdateRequester_Companion
+pub impl @JniRuntime.JavaObject for ComplicationDataSourceUpdateRequester_Companion
+
+pub struct ComplicationDataTimeline(@JniRuntime.JObject)
+pub fn ComplicationDataTimeline::as_complication_data_timeline(Self) -> Self
+pub fn ComplicationDataTimeline::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationDataTimeline::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ComplicationDataTimeline::cast(T) -> Self?
+pub fn ComplicationDataTimeline::default_complication_data(Self) -> @AndroidxWearWatchfaceComplicationsData.ComplicationData
+pub fn ComplicationDataTimeline::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] ComplicationDataTimeline::equals(Self, T?) -> Bool
+pub fn ComplicationDataTimeline::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationDataTimeline::hash(Self) -> Int32
+pub fn ComplicationDataTimeline::hash_code(Self) -> Int32
+pub fn ComplicationDataTimeline::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @AndroidxWearWatchfaceComplicationsData.IsComplicationData, T1 : @JavaUtil.IsCollection] ComplicationDataTimeline::new(T0, T1) -> Self
+pub fn ComplicationDataTimeline::not_equal(Self, Self) -> Bool
+pub fn ComplicationDataTimeline::output(Self, &Logger) -> Unit
+pub fn ComplicationDataTimeline::static_class_name() -> Bytes?
+pub fn ComplicationDataTimeline::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationDataTimeline::timeline_entries(Self) -> @JavaUtil.Collection[TimelineEntry]
+pub fn ComplicationDataTimeline::to_repr(Self) -> @debug.Repr
+pub fn ComplicationDataTimeline::to_string(Self) -> String
+pub fn ComplicationDataTimeline::to_string_(Self) -> String
+pub impl Eq for ComplicationDataTimeline
+pub impl Hash for ComplicationDataTimeline
+pub impl Show for ComplicationDataTimeline
+pub impl @debug.Debug for ComplicationDataTimeline
+pub impl IsComplicationDataTimeline for ComplicationDataTimeline
+pub impl @JavaLang.IsObject for ComplicationDataTimeline
+pub impl @JniRuntime.JavaObject for ComplicationDataTimeline
+
+pub struct ComplicationRequest(@JniRuntime.JObject)
+pub fn ComplicationRequest::as_complication_request(Self) -> Self
+pub fn ComplicationRequest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationRequest::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ComplicationRequest::cast(T) -> Self?
+pub fn ComplicationRequest::complication_instance_id(Self) -> Int32
+pub fn ComplicationRequest::complication_type(Self) -> @AndroidxWearWatchfaceComplicationsData.ComplicationType
+pub fn ComplicationRequest::equal(Self, Self) -> Bool
+pub fn ComplicationRequest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationRequest::hash(Self) -> Int32
+pub fn ComplicationRequest::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationRequest::is_for_safe_watch_face(Self) -> Int32
+pub fn ComplicationRequest::is_immediate_response_required(Self) -> Bool
+pub fn[T : @AndroidxWearWatchfaceComplicationsData.IsComplicationType] ComplicationRequest::new(Int32, T) -> Self
+pub fn[T : @AndroidxWearWatchfaceComplicationsData.IsComplicationType] ComplicationRequest::new_bool(Int32, T, Bool) -> Self
+pub fn[T : @AndroidxWearWatchfaceComplicationsData.IsComplicationType] ComplicationRequest::new_bool_int(Int32, T, Bool, Int32) -> Self
+pub fn ComplicationRequest::not_equal(Self, Self) -> Bool
+pub fn ComplicationRequest::output(Self, &Logger) -> Unit
+pub fn ComplicationRequest::static_class_name() -> Bytes?
+pub fn ComplicationRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationRequest::to_repr(Self) -> @debug.Repr
+pub fn ComplicationRequest::to_string(Self) -> String
+pub impl Eq for ComplicationRequest
+pub impl Hash for ComplicationRequest
+pub impl Show for ComplicationRequest
+pub impl @debug.Debug for ComplicationRequest
+pub impl IsComplicationRequest for ComplicationRequest
+pub impl @JavaLang.IsObject for ComplicationRequest
+pub impl @JniRuntime.JavaObject for ComplicationRequest
+
+pub struct IsForSafeWatchFace(@JniRuntime.JObject)
+pub fn IsForSafeWatchFace::as_annotation(Self) -> @JavaLangAnnotation.Annotation
+pub fn IsForSafeWatchFace::as_is_for_safe_watch_face(Self) -> Self
+pub fn IsForSafeWatchFace::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IsForSafeWatchFace::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] IsForSafeWatchFace::cast(T) -> Self?
+pub fn IsForSafeWatchFace::equal(Self, Self) -> Bool
+pub fn IsForSafeWatchFace::from_jobject(@JniRuntime.JObject) -> Self
+pub fn IsForSafeWatchFace::hash(Self) -> Int32
+pub fn IsForSafeWatchFace::hash_combine(Self, Hasher) -> Unit
+pub fn IsForSafeWatchFace::implement(() -> @JavaLang.Class[@JniRuntime.JObject]? raise?) -> Self raise @JniRuntime.JniError
+pub fn IsForSafeWatchFace::not_equal(Self, Self) -> Bool
+pub fn IsForSafeWatchFace::output(Self, &Logger) -> Unit
+pub fn IsForSafeWatchFace::static_class_name() -> Bytes?
+pub fn IsForSafeWatchFace::tap(Self, (Self) -> Unit) -> Self
+pub fn IsForSafeWatchFace::to_repr(Self) -> @debug.Repr
+pub fn IsForSafeWatchFace::to_string(Self) -> String
+pub impl Eq for IsForSafeWatchFace
+pub impl Hash for IsForSafeWatchFace
+pub impl Show for IsForSafeWatchFace
+pub impl @debug.Debug for IsForSafeWatchFace
+pub impl IsIsForSafeWatchFace for IsForSafeWatchFace
+pub impl @JavaLang.IsObject for IsForSafeWatchFace
+pub impl @JavaLangAnnotation.IsAnnotation for IsForSafeWatchFace
+pub impl @JniRuntime.JavaObject for IsForSafeWatchFace
+
+pub struct TargetWatchFaceSafety(@JniRuntime.JObject)
+pub fn TargetWatchFaceSafety::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TargetWatchFaceSafety::as_object(Self) -> @JavaLang.Object
+pub fn TargetWatchFaceSafety::as_target_watch_face_safety(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TargetWatchFaceSafety::cast(T) -> Self?
+pub fn TargetWatchFaceSafety::equal(Self, Self) -> Bool
+pub fn TargetWatchFaceSafety::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TargetWatchFaceSafety::get_instance() -> Self
+pub fn TargetWatchFaceSafety::hash(Self) -> Int32
+pub fn TargetWatchFaceSafety::hash_combine(Self, Hasher) -> Unit
+pub fn TargetWatchFaceSafety::not_equal(Self, Self) -> Bool
+pub fn TargetWatchFaceSafety::output(Self, &Logger) -> Unit
+pub fn TargetWatchFaceSafety::static_class_name() -> Bytes?
+pub fn TargetWatchFaceSafety::tap(Self, (Self) -> Unit) -> Self
+pub fn TargetWatchFaceSafety::to_repr(Self) -> @debug.Repr
+pub fn TargetWatchFaceSafety::to_string(Self) -> String
+pub impl Eq for TargetWatchFaceSafety
+pub impl Hash for TargetWatchFaceSafety
+pub impl Show for TargetWatchFaceSafety
+pub impl @debug.Debug for TargetWatchFaceSafety
+pub impl IsTargetWatchFaceSafety for TargetWatchFaceSafety
+pub impl @JavaLang.IsObject for TargetWatchFaceSafety
+pub impl @JniRuntime.JavaObject for TargetWatchFaceSafety
+
+pub struct TimeInterval(@JniRuntime.JObject)
+pub fn TimeInterval::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeInterval::as_object(Self) -> @JavaLang.Object
+pub fn TimeInterval::as_time_interval(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TimeInterval::cast(T) -> Self?
+pub fn TimeInterval::end(Self) -> @JavaTime.Instant
+pub fn TimeInterval::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] TimeInterval::equals(Self, T?) -> Bool
+pub fn TimeInterval::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimeInterval::hash(Self) -> Int32
+pub fn TimeInterval::hash_code(Self) -> Int32
+pub fn TimeInterval::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : @JavaTime.IsInstant, T1 : @JavaTime.IsInstant] TimeInterval::new(T0, T1) -> Self
+pub fn TimeInterval::not_equal(Self, Self) -> Bool
+pub fn TimeInterval::output(Self, &Logger) -> Unit
+pub fn[T : @JavaTime.IsInstant] TimeInterval::set_end(Self, T) -> Unit
+pub fn[T : @JavaTime.IsInstant] TimeInterval::set_start(Self, T) -> Unit
+pub fn TimeInterval::start(Self) -> @JavaTime.Instant
+pub fn TimeInterval::static_class_name() -> Bytes?
+pub fn TimeInterval::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeInterval::to_repr(Self) -> @debug.Repr
+pub fn TimeInterval::to_string(Self) -> String
+pub fn TimeInterval::to_string_(Self) -> String
+pub impl Eq for TimeInterval
+pub impl Hash for TimeInterval
+pub impl Show for TimeInterval
+pub impl @debug.Debug for TimeInterval
+pub impl IsTimeInterval for TimeInterval
+pub impl @JavaLang.IsObject for TimeInterval
+pub impl @JniRuntime.JavaObject for TimeInterval
+
+pub struct TimelineEntry(@JniRuntime.JObject)
+pub fn TimelineEntry::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimelineEntry::as_object(Self) -> @JavaLang.Object
+pub fn TimelineEntry::as_timeline_entry(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TimelineEntry::cast(T) -> Self?
+pub fn TimelineEntry::complication_data(Self) -> @AndroidxWearWatchfaceComplicationsData.ComplicationData
+pub fn TimelineEntry::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] TimelineEntry::equals(Self, T?) -> Bool
+pub fn TimelineEntry::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimelineEntry::hash(Self) -> Int32
+pub fn TimelineEntry::hash_code(Self) -> Int32
+pub fn TimelineEntry::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsTimeInterval, T1 : @AndroidxWearWatchfaceComplicationsData.IsComplicationData] TimelineEntry::new(T0, T1) -> Self
+pub fn TimelineEntry::not_equal(Self, Self) -> Bool
+pub fn TimelineEntry::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidxWearWatchfaceComplicationsData.IsComplicationData] TimelineEntry::set_complication_data(Self, T) -> Unit
+pub fn[T : IsTimeInterval] TimelineEntry::set_validity(Self, T) -> Unit
+pub fn TimelineEntry::static_class_name() -> Bytes?
+pub fn TimelineEntry::tap(Self, (Self) -> Unit) -> Self
+pub fn TimelineEntry::to_repr(Self) -> @debug.Repr
+pub fn TimelineEntry::to_string(Self) -> String
+pub fn TimelineEntry::to_string_(Self) -> String
+pub fn TimelineEntry::validity(Self) -> TimeInterval
+pub impl Eq for TimelineEntry
+pub impl Hash for TimelineEntry
+pub impl Show for TimelineEntry
+pub impl @debug.Debug for TimelineEntry
+pub impl IsTimelineEntry for TimelineEntry
+pub impl @JavaLang.IsObject for TimelineEntry
+pub impl @JniRuntime.JavaObject for TimelineEntry
+
+// Type aliases
+
+// Traits
+pub(open) trait ComplicationDataSourceServiceImpl {
+  fn on_complication_request(Self, ComplicationDataSourceService, ComplicationRequest, ComplicationDataSourceService_ComplicationRequestListener) -> Unit raise
+  fn get_preview_data(Self, ComplicationDataSourceService, @AndroidxWearWatchfaceComplicationsData.ComplicationType) -> @AndroidxWearWatchfaceComplicationsData.ComplicationData? raise
+}
+
+pub(open) trait IsComplicationDataSourceService {
+  fn as_complication_data_source_service(Self) -> ComplicationDataSourceService
+}
+
+pub(open) trait IsComplicationDataSourceService_Companion {
+  fn as_complication_data_source_service_companion(Self) -> ComplicationDataSourceService_Companion
+}
+
+pub(open) trait IsComplicationDataSourceService_ComplicationRequestListener {
+  fn as_complication_data_source_service_complication_request_listener(Self) -> ComplicationDataSourceService_ComplicationRequestListener
+}
+
+pub(open) trait IsComplicationDataSourceUpdateRequester {
+  fn as_complication_data_source_update_requester(Self) -> ComplicationDataSourceUpdateRequester
+}
+
+pub(open) trait IsComplicationDataSourceUpdateRequester_Companion {
+  fn as_complication_data_source_update_requester_companion(Self) -> ComplicationDataSourceUpdateRequester_Companion
+}
+
+pub(open) trait IsComplicationDataTimeline {
+  fn as_complication_data_timeline(Self) -> ComplicationDataTimeline
+}
+
+pub(open) trait IsComplicationRequest {
+  fn as_complication_request(Self) -> ComplicationRequest
+}
+
+pub(open) trait IsIsForSafeWatchFace {
+  fn as_is_for_safe_watch_face(Self) -> IsForSafeWatchFace
+}
+
+pub(open) trait IsTargetWatchFaceSafety {
+  fn as_target_watch_face_safety(Self) -> TargetWatchFaceSafety
+}
+
+pub(open) trait IsTimeInterval {
+  fn as_time_interval(Self) -> TimeInterval
+}
+
+pub(open) trait IsTimelineEntry {
+  fn as_timeline_entry(Self) -> TimelineEntry
+}

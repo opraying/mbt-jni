@@ -49,12 +49,24 @@ fn object_method(meth : RichMethod) -> Bool {
 }
 
 ///|
-fn api_allowed(meth : RichMethod, config : TransConfig) -> Bool {
+fn effective_subclass_floor(ir : ClassIr, config : TransConfig) -> Int32 {
   if config.min_sdk <= 1 {
+    return config.min_sdk
+  }
+  if ir.since > config.min_sdk {
+    ir.since
+  } else {
+    config.min_sdk
+  }
+}
+
+///|
+fn api_allowed(meth : RichMethod, floor : Int32) -> Bool {
+  if floor <= 1 {
     return true
   }
-  (meth.since == 0 || meth.since <= config.min_sdk) &&
-  (meth.removed == 0 || meth.removed > config.min_sdk)
+  (meth.since == 0 || meth.since <= floor) &&
+  (meth.removed == 0 || meth.removed > floor)
 }
 
 ///|
@@ -63,7 +75,7 @@ fn api_allowed(meth : RichMethod, config : TransConfig) -> Bool {
 fn subclass_methods(
   ir : ClassIr,
   names : Array[String],
-  config : TransConfig,
+  floor : Int32,
 ) -> Array[RichMethod] {
   let concrete : @hashmap.HashMap[String, Bool] = @hashmap.HashMap::HashMap([])
   for meth in ir.methods {
@@ -74,7 +86,7 @@ fn subclass_methods(
   let seen : @hashmap.HashMap[String, Bool] = @hashmap.HashMap::HashMap([])
   let out : Array[RichMethod] = []
   for meth in ir.methods {
-    if !overridable(meth) || !api_allowed(meth, config) {
+    if !overridable(meth) || !api_allowed(meth, floor) {
       continue
     }
     let sig = meth.name + meth.descriptor
@@ -101,7 +113,7 @@ fn is_interface_ir(ir : ClassIr) -> Bool {
 ///|
 /// Accessible super constructors (`()V` for an interface), ordered
 /// deterministically: fewest parameters first, then descriptor lexical order.
-fn subclass_ctors(ir : ClassIr, config : TransConfig) -> Array[String] {
+fn subclass_ctors(ir : ClassIr, floor : Int32) -> Array[String] {
   if is_interface_ir(ir) {
     return ["()V"]
   }
@@ -110,7 +122,7 @@ fn subclass_ctors(ir : ClassIr, config : TransConfig) -> Array[String] {
     if meth.is_ctor &&
       meth.declared == ir.binary &&
       (meth.access & (ACC_PUBLIC | ACC_PROTECTED_)) != 0 &&
-      api_allowed(meth, config) &&
+      api_allowed(meth, floor) &&
       !out.contains(meth.descriptor) {
       out.push(meth.descriptor)
     }
@@ -311,8 +323,9 @@ pub fn subclass_spec(ir : ClassIr, config : TransConfig) -> StubSpec? {
       all_names.push(m)
     }
   }
-  let ctors = subclass_ctors(ir, config)
-  let methods = subclass_methods(ir, all_names, config)
+  let floor = effective_subclass_floor(ir, config)
+  let ctors = subclass_ctors(ir, floor)
+  let methods = subclass_methods(ir, all_names, floor)
   let iface = is_interface_ir(ir)
   let plain_abstract = !iface && (ir.access & ACC_ABSTRACT_) != 0
   let stub_methods : Array[StubMethod] = methods.map(m => {
@@ -562,6 +575,7 @@ fn emit_super_bridge(
   host : String,
   config : TransConfig,
   pkg : String,
+  guard_since : Int32,
 ) -> Unit {
   let cell = "m_" + snake(moon) + "_super_" + m.key
   buf.write_string(
@@ -605,6 +619,11 @@ fn emit_super_bridge(
     ret_ty +
     " raise @JniRuntime.JniError {\n",
   )
+  if guard_since > 0 {
+    buf.write_string(
+      "  @JniRuntime.require_api(" + guard_since.to_string() + ")\n",
+    )
+  }
   buf.write_string(
     "  let super_cls = match @JniRuntime.cached_class(b\"" +
     spec.super_name +
@@ -747,6 +766,11 @@ pub fn emit_subclass(ir : ClassIr, config : TransConfig) -> String {
   let fast_dispatch = dispatch + "_fast"
   let java_name = dotted(spec.name)
   let iface = is_interface_ir(ir)
+  let guard_since : Int32 = if config.min_sdk > 1 && ir.since > config.min_sdk {
+    ir.since
+  } else {
+    0
+  }
   let has_trait = spec.methods.length() > 0
   let mut has_fast = false
   let by_key : @hashmap.HashMap[String, RichMethod] = @hashmap.HashMap::HashMap([],
@@ -850,7 +874,9 @@ pub fn emit_subclass(ir : ClassIr, config : TransConfig) -> String {
       let ret_ty = field_moon_ty(ret_desc, meth.ret_null, config, pkg, false)
       let can_super = super_keys.contains(m.key)
       if can_super {
-        emit_super_bridge(supers, spec, m, meth, desc, moon, host, config, pkg)
+        emit_super_bridge(
+          supers, spec, m, meth, desc, moon, host, config, pkg, guard_since,
+        )
       }
       let defaulted = m.call_super || can_super
       decls.write_string(
@@ -1079,6 +1105,11 @@ pub fn emit_subclass(ir : ClassIr, config : TransConfig) -> String {
         host +
         " raise @JniRuntime.JniError {\n",
       )
+      if guard_since > 0 {
+        buf.write_string(
+          "  @JniRuntime.require_api(" + guard_since.to_string() + ")\n",
+        )
+      }
       if has_fast {
         buf.write_string(
           "  let handle = @JniRuntime.pin_override_fast(\n    (obj, key, args) => " +
@@ -1095,6 +1126,23 @@ pub fn emit_subclass(ir : ClassIr, config : TransConfig) -> String {
         )
       }
       write_stub_new(buf, moon, cell, params, true)
+      if guard_since > 0 {
+        buf.write_string(
+          "///|\n/// Whether `" +
+          moon +
+          "::from_impl" +
+          fn_suffix +
+          "` is available on the running Android API level (since API " +
+          guard_since.to_string() +
+          ").\npub fn " +
+          moon +
+          "::from_impl" +
+          fn_suffix +
+          "_available() -> Bool {\n  @JniRuntime.api_available(" +
+          guard_since.to_string() +
+          ")\n}\n\n",
+        )
+      }
     } else {
       buf.write_string(
         "/// A new `" +
@@ -1112,8 +1160,30 @@ pub fn emit_subclass(ir : ClassIr, config : TransConfig) -> String {
         host +
         " raise @JniRuntime.JniError {\n",
       )
+      if guard_since > 0 {
+        buf.write_string(
+          "  @JniRuntime.require_api(" + guard_since.to_string() + ")\n",
+        )
+      }
       buf.write_string("  let handle = 0L\n")
       write_stub_new(buf, moon, cell, params, false)
+      if guard_since > 0 {
+        buf.write_string(
+          "///|\n/// Whether `" +
+          moon +
+          "::new_subclass" +
+          fn_suffix +
+          "` is available on the running Android API level (since API " +
+          guard_since.to_string() +
+          ").\npub fn " +
+          moon +
+          "::new_subclass" +
+          fn_suffix +
+          "_available() -> Bool {\n  @JniRuntime.api_available(" +
+          guard_since.to_string() +
+          ")\n}\n\n",
+        )
+      }
     }
   }
   if has_trait {

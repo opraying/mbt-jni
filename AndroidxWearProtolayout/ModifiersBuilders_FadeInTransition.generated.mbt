@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/ModifiersBuilders_FadeInTransition.generated.mbt

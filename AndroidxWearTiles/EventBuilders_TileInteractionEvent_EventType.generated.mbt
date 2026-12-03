@@ -1,0 +1,1 @@
+../generated/AndroidxWearTiles/EventBuilders_TileInteractionEvent_EventType.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceComplicationsData/ComplicationText_Companion.generated.mbt

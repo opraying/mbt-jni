@@ -1,0 +1,137 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidSupportWearableComplications"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ComplicationData(@JniRuntime.JObject)
+pub fn ComplicationData::as_complication_data(Self) -> Self
+pub fn ComplicationData::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationData::equal(Self, Self) -> Bool
+pub fn ComplicationData::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationData::hash(Self) -> Int32
+pub fn ComplicationData::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationData::not_equal(Self, Self) -> Bool
+pub fn ComplicationData::output(Self, &Logger) -> Unit
+pub fn ComplicationData::static_class_name() -> Bytes?
+pub fn ComplicationData::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationData::to_repr(Self) -> @debug.Repr
+pub fn ComplicationData::to_string(Self) -> String
+pub impl Eq for ComplicationData
+pub impl Hash for ComplicationData
+pub impl Show for ComplicationData
+pub impl @debug.Debug for ComplicationData
+pub impl IsComplicationData for ComplicationData
+pub impl @JniRuntime.JavaObject for ComplicationData
+
+pub struct ComplicationData_Builder(@JniRuntime.JObject)
+pub fn ComplicationData_Builder::as_complication_data_builder(Self) -> Self
+pub fn ComplicationData_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationData_Builder::equal(Self, Self) -> Bool
+pub fn ComplicationData_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationData_Builder::hash(Self) -> Int32
+pub fn ComplicationData_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationData_Builder::not_equal(Self, Self) -> Bool
+pub fn ComplicationData_Builder::output(Self, &Logger) -> Unit
+pub fn ComplicationData_Builder::static_class_name() -> Bytes?
+pub fn ComplicationData_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationData_Builder::to_repr(Self) -> @debug.Repr
+pub fn ComplicationData_Builder::to_string(Self) -> String
+pub impl Eq for ComplicationData_Builder
+pub impl Hash for ComplicationData_Builder
+pub impl Show for ComplicationData_Builder
+pub impl @debug.Debug for ComplicationData_Builder
+pub impl IsComplicationData_Builder for ComplicationData_Builder
+pub impl @JniRuntime.JavaObject for ComplicationData_Builder
+
+pub struct ComplicationText(@JniRuntime.JObject)
+pub fn ComplicationText::as_complication_text(Self) -> Self
+pub fn ComplicationText::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationText::as_time_dependent_text(Self) -> TimeDependentText
+pub fn ComplicationText::equal(Self, Self) -> Bool
+pub fn ComplicationText::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationText::hash(Self) -> Int32
+pub fn ComplicationText::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationText::not_equal(Self, Self) -> Bool
+pub fn ComplicationText::output(Self, &Logger) -> Unit
+pub fn ComplicationText::static_class_name() -> Bytes?
+pub fn ComplicationText::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationText::to_repr(Self) -> @debug.Repr
+pub fn ComplicationText::to_string(Self) -> String
+pub impl Eq for ComplicationText
+pub impl Hash for ComplicationText
+pub impl Show for ComplicationText
+pub impl @debug.Debug for ComplicationText
+pub impl IsComplicationText for ComplicationText
+pub impl IsTimeDependentText for ComplicationText
+pub impl @JniRuntime.JavaObject for ComplicationText
+
+pub struct ComplicationTextTemplate_Builder(@JniRuntime.JObject)
+pub fn ComplicationTextTemplate_Builder::as_complication_text_template_builder(Self) -> Self
+pub fn ComplicationTextTemplate_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ComplicationTextTemplate_Builder::equal(Self, Self) -> Bool
+pub fn ComplicationTextTemplate_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ComplicationTextTemplate_Builder::hash(Self) -> Int32
+pub fn ComplicationTextTemplate_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn ComplicationTextTemplate_Builder::not_equal(Self, Self) -> Bool
+pub fn ComplicationTextTemplate_Builder::output(Self, &Logger) -> Unit
+pub fn ComplicationTextTemplate_Builder::static_class_name() -> Bytes?
+pub fn ComplicationTextTemplate_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn ComplicationTextTemplate_Builder::to_repr(Self) -> @debug.Repr
+pub fn ComplicationTextTemplate_Builder::to_string(Self) -> String
+pub impl Eq for ComplicationTextTemplate_Builder
+pub impl Hash for ComplicationTextTemplate_Builder
+pub impl Show for ComplicationTextTemplate_Builder
+pub impl @debug.Debug for ComplicationTextTemplate_Builder
+pub impl IsComplicationTextTemplate_Builder for ComplicationTextTemplate_Builder
+pub impl @JniRuntime.JavaObject for ComplicationTextTemplate_Builder
+
+pub struct TimeDependentText(@JniRuntime.JObject)
+pub fn TimeDependentText::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TimeDependentText::as_time_dependent_text(Self) -> Self
+pub fn TimeDependentText::equal(Self, Self) -> Bool
+pub fn TimeDependentText::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TimeDependentText::hash(Self) -> Int32
+pub fn TimeDependentText::hash_combine(Self, Hasher) -> Unit
+pub fn TimeDependentText::not_equal(Self, Self) -> Bool
+pub fn TimeDependentText::output(Self, &Logger) -> Unit
+pub fn TimeDependentText::static_class_name() -> Bytes?
+pub fn TimeDependentText::tap(Self, (Self) -> Unit) -> Self
+pub fn TimeDependentText::to_repr(Self) -> @debug.Repr
+pub fn TimeDependentText::to_string(Self) -> String
+pub impl Eq for TimeDependentText
+pub impl Hash for TimeDependentText
+pub impl Show for TimeDependentText
+pub impl @debug.Debug for TimeDependentText
+pub impl IsTimeDependentText for TimeDependentText
+pub impl @JniRuntime.JavaObject for TimeDependentText
+
+// Type aliases
+
+// Traits
+pub(open) trait IsComplicationData {
+  fn as_complication_data(Self) -> ComplicationData
+}
+
+pub(open) trait IsComplicationData_Builder {
+  fn as_complication_data_builder(Self) -> ComplicationData_Builder
+}
+
+pub(open) trait IsComplicationText {
+  fn as_complication_text(Self) -> ComplicationText
+}
+
+pub(open) trait IsComplicationTextTemplate_Builder {
+  fn as_complication_text_template_builder(Self) -> ComplicationTextTemplate_Builder
+}
+
+pub(open) trait IsTimeDependentText {
+  fn as_time_dependent_text(Self) -> TimeDependentText
+}

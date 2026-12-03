@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/CanvasComplicationFactory.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/ModifiersBuilders_SlideDirection.generated.mbt

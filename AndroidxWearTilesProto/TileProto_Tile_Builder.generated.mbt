@@ -1,0 +1,1 @@
+../generated/AndroidxWearTilesProto/TileProto_Tile_Builder.generated.mbt

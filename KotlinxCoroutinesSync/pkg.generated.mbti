@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/KotlinxCoroutinesSync"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Mutex(@JniRuntime.JObject)
+pub fn Mutex::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Mutex::as_mutex(Self) -> Self
+pub fn Mutex::equal(Self, Self) -> Bool
+pub fn Mutex::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Mutex::hash(Self) -> Int32
+pub fn Mutex::hash_combine(Self, Hasher) -> Unit
+pub fn Mutex::not_equal(Self, Self) -> Bool
+pub fn Mutex::output(Self, &Logger) -> Unit
+pub fn Mutex::static_class_name() -> Bytes?
+pub fn Mutex::tap(Self, (Self) -> Unit) -> Self
+pub fn Mutex::to_repr(Self) -> @debug.Repr
+pub fn Mutex::to_string(Self) -> String
+pub impl Eq for Mutex
+pub impl Hash for Mutex
+pub impl Show for Mutex
+pub impl @debug.Debug for Mutex
+pub impl @JniRuntime.JavaObject for Mutex
+pub impl IsMutex for Mutex
+
+// Type aliases
+
+// Traits
+pub(open) trait IsMutex {
+  fn as_mutex(Self) -> Mutex
+}

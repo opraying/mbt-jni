@@ -695,6 +695,32 @@ pub const Vibrator_VIBRATION_EFFECT_SUPPORT_UNKNOWN : Int32 = 0
 
 pub const Vibrator_VIBRATION_EFFECT_SUPPORT_YES : Int32 = 1
 
+pub fn current_pid() -> Int32
+
+pub fn current_tid() -> Int32
+
+pub fn current_uid() -> Int32
+
+pub fn device_manufacturer() -> String
+
+pub fn device_model() -> String
+
+pub fn elapsed_realtime_millis() -> Int64
+
+pub fn is_external_storage_mounted() -> Bool
+
+pub fn is_main_thread() -> Bool
+
+pub fn is_sdk_at_least(Int32) -> Bool
+
+pub fn main_handler() -> Handler raise @JniRuntime.JniError
+
+pub fn post_main_delayed(Int64, () -> Unit) -> @JniRuntime.Subscription
+
+pub fn sdk_int() -> Int32
+
+pub fn uptime_millis() -> Int64
+
 // Errors
 
 // Types and methods
@@ -1352,6 +1378,7 @@ pub fn CancellationSignal::hash_combine(Self, Hasher) -> Unit
 pub fn CancellationSignal::is_canceled(Self) -> Bool
 pub fn CancellationSignal::new() -> Self
 pub fn CancellationSignal::not_equal(Self, Self) -> Bool
+pub fn CancellationSignal::on_cancel(Self, () -> Unit) -> @JniRuntime.Subscription
 pub fn CancellationSignal::output(Self, &Logger) -> Unit
 pub fn[T : IsCancellationSignal_OnCancelListener] CancellationSignal::set_on_cancel_listener(Self, T) -> Unit
 pub fn CancellationSignal::static_class_name() -> Bytes?
@@ -2137,12 +2164,16 @@ pub fn[T : @JavaLang.IsObject] Handler::obtain_message_int_int_int_object(Self, 
 pub fn[T : @JavaLang.IsObject] Handler::obtain_message_int_object(Self, Int32, T?) -> Message
 pub fn Handler::output(Self, &Logger) -> Unit
 pub fn[T : @JavaLang.IsRunnable] Handler::post(Self, T) -> Bool
+pub fn Handler::post_at_front_fn(Self, () -> Unit) -> Bool raise @JniRuntime.JniError
 pub fn[T : @JavaLang.IsRunnable] Handler::post_at_front_of_queue(Self, T) -> Bool
 pub fn[T : @JavaLang.IsRunnable] Handler::post_at_time(Self, T, Int64) -> Bool
 pub fn[T0 : @JavaLang.IsRunnable, T1 : @JavaLang.IsObject] Handler::post_at_time_object_long(Self, T0, T1?, Int64) -> Bool
+pub fn Handler::post_cancellable(Self, delay_ms? : Int64, () -> Unit) -> @JniRuntime.Subscription
 pub fn[T : @JavaLang.IsRunnable] Handler::post_delayed(Self, T, Int64) -> Bool
+pub fn Handler::post_delayed_fn(Self, Int64, () -> Unit) -> Bool raise @JniRuntime.JniError
 pub fn[T0 : @JavaLang.IsRunnable, T1 : @JavaLang.IsObject] Handler::post_delayed_object_long(Self, T0, T1?, Int64) -> Bool raise @JniRuntime.JniError
 pub fn Handler::post_delayed_object_long_available() -> Bool
+pub fn Handler::post_fn(Self, () -> Unit) -> Bool raise @JniRuntime.JniError
 pub fn[T : @JavaLang.IsRunnable] Handler::remove_callbacks(Self, T) -> Unit
 pub fn[T : @JavaLang.IsObject] Handler::remove_callbacks_and_messages(Self, T?) -> Unit
 pub fn[T0 : @JavaLang.IsRunnable, T1 : @JavaLang.IsObject] Handler::remove_callbacks_object(Self, T0, T1?) -> Unit

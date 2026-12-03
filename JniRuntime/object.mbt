@@ -458,14 +458,11 @@ pub extend JObject with Hash::{hash_combine, hash}
 
 ///|
 #borrow(obj)
-extern "C" fn jni_object_to_string(obj : JObject) -> NullableObject = "jni_object_to_string"
+extern "C" fn jni_object_to_string(obj : JObject) -> String = "jni_object_to_string"
 
 ///|
 pub impl Show for JObject with fn output(self, logger) {
-  match adopt_object(jni_object_to_string(self)) {
-    Some(value) => logger.write_string(value.as_string())
-    None => logger.write_string("")
-  }
+  logger.write_string(jni_object_to_string(self))
 }
 
 ///|

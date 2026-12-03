@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutExpressionProto/FixedProto_FixedBool_Builder.generated.mbt

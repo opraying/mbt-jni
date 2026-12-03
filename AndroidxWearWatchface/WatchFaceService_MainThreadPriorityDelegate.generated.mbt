@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/WatchFaceService_MainThreadPriorityDelegate.generated.mbt

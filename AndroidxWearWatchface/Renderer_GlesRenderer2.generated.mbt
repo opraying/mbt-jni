@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/Renderer_GlesRenderer2.generated.mbt

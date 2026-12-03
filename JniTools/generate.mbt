@@ -1480,12 +1480,18 @@ fn emit_shells(
             }
             k = k + 1
           }
-          let src = emit_name_shell(index, file, config)
           let dir = "generated/" + pkg_name
+          let file_name = config.type_name(binary) + ".generated.mbt"
+          let existing = text_of(jni_read_file(dir + "/" + file_name))
+          if existing.contains("let m_") || existing.contains("/// Docs:") {
+            shell_skip.set(pkg_name, 1)
+            i = i + 1
+            continue
+          }
+          let src = emit_name_shell(index, file, config)
           mkdir_p("generated")
           mkdir_p(dir)
           mkdir_p(pkg_name)
-          let file_name = config.type_name(binary) + ".generated.mbt"
           write_text(dir + "/" + file_name, src)
           ignore(
             jni_symlink(

@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceStyle/UserStyleSetting_DoubleRangeUserStyleSetting_Companion.generated.mbt

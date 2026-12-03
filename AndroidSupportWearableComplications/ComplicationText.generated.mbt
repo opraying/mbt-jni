@@ -1,0 +1,1 @@
+../generated/AndroidSupportWearableComplications/ComplicationText.generated.mbt

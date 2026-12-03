@@ -1254,9 +1254,32 @@ int32_t jni_array_region_bytes_slice(void *array_obj, int32_t kind,
                                      int32_t start, uint8_t *buf,
                                      int32_t buf_offset, int32_t len,
                                      int32_t store) {
-  if (buf == NULL || buf_offset < 0 || len < 0) {
+  int32_t buf_len;
+  if (buf == NULL || start < 0 || buf_offset < 0 || len < 0) {
     return -1;
   }
+  buf_len = (int32_t)Moonbit_array_length(buf);
+  if (buf_offset > buf_len || len > buf_len - buf_offset) {
+    return -1;
+  }
+#ifdef __ANDROID__
+  {
+    JNIEnv *env = (JNIEnv *)jni_current_env();
+    jarray arr;
+    int32_t arr_len;
+    if (env == NULL || array_obj == NULL) {
+      return -1;
+    }
+    arr = (jarray)peer(array_obj);
+    if (arr == NULL) {
+      return -1;
+    }
+    arr_len = (int32_t)(*env)->GetArrayLength(env, arr);
+    if (start > arr_len || len > arr_len - start) {
+      return -1;
+    }
+  }
+#endif
   return jni_array_region(array_obj, kind, start, buf + buf_offset, len, store);
 }
 

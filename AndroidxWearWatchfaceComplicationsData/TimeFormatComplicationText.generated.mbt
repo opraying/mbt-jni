@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceComplicationsData/TimeFormatComplicationText.generated.mbt

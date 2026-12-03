@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/ModifiersProto_SlideOutTransition_Builder.generated.mbt

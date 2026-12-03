@@ -1,0 +1,1 @@
+../generated/AndroidxWearWidget/CurvingLayoutCallback.generated.mbt

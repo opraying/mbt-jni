@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceData/BoundingArcWireFormat.generated.mbt

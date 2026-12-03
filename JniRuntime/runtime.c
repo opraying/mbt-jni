@@ -128,7 +128,53 @@ static void gil_note(int64_t waited) {
 
 static void gil_install_preempt(void) {}
 
+static pthread_once_t g_rt_guard_once = PTHREAD_ONCE_INIT;
+static int32_t g_rt_guard_abort = 0;
+
+static void jni_rt_guard_init(void) {
+  const char *v = getenv("JNI_ABORT_ON_RT_GIL");
+  g_rt_guard_abort =
+      (v != NULL && v[0] != '\0' && !(v[0] == '0' && v[1] == '\0')) ? 1 : 0;
+}
+
+static inline int jni_rt_guard_should_abort(void) {
+  pthread_once(&g_rt_guard_once, jni_rt_guard_init);
+  return g_rt_guard_abort != 0;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t jni_is_realtime_thread(void) {
+  int policy = 0;
+  struct sched_param param;
+  if (pthread_getschedparam(pthread_self(), &policy, &param) == 0) {
+    if (policy == SCHED_FIFO || policy == SCHED_RR) {
+      return 1;
+    }
+    return 0;
+  }
+  policy = sched_getscheduler(0);
+  if (policy == SCHED_FIFO || policy == SCHED_RR) {
+    return 1;
+  }
+  return 0;
+}
+
+static inline void jni_rt_guard_check(void) {
+  if (__builtin_expect(jni_rt_guard_should_abort(), 0) &&
+      jni_is_realtime_thread()) {
+    fprintf(stderr,
+            "jni: fatal: attempted to acquire MoonBit GIL on a real-time "
+            "(SCHED_FIFO/SCHED_RR) thread (JNI_ABORT_ON_RT_GIL is set)\n");
+    __android_log_print(
+        ANDROID_LOG_FATAL, "mbt-jni",
+        "attempted to acquire MoonBit GIL on a real-time "
+        "(SCHED_FIFO/SCHED_RR) thread (JNI_ABORT_ON_RT_GIL is set)");
+    abort();
+  }
+}
+
 static void gil_lock(void) {
+  jni_rt_guard_check();
   if (__builtin_expect(g_gil_wait_arm != 0, 0)) {
     int64_t t0 = gil_now();
     atomic_fetch_add_explicit(&g_gil_waiters, 1, memory_order_relaxed);
@@ -197,6 +243,7 @@ void jni_gil_enter(void) {
   if (jni_tls.gil_held) {
     return;
   }
+  jni_rt_guard_check();
   if (gil_needed()) {
     gil_lock();
   }
@@ -248,6 +295,7 @@ int32_t jni_gil_hold(void) {
   if (jni_tls.gil_held) {
     return 0;
   }
+  jni_rt_guard_check();
   if (!gil_needed()) {
     return 0;
   }
@@ -256,10 +304,11 @@ int32_t jni_gil_hold(void) {
 }
 
 void jni_gil_unhold(int32_t acquired) {
+  (void)acquired;
   if (jni_tls.moonbit_depth > 0) {
     jni_tls.moonbit_depth -= 1;
   }
-  if ((acquired || jni_tls.moonbit_depth == 0) && jni_tls.gil_held) {
+  if (jni_tls.moonbit_depth == 0 && jni_tls.gil_held) {
     gil_unlock();
   }
 }
@@ -493,15 +542,17 @@ int32_t jni_live_globals(void) {
 static void jni_object_finalize(void *p) {
   jni_object_t *o = (jni_object_t *)p;
   JNIEnv *env;
-  if (o->obj == NULL) {
+  jobject ref = o->obj;
+  if (ref == NULL) {
     return;
   }
+  o->obj = NULL;
   live_sub();
   env = ensure_env(jni_this());
   if (env != NULL) {
-    (*env)->DeleteGlobalRef(env, o->obj);
+    JNI_GIL_LEAF_SCOPE;
+    (*env)->DeleteGlobalRef(env, ref);
   }
-  o->obj = NULL;
 }
 
 /* `local` is consumed (DeleteLocalRef) on every path that returns. */
@@ -1050,6 +1101,7 @@ void *jni_new_string_utf(void *env_ptr, moonbit_bytes_t bytes) {
   int32_t blen;
   int32_t i = 0;
   jsize u16_len = 0;
+  jchar stack_buf[256];
   jchar *u16_buf;
   jni_thread_t *t = jni_this();
   (void)env_ptr;
@@ -1060,9 +1112,13 @@ void *jni_new_string_utf(void *env_ptr, moonbit_bytes_t bytes) {
     return NULL;
   }
   blen = (int32_t)Moonbit_array_length(bytes);
-  u16_buf = (jchar *)malloc((size_t)(blen > 0 ? blen : 1) * sizeof(jchar));
-  if (u16_buf == NULL) {
-    return NULL;
+  if (blen <= (int32_t)(sizeof(stack_buf) / sizeof(stack_buf[0]))) {
+    u16_buf = stack_buf;
+  } else {
+    u16_buf = (jchar *)malloc((size_t)blen * sizeof(jchar));
+    if (u16_buf == NULL) {
+      return NULL;
+    }
   }
   while (i < blen) {
     uint8_t c0 = bytes[i];
@@ -1100,7 +1156,9 @@ void *jni_new_string_utf(void *env_ptr, moonbit_bytes_t bytes) {
   {
     JNI_GIL_LEAF_SCOPE;
     s = (*env)->NewString(env, u16_buf, u16_len);
-    free(u16_buf);
+    if (u16_buf != stack_buf) {
+      free(u16_buf);
+    }
     if (stash(t, env) || s == NULL) {
       if (s != NULL) {
         (*env)->DeleteLocalRef(env, s);
@@ -1629,19 +1687,39 @@ uint64_t jni_invoke_static_obj_bits(void *cls, void *method, int32_t n,
 /* The UTF-16 contents of local jstring `bits` (non-zero), which is deleted. */
 MOONBIT_FFI_EXPORT
 moonbit_string_t jni_local_take_string(uint64_t bits) {
-  JNIEnv *env = ensure_env(jni_this());
+  jni_thread_t *t = jni_this();
+  JNIEnv *env = ensure_env(t);
   jstring text = (jstring)(uintptr_t)bits;
-  jsize n;
+  jsize n = 0;
+  int failed = 0;
   moonbit_string_t out;
   if (env == NULL) {
     return moonbit_make_string(0, 0);
   }
-  n = (*env)->GetStringLength(env, text);
-  out = moonbit_make_string(n, 0);
-  if (n > 0) {
-    (*env)->GetStringRegion(env, text, 0, n, out);
+  {
+    JNI_GIL_LEAF_SCOPE;
+    n = (*env)->GetStringLength(env, text);
+    if (stash(t, env) || n <= 0) {
+      (*env)->DeleteLocalRef(env, text);
+      failed = 1;
+    }
   }
-  (*env)->DeleteLocalRef(env, text);
+  if (failed) {
+    return moonbit_make_string(0, 0);
+  }
+  out = moonbit_make_string_raw(n);
+  {
+    JNI_GIL_LEAF_SCOPE;
+    (*env)->GetStringRegion(env, text, 0, n, out);
+    (*env)->DeleteLocalRef(env, text);
+    if (stash(t, env)) {
+      failed = 1;
+    }
+  }
+  if (failed) {
+    moonbit_decref(out);
+    return moonbit_make_string(0, 0);
+  }
   return out;
 }
 
@@ -2957,6 +3035,8 @@ static void jni_host_only(const char *fn) {
 }
 
 int32_t jni_device_test_enabled(void) { return 0; }
+
+int32_t jni_is_realtime_thread(void) { return 0; }
 
 /* No device on the host: every require_api passes. */
 int32_t jni_device_api(void) { return 10000; }

@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutExpression/PlatformDataValues.generated.mbt

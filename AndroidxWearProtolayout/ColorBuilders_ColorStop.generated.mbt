@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/ColorBuilders_ColorStop.generated.mbt

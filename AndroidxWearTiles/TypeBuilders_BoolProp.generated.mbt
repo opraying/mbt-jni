@@ -1,0 +1,1 @@
+../generated/AndroidxWearTiles/TypeBuilders_BoolProp.generated.mbt

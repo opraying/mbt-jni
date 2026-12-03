@@ -99,6 +99,10 @@ class = []
 "android/widget/RelativeLayout$LayoutParams <init> (Landroid/view/ViewGroup$LayoutParams;)V" = "new_view_group_params"
 "android/view/LayoutInflater inflate (ILandroid/view/ViewGroup;)Landroid/view/View;" = "inflate"
 "android/content/ContentValues put (Ljava/lang/String;Ljava/lang/String;)V" = "put"
+"androidx/wear/tiles/ResourcesCallback$Stub asBinder ()Landroid/os/IBinder;" = "as_ibinder"
+"androidx/wear/tiles/TileCallback$Stub asBinder ()Landroid/os/IBinder;" = "as_ibinder"
+"androidx/wear/tiles/TileProvider$Stub asBinder ()Landroid/os/IBinder;" = "as_ibinder"
+"androidx/wear/tiles/TileUpdateRequesterService$Stub asBinder ()Landroid/os/IBinder;" = "as_ibinder"
 
 # Generated Java subclasses (JniTools/subclass.mbt, TRANSLATOR.md). Key: the
 # class or interface; value: extra methods to override besides the abstract
@@ -112,6 +116,10 @@ class = []
 "android/view/ViewGroup" = ["onMeasure", "onDraw", "dispatchDraw", "onSizeChanged", "onAttachedToWindow", "onDetachedFromWindow", "onInterceptTouchEvent", "onTouchEvent"]
 "android/view/View$AccessibilityDelegate" = ["onInitializeAccessibilityNodeInfo", "onInitializeAccessibilityEvent", "performAccessibilityAction", "sendAccessibilityEvent"]
 "android/view/View$OnClickListener" = []
+"android/view/WindowInsetsAnimation$Callback" = ["onPrepare", "onStart", "onEnd"]
+"android/app/Service" = ["onCreate", "onStartCommand", "onDestroy", "onTaskRemoved", "onTrimMemory"]
+"android/content/BroadcastReceiver" = []
+"android/hardware/biometrics/BiometricPrompt$AuthenticationCallback" = ["onAuthenticationError", "onAuthenticationSucceeded", "onAuthenticationFailed"]
 "android/webkit/WebViewClient" = ["shouldOverrideUrlLoading", "onPageStarted", "onPageFinished", "onReceivedError", "shouldInterceptRequest"]
 "androidx/recyclerview/widget/RecyclerView$Adapter" = ["getItemViewType", "getItemId", "onViewRecycled", "onAttachedToRecyclerView", "onDetachedFromRecyclerView"]
 "androidx/recyclerview/widget/RecyclerView$ViewHolder" = []
@@ -122,6 +130,9 @@ class = []
 "androidx/biometric/BiometricPrompt$AuthenticationCallback" = ["onAuthenticationError", "onAuthenticationSucceeded", "onAuthenticationFailed"]
 "com/google/android/material/tabs/TabLayout$OnTabSelectedListener" = []
 "com/google/android/material/navigation/NavigationBarView$OnItemSelectedListener" = []
+"androidx/wear/tiles/TileService" = []
+"androidx/wear/watchface/WatchFaceService" = []
+"androidx/wear/watchface/complications/datasource/ComplicationDataSourceService" = []
 "android/bluetooth/BluetoothGattCallback" = ["onConnectionStateChange", "onServicesDiscovered", "onCharacteristicRead", "onCharacteristicWrite", "onCharacteristicChanged", "onDescriptorWrite", "onMtuChanged"]
 "android/bluetooth/le/ScanCallback" = ["onScanResult", "onBatchScanResults", "onScanFailed"]
 "android/hardware/camera2/CameraDevice$StateCallback" = ["onClosed"]

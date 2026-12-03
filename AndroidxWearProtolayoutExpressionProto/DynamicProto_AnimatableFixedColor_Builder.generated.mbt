@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutExpressionProto/DynamicProto_AnimatableFixedColor_Builder.generated.mbt

@@ -358,3 +358,92 @@ test "stub_class emits unboxed MbtHandler fast calls without Object[] or primiti
   let parsed = ClassFile::parse(bytes)
   assert_true(parsed is Ok(_))
 }
+
+///|
+test "subclass on class with since > min_sdk uses ir.since floor and guards from_impl" {
+  let cfg : TransConfig = {
+    ..TransConfig::parse(
+      "[subclass]\n\"android/view/WindowInsetsAnimation$Callback\" = [\"onEnd\", \"onFuture\"]\n",
+    ),
+    min_sdk: 26,
+  }
+  let ir : ClassIr = {
+    binary: "android/view/WindowInsetsAnimation$Callback",
+    access: 0x0401,
+    super_name: "java/lang/Object",
+    interfaces: [],
+    signature: "",
+    moon_name: "WindowInsetsAnimation_Callback",
+    methods: [
+      {
+        owner: "android/view/WindowInsetsAnimation$Callback",
+        declared: "android/view/WindowInsetsAnimation$Callback",
+        name: "<init>",
+        descriptor: "(I)V",
+        access: 0x0001,
+        is_ctor: true,
+        is_static: false,
+        checked_throws: [],
+        signature: "",
+        param_null: [],
+        ret_null: Unknown,
+        since: 30,
+        removed: 0,
+        moon_name: "new",
+        pinned: false,
+        param_names: ["dispatchMode"],
+      },
+      {
+        owner: "android/view/WindowInsetsAnimation$Callback",
+        declared: "android/view/WindowInsetsAnimation$Callback",
+        name: "onEnd",
+        descriptor: "()V",
+        access: 0x0001,
+        is_ctor: false,
+        is_static: false,
+        checked_throws: [],
+        signature: "",
+        param_null: [],
+        ret_null: Unknown,
+        since: 30,
+        removed: 0,
+        moon_name: "on_end",
+        pinned: false,
+        param_names: [],
+      },
+      {
+        owner: "android/view/WindowInsetsAnimation$Callback",
+        declared: "android/view/WindowInsetsAnimation$Callback",
+        name: "onFuture",
+        descriptor: "()V",
+        access: 0x0001,
+        is_ctor: false,
+        is_static: false,
+        checked_throws: [],
+        signature: "",
+        param_null: [],
+        ret_null: Unknown,
+        since: 34,
+        removed: 0,
+        moon_name: "on_future",
+        pinned: false,
+        param_names: [],
+      },
+    ],
+    fields: [],
+    since: 30,
+    removed: 0,
+    ancestors: [],
+  }
+  let spec = subclass_spec(ir, cfg).unwrap()
+  assert_eq(spec.ctors, ["(I)V"])
+  assert_eq(spec.methods.map(m => m.name), ["onEnd"])
+  let src = emit_subclass(ir, cfg)
+  assert_true(src.contains("@JniRuntime.require_api(30)"))
+  assert_true(
+    src.contains(
+      "pub fn WindowInsetsAnimation_Callback::from_impl_available() -> Bool",
+    ),
+  )
+  assert_true(!src.contains("on_future"))
+}

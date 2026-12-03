@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/ComplicationSlot_RingBuffer.generated.mbt

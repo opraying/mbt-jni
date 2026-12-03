@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/ActionProto_AndroidActivityOrBuilder.generated.mbt

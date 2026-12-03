@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/ComplicationSlot_InvalidateListener.generated.mbt

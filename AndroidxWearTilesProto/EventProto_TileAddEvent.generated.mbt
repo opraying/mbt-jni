@@ -1,0 +1,1 @@
+../generated/AndroidxWearTilesProto/EventProto_TileAddEvent.generated.mbt

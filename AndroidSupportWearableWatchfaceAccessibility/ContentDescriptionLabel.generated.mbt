@@ -1,0 +1,1 @@
+../generated/AndroidSupportWearableWatchfaceAccessibility/ContentDescriptionLabel.generated.mbt

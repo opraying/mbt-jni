@@ -12,6 +12,8 @@
 
 #ifdef __ANDROID__
 
+#include <pthread.h>
+
 #include "runtime.h"
 
 extern uint64_t jni_object_peer(void *external);
@@ -307,87 +309,170 @@ typedef struct {
 static jni_cast_slot *g_cast_slots;
 static int g_cast_n;
 static int g_cast_cap;
+static pthread_mutex_t g_cast_lock = PTHREAD_MUTEX_INITIALIZER;
 
 static jclass jni_cached_class(JNIEnv *env, const char *name) {
   int i;
   jclass local;
   jclass global;
+  jclass existing = NULL;
+  pthread_mutex_lock(&g_cast_lock);
   for (i = 0; i < g_cast_n; i++) {
     if (strcmp(g_cast_slots[i].name, name) == 0) {
-      return g_cast_slots[i].cls;
+      existing = g_cast_slots[i].cls;
+      pthread_mutex_unlock(&g_cast_lock);
+      return existing;
     }
   }
-  local = jni_find_class_any(env, name);
-  if (local == NULL) {
-    return NULL;
+  pthread_mutex_unlock(&g_cast_lock);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    local = jni_find_class_any(env, name);
+    if (local == NULL) {
+      return NULL;
+    }
+    global = (jclass)(*env)->NewGlobalRef(env, local);
+    (*env)->DeleteLocalRef(env, local);
+    if (global == NULL) {
+      return NULL;
+    }
   }
-  global = (*env)->NewGlobalRef(env, local);
-  (*env)->DeleteLocalRef(env, local);
-  if (global == NULL) {
-    return NULL;
+  pthread_mutex_lock(&g_cast_lock);
+  for (i = 0; i < g_cast_n; i++) {
+    if (strcmp(g_cast_slots[i].name, name) == 0) {
+      existing = g_cast_slots[i].cls;
+      break;
+    }
+  }
+  if (existing != NULL) {
+    pthread_mutex_unlock(&g_cast_lock);
+    {
+      JNI_GIL_LEAF_SCOPE;
+      (*env)->DeleteGlobalRef(env, global);
+    }
+    return existing;
   }
   if (g_cast_n == g_cast_cap) {
     int cap = g_cast_cap == 0 ? 32 : g_cast_cap * 2;
     jni_cast_slot *next = realloc(g_cast_slots, (size_t)cap * sizeof(jni_cast_slot));
     if (next == NULL) {
+      pthread_mutex_unlock(&g_cast_lock);
       return global;
     }
     g_cast_slots = next;
     g_cast_cap = cap;
   }
-  g_cast_slots[g_cast_n].name = strdup(name);
-  g_cast_slots[g_cast_n].cls = global;
-  g_cast_n += 1;
+  {
+    char *dup = strdup(name);
+    if (dup == NULL) {
+      pthread_mutex_unlock(&g_cast_lock);
+      return global;
+    }
+    g_cast_slots[g_cast_n].name = dup;
+    g_cast_slots[g_cast_n].cls = global;
+    g_cast_n += 1;
+  }
+  pthread_mutex_unlock(&g_cast_lock);
   return global;
 }
 
 int32_t jni_is_instance(void *obj, moonbit_bytes_t slash) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
+  jobject target;
   jclass cls;
   int ok;
   if (env == NULL || obj == NULL || slash == NULL) {
+    return 0;
+  }
+  target = peer(obj);
+  if (target == NULL) {
     return 0;
   }
   cls = jni_cached_class(env, (const char *)slash);
   if (cls == NULL) {
     return 0;
   }
-  ok = (*env)->IsInstanceOf(env, peer(obj), cls);
+  {
+    JNI_GIL_LEAF_SCOPE;
+    ok = (*env)->IsInstanceOf(env, target, cls);
+  }
   return ok ? 1 : 0;
 }
 
-void *jni_object_to_string(void *obj) {
+moonbit_string_t jni_object_to_string(void *obj) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
   static jclass object_cls;
   static jmethodID mid;
-  jobject text;
+  jobject target;
+  jstring text = NULL;
+  jsize n = 0;
+  int failed = 0;
+  moonbit_string_t out;
   if (env == NULL || obj == NULL) {
-    return NULL;
+    return moonbit_make_string(0, 0);
+  }
+  target = peer(obj);
+  if (target == NULL) {
+    return moonbit_make_string(0, 0);
   }
   if (mid == NULL) {
+    JNI_GIL_LEAF_SCOPE;
     jclass local = (*env)->FindClass(env, "java/lang/Object");
-    if (local == NULL) {
-      return NULL;
+    if (local != NULL) {
+      object_cls = (jclass)(*env)->NewGlobalRef(env, local);
+      (*env)->DeleteLocalRef(env, local);
+      if (object_cls != NULL) {
+        mid = (*env)->GetMethodID(env, object_cls, "toString",
+                                  "()Ljava/lang/String;");
+      }
+    } else if ((*env)->ExceptionCheck(env)) {
+      jni_capture_exception(env);
     }
-    object_cls = (jclass)(*env)->NewGlobalRef(env, local);
-    (*env)->DeleteLocalRef(env, local);
-    mid = (*env)->GetMethodID(env, object_cls, "toString", "()Ljava/lang/String;");
+  }
+  if (mid == NULL) {
+    return moonbit_make_string(0, 0);
   }
   {
     JNI_GIL_RELEASE_SCOPE;
-    text = (*env)->CallObjectMethod(env, peer(obj), mid);
+    text = (jstring)(*env)->CallObjectMethod(env, target, mid);
     if ((*env)->ExceptionCheck(env)) {
       jni_capture_exception(env);
       if (text != NULL) {
         (*env)->DeleteLocalRef(env, text);
+        text = NULL;
       }
-      return NULL;
+      failed = 1;
+    } else if (text != NULL) {
+      n = (*env)->GetStringLength(env, text);
+      if ((*env)->ExceptionCheck(env)) {
+        jni_capture_exception(env);
+        (*env)->DeleteLocalRef(env, text);
+        text = NULL;
+        failed = 1;
+      } else if (n <= 0) {
+        (*env)->DeleteLocalRef(env, text);
+        text = NULL;
+      }
     }
   }
-  if (text == NULL) {
-    return NULL;
+  if (failed || text == NULL) {
+    return moonbit_make_string(0, 0);
   }
-  return jni_promote(env, text);
+  out = moonbit_make_string_raw(n);
+  {
+    JNI_GIL_LEAF_SCOPE;
+    (*env)->GetStringRegion(env, text, 0, n, out);
+    (*env)->DeleteLocalRef(env, text);
+    if ((*env)->ExceptionCheck(env)) {
+      jni_capture_exception(env);
+      failed = 1;
+    }
+  }
+  if (failed) {
+    moonbit_decref(out);
+    return moonbit_make_string(0, 0);
+  }
+  return out;
 }
 
 int32_t jni_identity_hash(void *obj) {
@@ -481,9 +566,9 @@ int32_t jni_identity_hash(void *obj) {
   (void)obj;
   return 0;
 }
-void *jni_object_to_string(void *obj) {
+moonbit_string_t jni_object_to_string(void *obj) {
   (void)obj;
-  return NULL;
+  return moonbit_make_string(0, 0);
 }
 
 #endif

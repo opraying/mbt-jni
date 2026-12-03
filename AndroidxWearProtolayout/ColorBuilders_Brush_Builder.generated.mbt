@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/ColorBuilders_Brush_Builder.generated.mbt

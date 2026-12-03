@@ -1,0 +1,1 @@
+../generated/AndroidSupportWearableComplications/TimeDependentText.generated.mbt

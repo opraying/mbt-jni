@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceData/IdAndComplicationDataWireFormat.generated.mbt

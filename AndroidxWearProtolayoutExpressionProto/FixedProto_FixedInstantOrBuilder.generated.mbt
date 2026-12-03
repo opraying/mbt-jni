@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutExpressionProto/FixedProto_FixedInstantOrBuilder.generated.mbt

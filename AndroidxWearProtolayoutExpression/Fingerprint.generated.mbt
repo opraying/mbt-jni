@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutExpression/Fingerprint.generated.mbt

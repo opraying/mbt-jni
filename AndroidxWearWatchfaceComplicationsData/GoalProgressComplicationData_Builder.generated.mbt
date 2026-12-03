@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceComplicationsData/GoalProgressComplicationData_Builder.generated.mbt

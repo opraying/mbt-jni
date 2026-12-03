@@ -31,6 +31,32 @@ pub const StreamTokenizer_TT_NUMBER : Int32 = -2
 
 pub const StreamTokenizer_TT_WORD : Int32 = -3
 
+pub fn[T : IsCloseable] close_quietly(T) -> Unit
+
+pub fn[S : IsInputStream, D : IsOutputStream] copy_stream(S, D, buffer_size? : Int32) -> Int64 raise @JniRuntime.JniError
+
+pub fn[T : IsFlushable] flush_quietly(T) -> Unit
+
+pub fn read_file_bytes(String) -> Bytes raise @JniRuntime.JniError
+
+pub fn read_file_text(String) -> String raise @JniRuntime.JniError
+
+pub fn[T : IsBufferedReader] read_lines(T) -> Array[String] raise @JniRuntime.JniError
+
+pub fn[T : IsInputStream] read_stream_bytes(T, chunk_size? : Int32) -> Bytes raise @JniRuntime.JniError
+
+pub fn[T : IsCloseable, R] with_closeable(T, (T) -> R raise?) -> R raise?
+
+pub fn[R] with_file_input(String, (FileInputStream) -> R raise?) -> R raise
+
+pub fn[R] with_file_output(String, append? : Bool, (FileOutputStream) -> R raise?) -> R raise
+
+pub fn write_file_bytes(String, BytesView, append? : Bool) -> Unit raise @JniRuntime.JniError
+
+pub fn write_file_text(String, String, append? : Bool) -> Unit raise @JniRuntime.JniError
+
+pub fn[T : IsOutputStream] write_stream_bytes(T, BytesView) -> Unit raise @JniRuntime.JniError
+
 // Errors
 
 // Types and methods
@@ -862,12 +888,14 @@ pub fn File::can_write(Self) -> Bool
 pub fn File::canonical_file(Self) -> Self raise @JniRuntime.JniError
 pub fn File::canonical_path(Self) -> String raise @JniRuntime.JniError
 pub fn[T : @JniRuntime.JavaObject] File::cast(T) -> Self?
+pub fn File::child(Self, String) -> Self raise @JniRuntime.JniError
 pub fn[T : IsFile] File::compare_to(Self, T) -> Int32
 pub fn File::create_new_file(Self) -> Bool raise @JniRuntime.JniError
 pub fn File::create_temp_file(String, String?) -> Self raise @JniRuntime.JniError
 pub fn[T : IsFile] File::create_temp_file_file(String, String?, T?) -> Self raise @JniRuntime.JniError
 pub fn File::delete(Self) -> Bool
 pub fn File::delete_on_exit(Self) -> Unit
+pub fn File::ensure_dir(Self) -> Bool raise @JniRuntime.JniError
 pub fn File::equal(Self, Self) -> Bool
 pub fn[T : @JavaLang.IsObject] File::equals(Self, T?) -> Bool
 pub fn File::exists(Self) -> Bool

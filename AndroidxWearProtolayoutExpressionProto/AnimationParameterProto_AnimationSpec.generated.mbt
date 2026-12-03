@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutExpressionProto/AnimationParameterProto_AnimationSpec.generated.mbt

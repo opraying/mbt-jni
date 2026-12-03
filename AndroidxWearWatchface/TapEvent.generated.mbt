@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/TapEvent.generated.mbt

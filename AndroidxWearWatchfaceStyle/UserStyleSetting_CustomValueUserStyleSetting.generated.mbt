@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceStyle/UserStyleSetting_CustomValueUserStyleSetting.generated.mbt

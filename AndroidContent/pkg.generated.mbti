@@ -1241,9 +1241,17 @@ pub const UriRelativeFilter_QUERY : Int32 = 1
 
 pub fn[C : IsContext] clipboard_text(C) -> String? raise @JniRuntime.JniError
 
+pub fn[C : IsContext, U : @AndroidNet.IsUri] detach_uri_fd(C, U, mode? : String) -> Int32 raise @JniRuntime.JniError
+
 pub fn[C : IsContext] has_clipboard_text(C) -> Bool raise @JniRuntime.JniError
 
+pub fn[C : IsContext] has_vibrator(C) -> Bool
+
 pub fn[C : IsContext] is_dark_mode(C) -> Bool raise @JniRuntime.JniError
+
+pub fn[C : IsContext] is_screen_round(C) -> Bool
+
+pub fn[C : IsContext] is_watch_device(C) -> Bool
 
 pub fn[C : IsContext] prefs_get_bool(C, String, default? : Bool, name? : String) -> Bool raise @JniRuntime.JniError
 
@@ -1263,7 +1271,17 @@ pub fn[C : IsContext] prefs_set_long(C, String, Int64, name? : String) -> Unit r
 
 pub fn[C : IsContext] prefs_set_string(C, String, String, name? : String) -> Unit raise @JniRuntime.JniError
 
+pub fn[C : IsContext, U : @AndroidNet.IsUri] read_uri_bytes(C, U) -> Bytes raise @JniRuntime.JniError
+
 pub fn[C : IsContext] set_clipboard_text(C, String, label? : String) -> Unit raise @JniRuntime.JniError
+
+pub fn[C : IsContext] share_text(C, String, subject? : String, chooser_title? : String) -> Bool
+
+pub fn[C : IsContext] vibrate_one_shot(C, Int64, amplitude? : Int32) -> Bool
+
+pub fn[C : IsContext] vibrate_predefined(C, Int32) -> Bool
+
+pub fn[C : IsContext, U : @AndroidNet.IsUri] write_uri_bytes(C, U, Bytes) -> Unit raise @JniRuntime.JniError
 
 // Errors
 
@@ -1680,12 +1698,14 @@ pub fn[T : @JniRuntime.JavaObject] BroadcastReceiver::cast(T) -> Self?
 pub fn BroadcastReceiver::clear_abort_broadcast(Self) -> Unit
 pub fn BroadcastReceiver::debug_unregister(Self) -> Bool
 pub fn BroadcastReceiver::equal(Self, Self) -> Bool
+pub fn BroadcastReceiver::from_impl(&BroadcastReceiverImpl) -> Self raise @JniRuntime.JniError
 pub fn BroadcastReceiver::from_jobject(@JniRuntime.JObject) -> Self
 pub fn BroadcastReceiver::get_abort_broadcast(Self) -> Bool
 pub fn BroadcastReceiver::get_result_extras(Self, Bool) -> @AndroidOs.Bundle?
 pub fn BroadcastReceiver::go_async(Self) -> BroadcastReceiver_PendingResult?
 pub fn BroadcastReceiver::hash(Self) -> Int32
 pub fn BroadcastReceiver::hash_combine(Self, Hasher) -> Unit
+pub fn BroadcastReceiver::impl_class_name() -> String
 pub fn BroadcastReceiver::is_initial_sticky_broadcast(Self) -> Bool
 pub fn BroadcastReceiver::is_ordered_broadcast(Self) -> Bool
 pub fn BroadcastReceiver::new() -> Self
@@ -1693,6 +1713,8 @@ pub fn BroadcastReceiver::not_equal(Self, Self) -> Bool
 pub fn[T0 : IsContext, T1 : IsIntent] BroadcastReceiver::on_receive(Self, T0, T1) -> Unit
 pub fn BroadcastReceiver::output(Self, &Logger) -> Unit
 pub fn[T0 : IsContext, T1 : IsIntent] BroadcastReceiver::peek_service(Self, T0, T1) -> @AndroidOs.IBinder?
+pub fn BroadcastReceiver::register_impl_factory((Self) -> &BroadcastReceiverImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn BroadcastReceiver::replace_impl_factory((Self) -> &BroadcastReceiverImpl raise) -> Unit raise @JniRuntime.JniError
 pub fn BroadcastReceiver::result_code(Self) -> Int32
 pub fn BroadcastReceiver::result_data(Self) -> String?
 pub fn BroadcastReceiver::sent_from_package(Self) -> String? raise @JniRuntime.JniError
@@ -5287,6 +5309,10 @@ pub impl @JniRuntime.JavaObject for UriRelativeFilterGroup
 // Type aliases
 
 // Traits
+pub(open) trait BroadcastReceiverImpl {
+  fn on_receive(Self, BroadcastReceiver, Context?, Intent?) -> Unit raise
+}
+
 pub(open) trait IsAbstractThreadedSyncAdapter {
   fn as_abstract_threaded_sync_adapter(Self) -> AbstractThreadedSyncAdapter
 }

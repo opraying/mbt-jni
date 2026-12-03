@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/CanvasComplication_InvalidateCallback.generated.mbt

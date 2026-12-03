@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceComplicationsData/DataKt.generated.mbt

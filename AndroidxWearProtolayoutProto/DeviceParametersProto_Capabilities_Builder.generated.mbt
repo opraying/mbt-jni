@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/DeviceParametersProto_Capabilities_Builder.generated.mbt

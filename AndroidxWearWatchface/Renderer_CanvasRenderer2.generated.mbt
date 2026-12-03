@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/Renderer_CanvasRenderer2.generated.mbt

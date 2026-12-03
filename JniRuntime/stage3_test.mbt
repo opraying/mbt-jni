@@ -1,5 +1,6 @@
 ///|
 test "with_gil_released preserves value and propagates errors on host" {
+  assert_false(@JniRuntime.is_realtime_thread())
   let v = @JniRuntime.with_gil_released(fn() { 42 })
   assert_eq(v, 42)
   let raised = try {

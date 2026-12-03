@@ -1,0 +1,1 @@
+../generated/AndroidxWearTiles/ColorBuilders_ColorProp.generated.mbt

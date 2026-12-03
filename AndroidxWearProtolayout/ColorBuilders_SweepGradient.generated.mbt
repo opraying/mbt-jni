@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/ColorBuilders_SweepGradient.generated.mbt

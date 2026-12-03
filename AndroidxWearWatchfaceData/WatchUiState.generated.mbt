@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceData/WatchUiState.generated.mbt

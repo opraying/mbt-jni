@@ -1,0 +1,1 @@
+../generated/AndroidSupportWearableWatchface/IWatchFaceService.generated.mbt

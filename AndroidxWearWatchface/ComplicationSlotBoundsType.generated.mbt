@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/ComplicationSlotBoundsType.generated.mbt

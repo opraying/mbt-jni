@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/LayoutElementBuilders_ContentScaleModeProp_Builder.generated.mbt

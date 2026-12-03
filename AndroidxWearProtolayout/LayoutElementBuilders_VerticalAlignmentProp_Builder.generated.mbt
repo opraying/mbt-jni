@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/LayoutElementBuilders_VerticalAlignmentProp_Builder.generated.mbt

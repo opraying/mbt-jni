@@ -1,0 +1,1 @@
+../generated/AndroidxWearTiles/ProtoParcelable.generated.mbt

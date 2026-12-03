@@ -107,9 +107,7 @@ impl @io.BinaryReaderImpl for BinaryInputStream with fn raw_read_impl(
     return 0
   }
   let read_len = if n > max_len { max_len } else { n }
-  let bytes = jbuf.clamped_view(start=0, end=read_len)
-  buf.blit_from_bytes(offset, bytes, 0, read_len)
-  read_len
+  jbuf.read_into_bytes(0, buf, dst_offset=offset, len=read_len)
 }
 
 ///|
@@ -131,12 +129,15 @@ pub extend BinaryInputStream with @io.BinaryReader::{
 ///|
 /// Async `@io.BinaryWriter` adapter over a Java `java.io.OutputStream`.
 ///
-/// Each `raw_write_impl` call copies the `BytesView` slice into a `JByteArray`
-/// via `JByteArray::of_bytes` and executes `OutputStream.write(byte[], int, int)`
-/// on a JVM-attached worker thread via `@JniRuntime.run_blocking`.
+/// Each `raw_write_impl` call copies the `BytesView` slice into a reusable
+/// staging `JByteArray` via `JByteArray::write_from_view` and executes
+/// `OutputStream.write(byte[], int, int)` on a JVM-attached worker thread via
+/// `@JniRuntime.run_blocking`.
 pub struct BinaryOutputStream {
   priv stream : OutputStream
   priv ctrl : @io.BinaryWriterController
+  priv mut write_buf : @JniRuntime.JByteArray?
+  priv mut write_buf_cap : Int32
 }
 
 ///|
@@ -145,7 +146,12 @@ pub struct BinaryOutputStream {
 pub fn[T : IsOutputStream] BinaryOutputStream::new(
   stream : T,
 ) -> BinaryOutputStream {
-  { stream: stream.as_output_stream(), ctrl: @io.BinaryWriterController(), }
+  {
+    stream: stream.as_output_stream(),
+    ctrl: @io.BinaryWriterController(),
+    write_buf: None,
+    write_buf_cap: 0,
+  }
 }
 
 ///|
@@ -192,10 +198,42 @@ impl @io.BinaryWriterImpl for BinaryOutputStream with fn raw_write_impl(
   if len <= 0 {
     return 0
   }
-  let jbuf = @JniRuntime.JByteArray::of_bytes(buf[offset:offset + len])
+  // Take ownership of any cached staging array across the suspension point so
+  // coroutine cancellation never leaves an orphaned worker sharing `jbuf` with
+  // a subsequent write.
+  let (jbuf, cap) = match self.write_buf {
+    Some(arr) if self.write_buf_cap >= len => {
+      let c = self.write_buf_cap
+      self.write_buf = None
+      self.write_buf_cap = 0
+      (arr, c)
+    }
+    _ => {
+      self.write_buf = None
+      self.write_buf_cap = 0
+      let arr = match @JniRuntime.JByteArray::make(len) {
+        Some(a) => a
+        None => {
+          @JniRuntime.check_jni()
+          raise @JniRuntime.Missing
+        }
+      }
+      (arr, len)
+    }
+  }
+  let copied = jbuf.write_from_view(0, buf[offset:offset + len])
+  @JniRuntime.check_jni()
+  let write_len = if copied < len { copied } else { len }
+  if write_len <= 0 {
+    self.write_buf = Some(jbuf)
+    self.write_buf_cap = cap
+    return 0
+  }
   let stream = self.stream
-  @JniRuntime.run_blocking(() => stream.write_int_int(jbuf, 0, len))
-  len
+  @JniRuntime.run_blocking(() => stream.write_int_int(jbuf, 0, write_len))
+  self.write_buf = Some(jbuf)
+  self.write_buf_cap = cap
+  write_len
 }
 
 ///|

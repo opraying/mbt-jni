@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceComplicationsData/ComplicationPersistencePolicies.generated.mbt

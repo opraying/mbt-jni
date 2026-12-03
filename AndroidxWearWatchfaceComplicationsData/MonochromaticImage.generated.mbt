@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceComplicationsData/MonochromaticImage.generated.mbt

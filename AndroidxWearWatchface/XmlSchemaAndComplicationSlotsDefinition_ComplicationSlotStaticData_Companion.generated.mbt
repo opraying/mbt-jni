@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/XmlSchemaAndComplicationSlotsDefinition_ComplicationSlotStaticData_Companion.generated.mbt

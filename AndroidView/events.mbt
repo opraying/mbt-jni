@@ -164,3 +164,90 @@ pub fn View::perform_haptic_tap(self : View) -> Bool {
   }
   self.perform_haptic_feedback(HapticFeedbackConstants_KEYBOARD_TAP)
 }
+
+///|
+/// Registers a generic motion handler (`View.OnGenericMotionListener`) on
+/// `self` — including mouse scroll wheels, joysticks, and Wear OS Digital
+/// Crown rotary encoders — and returns a `Subscription` whose `cancel()`
+/// clears the listener.
+/// Returns `Subscription::empty()` safely on non-Android hosts.
+pub fn View::on_generic_motion(
+  self : View,
+  handler : (View, MotionEvent) -> Bool,
+) -> @JniRuntime.Subscription {
+  if !@JniRuntime.is_android() {
+    return @JniRuntime.Subscription::empty()
+  }
+  let weak = @JniRuntime.WeakRef::new(self)
+  try {
+    let listener = View_OnGenericMotionListener::implement(fn(v, ev) {
+      match (v, ev) {
+        (Some(view), Some(event)) => handler(view, event)
+        _ => false
+      }
+    })
+    self.set_on_generic_motion_listener(listener)
+    @JniRuntime.Subscription::new(fn() {
+      match weak.get() {
+        Some(view) =>
+          view.set_on_generic_motion_listener(
+            View_OnGenericMotionListener::from_jobject(
+              @JniRuntime.null_object(),
+            ),
+          )
+        None => ()
+      }
+    })
+  } catch {
+    _ => @JniRuntime.Subscription::empty()
+  }
+}
+
+///|
+/// Reads action, pointer coordinates, rotary/scroll axes, and (optionally)
+/// historical samples from `self` in a single native JNI round-trip.
+/// Returns `None` safely on non-Android hosts without a JVM.
+pub fn MotionEvent::batch_read(
+  self : MotionEvent,
+  include_history~ : Bool = true,
+) -> @JniRuntime.MotionEventBatch? {
+  if !@JniRuntime.is_android() {
+    return None
+  }
+  Some(@JniRuntime.motion_event_batch(self.as_jobject(), include_history~)) catch {
+    _ => None
+  }
+}
+
+///|
+/// Extracts the Wear OS Digital Crown / rotary encoder scroll delta
+/// (`MotionEvent.AXIS_SCROLL`) when `self` originated from
+/// `InputDevice.SOURCE_ROTARY_ENCODER`. Multiply by
+/// `scaled_vertical_scroll_factor(ctx)` to convert to scroll pixels.
+/// Returns `None` on non-Android hosts or non-rotary events.
+pub fn MotionEvent::rotary_scroll(self : MotionEvent) -> Float? {
+  if !@JniRuntime.is_android() {
+    return None
+  }
+  if !self.is_from_source(InputDevice_SOURCE_ROTARY_ENCODER) {
+    return None
+  }
+  Some(self.get_axis_value(@JniRuntime.MOTION_AXIS_SCROLL))
+}
+
+///|
+/// Returns the platform's vertical scroll pixel factor
+/// (`ViewConfiguration.get(ctx).getScaledVerticalScrollFactor()`), useful for
+/// converting rotary crown or mouse wheel deltas into pixel scroll distances.
+/// Returns `64.0` safely on non-Android hosts.
+pub fn[C : @AndroidContent.IsContext] scaled_vertical_scroll_factor(
+  ctx : C,
+) -> Float {
+  if !@JniRuntime.is_android() {
+    return 64.0
+  }
+  match ViewConfiguration::get(ctx) {
+    Some(vc) => vc.scaled_vertical_scroll_factor()
+    None => 64.0
+  }
+}

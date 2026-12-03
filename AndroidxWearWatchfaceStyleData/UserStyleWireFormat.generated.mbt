@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceStyleData/UserStyleWireFormat.generated.mbt

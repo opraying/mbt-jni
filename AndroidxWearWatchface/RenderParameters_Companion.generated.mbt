@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/RenderParameters_Companion.generated.mbt

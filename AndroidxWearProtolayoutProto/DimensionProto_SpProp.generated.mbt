@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/DimensionProto_SpProp.generated.mbt

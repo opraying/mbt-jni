@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/ColorProto_ColorProp.generated.mbt

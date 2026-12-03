@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutExpressionProto/DynamicProto_GetDurationPartOpOrBuilder.generated.mbt

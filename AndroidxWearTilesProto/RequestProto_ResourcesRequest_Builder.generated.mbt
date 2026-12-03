@@ -1,0 +1,1 @@
+../generated/AndroidxWearTilesProto/RequestProto_ResourcesRequest_Builder.generated.mbt

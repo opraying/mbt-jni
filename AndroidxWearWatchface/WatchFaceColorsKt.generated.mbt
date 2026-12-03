@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/WatchFaceColorsKt.generated.mbt

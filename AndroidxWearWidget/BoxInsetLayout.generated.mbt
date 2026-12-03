@@ -1,0 +1,1 @@
+../generated/AndroidxWearWidget/BoxInsetLayout.generated.mbt

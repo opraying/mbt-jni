@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/BroadcastsReceiver_Companion.generated.mbt

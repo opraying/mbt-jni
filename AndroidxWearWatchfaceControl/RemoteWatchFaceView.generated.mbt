@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceControl/RemoteWatchFaceView.generated.mbt

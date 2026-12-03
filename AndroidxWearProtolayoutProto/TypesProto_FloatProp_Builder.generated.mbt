@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/TypesProto_FloatProp_Builder.generated.mbt

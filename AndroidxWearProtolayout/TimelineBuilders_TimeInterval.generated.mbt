@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/TimelineBuilders_TimeInterval.generated.mbt

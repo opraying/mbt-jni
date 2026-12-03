@@ -1,0 +1,1 @@
+../generated/AndroidxWearTiles/ResourceBuilders_Resources_Builder.generated.mbt

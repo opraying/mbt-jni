@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/DimensionBuilders_DegreesProp_Builder.generated.mbt

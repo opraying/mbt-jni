@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutExpression/FixedValueBuilders_FixedColor_Builder.generated.mbt

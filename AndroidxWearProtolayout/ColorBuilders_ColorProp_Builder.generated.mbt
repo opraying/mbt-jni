@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/ColorBuilders_ColorProp_Builder.generated.mbt

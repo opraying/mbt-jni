@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/StateProto_StateOrBuilder.generated.mbt

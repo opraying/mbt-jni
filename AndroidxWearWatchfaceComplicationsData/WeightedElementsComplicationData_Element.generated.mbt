@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceComplicationsData/WeightedElementsComplicationData_Element.generated.mbt

@@ -384,10 +384,11 @@ static uint16_t *moon_string(JNIEnv *env, jstring text) {
     return moonbit_make_string(0, 0);
   }
   n = (*env)->GetStringLength(env, text);
-  out = moonbit_make_string(n, 0);
-  if (n > 0) {
-    (*env)->GetStringRegion(env, text, 0, n, out);
+  if (n <= 0) {
+    return moonbit_make_string(0, 0);
   }
+  out = moonbit_make_string_raw(n);
+  (*env)->GetStringRegion(env, text, 0, n, out);
   return out;
 }
 
@@ -969,17 +970,19 @@ typedef struct {
 static void weak_finalize(void *p) {
   jni_weak_t *weak = (jni_weak_t *)p;
   JNIEnv *env;
-  if (weak->ref == NULL) {
+  jweak ref = weak->ref;
+  if (ref == NULL) {
     return;
   }
+  weak->ref = NULL;
   env = (JNIEnv *)jni_current_env();
   if (env == NULL) {
     env = (JNIEnv *)jni_ensure_env();
   }
   if (env != NULL) {
-    (*env)->DeleteWeakGlobalRef(env, weak->ref);
+    JNI_GIL_LEAF_SCOPE;
+    (*env)->DeleteWeakGlobalRef(env, ref);
   }
-  weak->ref = NULL;
 }
 
 void *jni_weak_new(void *obj) {

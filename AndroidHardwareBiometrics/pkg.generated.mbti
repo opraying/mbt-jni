@@ -3,10 +3,80 @@ package "opraying/jni/AndroidHardwareBiometrics"
 
 import {
   "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidSecurityIdentity",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaSecurity",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaxCrypto",
   "opraying/jni/JniRuntime",
 }
 
 // Values
+pub const BiometricManager_Authenticators_BIOMETRIC_STRONG : Int32 = 15
+
+pub const BiometricManager_Authenticators_BIOMETRIC_WEAK : Int32 = 255
+
+pub const BiometricManager_Authenticators_DEVICE_CREDENTIAL : Int32 = 32768
+
+pub const BiometricManager_BIOMETRIC_ERROR_HW_UNAVAILABLE : Int32 = 1
+
+pub const BiometricManager_BIOMETRIC_ERROR_NONE_ENROLLED : Int32 = 11
+
+pub const BiometricManager_BIOMETRIC_ERROR_NO_HARDWARE : Int32 = 12
+
+pub const BiometricManager_BIOMETRIC_ERROR_SECURITY_UPDATE_REQUIRED : Int32 = 15
+
+pub const BiometricManager_BIOMETRIC_NO_AUTHENTICATION : Int64 = -1
+
+pub const BiometricManager_BIOMETRIC_SUCCESS : Int32 = 0
+
+pub const BiometricPrompt_AUTHENTICATION_RESULT_TYPE_BIOMETRIC : Int32 = 2
+
+pub const BiometricPrompt_AUTHENTICATION_RESULT_TYPE_DEVICE_CREDENTIAL : Int32 = 1
+
+pub const BiometricPrompt_BIOMETRIC_ACQUIRED_GOOD : Int32 = 0
+
+pub const BiometricPrompt_BIOMETRIC_ACQUIRED_IMAGER_DIRTY : Int32 = 3
+
+pub const BiometricPrompt_BIOMETRIC_ACQUIRED_INSUFFICIENT : Int32 = 2
+
+pub const BiometricPrompt_BIOMETRIC_ACQUIRED_PARTIAL : Int32 = 1
+
+pub const BiometricPrompt_BIOMETRIC_ACQUIRED_TOO_FAST : Int32 = 5
+
+pub const BiometricPrompt_BIOMETRIC_ACQUIRED_TOO_SLOW : Int32 = 4
+
+pub const BiometricPrompt_BIOMETRIC_ERROR_CANCELED : Int32 = 5
+
+pub const BiometricPrompt_BIOMETRIC_ERROR_HW_NOT_PRESENT : Int32 = 12
+
+pub const BiometricPrompt_BIOMETRIC_ERROR_HW_UNAVAILABLE : Int32 = 1
+
+pub const BiometricPrompt_BIOMETRIC_ERROR_LOCKOUT : Int32 = 7
+
+pub const BiometricPrompt_BIOMETRIC_ERROR_LOCKOUT_PERMANENT : Int32 = 9
+
+pub const BiometricPrompt_BIOMETRIC_ERROR_NO_BIOMETRICS : Int32 = 11
+
+pub const BiometricPrompt_BIOMETRIC_ERROR_NO_DEVICE_CREDENTIAL : Int32 = 14
+
+pub const BiometricPrompt_BIOMETRIC_ERROR_NO_SPACE : Int32 = 4
+
+pub const BiometricPrompt_BIOMETRIC_ERROR_SECURITY_UPDATE_REQUIRED : Int32 = 15
+
+pub const BiometricPrompt_BIOMETRIC_ERROR_TIMEOUT : Int32 = 3
+
+pub const BiometricPrompt_BIOMETRIC_ERROR_UNABLE_TO_PROCESS : Int32 = 2
+
+pub const BiometricPrompt_BIOMETRIC_ERROR_USER_CANCELED : Int32 = 10
+
+pub const BiometricPrompt_BIOMETRIC_ERROR_VENDOR : Int32 = 8
+
+pub const BiometricPrompt_BIOMETRIC_NO_AUTHENTICATION : Int64 = -1
 
 // Errors
 
@@ -14,8 +84,18 @@ import {
 pub struct BiometricManager(@JniRuntime.JObject)
 pub fn BiometricManager::as_biometric_manager(Self) -> Self
 pub fn BiometricManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricManager::as_object(Self) -> @JavaLang.Object
+pub fn BiometricManager::can_authenticate(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BiometricManager::can_authenticate_available() -> Bool
+pub fn BiometricManager::can_authenticate_int(Self, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn BiometricManager::can_authenticate_int_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] BiometricManager::cast(T) -> Self?
 pub fn BiometricManager::equal(Self, Self) -> Bool
 pub fn BiometricManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricManager::get_last_authentication_time(Self, Int32) -> Int64 raise @JniRuntime.JniError
+pub fn BiometricManager::get_last_authentication_time_available() -> Bool
+pub fn BiometricManager::get_strings(Self, Int32) -> BiometricManager_Strings raise @JniRuntime.JniError
+pub fn BiometricManager::get_strings_available() -> Bool
 pub fn BiometricManager::hash(Self) -> Int32
 pub fn BiometricManager::hash_combine(Self, Hasher) -> Unit
 pub fn BiometricManager::not_equal(Self, Self) -> Bool
@@ -29,19 +109,98 @@ pub impl Hash for BiometricManager
 pub impl Show for BiometricManager
 pub impl @debug.Debug for BiometricManager
 pub impl IsBiometricManager for BiometricManager
+pub impl @JavaLang.IsObject for BiometricManager
 pub impl @JniRuntime.JavaObject for BiometricManager
 
+pub struct BiometricManager_Authenticators(@JniRuntime.JObject)
+pub fn BiometricManager_Authenticators::as_biometric_manager_authenticators(Self) -> Self
+pub fn BiometricManager_Authenticators::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricManager_Authenticators::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BiometricManager_Authenticators::cast(T) -> Self?
+pub fn BiometricManager_Authenticators::equal(Self, Self) -> Bool
+pub fn BiometricManager_Authenticators::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricManager_Authenticators::hash(Self) -> Int32
+pub fn BiometricManager_Authenticators::hash_combine(Self, Hasher) -> Unit
+pub fn BiometricManager_Authenticators::not_equal(Self, Self) -> Bool
+pub fn BiometricManager_Authenticators::output(Self, &Logger) -> Unit
+pub fn BiometricManager_Authenticators::static_class_name() -> Bytes?
+pub fn BiometricManager_Authenticators::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricManager_Authenticators::to_repr(Self) -> @debug.Repr
+pub fn BiometricManager_Authenticators::to_string(Self) -> String
+pub impl Eq for BiometricManager_Authenticators
+pub impl Hash for BiometricManager_Authenticators
+pub impl Show for BiometricManager_Authenticators
+pub impl @debug.Debug for BiometricManager_Authenticators
+pub impl IsBiometricManager_Authenticators for BiometricManager_Authenticators
+pub impl @JavaLang.IsObject for BiometricManager_Authenticators
+pub impl @JniRuntime.JavaObject for BiometricManager_Authenticators
+
+pub struct BiometricManager_Strings(@JniRuntime.JObject)
+pub fn BiometricManager_Strings::as_biometric_manager_strings(Self) -> Self
+pub fn BiometricManager_Strings::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricManager_Strings::as_object(Self) -> @JavaLang.Object
+pub fn BiometricManager_Strings::button_label(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn BiometricManager_Strings::button_label_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] BiometricManager_Strings::cast(T) -> Self?
+pub fn BiometricManager_Strings::equal(Self, Self) -> Bool
+pub fn BiometricManager_Strings::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricManager_Strings::hash(Self) -> Int32
+pub fn BiometricManager_Strings::hash_combine(Self, Hasher) -> Unit
+pub fn BiometricManager_Strings::not_equal(Self, Self) -> Bool
+pub fn BiometricManager_Strings::output(Self, &Logger) -> Unit
+pub fn BiometricManager_Strings::prompt_message(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn BiometricManager_Strings::prompt_message_available() -> Bool
+pub fn BiometricManager_Strings::setting_name(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn BiometricManager_Strings::setting_name_available() -> Bool
+pub fn BiometricManager_Strings::static_class_name() -> Bytes?
+pub fn BiometricManager_Strings::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricManager_Strings::to_repr(Self) -> @debug.Repr
+pub fn BiometricManager_Strings::to_string(Self) -> String
+pub impl Eq for BiometricManager_Strings
+pub impl Hash for BiometricManager_Strings
+pub impl Show for BiometricManager_Strings
+pub impl @debug.Debug for BiometricManager_Strings
+pub impl IsBiometricManager_Strings for BiometricManager_Strings
+pub impl @JavaLang.IsObject for BiometricManager_Strings
+pub impl @JniRuntime.JavaObject for BiometricManager_Strings
+
 pub struct BiometricPrompt(@JniRuntime.JObject)
+pub fn BiometricPrompt::allowed_authenticators(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BiometricPrompt::allowed_authenticators_available() -> Bool
 pub fn BiometricPrompt::as_biometric_prompt(Self) -> Self
 pub fn BiometricPrompt::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricPrompt::as_object(Self) -> @JavaLang.Object
+pub fn[T0 : @AndroidOs.IsCancellationSignal, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsBiometricPrompt_AuthenticationCallback] BiometricPrompt::authenticate(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn BiometricPrompt::authenticate_available() -> Bool
+pub fn[T0 : IsBiometricPrompt_CryptoObject, T1 : @AndroidOs.IsCancellationSignal, T2 : @JavaUtilConcurrent.IsExecutor, T3 : IsBiometricPrompt_AuthenticationCallback] BiometricPrompt::authenticate_crypto_object_cancellation_signal_executor_authentication_callback(Self, T0, T1, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn BiometricPrompt::authenticate_crypto_object_cancellation_signal_executor_authentication_callback_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] BiometricPrompt::cast(T) -> Self?
+pub fn BiometricPrompt::content_view(Self) -> PromptContentView? raise @JniRuntime.JniError
+pub fn BiometricPrompt::content_view_available() -> Bool
+pub fn BiometricPrompt::description(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn BiometricPrompt::description_available() -> Bool
 pub fn BiometricPrompt::equal(Self, Self) -> Bool
 pub fn BiometricPrompt::from_jobject(@JniRuntime.JObject) -> Self
 pub fn BiometricPrompt::hash(Self) -> Int32
 pub fn BiometricPrompt::hash_combine(Self, Hasher) -> Unit
+pub fn BiometricPrompt::is_confirmation_required(Self) -> Bool raise @JniRuntime.JniError
+pub fn BiometricPrompt::is_confirmation_required_available() -> Bool
+pub fn BiometricPrompt::logo_bitmap(Self) -> @AndroidGraphics.Bitmap? raise @JniRuntime.JniError
+pub fn BiometricPrompt::logo_bitmap_available() -> Bool
+pub fn BiometricPrompt::logo_description(Self) -> String? raise @JniRuntime.JniError
+pub fn BiometricPrompt::logo_description_available() -> Bool
+pub fn BiometricPrompt::logo_res(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BiometricPrompt::logo_res_available() -> Bool
+pub fn BiometricPrompt::negative_button_text(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn BiometricPrompt::negative_button_text_available() -> Bool
 pub fn BiometricPrompt::not_equal(Self, Self) -> Bool
 pub fn BiometricPrompt::output(Self, &Logger) -> Unit
 pub fn BiometricPrompt::static_class_name() -> Bytes?
+pub fn BiometricPrompt::subtitle(Self) -> @JavaLang.CharSequence? raise @JniRuntime.JniError
+pub fn BiometricPrompt::subtitle_available() -> Bool
 pub fn BiometricPrompt::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricPrompt::title(Self) -> @JavaLang.CharSequence raise @JniRuntime.JniError
+pub fn BiometricPrompt::title_available() -> Bool
 pub fn BiometricPrompt::to_repr(Self) -> @debug.Repr
 pub fn BiometricPrompt::to_string(Self) -> String
 pub impl Eq for BiometricPrompt
@@ -49,15 +208,500 @@ pub impl Hash for BiometricPrompt
 pub impl Show for BiometricPrompt
 pub impl @debug.Debug for BiometricPrompt
 pub impl IsBiometricPrompt for BiometricPrompt
+pub impl @JavaLang.IsObject for BiometricPrompt
 pub impl @JniRuntime.JavaObject for BiometricPrompt
+
+pub struct BiometricPrompt_AuthenticationCallback(@JniRuntime.JObject)
+pub fn BiometricPrompt_AuthenticationCallback::as_biometric_prompt_authentication_callback(Self) -> Self
+pub fn BiometricPrompt_AuthenticationCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricPrompt_AuthenticationCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BiometricPrompt_AuthenticationCallback::cast(T) -> Self?
+pub fn BiometricPrompt_AuthenticationCallback::equal(Self, Self) -> Bool
+pub fn BiometricPrompt_AuthenticationCallback::from_impl(&BiometricPrompt_AuthenticationCallbackImpl) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationCallback::from_impl_available() -> Bool
+pub fn BiometricPrompt_AuthenticationCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricPrompt_AuthenticationCallback::hash(Self) -> Int32
+pub fn BiometricPrompt_AuthenticationCallback::hash_combine(Self, Hasher) -> Unit
+pub fn BiometricPrompt_AuthenticationCallback::impl_class_name() -> String
+pub fn BiometricPrompt_AuthenticationCallback::new() -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationCallback::new_available() -> Bool
+pub fn BiometricPrompt_AuthenticationCallback::not_equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.ToCharSequence] BiometricPrompt_AuthenticationCallback::on_authentication_error(Self, Int32, T) -> Unit raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationCallback::on_authentication_error_available() -> Bool
+pub fn BiometricPrompt_AuthenticationCallback::on_authentication_failed(Self) -> Unit raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationCallback::on_authentication_failed_available() -> Bool
+pub fn[T : @JavaLang.ToCharSequence] BiometricPrompt_AuthenticationCallback::on_authentication_help(Self, Int32, T) -> Unit raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationCallback::on_authentication_help_available() -> Bool
+pub fn[T : IsBiometricPrompt_AuthenticationResult] BiometricPrompt_AuthenticationCallback::on_authentication_succeeded(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationCallback::on_authentication_succeeded_available() -> Bool
+pub fn BiometricPrompt_AuthenticationCallback::output(Self, &Logger) -> Unit
+pub fn BiometricPrompt_AuthenticationCallback::register_impl_factory((Self) -> &BiometricPrompt_AuthenticationCallbackImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationCallback::replace_impl_factory((Self) -> &BiometricPrompt_AuthenticationCallbackImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationCallback::static_class_name() -> Bytes?
+pub fn BiometricPrompt_AuthenticationCallback::super_on_authentication_error(Self, Int32, @JavaLang.CharSequence?) -> Unit raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationCallback::super_on_authentication_failed(Self) -> Unit raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationCallback::super_on_authentication_succeeded(Self, BiometricPrompt_AuthenticationResult?) -> Unit raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricPrompt_AuthenticationCallback::to_repr(Self) -> @debug.Repr
+pub fn BiometricPrompt_AuthenticationCallback::to_string(Self) -> String
+pub impl Eq for BiometricPrompt_AuthenticationCallback
+pub impl Hash for BiometricPrompt_AuthenticationCallback
+pub impl Show for BiometricPrompt_AuthenticationCallback
+pub impl @debug.Debug for BiometricPrompt_AuthenticationCallback
+pub impl IsBiometricPrompt_AuthenticationCallback for BiometricPrompt_AuthenticationCallback
+pub impl @JavaLang.IsObject for BiometricPrompt_AuthenticationCallback
+pub impl @JniRuntime.JavaObject for BiometricPrompt_AuthenticationCallback
+
+pub struct BiometricPrompt_AuthenticationResult(@JniRuntime.JObject)
+pub fn BiometricPrompt_AuthenticationResult::as_biometric_prompt_authentication_result(Self) -> Self
+pub fn BiometricPrompt_AuthenticationResult::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricPrompt_AuthenticationResult::as_object(Self) -> @JavaLang.Object
+pub fn BiometricPrompt_AuthenticationResult::authentication_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationResult::authentication_type_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] BiometricPrompt_AuthenticationResult::cast(T) -> Self?
+pub fn BiometricPrompt_AuthenticationResult::crypto_object(Self) -> BiometricPrompt_CryptoObject? raise @JniRuntime.JniError
+pub fn BiometricPrompt_AuthenticationResult::crypto_object_available() -> Bool
+pub fn BiometricPrompt_AuthenticationResult::equal(Self, Self) -> Bool
+pub fn BiometricPrompt_AuthenticationResult::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricPrompt_AuthenticationResult::hash(Self) -> Int32
+pub fn BiometricPrompt_AuthenticationResult::hash_combine(Self, Hasher) -> Unit
+pub fn BiometricPrompt_AuthenticationResult::not_equal(Self, Self) -> Bool
+pub fn BiometricPrompt_AuthenticationResult::output(Self, &Logger) -> Unit
+pub fn BiometricPrompt_AuthenticationResult::static_class_name() -> Bytes?
+pub fn BiometricPrompt_AuthenticationResult::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricPrompt_AuthenticationResult::to_repr(Self) -> @debug.Repr
+pub fn BiometricPrompt_AuthenticationResult::to_string(Self) -> String
+pub impl Eq for BiometricPrompt_AuthenticationResult
+pub impl Hash for BiometricPrompt_AuthenticationResult
+pub impl Show for BiometricPrompt_AuthenticationResult
+pub impl @debug.Debug for BiometricPrompt_AuthenticationResult
+pub impl IsBiometricPrompt_AuthenticationResult for BiometricPrompt_AuthenticationResult
+pub impl @JavaLang.IsObject for BiometricPrompt_AuthenticationResult
+pub impl @JniRuntime.JavaObject for BiometricPrompt_AuthenticationResult
+
+pub struct BiometricPrompt_Builder(@JniRuntime.JObject)
+pub fn BiometricPrompt_Builder::as_biometric_prompt_builder(Self) -> Self
+pub fn BiometricPrompt_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricPrompt_Builder::as_object(Self) -> @JavaLang.Object
+pub fn BiometricPrompt_Builder::build(Self) -> BiometricPrompt raise @JniRuntime.JniError
+pub fn BiometricPrompt_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] BiometricPrompt_Builder::cast(T) -> Self?
+pub fn BiometricPrompt_Builder::equal(Self, Self) -> Bool
+pub fn BiometricPrompt_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricPrompt_Builder::hash(Self) -> Int32
+pub fn BiometricPrompt_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidContent.IsContext] BiometricPrompt_Builder::new(T) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_Builder::new_available() -> Bool
+pub fn BiometricPrompt_Builder::not_equal(Self, Self) -> Bool
+pub fn BiometricPrompt_Builder::output(Self, &Logger) -> Unit
+pub fn BiometricPrompt_Builder::set_allowed_authenticators(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_Builder::set_allowed_authenticators_available() -> Bool
+pub fn BiometricPrompt_Builder::set_confirmation_required(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_Builder::set_confirmation_required_available() -> Bool
+pub fn[T : IsPromptContentView] BiometricPrompt_Builder::set_content_view(Self, T) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_Builder::set_content_view_available() -> Bool
+pub fn[T : @JavaLang.ToCharSequence] BiometricPrompt_Builder::set_description(Self, T) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_Builder::set_description_available() -> Bool
+pub fn BiometricPrompt_Builder::set_device_credential_allowed(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_Builder::set_device_credential_allowed_available() -> Bool
+pub fn[T : @AndroidGraphics.IsBitmap] BiometricPrompt_Builder::set_logo_bitmap(Self, T) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_Builder::set_logo_bitmap_available() -> Bool
+pub fn BiometricPrompt_Builder::set_logo_description(Self, String) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_Builder::set_logo_description_available() -> Bool
+pub fn BiometricPrompt_Builder::set_logo_res(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_Builder::set_logo_res_available() -> Bool
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaUtilConcurrent.IsExecutor, T2 : @AndroidContent.IsDialogInterface_OnClickListener] BiometricPrompt_Builder::set_negative_button(Self, T0, T1, T2) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_Builder::set_negative_button_available() -> Bool
+pub fn[T : @JavaLang.ToCharSequence] BiometricPrompt_Builder::set_subtitle(Self, T) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_Builder::set_subtitle_available() -> Bool
+pub fn[T : @JavaLang.ToCharSequence] BiometricPrompt_Builder::set_title(Self, T) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_Builder::set_title_available() -> Bool
+pub fn BiometricPrompt_Builder::static_class_name() -> Bytes?
+pub fn BiometricPrompt_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricPrompt_Builder::to_repr(Self) -> @debug.Repr
+pub fn BiometricPrompt_Builder::to_string(Self) -> String
+pub impl Eq for BiometricPrompt_Builder
+pub impl Hash for BiometricPrompt_Builder
+pub impl Show for BiometricPrompt_Builder
+pub impl @debug.Debug for BiometricPrompt_Builder
+pub impl IsBiometricPrompt_Builder for BiometricPrompt_Builder
+pub impl @JavaLang.IsObject for BiometricPrompt_Builder
+pub impl @JniRuntime.JavaObject for BiometricPrompt_Builder
+
+pub struct BiometricPrompt_CryptoObject(@JniRuntime.JObject)
+pub fn BiometricPrompt_CryptoObject::as_biometric_prompt_crypto_object(Self) -> Self
+pub fn BiometricPrompt_CryptoObject::as_jobject(Self) -> @JniRuntime.JObject
+pub fn BiometricPrompt_CryptoObject::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] BiometricPrompt_CryptoObject::cast(T) -> Self?
+pub fn BiometricPrompt_CryptoObject::cipher(Self) -> @JavaxCrypto.Cipher? raise @JniRuntime.JniError
+pub fn BiometricPrompt_CryptoObject::cipher_available() -> Bool
+pub fn BiometricPrompt_CryptoObject::equal(Self, Self) -> Bool
+pub fn BiometricPrompt_CryptoObject::from_jobject(@JniRuntime.JObject) -> Self
+pub fn BiometricPrompt_CryptoObject::hash(Self) -> Int32
+pub fn BiometricPrompt_CryptoObject::hash_combine(Self, Hasher) -> Unit
+pub fn BiometricPrompt_CryptoObject::identity_credential(Self) -> @AndroidSecurityIdentity.IdentityCredential? raise @JniRuntime.JniError
+pub fn BiometricPrompt_CryptoObject::identity_credential_available() -> Bool
+pub fn BiometricPrompt_CryptoObject::mac(Self) -> @JavaxCrypto.Mac? raise @JniRuntime.JniError
+pub fn BiometricPrompt_CryptoObject::mac_available() -> Bool
+pub fn[T : @JavaSecurity.IsSignature] BiometricPrompt_CryptoObject::new(T) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_CryptoObject::new_available() -> Bool
+pub fn[T : @JavaxCrypto.IsCipher] BiometricPrompt_CryptoObject::new_cipher(T) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_CryptoObject::new_cipher_available() -> Bool
+pub fn[T : @AndroidSecurityIdentity.IsIdentityCredential] BiometricPrompt_CryptoObject::new_identity_credential(T) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_CryptoObject::new_identity_credential_available() -> Bool
+pub fn BiometricPrompt_CryptoObject::new_long(Int64) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_CryptoObject::new_long_available() -> Bool
+pub fn[T : @JavaxCrypto.IsMac] BiometricPrompt_CryptoObject::new_mac(T) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_CryptoObject::new_mac_available() -> Bool
+pub fn[T : @AndroidSecurityIdentity.IsPresentationSession] BiometricPrompt_CryptoObject::new_presentation_session(T) -> Self raise @JniRuntime.JniError
+pub fn BiometricPrompt_CryptoObject::new_presentation_session_available() -> Bool
+pub fn BiometricPrompt_CryptoObject::not_equal(Self, Self) -> Bool
+pub fn BiometricPrompt_CryptoObject::operation_handle(Self) -> Int64 raise @JniRuntime.JniError
+pub fn BiometricPrompt_CryptoObject::operation_handle_available() -> Bool
+pub fn BiometricPrompt_CryptoObject::output(Self, &Logger) -> Unit
+pub fn BiometricPrompt_CryptoObject::presentation_session(Self) -> @AndroidSecurityIdentity.PresentationSession? raise @JniRuntime.JniError
+pub fn BiometricPrompt_CryptoObject::presentation_session_available() -> Bool
+pub fn BiometricPrompt_CryptoObject::signature(Self) -> @JavaSecurity.Signature? raise @JniRuntime.JniError
+pub fn BiometricPrompt_CryptoObject::signature_available() -> Bool
+pub fn BiometricPrompt_CryptoObject::static_class_name() -> Bytes?
+pub fn BiometricPrompt_CryptoObject::tap(Self, (Self) -> Unit) -> Self
+pub fn BiometricPrompt_CryptoObject::to_repr(Self) -> @debug.Repr
+pub fn BiometricPrompt_CryptoObject::to_string(Self) -> String
+pub impl Eq for BiometricPrompt_CryptoObject
+pub impl Hash for BiometricPrompt_CryptoObject
+pub impl Show for BiometricPrompt_CryptoObject
+pub impl @debug.Debug for BiometricPrompt_CryptoObject
+pub impl IsBiometricPrompt_CryptoObject for BiometricPrompt_CryptoObject
+pub impl @JavaLang.IsObject for BiometricPrompt_CryptoObject
+pub impl @JniRuntime.JavaObject for BiometricPrompt_CryptoObject
+
+pub struct PromptContentItem(@JniRuntime.JObject)
+pub fn PromptContentItem::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PromptContentItem::as_object(Self) -> @JavaLang.Object
+pub fn PromptContentItem::as_prompt_content_item(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PromptContentItem::cast(T) -> Self?
+pub fn PromptContentItem::equal(Self, Self) -> Bool
+pub fn PromptContentItem::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PromptContentItem::hash(Self) -> Int32
+pub fn PromptContentItem::hash_combine(Self, Hasher) -> Unit
+pub fn PromptContentItem::not_equal(Self, Self) -> Bool
+pub fn PromptContentItem::output(Self, &Logger) -> Unit
+pub fn PromptContentItem::static_class_name() -> Bytes?
+pub fn PromptContentItem::tap(Self, (Self) -> Unit) -> Self
+pub fn PromptContentItem::to_repr(Self) -> @debug.Repr
+pub fn PromptContentItem::to_string(Self) -> String
+pub impl Eq for PromptContentItem
+pub impl Hash for PromptContentItem
+pub impl Show for PromptContentItem
+pub impl @debug.Debug for PromptContentItem
+pub impl IsPromptContentItem for PromptContentItem
+pub impl @JavaLang.IsObject for PromptContentItem
+pub impl @JniRuntime.JavaObject for PromptContentItem
+
+pub struct PromptContentItemBulletedText(@JniRuntime.JObject)
+pub fn PromptContentItemBulletedText::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PromptContentItemBulletedText::as_object(Self) -> @JavaLang.Object
+pub fn PromptContentItemBulletedText::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn PromptContentItemBulletedText::as_prompt_content_item(Self) -> PromptContentItem
+pub fn PromptContentItemBulletedText::as_prompt_content_item_bulleted_text(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PromptContentItemBulletedText::cast(T) -> Self?
+pub fn PromptContentItemBulletedText::creator_available() -> Bool
+pub fn PromptContentItemBulletedText::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn PromptContentItemBulletedText::describe_contents_available() -> Bool
+pub fn PromptContentItemBulletedText::equal(Self, Self) -> Bool
+pub fn PromptContentItemBulletedText::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PromptContentItemBulletedText::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn PromptContentItemBulletedText::hash(Self) -> Int32
+pub fn PromptContentItemBulletedText::hash_combine(Self, Hasher) -> Unit
+pub fn PromptContentItemBulletedText::new(String) -> Self raise @JniRuntime.JniError
+pub fn PromptContentItemBulletedText::new_available() -> Bool
+pub fn PromptContentItemBulletedText::not_equal(Self, Self) -> Bool
+pub fn PromptContentItemBulletedText::output(Self, &Logger) -> Unit
+pub fn PromptContentItemBulletedText::static_class_name() -> Bytes?
+pub fn PromptContentItemBulletedText::tap(Self, (Self) -> Unit) -> Self
+pub fn PromptContentItemBulletedText::to_repr(Self) -> @debug.Repr
+pub fn PromptContentItemBulletedText::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] PromptContentItemBulletedText::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn PromptContentItemBulletedText::write_to_parcel_available() -> Bool
+pub impl Eq for PromptContentItemBulletedText
+pub impl Hash for PromptContentItemBulletedText
+pub impl Show for PromptContentItemBulletedText
+pub impl @debug.Debug for PromptContentItemBulletedText
+pub impl IsPromptContentItem for PromptContentItemBulletedText
+pub impl IsPromptContentItemBulletedText for PromptContentItemBulletedText
+pub impl @AndroidOs.IsParcelable for PromptContentItemBulletedText
+pub impl @JavaLang.IsObject for PromptContentItemBulletedText
+pub impl @JniRuntime.JavaObject for PromptContentItemBulletedText
+
+pub struct PromptContentItemPlainText(@JniRuntime.JObject)
+pub fn PromptContentItemPlainText::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PromptContentItemPlainText::as_object(Self) -> @JavaLang.Object
+pub fn PromptContentItemPlainText::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn PromptContentItemPlainText::as_prompt_content_item(Self) -> PromptContentItem
+pub fn PromptContentItemPlainText::as_prompt_content_item_plain_text(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PromptContentItemPlainText::cast(T) -> Self?
+pub fn PromptContentItemPlainText::creator_available() -> Bool
+pub fn PromptContentItemPlainText::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn PromptContentItemPlainText::describe_contents_available() -> Bool
+pub fn PromptContentItemPlainText::equal(Self, Self) -> Bool
+pub fn PromptContentItemPlainText::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PromptContentItemPlainText::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn PromptContentItemPlainText::hash(Self) -> Int32
+pub fn PromptContentItemPlainText::hash_combine(Self, Hasher) -> Unit
+pub fn PromptContentItemPlainText::new(String) -> Self raise @JniRuntime.JniError
+pub fn PromptContentItemPlainText::new_available() -> Bool
+pub fn PromptContentItemPlainText::not_equal(Self, Self) -> Bool
+pub fn PromptContentItemPlainText::output(Self, &Logger) -> Unit
+pub fn PromptContentItemPlainText::static_class_name() -> Bytes?
+pub fn PromptContentItemPlainText::tap(Self, (Self) -> Unit) -> Self
+pub fn PromptContentItemPlainText::to_repr(Self) -> @debug.Repr
+pub fn PromptContentItemPlainText::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] PromptContentItemPlainText::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn PromptContentItemPlainText::write_to_parcel_available() -> Bool
+pub impl Eq for PromptContentItemPlainText
+pub impl Hash for PromptContentItemPlainText
+pub impl Show for PromptContentItemPlainText
+pub impl @debug.Debug for PromptContentItemPlainText
+pub impl IsPromptContentItem for PromptContentItemPlainText
+pub impl IsPromptContentItemPlainText for PromptContentItemPlainText
+pub impl @AndroidOs.IsParcelable for PromptContentItemPlainText
+pub impl @JavaLang.IsObject for PromptContentItemPlainText
+pub impl @JniRuntime.JavaObject for PromptContentItemPlainText
+
+pub struct PromptContentView(@JniRuntime.JObject)
+pub fn PromptContentView::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PromptContentView::as_object(Self) -> @JavaLang.Object
+pub fn PromptContentView::as_prompt_content_view(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PromptContentView::cast(T) -> Self?
+pub fn PromptContentView::equal(Self, Self) -> Bool
+pub fn PromptContentView::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PromptContentView::hash(Self) -> Int32
+pub fn PromptContentView::hash_combine(Self, Hasher) -> Unit
+pub fn PromptContentView::not_equal(Self, Self) -> Bool
+pub fn PromptContentView::output(Self, &Logger) -> Unit
+pub fn PromptContentView::static_class_name() -> Bytes?
+pub fn PromptContentView::tap(Self, (Self) -> Unit) -> Self
+pub fn PromptContentView::to_repr(Self) -> @debug.Repr
+pub fn PromptContentView::to_string(Self) -> String
+pub impl Eq for PromptContentView
+pub impl Hash for PromptContentView
+pub impl Show for PromptContentView
+pub impl @debug.Debug for PromptContentView
+pub impl IsPromptContentView for PromptContentView
+pub impl @JavaLang.IsObject for PromptContentView
+pub impl @JniRuntime.JavaObject for PromptContentView
+
+pub struct PromptContentViewWithMoreOptionsButton(@JniRuntime.JObject)
+pub fn PromptContentViewWithMoreOptionsButton::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PromptContentViewWithMoreOptionsButton::as_object(Self) -> @JavaLang.Object
+pub fn PromptContentViewWithMoreOptionsButton::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn PromptContentViewWithMoreOptionsButton::as_prompt_content_view(Self) -> PromptContentView
+pub fn PromptContentViewWithMoreOptionsButton::as_prompt_content_view_with_more_options_button(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PromptContentViewWithMoreOptionsButton::cast(T) -> Self?
+pub fn PromptContentViewWithMoreOptionsButton::creator_available() -> Bool
+pub fn PromptContentViewWithMoreOptionsButton::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn PromptContentViewWithMoreOptionsButton::describe_contents_available() -> Bool
+pub fn PromptContentViewWithMoreOptionsButton::description(Self) -> String? raise @JniRuntime.JniError
+pub fn PromptContentViewWithMoreOptionsButton::description_available() -> Bool
+pub fn PromptContentViewWithMoreOptionsButton::equal(Self, Self) -> Bool
+pub fn PromptContentViewWithMoreOptionsButton::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PromptContentViewWithMoreOptionsButton::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn PromptContentViewWithMoreOptionsButton::hash(Self) -> Int32
+pub fn PromptContentViewWithMoreOptionsButton::hash_combine(Self, Hasher) -> Unit
+pub fn PromptContentViewWithMoreOptionsButton::more_options_button_listener(Self) -> @AndroidContent.DialogInterface_OnClickListener raise @JniRuntime.JniError
+pub fn PromptContentViewWithMoreOptionsButton::more_options_button_listener_available() -> Bool
+pub fn PromptContentViewWithMoreOptionsButton::not_equal(Self, Self) -> Bool
+pub fn PromptContentViewWithMoreOptionsButton::output(Self, &Logger) -> Unit
+pub fn PromptContentViewWithMoreOptionsButton::static_class_name() -> Bytes?
+pub fn PromptContentViewWithMoreOptionsButton::tap(Self, (Self) -> Unit) -> Self
+pub fn PromptContentViewWithMoreOptionsButton::to_repr(Self) -> @debug.Repr
+pub fn PromptContentViewWithMoreOptionsButton::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] PromptContentViewWithMoreOptionsButton::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn PromptContentViewWithMoreOptionsButton::write_to_parcel_available() -> Bool
+pub impl Eq for PromptContentViewWithMoreOptionsButton
+pub impl Hash for PromptContentViewWithMoreOptionsButton
+pub impl Show for PromptContentViewWithMoreOptionsButton
+pub impl @debug.Debug for PromptContentViewWithMoreOptionsButton
+pub impl IsPromptContentView for PromptContentViewWithMoreOptionsButton
+pub impl IsPromptContentViewWithMoreOptionsButton for PromptContentViewWithMoreOptionsButton
+pub impl @AndroidOs.IsParcelable for PromptContentViewWithMoreOptionsButton
+pub impl @JavaLang.IsObject for PromptContentViewWithMoreOptionsButton
+pub impl @JniRuntime.JavaObject for PromptContentViewWithMoreOptionsButton
+
+pub struct PromptContentViewWithMoreOptionsButton_Builder(@JniRuntime.JObject)
+pub fn PromptContentViewWithMoreOptionsButton_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PromptContentViewWithMoreOptionsButton_Builder::as_object(Self) -> @JavaLang.Object
+pub fn PromptContentViewWithMoreOptionsButton_Builder::as_prompt_content_view_with_more_options_button_builder(Self) -> Self
+pub fn PromptContentViewWithMoreOptionsButton_Builder::build(Self) -> PromptContentViewWithMoreOptionsButton raise @JniRuntime.JniError
+pub fn PromptContentViewWithMoreOptionsButton_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] PromptContentViewWithMoreOptionsButton_Builder::cast(T) -> Self?
+pub fn PromptContentViewWithMoreOptionsButton_Builder::equal(Self, Self) -> Bool
+pub fn PromptContentViewWithMoreOptionsButton_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PromptContentViewWithMoreOptionsButton_Builder::hash(Self) -> Int32
+pub fn PromptContentViewWithMoreOptionsButton_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn PromptContentViewWithMoreOptionsButton_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn PromptContentViewWithMoreOptionsButton_Builder::new_available() -> Bool
+pub fn PromptContentViewWithMoreOptionsButton_Builder::not_equal(Self, Self) -> Bool
+pub fn PromptContentViewWithMoreOptionsButton_Builder::output(Self, &Logger) -> Unit
+pub fn PromptContentViewWithMoreOptionsButton_Builder::set_description(Self, String) -> Self raise @JniRuntime.JniError
+pub fn PromptContentViewWithMoreOptionsButton_Builder::set_description_available() -> Bool
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @AndroidContent.IsDialogInterface_OnClickListener] PromptContentViewWithMoreOptionsButton_Builder::set_more_options_button_listener(Self, T0, T1) -> Self raise @JniRuntime.JniError
+pub fn PromptContentViewWithMoreOptionsButton_Builder::set_more_options_button_listener_available() -> Bool
+pub fn PromptContentViewWithMoreOptionsButton_Builder::static_class_name() -> Bytes?
+pub fn PromptContentViewWithMoreOptionsButton_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn PromptContentViewWithMoreOptionsButton_Builder::to_repr(Self) -> @debug.Repr
+pub fn PromptContentViewWithMoreOptionsButton_Builder::to_string(Self) -> String
+pub impl Eq for PromptContentViewWithMoreOptionsButton_Builder
+pub impl Hash for PromptContentViewWithMoreOptionsButton_Builder
+pub impl Show for PromptContentViewWithMoreOptionsButton_Builder
+pub impl @debug.Debug for PromptContentViewWithMoreOptionsButton_Builder
+pub impl IsPromptContentViewWithMoreOptionsButton_Builder for PromptContentViewWithMoreOptionsButton_Builder
+pub impl @JavaLang.IsObject for PromptContentViewWithMoreOptionsButton_Builder
+pub impl @JniRuntime.JavaObject for PromptContentViewWithMoreOptionsButton_Builder
+
+pub struct PromptVerticalListContentView(@JniRuntime.JObject)
+pub fn PromptVerticalListContentView::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PromptVerticalListContentView::as_object(Self) -> @JavaLang.Object
+pub fn PromptVerticalListContentView::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn PromptVerticalListContentView::as_prompt_content_view(Self) -> PromptContentView
+pub fn PromptVerticalListContentView::as_prompt_vertical_list_content_view(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PromptVerticalListContentView::cast(T) -> Self?
+pub fn PromptVerticalListContentView::creator_available() -> Bool
+pub fn PromptVerticalListContentView::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn PromptVerticalListContentView::describe_contents_available() -> Bool
+pub fn PromptVerticalListContentView::description(Self) -> String? raise @JniRuntime.JniError
+pub fn PromptVerticalListContentView::description_available() -> Bool
+pub fn PromptVerticalListContentView::equal(Self, Self) -> Bool
+pub fn PromptVerticalListContentView::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PromptVerticalListContentView::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn PromptVerticalListContentView::hash(Self) -> Int32
+pub fn PromptVerticalListContentView::hash_combine(Self, Hasher) -> Unit
+pub fn PromptVerticalListContentView::list_items(Self) -> @JavaUtil.List[PromptContentItem] raise @JniRuntime.JniError
+pub fn PromptVerticalListContentView::list_items_available() -> Bool
+pub fn PromptVerticalListContentView::max_each_item_character_number() -> Int32 raise @JniRuntime.JniError
+pub fn PromptVerticalListContentView::max_each_item_character_number_available() -> Bool
+pub fn PromptVerticalListContentView::max_item_count() -> Int32 raise @JniRuntime.JniError
+pub fn PromptVerticalListContentView::max_item_count_available() -> Bool
+pub fn PromptVerticalListContentView::not_equal(Self, Self) -> Bool
+pub fn PromptVerticalListContentView::output(Self, &Logger) -> Unit
+pub fn PromptVerticalListContentView::static_class_name() -> Bytes?
+pub fn PromptVerticalListContentView::tap(Self, (Self) -> Unit) -> Self
+pub fn PromptVerticalListContentView::to_repr(Self) -> @debug.Repr
+pub fn PromptVerticalListContentView::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] PromptVerticalListContentView::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn PromptVerticalListContentView::write_to_parcel_available() -> Bool
+pub impl Eq for PromptVerticalListContentView
+pub impl Hash for PromptVerticalListContentView
+pub impl Show for PromptVerticalListContentView
+pub impl @debug.Debug for PromptVerticalListContentView
+pub impl IsPromptContentView for PromptVerticalListContentView
+pub impl IsPromptVerticalListContentView for PromptVerticalListContentView
+pub impl @AndroidOs.IsParcelable for PromptVerticalListContentView
+pub impl @JavaLang.IsObject for PromptVerticalListContentView
+pub impl @JniRuntime.JavaObject for PromptVerticalListContentView
+
+pub struct PromptVerticalListContentView_Builder(@JniRuntime.JObject)
+pub fn[T : IsPromptContentItem] PromptVerticalListContentView_Builder::add_list_item(Self, T) -> Self raise @JniRuntime.JniError
+pub fn PromptVerticalListContentView_Builder::add_list_item_available() -> Bool
+pub fn[T : IsPromptContentItem] PromptVerticalListContentView_Builder::add_list_item_int(Self, T, Int32) -> Self raise @JniRuntime.JniError
+pub fn PromptVerticalListContentView_Builder::add_list_item_int_available() -> Bool
+pub fn PromptVerticalListContentView_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PromptVerticalListContentView_Builder::as_object(Self) -> @JavaLang.Object
+pub fn PromptVerticalListContentView_Builder::as_prompt_vertical_list_content_view_builder(Self) -> Self
+pub fn PromptVerticalListContentView_Builder::build(Self) -> PromptVerticalListContentView raise @JniRuntime.JniError
+pub fn PromptVerticalListContentView_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] PromptVerticalListContentView_Builder::cast(T) -> Self?
+pub fn PromptVerticalListContentView_Builder::equal(Self, Self) -> Bool
+pub fn PromptVerticalListContentView_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PromptVerticalListContentView_Builder::hash(Self) -> Int32
+pub fn PromptVerticalListContentView_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn PromptVerticalListContentView_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn PromptVerticalListContentView_Builder::new_available() -> Bool
+pub fn PromptVerticalListContentView_Builder::not_equal(Self, Self) -> Bool
+pub fn PromptVerticalListContentView_Builder::output(Self, &Logger) -> Unit
+pub fn PromptVerticalListContentView_Builder::set_description(Self, String) -> Self raise @JniRuntime.JniError
+pub fn PromptVerticalListContentView_Builder::set_description_available() -> Bool
+pub fn PromptVerticalListContentView_Builder::static_class_name() -> Bytes?
+pub fn PromptVerticalListContentView_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn PromptVerticalListContentView_Builder::to_repr(Self) -> @debug.Repr
+pub fn PromptVerticalListContentView_Builder::to_string(Self) -> String
+pub impl Eq for PromptVerticalListContentView_Builder
+pub impl Hash for PromptVerticalListContentView_Builder
+pub impl Show for PromptVerticalListContentView_Builder
+pub impl @debug.Debug for PromptVerticalListContentView_Builder
+pub impl IsPromptVerticalListContentView_Builder for PromptVerticalListContentView_Builder
+pub impl @JavaLang.IsObject for PromptVerticalListContentView_Builder
+pub impl @JniRuntime.JavaObject for PromptVerticalListContentView_Builder
 
 // Type aliases
 
 // Traits
+pub(open) trait BiometricPrompt_AuthenticationCallbackImpl {
+  fn on_authentication_error(Self, BiometricPrompt_AuthenticationCallback, Int32, @JavaLang.CharSequence?) -> Unit raise = _
+  fn on_authentication_succeeded(Self, BiometricPrompt_AuthenticationCallback, BiometricPrompt_AuthenticationResult?) -> Unit raise = _
+  fn on_authentication_failed(Self, BiometricPrompt_AuthenticationCallback) -> Unit raise = _
+}
+
 pub(open) trait IsBiometricManager {
   fn as_biometric_manager(Self) -> BiometricManager
 }
 
+pub(open) trait IsBiometricManager_Authenticators {
+  fn as_biometric_manager_authenticators(Self) -> BiometricManager_Authenticators
+}
+
+pub(open) trait IsBiometricManager_Strings {
+  fn as_biometric_manager_strings(Self) -> BiometricManager_Strings
+}
+
 pub(open) trait IsBiometricPrompt {
   fn as_biometric_prompt(Self) -> BiometricPrompt
+}
+
+pub(open) trait IsBiometricPrompt_AuthenticationCallback {
+  fn as_biometric_prompt_authentication_callback(Self) -> BiometricPrompt_AuthenticationCallback
+}
+
+pub(open) trait IsBiometricPrompt_AuthenticationResult {
+  fn as_biometric_prompt_authentication_result(Self) -> BiometricPrompt_AuthenticationResult
+}
+
+pub(open) trait IsBiometricPrompt_Builder {
+  fn as_biometric_prompt_builder(Self) -> BiometricPrompt_Builder
+}
+
+pub(open) trait IsBiometricPrompt_CryptoObject {
+  fn as_biometric_prompt_crypto_object(Self) -> BiometricPrompt_CryptoObject
+}
+
+pub(open) trait IsPromptContentItem {
+  fn as_prompt_content_item(Self) -> PromptContentItem
+}
+
+pub(open) trait IsPromptContentItemBulletedText {
+  fn as_prompt_content_item_bulleted_text(Self) -> PromptContentItemBulletedText
+}
+
+pub(open) trait IsPromptContentItemPlainText {
+  fn as_prompt_content_item_plain_text(Self) -> PromptContentItemPlainText
+}
+
+pub(open) trait IsPromptContentView {
+  fn as_prompt_content_view(Self) -> PromptContentView
+}
+
+pub(open) trait IsPromptContentViewWithMoreOptionsButton {
+  fn as_prompt_content_view_with_more_options_button(Self) -> PromptContentViewWithMoreOptionsButton
+}
+
+pub(open) trait IsPromptContentViewWithMoreOptionsButton_Builder {
+  fn as_prompt_content_view_with_more_options_button_builder(Self) -> PromptContentViewWithMoreOptionsButton_Builder
+}
+
+pub(open) trait IsPromptVerticalListContentView {
+  fn as_prompt_vertical_list_content_view(Self) -> PromptVerticalListContentView
+}
+
+pub(open) trait IsPromptVerticalListContentView_Builder {
+  fn as_prompt_vertical_list_content_view_builder(Self) -> PromptVerticalListContentView_Builder
 }

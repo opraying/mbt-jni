@@ -1,0 +1,1 @@
+../generated/AndroidServiceWallpaper/WallpaperService.generated.mbt

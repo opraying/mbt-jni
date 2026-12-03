@@ -1610,6 +1610,175 @@ int32_t jni_ndk_shared_memory_set_prot(int32_t fd, int32_t prot) {
   return rc == 0 ? 1 : 0;
 }
 
+/* --------------------------------------------------------------------------
+ * 6. Batch MotionEvent & Wear OS Rotary Axis Reader
+ * -------------------------------------------------------------------------- */
+
+typedef struct {
+  jclass cls;
+  jmethodID get_action_masked;
+  jmethodID get_action_index;
+  jmethodID get_pointer_count;
+  jmethodID get_history_size;
+  jmethodID get_event_time;
+  jmethodID get_button_state;
+  jmethodID get_meta_state;
+  jmethodID get_axis_value;
+  jmethodID get_pointer_id;
+  jmethodID get_tool_type;
+  jmethodID get_x;
+  jmethodID get_y;
+  jmethodID get_pressure;
+  jmethodID get_size;
+  jmethodID get_hist_x;
+  jmethodID get_hist_y;
+  int initialized;
+} jni_motion_ids_t;
+
+static pthread_mutex_t g_motion_mu = PTHREAD_MUTEX_INITIALIZER;
+static jni_motion_ids_t g_motion_ids = {0};
+
+static int ensure_motion_ids(JNIEnv *env) {
+  int ok;
+  pthread_mutex_lock(&g_motion_mu);
+  if (!g_motion_ids.initialized) {
+    jclass local = (*env)->FindClass(env, "android/view/MotionEvent");
+    if (local != NULL) {
+      jclass global = (jclass)(*env)->NewGlobalRef(env, local);
+      (*env)->DeleteLocalRef(env, local);
+      if (global != NULL) {
+        g_motion_ids.cls = global;
+        g_motion_ids.get_action_masked =
+            (*env)->GetMethodID(env, global, "getActionMasked", "()I");
+        g_motion_ids.get_action_index =
+            (*env)->GetMethodID(env, global, "getActionIndex", "()I");
+        g_motion_ids.get_pointer_count =
+            (*env)->GetMethodID(env, global, "getPointerCount", "()I");
+        g_motion_ids.get_history_size =
+            (*env)->GetMethodID(env, global, "getHistorySize", "()I");
+        g_motion_ids.get_event_time =
+            (*env)->GetMethodID(env, global, "getEventTime", "()J");
+        g_motion_ids.get_button_state =
+            (*env)->GetMethodID(env, global, "getButtonState", "()I");
+        g_motion_ids.get_meta_state =
+            (*env)->GetMethodID(env, global, "getMetaState", "()I");
+        g_motion_ids.get_axis_value =
+            (*env)->GetMethodID(env, global, "getAxisValue", "(I)F");
+        g_motion_ids.get_pointer_id =
+            (*env)->GetMethodID(env, global, "getPointerId", "(I)I");
+        g_motion_ids.get_tool_type =
+            (*env)->GetMethodID(env, global, "getToolType", "(I)I");
+        g_motion_ids.get_x = (*env)->GetMethodID(env, global, "getX", "(I)F");
+        g_motion_ids.get_y = (*env)->GetMethodID(env, global, "getY", "(I)F");
+        g_motion_ids.get_pressure =
+            (*env)->GetMethodID(env, global, "getPressure", "(I)F");
+        g_motion_ids.get_size =
+            (*env)->GetMethodID(env, global, "getSize", "(I)F");
+        g_motion_ids.get_hist_x =
+            (*env)->GetMethodID(env, global, "getHistoricalX", "(II)F");
+        g_motion_ids.get_hist_y =
+            (*env)->GetMethodID(env, global, "getHistoricalY", "(II)F");
+        if ((*env)->ExceptionCheck(env)) {
+          (*env)->ExceptionClear(env);
+        }
+      }
+    } else if ((*env)->ExceptionCheck(env)) {
+      (*env)->ExceptionClear(env);
+    }
+    g_motion_ids.initialized = 1;
+  }
+  ok = (g_motion_ids.cls != NULL && g_motion_ids.get_action_masked != NULL &&
+        g_motion_ids.get_pointer_count != NULL && g_motion_ids.get_x != NULL &&
+        g_motion_ids.get_y != NULL);
+  pthread_mutex_unlock(&g_motion_mu);
+  return ok;
+}
+
+int32_t jni_ndk_motion_event_read(void *ev_obj, int32_t include_history,
+                                  int32_t *out_hdr, int64_t *out_time,
+                                  float *out_axes, int32_t max_ptrs,
+                                  int32_t *out_ptr_meta, float *out_ptr_vals,
+                                  int32_t max_hist_floats, float *out_hist_xy) {
+  JNIEnv *env = (JNIEnv *)jni_ensure_env();
+  jobject obj;
+  int32_t ptr_count = 0;
+  int32_t hist_size = 0;
+  int32_t hist_written = 0;
+  if (env == NULL || ev_obj == NULL || out_hdr == NULL || out_time == NULL ||
+      out_axes == NULL || out_ptr_meta == NULL || out_ptr_vals == NULL) {
+    return -1;
+  }
+  obj = peer(ev_obj);
+  if (obj == NULL) {
+    return -1;
+  }
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    if (!ensure_motion_ids(env)) {
+      return -1;
+    }
+    out_hdr[0] = (int32_t)(*env)->CallIntMethod(env, obj,
+                                                g_motion_ids.get_action_masked);
+    out_hdr[1] = (int32_t)(*env)->CallIntMethod(env, obj,
+                                                g_motion_ids.get_action_index);
+    ptr_count = (int32_t)(*env)->CallIntMethod(env, obj,
+                                               g_motion_ids.get_pointer_count);
+    hist_size = (int32_t)(*env)->CallIntMethod(env, obj,
+                                               g_motion_ids.get_history_size);
+    out_hdr[2] = ptr_count;
+    out_hdr[3] = hist_size;
+    out_hdr[4] = (int32_t)(*env)->CallIntMethod(env, obj,
+                                                g_motion_ids.get_button_state);
+    out_hdr[5] = (int32_t)(*env)->CallIntMethod(env, obj,
+                                                g_motion_ids.get_meta_state);
+    out_time[0] =
+        (int64_t)(*env)->CallLongMethod(env, obj, g_motion_ids.get_event_time);
+    /* AXIS_VSCROLL = 9, AXIS_HSCROLL = 10, AXIS_SCROLL (Wear OS rotary) = 26 */
+    out_axes[0] = (float)(*env)->CallFloatMethod(
+        env, obj, g_motion_ids.get_axis_value, (jint)9);
+    out_axes[1] = (float)(*env)->CallFloatMethod(
+        env, obj, g_motion_ids.get_axis_value, (jint)10);
+    out_axes[2] = (float)(*env)->CallFloatMethod(
+        env, obj, g_motion_ids.get_axis_value, (jint)26);
+    if ((*env)->ExceptionCheck(env)) {
+      jni_capture_exception(env);
+      return -1;
+    }
+    int32_t n_ptrs = ptr_count < 0 ? 0 : (ptr_count > max_ptrs ? max_ptrs : ptr_count);
+    out_hdr[2] = n_ptrs;
+    for (int32_t i = 0; i < n_ptrs; i++) {
+      out_ptr_meta[i * 2 + 0] = (int32_t)(*env)->CallIntMethod(
+          env, obj, g_motion_ids.get_pointer_id, (jint)i);
+      out_ptr_meta[i * 2 + 1] = (int32_t)(*env)->CallIntMethod(
+          env, obj, g_motion_ids.get_tool_type, (jint)i);
+      out_ptr_vals[i * 4 + 0] =
+          (float)(*env)->CallFloatMethod(env, obj, g_motion_ids.get_x, (jint)i);
+      out_ptr_vals[i * 4 + 1] =
+          (float)(*env)->CallFloatMethod(env, obj, g_motion_ids.get_y, (jint)i);
+      out_ptr_vals[i * 4 + 2] = (float)(*env)->CallFloatMethod(
+          env, obj, g_motion_ids.get_pressure, (jint)i);
+      out_ptr_vals[i * 4 + 3] = (float)(*env)->CallFloatMethod(
+          env, obj, g_motion_ids.get_size, (jint)i);
+    }
+    if (include_history && hist_size > 0 && n_ptrs > 0 && out_hist_xy != NULL &&
+        max_hist_floats >= 2) {
+      for (int32_t h = 0; h < hist_size && hist_written + 2 <= max_hist_floats;
+           h++) {
+        out_hist_xy[hist_written++] = (float)(*env)->CallFloatMethod(
+            env, obj, g_motion_ids.get_hist_x, (jint)0, (jint)h);
+        out_hist_xy[hist_written++] = (float)(*env)->CallFloatMethod(
+            env, obj, g_motion_ids.get_hist_y, (jint)0, (jint)h);
+      }
+    }
+    out_hdr[3] = hist_written;
+    if ((*env)->ExceptionCheck(env)) {
+      jni_capture_exception(env);
+      return -1;
+    }
+  }
+  return 0;
+}
+
 #else
 
 static void ndk_host_noop_finalize(void *p) { (void)p; }
@@ -1861,6 +2030,24 @@ int32_t jni_ndk_shared_memory_set_prot(int32_t fd, int32_t prot) {
   (void)fd;
   (void)prot;
   return 0;
+}
+
+int32_t jni_ndk_motion_event_read(void *ev_obj, int32_t include_history,
+                                  int32_t *out_hdr, int64_t *out_time,
+                                  float *out_axes, int32_t max_ptrs,
+                                  int32_t *out_ptr_meta, float *out_ptr_vals,
+                                  int32_t max_hist_floats, float *out_hist_xy) {
+  (void)ev_obj;
+  (void)include_history;
+  (void)out_hdr;
+  (void)out_time;
+  (void)out_axes;
+  (void)max_ptrs;
+  (void)out_ptr_meta;
+  (void)out_ptr_vals;
+  (void)max_hist_floats;
+  (void)out_hist_xy;
+  return -1;
 }
 
 #endif

@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceComplicationsData/ColorRamp.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/BroadcastsObserver.generated.mbt

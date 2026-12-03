@@ -2060,6 +2060,8 @@ pub fn[V : IsView] on_click_typed(V, (View) -> Unit) -> @JniRuntime.Subscription
 
 pub fn on_vsync_frame((Int64) -> Unit) -> @JniRuntime.Subscription raise @JniRuntime.JniError
 
+pub fn[C : @AndroidContent.IsContext] scaled_vertical_scroll_factor(C) -> Float
+
 // Errors
 
 // Types and methods
@@ -4415,6 +4417,7 @@ pub fn MotionEvent::as_object(Self) -> @JavaLang.Object
 pub fn MotionEvent::as_parcelable(Self) -> @AndroidOs.Parcelable
 pub fn MotionEvent::axis_from_string(String) -> Int32
 pub fn MotionEvent::axis_to_string(Int32) -> String?
+pub fn MotionEvent::batch_read(Self, include_history? : Bool) -> @JniRuntime.MotionEventBatch?
 pub fn MotionEvent::button_state(Self) -> Int32
 pub fn[T : @JniRuntime.JavaObject] MotionEvent::cast(T) -> Self?
 pub fn MotionEvent::classification(Self) -> Int32 raise @JniRuntime.JniError
@@ -4500,6 +4503,7 @@ pub fn MotionEvent::pressure(Self) -> Float
 pub fn MotionEvent::raw_x(Self) -> Float
 pub fn MotionEvent::raw_y(Self) -> Float
 pub fn MotionEvent::recycle(Self) -> Unit
+pub fn MotionEvent::rotary_scroll(Self) -> Float?
 pub fn MotionEvent::set_action(Self, Int32) -> Unit
 pub fn MotionEvent::set_edge_flags(Self, Int32) -> Unit
 pub fn MotionEvent::set_location(Self, Float, Float) -> Unit
@@ -8050,9 +8054,11 @@ pub fn View::on_finish_temporary_detach(Self) -> Unit
 pub fn View::on_focus_change(Self, (Self, Bool) -> Unit) -> @JniRuntime.Subscription
 pub fn View::on_focus_change_listener(Self) -> View_OnFocusChangeListener?
 pub fn[T : @AndroidGraphics.IsRect] View::on_focus_changed(Self, Bool, Int32, T?) -> Unit
+pub fn View::on_generic_motion(Self, (Self, MotionEvent) -> Bool) -> @JniRuntime.Subscription
 pub fn[T : IsMotionEvent] View::on_generic_motion_event(Self, T) -> Bool
 pub fn View::on_hover_changed(Self, Bool) -> Unit
 pub fn[T : IsMotionEvent] View::on_hover_event(Self, T) -> Bool
+pub fn View::on_ime_animation(Self, (Int32, Float) -> Unit) -> @JniRuntime.Subscription
 pub fn View::on_initialize_accessibility_event(Self, @JniRuntime.JObject) -> Unit
 pub fn View::on_initialize_accessibility_node_info(Self, @JniRuntime.JObject) -> Unit
 pub fn View::on_key(Self, (Self, Int32, KeyEvent) -> Bool) -> @JniRuntime.Subscription
@@ -12414,9 +12420,12 @@ pub fn[T : @JniRuntime.JavaObject] WindowInsetsAnimation_Callback::cast(T) -> Se
 pub fn WindowInsetsAnimation_Callback::dispatch_mode(Self) -> Int32 raise @JniRuntime.JniError
 pub fn WindowInsetsAnimation_Callback::dispatch_mode_available() -> Bool
 pub fn WindowInsetsAnimation_Callback::equal(Self, Self) -> Bool
+pub fn WindowInsetsAnimation_Callback::from_impl(&WindowInsetsAnimation_CallbackImpl, Int32) -> Self raise @JniRuntime.JniError
+pub fn WindowInsetsAnimation_Callback::from_impl_available() -> Bool
 pub fn WindowInsetsAnimation_Callback::from_jobject(@JniRuntime.JObject) -> Self
 pub fn WindowInsetsAnimation_Callback::hash(Self) -> Int32
 pub fn WindowInsetsAnimation_Callback::hash_combine(Self, Hasher) -> Unit
+pub fn WindowInsetsAnimation_Callback::impl_class_name() -> String
 pub fn WindowInsetsAnimation_Callback::new(Int32) -> Self raise @JniRuntime.JniError
 pub fn WindowInsetsAnimation_Callback::new_available() -> Bool
 pub fn WindowInsetsAnimation_Callback::not_equal(Self, Self) -> Bool
@@ -12429,7 +12438,12 @@ pub fn WindowInsetsAnimation_Callback::on_progress_available() -> Bool
 pub fn[T0 : IsWindowInsetsAnimation, T1 : IsWindowInsetsAnimation_Bounds] WindowInsetsAnimation_Callback::on_start(Self, T0, T1) -> WindowInsetsAnimation_Bounds raise @JniRuntime.JniError
 pub fn WindowInsetsAnimation_Callback::on_start_available() -> Bool
 pub fn WindowInsetsAnimation_Callback::output(Self, &Logger) -> Unit
+pub fn WindowInsetsAnimation_Callback::register_impl_factory((Self) -> &WindowInsetsAnimation_CallbackImpl raise) -> Unit raise @JniRuntime.JniError
+pub fn WindowInsetsAnimation_Callback::replace_impl_factory((Self) -> &WindowInsetsAnimation_CallbackImpl raise) -> Unit raise @JniRuntime.JniError
 pub fn WindowInsetsAnimation_Callback::static_class_name() -> Bytes?
+pub fn WindowInsetsAnimation_Callback::super_on_end(Self, WindowInsetsAnimation) -> Unit raise @JniRuntime.JniError
+pub fn WindowInsetsAnimation_Callback::super_on_prepare(Self, WindowInsetsAnimation) -> Unit raise @JniRuntime.JniError
+pub fn WindowInsetsAnimation_Callback::super_on_start(Self, WindowInsetsAnimation, WindowInsetsAnimation_Bounds) -> WindowInsetsAnimation_Bounds raise @JniRuntime.JniError
 pub fn WindowInsetsAnimation_Callback::tap(Self, (Self) -> Unit) -> Self
 pub fn WindowInsetsAnimation_Callback::to_repr(Self) -> @debug.Repr
 pub fn WindowInsetsAnimation_Callback::to_string(Self) -> String
@@ -13855,4 +13869,11 @@ pub(open) trait View_AccessibilityDelegateImpl {
 
 pub(open) trait View_OnClickListenerImpl {
   fn on_click(Self, View_OnClickListener, View?) -> Unit raise
+}
+
+pub(open) trait WindowInsetsAnimation_CallbackImpl {
+  fn on_prepare(Self, WindowInsetsAnimation_Callback, WindowInsetsAnimation) -> Unit raise = _
+  fn on_start(Self, WindowInsetsAnimation_Callback, WindowInsetsAnimation, WindowInsetsAnimation_Bounds) -> WindowInsetsAnimation_Bounds raise = _
+  fn on_progress(Self, WindowInsetsAnimation_Callback, WindowInsets, @JavaUtil.List[@JniRuntime.JObject]) -> WindowInsets raise
+  fn on_end(Self, WindowInsetsAnimation_Callback, WindowInsetsAnimation) -> Unit raise = _
 }

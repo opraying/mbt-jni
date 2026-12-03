@@ -19,6 +19,10 @@ test "window chrome helpers are safe on host" {
   let pad_sub = view.apply_system_bar_padding()
   assert_true(!pad_sub.is_active())
   pad_sub.cancel()
+
+  let ime_sub = view.on_ime_animation(fn(_bottom, _fraction) { () })
+  assert_true(!ime_sub.is_active())
+  ime_sub.cancel()
 }
 
 ///|

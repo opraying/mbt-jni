@@ -108,10 +108,20 @@ def member_since(owner, key, seen):
 ref = re.compile(r'=\s+(Class|Methodref|InterfaceMethodref|Fieldref)\s+\S+\s+//\s+(.*)$')
 bad = set()
 current = "?"
+eff_min = min_api
 checked = 0
 for line in open(javap, encoding="utf-8", errors="replace"):
     if line.startswith("Classfile "):
         current = re.sub(r"^.*/jni-minsdk\.[^/]+/", "", line.split()[1])
+        eff_min = min_api
+        # Post-minSdk [subclass] stubs (mbt/sub/<owner>.class) are guarded by
+        # @JniRuntime.require_api(<owner.since>) before FindClass/new, so their
+        # effective floor is max(min_api, owner.since).
+        m_sub = re.match(r"^host/stubs/mbt[./]sub[./](.+)\.class$", current)
+        if m_sub:
+            sub_owner = m_sub.group(1).replace(".", "/")
+            if sub_owner in classes:
+                eff_min = max(min_api, classes[sub_owner][0])
         continue
     m = ref.search(line)
     if not m:
@@ -125,8 +135,8 @@ for line in open(javap, encoding="utf-8", errors="replace"):
             continue
         checked += 1
         since = classes[owner][0]
-        if since > min_api:
-            bad.add("%s: class %s (API %d)" % (current, owner, since))
+        if since > eff_min:
+            bad.add("%s: class %s (API %d > %d)" % (current, owner, since, eff_min))
         continue
     owner, _, rest = text.partition(".")
     name, _, desc = rest.partition(":")
@@ -135,8 +145,8 @@ for line in open(javap, encoding="utf-8", errors="replace"):
     checked += 1
     key = name + desc if kind != "Fieldref" else name
     since = max(classes[owner][0], member_since(owner, key, set()) or 0)
-    if since > min_api:
-        bad.add("%s: %s %s.%s (API %d)" % (current, kind, owner, key, since))
+    if since > eff_min:
+        bad.add("%s: %s %s.%s (API %d > %d)" % (current, kind, owner, key, since, eff_min))
 if bad:
     print("check-min-sdk: APIs above minSdk %d:" % min_api, file=sys.stderr)
     for b in sorted(bad):

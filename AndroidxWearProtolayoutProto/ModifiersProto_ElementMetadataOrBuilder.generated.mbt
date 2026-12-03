@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/ModifiersProto_ElementMetadataOrBuilder.generated.mbt

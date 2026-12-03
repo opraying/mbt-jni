@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceStyleData/DoubleRangeOptionWireFormat.generated.mbt

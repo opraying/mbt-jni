@@ -1,0 +1,1 @@
+../generated/AndroidxWearWidget/RoundedDrawable.generated.mbt

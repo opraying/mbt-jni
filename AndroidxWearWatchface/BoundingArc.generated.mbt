@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/BoundingArc.generated.mbt

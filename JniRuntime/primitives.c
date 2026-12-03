@@ -583,30 +583,6 @@ void jni_rethrow(void *throwable) {
   }
 }
 
-void *jni_prim_app_loader(void) {
-  JNIEnv *env = (JNIEnv *)jni_ensure_env();
-  jobject loader = (jobject)jni_app_loader();
-  jobject local = NULL;
-  if (env == NULL || loader == NULL) {
-    return NULL;
-  }
-  {
-    JNI_GIL_LEAF_SCOPE;
-    local = (*env)->NewLocalRef(env, loader);
-    if ((*env)->ExceptionCheck(env)) {
-      jni_capture_exception(env);
-      if (local != NULL) {
-        (*env)->DeleteLocalRef(env, local);
-      }
-      return NULL;
-    }
-  }
-  if (local == NULL) {
-    return NULL;
-  }
-  return jni_promote(env, local);
-}
-
 #else /* Host stubs */
 
 int32_t jni_monitor_enter(void *obj) {
@@ -725,7 +701,5 @@ void jni_throw_new(moonbit_bytes_t class_slash, moonbit_string_t message) {
 }
 
 void jni_rethrow(void *throwable) { (void)throwable; }
-
-void *jni_prim_app_loader(void) { return NULL; }
 
 #endif

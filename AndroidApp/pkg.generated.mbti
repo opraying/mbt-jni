@@ -13272,6 +13272,7 @@ pub fn Service::file_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
 pub fn Service::files_dir(Self) -> @JavaIo.File
 pub fn Service::foreground_service_type(Self) -> Int32 raise @JniRuntime.JniError
 pub fn Service::foreground_service_type_available() -> Bool
+pub fn Service::from_impl(&ServiceImpl) -> Self raise @JniRuntime.JniError
 pub fn Service::from_jobject(@JniRuntime.JObject) -> Self
 pub fn Service::get_color(Self, Int32) -> Int32
 pub fn Service::get_color_state_list(Self, Int32) -> @AndroidContentRes.ColorStateList
@@ -13291,6 +13292,7 @@ pub fn Service::get_text(Self, Int32) -> @JavaLang.CharSequence
 pub fn[T : @AndroidNet.IsUri] Service::grant_uri_permission(Self, String, T, Int32) -> Unit
 pub fn Service::hash(Self) -> Int32
 pub fn Service::hash_combine(Self, Hasher) -> Unit
+pub fn Service::impl_class_name() -> String
 pub fn Service::is_device_protected_storage(Self) -> Bool
 pub fn Service::is_restricted(Self) -> Bool
 pub fn Service::is_ui_context(Self) -> Bool raise @JniRuntime.JniError
@@ -13333,12 +13335,14 @@ pub fn Service::params(Self) -> @AndroidContent.ContextParams? raise @JniRuntime
 pub fn Service::peek_wallpaper(Self) -> @AndroidGraphicsDrawable.Drawable?
 pub fn[T : @AndroidContent.IsComponentCallbacks] Service::register_component_callbacks(Self, T) -> Unit
 pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsIntConsumer] Service::register_device_id_change_listener(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn Service::register_impl_factory((Self) -> &ServiceImpl raise) -> Unit raise @JniRuntime.JniError
 pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] Service::register_receiver(Self, T0?, T1) -> @AndroidContent.Intent?
 pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] Service::register_receiver_int(Self, T0?, T1, Int32) -> @AndroidContent.Intent?
 pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] Service::register_receiver_string_handler(Self, T0?, T1, String?, T3?) -> @AndroidContent.Intent?
 pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] Service::register_receiver_string_handler_int(Self, T0?, T1, String?, T3?, Int32) -> @AndroidContent.Intent?
 pub fn[T : @AndroidContent.IsIntent] Service::remove_sticky_broadcast(Self, T) -> Unit
 pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] Service::remove_sticky_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn Service::replace_impl_factory((Self) -> &ServiceImpl raise) -> Unit raise @JniRuntime.JniError
 pub fn Service::resources(Self) -> @AndroidContentRes.Resources
 pub fn Service::revoke_self_permission_on_kill(Self, String) -> Unit raise @JniRuntime.JniError
 pub fn[T : @JavaUtil.IsCollection] Service::revoke_self_permissions_on_kill(Self, T) -> Unit raise @JniRuntime.JniError
@@ -13384,6 +13388,11 @@ pub fn Service::stop_self(Self) -> Unit
 pub fn Service::stop_self_int(Self, Int32) -> Unit
 pub fn Service::stop_self_result(Self, Int32) -> Bool
 pub fn[T : @AndroidContent.IsIntent] Service::stop_service(Self, T) -> Bool
+pub fn Service::super_on_create(Self) -> Unit raise @JniRuntime.JniError
+pub fn Service::super_on_destroy(Self) -> Unit raise @JniRuntime.JniError
+pub fn Service::super_on_start_command(Self, @AndroidContent.Intent?, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn Service::super_on_task_removed(Self, @AndroidContent.Intent?) -> Unit raise @JniRuntime.JniError
+pub fn Service::super_on_trim_memory(Self, Int32) -> Unit raise @JniRuntime.JniError
 pub fn Service::tap(Self, (Self) -> Unit) -> Self
 pub fn Service::theme(Self) -> @AndroidContentRes.Resources_Theme
 pub fn Service::to_repr(Self) -> @debug.Repr
@@ -15837,4 +15846,13 @@ pub(open) trait IsWallpaperManager_OnColorsChangedListener {
 
 pub(open) trait IsZygotePreload {
   fn as_zygote_preload(Self) -> ZygotePreload
+}
+
+pub(open) trait ServiceImpl {
+  fn on_create(Self, Service) -> Unit raise = _
+  fn on_start_command(Self, Service, @AndroidContent.Intent?, Int32, Int32) -> Int32 raise = _
+  fn on_destroy(Self, Service) -> Unit raise = _
+  fn on_trim_memory(Self, Service, Int32) -> Unit raise = _
+  fn on_bind(Self, Service, @AndroidContent.Intent?) -> @AndroidOs.IBinder? raise
+  fn on_task_removed(Self, Service, @AndroidContent.Intent?) -> Unit raise = _
 }

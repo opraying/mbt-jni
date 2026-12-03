@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/Gles2TexturedTriangleList_Program.generated.mbt

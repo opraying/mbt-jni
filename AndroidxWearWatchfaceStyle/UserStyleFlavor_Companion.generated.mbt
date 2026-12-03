@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceStyle/UserStyleFlavor_Companion.generated.mbt

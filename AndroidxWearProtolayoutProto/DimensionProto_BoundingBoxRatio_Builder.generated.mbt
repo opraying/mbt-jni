@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/DimensionProto_BoundingBoxRatio_Builder.generated.mbt

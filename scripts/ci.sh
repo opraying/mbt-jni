@@ -59,8 +59,15 @@ echo "==> 3. whole-module moon check --deny-warn --target native"
 echo "==> 4. minSdk API check (runtime Java + subclass stubs)"
 ./scripts/check-min-sdk.sh || fail=1
 
-BASELINE_DIR="${API_BASELINE_DIR:-/Users/kee/Workspace/mbt-platforms/api-baselines/jni/0.1.0}"
-if [[ -d "${BASELINE_DIR}" ]]; then
+BASELINE_DIR="${API_BASELINE_DIR:-}"
+if [[ -z "${BASELINE_DIR}" ]]; then
+  BASELINE_PARENT="${PWD}/../../mbt-platforms/api-baselines/jni"
+  if [[ -d "${BASELINE_PARENT}" ]]; then
+    BASELINE_DIR="$(ls -1d "${BASELINE_PARENT}"/*/ 2>/dev/null | sort -V | tail -n 1 || true)"
+    BASELINE_DIR="${BASELINE_DIR%/}"
+  fi
+fi
+if [[ -n "${BASELINE_DIR}" && -d "${BASELINE_DIR}" ]]; then
   echo "==> 4b. API snapshot diff against ${BASELINE_DIR}"
   ./scripts/api-snapshot.sh diff "${BASELINE_DIR}" || fail=1
 fi

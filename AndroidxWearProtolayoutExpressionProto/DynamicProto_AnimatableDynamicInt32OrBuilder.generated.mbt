@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutExpressionProto/DynamicProto_AnimatableDynamicInt32OrBuilder.generated.mbt

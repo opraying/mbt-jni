@@ -112,22 +112,4 @@ test "reflection, hierarchy, alloc, throw and dex primitives behave safely on ho
 
   @JniRuntime.throw_new(b"java/lang/IllegalArgumentException", "bad arg 你好")
   @JniRuntime.rethrow(obj)
-
-  let mut dex_unavail = false
-  ignore(@JniRuntime.load_dex_bytes(b"dex\n035\x00"[:])) catch {
-    e => dex_unavail = e.is_unavailable()
-  }
-  assert_true(dex_unavail)
-
-  let mut dex_parent_unavail = false
-  ignore(@JniRuntime.load_dex_bytes(b"dex"[:], parent_loader=obj)) catch {
-    e => dex_parent_unavail = e.is_unavailable()
-  }
-  assert_true(dex_parent_unavail)
-
-  let mut load_cls_unavail = false
-  ignore(@JniRuntime.load_dex_class(obj, "java.lang.String")) catch {
-    e => load_cls_unavail = e.is_unavailable()
-  }
-  assert_true(load_cls_unavail)
 }

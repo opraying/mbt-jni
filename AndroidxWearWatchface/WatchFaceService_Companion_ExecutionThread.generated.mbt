@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/WatchFaceService_Companion_ExecutionThread.generated.mbt

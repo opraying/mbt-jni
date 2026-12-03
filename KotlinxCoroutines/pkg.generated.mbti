@@ -31,6 +31,30 @@ pub impl[T] @debug.Debug for CancellableContinuation[T]
 pub impl[T] @JniRuntime.JavaObject for CancellableContinuation[T]
 pub impl[T] IsCancellableContinuation for CancellableContinuation[T]
 
+pub struct CompletableDeferred[T](@JniRuntime.JObject)
+pub fn[T] CompletableDeferred::as_completable_deferred(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] CompletableDeferred::as_deferred(Self[T]) -> Deferred[@JniRuntime.JObject]
+pub fn[T] CompletableDeferred::as_job(Self[T]) -> Job
+pub fn[T] CompletableDeferred::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] CompletableDeferred::equal(Self[T], Self[T]) -> Bool
+pub fn[T] CompletableDeferred::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] CompletableDeferred::hash(Self[T]) -> Int32
+pub fn[T] CompletableDeferred::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] CompletableDeferred::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] CompletableDeferred::output(Self[T], &Logger) -> Unit
+pub fn[T] CompletableDeferred::static_class_name() -> Bytes?
+pub fn[T] CompletableDeferred::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] CompletableDeferred::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] CompletableDeferred::to_string(Self[T]) -> String
+pub impl[T] Eq for CompletableDeferred[T]
+pub impl[T] Hash for CompletableDeferred[T]
+pub impl[T] Show for CompletableDeferred[T]
+pub impl[T] @debug.Debug for CompletableDeferred[T]
+pub impl[T] @JniRuntime.JavaObject for CompletableDeferred[T]
+pub impl[T] IsCompletableDeferred for CompletableDeferred[T]
+pub impl[T] IsDeferred for CompletableDeferred[T]
+pub impl[T] IsJob for CompletableDeferred[T]
+
 pub struct CoroutineDispatcher(@JniRuntime.JObject)
 pub fn CoroutineDispatcher::as_coroutine_dispatcher(Self) -> Self
 pub fn CoroutineDispatcher::as_jobject(Self) -> @JniRuntime.JObject
@@ -91,6 +115,28 @@ pub impl @debug.Debug for CoroutineStart
 pub impl @JniRuntime.JavaObject for CoroutineStart
 pub impl IsCoroutineStart for CoroutineStart
 
+pub struct Deferred[T](@JniRuntime.JObject)
+pub fn[T] Deferred::as_deferred(Self[T]) -> Self[@JniRuntime.JObject]
+pub fn[T] Deferred::as_job(Self[T]) -> Job
+pub fn[T] Deferred::as_jobject(Self[T]) -> @JniRuntime.JObject
+pub fn[T] Deferred::equal(Self[T], Self[T]) -> Bool
+pub fn[T] Deferred::from_jobject(@JniRuntime.JObject) -> Self[T]
+pub fn[T] Deferred::hash(Self[T]) -> Int32
+pub fn[T] Deferred::hash_combine(Self[T], Hasher) -> Unit
+pub fn[T] Deferred::not_equal(Self[T], Self[T]) -> Bool
+pub fn[T] Deferred::output(Self[T], &Logger) -> Unit
+pub fn[T] Deferred::static_class_name() -> Bytes?
+pub fn[T] Deferred::tap(Self[T], (Self[T]) -> Unit) -> Self[T]
+pub fn[T] Deferred::to_repr(Self[T]) -> @debug.Repr
+pub fn[T] Deferred::to_string(Self[T]) -> String
+pub impl[T] Eq for Deferred[T]
+pub impl[T] Hash for Deferred[T]
+pub impl[T] Show for Deferred[T]
+pub impl[T] @debug.Debug for Deferred[T]
+pub impl[T] @JniRuntime.JavaObject for Deferred[T]
+pub impl[T] IsDeferred for Deferred[T]
+pub impl[T] IsJob for Deferred[T]
+
 pub struct Job(@JniRuntime.JObject)
 pub fn Job::as_job(Self) -> Self
 pub fn Job::as_jobject(Self) -> @JniRuntime.JObject
@@ -118,6 +164,10 @@ pub(open) trait IsCancellableContinuation {
   fn as_cancellable_continuation(Self) -> CancellableContinuation[@JniRuntime.JObject]
 }
 
+pub(open) trait IsCompletableDeferred {
+  fn as_completable_deferred(Self) -> CompletableDeferred[@JniRuntime.JObject]
+}
+
 pub(open) trait IsCoroutineDispatcher {
   fn as_coroutine_dispatcher(Self) -> CoroutineDispatcher
 }
@@ -128,6 +178,10 @@ pub(open) trait IsCoroutineScope {
 
 pub(open) trait IsCoroutineStart {
   fn as_coroutine_start(Self) -> CoroutineStart
+}
+
+pub(open) trait IsDeferred {
+  fn as_deferred(Self) -> Deferred[@JniRuntime.JObject]
 }
 
 pub(open) trait IsJob {

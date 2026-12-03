@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/CanvasTypeIntDef.generated.mbt

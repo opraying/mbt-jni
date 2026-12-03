@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceComplicationsData/PhotoImageComplicationData_Companion.generated.mbt

@@ -41,7 +41,9 @@ STUBS=""
 for spec in "$JNI_ROOT"/generated/stubs/*.stub; do
   [ -f "$spec" ] || continue
   case $(basename "$spec") in
-    Androidx* | ComGoogle*) [ "${JNI_PACK_ANDROIDX:-0}" = 1 ] || continue ;;
+    AndroidxWear*) [ "${JNI_PACK_WEAROS:-0}" = 1 ] || continue ;;
+    Androidx* | ComGoogle*)
+      [ "${JNI_PACK_ANDROIDX:-0}" = 1 ] || [ "${JNI_PACK_WEAROS:-0}" = 1 ] || continue ;;
   esac
   STUBS="$STUBS $spec"
 done
@@ -72,14 +74,29 @@ mkdir -p "$WORK/classes" "$WORK/gen"
 CLASSPATH_JARS="$ANDROID_JAR"
 LINK_ARGS=""
 R_JAVA=""
-if [ "${JNI_PACK_ANDROIDX:-0}" = 1 ]; then
+PACK_JETPACK=0
+AX_OUT=""
+if [ "${JNI_PACK_WEAROS:-0}" = 1 ]; then
+  # Wear OS Jetpack (+ AndroidX transitive): classes, resources, manifest merge.
+  # shellcheck disable=SC1091
+  . "$SCRIPT_DIR/wearos-env.sh"
+  AX_LIST="$JNI_ROOT/out/wearos-jars.txt"
+  AX_OUT="$JNI_ROOT/out/wearos-bundle"
+  mkdir -p "$JNI_ROOT/out"
+  wearos_jar_list > "$AX_LIST"
+  PACK_JETPACK=1
+elif [ "${JNI_PACK_ANDROIDX:-0}" = 1 ]; then
   # androidx: classes (dexed once, cached in out/androidx-bundle), aar
   # resources, and the libraries' manifest entries. See BUILD.md.
   # shellcheck disable=SC1091
   . "$SCRIPT_DIR/androidx-env.sh"
   AX_LIST="$JNI_ROOT/out/androidx-jars.txt"
   AX_OUT="$JNI_ROOT/out/androidx-bundle"
+  mkdir -p "$JNI_ROOT/out"
   androidx_jar_list > "$AX_LIST"
+  PACK_JETPACK=1
+fi
+if [ "$PACK_JETPACK" = 1 ]; then
   python3 "$SCRIPT_DIR/androidx_bundle.py" "$AX_LIST" "$AX_OUT" \
     "$ANDROID_BUILD_TOOLS/aapt2" "$ANDROID_BUILD_TOOLS/d8" "$ANDROID_JAR" "$ANDROID_MIN_API"
   python3 "$SCRIPT_DIR/androidx_manifest.py" "$MANIFEST" "$AX_OUT/manifest.xml" \
@@ -94,6 +111,17 @@ if [ "${JNI_PACK_ANDROIDX:-0}" = 1 ]; then
   LINK_ARGS="$LINK_ARGS --extra-packages $(paste -sd: "$AX_OUT/packages.txt")"
 fi
 
+if [ -n "${JNI_APP_RES_DIR:-}" ] && [ -d "$JNI_APP_RES_DIR" ]; then
+  "$ANDROID_BUILD_TOOLS/aapt2" compile --dir "$JNI_APP_RES_DIR" -o "$WORK/app-res.zip"
+  LINK_ARGS="$LINK_ARGS -R $WORK/app-res.zip"
+  if [ "$PACK_JETPACK" != 1 ]; then
+    LINK_ARGS="$LINK_ARGS --auto-add-overlay --java $WORK/gen"
+  fi
+fi
+if [ -n "${JNI_APP_ASSETS_DIR:-}" ] && [ -d "$JNI_APP_ASSETS_DIR" ]; then
+  LINK_ARGS="$LINK_ARGS -A $JNI_APP_ASSETS_DIR -0 .jsbundle -0 .hbc -0 .pak"
+fi
+
 # shellcheck disable=SC2086
 "$ANDROID_BUILD_TOOLS/aapt2" link -o "$WORK/unsigned.apk" \
   --manifest "$MANIFEST" \
@@ -102,9 +130,9 @@ fi
 R_JAVA=$(find "$WORK/gen" -name '*.java' | sort)
 
 RUNTIME_JAVA=$(find "$JNI_ROOT/JniRuntime/java" -name '*.java' | sort)
-# androidx: the R classes are compiled and dexed apart (cached below).
+# androidx/wearos: the R classes are compiled and dexed apart (cached below).
 APP_R=$R_JAVA
-if [ "${JNI_PACK_ANDROIDX:-0}" = 1 ]; then
+if [ "$PACK_JETPACK" = 1 ]; then
   APP_R=""
 fi
 # shellcheck disable=SC2086
@@ -115,7 +143,7 @@ if [ -n "$STUBS" ]; then
   cp "$STUB_DIR"/*.class "$WORK/classes/"
 fi
 
-if [ "${JNI_PACK_ANDROIDX:-0}" = 1 ]; then
+if [ "$PACK_JETPACK" = 1 ]; then
   # R classes: one per androidx package (~10 MB of class files). They depend
   # only on the resources and the manifest package, so they are compiled and
   # dexed once per distinct set of R sources (out/androidx-bundle/rdex/KEY).
@@ -179,4 +207,14 @@ fi
 mkdir -p "$(dirname "$OUT_APK")"
 "$ANDROID_BUILD_TOOLS/apksigner" sign --ks "$KS" --ks-pass pass:android \
   --key-pass pass:android --out "$OUT_APK" "$WORK/aligned.apk"
+PROGUARD_OUT="${JNI_PROGUARD_OUT:-$OUT_APK.proguard.pro}"
+mkdir -p "$(dirname "$PROGUARD_OUT")"
+cat > "$PROGUARD_OUT" <<'PROGUARD'
+# Auto-generated ProGuard / R8 keep rules for opraying/jni
+-keep class mbt.runtime.** { *; }
+-keep class mbt.sub.** { *; }
+-keepclasseswithmembernames,includedescriptorclasses class * {
+    native <methods>;
+}
+PROGUARD
 echo "apk: $OUT_APK"

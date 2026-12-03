@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/TypeBuilders.generated.mbt

@@ -1,8 +1,7 @@
 ///|
 /// Core JNI escape-hatch primitives: Java object monitors, full `JLocal`
 /// lifecycle and zero-GlobalRef calls/fields, JNI reflection & class hierarchy
-/// helpers, raw allocation, explicit exception stashing, and in-memory DEX
-/// loading (`dalvik.system.InMemoryDexClassLoader`).
+/// helpers, raw allocation, and explicit exception stashing.
 
 // --- C FFI bindings ---
 
@@ -127,9 +126,6 @@ extern "C" fn jni_throw_new(class_slash : Bytes, message : String) -> Unit = "jn
 ///|
 #borrow(throwable)
 extern "C" fn jni_rethrow(throwable : JObject) -> Unit = "jni_rethrow"
-
-///|
-extern "C" fn jni_prim_app_loader() -> NullableObject = "jni_prim_app_loader"
 
 // --- 1. Java Monitor ---
 
@@ -411,135 +407,4 @@ pub fn rethrow(throwable : JObject) -> Unit {
   }
   defer keepalive(throwable)
   jni_rethrow(throwable)
-}
-
-// --- 4. Runtime In-Memory DEX Loader (API 26+) ---
-
-///|
-let m_dex_thread_current : MemberCell = MemberCell::make(
-  b"java/lang/Thread", b"currentThread", b"()Ljava/lang/Thread;", true,
-)
-
-///|
-let m_dex_thread_get_ccl : MemberCell = MemberCell::make(
-  b"java/lang/Thread", b"getContextClassLoader", b"()Ljava/lang/ClassLoader;", false,
-)
-
-///|
-let m_dex_alloc_direct : MemberCell = MemberCell::make(
-  b"java/nio/ByteBuffer", b"allocateDirect", b"(I)Ljava/nio/ByteBuffer;", true,
-)
-
-///|
-let m_dex_in_memory_init : MemberCell = MemberCell::make(
-  b"dalvik/system/InMemoryDexClassLoader", b"<init>", b"(Ljava/nio/ByteBuffer;Ljava/lang/ClassLoader;)V",
-  false,
-)
-
-///|
-let m_dex_load_class : MemberCell = MemberCell::make(
-  b"java/lang/ClassLoader", b"loadClass", b"(Ljava/lang/String;)Ljava/lang/Class;",
-  false,
-)
-
-///|
-fn default_dex_parent_loader() -> JObject {
-  match m_dex_thread_current.invoke_static_obj(Args::make(0)) {
-    Some(thread) =>
-      match m_dex_thread_get_ccl.invoke_obj(thread, Args::make(0)) {
-        Some(ccl) => return ccl
-        None => ()
-      }
-    None => ()
-  }
-  match adopt_object(jni_prim_app_loader()) {
-    Some(loader) => loader
-    None => null_object()
-  }
-}
-
-///|
-/// Loads a DEX payload in memory via `dalvik.system.InMemoryDexClassLoader`
-/// (API 26+), returning the created `ClassLoader` `JObject`.
-/// Copies `dex` into a Java-owned `ByteBuffer.allocateDirect` (so ART keeps the
-/// backing memory alive for the loader's lifetime) and defaults `parent_loader`
-/// to `Thread.currentThread().getContextClassLoader()` or the cached app loader.
-/// Raises `JniError::unavailable()` on non-Android hosts, or `JniError` if the
-/// DEX header is invalid or rejected by ART.
-pub fn load_dex_bytes(
-  dex : BytesView,
-  parent_loader? : JObject,
-) -> JObject raise JniError {
-  if !is_android() {
-    raise JniError::unavailable()
-  }
-  require_api(26)
-  // Standard DEX header is 112 bytes starting with "dex\n". ART's
-  // InMemoryDexClassLoader logs and swallows malformed-DEX IOExceptions instead
-  // of throwing, so validate the header up front.
-  if dex.length() < 112 ||
-    dex[0] != b'd' ||
-    dex[1] != b'e' ||
-    dex[2] != b'x' ||
-    dex[3] != b'\n' {
-    throw_new(b"java/lang/IllegalArgumentException", "invalid DEX header")
-    check_jni()
-    raise Missing
-  }
-  let alloc_args = m_dex_alloc_direct.borrow_args(1)
-  alloc_args.set_i32(0, dex.length())
-  let jbuf_opt = m_dex_alloc_direct.invoke_static_obj(alloc_args)
-  m_dex_alloc_direct.release_args()
-  check_jni()
-  let buf_obj = match jbuf_opt {
-    Some(o) => o
-    None => raise Missing
-  }
-  match DirectBuffer::wrap(buf_obj) {
-    Some(wrapped) => if !wrapped.write_bytes_view(0, dex) { raise Missing }
-    None => raise Missing
-  }
-  let parent = match parent_loader {
-    Some(p) => p
-    None => default_dex_parent_loader()
-  }
-  let args = m_dex_in_memory_init.borrow_args(2)
-  defer m_dex_in_memory_init.release_args()
-  defer keepalive(buf_obj)
-  defer keepalive(parent)
-  args.set_obj(0, buf_obj)
-  args.set_obj(1, parent)
-  let made = m_dex_in_memory_init.invoke_new(args)
-  check_jni()
-  match made {
-    Some(loader) => loader
-    None => raise Missing
-  }
-}
-
-///|
-/// Loads a class by binary dotted name (for example `"com.example.Plugin"`)
-/// from `loader` via `ClassLoader.loadClass(String)`.
-/// Raises `JniError::unavailable()` on non-Android hosts, or
-/// `JniError::Exception` (such as `ClassNotFoundException`) on failure.
-pub fn load_dex_class(
-  loader : JObject,
-  dotted_name : String,
-) -> JObject raise JniError {
-  if !is_android() {
-    raise JniError::unavailable()
-  }
-  let args = m_dex_load_class.borrow_args(1)
-  defer {
-    args.drop_locals()
-    m_dex_load_class.release_args()
-  }
-  defer keepalive(loader)
-  args.set_string(0, dotted_name)
-  let made = m_dex_load_class.invoke_obj(loader, args)
-  check_jni()
-  match made {
-    Some(cls) => cls
-    None => raise Missing
-  }
 }

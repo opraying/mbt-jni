@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchface/DrawMode.generated.mbt

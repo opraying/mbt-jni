@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutExpressionProto/VersionProto_VersionInfo_Builder.generated.mbt

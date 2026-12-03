@@ -241,6 +241,21 @@ extern "C" fn jni_ndk_shared_memory_size(fd : Int32) -> Int64 = "jni_ndk_shared_
 extern "C" fn jni_ndk_shared_memory_set_prot(fd : Int32, prot : Int32) -> Int32 = "jni_ndk_shared_memory_set_prot"
 
 ///|
+#borrow(event, out_hdr, out_time, out_axes, out_ptr_meta, out_ptr_vals, out_hist_xy)
+extern "C" fn jni_ndk_motion_event_read(
+  event : JObject,
+  include_history : Int32,
+  out_hdr : FixedArray[Int32],
+  out_time : FixedArray[Int64],
+  out_axes : FixedArray[Float],
+  max_ptrs : Int32,
+  out_ptr_meta : FixedArray[Int32],
+  out_ptr_vals : FixedArray[Float],
+  max_hist_floats : Int32,
+  out_hist_xy : FixedArray[Float],
+) -> Int32 = "jni_ndk_motion_event_read"
+
+///|
 fn ndk_c_utf8(path : String) -> Bytes? {
   let buf : Array[Byte] = []
   for c in path {
@@ -1156,4 +1171,187 @@ pub fn shared_memory_size(fd : Int32) -> Int64 {
 /// (`ASharedMemory_setProt`, e.g. `PROT_READ = 1`). Returns `false` on error or host.
 pub fn shared_memory_set_prot(fd : Int32, prot : Int32) -> Bool {
   jni_ndk_shared_memory_set_prot(fd, prot) != 0
+}
+
+// ---------------------------------------------------------------------------
+// 6. Batch MotionEvent & Wear OS Rotary Axis Reader
+// ---------------------------------------------------------------------------
+
+///|
+/// Android `MotionEvent.AXIS_VSCROLL` (`9`): vertical wheel / touchpad scroll.
+pub const MOTION_AXIS_VSCROLL : Int32 = 9
+
+///|
+/// Android `MotionEvent.AXIS_HSCROLL` (`10`): horizontal wheel / touchpad scroll.
+pub const MOTION_AXIS_HSCROLL : Int32 = 10
+
+///|
+/// Android `MotionEvent.AXIS_SCROLL` (`26`): Wear OS Digital Crown / rotary bezel axis.
+pub const MOTION_AXIS_SCROLL : Int32 = 26
+
+///|
+/// One pointer sample extracted from an Android `MotionEvent` batch read.
+pub(all) struct MotionPointerSample {
+  pointer_id : Int32
+  x : Float
+  y : Float
+  pressure : Float
+  size : Float
+  tool_type : Int32
+}
+
+///|
+pub impl Eq for MotionPointerSample with fn equal(self, other) {
+  self.pointer_id == other.pointer_id &&
+  self.x == other.x &&
+  self.y == other.y &&
+  self.pressure == other.pressure &&
+  self.size == other.size &&
+  self.tool_type == other.tool_type
+}
+
+///|
+pub extend MotionPointerSample with Eq::{equal, not_equal}
+
+///|
+pub impl Show for MotionPointerSample with fn output(self, logger) {
+  logger.write_string(
+    "MotionPointerSample(id=\{self.pointer_id}, x=\{self.x}, y=\{self.y}, p=\{self.pressure}, sz=\{self.size}, tool=\{self.tool_type})",
+  )
+}
+
+///|
+pub extend MotionPointerSample with Show::{output, to_string}
+
+///|
+pub impl Debug for MotionPointerSample with fn to_repr(self) {
+  Repr::opaque_("MotionPointerSample", Repr::literal(self.to_string()))
+}
+
+///|
+pub extend MotionPointerSample with Debug::{to_repr}
+
+///|
+/// Snapshot of an Android `MotionEvent` (pointers, scroll/rotary axes, and
+/// optional historical `(x, y)` pairs) read in a single native FFI crossing.
+pub(all) struct MotionEventBatch {
+  action_masked : Int32
+  action_index : Int32
+  event_time_ms : Int64
+  button_state : Int32
+  meta_state : Int32
+  vscroll : Float
+  hscroll : Float
+  rotary_scroll : Float
+  pointers : Array[MotionPointerSample]
+  history_xy : Array[Float]
+}
+
+///|
+pub impl Eq for MotionEventBatch with fn equal(self, other) {
+  self.action_masked == other.action_masked &&
+  self.action_index == other.action_index &&
+  self.event_time_ms == other.event_time_ms &&
+  self.button_state == other.button_state &&
+  self.meta_state == other.meta_state &&
+  self.vscroll == other.vscroll &&
+  self.hscroll == other.hscroll &&
+  self.rotary_scroll == other.rotary_scroll &&
+  self.pointers == other.pointers &&
+  self.history_xy == other.history_xy
+}
+
+///|
+pub extend MotionEventBatch with Eq::{equal, not_equal}
+
+///|
+pub impl Show for MotionEventBatch with fn output(self, logger) {
+  logger.write_string(
+    "MotionEventBatch(action=\{self.action_masked}, idx=\{self.action_index}, t=\{self.event_time_ms}, rotary=\{self.rotary_scroll}, ptrs=\{self.pointers.length()}, hist=\{self.history_xy.length() / 2})",
+  )
+}
+
+///|
+pub extend MotionEventBatch with Show::{output, to_string}
+
+///|
+pub impl Debug for MotionEventBatch with fn to_repr(self) {
+  Repr::opaque_("MotionEventBatch", Repr::literal(self.to_string()))
+}
+
+///|
+pub extend MotionEventBatch with Debug::{to_repr}
+
+///|
+/// Read action metadata, scroll/Wear OS rotary axes, up to 16 active pointers,
+/// and (when `include_history` is `true`) up to 32 historical `(x, y)` pairs
+/// from an Android `MotionEvent` in one native FFI crossing.
+/// Raises `JniError::unavailable()` on non-Android hosts.
+pub fn motion_event_batch(
+  event : JObject,
+  include_history~ : Bool = false,
+) -> MotionEventBatch raise JniError {
+  require_ndk()
+  defer keepalive(event)
+  let max_ptrs = 16
+  let max_hist_floats = if include_history { 64 } else { 2 }
+  let out_hdr : FixedArray[Int32] = FixedArray::make(6, 0)
+  let out_time : FixedArray[Int64] = FixedArray::make(1, 0L)
+  let out_axes : FixedArray[Float] = FixedArray::make(3, 0.0)
+  let out_ptr_meta : FixedArray[Int32] = FixedArray::make(max_ptrs * 2, 0)
+  let out_ptr_vals : FixedArray[Float] = FixedArray::make(max_ptrs * 4, 0.0)
+  let out_hist_xy : FixedArray[Float] = FixedArray::make(max_hist_floats, 0.0)
+  let rc = jni_ndk_motion_event_read(
+    event,
+    if include_history {
+      1
+    } else {
+      0
+    },
+    out_hdr,
+    out_time,
+    out_axes,
+    max_ptrs,
+    out_ptr_meta,
+    out_ptr_vals,
+    if include_history {
+      max_hist_floats
+    } else {
+      0
+    },
+    out_hist_xy,
+  )
+  if rc != 0 {
+    check_jni()
+    raise Missing
+  }
+  let n_ptrs = out_hdr[2]
+  let pointers : Array[MotionPointerSample] = Array(capacity=n_ptrs)
+  for i = 0; i < n_ptrs; i = i + 1 {
+    pointers.push({
+      pointer_id: out_ptr_meta[i * 2],
+      tool_type: out_ptr_meta[i * 2 + 1],
+      x: out_ptr_vals[i * 4 + 0],
+      y: out_ptr_vals[i * 4 + 1],
+      pressure: out_ptr_vals[i * 4 + 2],
+      size: out_ptr_vals[i * 4 + 3],
+    })
+  }
+  let n_hist = out_hdr[3]
+  let history_xy : Array[Float] = Array(capacity=n_hist)
+  for i = 0; i < n_hist; i = i + 1 {
+    history_xy.push(out_hist_xy[i])
+  }
+  {
+    action_masked: out_hdr[0],
+    action_index: out_hdr[1],
+    event_time_ms: out_time[0],
+    button_state: out_hdr[4],
+    meta_state: out_hdr[5],
+    vscroll: out_axes[0],
+    hscroll: out_axes[1],
+    rotary_scroll: out_axes[2],
+    pointers,
+    history_xy,
+  }
 }

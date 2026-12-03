@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceComplications/DefaultComplicationDataSourcePolicy.generated.mbt

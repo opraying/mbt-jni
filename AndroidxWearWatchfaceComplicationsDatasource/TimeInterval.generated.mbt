@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceComplicationsDatasource/TimeInterval.generated.mbt

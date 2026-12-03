@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceStyle/DisplayText_CharSequenceDisplayText.generated.mbt

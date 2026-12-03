@@ -99,3 +99,94 @@ async test "BinaryInputStream and BinaryOutputStream round-trip on Android" {
   assert_true(reader.read() is None)
   reader.close()
 }
+
+///|
+test "JavaIo closeable and file helpers guard host safely" {
+  if @JniRuntime.is_android() {
+    return
+  }
+  let nil = @JniRuntime.null_object()
+  let fis = @JavaIo.FileInputStream::from_jobject(nil)
+  let fos = @JavaIo.FileOutputStream::from_jobject(nil)
+  let br = @JavaIo.BufferedReader::from_jobject(nil)
+  let f = @JavaIo.File::from_jobject(nil)
+
+  @JavaIo.close_quietly(fis)
+  @JavaIo.flush_quietly(fos)
+  let v = @JavaIo.with_closeable(fis, fn(_s) { 42 })
+  assert_eq(v, 42)
+
+  let mut unavail = false
+  ignore(@JavaIo.with_file_input("/tmp/nope", fn(_s) { 1 })) catch {
+    @JniRuntime.JniError::Exception(_) as je => unavail = je.is_unavailable()
+    _ => ()
+  }
+  assert_true(unavail)
+
+  unavail = false
+  ignore(@JavaIo.with_file_output("/tmp/nope", fn(_s) { 1 })) catch {
+    @JniRuntime.JniError::Exception(_) as je => unavail = je.is_unavailable()
+    _ => ()
+  }
+  assert_true(unavail)
+
+  unavail = false
+  ignore(@JavaIo.copy_stream(fis, fos)) catch {
+    je => unavail = je.is_unavailable()
+  }
+  assert_true(unavail)
+
+  unavail = false
+  ignore(@JavaIo.read_stream_bytes(fis)) catch {
+    je => unavail = je.is_unavailable()
+  }
+  assert_true(unavail)
+
+  unavail = false
+  @JavaIo.write_stream_bytes(fos, b"abc"[:]) catch {
+    je => unavail = je.is_unavailable()
+  }
+  assert_true(unavail)
+
+  unavail = false
+  ignore(@JavaIo.read_file_bytes("/tmp/nope")) catch {
+    je => unavail = je.is_unavailable()
+  }
+  assert_true(unavail)
+
+  unavail = false
+  @JavaIo.write_file_bytes("/tmp/nope", b"abc"[:]) catch {
+    je => unavail = je.is_unavailable()
+  }
+  assert_true(unavail)
+
+  unavail = false
+  ignore(@JavaIo.read_file_text("/tmp/nope")) catch {
+    je => unavail = je.is_unavailable()
+  }
+  assert_true(unavail)
+
+  unavail = false
+  @JavaIo.write_file_text("/tmp/nope", "hello") catch {
+    je => unavail = je.is_unavailable()
+  }
+  assert_true(unavail)
+
+  unavail = false
+  ignore(@JavaIo.read_lines(br)) catch {
+    je => unavail = je.is_unavailable()
+  }
+  assert_true(unavail)
+
+  unavail = false
+  ignore(f.child("sub")) catch {
+    je => unavail = je.is_unavailable()
+  }
+  assert_true(unavail)
+
+  unavail = false
+  ignore(f.ensure_dir()) catch {
+    je => unavail = je.is_unavailable()
+  }
+  assert_true(unavail)
+}

@@ -1,0 +1,1 @@
+../generated/AndroidxWearTiles/DeviceParametersBuilders_ScreenShape.generated.mbt

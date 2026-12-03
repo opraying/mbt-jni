@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutProto/ModifiersProto_SlideParentBoundOrBuilder.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceStyle/UserStyleSetting_LongRangeUserStyleSetting_LongRangeOption.generated.mbt

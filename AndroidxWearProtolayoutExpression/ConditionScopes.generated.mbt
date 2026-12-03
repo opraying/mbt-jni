@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutExpression/ConditionScopes.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxWearWidget/ArcLayout_Widget.generated.mbt

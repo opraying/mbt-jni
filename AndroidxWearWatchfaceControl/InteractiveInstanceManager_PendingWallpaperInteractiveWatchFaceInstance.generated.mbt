@@ -1,0 +1,1 @@
+../generated/AndroidxWearWatchfaceControl/InteractiveInstanceManager_PendingWallpaperInteractiveWatchFaceInstance.generated.mbt

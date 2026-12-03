@@ -1,0 +1,1 @@
+../generated/AndroidxWearTiles/ResourcesCallback.generated.mbt

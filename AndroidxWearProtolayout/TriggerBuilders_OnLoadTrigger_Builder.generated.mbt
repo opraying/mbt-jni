@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayout/TriggerBuilders_OnLoadTrigger_Builder.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidxWearProtolayoutExpressionPipeline/DataStore.generated.mbt
