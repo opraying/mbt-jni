@@ -21,7 +21,7 @@ fn row_view(
   parent : @AndroidView.ViewGroup,
 ) -> @AndroidView.View? {
   let ctx = parent.context()
-  match convert {
+  let view = match convert {
     Some(old) =>
       match @AndroidWidget.TextView::cast(old) {
         Some(text) => text
@@ -29,6 +29,8 @@ fn row_view(
       }
     None => @AndroidWidget.TextView::new(ctx)
   }
+  view.set_text(index.to_string())
+  Some(view.as_view())
 }
 ```
 
