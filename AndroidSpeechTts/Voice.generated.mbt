@@ -1,0 +1,1 @@
+../generated/AndroidSpeechTts/Voice.generated.mbt

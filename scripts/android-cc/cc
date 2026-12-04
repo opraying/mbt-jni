@@ -97,7 +97,7 @@ fi
 # Always emit per-function/per-data sections so --gc-sections works across all
 # downstream MoonBit packages and C stubs (not only JniRuntime).
 if [[ "${is_compile}" -eq 1 ]]; then
-  pic+=(-ffunction-sections -fdata-sections)
+  pic+=(-g1 -funwind-tables -ffunction-sections -fdata-sections)
   if [[ "${api}" -lt 28 ]]; then
     for arg in "$@"; do
       if [[ "${arg}" == */lib/runtime/env.c ]]; then
@@ -107,7 +107,7 @@ if [[ "${is_compile}" -eq 1 ]]; then
     done
   fi
 else
-  pic+=(-Wl,-z,max-page-size="${page}" -Wl,--gc-sections)
+  pic+=(-Wl,-z,max-page-size="${page}" -Wl,--gc-sections -Wl,--build-id=sha1)
 fi
 # Release size flags. Appended last so -Os wins over moon's -O2.
 # JNI_LTO=1 adds -flto on top; measured separately because it rebuilds everything.

@@ -6,7 +6,7 @@
 
 name = "opraying/jni"
 
-version = "0.1.9"
+version = "0.1.11"
 
 readme = "README.md"
 

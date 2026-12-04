@@ -1,0 +1,1 @@
+../generated/AndroidLocation/Geocoder.generated.mbt

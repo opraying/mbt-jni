@@ -1,0 +1,1 @@
+../generated/AndroidNfc/NdefRecord.generated.mbt

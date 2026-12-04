@@ -1,0 +1,1001 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidSpeech"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const RecognitionPart_CONFIDENCE_LEVEL_HIGH : Int32 = 5
+
+pub const RecognitionPart_CONFIDENCE_LEVEL_LOW : Int32 = 1
+
+pub const RecognitionPart_CONFIDENCE_LEVEL_MEDIUM : Int32 = 3
+
+pub const RecognitionPart_CONFIDENCE_LEVEL_MEDIUM_HIGH : Int32 = 4
+
+pub const RecognitionPart_CONFIDENCE_LEVEL_MEDIUM_LOW : Int32 = 2
+
+pub const RecognitionPart_CONFIDENCE_LEVEL_UNKNOWN : Int32 = 0
+
+pub const RecognitionService_SERVICE_INTERFACE : String = "android.speech.RecognitionService"
+
+pub const RecognitionService_SERVICE_META_DATA : String = "android.speech"
+
+pub const RecognizerIntent_ACTION_GET_LANGUAGE_DETAILS : String = "android.speech.action.GET_LANGUAGE_DETAILS"
+
+pub const RecognizerIntent_ACTION_RECOGNIZE_SPEECH : String = "android.speech.action.RECOGNIZE_SPEECH"
+
+pub const RecognizerIntent_ACTION_VOICE_SEARCH_HANDS_FREE : String = "android.speech.action.VOICE_SEARCH_HANDS_FREE"
+
+pub const RecognizerIntent_ACTION_WEB_SEARCH : String = "android.speech.action.WEB_SEARCH"
+
+pub const RecognizerIntent_DETAILS_META_DATA : String = "android.speech.DETAILS"
+
+pub const RecognizerIntent_EXTRA_AUDIO_INJECT_SOURCE : String = "android.speech.extra.AUDIO_INJECT_SOURCE"
+
+pub const RecognizerIntent_EXTRA_AUDIO_SOURCE : String = "android.speech.extra.AUDIO_SOURCE"
+
+pub const RecognizerIntent_EXTRA_AUDIO_SOURCE_CHANNEL_COUNT : String = "android.speech.extra.AUDIO_SOURCE_CHANNEL_COUNT"
+
+pub const RecognizerIntent_EXTRA_AUDIO_SOURCE_ENCODING : String = "android.speech.extra.AUDIO_SOURCE_ENCODING"
+
+pub const RecognizerIntent_EXTRA_AUDIO_SOURCE_SAMPLING_RATE : String = "android.speech.extra.AUDIO_SOURCE_SAMPLING_RATE"
+
+pub const RecognizerIntent_EXTRA_BIASING_STRINGS : String = "android.speech.extra.BIASING_STRINGS"
+
+pub const RecognizerIntent_EXTRA_CALLING_PACKAGE : String = "calling_package"
+
+pub const RecognizerIntent_EXTRA_CONFIDENCE_SCORES : String = "android.speech.extra.CONFIDENCE_SCORES"
+
+pub const RecognizerIntent_EXTRA_ENABLE_BIASING_DEVICE_CONTEXT : String = "android.speech.extra.ENABLE_BIASING_DEVICE_CONTEXT"
+
+pub const RecognizerIntent_EXTRA_ENABLE_FORMATTING : String = "android.speech.extra.ENABLE_FORMATTING"
+
+pub const RecognizerIntent_EXTRA_ENABLE_LANGUAGE_DETECTION : String = "android.speech.extra.ENABLE_LANGUAGE_DETECTION"
+
+pub const RecognizerIntent_EXTRA_ENABLE_LANGUAGE_SWITCH : String = "android.speech.extra.ENABLE_LANGUAGE_SWITCH"
+
+pub const RecognizerIntent_EXTRA_HIDE_PARTIAL_TRAILING_PUNCTUATION : String = "android.speech.extra.HIDE_PARTIAL_TRAILING_PUNCTUATION"
+
+pub const RecognizerIntent_EXTRA_LANGUAGE : String = "android.speech.extra.LANGUAGE"
+
+pub const RecognizerIntent_EXTRA_LANGUAGE_DETECTION_ALLOWED_LANGUAGES : String = "android.speech.extra.LANGUAGE_DETECTION_ALLOWED_LANGUAGES"
+
+pub const RecognizerIntent_EXTRA_LANGUAGE_MODEL : String = "android.speech.extra.LANGUAGE_MODEL"
+
+pub const RecognizerIntent_EXTRA_LANGUAGE_PREFERENCE : String = "android.speech.extra.LANGUAGE_PREFERENCE"
+
+pub const RecognizerIntent_EXTRA_LANGUAGE_SWITCH_ALLOWED_LANGUAGES : String = "android.speech.extra.LANGUAGE_SWITCH_ALLOWED_LANGUAGES"
+
+pub const RecognizerIntent_EXTRA_LANGUAGE_SWITCH_INITIAL_ACTIVE_DURATION_TIME_MILLIS : String = "android.speech.extra.LANGUAGE_SWITCH_INITIAL_ACTIVE_DURATION_TIME_MILLIS"
+
+pub const RecognizerIntent_EXTRA_LANGUAGE_SWITCH_MAX_SWITCHES : String = "android.speech.extra.LANGUAGE_SWITCH_MAX_SWITCHES"
+
+pub const RecognizerIntent_EXTRA_MASK_OFFENSIVE_WORDS : String = "android.speech.extra.MASK_OFFENSIVE_WORDS"
+
+pub const RecognizerIntent_EXTRA_MAX_RESULTS : String = "android.speech.extra.MAX_RESULTS"
+
+pub const RecognizerIntent_EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE : String = "android.speech.extra.ONLY_RETURN_LANGUAGE_PREFERENCE"
+
+pub const RecognizerIntent_EXTRA_ORIGIN : String = "android.speech.extra.ORIGIN"
+
+pub const RecognizerIntent_EXTRA_PARTIAL_RESULTS : String = "android.speech.extra.PARTIAL_RESULTS"
+
+pub const RecognizerIntent_EXTRA_PREFER_OFFLINE : String = "android.speech.extra.PREFER_OFFLINE"
+
+pub const RecognizerIntent_EXTRA_PROMPT : String = "android.speech.extra.PROMPT"
+
+pub const RecognizerIntent_EXTRA_REQUEST_WORD_CONFIDENCE : String = "android.speech.extra.REQUEST_WORD_CONFIDENCE"
+
+pub const RecognizerIntent_EXTRA_REQUEST_WORD_TIMING : String = "android.speech.extra.REQUEST_WORD_TIMING"
+
+pub const RecognizerIntent_EXTRA_RESULTS : String = "android.speech.extra.RESULTS"
+
+pub const RecognizerIntent_EXTRA_RESULTS_PENDINGINTENT : String = "android.speech.extra.RESULTS_PENDINGINTENT"
+
+pub const RecognizerIntent_EXTRA_RESULTS_PENDINGINTENT_BUNDLE : String = "android.speech.extra.RESULTS_PENDINGINTENT_BUNDLE"
+
+pub const RecognizerIntent_EXTRA_SECURE : String = "android.speech.extras.EXTRA_SECURE"
+
+pub const RecognizerIntent_EXTRA_SEGMENTED_SESSION : String = "android.speech.extra.SEGMENTED_SESSION"
+
+pub const RecognizerIntent_EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS : String = "android.speech.extras.SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS"
+
+pub const RecognizerIntent_EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS : String = "android.speech.extras.SPEECH_INPUT_MINIMUM_LENGTH_MILLIS"
+
+pub const RecognizerIntent_EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS : String = "android.speech.extras.SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS"
+
+pub const RecognizerIntent_EXTRA_SUPPORTED_LANGUAGES : String = "android.speech.extra.SUPPORTED_LANGUAGES"
+
+pub const RecognizerIntent_EXTRA_WEB_SEARCH_ONLY : String = "android.speech.extra.WEB_SEARCH_ONLY"
+
+pub const RecognizerIntent_FORMATTING_OPTIMIZE_LATENCY : String = "latency"
+
+pub const RecognizerIntent_FORMATTING_OPTIMIZE_QUALITY : String = "quality"
+
+pub const RecognizerIntent_LANGUAGE_MODEL_FREE_FORM : String = "free_form"
+
+pub const RecognizerIntent_LANGUAGE_MODEL_WEB_SEARCH : String = "web_search"
+
+pub const RecognizerIntent_LANGUAGE_SWITCH_BALANCED : String = "balanced"
+
+pub const RecognizerIntent_LANGUAGE_SWITCH_HIGH_PRECISION : String = "high_precision"
+
+pub const RecognizerIntent_LANGUAGE_SWITCH_QUICK_RESPONSE : String = "quick_response"
+
+pub const RecognizerIntent_RESULT_AUDIO_ERROR : Int32 = 5
+
+pub const RecognizerIntent_RESULT_CLIENT_ERROR : Int32 = 2
+
+pub const RecognizerIntent_RESULT_NETWORK_ERROR : Int32 = 4
+
+pub const RecognizerIntent_RESULT_NO_MATCH : Int32 = 1
+
+pub const RecognizerIntent_RESULT_SERVER_ERROR : Int32 = 3
+
+pub const RecognizerResultsIntent_ACTION_VOICE_SEARCH_RESULTS : String = "android.speech.action.VOICE_SEARCH_RESULTS"
+
+pub const RecognizerResultsIntent_EXTRA_VOICE_SEARCH_RESULT_HTML : String = "android.speech.extras.VOICE_SEARCH_RESULT_HTML"
+
+pub const RecognizerResultsIntent_EXTRA_VOICE_SEARCH_RESULT_HTML_BASE_URLS : String = "android.speech.extras.VOICE_SEARCH_RESULT_HTML_BASE_URLS"
+
+pub const RecognizerResultsIntent_EXTRA_VOICE_SEARCH_RESULT_HTTP_HEADERS : String = "android.speech.extras.EXTRA_VOICE_SEARCH_RESULT_HTTP_HEADERS"
+
+pub const RecognizerResultsIntent_EXTRA_VOICE_SEARCH_RESULT_STRINGS : String = "android.speech.extras.VOICE_SEARCH_RESULT_STRINGS"
+
+pub const RecognizerResultsIntent_EXTRA_VOICE_SEARCH_RESULT_URLS : String = "android.speech.extras.VOICE_SEARCH_RESULT_URLS"
+
+pub const RecognizerResultsIntent_URI_SCHEME_INLINE : String = "inline"
+
+pub const SpeechRecognizer_CONFIDENCE_SCORES : String = "confidence_scores"
+
+pub const SpeechRecognizer_DETECTED_LANGUAGE : String = "detected_language"
+
+pub const SpeechRecognizer_ERROR_AUDIO : Int32 = 3
+
+pub const SpeechRecognizer_ERROR_CANNOT_CHECK_SUPPORT : Int32 = 14
+
+pub const SpeechRecognizer_ERROR_CANNOT_LISTEN_TO_DOWNLOAD_EVENTS : Int32 = 15
+
+pub const SpeechRecognizer_ERROR_CLIENT : Int32 = 5
+
+pub const SpeechRecognizer_ERROR_INSUFFICIENT_PERMISSIONS : Int32 = 9
+
+pub const SpeechRecognizer_ERROR_LANGUAGE_NOT_SUPPORTED : Int32 = 12
+
+pub const SpeechRecognizer_ERROR_LANGUAGE_UNAVAILABLE : Int32 = 13
+
+pub const SpeechRecognizer_ERROR_NETWORK : Int32 = 2
+
+pub const SpeechRecognizer_ERROR_NETWORK_TIMEOUT : Int32 = 1
+
+pub const SpeechRecognizer_ERROR_NO_MATCH : Int32 = 7
+
+pub const SpeechRecognizer_ERROR_RECOGNIZER_BUSY : Int32 = 8
+
+pub const SpeechRecognizer_ERROR_SERVER : Int32 = 4
+
+pub const SpeechRecognizer_ERROR_SERVER_DISCONNECTED : Int32 = 11
+
+pub const SpeechRecognizer_ERROR_SPEECH_TIMEOUT : Int32 = 6
+
+pub const SpeechRecognizer_ERROR_TOO_MANY_REQUESTS : Int32 = 10
+
+pub const SpeechRecognizer_LANGUAGE_DETECTION_CONFIDENCE_LEVEL : String = "language_detection_confidence_level"
+
+pub const SpeechRecognizer_LANGUAGE_DETECTION_CONFIDENCE_LEVEL_CONFIDENT : Int32 = 2
+
+pub const SpeechRecognizer_LANGUAGE_DETECTION_CONFIDENCE_LEVEL_HIGHLY_CONFIDENT : Int32 = 3
+
+pub const SpeechRecognizer_LANGUAGE_DETECTION_CONFIDENCE_LEVEL_NOT_CONFIDENT : Int32 = 1
+
+pub const SpeechRecognizer_LANGUAGE_DETECTION_CONFIDENCE_LEVEL_UNKNOWN : Int32 = 0
+
+pub const SpeechRecognizer_LANGUAGE_SWITCH_RESULT : String = "language_switch_result"
+
+pub const SpeechRecognizer_LANGUAGE_SWITCH_RESULT_FAILED : Int32 = 2
+
+pub const SpeechRecognizer_LANGUAGE_SWITCH_RESULT_NOT_ATTEMPTED : Int32 = 0
+
+pub const SpeechRecognizer_LANGUAGE_SWITCH_RESULT_SKIPPED_NO_MODEL : Int32 = 3
+
+pub const SpeechRecognizer_LANGUAGE_SWITCH_RESULT_SUCCEEDED : Int32 = 1
+
+pub const SpeechRecognizer_RECOGNITION_PARTS : String = "recognition_parts"
+
+pub const SpeechRecognizer_RESULTS_ALTERNATIVES : String = "results_alternatives"
+
+pub const SpeechRecognizer_RESULTS_RECOGNITION : String = "results_recognition"
+
+pub const SpeechRecognizer_TOP_LOCALE_ALTERNATIVES : String = "top_locale_alternatives"
+
+pub fn[C : @AndroidContent.IsContext] is_speech_recognition_available(C) -> Bool
+
+pub fn make_recognizer_intent(language_model? : String, language? : String, prompt? : String, partial_results? : Bool, max_results? : Int32, prefer_offline? : Bool) -> @AndroidContent.Intent raise @JniRuntime.JniError
+
+// Errors
+
+// Types and methods
+pub struct AlternativeSpan(@JniRuntime.JObject)
+pub fn AlternativeSpan::alternatives(Self) -> @JavaUtil.List[@JavaLang.JString] raise @JniRuntime.JniError
+pub fn AlternativeSpan::alternatives_available() -> Bool
+pub fn AlternativeSpan::as_alternative_span(Self) -> Self
+pub fn AlternativeSpan::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AlternativeSpan::as_object(Self) -> @JavaLang.Object
+pub fn AlternativeSpan::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] AlternativeSpan::cast(T) -> Self?
+pub fn AlternativeSpan::creator_available() -> Bool
+pub fn AlternativeSpan::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AlternativeSpan::describe_contents_available() -> Bool
+pub fn AlternativeSpan::end_position(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AlternativeSpan::end_position_available() -> Bool
+pub fn AlternativeSpan::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] AlternativeSpan::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn AlternativeSpan::equals_available() -> Bool
+pub fn AlternativeSpan::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AlternativeSpan::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn AlternativeSpan::hash(Self) -> Int32
+pub fn AlternativeSpan::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AlternativeSpan::hash_code_available() -> Bool
+pub fn AlternativeSpan::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaUtil.IsList] AlternativeSpan::new(Int32, Int32, T) -> Self raise @JniRuntime.JniError
+pub fn AlternativeSpan::new_available() -> Bool
+pub fn AlternativeSpan::not_equal(Self, Self) -> Bool
+pub fn AlternativeSpan::output(Self, &Logger) -> Unit
+pub fn AlternativeSpan::start_position(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AlternativeSpan::start_position_available() -> Bool
+pub fn AlternativeSpan::static_class_name() -> Bytes?
+pub fn AlternativeSpan::tap(Self, (Self) -> Unit) -> Self
+pub fn AlternativeSpan::to_repr(Self) -> @debug.Repr
+pub fn AlternativeSpan::to_string(Self) -> String
+pub fn AlternativeSpan::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn AlternativeSpan::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] AlternativeSpan::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn AlternativeSpan::write_to_parcel_available() -> Bool
+pub impl Eq for AlternativeSpan
+pub impl Hash for AlternativeSpan
+pub impl Show for AlternativeSpan
+pub impl @debug.Debug for AlternativeSpan
+pub impl @AndroidOs.IsParcelable for AlternativeSpan
+pub impl IsAlternativeSpan for AlternativeSpan
+pub impl @JavaLang.IsObject for AlternativeSpan
+pub impl @JniRuntime.JavaObject for AlternativeSpan
+
+pub struct AlternativeSpans(@JniRuntime.JObject)
+pub fn AlternativeSpans::as_alternative_spans(Self) -> Self
+pub fn AlternativeSpans::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AlternativeSpans::as_object(Self) -> @JavaLang.Object
+pub fn AlternativeSpans::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] AlternativeSpans::cast(T) -> Self?
+pub fn AlternativeSpans::creator_available() -> Bool
+pub fn AlternativeSpans::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AlternativeSpans::describe_contents_available() -> Bool
+pub fn AlternativeSpans::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] AlternativeSpans::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn AlternativeSpans::equals_available() -> Bool
+pub fn AlternativeSpans::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AlternativeSpans::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn AlternativeSpans::hash(Self) -> Int32
+pub fn AlternativeSpans::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AlternativeSpans::hash_code_available() -> Bool
+pub fn AlternativeSpans::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaUtil.IsList] AlternativeSpans::new(T) -> Self raise @JniRuntime.JniError
+pub fn AlternativeSpans::new_available() -> Bool
+pub fn AlternativeSpans::not_equal(Self, Self) -> Bool
+pub fn AlternativeSpans::output(Self, &Logger) -> Unit
+pub fn AlternativeSpans::spans(Self) -> @JavaUtil.List[AlternativeSpan] raise @JniRuntime.JniError
+pub fn AlternativeSpans::spans_available() -> Bool
+pub fn AlternativeSpans::static_class_name() -> Bytes?
+pub fn AlternativeSpans::tap(Self, (Self) -> Unit) -> Self
+pub fn AlternativeSpans::to_repr(Self) -> @debug.Repr
+pub fn AlternativeSpans::to_string(Self) -> String
+pub fn AlternativeSpans::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn AlternativeSpans::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] AlternativeSpans::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn AlternativeSpans::write_to_parcel_available() -> Bool
+pub impl Eq for AlternativeSpans
+pub impl Hash for AlternativeSpans
+pub impl Show for AlternativeSpans
+pub impl @debug.Debug for AlternativeSpans
+pub impl @AndroidOs.IsParcelable for AlternativeSpans
+pub impl IsAlternativeSpans for AlternativeSpans
+pub impl @JavaLang.IsObject for AlternativeSpans
+pub impl @JniRuntime.JavaObject for AlternativeSpans
+
+pub struct ModelDownloadListener(@JniRuntime.JObject)
+pub fn ModelDownloadListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ModelDownloadListener::as_model_download_listener(Self) -> Self
+pub fn ModelDownloadListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] ModelDownloadListener::cast(T) -> Self?
+pub fn ModelDownloadListener::equal(Self, Self) -> Bool
+pub fn ModelDownloadListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ModelDownloadListener::hash(Self) -> Int32
+pub fn ModelDownloadListener::hash_combine(Self, Hasher) -> Unit
+pub fn ModelDownloadListener::implement(on_progress? : (Int32) -> Unit raise?, on_success? : () -> Unit raise?, on_scheduled? : () -> Unit raise?, on_error? : (Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn ModelDownloadListener::not_equal(Self, Self) -> Bool
+pub fn ModelDownloadListener::on_error(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ModelDownloadListener::on_error_available() -> Bool
+pub fn ModelDownloadListener::on_progress(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn ModelDownloadListener::on_progress_available() -> Bool
+pub fn ModelDownloadListener::on_scheduled(Self) -> Unit raise @JniRuntime.JniError
+pub fn ModelDownloadListener::on_scheduled_available() -> Bool
+pub fn ModelDownloadListener::on_success(Self) -> Unit raise @JniRuntime.JniError
+pub fn ModelDownloadListener::on_success_available() -> Bool
+pub fn ModelDownloadListener::output(Self, &Logger) -> Unit
+pub fn ModelDownloadListener::static_class_name() -> Bytes?
+pub fn ModelDownloadListener::tap(Self, (Self) -> Unit) -> Self
+pub fn ModelDownloadListener::to_repr(Self) -> @debug.Repr
+pub fn ModelDownloadListener::to_string(Self) -> String
+pub impl Eq for ModelDownloadListener
+pub impl Hash for ModelDownloadListener
+pub impl Show for ModelDownloadListener
+pub impl @debug.Debug for ModelDownloadListener
+pub impl IsModelDownloadListener for ModelDownloadListener
+pub impl @JavaLang.IsObject for ModelDownloadListener
+pub impl @JniRuntime.JavaObject for ModelDownloadListener
+
+pub struct RecognitionListener(@JniRuntime.JObject)
+pub fn RecognitionListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RecognitionListener::as_object(Self) -> @JavaLang.Object
+pub fn RecognitionListener::as_recognition_listener(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] RecognitionListener::cast(T) -> Self?
+pub fn RecognitionListener::equal(Self, Self) -> Bool
+pub fn RecognitionListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RecognitionListener::hash(Self) -> Int32
+pub fn RecognitionListener::hash_combine(Self, Hasher) -> Unit
+pub fn RecognitionListener::implement(on_ready_for_speech? : (@AndroidOs.Bundle?) -> Unit raise?, on_beginning_of_speech? : () -> Unit raise?, on_rms_changed? : (Float) -> Unit raise?, on_buffer_received? : (@JniRuntime.JByteArray?) -> Unit raise?, on_end_of_speech? : () -> Unit raise?, on_error? : (Int32) -> Unit raise?, on_results? : (@AndroidOs.Bundle?) -> Unit raise?, on_partial_results? : (@AndroidOs.Bundle?) -> Unit raise?, on_event? : (Int32, @AndroidOs.Bundle?) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn RecognitionListener::not_equal(Self, Self) -> Bool
+pub fn RecognitionListener::on_beginning_of_speech(Self) -> Unit
+pub fn RecognitionListener::on_buffer_received(Self, @JniRuntime.JByteArray) -> Unit
+pub fn RecognitionListener::on_end_of_segmented_session(Self) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionListener::on_end_of_segmented_session_available() -> Bool
+pub fn RecognitionListener::on_end_of_speech(Self) -> Unit
+pub fn RecognitionListener::on_error(Self, Int32) -> Unit
+pub fn[T : @AndroidOs.IsBundle] RecognitionListener::on_event(Self, Int32, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] RecognitionListener::on_language_detection(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionListener::on_language_detection_available() -> Bool
+pub fn[T : @AndroidOs.IsBundle] RecognitionListener::on_partial_results(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] RecognitionListener::on_ready_for_speech(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] RecognitionListener::on_results(Self, T) -> Unit
+pub fn RecognitionListener::on_rms_changed(Self, Float) -> Unit
+pub fn[T : @AndroidOs.IsBundle] RecognitionListener::on_segment_results(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionListener::on_segment_results_available() -> Bool
+pub fn RecognitionListener::output(Self, &Logger) -> Unit
+pub fn RecognitionListener::static_class_name() -> Bytes?
+pub fn RecognitionListener::tap(Self, (Self) -> Unit) -> Self
+pub fn RecognitionListener::to_repr(Self) -> @debug.Repr
+pub fn RecognitionListener::to_string(Self) -> String
+pub impl Eq for RecognitionListener
+pub impl Hash for RecognitionListener
+pub impl Show for RecognitionListener
+pub impl @debug.Debug for RecognitionListener
+pub impl IsRecognitionListener for RecognitionListener
+pub impl @JavaLang.IsObject for RecognitionListener
+pub impl @JniRuntime.JavaObject for RecognitionListener
+
+pub struct RecognitionPart(@JniRuntime.JObject)
+pub fn RecognitionPart::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RecognitionPart::as_object(Self) -> @JavaLang.Object
+pub fn RecognitionPart::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn RecognitionPart::as_recognition_part(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] RecognitionPart::cast(T) -> Self?
+pub fn RecognitionPart::confidence_level(Self) -> Int32 raise @JniRuntime.JniError
+pub fn RecognitionPart::confidence_level_available() -> Bool
+pub fn RecognitionPart::creator_available() -> Bool
+pub fn RecognitionPart::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn RecognitionPart::describe_contents_available() -> Bool
+pub fn RecognitionPart::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] RecognitionPart::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn RecognitionPart::equals_available() -> Bool
+pub fn RecognitionPart::formatted_text(Self) -> String? raise @JniRuntime.JniError
+pub fn RecognitionPart::formatted_text_available() -> Bool
+pub fn RecognitionPart::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RecognitionPart::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn RecognitionPart::hash(Self) -> Int32
+pub fn RecognitionPart::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn RecognitionPart::hash_code_available() -> Bool
+pub fn RecognitionPart::hash_combine(Self, Hasher) -> Unit
+pub fn RecognitionPart::not_equal(Self, Self) -> Bool
+pub fn RecognitionPart::output(Self, &Logger) -> Unit
+pub fn RecognitionPart::raw_text(Self) -> String raise @JniRuntime.JniError
+pub fn RecognitionPart::raw_text_available() -> Bool
+pub fn RecognitionPart::static_class_name() -> Bytes?
+pub fn RecognitionPart::tap(Self, (Self) -> Unit) -> Self
+pub fn RecognitionPart::timestamp_millis(Self) -> Int64 raise @JniRuntime.JniError
+pub fn RecognitionPart::timestamp_millis_available() -> Bool
+pub fn RecognitionPart::to_repr(Self) -> @debug.Repr
+pub fn RecognitionPart::to_string(Self) -> String
+pub fn RecognitionPart::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn RecognitionPart::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] RecognitionPart::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionPart::write_to_parcel_available() -> Bool
+pub impl Eq for RecognitionPart
+pub impl Hash for RecognitionPart
+pub impl Show for RecognitionPart
+pub impl @debug.Debug for RecognitionPart
+pub impl @AndroidOs.IsParcelable for RecognitionPart
+pub impl IsRecognitionPart for RecognitionPart
+pub impl @JavaLang.IsObject for RecognitionPart
+pub impl @JniRuntime.JavaObject for RecognitionPart
+
+pub struct RecognitionPart_Builder(@JniRuntime.JObject)
+pub fn RecognitionPart_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RecognitionPart_Builder::as_object(Self) -> @JavaLang.Object
+pub fn RecognitionPart_Builder::as_recognition_part_builder(Self) -> Self
+pub fn RecognitionPart_Builder::build(Self) -> RecognitionPart raise @JniRuntime.JniError
+pub fn RecognitionPart_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] RecognitionPart_Builder::cast(T) -> Self?
+pub fn RecognitionPart_Builder::equal(Self, Self) -> Bool
+pub fn RecognitionPart_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RecognitionPart_Builder::hash(Self) -> Int32
+pub fn RecognitionPart_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn RecognitionPart_Builder::new(String) -> Self raise @JniRuntime.JniError
+pub fn RecognitionPart_Builder::new_available() -> Bool
+pub fn RecognitionPart_Builder::not_equal(Self, Self) -> Bool
+pub fn RecognitionPart_Builder::output(Self, &Logger) -> Unit
+pub fn RecognitionPart_Builder::set_confidence_level(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn RecognitionPart_Builder::set_confidence_level_available() -> Bool
+pub fn RecognitionPart_Builder::set_formatted_text(Self, String) -> Self raise @JniRuntime.JniError
+pub fn RecognitionPart_Builder::set_formatted_text_available() -> Bool
+pub fn RecognitionPart_Builder::set_raw_text(Self, String) -> Self raise @JniRuntime.JniError
+pub fn RecognitionPart_Builder::set_raw_text_available() -> Bool
+pub fn RecognitionPart_Builder::set_timestamp_millis(Self, Int64) -> Self raise @JniRuntime.JniError
+pub fn RecognitionPart_Builder::set_timestamp_millis_available() -> Bool
+pub fn RecognitionPart_Builder::static_class_name() -> Bytes?
+pub fn RecognitionPart_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn RecognitionPart_Builder::to_repr(Self) -> @debug.Repr
+pub fn RecognitionPart_Builder::to_string(Self) -> String
+pub impl Eq for RecognitionPart_Builder
+pub impl Hash for RecognitionPart_Builder
+pub impl Show for RecognitionPart_Builder
+pub impl @debug.Debug for RecognitionPart_Builder
+pub impl IsRecognitionPart_Builder for RecognitionPart_Builder
+pub impl @JavaLang.IsObject for RecognitionPart_Builder
+pub impl @JniRuntime.JavaObject for RecognitionPart_Builder
+
+pub struct RecognitionService(@JniRuntime.JObject)
+pub fn RecognitionService::application_context(Self) -> @AndroidContent.Context
+pub fn RecognitionService::as_component_callbacks(Self) -> @AndroidContent.ComponentCallbacks
+pub fn RecognitionService::as_component_callbacks2(Self) -> @AndroidContent.ComponentCallbacks2
+pub fn RecognitionService::as_context(Self) -> @AndroidContent.Context
+pub fn RecognitionService::as_context_wrapper(Self) -> @AndroidContent.ContextWrapper
+pub fn RecognitionService::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RecognitionService::as_object(Self) -> @JavaLang.Object
+pub fn RecognitionService::as_recognition_service(Self) -> Self
+pub fn RecognitionService::as_service(Self) -> @JniRuntime.JObject
+pub fn RecognitionService::assets(Self) -> @AndroidContentRes.AssetManager
+pub fn RecognitionService::attribution_source(Self) -> @AndroidContent.AttributionSource raise @JniRuntime.JniError
+pub fn RecognitionService::attribution_tag(Self) -> String? raise @JniRuntime.JniError
+pub fn RecognitionService::base_context(Self) -> @AndroidContent.Context?
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] RecognitionService::bind_isolated_service(Self, T0, Int32, String, T3, T4) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] RecognitionService::bind_isolated_service_bind_service_flags_string_executor_service_connection(Self, T0, T1, String, T3, T4) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection] RecognitionService::bind_service(Self, T0, T1, Int32) -> Bool
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T3 : @AndroidOs.IsUserHandle] RecognitionService::bind_service_as_user(Self, T0, T1, Int32, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags, T3 : @AndroidOs.IsUserHandle] RecognitionService::bind_service_as_user_bind_service_flags_user_handle(Self, T0, T1, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags] RecognitionService::bind_service_bind_service_flags(Self, T0, T1, T2) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] RecognitionService::bind_service_bind_service_flags_executor_service_connection(Self, T0, T1, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] RecognitionService::bind_service_int_executor_service_connection(Self, T0, Int32, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn RecognitionService::cache_dir(Self) -> @JavaIo.File
+pub fn[T : @JniRuntime.JavaObject] RecognitionService::cast(T) -> Self?
+pub fn RecognitionService::check_calling_or_self_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] RecognitionService::check_calling_or_self_uri_permission(Self, T, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] RecognitionService::check_calling_or_self_uri_permissions(Self, T, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn RecognitionService::check_calling_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] RecognitionService::check_calling_uri_permission(Self, T, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] RecognitionService::check_calling_uri_permissions(Self, T, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] RecognitionService::check_content_uri_permission_full(Self, T, Int32, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn RecognitionService::check_permission(Self, String, Int32, Int32) -> Int32
+pub fn RecognitionService::check_self_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] RecognitionService::check_uri_permission(Self, T, Int32, Int32, Int32) -> Int32
+pub fn[T : @AndroidNet.IsUri] RecognitionService::check_uri_permission_string_string_int_int_int(Self, T?, String?, String?, Int32, Int32, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] RecognitionService::check_uri_permissions(Self, T, Int32, Int32, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn RecognitionService::class_loader(Self) -> @JavaLang.ClassLoader
+pub fn RecognitionService::clear_wallpaper(Self) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionService::code_cache_dir(Self) -> @JavaIo.File?
+pub fn RecognitionService::content_resolver(Self) -> @AndroidContent.ContentResolver
+pub fn RecognitionService::create_attribution_context(Self, String?) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsConfiguration] RecognitionService::create_configuration_context(Self, T) -> @AndroidContent.Context?
+pub fn[T : @AndroidContent.IsContextParams] RecognitionService::create_context(Self, T) -> @AndroidContent.Context? raise @JniRuntime.JniError
+pub fn RecognitionService::create_context_available() -> Bool
+pub fn RecognitionService::create_context_for_split(Self, String) -> @AndroidContent.Context? raise @JniRuntime.JniError
+pub fn RecognitionService::create_device_context(Self, Int32) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn RecognitionService::create_device_protected_storage_context(Self) -> @AndroidContent.Context?
+pub fn RecognitionService::create_package_context(Self, String, Int32) -> @AndroidContent.Context? raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] RecognitionService::create_window_context(Self, Int32, T?) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn RecognitionService::data_dir(Self) -> @JavaIo.File?
+pub fn RecognitionService::database_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn RecognitionService::delete_database(Self, String) -> Bool
+pub fn RecognitionService::delete_file(Self, String) -> Bool
+pub fn RecognitionService::delete_shared_preferences(Self, String) -> Bool
+pub fn RecognitionService::device_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn RecognitionService::enforce_calling_or_self_permission(Self, String, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] RecognitionService::enforce_calling_or_self_uri_permission(Self, T, Int32, String) -> Unit
+pub fn RecognitionService::enforce_calling_permission(Self, String, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] RecognitionService::enforce_calling_uri_permission(Self, T, Int32, String) -> Unit
+pub fn RecognitionService::enforce_permission(Self, String, Int32, Int32, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] RecognitionService::enforce_uri_permission(Self, T, Int32, Int32, Int32, String) -> Unit
+pub fn[T : @AndroidNet.IsUri] RecognitionService::enforce_uri_permission_string_string_int_int_int_string(Self, T?, String?, String?, Int32, Int32, Int32, String?) -> Unit
+pub fn RecognitionService::equal(Self, Self) -> Bool
+pub fn RecognitionService::external_cache_dir(Self) -> @JavaIo.File?
+pub fn RecognitionService::external_cache_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn RecognitionService::external_media_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn RecognitionService::file_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn RecognitionService::files_dir(Self) -> @JavaIo.File
+pub fn RecognitionService::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RecognitionService::get_color(Self, Int32) -> Int32
+pub fn RecognitionService::get_color_state_list(Self, Int32) -> @AndroidContentRes.ColorStateList
+pub fn RecognitionService::get_database_path(Self, String) -> @JavaIo.File?
+pub fn RecognitionService::get_dir(Self, String, Int32) -> @JavaIo.File?
+pub fn RecognitionService::get_drawable(Self, Int32) -> @AndroidGraphicsDrawable.Drawable?
+pub fn RecognitionService::get_external_files_dir(Self, String?) -> @JavaIo.File?
+pub fn RecognitionService::get_external_files_dirs(Self, String) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn RecognitionService::get_file_stream_path(Self, String) -> @JavaIo.File?
+pub fn RecognitionService::get_shared_preferences(Self, String, Int32) -> @AndroidContent.SharedPreferences
+pub fn RecognitionService::get_string(Self, Int32) -> String
+pub fn RecognitionService::get_string_array_object(Self, Int32, @JniRuntime.JObjectArray[@JavaLang.Object]) -> String
+pub fn RecognitionService::get_system_service(Self, String) -> @JavaLang.Object?
+pub fn[T : @JniRuntime.JavaObject] RecognitionService::get_system_service_class(Self, @JavaLang.Class[T]) -> T?
+pub fn[T : @JavaLang.IsClass] RecognitionService::get_system_service_name(Self, T) -> String?
+pub fn RecognitionService::get_text(Self, Int32) -> @JavaLang.CharSequence
+pub fn[T : @AndroidNet.IsUri] RecognitionService::grant_uri_permission(Self, String, T, Int32) -> Unit
+pub fn RecognitionService::hash(Self) -> Int32
+pub fn RecognitionService::hash_combine(Self, Hasher) -> Unit
+pub fn RecognitionService::is_device_protected_storage(Self) -> Bool
+pub fn RecognitionService::is_restricted(Self) -> Bool
+pub fn RecognitionService::is_ui_context(Self) -> Bool raise @JniRuntime.JniError
+pub fn RecognitionService::main_executor(Self) -> @JavaUtilConcurrent.Executor? raise @JniRuntime.JniError
+pub fn RecognitionService::main_looper(Self) -> @AndroidOs.Looper
+pub fn RecognitionService::max_concurrent_sessions_count(Self) -> Int32 raise @JniRuntime.JniError
+pub fn RecognitionService::max_concurrent_sessions_count_available() -> Bool
+pub fn[T : @AndroidContent.IsContext] RecognitionService::move_database_from(Self, T, String) -> Bool
+pub fn[T : @AndroidContent.IsContext] RecognitionService::move_shared_preferences_from(Self, T, String) -> Bool
+pub fn RecognitionService::new() -> Self
+pub fn RecognitionService::no_backup_files_dir(Self) -> @JavaIo.File?
+pub fn RecognitionService::not_equal(Self, Self) -> Bool
+pub fn RecognitionService::obb_dir(Self) -> @JavaIo.File?
+pub fn RecognitionService::obb_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn RecognitionService::obtain_styled_attributes(Self, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidUtil.IsAttributeSet] RecognitionService::obtain_styled_attributes_attribute_set_array_int(Self, T?, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidUtil.IsAttributeSet] RecognitionService::obtain_styled_attributes_attribute_set_array_int_int_int(Self, T?, @JniRuntime.JIntArray, Int32, Int32) -> @AndroidContentRes.TypedArray
+pub fn RecognitionService::obtain_styled_attributes_int_array_int(Self, Int32, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidContent.IsIntent] RecognitionService::on_bind(Self, T) -> @AndroidOs.IBinder?
+pub fn[T : IsRecognitionService_Callback] RecognitionService::on_cancel(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : IsRecognitionService_SupportCallback] RecognitionService::on_check_recognition_support(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsAttributionSource, T2 : IsRecognitionService_SupportCallback] RecognitionService::on_check_recognition_support_attribution_source_support_callback(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionService::on_check_recognition_support_attribution_source_support_callback_available() -> Bool
+pub fn RecognitionService::on_check_recognition_support_available() -> Bool
+pub fn RecognitionService::on_destroy(Self) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : IsRecognitionService_Callback] RecognitionService::on_start_listening(Self, T0, T1) -> Unit
+pub fn[T : IsRecognitionService_Callback] RecognitionService::on_stop_listening(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsIntent] RecognitionService::on_trigger_model_download(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsAttributionSource] RecognitionService::on_trigger_model_download_attribution_source(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionService::on_trigger_model_download_attribution_source_available() -> Bool
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsAttributionSource, T2 : IsModelDownloadListener] RecognitionService::on_trigger_model_download_attribution_source_model_download_listener(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionService::on_trigger_model_download_attribution_source_model_download_listener_available() -> Bool
+pub fn RecognitionService::on_trigger_model_download_available() -> Bool
+pub fn RecognitionService::op_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn RecognitionService::open_file_input(Self, String) -> @JavaIo.FileInputStream? raise @JniRuntime.JniError
+pub fn RecognitionService::open_file_output(Self, String, Int32) -> @JavaIo.FileOutputStream? raise @JniRuntime.JniError
+pub fn RecognitionService::open_or_create_database(Self, String, Int32, @JniRuntime.JObject) -> @JniRuntime.JObject?
+pub fn RecognitionService::output(Self, &Logger) -> Unit
+pub fn RecognitionService::package_code_path(Self) -> String?
+pub fn RecognitionService::package_name(Self) -> String
+pub fn RecognitionService::package_resource_path(Self) -> String?
+pub fn RecognitionService::params(Self) -> @AndroidContent.ContextParams? raise @JniRuntime.JniError
+pub fn RecognitionService::peek_wallpaper(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn[T : @AndroidContent.IsComponentCallbacks] RecognitionService::register_component_callbacks(Self, T) -> Unit
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsIntConsumer] RecognitionService::register_device_id_change_listener(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] RecognitionService::register_receiver(Self, T0?, T1) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] RecognitionService::register_receiver_int(Self, T0?, T1, Int32) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] RecognitionService::register_receiver_string_handler(Self, T0?, T1, String?, T3?) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] RecognitionService::register_receiver_string_handler_int(Self, T0?, T1, String?, T3?, Int32) -> @AndroidContent.Intent?
+pub fn[T : @AndroidContent.IsIntent] RecognitionService::remove_sticky_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] RecognitionService::remove_sticky_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn RecognitionService::resources(Self) -> @AndroidContentRes.Resources
+pub fn RecognitionService::revoke_self_permission_on_kill(Self, String) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsCollection] RecognitionService::revoke_self_permissions_on_kill(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] RecognitionService::revoke_uri_permission(Self, T, Int32) -> Unit
+pub fn[T : @AndroidNet.IsUri] RecognitionService::revoke_uri_permission_string_uri_int(Self, String, T, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] RecognitionService::send_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] RecognitionService::send_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] RecognitionService::send_broadcast_as_user_string(Self, T0, T1, String) -> Unit
+pub fn[T : @AndroidContent.IsIntent] RecognitionService::send_broadcast_string(Self, T, String?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] RecognitionService::send_broadcast_string_bundle(Self, T0, String?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] RecognitionService::send_broadcast_with_multiple_permissions(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] RecognitionService::send_ordered_broadcast(Self, T, String?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] RecognitionService::send_ordered_broadcast_as_user(Self, T0, T1, String?, T3?, T4?, Int32, String?, T7?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] RecognitionService::send_ordered_broadcast_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, T2?, T3?, Int32, String?, T6?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] RecognitionService::send_ordered_broadcast_bundle(Self, T0, String?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] RecognitionService::send_ordered_broadcast_bundle_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, T2?, T3?, T4?, Int32, String?, T7?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T4 : @AndroidContent.IsBroadcastReceiver, T5 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle, T8 : @AndroidOs.IsBundle] RecognitionService::send_ordered_broadcast_int_string_string_broadcast_receiver_handler_string_bundle_bundle(Self, T0, Int32, String?, String?, T4?, T5?, String?, T7?, T8?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] RecognitionService::send_ordered_broadcast_string_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, String?, T3?, T4?, Int32, String?, T7?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] RecognitionService::send_sticky_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] RecognitionService::send_sticky_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] RecognitionService::send_sticky_broadcast_bundle(Self, T0, T1?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsBroadcastReceiver, T2 : @AndroidOs.IsHandler, T5 : @AndroidOs.IsBundle] RecognitionService::send_sticky_ordered_broadcast(Self, T0, T1?, T2?, Int32, String?, T5?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] RecognitionService::send_sticky_ordered_broadcast_as_user(Self, T0, T1, T2?, T3?, Int32, String?, T6?) -> Unit
+pub fn RecognitionService::set_theme(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBitmap] RecognitionService::set_wallpaper(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaIo.IsInputStream] RecognitionService::set_wallpaper_input_stream(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionService::start_activities(Self, @JniRuntime.JObjectArray[@AndroidContent.Intent]) -> Unit
+pub fn[T : @AndroidOs.IsBundle] RecognitionService::start_activities_bundle(Self, @JniRuntime.JObjectArray[@AndroidContent.Intent], T?) -> Unit
+pub fn[T : @AndroidContent.IsIntent] RecognitionService::start_activity(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] RecognitionService::start_activity_bundle(Self, T0, T1?) -> Unit
+pub fn[T : @AndroidContent.IsIntent] RecognitionService::start_foreground_service(Self, T) -> @AndroidContent.ComponentName?
+pub fn[T0 : @AndroidContent.IsComponentName, T2 : @AndroidOs.IsBundle] RecognitionService::start_instrumentation(Self, T0, String?, T2?) -> Bool
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent] RecognitionService::start_intent_sender(Self, T0, T1?, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent, T5 : @AndroidOs.IsBundle] RecognitionService::start_intent_sender_bundle(Self, T0, T1?, Int32, Int32, Int32, T5?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] RecognitionService::start_service(Self, T) -> @AndroidContent.ComponentName?
+pub fn RecognitionService::static_class_name() -> Bytes?
+pub fn[T : @AndroidContent.IsIntent] RecognitionService::stop_service(Self, T) -> Bool
+pub fn RecognitionService::tap(Self, (Self) -> Unit) -> Self
+pub fn RecognitionService::theme(Self) -> @AndroidContentRes.Resources_Theme
+pub fn RecognitionService::to_repr(Self) -> @debug.Repr
+pub fn RecognitionService::to_string(Self) -> String
+pub fn[T : @AndroidContent.IsServiceConnection] RecognitionService::unbind_service(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsComponentCallbacks] RecognitionService::unregister_component_callbacks(Self, T) -> Unit
+pub fn[T : @JavaUtilFunction.IsIntConsumer] RecognitionService::unregister_device_id_change_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsBroadcastReceiver] RecognitionService::unregister_receiver(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsServiceConnection] RecognitionService::update_service_group(Self, T, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionService::wallpaper(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn RecognitionService::wallpaper_desired_minimum_height(Self) -> Int32
+pub fn RecognitionService::wallpaper_desired_minimum_width(Self) -> Int32
+pub impl Eq for RecognitionService
+pub impl Hash for RecognitionService
+pub impl Show for RecognitionService
+pub impl @debug.Debug for RecognitionService
+pub impl @AndroidContent.IsComponentCallbacks for RecognitionService
+pub impl @AndroidContent.IsComponentCallbacks2 for RecognitionService
+pub impl @AndroidContent.IsContext for RecognitionService
+pub impl @AndroidContent.IsContextWrapper for RecognitionService
+pub impl IsRecognitionService for RecognitionService
+pub impl @JavaLang.IsObject for RecognitionService
+pub impl @JniRuntime.JavaObject for RecognitionService
+
+pub struct RecognitionService_Callback(@JniRuntime.JObject)
+pub fn RecognitionService_Callback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RecognitionService_Callback::as_object(Self) -> @JavaLang.Object
+pub fn RecognitionService_Callback::as_recognition_service_callback(Self) -> Self
+pub fn RecognitionService_Callback::beginning_of_speech(Self) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionService_Callback::buffer_received(Self, @JniRuntime.JByteArray) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionService_Callback::calling_attribution_source(Self) -> @AndroidContent.AttributionSource raise @JniRuntime.JniError
+pub fn RecognitionService_Callback::calling_attribution_source_available() -> Bool
+pub fn RecognitionService_Callback::calling_uid(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] RecognitionService_Callback::cast(T) -> Self?
+pub fn RecognitionService_Callback::end_of_segmented_session(Self) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionService_Callback::end_of_segmented_session_available() -> Bool
+pub fn RecognitionService_Callback::end_of_speech(Self) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionService_Callback::equal(Self, Self) -> Bool
+pub fn RecognitionService_Callback::error(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionService_Callback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RecognitionService_Callback::hash(Self) -> Int32
+pub fn RecognitionService_Callback::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidOs.IsBundle] RecognitionService_Callback::language_detection(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionService_Callback::language_detection_available() -> Bool
+pub fn RecognitionService_Callback::not_equal(Self, Self) -> Bool
+pub fn RecognitionService_Callback::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidOs.IsBundle] RecognitionService_Callback::partial_results(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] RecognitionService_Callback::ready_for_speech(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] RecognitionService_Callback::results(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionService_Callback::rms_changed(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] RecognitionService_Callback::segment_results(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionService_Callback::segment_results_available() -> Bool
+pub fn RecognitionService_Callback::static_class_name() -> Bytes?
+pub fn RecognitionService_Callback::tap(Self, (Self) -> Unit) -> Self
+pub fn RecognitionService_Callback::to_repr(Self) -> @debug.Repr
+pub fn RecognitionService_Callback::to_string(Self) -> String
+pub impl Eq for RecognitionService_Callback
+pub impl Hash for RecognitionService_Callback
+pub impl Show for RecognitionService_Callback
+pub impl @debug.Debug for RecognitionService_Callback
+pub impl IsRecognitionService_Callback for RecognitionService_Callback
+pub impl @JavaLang.IsObject for RecognitionService_Callback
+pub impl @JniRuntime.JavaObject for RecognitionService_Callback
+
+pub struct RecognitionService_SupportCallback(@JniRuntime.JObject)
+pub fn RecognitionService_SupportCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RecognitionService_SupportCallback::as_object(Self) -> @JavaLang.Object
+pub fn RecognitionService_SupportCallback::as_recognition_service_support_callback(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] RecognitionService_SupportCallback::cast(T) -> Self?
+pub fn RecognitionService_SupportCallback::equal(Self, Self) -> Bool
+pub fn RecognitionService_SupportCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RecognitionService_SupportCallback::hash(Self) -> Int32
+pub fn RecognitionService_SupportCallback::hash_combine(Self, Hasher) -> Unit
+pub fn RecognitionService_SupportCallback::not_equal(Self, Self) -> Bool
+pub fn RecognitionService_SupportCallback::on_error(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionService_SupportCallback::on_error_available() -> Bool
+pub fn[T : IsRecognitionSupport] RecognitionService_SupportCallback::on_support_result(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionService_SupportCallback::on_support_result_available() -> Bool
+pub fn RecognitionService_SupportCallback::output(Self, &Logger) -> Unit
+pub fn RecognitionService_SupportCallback::static_class_name() -> Bytes?
+pub fn RecognitionService_SupportCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn RecognitionService_SupportCallback::to_repr(Self) -> @debug.Repr
+pub fn RecognitionService_SupportCallback::to_string(Self) -> String
+pub impl Eq for RecognitionService_SupportCallback
+pub impl Hash for RecognitionService_SupportCallback
+pub impl Show for RecognitionService_SupportCallback
+pub impl @debug.Debug for RecognitionService_SupportCallback
+pub impl IsRecognitionService_SupportCallback for RecognitionService_SupportCallback
+pub impl @JavaLang.IsObject for RecognitionService_SupportCallback
+pub impl @JniRuntime.JavaObject for RecognitionService_SupportCallback
+
+pub struct RecognitionSupport(@JniRuntime.JObject)
+pub fn RecognitionSupport::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RecognitionSupport::as_object(Self) -> @JavaLang.Object
+pub fn RecognitionSupport::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn RecognitionSupport::as_recognition_support(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] RecognitionSupport::cast(T) -> Self?
+pub fn RecognitionSupport::creator_available() -> Bool
+pub fn RecognitionSupport::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn RecognitionSupport::describe_contents_available() -> Bool
+pub fn RecognitionSupport::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] RecognitionSupport::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn RecognitionSupport::equals_available() -> Bool
+pub fn RecognitionSupport::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RecognitionSupport::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn RecognitionSupport::hash(Self) -> Int32
+pub fn RecognitionSupport::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn RecognitionSupport::hash_code_available() -> Bool
+pub fn RecognitionSupport::hash_combine(Self, Hasher) -> Unit
+pub fn RecognitionSupport::installed_on_device_languages(Self) -> @JavaUtil.List[@JavaLang.JString] raise @JniRuntime.JniError
+pub fn RecognitionSupport::installed_on_device_languages_available() -> Bool
+pub fn RecognitionSupport::not_equal(Self, Self) -> Bool
+pub fn RecognitionSupport::online_languages(Self) -> @JavaUtil.List[@JavaLang.JString] raise @JniRuntime.JniError
+pub fn RecognitionSupport::online_languages_available() -> Bool
+pub fn RecognitionSupport::output(Self, &Logger) -> Unit
+pub fn RecognitionSupport::pending_on_device_languages(Self) -> @JavaUtil.List[@JavaLang.JString] raise @JniRuntime.JniError
+pub fn RecognitionSupport::pending_on_device_languages_available() -> Bool
+pub fn RecognitionSupport::static_class_name() -> Bytes?
+pub fn RecognitionSupport::supported_on_device_languages(Self) -> @JavaUtil.List[@JavaLang.JString] raise @JniRuntime.JniError
+pub fn RecognitionSupport::supported_on_device_languages_available() -> Bool
+pub fn RecognitionSupport::tap(Self, (Self) -> Unit) -> Self
+pub fn RecognitionSupport::to_repr(Self) -> @debug.Repr
+pub fn RecognitionSupport::to_string(Self) -> String
+pub fn RecognitionSupport::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn RecognitionSupport::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] RecognitionSupport::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionSupport::write_to_parcel_available() -> Bool
+pub impl Eq for RecognitionSupport
+pub impl Hash for RecognitionSupport
+pub impl Show for RecognitionSupport
+pub impl @debug.Debug for RecognitionSupport
+pub impl @AndroidOs.IsParcelable for RecognitionSupport
+pub impl IsRecognitionSupport for RecognitionSupport
+pub impl @JavaLang.IsObject for RecognitionSupport
+pub impl @JniRuntime.JavaObject for RecognitionSupport
+
+pub struct RecognitionSupportCallback(@JniRuntime.JObject)
+pub fn RecognitionSupportCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RecognitionSupportCallback::as_object(Self) -> @JavaLang.Object
+pub fn RecognitionSupportCallback::as_recognition_support_callback(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] RecognitionSupportCallback::cast(T) -> Self?
+pub fn RecognitionSupportCallback::equal(Self, Self) -> Bool
+pub fn RecognitionSupportCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RecognitionSupportCallback::hash(Self) -> Int32
+pub fn RecognitionSupportCallback::hash_combine(Self, Hasher) -> Unit
+pub fn RecognitionSupportCallback::implement(on_support_result? : (RecognitionSupport) -> Unit raise?, on_error? : (Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn RecognitionSupportCallback::not_equal(Self, Self) -> Bool
+pub fn RecognitionSupportCallback::on_error(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionSupportCallback::on_error_available() -> Bool
+pub fn[T : IsRecognitionSupport] RecognitionSupportCallback::on_support_result(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn RecognitionSupportCallback::on_support_result_available() -> Bool
+pub fn RecognitionSupportCallback::output(Self, &Logger) -> Unit
+pub fn RecognitionSupportCallback::static_class_name() -> Bytes?
+pub fn RecognitionSupportCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn RecognitionSupportCallback::to_repr(Self) -> @debug.Repr
+pub fn RecognitionSupportCallback::to_string(Self) -> String
+pub impl Eq for RecognitionSupportCallback
+pub impl Hash for RecognitionSupportCallback
+pub impl Show for RecognitionSupportCallback
+pub impl @debug.Debug for RecognitionSupportCallback
+pub impl IsRecognitionSupportCallback for RecognitionSupportCallback
+pub impl @JavaLang.IsObject for RecognitionSupportCallback
+pub impl @JniRuntime.JavaObject for RecognitionSupportCallback
+
+pub struct RecognitionSupport_Builder(@JniRuntime.JObject)
+pub fn RecognitionSupport_Builder::add_installed_on_device_language(Self, String) -> Self raise @JniRuntime.JniError
+pub fn RecognitionSupport_Builder::add_installed_on_device_language_available() -> Bool
+pub fn RecognitionSupport_Builder::add_online_language(Self, String) -> Self raise @JniRuntime.JniError
+pub fn RecognitionSupport_Builder::add_online_language_available() -> Bool
+pub fn RecognitionSupport_Builder::add_pending_on_device_language(Self, String) -> Self raise @JniRuntime.JniError
+pub fn RecognitionSupport_Builder::add_pending_on_device_language_available() -> Bool
+pub fn RecognitionSupport_Builder::add_supported_on_device_language(Self, String) -> Self raise @JniRuntime.JniError
+pub fn RecognitionSupport_Builder::add_supported_on_device_language_available() -> Bool
+pub fn RecognitionSupport_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RecognitionSupport_Builder::as_object(Self) -> @JavaLang.Object
+pub fn RecognitionSupport_Builder::as_recognition_support_builder(Self) -> Self
+pub fn RecognitionSupport_Builder::build(Self) -> RecognitionSupport raise @JniRuntime.JniError
+pub fn RecognitionSupport_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] RecognitionSupport_Builder::cast(T) -> Self?
+pub fn RecognitionSupport_Builder::equal(Self, Self) -> Bool
+pub fn RecognitionSupport_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RecognitionSupport_Builder::hash(Self) -> Int32
+pub fn RecognitionSupport_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn RecognitionSupport_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn RecognitionSupport_Builder::new_available() -> Bool
+pub fn RecognitionSupport_Builder::not_equal(Self, Self) -> Bool
+pub fn RecognitionSupport_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @JavaUtil.IsList] RecognitionSupport_Builder::set_installed_on_device_languages(Self, T) -> Self raise @JniRuntime.JniError
+pub fn RecognitionSupport_Builder::set_installed_on_device_languages_available() -> Bool
+pub fn[T : @JavaUtil.IsList] RecognitionSupport_Builder::set_online_languages(Self, T) -> Self raise @JniRuntime.JniError
+pub fn RecognitionSupport_Builder::set_online_languages_available() -> Bool
+pub fn[T : @JavaUtil.IsList] RecognitionSupport_Builder::set_pending_on_device_languages(Self, T) -> Self raise @JniRuntime.JniError
+pub fn RecognitionSupport_Builder::set_pending_on_device_languages_available() -> Bool
+pub fn[T : @JavaUtil.IsList] RecognitionSupport_Builder::set_supported_on_device_languages(Self, T) -> Self raise @JniRuntime.JniError
+pub fn RecognitionSupport_Builder::set_supported_on_device_languages_available() -> Bool
+pub fn RecognitionSupport_Builder::static_class_name() -> Bytes?
+pub fn RecognitionSupport_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn RecognitionSupport_Builder::to_repr(Self) -> @debug.Repr
+pub fn RecognitionSupport_Builder::to_string(Self) -> String
+pub impl Eq for RecognitionSupport_Builder
+pub impl Hash for RecognitionSupport_Builder
+pub impl Show for RecognitionSupport_Builder
+pub impl @debug.Debug for RecognitionSupport_Builder
+pub impl IsRecognitionSupport_Builder for RecognitionSupport_Builder
+pub impl @JavaLang.IsObject for RecognitionSupport_Builder
+pub impl @JniRuntime.JavaObject for RecognitionSupport_Builder
+
+pub struct RecognizerIntent(@JniRuntime.JObject)
+pub fn RecognizerIntent::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RecognizerIntent::as_object(Self) -> @JavaLang.Object
+pub fn RecognizerIntent::as_recognizer_intent(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] RecognizerIntent::cast(T) -> Self?
+pub fn RecognizerIntent::equal(Self, Self) -> Bool
+pub fn RecognizerIntent::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidContent.IsContext] RecognizerIntent::get_voice_details_intent(T) -> @AndroidContent.Intent?
+pub fn RecognizerIntent::hash(Self) -> Int32
+pub fn RecognizerIntent::hash_combine(Self, Hasher) -> Unit
+pub fn RecognizerIntent::not_equal(Self, Self) -> Bool
+pub fn RecognizerIntent::output(Self, &Logger) -> Unit
+pub fn RecognizerIntent::static_class_name() -> Bytes?
+pub fn RecognizerIntent::tap(Self, (Self) -> Unit) -> Self
+pub fn RecognizerIntent::to_repr(Self) -> @debug.Repr
+pub fn RecognizerIntent::to_string(Self) -> String
+pub impl Eq for RecognizerIntent
+pub impl Hash for RecognizerIntent
+pub impl Show for RecognizerIntent
+pub impl @debug.Debug for RecognizerIntent
+pub impl IsRecognizerIntent for RecognizerIntent
+pub impl @JavaLang.IsObject for RecognizerIntent
+pub impl @JniRuntime.JavaObject for RecognizerIntent
+
+pub struct RecognizerResultsIntent(@JniRuntime.JObject)
+pub fn RecognizerResultsIntent::as_jobject(Self) -> @JniRuntime.JObject
+pub fn RecognizerResultsIntent::as_object(Self) -> @JavaLang.Object
+pub fn RecognizerResultsIntent::as_recognizer_results_intent(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] RecognizerResultsIntent::cast(T) -> Self?
+pub fn RecognizerResultsIntent::equal(Self, Self) -> Bool
+pub fn RecognizerResultsIntent::from_jobject(@JniRuntime.JObject) -> Self
+pub fn RecognizerResultsIntent::hash(Self) -> Int32
+pub fn RecognizerResultsIntent::hash_combine(Self, Hasher) -> Unit
+pub fn RecognizerResultsIntent::not_equal(Self, Self) -> Bool
+pub fn RecognizerResultsIntent::output(Self, &Logger) -> Unit
+pub fn RecognizerResultsIntent::static_class_name() -> Bytes?
+pub fn RecognizerResultsIntent::tap(Self, (Self) -> Unit) -> Self
+pub fn RecognizerResultsIntent::to_repr(Self) -> @debug.Repr
+pub fn RecognizerResultsIntent::to_string(Self) -> String
+pub impl Eq for RecognizerResultsIntent
+pub impl Hash for RecognizerResultsIntent
+pub impl Show for RecognizerResultsIntent
+pub impl @debug.Debug for RecognizerResultsIntent
+pub impl IsRecognizerResultsIntent for RecognizerResultsIntent
+pub impl @JavaLang.IsObject for RecognizerResultsIntent
+pub impl @JniRuntime.JavaObject for RecognizerResultsIntent
+
+pub struct SpeechRecognizer(@JniRuntime.JObject)
+pub fn SpeechRecognizer::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SpeechRecognizer::as_object(Self) -> @JavaLang.Object
+pub fn SpeechRecognizer::as_speech_recognizer(Self) -> Self
+pub fn SpeechRecognizer::cancel(Self) -> Unit
+pub fn[T : @JniRuntime.JavaObject] SpeechRecognizer::cast(T) -> Self?
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsRecognitionSupportCallback] SpeechRecognizer::check_recognition_support(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn SpeechRecognizer::check_recognition_support_available() -> Bool
+pub fn[T : @AndroidContent.IsContext] SpeechRecognizer::create_on_device_speech_recognizer(T) -> Self raise @JniRuntime.JniError
+pub fn SpeechRecognizer::create_on_device_speech_recognizer_available() -> Bool
+pub fn[T : @AndroidContent.IsContext] SpeechRecognizer::create_speech_recognizer(T) -> Self?
+pub fn[T0 : @AndroidContent.IsContext, T1 : @AndroidContent.IsComponentName] SpeechRecognizer::create_speech_recognizer_component_name(T0, T1) -> Self?
+pub fn SpeechRecognizer::destroy(Self) -> Unit
+pub fn SpeechRecognizer::equal(Self, Self) -> Bool
+pub fn SpeechRecognizer::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SpeechRecognizer::hash(Self) -> Int32
+pub fn SpeechRecognizer::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @AndroidContent.IsContext] SpeechRecognizer::is_on_device_recognition_available(T) -> Bool raise @JniRuntime.JniError
+pub fn SpeechRecognizer::is_on_device_recognition_available_available() -> Bool
+pub fn[T : @AndroidContent.IsContext] SpeechRecognizer::is_recognition_available(T) -> Bool
+pub fn SpeechRecognizer::not_equal(Self, Self) -> Bool
+pub fn SpeechRecognizer::output(Self, &Logger) -> Unit
+pub fn[T : IsRecognitionListener] SpeechRecognizer::set_recognition_listener(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsIntent] SpeechRecognizer::start_listening(Self, T) -> Unit
+pub fn SpeechRecognizer::static_class_name() -> Bytes?
+pub fn SpeechRecognizer::stop_listening(Self) -> Unit
+pub fn SpeechRecognizer::tap(Self, (Self) -> Unit) -> Self
+pub fn SpeechRecognizer::to_repr(Self) -> @debug.Repr
+pub fn SpeechRecognizer::to_string(Self) -> String
+pub fn[T : @AndroidContent.IsIntent] SpeechRecognizer::trigger_model_download(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SpeechRecognizer::trigger_model_download_available() -> Bool
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsModelDownloadListener] SpeechRecognizer::trigger_model_download_executor_model_download_listener(Self, T0, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn SpeechRecognizer::trigger_model_download_executor_model_download_listener_available() -> Bool
+pub impl Eq for SpeechRecognizer
+pub impl Hash for SpeechRecognizer
+pub impl Show for SpeechRecognizer
+pub impl @debug.Debug for SpeechRecognizer
+pub impl IsSpeechRecognizer for SpeechRecognizer
+pub impl @JavaLang.IsObject for SpeechRecognizer
+pub impl @JniRuntime.JavaObject for SpeechRecognizer
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAlternativeSpan {
+  fn as_alternative_span(Self) -> AlternativeSpan
+}
+
+pub(open) trait IsAlternativeSpans {
+  fn as_alternative_spans(Self) -> AlternativeSpans
+}
+
+pub(open) trait IsModelDownloadListener {
+  fn as_model_download_listener(Self) -> ModelDownloadListener
+}
+
+pub(open) trait IsRecognitionListener {
+  fn as_recognition_listener(Self) -> RecognitionListener
+}
+
+pub(open) trait IsRecognitionPart {
+  fn as_recognition_part(Self) -> RecognitionPart
+}
+
+pub(open) trait IsRecognitionPart_Builder {
+  fn as_recognition_part_builder(Self) -> RecognitionPart_Builder
+}
+
+pub(open) trait IsRecognitionService {
+  fn as_recognition_service(Self) -> RecognitionService
+}
+
+pub(open) trait IsRecognitionService_Callback {
+  fn as_recognition_service_callback(Self) -> RecognitionService_Callback
+}
+
+pub(open) trait IsRecognitionService_SupportCallback {
+  fn as_recognition_service_support_callback(Self) -> RecognitionService_SupportCallback
+}
+
+pub(open) trait IsRecognitionSupport {
+  fn as_recognition_support(Self) -> RecognitionSupport
+}
+
+pub(open) trait IsRecognitionSupportCallback {
+  fn as_recognition_support_callback(Self) -> RecognitionSupportCallback
+}
+
+pub(open) trait IsRecognitionSupport_Builder {
+  fn as_recognition_support_builder(Self) -> RecognitionSupport_Builder
+}
+
+pub(open) trait IsRecognizerIntent {
+  fn as_recognizer_intent(Self) -> RecognizerIntent
+}
+
+pub(open) trait IsRecognizerResultsIntent {
+  fn as_recognizer_results_intent(Self) -> RecognizerResultsIntent
+}
+
+pub(open) trait IsSpeechRecognizer {
+  fn as_speech_recognizer(Self) -> SpeechRecognizer
+}

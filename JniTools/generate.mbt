@@ -716,6 +716,11 @@ fn layer_order(
   pin_layer_before(order, "java/security", "java/lang")
   // Let `JavaxCrypto` import `JavaxCryptoSpec` (`SecretKeySpec`, `GCMParameterSpec`, `PBEKeySpec`).
   pin_layer_before(order, "javax/crypto/spec", "javax/crypto")
+  // `AndroidView` (`Window::{media_controller,set_media_controller}`) and
+  // `AndroidHardwareCamera2` (`DngCreator::set_location`) already expose
+  // `@AndroidMediaSession.*` and `@AndroidLocation.*` in frozen baselines.
+  pin_layer_before(order, "android/media/session", "android/view")
+  pin_layer_before(order, "android/location", "android/hardware/camera2")
   let trunc = back_total(order, weights)
   let line = "layer trunc " +
     trunc.to_string() +

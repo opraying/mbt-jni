@@ -5,7 +5,10 @@ fn boom() -> Int32 {
 }
 
 ///|
-fn build(_activity : @AndroidApp.Activity) -> Unit {
+fn build(activity : @AndroidApp.Activity) -> Unit {
+  @JniRuntime.set_crash_log_path(
+    activity.files_dir().absolute_path() + "/last_crash.json",
+  )
   ignore(boom())
 }
 

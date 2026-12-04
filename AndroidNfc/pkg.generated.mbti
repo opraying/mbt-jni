@@ -1,0 +1,686 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidNfc"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const NfcAdapter_ACTION_ADAPTER_STATE_CHANGED : String = "android.nfc.action.ADAPTER_STATE_CHANGED"
+
+pub const NfcAdapter_ACTION_NDEF_DISCOVERED : String = "android.nfc.action.NDEF_DISCOVERED"
+
+pub const NfcAdapter_ACTION_PREFERRED_PAYMENT_CHANGED : String = "android.nfc.action.PREFERRED_PAYMENT_CHANGED"
+
+pub const NfcAdapter_ACTION_TAG_DISCOVERED : String = "android.nfc.action.TAG_DISCOVERED"
+
+pub const NfcAdapter_ACTION_TECH_DISCOVERED : String = "android.nfc.action.TECH_DISCOVERED"
+
+pub const NfcAdapter_ACTION_TRANSACTION_DETECTED : String = "android.nfc.action.TRANSACTION_DETECTED"
+
+pub const NfcAdapter_EXTRA_ADAPTER_STATE : String = "android.nfc.extra.ADAPTER_STATE"
+
+pub const NfcAdapter_EXTRA_AID : String = "android.nfc.extra.AID"
+
+pub const NfcAdapter_EXTRA_DATA : String = "android.nfc.extra.DATA"
+
+pub const NfcAdapter_EXTRA_ID : String = "android.nfc.extra.ID"
+
+pub const NfcAdapter_EXTRA_NDEF_MESSAGES : String = "android.nfc.extra.NDEF_MESSAGES"
+
+pub const NfcAdapter_EXTRA_PREFERRED_PAYMENT_CHANGED_REASON : String = "android.nfc.extra.PREFERRED_PAYMENT_CHANGED_REASON"
+
+pub const NfcAdapter_EXTRA_READER_PRESENCE_CHECK_DELAY : String = "presence"
+
+pub const NfcAdapter_EXTRA_SECURE_ELEMENT_NAME : String = "android.nfc.extra.SECURE_ELEMENT_NAME"
+
+pub const NfcAdapter_EXTRA_TAG : String = "android.nfc.extra.TAG"
+
+pub const NfcAdapter_FLAG_LISTEN_DISABLE : Int32 = 0
+
+pub const NfcAdapter_FLAG_LISTEN_KEEP : Int32 = -2147483648
+
+pub const NfcAdapter_FLAG_LISTEN_NFC_PASSIVE_A : Int32 = 1
+
+pub const NfcAdapter_FLAG_LISTEN_NFC_PASSIVE_B : Int32 = 2
+
+pub const NfcAdapter_FLAG_LISTEN_NFC_PASSIVE_F : Int32 = 4
+
+pub const NfcAdapter_FLAG_READER_DISABLE : Int32 = 0
+
+pub const NfcAdapter_FLAG_READER_KEEP : Int32 = -2147483648
+
+pub const NfcAdapter_FLAG_READER_NFC_A : Int32 = 1
+
+pub const NfcAdapter_FLAG_READER_NFC_B : Int32 = 2
+
+pub const NfcAdapter_FLAG_READER_NFC_BARCODE : Int32 = 16
+
+pub const NfcAdapter_FLAG_READER_NFC_F : Int32 = 4
+
+pub const NfcAdapter_FLAG_READER_NFC_V : Int32 = 8
+
+pub const NfcAdapter_FLAG_READER_NO_PLATFORM_SOUNDS : Int32 = 256
+
+pub const NfcAdapter_FLAG_READER_SKIP_NDEF_CHECK : Int32 = 128
+
+pub const NfcAdapter_PREFERRED_PAYMENT_CHANGED : Int32 = 2
+
+pub const NfcAdapter_PREFERRED_PAYMENT_LOADED : Int32 = 1
+
+pub const NfcAdapter_PREFERRED_PAYMENT_UPDATED : Int32 = 3
+
+pub const NfcAdapter_STATE_OFF : Int32 = 1
+
+pub const NfcAdapter_STATE_ON : Int32 = 3
+
+pub const NfcAdapter_STATE_TURNING_OFF : Int32 = 4
+
+pub const NfcAdapter_STATE_TURNING_ON : Int32 = 2
+
+pub fn[C : @AndroidContent.IsContext] is_nfc_enabled(C) -> Bool
+
+pub fn[C : @AndroidContent.IsContext] is_nfc_supported(C) -> Bool
+
+pub fn make_ndef_message(ArrayView[NdefRecord]) -> NdefMessage raise @JniRuntime.JniError
+
+pub fn make_text_ndef_record(String, String) -> NdefRecord raise @JniRuntime.JniError
+
+pub fn make_uri_ndef_record(String) -> NdefRecord raise @JniRuntime.JniError
+
+// Errors
+
+// Types and methods
+pub struct AvailableNfcAntenna(@JniRuntime.JObject)
+pub fn AvailableNfcAntenna::as_available_nfc_antenna(Self) -> Self
+pub fn AvailableNfcAntenna::as_jobject(Self) -> @JniRuntime.JObject
+pub fn AvailableNfcAntenna::as_object(Self) -> @JavaLang.Object
+pub fn AvailableNfcAntenna::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] AvailableNfcAntenna::cast(T) -> Self?
+pub fn AvailableNfcAntenna::creator_available() -> Bool
+pub fn AvailableNfcAntenna::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AvailableNfcAntenna::describe_contents_available() -> Bool
+pub fn AvailableNfcAntenna::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] AvailableNfcAntenna::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn AvailableNfcAntenna::equals_available() -> Bool
+pub fn AvailableNfcAntenna::from_jobject(@JniRuntime.JObject) -> Self
+pub fn AvailableNfcAntenna::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn AvailableNfcAntenna::hash(Self) -> Int32
+pub fn AvailableNfcAntenna::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AvailableNfcAntenna::hash_code_available() -> Bool
+pub fn AvailableNfcAntenna::hash_combine(Self, Hasher) -> Unit
+pub fn AvailableNfcAntenna::location_x(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AvailableNfcAntenna::location_x_available() -> Bool
+pub fn AvailableNfcAntenna::location_y(Self) -> Int32 raise @JniRuntime.JniError
+pub fn AvailableNfcAntenna::location_y_available() -> Bool
+pub fn AvailableNfcAntenna::new(Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn AvailableNfcAntenna::new_available() -> Bool
+pub fn AvailableNfcAntenna::not_equal(Self, Self) -> Bool
+pub fn AvailableNfcAntenna::output(Self, &Logger) -> Unit
+pub fn AvailableNfcAntenna::static_class_name() -> Bytes?
+pub fn AvailableNfcAntenna::tap(Self, (Self) -> Unit) -> Self
+pub fn AvailableNfcAntenna::to_repr(Self) -> @debug.Repr
+pub fn AvailableNfcAntenna::to_string(Self) -> String
+pub fn AvailableNfcAntenna::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn AvailableNfcAntenna::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] AvailableNfcAntenna::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn AvailableNfcAntenna::write_to_parcel_available() -> Bool
+pub impl Eq for AvailableNfcAntenna
+pub impl Hash for AvailableNfcAntenna
+pub impl Show for AvailableNfcAntenna
+pub impl @debug.Debug for AvailableNfcAntenna
+pub impl IsAvailableNfcAntenna for AvailableNfcAntenna
+pub impl @AndroidOs.IsParcelable for AvailableNfcAntenna
+pub impl @JavaLang.IsObject for AvailableNfcAntenna
+pub impl @JniRuntime.JavaObject for AvailableNfcAntenna
+
+pub struct FormatException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] FormatException::add_suppressed(Self, T) -> Unit
+pub fn FormatException::as_exception(Self) -> @JavaLang.Exception
+pub fn FormatException::as_format_exception(Self) -> Self
+pub fn FormatException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn FormatException::as_object(Self) -> @JavaLang.Object
+pub fn FormatException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn FormatException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] FormatException::cast(T) -> Self?
+pub fn FormatException::cause(Self) -> @JavaLang.Throwable?
+pub fn FormatException::equal(Self, Self) -> Bool
+pub fn FormatException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn FormatException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn FormatException::hash(Self) -> Int32
+pub fn FormatException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] FormatException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn FormatException::localized_message(Self) -> String?
+pub fn FormatException::message(Self) -> String?
+pub fn FormatException::new() -> Self
+pub fn FormatException::new_string(String) -> Self
+pub fn[T : @JavaLang.IsThrowable] FormatException::new_string_throwable(String, T) -> Self
+pub fn FormatException::not_equal(Self, Self) -> Bool
+pub fn FormatException::output(Self, &Logger) -> Unit
+pub fn FormatException::print_stack_trace(Self) -> Unit
+pub fn FormatException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn FormatException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn FormatException::static_class_name() -> Bytes?
+pub fn FormatException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn FormatException::tap(Self, (Self) -> Unit) -> Self
+pub fn FormatException::to_repr(Self) -> @debug.Repr
+pub fn FormatException::to_string(Self) -> String
+pub fn FormatException::to_string_(Self) -> String
+pub impl Eq for FormatException
+pub impl Hash for FormatException
+pub impl Show for FormatException
+pub impl @debug.Debug for FormatException
+pub impl IsFormatException for FormatException
+pub impl @JavaIo.IsSerializable for FormatException
+pub impl @JavaLang.IsException for FormatException
+pub impl @JavaLang.IsObject for FormatException
+pub impl @JavaLang.IsThrowable for FormatException
+pub impl @JniRuntime.JavaObject for FormatException
+
+pub struct NdefMessage(@JniRuntime.JObject)
+pub fn NdefMessage::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NdefMessage::as_ndef_message(Self) -> Self
+pub fn NdefMessage::as_object(Self) -> @JavaLang.Object
+pub fn NdefMessage::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn NdefMessage::byte_array_length(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] NdefMessage::cast(T) -> Self?
+pub fn NdefMessage::describe_contents(Self) -> Int32
+pub fn NdefMessage::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] NdefMessage::equals(Self, T?) -> Bool
+pub fn NdefMessage::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NdefMessage::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn NdefMessage::hash(Self) -> Int32
+pub fn NdefMessage::hash_code(Self) -> Int32
+pub fn NdefMessage::hash_combine(Self, Hasher) -> Unit
+pub fn NdefMessage::new(@JniRuntime.JByteArray) -> Self raise @JniRuntime.JniError
+pub fn NdefMessage::new_array_ndef_record(@JniRuntime.JObjectArray[NdefRecord]) -> Self
+pub fn[T : IsNdefRecord] NdefMessage::new_ndef_record_array_ndef_record(T, @JniRuntime.JObjectArray[NdefRecord]) -> Self
+pub fn NdefMessage::not_equal(Self, Self) -> Bool
+pub fn NdefMessage::output(Self, &Logger) -> Unit
+pub fn NdefMessage::records(Self) -> @JniRuntime.JObjectArray[NdefRecord]?
+pub fn NdefMessage::static_class_name() -> Bytes?
+pub fn NdefMessage::tap(Self, (Self) -> Unit) -> Self
+pub fn NdefMessage::to_byte_array(Self) -> @JniRuntime.JByteArray?
+pub fn NdefMessage::to_repr(Self) -> @debug.Repr
+pub fn NdefMessage::to_string(Self) -> String
+pub fn NdefMessage::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] NdefMessage::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for NdefMessage
+pub impl Hash for NdefMessage
+pub impl Show for NdefMessage
+pub impl @debug.Debug for NdefMessage
+pub impl IsNdefMessage for NdefMessage
+pub impl @AndroidOs.IsParcelable for NdefMessage
+pub impl @JavaLang.IsObject for NdefMessage
+pub impl @JniRuntime.JavaObject for NdefMessage
+
+pub struct NdefRecord(@JniRuntime.JObject)
+pub fn NdefRecord::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NdefRecord::as_ndef_record(Self) -> Self
+pub fn NdefRecord::as_object(Self) -> @JavaLang.Object
+pub fn NdefRecord::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] NdefRecord::cast(T) -> Self?
+pub fn NdefRecord::create_application_record(String) -> Self?
+pub fn NdefRecord::create_external(String, String, @JniRuntime.JByteArray) -> Self?
+pub fn NdefRecord::create_mime(String, @JniRuntime.JByteArray) -> Self?
+pub fn NdefRecord::create_text_record(String, String) -> Self?
+pub fn[T : @AndroidNet.IsUri] NdefRecord::create_uri(T) -> Self?
+pub fn NdefRecord::create_uri_string(String) -> Self?
+pub fn NdefRecord::describe_contents(Self) -> Int32
+pub fn NdefRecord::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] NdefRecord::equals(Self, T?) -> Bool
+pub fn NdefRecord::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NdefRecord::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn NdefRecord::get_rtd_alternative_carrier() -> @JniRuntime.JByteArray?
+pub fn NdefRecord::get_rtd_handover_carrier() -> @JniRuntime.JByteArray?
+pub fn NdefRecord::get_rtd_handover_request() -> @JniRuntime.JByteArray?
+pub fn NdefRecord::get_rtd_handover_select() -> @JniRuntime.JByteArray?
+pub fn NdefRecord::get_rtd_smart_poster() -> @JniRuntime.JByteArray?
+pub fn NdefRecord::get_rtd_text() -> @JniRuntime.JByteArray?
+pub fn NdefRecord::get_rtd_uri() -> @JniRuntime.JByteArray?
+pub fn NdefRecord::get_tnf_absolute_uri() -> Int16
+pub fn NdefRecord::get_tnf_empty() -> Int16
+pub fn NdefRecord::get_tnf_external_type() -> Int16
+pub fn NdefRecord::get_tnf_mime_media() -> Int16
+pub fn NdefRecord::get_tnf_unchanged() -> Int16
+pub fn NdefRecord::get_tnf_unknown() -> Int16
+pub fn NdefRecord::get_tnf_well_known() -> Int16
+pub fn NdefRecord::get_type(Self) -> @JniRuntime.JByteArray?
+pub fn NdefRecord::hash(Self) -> Int32
+pub fn NdefRecord::hash_code(Self) -> Int32
+pub fn NdefRecord::hash_combine(Self, Hasher) -> Unit
+pub fn NdefRecord::id(Self) -> @JniRuntime.JByteArray?
+pub fn NdefRecord::new(@JniRuntime.JByteArray) -> Self raise @JniRuntime.JniError
+pub fn NdefRecord::new_short_array_byte_array_byte_array_byte(Int16, @JniRuntime.JByteArray, @JniRuntime.JByteArray, @JniRuntime.JByteArray) -> Self
+pub fn NdefRecord::not_equal(Self, Self) -> Bool
+pub fn NdefRecord::output(Self, &Logger) -> Unit
+pub fn NdefRecord::payload(Self) -> @JniRuntime.JByteArray?
+pub fn NdefRecord::static_class_name() -> Bytes?
+pub fn NdefRecord::tap(Self, (Self) -> Unit) -> Self
+pub fn NdefRecord::tnf(Self) -> Int16
+pub fn NdefRecord::to_byte_array(Self) -> @JniRuntime.JByteArray?
+pub fn NdefRecord::to_mime_type(Self) -> String?
+pub fn NdefRecord::to_repr(Self) -> @debug.Repr
+pub fn NdefRecord::to_string(Self) -> String
+pub fn NdefRecord::to_string_(Self) -> String?
+pub fn NdefRecord::to_uri(Self) -> @AndroidNet.Uri?
+pub fn[T : @AndroidOs.IsParcel] NdefRecord::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for NdefRecord
+pub impl Hash for NdefRecord
+pub impl Show for NdefRecord
+pub impl @debug.Debug for NdefRecord
+pub impl IsNdefRecord for NdefRecord
+pub impl @AndroidOs.IsParcelable for NdefRecord
+pub impl @JavaLang.IsObject for NdefRecord
+pub impl @JniRuntime.JavaObject for NdefRecord
+
+pub struct NfcAdapter(@JniRuntime.JObject)
+pub fn NfcAdapter::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NfcAdapter::as_nfc_adapter(Self) -> Self
+pub fn NfcAdapter::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NfcAdapter::cast(T) -> Self?
+pub fn NfcAdapter::disable_foreground_dispatch(Self, @JniRuntime.JObject) -> Unit
+pub fn NfcAdapter::disable_reader_mode(Self, @JniRuntime.JObject) -> Unit
+pub fn NfcAdapter::enable_foreground_dispatch(Self, @JniRuntime.JObject, @JniRuntime.JObject, @JniRuntime.JObjectArray[@AndroidContent.IntentFilter], @JniRuntime.JObjectArray[@JniRuntime.JObjectArray[@JavaLang.JString]]) -> Unit
+pub fn[T1 : IsNfcAdapter_ReaderCallback, T3 : @AndroidOs.IsBundle] NfcAdapter::enable_reader_mode(Self, @JniRuntime.JObject, T1, Int32, T3) -> Unit
+pub fn NfcAdapter::equal(Self, Self) -> Bool
+pub fn NfcAdapter::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidContent.IsContext] NfcAdapter::get_default_adapter(T) -> Self?
+pub fn NfcAdapter::hash(Self) -> Int32
+pub fn NfcAdapter::hash_combine(Self, Hasher) -> Unit
+pub fn[T0 : IsTag, T2 : IsNfcAdapter_OnTagRemovedListener, T3 : @AndroidOs.IsHandler] NfcAdapter::ignore(Self, T0, Int32, T2, T3) -> Bool
+pub fn NfcAdapter::is_enabled(Self) -> Bool
+pub fn NfcAdapter::is_observe_mode_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn NfcAdapter::is_observe_mode_enabled_available() -> Bool
+pub fn NfcAdapter::is_observe_mode_supported(Self) -> Bool raise @JniRuntime.JniError
+pub fn NfcAdapter::is_observe_mode_supported_available() -> Bool
+pub fn NfcAdapter::is_reader_option_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn NfcAdapter::is_reader_option_enabled_available() -> Bool
+pub fn NfcAdapter::is_reader_option_supported(Self) -> Bool raise @JniRuntime.JniError
+pub fn NfcAdapter::is_reader_option_supported_available() -> Bool
+pub fn NfcAdapter::is_secure_nfc_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn NfcAdapter::is_secure_nfc_enabled_available() -> Bool
+pub fn NfcAdapter::is_secure_nfc_supported(Self) -> Bool raise @JniRuntime.JniError
+pub fn NfcAdapter::is_secure_nfc_supported_available() -> Bool
+pub fn NfcAdapter::nfc_antenna_info(Self) -> NfcAntennaInfo? raise @JniRuntime.JniError
+pub fn NfcAdapter::nfc_antenna_info_available() -> Bool
+pub fn NfcAdapter::not_equal(Self, Self) -> Bool
+pub fn NfcAdapter::output(Self, &Logger) -> Unit
+pub fn NfcAdapter::reset_discovery_technology(Self, @JniRuntime.JObject) -> Unit raise @JniRuntime.JniError
+pub fn NfcAdapter::reset_discovery_technology_available() -> Bool
+pub fn NfcAdapter::set_discovery_technology(Self, @JniRuntime.JObject, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn NfcAdapter::set_discovery_technology_available() -> Bool
+pub fn NfcAdapter::set_observe_mode_enabled(Self, Bool) -> Bool raise @JniRuntime.JniError
+pub fn NfcAdapter::set_observe_mode_enabled_available() -> Bool
+pub fn NfcAdapter::static_class_name() -> Bytes?
+pub fn NfcAdapter::tap(Self, (Self) -> Unit) -> Self
+pub fn NfcAdapter::to_repr(Self) -> @debug.Repr
+pub fn NfcAdapter::to_string(Self) -> String
+pub impl Eq for NfcAdapter
+pub impl Hash for NfcAdapter
+pub impl Show for NfcAdapter
+pub impl @debug.Debug for NfcAdapter
+pub impl IsNfcAdapter for NfcAdapter
+pub impl @JavaLang.IsObject for NfcAdapter
+pub impl @JniRuntime.JavaObject for NfcAdapter
+
+pub struct NfcAdapter_CreateBeamUrisCallback(@JniRuntime.JObject)
+pub fn NfcAdapter_CreateBeamUrisCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NfcAdapter_CreateBeamUrisCallback::as_nfc_adapter_create_beam_uris_callback(Self) -> Self
+pub fn NfcAdapter_CreateBeamUrisCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NfcAdapter_CreateBeamUrisCallback::cast(T) -> Self?
+pub fn[T : IsNfcEvent] NfcAdapter_CreateBeamUrisCallback::create_beam_uris(Self, T) -> @JniRuntime.JObjectArray[@AndroidNet.Uri]?
+pub fn NfcAdapter_CreateBeamUrisCallback::equal(Self, Self) -> Bool
+pub fn NfcAdapter_CreateBeamUrisCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NfcAdapter_CreateBeamUrisCallback::hash(Self) -> Int32
+pub fn NfcAdapter_CreateBeamUrisCallback::hash_combine(Self, Hasher) -> Unit
+pub fn NfcAdapter_CreateBeamUrisCallback::implement((NfcEvent?) -> @JniRuntime.JObjectArray[@AndroidNet.Uri]? raise?) -> Self raise @JniRuntime.JniError
+pub fn NfcAdapter_CreateBeamUrisCallback::not_equal(Self, Self) -> Bool
+pub fn NfcAdapter_CreateBeamUrisCallback::output(Self, &Logger) -> Unit
+pub fn NfcAdapter_CreateBeamUrisCallback::static_class_name() -> Bytes?
+pub fn NfcAdapter_CreateBeamUrisCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn NfcAdapter_CreateBeamUrisCallback::to_repr(Self) -> @debug.Repr
+pub fn NfcAdapter_CreateBeamUrisCallback::to_string(Self) -> String
+pub impl Eq for NfcAdapter_CreateBeamUrisCallback
+pub impl Hash for NfcAdapter_CreateBeamUrisCallback
+pub impl Show for NfcAdapter_CreateBeamUrisCallback
+pub impl @debug.Debug for NfcAdapter_CreateBeamUrisCallback
+pub impl IsNfcAdapter_CreateBeamUrisCallback for NfcAdapter_CreateBeamUrisCallback
+pub impl @JavaLang.IsObject for NfcAdapter_CreateBeamUrisCallback
+pub impl @JniRuntime.JavaObject for NfcAdapter_CreateBeamUrisCallback
+
+pub struct NfcAdapter_CreateNdefMessageCallback(@JniRuntime.JObject)
+pub fn NfcAdapter_CreateNdefMessageCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NfcAdapter_CreateNdefMessageCallback::as_nfc_adapter_create_ndef_message_callback(Self) -> Self
+pub fn NfcAdapter_CreateNdefMessageCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NfcAdapter_CreateNdefMessageCallback::cast(T) -> Self?
+pub fn[T : IsNfcEvent] NfcAdapter_CreateNdefMessageCallback::create_ndef_message(Self, T) -> NdefMessage?
+pub fn NfcAdapter_CreateNdefMessageCallback::equal(Self, Self) -> Bool
+pub fn NfcAdapter_CreateNdefMessageCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NfcAdapter_CreateNdefMessageCallback::hash(Self) -> Int32
+pub fn NfcAdapter_CreateNdefMessageCallback::hash_combine(Self, Hasher) -> Unit
+pub fn NfcAdapter_CreateNdefMessageCallback::implement((NfcEvent?) -> NdefMessage? raise?) -> Self raise @JniRuntime.JniError
+pub fn NfcAdapter_CreateNdefMessageCallback::not_equal(Self, Self) -> Bool
+pub fn NfcAdapter_CreateNdefMessageCallback::output(Self, &Logger) -> Unit
+pub fn NfcAdapter_CreateNdefMessageCallback::static_class_name() -> Bytes?
+pub fn NfcAdapter_CreateNdefMessageCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn NfcAdapter_CreateNdefMessageCallback::to_repr(Self) -> @debug.Repr
+pub fn NfcAdapter_CreateNdefMessageCallback::to_string(Self) -> String
+pub impl Eq for NfcAdapter_CreateNdefMessageCallback
+pub impl Hash for NfcAdapter_CreateNdefMessageCallback
+pub impl Show for NfcAdapter_CreateNdefMessageCallback
+pub impl @debug.Debug for NfcAdapter_CreateNdefMessageCallback
+pub impl IsNfcAdapter_CreateNdefMessageCallback for NfcAdapter_CreateNdefMessageCallback
+pub impl @JavaLang.IsObject for NfcAdapter_CreateNdefMessageCallback
+pub impl @JniRuntime.JavaObject for NfcAdapter_CreateNdefMessageCallback
+
+pub struct NfcAdapter_OnNdefPushCompleteCallback(@JniRuntime.JObject)
+pub fn NfcAdapter_OnNdefPushCompleteCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NfcAdapter_OnNdefPushCompleteCallback::as_nfc_adapter_on_ndef_push_complete_callback(Self) -> Self
+pub fn NfcAdapter_OnNdefPushCompleteCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NfcAdapter_OnNdefPushCompleteCallback::cast(T) -> Self?
+pub fn NfcAdapter_OnNdefPushCompleteCallback::equal(Self, Self) -> Bool
+pub fn NfcAdapter_OnNdefPushCompleteCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NfcAdapter_OnNdefPushCompleteCallback::hash(Self) -> Int32
+pub fn NfcAdapter_OnNdefPushCompleteCallback::hash_combine(Self, Hasher) -> Unit
+pub fn NfcAdapter_OnNdefPushCompleteCallback::implement((NfcEvent?) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn NfcAdapter_OnNdefPushCompleteCallback::not_equal(Self, Self) -> Bool
+pub fn[T : IsNfcEvent] NfcAdapter_OnNdefPushCompleteCallback::on_ndef_push_complete(Self, T) -> Unit
+pub fn NfcAdapter_OnNdefPushCompleteCallback::output(Self, &Logger) -> Unit
+pub fn NfcAdapter_OnNdefPushCompleteCallback::static_class_name() -> Bytes?
+pub fn NfcAdapter_OnNdefPushCompleteCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn NfcAdapter_OnNdefPushCompleteCallback::to_repr(Self) -> @debug.Repr
+pub fn NfcAdapter_OnNdefPushCompleteCallback::to_string(Self) -> String
+pub impl Eq for NfcAdapter_OnNdefPushCompleteCallback
+pub impl Hash for NfcAdapter_OnNdefPushCompleteCallback
+pub impl Show for NfcAdapter_OnNdefPushCompleteCallback
+pub impl @debug.Debug for NfcAdapter_OnNdefPushCompleteCallback
+pub impl IsNfcAdapter_OnNdefPushCompleteCallback for NfcAdapter_OnNdefPushCompleteCallback
+pub impl @JavaLang.IsObject for NfcAdapter_OnNdefPushCompleteCallback
+pub impl @JniRuntime.JavaObject for NfcAdapter_OnNdefPushCompleteCallback
+
+pub struct NfcAdapter_OnTagRemovedListener(@JniRuntime.JObject)
+pub fn NfcAdapter_OnTagRemovedListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NfcAdapter_OnTagRemovedListener::as_nfc_adapter_on_tag_removed_listener(Self) -> Self
+pub fn NfcAdapter_OnTagRemovedListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NfcAdapter_OnTagRemovedListener::cast(T) -> Self?
+pub fn NfcAdapter_OnTagRemovedListener::equal(Self, Self) -> Bool
+pub fn NfcAdapter_OnTagRemovedListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NfcAdapter_OnTagRemovedListener::hash(Self) -> Int32
+pub fn NfcAdapter_OnTagRemovedListener::hash_combine(Self, Hasher) -> Unit
+pub fn NfcAdapter_OnTagRemovedListener::implement(() -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn NfcAdapter_OnTagRemovedListener::not_equal(Self, Self) -> Bool
+pub fn NfcAdapter_OnTagRemovedListener::on_tag_removed(Self) -> Unit
+pub fn NfcAdapter_OnTagRemovedListener::output(Self, &Logger) -> Unit
+pub fn NfcAdapter_OnTagRemovedListener::static_class_name() -> Bytes?
+pub fn NfcAdapter_OnTagRemovedListener::tap(Self, (Self) -> Unit) -> Self
+pub fn NfcAdapter_OnTagRemovedListener::to_repr(Self) -> @debug.Repr
+pub fn NfcAdapter_OnTagRemovedListener::to_string(Self) -> String
+pub impl Eq for NfcAdapter_OnTagRemovedListener
+pub impl Hash for NfcAdapter_OnTagRemovedListener
+pub impl Show for NfcAdapter_OnTagRemovedListener
+pub impl @debug.Debug for NfcAdapter_OnTagRemovedListener
+pub impl IsNfcAdapter_OnTagRemovedListener for NfcAdapter_OnTagRemovedListener
+pub impl @JavaLang.IsObject for NfcAdapter_OnTagRemovedListener
+pub impl @JniRuntime.JavaObject for NfcAdapter_OnTagRemovedListener
+
+pub struct NfcAdapter_ReaderCallback(@JniRuntime.JObject)
+pub fn NfcAdapter_ReaderCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NfcAdapter_ReaderCallback::as_nfc_adapter_reader_callback(Self) -> Self
+pub fn NfcAdapter_ReaderCallback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NfcAdapter_ReaderCallback::cast(T) -> Self?
+pub fn NfcAdapter_ReaderCallback::equal(Self, Self) -> Bool
+pub fn NfcAdapter_ReaderCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NfcAdapter_ReaderCallback::hash(Self) -> Int32
+pub fn NfcAdapter_ReaderCallback::hash_combine(Self, Hasher) -> Unit
+pub fn NfcAdapter_ReaderCallback::implement((Tag?) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn NfcAdapter_ReaderCallback::not_equal(Self, Self) -> Bool
+pub fn[T : IsTag] NfcAdapter_ReaderCallback::on_tag_discovered(Self, T) -> Unit
+pub fn NfcAdapter_ReaderCallback::output(Self, &Logger) -> Unit
+pub fn NfcAdapter_ReaderCallback::static_class_name() -> Bytes?
+pub fn NfcAdapter_ReaderCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn NfcAdapter_ReaderCallback::to_repr(Self) -> @debug.Repr
+pub fn NfcAdapter_ReaderCallback::to_string(Self) -> String
+pub impl Eq for NfcAdapter_ReaderCallback
+pub impl Hash for NfcAdapter_ReaderCallback
+pub impl Show for NfcAdapter_ReaderCallback
+pub impl @debug.Debug for NfcAdapter_ReaderCallback
+pub impl IsNfcAdapter_ReaderCallback for NfcAdapter_ReaderCallback
+pub impl @JavaLang.IsObject for NfcAdapter_ReaderCallback
+pub impl @JniRuntime.JavaObject for NfcAdapter_ReaderCallback
+
+pub struct NfcAntennaInfo(@JniRuntime.JObject)
+pub fn NfcAntennaInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NfcAntennaInfo::as_nfc_antenna_info(Self) -> Self
+pub fn NfcAntennaInfo::as_object(Self) -> @JavaLang.Object
+pub fn NfcAntennaInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn NfcAntennaInfo::available_nfc_antennas(Self) -> @JavaUtil.List[AvailableNfcAntenna] raise @JniRuntime.JniError
+pub fn NfcAntennaInfo::available_nfc_antennas_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] NfcAntennaInfo::cast(T) -> Self?
+pub fn NfcAntennaInfo::creator_available() -> Bool
+pub fn NfcAntennaInfo::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn NfcAntennaInfo::describe_contents_available() -> Bool
+pub fn NfcAntennaInfo::device_height(Self) -> Int32 raise @JniRuntime.JniError
+pub fn NfcAntennaInfo::device_height_available() -> Bool
+pub fn NfcAntennaInfo::device_width(Self) -> Int32 raise @JniRuntime.JniError
+pub fn NfcAntennaInfo::device_width_available() -> Bool
+pub fn NfcAntennaInfo::equal(Self, Self) -> Bool
+pub fn NfcAntennaInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NfcAntennaInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn NfcAntennaInfo::hash(Self) -> Int32
+pub fn NfcAntennaInfo::hash_combine(Self, Hasher) -> Unit
+pub fn NfcAntennaInfo::is_device_foldable(Self) -> Bool raise @JniRuntime.JniError
+pub fn NfcAntennaInfo::is_device_foldable_available() -> Bool
+pub fn[T : @JavaUtil.IsList] NfcAntennaInfo::new(Int32, Int32, Bool, T) -> Self raise @JniRuntime.JniError
+pub fn NfcAntennaInfo::new_available() -> Bool
+pub fn NfcAntennaInfo::not_equal(Self, Self) -> Bool
+pub fn NfcAntennaInfo::output(Self, &Logger) -> Unit
+pub fn NfcAntennaInfo::static_class_name() -> Bytes?
+pub fn NfcAntennaInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn NfcAntennaInfo::to_repr(Self) -> @debug.Repr
+pub fn NfcAntennaInfo::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] NfcAntennaInfo::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn NfcAntennaInfo::write_to_parcel_available() -> Bool
+pub impl Eq for NfcAntennaInfo
+pub impl Hash for NfcAntennaInfo
+pub impl Show for NfcAntennaInfo
+pub impl @debug.Debug for NfcAntennaInfo
+pub impl IsNfcAntennaInfo for NfcAntennaInfo
+pub impl @AndroidOs.IsParcelable for NfcAntennaInfo
+pub impl @JavaLang.IsObject for NfcAntennaInfo
+pub impl @JniRuntime.JavaObject for NfcAntennaInfo
+
+pub struct NfcEvent(@JniRuntime.JObject)
+pub fn NfcEvent::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NfcEvent::as_nfc_event(Self) -> Self
+pub fn NfcEvent::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NfcEvent::cast(T) -> Self?
+pub fn NfcEvent::equal(Self, Self) -> Bool
+pub fn NfcEvent::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NfcEvent::get_nfc_adapter(Self) -> NfcAdapter?
+pub fn NfcEvent::get_peer_llcp_major_version(Self) -> Int32
+pub fn NfcEvent::get_peer_llcp_minor_version(Self) -> Int32
+pub fn NfcEvent::hash(Self) -> Int32
+pub fn NfcEvent::hash_combine(Self, Hasher) -> Unit
+pub fn NfcEvent::not_equal(Self, Self) -> Bool
+pub fn NfcEvent::output(Self, &Logger) -> Unit
+pub fn NfcEvent::static_class_name() -> Bytes?
+pub fn NfcEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn NfcEvent::to_repr(Self) -> @debug.Repr
+pub fn NfcEvent::to_string(Self) -> String
+pub impl Eq for NfcEvent
+pub impl Hash for NfcEvent
+pub impl Show for NfcEvent
+pub impl @debug.Debug for NfcEvent
+pub impl IsNfcEvent for NfcEvent
+pub impl @JavaLang.IsObject for NfcEvent
+pub impl @JniRuntime.JavaObject for NfcEvent
+
+pub struct NfcManager(@JniRuntime.JObject)
+pub fn NfcManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NfcManager::as_nfc_manager(Self) -> Self
+pub fn NfcManager::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] NfcManager::cast(T) -> Self?
+pub fn NfcManager::default_adapter(Self) -> NfcAdapter?
+pub fn NfcManager::equal(Self, Self) -> Bool
+pub fn NfcManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn NfcManager::hash(Self) -> Int32
+pub fn NfcManager::hash_combine(Self, Hasher) -> Unit
+pub fn NfcManager::not_equal(Self, Self) -> Bool
+pub fn NfcManager::output(Self, &Logger) -> Unit
+pub fn NfcManager::static_class_name() -> Bytes?
+pub fn NfcManager::tap(Self, (Self) -> Unit) -> Self
+pub fn NfcManager::to_repr(Self) -> @debug.Repr
+pub fn NfcManager::to_string(Self) -> String
+pub impl Eq for NfcManager
+pub impl Hash for NfcManager
+pub impl Show for NfcManager
+pub impl @debug.Debug for NfcManager
+pub impl IsNfcManager for NfcManager
+pub impl @JavaLang.IsObject for NfcManager
+pub impl @JniRuntime.JavaObject for NfcManager
+
+pub struct Tag(@JniRuntime.JObject)
+pub fn Tag::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Tag::as_object(Self) -> @JavaLang.Object
+pub fn Tag::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn Tag::as_tag(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Tag::cast(T) -> Self?
+pub fn Tag::describe_contents(Self) -> Int32
+pub fn Tag::equal(Self, Self) -> Bool
+pub fn Tag::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Tag::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn Tag::hash(Self) -> Int32
+pub fn Tag::hash_combine(Self, Hasher) -> Unit
+pub fn Tag::id(Self) -> @JniRuntime.JByteArray?
+pub fn Tag::not_equal(Self, Self) -> Bool
+pub fn Tag::output(Self, &Logger) -> Unit
+pub fn Tag::static_class_name() -> Bytes?
+pub fn Tag::tap(Self, (Self) -> Unit) -> Self
+pub fn Tag::tech_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn Tag::to_repr(Self) -> @debug.Repr
+pub fn Tag::to_string(Self) -> String
+pub fn Tag::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] Tag::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for Tag
+pub impl Hash for Tag
+pub impl Show for Tag
+pub impl @debug.Debug for Tag
+pub impl IsTag for Tag
+pub impl @AndroidOs.IsParcelable for Tag
+pub impl @JavaLang.IsObject for Tag
+pub impl @JniRuntime.JavaObject for Tag
+
+pub struct TagLostException(@JniRuntime.JObject)
+pub fn[T : @JavaLang.IsThrowable] TagLostException::add_suppressed(Self, T) -> Unit
+pub fn TagLostException::as_exception(Self) -> @JavaLang.Exception
+pub fn TagLostException::as_io_exception(Self) -> @JavaIo.IOException
+pub fn TagLostException::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TagLostException::as_object(Self) -> @JavaLang.Object
+pub fn TagLostException::as_serializable(Self) -> @JavaIo.Serializable
+pub fn TagLostException::as_tag_lost_exception(Self) -> Self
+pub fn TagLostException::as_throwable(Self) -> @JavaLang.Throwable
+pub fn[T : @JniRuntime.JavaObject] TagLostException::cast(T) -> Self?
+pub fn TagLostException::cause(Self) -> @JavaLang.Throwable?
+pub fn TagLostException::equal(Self, Self) -> Bool
+pub fn TagLostException::fill_in_stack_trace(Self) -> @JavaLang.Throwable
+pub fn TagLostException::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TagLostException::hash(Self) -> Int32
+pub fn TagLostException::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.IsThrowable] TagLostException::init_cause(Self, T?) -> @JavaLang.Throwable
+pub fn TagLostException::localized_message(Self) -> String?
+pub fn TagLostException::message(Self) -> String?
+pub fn TagLostException::new() -> Self
+pub fn TagLostException::new_string(String) -> Self
+pub fn TagLostException::not_equal(Self, Self) -> Bool
+pub fn TagLostException::output(Self, &Logger) -> Unit
+pub fn TagLostException::print_stack_trace(Self) -> Unit
+pub fn TagLostException::set_stack_trace(Self, @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]) -> Unit
+pub fn TagLostException::stack_trace(Self) -> @JniRuntime.JObjectArray[@JavaLang.StackTraceElement]
+pub fn TagLostException::static_class_name() -> Bytes?
+pub fn TagLostException::suppressed(Self) -> @JniRuntime.JObjectArray[@JavaLang.Throwable]
+pub fn TagLostException::tap(Self, (Self) -> Unit) -> Self
+pub fn TagLostException::to_repr(Self) -> @debug.Repr
+pub fn TagLostException::to_string(Self) -> String
+pub fn TagLostException::to_string_(Self) -> String
+pub impl Eq for TagLostException
+pub impl Hash for TagLostException
+pub impl Show for TagLostException
+pub impl @debug.Debug for TagLostException
+pub impl IsTagLostException for TagLostException
+pub impl @JavaIo.IsIOException for TagLostException
+pub impl @JavaIo.IsSerializable for TagLostException
+pub impl @JavaLang.IsException for TagLostException
+pub impl @JavaLang.IsObject for TagLostException
+pub impl @JavaLang.IsThrowable for TagLostException
+pub impl @JniRuntime.JavaObject for TagLostException
+
+// Type aliases
+
+// Traits
+pub(open) trait IsAvailableNfcAntenna {
+  fn as_available_nfc_antenna(Self) -> AvailableNfcAntenna
+}
+
+pub(open) trait IsFormatException {
+  fn as_format_exception(Self) -> FormatException
+}
+
+pub(open) trait IsNdefMessage {
+  fn as_ndef_message(Self) -> NdefMessage
+}
+
+pub(open) trait IsNdefRecord {
+  fn as_ndef_record(Self) -> NdefRecord
+}
+
+pub(open) trait IsNfcAdapter {
+  fn as_nfc_adapter(Self) -> NfcAdapter
+}
+
+pub(open) trait IsNfcAdapter_CreateBeamUrisCallback {
+  fn as_nfc_adapter_create_beam_uris_callback(Self) -> NfcAdapter_CreateBeamUrisCallback
+}
+
+pub(open) trait IsNfcAdapter_CreateNdefMessageCallback {
+  fn as_nfc_adapter_create_ndef_message_callback(Self) -> NfcAdapter_CreateNdefMessageCallback
+}
+
+pub(open) trait IsNfcAdapter_OnNdefPushCompleteCallback {
+  fn as_nfc_adapter_on_ndef_push_complete_callback(Self) -> NfcAdapter_OnNdefPushCompleteCallback
+}
+
+pub(open) trait IsNfcAdapter_OnTagRemovedListener {
+  fn as_nfc_adapter_on_tag_removed_listener(Self) -> NfcAdapter_OnTagRemovedListener
+}
+
+pub(open) trait IsNfcAdapter_ReaderCallback {
+  fn as_nfc_adapter_reader_callback(Self) -> NfcAdapter_ReaderCallback
+}
+
+pub(open) trait IsNfcAntennaInfo {
+  fn as_nfc_antenna_info(Self) -> NfcAntennaInfo
+}
+
+pub(open) trait IsNfcEvent {
+  fn as_nfc_event(Self) -> NfcEvent
+}
+
+pub(open) trait IsNfcManager {
+  fn as_nfc_manager(Self) -> NfcManager
+}
+
+pub(open) trait IsTag {
+  fn as_tag(Self) -> Tag
+}
+
+pub(open) trait IsTagLostException {
+  fn as_tag_lost_exception(Self) -> TagLostException
+}

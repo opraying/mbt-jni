@@ -1,0 +1,1 @@
+../generated/AndroidSpeech/RecognitionService_SupportCallback.generated.mbt

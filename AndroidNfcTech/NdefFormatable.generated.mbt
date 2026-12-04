@@ -1,0 +1,1 @@
+../generated/AndroidNfcTech/NdefFormatable.generated.mbt

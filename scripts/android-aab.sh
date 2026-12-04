@@ -15,6 +15,9 @@ cd "$JNI_ROOT"
 ABIS="${ANDROID_ABIS:-arm64-v8a x86_64 armeabi-v7a}"
 OUT="$JNI_ROOT/out"
 mkdir -p "$OUT"
+SYMS_DIR="$OUT/native-debug-symbols-$EXAMPLE"
+rm -rf "$SYMS_DIR"
+mkdir -p "$SYMS_DIR"
 PACK=""
 STRIP="${ANDROID_NDK_PREBUILT}/bin/llvm-strip"
 for ABI in $ABIS; do
@@ -46,6 +49,8 @@ for ABI in $ABIS; do
     -Wl,--wrap=moonbit_panic -Wl,--export-dynamic \
     -Wl,--no-undefined -llog -landroid -lm -ldl
   BEFORE=$(wc -c < "$SO" | tr -d ' ')
+  mkdir -p "$SYMS_DIR/$ABI"
+  cp "$SO" "$SYMS_DIR/$ABI/libmbt_${EXAMPLE}.so"
   if [ "${JNI_STRIP:-1}" = "1" ] && [ -x "$STRIP" ]; then
     "$STRIP" --strip-unneeded "$SO"
   fi
@@ -69,3 +74,7 @@ JNI_PACK_LIBS="$PACK" "$SCRIPT_DIR/pack-aab.sh" \
   "$OUT/jni-$EXAMPLE.aab" \
   $(find "$JNI_ROOT/examples/$EXAMPLE" -maxdepth 1 -name '*.java' | sort)
 echo "aab bytes: $(wc -c < "$OUT/jni-$EXAMPLE.aab" | tr -d ' ')"
+SYM_ZIP="$OUT/jni-$EXAMPLE-native-symbols.zip"
+rm -f "$SYM_ZIP"
+(cd "$SYMS_DIR" && zip -q -r "$SYM_ZIP" .)
+echo "symbols zip: $SYM_ZIP ($(wc -c < "$SYM_ZIP" | tr -d ' ') bytes)"

@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidLocationProvider"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ProviderProperties(@JniRuntime.JObject)
+pub fn ProviderProperties::as_jobject(Self) -> @JniRuntime.JObject
+pub fn ProviderProperties::as_provider_properties(Self) -> Self
+pub fn ProviderProperties::equal(Self, Self) -> Bool
+pub fn ProviderProperties::from_jobject(@JniRuntime.JObject) -> Self
+pub fn ProviderProperties::hash(Self) -> Int32
+pub fn ProviderProperties::hash_combine(Self, Hasher) -> Unit
+pub fn ProviderProperties::not_equal(Self, Self) -> Bool
+pub fn ProviderProperties::output(Self, &Logger) -> Unit
+pub fn ProviderProperties::static_class_name() -> Bytes?
+pub fn ProviderProperties::tap(Self, (Self) -> Unit) -> Self
+pub fn ProviderProperties::to_repr(Self) -> @debug.Repr
+pub fn ProviderProperties::to_string(Self) -> String
+pub impl Eq for ProviderProperties
+pub impl Hash for ProviderProperties
+pub impl Show for ProviderProperties
+pub impl @debug.Debug for ProviderProperties
+pub impl IsProviderProperties for ProviderProperties
+pub impl @JniRuntime.JavaObject for ProviderProperties
+
+// Type aliases
+
+// Traits
+pub(open) trait IsProviderProperties {
+  fn as_provider_properties(Self) -> ProviderProperties
+}

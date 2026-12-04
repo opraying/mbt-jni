@@ -1783,6 +1783,7 @@ pub fn Activity::request_fullscreen_mode_available() -> Bool
 pub async fn Activity::request_permission_async(Self, String) -> Bool
 pub fn Activity::request_permissions(Self, @JniRuntime.JObjectArray[@JavaLang.JString], Int32) -> Unit
 pub async fn Activity::request_permissions_async(Self, ArrayView[String]) -> Map[String, Bool]
+pub fn Activity::request_permissions_callback(Self, ArrayView[String], (Map[String, Bool]) -> Unit) -> @JniRuntime.Subscription
 pub fn Activity::request_permissions_int(Self, @JniRuntime.JObjectArray[@JavaLang.JString], Int32, Int32) -> Unit raise @JniRuntime.JniError
 pub fn Activity::request_permissions_int_available() -> Bool
 pub fn Activity::request_show_keyboard_shortcuts(Self) -> Unit
@@ -1838,6 +1839,7 @@ pub fn Activity::set_inherit_show_when_locked_available() -> Bool
 pub fn[T : @AndroidContent.IsIntent] Activity::set_intent(Self, T) -> Unit
 pub fn[T0 : @AndroidContent.IsIntent, T1 : IsComponentCaller] Activity::set_intent_component_caller(Self, T0?, T1?) -> Unit raise @JniRuntime.JniError
 pub fn Activity::set_intent_component_caller_available() -> Bool
+pub fn Activity::set_keep_screen_on(Self, Bool) -> Bool
 pub fn[T0 : @AndroidContent.IsLocusId, T1 : @AndroidOs.IsBundle] Activity::set_locus_context(Self, T0?, T1?) -> Unit raise @JniRuntime.JniError
 pub fn Activity::set_locus_context_available() -> Bool
 pub fn[T : @AndroidMediaSession.IsMediaController] Activity::set_media_controller(Self, T) -> Unit
@@ -1851,6 +1853,7 @@ pub fn Activity::set_recents_screenshot_enabled_available() -> Bool
 pub fn Activity::set_requested_orientation(Self, Int32) -> Unit
 pub fn Activity::set_result(Self, Int32) -> Unit
 pub fn[T : @AndroidContent.IsIntent] Activity::set_result_intent(Self, Int32, T) -> Unit
+pub fn Activity::set_screen_capture_protected(Self, Bool) -> Bool
 pub fn Activity::set_secondary_progress(Self, Int32) -> Unit
 pub fn Activity::set_should_dock_big_overlays(Self, Bool) -> Unit raise @JniRuntime.JniError
 pub fn Activity::set_should_dock_big_overlays_available() -> Bool
@@ -1892,6 +1895,7 @@ pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] Activity::start_
 pub fn[T : @AndroidContent.IsIntent] Activity::start_activity_for_result(Self, T, Int32) -> Unit
 pub async fn[T : @AndroidContent.IsIntent] Activity::start_activity_for_result_async(Self, T) -> (Int32, @AndroidContent.Intent?)
 pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] Activity::start_activity_for_result_bundle(Self, T0, Int32, T2?) -> Unit
+pub fn[T : @AndroidContent.IsIntent] Activity::start_activity_for_result_callback(Self, T, (Int32, @AndroidContent.Intent?) -> Unit) -> @JniRuntime.Subscription
 pub fn[T0 : IsActivity, T1 : @AndroidContent.IsIntent] Activity::start_activity_from_child(Self, T0, T1, Int32) -> Unit
 pub fn[T0 : IsActivity, T1 : @AndroidContent.IsIntent, T3 : @AndroidOs.IsBundle] Activity::start_activity_from_child_bundle(Self, T0, T1, Int32, T3?) -> Unit
 pub fn[T0 : IsFragment, T1 : @AndroidContent.IsIntent] Activity::start_activity_from_fragment(Self, T0, T1, Int32) -> Unit

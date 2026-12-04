@@ -1,0 +1,1 @@
+../generated/AndroidLocation/GnssCapabilities_Builder.generated.mbt

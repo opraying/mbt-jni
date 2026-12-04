@@ -34,3 +34,33 @@ async test "Activity permission and result async helpers behave safely on host" 
   }
   assert_true(result_unavail)
 }
+
+///|
+test "Activity callback permission and result helpers are safe on host" {
+  if @JniRuntime.is_android() {
+    return
+  }
+  let act = @AndroidApp.Activity::from_jobject(@JniRuntime.null_object())
+  let mut called = false
+  let mut count = -1
+  let sub1 = act.request_permissions_callback(
+    ["android.permission.CAMERA"][:],
+    fn(res) {
+      called = true
+      count = res.length()
+    },
+  )
+  assert_true(called)
+  assert_eq(count, 0)
+  assert_false(sub1.is_active())
+  sub1.cancel()
+
+  let dummy_intent = @AndroidContent.Intent::from_jobject(
+    @JniRuntime.null_object(),
+  )
+  let sub2 = act.start_activity_for_result_callback(dummy_intent, fn(_c, _d) {
+    ()
+  })
+  assert_false(sub2.is_active())
+  sub2.cancel()
+}

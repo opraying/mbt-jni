@@ -1,10 +1,118 @@
 /* Host moon test links this stub. JNI itself is Android-only (F6):
  * #cfg cannot wrap a statement, so the split is #ifdef __ANDROID__.
  * The host branch aborts if a Java call is actually reached. */
+#include <fcntl.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include "moonbit.h"
 
 void mbt_jni_exit_process(int32_t code) { exit((int)code); }
+
+/* Crash report path & async-signal-safe persistence shared by Android + host. */
+static char g_crash_log_path[512];
+
+static void jni_write_all_fd(int fd, const char *buf, size_t n) {
+  size_t off = 0;
+  while (off < n) {
+    ssize_t w = write(fd, buf + off, n - off);
+    if (w <= 0) {
+      break;
+    }
+    off += (size_t)w;
+  }
+}
+
+static void jni_write_json_escaped_fd(int fd, const char *s) {
+  if (s == NULL) {
+    return;
+  }
+  while (*s != '\0') {
+    char c = *s++;
+    if (c == '"' || c == '\\') {
+      char esc[2] = { '\\', c };
+      jni_write_all_fd(fd, esc, 2);
+    } else if (c == '\n') {
+      jni_write_all_fd(fd, "\\n", 2);
+    } else if (c == '\r') {
+      jni_write_all_fd(fd, "\\r", 2);
+    } else if ((unsigned char)c >= 0x20) {
+      jni_write_all_fd(fd, &c, 1);
+    }
+  }
+}
+
+void jni_write_crash_bytes(const char *data, int32_t len) {
+  int fd;
+  if (g_crash_log_path[0] == '\0' || data == NULL || len <= 0) {
+    return;
+  }
+  fd = open(g_crash_log_path, O_WRONLY | O_CREAT | O_TRUNC, 0600);
+  if (fd < 0) {
+    return;
+  }
+  jni_write_all_fd(fd, data, (size_t)len);
+  close(fd);
+}
+
+MOONBIT_FFI_EXPORT
+void jni_set_crash_log_path(moonbit_bytes_t utf8_path, int32_t len) {
+  int32_t copy_len;
+  if (utf8_path == NULL || len <= 0) {
+    g_crash_log_path[0] = '\0';
+    return;
+  }
+  copy_len = len;
+  if (copy_len >= (int32_t)sizeof(g_crash_log_path)) {
+    copy_len = (int32_t)sizeof(g_crash_log_path) - 1;
+  }
+  memcpy(g_crash_log_path, (const char *)utf8_path, (size_t)copy_len);
+  g_crash_log_path[copy_len] = '\0';
+}
+
+MOONBIT_FFI_EXPORT
+void jni_write_java_crash(moonbit_bytes_t utf8_json, int32_t len) {
+  jni_write_crash_bytes((const char *)utf8_json, len);
+}
+
+MOONBIT_FFI_EXPORT
+moonbit_bytes_t jni_take_crash_report(moonbit_bytes_t utf8_path, int32_t len) {
+  char path[512];
+  int fd;
+  char buf[65536];
+  size_t total = 0;
+  int32_t copy_len;
+  moonbit_bytes_t out;
+  if (utf8_path == NULL || len <= 0) {
+    return moonbit_make_bytes(0, 0);
+  }
+  copy_len = len;
+  if (copy_len >= (int32_t)sizeof(path)) {
+    copy_len = (int32_t)sizeof(path) - 1;
+  }
+  memcpy(path, (const char *)utf8_path, (size_t)copy_len);
+  path[copy_len] = '\0';
+  fd = open(path, O_RDONLY);
+  if (fd < 0) {
+    return moonbit_make_bytes(0, 0);
+  }
+  while (total < sizeof(buf)) {
+    ssize_t r = read(fd, buf + total, sizeof(buf) - total);
+    if (r <= 0) {
+      break;
+    }
+    total += (size_t)r;
+  }
+  close(fd);
+  (void)unlink(path);
+  out = moonbit_make_bytes((int32_t)total, 0);
+  if (total > 0) {
+    memcpy((char *)out, buf, total);
+  }
+  return out;
+}
 
 #ifdef __ANDROID__
 
@@ -909,25 +1017,71 @@ void jni_stash_throwable_local(JNIEnv *env, jthrowable local_ex) {
   t->failed = 1;
 }
 
+typedef struct {
+  int left;
+  int fd;
+  int first;
+} jni_unwind_state_t;
+
+static const char *jni_path_basename(const char *path) {
+  const char *slash;
+  if (path == NULL || path[0] == '\0') {
+    return "?";
+  }
+  slash = strrchr(path, '/');
+  return slash != NULL ? slash + 1 : path;
+}
+
 static _Unwind_Reason_Code jni_unwind_frame(struct _Unwind_Context *ctx, void *arg) {
   uintptr_t pc;
+  uintptr_t rel;
   Dl_info info;
-  int *left = (int *)arg;
-  (void)arg;
-  if (*left <= 0) {
+  const char *lib = "?";
+  const char *sym = NULL;
+  jni_unwind_state_t *st = (jni_unwind_state_t *)arg;
+  if (st->left <= 0) {
     return _URC_END_OF_STACK;
   }
-  *left -= 1;
+  st->left -= 1;
   pc = _Unwind_GetIP(ctx);
   if (pc == 0) {
     return _URC_END_OF_STACK;
   }
-  if (dladdr((void *)(pc - 1), &info) && info.dli_sname != NULL) {
-    __android_log_print(ANDROID_LOG_ERROR, "jni-mbt", "moonbit at %s",
-                        info.dli_sname);
-  } else {
-    __android_log_print(ANDROID_LOG_ERROR, "jni-mbt", "moonbit at %p",
-                        (void *)pc);
+  rel = pc;
+  if (dladdr((void *)(pc - 1), &info)) {
+    if (info.dli_fname != NULL) {
+      lib = jni_path_basename(info.dli_fname);
+    }
+    if (info.dli_fbase != NULL && (pc - 1) >= (uintptr_t)info.dli_fbase) {
+      rel = (pc - 1) - (uintptr_t)info.dli_fbase;
+    }
+    sym = info.dli_sname;
+  }
+  __android_log_print(ANDROID_LOG_ERROR, "jni-mbt", "moonbit at %s+0x%lx (%s)",
+                      lib, (unsigned long)rel, sym != NULL ? sym : "?");
+  if (st->fd >= 0) {
+    char entry[256];
+    int n;
+    if (!st->first) {
+      jni_write_all_fd(st->fd, ",", 1);
+    }
+    st->first = 0;
+    jni_write_all_fd(st->fd, "{\"lib\":\"", 8);
+    jni_write_json_escaped_fd(st->fd, lib);
+    n = snprintf(entry, sizeof(entry), "\",\"offset\":\"0x%lx\"",
+                 (unsigned long)rel);
+    if (n > 0) {
+      if ((size_t)n >= sizeof(entry)) {
+        n = (int)sizeof(entry) - 1;
+      }
+      jni_write_all_fd(st->fd, entry, (size_t)n);
+    }
+    if (sym != NULL) {
+      jni_write_all_fd(st->fd, ",\"symbol\":\"", 11);
+      jni_write_json_escaped_fd(st->fd, sym);
+      jni_write_all_fd(st->fd, "\"", 1);
+    }
+    jni_write_all_fd(st->fd, "}", 1);
   }
   return _URC_NO_REASON;
 }
@@ -990,9 +1144,24 @@ static void jni_log_java_stack(void) {
 }
 
 static void jni_log_abort(const char *why) {
-  int left = 24;
+  jni_unwind_state_t st;
+  st.left = 24;
+  st.fd = -1;
+  st.first = 1;
   __android_log_print(ANDROID_LOG_ERROR, "jni-mbt", "abort: %s", why);
-  _Unwind_Backtrace(jni_unwind_frame, &left);
+  if (g_crash_log_path[0] != '\0') {
+    st.fd = open(g_crash_log_path, O_WRONLY | O_CREAT | O_TRUNC, 0600);
+    if (st.fd >= 0) {
+      jni_write_all_fd(st.fd, "{\"kind\":\"native_panic\",\"reason\":\"", 33);
+      jni_write_json_escaped_fd(st.fd, why);
+      jni_write_all_fd(st.fd, "\",\"frames\":[", 12);
+    }
+  }
+  _Unwind_Backtrace(jni_unwind_frame, &st);
+  if (st.fd >= 0) {
+    jni_write_all_fd(st.fd, "]}\n", 3);
+    close(st.fd);
+  }
   jni_log_java_stack();
 }
 

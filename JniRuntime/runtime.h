@@ -66,5 +66,6 @@ jclass jni_find_class_any(JNIEnv *env, const char *slash);
 jclass jni_find_app_class(JNIEnv *env, const char *slash);
 int32_t jni_live_globals(void);
 void jni_register_natives(JavaVM *vm);
+void jni_write_crash_bytes(const char *data, int32_t len);
 
 #endif

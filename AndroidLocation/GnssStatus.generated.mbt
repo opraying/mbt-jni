@@ -1,0 +1,1 @@
+../generated/AndroidLocation/GnssStatus.generated.mbt

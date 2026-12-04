@@ -1,0 +1,1 @@
+../generated/AndroidNfcTech/IsoDep.generated.mbt

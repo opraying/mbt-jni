@@ -3,43 +3,292 @@ package "opraying/jni/AndroidMediaSession"
 
 import {
   "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
   "opraying/jni/JniRuntime",
 }
 
 // Values
+pub const MediaController_PlaybackInfo_PLAYBACK_TYPE_LOCAL : Int32 = 1
+
+pub const MediaController_PlaybackInfo_PLAYBACK_TYPE_REMOTE : Int32 = 2
+
+pub const MediaSession_FLAG_HANDLES_MEDIA_BUTTONS : Int32 = 1
+
+pub const MediaSession_FLAG_HANDLES_TRANSPORT_CONTROLS : Int32 = 2
+
+pub const MediaSession_QueueItem_UNKNOWN_ID : Int32 = -1
+
+pub const PlaybackState_ACTION_FAST_FORWARD : Int64 = 64
+
+pub const PlaybackState_ACTION_PAUSE : Int64 = 2
+
+pub const PlaybackState_ACTION_PLAY : Int64 = 4
+
+pub const PlaybackState_ACTION_PLAY_FROM_MEDIA_ID : Int64 = 1024
+
+pub const PlaybackState_ACTION_PLAY_FROM_SEARCH : Int64 = 2048
+
+pub const PlaybackState_ACTION_PLAY_FROM_URI : Int64 = 8192
+
+pub const PlaybackState_ACTION_PLAY_PAUSE : Int64 = 512
+
+pub const PlaybackState_ACTION_PREPARE : Int64 = 16384
+
+pub const PlaybackState_ACTION_PREPARE_FROM_MEDIA_ID : Int64 = 32768
+
+pub const PlaybackState_ACTION_PREPARE_FROM_SEARCH : Int64 = 65536
+
+pub const PlaybackState_ACTION_PREPARE_FROM_URI : Int64 = 131072
+
+pub const PlaybackState_ACTION_REWIND : Int64 = 8
+
+pub const PlaybackState_ACTION_SEEK_TO : Int64 = 256
+
+pub const PlaybackState_ACTION_SET_PLAYBACK_SPEED : Int64 = 4194304
+
+pub const PlaybackState_ACTION_SET_RATING : Int64 = 128
+
+pub const PlaybackState_ACTION_SKIP_TO_NEXT : Int64 = 32
+
+pub const PlaybackState_ACTION_SKIP_TO_PREVIOUS : Int64 = 16
+
+pub const PlaybackState_ACTION_SKIP_TO_QUEUE_ITEM : Int64 = 4096
+
+pub const PlaybackState_ACTION_STOP : Int64 = 1
+
+pub const PlaybackState_PLAYBACK_POSITION_UNKNOWN : Int64 = -1
+
+pub const PlaybackState_STATE_BUFFERING : Int32 = 6
+
+pub const PlaybackState_STATE_CONNECTING : Int32 = 8
+
+pub const PlaybackState_STATE_ERROR : Int32 = 7
+
+pub const PlaybackState_STATE_FAST_FORWARDING : Int32 = 4
+
+pub const PlaybackState_STATE_NONE : Int32 = 0
+
+pub const PlaybackState_STATE_PAUSED : Int32 = 2
+
+pub const PlaybackState_STATE_PLAYING : Int32 = 3
+
+pub const PlaybackState_STATE_REWINDING : Int32 = 5
+
+pub const PlaybackState_STATE_SKIPPING_TO_NEXT : Int32 = 10
+
+pub const PlaybackState_STATE_SKIPPING_TO_PREVIOUS : Int32 = 9
+
+pub const PlaybackState_STATE_SKIPPING_TO_QUEUE_ITEM : Int32 = 11
+
+pub const PlaybackState_STATE_STOPPED : Int32 = 1
 
 // Errors
 
 // Types and methods
 pub struct MediaController(@JniRuntime.JObject)
+pub fn MediaController::adjust_volume(Self, Int32, Int32) -> Unit
 pub fn MediaController::as_jobject(Self) -> @JniRuntime.JObject
 pub fn MediaController::as_media_controller(Self) -> Self
+pub fn MediaController::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MediaController::cast(T) -> Self?
+pub fn MediaController::dispatch_media_button_event(Self, @JniRuntime.JObject) -> Bool
 pub fn MediaController::equal(Self, Self) -> Bool
+pub fn MediaController::extras(Self) -> @AndroidOs.Bundle?
+pub fn MediaController::flags(Self) -> Int64
 pub fn MediaController::from_jobject(@JniRuntime.JObject) -> Self
 pub fn MediaController::hash(Self) -> Int32
 pub fn MediaController::hash_combine(Self, Hasher) -> Unit
+pub fn MediaController::metadata(Self) -> @JniRuntime.JObject?
+pub fn[T0 : @AndroidContent.IsContext, T1 : IsMediaSession_Token] MediaController::new(T0, T1) -> Self
 pub fn MediaController::not_equal(Self, Self) -> Bool
 pub fn MediaController::output(Self, &Logger) -> Unit
+pub fn MediaController::package_name(Self) -> String?
+pub fn MediaController::playback_info(Self) -> MediaController_PlaybackInfo
+pub fn MediaController::playback_state(Self) -> PlaybackState?
+pub fn MediaController::queue(Self) -> @JavaUtil.List[MediaSession_QueueItem]?
+pub fn MediaController::queue_title(Self) -> @JavaLang.CharSequence?
+pub fn MediaController::rating_type(Self) -> Int32
+pub fn[T : IsMediaController_Callback] MediaController::register_callback(Self, T) -> Unit
+pub fn[T0 : IsMediaController_Callback, T1 : @AndroidOs.IsHandler] MediaController::register_callback_handler(Self, T0, T1?) -> Unit
+pub fn[T1 : @AndroidOs.IsBundle, T2 : @AndroidOs.IsResultReceiver] MediaController::send_command(Self, String, T1?, T2?) -> Unit
+pub fn MediaController::session_activity(Self) -> @JniRuntime.JObject?
+pub fn MediaController::session_info(Self) -> @AndroidOs.Bundle raise @JniRuntime.JniError
+pub fn MediaController::session_info_available() -> Bool
+pub fn MediaController::session_token(Self) -> MediaSession_Token
+pub fn MediaController::set_volume_to(Self, Int32, Int32) -> Unit
 pub fn MediaController::static_class_name() -> Bytes?
+pub fn MediaController::tag(Self) -> String raise @JniRuntime.JniError
+pub fn MediaController::tag_available() -> Bool
 pub fn MediaController::tap(Self, (Self) -> Unit) -> Self
 pub fn MediaController::to_repr(Self) -> @debug.Repr
 pub fn MediaController::to_string(Self) -> String
+pub fn MediaController::transport_controls(Self) -> MediaController_TransportControls
+pub fn[T : IsMediaController_Callback] MediaController::unregister_callback(Self, T) -> Unit
 pub impl Eq for MediaController
 pub impl Hash for MediaController
 pub impl Show for MediaController
 pub impl @debug.Debug for MediaController
 pub impl IsMediaController for MediaController
+pub impl @JavaLang.IsObject for MediaController
 pub impl @JniRuntime.JavaObject for MediaController
+
+pub struct MediaController_Callback(@JniRuntime.JObject)
+pub fn MediaController_Callback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MediaController_Callback::as_media_controller_callback(Self) -> Self
+pub fn MediaController_Callback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MediaController_Callback::cast(T) -> Self?
+pub fn MediaController_Callback::equal(Self, Self) -> Bool
+pub fn MediaController_Callback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MediaController_Callback::hash(Self) -> Int32
+pub fn MediaController_Callback::hash_combine(Self, Hasher) -> Unit
+pub fn MediaController_Callback::new() -> Self
+pub fn MediaController_Callback::not_equal(Self, Self) -> Bool
+pub fn[T : IsMediaController_PlaybackInfo] MediaController_Callback::on_audio_info_changed(Self, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] MediaController_Callback::on_extras_changed(Self, T?) -> Unit
+pub fn MediaController_Callback::on_metadata_changed(Self, @JniRuntime.JObject?) -> Unit
+pub fn[T : IsPlaybackState] MediaController_Callback::on_playback_state_changed(Self, T?) -> Unit
+pub fn[T : @JavaUtil.IsList] MediaController_Callback::on_queue_changed(Self, T?) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] MediaController_Callback::on_queue_title_changed(Self, T) -> Unit
+pub fn MediaController_Callback::on_session_destroyed(Self) -> Unit
+pub fn[T : @AndroidOs.IsBundle] MediaController_Callback::on_session_event(Self, String, T?) -> Unit
+pub fn MediaController_Callback::output(Self, &Logger) -> Unit
+pub fn MediaController_Callback::static_class_name() -> Bytes?
+pub fn MediaController_Callback::tap(Self, (Self) -> Unit) -> Self
+pub fn MediaController_Callback::to_repr(Self) -> @debug.Repr
+pub fn MediaController_Callback::to_string(Self) -> String
+pub impl Eq for MediaController_Callback
+pub impl Hash for MediaController_Callback
+pub impl Show for MediaController_Callback
+pub impl @debug.Debug for MediaController_Callback
+pub impl IsMediaController_Callback for MediaController_Callback
+pub impl @JavaLang.IsObject for MediaController_Callback
+pub impl @JniRuntime.JavaObject for MediaController_Callback
+
+pub struct MediaController_PlaybackInfo(@JniRuntime.JObject)
+pub fn MediaController_PlaybackInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MediaController_PlaybackInfo::as_media_controller_playback_info(Self) -> Self
+pub fn MediaController_PlaybackInfo::as_object(Self) -> @JavaLang.Object
+pub fn MediaController_PlaybackInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn MediaController_PlaybackInfo::audio_attributes(Self) -> @JniRuntime.JObject?
+pub fn[T : @JniRuntime.JavaObject] MediaController_PlaybackInfo::cast(T) -> Self?
+pub fn MediaController_PlaybackInfo::creator_available() -> Bool
+pub fn MediaController_PlaybackInfo::current_volume(Self) -> Int32
+pub fn MediaController_PlaybackInfo::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MediaController_PlaybackInfo::describe_contents_available() -> Bool
+pub fn MediaController_PlaybackInfo::equal(Self, Self) -> Bool
+pub fn MediaController_PlaybackInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MediaController_PlaybackInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn MediaController_PlaybackInfo::hash(Self) -> Int32
+pub fn MediaController_PlaybackInfo::hash_combine(Self, Hasher) -> Unit
+pub fn MediaController_PlaybackInfo::max_volume(Self) -> Int32
+pub fn MediaController_PlaybackInfo::not_equal(Self, Self) -> Bool
+pub fn MediaController_PlaybackInfo::output(Self, &Logger) -> Unit
+pub fn MediaController_PlaybackInfo::playback_type(Self) -> Int32
+pub fn MediaController_PlaybackInfo::static_class_name() -> Bytes?
+pub fn MediaController_PlaybackInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn MediaController_PlaybackInfo::to_repr(Self) -> @debug.Repr
+pub fn MediaController_PlaybackInfo::to_string(Self) -> String
+pub fn MediaController_PlaybackInfo::to_string_(Self) -> String?
+pub fn MediaController_PlaybackInfo::volume_control(Self) -> Int32
+pub fn MediaController_PlaybackInfo::volume_control_id(Self) -> String? raise @JniRuntime.JniError
+pub fn MediaController_PlaybackInfo::volume_control_id_available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] MediaController_PlaybackInfo::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn MediaController_PlaybackInfo::write_to_parcel_available() -> Bool
+pub impl Eq for MediaController_PlaybackInfo
+pub impl Hash for MediaController_PlaybackInfo
+pub impl Show for MediaController_PlaybackInfo
+pub impl @debug.Debug for MediaController_PlaybackInfo
+pub impl IsMediaController_PlaybackInfo for MediaController_PlaybackInfo
+pub impl @AndroidOs.IsParcelable for MediaController_PlaybackInfo
+pub impl @JavaLang.IsObject for MediaController_PlaybackInfo
+pub impl @JniRuntime.JavaObject for MediaController_PlaybackInfo
+
+pub struct MediaController_TransportControls(@JniRuntime.JObject)
+pub fn MediaController_TransportControls::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MediaController_TransportControls::as_media_controller_transport_controls(Self) -> Self
+pub fn MediaController_TransportControls::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MediaController_TransportControls::cast(T) -> Self?
+pub fn MediaController_TransportControls::equal(Self, Self) -> Bool
+pub fn MediaController_TransportControls::fast_forward(Self) -> Unit
+pub fn MediaController_TransportControls::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MediaController_TransportControls::hash(Self) -> Int32
+pub fn MediaController_TransportControls::hash_combine(Self, Hasher) -> Unit
+pub fn MediaController_TransportControls::not_equal(Self, Self) -> Bool
+pub fn MediaController_TransportControls::output(Self, &Logger) -> Unit
+pub fn MediaController_TransportControls::pause(Self) -> Unit
+pub fn MediaController_TransportControls::play(Self) -> Unit
+pub fn[T : @AndroidOs.IsBundle] MediaController_TransportControls::play_from_media_id(Self, String, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] MediaController_TransportControls::play_from_search(Self, String, T) -> Unit
+pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidOs.IsBundle] MediaController_TransportControls::play_from_uri(Self, T0, T1) -> Unit
+pub fn MediaController_TransportControls::prepare(Self) -> Unit
+pub fn[T : @AndroidOs.IsBundle] MediaController_TransportControls::prepare_from_media_id(Self, String, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] MediaController_TransportControls::prepare_from_search(Self, String, T) -> Unit
+pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidOs.IsBundle] MediaController_TransportControls::prepare_from_uri(Self, T0, T1) -> Unit
+pub fn MediaController_TransportControls::rewind(Self) -> Unit
+pub fn MediaController_TransportControls::seek_to(Self, Int64) -> Unit
+pub fn[T0 : IsPlaybackState_CustomAction, T1 : @AndroidOs.IsBundle] MediaController_TransportControls::send_custom_action(Self, T0, T1?) -> Unit
+pub fn[T : @AndroidOs.IsBundle] MediaController_TransportControls::send_custom_action_string_bundle(Self, String, T?) -> Unit
+pub fn MediaController_TransportControls::set_playback_speed(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn MediaController_TransportControls::set_playback_speed_available() -> Bool
+pub fn MediaController_TransportControls::set_rating(Self, @JniRuntime.JObject) -> Unit
+pub fn MediaController_TransportControls::skip_to_next(Self) -> Unit
+pub fn MediaController_TransportControls::skip_to_previous(Self) -> Unit
+pub fn MediaController_TransportControls::skip_to_queue_item(Self, Int64) -> Unit
+pub fn MediaController_TransportControls::static_class_name() -> Bytes?
+pub fn MediaController_TransportControls::stop(Self) -> Unit
+pub fn MediaController_TransportControls::tap(Self, (Self) -> Unit) -> Self
+pub fn MediaController_TransportControls::to_repr(Self) -> @debug.Repr
+pub fn MediaController_TransportControls::to_string(Self) -> String
+pub impl Eq for MediaController_TransportControls
+pub impl Hash for MediaController_TransportControls
+pub impl Show for MediaController_TransportControls
+pub impl @debug.Debug for MediaController_TransportControls
+pub impl IsMediaController_TransportControls for MediaController_TransportControls
+pub impl @JavaLang.IsObject for MediaController_TransportControls
+pub impl @JniRuntime.JavaObject for MediaController_TransportControls
 
 pub struct MediaSession(@JniRuntime.JObject)
 pub fn MediaSession::as_jobject(Self) -> @JniRuntime.JObject
 pub fn MediaSession::as_media_session(Self) -> Self
+pub fn MediaSession::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MediaSession::cast(T) -> Self?
+pub fn MediaSession::controller(Self) -> MediaController
+pub fn MediaSession::current_controller_info(Self) -> MediaSessionManager_RemoteUserInfo raise @JniRuntime.JniError
+pub fn MediaSession::current_controller_info_available() -> Bool
 pub fn MediaSession::equal(Self, Self) -> Bool
 pub fn MediaSession::from_jobject(@JniRuntime.JObject) -> Self
 pub fn MediaSession::hash(Self) -> Int32
 pub fn MediaSession::hash_combine(Self, Hasher) -> Unit
+pub fn MediaSession::is_active(Self) -> Bool
+pub fn[T : @AndroidContent.IsContext] MediaSession::new(T, String) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T2 : @AndroidOs.IsBundle] MediaSession::new_bundle(T0, String, T2?) -> Self raise @JniRuntime.JniError
+pub fn MediaSession::new_bundle_available() -> Bool
 pub fn MediaSession::not_equal(Self, Self) -> Bool
 pub fn MediaSession::output(Self, &Logger) -> Unit
+pub fn MediaSession::release(Self) -> Unit
+pub fn[T : @AndroidOs.IsBundle] MediaSession::send_session_event(Self, String, T?) -> Unit
+pub fn MediaSession::session_token(Self) -> MediaSession_Token
+pub fn MediaSession::set_active(Self, Bool) -> Unit
+pub fn[T : IsMediaSession_Callback] MediaSession::set_callback(Self, T?) -> Unit
+pub fn[T0 : IsMediaSession_Callback, T1 : @AndroidOs.IsHandler] MediaSession::set_callback_handler(Self, T0?, T1?) -> Unit
+pub fn[T : @AndroidOs.IsBundle] MediaSession::set_extras(Self, T?) -> Unit
+pub fn MediaSession::set_flags(Self, Int32) -> Unit
+pub fn[T : @AndroidContent.IsComponentName] MediaSession::set_media_button_broadcast_receiver(Self, T?) -> Unit raise @JniRuntime.JniError
+pub fn MediaSession::set_media_button_broadcast_receiver_available() -> Bool
+pub fn MediaSession::set_media_button_receiver(Self, @JniRuntime.JObject?) -> Unit
+pub fn MediaSession::set_metadata(Self, @JniRuntime.JObject?) -> Unit
+pub fn[T : IsPlaybackState] MediaSession::set_playback_state(Self, T?) -> Unit
+pub fn MediaSession::set_playback_to_local(Self, @JniRuntime.JObject) -> Unit
+pub fn MediaSession::set_playback_to_remote(Self, @JniRuntime.JObject) -> Unit
+pub fn[T : @JavaUtil.IsList] MediaSession::set_queue(Self, T?) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] MediaSession::set_queue_title(Self, T) -> Unit
+pub fn MediaSession::set_rating_type(Self, Int32) -> Unit
+pub fn MediaSession::set_session_activity(Self, @JniRuntime.JObject?) -> Unit
 pub fn MediaSession::static_class_name() -> Bytes?
 pub fn MediaSession::tap(Self, (Self) -> Unit) -> Self
 pub fn MediaSession::to_repr(Self) -> @debug.Repr
@@ -49,34 +298,260 @@ pub impl Hash for MediaSession
 pub impl Show for MediaSession
 pub impl @debug.Debug for MediaSession
 pub impl IsMediaSession for MediaSession
+pub impl @JavaLang.IsObject for MediaSession
 pub impl @JniRuntime.JavaObject for MediaSession
+
+pub struct MediaSessionManager(@JniRuntime.JObject)
+pub fn[T0 : IsMediaSessionManager_OnActiveSessionsChangedListener, T1 : @AndroidContent.IsComponentName] MediaSessionManager::add_on_active_sessions_changed_listener(Self, T0, T1?) -> Unit
+pub fn[T0 : IsMediaSessionManager_OnActiveSessionsChangedListener, T1 : @AndroidContent.IsComponentName, T2 : @AndroidOs.IsHandler] MediaSessionManager::add_on_active_sessions_changed_listener_handler(Self, T0, T1?, T2?) -> Unit
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsMediaSessionManager_OnMediaKeyEventSessionChangedListener] MediaSessionManager::add_on_media_key_event_session_changed_listener(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn MediaSessionManager::add_on_media_key_event_session_changed_listener_available() -> Bool
+pub fn[T : IsMediaSessionManager_OnSession2TokensChangedListener] MediaSessionManager::add_on_session2tokens_changed_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn MediaSessionManager::add_on_session2tokens_changed_listener_available() -> Bool
+pub fn[T0 : IsMediaSessionManager_OnSession2TokensChangedListener, T1 : @AndroidOs.IsHandler] MediaSessionManager::add_on_session2tokens_changed_listener_handler(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn MediaSessionManager::add_on_session2tokens_changed_listener_handler_available() -> Bool
+pub fn MediaSessionManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MediaSessionManager::as_media_session_manager(Self) -> Self
+pub fn MediaSessionManager::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MediaSessionManager::cast(T) -> Self?
+pub fn MediaSessionManager::equal(Self, Self) -> Bool
+pub fn MediaSessionManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidContent.IsComponentName] MediaSessionManager::get_active_sessions(Self, T?) -> @JavaUtil.List[MediaController]
+pub fn MediaSessionManager::hash(Self) -> Int32
+pub fn MediaSessionManager::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsMediaSessionManager_RemoteUserInfo] MediaSessionManager::is_trusted_for_media_control(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn MediaSessionManager::is_trusted_for_media_control_available() -> Bool
+pub fn MediaSessionManager::media_key_event_session(Self) -> MediaSession_Token? raise @JniRuntime.JniError
+pub fn MediaSessionManager::media_key_event_session_available() -> Bool
+pub fn MediaSessionManager::media_key_event_session_package_name(Self) -> String raise @JniRuntime.JniError
+pub fn MediaSessionManager::media_key_event_session_package_name_available() -> Bool
+pub fn MediaSessionManager::not_equal(Self, Self) -> Bool
+pub fn MediaSessionManager::notify_session2created(Self, @JniRuntime.JObject) -> Unit raise @JniRuntime.JniError
+pub fn MediaSessionManager::notify_session2created_available() -> Bool
+pub fn MediaSessionManager::output(Self, &Logger) -> Unit
+pub fn[T : IsMediaSessionManager_OnActiveSessionsChangedListener] MediaSessionManager::remove_on_active_sessions_changed_listener(Self, T) -> Unit
+pub fn[T : IsMediaSessionManager_OnMediaKeyEventSessionChangedListener] MediaSessionManager::remove_on_media_key_event_session_changed_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn MediaSessionManager::remove_on_media_key_event_session_changed_listener_available() -> Bool
+pub fn[T : IsMediaSessionManager_OnSession2TokensChangedListener] MediaSessionManager::remove_on_session2tokens_changed_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn MediaSessionManager::remove_on_session2tokens_changed_listener_available() -> Bool
+pub fn MediaSessionManager::session2tokens(Self) -> @JavaUtil.List[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn MediaSessionManager::session2tokens_available() -> Bool
+pub fn MediaSessionManager::static_class_name() -> Bytes?
+pub fn MediaSessionManager::tap(Self, (Self) -> Unit) -> Self
+pub fn MediaSessionManager::to_repr(Self) -> @debug.Repr
+pub fn MediaSessionManager::to_string(Self) -> String
+pub impl Eq for MediaSessionManager
+pub impl Hash for MediaSessionManager
+pub impl Show for MediaSessionManager
+pub impl @debug.Debug for MediaSessionManager
+pub impl IsMediaSessionManager for MediaSessionManager
+pub impl @JavaLang.IsObject for MediaSessionManager
+pub impl @JniRuntime.JavaObject for MediaSessionManager
+
+pub struct MediaSessionManager_OnActiveSessionsChangedListener(@JniRuntime.JObject)
+pub fn MediaSessionManager_OnActiveSessionsChangedListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MediaSessionManager_OnActiveSessionsChangedListener::as_media_session_manager_on_active_sessions_changed_listener(Self) -> Self
+pub fn MediaSessionManager_OnActiveSessionsChangedListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MediaSessionManager_OnActiveSessionsChangedListener::cast(T) -> Self?
+pub fn MediaSessionManager_OnActiveSessionsChangedListener::equal(Self, Self) -> Bool
+pub fn MediaSessionManager_OnActiveSessionsChangedListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MediaSessionManager_OnActiveSessionsChangedListener::hash(Self) -> Int32
+pub fn MediaSessionManager_OnActiveSessionsChangedListener::hash_combine(Self, Hasher) -> Unit
+pub fn MediaSessionManager_OnActiveSessionsChangedListener::implement((@JavaUtil.List[@JniRuntime.JObject]?) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn MediaSessionManager_OnActiveSessionsChangedListener::not_equal(Self, Self) -> Bool
+pub fn[T : @JavaUtil.IsList] MediaSessionManager_OnActiveSessionsChangedListener::on_active_sessions_changed(Self, T?) -> Unit
+pub fn MediaSessionManager_OnActiveSessionsChangedListener::output(Self, &Logger) -> Unit
+pub fn MediaSessionManager_OnActiveSessionsChangedListener::static_class_name() -> Bytes?
+pub fn MediaSessionManager_OnActiveSessionsChangedListener::tap(Self, (Self) -> Unit) -> Self
+pub fn MediaSessionManager_OnActiveSessionsChangedListener::to_repr(Self) -> @debug.Repr
+pub fn MediaSessionManager_OnActiveSessionsChangedListener::to_string(Self) -> String
+pub impl Eq for MediaSessionManager_OnActiveSessionsChangedListener
+pub impl Hash for MediaSessionManager_OnActiveSessionsChangedListener
+pub impl Show for MediaSessionManager_OnActiveSessionsChangedListener
+pub impl @debug.Debug for MediaSessionManager_OnActiveSessionsChangedListener
+pub impl IsMediaSessionManager_OnActiveSessionsChangedListener for MediaSessionManager_OnActiveSessionsChangedListener
+pub impl @JavaLang.IsObject for MediaSessionManager_OnActiveSessionsChangedListener
+pub impl @JniRuntime.JavaObject for MediaSessionManager_OnActiveSessionsChangedListener
+
+pub struct MediaSessionManager_OnMediaKeyEventSessionChangedListener(@JniRuntime.JObject)
+pub fn MediaSessionManager_OnMediaKeyEventSessionChangedListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MediaSessionManager_OnMediaKeyEventSessionChangedListener::as_media_session_manager_on_media_key_event_session_changed_listener(Self) -> Self
+pub fn MediaSessionManager_OnMediaKeyEventSessionChangedListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MediaSessionManager_OnMediaKeyEventSessionChangedListener::cast(T) -> Self?
+pub fn MediaSessionManager_OnMediaKeyEventSessionChangedListener::equal(Self, Self) -> Bool
+pub fn MediaSessionManager_OnMediaKeyEventSessionChangedListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MediaSessionManager_OnMediaKeyEventSessionChangedListener::hash(Self) -> Int32
+pub fn MediaSessionManager_OnMediaKeyEventSessionChangedListener::hash_combine(Self, Hasher) -> Unit
+pub fn MediaSessionManager_OnMediaKeyEventSessionChangedListener::implement((String, MediaSession_Token?) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn MediaSessionManager_OnMediaKeyEventSessionChangedListener::not_equal(Self, Self) -> Bool
+pub fn[T : IsMediaSession_Token] MediaSessionManager_OnMediaKeyEventSessionChangedListener::on_media_key_event_session_changed(Self, String, T?) -> Unit raise @JniRuntime.JniError
+pub fn MediaSessionManager_OnMediaKeyEventSessionChangedListener::on_media_key_event_session_changed_available() -> Bool
+pub fn MediaSessionManager_OnMediaKeyEventSessionChangedListener::output(Self, &Logger) -> Unit
+pub fn MediaSessionManager_OnMediaKeyEventSessionChangedListener::static_class_name() -> Bytes?
+pub fn MediaSessionManager_OnMediaKeyEventSessionChangedListener::tap(Self, (Self) -> Unit) -> Self
+pub fn MediaSessionManager_OnMediaKeyEventSessionChangedListener::to_repr(Self) -> @debug.Repr
+pub fn MediaSessionManager_OnMediaKeyEventSessionChangedListener::to_string(Self) -> String
+pub impl Eq for MediaSessionManager_OnMediaKeyEventSessionChangedListener
+pub impl Hash for MediaSessionManager_OnMediaKeyEventSessionChangedListener
+pub impl Show for MediaSessionManager_OnMediaKeyEventSessionChangedListener
+pub impl @debug.Debug for MediaSessionManager_OnMediaKeyEventSessionChangedListener
+pub impl IsMediaSessionManager_OnMediaKeyEventSessionChangedListener for MediaSessionManager_OnMediaKeyEventSessionChangedListener
+pub impl @JavaLang.IsObject for MediaSessionManager_OnMediaKeyEventSessionChangedListener
+pub impl @JniRuntime.JavaObject for MediaSessionManager_OnMediaKeyEventSessionChangedListener
+
+pub struct MediaSessionManager_OnSession2TokensChangedListener(@JniRuntime.JObject)
+pub fn MediaSessionManager_OnSession2TokensChangedListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MediaSessionManager_OnSession2TokensChangedListener::as_media_session_manager_on_session2tokens_changed_listener(Self) -> Self
+pub fn MediaSessionManager_OnSession2TokensChangedListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MediaSessionManager_OnSession2TokensChangedListener::cast(T) -> Self?
+pub fn MediaSessionManager_OnSession2TokensChangedListener::equal(Self, Self) -> Bool
+pub fn MediaSessionManager_OnSession2TokensChangedListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MediaSessionManager_OnSession2TokensChangedListener::hash(Self) -> Int32
+pub fn MediaSessionManager_OnSession2TokensChangedListener::hash_combine(Self, Hasher) -> Unit
+pub fn MediaSessionManager_OnSession2TokensChangedListener::implement((@JavaUtil.List[@JniRuntime.JObject]) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn MediaSessionManager_OnSession2TokensChangedListener::not_equal(Self, Self) -> Bool
+pub fn[T : @JavaUtil.IsList] MediaSessionManager_OnSession2TokensChangedListener::on_session2tokens_changed(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn MediaSessionManager_OnSession2TokensChangedListener::on_session2tokens_changed_available() -> Bool
+pub fn MediaSessionManager_OnSession2TokensChangedListener::output(Self, &Logger) -> Unit
+pub fn MediaSessionManager_OnSession2TokensChangedListener::static_class_name() -> Bytes?
+pub fn MediaSessionManager_OnSession2TokensChangedListener::tap(Self, (Self) -> Unit) -> Self
+pub fn MediaSessionManager_OnSession2TokensChangedListener::to_repr(Self) -> @debug.Repr
+pub fn MediaSessionManager_OnSession2TokensChangedListener::to_string(Self) -> String
+pub impl Eq for MediaSessionManager_OnSession2TokensChangedListener
+pub impl Hash for MediaSessionManager_OnSession2TokensChangedListener
+pub impl Show for MediaSessionManager_OnSession2TokensChangedListener
+pub impl @debug.Debug for MediaSessionManager_OnSession2TokensChangedListener
+pub impl IsMediaSessionManager_OnSession2TokensChangedListener for MediaSessionManager_OnSession2TokensChangedListener
+pub impl @JavaLang.IsObject for MediaSessionManager_OnSession2TokensChangedListener
+pub impl @JniRuntime.JavaObject for MediaSessionManager_OnSession2TokensChangedListener
 
 pub struct MediaSessionManager_RemoteUserInfo(@JniRuntime.JObject)
 pub fn MediaSessionManager_RemoteUserInfo::as_jobject(Self) -> @JniRuntime.JObject
 pub fn MediaSessionManager_RemoteUserInfo::as_media_session_manager_remote_user_info(Self) -> Self
+pub fn MediaSessionManager_RemoteUserInfo::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MediaSessionManager_RemoteUserInfo::cast(T) -> Self?
 pub fn MediaSessionManager_RemoteUserInfo::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] MediaSessionManager_RemoteUserInfo::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn MediaSessionManager_RemoteUserInfo::equals_available() -> Bool
 pub fn MediaSessionManager_RemoteUserInfo::from_jobject(@JniRuntime.JObject) -> Self
 pub fn MediaSessionManager_RemoteUserInfo::hash(Self) -> Int32
+pub fn MediaSessionManager_RemoteUserInfo::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MediaSessionManager_RemoteUserInfo::hash_code_available() -> Bool
 pub fn MediaSessionManager_RemoteUserInfo::hash_combine(Self, Hasher) -> Unit
+pub fn MediaSessionManager_RemoteUserInfo::new(String, Int32, Int32) -> Self raise @JniRuntime.JniError
+pub fn MediaSessionManager_RemoteUserInfo::new_available() -> Bool
 pub fn MediaSessionManager_RemoteUserInfo::not_equal(Self, Self) -> Bool
 pub fn MediaSessionManager_RemoteUserInfo::output(Self, &Logger) -> Unit
+pub fn MediaSessionManager_RemoteUserInfo::package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn MediaSessionManager_RemoteUserInfo::package_name_available() -> Bool
+pub fn MediaSessionManager_RemoteUserInfo::pid(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MediaSessionManager_RemoteUserInfo::pid_available() -> Bool
 pub fn MediaSessionManager_RemoteUserInfo::static_class_name() -> Bytes?
 pub fn MediaSessionManager_RemoteUserInfo::tap(Self, (Self) -> Unit) -> Self
 pub fn MediaSessionManager_RemoteUserInfo::to_repr(Self) -> @debug.Repr
 pub fn MediaSessionManager_RemoteUserInfo::to_string(Self) -> String
+pub fn MediaSessionManager_RemoteUserInfo::uid(Self) -> Int32 raise @JniRuntime.JniError
+pub fn MediaSessionManager_RemoteUserInfo::uid_available() -> Bool
 pub impl Eq for MediaSessionManager_RemoteUserInfo
 pub impl Hash for MediaSessionManager_RemoteUserInfo
 pub impl Show for MediaSessionManager_RemoteUserInfo
 pub impl @debug.Debug for MediaSessionManager_RemoteUserInfo
 pub impl IsMediaSessionManager_RemoteUserInfo for MediaSessionManager_RemoteUserInfo
+pub impl @JavaLang.IsObject for MediaSessionManager_RemoteUserInfo
 pub impl @JniRuntime.JavaObject for MediaSessionManager_RemoteUserInfo
+
+pub struct MediaSession_Callback(@JniRuntime.JObject)
+pub fn MediaSession_Callback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MediaSession_Callback::as_media_session_callback(Self) -> Self
+pub fn MediaSession_Callback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] MediaSession_Callback::cast(T) -> Self?
+pub fn MediaSession_Callback::equal(Self, Self) -> Bool
+pub fn MediaSession_Callback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MediaSession_Callback::hash(Self) -> Int32
+pub fn MediaSession_Callback::hash_combine(Self, Hasher) -> Unit
+pub fn MediaSession_Callback::new() -> Self
+pub fn MediaSession_Callback::not_equal(Self, Self) -> Bool
+pub fn[T1 : @AndroidOs.IsBundle, T2 : @AndroidOs.IsResultReceiver] MediaSession_Callback::on_command(Self, String, T1?, T2?) -> Unit
+pub fn[T : @AndroidOs.IsBundle] MediaSession_Callback::on_custom_action(Self, String, T?) -> Unit
+pub fn MediaSession_Callback::on_fast_forward(Self) -> Unit
+pub fn[T : @AndroidContent.IsIntent] MediaSession_Callback::on_media_button_event(Self, T) -> Bool
+pub fn MediaSession_Callback::on_pause(Self) -> Unit
+pub fn MediaSession_Callback::on_play(Self) -> Unit
+pub fn[T : @AndroidOs.IsBundle] MediaSession_Callback::on_play_from_media_id(Self, String, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] MediaSession_Callback::on_play_from_search(Self, String, T) -> Unit
+pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidOs.IsBundle] MediaSession_Callback::on_play_from_uri(Self, T0, T1) -> Unit
+pub fn MediaSession_Callback::on_prepare(Self) -> Unit
+pub fn[T : @AndroidOs.IsBundle] MediaSession_Callback::on_prepare_from_media_id(Self, String, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] MediaSession_Callback::on_prepare_from_search(Self, String, T) -> Unit
+pub fn[T0 : @AndroidNet.IsUri, T1 : @AndroidOs.IsBundle] MediaSession_Callback::on_prepare_from_uri(Self, T0, T1) -> Unit
+pub fn MediaSession_Callback::on_rewind(Self) -> Unit
+pub fn MediaSession_Callback::on_seek_to(Self, Int64) -> Unit
+pub fn MediaSession_Callback::on_set_playback_speed(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn MediaSession_Callback::on_set_playback_speed_available() -> Bool
+pub fn MediaSession_Callback::on_set_rating(Self, @JniRuntime.JObject) -> Unit
+pub fn MediaSession_Callback::on_skip_to_next(Self) -> Unit
+pub fn MediaSession_Callback::on_skip_to_previous(Self) -> Unit
+pub fn MediaSession_Callback::on_skip_to_queue_item(Self, Int64) -> Unit
+pub fn MediaSession_Callback::on_stop(Self) -> Unit
+pub fn MediaSession_Callback::output(Self, &Logger) -> Unit
+pub fn MediaSession_Callback::static_class_name() -> Bytes?
+pub fn MediaSession_Callback::tap(Self, (Self) -> Unit) -> Self
+pub fn MediaSession_Callback::to_repr(Self) -> @debug.Repr
+pub fn MediaSession_Callback::to_string(Self) -> String
+pub impl Eq for MediaSession_Callback
+pub impl Hash for MediaSession_Callback
+pub impl Show for MediaSession_Callback
+pub impl @debug.Debug for MediaSession_Callback
+pub impl IsMediaSession_Callback for MediaSession_Callback
+pub impl @JavaLang.IsObject for MediaSession_Callback
+pub impl @JniRuntime.JavaObject for MediaSession_Callback
+
+pub struct MediaSession_QueueItem(@JniRuntime.JObject)
+pub fn MediaSession_QueueItem::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MediaSession_QueueItem::as_media_session_queue_item(Self) -> Self
+pub fn MediaSession_QueueItem::as_object(Self) -> @JavaLang.Object
+pub fn MediaSession_QueueItem::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] MediaSession_QueueItem::cast(T) -> Self?
+pub fn MediaSession_QueueItem::describe_contents(Self) -> Int32
+pub fn MediaSession_QueueItem::description(Self) -> @JniRuntime.JObject?
+pub fn MediaSession_QueueItem::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] MediaSession_QueueItem::equals(Self, T) -> Bool
+pub fn MediaSession_QueueItem::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MediaSession_QueueItem::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn MediaSession_QueueItem::hash(Self) -> Int32
+pub fn MediaSession_QueueItem::hash_combine(Self, Hasher) -> Unit
+pub fn MediaSession_QueueItem::new(@JniRuntime.JObject, Int64) -> Self
+pub fn MediaSession_QueueItem::not_equal(Self, Self) -> Bool
+pub fn MediaSession_QueueItem::output(Self, &Logger) -> Unit
+pub fn MediaSession_QueueItem::queue_id(Self) -> Int64
+pub fn MediaSession_QueueItem::static_class_name() -> Bytes?
+pub fn MediaSession_QueueItem::tap(Self, (Self) -> Unit) -> Self
+pub fn MediaSession_QueueItem::to_repr(Self) -> @debug.Repr
+pub fn MediaSession_QueueItem::to_string(Self) -> String
+pub fn MediaSession_QueueItem::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] MediaSession_QueueItem::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for MediaSession_QueueItem
+pub impl Hash for MediaSession_QueueItem
+pub impl Show for MediaSession_QueueItem
+pub impl @debug.Debug for MediaSession_QueueItem
+pub impl IsMediaSession_QueueItem for MediaSession_QueueItem
+pub impl @AndroidOs.IsParcelable for MediaSession_QueueItem
+pub impl @JavaLang.IsObject for MediaSession_QueueItem
+pub impl @JniRuntime.JavaObject for MediaSession_QueueItem
 
 pub struct MediaSession_Token(@JniRuntime.JObject)
 pub fn MediaSession_Token::as_jobject(Self) -> @JniRuntime.JObject
 pub fn MediaSession_Token::as_media_session_token(Self) -> Self
+pub fn MediaSession_Token::as_object(Self) -> @JavaLang.Object
+pub fn MediaSession_Token::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] MediaSession_Token::cast(T) -> Self?
+pub fn MediaSession_Token::describe_contents(Self) -> Int32
 pub fn MediaSession_Token::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] MediaSession_Token::equals(Self, T) -> Bool
 pub fn MediaSession_Token::from_jobject(@JniRuntime.JObject) -> Self
+pub fn MediaSession_Token::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
 pub fn MediaSession_Token::hash(Self) -> Int32
+pub fn MediaSession_Token::hash_code(Self) -> Int32
 pub fn MediaSession_Token::hash_combine(Self, Hasher) -> Unit
 pub fn MediaSession_Token::not_equal(Self, Self) -> Bool
 pub fn MediaSession_Token::output(Self, &Logger) -> Unit
@@ -84,12 +559,150 @@ pub fn MediaSession_Token::static_class_name() -> Bytes?
 pub fn MediaSession_Token::tap(Self, (Self) -> Unit) -> Self
 pub fn MediaSession_Token::to_repr(Self) -> @debug.Repr
 pub fn MediaSession_Token::to_string(Self) -> String
+pub fn[T : @AndroidOs.IsParcel] MediaSession_Token::write_to_parcel(Self, T, Int32) -> Unit
 pub impl Eq for MediaSession_Token
 pub impl Hash for MediaSession_Token
 pub impl Show for MediaSession_Token
 pub impl @debug.Debug for MediaSession_Token
 pub impl IsMediaSession_Token for MediaSession_Token
+pub impl @AndroidOs.IsParcelable for MediaSession_Token
+pub impl @JavaLang.IsObject for MediaSession_Token
 pub impl @JniRuntime.JavaObject for MediaSession_Token
+
+pub struct PlaybackState(@JniRuntime.JObject)
+pub fn PlaybackState::actions(Self) -> Int64
+pub fn PlaybackState::active_queue_item_id(Self) -> Int64
+pub fn PlaybackState::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PlaybackState::as_object(Self) -> @JavaLang.Object
+pub fn PlaybackState::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn PlaybackState::as_playback_state(Self) -> Self
+pub fn PlaybackState::buffered_position(Self) -> Int64
+pub fn[T : @JniRuntime.JavaObject] PlaybackState::cast(T) -> Self?
+pub fn PlaybackState::custom_actions(Self) -> @JavaUtil.List[PlaybackState_CustomAction]?
+pub fn PlaybackState::describe_contents(Self) -> Int32
+pub fn PlaybackState::equal(Self, Self) -> Bool
+pub fn PlaybackState::error_message(Self) -> @JavaLang.CharSequence?
+pub fn PlaybackState::extras(Self) -> @AndroidOs.Bundle?
+pub fn PlaybackState::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PlaybackState::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn PlaybackState::hash(Self) -> Int32
+pub fn PlaybackState::hash_combine(Self, Hasher) -> Unit
+pub fn PlaybackState::is_active(Self) -> Bool raise @JniRuntime.JniError
+pub fn PlaybackState::is_active_available() -> Bool
+pub fn PlaybackState::last_position_update_time(Self) -> Int64
+pub fn PlaybackState::not_equal(Self, Self) -> Bool
+pub fn PlaybackState::output(Self, &Logger) -> Unit
+pub fn PlaybackState::playback_speed(Self) -> Float
+pub fn PlaybackState::position(Self) -> Int64
+pub fn PlaybackState::state(Self) -> Int32
+pub fn PlaybackState::static_class_name() -> Bytes?
+pub fn PlaybackState::tap(Self, (Self) -> Unit) -> Self
+pub fn PlaybackState::to_repr(Self) -> @debug.Repr
+pub fn PlaybackState::to_string(Self) -> String
+pub fn PlaybackState::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] PlaybackState::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for PlaybackState
+pub impl Hash for PlaybackState
+pub impl Show for PlaybackState
+pub impl @debug.Debug for PlaybackState
+pub impl IsPlaybackState for PlaybackState
+pub impl @AndroidOs.IsParcelable for PlaybackState
+pub impl @JavaLang.IsObject for PlaybackState
+pub impl @JniRuntime.JavaObject for PlaybackState
+
+pub struct PlaybackState_Builder(@JniRuntime.JObject)
+pub fn[T : IsPlaybackState_CustomAction] PlaybackState_Builder::add_custom_action(Self, T) -> Self
+pub fn PlaybackState_Builder::add_custom_action_string_string_int(Self, String, String, Int32) -> Self
+pub fn PlaybackState_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PlaybackState_Builder::as_object(Self) -> @JavaLang.Object
+pub fn PlaybackState_Builder::as_playback_state_builder(Self) -> Self
+pub fn PlaybackState_Builder::build(Self) -> PlaybackState?
+pub fn[T : @JniRuntime.JavaObject] PlaybackState_Builder::cast(T) -> Self?
+pub fn PlaybackState_Builder::equal(Self, Self) -> Bool
+pub fn PlaybackState_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PlaybackState_Builder::hash(Self) -> Int32
+pub fn PlaybackState_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn PlaybackState_Builder::new() -> Self
+pub fn[T : IsPlaybackState] PlaybackState_Builder::new_playback_state(T) -> Self
+pub fn PlaybackState_Builder::not_equal(Self, Self) -> Bool
+pub fn PlaybackState_Builder::output(Self, &Logger) -> Unit
+pub fn PlaybackState_Builder::set_actions(Self, Int64) -> Self
+pub fn PlaybackState_Builder::set_active_queue_item_id(Self, Int64) -> Self
+pub fn PlaybackState_Builder::set_buffered_position(Self, Int64) -> Self
+pub fn[T : @JavaLang.ToCharSequence] PlaybackState_Builder::set_error_message(Self, T) -> Self
+pub fn[T : @AndroidOs.IsBundle] PlaybackState_Builder::set_extras(Self, T) -> Self
+pub fn PlaybackState_Builder::set_state(Self, Int32, Int64, Float) -> Self
+pub fn PlaybackState_Builder::set_state_long(Self, Int32, Int64, Float, Int64) -> Self
+pub fn PlaybackState_Builder::static_class_name() -> Bytes?
+pub fn PlaybackState_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn PlaybackState_Builder::to_repr(Self) -> @debug.Repr
+pub fn PlaybackState_Builder::to_string(Self) -> String
+pub impl Eq for PlaybackState_Builder
+pub impl Hash for PlaybackState_Builder
+pub impl Show for PlaybackState_Builder
+pub impl @debug.Debug for PlaybackState_Builder
+pub impl IsPlaybackState_Builder for PlaybackState_Builder
+pub impl @JavaLang.IsObject for PlaybackState_Builder
+pub impl @JniRuntime.JavaObject for PlaybackState_Builder
+
+pub struct PlaybackState_CustomAction(@JniRuntime.JObject)
+pub fn PlaybackState_CustomAction::action(Self) -> String?
+pub fn PlaybackState_CustomAction::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PlaybackState_CustomAction::as_object(Self) -> @JavaLang.Object
+pub fn PlaybackState_CustomAction::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn PlaybackState_CustomAction::as_playback_state_custom_action(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] PlaybackState_CustomAction::cast(T) -> Self?
+pub fn PlaybackState_CustomAction::describe_contents(Self) -> Int32
+pub fn PlaybackState_CustomAction::equal(Self, Self) -> Bool
+pub fn PlaybackState_CustomAction::extras(Self) -> @AndroidOs.Bundle?
+pub fn PlaybackState_CustomAction::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PlaybackState_CustomAction::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn PlaybackState_CustomAction::hash(Self) -> Int32
+pub fn PlaybackState_CustomAction::hash_combine(Self, Hasher) -> Unit
+pub fn PlaybackState_CustomAction::icon(Self) -> Int32
+pub fn PlaybackState_CustomAction::name(Self) -> @JavaLang.CharSequence?
+pub fn PlaybackState_CustomAction::not_equal(Self, Self) -> Bool
+pub fn PlaybackState_CustomAction::output(Self, &Logger) -> Unit
+pub fn PlaybackState_CustomAction::static_class_name() -> Bytes?
+pub fn PlaybackState_CustomAction::tap(Self, (Self) -> Unit) -> Self
+pub fn PlaybackState_CustomAction::to_repr(Self) -> @debug.Repr
+pub fn PlaybackState_CustomAction::to_string(Self) -> String
+pub fn PlaybackState_CustomAction::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] PlaybackState_CustomAction::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for PlaybackState_CustomAction
+pub impl Hash for PlaybackState_CustomAction
+pub impl Show for PlaybackState_CustomAction
+pub impl @debug.Debug for PlaybackState_CustomAction
+pub impl IsPlaybackState_CustomAction for PlaybackState_CustomAction
+pub impl @AndroidOs.IsParcelable for PlaybackState_CustomAction
+pub impl @JavaLang.IsObject for PlaybackState_CustomAction
+pub impl @JniRuntime.JavaObject for PlaybackState_CustomAction
+
+pub struct PlaybackState_CustomAction_Builder(@JniRuntime.JObject)
+pub fn PlaybackState_CustomAction_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn PlaybackState_CustomAction_Builder::as_object(Self) -> @JavaLang.Object
+pub fn PlaybackState_CustomAction_Builder::as_playback_state_custom_action_builder(Self) -> Self
+pub fn PlaybackState_CustomAction_Builder::build(Self) -> PlaybackState_CustomAction?
+pub fn[T : @JniRuntime.JavaObject] PlaybackState_CustomAction_Builder::cast(T) -> Self?
+pub fn PlaybackState_CustomAction_Builder::equal(Self, Self) -> Bool
+pub fn PlaybackState_CustomAction_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn PlaybackState_CustomAction_Builder::hash(Self) -> Int32
+pub fn PlaybackState_CustomAction_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaLang.ToCharSequence] PlaybackState_CustomAction_Builder::new(String, T, Int32) -> Self
+pub fn PlaybackState_CustomAction_Builder::not_equal(Self, Self) -> Bool
+pub fn PlaybackState_CustomAction_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @AndroidOs.IsBundle] PlaybackState_CustomAction_Builder::set_extras(Self, T) -> Self
+pub fn PlaybackState_CustomAction_Builder::static_class_name() -> Bytes?
+pub fn PlaybackState_CustomAction_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn PlaybackState_CustomAction_Builder::to_repr(Self) -> @debug.Repr
+pub fn PlaybackState_CustomAction_Builder::to_string(Self) -> String
+pub impl Eq for PlaybackState_CustomAction_Builder
+pub impl Hash for PlaybackState_CustomAction_Builder
+pub impl Show for PlaybackState_CustomAction_Builder
+pub impl @debug.Debug for PlaybackState_CustomAction_Builder
+pub impl IsPlaybackState_CustomAction_Builder for PlaybackState_CustomAction_Builder
+pub impl @JavaLang.IsObject for PlaybackState_CustomAction_Builder
+pub impl @JniRuntime.JavaObject for PlaybackState_CustomAction_Builder
 
 // Type aliases
 
@@ -98,14 +711,66 @@ pub(open) trait IsMediaController {
   fn as_media_controller(Self) -> MediaController
 }
 
+pub(open) trait IsMediaController_Callback {
+  fn as_media_controller_callback(Self) -> MediaController_Callback
+}
+
+pub(open) trait IsMediaController_PlaybackInfo {
+  fn as_media_controller_playback_info(Self) -> MediaController_PlaybackInfo
+}
+
+pub(open) trait IsMediaController_TransportControls {
+  fn as_media_controller_transport_controls(Self) -> MediaController_TransportControls
+}
+
 pub(open) trait IsMediaSession {
   fn as_media_session(Self) -> MediaSession
+}
+
+pub(open) trait IsMediaSessionManager {
+  fn as_media_session_manager(Self) -> MediaSessionManager
+}
+
+pub(open) trait IsMediaSessionManager_OnActiveSessionsChangedListener {
+  fn as_media_session_manager_on_active_sessions_changed_listener(Self) -> MediaSessionManager_OnActiveSessionsChangedListener
+}
+
+pub(open) trait IsMediaSessionManager_OnMediaKeyEventSessionChangedListener {
+  fn as_media_session_manager_on_media_key_event_session_changed_listener(Self) -> MediaSessionManager_OnMediaKeyEventSessionChangedListener
+}
+
+pub(open) trait IsMediaSessionManager_OnSession2TokensChangedListener {
+  fn as_media_session_manager_on_session2tokens_changed_listener(Self) -> MediaSessionManager_OnSession2TokensChangedListener
 }
 
 pub(open) trait IsMediaSessionManager_RemoteUserInfo {
   fn as_media_session_manager_remote_user_info(Self) -> MediaSessionManager_RemoteUserInfo
 }
 
+pub(open) trait IsMediaSession_Callback {
+  fn as_media_session_callback(Self) -> MediaSession_Callback
+}
+
+pub(open) trait IsMediaSession_QueueItem {
+  fn as_media_session_queue_item(Self) -> MediaSession_QueueItem
+}
+
 pub(open) trait IsMediaSession_Token {
   fn as_media_session_token(Self) -> MediaSession_Token
+}
+
+pub(open) trait IsPlaybackState {
+  fn as_playback_state(Self) -> PlaybackState
+}
+
+pub(open) trait IsPlaybackState_Builder {
+  fn as_playback_state_builder(Self) -> PlaybackState_Builder
+}
+
+pub(open) trait IsPlaybackState_CustomAction {
+  fn as_playback_state_custom_action(Self) -> PlaybackState_CustomAction
+}
+
+pub(open) trait IsPlaybackState_CustomAction_Builder {
+  fn as_playback_state_custom_action_builder(Self) -> PlaybackState_CustomAction_Builder
 }

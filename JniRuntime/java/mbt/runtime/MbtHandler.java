@@ -26,8 +26,73 @@ public final class MbtHandler implements InvocationHandler {
     private static final HashMap<String, Factory> FACTORIES = new HashMap<>();
     private static boolean libLoaded;
     private static boolean bootstrapped;
+    private static volatile boolean crashHandlerInstalled;
     private final long handle;
     private final boolean withSig;
+
+    private static void appendJsonEscaped(StringBuilder sb, String s) {
+        if (s == null) {
+            return;
+        }
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '"' || c == '\\') {
+                sb.append('\\').append(c);
+            } else if (c == '\n') {
+                sb.append("\\n");
+            } else if (c == '\r') {
+                sb.append("\\r");
+            } else if (c >= 0x20) {
+                sb.append(c);
+            }
+        }
+    }
+
+    /** Idempotently installs a default Java UncaughtExceptionHandler that persists crash JSON. */
+    public static void installCrashHandler() {
+        if (crashHandlerInstalled) {
+            return;
+        }
+        synchronized (MbtHandler.class) {
+            if (crashHandlerInstalled) {
+                return;
+            }
+            crashHandlerInstalled = true;
+            final Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler();
+            Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+                @Override
+                public void uncaughtException(Thread thread, Throwable ex) {
+                    try {
+                        StringBuilder sb = new StringBuilder();
+                        sb.append("{\"kind\":\"java_exception\",\"thread\":\"");
+                        appendJsonEscaped(sb, thread != null ? thread.getName() : "?");
+                        sb.append("\",\"reason\":\"");
+                        appendJsonEscaped(sb, ex != null ? (ex.getClass().getName() + ": " + ex.getMessage()) : "?");
+                        sb.append("\",\"frames\":[");
+                        if (ex != null) {
+                            StackTraceElement[] frames = ex.getStackTrace();
+                            int limit = frames != null ? Math.min(frames.length, 16) : 0;
+                            for (int i = 0; i < limit; i++) {
+                                if (i > 0) {
+                                    sb.append(',');
+                                }
+                                sb.append('"');
+                                appendJsonEscaped(sb, frames[i].toString());
+                                sb.append('"');
+                            }
+                        }
+                        sb.append("]}\n");
+                        nativeWriteJavaCrash(sb.toString().getBytes("UTF-8"));
+                    } catch (Throwable ignored) {
+                        // Never mask the original uncaught exception.
+                    }
+                    if (prev != null) {
+                        prev.uncaughtException(thread, ex);
+                    }
+                }
+            });
+        }
+    }
 
     /** Idempotently loads the app's MoonBit native shared library. */
     public static synchronized void ensureLoaded(String libName) {
@@ -35,6 +100,7 @@ public final class MbtHandler implements InvocationHandler {
             libLoaded = true;
             System.loadLibrary(libName);
         }
+        installCrashHandler();
     }
 
     /** Idempotently binds the ClassLoader and runs MoonBit init before stub adoption. */
@@ -47,6 +113,7 @@ public final class MbtHandler implements InvocationHandler {
                 }
             }
         }
+        installCrashHandler();
     }
 
     private MbtHandler(long handle, boolean withSig) {
@@ -307,6 +374,8 @@ public final class MbtHandler implements InvocationHandler {
     private static native void nativeFree(long ptr);
 
     private static native void nativeBootstrap(Object owner);
+
+    private static native void nativeWriteJavaCrash(byte[] utf8Json);
 
     /** A registered factory handle; `users`/`retired` are guarded by FACTORIES. */
     private static final class Factory {

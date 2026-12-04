@@ -304,8 +304,26 @@ static void native_release(JNIEnv *env, jclass cls, jlong handle);
 static void native_free(JNIEnv *env, jclass cls, jlong ptr);
 static void native_bootstrap(JNIEnv *env, jclass cls, jobject owner);
 
+static void native_write_java_crash(JNIEnv *env, jclass cls, jbyteArray data) {
+  jsize len;
+  jbyte *buf;
+  (void)cls;
+  if (data == NULL) {
+    return;
+  }
+  len = (*env)->GetArrayLength(env, data);
+  if (len <= 0) {
+    return;
+  }
+  buf = (*env)->GetByteArrayElements(env, data, NULL);
+  if (buf != NULL) {
+    jni_write_crash_bytes((const char *)buf, (int32_t)len);
+    (*env)->ReleaseByteArrayElements(env, data, buf, JNI_ABORT);
+  }
+}
+
 static int register_handler(JNIEnv *env) {
-  JNINativeMethod methods[11];
+  JNINativeMethod methods[12];
   jclass local;
   if (g_natives_registered) {
     return 1;
@@ -350,7 +368,10 @@ static int register_handler(JNIEnv *env) {
   methods[10].name = "nativeBootstrap";
   methods[10].signature = "(Ljava/lang/Object;)V";
   methods[10].fnPtr = (void *)native_bootstrap;
-  if ((*env)->RegisterNatives(env, local, methods, 11) != 0) {
+  methods[11].name = "nativeWriteJavaCrash";
+  methods[11].signature = "([B)V";
+  methods[11].fnPtr = (void *)native_write_java_crash;
+  if ((*env)->RegisterNatives(env, local, methods, 12) != 0) {
     (*env)->ExceptionClear(env);
     (*env)->DeleteLocalRef(env, local);
     return 0;

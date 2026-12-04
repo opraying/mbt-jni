@@ -1,0 +1,687 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidSpeechTts"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaUtilFunction",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const TextToSpeech_ACTION_TTS_QUEUE_PROCESSING_COMPLETED : String = "android.speech.tts.TTS_QUEUE_PROCESSING_COMPLETED"
+
+pub const TextToSpeech_ERROR : Int32 = -1
+
+pub const TextToSpeech_ERROR_INVALID_REQUEST : Int32 = -8
+
+pub const TextToSpeech_ERROR_NETWORK : Int32 = -6
+
+pub const TextToSpeech_ERROR_NETWORK_TIMEOUT : Int32 = -7
+
+pub const TextToSpeech_ERROR_NOT_INSTALLED_YET : Int32 = -9
+
+pub const TextToSpeech_ERROR_OUTPUT : Int32 = -5
+
+pub const TextToSpeech_ERROR_SERVICE : Int32 = -4
+
+pub const TextToSpeech_ERROR_SYNTHESIS : Int32 = -3
+
+pub const TextToSpeech_Engine_ACTION_CHECK_TTS_DATA : String = "android.speech.tts.engine.CHECK_TTS_DATA"
+
+pub const TextToSpeech_Engine_ACTION_GET_SAMPLE_TEXT : String = "android.speech.tts.engine.GET_SAMPLE_TEXT"
+
+pub const TextToSpeech_Engine_ACTION_INSTALL_TTS_DATA : String = "android.speech.tts.engine.INSTALL_TTS_DATA"
+
+pub const TextToSpeech_Engine_ACTION_TTS_DATA_INSTALLED : String = "android.speech.tts.engine.TTS_DATA_INSTALLED"
+
+pub const TextToSpeech_Engine_CHECK_VOICE_DATA_BAD_DATA : Int32 = -1
+
+pub const TextToSpeech_Engine_CHECK_VOICE_DATA_FAIL : Int32 = 0
+
+pub const TextToSpeech_Engine_CHECK_VOICE_DATA_MISSING_DATA : Int32 = -2
+
+pub const TextToSpeech_Engine_CHECK_VOICE_DATA_MISSING_VOLUME : Int32 = -3
+
+pub const TextToSpeech_Engine_CHECK_VOICE_DATA_PASS : Int32 = 1
+
+pub const TextToSpeech_Engine_DEFAULT_STREAM : Int32 = 3
+
+pub const TextToSpeech_Engine_EXTRA_AVAILABLE_VOICES : String = "availableVoices"
+
+pub const TextToSpeech_Engine_EXTRA_CHECK_VOICE_DATA_FOR : String = "checkVoiceDataFor"
+
+pub const TextToSpeech_Engine_EXTRA_SAMPLE_TEXT : String = "sampleText"
+
+pub const TextToSpeech_Engine_EXTRA_TTS_DATA_INSTALLED : String = "dataInstalled"
+
+pub const TextToSpeech_Engine_EXTRA_UNAVAILABLE_VOICES : String = "unavailableVoices"
+
+pub const TextToSpeech_Engine_EXTRA_VOICE_DATA_FILES : String = "dataFiles"
+
+pub const TextToSpeech_Engine_EXTRA_VOICE_DATA_FILES_INFO : String = "dataFilesInfo"
+
+pub const TextToSpeech_Engine_EXTRA_VOICE_DATA_ROOT_DIRECTORY : String = "dataRoot"
+
+pub const TextToSpeech_Engine_INTENT_ACTION_TTS_SERVICE : String = "android.intent.action.TTS_SERVICE"
+
+pub const TextToSpeech_Engine_KEY_FEATURE_EMBEDDED_SYNTHESIS : String = "embeddedTts"
+
+pub const TextToSpeech_Engine_KEY_FEATURE_NETWORK_RETRIES_COUNT : String = "networkRetriesCount"
+
+pub const TextToSpeech_Engine_KEY_FEATURE_NETWORK_SYNTHESIS : String = "networkTts"
+
+pub const TextToSpeech_Engine_KEY_FEATURE_NETWORK_TIMEOUT_MS : String = "networkTimeoutMs"
+
+pub const TextToSpeech_Engine_KEY_FEATURE_NOT_INSTALLED : String = "notInstalled"
+
+pub const TextToSpeech_Engine_KEY_PARAM_PAN : String = "pan"
+
+pub const TextToSpeech_Engine_KEY_PARAM_SESSION_ID : String = "sessionId"
+
+pub const TextToSpeech_Engine_KEY_PARAM_STREAM : String = "streamType"
+
+pub const TextToSpeech_Engine_KEY_PARAM_UTTERANCE_ID : String = "utteranceId"
+
+pub const TextToSpeech_Engine_KEY_PARAM_VOLUME : String = "volume"
+
+pub const TextToSpeech_Engine_SERVICE_META_DATA : String = "android.speech.tts"
+
+pub const TextToSpeech_LANG_AVAILABLE : Int32 = 0
+
+pub const TextToSpeech_LANG_COUNTRY_AVAILABLE : Int32 = 1
+
+pub const TextToSpeech_LANG_COUNTRY_VAR_AVAILABLE : Int32 = 2
+
+pub const TextToSpeech_LANG_MISSING_DATA : Int32 = -1
+
+pub const TextToSpeech_LANG_NOT_SUPPORTED : Int32 = -2
+
+pub const TextToSpeech_QUEUE_ADD : Int32 = 1
+
+pub const TextToSpeech_QUEUE_FLUSH : Int32 = 0
+
+pub const TextToSpeech_STOPPED : Int32 = -2
+
+pub const TextToSpeech_SUCCESS : Int32 = 0
+
+pub const Voice_LATENCY_HIGH : Int32 = 400
+
+pub const Voice_LATENCY_LOW : Int32 = 200
+
+pub const Voice_LATENCY_NORMAL : Int32 = 300
+
+pub const Voice_LATENCY_VERY_HIGH : Int32 = 500
+
+pub const Voice_LATENCY_VERY_LOW : Int32 = 100
+
+pub const Voice_QUALITY_HIGH : Int32 = 400
+
+pub const Voice_QUALITY_LOW : Int32 = 200
+
+pub const Voice_QUALITY_NORMAL : Int32 = 300
+
+pub const Voice_QUALITY_VERY_HIGH : Int32 = 500
+
+pub const Voice_QUALITY_VERY_LOW : Int32 = 100
+
+// Errors
+
+// Types and methods
+pub struct SynthesisCallback(@JniRuntime.JObject)
+pub fn SynthesisCallback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SynthesisCallback::as_object(Self) -> @JavaLang.Object
+pub fn SynthesisCallback::as_synthesis_callback(Self) -> Self
+pub fn SynthesisCallback::audio_available(Self, @JniRuntime.JByteArray, Int32, Int32) -> Int32
+pub fn[T : @JniRuntime.JavaObject] SynthesisCallback::cast(T) -> Self?
+pub fn SynthesisCallback::done(Self) -> Int32
+pub fn SynthesisCallback::equal(Self, Self) -> Bool
+pub fn SynthesisCallback::error(Self) -> Unit
+pub fn SynthesisCallback::error_int(Self, Int32) -> Unit
+pub fn SynthesisCallback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SynthesisCallback::has_finished(Self) -> Bool
+pub fn SynthesisCallback::has_started(Self) -> Bool
+pub fn SynthesisCallback::hash(Self) -> Int32
+pub fn SynthesisCallback::hash_combine(Self, Hasher) -> Unit
+pub fn SynthesisCallback::implement(max_buffer_size? : () -> Int32 raise?, start? : (Int32, Int32, Int32) -> Int32 raise?, audio_available? : (@JniRuntime.JByteArray?, Int32, Int32) -> Int32 raise?, done? : () -> Int32 raise?, error? : () -> Unit raise?, error_int? : (Int32) -> Unit raise?, has_started? : () -> Bool raise?, has_finished? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
+pub fn SynthesisCallback::max_buffer_size(Self) -> Int32
+pub fn SynthesisCallback::not_equal(Self, Self) -> Bool
+pub fn SynthesisCallback::output(Self, &Logger) -> Unit
+pub fn SynthesisCallback::range_start(Self, Int32, Int32, Int32) -> Unit
+pub fn SynthesisCallback::start(Self, Int32, Int32, Int32) -> Int32
+pub fn SynthesisCallback::static_class_name() -> Bytes?
+pub fn SynthesisCallback::tap(Self, (Self) -> Unit) -> Self
+pub fn SynthesisCallback::to_repr(Self) -> @debug.Repr
+pub fn SynthesisCallback::to_string(Self) -> String
+pub impl Eq for SynthesisCallback
+pub impl Hash for SynthesisCallback
+pub impl Show for SynthesisCallback
+pub impl @debug.Debug for SynthesisCallback
+pub impl IsSynthesisCallback for SynthesisCallback
+pub impl @JavaLang.IsObject for SynthesisCallback
+pub impl @JniRuntime.JavaObject for SynthesisCallback
+
+pub struct SynthesisRequest(@JniRuntime.JObject)
+pub fn SynthesisRequest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SynthesisRequest::as_object(Self) -> @JavaLang.Object
+pub fn SynthesisRequest::as_synthesis_request(Self) -> Self
+pub fn SynthesisRequest::caller_uid(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] SynthesisRequest::cast(T) -> Self?
+pub fn SynthesisRequest::char_sequence_text(Self) -> @JavaLang.CharSequence?
+pub fn SynthesisRequest::country(Self) -> String?
+pub fn SynthesisRequest::equal(Self, Self) -> Bool
+pub fn SynthesisRequest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SynthesisRequest::hash(Self) -> Int32
+pub fn SynthesisRequest::hash_combine(Self, Hasher) -> Unit
+pub fn SynthesisRequest::language(Self) -> String?
+pub fn[T : @AndroidOs.IsBundle] SynthesisRequest::new(String, T) -> Self
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidOs.IsBundle] SynthesisRequest::new_char_sequence_bundle(T0, T1) -> Self
+pub fn SynthesisRequest::not_equal(Self, Self) -> Bool
+pub fn SynthesisRequest::output(Self, &Logger) -> Unit
+pub fn SynthesisRequest::params(Self) -> @AndroidOs.Bundle?
+pub fn SynthesisRequest::pitch(Self) -> Int32
+pub fn SynthesisRequest::speech_rate(Self) -> Int32
+pub fn SynthesisRequest::static_class_name() -> Bytes?
+pub fn SynthesisRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn SynthesisRequest::text(Self) -> String?
+pub fn SynthesisRequest::to_repr(Self) -> @debug.Repr
+pub fn SynthesisRequest::to_string(Self) -> String
+pub fn SynthesisRequest::variant(Self) -> String?
+pub fn SynthesisRequest::voice_name(Self) -> String?
+pub impl Eq for SynthesisRequest
+pub impl Hash for SynthesisRequest
+pub impl Show for SynthesisRequest
+pub impl @debug.Debug for SynthesisRequest
+pub impl IsSynthesisRequest for SynthesisRequest
+pub impl @JavaLang.IsObject for SynthesisRequest
+pub impl @JniRuntime.JavaObject for SynthesisRequest
+
+pub struct TextToSpeech(@JniRuntime.JObject)
+pub fn TextToSpeech::add_earcon(Self, String, String) -> Int32
+pub fn[T : @JavaIo.IsFile] TextToSpeech::add_earcon_file(Self, String, T) -> Int32
+pub fn TextToSpeech::add_earcon_int(Self, String, String, Int32) -> Int32
+pub fn[T : @AndroidNet.IsUri] TextToSpeech::add_earcon_uri(Self, String, T) -> Int32 raise @JniRuntime.JniError
+pub fn TextToSpeech::add_earcon_uri_available() -> Bool
+pub fn TextToSpeech::add_speech(Self, String, String) -> Int32
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @JavaIo.IsFile] TextToSpeech::add_speech_char_sequence_file(Self, T0, T1) -> Int32
+pub fn[T : @JavaLang.ToCharSequence] TextToSpeech::add_speech_char_sequence_string_int(Self, T, String, Int32) -> Int32
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidNet.IsUri] TextToSpeech::add_speech_char_sequence_uri(Self, T0, T1) -> Int32 raise @JniRuntime.JniError
+pub fn TextToSpeech::add_speech_char_sequence_uri_available() -> Bool
+pub fn TextToSpeech::add_speech_int(Self, String, String, Int32) -> Int32
+pub fn TextToSpeech::are_defaults_enforced(Self) -> Bool
+pub fn TextToSpeech::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextToSpeech::as_object(Self) -> @JavaLang.Object
+pub fn TextToSpeech::as_text_to_speech(Self) -> Self
+pub fn TextToSpeech::available_languages(Self) -> @JavaUtil.Set[@JavaUtil.Locale]?
+pub fn[T : @JniRuntime.JavaObject] TextToSpeech::cast(T) -> Self?
+pub fn TextToSpeech::default_engine(Self) -> String?
+pub fn TextToSpeech::default_language(Self) -> @JavaUtil.Locale?
+pub fn TextToSpeech::default_voice(Self) -> Voice?
+pub fn TextToSpeech::engines(Self) -> @JavaUtil.List[TextToSpeech_EngineInfo]?
+pub fn TextToSpeech::equal(Self, Self) -> Bool
+pub fn TextToSpeech::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @JavaUtil.IsLocale] TextToSpeech::get_features(Self, T) -> @JavaUtil.Set[@JavaLang.JString]?
+pub fn TextToSpeech::hash(Self) -> Int32
+pub fn TextToSpeech::hash_combine(Self, Hasher) -> Unit
+pub fn[T : @JavaUtil.IsLocale] TextToSpeech::is_language_available(Self, T) -> Int32
+pub fn TextToSpeech::is_speaking(Self) -> Bool
+pub fn TextToSpeech::language(Self) -> @JavaUtil.Locale?
+pub fn TextToSpeech::max_speech_input_length() -> Int32
+pub fn[T0 : @AndroidContent.IsContext, T1 : IsTextToSpeech_OnInitListener] TextToSpeech::new(T0, T1) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : IsTextToSpeech_OnInitListener] TextToSpeech::new_string(T0, T1, String) -> Self
+pub fn TextToSpeech::not_equal(Self, Self) -> Bool
+pub fn TextToSpeech::output(Self, &Logger) -> Unit
+pub fn[T : @JavaUtil.IsHashMap] TextToSpeech::play_earcon(Self, String, Int32, T) -> Int32
+pub fn[T : @AndroidOs.IsBundle] TextToSpeech::play_earcon_bundle_string(Self, String, Int32, T, String) -> Int32
+pub fn[T : @JavaUtil.IsHashMap] TextToSpeech::play_silence(Self, Int64, Int32, T) -> Int32
+pub fn TextToSpeech::play_silent_utterance(Self, Int64, Int32, String) -> Int32
+pub fn TextToSpeech::set_audio_attributes(Self, @JniRuntime.JObject) -> Int32
+pub fn TextToSpeech::set_engine_by_package_name(Self, String) -> Int32
+pub fn[T : @JavaUtil.IsLocale] TextToSpeech::set_language(Self, T) -> Int32
+pub fn[T : IsTextToSpeech_OnUtteranceCompletedListener] TextToSpeech::set_on_utterance_completed_listener(Self, T) -> Int32
+pub fn[T : IsUtteranceProgressListener] TextToSpeech::set_on_utterance_progress_listener(Self, T) -> Int32
+pub fn TextToSpeech::set_pitch(Self, Float) -> Int32
+pub fn TextToSpeech::set_speech_rate(Self, Float) -> Int32
+pub fn[T : IsVoice] TextToSpeech::set_voice(Self, T) -> Int32
+pub fn TextToSpeech::shutdown(Self) -> Unit
+pub fn[T : @JavaUtil.IsHashMap] TextToSpeech::speak(Self, String, Int32, T) -> Int32
+pub fn[T0 : @JavaLang.ToCharSequence, T2 : @AndroidOs.IsBundle] TextToSpeech::speak_char_sequence_int_bundle_string(Self, T0, Int32, T2, String) -> Int32
+pub fn TextToSpeech::static_class_name() -> Bytes?
+pub fn TextToSpeech::stop(Self) -> Int32
+pub fn[T : @JavaUtil.IsHashMap] TextToSpeech::synthesize_to_file(Self, String, T, String) -> Int32
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidOs.IsBundle, T2 : @JavaIo.IsFile] TextToSpeech::synthesize_to_file_char_sequence_bundle_file_string(Self, T0, T1, T2, String) -> Int32
+pub fn[T0 : @JavaLang.ToCharSequence, T1 : @AndroidOs.IsBundle, T2 : @AndroidOs.IsParcelFileDescriptor] TextToSpeech::synthesize_to_file_char_sequence_bundle_parcel_file_descriptor_string(Self, T0, T1, T2, String) -> Int32 raise @JniRuntime.JniError
+pub fn TextToSpeech::synthesize_to_file_char_sequence_bundle_parcel_file_descriptor_string_available() -> Bool
+pub fn TextToSpeech::tap(Self, (Self) -> Unit) -> Self
+pub fn TextToSpeech::to_repr(Self) -> @debug.Repr
+pub fn TextToSpeech::to_string(Self) -> String
+pub fn TextToSpeech::voice(Self) -> Voice?
+pub fn TextToSpeech::voices(Self) -> @JavaUtil.Set[Voice]?
+pub impl Eq for TextToSpeech
+pub impl Hash for TextToSpeech
+pub impl Show for TextToSpeech
+pub impl @debug.Debug for TextToSpeech
+pub impl IsTextToSpeech for TextToSpeech
+pub impl @JavaLang.IsObject for TextToSpeech
+pub impl @JniRuntime.JavaObject for TextToSpeech
+
+pub struct TextToSpeechService(@JniRuntime.JObject)
+pub fn TextToSpeechService::application_context(Self) -> @AndroidContent.Context
+pub fn TextToSpeechService::as_component_callbacks(Self) -> @AndroidContent.ComponentCallbacks
+pub fn TextToSpeechService::as_component_callbacks2(Self) -> @AndroidContent.ComponentCallbacks2
+pub fn TextToSpeechService::as_context(Self) -> @AndroidContent.Context
+pub fn TextToSpeechService::as_context_wrapper(Self) -> @AndroidContent.ContextWrapper
+pub fn TextToSpeechService::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextToSpeechService::as_object(Self) -> @JavaLang.Object
+pub fn TextToSpeechService::as_service(Self) -> @JniRuntime.JObject
+pub fn TextToSpeechService::as_text_to_speech_service(Self) -> Self
+pub fn TextToSpeechService::assets(Self) -> @AndroidContentRes.AssetManager
+pub fn TextToSpeechService::attribution_source(Self) -> @AndroidContent.AttributionSource raise @JniRuntime.JniError
+pub fn TextToSpeechService::attribution_tag(Self) -> String? raise @JniRuntime.JniError
+pub fn TextToSpeechService::base_context(Self) -> @AndroidContent.Context?
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] TextToSpeechService::bind_isolated_service(Self, T0, Int32, String, T3, T4) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] TextToSpeechService::bind_isolated_service_bind_service_flags_string_executor_service_connection(Self, T0, T1, String, T3, T4) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection] TextToSpeechService::bind_service(Self, T0, T1, Int32) -> Bool
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T3 : @AndroidOs.IsUserHandle] TextToSpeechService::bind_service_as_user(Self, T0, T1, Int32, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags, T3 : @AndroidOs.IsUserHandle] TextToSpeechService::bind_service_as_user_bind_service_flags_user_handle(Self, T0, T1, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags] TextToSpeechService::bind_service_bind_service_flags(Self, T0, T1, T2) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] TextToSpeechService::bind_service_bind_service_flags_executor_service_connection(Self, T0, T1, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] TextToSpeechService::bind_service_int_executor_service_connection(Self, T0, Int32, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn TextToSpeechService::cache_dir(Self) -> @JavaIo.File
+pub fn[T : @JniRuntime.JavaObject] TextToSpeechService::cast(T) -> Self?
+pub fn TextToSpeechService::check_calling_or_self_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] TextToSpeechService::check_calling_or_self_uri_permission(Self, T, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] TextToSpeechService::check_calling_or_self_uri_permissions(Self, T, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn TextToSpeechService::check_calling_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] TextToSpeechService::check_calling_uri_permission(Self, T, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] TextToSpeechService::check_calling_uri_permissions(Self, T, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] TextToSpeechService::check_content_uri_permission_full(Self, T, Int32, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn TextToSpeechService::check_permission(Self, String, Int32, Int32) -> Int32
+pub fn TextToSpeechService::check_self_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] TextToSpeechService::check_uri_permission(Self, T, Int32, Int32, Int32) -> Int32
+pub fn[T : @AndroidNet.IsUri] TextToSpeechService::check_uri_permission_string_string_int_int_int(Self, T?, String?, String?, Int32, Int32, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] TextToSpeechService::check_uri_permissions(Self, T, Int32, Int32, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn TextToSpeechService::class_loader(Self) -> @JavaLang.ClassLoader
+pub fn TextToSpeechService::clear_wallpaper(Self) -> Unit raise @JniRuntime.JniError
+pub fn TextToSpeechService::code_cache_dir(Self) -> @JavaIo.File?
+pub fn TextToSpeechService::content_resolver(Self) -> @AndroidContent.ContentResolver
+pub fn TextToSpeechService::create_attribution_context(Self, String?) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsConfiguration] TextToSpeechService::create_configuration_context(Self, T) -> @AndroidContent.Context?
+pub fn[T : @AndroidContent.IsContextParams] TextToSpeechService::create_context(Self, T) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn TextToSpeechService::create_context_for_split(Self, String) -> @AndroidContent.Context? raise @JniRuntime.JniError
+pub fn TextToSpeechService::create_device_context(Self, Int32) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn TextToSpeechService::create_device_protected_storage_context(Self) -> @AndroidContent.Context?
+pub fn TextToSpeechService::create_package_context(Self, String, Int32) -> @AndroidContent.Context? raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] TextToSpeechService::create_window_context(Self, Int32, T?) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn TextToSpeechService::data_dir(Self) -> @JavaIo.File?
+pub fn TextToSpeechService::database_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn TextToSpeechService::delete_database(Self, String) -> Bool
+pub fn TextToSpeechService::delete_file(Self, String) -> Bool
+pub fn TextToSpeechService::delete_shared_preferences(Self, String) -> Bool
+pub fn TextToSpeechService::device_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn TextToSpeechService::enforce_calling_or_self_permission(Self, String, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] TextToSpeechService::enforce_calling_or_self_uri_permission(Self, T, Int32, String) -> Unit
+pub fn TextToSpeechService::enforce_calling_permission(Self, String, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] TextToSpeechService::enforce_calling_uri_permission(Self, T, Int32, String) -> Unit
+pub fn TextToSpeechService::enforce_permission(Self, String, Int32, Int32, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] TextToSpeechService::enforce_uri_permission(Self, T, Int32, Int32, Int32, String) -> Unit
+pub fn[T : @AndroidNet.IsUri] TextToSpeechService::enforce_uri_permission_string_string_int_int_int_string(Self, T?, String?, String?, Int32, Int32, Int32, String?) -> Unit
+pub fn TextToSpeechService::equal(Self, Self) -> Bool
+pub fn TextToSpeechService::external_cache_dir(Self) -> @JavaIo.File?
+pub fn TextToSpeechService::external_cache_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn TextToSpeechService::external_media_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn TextToSpeechService::file_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn TextToSpeechService::files_dir(Self) -> @JavaIo.File
+pub fn TextToSpeechService::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextToSpeechService::get_color(Self, Int32) -> Int32
+pub fn TextToSpeechService::get_color_state_list(Self, Int32) -> @AndroidContentRes.ColorStateList
+pub fn TextToSpeechService::get_database_path(Self, String) -> @JavaIo.File?
+pub fn TextToSpeechService::get_dir(Self, String, Int32) -> @JavaIo.File?
+pub fn TextToSpeechService::get_drawable(Self, Int32) -> @AndroidGraphicsDrawable.Drawable?
+pub fn TextToSpeechService::get_external_files_dir(Self, String?) -> @JavaIo.File?
+pub fn TextToSpeechService::get_external_files_dirs(Self, String) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn TextToSpeechService::get_file_stream_path(Self, String) -> @JavaIo.File?
+pub fn TextToSpeechService::get_shared_preferences(Self, String, Int32) -> @AndroidContent.SharedPreferences
+pub fn TextToSpeechService::get_string(Self, Int32) -> String
+pub fn TextToSpeechService::get_string_array_object(Self, Int32, @JniRuntime.JObjectArray[@JavaLang.Object]) -> String
+pub fn TextToSpeechService::get_system_service(Self, String) -> @JavaLang.Object?
+pub fn[T : @JniRuntime.JavaObject] TextToSpeechService::get_system_service_class(Self, @JavaLang.Class[T]) -> T?
+pub fn[T : @JavaLang.IsClass] TextToSpeechService::get_system_service_name(Self, T) -> String?
+pub fn TextToSpeechService::get_text(Self, Int32) -> @JavaLang.CharSequence
+pub fn[T : @AndroidNet.IsUri] TextToSpeechService::grant_uri_permission(Self, String, T, Int32) -> Unit
+pub fn TextToSpeechService::hash(Self) -> Int32
+pub fn TextToSpeechService::hash_combine(Self, Hasher) -> Unit
+pub fn TextToSpeechService::is_device_protected_storage(Self) -> Bool
+pub fn TextToSpeechService::is_restricted(Self) -> Bool
+pub fn TextToSpeechService::is_ui_context(Self) -> Bool raise @JniRuntime.JniError
+pub fn TextToSpeechService::main_executor(Self) -> @JavaUtilConcurrent.Executor? raise @JniRuntime.JniError
+pub fn TextToSpeechService::main_looper(Self) -> @AndroidOs.Looper
+pub fn[T : @AndroidContent.IsContext] TextToSpeechService::move_database_from(Self, T, String) -> Bool
+pub fn[T : @AndroidContent.IsContext] TextToSpeechService::move_shared_preferences_from(Self, T, String) -> Bool
+pub fn TextToSpeechService::new() -> Self
+pub fn TextToSpeechService::no_backup_files_dir(Self) -> @JavaIo.File?
+pub fn TextToSpeechService::not_equal(Self, Self) -> Bool
+pub fn TextToSpeechService::obb_dir(Self) -> @JavaIo.File?
+pub fn TextToSpeechService::obb_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn TextToSpeechService::obtain_styled_attributes(Self, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidUtil.IsAttributeSet] TextToSpeechService::obtain_styled_attributes_attribute_set_array_int(Self, T?, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidUtil.IsAttributeSet] TextToSpeechService::obtain_styled_attributes_attribute_set_array_int_int_int(Self, T?, @JniRuntime.JIntArray, Int32, Int32) -> @AndroidContentRes.TypedArray
+pub fn TextToSpeechService::obtain_styled_attributes_int_array_int(Self, Int32, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidContent.IsIntent] TextToSpeechService::on_bind(Self, T) -> @AndroidOs.IBinder?
+pub fn TextToSpeechService::on_create(Self) -> Unit
+pub fn TextToSpeechService::on_destroy(Self) -> Unit
+pub fn TextToSpeechService::on_get_default_voice_name_for(Self, String, String, String) -> String?
+pub fn TextToSpeechService::on_get_features_for_language(Self, String, String, String) -> @JavaUtil.Set[@JavaLang.JString]?
+pub fn TextToSpeechService::on_get_language(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn TextToSpeechService::on_get_voices(Self) -> @JavaUtil.List[Voice]?
+pub fn TextToSpeechService::on_is_language_available(Self, String, String, String) -> Int32
+pub fn TextToSpeechService::on_is_valid_voice_name(Self, String) -> Int32
+pub fn TextToSpeechService::on_load_language(Self, String, String, String) -> Int32
+pub fn TextToSpeechService::on_load_voice(Self, String) -> Int32
+pub fn TextToSpeechService::on_stop(Self) -> Unit
+pub fn[T0 : IsSynthesisRequest, T1 : IsSynthesisCallback] TextToSpeechService::on_synthesize_text(Self, T0, T1) -> Unit
+pub fn TextToSpeechService::op_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn TextToSpeechService::open_file_input(Self, String) -> @JavaIo.FileInputStream? raise @JniRuntime.JniError
+pub fn TextToSpeechService::open_file_output(Self, String, Int32) -> @JavaIo.FileOutputStream? raise @JniRuntime.JniError
+pub fn TextToSpeechService::output(Self, &Logger) -> Unit
+pub fn TextToSpeechService::package_code_path(Self) -> String?
+pub fn TextToSpeechService::package_name(Self) -> String
+pub fn TextToSpeechService::package_resource_path(Self) -> String?
+pub fn TextToSpeechService::params(Self) -> @AndroidContent.ContextParams? raise @JniRuntime.JniError
+pub fn TextToSpeechService::peek_wallpaper(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn[T : @AndroidContent.IsComponentCallbacks] TextToSpeechService::register_component_callbacks(Self, T) -> Unit
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsIntConsumer] TextToSpeechService::register_device_id_change_listener(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] TextToSpeechService::register_receiver(Self, T0?, T1) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] TextToSpeechService::register_receiver_int(Self, T0?, T1, Int32) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] TextToSpeechService::register_receiver_string_handler(Self, T0?, T1, String?, T3?) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] TextToSpeechService::register_receiver_string_handler_int(Self, T0?, T1, String?, T3?, Int32) -> @AndroidContent.Intent?
+pub fn[T : @AndroidContent.IsIntent] TextToSpeechService::remove_sticky_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] TextToSpeechService::remove_sticky_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn TextToSpeechService::resources(Self) -> @AndroidContentRes.Resources
+pub fn TextToSpeechService::revoke_self_permission_on_kill(Self, String) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsCollection] TextToSpeechService::revoke_self_permissions_on_kill(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] TextToSpeechService::revoke_uri_permission(Self, T, Int32) -> Unit
+pub fn[T : @AndroidNet.IsUri] TextToSpeechService::revoke_uri_permission_string_uri_int(Self, String, T, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] TextToSpeechService::send_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] TextToSpeechService::send_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] TextToSpeechService::send_broadcast_as_user_string(Self, T0, T1, String) -> Unit
+pub fn[T : @AndroidContent.IsIntent] TextToSpeechService::send_broadcast_string(Self, T, String?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] TextToSpeechService::send_broadcast_string_bundle(Self, T0, String?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] TextToSpeechService::send_broadcast_with_multiple_permissions(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] TextToSpeechService::send_ordered_broadcast(Self, T, String?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] TextToSpeechService::send_ordered_broadcast_as_user(Self, T0, T1, String?, T3?, T4?, Int32, String?, T7?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] TextToSpeechService::send_ordered_broadcast_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, T2?, T3?, Int32, String?, T6?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] TextToSpeechService::send_ordered_broadcast_bundle(Self, T0, String?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] TextToSpeechService::send_ordered_broadcast_bundle_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, T2?, T3?, T4?, Int32, String?, T7?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T4 : @AndroidContent.IsBroadcastReceiver, T5 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle, T8 : @AndroidOs.IsBundle] TextToSpeechService::send_ordered_broadcast_int_string_string_broadcast_receiver_handler_string_bundle_bundle(Self, T0, Int32, String?, String?, T4?, T5?, String?, T7?, T8?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] TextToSpeechService::send_ordered_broadcast_string_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, String?, T3?, T4?, Int32, String?, T7?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] TextToSpeechService::send_sticky_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] TextToSpeechService::send_sticky_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] TextToSpeechService::send_sticky_broadcast_bundle(Self, T0, T1?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsBroadcastReceiver, T2 : @AndroidOs.IsHandler, T5 : @AndroidOs.IsBundle] TextToSpeechService::send_sticky_ordered_broadcast(Self, T0, T1?, T2?, Int32, String?, T5?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] TextToSpeechService::send_sticky_ordered_broadcast_as_user(Self, T0, T1, T2?, T3?, Int32, String?, T6?) -> Unit
+pub fn TextToSpeechService::set_theme(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBitmap] TextToSpeechService::set_wallpaper(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaIo.IsInputStream] TextToSpeechService::set_wallpaper_input_stream(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn TextToSpeechService::start_activities(Self, @JniRuntime.JObjectArray[@AndroidContent.Intent]) -> Unit
+pub fn[T : @AndroidOs.IsBundle] TextToSpeechService::start_activities_bundle(Self, @JniRuntime.JObjectArray[@AndroidContent.Intent], T?) -> Unit
+pub fn[T : @AndroidContent.IsIntent] TextToSpeechService::start_activity(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] TextToSpeechService::start_activity_bundle(Self, T0, T1?) -> Unit
+pub fn[T : @AndroidContent.IsIntent] TextToSpeechService::start_foreground_service(Self, T) -> @AndroidContent.ComponentName?
+pub fn[T0 : @AndroidContent.IsComponentName, T2 : @AndroidOs.IsBundle] TextToSpeechService::start_instrumentation(Self, T0, String?, T2?) -> Bool
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent] TextToSpeechService::start_intent_sender(Self, T0, T1?, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent, T5 : @AndroidOs.IsBundle] TextToSpeechService::start_intent_sender_bundle(Self, T0, T1?, Int32, Int32, Int32, T5?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] TextToSpeechService::start_service(Self, T) -> @AndroidContent.ComponentName?
+pub fn TextToSpeechService::static_class_name() -> Bytes?
+pub fn[T : @AndroidContent.IsIntent] TextToSpeechService::stop_service(Self, T) -> Bool
+pub fn TextToSpeechService::tap(Self, (Self) -> Unit) -> Self
+pub fn TextToSpeechService::theme(Self) -> @AndroidContentRes.Resources_Theme
+pub fn TextToSpeechService::to_repr(Self) -> @debug.Repr
+pub fn TextToSpeechService::to_string(Self) -> String
+pub fn[T : @AndroidContent.IsServiceConnection] TextToSpeechService::unbind_service(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsComponentCallbacks] TextToSpeechService::unregister_component_callbacks(Self, T) -> Unit
+pub fn[T : @JavaUtilFunction.IsIntConsumer] TextToSpeechService::unregister_device_id_change_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsBroadcastReceiver] TextToSpeechService::unregister_receiver(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsServiceConnection] TextToSpeechService::update_service_group(Self, T, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn TextToSpeechService::wallpaper(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn TextToSpeechService::wallpaper_desired_minimum_height(Self) -> Int32
+pub fn TextToSpeechService::wallpaper_desired_minimum_width(Self) -> Int32
+pub impl Eq for TextToSpeechService
+pub impl Hash for TextToSpeechService
+pub impl Show for TextToSpeechService
+pub impl @debug.Debug for TextToSpeechService
+pub impl @AndroidContent.IsComponentCallbacks for TextToSpeechService
+pub impl @AndroidContent.IsComponentCallbacks2 for TextToSpeechService
+pub impl @AndroidContent.IsContext for TextToSpeechService
+pub impl @AndroidContent.IsContextWrapper for TextToSpeechService
+pub impl IsTextToSpeechService for TextToSpeechService
+pub impl @JavaLang.IsObject for TextToSpeechService
+pub impl @JniRuntime.JavaObject for TextToSpeechService
+
+pub struct TextToSpeech_Engine(@JniRuntime.JObject)
+pub fn TextToSpeech_Engine::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextToSpeech_Engine::as_object(Self) -> @JavaLang.Object
+pub fn TextToSpeech_Engine::as_text_to_speech_engine(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextToSpeech_Engine::cast(T) -> Self?
+pub fn TextToSpeech_Engine::equal(Self, Self) -> Bool
+pub fn TextToSpeech_Engine::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextToSpeech_Engine::hash(Self) -> Int32
+pub fn TextToSpeech_Engine::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsTextToSpeech] TextToSpeech_Engine::new(T) -> Self
+pub fn TextToSpeech_Engine::not_equal(Self, Self) -> Bool
+pub fn TextToSpeech_Engine::output(Self, &Logger) -> Unit
+pub fn TextToSpeech_Engine::static_class_name() -> Bytes?
+pub fn TextToSpeech_Engine::tap(Self, (Self) -> Unit) -> Self
+pub fn TextToSpeech_Engine::to_repr(Self) -> @debug.Repr
+pub fn TextToSpeech_Engine::to_string(Self) -> String
+pub impl Eq for TextToSpeech_Engine
+pub impl Hash for TextToSpeech_Engine
+pub impl Show for TextToSpeech_Engine
+pub impl @debug.Debug for TextToSpeech_Engine
+pub impl IsTextToSpeech_Engine for TextToSpeech_Engine
+pub impl @JavaLang.IsObject for TextToSpeech_Engine
+pub impl @JniRuntime.JavaObject for TextToSpeech_Engine
+
+pub struct TextToSpeech_EngineInfo(@JniRuntime.JObject)
+pub fn TextToSpeech_EngineInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextToSpeech_EngineInfo::as_object(Self) -> @JavaLang.Object
+pub fn TextToSpeech_EngineInfo::as_text_to_speech_engine_info(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextToSpeech_EngineInfo::cast(T) -> Self?
+pub fn TextToSpeech_EngineInfo::equal(Self, Self) -> Bool
+pub fn TextToSpeech_EngineInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextToSpeech_EngineInfo::get_icon(Self) -> Int32
+pub fn TextToSpeech_EngineInfo::get_label(Self) -> String?
+pub fn TextToSpeech_EngineInfo::get_name(Self) -> String?
+pub fn TextToSpeech_EngineInfo::hash(Self) -> Int32
+pub fn TextToSpeech_EngineInfo::hash_combine(Self, Hasher) -> Unit
+pub fn TextToSpeech_EngineInfo::new() -> Self
+pub fn TextToSpeech_EngineInfo::not_equal(Self, Self) -> Bool
+pub fn TextToSpeech_EngineInfo::output(Self, &Logger) -> Unit
+pub fn TextToSpeech_EngineInfo::set_icon(Self, Int32) -> Unit
+pub fn TextToSpeech_EngineInfo::set_label(Self, String) -> Unit
+pub fn TextToSpeech_EngineInfo::set_name(Self, String) -> Unit
+pub fn TextToSpeech_EngineInfo::static_class_name() -> Bytes?
+pub fn TextToSpeech_EngineInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn TextToSpeech_EngineInfo::to_repr(Self) -> @debug.Repr
+pub fn TextToSpeech_EngineInfo::to_string(Self) -> String
+pub fn TextToSpeech_EngineInfo::to_string_(Self) -> String?
+pub impl Eq for TextToSpeech_EngineInfo
+pub impl Hash for TextToSpeech_EngineInfo
+pub impl Show for TextToSpeech_EngineInfo
+pub impl @debug.Debug for TextToSpeech_EngineInfo
+pub impl IsTextToSpeech_EngineInfo for TextToSpeech_EngineInfo
+pub impl @JavaLang.IsObject for TextToSpeech_EngineInfo
+pub impl @JniRuntime.JavaObject for TextToSpeech_EngineInfo
+
+pub struct TextToSpeech_OnInitListener(@JniRuntime.JObject)
+pub fn TextToSpeech_OnInitListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextToSpeech_OnInitListener::as_object(Self) -> @JavaLang.Object
+pub fn TextToSpeech_OnInitListener::as_text_to_speech_on_init_listener(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextToSpeech_OnInitListener::cast(T) -> Self?
+pub fn TextToSpeech_OnInitListener::equal(Self, Self) -> Bool
+pub fn TextToSpeech_OnInitListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextToSpeech_OnInitListener::hash(Self) -> Int32
+pub fn TextToSpeech_OnInitListener::hash_combine(Self, Hasher) -> Unit
+pub fn TextToSpeech_OnInitListener::implement((Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn TextToSpeech_OnInitListener::not_equal(Self, Self) -> Bool
+pub fn TextToSpeech_OnInitListener::on_init(Self, Int32) -> Unit
+pub fn TextToSpeech_OnInitListener::output(Self, &Logger) -> Unit
+pub fn TextToSpeech_OnInitListener::static_class_name() -> Bytes?
+pub fn TextToSpeech_OnInitListener::tap(Self, (Self) -> Unit) -> Self
+pub fn TextToSpeech_OnInitListener::to_repr(Self) -> @debug.Repr
+pub fn TextToSpeech_OnInitListener::to_string(Self) -> String
+pub impl Eq for TextToSpeech_OnInitListener
+pub impl Hash for TextToSpeech_OnInitListener
+pub impl Show for TextToSpeech_OnInitListener
+pub impl @debug.Debug for TextToSpeech_OnInitListener
+pub impl IsTextToSpeech_OnInitListener for TextToSpeech_OnInitListener
+pub impl @JavaLang.IsObject for TextToSpeech_OnInitListener
+pub impl @JniRuntime.JavaObject for TextToSpeech_OnInitListener
+
+pub struct TextToSpeech_OnUtteranceCompletedListener(@JniRuntime.JObject)
+pub fn TextToSpeech_OnUtteranceCompletedListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TextToSpeech_OnUtteranceCompletedListener::as_object(Self) -> @JavaLang.Object
+pub fn TextToSpeech_OnUtteranceCompletedListener::as_text_to_speech_on_utterance_completed_listener(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TextToSpeech_OnUtteranceCompletedListener::cast(T) -> Self?
+pub fn TextToSpeech_OnUtteranceCompletedListener::equal(Self, Self) -> Bool
+pub fn TextToSpeech_OnUtteranceCompletedListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TextToSpeech_OnUtteranceCompletedListener::hash(Self) -> Int32
+pub fn TextToSpeech_OnUtteranceCompletedListener::hash_combine(Self, Hasher) -> Unit
+pub fn TextToSpeech_OnUtteranceCompletedListener::implement((String?) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn TextToSpeech_OnUtteranceCompletedListener::not_equal(Self, Self) -> Bool
+pub fn TextToSpeech_OnUtteranceCompletedListener::on_utterance_completed(Self, String) -> Unit
+pub fn TextToSpeech_OnUtteranceCompletedListener::output(Self, &Logger) -> Unit
+pub fn TextToSpeech_OnUtteranceCompletedListener::static_class_name() -> Bytes?
+pub fn TextToSpeech_OnUtteranceCompletedListener::tap(Self, (Self) -> Unit) -> Self
+pub fn TextToSpeech_OnUtteranceCompletedListener::to_repr(Self) -> @debug.Repr
+pub fn TextToSpeech_OnUtteranceCompletedListener::to_string(Self) -> String
+pub impl Eq for TextToSpeech_OnUtteranceCompletedListener
+pub impl Hash for TextToSpeech_OnUtteranceCompletedListener
+pub impl Show for TextToSpeech_OnUtteranceCompletedListener
+pub impl @debug.Debug for TextToSpeech_OnUtteranceCompletedListener
+pub impl IsTextToSpeech_OnUtteranceCompletedListener for TextToSpeech_OnUtteranceCompletedListener
+pub impl @JavaLang.IsObject for TextToSpeech_OnUtteranceCompletedListener
+pub impl @JniRuntime.JavaObject for TextToSpeech_OnUtteranceCompletedListener
+
+pub struct UtteranceProgressListener(@JniRuntime.JObject)
+pub fn UtteranceProgressListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn UtteranceProgressListener::as_object(Self) -> @JavaLang.Object
+pub fn UtteranceProgressListener::as_utterance_progress_listener(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] UtteranceProgressListener::cast(T) -> Self?
+pub fn UtteranceProgressListener::equal(Self, Self) -> Bool
+pub fn UtteranceProgressListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn UtteranceProgressListener::hash(Self) -> Int32
+pub fn UtteranceProgressListener::hash_combine(Self, Hasher) -> Unit
+pub fn UtteranceProgressListener::new() -> Self
+pub fn UtteranceProgressListener::not_equal(Self, Self) -> Bool
+pub fn UtteranceProgressListener::on_audio_available(Self, String, @JniRuntime.JByteArray) -> Unit
+pub fn UtteranceProgressListener::on_begin_synthesis(Self, String, Int32, Int32, Int32) -> Unit
+pub fn UtteranceProgressListener::on_done(Self, String) -> Unit
+pub fn UtteranceProgressListener::on_error(Self, String) -> Unit
+pub fn UtteranceProgressListener::on_error_int(Self, String, Int32) -> Unit
+pub fn UtteranceProgressListener::on_range_start(Self, String, Int32, Int32, Int32) -> Unit
+pub fn UtteranceProgressListener::on_start(Self, String) -> Unit
+pub fn UtteranceProgressListener::on_stop(Self, String, Bool) -> Unit
+pub fn UtteranceProgressListener::output(Self, &Logger) -> Unit
+pub fn UtteranceProgressListener::static_class_name() -> Bytes?
+pub fn UtteranceProgressListener::tap(Self, (Self) -> Unit) -> Self
+pub fn UtteranceProgressListener::to_repr(Self) -> @debug.Repr
+pub fn UtteranceProgressListener::to_string(Self) -> String
+pub impl Eq for UtteranceProgressListener
+pub impl Hash for UtteranceProgressListener
+pub impl Show for UtteranceProgressListener
+pub impl @debug.Debug for UtteranceProgressListener
+pub impl IsUtteranceProgressListener for UtteranceProgressListener
+pub impl @JavaLang.IsObject for UtteranceProgressListener
+pub impl @JniRuntime.JavaObject for UtteranceProgressListener
+
+pub struct Voice(@JniRuntime.JObject)
+pub fn Voice::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Voice::as_object(Self) -> @JavaLang.Object
+pub fn Voice::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn Voice::as_voice(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] Voice::cast(T) -> Self?
+pub fn Voice::describe_contents(Self) -> Int32
+pub fn Voice::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Voice::equals(Self, T?) -> Bool
+pub fn Voice::features(Self) -> @JavaUtil.Set[@JavaLang.JString]?
+pub fn Voice::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Voice::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn Voice::hash(Self) -> Int32
+pub fn Voice::hash_code(Self) -> Int32
+pub fn Voice::hash_combine(Self, Hasher) -> Unit
+pub fn Voice::is_network_connection_required(Self) -> Bool
+pub fn Voice::latency(Self) -> Int32
+pub fn Voice::locale(Self) -> @JavaUtil.Locale?
+pub fn Voice::name(Self) -> String?
+pub fn[T1 : @JavaUtil.IsLocale, T5 : @JavaUtil.IsSet] Voice::new(String, T1, Int32, Int32, Bool, T5) -> Self
+pub fn Voice::not_equal(Self, Self) -> Bool
+pub fn Voice::output(Self, &Logger) -> Unit
+pub fn Voice::quality(Self) -> Int32
+pub fn Voice::static_class_name() -> Bytes?
+pub fn Voice::tap(Self, (Self) -> Unit) -> Self
+pub fn Voice::to_repr(Self) -> @debug.Repr
+pub fn Voice::to_string(Self) -> String
+pub fn Voice::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] Voice::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for Voice
+pub impl Hash for Voice
+pub impl Show for Voice
+pub impl @debug.Debug for Voice
+pub impl @AndroidOs.IsParcelable for Voice
+pub impl IsVoice for Voice
+pub impl @JavaLang.IsObject for Voice
+pub impl @JniRuntime.JavaObject for Voice
+
+// Type aliases
+
+// Traits
+pub(open) trait IsSynthesisCallback {
+  fn as_synthesis_callback(Self) -> SynthesisCallback
+}
+
+pub(open) trait IsSynthesisRequest {
+  fn as_synthesis_request(Self) -> SynthesisRequest
+}
+
+pub(open) trait IsTextToSpeech {
+  fn as_text_to_speech(Self) -> TextToSpeech
+}
+
+pub(open) trait IsTextToSpeechService {
+  fn as_text_to_speech_service(Self) -> TextToSpeechService
+}
+
+pub(open) trait IsTextToSpeech_Engine {
+  fn as_text_to_speech_engine(Self) -> TextToSpeech_Engine
+}
+
+pub(open) trait IsTextToSpeech_EngineInfo {
+  fn as_text_to_speech_engine_info(Self) -> TextToSpeech_EngineInfo
+}
+
+pub(open) trait IsTextToSpeech_OnInitListener {
+  fn as_text_to_speech_on_init_listener(Self) -> TextToSpeech_OnInitListener
+}
+
+pub(open) trait IsTextToSpeech_OnUtteranceCompletedListener {
+  fn as_text_to_speech_on_utterance_completed_listener(Self) -> TextToSpeech_OnUtteranceCompletedListener
+}
+
+pub(open) trait IsUtteranceProgressListener {
+  fn as_utterance_progress_listener(Self) -> UtteranceProgressListener
+}
+
+pub(open) trait IsVoice {
+  fn as_voice(Self) -> Voice
+}

@@ -1,0 +1,1 @@
+../generated/AndroidLocation/Criteria.generated.mbt

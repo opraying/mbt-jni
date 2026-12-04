@@ -1,0 +1,1 @@
+../generated/AndroidSpeech/AlternativeSpan.generated.mbt

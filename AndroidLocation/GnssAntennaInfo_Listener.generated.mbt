@@ -1,0 +1,1 @@
+../generated/AndroidLocation/GnssAntennaInfo_Listener.generated.mbt

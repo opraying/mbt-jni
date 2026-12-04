@@ -487,6 +487,8 @@ pub fn post_vsync_frame((Int64) -> Unit) -> Unit raise JniError
 
 pub fn prepare_async_thread() -> Unit
 
+pub fn record_java_crash_json(String) -> Unit
+
 pub fn register_override_factory(String, (JObject) -> Int64 raise) -> Unit raise JniError
 
 pub fn release_adapter(JObject) -> Unit
@@ -508,6 +510,8 @@ pub fn runnable(() -> Unit) -> JObject raise JniError
 
 pub fn sensor_available(Int32) -> Bool
 
+pub fn set_crash_log_path(String) -> Unit
+
 pub fn set_state_hooks((JObject) -> Unit, (JObject) -> Unit) -> Unit
 
 pub fn shared_memory_create(String, Int32) -> Int32 raise JniError
@@ -524,6 +528,8 @@ pub async fn sleep_ms(Int32) -> Unit noraise
 
 #deprecated
 pub fn start_async(async () -> Unit) -> Unit
+
+pub fn take_last_crash_report(String) -> String?
 
 pub fn throw_new(Bytes, String) -> Unit
 

@@ -1,0 +1,1 @@
+../generated/AndroidNfc/NdefMessage.generated.mbt

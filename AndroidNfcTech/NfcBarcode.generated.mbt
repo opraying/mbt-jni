@@ -1,0 +1,1 @@
+../generated/AndroidNfcTech/NfcBarcode.generated.mbt

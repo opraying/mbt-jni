@@ -1,0 +1,1 @@
+../generated/AndroidSpeech/RecognitionPart_Builder.generated.mbt

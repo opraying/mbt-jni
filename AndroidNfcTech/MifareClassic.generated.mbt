@@ -1,0 +1,1 @@
+../generated/AndroidNfcTech/MifareClassic.generated.mbt

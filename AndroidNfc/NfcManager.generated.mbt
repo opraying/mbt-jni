@@ -1,0 +1,1 @@
+../generated/AndroidNfc/NfcManager.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidSpeech/RecognizerIntent.generated.mbt

@@ -1,0 +1,1 @@
+../generated/AndroidNfc/AvailableNfcAntenna.generated.mbt

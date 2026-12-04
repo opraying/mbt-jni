@@ -8461,6 +8461,8 @@ pub fn View::suggested_minimum_height(Self) -> Int32
 pub fn View::suggested_minimum_width(Self) -> Int32
 pub fn View::super_dispatch_key_event(Self, KeyEvent?) -> Bool raise @JniRuntime.JniError
 pub fn View::super_on_attached_to_window(Self) -> Unit raise @JniRuntime.JniError
+pub fn View::super_on_check_is_text_editor(Self) -> Bool raise @JniRuntime.JniError
+pub fn View::super_on_create_input_connection(Self, @JniRuntime.JObject?) -> @JniRuntime.JObject? raise @JniRuntime.JniError
 pub fn View::super_on_detached_from_window(Self) -> Unit raise @JniRuntime.JniError
 pub fn View::super_on_draw(Self, @AndroidGraphics.Canvas) -> Unit raise @JniRuntime.JniError
 pub fn View::super_on_focus_changed(Self, Bool, Int32, @AndroidGraphics.Rect?) -> Unit raise @JniRuntime.JniError
@@ -13851,6 +13853,8 @@ pub(open) trait ViewImpl {
   fn on_visibility_changed(Self, View, View, Int32) -> Unit raise = _
   fn on_key_down(Self, View, Int32, KeyEvent?) -> Bool raise = _
   fn on_key_up(Self, View, Int32, KeyEvent?) -> Bool raise = _
+  fn on_check_is_text_editor(Self, View) -> Bool raise = _
+  fn on_create_input_connection(Self, View, @JniRuntime.JObject?) -> @JniRuntime.JObject? raise = _
   fn on_touch_event(Self, View, MotionEvent?) -> Bool raise = _
   fn on_size_changed(Self, View, Int32, Int32, Int32, Int32) -> Unit raise = _
   fn on_draw(Self, View, @AndroidGraphics.Canvas) -> Unit raise = _

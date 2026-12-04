@@ -3,37 +3,2291 @@ package "opraying/jni/AndroidLocation"
 
 import {
   "moonbitlang/core/debug",
+  "opraying/jni/AndroidContent",
+  "opraying/jni/AndroidContentRes",
+  "opraying/jni/AndroidGraphics",
+  "opraying/jni/AndroidGraphicsDrawable",
+  "opraying/jni/AndroidLocationProvider",
+  "opraying/jni/AndroidNet",
+  "opraying/jni/AndroidOs",
+  "opraying/jni/AndroidUtil",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JavaUtil",
+  "opraying/jni/JavaUtilConcurrent",
+  "opraying/jni/JavaUtilFunction",
   "opraying/jni/JniRuntime",
 }
 
 // Values
+pub const Criteria_ACCURACY_COARSE : Int32 = 2
+
+pub const Criteria_ACCURACY_FINE : Int32 = 1
+
+pub const Criteria_ACCURACY_HIGH : Int32 = 3
+
+pub const Criteria_ACCURACY_LOW : Int32 = 1
+
+pub const Criteria_ACCURACY_MEDIUM : Int32 = 2
+
+pub const Criteria_NO_REQUIREMENT : Int32 = 0
+
+pub const Criteria_POWER_HIGH : Int32 = 3
+
+pub const Criteria_POWER_LOW : Int32 = 1
+
+pub const Criteria_POWER_MEDIUM : Int32 = 2
+
+pub const GnssCapabilities_CAPABILITY_SUPPORTED : Int32 = 1
+
+pub const GnssCapabilities_CAPABILITY_UNKNOWN : Int32 = 0
+
+pub const GnssCapabilities_CAPABILITY_UNSUPPORTED : Int32 = 2
+
+pub const GnssMeasurementRequest_PASSIVE_INTERVAL : Int32 = 2147483647
+
+pub const GnssMeasurement_ADR_STATE_CYCLE_SLIP : Int32 = 4
+
+pub const GnssMeasurement_ADR_STATE_HALF_CYCLE_REPORTED : Int32 = 16
+
+pub const GnssMeasurement_ADR_STATE_HALF_CYCLE_RESOLVED : Int32 = 8
+
+pub const GnssMeasurement_ADR_STATE_RESET : Int32 = 2
+
+pub const GnssMeasurement_ADR_STATE_UNKNOWN : Int32 = 0
+
+pub const GnssMeasurement_ADR_STATE_VALID : Int32 = 1
+
+pub const GnssMeasurement_MULTIPATH_INDICATOR_DETECTED : Int32 = 1
+
+pub const GnssMeasurement_MULTIPATH_INDICATOR_NOT_DETECTED : Int32 = 2
+
+pub const GnssMeasurement_MULTIPATH_INDICATOR_UNKNOWN : Int32 = 0
+
+pub const GnssMeasurement_STATE_2ND_CODE_LOCK : Int32 = 65536
+
+pub const GnssMeasurement_STATE_BDS_D2_BIT_SYNC : Int32 = 256
+
+pub const GnssMeasurement_STATE_BDS_D2_SUBFRAME_SYNC : Int32 = 512
+
+pub const GnssMeasurement_STATE_BIT_SYNC : Int32 = 2
+
+pub const GnssMeasurement_STATE_CODE_LOCK : Int32 = 1
+
+pub const GnssMeasurement_STATE_GAL_E1BC_CODE_LOCK : Int32 = 1024
+
+pub const GnssMeasurement_STATE_GAL_E1B_PAGE_SYNC : Int32 = 4096
+
+pub const GnssMeasurement_STATE_GAL_E1C_2ND_CODE_LOCK : Int32 = 2048
+
+pub const GnssMeasurement_STATE_GLO_STRING_SYNC : Int32 = 64
+
+pub const GnssMeasurement_STATE_GLO_TOD_DECODED : Int32 = 128
+
+pub const GnssMeasurement_STATE_GLO_TOD_KNOWN : Int32 = 32768
+
+pub const GnssMeasurement_STATE_MSEC_AMBIGUOUS : Int32 = 16
+
+pub const GnssMeasurement_STATE_SBAS_SYNC : Int32 = 8192
+
+pub const GnssMeasurement_STATE_SUBFRAME_SYNC : Int32 = 4
+
+pub const GnssMeasurement_STATE_SYMBOL_SYNC : Int32 = 32
+
+pub const GnssMeasurement_STATE_TOW_DECODED : Int32 = 8
+
+pub const GnssMeasurement_STATE_TOW_KNOWN : Int32 = 16384
+
+pub const GnssMeasurement_STATE_UNKNOWN : Int32 = 0
+
+pub const GnssMeasurementsEvent_Callback_STATUS_LOCATION_DISABLED : Int32 = 2
+
+pub const GnssMeasurementsEvent_Callback_STATUS_NOT_ALLOWED : Int32 = 3
+
+pub const GnssMeasurementsEvent_Callback_STATUS_NOT_SUPPORTED : Int32 = 0
+
+pub const GnssMeasurementsEvent_Callback_STATUS_READY : Int32 = 1
+
+pub const GnssNavigationMessage_Callback_STATUS_LOCATION_DISABLED : Int32 = 2
+
+pub const GnssNavigationMessage_Callback_STATUS_NOT_SUPPORTED : Int32 = 0
+
+pub const GnssNavigationMessage_Callback_STATUS_READY : Int32 = 1
+
+pub const GnssNavigationMessage_STATUS_PARITY_PASSED : Int32 = 1
+
+pub const GnssNavigationMessage_STATUS_PARITY_REBUILT : Int32 = 2
+
+pub const GnssNavigationMessage_STATUS_UNKNOWN : Int32 = 0
+
+pub const GnssNavigationMessage_TYPE_BDS_CNAV1 : Int32 = 1283
+
+pub const GnssNavigationMessage_TYPE_BDS_CNAV2 : Int32 = 1284
+
+pub const GnssNavigationMessage_TYPE_BDS_D1 : Int32 = 1281
+
+pub const GnssNavigationMessage_TYPE_BDS_D2 : Int32 = 1282
+
+pub const GnssNavigationMessage_TYPE_GAL_F : Int32 = 1538
+
+pub const GnssNavigationMessage_TYPE_GAL_I : Int32 = 1537
+
+pub const GnssNavigationMessage_TYPE_GLO_L1CA : Int32 = 769
+
+pub const GnssNavigationMessage_TYPE_GPS_CNAV2 : Int32 = 260
+
+pub const GnssNavigationMessage_TYPE_GPS_L1CA : Int32 = 257
+
+pub const GnssNavigationMessage_TYPE_GPS_L2CNAV : Int32 = 258
+
+pub const GnssNavigationMessage_TYPE_GPS_L5CNAV : Int32 = 259
+
+pub const GnssNavigationMessage_TYPE_IRN_L1 : Int32 = 1795
+
+pub const GnssNavigationMessage_TYPE_IRN_L5 : Int32 = 1794
+
+pub const GnssNavigationMessage_TYPE_IRN_L5CA : Int32 = 1793
+
+pub const GnssNavigationMessage_TYPE_QZS_L1CA : Int32 = 1025
+
+pub const GnssNavigationMessage_TYPE_SBS : Int32 = 513
+
+pub const GnssNavigationMessage_TYPE_UNKNOWN : Int32 = 0
+
+pub const GnssStatus_CONSTELLATION_BEIDOU : Int32 = 5
+
+pub const GnssStatus_CONSTELLATION_GALILEO : Int32 = 6
+
+pub const GnssStatus_CONSTELLATION_GLONASS : Int32 = 3
+
+pub const GnssStatus_CONSTELLATION_GPS : Int32 = 1
+
+pub const GnssStatus_CONSTELLATION_IRNSS : Int32 = 7
+
+pub const GnssStatus_CONSTELLATION_QZSS : Int32 = 4
+
+pub const GnssStatus_CONSTELLATION_SBAS : Int32 = 2
+
+pub const GnssStatus_CONSTELLATION_UNKNOWN : Int32 = 0
+
+pub const GpsStatus_GPS_EVENT_FIRST_FIX : Int32 = 3
+
+pub const GpsStatus_GPS_EVENT_SATELLITE_STATUS : Int32 = 4
+
+pub const GpsStatus_GPS_EVENT_STARTED : Int32 = 1
+
+pub const GpsStatus_GPS_EVENT_STOPPED : Int32 = 2
+
+pub const LocationManager_ACTION_GNSS_CAPABILITIES_CHANGED : String = "android.location.action.GNSS_CAPABILITIES_CHANGED"
+
+pub const LocationManager_EXTRA_GNSS_CAPABILITIES : String = "android.location.extra.GNSS_CAPABILITIES"
+
+pub const LocationManager_EXTRA_LOCATION_ENABLED : String = "android.location.extra.LOCATION_ENABLED"
+
+pub const LocationManager_EXTRA_PROVIDER_ENABLED : String = "android.location.extra.PROVIDER_ENABLED"
+
+pub const LocationManager_EXTRA_PROVIDER_NAME : String = "android.location.extra.PROVIDER_NAME"
+
+pub const LocationManager_FUSED_PROVIDER : String = "fused"
+
+pub const LocationManager_GPS_PROVIDER : String = "gps"
+
+pub const LocationManager_KEY_FLUSH_COMPLETE : String = "flushComplete"
+
+pub const LocationManager_KEY_LOCATIONS : String = "locations"
+
+pub const LocationManager_KEY_LOCATION_CHANGED : String = "location"
+
+pub const LocationManager_KEY_PROVIDER_ENABLED : String = "providerEnabled"
+
+pub const LocationManager_KEY_PROXIMITY_ENTERING : String = "entering"
+
+pub const LocationManager_KEY_STATUS_CHANGED : String = "status"
+
+pub const LocationManager_MODE_CHANGED_ACTION : String = "android.location.MODE_CHANGED"
+
+pub const LocationManager_NETWORK_PROVIDER : String = "network"
+
+pub const LocationManager_PASSIVE_PROVIDER : String = "passive"
+
+pub const LocationManager_PROVIDERS_CHANGED_ACTION : String = "android.location.PROVIDERS_CHANGED"
+
+pub const LocationProvider_AVAILABLE : Int32 = 2
+
+pub const LocationProvider_OUT_OF_SERVICE : Int32 = 0
+
+pub const LocationProvider_TEMPORARILY_UNAVAILABLE : Int32 = 1
+
+pub const LocationRequest_PASSIVE_INTERVAL : Int64 = 9223372036854775807
+
+pub const LocationRequest_QUALITY_BALANCED_POWER_ACCURACY : Int32 = 102
+
+pub const LocationRequest_QUALITY_HIGH_ACCURACY : Int32 = 100
+
+pub const LocationRequest_QUALITY_LOW_POWER : Int32 = 104
+
+pub const Location_FORMAT_DEGREES : Int32 = 0
+
+pub const Location_FORMAT_MINUTES : Int32 = 1
+
+pub const Location_FORMAT_SECONDS : Int32 = 2
+
+pub const SettingInjectorService_ACTION_INJECTED_SETTING_CHANGED : String = "android.location.InjectedSettingChanged"
+
+pub const SettingInjectorService_ACTION_SERVICE_INTENT : String = "android.location.SettingInjectorService"
+
+pub const SettingInjectorService_ATTRIBUTES_NAME : String = "injected-location-setting"
+
+pub const SettingInjectorService_META_DATA_NAME : String = "android.location.SettingInjectorService"
 
 // Errors
 
 // Types and methods
+pub struct Address(@JniRuntime.JObject)
+pub fn Address::admin_area(Self) -> String?
+pub fn Address::as_address(Self) -> Self
+pub fn Address::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Address::as_object(Self) -> @JavaLang.Object
+pub fn Address::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] Address::cast(T) -> Self?
+pub fn Address::clear_latitude(Self) -> Unit
+pub fn Address::clear_longitude(Self) -> Unit
+pub fn Address::country_code(Self) -> String?
+pub fn Address::country_name(Self) -> String?
+pub fn Address::describe_contents(Self) -> Int32
+pub fn Address::equal(Self, Self) -> Bool
+pub fn Address::extras(Self) -> @AndroidOs.Bundle?
+pub fn Address::feature_name(Self) -> String?
+pub fn Address::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Address::get_address_line(Self, Int32) -> String?
+pub fn Address::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn Address::has_latitude(Self) -> Bool
+pub fn Address::has_longitude(Self) -> Bool
+pub fn Address::hash(Self) -> Int32
+pub fn Address::hash_combine(Self, Hasher) -> Unit
+pub fn Address::latitude(Self) -> Double
+pub fn Address::locale(Self) -> @JavaUtil.Locale?
+pub fn Address::locality(Self) -> String?
+pub fn Address::longitude(Self) -> Double
+pub fn Address::max_address_line_index(Self) -> Int32
+pub fn[T : @JavaUtil.IsLocale] Address::new(T) -> Self
+pub fn Address::not_equal(Self, Self) -> Bool
+pub fn Address::output(Self, &Logger) -> Unit
+pub fn Address::phone(Self) -> String?
+pub fn Address::postal_code(Self) -> String?
+pub fn Address::premises(Self) -> String?
+pub fn Address::set_address_line(Self, Int32, String) -> Unit
+pub fn Address::set_admin_area(Self, String) -> Unit
+pub fn Address::set_country_code(Self, String) -> Unit
+pub fn Address::set_country_name(Self, String) -> Unit
+pub fn[T : @AndroidOs.IsBundle] Address::set_extras(Self, T) -> Unit
+pub fn Address::set_feature_name(Self, String) -> Unit
+pub fn Address::set_latitude(Self, Double) -> Unit
+pub fn Address::set_locality(Self, String) -> Unit
+pub fn Address::set_longitude(Self, Double) -> Unit
+pub fn Address::set_phone(Self, String) -> Unit
+pub fn Address::set_postal_code(Self, String) -> Unit
+pub fn Address::set_premises(Self, String) -> Unit
+pub fn Address::set_sub_admin_area(Self, String) -> Unit
+pub fn Address::set_sub_locality(Self, String) -> Unit
+pub fn Address::set_sub_thoroughfare(Self, String) -> Unit
+pub fn Address::set_thoroughfare(Self, String) -> Unit
+pub fn Address::set_url(Self, String) -> Unit
+pub fn Address::static_class_name() -> Bytes?
+pub fn Address::sub_admin_area(Self) -> String?
+pub fn Address::sub_locality(Self) -> String?
+pub fn Address::sub_thoroughfare(Self) -> String?
+pub fn Address::tap(Self, (Self) -> Unit) -> Self
+pub fn Address::thoroughfare(Self) -> String?
+pub fn Address::to_repr(Self) -> @debug.Repr
+pub fn Address::to_string(Self) -> String
+pub fn Address::to_string_(Self) -> String?
+pub fn Address::url(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] Address::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for Address
+pub impl Hash for Address
+pub impl Show for Address
+pub impl @debug.Debug for Address
+pub impl IsAddress for Address
+pub impl @AndroidOs.IsParcelable for Address
+pub impl @JavaLang.IsObject for Address
+pub impl @JniRuntime.JavaObject for Address
+
+pub struct Criteria(@JniRuntime.JObject)
+pub fn Criteria::accuracy(Self) -> Int32
+pub fn Criteria::as_criteria(Self) -> Self
+pub fn Criteria::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Criteria::as_object(Self) -> @JavaLang.Object
+pub fn Criteria::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn Criteria::bearing_accuracy(Self) -> Int32
+pub fn[T : @JniRuntime.JavaObject] Criteria::cast(T) -> Self?
+pub fn Criteria::describe_contents(Self) -> Int32
+pub fn Criteria::equal(Self, Self) -> Bool
+pub fn Criteria::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Criteria::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn Criteria::hash(Self) -> Int32
+pub fn Criteria::hash_combine(Self, Hasher) -> Unit
+pub fn Criteria::horizontal_accuracy(Self) -> Int32
+pub fn Criteria::is_altitude_required(Self) -> Bool
+pub fn Criteria::is_bearing_required(Self) -> Bool
+pub fn Criteria::is_cost_allowed(Self) -> Bool
+pub fn Criteria::is_speed_required(Self) -> Bool
+pub fn Criteria::new() -> Self
+pub fn[T : IsCriteria] Criteria::new_criteria(T) -> Self
+pub fn Criteria::not_equal(Self, Self) -> Bool
+pub fn Criteria::output(Self, &Logger) -> Unit
+pub fn Criteria::power_requirement(Self) -> Int32
+pub fn Criteria::set_accuracy(Self, Int32) -> Unit
+pub fn Criteria::set_altitude_required(Self, Bool) -> Unit
+pub fn Criteria::set_bearing_accuracy(Self, Int32) -> Unit
+pub fn Criteria::set_bearing_required(Self, Bool) -> Unit
+pub fn Criteria::set_cost_allowed(Self, Bool) -> Unit
+pub fn Criteria::set_horizontal_accuracy(Self, Int32) -> Unit
+pub fn Criteria::set_power_requirement(Self, Int32) -> Unit
+pub fn Criteria::set_speed_accuracy(Self, Int32) -> Unit
+pub fn Criteria::set_speed_required(Self, Bool) -> Unit
+pub fn Criteria::set_vertical_accuracy(Self, Int32) -> Unit
+pub fn Criteria::speed_accuracy(Self) -> Int32
+pub fn Criteria::static_class_name() -> Bytes?
+pub fn Criteria::tap(Self, (Self) -> Unit) -> Self
+pub fn Criteria::to_repr(Self) -> @debug.Repr
+pub fn Criteria::to_string(Self) -> String
+pub fn Criteria::to_string_(Self) -> String?
+pub fn Criteria::vertical_accuracy(Self) -> Int32
+pub fn[T : @AndroidOs.IsParcel] Criteria::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for Criteria
+pub impl Hash for Criteria
+pub impl Show for Criteria
+pub impl @debug.Debug for Criteria
+pub impl IsCriteria for Criteria
+pub impl @AndroidOs.IsParcelable for Criteria
+pub impl @JavaLang.IsObject for Criteria
+pub impl @JniRuntime.JavaObject for Criteria
+
+pub struct Geocoder(@JniRuntime.JObject)
+pub fn Geocoder::as_geocoder(Self) -> Self
+pub fn Geocoder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Geocoder::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Geocoder::cast(T) -> Self?
+pub fn Geocoder::equal(Self, Self) -> Bool
+pub fn Geocoder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Geocoder::get_from_location(Self, Double, Double, Int32) -> @JavaUtil.List[Address]? raise @JniRuntime.JniError
+pub fn[T : IsGeocoder_GeocodeListener] Geocoder::get_from_location_geocode_listener(Self, Double, Double, Int32, T) -> Unit raise @JniRuntime.JniError
+pub fn Geocoder::get_from_location_geocode_listener_available() -> Bool
+pub fn Geocoder::get_from_location_name(Self, String, Int32) -> @JavaUtil.List[Address]? raise @JniRuntime.JniError
+pub fn Geocoder::get_from_location_name_double_double_double_double(Self, String, Int32, Double, Double, Double, Double) -> @JavaUtil.List[Address]? raise @JniRuntime.JniError
+pub fn[T : IsGeocoder_GeocodeListener] Geocoder::get_from_location_name_double_double_double_double_geocode_listener(Self, String, Int32, Double, Double, Double, Double, T) -> Unit raise @JniRuntime.JniError
+pub fn Geocoder::get_from_location_name_double_double_double_double_geocode_listener_available() -> Bool
+pub fn[T : IsGeocoder_GeocodeListener] Geocoder::get_from_location_name_geocode_listener(Self, String, Int32, T) -> Unit raise @JniRuntime.JniError
+pub fn Geocoder::get_from_location_name_geocode_listener_available() -> Bool
+pub fn Geocoder::hash(Self) -> Int32
+pub fn Geocoder::hash_combine(Self, Hasher) -> Unit
+pub fn Geocoder::is_present() -> Bool
+pub fn[T : @AndroidContent.IsContext] Geocoder::new(T) -> Self
+pub fn[T0 : @AndroidContent.IsContext, T1 : @JavaUtil.IsLocale] Geocoder::new_locale(T0, T1) -> Self
+pub fn Geocoder::not_equal(Self, Self) -> Bool
+pub fn Geocoder::output(Self, &Logger) -> Unit
+pub fn Geocoder::static_class_name() -> Bytes?
+pub fn Geocoder::tap(Self, (Self) -> Unit) -> Self
+pub fn Geocoder::to_repr(Self) -> @debug.Repr
+pub fn Geocoder::to_string(Self) -> String
+pub impl Eq for Geocoder
+pub impl Hash for Geocoder
+pub impl Show for Geocoder
+pub impl @debug.Debug for Geocoder
+pub impl IsGeocoder for Geocoder
+pub impl @JavaLang.IsObject for Geocoder
+pub impl @JniRuntime.JavaObject for Geocoder
+
+pub struct Geocoder_GeocodeListener(@JniRuntime.JObject)
+pub fn Geocoder_GeocodeListener::as_geocoder_geocode_listener(Self) -> Self
+pub fn Geocoder_GeocodeListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Geocoder_GeocodeListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] Geocoder_GeocodeListener::cast(T) -> Self?
+pub fn Geocoder_GeocodeListener::equal(Self, Self) -> Bool
+pub fn Geocoder_GeocodeListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Geocoder_GeocodeListener::hash(Self) -> Int32
+pub fn Geocoder_GeocodeListener::hash_combine(Self, Hasher) -> Unit
+pub fn Geocoder_GeocodeListener::implement((@JavaUtil.List[@JniRuntime.JObject]) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn Geocoder_GeocodeListener::not_equal(Self, Self) -> Bool
+pub fn Geocoder_GeocodeListener::on_error(Self, String?) -> Unit raise @JniRuntime.JniError
+pub fn Geocoder_GeocodeListener::on_error_available() -> Bool
+pub fn[T : @JavaUtil.IsList] Geocoder_GeocodeListener::on_geocode(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn Geocoder_GeocodeListener::on_geocode_available() -> Bool
+pub fn Geocoder_GeocodeListener::output(Self, &Logger) -> Unit
+pub fn Geocoder_GeocodeListener::static_class_name() -> Bytes?
+pub fn Geocoder_GeocodeListener::tap(Self, (Self) -> Unit) -> Self
+pub fn Geocoder_GeocodeListener::to_repr(Self) -> @debug.Repr
+pub fn Geocoder_GeocodeListener::to_string(Self) -> String
+pub impl Eq for Geocoder_GeocodeListener
+pub impl Hash for Geocoder_GeocodeListener
+pub impl Show for Geocoder_GeocodeListener
+pub impl @debug.Debug for Geocoder_GeocodeListener
+pub impl IsGeocoder_GeocodeListener for Geocoder_GeocodeListener
+pub impl @JavaLang.IsObject for Geocoder_GeocodeListener
+pub impl @JniRuntime.JavaObject for Geocoder_GeocodeListener
+
+pub struct GnssAntennaInfo(@JniRuntime.JObject)
+pub fn GnssAntennaInfo::as_gnss_antenna_info(Self) -> Self
+pub fn GnssAntennaInfo::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssAntennaInfo::as_object(Self) -> @JavaLang.Object
+pub fn GnssAntennaInfo::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn GnssAntennaInfo::carrier_frequency_m_hz(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssAntennaInfo::carrier_frequency_m_hz_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] GnssAntennaInfo::cast(T) -> Self?
+pub fn GnssAntennaInfo::creator_available() -> Bool
+pub fn GnssAntennaInfo::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssAntennaInfo::describe_contents_available() -> Bool
+pub fn GnssAntennaInfo::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] GnssAntennaInfo::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn GnssAntennaInfo::equals_available() -> Bool
+pub fn GnssAntennaInfo::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssAntennaInfo::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn GnssAntennaInfo::hash(Self) -> Int32
+pub fn GnssAntennaInfo::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssAntennaInfo::hash_code_available() -> Bool
+pub fn GnssAntennaInfo::hash_combine(Self, Hasher) -> Unit
+pub fn GnssAntennaInfo::not_equal(Self, Self) -> Bool
+pub fn GnssAntennaInfo::output(Self, &Logger) -> Unit
+pub fn GnssAntennaInfo::phase_center_offset(Self) -> GnssAntennaInfo_PhaseCenterOffset raise @JniRuntime.JniError
+pub fn GnssAntennaInfo::phase_center_offset_available() -> Bool
+pub fn GnssAntennaInfo::phase_center_variation_corrections(Self) -> GnssAntennaInfo_SphericalCorrections? raise @JniRuntime.JniError
+pub fn GnssAntennaInfo::phase_center_variation_corrections_available() -> Bool
+pub fn GnssAntennaInfo::signal_gain_corrections(Self) -> GnssAntennaInfo_SphericalCorrections? raise @JniRuntime.JniError
+pub fn GnssAntennaInfo::signal_gain_corrections_available() -> Bool
+pub fn GnssAntennaInfo::static_class_name() -> Bytes?
+pub fn GnssAntennaInfo::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssAntennaInfo::to_repr(Self) -> @debug.Repr
+pub fn GnssAntennaInfo::to_string(Self) -> String
+pub fn GnssAntennaInfo::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn GnssAntennaInfo::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] GnssAntennaInfo::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn GnssAntennaInfo::write_to_parcel_available() -> Bool
+pub impl Eq for GnssAntennaInfo
+pub impl Hash for GnssAntennaInfo
+pub impl Show for GnssAntennaInfo
+pub impl @debug.Debug for GnssAntennaInfo
+pub impl IsGnssAntennaInfo for GnssAntennaInfo
+pub impl @AndroidOs.IsParcelable for GnssAntennaInfo
+pub impl @JavaLang.IsObject for GnssAntennaInfo
+pub impl @JniRuntime.JavaObject for GnssAntennaInfo
+
+pub struct GnssAntennaInfo_Builder(@JniRuntime.JObject)
+pub fn GnssAntennaInfo_Builder::as_gnss_antenna_info_builder(Self) -> Self
+pub fn GnssAntennaInfo_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssAntennaInfo_Builder::as_object(Self) -> @JavaLang.Object
+pub fn GnssAntennaInfo_Builder::build(Self) -> GnssAntennaInfo raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] GnssAntennaInfo_Builder::cast(T) -> Self?
+pub fn GnssAntennaInfo_Builder::equal(Self, Self) -> Bool
+pub fn GnssAntennaInfo_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssAntennaInfo_Builder::hash(Self) -> Int32
+pub fn GnssAntennaInfo_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn GnssAntennaInfo_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_Builder::new_available() -> Bool
+pub fn[T : IsGnssAntennaInfo_PhaseCenterOffset] GnssAntennaInfo_Builder::new_double_phase_center_offset(Double, T) -> Self raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_Builder::new_double_phase_center_offset_available() -> Bool
+pub fn[T : IsGnssAntennaInfo] GnssAntennaInfo_Builder::new_gnss_antenna_info(T) -> Self raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_Builder::new_gnss_antenna_info_available() -> Bool
+pub fn GnssAntennaInfo_Builder::not_equal(Self, Self) -> Bool
+pub fn GnssAntennaInfo_Builder::output(Self, &Logger) -> Unit
+pub fn GnssAntennaInfo_Builder::set_carrier_frequency_m_hz(Self, Double) -> Self raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_Builder::set_carrier_frequency_m_hz_available() -> Bool
+pub fn[T : IsGnssAntennaInfo_PhaseCenterOffset] GnssAntennaInfo_Builder::set_phase_center_offset(Self, T) -> Self raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_Builder::set_phase_center_offset_available() -> Bool
+pub fn[T : IsGnssAntennaInfo_SphericalCorrections] GnssAntennaInfo_Builder::set_phase_center_variation_corrections(Self, T?) -> Self raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_Builder::set_phase_center_variation_corrections_available() -> Bool
+pub fn[T : IsGnssAntennaInfo_SphericalCorrections] GnssAntennaInfo_Builder::set_signal_gain_corrections(Self, T?) -> Self raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_Builder::set_signal_gain_corrections_available() -> Bool
+pub fn GnssAntennaInfo_Builder::static_class_name() -> Bytes?
+pub fn GnssAntennaInfo_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssAntennaInfo_Builder::to_repr(Self) -> @debug.Repr
+pub fn GnssAntennaInfo_Builder::to_string(Self) -> String
+pub impl Eq for GnssAntennaInfo_Builder
+pub impl Hash for GnssAntennaInfo_Builder
+pub impl Show for GnssAntennaInfo_Builder
+pub impl @debug.Debug for GnssAntennaInfo_Builder
+pub impl IsGnssAntennaInfo_Builder for GnssAntennaInfo_Builder
+pub impl @JavaLang.IsObject for GnssAntennaInfo_Builder
+pub impl @JniRuntime.JavaObject for GnssAntennaInfo_Builder
+
+pub struct GnssAntennaInfo_Listener(@JniRuntime.JObject)
+pub fn GnssAntennaInfo_Listener::as_gnss_antenna_info_listener(Self) -> Self
+pub fn GnssAntennaInfo_Listener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssAntennaInfo_Listener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] GnssAntennaInfo_Listener::cast(T) -> Self?
+pub fn GnssAntennaInfo_Listener::equal(Self, Self) -> Bool
+pub fn GnssAntennaInfo_Listener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssAntennaInfo_Listener::hash(Self) -> Int32
+pub fn GnssAntennaInfo_Listener::hash_combine(Self, Hasher) -> Unit
+pub fn GnssAntennaInfo_Listener::implement((@JavaUtil.List[@JniRuntime.JObject]) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_Listener::not_equal(Self, Self) -> Bool
+pub fn[T : @JavaUtil.IsList] GnssAntennaInfo_Listener::on_gnss_antenna_info_received(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_Listener::on_gnss_antenna_info_received_available() -> Bool
+pub fn GnssAntennaInfo_Listener::output(Self, &Logger) -> Unit
+pub fn GnssAntennaInfo_Listener::static_class_name() -> Bytes?
+pub fn GnssAntennaInfo_Listener::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssAntennaInfo_Listener::to_repr(Self) -> @debug.Repr
+pub fn GnssAntennaInfo_Listener::to_string(Self) -> String
+pub impl Eq for GnssAntennaInfo_Listener
+pub impl Hash for GnssAntennaInfo_Listener
+pub impl Show for GnssAntennaInfo_Listener
+pub impl @debug.Debug for GnssAntennaInfo_Listener
+pub impl IsGnssAntennaInfo_Listener for GnssAntennaInfo_Listener
+pub impl @JavaLang.IsObject for GnssAntennaInfo_Listener
+pub impl @JniRuntime.JavaObject for GnssAntennaInfo_Listener
+
+pub struct GnssAntennaInfo_PhaseCenterOffset(@JniRuntime.JObject)
+pub fn GnssAntennaInfo_PhaseCenterOffset::as_gnss_antenna_info_phase_center_offset(Self) -> Self
+pub fn GnssAntennaInfo_PhaseCenterOffset::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssAntennaInfo_PhaseCenterOffset::as_object(Self) -> @JavaLang.Object
+pub fn GnssAntennaInfo_PhaseCenterOffset::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] GnssAntennaInfo_PhaseCenterOffset::cast(T) -> Self?
+pub fn GnssAntennaInfo_PhaseCenterOffset::creator_available() -> Bool
+pub fn GnssAntennaInfo_PhaseCenterOffset::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_PhaseCenterOffset::describe_contents_available() -> Bool
+pub fn GnssAntennaInfo_PhaseCenterOffset::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] GnssAntennaInfo_PhaseCenterOffset::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_PhaseCenterOffset::equals_available() -> Bool
+pub fn GnssAntennaInfo_PhaseCenterOffset::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssAntennaInfo_PhaseCenterOffset::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_PhaseCenterOffset::hash(Self) -> Int32
+pub fn GnssAntennaInfo_PhaseCenterOffset::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_PhaseCenterOffset::hash_code_available() -> Bool
+pub fn GnssAntennaInfo_PhaseCenterOffset::hash_combine(Self, Hasher) -> Unit
+pub fn GnssAntennaInfo_PhaseCenterOffset::new(Double, Double, Double, Double, Double, Double) -> Self raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_PhaseCenterOffset::new_available() -> Bool
+pub fn GnssAntennaInfo_PhaseCenterOffset::not_equal(Self, Self) -> Bool
+pub fn GnssAntennaInfo_PhaseCenterOffset::output(Self, &Logger) -> Unit
+pub fn GnssAntennaInfo_PhaseCenterOffset::static_class_name() -> Bytes?
+pub fn GnssAntennaInfo_PhaseCenterOffset::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssAntennaInfo_PhaseCenterOffset::to_repr(Self) -> @debug.Repr
+pub fn GnssAntennaInfo_PhaseCenterOffset::to_string(Self) -> String
+pub fn GnssAntennaInfo_PhaseCenterOffset::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_PhaseCenterOffset::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] GnssAntennaInfo_PhaseCenterOffset::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_PhaseCenterOffset::write_to_parcel_available() -> Bool
+pub fn GnssAntennaInfo_PhaseCenterOffset::x_offset_mm(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_PhaseCenterOffset::x_offset_mm_available() -> Bool
+pub fn GnssAntennaInfo_PhaseCenterOffset::x_offset_uncertainty_mm(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_PhaseCenterOffset::x_offset_uncertainty_mm_available() -> Bool
+pub fn GnssAntennaInfo_PhaseCenterOffset::y_offset_mm(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_PhaseCenterOffset::y_offset_mm_available() -> Bool
+pub fn GnssAntennaInfo_PhaseCenterOffset::y_offset_uncertainty_mm(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_PhaseCenterOffset::y_offset_uncertainty_mm_available() -> Bool
+pub fn GnssAntennaInfo_PhaseCenterOffset::z_offset_mm(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_PhaseCenterOffset::z_offset_mm_available() -> Bool
+pub fn GnssAntennaInfo_PhaseCenterOffset::z_offset_uncertainty_mm(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_PhaseCenterOffset::z_offset_uncertainty_mm_available() -> Bool
+pub impl Eq for GnssAntennaInfo_PhaseCenterOffset
+pub impl Hash for GnssAntennaInfo_PhaseCenterOffset
+pub impl Show for GnssAntennaInfo_PhaseCenterOffset
+pub impl @debug.Debug for GnssAntennaInfo_PhaseCenterOffset
+pub impl IsGnssAntennaInfo_PhaseCenterOffset for GnssAntennaInfo_PhaseCenterOffset
+pub impl @AndroidOs.IsParcelable for GnssAntennaInfo_PhaseCenterOffset
+pub impl @JavaLang.IsObject for GnssAntennaInfo_PhaseCenterOffset
+pub impl @JniRuntime.JavaObject for GnssAntennaInfo_PhaseCenterOffset
+
+pub struct GnssAntennaInfo_SphericalCorrections(@JniRuntime.JObject)
+pub fn GnssAntennaInfo_SphericalCorrections::as_gnss_antenna_info_spherical_corrections(Self) -> Self
+pub fn GnssAntennaInfo_SphericalCorrections::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssAntennaInfo_SphericalCorrections::as_object(Self) -> @JavaLang.Object
+pub fn GnssAntennaInfo_SphericalCorrections::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] GnssAntennaInfo_SphericalCorrections::cast(T) -> Self?
+pub fn GnssAntennaInfo_SphericalCorrections::correction_uncertainties_array(Self) -> @JniRuntime.JObjectArray[@JniRuntime.JDoubleArray] raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_SphericalCorrections::correction_uncertainties_array_available() -> Bool
+pub fn GnssAntennaInfo_SphericalCorrections::corrections_array(Self) -> @JniRuntime.JObjectArray[@JniRuntime.JDoubleArray] raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_SphericalCorrections::corrections_array_available() -> Bool
+pub fn GnssAntennaInfo_SphericalCorrections::creator_available() -> Bool
+pub fn GnssAntennaInfo_SphericalCorrections::delta_phi(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_SphericalCorrections::delta_phi_available() -> Bool
+pub fn GnssAntennaInfo_SphericalCorrections::delta_theta(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_SphericalCorrections::delta_theta_available() -> Bool
+pub fn GnssAntennaInfo_SphericalCorrections::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_SphericalCorrections::describe_contents_available() -> Bool
+pub fn GnssAntennaInfo_SphericalCorrections::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] GnssAntennaInfo_SphericalCorrections::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_SphericalCorrections::equals_available() -> Bool
+pub fn GnssAntennaInfo_SphericalCorrections::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssAntennaInfo_SphericalCorrections::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_SphericalCorrections::hash(Self) -> Int32
+pub fn GnssAntennaInfo_SphericalCorrections::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_SphericalCorrections::hash_code_available() -> Bool
+pub fn GnssAntennaInfo_SphericalCorrections::hash_combine(Self, Hasher) -> Unit
+pub fn GnssAntennaInfo_SphericalCorrections::new(@JniRuntime.JObjectArray[@JniRuntime.JDoubleArray], @JniRuntime.JObjectArray[@JniRuntime.JDoubleArray]) -> Self raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_SphericalCorrections::new_available() -> Bool
+pub fn GnssAntennaInfo_SphericalCorrections::not_equal(Self, Self) -> Bool
+pub fn GnssAntennaInfo_SphericalCorrections::output(Self, &Logger) -> Unit
+pub fn GnssAntennaInfo_SphericalCorrections::static_class_name() -> Bytes?
+pub fn GnssAntennaInfo_SphericalCorrections::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssAntennaInfo_SphericalCorrections::to_repr(Self) -> @debug.Repr
+pub fn GnssAntennaInfo_SphericalCorrections::to_string(Self) -> String
+pub fn GnssAntennaInfo_SphericalCorrections::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_SphericalCorrections::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] GnssAntennaInfo_SphericalCorrections::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn GnssAntennaInfo_SphericalCorrections::write_to_parcel_available() -> Bool
+pub impl Eq for GnssAntennaInfo_SphericalCorrections
+pub impl Hash for GnssAntennaInfo_SphericalCorrections
+pub impl Show for GnssAntennaInfo_SphericalCorrections
+pub impl @debug.Debug for GnssAntennaInfo_SphericalCorrections
+pub impl IsGnssAntennaInfo_SphericalCorrections for GnssAntennaInfo_SphericalCorrections
+pub impl @AndroidOs.IsParcelable for GnssAntennaInfo_SphericalCorrections
+pub impl @JavaLang.IsObject for GnssAntennaInfo_SphericalCorrections
+pub impl @JniRuntime.JavaObject for GnssAntennaInfo_SphericalCorrections
+
+pub struct GnssAutomaticGainControl(@JniRuntime.JObject)
+pub fn GnssAutomaticGainControl::as_gnss_automatic_gain_control(Self) -> Self
+pub fn GnssAutomaticGainControl::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssAutomaticGainControl::as_object(Self) -> @JavaLang.Object
+pub fn GnssAutomaticGainControl::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn GnssAutomaticGainControl::carrier_frequency_hz(Self) -> Int64 raise @JniRuntime.JniError
+pub fn GnssAutomaticGainControl::carrier_frequency_hz_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] GnssAutomaticGainControl::cast(T) -> Self?
+pub fn GnssAutomaticGainControl::constellation_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssAutomaticGainControl::constellation_type_available() -> Bool
+pub fn GnssAutomaticGainControl::creator_available() -> Bool
+pub fn GnssAutomaticGainControl::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssAutomaticGainControl::describe_contents_available() -> Bool
+pub fn GnssAutomaticGainControl::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] GnssAutomaticGainControl::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn GnssAutomaticGainControl::equals_available() -> Bool
+pub fn GnssAutomaticGainControl::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssAutomaticGainControl::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn GnssAutomaticGainControl::hash(Self) -> Int32
+pub fn GnssAutomaticGainControl::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssAutomaticGainControl::hash_code_available() -> Bool
+pub fn GnssAutomaticGainControl::hash_combine(Self, Hasher) -> Unit
+pub fn GnssAutomaticGainControl::level_db(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssAutomaticGainControl::level_db_available() -> Bool
+pub fn GnssAutomaticGainControl::not_equal(Self, Self) -> Bool
+pub fn GnssAutomaticGainControl::output(Self, &Logger) -> Unit
+pub fn GnssAutomaticGainControl::static_class_name() -> Bytes?
+pub fn GnssAutomaticGainControl::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssAutomaticGainControl::to_repr(Self) -> @debug.Repr
+pub fn GnssAutomaticGainControl::to_string(Self) -> String
+pub fn GnssAutomaticGainControl::to_string_(Self) -> String raise @JniRuntime.JniError
+pub fn GnssAutomaticGainControl::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] GnssAutomaticGainControl::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn GnssAutomaticGainControl::write_to_parcel_available() -> Bool
+pub impl Eq for GnssAutomaticGainControl
+pub impl Hash for GnssAutomaticGainControl
+pub impl Show for GnssAutomaticGainControl
+pub impl @debug.Debug for GnssAutomaticGainControl
+pub impl IsGnssAutomaticGainControl for GnssAutomaticGainControl
+pub impl @AndroidOs.IsParcelable for GnssAutomaticGainControl
+pub impl @JavaLang.IsObject for GnssAutomaticGainControl
+pub impl @JniRuntime.JavaObject for GnssAutomaticGainControl
+
+pub struct GnssAutomaticGainControl_Builder(@JniRuntime.JObject)
+pub fn GnssAutomaticGainControl_Builder::as_gnss_automatic_gain_control_builder(Self) -> Self
+pub fn GnssAutomaticGainControl_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssAutomaticGainControl_Builder::as_object(Self) -> @JavaLang.Object
+pub fn GnssAutomaticGainControl_Builder::build(Self) -> GnssAutomaticGainControl raise @JniRuntime.JniError
+pub fn GnssAutomaticGainControl_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] GnssAutomaticGainControl_Builder::cast(T) -> Self?
+pub fn GnssAutomaticGainControl_Builder::equal(Self, Self) -> Bool
+pub fn GnssAutomaticGainControl_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssAutomaticGainControl_Builder::hash(Self) -> Int32
+pub fn GnssAutomaticGainControl_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn GnssAutomaticGainControl_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn GnssAutomaticGainControl_Builder::new_available() -> Bool
+pub fn[T : IsGnssAutomaticGainControl] GnssAutomaticGainControl_Builder::new_gnss_automatic_gain_control(T) -> Self raise @JniRuntime.JniError
+pub fn GnssAutomaticGainControl_Builder::new_gnss_automatic_gain_control_available() -> Bool
+pub fn GnssAutomaticGainControl_Builder::not_equal(Self, Self) -> Bool
+pub fn GnssAutomaticGainControl_Builder::output(Self, &Logger) -> Unit
+pub fn GnssAutomaticGainControl_Builder::set_carrier_frequency_hz(Self, Int64) -> Self raise @JniRuntime.JniError
+pub fn GnssAutomaticGainControl_Builder::set_carrier_frequency_hz_available() -> Bool
+pub fn GnssAutomaticGainControl_Builder::set_constellation_type(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn GnssAutomaticGainControl_Builder::set_constellation_type_available() -> Bool
+pub fn GnssAutomaticGainControl_Builder::set_level_db(Self, Double) -> Self raise @JniRuntime.JniError
+pub fn GnssAutomaticGainControl_Builder::set_level_db_available() -> Bool
+pub fn GnssAutomaticGainControl_Builder::static_class_name() -> Bytes?
+pub fn GnssAutomaticGainControl_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssAutomaticGainControl_Builder::to_repr(Self) -> @debug.Repr
+pub fn GnssAutomaticGainControl_Builder::to_string(Self) -> String
+pub impl Eq for GnssAutomaticGainControl_Builder
+pub impl Hash for GnssAutomaticGainControl_Builder
+pub impl Show for GnssAutomaticGainControl_Builder
+pub impl @debug.Debug for GnssAutomaticGainControl_Builder
+pub impl IsGnssAutomaticGainControl_Builder for GnssAutomaticGainControl_Builder
+pub impl @JavaLang.IsObject for GnssAutomaticGainControl_Builder
+pub impl @JniRuntime.JavaObject for GnssAutomaticGainControl_Builder
+
+pub struct GnssCapabilities(@JniRuntime.JObject)
+pub fn GnssCapabilities::as_gnss_capabilities(Self) -> Self
+pub fn GnssCapabilities::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssCapabilities::as_object(Self) -> @JavaLang.Object
+pub fn GnssCapabilities::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] GnssCapabilities::cast(T) -> Self?
+pub fn GnssCapabilities::creator_available() -> Bool
+pub fn GnssCapabilities::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssCapabilities::describe_contents_available() -> Bool
+pub fn GnssCapabilities::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] GnssCapabilities::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::equals_available() -> Bool
+pub fn GnssCapabilities::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssCapabilities::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn GnssCapabilities::gnss_signal_types(Self) -> @JavaUtil.List[GnssSignalType] raise @JniRuntime.JniError
+pub fn GnssCapabilities::gnss_signal_types_available() -> Bool
+pub fn GnssCapabilities::has_accumulated_delta_range(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_accumulated_delta_range_available() -> Bool
+pub fn GnssCapabilities::has_antenna_info(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_antenna_info_available() -> Bool
+pub fn GnssCapabilities::has_geofencing(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_geofencing_available() -> Bool
+pub fn GnssCapabilities::has_gnss_antenna_info(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_gnss_antenna_info_available() -> Bool
+pub fn GnssCapabilities::has_low_power_mode(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_low_power_mode_available() -> Bool
+pub fn GnssCapabilities::has_measurement_corrections(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_measurement_corrections_available() -> Bool
+pub fn GnssCapabilities::has_measurement_corrections_excess_path_length(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_measurement_corrections_excess_path_length_available() -> Bool
+pub fn GnssCapabilities::has_measurement_corrections_for_driving(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_measurement_corrections_for_driving_available() -> Bool
+pub fn GnssCapabilities::has_measurement_corrections_los_sats(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_measurement_corrections_los_sats_available() -> Bool
+pub fn GnssCapabilities::has_measurement_corrections_reflecting_plane(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_measurement_corrections_reflecting_plane_available() -> Bool
+pub fn GnssCapabilities::has_measurement_correlation_vectors(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_measurement_correlation_vectors_available() -> Bool
+pub fn GnssCapabilities::has_measurements(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_measurements_available() -> Bool
+pub fn GnssCapabilities::has_msa(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_msa_available() -> Bool
+pub fn GnssCapabilities::has_msb(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_msb_available() -> Bool
+pub fn GnssCapabilities::has_navigation_messages(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_navigation_messages_available() -> Bool
+pub fn GnssCapabilities::has_on_demand_time(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_on_demand_time_available() -> Bool
+pub fn GnssCapabilities::has_power_multiband_acquisition(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_power_multiband_acquisition_available() -> Bool
+pub fn GnssCapabilities::has_power_multiband_tracking(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_power_multiband_tracking_available() -> Bool
+pub fn GnssCapabilities::has_power_other_modes(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_power_other_modes_available() -> Bool
+pub fn GnssCapabilities::has_power_singleband_acquisition(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_power_singleband_acquisition_available() -> Bool
+pub fn GnssCapabilities::has_power_singleband_tracking(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_power_singleband_tracking_available() -> Bool
+pub fn GnssCapabilities::has_power_total(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_power_total_available() -> Bool
+pub fn GnssCapabilities::has_satellite_blocklist(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_satellite_blocklist_available() -> Bool
+pub fn GnssCapabilities::has_satellite_pvt(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_satellite_pvt_available() -> Bool
+pub fn GnssCapabilities::has_scheduling(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_scheduling_available() -> Bool
+pub fn GnssCapabilities::has_single_shot_fix(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssCapabilities::has_single_shot_fix_available() -> Bool
+pub fn GnssCapabilities::hash(Self) -> Int32
+pub fn GnssCapabilities::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssCapabilities::hash_code_available() -> Bool
+pub fn GnssCapabilities::hash_combine(Self, Hasher) -> Unit
+pub fn GnssCapabilities::not_equal(Self, Self) -> Bool
+pub fn GnssCapabilities::output(Self, &Logger) -> Unit
+pub fn GnssCapabilities::static_class_name() -> Bytes?
+pub fn GnssCapabilities::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssCapabilities::to_repr(Self) -> @debug.Repr
+pub fn GnssCapabilities::to_string(Self) -> String
+pub fn GnssCapabilities::to_string_(Self) -> String? raise @JniRuntime.JniError
+pub fn GnssCapabilities::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] GnssCapabilities::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn GnssCapabilities::write_to_parcel_available() -> Bool
+pub impl Eq for GnssCapabilities
+pub impl Hash for GnssCapabilities
+pub impl Show for GnssCapabilities
+pub impl @debug.Debug for GnssCapabilities
+pub impl IsGnssCapabilities for GnssCapabilities
+pub impl @AndroidOs.IsParcelable for GnssCapabilities
+pub impl @JavaLang.IsObject for GnssCapabilities
+pub impl @JniRuntime.JavaObject for GnssCapabilities
+
+pub struct GnssCapabilities_Builder(@JniRuntime.JObject)
+pub fn GnssCapabilities_Builder::as_gnss_capabilities_builder(Self) -> Self
+pub fn GnssCapabilities_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssCapabilities_Builder::as_object(Self) -> @JavaLang.Object
+pub fn GnssCapabilities_Builder::build(Self) -> GnssCapabilities raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] GnssCapabilities_Builder::cast(T) -> Self?
+pub fn GnssCapabilities_Builder::equal(Self, Self) -> Bool
+pub fn GnssCapabilities_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssCapabilities_Builder::hash(Self) -> Int32
+pub fn GnssCapabilities_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn GnssCapabilities_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::new_available() -> Bool
+pub fn[T : IsGnssCapabilities] GnssCapabilities_Builder::new_gnss_capabilities(T) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::new_gnss_capabilities_available() -> Bool
+pub fn GnssCapabilities_Builder::not_equal(Self, Self) -> Bool
+pub fn GnssCapabilities_Builder::output(Self, &Logger) -> Unit
+pub fn[T : @JavaUtil.IsList] GnssCapabilities_Builder::set_gnss_signal_types(Self, T) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_gnss_signal_types_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_accumulated_delta_range(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_accumulated_delta_range_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_antenna_info(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_antenna_info_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_geofencing(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_geofencing_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_low_power_mode(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_low_power_mode_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_measurement_corrections(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_measurement_corrections_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_measurement_corrections_excess_path_length(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_measurement_corrections_excess_path_length_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_measurement_corrections_for_driving(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_measurement_corrections_for_driving_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_measurement_corrections_los_sats(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_measurement_corrections_los_sats_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_measurement_corrections_reflecting_plane(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_measurement_corrections_reflecting_plane_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_measurement_correlation_vectors(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_measurement_correlation_vectors_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_measurements(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_measurements_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_msa(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_msa_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_msb(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_msb_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_navigation_messages(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_navigation_messages_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_on_demand_time(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_on_demand_time_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_power_multiband_acquisition(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_power_multiband_acquisition_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_power_multiband_tracking(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_power_multiband_tracking_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_power_other_modes(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_power_other_modes_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_power_singleband_acquisition(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_power_singleband_acquisition_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_power_singleband_tracking(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_power_singleband_tracking_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_power_total(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_power_total_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_satellite_blocklist(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_satellite_blocklist_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_satellite_pvt(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_satellite_pvt_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_scheduling(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_scheduling_available() -> Bool
+pub fn GnssCapabilities_Builder::set_has_single_shot_fix(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssCapabilities_Builder::set_has_single_shot_fix_available() -> Bool
+pub fn GnssCapabilities_Builder::static_class_name() -> Bytes?
+pub fn GnssCapabilities_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssCapabilities_Builder::to_repr(Self) -> @debug.Repr
+pub fn GnssCapabilities_Builder::to_string(Self) -> String
+pub impl Eq for GnssCapabilities_Builder
+pub impl Hash for GnssCapabilities_Builder
+pub impl Show for GnssCapabilities_Builder
+pub impl @debug.Debug for GnssCapabilities_Builder
+pub impl IsGnssCapabilities_Builder for GnssCapabilities_Builder
+pub impl @JavaLang.IsObject for GnssCapabilities_Builder
+pub impl @JniRuntime.JavaObject for GnssCapabilities_Builder
+
+pub struct GnssClock(@JniRuntime.JObject)
+pub fn GnssClock::as_gnss_clock(Self) -> Self
+pub fn GnssClock::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssClock::as_object(Self) -> @JavaLang.Object
+pub fn GnssClock::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn GnssClock::bias_nanos(Self) -> Double
+pub fn GnssClock::bias_uncertainty_nanos(Self) -> Double
+pub fn[T : @JniRuntime.JavaObject] GnssClock::cast(T) -> Self?
+pub fn GnssClock::describe_contents(Self) -> Int32
+pub fn GnssClock::drift_nanos_per_second(Self) -> Double
+pub fn GnssClock::drift_uncertainty_nanos_per_second(Self) -> Double
+pub fn GnssClock::elapsed_realtime_nanos(Self) -> Int64 raise @JniRuntime.JniError
+pub fn GnssClock::elapsed_realtime_nanos_available() -> Bool
+pub fn GnssClock::elapsed_realtime_uncertainty_nanos(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssClock::elapsed_realtime_uncertainty_nanos_available() -> Bool
+pub fn GnssClock::equal(Self, Self) -> Bool
+pub fn GnssClock::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssClock::full_bias_nanos(Self) -> Int64
+pub fn GnssClock::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn GnssClock::hardware_clock_discontinuity_count(Self) -> Int32
+pub fn GnssClock::has_bias_nanos(Self) -> Bool
+pub fn GnssClock::has_bias_uncertainty_nanos(Self) -> Bool
+pub fn GnssClock::has_drift_nanos_per_second(Self) -> Bool
+pub fn GnssClock::has_drift_uncertainty_nanos_per_second(Self) -> Bool
+pub fn GnssClock::has_elapsed_realtime_nanos(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssClock::has_elapsed_realtime_nanos_available() -> Bool
+pub fn GnssClock::has_elapsed_realtime_uncertainty_nanos(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssClock::has_elapsed_realtime_uncertainty_nanos_available() -> Bool
+pub fn GnssClock::has_full_bias_nanos(Self) -> Bool
+pub fn GnssClock::has_leap_second(Self) -> Bool
+pub fn GnssClock::has_reference_carrier_frequency_hz_for_isb(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssClock::has_reference_carrier_frequency_hz_for_isb_available() -> Bool
+pub fn GnssClock::has_reference_code_type_for_isb(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssClock::has_reference_code_type_for_isb_available() -> Bool
+pub fn GnssClock::has_reference_constellation_type_for_isb(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssClock::has_reference_constellation_type_for_isb_available() -> Bool
+pub fn GnssClock::has_time_uncertainty_nanos(Self) -> Bool
+pub fn GnssClock::hash(Self) -> Int32
+pub fn GnssClock::hash_combine(Self, Hasher) -> Unit
+pub fn GnssClock::leap_second(Self) -> Int32
+pub fn GnssClock::not_equal(Self, Self) -> Bool
+pub fn GnssClock::output(Self, &Logger) -> Unit
+pub fn GnssClock::reference_carrier_frequency_hz_for_isb(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssClock::reference_carrier_frequency_hz_for_isb_available() -> Bool
+pub fn GnssClock::reference_code_type_for_isb(Self) -> String raise @JniRuntime.JniError
+pub fn GnssClock::reference_code_type_for_isb_available() -> Bool
+pub fn GnssClock::reference_constellation_type_for_isb(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssClock::reference_constellation_type_for_isb_available() -> Bool
+pub fn GnssClock::static_class_name() -> Bytes?
+pub fn GnssClock::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssClock::time_nanos(Self) -> Int64
+pub fn GnssClock::time_uncertainty_nanos(Self) -> Double
+pub fn GnssClock::to_repr(Self) -> @debug.Repr
+pub fn GnssClock::to_string(Self) -> String
+pub fn GnssClock::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] GnssClock::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for GnssClock
+pub impl Hash for GnssClock
+pub impl Show for GnssClock
+pub impl @debug.Debug for GnssClock
+pub impl IsGnssClock for GnssClock
+pub impl @AndroidOs.IsParcelable for GnssClock
+pub impl @JavaLang.IsObject for GnssClock
+pub impl @JniRuntime.JavaObject for GnssClock
+
+pub struct GnssMeasurement(@JniRuntime.JObject)
+pub fn GnssMeasurement::accumulated_delta_range_meters(Self) -> Double
+pub fn GnssMeasurement::accumulated_delta_range_state(Self) -> Int32
+pub fn GnssMeasurement::accumulated_delta_range_uncertainty_meters(Self) -> Double
+pub fn GnssMeasurement::as_gnss_measurement(Self) -> Self
+pub fn GnssMeasurement::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssMeasurement::as_object(Self) -> @JavaLang.Object
+pub fn GnssMeasurement::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn GnssMeasurement::automatic_gain_control_level_db(Self) -> Double
+pub fn GnssMeasurement::baseband_cn0db_hz(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssMeasurement::baseband_cn0db_hz_available() -> Bool
+pub fn GnssMeasurement::carrier_cycles(Self) -> Int64
+pub fn GnssMeasurement::carrier_frequency_hz(Self) -> Float
+pub fn GnssMeasurement::carrier_phase(Self) -> Double
+pub fn GnssMeasurement::carrier_phase_uncertainty(Self) -> Double
+pub fn[T : @JniRuntime.JavaObject] GnssMeasurement::cast(T) -> Self?
+pub fn GnssMeasurement::cn0db_hz(Self) -> Double
+pub fn GnssMeasurement::code_type(Self) -> String raise @JniRuntime.JniError
+pub fn GnssMeasurement::code_type_available() -> Bool
+pub fn GnssMeasurement::constellation_type(Self) -> Int32
+pub fn GnssMeasurement::describe_contents(Self) -> Int32
+pub fn GnssMeasurement::equal(Self, Self) -> Bool
+pub fn GnssMeasurement::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssMeasurement::full_inter_signal_bias_nanos(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssMeasurement::full_inter_signal_bias_nanos_available() -> Bool
+pub fn GnssMeasurement::full_inter_signal_bias_uncertainty_nanos(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssMeasurement::full_inter_signal_bias_uncertainty_nanos_available() -> Bool
+pub fn GnssMeasurement::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn GnssMeasurement::has_automatic_gain_control_level_db(Self) -> Bool
+pub fn GnssMeasurement::has_baseband_cn0db_hz(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssMeasurement::has_baseband_cn0db_hz_available() -> Bool
+pub fn GnssMeasurement::has_carrier_cycles(Self) -> Bool
+pub fn GnssMeasurement::has_carrier_frequency_hz(Self) -> Bool
+pub fn GnssMeasurement::has_carrier_phase(Self) -> Bool
+pub fn GnssMeasurement::has_carrier_phase_uncertainty(Self) -> Bool
+pub fn GnssMeasurement::has_code_type(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssMeasurement::has_code_type_available() -> Bool
+pub fn GnssMeasurement::has_full_inter_signal_bias_nanos(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssMeasurement::has_full_inter_signal_bias_nanos_available() -> Bool
+pub fn GnssMeasurement::has_full_inter_signal_bias_uncertainty_nanos(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssMeasurement::has_full_inter_signal_bias_uncertainty_nanos_available() -> Bool
+pub fn GnssMeasurement::has_satellite_inter_signal_bias_nanos(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssMeasurement::has_satellite_inter_signal_bias_nanos_available() -> Bool
+pub fn GnssMeasurement::has_satellite_inter_signal_bias_uncertainty_nanos(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssMeasurement::has_satellite_inter_signal_bias_uncertainty_nanos_available() -> Bool
+pub fn GnssMeasurement::has_snr_in_db(Self) -> Bool
+pub fn GnssMeasurement::hash(Self) -> Int32
+pub fn GnssMeasurement::hash_combine(Self, Hasher) -> Unit
+pub fn GnssMeasurement::multipath_indicator(Self) -> Int32
+pub fn GnssMeasurement::not_equal(Self, Self) -> Bool
+pub fn GnssMeasurement::output(Self, &Logger) -> Unit
+pub fn GnssMeasurement::pseudorange_rate_meters_per_second(Self) -> Double
+pub fn GnssMeasurement::pseudorange_rate_uncertainty_meters_per_second(Self) -> Double
+pub fn GnssMeasurement::received_sv_time_nanos(Self) -> Int64
+pub fn GnssMeasurement::received_sv_time_uncertainty_nanos(Self) -> Int64
+pub fn GnssMeasurement::satellite_inter_signal_bias_nanos(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssMeasurement::satellite_inter_signal_bias_nanos_available() -> Bool
+pub fn GnssMeasurement::satellite_inter_signal_bias_uncertainty_nanos(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssMeasurement::satellite_inter_signal_bias_uncertainty_nanos_available() -> Bool
+pub fn GnssMeasurement::snr_in_db(Self) -> Double
+pub fn GnssMeasurement::state(Self) -> Int32
+pub fn GnssMeasurement::static_class_name() -> Bytes?
+pub fn GnssMeasurement::svid(Self) -> Int32
+pub fn GnssMeasurement::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssMeasurement::time_offset_nanos(Self) -> Double
+pub fn GnssMeasurement::to_repr(Self) -> @debug.Repr
+pub fn GnssMeasurement::to_string(Self) -> String
+pub fn GnssMeasurement::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] GnssMeasurement::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for GnssMeasurement
+pub impl Hash for GnssMeasurement
+pub impl Show for GnssMeasurement
+pub impl @debug.Debug for GnssMeasurement
+pub impl IsGnssMeasurement for GnssMeasurement
+pub impl @AndroidOs.IsParcelable for GnssMeasurement
+pub impl @JavaLang.IsObject for GnssMeasurement
+pub impl @JniRuntime.JavaObject for GnssMeasurement
+
+pub struct GnssMeasurementRequest(@JniRuntime.JObject)
+pub fn GnssMeasurementRequest::as_gnss_measurement_request(Self) -> Self
+pub fn GnssMeasurementRequest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssMeasurementRequest::as_object(Self) -> @JavaLang.Object
+pub fn GnssMeasurementRequest::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] GnssMeasurementRequest::cast(T) -> Self?
+pub fn GnssMeasurementRequest::creator_available() -> Bool
+pub fn GnssMeasurementRequest::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssMeasurementRequest::describe_contents_available() -> Bool
+pub fn GnssMeasurementRequest::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] GnssMeasurementRequest::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn GnssMeasurementRequest::equals_available() -> Bool
+pub fn GnssMeasurementRequest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssMeasurementRequest::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn GnssMeasurementRequest::hash(Self) -> Int32
+pub fn GnssMeasurementRequest::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssMeasurementRequest::hash_code_available() -> Bool
+pub fn GnssMeasurementRequest::hash_combine(Self, Hasher) -> Unit
+pub fn GnssMeasurementRequest::interval_millis(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssMeasurementRequest::interval_millis_available() -> Bool
+pub fn GnssMeasurementRequest::is_full_tracking(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssMeasurementRequest::is_full_tracking_available() -> Bool
+pub fn GnssMeasurementRequest::not_equal(Self, Self) -> Bool
+pub fn GnssMeasurementRequest::output(Self, &Logger) -> Unit
+pub fn GnssMeasurementRequest::static_class_name() -> Bytes?
+pub fn GnssMeasurementRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssMeasurementRequest::to_repr(Self) -> @debug.Repr
+pub fn GnssMeasurementRequest::to_string(Self) -> String
+pub fn GnssMeasurementRequest::to_string_(Self) -> String raise @JniRuntime.JniError
+pub fn GnssMeasurementRequest::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] GnssMeasurementRequest::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn GnssMeasurementRequest::write_to_parcel_available() -> Bool
+pub impl Eq for GnssMeasurementRequest
+pub impl Hash for GnssMeasurementRequest
+pub impl Show for GnssMeasurementRequest
+pub impl @debug.Debug for GnssMeasurementRequest
+pub impl IsGnssMeasurementRequest for GnssMeasurementRequest
+pub impl @AndroidOs.IsParcelable for GnssMeasurementRequest
+pub impl @JavaLang.IsObject for GnssMeasurementRequest
+pub impl @JniRuntime.JavaObject for GnssMeasurementRequest
+
+pub struct GnssMeasurementRequest_Builder(@JniRuntime.JObject)
+pub fn GnssMeasurementRequest_Builder::as_gnss_measurement_request_builder(Self) -> Self
+pub fn GnssMeasurementRequest_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssMeasurementRequest_Builder::as_object(Self) -> @JavaLang.Object
+pub fn GnssMeasurementRequest_Builder::build(Self) -> GnssMeasurementRequest raise @JniRuntime.JniError
+pub fn GnssMeasurementRequest_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] GnssMeasurementRequest_Builder::cast(T) -> Self?
+pub fn GnssMeasurementRequest_Builder::equal(Self, Self) -> Bool
+pub fn GnssMeasurementRequest_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssMeasurementRequest_Builder::hash(Self) -> Int32
+pub fn GnssMeasurementRequest_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn GnssMeasurementRequest_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn GnssMeasurementRequest_Builder::new_available() -> Bool
+pub fn[T : IsGnssMeasurementRequest] GnssMeasurementRequest_Builder::new_gnss_measurement_request(T) -> Self raise @JniRuntime.JniError
+pub fn GnssMeasurementRequest_Builder::new_gnss_measurement_request_available() -> Bool
+pub fn GnssMeasurementRequest_Builder::not_equal(Self, Self) -> Bool
+pub fn GnssMeasurementRequest_Builder::output(Self, &Logger) -> Unit
+pub fn GnssMeasurementRequest_Builder::set_full_tracking(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssMeasurementRequest_Builder::set_full_tracking_available() -> Bool
+pub fn GnssMeasurementRequest_Builder::set_interval_millis(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn GnssMeasurementRequest_Builder::set_interval_millis_available() -> Bool
+pub fn GnssMeasurementRequest_Builder::static_class_name() -> Bytes?
+pub fn GnssMeasurementRequest_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssMeasurementRequest_Builder::to_repr(Self) -> @debug.Repr
+pub fn GnssMeasurementRequest_Builder::to_string(Self) -> String
+pub impl Eq for GnssMeasurementRequest_Builder
+pub impl Hash for GnssMeasurementRequest_Builder
+pub impl Show for GnssMeasurementRequest_Builder
+pub impl @debug.Debug for GnssMeasurementRequest_Builder
+pub impl IsGnssMeasurementRequest_Builder for GnssMeasurementRequest_Builder
+pub impl @JavaLang.IsObject for GnssMeasurementRequest_Builder
+pub impl @JniRuntime.JavaObject for GnssMeasurementRequest_Builder
+
+pub struct GnssMeasurementsEvent(@JniRuntime.JObject)
+pub fn GnssMeasurementsEvent::as_gnss_measurements_event(Self) -> Self
+pub fn GnssMeasurementsEvent::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssMeasurementsEvent::as_object(Self) -> @JavaLang.Object
+pub fn GnssMeasurementsEvent::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] GnssMeasurementsEvent::cast(T) -> Self?
+pub fn GnssMeasurementsEvent::clock(Self) -> GnssClock
+pub fn GnssMeasurementsEvent::describe_contents(Self) -> Int32
+pub fn GnssMeasurementsEvent::equal(Self, Self) -> Bool
+pub fn GnssMeasurementsEvent::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssMeasurementsEvent::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn GnssMeasurementsEvent::gnss_automatic_gain_controls(Self) -> @JavaUtil.Collection[GnssAutomaticGainControl] raise @JniRuntime.JniError
+pub fn GnssMeasurementsEvent::gnss_automatic_gain_controls_available() -> Bool
+pub fn GnssMeasurementsEvent::has_is_full_tracking(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssMeasurementsEvent::has_is_full_tracking_available() -> Bool
+pub fn GnssMeasurementsEvent::hash(Self) -> Int32
+pub fn GnssMeasurementsEvent::hash_combine(Self, Hasher) -> Unit
+pub fn GnssMeasurementsEvent::is_full_tracking(Self) -> Bool raise @JniRuntime.JniError
+pub fn GnssMeasurementsEvent::is_full_tracking_available() -> Bool
+pub fn GnssMeasurementsEvent::measurements(Self) -> @JavaUtil.Collection[GnssMeasurement]
+pub fn GnssMeasurementsEvent::not_equal(Self, Self) -> Bool
+pub fn GnssMeasurementsEvent::output(Self, &Logger) -> Unit
+pub fn GnssMeasurementsEvent::static_class_name() -> Bytes?
+pub fn GnssMeasurementsEvent::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssMeasurementsEvent::to_repr(Self) -> @debug.Repr
+pub fn GnssMeasurementsEvent::to_string(Self) -> String
+pub fn GnssMeasurementsEvent::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] GnssMeasurementsEvent::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for GnssMeasurementsEvent
+pub impl Hash for GnssMeasurementsEvent
+pub impl Show for GnssMeasurementsEvent
+pub impl @debug.Debug for GnssMeasurementsEvent
+pub impl IsGnssMeasurementsEvent for GnssMeasurementsEvent
+pub impl @AndroidOs.IsParcelable for GnssMeasurementsEvent
+pub impl @JavaLang.IsObject for GnssMeasurementsEvent
+pub impl @JniRuntime.JavaObject for GnssMeasurementsEvent
+
+pub struct GnssMeasurementsEvent_Builder(@JniRuntime.JObject)
+pub fn GnssMeasurementsEvent_Builder::as_gnss_measurements_event_builder(Self) -> Self
+pub fn GnssMeasurementsEvent_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssMeasurementsEvent_Builder::as_object(Self) -> @JavaLang.Object
+pub fn GnssMeasurementsEvent_Builder::build(Self) -> GnssMeasurementsEvent raise @JniRuntime.JniError
+pub fn GnssMeasurementsEvent_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] GnssMeasurementsEvent_Builder::cast(T) -> Self?
+pub fn GnssMeasurementsEvent_Builder::clear_is_full_tracking(Self) -> Self raise @JniRuntime.JniError
+pub fn GnssMeasurementsEvent_Builder::clear_is_full_tracking_available() -> Bool
+pub fn GnssMeasurementsEvent_Builder::equal(Self, Self) -> Bool
+pub fn GnssMeasurementsEvent_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssMeasurementsEvent_Builder::hash(Self) -> Int32
+pub fn GnssMeasurementsEvent_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn GnssMeasurementsEvent_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn GnssMeasurementsEvent_Builder::new_available() -> Bool
+pub fn[T : IsGnssMeasurementsEvent] GnssMeasurementsEvent_Builder::new_gnss_measurements_event(T) -> Self raise @JniRuntime.JniError
+pub fn GnssMeasurementsEvent_Builder::new_gnss_measurements_event_available() -> Bool
+pub fn GnssMeasurementsEvent_Builder::not_equal(Self, Self) -> Bool
+pub fn GnssMeasurementsEvent_Builder::output(Self, &Logger) -> Unit
+pub fn[T : IsGnssClock] GnssMeasurementsEvent_Builder::set_clock(Self, T) -> Self raise @JniRuntime.JniError
+pub fn GnssMeasurementsEvent_Builder::set_clock_available() -> Bool
+pub fn[T : @JavaUtil.IsCollection] GnssMeasurementsEvent_Builder::set_gnss_automatic_gain_controls(Self, T) -> Self raise @JniRuntime.JniError
+pub fn GnssMeasurementsEvent_Builder::set_gnss_automatic_gain_controls_available() -> Bool
+pub fn GnssMeasurementsEvent_Builder::set_is_full_tracking(Self, Bool) -> Self raise @JniRuntime.JniError
+pub fn GnssMeasurementsEvent_Builder::set_is_full_tracking_available() -> Bool
+pub fn[T : @JavaUtil.IsCollection] GnssMeasurementsEvent_Builder::set_measurements(Self, T) -> Self raise @JniRuntime.JniError
+pub fn GnssMeasurementsEvent_Builder::set_measurements_available() -> Bool
+pub fn GnssMeasurementsEvent_Builder::static_class_name() -> Bytes?
+pub fn GnssMeasurementsEvent_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssMeasurementsEvent_Builder::to_repr(Self) -> @debug.Repr
+pub fn GnssMeasurementsEvent_Builder::to_string(Self) -> String
+pub impl Eq for GnssMeasurementsEvent_Builder
+pub impl Hash for GnssMeasurementsEvent_Builder
+pub impl Show for GnssMeasurementsEvent_Builder
+pub impl @debug.Debug for GnssMeasurementsEvent_Builder
+pub impl IsGnssMeasurementsEvent_Builder for GnssMeasurementsEvent_Builder
+pub impl @JavaLang.IsObject for GnssMeasurementsEvent_Builder
+pub impl @JniRuntime.JavaObject for GnssMeasurementsEvent_Builder
+
+pub struct GnssMeasurementsEvent_Callback(@JniRuntime.JObject)
+pub fn GnssMeasurementsEvent_Callback::as_gnss_measurements_event_callback(Self) -> Self
+pub fn GnssMeasurementsEvent_Callback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssMeasurementsEvent_Callback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] GnssMeasurementsEvent_Callback::cast(T) -> Self?
+pub fn GnssMeasurementsEvent_Callback::equal(Self, Self) -> Bool
+pub fn GnssMeasurementsEvent_Callback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssMeasurementsEvent_Callback::hash(Self) -> Int32
+pub fn GnssMeasurementsEvent_Callback::hash_combine(Self, Hasher) -> Unit
+pub fn GnssMeasurementsEvent_Callback::new() -> Self
+pub fn GnssMeasurementsEvent_Callback::not_equal(Self, Self) -> Bool
+pub fn[T : IsGnssMeasurementsEvent] GnssMeasurementsEvent_Callback::on_gnss_measurements_received(Self, T) -> Unit
+pub fn GnssMeasurementsEvent_Callback::on_status_changed(Self, Int32) -> Unit
+pub fn GnssMeasurementsEvent_Callback::output(Self, &Logger) -> Unit
+pub fn GnssMeasurementsEvent_Callback::static_class_name() -> Bytes?
+pub fn GnssMeasurementsEvent_Callback::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssMeasurementsEvent_Callback::to_repr(Self) -> @debug.Repr
+pub fn GnssMeasurementsEvent_Callback::to_string(Self) -> String
+pub impl Eq for GnssMeasurementsEvent_Callback
+pub impl Hash for GnssMeasurementsEvent_Callback
+pub impl Show for GnssMeasurementsEvent_Callback
+pub impl @debug.Debug for GnssMeasurementsEvent_Callback
+pub impl IsGnssMeasurementsEvent_Callback for GnssMeasurementsEvent_Callback
+pub impl @JavaLang.IsObject for GnssMeasurementsEvent_Callback
+pub impl @JniRuntime.JavaObject for GnssMeasurementsEvent_Callback
+
+pub struct GnssNavigationMessage(@JniRuntime.JObject)
+pub fn GnssNavigationMessage::as_gnss_navigation_message(Self) -> Self
+pub fn GnssNavigationMessage::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssNavigationMessage::as_object(Self) -> @JavaLang.Object
+pub fn GnssNavigationMessage::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] GnssNavigationMessage::cast(T) -> Self?
+pub fn GnssNavigationMessage::data(Self) -> @JniRuntime.JByteArray
+pub fn GnssNavigationMessage::describe_contents(Self) -> Int32
+pub fn GnssNavigationMessage::equal(Self, Self) -> Bool
+pub fn GnssNavigationMessage::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssNavigationMessage::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn GnssNavigationMessage::get_type(Self) -> Int32
+pub fn GnssNavigationMessage::hash(Self) -> Int32
+pub fn GnssNavigationMessage::hash_combine(Self, Hasher) -> Unit
+pub fn GnssNavigationMessage::message_id(Self) -> Int32
+pub fn GnssNavigationMessage::not_equal(Self, Self) -> Bool
+pub fn GnssNavigationMessage::output(Self, &Logger) -> Unit
+pub fn GnssNavigationMessage::static_class_name() -> Bytes?
+pub fn GnssNavigationMessage::status(Self) -> Int32
+pub fn GnssNavigationMessage::submessage_id(Self) -> Int32
+pub fn GnssNavigationMessage::svid(Self) -> Int32
+pub fn GnssNavigationMessage::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssNavigationMessage::to_repr(Self) -> @debug.Repr
+pub fn GnssNavigationMessage::to_string(Self) -> String
+pub fn GnssNavigationMessage::to_string_(Self) -> String?
+pub fn[T : @AndroidOs.IsParcel] GnssNavigationMessage::write_to_parcel(Self, T, Int32) -> Unit
+pub impl Eq for GnssNavigationMessage
+pub impl Hash for GnssNavigationMessage
+pub impl Show for GnssNavigationMessage
+pub impl @debug.Debug for GnssNavigationMessage
+pub impl IsGnssNavigationMessage for GnssNavigationMessage
+pub impl @AndroidOs.IsParcelable for GnssNavigationMessage
+pub impl @JavaLang.IsObject for GnssNavigationMessage
+pub impl @JniRuntime.JavaObject for GnssNavigationMessage
+
+pub struct GnssNavigationMessage_Callback(@JniRuntime.JObject)
+pub fn GnssNavigationMessage_Callback::as_gnss_navigation_message_callback(Self) -> Self
+pub fn GnssNavigationMessage_Callback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssNavigationMessage_Callback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] GnssNavigationMessage_Callback::cast(T) -> Self?
+pub fn GnssNavigationMessage_Callback::equal(Self, Self) -> Bool
+pub fn GnssNavigationMessage_Callback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssNavigationMessage_Callback::hash(Self) -> Int32
+pub fn GnssNavigationMessage_Callback::hash_combine(Self, Hasher) -> Unit
+pub fn GnssNavigationMessage_Callback::new() -> Self
+pub fn GnssNavigationMessage_Callback::not_equal(Self, Self) -> Bool
+pub fn[T : IsGnssNavigationMessage] GnssNavigationMessage_Callback::on_gnss_navigation_message_received(Self, T) -> Unit
+pub fn GnssNavigationMessage_Callback::on_status_changed(Self, Int32) -> Unit
+pub fn GnssNavigationMessage_Callback::output(Self, &Logger) -> Unit
+pub fn GnssNavigationMessage_Callback::static_class_name() -> Bytes?
+pub fn GnssNavigationMessage_Callback::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssNavigationMessage_Callback::to_repr(Self) -> @debug.Repr
+pub fn GnssNavigationMessage_Callback::to_string(Self) -> String
+pub impl Eq for GnssNavigationMessage_Callback
+pub impl Hash for GnssNavigationMessage_Callback
+pub impl Show for GnssNavigationMessage_Callback
+pub impl @debug.Debug for GnssNavigationMessage_Callback
+pub impl IsGnssNavigationMessage_Callback for GnssNavigationMessage_Callback
+pub impl @JavaLang.IsObject for GnssNavigationMessage_Callback
+pub impl @JniRuntime.JavaObject for GnssNavigationMessage_Callback
+
+pub struct GnssSignalType(@JniRuntime.JObject)
+pub fn GnssSignalType::as_gnss_signal_type(Self) -> Self
+pub fn GnssSignalType::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssSignalType::as_object(Self) -> @JavaLang.Object
+pub fn GnssSignalType::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn GnssSignalType::carrier_frequency_hz(Self) -> Double raise @JniRuntime.JniError
+pub fn GnssSignalType::carrier_frequency_hz_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] GnssSignalType::cast(T) -> Self?
+pub fn GnssSignalType::code_type(Self) -> String raise @JniRuntime.JniError
+pub fn GnssSignalType::code_type_available() -> Bool
+pub fn GnssSignalType::constellation_type(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssSignalType::constellation_type_available() -> Bool
+pub fn GnssSignalType::create(Int32, Double, String) -> Self raise @JniRuntime.JniError
+pub fn GnssSignalType::create_available() -> Bool
+pub fn GnssSignalType::creator_available() -> Bool
+pub fn GnssSignalType::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssSignalType::describe_contents_available() -> Bool
+pub fn GnssSignalType::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] GnssSignalType::equals(Self, T?) -> Bool raise @JniRuntime.JniError
+pub fn GnssSignalType::equals_available() -> Bool
+pub fn GnssSignalType::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssSignalType::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn GnssSignalType::hash(Self) -> Int32
+pub fn GnssSignalType::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssSignalType::hash_code_available() -> Bool
+pub fn GnssSignalType::hash_combine(Self, Hasher) -> Unit
+pub fn GnssSignalType::not_equal(Self, Self) -> Bool
+pub fn GnssSignalType::output(Self, &Logger) -> Unit
+pub fn GnssSignalType::static_class_name() -> Bytes?
+pub fn GnssSignalType::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssSignalType::to_repr(Self) -> @debug.Repr
+pub fn GnssSignalType::to_string(Self) -> String
+pub fn GnssSignalType::to_string_(Self) -> String raise @JniRuntime.JniError
+pub fn GnssSignalType::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] GnssSignalType::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn GnssSignalType::write_to_parcel_available() -> Bool
+pub impl Eq for GnssSignalType
+pub impl Hash for GnssSignalType
+pub impl Show for GnssSignalType
+pub impl @debug.Debug for GnssSignalType
+pub impl IsGnssSignalType for GnssSignalType
+pub impl @AndroidOs.IsParcelable for GnssSignalType
+pub impl @JavaLang.IsObject for GnssSignalType
+pub impl @JniRuntime.JavaObject for GnssSignalType
+
+pub struct GnssStatus(@JniRuntime.JObject)
+pub fn GnssStatus::as_gnss_status(Self) -> Self
+pub fn GnssStatus::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssStatus::as_object(Self) -> @JavaLang.Object
+pub fn GnssStatus::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] GnssStatus::cast(T) -> Self?
+pub fn GnssStatus::creator_available() -> Bool
+pub fn GnssStatus::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn GnssStatus::describe_contents_available() -> Bool
+pub fn GnssStatus::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] GnssStatus::equals(Self, T) -> Bool
+pub fn GnssStatus::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssStatus::get_azimuth_degrees(Self, Int32) -> Float
+pub fn GnssStatus::get_baseband_cn0db_hz(Self, Int32) -> Float raise @JniRuntime.JniError
+pub fn GnssStatus::get_baseband_cn0db_hz_available() -> Bool
+pub fn GnssStatus::get_carrier_frequency_hz(Self, Int32) -> Float
+pub fn GnssStatus::get_cn0db_hz(Self, Int32) -> Float
+pub fn GnssStatus::get_constellation_type(Self, Int32) -> Int32
+pub fn GnssStatus::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn GnssStatus::get_elevation_degrees(Self, Int32) -> Float
+pub fn GnssStatus::get_svid(Self, Int32) -> Int32
+pub fn GnssStatus::has_almanac_data(Self, Int32) -> Bool
+pub fn GnssStatus::has_baseband_cn0db_hz(Self, Int32) -> Bool raise @JniRuntime.JniError
+pub fn GnssStatus::has_baseband_cn0db_hz_available() -> Bool
+pub fn GnssStatus::has_carrier_frequency_hz(Self, Int32) -> Bool
+pub fn GnssStatus::has_ephemeris_data(Self, Int32) -> Bool
+pub fn GnssStatus::hash(Self) -> Int32
+pub fn GnssStatus::hash_code(Self) -> Int32
+pub fn GnssStatus::hash_combine(Self, Hasher) -> Unit
+pub fn GnssStatus::not_equal(Self, Self) -> Bool
+pub fn GnssStatus::output(Self, &Logger) -> Unit
+pub fn GnssStatus::satellite_count(Self) -> Int32
+pub fn GnssStatus::static_class_name() -> Bytes?
+pub fn GnssStatus::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssStatus::to_repr(Self) -> @debug.Repr
+pub fn GnssStatus::to_string(Self) -> String
+pub fn GnssStatus::used_in_fix(Self, Int32) -> Bool
+pub fn[T : @AndroidOs.IsParcel] GnssStatus::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn GnssStatus::write_to_parcel_available() -> Bool
+pub impl Eq for GnssStatus
+pub impl Hash for GnssStatus
+pub impl Show for GnssStatus
+pub impl @debug.Debug for GnssStatus
+pub impl IsGnssStatus for GnssStatus
+pub impl @AndroidOs.IsParcelable for GnssStatus
+pub impl @JavaLang.IsObject for GnssStatus
+pub impl @JniRuntime.JavaObject for GnssStatus
+
+pub struct GnssStatus_Builder(@JniRuntime.JObject)
+pub fn GnssStatus_Builder::add_satellite(Self, Int32, Int32, Float, Float, Float, Bool, Bool, Bool, Bool, Float, Bool, Float) -> Self raise @JniRuntime.JniError
+pub fn GnssStatus_Builder::add_satellite_available() -> Bool
+pub fn GnssStatus_Builder::as_gnss_status_builder(Self) -> Self
+pub fn GnssStatus_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssStatus_Builder::as_object(Self) -> @JavaLang.Object
+pub fn GnssStatus_Builder::build(Self) -> GnssStatus raise @JniRuntime.JniError
+pub fn GnssStatus_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] GnssStatus_Builder::cast(T) -> Self?
+pub fn GnssStatus_Builder::clear_satellites(Self) -> Self raise @JniRuntime.JniError
+pub fn GnssStatus_Builder::clear_satellites_available() -> Bool
+pub fn GnssStatus_Builder::equal(Self, Self) -> Bool
+pub fn GnssStatus_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssStatus_Builder::hash(Self) -> Int32
+pub fn GnssStatus_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn GnssStatus_Builder::new() -> Self raise @JniRuntime.JniError
+pub fn GnssStatus_Builder::new_available() -> Bool
+pub fn GnssStatus_Builder::not_equal(Self, Self) -> Bool
+pub fn GnssStatus_Builder::output(Self, &Logger) -> Unit
+pub fn GnssStatus_Builder::static_class_name() -> Bytes?
+pub fn GnssStatus_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssStatus_Builder::to_repr(Self) -> @debug.Repr
+pub fn GnssStatus_Builder::to_string(Self) -> String
+pub impl Eq for GnssStatus_Builder
+pub impl Hash for GnssStatus_Builder
+pub impl Show for GnssStatus_Builder
+pub impl @debug.Debug for GnssStatus_Builder
+pub impl IsGnssStatus_Builder for GnssStatus_Builder
+pub impl @JavaLang.IsObject for GnssStatus_Builder
+pub impl @JniRuntime.JavaObject for GnssStatus_Builder
+
+pub struct GnssStatus_Callback(@JniRuntime.JObject)
+pub fn GnssStatus_Callback::as_gnss_status_callback(Self) -> Self
+pub fn GnssStatus_Callback::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GnssStatus_Callback::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] GnssStatus_Callback::cast(T) -> Self?
+pub fn GnssStatus_Callback::equal(Self, Self) -> Bool
+pub fn GnssStatus_Callback::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GnssStatus_Callback::hash(Self) -> Int32
+pub fn GnssStatus_Callback::hash_combine(Self, Hasher) -> Unit
+pub fn GnssStatus_Callback::new() -> Self
+pub fn GnssStatus_Callback::not_equal(Self, Self) -> Bool
+pub fn GnssStatus_Callback::on_first_fix(Self, Int32) -> Unit
+pub fn[T : IsGnssStatus] GnssStatus_Callback::on_satellite_status_changed(Self, T) -> Unit
+pub fn GnssStatus_Callback::on_started(Self) -> Unit
+pub fn GnssStatus_Callback::on_stopped(Self) -> Unit
+pub fn GnssStatus_Callback::output(Self, &Logger) -> Unit
+pub fn GnssStatus_Callback::static_class_name() -> Bytes?
+pub fn GnssStatus_Callback::tap(Self, (Self) -> Unit) -> Self
+pub fn GnssStatus_Callback::to_repr(Self) -> @debug.Repr
+pub fn GnssStatus_Callback::to_string(Self) -> String
+pub impl Eq for GnssStatus_Callback
+pub impl Hash for GnssStatus_Callback
+pub impl Show for GnssStatus_Callback
+pub impl @debug.Debug for GnssStatus_Callback
+pub impl IsGnssStatus_Callback for GnssStatus_Callback
+pub impl @JavaLang.IsObject for GnssStatus_Callback
+pub impl @JniRuntime.JavaObject for GnssStatus_Callback
+
+pub struct GpsSatellite(@JniRuntime.JObject)
+pub fn GpsSatellite::as_gps_satellite(Self) -> Self
+pub fn GpsSatellite::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GpsSatellite::as_object(Self) -> @JavaLang.Object
+pub fn GpsSatellite::azimuth(Self) -> Float
+pub fn[T : @JniRuntime.JavaObject] GpsSatellite::cast(T) -> Self?
+pub fn GpsSatellite::elevation(Self) -> Float
+pub fn GpsSatellite::equal(Self, Self) -> Bool
+pub fn GpsSatellite::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GpsSatellite::has_almanac(Self) -> Bool
+pub fn GpsSatellite::has_ephemeris(Self) -> Bool
+pub fn GpsSatellite::hash(Self) -> Int32
+pub fn GpsSatellite::hash_combine(Self, Hasher) -> Unit
+pub fn GpsSatellite::not_equal(Self, Self) -> Bool
+pub fn GpsSatellite::output(Self, &Logger) -> Unit
+pub fn GpsSatellite::prn(Self) -> Int32
+pub fn GpsSatellite::snr(Self) -> Float
+pub fn GpsSatellite::static_class_name() -> Bytes?
+pub fn GpsSatellite::tap(Self, (Self) -> Unit) -> Self
+pub fn GpsSatellite::to_repr(Self) -> @debug.Repr
+pub fn GpsSatellite::to_string(Self) -> String
+pub fn GpsSatellite::used_in_fix(Self) -> Bool
+pub impl Eq for GpsSatellite
+pub impl Hash for GpsSatellite
+pub impl Show for GpsSatellite
+pub impl @debug.Debug for GpsSatellite
+pub impl IsGpsSatellite for GpsSatellite
+pub impl @JavaLang.IsObject for GpsSatellite
+pub impl @JniRuntime.JavaObject for GpsSatellite
+
+pub struct GpsStatus(@JniRuntime.JObject)
+pub fn GpsStatus::as_gps_status(Self) -> Self
+pub fn GpsStatus::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GpsStatus::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] GpsStatus::cast(T) -> Self?
+pub fn[T : IsGnssStatus] GpsStatus::create(T, Int32) -> Self raise @JniRuntime.JniError
+pub fn GpsStatus::create_available() -> Bool
+pub fn GpsStatus::equal(Self, Self) -> Bool
+pub fn GpsStatus::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GpsStatus::hash(Self) -> Int32
+pub fn GpsStatus::hash_combine(Self, Hasher) -> Unit
+pub fn GpsStatus::max_satellites(Self) -> Int32
+pub fn GpsStatus::not_equal(Self, Self) -> Bool
+pub fn GpsStatus::output(Self, &Logger) -> Unit
+pub fn GpsStatus::satellites(Self) -> @JavaLang.Iterable[GpsSatellite]?
+pub fn GpsStatus::static_class_name() -> Bytes?
+pub fn GpsStatus::tap(Self, (Self) -> Unit) -> Self
+pub fn GpsStatus::time_to_first_fix(Self) -> Int32
+pub fn GpsStatus::to_repr(Self) -> @debug.Repr
+pub fn GpsStatus::to_string(Self) -> String
+pub impl Eq for GpsStatus
+pub impl Hash for GpsStatus
+pub impl Show for GpsStatus
+pub impl @debug.Debug for GpsStatus
+pub impl IsGpsStatus for GpsStatus
+pub impl @JavaLang.IsObject for GpsStatus
+pub impl @JniRuntime.JavaObject for GpsStatus
+
+pub struct GpsStatus_Listener(@JniRuntime.JObject)
+pub fn GpsStatus_Listener::as_gps_status_listener(Self) -> Self
+pub fn GpsStatus_Listener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GpsStatus_Listener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] GpsStatus_Listener::cast(T) -> Self?
+pub fn GpsStatus_Listener::equal(Self, Self) -> Bool
+pub fn GpsStatus_Listener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GpsStatus_Listener::hash(Self) -> Int32
+pub fn GpsStatus_Listener::hash_combine(Self, Hasher) -> Unit
+pub fn GpsStatus_Listener::implement((Int32) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn GpsStatus_Listener::not_equal(Self, Self) -> Bool
+pub fn GpsStatus_Listener::on_gps_status_changed(Self, Int32) -> Unit
+pub fn GpsStatus_Listener::output(Self, &Logger) -> Unit
+pub fn GpsStatus_Listener::static_class_name() -> Bytes?
+pub fn GpsStatus_Listener::tap(Self, (Self) -> Unit) -> Self
+pub fn GpsStatus_Listener::to_repr(Self) -> @debug.Repr
+pub fn GpsStatus_Listener::to_string(Self) -> String
+pub impl Eq for GpsStatus_Listener
+pub impl Hash for GpsStatus_Listener
+pub impl Show for GpsStatus_Listener
+pub impl @debug.Debug for GpsStatus_Listener
+pub impl IsGpsStatus_Listener for GpsStatus_Listener
+pub impl @JavaLang.IsObject for GpsStatus_Listener
+pub impl @JniRuntime.JavaObject for GpsStatus_Listener
+
+pub struct GpsStatus_NmeaListener(@JniRuntime.JObject)
+pub fn GpsStatus_NmeaListener::as_gps_status_nmea_listener(Self) -> Self
+pub fn GpsStatus_NmeaListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn GpsStatus_NmeaListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] GpsStatus_NmeaListener::cast(T) -> Self?
+pub fn GpsStatus_NmeaListener::equal(Self, Self) -> Bool
+pub fn GpsStatus_NmeaListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn GpsStatus_NmeaListener::hash(Self) -> Int32
+pub fn GpsStatus_NmeaListener::hash_combine(Self, Hasher) -> Unit
+pub fn GpsStatus_NmeaListener::implement((Int64, String?) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn GpsStatus_NmeaListener::not_equal(Self, Self) -> Bool
+pub fn GpsStatus_NmeaListener::on_nmea_received(Self, Int64, String) -> Unit
+pub fn GpsStatus_NmeaListener::output(Self, &Logger) -> Unit
+pub fn GpsStatus_NmeaListener::static_class_name() -> Bytes?
+pub fn GpsStatus_NmeaListener::tap(Self, (Self) -> Unit) -> Self
+pub fn GpsStatus_NmeaListener::to_repr(Self) -> @debug.Repr
+pub fn GpsStatus_NmeaListener::to_string(Self) -> String
+pub impl Eq for GpsStatus_NmeaListener
+pub impl Hash for GpsStatus_NmeaListener
+pub impl Show for GpsStatus_NmeaListener
+pub impl @debug.Debug for GpsStatus_NmeaListener
+pub impl IsGpsStatus_NmeaListener for GpsStatus_NmeaListener
+pub impl @JavaLang.IsObject for GpsStatus_NmeaListener
+pub impl @JniRuntime.JavaObject for GpsStatus_NmeaListener
+
 pub struct Location(@JniRuntime.JObject)
+pub fn Location::accuracy(Self) -> Float
+pub fn Location::altitude(Self) -> Double
 pub fn Location::as_jobject(Self) -> @JniRuntime.JObject
 pub fn Location::as_location(Self) -> Self
+pub fn Location::as_object(Self) -> @JavaLang.Object
+pub fn Location::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn Location::bearing(Self) -> Float
+pub fn Location::bearing_accuracy_degrees(Self) -> Float
+pub fn[T : IsLocation] Location::bearing_to(Self, T) -> Float
+pub fn[T : @JniRuntime.JavaObject] Location::cast(T) -> Self?
+pub fn Location::convert(String) -> Double
+pub fn Location::convert_double_int(Double, Int32) -> String
+pub fn Location::describe_contents(Self) -> Int32
+pub fn Location::distance_between(Double, Double, Double, Double, @JniRuntime.JFloatArray) -> Unit
+pub fn[T : IsLocation] Location::distance_to(Self, T) -> Float
+pub fn[T : @AndroidUtil.IsPrinter] Location::dump(Self, T, String?) -> Unit
+pub fn Location::elapsed_realtime_age_millis(Self) -> Int64 raise @JniRuntime.JniError
+pub fn Location::elapsed_realtime_age_millis_available() -> Bool
+pub fn Location::elapsed_realtime_millis(Self) -> Int64 raise @JniRuntime.JniError
+pub fn Location::elapsed_realtime_millis_available() -> Bool
+pub fn Location::elapsed_realtime_nanos(Self) -> Int64
+pub fn Location::elapsed_realtime_uncertainty_nanos(Self) -> Double raise @JniRuntime.JniError
+pub fn Location::elapsed_realtime_uncertainty_nanos_available() -> Bool
 pub fn Location::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] Location::equals(Self, T?) -> Bool
+pub fn Location::extras(Self) -> @AndroidOs.Bundle?
 pub fn Location::from_jobject(@JniRuntime.JObject) -> Self
+pub fn Location::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject]
+pub fn Location::get_elapsed_realtime_age_millis(Self, Int64) -> Int64 raise @JniRuntime.JniError
+pub fn Location::get_elapsed_realtime_age_millis_available() -> Bool
+pub fn Location::has_accuracy(Self) -> Bool
+pub fn Location::has_altitude(Self) -> Bool
+pub fn Location::has_bearing(Self) -> Bool
+pub fn Location::has_bearing_accuracy(Self) -> Bool
+pub fn Location::has_elapsed_realtime_uncertainty_nanos(Self) -> Bool raise @JniRuntime.JniError
+pub fn Location::has_elapsed_realtime_uncertainty_nanos_available() -> Bool
+pub fn Location::has_msl_altitude(Self) -> Bool raise @JniRuntime.JniError
+pub fn Location::has_msl_altitude_accuracy(Self) -> Bool raise @JniRuntime.JniError
+pub fn Location::has_msl_altitude_accuracy_available() -> Bool
+pub fn Location::has_msl_altitude_available() -> Bool
+pub fn Location::has_speed(Self) -> Bool
+pub fn Location::has_speed_accuracy(Self) -> Bool
+pub fn Location::has_vertical_accuracy(Self) -> Bool
 pub fn Location::hash(Self) -> Int32
+pub fn Location::hash_code(Self) -> Int32
 pub fn Location::hash_combine(Self, Hasher) -> Unit
+pub fn Location::is_complete(Self) -> Bool raise @JniRuntime.JniError
+pub fn Location::is_complete_available() -> Bool
+pub fn Location::is_from_mock_provider(Self) -> Bool
+pub fn Location::is_mock(Self) -> Bool raise @JniRuntime.JniError
+pub fn Location::is_mock_available() -> Bool
+pub fn Location::latitude(Self) -> Double
+pub fn Location::longitude(Self) -> Double
+pub fn Location::msl_altitude_accuracy_meters(Self) -> Float raise @JniRuntime.JniError
+pub fn Location::msl_altitude_accuracy_meters_available() -> Bool
+pub fn Location::msl_altitude_meters(Self) -> Double raise @JniRuntime.JniError
+pub fn Location::msl_altitude_meters_available() -> Bool
+pub fn[T : IsLocation] Location::new(T) -> Self
+pub fn Location::new_string(String?) -> Self
 pub fn Location::not_equal(Self, Self) -> Bool
 pub fn Location::output(Self, &Logger) -> Unit
+pub fn Location::provider(Self) -> String?
+pub fn Location::remove_accuracy(Self) -> Unit
+pub fn Location::remove_altitude(Self) -> Unit
+pub fn Location::remove_bearing(Self) -> Unit
+pub fn Location::remove_bearing_accuracy(Self) -> Unit raise @JniRuntime.JniError
+pub fn Location::remove_bearing_accuracy_available() -> Bool
+pub fn Location::remove_elapsed_realtime_uncertainty_nanos(Self) -> Unit raise @JniRuntime.JniError
+pub fn Location::remove_elapsed_realtime_uncertainty_nanos_available() -> Bool
+pub fn Location::remove_msl_altitude(Self) -> Unit raise @JniRuntime.JniError
+pub fn Location::remove_msl_altitude_accuracy(Self) -> Unit raise @JniRuntime.JniError
+pub fn Location::remove_msl_altitude_accuracy_available() -> Bool
+pub fn Location::remove_msl_altitude_available() -> Bool
+pub fn Location::remove_speed(Self) -> Unit
+pub fn Location::remove_speed_accuracy(Self) -> Unit raise @JniRuntime.JniError
+pub fn Location::remove_speed_accuracy_available() -> Bool
+pub fn Location::remove_vertical_accuracy(Self) -> Unit raise @JniRuntime.JniError
+pub fn Location::remove_vertical_accuracy_available() -> Bool
+pub fn Location::reset(Self) -> Unit
+pub fn[T : IsLocation] Location::set(Self, T) -> Unit
+pub fn Location::set_accuracy(Self, Float) -> Unit
+pub fn Location::set_altitude(Self, Double) -> Unit
+pub fn Location::set_bearing(Self, Float) -> Unit
+pub fn Location::set_bearing_accuracy_degrees(Self, Float) -> Unit
+pub fn Location::set_elapsed_realtime_nanos(Self, Int64) -> Unit
+pub fn Location::set_elapsed_realtime_uncertainty_nanos(Self, Double) -> Unit raise @JniRuntime.JniError
+pub fn Location::set_elapsed_realtime_uncertainty_nanos_available() -> Bool
+pub fn[T : @AndroidOs.IsBundle] Location::set_extras(Self, T?) -> Unit
+pub fn Location::set_latitude(Self, Double) -> Unit
+pub fn Location::set_longitude(Self, Double) -> Unit
+pub fn Location::set_mock(Self, Bool) -> Unit raise @JniRuntime.JniError
+pub fn Location::set_mock_available() -> Bool
+pub fn Location::set_msl_altitude_accuracy_meters(Self, Float) -> Unit raise @JniRuntime.JniError
+pub fn Location::set_msl_altitude_accuracy_meters_available() -> Bool
+pub fn Location::set_msl_altitude_meters(Self, Double) -> Unit raise @JniRuntime.JniError
+pub fn Location::set_msl_altitude_meters_available() -> Bool
+pub fn Location::set_provider(Self, String?) -> Unit
+pub fn Location::set_speed(Self, Float) -> Unit
+pub fn Location::set_speed_accuracy_meters_per_second(Self, Float) -> Unit
+pub fn Location::set_time(Self, Int64) -> Unit
+pub fn Location::set_vertical_accuracy_meters(Self, Float) -> Unit
+pub fn Location::speed(Self) -> Float
+pub fn Location::speed_accuracy_meters_per_second(Self) -> Float
 pub fn Location::static_class_name() -> Bytes?
 pub fn Location::tap(Self, (Self) -> Unit) -> Self
+pub fn Location::time(Self) -> Int64
 pub fn Location::to_repr(Self) -> @debug.Repr
 pub fn Location::to_string(Self) -> String
+pub fn Location::to_string_(Self) -> String
+pub fn Location::vertical_accuracy_meters(Self) -> Float
+pub fn[T : @AndroidOs.IsParcel] Location::write_to_parcel(Self, T, Int32) -> Unit
 pub impl Eq for Location
 pub impl Hash for Location
 pub impl Show for Location
 pub impl @debug.Debug for Location
 pub impl IsLocation for Location
+pub impl @AndroidOs.IsParcelable for Location
+pub impl @JavaLang.IsObject for Location
 pub impl @JniRuntime.JavaObject for Location
+
+pub struct LocationListener(@JniRuntime.JObject)
+pub fn LocationListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LocationListener::as_location_listener(Self) -> Self
+pub fn LocationListener::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LocationListener::cast(T) -> Self?
+pub fn LocationListener::equal(Self, Self) -> Bool
+pub fn LocationListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LocationListener::hash(Self) -> Int32
+pub fn LocationListener::hash_combine(Self, Hasher) -> Unit
+pub fn LocationListener::implement((Location) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn LocationListener::not_equal(Self, Self) -> Bool
+pub fn LocationListener::on_flush_complete(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn LocationListener::on_flush_complete_available() -> Bool
+pub fn[T : IsLocation] LocationListener::on_location_changed(Self, T) -> Unit
+pub fn[T : @JavaUtil.IsList] LocationListener::on_location_changed_list(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn LocationListener::on_location_changed_list_available() -> Bool
+pub fn LocationListener::on_provider_disabled(Self, String) -> Unit
+pub fn LocationListener::on_provider_enabled(Self, String) -> Unit
+pub fn[T : @AndroidOs.IsBundle] LocationListener::on_status_changed(Self, String, Int32, T) -> Unit
+pub fn LocationListener::output(Self, &Logger) -> Unit
+pub fn LocationListener::static_class_name() -> Bytes?
+pub fn LocationListener::tap(Self, (Self) -> Unit) -> Self
+pub fn LocationListener::to_repr(Self) -> @debug.Repr
+pub fn LocationListener::to_string(Self) -> String
+pub impl Eq for LocationListener
+pub impl Hash for LocationListener
+pub impl Show for LocationListener
+pub impl @debug.Debug for LocationListener
+pub impl IsLocationListener for LocationListener
+pub impl @JavaLang.IsObject for LocationListener
+pub impl @JniRuntime.JavaObject for LocationListener
+
+pub struct LocationManager(@JniRuntime.JObject)
+pub fn[T : IsGpsStatus_Listener] LocationManager::add_gps_status_listener(Self, T) -> Bool
+pub fn[T : IsGpsStatus_NmeaListener] LocationManager::add_nmea_listener(Self, T) -> Bool
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsOnNmeaMessageListener] LocationManager::add_nmea_listener_executor_on_nmea_message_listener(Self, T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn LocationManager::add_nmea_listener_executor_on_nmea_message_listener_available() -> Bool
+pub fn[T : IsOnNmeaMessageListener] LocationManager::add_nmea_listener_on_nmea_message_listener(Self, T) -> Bool
+pub fn[T0 : IsOnNmeaMessageListener, T1 : @AndroidOs.IsHandler] LocationManager::add_nmea_listener_on_nmea_message_listener_handler(Self, T0, T1?) -> Bool
+pub fn LocationManager::add_proximity_alert(Self, Double, Double, Float, Int64, @JniRuntime.JObject) -> Unit
+pub fn LocationManager::add_test_provider(Self, String, Bool, Bool, Bool, Bool, Bool, Bool, Bool, Int32, Int32) -> Unit
+pub fn[T : @AndroidLocationProvider.IsProviderProperties] LocationManager::add_test_provider_provider_properties(Self, String, T) -> Unit raise @JniRuntime.JniError
+pub fn LocationManager::add_test_provider_provider_properties_available() -> Bool
+pub fn[T1 : @AndroidLocationProvider.IsProviderProperties, T2 : @JavaUtil.IsSet] LocationManager::add_test_provider_provider_properties_set(Self, String, T1, T2) -> Unit raise @JniRuntime.JniError
+pub fn LocationManager::add_test_provider_provider_properties_set_available() -> Bool
+pub fn LocationManager::all_providers(Self) -> @JavaUtil.List[@JavaLang.JString]
+pub fn LocationManager::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LocationManager::as_location_manager(Self) -> Self
+pub fn LocationManager::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LocationManager::cast(T) -> Self?
+pub fn LocationManager::clear_test_provider_enabled(Self, String) -> Unit
+pub fn LocationManager::clear_test_provider_location(Self, String) -> Unit
+pub fn LocationManager::clear_test_provider_status(Self, String) -> Unit
+pub fn LocationManager::equal(Self, Self) -> Bool
+pub fn LocationManager::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : IsCriteria] LocationManager::get_best_provider(Self, T, Bool) -> String?
+pub fn[T1 : @AndroidOs.IsCancellationSignal, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @JavaUtilFunction.IsConsumer] LocationManager::get_current_location(Self, String, T1?, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn LocationManager::get_current_location_available() -> Bool
+pub fn[T1 : IsLocationRequest, T2 : @AndroidOs.IsCancellationSignal, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @JavaUtilFunction.IsConsumer] LocationManager::get_current_location_location_request_cancellation_signal_executor_consumer(Self, String, T1, T2?, T3, T4) -> Unit raise @JniRuntime.JniError
+pub fn LocationManager::get_current_location_location_request_cancellation_signal_executor_consumer_available() -> Bool
+pub fn[T : IsGpsStatus] LocationManager::get_gps_status(Self, T?) -> GpsStatus?
+pub fn LocationManager::get_last_known_location(Self, String) -> Location?
+pub fn LocationManager::get_provider(Self, String) -> LocationProvider?
+pub fn LocationManager::get_provider_properties(Self, String) -> @AndroidLocationProvider.ProviderProperties? raise @JniRuntime.JniError
+pub fn LocationManager::get_provider_properties_available() -> Bool
+pub fn LocationManager::get_providers(Self, Bool) -> @JavaUtil.List[@JavaLang.JString]
+pub fn[T : IsCriteria] LocationManager::get_providers_criteria_bool(Self, T, Bool) -> @JavaUtil.List[@JavaLang.JString]
+pub fn LocationManager::gnss_antenna_infos(Self) -> @JavaUtil.List[GnssAntennaInfo]? raise @JniRuntime.JniError
+pub fn LocationManager::gnss_antenna_infos_available() -> Bool
+pub fn LocationManager::gnss_capabilities(Self) -> GnssCapabilities raise @JniRuntime.JniError
+pub fn LocationManager::gnss_capabilities_available() -> Bool
+pub fn LocationManager::gnss_hardware_model_name(Self) -> String? raise @JniRuntime.JniError
+pub fn LocationManager::gnss_hardware_model_name_available() -> Bool
+pub fn LocationManager::gnss_year_of_hardware(Self) -> Int32 raise @JniRuntime.JniError
+pub fn LocationManager::gnss_year_of_hardware_available() -> Bool
+pub fn LocationManager::has_provider(Self, String) -> Bool raise @JniRuntime.JniError
+pub fn LocationManager::has_provider_available() -> Bool
+pub fn LocationManager::hash(Self) -> Int32
+pub fn LocationManager::hash_combine(Self, Hasher) -> Unit
+pub fn LocationManager::is_location_enabled(Self) -> Bool raise @JniRuntime.JniError
+pub fn LocationManager::is_location_enabled_available() -> Bool
+pub fn LocationManager::is_provider_enabled(Self, String) -> Bool
+pub fn LocationManager::not_equal(Self, Self) -> Bool
+pub fn LocationManager::output(Self, &Logger) -> Unit
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsGnssAntennaInfo_Listener] LocationManager::register_antenna_info_listener(Self, T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn LocationManager::register_antenna_info_listener_available() -> Bool
+pub fn[T : IsGnssMeasurementsEvent_Callback] LocationManager::register_gnss_measurements_callback(Self, T) -> Bool
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsGnssMeasurementsEvent_Callback] LocationManager::register_gnss_measurements_callback_executor_callback(Self, T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn LocationManager::register_gnss_measurements_callback_executor_callback_available() -> Bool
+pub fn[T0 : IsGnssMeasurementRequest, T1 : @JavaUtilConcurrent.IsExecutor, T2 : IsGnssMeasurementsEvent_Callback] LocationManager::register_gnss_measurements_callback_gnss_measurement_request_executor_callback(Self, T0, T1, T2) -> Bool raise @JniRuntime.JniError
+pub fn LocationManager::register_gnss_measurements_callback_gnss_measurement_request_executor_callback_available() -> Bool
+pub fn[T0 : IsGnssMeasurementsEvent_Callback, T1 : @AndroidOs.IsHandler] LocationManager::register_gnss_measurements_callback_handler(Self, T0, T1?) -> Bool
+pub fn[T : IsGnssNavigationMessage_Callback] LocationManager::register_gnss_navigation_message_callback(Self, T) -> Bool
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsGnssNavigationMessage_Callback] LocationManager::register_gnss_navigation_message_callback_executor_callback(Self, T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn LocationManager::register_gnss_navigation_message_callback_executor_callback_available() -> Bool
+pub fn[T0 : IsGnssNavigationMessage_Callback, T1 : @AndroidOs.IsHandler] LocationManager::register_gnss_navigation_message_callback_handler(Self, T0, T1?) -> Bool
+pub fn[T : IsGnssStatus_Callback] LocationManager::register_gnss_status_callback(Self, T) -> Bool
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : IsGnssStatus_Callback] LocationManager::register_gnss_status_callback_executor_callback(Self, T0, T1) -> Bool raise @JniRuntime.JniError
+pub fn LocationManager::register_gnss_status_callback_executor_callback_available() -> Bool
+pub fn[T0 : IsGnssStatus_Callback, T1 : @AndroidOs.IsHandler] LocationManager::register_gnss_status_callback_handler(Self, T0, T1?) -> Bool
+pub fn[T : IsGpsStatus_Listener] LocationManager::remove_gps_status_listener(Self, T) -> Unit
+pub fn[T : IsGpsStatus_NmeaListener] LocationManager::remove_nmea_listener(Self, T) -> Unit
+pub fn[T : IsOnNmeaMessageListener] LocationManager::remove_nmea_listener_on_nmea_message_listener(Self, T) -> Unit
+pub fn LocationManager::remove_proximity_alert(Self, @JniRuntime.JObject) -> Unit
+pub fn LocationManager::remove_test_provider(Self, String) -> Unit
+pub fn[T : IsLocationListener] LocationManager::remove_updates(Self, T) -> Unit
+pub fn LocationManager::remove_updates_pending_intent(Self, @JniRuntime.JObject) -> Unit
+pub fn LocationManager::request_flush(Self, String, @JniRuntime.JObject, Int32) -> Unit raise @JniRuntime.JniError
+pub fn LocationManager::request_flush_available() -> Bool
+pub fn[T : IsLocationListener] LocationManager::request_flush_location_listener_int(Self, String, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn LocationManager::request_flush_location_listener_int_available() -> Bool
+pub fn[T : IsLocationListener] LocationManager::request_location_updates(Self, String, Int64, Float, T) -> Unit
+pub fn[T3 : @JavaUtilConcurrent.IsExecutor, T4 : IsLocationListener] LocationManager::request_location_updates_executor_location_listener(Self, String, Int64, Float, T3, T4) -> Unit raise @JniRuntime.JniError
+pub fn LocationManager::request_location_updates_executor_location_listener_available() -> Bool
+pub fn[T1 : IsLocationRequest, T2 : @JavaUtilConcurrent.IsExecutor, T3 : IsLocationListener] LocationManager::request_location_updates_location_request_executor_location_listener(Self, String, T1, T2, T3) -> Unit raise @JniRuntime.JniError
+pub fn LocationManager::request_location_updates_location_request_executor_location_listener_available() -> Bool
+pub fn[T : IsLocationRequest] LocationManager::request_location_updates_location_request_pending_intent(Self, String, T, @JniRuntime.JObject) -> Unit raise @JniRuntime.JniError
+pub fn LocationManager::request_location_updates_location_request_pending_intent_available() -> Bool
+pub fn[T2 : IsCriteria, T3 : @JavaUtilConcurrent.IsExecutor, T4 : IsLocationListener] LocationManager::request_location_updates_long_float_criteria_executor_location_listener(Self, Int64, Float, T2, T3, T4) -> Unit raise @JniRuntime.JniError
+pub fn LocationManager::request_location_updates_long_float_criteria_executor_location_listener_available() -> Bool
+pub fn[T2 : IsCriteria, T3 : IsLocationListener, T4 : @AndroidOs.IsLooper] LocationManager::request_location_updates_long_float_criteria_location_listener_looper(Self, Int64, Float, T2, T3, T4?) -> Unit
+pub fn[T : IsCriteria] LocationManager::request_location_updates_long_float_criteria_pending_intent(Self, Int64, Float, T, @JniRuntime.JObject) -> Unit
+pub fn[T3 : IsLocationListener, T4 : @AndroidOs.IsLooper] LocationManager::request_location_updates_looper(Self, String, Int64, Float, T3, T4?) -> Unit
+pub fn LocationManager::request_location_updates_pending_intent(Self, String, Int64, Float, @JniRuntime.JObject) -> Unit
+pub fn[T : IsCriteria] LocationManager::request_single_update(Self, T, @JniRuntime.JObject) -> Unit
+pub fn[T0 : IsCriteria, T1 : IsLocationListener, T2 : @AndroidOs.IsLooper] LocationManager::request_single_update_location_listener_looper(Self, T0, T1, T2?) -> Unit
+pub fn[T1 : IsLocationListener, T2 : @AndroidOs.IsLooper] LocationManager::request_single_update_string_location_listener_looper(Self, String, T1, T2?) -> Unit
+pub fn LocationManager::request_single_update_string_pending_intent(Self, String, @JniRuntime.JObject) -> Unit
+pub fn[T : @AndroidOs.IsBundle] LocationManager::send_extra_command(Self, String, String, T?) -> Bool
+pub fn LocationManager::set_test_provider_enabled(Self, String, Bool) -> Unit
+pub fn[T : IsLocation] LocationManager::set_test_provider_location(Self, String, T) -> Unit
+pub fn[T : @AndroidOs.IsBundle] LocationManager::set_test_provider_status(Self, String, Int32, T?, Int64) -> Unit
+pub fn LocationManager::static_class_name() -> Bytes?
+pub fn LocationManager::tap(Self, (Self) -> Unit) -> Self
+pub fn LocationManager::to_repr(Self) -> @debug.Repr
+pub fn LocationManager::to_string(Self) -> String
+pub fn[T : IsGnssAntennaInfo_Listener] LocationManager::unregister_antenna_info_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn LocationManager::unregister_antenna_info_listener_available() -> Bool
+pub fn[T : IsGnssMeasurementsEvent_Callback] LocationManager::unregister_gnss_measurements_callback(Self, T) -> Unit
+pub fn[T : IsGnssNavigationMessage_Callback] LocationManager::unregister_gnss_navigation_message_callback(Self, T) -> Unit
+pub fn[T : IsGnssStatus_Callback] LocationManager::unregister_gnss_status_callback(Self, T) -> Unit
+pub impl Eq for LocationManager
+pub impl Hash for LocationManager
+pub impl Show for LocationManager
+pub impl @debug.Debug for LocationManager
+pub impl IsLocationManager for LocationManager
+pub impl @JavaLang.IsObject for LocationManager
+pub impl @JniRuntime.JavaObject for LocationManager
+
+pub struct LocationProvider(@JniRuntime.JObject)
+pub fn LocationProvider::accuracy(Self) -> Int32
+pub fn LocationProvider::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LocationProvider::as_location_provider(Self) -> Self
+pub fn LocationProvider::as_object(Self) -> @JavaLang.Object
+pub fn[T : @JniRuntime.JavaObject] LocationProvider::cast(T) -> Self?
+pub fn LocationProvider::equal(Self, Self) -> Bool
+pub fn LocationProvider::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LocationProvider::has_monetary_cost(Self) -> Bool
+pub fn LocationProvider::hash(Self) -> Int32
+pub fn LocationProvider::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsCriteria] LocationProvider::meets_criteria(Self, T) -> Bool
+pub fn LocationProvider::name(Self) -> String?
+pub fn LocationProvider::not_equal(Self, Self) -> Bool
+pub fn LocationProvider::output(Self, &Logger) -> Unit
+pub fn LocationProvider::power_requirement(Self) -> Int32
+pub fn LocationProvider::requires_cell(Self) -> Bool
+pub fn LocationProvider::requires_network(Self) -> Bool
+pub fn LocationProvider::requires_satellite(Self) -> Bool
+pub fn LocationProvider::static_class_name() -> Bytes?
+pub fn LocationProvider::supports_altitude(Self) -> Bool
+pub fn LocationProvider::supports_bearing(Self) -> Bool
+pub fn LocationProvider::supports_speed(Self) -> Bool
+pub fn LocationProvider::tap(Self, (Self) -> Unit) -> Self
+pub fn LocationProvider::to_repr(Self) -> @debug.Repr
+pub fn LocationProvider::to_string(Self) -> String
+pub impl Eq for LocationProvider
+pub impl Hash for LocationProvider
+pub impl Show for LocationProvider
+pub impl @debug.Debug for LocationProvider
+pub impl IsLocationProvider for LocationProvider
+pub impl @JavaLang.IsObject for LocationProvider
+pub impl @JniRuntime.JavaObject for LocationProvider
+
+pub struct LocationRequest(@JniRuntime.JObject)
+pub fn LocationRequest::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LocationRequest::as_location_request(Self) -> Self
+pub fn LocationRequest::as_object(Self) -> @JavaLang.Object
+pub fn LocationRequest::as_parcelable(Self) -> @AndroidOs.Parcelable
+pub fn[T : @JniRuntime.JavaObject] LocationRequest::cast(T) -> Self?
+pub fn LocationRequest::creator_available() -> Bool
+pub fn LocationRequest::describe_contents(Self) -> Int32 raise @JniRuntime.JniError
+pub fn LocationRequest::describe_contents_available() -> Bool
+pub fn LocationRequest::duration_millis(Self) -> Int64 raise @JniRuntime.JniError
+pub fn LocationRequest::duration_millis_available() -> Bool
+pub fn LocationRequest::equal(Self, Self) -> Bool
+pub fn[T : @JavaLang.IsObject] LocationRequest::equals(Self, T) -> Bool raise @JniRuntime.JniError
+pub fn LocationRequest::equals_available() -> Bool
+pub fn LocationRequest::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LocationRequest::get_creator() -> @AndroidOs.Parcelable_Creator[@JniRuntime.JObject] raise @JniRuntime.JniError
+pub fn LocationRequest::hash(Self) -> Int32
+pub fn LocationRequest::hash_code(Self) -> Int32 raise @JniRuntime.JniError
+pub fn LocationRequest::hash_code_available() -> Bool
+pub fn LocationRequest::hash_combine(Self, Hasher) -> Unit
+pub fn LocationRequest::interval_millis(Self) -> Int64 raise @JniRuntime.JniError
+pub fn LocationRequest::interval_millis_available() -> Bool
+pub fn LocationRequest::max_update_delay_millis(Self) -> Int64 raise @JniRuntime.JniError
+pub fn LocationRequest::max_update_delay_millis_available() -> Bool
+pub fn LocationRequest::max_updates(Self) -> Int32 raise @JniRuntime.JniError
+pub fn LocationRequest::max_updates_available() -> Bool
+pub fn LocationRequest::min_update_distance_meters(Self) -> Float raise @JniRuntime.JniError
+pub fn LocationRequest::min_update_distance_meters_available() -> Bool
+pub fn LocationRequest::min_update_interval_millis(Self) -> Int64 raise @JniRuntime.JniError
+pub fn LocationRequest::min_update_interval_millis_available() -> Bool
+pub fn LocationRequest::not_equal(Self, Self) -> Bool
+pub fn LocationRequest::output(Self, &Logger) -> Unit
+pub fn LocationRequest::quality(Self) -> Int32 raise @JniRuntime.JniError
+pub fn LocationRequest::quality_available() -> Bool
+pub fn LocationRequest::static_class_name() -> Bytes?
+pub fn LocationRequest::tap(Self, (Self) -> Unit) -> Self
+pub fn LocationRequest::to_repr(Self) -> @debug.Repr
+pub fn LocationRequest::to_string(Self) -> String
+pub fn LocationRequest::to_string_(Self) -> String raise @JniRuntime.JniError
+pub fn LocationRequest::to_string__available() -> Bool
+pub fn[T : @AndroidOs.IsParcel] LocationRequest::write_to_parcel(Self, T, Int32) -> Unit raise @JniRuntime.JniError
+pub fn LocationRequest::write_to_parcel_available() -> Bool
+pub impl Eq for LocationRequest
+pub impl Hash for LocationRequest
+pub impl Show for LocationRequest
+pub impl @debug.Debug for LocationRequest
+pub impl IsLocationRequest for LocationRequest
+pub impl @AndroidOs.IsParcelable for LocationRequest
+pub impl @JavaLang.IsObject for LocationRequest
+pub impl @JniRuntime.JavaObject for LocationRequest
+
+pub struct LocationRequest_Builder(@JniRuntime.JObject)
+pub fn LocationRequest_Builder::as_jobject(Self) -> @JniRuntime.JObject
+pub fn LocationRequest_Builder::as_location_request_builder(Self) -> Self
+pub fn LocationRequest_Builder::as_object(Self) -> @JavaLang.Object
+pub fn LocationRequest_Builder::build(Self) -> LocationRequest raise @JniRuntime.JniError
+pub fn LocationRequest_Builder::build_available() -> Bool
+pub fn[T : @JniRuntime.JavaObject] LocationRequest_Builder::cast(T) -> Self?
+pub fn LocationRequest_Builder::clear_min_update_interval_millis(Self) -> Self raise @JniRuntime.JniError
+pub fn LocationRequest_Builder::clear_min_update_interval_millis_available() -> Bool
+pub fn LocationRequest_Builder::equal(Self, Self) -> Bool
+pub fn LocationRequest_Builder::from_jobject(@JniRuntime.JObject) -> Self
+pub fn LocationRequest_Builder::hash(Self) -> Int32
+pub fn LocationRequest_Builder::hash_combine(Self, Hasher) -> Unit
+pub fn[T : IsLocationRequest] LocationRequest_Builder::new(T) -> Self raise @JniRuntime.JniError
+pub fn LocationRequest_Builder::new_available() -> Bool
+pub fn LocationRequest_Builder::new_long(Int64) -> Self raise @JniRuntime.JniError
+pub fn LocationRequest_Builder::new_long_available() -> Bool
+pub fn LocationRequest_Builder::not_equal(Self, Self) -> Bool
+pub fn LocationRequest_Builder::output(Self, &Logger) -> Unit
+pub fn LocationRequest_Builder::set_duration_millis(Self, Int64) -> Self raise @JniRuntime.JniError
+pub fn LocationRequest_Builder::set_duration_millis_available() -> Bool
+pub fn LocationRequest_Builder::set_interval_millis(Self, Int64) -> Self raise @JniRuntime.JniError
+pub fn LocationRequest_Builder::set_interval_millis_available() -> Bool
+pub fn LocationRequest_Builder::set_max_update_delay_millis(Self, Int64) -> Self raise @JniRuntime.JniError
+pub fn LocationRequest_Builder::set_max_update_delay_millis_available() -> Bool
+pub fn LocationRequest_Builder::set_max_updates(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn LocationRequest_Builder::set_max_updates_available() -> Bool
+pub fn LocationRequest_Builder::set_min_update_distance_meters(Self, Float) -> Self raise @JniRuntime.JniError
+pub fn LocationRequest_Builder::set_min_update_distance_meters_available() -> Bool
+pub fn LocationRequest_Builder::set_min_update_interval_millis(Self, Int64) -> Self raise @JniRuntime.JniError
+pub fn LocationRequest_Builder::set_min_update_interval_millis_available() -> Bool
+pub fn LocationRequest_Builder::set_quality(Self, Int32) -> Self raise @JniRuntime.JniError
+pub fn LocationRequest_Builder::set_quality_available() -> Bool
+pub fn LocationRequest_Builder::static_class_name() -> Bytes?
+pub fn LocationRequest_Builder::tap(Self, (Self) -> Unit) -> Self
+pub fn LocationRequest_Builder::to_repr(Self) -> @debug.Repr
+pub fn LocationRequest_Builder::to_string(Self) -> String
+pub impl Eq for LocationRequest_Builder
+pub impl Hash for LocationRequest_Builder
+pub impl Show for LocationRequest_Builder
+pub impl @debug.Debug for LocationRequest_Builder
+pub impl IsLocationRequest_Builder for LocationRequest_Builder
+pub impl @JavaLang.IsObject for LocationRequest_Builder
+pub impl @JniRuntime.JavaObject for LocationRequest_Builder
+
+pub struct OnNmeaMessageListener(@JniRuntime.JObject)
+pub fn OnNmeaMessageListener::as_jobject(Self) -> @JniRuntime.JObject
+pub fn OnNmeaMessageListener::as_object(Self) -> @JavaLang.Object
+pub fn OnNmeaMessageListener::as_on_nmea_message_listener(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] OnNmeaMessageListener::cast(T) -> Self?
+pub fn OnNmeaMessageListener::equal(Self, Self) -> Bool
+pub fn OnNmeaMessageListener::from_jobject(@JniRuntime.JObject) -> Self
+pub fn OnNmeaMessageListener::hash(Self) -> Int32
+pub fn OnNmeaMessageListener::hash_combine(Self, Hasher) -> Unit
+pub fn OnNmeaMessageListener::implement((String?, Int64) -> Unit raise?) -> Self raise @JniRuntime.JniError
+pub fn OnNmeaMessageListener::not_equal(Self, Self) -> Bool
+pub fn OnNmeaMessageListener::on_nmea_message(Self, String, Int64) -> Unit
+pub fn OnNmeaMessageListener::output(Self, &Logger) -> Unit
+pub fn OnNmeaMessageListener::static_class_name() -> Bytes?
+pub fn OnNmeaMessageListener::tap(Self, (Self) -> Unit) -> Self
+pub fn OnNmeaMessageListener::to_repr(Self) -> @debug.Repr
+pub fn OnNmeaMessageListener::to_string(Self) -> String
+pub impl Eq for OnNmeaMessageListener
+pub impl Hash for OnNmeaMessageListener
+pub impl Show for OnNmeaMessageListener
+pub impl @debug.Debug for OnNmeaMessageListener
+pub impl IsOnNmeaMessageListener for OnNmeaMessageListener
+pub impl @JavaLang.IsObject for OnNmeaMessageListener
+pub impl @JniRuntime.JavaObject for OnNmeaMessageListener
+
+pub struct SettingInjectorService(@JniRuntime.JObject)
+pub fn SettingInjectorService::application_context(Self) -> @AndroidContent.Context
+pub fn SettingInjectorService::as_component_callbacks(Self) -> @AndroidContent.ComponentCallbacks
+pub fn SettingInjectorService::as_component_callbacks2(Self) -> @AndroidContent.ComponentCallbacks2
+pub fn SettingInjectorService::as_context(Self) -> @AndroidContent.Context
+pub fn SettingInjectorService::as_context_wrapper(Self) -> @AndroidContent.ContextWrapper
+pub fn SettingInjectorService::as_jobject(Self) -> @JniRuntime.JObject
+pub fn SettingInjectorService::as_object(Self) -> @JavaLang.Object
+pub fn SettingInjectorService::as_service(Self) -> @JniRuntime.JObject
+pub fn SettingInjectorService::as_setting_injector_service(Self) -> Self
+pub fn SettingInjectorService::assets(Self) -> @AndroidContentRes.AssetManager
+pub fn SettingInjectorService::attribution_source(Self) -> @AndroidContent.AttributionSource raise @JniRuntime.JniError
+pub fn SettingInjectorService::attribution_tag(Self) -> String? raise @JniRuntime.JniError
+pub fn SettingInjectorService::base_context(Self) -> @AndroidContent.Context?
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] SettingInjectorService::bind_isolated_service(Self, T0, Int32, String, T3, T4) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T3 : @JavaUtilConcurrent.IsExecutor, T4 : @AndroidContent.IsServiceConnection] SettingInjectorService::bind_isolated_service_bind_service_flags_string_executor_service_connection(Self, T0, T1, String, T3, T4) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection] SettingInjectorService::bind_service(Self, T0, T1, Int32) -> Bool
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T3 : @AndroidOs.IsUserHandle] SettingInjectorService::bind_service_as_user(Self, T0, T1, Int32, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags, T3 : @AndroidOs.IsUserHandle] SettingInjectorService::bind_service_as_user_bind_service_flags_user_handle(Self, T0, T1, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsServiceConnection, T2 : @AndroidContent.IsContext_BindServiceFlags] SettingInjectorService::bind_service_bind_service_flags(Self, T0, T1, T2) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsContext_BindServiceFlags, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] SettingInjectorService::bind_service_bind_service_flags_executor_service_connection(Self, T0, T1, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @JavaUtilConcurrent.IsExecutor, T3 : @AndroidContent.IsServiceConnection] SettingInjectorService::bind_service_int_executor_service_connection(Self, T0, Int32, T2, T3) -> Bool raise @JniRuntime.JniError
+pub fn SettingInjectorService::cache_dir(Self) -> @JavaIo.File
+pub fn[T : @JniRuntime.JavaObject] SettingInjectorService::cast(T) -> Self?
+pub fn SettingInjectorService::check_calling_or_self_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] SettingInjectorService::check_calling_or_self_uri_permission(Self, T, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] SettingInjectorService::check_calling_or_self_uri_permissions(Self, T, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn SettingInjectorService::check_calling_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] SettingInjectorService::check_calling_uri_permission(Self, T, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] SettingInjectorService::check_calling_uri_permissions(Self, T, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] SettingInjectorService::check_content_uri_permission_full(Self, T, Int32, Int32, Int32) -> Int32 raise @JniRuntime.JniError
+pub fn SettingInjectorService::check_permission(Self, String, Int32, Int32) -> Int32
+pub fn SettingInjectorService::check_self_permission(Self, String) -> Int32
+pub fn[T : @AndroidNet.IsUri] SettingInjectorService::check_uri_permission(Self, T, Int32, Int32, Int32) -> Int32
+pub fn[T : @AndroidNet.IsUri] SettingInjectorService::check_uri_permission_string_string_int_int_int(Self, T?, String?, String?, Int32, Int32, Int32) -> Int32
+pub fn[T : @JavaUtil.IsList] SettingInjectorService::check_uri_permissions(Self, T, Int32, Int32, Int32) -> @JniRuntime.JIntArray raise @JniRuntime.JniError
+pub fn SettingInjectorService::class_loader(Self) -> @JavaLang.ClassLoader
+pub fn SettingInjectorService::clear_wallpaper(Self) -> Unit raise @JniRuntime.JniError
+pub fn SettingInjectorService::code_cache_dir(Self) -> @JavaIo.File?
+pub fn SettingInjectorService::content_resolver(Self) -> @AndroidContent.ContentResolver
+pub fn SettingInjectorService::create_attribution_context(Self, String?) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn[T : @AndroidContentRes.IsConfiguration] SettingInjectorService::create_configuration_context(Self, T) -> @AndroidContent.Context?
+pub fn[T : @AndroidContent.IsContextParams] SettingInjectorService::create_context(Self, T) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn SettingInjectorService::create_context_for_split(Self, String) -> @AndroidContent.Context? raise @JniRuntime.JniError
+pub fn SettingInjectorService::create_device_context(Self, Int32) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn SettingInjectorService::create_device_protected_storage_context(Self) -> @AndroidContent.Context?
+pub fn SettingInjectorService::create_package_context(Self, String, Int32) -> @AndroidContent.Context? raise @JniRuntime.JniError
+pub fn[T : @AndroidOs.IsBundle] SettingInjectorService::create_window_context(Self, Int32, T?) -> @AndroidContent.Context raise @JniRuntime.JniError
+pub fn SettingInjectorService::data_dir(Self) -> @JavaIo.File?
+pub fn SettingInjectorService::database_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SettingInjectorService::delete_database(Self, String) -> Bool
+pub fn SettingInjectorService::delete_file(Self, String) -> Bool
+pub fn SettingInjectorService::delete_shared_preferences(Self, String) -> Bool
+pub fn SettingInjectorService::device_id(Self) -> Int32 raise @JniRuntime.JniError
+pub fn SettingInjectorService::enforce_calling_or_self_permission(Self, String, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] SettingInjectorService::enforce_calling_or_self_uri_permission(Self, T, Int32, String) -> Unit
+pub fn SettingInjectorService::enforce_calling_permission(Self, String, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] SettingInjectorService::enforce_calling_uri_permission(Self, T, Int32, String) -> Unit
+pub fn SettingInjectorService::enforce_permission(Self, String, Int32, Int32, String?) -> Unit
+pub fn[T : @AndroidNet.IsUri] SettingInjectorService::enforce_uri_permission(Self, T, Int32, Int32, Int32, String) -> Unit
+pub fn[T : @AndroidNet.IsUri] SettingInjectorService::enforce_uri_permission_string_string_int_int_int_string(Self, T?, String?, String?, Int32, Int32, Int32, String?) -> Unit
+pub fn SettingInjectorService::equal(Self, Self) -> Bool
+pub fn SettingInjectorService::external_cache_dir(Self) -> @JavaIo.File?
+pub fn SettingInjectorService::external_cache_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn SettingInjectorService::external_media_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn SettingInjectorService::file_list(Self) -> @JniRuntime.JObjectArray[@JavaLang.JString]?
+pub fn SettingInjectorService::files_dir(Self) -> @JavaIo.File
+pub fn SettingInjectorService::from_jobject(@JniRuntime.JObject) -> Self
+pub fn SettingInjectorService::get_color(Self, Int32) -> Int32
+pub fn SettingInjectorService::get_color_state_list(Self, Int32) -> @AndroidContentRes.ColorStateList
+pub fn SettingInjectorService::get_database_path(Self, String) -> @JavaIo.File?
+pub fn SettingInjectorService::get_dir(Self, String, Int32) -> @JavaIo.File?
+pub fn SettingInjectorService::get_drawable(Self, Int32) -> @AndroidGraphicsDrawable.Drawable?
+pub fn SettingInjectorService::get_external_files_dir(Self, String?) -> @JavaIo.File?
+pub fn SettingInjectorService::get_external_files_dirs(Self, String) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn SettingInjectorService::get_file_stream_path(Self, String) -> @JavaIo.File?
+pub fn SettingInjectorService::get_shared_preferences(Self, String, Int32) -> @AndroidContent.SharedPreferences
+pub fn SettingInjectorService::get_string(Self, Int32) -> String
+pub fn SettingInjectorService::get_string_array_object(Self, Int32, @JniRuntime.JObjectArray[@JavaLang.Object]) -> String
+pub fn SettingInjectorService::get_system_service(Self, String) -> @JavaLang.Object?
+pub fn[T : @JniRuntime.JavaObject] SettingInjectorService::get_system_service_class(Self, @JavaLang.Class[T]) -> T?
+pub fn[T : @JavaLang.IsClass] SettingInjectorService::get_system_service_name(Self, T) -> String?
+pub fn SettingInjectorService::get_text(Self, Int32) -> @JavaLang.CharSequence
+pub fn[T : @AndroidNet.IsUri] SettingInjectorService::grant_uri_permission(Self, String, T, Int32) -> Unit
+pub fn SettingInjectorService::hash(Self) -> Int32
+pub fn SettingInjectorService::hash_combine(Self, Hasher) -> Unit
+pub fn SettingInjectorService::is_device_protected_storage(Self) -> Bool
+pub fn SettingInjectorService::is_restricted(Self) -> Bool
+pub fn SettingInjectorService::is_ui_context(Self) -> Bool raise @JniRuntime.JniError
+pub fn SettingInjectorService::main_executor(Self) -> @JavaUtilConcurrent.Executor? raise @JniRuntime.JniError
+pub fn SettingInjectorService::main_looper(Self) -> @AndroidOs.Looper
+pub fn[T : @AndroidContent.IsContext] SettingInjectorService::move_database_from(Self, T, String) -> Bool
+pub fn[T : @AndroidContent.IsContext] SettingInjectorService::move_shared_preferences_from(Self, T, String) -> Bool
+pub fn SettingInjectorService::new(String) -> Self
+pub fn SettingInjectorService::no_backup_files_dir(Self) -> @JavaIo.File?
+pub fn SettingInjectorService::not_equal(Self, Self) -> Bool
+pub fn SettingInjectorService::obb_dir(Self) -> @JavaIo.File?
+pub fn SettingInjectorService::obb_dirs(Self) -> @JniRuntime.JObjectArray[@JavaIo.File]?
+pub fn SettingInjectorService::obtain_styled_attributes(Self, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidUtil.IsAttributeSet] SettingInjectorService::obtain_styled_attributes_attribute_set_array_int(Self, T?, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidUtil.IsAttributeSet] SettingInjectorService::obtain_styled_attributes_attribute_set_array_int_int_int(Self, T?, @JniRuntime.JIntArray, Int32, Int32) -> @AndroidContentRes.TypedArray
+pub fn SettingInjectorService::obtain_styled_attributes_int_array_int(Self, Int32, @JniRuntime.JIntArray) -> @AndroidContentRes.TypedArray
+pub fn[T : @AndroidContent.IsIntent] SettingInjectorService::on_bind(Self, T) -> @AndroidOs.IBinder?
+pub fn SettingInjectorService::on_get_enabled(Self) -> Bool
+pub fn SettingInjectorService::on_get_summary(Self) -> String?
+pub fn[T : @AndroidContent.IsIntent] SettingInjectorService::on_start(Self, T, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] SettingInjectorService::on_start_command(Self, T, Int32, Int32) -> Int32
+pub fn SettingInjectorService::op_package_name(Self) -> String? raise @JniRuntime.JniError
+pub fn SettingInjectorService::open_file_input(Self, String) -> @JavaIo.FileInputStream? raise @JniRuntime.JniError
+pub fn SettingInjectorService::open_file_output(Self, String, Int32) -> @JavaIo.FileOutputStream? raise @JniRuntime.JniError
+pub fn SettingInjectorService::output(Self, &Logger) -> Unit
+pub fn SettingInjectorService::package_code_path(Self) -> String?
+pub fn SettingInjectorService::package_name(Self) -> String
+pub fn SettingInjectorService::package_resource_path(Self) -> String?
+pub fn SettingInjectorService::params(Self) -> @AndroidContent.ContextParams? raise @JniRuntime.JniError
+pub fn SettingInjectorService::peek_wallpaper(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn[T : @AndroidContent.IsContext] SettingInjectorService::refresh_settings(T) -> Unit raise @JniRuntime.JniError
+pub fn SettingInjectorService::refresh_settings_available() -> Bool
+pub fn[T : @AndroidContent.IsComponentCallbacks] SettingInjectorService::register_component_callbacks(Self, T) -> Unit
+pub fn[T0 : @JavaUtilConcurrent.IsExecutor, T1 : @JavaUtilFunction.IsIntConsumer] SettingInjectorService::register_device_id_change_listener(Self, T0, T1) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] SettingInjectorService::register_receiver(Self, T0?, T1) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter] SettingInjectorService::register_receiver_int(Self, T0?, T1, Int32) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] SettingInjectorService::register_receiver_string_handler(Self, T0?, T1, String?, T3?) -> @AndroidContent.Intent?
+pub fn[T0 : @AndroidContent.IsBroadcastReceiver, T1 : @AndroidContent.IsIntentFilter, T3 : @AndroidOs.IsHandler] SettingInjectorService::register_receiver_string_handler_int(Self, T0?, T1, String?, T3?, Int32) -> @AndroidContent.Intent?
+pub fn[T : @AndroidContent.IsIntent] SettingInjectorService::remove_sticky_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] SettingInjectorService::remove_sticky_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn SettingInjectorService::resources(Self) -> @AndroidContentRes.Resources
+pub fn SettingInjectorService::revoke_self_permission_on_kill(Self, String) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaUtil.IsCollection] SettingInjectorService::revoke_self_permissions_on_kill(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidNet.IsUri] SettingInjectorService::revoke_uri_permission(Self, T, Int32) -> Unit
+pub fn[T : @AndroidNet.IsUri] SettingInjectorService::revoke_uri_permission_string_uri_int(Self, String, T, Int32) -> Unit
+pub fn[T : @AndroidContent.IsIntent] SettingInjectorService::send_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] SettingInjectorService::send_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] SettingInjectorService::send_broadcast_as_user_string(Self, T0, T1, String) -> Unit
+pub fn[T : @AndroidContent.IsIntent] SettingInjectorService::send_broadcast_string(Self, T, String?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] SettingInjectorService::send_broadcast_string_bundle(Self, T0, String?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] SettingInjectorService::send_broadcast_with_multiple_permissions(Self, T, @JniRuntime.JObjectArray[@JavaLang.JString]) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] SettingInjectorService::send_ordered_broadcast(Self, T, String?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] SettingInjectorService::send_ordered_broadcast_as_user(Self, T0, T1, String?, T3?, T4?, Int32, String?, T7?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] SettingInjectorService::send_ordered_broadcast_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, T2?, T3?, Int32, String?, T6?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle] SettingInjectorService::send_ordered_broadcast_bundle(Self, T0, String?, T2?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T2 : @AndroidOs.IsBundle, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] SettingInjectorService::send_ordered_broadcast_bundle_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, T2?, T3?, T4?, Int32, String?, T7?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T4 : @AndroidContent.IsBroadcastReceiver, T5 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle, T8 : @AndroidOs.IsBundle] SettingInjectorService::send_ordered_broadcast_int_string_string_broadcast_receiver_handler_string_bundle_bundle(Self, T0, Int32, String?, String?, T4?, T5?, String?, T7?, T8?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T3 : @AndroidContent.IsBroadcastReceiver, T4 : @AndroidOs.IsHandler, T7 : @AndroidOs.IsBundle] SettingInjectorService::send_ordered_broadcast_string_broadcast_receiver_handler_int_string_bundle(Self, T0, String?, String?, T3?, T4?, Int32, String?, T7?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] SettingInjectorService::send_sticky_broadcast(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle] SettingInjectorService::send_sticky_broadcast_as_user(Self, T0, T1) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] SettingInjectorService::send_sticky_broadcast_bundle(Self, T0, T1?) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidContent.IsBroadcastReceiver, T2 : @AndroidOs.IsHandler, T5 : @AndroidOs.IsBundle] SettingInjectorService::send_sticky_ordered_broadcast(Self, T0, T1?, T2?, Int32, String?, T5?) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsUserHandle, T2 : @AndroidContent.IsBroadcastReceiver, T3 : @AndroidOs.IsHandler, T6 : @AndroidOs.IsBundle] SettingInjectorService::send_sticky_ordered_broadcast_as_user(Self, T0, T1, T2?, T3?, Int32, String?, T6?) -> Unit
+pub fn SettingInjectorService::set_theme(Self, Int32) -> Unit
+pub fn[T : @AndroidGraphics.IsBitmap] SettingInjectorService::set_wallpaper(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @JavaIo.IsInputStream] SettingInjectorService::set_wallpaper_input_stream(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn SettingInjectorService::start_activities(Self, @JniRuntime.JObjectArray[@AndroidContent.Intent]) -> Unit
+pub fn[T : @AndroidOs.IsBundle] SettingInjectorService::start_activities_bundle(Self, @JniRuntime.JObjectArray[@AndroidContent.Intent], T?) -> Unit
+pub fn[T : @AndroidContent.IsIntent] SettingInjectorService::start_activity(Self, T) -> Unit
+pub fn[T0 : @AndroidContent.IsIntent, T1 : @AndroidOs.IsBundle] SettingInjectorService::start_activity_bundle(Self, T0, T1?) -> Unit
+pub fn[T : @AndroidContent.IsIntent] SettingInjectorService::start_foreground_service(Self, T) -> @AndroidContent.ComponentName?
+pub fn[T0 : @AndroidContent.IsComponentName, T2 : @AndroidOs.IsBundle] SettingInjectorService::start_instrumentation(Self, T0, String?, T2?) -> Bool
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent] SettingInjectorService::start_intent_sender(Self, T0, T1?, Int32, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn[T0 : @AndroidContent.IsIntentSender, T1 : @AndroidContent.IsIntent, T5 : @AndroidOs.IsBundle] SettingInjectorService::start_intent_sender_bundle(Self, T0, T1?, Int32, Int32, Int32, T5?) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsIntent] SettingInjectorService::start_service(Self, T) -> @AndroidContent.ComponentName?
+pub fn SettingInjectorService::static_class_name() -> Bytes?
+pub fn[T : @AndroidContent.IsIntent] SettingInjectorService::stop_service(Self, T) -> Bool
+pub fn SettingInjectorService::tap(Self, (Self) -> Unit) -> Self
+pub fn SettingInjectorService::theme(Self) -> @AndroidContentRes.Resources_Theme
+pub fn SettingInjectorService::to_repr(Self) -> @debug.Repr
+pub fn SettingInjectorService::to_string(Self) -> String
+pub fn[T : @AndroidContent.IsServiceConnection] SettingInjectorService::unbind_service(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsComponentCallbacks] SettingInjectorService::unregister_component_callbacks(Self, T) -> Unit
+pub fn[T : @JavaUtilFunction.IsIntConsumer] SettingInjectorService::unregister_device_id_change_listener(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidContent.IsBroadcastReceiver] SettingInjectorService::unregister_receiver(Self, T) -> Unit
+pub fn[T : @AndroidContent.IsServiceConnection] SettingInjectorService::update_service_group(Self, T, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn SettingInjectorService::wallpaper(Self) -> @AndroidGraphicsDrawable.Drawable?
+pub fn SettingInjectorService::wallpaper_desired_minimum_height(Self) -> Int32
+pub fn SettingInjectorService::wallpaper_desired_minimum_width(Self) -> Int32
+pub impl Eq for SettingInjectorService
+pub impl Hash for SettingInjectorService
+pub impl Show for SettingInjectorService
+pub impl @debug.Debug for SettingInjectorService
+pub impl @AndroidContent.IsComponentCallbacks for SettingInjectorService
+pub impl @AndroidContent.IsComponentCallbacks2 for SettingInjectorService
+pub impl @AndroidContent.IsContext for SettingInjectorService
+pub impl @AndroidContent.IsContextWrapper for SettingInjectorService
+pub impl IsSettingInjectorService for SettingInjectorService
+pub impl @JavaLang.IsObject for SettingInjectorService
+pub impl @JniRuntime.JavaObject for SettingInjectorService
 
 // Type aliases
 
 // Traits
+pub(open) trait IsAddress {
+  fn as_address(Self) -> Address
+}
+
+pub(open) trait IsCriteria {
+  fn as_criteria(Self) -> Criteria
+}
+
+pub(open) trait IsGeocoder {
+  fn as_geocoder(Self) -> Geocoder
+}
+
+pub(open) trait IsGeocoder_GeocodeListener {
+  fn as_geocoder_geocode_listener(Self) -> Geocoder_GeocodeListener
+}
+
+pub(open) trait IsGnssAntennaInfo {
+  fn as_gnss_antenna_info(Self) -> GnssAntennaInfo
+}
+
+pub(open) trait IsGnssAntennaInfo_Builder {
+  fn as_gnss_antenna_info_builder(Self) -> GnssAntennaInfo_Builder
+}
+
+pub(open) trait IsGnssAntennaInfo_Listener {
+  fn as_gnss_antenna_info_listener(Self) -> GnssAntennaInfo_Listener
+}
+
+pub(open) trait IsGnssAntennaInfo_PhaseCenterOffset {
+  fn as_gnss_antenna_info_phase_center_offset(Self) -> GnssAntennaInfo_PhaseCenterOffset
+}
+
+pub(open) trait IsGnssAntennaInfo_SphericalCorrections {
+  fn as_gnss_antenna_info_spherical_corrections(Self) -> GnssAntennaInfo_SphericalCorrections
+}
+
+pub(open) trait IsGnssAutomaticGainControl {
+  fn as_gnss_automatic_gain_control(Self) -> GnssAutomaticGainControl
+}
+
+pub(open) trait IsGnssAutomaticGainControl_Builder {
+  fn as_gnss_automatic_gain_control_builder(Self) -> GnssAutomaticGainControl_Builder
+}
+
+pub(open) trait IsGnssCapabilities {
+  fn as_gnss_capabilities(Self) -> GnssCapabilities
+}
+
+pub(open) trait IsGnssCapabilities_Builder {
+  fn as_gnss_capabilities_builder(Self) -> GnssCapabilities_Builder
+}
+
+pub(open) trait IsGnssClock {
+  fn as_gnss_clock(Self) -> GnssClock
+}
+
+pub(open) trait IsGnssMeasurement {
+  fn as_gnss_measurement(Self) -> GnssMeasurement
+}
+
+pub(open) trait IsGnssMeasurementRequest {
+  fn as_gnss_measurement_request(Self) -> GnssMeasurementRequest
+}
+
+pub(open) trait IsGnssMeasurementRequest_Builder {
+  fn as_gnss_measurement_request_builder(Self) -> GnssMeasurementRequest_Builder
+}
+
+pub(open) trait IsGnssMeasurementsEvent {
+  fn as_gnss_measurements_event(Self) -> GnssMeasurementsEvent
+}
+
+pub(open) trait IsGnssMeasurementsEvent_Builder {
+  fn as_gnss_measurements_event_builder(Self) -> GnssMeasurementsEvent_Builder
+}
+
+pub(open) trait IsGnssMeasurementsEvent_Callback {
+  fn as_gnss_measurements_event_callback(Self) -> GnssMeasurementsEvent_Callback
+}
+
+pub(open) trait IsGnssNavigationMessage {
+  fn as_gnss_navigation_message(Self) -> GnssNavigationMessage
+}
+
+pub(open) trait IsGnssNavigationMessage_Callback {
+  fn as_gnss_navigation_message_callback(Self) -> GnssNavigationMessage_Callback
+}
+
+pub(open) trait IsGnssSignalType {
+  fn as_gnss_signal_type(Self) -> GnssSignalType
+}
+
+pub(open) trait IsGnssStatus {
+  fn as_gnss_status(Self) -> GnssStatus
+}
+
+pub(open) trait IsGnssStatus_Builder {
+  fn as_gnss_status_builder(Self) -> GnssStatus_Builder
+}
+
+pub(open) trait IsGnssStatus_Callback {
+  fn as_gnss_status_callback(Self) -> GnssStatus_Callback
+}
+
+pub(open) trait IsGpsSatellite {
+  fn as_gps_satellite(Self) -> GpsSatellite
+}
+
+pub(open) trait IsGpsStatus {
+  fn as_gps_status(Self) -> GpsStatus
+}
+
+pub(open) trait IsGpsStatus_Listener {
+  fn as_gps_status_listener(Self) -> GpsStatus_Listener
+}
+
+pub(open) trait IsGpsStatus_NmeaListener {
+  fn as_gps_status_nmea_listener(Self) -> GpsStatus_NmeaListener
+}
+
 pub(open) trait IsLocation {
   fn as_location(Self) -> Location
+}
+
+pub(open) trait IsLocationListener {
+  fn as_location_listener(Self) -> LocationListener
+}
+
+pub(open) trait IsLocationManager {
+  fn as_location_manager(Self) -> LocationManager
+}
+
+pub(open) trait IsLocationProvider {
+  fn as_location_provider(Self) -> LocationProvider
+}
+
+pub(open) trait IsLocationRequest {
+  fn as_location_request(Self) -> LocationRequest
+}
+
+pub(open) trait IsLocationRequest_Builder {
+  fn as_location_request_builder(Self) -> LocationRequest_Builder
+}
+
+pub(open) trait IsOnNmeaMessageListener {
+  fn as_on_nmea_message_listener(Self) -> OnNmeaMessageListener
+}
+
+pub(open) trait IsSettingInjectorService {
+  fn as_setting_injector_service(Self) -> SettingInjectorService
 }

@@ -164,6 +164,12 @@ pub const TextBoundsInfo_FLAG_CHARACTER_WHITESPACE : Int32 = 1
 
 pub const TextBoundsInfo_FLAG_LINE_IS_RTL : Int32 = 8
 
+pub fn[V : @AndroidView.IsView] hide_soft_keyboard(V) -> Bool
+
+pub fn[V : @AndroidView.IsView] new_canvas_input_connection(V, on_commit~ : (String) -> Unit, on_composing~ : (String, Int32) -> Unit, on_finish_composing~ : () -> Unit, on_delete_surrounding~ : (Int32, Int32) -> Unit) -> BaseInputConnection raise @JniRuntime.JniError
+
+pub fn[V : @AndroidView.IsView] show_soft_keyboard(V) -> Bool
+
 // Errors
 
 // Types and methods
@@ -187,6 +193,7 @@ pub fn BaseInputConnection::editable(Self) -> @AndroidText.Editable?
 pub fn BaseInputConnection::end_batch_edit(Self) -> Bool
 pub fn BaseInputConnection::equal(Self, Self) -> Bool
 pub fn BaseInputConnection::finish_composing_text(Self) -> Bool
+pub fn BaseInputConnection::from_impl(&BaseInputConnectionImpl, @AndroidView.View, Bool) -> Self raise @JniRuntime.JniError
 pub fn BaseInputConnection::from_jobject(@JniRuntime.JObject) -> Self
 pub fn[T : @AndroidText.IsSpannable] BaseInputConnection::get_composing_span_end(T) -> Int32
 pub fn[T : @AndroidText.IsSpannable] BaseInputConnection::get_composing_span_start(T) -> Int32
@@ -200,6 +207,7 @@ pub fn BaseInputConnection::get_text_before_cursor(Self, Int32, Int32) -> @JavaL
 pub fn BaseInputConnection::handler(Self) -> @AndroidOs.Handler?
 pub fn BaseInputConnection::hash(Self) -> Int32
 pub fn BaseInputConnection::hash_combine(Self, Hasher) -> Unit
+pub fn BaseInputConnection::impl_class_name() -> String
 pub fn[T : @AndroidView.IsView] BaseInputConnection::new(T, Bool) -> Self
 pub fn BaseInputConnection::not_equal(Self, Self) -> Bool
 pub fn BaseInputConnection::output(Self, &Logger) -> Unit
@@ -209,7 +217,9 @@ pub fn[T0 : IsHandwritingGesture, T1 : @JavaUtilConcurrent.IsExecutor, T2 : @Jav
 pub fn[T : @AndroidOs.IsBundle] BaseInputConnection::perform_private_command(Self, String, T) -> Bool
 pub fn BaseInputConnection::perform_spell_check(Self) -> Bool raise @JniRuntime.JniError
 pub fn[T0 : IsPreviewableHandwritingGesture, T1 : @AndroidOs.IsCancellationSignal] BaseInputConnection::preview_handwriting_gesture(Self, T0, T1?) -> Bool raise @JniRuntime.JniError
+pub fn BaseInputConnection::register_impl_factory((Self) -> &BaseInputConnectionImpl raise) -> Unit raise @JniRuntime.JniError
 pub fn[T : @AndroidText.IsSpannable] BaseInputConnection::remove_composing_spans(T) -> Unit
+pub fn BaseInputConnection::replace_impl_factory((Self) -> &BaseInputConnectionImpl raise) -> Unit raise @JniRuntime.JniError
 pub fn[T2 : @JavaLang.ToCharSequence, T4 : IsTextAttribute] BaseInputConnection::replace_text(Self, Int32, Int32, T2, Int32, T4?) -> Bool raise @JniRuntime.JniError
 pub fn BaseInputConnection::replace_text_available() -> Bool
 pub fn BaseInputConnection::report_fullscreen_mode(Self, Bool) -> Bool
@@ -225,6 +235,10 @@ pub fn[T0 : @JavaLang.ToCharSequence, T2 : IsTextAttribute] BaseInputConnection:
 pub fn BaseInputConnection::set_ime_consumes_input(Self, Bool) -> Bool raise @JniRuntime.JniError
 pub fn BaseInputConnection::set_selection(Self, Int32, Int32) -> Bool
 pub fn BaseInputConnection::static_class_name() -> Bytes?
+pub fn BaseInputConnection::super_commit_text(Self, @JavaLang.CharSequence?, Int32) -> Bool raise @JniRuntime.JniError
+pub fn BaseInputConnection::super_delete_surrounding_text(Self, Int32, Int32) -> Bool raise @JniRuntime.JniError
+pub fn BaseInputConnection::super_finish_composing_text(Self) -> Bool raise @JniRuntime.JniError
+pub fn BaseInputConnection::super_set_composing_text(Self, @JavaLang.CharSequence?, Int32) -> Bool raise @JniRuntime.JniError
 pub fn BaseInputConnection::take_snapshot(Self) -> TextSnapshot? raise @JniRuntime.JniError
 pub fn BaseInputConnection::take_snapshot_available() -> Bool
 pub fn BaseInputConnection::tap(Self, (Self) -> Unit) -> Self
@@ -2556,6 +2570,13 @@ pub impl @JniRuntime.JavaObject for TextSnapshot
 // Type aliases
 
 // Traits
+pub(open) trait BaseInputConnectionImpl {
+  fn commit_text(Self, BaseInputConnection, @JavaLang.CharSequence?, Int32) -> Bool raise = _
+  fn delete_surrounding_text(Self, BaseInputConnection, Int32, Int32) -> Bool raise = _
+  fn finish_composing_text(Self, BaseInputConnection) -> Bool raise = _
+  fn set_composing_text(Self, BaseInputConnection, @JavaLang.CharSequence?, Int32) -> Bool raise = _
+}
+
 pub(open) trait IsBaseInputConnection {
   fn as_base_input_connection(Self) -> BaseInputConnection
 }

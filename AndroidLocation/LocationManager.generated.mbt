@@ -1,0 +1,1 @@
+../generated/AndroidLocation/LocationManager.generated.mbt

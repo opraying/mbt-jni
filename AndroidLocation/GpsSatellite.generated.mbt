@@ -1,0 +1,1 @@
+../generated/AndroidLocation/GpsSatellite.generated.mbt

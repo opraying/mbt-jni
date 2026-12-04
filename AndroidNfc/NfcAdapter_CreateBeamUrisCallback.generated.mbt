@@ -1,0 +1,1 @@
+../generated/AndroidNfc/NfcAdapter_CreateBeamUrisCallback.generated.mbt

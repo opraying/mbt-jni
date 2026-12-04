@@ -1,0 +1,1 @@
+../generated/AndroidNfcTech/MifareUltralight.generated.mbt

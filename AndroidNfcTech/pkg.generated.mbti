@@ -1,0 +1,541 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/jni/AndroidNfcTech"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/jni/AndroidNfc",
+  "opraying/jni/JavaIo",
+  "opraying/jni/JavaLang",
+  "opraying/jni/JniRuntime",
+}
+
+// Values
+pub const MifareClassic_BLOCK_SIZE : Int32 = 16
+
+pub const MifareClassic_SIZE_1K : Int32 = 1024
+
+pub const MifareClassic_SIZE_2K : Int32 = 2048
+
+pub const MifareClassic_SIZE_4K : Int32 = 4096
+
+pub const MifareClassic_SIZE_MINI : Int32 = 320
+
+pub const MifareClassic_TYPE_CLASSIC : Int32 = 0
+
+pub const MifareClassic_TYPE_PLUS : Int32 = 1
+
+pub const MifareClassic_TYPE_PRO : Int32 = 2
+
+pub const MifareClassic_TYPE_UNKNOWN : Int32 = -1
+
+pub const MifareUltralight_PAGE_SIZE : Int32 = 4
+
+pub const MifareUltralight_TYPE_ULTRALIGHT : Int32 = 1
+
+pub const MifareUltralight_TYPE_ULTRALIGHT_C : Int32 = 2
+
+pub const MifareUltralight_TYPE_UNKNOWN : Int32 = -1
+
+pub const Ndef_MIFARE_CLASSIC : String = "com.nxp.ndef.mifareclassic"
+
+pub const Ndef_NFC_FORUM_TYPE_1 : String = "org.nfcforum.ndef.type1"
+
+pub const Ndef_NFC_FORUM_TYPE_2 : String = "org.nfcforum.ndef.type2"
+
+pub const Ndef_NFC_FORUM_TYPE_3 : String = "org.nfcforum.ndef.type3"
+
+pub const Ndef_NFC_FORUM_TYPE_4 : String = "org.nfcforum.ndef.type4"
+
+pub const NfcBarcode_TYPE_KOVIO : Int32 = 1
+
+pub const NfcBarcode_TYPE_UNKNOWN : Int32 = -1
+
+// Errors
+
+// Types and methods
+pub struct IsoDep(@JniRuntime.JObject)
+pub fn IsoDep::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn IsoDep::as_closeable(Self) -> @JavaIo.Closeable
+pub fn IsoDep::as_iso_dep(Self) -> Self
+pub fn IsoDep::as_jobject(Self) -> @JniRuntime.JObject
+pub fn IsoDep::as_object(Self) -> @JavaLang.Object
+pub fn IsoDep::as_tag_technology(Self) -> TagTechnology
+pub fn[T : @JniRuntime.JavaObject] IsoDep::cast(T) -> Self?
+pub fn IsoDep::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn IsoDep::connect(Self) -> Unit raise @JniRuntime.JniError
+pub fn IsoDep::equal(Self, Self) -> Bool
+pub fn IsoDep::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidNfc.IsTag] IsoDep::get(T) -> Self?
+pub fn IsoDep::hash(Self) -> Int32
+pub fn IsoDep::hash_combine(Self, Hasher) -> Unit
+pub fn IsoDep::hi_layer_response(Self) -> @JniRuntime.JByteArray?
+pub fn IsoDep::historical_bytes(Self) -> @JniRuntime.JByteArray?
+pub fn IsoDep::is_connected(Self) -> Bool
+pub fn IsoDep::is_extended_length_apdu_supported(Self) -> Bool
+pub fn IsoDep::max_transceive_length(Self) -> Int32
+pub fn IsoDep::not_equal(Self, Self) -> Bool
+pub fn IsoDep::output(Self, &Logger) -> Unit
+pub fn IsoDep::set_timeout(Self, Int32) -> Unit
+pub fn IsoDep::static_class_name() -> Bytes?
+pub fn IsoDep::tag(Self) -> @AndroidNfc.Tag?
+pub fn IsoDep::tap(Self, (Self) -> Unit) -> Self
+pub fn IsoDep::timeout(Self) -> Int32
+pub fn IsoDep::to_repr(Self) -> @debug.Repr
+pub fn IsoDep::to_string(Self) -> String
+pub fn IsoDep::transceive(Self, @JniRuntime.JByteArray) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub impl Eq for IsoDep
+pub impl Hash for IsoDep
+pub impl Show for IsoDep
+pub impl @debug.Debug for IsoDep
+pub impl IsIsoDep for IsoDep
+pub impl IsTagTechnology for IsoDep
+pub impl @JavaIo.IsCloseable for IsoDep
+pub impl @JavaLang.IsAutoCloseable for IsoDep
+pub impl @JavaLang.IsObject for IsoDep
+pub impl @JniRuntime.JavaObject for IsoDep
+
+pub struct MifareClassic(@JniRuntime.JObject)
+pub fn MifareClassic::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn MifareClassic::as_closeable(Self) -> @JavaIo.Closeable
+pub fn MifareClassic::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MifareClassic::as_mifare_classic(Self) -> Self
+pub fn MifareClassic::as_object(Self) -> @JavaLang.Object
+pub fn MifareClassic::as_tag_technology(Self) -> TagTechnology
+pub fn MifareClassic::authenticate_sector_with_key_a(Self, Int32, @JniRuntime.JByteArray) -> Bool raise @JniRuntime.JniError
+pub fn MifareClassic::authenticate_sector_with_key_b(Self, Int32, @JniRuntime.JByteArray) -> Bool raise @JniRuntime.JniError
+pub fn MifareClassic::block_count(Self) -> Int32
+pub fn MifareClassic::block_to_sector(Self, Int32) -> Int32
+pub fn[T : @JniRuntime.JavaObject] MifareClassic::cast(T) -> Self?
+pub fn MifareClassic::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn MifareClassic::connect(Self) -> Unit raise @JniRuntime.JniError
+pub fn MifareClassic::decrement(Self, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn MifareClassic::equal(Self, Self) -> Bool
+pub fn MifareClassic::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidNfc.IsTag] MifareClassic::get(T) -> Self?
+pub fn MifareClassic::get_block_count_in_sector(Self, Int32) -> Int32
+pub fn MifareClassic::get_key_default() -> @JniRuntime.JByteArray?
+pub fn MifareClassic::get_key_mifare_application_directory() -> @JniRuntime.JByteArray?
+pub fn MifareClassic::get_key_nfc_forum() -> @JniRuntime.JByteArray?
+pub fn MifareClassic::get_type(Self) -> Int32
+pub fn MifareClassic::hash(Self) -> Int32
+pub fn MifareClassic::hash_combine(Self, Hasher) -> Unit
+pub fn MifareClassic::increment(Self, Int32, Int32) -> Unit raise @JniRuntime.JniError
+pub fn MifareClassic::is_connected(Self) -> Bool
+pub fn MifareClassic::max_transceive_length(Self) -> Int32
+pub fn MifareClassic::not_equal(Self, Self) -> Bool
+pub fn MifareClassic::output(Self, &Logger) -> Unit
+pub fn MifareClassic::read_block(Self, Int32) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn MifareClassic::restore(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn MifareClassic::sector_count(Self) -> Int32
+pub fn MifareClassic::sector_to_block(Self, Int32) -> Int32
+pub fn MifareClassic::set_timeout(Self, Int32) -> Unit
+pub fn MifareClassic::size(Self) -> Int32
+pub fn MifareClassic::static_class_name() -> Bytes?
+pub fn MifareClassic::tag(Self) -> @AndroidNfc.Tag?
+pub fn MifareClassic::tap(Self, (Self) -> Unit) -> Self
+pub fn MifareClassic::timeout(Self) -> Int32
+pub fn MifareClassic::to_repr(Self) -> @debug.Repr
+pub fn MifareClassic::to_string(Self) -> String
+pub fn MifareClassic::transceive(Self, @JniRuntime.JByteArray) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn MifareClassic::transfer(Self, Int32) -> Unit raise @JniRuntime.JniError
+pub fn MifareClassic::write_block(Self, Int32, @JniRuntime.JByteArray) -> Unit raise @JniRuntime.JniError
+pub impl Eq for MifareClassic
+pub impl Hash for MifareClassic
+pub impl Show for MifareClassic
+pub impl @debug.Debug for MifareClassic
+pub impl IsMifareClassic for MifareClassic
+pub impl IsTagTechnology for MifareClassic
+pub impl @JavaIo.IsCloseable for MifareClassic
+pub impl @JavaLang.IsAutoCloseable for MifareClassic
+pub impl @JavaLang.IsObject for MifareClassic
+pub impl @JniRuntime.JavaObject for MifareClassic
+
+pub struct MifareUltralight(@JniRuntime.JObject)
+pub fn MifareUltralight::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn MifareUltralight::as_closeable(Self) -> @JavaIo.Closeable
+pub fn MifareUltralight::as_jobject(Self) -> @JniRuntime.JObject
+pub fn MifareUltralight::as_mifare_ultralight(Self) -> Self
+pub fn MifareUltralight::as_object(Self) -> @JavaLang.Object
+pub fn MifareUltralight::as_tag_technology(Self) -> TagTechnology
+pub fn[T : @JniRuntime.JavaObject] MifareUltralight::cast(T) -> Self?
+pub fn MifareUltralight::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn MifareUltralight::connect(Self) -> Unit raise @JniRuntime.JniError
+pub fn MifareUltralight::equal(Self, Self) -> Bool
+pub fn MifareUltralight::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidNfc.IsTag] MifareUltralight::get(T) -> Self?
+pub fn MifareUltralight::get_type(Self) -> Int32
+pub fn MifareUltralight::hash(Self) -> Int32
+pub fn MifareUltralight::hash_combine(Self, Hasher) -> Unit
+pub fn MifareUltralight::is_connected(Self) -> Bool
+pub fn MifareUltralight::max_transceive_length(Self) -> Int32
+pub fn MifareUltralight::not_equal(Self, Self) -> Bool
+pub fn MifareUltralight::output(Self, &Logger) -> Unit
+pub fn MifareUltralight::read_pages(Self, Int32) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn MifareUltralight::set_timeout(Self, Int32) -> Unit
+pub fn MifareUltralight::static_class_name() -> Bytes?
+pub fn MifareUltralight::tag(Self) -> @AndroidNfc.Tag?
+pub fn MifareUltralight::tap(Self, (Self) -> Unit) -> Self
+pub fn MifareUltralight::timeout(Self) -> Int32
+pub fn MifareUltralight::to_repr(Self) -> @debug.Repr
+pub fn MifareUltralight::to_string(Self) -> String
+pub fn MifareUltralight::transceive(Self, @JniRuntime.JByteArray) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub fn MifareUltralight::write_page(Self, Int32, @JniRuntime.JByteArray) -> Unit raise @JniRuntime.JniError
+pub impl Eq for MifareUltralight
+pub impl Hash for MifareUltralight
+pub impl Show for MifareUltralight
+pub impl @debug.Debug for MifareUltralight
+pub impl IsMifareUltralight for MifareUltralight
+pub impl IsTagTechnology for MifareUltralight
+pub impl @JavaIo.IsCloseable for MifareUltralight
+pub impl @JavaLang.IsAutoCloseable for MifareUltralight
+pub impl @JavaLang.IsObject for MifareUltralight
+pub impl @JniRuntime.JavaObject for MifareUltralight
+
+pub struct Ndef(@JniRuntime.JObject)
+pub fn Ndef::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn Ndef::as_closeable(Self) -> @JavaIo.Closeable
+pub fn Ndef::as_jobject(Self) -> @JniRuntime.JObject
+pub fn Ndef::as_ndef(Self) -> Self
+pub fn Ndef::as_object(Self) -> @JavaLang.Object
+pub fn Ndef::as_tag_technology(Self) -> TagTechnology
+pub fn Ndef::cached_ndef_message(Self) -> @AndroidNfc.NdefMessage?
+pub fn Ndef::can_make_read_only(Self) -> Bool
+pub fn[T : @JniRuntime.JavaObject] Ndef::cast(T) -> Self?
+pub fn Ndef::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn Ndef::connect(Self) -> Unit raise @JniRuntime.JniError
+pub fn Ndef::equal(Self, Self) -> Bool
+pub fn Ndef::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidNfc.IsTag] Ndef::get(T) -> Self?
+pub fn Ndef::get_type(Self) -> String?
+pub fn Ndef::hash(Self) -> Int32
+pub fn Ndef::hash_combine(Self, Hasher) -> Unit
+pub fn Ndef::is_connected(Self) -> Bool
+pub fn Ndef::is_writable(Self) -> Bool
+pub fn Ndef::make_read_only(Self) -> Bool raise @JniRuntime.JniError
+pub fn Ndef::max_size(Self) -> Int32
+pub fn Ndef::ndef_message(Self) -> @AndroidNfc.NdefMessage? raise @JniRuntime.JniError
+pub fn Ndef::not_equal(Self, Self) -> Bool
+pub fn Ndef::output(Self, &Logger) -> Unit
+pub fn Ndef::static_class_name() -> Bytes?
+pub fn Ndef::tag(Self) -> @AndroidNfc.Tag?
+pub fn Ndef::tap(Self, (Self) -> Unit) -> Self
+pub fn Ndef::to_repr(Self) -> @debug.Repr
+pub fn Ndef::to_string(Self) -> String
+pub fn[T : @AndroidNfc.IsNdefMessage] Ndef::write_ndef_message(Self, T) -> Unit raise @JniRuntime.JniError
+pub impl Eq for Ndef
+pub impl Hash for Ndef
+pub impl Show for Ndef
+pub impl @debug.Debug for Ndef
+pub impl IsNdef for Ndef
+pub impl IsTagTechnology for Ndef
+pub impl @JavaIo.IsCloseable for Ndef
+pub impl @JavaLang.IsAutoCloseable for Ndef
+pub impl @JavaLang.IsObject for Ndef
+pub impl @JniRuntime.JavaObject for Ndef
+
+pub struct NdefFormatable(@JniRuntime.JObject)
+pub fn NdefFormatable::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn NdefFormatable::as_closeable(Self) -> @JavaIo.Closeable
+pub fn NdefFormatable::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NdefFormatable::as_ndef_formatable(Self) -> Self
+pub fn NdefFormatable::as_object(Self) -> @JavaLang.Object
+pub fn NdefFormatable::as_tag_technology(Self) -> TagTechnology
+pub fn[T : @JniRuntime.JavaObject] NdefFormatable::cast(T) -> Self?
+pub fn NdefFormatable::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn NdefFormatable::connect(Self) -> Unit raise @JniRuntime.JniError
+pub fn NdefFormatable::equal(Self, Self) -> Bool
+pub fn[T : @AndroidNfc.IsNdefMessage] NdefFormatable::format(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn[T : @AndroidNfc.IsNdefMessage] NdefFormatable::format_read_only(Self, T) -> Unit raise @JniRuntime.JniError
+pub fn NdefFormatable::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidNfc.IsTag] NdefFormatable::get(T) -> Self?
+pub fn NdefFormatable::hash(Self) -> Int32
+pub fn NdefFormatable::hash_combine(Self, Hasher) -> Unit
+pub fn NdefFormatable::is_connected(Self) -> Bool
+pub fn NdefFormatable::not_equal(Self, Self) -> Bool
+pub fn NdefFormatable::output(Self, &Logger) -> Unit
+pub fn NdefFormatable::static_class_name() -> Bytes?
+pub fn NdefFormatable::tag(Self) -> @AndroidNfc.Tag?
+pub fn NdefFormatable::tap(Self, (Self) -> Unit) -> Self
+pub fn NdefFormatable::to_repr(Self) -> @debug.Repr
+pub fn NdefFormatable::to_string(Self) -> String
+pub impl Eq for NdefFormatable
+pub impl Hash for NdefFormatable
+pub impl Show for NdefFormatable
+pub impl @debug.Debug for NdefFormatable
+pub impl IsNdefFormatable for NdefFormatable
+pub impl IsTagTechnology for NdefFormatable
+pub impl @JavaIo.IsCloseable for NdefFormatable
+pub impl @JavaLang.IsAutoCloseable for NdefFormatable
+pub impl @JavaLang.IsObject for NdefFormatable
+pub impl @JniRuntime.JavaObject for NdefFormatable
+
+pub struct NfcA(@JniRuntime.JObject)
+pub fn NfcA::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn NfcA::as_closeable(Self) -> @JavaIo.Closeable
+pub fn NfcA::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NfcA::as_nfc_a(Self) -> Self
+pub fn NfcA::as_object(Self) -> @JavaLang.Object
+pub fn NfcA::as_tag_technology(Self) -> TagTechnology
+pub fn NfcA::atqa(Self) -> @JniRuntime.JByteArray?
+pub fn[T : @JniRuntime.JavaObject] NfcA::cast(T) -> Self?
+pub fn NfcA::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn NfcA::connect(Self) -> Unit raise @JniRuntime.JniError
+pub fn NfcA::equal(Self, Self) -> Bool
+pub fn NfcA::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidNfc.IsTag] NfcA::get(T) -> Self?
+pub fn NfcA::hash(Self) -> Int32
+pub fn NfcA::hash_combine(Self, Hasher) -> Unit
+pub fn NfcA::is_connected(Self) -> Bool
+pub fn NfcA::max_transceive_length(Self) -> Int32
+pub fn NfcA::not_equal(Self, Self) -> Bool
+pub fn NfcA::output(Self, &Logger) -> Unit
+pub fn NfcA::sak(Self) -> Int16
+pub fn NfcA::set_timeout(Self, Int32) -> Unit
+pub fn NfcA::static_class_name() -> Bytes?
+pub fn NfcA::tag(Self) -> @AndroidNfc.Tag?
+pub fn NfcA::tap(Self, (Self) -> Unit) -> Self
+pub fn NfcA::timeout(Self) -> Int32
+pub fn NfcA::to_repr(Self) -> @debug.Repr
+pub fn NfcA::to_string(Self) -> String
+pub fn NfcA::transceive(Self, @JniRuntime.JByteArray) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub impl Eq for NfcA
+pub impl Hash for NfcA
+pub impl Show for NfcA
+pub impl @debug.Debug for NfcA
+pub impl IsNfcA for NfcA
+pub impl IsTagTechnology for NfcA
+pub impl @JavaIo.IsCloseable for NfcA
+pub impl @JavaLang.IsAutoCloseable for NfcA
+pub impl @JavaLang.IsObject for NfcA
+pub impl @JniRuntime.JavaObject for NfcA
+
+pub struct NfcB(@JniRuntime.JObject)
+pub fn NfcB::application_data(Self) -> @JniRuntime.JByteArray?
+pub fn NfcB::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn NfcB::as_closeable(Self) -> @JavaIo.Closeable
+pub fn NfcB::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NfcB::as_nfc_b(Self) -> Self
+pub fn NfcB::as_object(Self) -> @JavaLang.Object
+pub fn NfcB::as_tag_technology(Self) -> TagTechnology
+pub fn[T : @JniRuntime.JavaObject] NfcB::cast(T) -> Self?
+pub fn NfcB::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn NfcB::connect(Self) -> Unit raise @JniRuntime.JniError
+pub fn NfcB::equal(Self, Self) -> Bool
+pub fn NfcB::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidNfc.IsTag] NfcB::get(T) -> Self?
+pub fn NfcB::hash(Self) -> Int32
+pub fn NfcB::hash_combine(Self, Hasher) -> Unit
+pub fn NfcB::is_connected(Self) -> Bool
+pub fn NfcB::max_transceive_length(Self) -> Int32
+pub fn NfcB::not_equal(Self, Self) -> Bool
+pub fn NfcB::output(Self, &Logger) -> Unit
+pub fn NfcB::protocol_info(Self) -> @JniRuntime.JByteArray?
+pub fn NfcB::static_class_name() -> Bytes?
+pub fn NfcB::tag(Self) -> @AndroidNfc.Tag?
+pub fn NfcB::tap(Self, (Self) -> Unit) -> Self
+pub fn NfcB::to_repr(Self) -> @debug.Repr
+pub fn NfcB::to_string(Self) -> String
+pub fn NfcB::transceive(Self, @JniRuntime.JByteArray) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub impl Eq for NfcB
+pub impl Hash for NfcB
+pub impl Show for NfcB
+pub impl @debug.Debug for NfcB
+pub impl IsNfcB for NfcB
+pub impl IsTagTechnology for NfcB
+pub impl @JavaIo.IsCloseable for NfcB
+pub impl @JavaLang.IsAutoCloseable for NfcB
+pub impl @JavaLang.IsObject for NfcB
+pub impl @JniRuntime.JavaObject for NfcB
+
+pub struct NfcBarcode(@JniRuntime.JObject)
+pub fn NfcBarcode::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn NfcBarcode::as_closeable(Self) -> @JavaIo.Closeable
+pub fn NfcBarcode::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NfcBarcode::as_nfc_barcode(Self) -> Self
+pub fn NfcBarcode::as_object(Self) -> @JavaLang.Object
+pub fn NfcBarcode::as_tag_technology(Self) -> TagTechnology
+pub fn NfcBarcode::barcode(Self) -> @JniRuntime.JByteArray?
+pub fn[T : @JniRuntime.JavaObject] NfcBarcode::cast(T) -> Self?
+pub fn NfcBarcode::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn NfcBarcode::connect(Self) -> Unit raise @JniRuntime.JniError
+pub fn NfcBarcode::equal(Self, Self) -> Bool
+pub fn NfcBarcode::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidNfc.IsTag] NfcBarcode::get(T) -> Self?
+pub fn NfcBarcode::get_type(Self) -> Int32
+pub fn NfcBarcode::hash(Self) -> Int32
+pub fn NfcBarcode::hash_combine(Self, Hasher) -> Unit
+pub fn NfcBarcode::is_connected(Self) -> Bool
+pub fn NfcBarcode::not_equal(Self, Self) -> Bool
+pub fn NfcBarcode::output(Self, &Logger) -> Unit
+pub fn NfcBarcode::static_class_name() -> Bytes?
+pub fn NfcBarcode::tag(Self) -> @AndroidNfc.Tag?
+pub fn NfcBarcode::tap(Self, (Self) -> Unit) -> Self
+pub fn NfcBarcode::to_repr(Self) -> @debug.Repr
+pub fn NfcBarcode::to_string(Self) -> String
+pub impl Eq for NfcBarcode
+pub impl Hash for NfcBarcode
+pub impl Show for NfcBarcode
+pub impl @debug.Debug for NfcBarcode
+pub impl IsNfcBarcode for NfcBarcode
+pub impl IsTagTechnology for NfcBarcode
+pub impl @JavaIo.IsCloseable for NfcBarcode
+pub impl @JavaLang.IsAutoCloseable for NfcBarcode
+pub impl @JavaLang.IsObject for NfcBarcode
+pub impl @JniRuntime.JavaObject for NfcBarcode
+
+pub struct NfcF(@JniRuntime.JObject)
+pub fn NfcF::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn NfcF::as_closeable(Self) -> @JavaIo.Closeable
+pub fn NfcF::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NfcF::as_nfc_f(Self) -> Self
+pub fn NfcF::as_object(Self) -> @JavaLang.Object
+pub fn NfcF::as_tag_technology(Self) -> TagTechnology
+pub fn[T : @JniRuntime.JavaObject] NfcF::cast(T) -> Self?
+pub fn NfcF::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn NfcF::connect(Self) -> Unit raise @JniRuntime.JniError
+pub fn NfcF::equal(Self, Self) -> Bool
+pub fn NfcF::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidNfc.IsTag] NfcF::get(T) -> Self?
+pub fn NfcF::hash(Self) -> Int32
+pub fn NfcF::hash_combine(Self, Hasher) -> Unit
+pub fn NfcF::is_connected(Self) -> Bool
+pub fn NfcF::manufacturer(Self) -> @JniRuntime.JByteArray?
+pub fn NfcF::max_transceive_length(Self) -> Int32
+pub fn NfcF::not_equal(Self, Self) -> Bool
+pub fn NfcF::output(Self, &Logger) -> Unit
+pub fn NfcF::set_timeout(Self, Int32) -> Unit
+pub fn NfcF::static_class_name() -> Bytes?
+pub fn NfcF::system_code(Self) -> @JniRuntime.JByteArray?
+pub fn NfcF::tag(Self) -> @AndroidNfc.Tag?
+pub fn NfcF::tap(Self, (Self) -> Unit) -> Self
+pub fn NfcF::timeout(Self) -> Int32
+pub fn NfcF::to_repr(Self) -> @debug.Repr
+pub fn NfcF::to_string(Self) -> String
+pub fn NfcF::transceive(Self, @JniRuntime.JByteArray) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub impl Eq for NfcF
+pub impl Hash for NfcF
+pub impl Show for NfcF
+pub impl @debug.Debug for NfcF
+pub impl IsNfcF for NfcF
+pub impl IsTagTechnology for NfcF
+pub impl @JavaIo.IsCloseable for NfcF
+pub impl @JavaLang.IsAutoCloseable for NfcF
+pub impl @JavaLang.IsObject for NfcF
+pub impl @JniRuntime.JavaObject for NfcF
+
+pub struct NfcV(@JniRuntime.JObject)
+pub fn NfcV::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn NfcV::as_closeable(Self) -> @JavaIo.Closeable
+pub fn NfcV::as_jobject(Self) -> @JniRuntime.JObject
+pub fn NfcV::as_nfc_v(Self) -> Self
+pub fn NfcV::as_object(Self) -> @JavaLang.Object
+pub fn NfcV::as_tag_technology(Self) -> TagTechnology
+pub fn[T : @JniRuntime.JavaObject] NfcV::cast(T) -> Self?
+pub fn NfcV::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn NfcV::connect(Self) -> Unit raise @JniRuntime.JniError
+pub fn NfcV::dsf_id(Self) -> Byte
+pub fn NfcV::equal(Self, Self) -> Bool
+pub fn NfcV::from_jobject(@JniRuntime.JObject) -> Self
+pub fn[T : @AndroidNfc.IsTag] NfcV::get(T) -> Self?
+pub fn NfcV::hash(Self) -> Int32
+pub fn NfcV::hash_combine(Self, Hasher) -> Unit
+pub fn NfcV::is_connected(Self) -> Bool
+pub fn NfcV::max_transceive_length(Self) -> Int32
+pub fn NfcV::not_equal(Self, Self) -> Bool
+pub fn NfcV::output(Self, &Logger) -> Unit
+pub fn NfcV::response_flags(Self) -> Byte
+pub fn NfcV::static_class_name() -> Bytes?
+pub fn NfcV::tag(Self) -> @AndroidNfc.Tag?
+pub fn NfcV::tap(Self, (Self) -> Unit) -> Self
+pub fn NfcV::to_repr(Self) -> @debug.Repr
+pub fn NfcV::to_string(Self) -> String
+pub fn NfcV::transceive(Self, @JniRuntime.JByteArray) -> @JniRuntime.JByteArray? raise @JniRuntime.JniError
+pub impl Eq for NfcV
+pub impl Hash for NfcV
+pub impl Show for NfcV
+pub impl @debug.Debug for NfcV
+pub impl IsNfcV for NfcV
+pub impl IsTagTechnology for NfcV
+pub impl @JavaIo.IsCloseable for NfcV
+pub impl @JavaLang.IsAutoCloseable for NfcV
+pub impl @JavaLang.IsObject for NfcV
+pub impl @JniRuntime.JavaObject for NfcV
+
+pub struct TagTechnology(@JniRuntime.JObject)
+pub fn TagTechnology::as_auto_closeable(Self) -> @JavaLang.AutoCloseable
+pub fn TagTechnology::as_closeable(Self) -> @JavaIo.Closeable
+pub fn TagTechnology::as_jobject(Self) -> @JniRuntime.JObject
+pub fn TagTechnology::as_object(Self) -> @JavaLang.Object
+pub fn TagTechnology::as_tag_technology(Self) -> Self
+pub fn[T : @JniRuntime.JavaObject] TagTechnology::cast(T) -> Self?
+pub fn TagTechnology::close(Self) -> Unit raise @JniRuntime.JniError
+pub fn TagTechnology::connect(Self) -> Unit raise @JniRuntime.JniError
+pub fn TagTechnology::equal(Self, Self) -> Bool
+pub fn TagTechnology::from_jobject(@JniRuntime.JObject) -> Self
+pub fn TagTechnology::hash(Self) -> Int32
+pub fn TagTechnology::hash_combine(Self, Hasher) -> Unit
+pub fn TagTechnology::implement(tag? : () -> @AndroidNfc.Tag? raise?, connect? : () -> Unit raise?, close? : () -> Unit raise?, is_connected? : () -> Bool raise?) -> Self raise @JniRuntime.JniError
+pub fn TagTechnology::is_connected(Self) -> Bool
+pub fn TagTechnology::not_equal(Self, Self) -> Bool
+pub fn TagTechnology::output(Self, &Logger) -> Unit
+pub fn TagTechnology::static_class_name() -> Bytes?
+pub fn TagTechnology::tag(Self) -> @AndroidNfc.Tag?
+pub fn TagTechnology::tap(Self, (Self) -> Unit) -> Self
+pub fn TagTechnology::to_repr(Self) -> @debug.Repr
+pub fn TagTechnology::to_string(Self) -> String
+pub impl Eq for TagTechnology
+pub impl Hash for TagTechnology
+pub impl Show for TagTechnology
+pub impl @debug.Debug for TagTechnology
+pub impl IsTagTechnology for TagTechnology
+pub impl @JavaIo.IsCloseable for TagTechnology
+pub impl @JavaLang.IsAutoCloseable for TagTechnology
+pub impl @JavaLang.IsObject for TagTechnology
+pub impl @JniRuntime.JavaObject for TagTechnology
+
+// Type aliases
+
+// Traits
+pub(open) trait IsIsoDep {
+  fn as_iso_dep(Self) -> IsoDep
+}
+
+pub(open) trait IsMifareClassic {
+  fn as_mifare_classic(Self) -> MifareClassic
+}
+
+pub(open) trait IsMifareUltralight {
+  fn as_mifare_ultralight(Self) -> MifareUltralight
+}
+
+pub(open) trait IsNdef {
+  fn as_ndef(Self) -> Ndef
+}
+
+pub(open) trait IsNdefFormatable {
+  fn as_ndef_formatable(Self) -> NdefFormatable
+}
+
+pub(open) trait IsNfcA {
+  fn as_nfc_a(Self) -> NfcA
+}
+
+pub(open) trait IsNfcB {
+  fn as_nfc_b(Self) -> NfcB
+}
+
+pub(open) trait IsNfcBarcode {
+  fn as_nfc_barcode(Self) -> NfcBarcode
+}
+
+pub(open) trait IsNfcF {
+  fn as_nfc_f(Self) -> NfcF
+}
+
+pub(open) trait IsNfcV {
+  fn as_nfc_v(Self) -> NfcV
+}
+
+pub(open) trait IsTagTechnology {
+  fn as_tag_technology(Self) -> TagTechnology
+}

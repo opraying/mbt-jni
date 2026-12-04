@@ -1,0 +1,1 @@
+../generated/AndroidNfcTech/TagTechnology.generated.mbt
