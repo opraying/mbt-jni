@@ -107,7 +107,7 @@ if [[ "${is_compile}" -eq 1 ]]; then
     done
   fi
 else
-  pic+=(-Wl,-z,max-page-size="${page}" -Wl,--gc-sections -Wl,--build-id=sha1)
+  pic+=(-Wl,-z,max-page-size="${page}" -Wl,--gc-sections -Wl,--icf=safe -Wl,--build-id=sha1)
 fi
 # Release size flags. Appended last so -Os wins over moon's -O2.
 # JNI_LTO=1 adds -flto on top; measured separately because it rebuilds everything.
@@ -115,7 +115,7 @@ if [[ "${JNI_OPT:-}" == "1" ]]; then
   if [[ "${is_compile}" -eq 1 ]]; then
     args+=(-Os)
   else
-    args+=(-Os -Wl,--icf=safe)
+    args+=(-Os)
   fi
 fi
 if [[ "${JNI_LTO:-}" == "1" ]]; then

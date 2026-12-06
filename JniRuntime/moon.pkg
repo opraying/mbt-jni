@@ -39,7 +39,7 @@ options(
   ],
   link: {
     "native": {
-      "stub-cc-flags": "-O2 -DNDEBUG -ffunction-sections -fdata-sections",
+      "stub-cc-flags": "-O2 -DNDEBUG -fvisibility=hidden -ffunction-sections -fdata-sections",
     },
   },
 )

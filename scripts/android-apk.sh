@@ -49,7 +49,7 @@ for ABI in $ABIS; do
   env ANDROID_ABI="$ABI" JNI_OPT="${JNI_OPT:-1}" JNI_LTO="${JNI_LTO:-}" \
     "$MOON_CC" -shared -o "$SO" \
     -Wl,--whole-archive "$ARCHIVE" -Wl,--no-whole-archive \
-    -Wl,--wrap=moonbit_panic -Wl,--export-dynamic \
+    -Wl,--wrap=moonbit_panic -Wl,--version-script="$SCRIPT_DIR/android-exports.map" \
     -Wl,--no-undefined -llog -landroid -lm -ldl
   BEFORE=$(wc -c < "$SO" | tr -d ' ')
   mkdir -p "$SYMS_DIR/$ABI"
