@@ -168,10 +168,30 @@ const ASYNC_REQ_CODE_MAX : Int32 = 0x7EFF
 let next_async_req_code : @ref.Ref[Int32] = @ref.Ref(ASYNC_REQ_CODE_MIN)
 
 ///|
-let pending_activity_results : Map[Int32, (Int32, JObject?) -> Unit] = Map([])
+let pending_activity_results : @ref.Ref[Map[Int32, (Int32, JObject?) -> Unit]?] = @ref.Ref(
+  None,
+)
 
 ///|
-let pending_permission_results : Map[Int32, (JObject, JObject) -> Unit] = Map([])
+let pending_permission_results : @ref.Ref[
+  Map[Int32, (JObject, JObject) -> Unit]?,
+] = @ref.Ref(None)
+
+///|
+fn activity_results_contains(code : Int32) -> Bool {
+  match pending_activity_results.val {
+    Some(m) => m.contains(code)
+    None => false
+  }
+}
+
+///|
+fn permission_results_contains(code : Int32) -> Bool {
+  match pending_permission_results.val {
+    Some(m) => m.contains(code)
+    None => false
+  }
+}
 
 ///|
 fn alloc_async_req_code() -> Int32 {
@@ -184,8 +204,7 @@ fn alloc_async_req_code() -> Int32 {
     } else {
       code + 1
     }
-    if !pending_activity_results.contains(code) &&
-      !pending_permission_results.contains(code) {
+    if !activity_results_contains(code) && !permission_results_contains(code) {
       return code
     }
     tries = tries + 1
@@ -206,14 +225,25 @@ pub fn alloc_activity_result_waiter(
   on_done : (Int32, JObject?) -> Unit,
 ) -> Int32 {
   let code = alloc_async_req_code()
-  pending_activity_results[code] = on_done
+  let m = match pending_activity_results.val {
+    Some(existing) => existing
+    None => {
+      let created : Map[Int32, (Int32, JObject?) -> Unit] = Map([])
+      pending_activity_results.val = Some(created)
+      created
+    }
+  }
+  m[code] = on_done
   code
 }
 
 ///|
 /// Remove a pending `onActivityResult` waiter if it has not yet completed.
 pub fn cancel_activity_result_waiter(request_code : Int32) -> Unit {
-  pending_activity_results.remove(request_code)
+  match pending_activity_results.val {
+    Some(m) => m.remove(request_code)
+    None => ()
+  }
 }
 
 ///|
@@ -224,13 +254,17 @@ pub fn dispatch_activity_result_host(
   result_code : Int32,
   data : JObject?,
 ) -> Bool {
-  match pending_activity_results.get(request_code) {
-    Some(cb) => {
-      pending_activity_results.remove(request_code)
-      cb(result_code, data)
-      true
-    }
+  match pending_activity_results.val {
     None => false
+    Some(m) =>
+      match m.get(request_code) {
+        Some(cb) => {
+          m.remove(request_code)
+          cb(result_code, data)
+          true
+        }
+        None => false
+      }
   }
 }
 
@@ -241,7 +275,15 @@ pub fn alloc_permission_result_waiter(
   on_done : (JObject, JObject) -> Unit,
 ) -> Int32 {
   let code = alloc_async_req_code()
-  pending_permission_results[code] = on_done
+  let m = match pending_permission_results.val {
+    Some(existing) => existing
+    None => {
+      let created : Map[Int32, (JObject, JObject) -> Unit] = Map([])
+      pending_permission_results.val = Some(created)
+      created
+    }
+  }
+  m[code] = on_done
   code
 }
 
@@ -249,7 +291,10 @@ pub fn alloc_permission_result_waiter(
 /// Remove a pending `onRequestPermissionsResult` waiter if it has not yet
 /// completed.
 pub fn cancel_permission_result_waiter(request_code : Int32) -> Unit {
-  pending_permission_results.remove(request_code)
+  match pending_permission_results.val {
+    Some(m) => m.remove(request_code)
+    None => ()
+  }
 }
 
 ///|
@@ -260,19 +305,89 @@ pub fn dispatch_permission_result_host(
   permissions : JObject,
   grant_results : JObject,
 ) -> Bool {
-  match pending_permission_results.get(request_code) {
-    Some(cb) => {
-      pending_permission_results.remove(request_code)
-      cb(permissions, grant_results)
-      true
-    }
+  match pending_permission_results.val {
     None => false
+    Some(m) =>
+      match m.get(request_code) {
+        Some(cb) => {
+          m.remove(request_code)
+          cb(permissions, grant_results)
+          true
+        }
+        None => false
+      }
   }
 }
 
 ///|
 fn run_life(f : (JObject) -> Unit, activity : JObject) -> Unit {
   f(activity)
+}
+
+///|
+#inline(never)
+fn dispatch_life_event(life : Life, kind : Int32, activity : JObject) -> Unit {
+  match kind {
+    0 => run_life(life.on_create, activity)
+    1 => run_life(life.on_start, activity)
+    2 => run_life(life.on_resume, activity)
+    3 => run_life(life.on_pause, activity)
+    4 => run_life(life.on_stop, activity)
+    5 => run_life(life.on_destroy, activity)
+    6 => {
+      run_life(life.on_configuration_changed, activity)
+      match adopt_object(jni_life_obj(0)) {
+        Some(cfg) => (life.on_configuration_changed_with)(activity, cfg)
+        None => ()
+      }
+    }
+    7 => {
+      run_life(life.on_back_pressed, activity)
+      if (life.on_back_pressed_handled)(activity) {
+        jni_life_set_handled(1)
+      }
+    }
+    8 =>
+      match adopt_object(jni_life_obj(0)) {
+        Some(bundle) => (life.on_save_instance_state)(activity, bundle)
+        None => ()
+      }
+    9 =>
+      match adopt_object(jni_life_obj(0)) {
+        Some(bundle) => (life.on_restore_instance_state)(activity, bundle)
+        None => ()
+      }
+    12 => (life.on_new_intent)(activity, adopt_object(jni_life_obj(0)))
+    13 => (life.on_window_focus_changed)(activity, jni_life_i32(0) != 0)
+    14 => (life.on_trim_memory)(activity, jni_life_i32(0))
+    15 =>
+      match adopt_object(jni_life_obj(0)) {
+        Some(ev) =>
+          if (life.on_key_down)(activity, jni_life_i32(0), ev) {
+            jni_life_set_handled(1)
+          }
+        None => ()
+      }
+    16 =>
+      match adopt_object(jni_life_obj(0)) {
+        Some(ev) =>
+          if (life.on_key_up)(activity, jni_life_i32(0), ev) {
+            jni_life_set_handled(1)
+          }
+        None => ()
+      }
+    17 =>
+      match adopt_object(jni_life_obj(0)) {
+        Some(ev) =>
+          if (life.dispatch_key_event)(activity, ev) {
+            jni_life_set_handled(1)
+          }
+        None => ()
+      }
+    18 => run_life(life.on_low_memory, activity)
+    19 => run_life(life.on_restart, activity)
+    _ => ()
+  }
 }
 
 ///|
@@ -316,77 +431,7 @@ fn fire_life() -> Unit {
       }
       match life_box.val {
         None => ()
-        Some(box) => {
-          let life = box.life
-          if kind == 0 {
-            run_life(life.on_create, activity)
-          } else if kind == 1 {
-            run_life(life.on_start, activity)
-          } else if kind == 2 {
-            run_life(life.on_resume, activity)
-          } else if kind == 3 {
-            run_life(life.on_pause, activity)
-          } else if kind == 4 {
-            run_life(life.on_stop, activity)
-          } else if kind == 5 {
-            run_life(life.on_destroy, activity)
-          } else if kind == 6 {
-            run_life(life.on_configuration_changed, activity)
-            match adopt_object(jni_life_obj(0)) {
-              Some(cfg) => (life.on_configuration_changed_with)(activity, cfg)
-              None => ()
-            }
-          } else if kind == 7 {
-            run_life(life.on_back_pressed, activity)
-            if (life.on_back_pressed_handled)(activity) {
-              jni_life_set_handled(1)
-            }
-          } else if kind == 8 {
-            match adopt_object(jni_life_obj(0)) {
-              Some(bundle) => (life.on_save_instance_state)(activity, bundle)
-              None => ()
-            }
-          } else if kind == 9 {
-            match adopt_object(jni_life_obj(0)) {
-              Some(bundle) => (life.on_restore_instance_state)(activity, bundle)
-              None => ()
-            }
-          } else if kind == 12 {
-            (life.on_new_intent)(activity, adopt_object(jni_life_obj(0)))
-          } else if kind == 13 {
-            (life.on_window_focus_changed)(activity, jni_life_i32(0) != 0)
-          } else if kind == 14 {
-            (life.on_trim_memory)(activity, jni_life_i32(0))
-          } else if kind == 15 {
-            match adopt_object(jni_life_obj(0)) {
-              Some(ev) =>
-                if (life.on_key_down)(activity, jni_life_i32(0), ev) {
-                  jni_life_set_handled(1)
-                }
-              None => ()
-            }
-          } else if kind == 16 {
-            match adopt_object(jni_life_obj(0)) {
-              Some(ev) =>
-                if (life.on_key_up)(activity, jni_life_i32(0), ev) {
-                  jni_life_set_handled(1)
-                }
-              None => ()
-            }
-          } else if kind == 17 {
-            match adopt_object(jni_life_obj(0)) {
-              Some(ev) =>
-                if (life.dispatch_key_event)(activity, ev) {
-                  jni_life_set_handled(1)
-                }
-              None => ()
-            }
-          } else if kind == 18 {
-            run_life(life.on_low_memory, activity)
-          } else if kind == 19 {
-            run_life(life.on_restart, activity)
-          }
-        }
+        Some(box) => dispatch_life_event(box.life, kind, activity)
       }
     }
   }
@@ -416,19 +461,17 @@ fn fire_app_life() -> Unit {
       match app_life_box.val {
         None => ()
         Some(box) =>
-          if kind == 0 {
-            (box.on_attach_base_context)(app_obj)
-          } else if kind == 1 {
-            (box.on_create)(app_obj)
-          } else if kind == 2 {
-            (box.on_trim_memory)(app_obj, jni_app_life_i32())
-          } else if kind == 3 {
-            (box.on_low_memory)(app_obj)
-          } else if kind == 4 {
-            match adopt_object(jni_app_life_obj()) {
-              Some(cfg) => (box.on_configuration_changed)(app_obj, cfg)
-              None => ()
-            }
+          match kind {
+            0 => (box.on_attach_base_context)(app_obj)
+            1 => (box.on_create)(app_obj)
+            2 => (box.on_trim_memory)(app_obj, jni_app_life_i32())
+            3 => (box.on_low_memory)(app_obj)
+            4 =>
+              match adopt_object(jni_app_life_obj()) {
+                Some(cfg) => (box.on_configuration_changed)(app_obj, cfg)
+                None => ()
+              }
+            _ => ()
           }
       }
   }
