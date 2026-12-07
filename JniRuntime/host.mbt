@@ -595,6 +595,9 @@ pub fn base_adapter(
 ) -> JObject? {
   let box : AdapterBox = { get_count, get_item, get_item_id, get_view, }
   let handle = jni_pin_adapter(fn(call) { call() }, fn() { fire_adapter(box) })
+  if handle == 0L {
+    return None
+  }
   adopt_object(jni_new_adapter(handle))
 }
 
@@ -625,7 +628,7 @@ fn set_adapter_obj(value : JObject?) -> Unit {
       let _hold = obj
       ignore(_hold)
     }
-    None => jni_adapter_set_obj(jni_null_object())
+    None => jni_adapter_set_obj(null_object())
   }
 }
 

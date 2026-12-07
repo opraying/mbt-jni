@@ -53,17 +53,13 @@ pub fn gil_touch(x : Int32) -> Int32 {
 extern "C" fn jni_gil_touch(x : Int32) -> Int32 = "jni_gil_touch"
 
 ///|
-extern "C" fn jni_gil_release() -> Int32 = "jni_gil_release"
-
-///|
-extern "C" fn jni_gil_restore(token : Int32) -> Unit = "jni_gil_restore"
-
-///|
-/// Temporarily release the `JniRuntime` GIL while running `f`, always
-/// restoring it on normal return or error. Safe no-op on host targets.
+/// Deprecated: releasing the `JniRuntime` GIL while running arbitrary MoonBit
+/// closures is unsound because Perceus RC is single-threaded. Blocking C/JNI
+/// calls must release and restore the GIL inside C FFI stubs instead.
+/// This wrapper now executes `f` with the GIL held to preserve safety and API
+/// compatibility.
+#deprecated("Releasing the GIL around MoonBit closures is unsound; release the GIL inside C FFI stubs instead.")
 pub fn[R] with_gil_released(f : () -> R raise?) -> R raise? {
-  let token = jni_gil_release()
-  defer jni_gil_restore(token)
   f()
 }
 

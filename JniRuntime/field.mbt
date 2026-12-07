@@ -7,6 +7,7 @@ pub struct FieldCell {
   sig : Bytes
   is_static : Bool
   mut ready : Bool
+  mut cls_obj : JObject
   mut cls : JHandle
   mut fid : JField
 }
@@ -124,13 +125,15 @@ pub fn FieldCell::make(
   sig : Bytes,
   is_static : Bool,
 ) -> FieldCell {
+  let empty = null_object()
   {
     owner,
     name,
     sig,
     is_static,
     ready: false,
-    cls: jni_handle(jni_null_object()),
+    cls_obj: empty,
+    cls: jni_handle(empty),
     fid: jni_null_field(),
   }
 }
@@ -148,6 +151,7 @@ fn FieldCell::ensure(self : FieldCell) -> Unit {
       if jni_field_is_null(fid) != 0 {
         jni_abort_member(b"field", self.owner, self.name, self.sig)
       }
+      self.cls_obj = cls
       self.cls = jni_handle(cls)
       self.fid = fid
       self.ready = true
@@ -335,7 +339,7 @@ pub fn FieldCell::set_obj(
       let _hold = obj
       ignore(_hold)
     }
-    None => jni_field_set_obj(recv, self.fid, 0, jni_null_object())
+    None => jni_field_set_obj(recv, self.fid, 0, null_object())
   }
 }
 
@@ -514,7 +518,7 @@ pub fn FieldCell::set_static_obj(self : FieldCell, value : JObject?) -> Unit {
         self.cls,
         self.fid,
         self.flag_of(),
-        jni_null_object(),
+        null_object(),
       )
   }
 }

@@ -2,12 +2,142 @@
  * #cfg cannot wrap a statement, so the split is #ifdef __ANDROID__.
  * The host branch aborts if a Java call is actually reached. */
 #include <fcntl.h>
+#include <pthread.h>
+#include <stdatomic.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 #include "moonbit.h"
+#include "jni_common.h"
+
+int jni_bytes_to_cstr(moonbit_bytes_t b, char *stack_buf, size_t stack_cap,
+                      char **out_heap, const char **out_ptr) {
+  int32_t raw_len;
+  size_t len;
+  char *dst;
+  *out_heap = NULL;
+  *out_ptr = NULL;
+  if (b == NULL) {
+    return 0;
+  }
+  raw_len = (int32_t)Moonbit_array_length(b);
+  if (raw_len < 0) {
+    return 0;
+  }
+  len = (size_t)raw_len;
+  if (len > 0 && b[len - 1] == 0) {
+    len -= 1;
+  }
+  if (len > 0 && memchr(b, 0, len) != NULL) {
+    return 0;
+  }
+  if (stack_buf != NULL && len + 1 <= stack_cap) {
+    dst = stack_buf;
+  } else {
+    dst = (char *)malloc(len + 1);
+    if (dst == NULL) {
+      return 0;
+    }
+    *out_heap = dst;
+  }
+  if (len > 0) {
+    memcpy(dst, b, len);
+  }
+  dst[len] = '\0';
+  *out_ptr = dst;
+  return 1;
+}
+
+typedef struct jni_dispose_node {
+  void (*fn)(void *);
+  void *ctx;
+  struct jni_dispose_node *next;
+} jni_dispose_node_t;
+
+static pthread_mutex_t g_dispose_mu = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t g_dispose_cv = PTHREAD_COND_INITIALIZER;
+static pthread_cond_t g_dispose_idle_cv = PTHREAD_COND_INITIALIZER;
+static jni_dispose_node_t *g_dispose_head = NULL;
+static jni_dispose_node_t *g_dispose_tail = NULL;
+static int g_dispose_started = 0;
+static int g_dispose_in_flight = 0;
+
+static void *jni_dispose_worker(void *arg) {
+  (void)arg;
+  for (;;) {
+    jni_dispose_node_t *node;
+    pthread_mutex_lock(&g_dispose_mu);
+    while (g_dispose_head == NULL) {
+      pthread_cond_wait(&g_dispose_cv, &g_dispose_mu);
+    }
+    node = g_dispose_head;
+    g_dispose_head = node->next;
+    if (g_dispose_head == NULL) {
+      g_dispose_tail = NULL;
+    }
+    g_dispose_in_flight += 1;
+    pthread_mutex_unlock(&g_dispose_mu);
+    if (node->fn != NULL) {
+      node->fn(node->ctx);
+    }
+    free(node);
+    pthread_mutex_lock(&g_dispose_mu);
+    g_dispose_in_flight -= 1;
+    if (g_dispose_head == NULL && g_dispose_in_flight == 0) {
+      pthread_cond_broadcast(&g_dispose_idle_cv);
+    }
+    pthread_mutex_unlock(&g_dispose_mu);
+  }
+  return NULL;
+}
+
+void jni_async_dispose_enqueue(void (*fn)(void *), void *ctx) {
+  jni_dispose_node_t *node;
+  if (fn == NULL) {
+    return;
+  }
+  node = (jni_dispose_node_t *)malloc(sizeof(jni_dispose_node_t));
+  if (node == NULL) {
+    fn(ctx);
+    return;
+  }
+  node->fn = fn;
+  node->ctx = ctx;
+  node->next = NULL;
+  pthread_mutex_lock(&g_dispose_mu);
+  if (!g_dispose_started) {
+    pthread_t thr;
+    if (pthread_create(&thr, NULL, jni_dispose_worker, NULL) == 0) {
+      pthread_detach(thr);
+      g_dispose_started = 1;
+    } else {
+      pthread_mutex_unlock(&g_dispose_mu);
+      free(node);
+      fn(ctx);
+      return;
+    }
+  }
+  if (g_dispose_tail != NULL) {
+    g_dispose_tail->next = node;
+  } else {
+    g_dispose_head = node;
+  }
+  g_dispose_tail = node;
+  pthread_cond_signal(&g_dispose_cv);
+  pthread_mutex_unlock(&g_dispose_mu);
+}
+
+void jni_async_dispose_flush(void) {
+  int32_t token = jni_gil_release();
+  pthread_mutex_lock(&g_dispose_mu);
+  while (g_dispose_head != NULL || g_dispose_in_flight > 0) {
+    pthread_cond_wait(&g_dispose_idle_cv, &g_dispose_mu);
+  }
+  pthread_mutex_unlock(&g_dispose_mu);
+  jni_gil_restore(token);
+}
 
 void mbt_jni_exit_process(int32_t code) { exit((int)code); }
 
@@ -59,14 +189,24 @@ void jni_write_crash_bytes(const char *data, int32_t len) {
 
 MOONBIT_FFI_EXPORT
 void jni_set_crash_log_path(moonbit_bytes_t utf8_path, int32_t len) {
+  int32_t blen;
   int32_t copy_len;
   if (utf8_path == NULL || len <= 0) {
     g_crash_log_path[0] = '\0';
     return;
   }
-  copy_len = len;
+  blen = (int32_t)Moonbit_array_length(utf8_path);
+  copy_len = len > blen ? blen : len;
+  if (copy_len <= 0) {
+    g_crash_log_path[0] = '\0';
+    return;
+  }
   if (copy_len >= (int32_t)sizeof(g_crash_log_path)) {
     copy_len = (int32_t)sizeof(g_crash_log_path) - 1;
+  }
+  if (memchr(utf8_path, 0, (size_t)copy_len) != NULL) {
+    g_crash_log_path[0] = '\0';
+    return;
   }
   memcpy(g_crash_log_path, (const char *)utf8_path, (size_t)copy_len);
   g_crash_log_path[copy_len] = '\0';
@@ -74,7 +214,16 @@ void jni_set_crash_log_path(moonbit_bytes_t utf8_path, int32_t len) {
 
 MOONBIT_FFI_EXPORT
 void jni_write_java_crash(moonbit_bytes_t utf8_json, int32_t len) {
-  jni_write_crash_bytes((const char *)utf8_json, len);
+  int32_t blen;
+  int32_t copy_len;
+  if (utf8_json == NULL || len <= 0) {
+    return;
+  }
+  blen = (int32_t)Moonbit_array_length(utf8_json);
+  copy_len = len > blen ? blen : len;
+  if (copy_len > 0) {
+    jni_write_crash_bytes((const char *)utf8_json, copy_len);
+  }
 }
 
 MOONBIT_FFI_EXPORT
@@ -83,14 +232,22 @@ moonbit_bytes_t jni_take_crash_report(moonbit_bytes_t utf8_path, int32_t len) {
   int fd;
   char buf[65536];
   size_t total = 0;
+  int32_t blen;
   int32_t copy_len;
   moonbit_bytes_t out;
   if (utf8_path == NULL || len <= 0) {
     return moonbit_make_bytes(0, 0);
   }
-  copy_len = len;
+  blen = (int32_t)Moonbit_array_length(utf8_path);
+  copy_len = len > blen ? blen : len;
+  if (copy_len <= 0) {
+    return moonbit_make_bytes(0, 0);
+  }
   if (copy_len >= (int32_t)sizeof(path)) {
     copy_len = (int32_t)sizeof(path) - 1;
+  }
+  if (memchr(utf8_path, 0, (size_t)copy_len) != NULL) {
+    return moonbit_make_bytes(0, 0);
   }
   memcpy(path, (const char *)utf8_path, (size_t)copy_len);
   path[copy_len] = '\0';
@@ -145,6 +302,7 @@ void jni_call_reset(void) {}
 #include "moonbit.h"
 
 #include <android/api-level.h>
+#include <sys/system_properties.h>
 
 /* Build.VERSION.SDK_INT, cached: require_api runs in front of every binding
  * newer than min_sdk, so it must be a load and a compare. */
@@ -186,14 +344,14 @@ static JavaVM *g_vm;
 static pthread_mutex_t g_gil = PTHREAD_MUTEX_INITIALIZER;
 static _Atomic int g_gil_waiters;
 static _Atomic int g_gil_sources;
-static _Thread_local int g_gil_critical;
 #define GIL_WAIT_CAP 512
+static pthread_mutex_t g_gil_wait_mu = PTHREAD_MUTEX_INITIALIZER;
 static int64_t g_gil_waits[GIL_WAIT_CAP];
 static int g_gil_wait_n;
-static int g_gil_wait_arm;
+static _Atomic int g_gil_wait_arm;
 #define GIL_PREEMPT_SIG SIGRTMIN
 static pthread_key_t g_detach_key;
-static int g_detach_ready;
+static pthread_once_t g_detach_once = PTHREAD_ONCE_INIT;
 static jobject g_loader;
 static _Thread_local jni_thread_t jni_tls;
 
@@ -208,12 +366,12 @@ static void detach_foreign(void *ignored) {
   }
 }
 
-static void ensure_detach_key(void) {
-  if (g_detach_ready) {
-    return;
-  }
+static void init_detach_key(void) {
   pthread_key_create(&g_detach_key, detach_foreign);
-  g_detach_ready = 1;
+}
+
+static void ensure_detach_key(void) {
+  pthread_once(&g_detach_once, init_detach_key);
 }
 
 static int64_t gil_now(void) {
@@ -223,15 +381,16 @@ static int64_t gil_now(void) {
 }
 
 static void gil_note(int64_t waited) {
-  int slot;
-  if (!g_gil_wait_arm || waited < 0) {
+  if (!atomic_load_explicit(&g_gil_wait_arm, memory_order_relaxed) ||
+      waited < 0) {
     return;
   }
-  slot = g_gil_wait_n;
-  if (slot < GIL_WAIT_CAP) {
-    g_gil_waits[slot] = waited;
-    g_gil_wait_n = slot + 1;
+  pthread_mutex_lock(&g_gil_wait_mu);
+  if (g_gil_wait_n < GIL_WAIT_CAP) {
+    g_gil_waits[g_gil_wait_n] = waited;
+    g_gil_wait_n += 1;
   }
+  pthread_mutex_unlock(&g_gil_wait_mu);
 }
 
 static void gil_install_preempt(void) {}
@@ -241,8 +400,18 @@ static int32_t g_rt_guard_abort = 0;
 
 static void jni_rt_guard_init(void) {
   const char *v = getenv("JNI_ABORT_ON_RT_GIL");
-  g_rt_guard_abort =
-      (v != NULL && v[0] != '\0' && !(v[0] == '0' && v[1] == '\0')) ? 1 : 0;
+  if (v != NULL && v[0] != '\0') {
+    g_rt_guard_abort = !(v[0] == '0' && v[1] == '\0') ? 1 : 0;
+    return;
+  }
+  {
+    char prop[PROP_VALUE_MAX];
+    if (__system_property_get("debug.jni.abort_on_rt_gil", prop) > 0) {
+      g_rt_guard_abort = !(prop[0] == '0' && prop[1] == '\0') ? 1 : 0;
+      return;
+    }
+  }
+  g_rt_guard_abort = 0;
 }
 
 static inline int jni_rt_guard_should_abort(void) {
@@ -283,7 +452,8 @@ static inline void jni_rt_guard_check(void) {
 
 static void gil_lock(void) {
   jni_rt_guard_check();
-  if (__builtin_expect(g_gil_wait_arm != 0, 0)) {
+  if (__builtin_expect(
+          atomic_load_explicit(&g_gil_wait_arm, memory_order_relaxed) != 0, 0)) {
     int64_t t0 = gil_now();
     atomic_fetch_add_explicit(&g_gil_waiters, 1, memory_order_relaxed);
     pthread_mutex_lock(&g_gil);
@@ -323,7 +493,7 @@ void jni_gil_safepoint(void) {
 
 static inline int gil_needed(void) {
   return atomic_load_explicit(&g_gil_sources, memory_order_acquire) > 0 ||
-         g_gil_wait_arm != 0;
+         atomic_load_explicit(&g_gil_wait_arm, memory_order_relaxed) != 0;
 }
 
 static inline void gil_maybe_drop_t(jni_thread_t *t) {
@@ -379,7 +549,7 @@ int32_t jni_gil_leaf_release(void) {
     return 0;
   }
   if (atomic_load_explicit(&g_gil_waiters, memory_order_relaxed) == 0 &&
-      !g_gil_wait_arm) {
+      atomic_load_explicit(&g_gil_wait_arm, memory_order_relaxed) == 0) {
     return 0;
   }
   gil_unlock();
@@ -434,16 +604,27 @@ int32_t jni_gil_touch(int32_t x) {
   return x + 1;
 }
 
-void jni_gil_wait_reset(void) { g_gil_wait_n = 0; }
+void jni_gil_wait_reset(void) {
+  pthread_mutex_lock(&g_gil_wait_mu);
+  g_gil_wait_n = 0;
+  pthread_mutex_unlock(&g_gil_wait_mu);
+}
 
 void jni_gil_wait_arm(int32_t on) {
-  g_gil_wait_arm = on ? 1 : 0;
-  if (g_gil_wait_arm && jni_tls.moonbit_depth > 0 && !jni_tls.gil_held) {
+  int val = on ? 1 : 0;
+  atomic_store_explicit(&g_gil_wait_arm, val, memory_order_release);
+  if (val && jni_tls.moonbit_depth > 0 && !jni_tls.gil_held) {
     gil_lock();
   }
 }
 
-int32_t jni_gil_wait_count(void) { return g_gil_wait_n; }
+int32_t jni_gil_wait_count(void) {
+  int32_t n;
+  pthread_mutex_lock(&g_gil_wait_mu);
+  n = g_gil_wait_n;
+  pthread_mutex_unlock(&g_gil_wait_mu);
+  return n;
+}
 
 static int gil_wait_cmp(const void *a, const void *b) {
   int64_t x = *(const int64_t *)a;
@@ -452,15 +633,21 @@ static int gil_wait_cmp(const void *a, const void *b) {
 }
 
 int64_t jni_gil_wait_pct(int32_t pct) {
-  int n = g_gil_wait_n;
+  int n;
   int index;
+  int64_t result;
+  pthread_mutex_lock(&g_gil_wait_mu);
+  n = g_gil_wait_n;
   if (n > GIL_WAIT_CAP) {
     n = GIL_WAIT_CAP;
   }
   if (n <= 0) {
+    pthread_mutex_unlock(&g_gil_wait_mu);
     return -1;
   }
-  qsort(g_gil_waits, (size_t)n, sizeof(int64_t), gil_wait_cmp);
+  if (n > 1) {
+    qsort(g_gil_waits, (size_t)n, sizeof(int64_t), gil_wait_cmp);
+  }
   if (pct < 0) {
     pct = 0;
   }
@@ -468,7 +655,9 @@ int64_t jni_gil_wait_pct(int32_t pct) {
     pct = 100;
   }
   index = (pct * (n - 1)) / 100;
-  return g_gil_waits[index];
+  result = g_gil_waits[index];
+  pthread_mutex_unlock(&g_gil_wait_mu);
+  return result;
 }
 
 void jni_gil_unhold_ptr(int32_t *acquired) { jni_gil_unhold(*acquired); }
@@ -510,12 +699,95 @@ static JNIEnv *ensure_env(jni_thread_t *t) {
   return NULL;
 }
 
+/* Non-attaching env lookup for GC finalizers: NEVER calls AttachCurrentThread(). */
+JNIEnv *jni_try_env_attached(void) {
+  jni_thread_t *t = jni_this();
+  JNIEnv *env = NULL;
+  if (t->env != NULL) {
+    return t->env;
+  }
+  if (g_vm == NULL) {
+    return NULL;
+  }
+  if ((*g_vm)->GetEnv(g_vm, (void **)&env, JNI_VERSION_1_6) == JNI_OK) {
+    t->env = env;
+    return env;
+  }
+  return NULL;
+}
+
+typedef struct {
+  jobject ref;
+  int is_weak;
+} jni_deferred_ref_t;
+
+static pthread_mutex_t g_defer_ref_mu = PTHREAD_MUTEX_INITIALIZER;
+static jni_deferred_ref_t *g_defer_refs = NULL;
+static size_t g_defer_refs_len = 0;
+static size_t g_defer_refs_cap = 0;
+static _Atomic size_t g_defer_refs_pending = 0;
+
+void jni_defer_delete_ref(jobject ref, int is_weak) {
+  if (ref == NULL) {
+    return;
+  }
+  pthread_mutex_lock(&g_defer_ref_mu);
+  if (g_defer_refs_len == g_defer_refs_cap) {
+    size_t next_cap = g_defer_refs_cap == 0 ? 64 : g_defer_refs_cap * 2;
+    jni_deferred_ref_t *grown = (jni_deferred_ref_t *)realloc(
+        g_defer_refs, next_cap * sizeof(jni_deferred_ref_t));
+    if (grown != NULL) {
+      g_defer_refs = grown;
+      g_defer_refs_cap = next_cap;
+    }
+  }
+  if (g_defer_refs_len < g_defer_refs_cap) {
+    g_defer_refs[g_defer_refs_len].ref = ref;
+    g_defer_refs[g_defer_refs_len].is_weak = is_weak;
+    g_defer_refs_len += 1;
+    atomic_store_explicit(&g_defer_refs_pending, g_defer_refs_len,
+                          memory_order_release);
+  }
+  pthread_mutex_unlock(&g_defer_ref_mu);
+}
+
+void jni_drain_deferred_refs(JNIEnv *env) {
+  jni_deferred_ref_t *batch = NULL;
+  size_t count = 0;
+  size_t i;
+  if (env == NULL) {
+    return;
+  }
+  if (atomic_load_explicit(&g_defer_refs_pending, memory_order_acquire) == 0) {
+    return;
+  }
+  pthread_mutex_lock(&g_defer_ref_mu);
+  if (g_defer_refs_len > 0) {
+    batch = g_defer_refs;
+    count = g_defer_refs_len;
+    g_defer_refs = NULL;
+    g_defer_refs_len = 0;
+    g_defer_refs_cap = 0;
+    atomic_store_explicit(&g_defer_refs_pending, 0, memory_order_release);
+  }
+  pthread_mutex_unlock(&g_defer_ref_mu);
+  for (i = 0; i < count; i++) {
+    if (batch[i].is_weak) {
+      (*env)->DeleteWeakGlobalRef(env, (jweak)batch[i].ref);
+    } else {
+      (*env)->DeleteGlobalRef(env, batch[i].ref);
+    }
+  }
+  free(batch);
+}
+
 static JNIEnv *env_require(void) {
   JNIEnv *env = ensure_env(jni_this());
   if (env == NULL) {
     fprintf(stderr, "jni: env is not bound\n");
     abort();
   }
+  jni_drain_deferred_refs(env);
   return env;
 }
 
@@ -537,6 +809,7 @@ static int java_enter(jni_thread_t *t, JNIEnv **out) {
     fprintf(stderr, "jni: env is not bound\n");
     abort();
   }
+  jni_drain_deferred_refs(env);
   promote_call_pending(t, env);
   t->failed = 0;
   if (t->is_short) {
@@ -557,13 +830,15 @@ void jni_env_leave(void) { jni_tls.env = NULL; }
 void jni_leave_native(void) {
   jni_thread_t *t = jni_this();
   JNIEnv *env = t->env;
-  if (env != NULL && !(*env)->ExceptionCheck(env)) {
+  /* DeleteGlobalRef is explicitly safe even while a Java exception is pending. */
+  if (env != NULL) {
     if (t->call_pending != NULL) {
       (*env)->DeleteGlobalRef(env, t->call_pending);
     }
     if (t->pending != NULL) {
       (*env)->DeleteGlobalRef(env, t->pending);
     }
+    jni_drain_deferred_refs(env);
   }
   t->call_pending = NULL;
   t->pending = NULL;
@@ -574,6 +849,9 @@ void jni_leave_native(void) {
 }
 
 void jni_entry_exit(JNIEnv *env) {
+  if (env != NULL) {
+    jni_drain_deferred_refs(env);
+  }
   promote_call_pending(jni_this(), env);
   if (jni_tls.pending != NULL && env != NULL) {
     jthrowable local = (*env)->NewLocalRef(env, jni_tls.pending);
@@ -601,7 +879,9 @@ static int stash(jni_thread_t *t, JNIEnv *env);
 
 void jni_capture_exception(void *env) { stash(jni_this(), (JNIEnv *)env); }
 
-void *jni_app_loader(void) { return g_loader; }
+void *jni_app_loader(void) {
+  return (void *)__atomic_load_n(&g_loader, __ATOMIC_ACQUIRE);
+}
 
 int32_t jni_env_is_bound(void) { return ensure_env(jni_this()) != NULL ? 1 : 0; }
 
@@ -610,27 +890,6 @@ static jobject unwrap(void *p) {
     return NULL;
   }
   return ((jni_object_t *)p)->obj;
-}
-
-static JNIEnv *env_of(JavaVM *vm, int *attached) {
-  JNIEnv *env = NULL;
-  jint st;
-  *attached = 0;
-  if (vm == NULL) {
-    return NULL;
-  }
-  st = (*vm)->GetEnv(vm, (void **)&env, JNI_VERSION_1_6);
-  if (st == JNI_OK) {
-    return env;
-  }
-  if (st == JNI_EDETACHED) {
-    if ((*vm)->AttachCurrentThread(vm, &env, NULL) != JNI_OK) {
-      return NULL;
-    }
-    *attached = 1;
-    return env;
-  }
-  return NULL;
 }
 
 static int32_t g_live_globals;
@@ -656,10 +915,13 @@ static void jni_object_finalize(void *p) {
   }
   o->obj = NULL;
   live_sub();
-  env = ensure_env(jni_this());
+  /* Never release the MoonBit GIL or AttachCurrentThread() inside a finalizer:
+   * delete directly when this thread is already attached, otherwise defer. */
+  env = jni_try_env_attached();
   if (env != NULL) {
-    JNI_GIL_LEAF_SCOPE;
     (*env)->DeleteGlobalRef(env, ref);
+  } else {
+    jni_defer_delete_ref(ref, 0);
   }
 }
 
@@ -670,6 +932,7 @@ static void *wrap_local(JNIEnv *env, jobject local) {
   if (local == NULL) {
     return NULL;
   }
+  jni_drain_deferred_refs(env);
   global = (*env)->NewGlobalRef(env, local);
   (*env)->DeleteLocalRef(env, local);
   if (global == NULL) {
@@ -716,7 +979,7 @@ static int32_t gil_leaf_release_t(jni_thread_t *t) {
     return 0;
   }
   if (atomic_load_explicit(&g_gil_waiters, memory_order_relaxed) == 0 &&
-      !g_gil_wait_arm) {
+      atomic_load_explicit(&g_gil_wait_arm, memory_order_relaxed) == 0) {
     return 0;
   }
   t->gil_held = 0;
@@ -728,7 +991,8 @@ static void gil_restore_t(jni_thread_t *t, int32_t token) {
   if (!token || t->gil_held) {
     return;
   }
-  if (__builtin_expect(g_gil_wait_arm != 0, 0)) {
+  if (__builtin_expect(
+          atomic_load_explicit(&g_gil_wait_arm, memory_order_relaxed) != 0, 0)) {
     int64_t t0 = gil_now();
     atomic_fetch_add_explicit(&g_gil_waiters, 1, memory_order_relaxed);
     pthread_mutex_lock(&g_gil);
@@ -818,7 +1082,8 @@ static jclass load_with_loader(JNIEnv *env, const char *slash) {
   size_t i;
   jstring jname;
   jclass cls;
-  if (g_loader == NULL || slash == NULL) {
+  jobject loader = __atomic_load_n(&g_loader, __ATOMIC_ACQUIRE);
+  if (loader == NULL || slash == NULL) {
     return NULL;
   }
   n = strlen(slash);
@@ -852,7 +1117,7 @@ static jclass load_with_loader(JNIEnv *env, const char *slash) {
     cls = NULL;
     if (jname != NULL && !(*env)->ExceptionCheck(env)) {
       jni_count_tick();
-      cls = (jclass)(*env)->CallObjectMethod(env, g_loader, mid, jname);
+      cls = (jclass)(*env)->CallObjectMethod(env, loader, mid, jname);
     }
     if ((*env)->ExceptionCheck(env)) {
       (*env)->ExceptionClear(env);
@@ -917,28 +1182,53 @@ jclass jni_find_app_class(JNIEnv *env, const char *slash) {
 
 extern void jni_capture_main_looper(void);
 
+static void publish_app_loader(JNIEnv *env, jobject local_loader) {
+  jobject expected = NULL;
+  jobject global;
+  if (local_loader == NULL) {
+    return;
+  }
+  global = (*env)->NewGlobalRef(env, local_loader);
+  if (global == NULL) {
+    return;
+  }
+  if (!__atomic_compare_exchange_n(&g_loader, &expected, global, 0,
+                                   __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE)) {
+    (*env)->DeleteGlobalRef(env, global);
+  }
+}
+
 void jni_bind_app(JNIEnv *env, jobject context) {
   jni_thread_t *t = jni_this();
   jclass cls;
   jmethodID mid;
   jobject loader;
   jni_capture_main_looper();
-  if (context == NULL || g_loader != NULL) {
+  if (context == NULL || __atomic_load_n(&g_loader, __ATOMIC_ACQUIRE) != NULL) {
     return;
   }
   {
     JNI_GIL_RELEASE_SCOPE;
     cls = (*env)->GetObjectClass(env, context);
-    mid = (*env)->GetMethodID(env, cls, "getClassLoader",
-                               "()Ljava/lang/ClassLoader;");
+    mid = cls != NULL ? (*env)->GetMethodID(env, cls, "getClassLoader",
+                                            "()Ljava/lang/ClassLoader;")
+                      : NULL;
     jni_count_tick();
-    loader = (*env)->CallObjectMethod(env, context, mid);
+    loader = (cls != NULL && mid != NULL)
+                 ? (*env)->CallObjectMethod(env, context, mid)
+                 : NULL;
     if ((*env)->ExceptionCheck(env) || loader == NULL) {
       (*env)->ExceptionClear(env);
+      if (loader != NULL) {
+        (*env)->DeleteLocalRef(env, loader);
+      }
+      if (cls != NULL) {
+        (*env)->DeleteLocalRef(env, cls);
+      }
       fprintf(stderr, "jni: getClassLoader failed\n");
       abort();
     }
-    g_loader = (*env)->NewGlobalRef(env, loader);
+    publish_app_loader(env, loader);
     (*env)->DeleteLocalRef(env, loader);
     (*env)->DeleteLocalRef(env, cls);
   }
@@ -952,7 +1242,8 @@ void jni_bind_loader_from_object(JNIEnv *env, jobject owner) {
   jmethodID mid = NULL;
   jobject loader = NULL;
   jni_capture_main_looper();
-  if (env == NULL || owner == NULL || g_loader != NULL) {
+  if (env == NULL || owner == NULL ||
+      __atomic_load_n(&g_loader, __ATOMIC_ACQUIRE) != NULL) {
     return;
   }
   {
@@ -971,6 +1262,9 @@ void jni_bind_loader_from_object(JNIEnv *env, jobject owner) {
     }
     if ((*env)->ExceptionCheck(env)) {
       (*env)->ExceptionClear(env);
+      if (loader != NULL) {
+        (*env)->DeleteLocalRef(env, loader);
+      }
       loader = NULL;
     }
     if (loader == NULL) {
@@ -985,11 +1279,14 @@ void jni_bind_loader_from_object(JNIEnv *env, jobject owner) {
       }
       if ((*env)->ExceptionCheck(env)) {
         (*env)->ExceptionClear(env);
+        if (loader != NULL) {
+          (*env)->DeleteLocalRef(env, loader);
+        }
         loader = NULL;
       }
     }
-    if (loader != NULL && g_loader == NULL) {
-      g_loader = (*env)->NewGlobalRef(env, loader);
+    if (loader != NULL) {
+      publish_app_loader(env, loader);
       (*env)->DeleteLocalRef(env, loader);
     }
     if (class_cls != NULL) {
@@ -1174,8 +1471,20 @@ MOONBIT_FFI_EXPORT
 void jni_abort_member(moonbit_bytes_t kind, moonbit_bytes_t owner,
                       moonbit_bytes_t name, moonbit_bytes_t sig) {
   char buf[256];
-  snprintf(buf, sizeof(buf), "%s not found: %s %s %s", (const char *)kind,
-           (const char *)owner, (const char *)name, (const char *)sig);
+  char k_s[64], o_s[128], n_s[128], s_s[128];
+  char *k_h = NULL, *o_h = NULL, *n_h = NULL, *s_h = NULL;
+  const char *k_p = NULL, *o_p = NULL, *n_p = NULL, *s_p = NULL;
+  (void)jni_bytes_to_cstr(kind, k_s, sizeof(k_s), &k_h, &k_p);
+  (void)jni_bytes_to_cstr(owner, o_s, sizeof(o_s), &o_h, &o_p);
+  (void)jni_bytes_to_cstr(name, n_s, sizeof(n_s), &n_h, &n_p);
+  (void)jni_bytes_to_cstr(sig, s_s, sizeof(s_s), &s_h, &s_p);
+  snprintf(buf, sizeof(buf), "%s not found: %s %s %s",
+           k_p != NULL ? k_p : "<invalid>", o_p != NULL ? o_p : "<invalid>",
+           n_p != NULL ? n_p : "<invalid>", s_p != NULL ? s_p : "<invalid>");
+  jni_cstr_free(k_h);
+  jni_cstr_free(o_h);
+  jni_cstr_free(n_h);
+  jni_cstr_free(s_h);
   jni_log_abort(buf);
   abort();
 }
@@ -1202,18 +1511,28 @@ MOONBIT_FFI_EXPORT
 void *jni_find_class(void *env_ptr, moonbit_bytes_t name) {
   JNIEnv *env;
   jclass cls;
+  char name_s[256];
+  char *name_h = NULL;
+  const char *name_p = NULL;
   jni_thread_t *t = jni_this();
+  (void)env_ptr;
   if (!java_enter(t, &env)) {
+    return NULL;
+  }
+  if (!jni_bytes_to_cstr(name, name_s, sizeof(name_s), &name_h, &name_p)) {
+    jni_tls.lookup_miss = 1;
     return NULL;
   }
   {
     JNI_GIL_RELEASE_SCOPE;
-    cls = jni_find_class_any(env, (const char *)name);
+    cls = jni_find_class_any(env, name_p);
   }
   if (cls == NULL) {
-    fprintf(stderr, "jni: class not found: %s\n", (const char *)name);
+    fprintf(stderr, "jni: class not found: %s\n", name_p);
+    jni_cstr_free(name_h);
     abort();
   }
+  jni_cstr_free(name_h);
   return wrap_local(env, cls);
 }
 
@@ -1222,6 +1541,7 @@ void *jni_get_object_class(void *env_ptr, void *obj) {
   JNIEnv *env;
   jclass cls;
   jni_thread_t *t = jni_this();
+  (void)env_ptr;
   if (!java_enter(t, &env)) {
     return NULL;
   }
@@ -1243,20 +1563,32 @@ void *jni_get_method(void *env_ptr, void *cls, moonbit_bytes_t name,
                      moonbit_bytes_t sig) {
   JNIEnv *env;
   jmethodID mid;
+  char name_s[256], sig_s[256];
+  char *name_h = NULL, *sig_h = NULL;
+  const char *name_p = NULL, *sig_p = NULL;
   jni_thread_t *t = jni_this();
+  (void)env_ptr;
   if (!java_enter(t, &env)) {
+    return NULL;
+  }
+  if (!jni_bytes_to_cstr(name, name_s, sizeof(name_s), &name_h, &name_p) ||
+      !jni_bytes_to_cstr(sig, sig_s, sizeof(sig_s), &sig_h, &sig_p)) {
+    jni_cstr_free(name_h);
+    jni_cstr_free(sig_h);
+    jni_tls.lookup_miss = 1;
     return NULL;
   }
   {
     JNI_GIL_LEAF_SCOPE;
-    mid = (*env)->GetMethodID(env, (jclass)unwrap(cls), (const char *)name,
-                               (const char *)sig);
+    mid = (*env)->GetMethodID(env, (jclass)unwrap(cls), name_p, sig_p);
     if ((*env)->ExceptionCheck(env) || mid == NULL) {
       (*env)->ExceptionClear(env);
       jni_tls.lookup_miss = 1;
-      return NULL;
+      mid = NULL;
     }
   }
+  jni_cstr_free(name_h);
+  jni_cstr_free(sig_h);
   return (void *)mid;
 }
 
@@ -1281,6 +1613,9 @@ void *jni_new_string_utf(void *env_ptr, moonbit_bytes_t bytes) {
     return NULL;
   }
   blen = (int32_t)Moonbit_array_length(bytes);
+  if (blen < 0) {
+    return NULL;
+  }
   if (blen <= (int32_t)(sizeof(stack_buf) / sizeof(stack_buf[0]))) {
     u16_buf = stack_buf;
   } else {
@@ -1344,7 +1679,7 @@ void *jni_string_from_utf16(moonbit_string_t chars) {
   jstring created;
   jsize n;
   jni_thread_t *t = jni_this();
-  if (!java_enter(t, &env)) {
+  if (chars == NULL || !java_enter(t, &env)) {
     return NULL;
   }
   n = (jsize)Moonbit_array_length(chars);
@@ -1368,13 +1703,15 @@ MOONBIT_FFI_EXPORT
 uint64_t jni_string_local(moonbit_string_t chars) {
   JNIEnv *env;
   jstring created;
+  jsize n;
   jni_thread_t *t = jni_this();
-  if (!java_enter(t, &env)) {
+  if (chars == NULL || !java_enter(t, &env)) {
     return 0;
   }
+  n = (jsize)Moonbit_array_length(chars);
   {
     JNI_GIL_LEAF_SCOPE;
-    created = (*env)->NewString(env, chars, (jsize)Moonbit_array_length(chars));
+    created = (*env)->NewString(env, chars, n);
     if (stash(t, env)) {
       if (created != NULL) {
         (*env)->DeleteLocalRef(env, created);
@@ -1402,129 +1739,40 @@ MOONBIT_FFI_EXPORT
 moonbit_string_t jni_string_to_utf16(void *obj) {
   JNIEnv *env;
   jstring text;
-  jsize n;
+  jsize n = 0;
+  int failed = 0;
   moonbit_string_t out;
   jni_thread_t *t = jni_this();
   if (!java_enter(t, &env)) {
     return moonbit_make_string(0, 0);
   }
   text = (jstring)unwrap(obj);
+  if (text == NULL) {
+    return moonbit_make_string(0, 0);
+  }
   {
     JNI_GIL_LEAF_SCOPE;
     n = (*env)->GetStringLength(env, text);
-    if (stash(t, env)) {
-      return moonbit_make_string(0, 0);
+    if (stash(t, env) || n <= 0) {
+      failed = 1;
     }
+  }
+  if (failed) {
+    return moonbit_make_string(0, 0);
   }
   out = moonbit_make_string_raw(n);
   {
     JNI_GIL_LEAF_SCOPE;
     (*env)->GetStringRegion(env, text, 0, n, out);
     if (stash(t, env)) {
-      moonbit_decref(out);
-      return moonbit_make_string(0, 0);
+      failed = 1;
     }
+  }
+  if (failed) {
+    moonbit_decref(out);
+    return moonbit_make_string(0, 0);
   }
   return out;
-}
-
-MOONBIT_FFI_EXPORT
-void *jni_new_object_obj(void *env_ptr, void *cls, void *method, void *arg) {
-  jni_thread_t *t = jni_this();
-  JNIEnv *env = (JNIEnv *)env_ptr;
-  jvalue args[1];
-  jobject obj;
-  args[0].l = unwrap(arg);
-  jni_count_tick();
-  obj = (*env)->NewObjectA(env, (jclass)unwrap(cls), (jmethodID)method, args);
-  if (stash(t, env) || obj == NULL) {
-    jni_tls.failed = 1;
-    return NULL;
-  }
-  return wrap_local(env, obj);
-}
-
-MOONBIT_FFI_EXPORT
-void jni_call_void(void *env_ptr, void *recv, void *method) {
-  jni_thread_t *t = jni_this();
-  JNIEnv *env = (JNIEnv *)env_ptr;
-  jni_count_tick();
-  (*env)->CallVoidMethodA(env, unwrap(recv), (jmethodID)method, NULL);
-  stash(t, env);
-}
-
-MOONBIT_FFI_EXPORT
-void jni_call_void_obj(void *env_ptr, void *recv, void *method, void *arg) {
-  jni_thread_t *t = jni_this();
-  JNIEnv *env = (JNIEnv *)env_ptr;
-  jvalue args[1];
-  args[0].l = unwrap(arg);
-  jni_count_tick();
-  (*env)->CallVoidMethodA(env, unwrap(recv), (jmethodID)method, args);
-  stash(t, env);
-}
-
-MOONBIT_FFI_EXPORT
-void jni_call_void_i32(void *env_ptr, void *recv, void *method, int32_t arg) {
-  jni_thread_t *t = jni_this();
-  JNIEnv *env = (JNIEnv *)env_ptr;
-  jvalue args[1];
-  args[0].i = arg;
-  jni_count_tick();
-  (*env)->CallVoidMethodA(env, unwrap(recv), (jmethodID)method, args);
-  stash(t, env);
-}
-
-MOONBIT_FFI_EXPORT
-void jni_call_void_f32(void *env_ptr, void *recv, void *method, double arg) {
-  jni_thread_t *t = jni_this();
-  JNIEnv *env = (JNIEnv *)env_ptr;
-  jvalue args[1];
-  args[0].f = (jfloat)arg;
-  jni_count_tick();
-  (*env)->CallVoidMethodA(env, unwrap(recv), (jmethodID)method, args);
-  stash(t, env);
-}
-
-MOONBIT_FFI_EXPORT
-void *jni_call_obj(void *env_ptr, void *recv, void *method) {
-  jni_thread_t *t = jni_this();
-  JNIEnv *env = (JNIEnv *)env_ptr;
-  jni_count_tick();
-  jobject obj =
-      (*env)->CallObjectMethodA(env, unwrap(recv), (jmethodID)method, NULL);
-  if (stash(t, env)) {
-    if (obj != NULL) {
-      (*env)->DeleteLocalRef(env, obj);
-    }
-    return NULL;
-  }
-  return wrap_local(env, obj);
-}
-
-MOONBIT_FFI_EXPORT
-int32_t jni_call_i32(void *env_ptr, void *recv, void *method) {
-  jni_thread_t *t = jni_this();
-  JNIEnv *env = (JNIEnv *)env_ptr;
-  jni_count_tick();
-  jint v = (*env)->CallIntMethodA(env, unwrap(recv), (jmethodID)method, NULL);
-  if (stash(t, env)) {
-    return 0;
-  }
-  return v;
-}
-
-MOONBIT_FFI_EXPORT
-double jni_call_f32(void *env_ptr, void *recv, void *method) {
-  jni_thread_t *t = jni_this();
-  JNIEnv *env = (JNIEnv *)env_ptr;
-  jni_count_tick();
-  jfloat v =
-      (*env)->CallFloatMethodA(env, unwrap(recv), (jmethodID)method, NULL);
-  if (stash(t, env)) {
-    return 0;
-  }
-  return (double)v;
 }
 
 _Static_assert(sizeof(jvalue) == 8, "jvalue must match jni_slot_t");
@@ -1536,7 +1784,14 @@ static const jvalue *jni_prep(int64_t *slots, int32_t n) {
     fprintf(stderr, "jni: argument count out of range\n");
     abort();
   }
-  return n == 0 ? NULL : (const jvalue *)slots;
+  if (n == 0) {
+    return NULL;
+  }
+  if (slots == NULL || (int32_t)Moonbit_array_length(slots) < n) {
+    fprintf(stderr, "jni: slots array shorter than argument count\n");
+    abort();
+  }
+  return (const jvalue *)slots;
 }
 
 MOONBIT_FFI_EXPORT
@@ -1544,20 +1799,32 @@ void *jni_get_static_method(void *env_ptr, void *cls, moonbit_bytes_t name,
                             moonbit_bytes_t sig) {
   JNIEnv *env;
   jmethodID mid;
+  char name_s[256], sig_s[256];
+  char *name_h = NULL, *sig_h = NULL;
+  const char *name_p = NULL, *sig_p = NULL;
   jni_thread_t *t = jni_this();
+  (void)env_ptr;
   if (!java_enter(t, &env)) {
+    return NULL;
+  }
+  if (!jni_bytes_to_cstr(name, name_s, sizeof(name_s), &name_h, &name_p) ||
+      !jni_bytes_to_cstr(sig, sig_s, sizeof(sig_s), &sig_h, &sig_p)) {
+    jni_cstr_free(name_h);
+    jni_cstr_free(sig_h);
+    jni_tls.lookup_miss = 1;
     return NULL;
   }
   {
     JNI_GIL_LEAF_SCOPE;
-    mid = (*env)->GetStaticMethodID(env, (jclass)unwrap(cls), (const char *)name,
-                                     (const char *)sig);
+    mid = (*env)->GetStaticMethodID(env, (jclass)unwrap(cls), name_p, sig_p);
     if ((*env)->ExceptionCheck(env) || mid == NULL) {
       (*env)->ExceptionClear(env);
       jni_tls.lookup_miss = 1;
-      return NULL;
+      mid = NULL;
     }
   }
+  jni_cstr_free(name_h);
+  jni_cstr_free(sig_h);
   return (void *)mid;
 }
 
@@ -3076,21 +3343,34 @@ int32_t jni_member_available(moonbit_bytes_t owner, moonbit_bytes_t name,
   jni_thread_t *t = jni_this();
   JNIEnv *env;
   jclass cls;
+  char owner_s[256], name_s[256], sig_s[256];
+  char *owner_h = NULL, *name_h = NULL, *sig_h = NULL;
+  const char *owner_p = NULL, *name_p = NULL, *sig_p = NULL;
   int ok;
   if (t->is_short) {
+    return 0;
+  }
+  if (!jni_bytes_to_cstr(owner, owner_s, sizeof(owner_s), &owner_h, &owner_p) ||
+      !jni_bytes_to_cstr(name, name_s, sizeof(name_s), &name_h, &name_p) ||
+      !jni_bytes_to_cstr(sig, sig_s, sizeof(sig_s), &sig_h, &sig_p)) {
+    jni_cstr_free(owner_h);
+    jni_cstr_free(name_h);
+    jni_cstr_free(sig_h);
     return 0;
   }
   env = env_require();
   {
     JNI_GIL_RELEASE_SCOPE;
-    cls = jni_find_class_any(env, (const char *)owner);
+    cls = jni_find_class_any(env, owner_p);
     ok = 0;
     if (cls != NULL) {
-      ok = probe_method(env, cls, (const char *)name, (const char *)sig,
-                        is_static);
+      ok = probe_method(env, cls, name_p, sig_p, is_static);
       (*env)->DeleteLocalRef(env, cls);
     }
   }
+  jni_cstr_free(owner_h);
+  jni_cstr_free(name_h);
+  jni_cstr_free(sig_h);
   return ok ? 1 : 0;
 }
 
@@ -3105,6 +3385,9 @@ static void *find_on_thread(void *arg) {
   JNI_GIL_HOLD_SCOPE;
   cls = jni_find_class(NULL, result->name);
   result->ok = cls != NULL;
+  if (cls != NULL) {
+    moonbit_decref(cls);
+  }
   return NULL;
 }
 
@@ -3173,6 +3456,15 @@ int32_t jni_device_test_enabled(void) { return 1; }
 #include "moonbit.h"
 
 static pthread_mutex_t g_host_gil = PTHREAD_MUTEX_INITIALIZER;
+static _Thread_local int g_host_gil_depth = 0;
+
+/* Match Android main/test thread entry: hold the host GIL on the main thread
+ * so spawned worker threads (run_blocking / async_spawn_thread) never touch
+ * MoonBit's single-threaded Perceus RC heap concurrently with the main thread. */
+__attribute__((constructor)) static void jni_host_gil_boot(void) {
+  pthread_mutex_lock(&g_host_gil);
+  g_host_gil_depth = 1;
+}
 
 static void jni_marker_finalize(void *p) { (void)p; }
 
@@ -3186,13 +3478,22 @@ void *jni_marker_object(void) {
 void *jni_ensure_env(void) { return NULL; }
 
 int32_t jni_gil_hold(void) {
+  if (g_host_gil_depth > 0) {
+    g_host_gil_depth += 1;
+    return 0;
+  }
   pthread_mutex_lock(&g_host_gil);
+  g_host_gil_depth = 1;
   return 1;
 }
 
 void jni_gil_unhold(int32_t acquired) {
-  if (acquired) {
-    pthread_mutex_unlock(&g_host_gil);
+  (void)acquired;
+  if (g_host_gil_depth > 0) {
+    g_host_gil_depth -= 1;
+    if (g_host_gil_depth == 0) {
+      pthread_mutex_unlock(&g_host_gil);
+    }
   }
 }
 
@@ -3216,8 +3517,23 @@ void jni_call_reset(void) {}
 void jni_gil_enter(void) { jni_host_only("jni_gil_enter"); }
 void jni_gil_source_inc(void) {}
 void jni_gil_source_dec(void) {}
-int32_t jni_gil_release(void) { return 0; }
-void jni_gil_restore(int32_t token) { (void)token; }
+int32_t jni_gil_release(void) {
+  int32_t saved = g_host_gil_depth;
+  if (saved <= 0) {
+    return 0;
+  }
+  g_host_gil_depth = 0;
+  pthread_mutex_unlock(&g_host_gil);
+  return saved;
+}
+void jni_gil_restore(int32_t token) {
+  if (token <= 0 || g_host_gil_depth > 0) {
+    return;
+  }
+  pthread_mutex_lock(&g_host_gil);
+  g_host_gil_depth = token;
+}
+void jni_gil_restore_ptr(int32_t *token) { jni_gil_restore(*token); }
 int32_t jni_gil_leaf_release(void) { return 0; }
 void jni_gil_ping(void) {}
 int32_t jni_gil_touch(int32_t x) { return x; }
@@ -3239,8 +3555,8 @@ void *jni_promote(void *env, void *local) {
 }
 int32_t jni_failed(void) { jni_host_only("jni_failed"); return 0; }
 void *jni_take_exception(void) { jni_host_only("jni_take_exception"); return 0; }
-int32_t jni_is_null(void *p) { (void)p; jni_host_only("jni_is_null"); return 0; }
-void *jni_assume_object(void *p) { (void)p; jni_host_only("jni_assume_object"); return 0; }
+int32_t jni_is_null(void *p) { return p == NULL ? 1 : 0; }
+void *jni_assume_object(void *p) { jni_host_only("jni_assume_object"); return p; }
 void *jni_find_class(void *env, void *name) {
   (void)env; (void)name; jni_host_only("jni_find_class"); return 0;
 }
@@ -3317,9 +3633,10 @@ uint64_t jni_invoke_static_obj_bits(void *cls, void *method, int32_t n, void *bu
   (void)cls; (void)method; (void)n; (void)buf;
   jni_host_only("jni_invoke_static_obj_bits"); return 0;
 }
-void *jni_local_take_string(uint64_t bits) {
+moonbit_string_t jni_local_take_string(uint64_t bits) {
   (void)bits;
-  jni_host_only("jni_local_take_string"); return 0;
+  jni_host_only("jni_local_take_string");
+  return moonbit_make_string(0, 0);
 }
 void *jni_invoke_static_local(void *cls, void *method, int32_t n, void *buf) {
   (void)cls; (void)method; (void)n; (void)buf;
@@ -3516,10 +3833,10 @@ uint64_t jni_string_local(void *chars) {
   return 0;
 }
 void jni_delete_local(uint64_t bits) { (void)bits; }
-void *jni_string_to_utf16(void *obj) {
+moonbit_string_t jni_string_to_utf16(void *obj) {
   (void)obj;
   jni_host_only("jni_string_to_utf16");
-  return 0;
+  return moonbit_make_string(0, 0);
 }
 void jni_entry_exit(void *env) { (void)env; }
 void jni_bind_app(void *env, void *context) {

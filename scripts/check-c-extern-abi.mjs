@@ -224,9 +224,14 @@ function stripCCommentsAndStrings(src) {
       }
       if (next === "*") {
         if (i > segStart) chunks.push(src.slice(segStart, i))
-        chunks.push(" ")
         const end = src.indexOf("*/", i + 2)
-        i = end >= 0 ? end + 2 : n
+        const stop = end >= 0 ? end + 2 : n
+        let nl = 0
+        for (let k = i; k < stop; k++) {
+          if (src.charCodeAt(k) === 10) nl++
+        }
+        chunks.push(nl > 0 ? "\n".repeat(nl) : " ")
+        i = stop
         segStart = i
         continue
       }
@@ -262,27 +267,54 @@ function stripCCommentsAndStrings(src) {
  * Build the set of C functions that allocate/return `moonbit_make_external_object` (directly or via static helpers)
  * and detect C functions that call `moonbit_decref` on parameters.
  */
-function analyzeCFiles(cFiles) {
-  const funcBodies = new Map() // name -> { body, decrefsParam }
+function analyzeCFiles(cFiles, repoRoot) {
+  const funcBodies = new Map() // name -> merged info
+  const funcDefs = new Map() // name -> Array<{ file, line, body, bodyStartLine, cParamNames }>
+  const fileFuncs = new Map() // relFile -> Map<name, Array<def>>
+  const finalizerRefs = [] // Array<{ name, file, line, caller }>
   const directMakers = new Set()
   const reverseCalls = new Map() // callee -> Set<caller>
 
   const sigRe = /^[A-Za-z_][A-Za-z0-9_* \t]*?\b([A-Za-z_][A-Za-z0-9_]*)[ \t]*\(([^;{}]*)\)[ \t]*\{/gm
+  const finRe = /\bmoonbit_make_external_object\s*\(\s*([A-Za-z_][A-Za-z0-9_]*)\s*,/g
 
   for (const cf of cFiles) {
     const raw = readFileSync(cf, "utf8")
-    if (!raw.includes("moonbit_make_external_object") && !raw.includes("moonbit_decref") && !raw.includes("return")) {
+    if (
+      !raw.includes("moonbit_make_external_object") &&
+      !raw.includes("moonbit_decref") &&
+      !raw.includes("JNI_GIL_") &&
+      !raw.includes("return")
+    ) {
       continue
     }
+    const relFile = toPosix(relative(repoRoot, cf))
     const clean = stripCCommentsAndStrings(raw)
+    let perFile = fileFuncs.get(relFile)
+    if (!perFile) {
+      perFile = new Map()
+      fileFuncs.set(relFile, perFile)
+    }
     sigRe.lastIndex = 0
     let m
+    let lineScanIdx = 0
+    let lineScanNum = 1
     while ((m = sigRe.exec(clean))) {
       const fnName = m[1]
       if (fnName === "if" || fnName === "while" || fnName === "for" || fnName === "switch" || fnName === "else" || fnName === "return") continue
       const header = m[0]
       if (header.includes("=")) continue
-      let i = m.index + m[0].length
+      while (lineScanIdx < m.index) {
+        if (clean.charCodeAt(lineScanIdx) === 10) lineScanNum++
+        lineScanIdx++
+      }
+      const fnLine = lineScanNum
+      const bodyStartIdx = m.index + m[0].length
+      let bodyStartLine = fnLine
+      for (let k = m.index; k < bodyStartIdx; k++) {
+        if (clean.charCodeAt(k) === 10) bodyStartLine++
+      }
+      let i = bodyStartIdx
       let depth = 1
       while (i < clean.length && depth > 0) {
         const ch = clean[i]
@@ -291,7 +323,7 @@ function analyzeCFiles(cFiles) {
         i++
       }
       if (depth !== 0) continue
-      const body = clean.slice(m.index + m[0].length, i - 1)
+      const body = clean.slice(bodyStartIdx, i - 1)
       const rawParams = m[2].trim()
       const cParamNames = []
       if (rawParams && rawParams !== "void") {
@@ -315,21 +347,57 @@ function analyzeCFiles(cFiles) {
           unguardedDecrefParams.add(pName)
         }
       }
-      funcBodies.set(fnName, {
+      const def = {
+        file: relFile,
+        line: fnLine,
+        bodyStartLine,
         body,
-        hasDecref: body.includes("moonbit_decref"),
         cParamNames,
-        unguardedDecrefParams,
-        referencedParams,
-      })
+      }
+      let defs = funcDefs.get(fnName)
+      if (!defs) {
+        defs = []
+        funcDefs.set(fnName, defs)
+      }
+      defs.push(def)
+      let fDefs = perFile.get(fnName)
+      if (!fDefs) {
+        fDefs = []
+        perFile.set(fnName, fDefs)
+      }
+      fDefs.push(def)
+
+      const prev = funcBodies.get(fnName)
+      if (!prev) {
+        funcBodies.set(fnName, {
+          body,
+          hasDecref: body.includes("moonbit_decref"),
+          cParamNames,
+          unguardedDecrefParams,
+          referencedParams,
+        })
+      } else {
+        prev.body = `${prev.body}\n${body}`
+        prev.hasDecref = prev.hasDecref || body.includes("moonbit_decref")
+        for (const p of unguardedDecrefParams) prev.unguardedDecrefParams.add(p)
+        for (const p of referencedParams) prev.referencedParams.add(p)
+      }
       if (body.includes("moonbit_make_external_object")) {
         directMakers.add(fnName)
+        finRe.lastIndex = 0
+        let fm
+        while ((fm = finRe.exec(body))) {
+          let fLine = bodyStartLine
+          for (let k = 0; k < fm.index; k++) {
+            if (body.charCodeAt(k) === 10) fLine++
+          }
+          finalizerRefs.push({ name: fm[1], file: relFile, line: fLine, caller: fnName })
+        }
       }
     }
   }
 
   // Build reverse call graph in O(total C size) for functions that return or assign a callee's result.
-  const callRe = /\b([A-Za-z_][A-Za-z0-9_]*)\s*\(/g
   const retCallRe = /\breturn[ \t]+(?:\([^)]*\)[ \t]*)?([A-Za-z_][A-Za-z0-9_]*)[ \t]*\(/g
   const assignCallRe = /=[ \t]*(?:\([^)]*\)[ \t]*)?([A-Za-z_][A-Za-z0-9_]*)[ \t]*\(/g
   for (const [caller, info] of funcBodies.entries()) {
@@ -350,7 +418,6 @@ function analyzeCFiles(cFiles) {
       assignCallRe.lastIndex = 0
       while ((cm = assignCallRe.exec(body))) addEdge(cm[1])
     }
-    void callRe
   }
 
   // BFS backward from direct `moonbit_make_external_object` allocators.
@@ -368,7 +435,163 @@ function analyzeCFiles(cFiles) {
     }
   }
 
-  return { makers, funcBodies }
+  return { makers, funcBodies, funcDefs, fileFuncs, finalizerRefs }
+}
+
+/**
+ * Scan C function bodies for:
+ *  - Finalizers calling GIL scope/release or attaching JNIEnv (`finalizer_gil_or_attach`)
+ *  - MoonBit GC heap/RC calls inside `JNI_GIL_RELEASE_SCOPE` / `JNI_GIL_LEAF_SCOPE` (`moonbit_heap_without_gil`)
+ */
+function scanCHazards(funcDefs, fileFuncs, finalizerRefs) {
+  const hazards = []
+
+  // 1. Finalizer safety: never release/acquire GIL or call ensure_env / AttachCurrentThread in finalizers.
+  const finBadRe = /\b(JNI_GIL_(?:RELEASE|LEAF|HOLD)_SCOPE|jni_gil_(?:leaf_)?release|jni_ensure_env|ensure_env|AttachCurrentThread)\b/
+  const callIdentRe = /\b([A-Za-z_][A-Za-z0-9_]*)\s*\(/g
+  const checkedFins = new Set()
+
+  for (const ref of finalizerRefs) {
+    const key = `${ref.file}:${ref.name}`
+    if (checkedFins.has(key)) continue
+    checkedFins.add(key)
+
+    const perFile = fileFuncs.get(ref.file)
+    const defs = (perFile && perFile.get(ref.name)) || funcDefs.get(ref.name) || []
+    for (const def of defs) {
+      const directMatch = finBadRe.exec(def.body)
+      if (directMatch) {
+        let mLine = def.bodyStartLine
+        for (let k = 0; k < directMatch.index; k++) {
+          if (def.body.charCodeAt(k) === 10) mLine++
+        }
+        hazards.push({
+          file: def.file,
+          line: mLine,
+          fn: ref.name,
+          slot: "finalizer",
+          type: directMatch[1],
+          code: "finalizer_gil_or_attach",
+          reason: `External-object finalizer \`${ref.name}\` uses \`${directMatch[1]}\` (finalizers run under Perceus/GIL and must never release/acquire GIL or attach threads).`,
+        })
+        continue
+      }
+      // 1-hop direct static callees in the same file
+      if (perFile) {
+        callIdentRe.lastIndex = 0
+        let cm
+        const seenCallees = new Set()
+        while ((cm = callIdentRe.exec(def.body))) {
+          const callee = cm[1]
+          if (callee === ref.name || seenCallees.has(callee)) continue
+          seenCallees.add(callee)
+          const calleeDefs = perFile.get(callee)
+          if (!calleeDefs) continue
+          for (const cDef of calleeDefs) {
+            const subMatch = finBadRe.exec(cDef.body)
+            if (subMatch) {
+              let sLine = cDef.bodyStartLine
+              for (let k = 0; k < subMatch.index; k++) {
+                if (cDef.body.charCodeAt(k) === 10) sLine++
+              }
+              hazards.push({
+                file: cDef.file,
+                line: sLine,
+                fn: `${ref.name} -> ${callee}`,
+                slot: "finalizer",
+                type: subMatch[1],
+                code: "finalizer_gil_or_attach",
+                reason: `External-object finalizer \`${ref.name}\` directly calls \`${callee}\` which uses \`${subMatch[1]}\`.`,
+              })
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 2. MoonBit heap/RC operations inside JNI_GIL_RELEASE_SCOPE / JNI_GIL_LEAF_SCOPE blocks
+  //    (including `return moonbit_make_*()` which evaluates BEFORE __attribute__((cleanup)) restores the GIL).
+  const gilScopeRe = /\bJNI_GIL_(?:RELEASE|LEAF)_SCOPE\b/g
+  const mbtHeapRe = /\b(moonbit_(?:make_[A-Za-z0-9_]+|incref(?:_value_enum)?|decref(?:_value_enum)?|malloc|free))\s*\(/g
+  const holdScopeRe = /\bJNI_GIL_HOLD_SCOPE\b/
+
+  for (const [fnName, defs] of funcDefs.entries()) {
+    for (const def of defs) {
+      const body = def.body
+      if (!body.includes("JNI_GIL_RELEASE_SCOPE") && !body.includes("JNI_GIL_LEAF_SCOPE")) {
+        continue
+      }
+      gilScopeRe.lastIndex = 0
+      let gm
+      while ((gm = gilScopeRe.exec(body))) {
+        // Scan from the GIL scope macro until the closing `}` of its enclosing block.
+        let depth = 0
+        let i = gm.index + gm[0].length
+        let endIdx = body.length
+        while (i < body.length) {
+          const ch = body[i]
+          if (ch === "{") {
+            depth++
+          } else if (ch === "}") {
+            if (depth === 0) {
+              endIdx = i
+              break
+            }
+            depth--
+          }
+          i++
+        }
+        // Mask out any nested `{ ... JNI_GIL_HOLD_SCOPE ... }` sub-blocks where GIL is re-held.
+        let segment = body.slice(gm.index + gm[0].length, endIdx)
+        if (holdScopeRe.test(segment)) {
+          let masked = ""
+          let si = 0
+          while (si < segment.length) {
+            if (segment[si] === "{") {
+              let d = 1
+              let sj = si + 1
+              while (sj < segment.length && d > 0) {
+                if (segment[sj] === "{") d++
+                else if (segment[sj] === "}") d--
+                sj++
+              }
+              const sub = segment.slice(si, sj)
+              if (holdScopeRe.test(sub)) {
+                masked += sub.replace(/[^\n]/g, " ")
+                si = sj
+                continue
+              }
+            }
+            masked += segment[si]
+            si++
+          }
+          segment = masked
+        }
+
+        mbtHeapRe.lastIndex = 0
+        let hm
+        while ((hm = mbtHeapRe.exec(segment))) {
+          const absOff = gm.index + gm[0].length + hm.index
+          let hLine = def.bodyStartLine
+          for (let k = 0; k < absOff; k++) {
+            if (body.charCodeAt(k) === 10) hLine++
+          }
+          hazards.push({
+            file: def.file,
+            line: hLine,
+            fn: fnName,
+            slot: "gil_scope",
+            type: hm[1],
+            code: "moonbit_heap_without_gil",
+            reason: `\`${hm[1]}()\` runs inside \`${gm[0]}\` (before GIL cleanup restores the MoonBit heap lock). Move MoonBit allocations/RC operations outside the GIL-release block.`,
+          })
+        }
+      }
+    }
+  }
+
+  return hazards
 }
 
 /**
@@ -459,7 +682,7 @@ function collectMbtTypeMetadata(mbtFiles, repoRoot) {
     const pkgShort = pkgDir.includes("/") ? pkgDir.slice(pkgDir.lastIndexOf("/") + 1) : pkgDir
     const isGen = rel.endsWith(".generated.mbt")
     const hasExtern = raw.includes("extern")
-    const hasKeepAlive = raw.includes("keep_alive")
+    const hasKeepAlive = raw.includes("keep_alive") || raw.includes("keepalive")
     const hasTypeDecl =
       raw.includes("type ") || raw.includes("suberror ") || raw.includes("enum ") || raw.includes("struct ")
 
@@ -925,7 +1148,7 @@ function scanKeepAliveHazards(masked, rel) {
     }
     if (depth !== 0) continue
     const body = masked.slice(bodyStart, bodyEnd - 1)
-    if (!body.includes("keep_alive")) continue
+    if (!body.includes("keep_alive") && !body.includes("keepalive")) continue
 
     for (let k = lastIdx; k < bodyStart; k++) {
       if (masked.charCodeAt(k) === 10) lastLine++
@@ -934,7 +1157,7 @@ function scanKeepAliveHazards(masked, rel) {
     const bodyStartLine = lastLine
 
     // Walk lines in `body` tracking brace depth relative to function top-level;
-    // detect top-level `check_status(...)` / `check_*(...)` / `raise ` before non-`defer` `keep_alive*(...)`
+    // detect top-level `check_status(...)` / `check_*(...)` / `raise ` before non-`defer` `keep_alive*(...)` / `keepalive(...)`
     // where the kept-alive variable is not otherwise consumed between the check and `keep_alive`.
     const lines = body.split("\n")
     let relDepth = 0
@@ -944,7 +1167,10 @@ function scanKeepAliveHazards(masked, rel) {
     for (let li = 0; li < lines.length; li++) {
       const line = lines[li]
       const trimmed = line.trim()
-      if (trimmed.includes("defer") && trimmed.includes("keep_alive")) {
+      if (
+        trimmed.includes("defer") &&
+        (trimmed.includes("keep_alive") || trimmed.includes("keepalive"))
+      ) {
         sawDeferKeepAlive = true
       }
       if (relDepth === 0 && !trimmed.startsWith("defer")) {
@@ -954,7 +1180,7 @@ function scanKeepAliveHazards(masked, rel) {
             pendingRaiseIdx = li
           }
         }
-        const km = /\b[a-z0-9_]*keep_alive[a-z0-9_]*\s*\(([^)]+)\)/.exec(trimmed)
+        const km = /\b[a-z0-9_]*keep_?alive[a-z0-9_]*\s*\(([^)]+)\)/.exec(trimmed)
         if (km && pendingRaiseLine >= 0 && !sawDeferKeepAlive) {
           const keepArg = km[1].trim()
           const rootIdent = keepArg.split(".")[0].trim()
@@ -994,7 +1220,7 @@ function scanRepo(repoRoot) {
     if (dir) cDirs.add(dir)
   }
   const moonPkgStubCache = new Map()
-  const { makers, funcBodies } = analyzeCFiles(cFiles)
+  const { makers, funcBodies, funcDefs, fileFuncs, finalizerRefs } = analyzeCFiles(cFiles, repoRoot)
   const meta = collectMbtTypeMetadata(mbtFiles, repoRoot)
 
   const typeClassCache = new Map()
@@ -1142,7 +1368,7 @@ function scanRepo(repoRoot) {
         }
       }
 
-      // Rules 2 & 3 on return type
+      // Rules 2 & 3 on return type + non-#external GC return NULL check
       if (decl.retType) {
         const retErr = classifyMemo(decl.retType)
         if (retErr) {
@@ -1156,13 +1382,41 @@ function scanRepo(repoRoot) {
             reason: retErr.reason,
           })
         }
+        if (decl.cSym && isGcMemo(decl.retType)) {
+          const defs = funcDefs.get(decl.cSym) || []
+          const nullRetRe = /\breturn\s*(?:\(\s*(?:void|moonbit_[a-z0-9_]+)\s*\*?\s*\)\s*)?(?:NULL|0)\s*;/g
+          for (const def of defs) {
+            nullRetRe.lastIndex = 0
+            let nm
+            while ((nm = nullRetRe.exec(def.body))) {
+              let nLine = def.bodyStartLine
+              for (let k = 0; k < nm.index; k++) {
+                if (def.body.charCodeAt(k) === 10) nLine++
+              }
+              violations.push({
+                file: def.file,
+                line: nLine,
+                fn: `${decl.fnName} (${decl.cSym})`,
+                slot: "return",
+                type: decl.retType,
+                code: "gc_return_null",
+                reason: `C function \`${decl.cSym}\` returns \`NULL\`/\`0\` for non-\`#external\` GC type \`${decl.retType}\` (causes \`moonbit_decref(NULL)\` SIGSEGV). Return a valid GC box or use an \`#external Nullable*\` stand-in.`,
+              })
+            }
+          }
+        }
       }
     }
 
-    // Rule 5: Early-`raise` `keep_alive` UAF hazard
+    // Rule 5: Early-`raise` `keep_alive` / `keepalive` UAF hazard
     for (const h of scanKeepAliveHazards(masked, rel)) {
       violations.push(h)
     }
+  }
+
+  // C-side finalizer & GIL-scope invariants
+  for (const h of scanCHazards(funcDefs, fileFuncs, finalizerRefs)) {
+    violations.push(h)
   }
 
   return {

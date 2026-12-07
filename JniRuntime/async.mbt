@@ -40,9 +40,29 @@ extern "C" fn jni_call_box_arm(box : CallBox, fd : UInt64) -> Int32 = "jni_call_
 extern "C" fn jni_call_box_disarm(box : CallBox) -> Unit = "jni_call_box_disarm"
 
 ///|
-/// Same-thread complete. Foreign threads call the C symbol directly.
+/// Same-thread complete. For cross-thread foreign completion, call
+/// `retain_raw()` on the MoonBit thread and pass the returned raw handle to
+/// `CallBox::complete_raw` / `CallBox::release_raw` (or the C symbols
+/// `jni_call_box_complete_raw` / `jni_call_box_release_raw`).
 #borrow(box)
 pub extern "C" fn CallBox::complete(box : CallBox) -> Unit = "jni_call_box_complete"
+
+///|
+/// Retain a raw refcounted native handle (`UInt64`) for cross-thread foreign
+/// completion. Every non-zero handle MUST eventually be released via
+/// `CallBox::release_raw` (or `jni_call_box_release_raw`).
+#borrow(box)
+pub extern "C" fn CallBox::retain_raw(box : CallBox) -> UInt64 = "jni_call_box_retain_raw"
+
+///|
+/// Complete a raw handle obtained from `CallBox::retain_raw`. Safe from any
+/// non-MoonBit thread without touching the MoonBit GC heap or GIL.
+pub extern "C" fn CallBox::complete_raw(raw : UInt64) -> Unit = "jni_call_box_complete_raw"
+
+///|
+/// Release a raw handle obtained from `CallBox::retain_raw`. Safe from any
+/// thread.
+pub extern "C" fn CallBox::release_raw(raw : UInt64) -> Unit = "jni_call_box_release_raw"
 
 ///|
 /// A box that is not complete yet.

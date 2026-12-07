@@ -21,7 +21,7 @@
 
 void jni_bytes_fill(uint8_t *buf, int32_t len, int32_t seed) {
   int32_t i;
-  if (buf == NULL || len < 0) {
+  if (buf == NULL || len < 0 || len > (int32_t)Moonbit_array_length(buf)) {
     return;
   }
   for (i = 0; i < len; i++) {
@@ -31,7 +31,7 @@ void jni_bytes_fill(uint8_t *buf, int32_t len, int32_t seed) {
 
 int32_t jni_bytes_check(uint8_t *buf, int32_t len, int32_t seed) {
   int32_t i;
-  if (buf == NULL || len < 0) {
+  if (buf == NULL || len < 0 || len > (int32_t)Moonbit_array_length(buf)) {
     return 0;
   }
   for (i = 0; i < len; i++) {
@@ -40,6 +40,25 @@ int32_t jni_bytes_check(uint8_t *buf, int32_t len, int32_t seed) {
     }
   }
   return 1;
+}
+
+static int elem_size(int32_t kind) {
+  switch (kind) {
+  case 0:
+  case 1:
+    return 1;
+  case 2:
+  case 3:
+    return 2;
+  case 4:
+  case 6:
+    return 4;
+  case 5:
+  case 7:
+    return 8;
+  default:
+    return 0;
+  }
 }
 
 int64_t jni_mono_ns(void) {
@@ -69,25 +88,10 @@ static jobject peer(void *external) {
   return (jobject)(uintptr_t)jni_object_peer(external);
 }
 
-static int elem_size(int32_t kind) {
-  switch (kind) {
-  case 0:
-  case 1:
-    return 1;
-  case 2:
-  case 3:
-    return 2;
-  case 4:
-  case 6:
-    return 4;
-  default:
-    return 8;
-  }
-}
-
 int32_t jni_array_length(void *array_obj) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
   jarray arr;
+  int32_t n;
   if (env == NULL || array_obj == NULL) {
     return 0;
   }
@@ -95,7 +99,12 @@ int32_t jni_array_length(void *array_obj) {
   if (arr == NULL) {
     return 0;
   }
-  return (int32_t)(*env)->GetArrayLength(env, arr);
+  n = (int32_t)(*env)->GetArrayLength(env, arr);
+  if ((*env)->ExceptionCheck(env)) {
+    jni_capture_exception(env);
+    return 0;
+  }
+  return n;
 }
 
 void *jni_new_prim_array(int32_t kind, int32_t len) {
@@ -207,37 +216,49 @@ int32_t jni_array_region(void *array_obj, int32_t kind, int32_t start,
                          void *buf, int32_t len, int32_t store) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
   jarray arr;
+  int esz;
   int64_t bytes;
+  uint64_t start_bytes;
   if (env == NULL || buf == NULL || len < 0 || start < 0) {
+    return -1;
+  }
+  esz = elem_size(kind);
+  if (esz == 0) {
     return -1;
   }
   arr = (jarray)peer(array_obj);
   if (arr == NULL) {
     return -1;
   }
-  bytes = (int64_t)len * (int64_t)elem_size(kind);
+  bytes = (int64_t)len * (int64_t)esz;
+  start_bytes = (uint64_t)(uint32_t)start * (uint64_t)(uint32_t)esz;
   /* The critical path memcpys without JNI's bounds check. An out-of-range
    * region takes the Get/Set<Type>ArrayRegion path below, which throws
    * ArrayIndexOutOfBoundsException instead of corrupting memory. */
-  if (bytes >= 65536 &&
-      (int64_t)start + (int64_t)len <= (int64_t)(*env)->GetArrayLength(env, arr)) {
-    void *pinned;
-    /* Critical: no JNI, no GIL release, until Release. */
-    pinned = (*env)->GetPrimitiveArrayCritical(env, arr, NULL);
-    if (pinned == NULL) {
+  if (bytes >= 65536 && (uint64_t)bytes <= (uint64_t)SIZE_MAX &&
+      start_bytes <= (uint64_t)SIZE_MAX) {
+    jsize arr_len = (*env)->GetArrayLength(env, arr);
+    if ((*env)->ExceptionCheck(env)) {
       jni_capture_exception(env);
       return -1;
     }
-    if (store) {
-      memcpy((char *)pinned + (int64_t)start * elem_size(kind), buf,
-             (size_t)bytes);
-      (*env)->ReleasePrimitiveArrayCritical(env, arr, pinned, 0);
-    } else {
-      memcpy(buf, (char *)pinned + (int64_t)start * elem_size(kind),
-             (size_t)bytes);
-      (*env)->ReleasePrimitiveArrayCritical(env, arr, pinned, JNI_ABORT);
+    if ((int64_t)start + (int64_t)len <= (int64_t)arr_len) {
+      void *pinned;
+      /* Critical: no JNI, no GIL release, until Release. */
+      pinned = (*env)->GetPrimitiveArrayCritical(env, arr, NULL);
+      if (pinned == NULL) {
+        jni_capture_exception(env);
+        return -1;
+      }
+      if (store) {
+        memcpy((char *)pinned + (size_t)start_bytes, buf, (size_t)bytes);
+        (*env)->ReleasePrimitiveArrayCritical(env, arr, pinned, 0);
+      } else {
+        memcpy(buf, (char *)pinned + (size_t)start_bytes, (size_t)bytes);
+        (*env)->ReleasePrimitiveArrayCritical(env, arr, pinned, JNI_ABORT);
+      }
+      return 0;
     }
-    return 0;
   }
   {
     JNI_GIL_LEAF_SCOPE;
@@ -778,7 +799,8 @@ extern int32_t jni_track_native(JNIEnv *env, jobject owner, void *ptr);
 void *jni_new_direct_byte_buffer(uint64_t addr, int64_t capacity) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
   jobject buf;
-  if (env == NULL || addr == 0 || capacity < 0) {
+  if (env == NULL || addr == 0 || capacity < 0 ||
+      (uint64_t)capacity > (uint64_t)SIZE_MAX) {
     return NULL;
   }
   {
@@ -800,7 +822,7 @@ void *jni_alloc_direct_buffer(int64_t capacity) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
   void *ptr;
   jobject buf;
-  if (env == NULL || capacity < 0) {
+  if (env == NULL || capacity < 0 || (uint64_t)capacity > (uint64_t)SIZE_MAX) {
     return NULL;
   }
   ptr = calloc(capacity > 0 ? (size_t)capacity : 1, 1);
@@ -829,13 +851,18 @@ void *jni_alloc_direct_buffer(int64_t capacity) {
 
 uint64_t jni_direct_buffer_address(void *buf_obj) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
+  jobject buf;
   void *addr;
   if (env == NULL || buf_obj == NULL) {
     return 0;
   }
+  buf = peer(buf_obj);
+  if (buf == NULL) {
+    return 0;
+  }
   {
     JNI_GIL_LEAF_SCOPE;
-    addr = (*env)->GetDirectBufferAddress(env, peer(buf_obj));
+    addr = (*env)->GetDirectBufferAddress(env, buf);
     if ((*env)->ExceptionCheck(env)) {
       jni_capture_exception(env);
       return 0;
@@ -846,13 +873,18 @@ uint64_t jni_direct_buffer_address(void *buf_obj) {
 
 int64_t jni_direct_buffer_capacity(void *buf_obj) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
+  jobject buf;
   jlong cap;
   if (env == NULL || buf_obj == NULL) {
     return -1;
   }
+  buf = peer(buf_obj);
+  if (buf == NULL) {
+    return -1;
+  }
   {
     JNI_GIL_LEAF_SCOPE;
-    cap = (*env)->GetDirectBufferCapacity(env, peer(buf_obj));
+    cap = (*env)->GetDirectBufferCapacity(env, buf);
     if ((*env)->ExceptionCheck(env)) {
       jni_capture_exception(env);
       return -1;
@@ -861,10 +893,11 @@ int64_t jni_direct_buffer_capacity(void *buf_obj) {
   return (int64_t)cap;
 }
 
-int32_t jni_direct_buffer_copy_bytes(void *buf_obj, int64_t offset,
-                                     uint8_t *bytes, int32_t bytes_start,
-                                     int32_t len, int32_t store) {
+static int32_t direct_buffer_copy_impl(void *buf_obj, int64_t offset,
+                                       uint8_t *bytes, int32_t bytes_start,
+                                       int32_t len, int32_t store) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
+  jobject buf;
   uint8_t *addr;
   jlong cap;
   int32_t blen;
@@ -872,16 +905,23 @@ int32_t jni_direct_buffer_copy_bytes(void *buf_obj, int64_t offset,
       bytes_start < 0 || len < 0) {
     return -1;
   }
+  if ((uint64_t)offset > (uint64_t)SIZE_MAX ||
+      (uint64_t)len > (uint64_t)SIZE_MAX ||
+      (uint64_t)offset > (uint64_t)SIZE_MAX - (uint64_t)len) {
+    return -1;
+  }
   blen = (int32_t)Moonbit_array_length(bytes);
   if (bytes_start > blen || len > blen - bytes_start) {
     return -1;
   }
+  buf = peer(buf_obj);
+  if (buf == NULL) {
+    return -1;
+  }
   {
     JNI_GIL_LEAF_SCOPE;
-    addr = (uint8_t *)(*env)->GetDirectBufferAddress(env, peer(buf_obj));
-    cap = addr == NULL
-              ? -1
-              : (*env)->GetDirectBufferCapacity(env, peer(buf_obj));
+    addr = (uint8_t *)(*env)->GetDirectBufferAddress(env, buf);
+    cap = addr == NULL ? -1 : (*env)->GetDirectBufferCapacity(env, buf);
     if ((*env)->ExceptionCheck(env)) {
       jni_capture_exception(env);
       return -1;
@@ -893,12 +933,70 @@ int32_t jni_direct_buffer_copy_bytes(void *buf_obj, int64_t offset,
   }
   if (len > 0) {
     if (store) {
-      memcpy(addr + offset, bytes + bytes_start, (size_t)len);
+      memcpy(addr + (size_t)offset, bytes + (size_t)bytes_start, (size_t)len);
     } else {
-      memcpy(bytes + bytes_start, addr + offset, (size_t)len);
+      memcpy(bytes + (size_t)bytes_start, addr + (size_t)offset, (size_t)len);
     }
   }
   return 0;
+}
+
+int32_t jni_direct_buffer_copy_bytes(void *buf_obj, int64_t offset,
+                                     uint8_t *bytes, int32_t bytes_start,
+                                     int32_t len, int32_t store) {
+  return direct_buffer_copy_impl(buf_obj, offset, bytes, bytes_start, len,
+                                 store);
+}
+
+int32_t jni_direct_buffer_copy_u8(void *buf_obj, int64_t offset,
+                                  uint8_t *bytes, int32_t bytes_start,
+                                  int32_t len, int32_t store) {
+  return direct_buffer_copy_impl(buf_obj, offset, bytes, bytes_start, len,
+                                 store);
+}
+
+moonbit_bytes_t jni_direct_buffer_read_new(void *buf_obj, int64_t offset,
+                                           int32_t len, int32_t *out_ok) {
+  JNIEnv *env = (JNIEnv *)jni_current_env();
+  jobject buf;
+  uint8_t *addr;
+  jlong cap;
+  moonbit_bytes_t out;
+  if (out_ok != NULL && (int32_t)Moonbit_array_length(out_ok) >= 1) {
+    out_ok[0] = 0;
+  }
+  if (env == NULL || buf_obj == NULL || offset < 0 || len < 0 ||
+      (uint64_t)offset > (uint64_t)SIZE_MAX ||
+      (uint64_t)len > (uint64_t)SIZE_MAX ||
+      (uint64_t)offset > (uint64_t)SIZE_MAX - (uint64_t)len) {
+    return moonbit_make_bytes(0, 0);
+  }
+  buf = peer(buf_obj);
+  if (buf == NULL) {
+    return moonbit_make_bytes(0, 0);
+  }
+  {
+    JNI_GIL_LEAF_SCOPE;
+    addr = (uint8_t *)(*env)->GetDirectBufferAddress(env, buf);
+    cap = addr == NULL ? -1 : (*env)->GetDirectBufferCapacity(env, buf);
+    if ((*env)->ExceptionCheck(env)) {
+      jni_capture_exception(env);
+      addr = NULL;
+      cap = -1;
+    }
+  }
+  if (addr == NULL || cap < 0 || offset > (int64_t)cap ||
+      (int64_t)len > (int64_t)cap - offset) {
+    return moonbit_make_bytes(0, 0);
+  }
+  out = moonbit_make_bytes(len, 0);
+  if (len > 0) {
+    memcpy(out, addr + (size_t)offset, (size_t)len);
+  }
+  if (out_ok != NULL && (int32_t)Moonbit_array_length(out_ok) >= 1) {
+    out_ok[0] = 1;
+  }
+  return out;
 }
 
 int32_t jni_prim_array_blit_direct_buffer(void *array_obj, int32_t kind,
@@ -913,10 +1011,15 @@ int32_t jni_prim_array_blit_direct_buffer(void *array_obj, int32_t kind,
   jlong buf_cap;
   int32_t esz;
   int64_t byte_len;
+  uint64_t arr_byte_off;
   void *pinned;
   uint8_t *arr_ptr;
   if (env == NULL || array_obj == NULL || buf_obj == NULL || arr_offset < 0 ||
       buf_byte_offset < 0 || elem_count < 0) {
+    return 0;
+  }
+  esz = elem_size(kind);
+  if (esz == 0) {
     return 0;
   }
   arr = (jarray)peer(array_obj);
@@ -924,11 +1027,20 @@ int32_t jni_prim_array_blit_direct_buffer(void *array_obj, int32_t kind,
   if (arr == NULL || buf == NULL) {
     return 0;
   }
-  esz = elem_size(kind);
   byte_len = (int64_t)elem_count * (int64_t)esz;
+  arr_byte_off = (uint64_t)(uint32_t)arr_offset * (uint64_t)(uint32_t)esz;
+  if ((uint64_t)byte_len > (uint64_t)SIZE_MAX ||
+      arr_byte_off > (uint64_t)SIZE_MAX ||
+      (uint64_t)(uint32_t)buf_byte_offset > (uint64_t)SIZE_MAX) {
+    return 0;
+  }
   {
     JNI_GIL_LEAF_SCOPE;
     arr_len = (int32_t)(*env)->GetArrayLength(env, arr);
+    if ((*env)->ExceptionCheck(env)) {
+      jni_capture_exception(env);
+      return 0;
+    }
     buf_addr = (uint8_t *)(*env)->GetDirectBufferAddress(env, buf);
     buf_cap =
         buf_addr == NULL ? -1 : (*env)->GetDirectBufferCapacity(env, buf);
@@ -957,7 +1069,7 @@ int32_t jni_prim_array_blit_direct_buffer(void *array_obj, int32_t kind,
     jni_capture_exception(env);
     return 0;
   }
-  arr_ptr = (uint8_t *)pinned + (size_t)arr_offset * (size_t)esz;
+  arr_ptr = (uint8_t *)pinned + (size_t)arr_byte_off;
   if (to_buf) {
     memcpy(buf_addr + (size_t)buf_byte_offset, arr_ptr, (size_t)byte_len);
     (*env)->ReleasePrimitiveArrayCritical(env, arr, pinned, JNI_ABORT);
@@ -978,9 +1090,15 @@ static int32_t array_region_slice_impl(void *array_obj, int32_t kind,
   int32_t avail;
   int32_t esz;
   int64_t bytes;
+  uint64_t buf_byte_off;
+  uint64_t arr_byte_off;
   uint8_t *buf_ptr;
   if (env == NULL || array_obj == NULL || buf == NULL || arr_offset < 0 ||
       buf_offset < 0 || len <= 0 || buf_offset >= buf_len) {
+    return 0;
+  }
+  esz = elem_size(kind);
+  if (esz == 0) {
     return 0;
   }
   avail = buf_len - buf_offset;
@@ -992,6 +1110,10 @@ static int32_t array_region_slice_impl(void *array_obj, int32_t kind,
     return 0;
   }
   arr_len = (int32_t)(*env)->GetArrayLength(env, arr);
+  if ((*env)->ExceptionCheck(env)) {
+    jni_capture_exception(env);
+    return 0;
+  }
   if (arr_offset >= arr_len) {
     return 0;
   }
@@ -1002,9 +1124,14 @@ static int32_t array_region_slice_impl(void *array_obj, int32_t kind,
   if (len <= 0) {
     return 0;
   }
-  esz = elem_size(kind);
-  buf_ptr = (uint8_t *)buf + (size_t)buf_offset * (size_t)esz;
+  buf_byte_off = (uint64_t)(uint32_t)buf_offset * (uint64_t)(uint32_t)esz;
+  arr_byte_off = (uint64_t)(uint32_t)arr_offset * (uint64_t)(uint32_t)esz;
   bytes = (int64_t)len * (int64_t)esz;
+  if (buf_byte_off > (uint64_t)SIZE_MAX || arr_byte_off > (uint64_t)SIZE_MAX ||
+      (uint64_t)bytes > (uint64_t)SIZE_MAX) {
+    return 0;
+  }
+  buf_ptr = (uint8_t *)buf + (size_t)buf_byte_off;
   if (bytes >= 65536) {
     void *pinned = (*env)->GetPrimitiveArrayCritical(env, arr, NULL);
     if (pinned == NULL) {
@@ -1012,12 +1139,10 @@ static int32_t array_region_slice_impl(void *array_obj, int32_t kind,
       return 0;
     }
     if (store) {
-      memcpy((uint8_t *)pinned + (size_t)arr_offset * (size_t)esz, buf_ptr,
-             (size_t)bytes);
+      memcpy((uint8_t *)pinned + (size_t)arr_byte_off, buf_ptr, (size_t)bytes);
       (*env)->ReleasePrimitiveArrayCritical(env, arr, pinned, 0);
     } else {
-      memcpy(buf_ptr, (uint8_t *)pinned + (size_t)arr_offset * (size_t)esz,
-             (size_t)bytes);
+      memcpy(buf_ptr, (uint8_t *)pinned + (size_t)arr_byte_off, (size_t)bytes);
       (*env)->ReleasePrimitiveArrayCritical(env, arr, pinned, JNI_ABORT);
     }
     return len;
@@ -1214,6 +1339,29 @@ int32_t jni_direct_buffer_copy_bytes(void *buf_obj, int64_t offset,
   return -1;
 }
 
+int32_t jni_direct_buffer_copy_u8(void *buf_obj, int64_t offset,
+                                  uint8_t *bytes, int32_t bytes_start,
+                                  int32_t len, int32_t store) {
+  (void)buf_obj;
+  (void)offset;
+  (void)bytes;
+  (void)bytes_start;
+  (void)len;
+  (void)store;
+  return -1;
+}
+
+moonbit_bytes_t jni_direct_buffer_read_new(void *buf_obj, int64_t offset,
+                                           int32_t len, int32_t *out_ok) {
+  (void)buf_obj;
+  (void)offset;
+  (void)len;
+  if (out_ok != NULL && (int32_t)Moonbit_array_length(out_ok) >= 1) {
+    out_ok[0] = 0;
+  }
+  return moonbit_make_bytes(0, 0);
+}
+
 int32_t jni_prim_array_blit_direct_buffer(void *array_obj, int32_t kind,
                                           int32_t arr_offset, void *buf_obj,
                                           int32_t buf_byte_offset,
@@ -1247,7 +1395,37 @@ static int32_t array_region_slice_impl(void *array_obj, int32_t kind,
 
 int32_t jni_array_region_bytes(void *array_obj, int32_t kind, int32_t start,
                                uint8_t *buf, int32_t len, int32_t store) {
+  int esz = elem_size(kind);
+  if (buf == NULL || start < 0 || len < 0 || esz == 0) {
+    return -1;
+  }
+  if ((int64_t)len * (int64_t)esz > (int64_t)Moonbit_array_length(buf)) {
+    return -1;
+  }
   return jni_array_region(array_obj, kind, start, buf, len, store);
+}
+
+int32_t jni_array_region_u8(void *array_obj, int32_t kind, int32_t start,
+                            uint8_t *buf, int32_t len, int32_t store) {
+  int esz = elem_size(kind);
+  if (buf == NULL || start < 0 || len < 0 || esz != 1) {
+    return -1;
+  }
+  if (len > (int32_t)Moonbit_array_length(buf)) {
+    return -1;
+  }
+  return jni_array_region(array_obj, kind, start, buf, len, store);
+}
+
+moonbit_bytes_t jni_byte_array_read_new(void *array_obj, int32_t start,
+                                        int32_t len) {
+  moonbit_bytes_t out;
+  if (len <= 0 || start < 0) {
+    return moonbit_make_bytes(0, 0);
+  }
+  out = moonbit_make_bytes(len, 0);
+  (void)jni_array_region(array_obj, 1, start, out, len, 0);
+  return out;
 }
 
 int32_t jni_array_region_bytes_slice(void *array_obj, int32_t kind,
@@ -1255,11 +1433,13 @@ int32_t jni_array_region_bytes_slice(void *array_obj, int32_t kind,
                                      int32_t buf_offset, int32_t len,
                                      int32_t store) {
   int32_t buf_len;
-  if (buf == NULL || start < 0 || buf_offset < 0 || len < 0) {
+  int esz = elem_size(kind);
+  if (buf == NULL || start < 0 || buf_offset < 0 || len < 0 || esz == 0) {
     return -1;
   }
   buf_len = (int32_t)Moonbit_array_length(buf);
-  if (buf_offset > buf_len || len > buf_len - buf_offset) {
+  if (buf_offset > buf_len ||
+      (int64_t)len * (int64_t)esz > (int64_t)(buf_len - buf_offset)) {
     return -1;
   }
 #ifdef __ANDROID__
@@ -1275,6 +1455,10 @@ int32_t jni_array_region_bytes_slice(void *array_obj, int32_t kind,
       return -1;
     }
     arr_len = (int32_t)(*env)->GetArrayLength(env, arr);
+    if ((*env)->ExceptionCheck(env)) {
+      jni_capture_exception(env);
+      return -1;
+    }
     if (start > arr_len || len > arr_len - start) {
       return -1;
     }
@@ -1285,31 +1469,55 @@ int32_t jni_array_region_bytes_slice(void *array_obj, int32_t kind,
 
 int32_t jni_array_region_i32(void *array_obj, int32_t kind, int32_t start,
                              int32_t *buf, int32_t len, int32_t store) {
+  if (buf == NULL || start < 0 || len < 0 || elem_size(kind) != 4 ||
+      len > (int32_t)Moonbit_array_length(buf)) {
+    return -1;
+  }
   return jni_array_region(array_obj, kind, start, buf, len, store);
 }
 
 int32_t jni_array_region_i64(void *array_obj, int32_t kind, int32_t start,
                              int64_t *buf, int32_t len, int32_t store) {
+  if (buf == NULL || start < 0 || len < 0 || elem_size(kind) != 8 ||
+      len > (int32_t)Moonbit_array_length(buf)) {
+    return -1;
+  }
   return jni_array_region(array_obj, kind, start, buf, len, store);
 }
 
 int32_t jni_array_region_f32(void *array_obj, int32_t kind, int32_t start,
                              float *buf, int32_t len, int32_t store) {
+  if (buf == NULL || start < 0 || len < 0 || elem_size(kind) != 4 ||
+      len > (int32_t)Moonbit_array_length(buf)) {
+    return -1;
+  }
   return jni_array_region(array_obj, kind, start, buf, len, store);
 }
 
 int32_t jni_array_region_f64(void *array_obj, int32_t kind, int32_t start,
                              double *buf, int32_t len, int32_t store) {
+  if (buf == NULL || start < 0 || len < 0 || elem_size(kind) != 8 ||
+      len > (int32_t)Moonbit_array_length(buf)) {
+    return -1;
+  }
   return jni_array_region(array_obj, kind, start, buf, len, store);
 }
 
 int32_t jni_array_region_u16(void *array_obj, int32_t kind, int32_t start,
                              uint16_t *buf, int32_t len, int32_t store) {
+  if (buf == NULL || start < 0 || len < 0 || elem_size(kind) != 2 ||
+      len > (int32_t)Moonbit_array_length(buf)) {
+    return -1;
+  }
   return jni_array_region(array_obj, kind, start, buf, len, store);
 }
 
 int32_t jni_array_region_i16(void *array_obj, int32_t kind, int32_t start,
                              int16_t *buf, int32_t len, int32_t store) {
+  if (buf == NULL || start < 0 || len < 0 || elem_size(kind) != 2 ||
+      len > (int32_t)Moonbit_array_length(buf)) {
+    return -1;
+  }
   return jni_array_region(array_obj, kind, start, buf, len, store);
 }
 
@@ -1318,6 +1526,9 @@ int32_t jni_array_region_slice_bytes(void *array_obj, int32_t kind,
                                      int32_t buf_offset, int32_t len,
                                      int32_t store) {
   int32_t buf_len = buf == NULL ? 0 : (int32_t)Moonbit_array_length(buf);
+  if (elem_size(kind) != 1) {
+    return 0;
+  }
   return array_region_slice_impl(array_obj, kind, start, buf, buf_len,
                                  buf_offset, len, store);
 }
@@ -1326,6 +1537,9 @@ int32_t jni_array_region_slice_u8(void *array_obj, int32_t kind, int32_t start,
                                   uint8_t *buf, int32_t buf_offset, int32_t len,
                                   int32_t store) {
   int32_t buf_len = buf == NULL ? 0 : (int32_t)Moonbit_array_length(buf);
+  if (elem_size(kind) != 1) {
+    return 0;
+  }
   return array_region_slice_impl(array_obj, kind, start, buf, buf_len,
                                  buf_offset, len, store);
 }
@@ -1334,6 +1548,9 @@ int32_t jni_array_region_slice_u16(void *array_obj, int32_t kind, int32_t start,
                                    uint16_t *buf, int32_t buf_offset,
                                    int32_t len, int32_t store) {
   int32_t buf_len = buf == NULL ? 0 : (int32_t)Moonbit_array_length(buf);
+  if (elem_size(kind) != 2) {
+    return 0;
+  }
   return array_region_slice_impl(array_obj, kind, start, buf, buf_len,
                                  buf_offset, len, store);
 }
@@ -1342,6 +1559,9 @@ int32_t jni_array_region_slice_i16(void *array_obj, int32_t kind, int32_t start,
                                    int16_t *buf, int32_t buf_offset,
                                    int32_t len, int32_t store) {
   int32_t buf_len = buf == NULL ? 0 : (int32_t)Moonbit_array_length(buf);
+  if (elem_size(kind) != 2) {
+    return 0;
+  }
   return array_region_slice_impl(array_obj, kind, start, buf, buf_len,
                                  buf_offset, len, store);
 }
@@ -1350,6 +1570,9 @@ int32_t jni_array_region_slice_i32(void *array_obj, int32_t kind, int32_t start,
                                    int32_t *buf, int32_t buf_offset,
                                    int32_t len, int32_t store) {
   int32_t buf_len = buf == NULL ? 0 : (int32_t)Moonbit_array_length(buf);
+  if (elem_size(kind) != 4) {
+    return 0;
+  }
   return array_region_slice_impl(array_obj, kind, start, buf, buf_len,
                                  buf_offset, len, store);
 }
@@ -1358,6 +1581,9 @@ int32_t jni_array_region_slice_i64(void *array_obj, int32_t kind, int32_t start,
                                    int64_t *buf, int32_t buf_offset,
                                    int32_t len, int32_t store) {
   int32_t buf_len = buf == NULL ? 0 : (int32_t)Moonbit_array_length(buf);
+  if (elem_size(kind) != 8) {
+    return 0;
+  }
   return array_region_slice_impl(array_obj, kind, start, buf, buf_len,
                                  buf_offset, len, store);
 }
@@ -1366,6 +1592,9 @@ int32_t jni_array_region_slice_f32(void *array_obj, int32_t kind, int32_t start,
                                    float *buf, int32_t buf_offset, int32_t len,
                                    int32_t store) {
   int32_t buf_len = buf == NULL ? 0 : (int32_t)Moonbit_array_length(buf);
+  if (elem_size(kind) != 4) {
+    return 0;
+  }
   return array_region_slice_impl(array_obj, kind, start, buf, buf_len,
                                  buf_offset, len, store);
 }
@@ -1374,6 +1603,9 @@ int32_t jni_array_region_slice_f64(void *array_obj, int32_t kind, int32_t start,
                                    double *buf, int32_t buf_offset, int32_t len,
                                    int32_t store) {
   int32_t buf_len = buf == NULL ? 0 : (int32_t)Moonbit_array_length(buf);
+  if (elem_size(kind) != 8) {
+    return 0;
+  }
   return array_region_slice_impl(array_obj, kind, start, buf, buf_len,
                                  buf_offset, len, store);
 }

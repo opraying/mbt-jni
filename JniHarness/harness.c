@@ -272,10 +272,15 @@ int32_t jni_is_main_looper(void) { return 0; }
 
 void jni_java_gc(void) {}
 
+extern int32_t jni_gil_release(void);
+extern void jni_gil_restore(int32_t token);
+
 void jni_sleep_ms(int32_t ms) {
+  int32_t token = jni_gil_release();
   if (ms > 0) {
     usleep((useconds_t)ms * 1000);
   }
+  jni_gil_restore(token);
 }
 
 int32_t jni_probe_ui_while_waiting(void *box, void *task) {

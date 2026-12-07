@@ -44,27 +44,41 @@ pub const F32_OP_SOFT_CLIP_TANH : Int32 = 3
 pub const F32_OP_MIX_ADD : Int32 = 4
 
 ///|
+priv type WorkerPoolHandle
+
+///|
 extern "C" fn jni_pool_hardware_concurrency() -> Int32 = "jni_pool_hardware_concurrency"
 
 ///|
-extern "C" fn jni_pool_create(worker_count : Int32) -> UInt64 = "jni_pool_create"
+extern "C" fn jni_pool_default_handle() -> WorkerPoolHandle = "jni_pool_default_handle"
 
 ///|
-extern "C" fn jni_pool_destroy(handle : UInt64) -> Unit = "jni_pool_destroy"
+extern "C" fn jni_pool_create(worker_count : Int32) -> WorkerPoolHandle = "jni_pool_create"
 
 ///|
-extern "C" fn jni_pool_worker_count(handle : UInt64) -> Int32 = "jni_pool_worker_count"
+#borrow(handle)
+extern "C" fn jni_pool_is_closed(handle : WorkerPoolHandle) -> Int32 = "jni_pool_is_closed"
 
 ///|
-extern "C" fn jni_pool_jobs_completed(handle : UInt64) -> Int64 = "jni_pool_jobs_completed"
+#borrow(handle)
+extern "C" fn jni_pool_destroy(handle : WorkerPoolHandle) -> Unit = "jni_pool_destroy"
 
 ///|
-extern "C" fn jni_pool_last_workers_used(handle : UInt64) -> Int32 = "jni_pool_last_workers_used"
+#borrow(handle)
+extern "C" fn jni_pool_worker_count(handle : WorkerPoolHandle) -> Int32 = "jni_pool_worker_count"
 
 ///|
-#borrow(src, dst)
+#borrow(handle)
+extern "C" fn jni_pool_jobs_completed(handle : WorkerPoolHandle) -> Int64 = "jni_pool_jobs_completed"
+
+///|
+#borrow(handle)
+extern "C" fn jni_pool_last_workers_used(handle : WorkerPoolHandle) -> Int32 = "jni_pool_last_workers_used"
+
+///|
+#borrow(handle, src, dst)
 extern "C" fn jni_pool_parallel_for_bytes(
-  handle : UInt64,
+  handle : WorkerPoolHandle,
   src : Bytes,
   dst : FixedArray[Byte],
   op : Int32,
@@ -75,9 +89,9 @@ extern "C" fn jni_pool_parallel_for_bytes(
 ) -> Int32 = "jni_pool_parallel_for_bytes"
 
 ///|
-#borrow(buf)
+#borrow(handle, buf)
 extern "C" fn jni_pool_parallel_for_bytes_mut(
-  handle : UInt64,
+  handle : WorkerPoolHandle,
   buf : FixedArray[Byte],
   op : Int32,
   param0 : Int32,
@@ -87,8 +101,9 @@ extern "C" fn jni_pool_parallel_for_bytes_mut(
 ) -> Int32 = "jni_pool_parallel_for_bytes_mut"
 
 ///|
+#borrow(handle)
 extern "C" fn jni_pool_parallel_for_raw_addr(
-  handle : UInt64,
+  handle : WorkerPoolHandle,
   src_addr : UInt64,
   dst_addr : UInt64,
   op : Int32,
@@ -98,9 +113,9 @@ extern "C" fn jni_pool_parallel_for_raw_addr(
 ) -> Int32 = "jni_pool_parallel_for_raw_addr"
 
 ///|
-#borrow(src, dst)
+#borrow(handle, src, dst)
 extern "C" fn jni_pool_parallel_f32_transform(
-  handle : UInt64,
+  handle : WorkerPoolHandle,
   src : FixedArray[Float],
   dst : FixedArray[Float],
   op : Int32,
@@ -112,14 +127,17 @@ extern "C" fn jni_pool_parallel_f32_transform(
 ) -> Int32 = "jni_pool_parallel_f32_transform"
 
 ///|
-#borrow(data)
+#borrow(handle, data)
 extern "C" fn jni_pool_parallel_bytes_checksum(
-  handle : UInt64,
+  handle : WorkerPoolHandle,
   data : Bytes,
   byte_offset : Int32,
   byte_len : Int32,
   min_chunk_bytes : Int32,
 ) -> UInt32 = "jni_pool_parallel_bytes_checksum"
+
+///|
+let default_pool_handle : WorkerPoolHandle = jni_pool_default_handle()
 
 ///|
 /// Online CPU core count reported by `sysconf(_SC_NPROCESSORS_ONLN)`.
@@ -131,7 +149,7 @@ pub fn hardware_concurrency() -> Int32 {
 /// Native C pthread worker pool executing bulk byte, pixel, `DirectBuffer`, and
 /// float32 transforms off the MoonBit GIL under `JNI_GIL_RELEASE_SCOPE`.
 pub struct WorkerPool {
-  priv mut handle : UInt64
+  priv handle : WorkerPoolHandle
   priv mut closed : Bool
 }
 
@@ -139,26 +157,22 @@ pub struct WorkerPool {
 /// Creates a worker pool with `worker_count` workers (`<= 0` auto-detects).
 pub fn WorkerPool::new(worker_count~ : Int32 = 0) -> WorkerPool {
   let h = jni_pool_create(worker_count)
-  { handle: h, closed: h == 0UL, }
+  { handle: h, closed: jni_pool_is_closed(h) != 0, }
 }
 
 ///|
 /// Shuts down and frees the worker threads. Safe and idempotent.
 pub fn WorkerPool::close(self : WorkerPool) -> Unit {
-  if self.closed || self.handle == 0UL {
-    self.closed = true
-    self.handle = 0UL
+  if self.closed {
     return
   }
-  let h = self.handle
-  self.handle = 0UL
   self.closed = true
-  jni_pool_destroy(h)
+  jni_pool_destroy(self.handle)
 }
 
 ///|
 pub fn WorkerPool::is_closed(self : WorkerPool) -> Bool {
-  self.closed || self.handle == 0UL
+  self.closed || jni_pool_is_closed(self.handle) != 0
 }
 
 ///|
@@ -396,7 +410,7 @@ pub fn parallel_for_bytes(
     return -1
   }
   jni_pool_parallel_for_bytes(
-    0UL, src, dst, op, param0, byte_offset, n, min_chunk_bytes,
+    default_pool_handle, src, dst, op, param0, byte_offset, n, min_chunk_bytes,
   )
 }
 
@@ -421,7 +435,7 @@ pub fn parallel_for_bytes_mut(
     return -1
   }
   jni_pool_parallel_for_bytes_mut(
-    0UL, buf, op, param0, byte_offset, n, min_chunk_bytes,
+    default_pool_handle, buf, op, param0, byte_offset, n, min_chunk_bytes,
   )
 }
 
@@ -448,7 +462,7 @@ pub fn parallel_f32_transform(
     return -1
   }
   jni_pool_parallel_f32_transform(
-    0UL, src, dst, op, scale, bias, offset, n, min_chunk,
+    default_pool_handle, src, dst, op, scale, bias, offset, n, min_chunk,
   )
 }
 
@@ -470,5 +484,7 @@ pub fn parallel_bytes_checksum(
   if n < 0 {
     return 0U
   }
-  jni_pool_parallel_bytes_checksum(0UL, data, byte_offset, n, min_chunk_bytes)
+  jni_pool_parallel_bytes_checksum(
+    default_pool_handle, data, byte_offset, n, min_chunk_bytes,
+  )
 }

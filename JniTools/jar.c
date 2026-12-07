@@ -93,9 +93,11 @@ static int parse_cd(jar_file_t *jar) {
     uint16_t comment_len;
     uint32_t local_off;
     if (pos + 46 > jar->size) {
+      jar->count = i;
       return 0;
     }
     if (lu32(jar->data + pos) != 0x02014b50u) {
+      jar->count = i;
       return 0;
     }
     method = lu16(jar->data + pos + 10);
@@ -317,6 +319,9 @@ moonbit_bytes_t jni_jar_bytes(int64_t raw, int32_t index) {
   }
   payload = local + 30 + name_len + extra_len;
   if (ent->method == 0) {
+    if (ent->comp_size > 0x20000000u) {
+      return moonbit_make_bytes(0, 0);
+    }
     return copy_bytes(payload, (int32_t)ent->comp_size);
   }
   if (ent->method == 8) {
@@ -397,7 +402,7 @@ moonbit_bytes_t jni_read_file(moonbit_string_t path) {
     return moonbit_make_bytes(0, 0);
   }
   sz = ftell(in);
-  if (sz < 0) {
+  if (sz < 0 || (uint64_t)sz > (uint64_t)INT32_MAX) {
     fclose(in);
     return moonbit_make_bytes(0, 0);
   }
@@ -506,7 +511,10 @@ static void fp_collect(fp_list_t *list, const char *dir) {
     } else {
       n = strlen(ent->d_name);
       if (n >= 5 && strcmp(ent->d_name + n - 5, ".java") == 0) {
-        fp_push(list, strdup(path));
+        char *dup = strdup(path);
+        if (dup != NULL) {
+          fp_push(list, dup);
+        }
       }
     }
   }
@@ -546,7 +554,9 @@ moonbit_string_t jni_sources_fp(moonbit_string_t root) {
   list.cap = 0;
   if (path != NULL) {
     fp_collect(&list, path);
-    qsort(list.items, (size_t)list.count, sizeof(char *), fp_cmp);
+    if (list.count > 1) {
+      qsort(list.items, (size_t)list.count, sizeof(char *), fp_cmp);
+    }
     for (i = 0; i < list.count; i++) {
       fp_hash_file(&hash, path, list.items[i]);
       free(list.items[i]);
@@ -836,7 +846,9 @@ moonbit_string_t jni_list_generated_mbt(void) {
     }
   }
   closedir(root);
-  qsort(paths, (size_t)n, sizeof(char *), fp_cmp);
+  if (n > 1) {
+    qsort(paths, (size_t)n, sizeof(char *), fp_cmp);
+  }
   buf = (char *)malloc(total + 1);
   if (buf == NULL) {
     for (i = 0; i < n; i++) {
@@ -933,7 +945,9 @@ moonbit_string_t jni_list_hand_mbt(moonbit_string_t dir) {
     free(names);
     return moonbit_make_string(0, 0);
   }
-  qsort(names, (size_t)n, sizeof(char *), fp_cmp);
+  if (n > 1) {
+    qsort(names, (size_t)n, sizeof(char *), fp_cmp);
+  }
   buf = (char *)malloc(total + 1);
   if (buf == NULL) {
     for (i = 0; i < n; i++) {

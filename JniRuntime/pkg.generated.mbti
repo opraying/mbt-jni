@@ -131,7 +131,10 @@ pub fn bitmap_read_pixels(JObject, FixedArray[Byte], dst_offset? : Int32) -> Bit
 
 pub fn bitmap_write_pixels(JObject, BytesView) -> BitmapInfo raise JniError
 
+#deprecated
 pub fn boolean_array_get(JObject, Int32, Bytes) -> Unit
+
+pub fn boolean_array_get_into(JObject, Int32, FixedArray[Byte]) -> Unit
 
 pub fn boolean_array_set(JObject, Int32, Bytes) -> Unit
 
@@ -169,7 +172,10 @@ pub fn bundle_put_int(JObject, String, Int32) -> Unit
 
 pub fn bundle_put_string(JObject, String, String) -> Unit
 
+#deprecated
 pub fn byte_array_get(JObject, Int32, Bytes) -> Unit
+
+pub fn byte_array_get_into(JObject, Int32, FixedArray[Byte]) -> Unit
 
 pub fn byte_array_set(JObject, Int32, Bytes) -> Unit
 
@@ -271,7 +277,10 @@ pub fn direct_buffer_capacity(JObject) -> Int64
 
 pub fn direct_buffer_copy_from_bytes(JObject, Int64, Bytes, src_start? : Int32, len? : Int32) -> Bool
 
+#deprecated
 pub fn direct_buffer_copy_to_bytes(JObject, Int64, Bytes, dst_start? : Int32, len? : Int32) -> Bool
+
+pub fn direct_buffer_copy_to_fixed_bytes(JObject, Int64, FixedArray[Byte], dst_start? : Int32, len? : Int32) -> Bool
 
 pub fn direct_buffer_limit(JObject) -> Int32
 
@@ -557,6 +566,7 @@ pub fn weak_cleared(JWeak) -> Bool
 
 pub async fn with_async_scope(async (AsyncScope) -> Unit) -> Unit
 
+#deprecated
 pub fn[R] with_gil_released(() -> R raise?) -> R raise?
 
 pub fn[T] with_local_frame(Int32, () -> T raise?) -> T raise
@@ -729,8 +739,11 @@ pub impl @debug.Debug for BitmapInfo
 
 pub type CallBox
 pub fn CallBox::complete(Self) -> Unit
+pub fn CallBox::complete_raw(UInt64) -> Unit
 pub fn CallBox::is_ready(Self) -> Bool
 pub fn CallBox::new() -> Self
+pub fn CallBox::release_raw(UInt64) -> Unit
+pub fn CallBox::retain_raw(Self) -> UInt64
 pub async fn CallBox::wait(Self) -> Unit
 
 pub(all) enum CodecOutput {
@@ -761,7 +774,9 @@ pub fn DirectBuffer::from_bytes(Bytes) -> Self?
 pub fn DirectBuffer::from_bytes_view(BytesView) -> Self?
 pub fn DirectBuffer::limit(Self) -> Int32
 pub fn DirectBuffer::position(Self) -> Int32
+#deprecated
 pub fn DirectBuffer::read_bytes(Self, Int32, Bytes, start? : Int32, len? : Int32) -> Bool
+pub fn DirectBuffer::read_into_bytes(Self, Int32, FixedArray[Byte], start? : Int32, len? : Int32) -> Bool
 pub fn DirectBuffer::remaining_bytes(Self) -> Bytes?
 pub fn DirectBuffer::set_position_limit(Self, Int32, Int32) -> Bool
 pub fn DirectBuffer::to_bytes(Self, offset? : Int32, len? : Int32) -> Bytes?
@@ -775,6 +790,7 @@ pub struct FieldCell {
   sig : Bytes
   is_static : Bool
   mut ready : Bool
+  mut cls_obj : JObject
   mut cls : JHandle
   mut fid : JField
 }
@@ -1177,8 +1193,11 @@ pub type MainLoopWaker
 pub fn MainLoopWaker::close(Self) -> Unit
 pub fn MainLoopWaker::is_active(Self) -> Bool
 pub fn MainLoopWaker::new(() -> Unit) -> Self
+pub fn MainLoopWaker::release_raw(UInt64) -> Unit
+pub fn MainLoopWaker::retain_raw(Self) -> UInt64
 pub fn MainLoopWaker::to_subscription(Self) -> Subscription
 pub fn MainLoopWaker::wake(Self) -> Unit
+pub fn MainLoopWaker::wake_raw(UInt64) -> Unit
 
 pub struct MainThreadMarker {
   // private fields
@@ -1393,6 +1412,19 @@ pub fn NativeMediaCodec::read_output_buffer(Self, Int32, FixedArray[Byte], dst_o
 pub fn NativeMediaCodec::release_output_buffer(Self, Int32, render? : Bool) -> Unit raise JniError
 pub fn NativeMediaCodec::start(Self) -> Unit raise JniError
 pub fn NativeMediaCodec::stop(Self) -> Unit raise JniError
+
+pub struct NativeWindow {
+  // private fields
+}
+pub fn NativeWindow::close(Self) -> Unit
+pub fn NativeWindow::format(Self) -> Int32
+pub fn NativeWindow::from_surface(JObject) -> Self raise JniError
+pub fn NativeWindow::height(Self) -> Int32
+pub fn NativeWindow::is_closed(Self) -> Bool
+pub fn NativeWindow::present_rgba(Self, BytesView, Int32, Int32, stride_bytes? : Int32) -> Unit raise JniError
+pub fn NativeWindow::raw_ptr(Self) -> UInt64
+pub fn NativeWindow::set_buffers_geometry(Self, Int32, Int32, Int32) -> Int32
+pub fn NativeWindow::width(Self) -> Int32
 
 #external
 pub type NullableObject

@@ -112,8 +112,8 @@ pub fn JBooleanArray::read_into(
   if n <= 0 {
     return 0
   }
-  let raw = Bytes::make(n, b'\x00')
-  let copied = jni_array_region_slice_bytes(self.0, 0, src_offset, raw, 0, n, 0)
+  let raw : FixedArray[Byte] = FixedArray::make(n, b'\x00')
+  let copied = jni_array_region_slice_u8(self.0, 0, src_offset, raw, 0, n, 0)
   for i in 0..<copied {
     dst[dst_offset + i] = raw[i] != b'\x00'
   }
@@ -166,9 +166,9 @@ pub fn JBooleanArray::write_from(
 /// Copy this Java `boolean[]` into a MoonBit `FixedArray[Bool]`.
 pub fn JBooleanArray::to_array(self : JBooleanArray) -> FixedArray[Bool] {
   let n = self.length()
-  let raw = Bytes::make(n, b'\x00')
+  let raw : FixedArray[Byte] = FixedArray::make(n, b'\x00')
   if n > 0 {
-    boolean_array_get(self.0, 0, raw)
+    boolean_array_get_into(self.0, 0, raw)
   }
   FixedArray::makei(n, i => raw[i] != b'\x00')
 }
@@ -425,11 +425,11 @@ pub fn JByteArray::blit_from_direct_buffer(
 /// Copy this Java `byte[]` into MoonBit `Bytes` (one region copy).
 pub fn JByteArray::to_bytes(self : JByteArray) -> Bytes {
   let n = self.length()
-  let out = Bytes::make(n, b'\x00')
-  if n > 0 {
-    byte_array_get(self.0, 0, out)
+  if n <= 0 {
+    b""
+  } else {
+    jni_byte_array_read_new(self.0, 0, n)
   }
-  out
 }
 
 ///|
@@ -449,11 +449,11 @@ pub fn JByteArray::clamped_view(
   }
   let hi = if raw_hi > lo { raw_hi } else { lo }
   let n = hi - lo
-  let out = Bytes::make(n, b'\x00')
-  if n > 0 {
-    byte_array_get(self.0, lo, out)
+  if n <= 0 {
+    b""
+  } else {
+    jni_byte_array_read_new(self.0, lo, n)
   }
-  out
 }
 
 ///|

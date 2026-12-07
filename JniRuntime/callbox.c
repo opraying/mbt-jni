@@ -49,8 +49,16 @@ static void cb_unlock(jni_cb_state_t *st) {
 #endif
 }
 
-static void state_retain(jni_cb_state_t *st) {
-  atomic_fetch_add_explicit(&st->refs, 1, memory_order_relaxed);
+static int state_try_retain(jni_cb_state_t *st) {
+  int32_t cur = atomic_load_explicit(&st->refs, memory_order_relaxed);
+  while (cur > 0) {
+    if (atomic_compare_exchange_weak_explicit(
+            &st->refs, &cur, cur + 1, memory_order_acq_rel,
+            memory_order_relaxed)) {
+      return 1;
+    }
+  }
+  return 0;
 }
 
 static void state_release(jni_cb_state_t *st) {
@@ -66,7 +74,7 @@ static void state_release(jni_cb_state_t *st) {
 
 static void jni_call_box_finalize(void *p) {
   jni_call_box_t *box = (jni_call_box_t *)p;
-  if (box->st != NULL) {
+  if (box != NULL && box->st != NULL) {
     state_release(box->st);
     box->st = NULL;
   }
@@ -77,6 +85,10 @@ void *jni_call_box_new(void) {
   jni_call_box_t *box = (jni_call_box_t *)moonbit_make_external_object(
       jni_call_box_finalize, sizeof(jni_call_box_t));
   jni_cb_state_t *st = (jni_cb_state_t *)malloc(sizeof(jni_cb_state_t));
+  box->st = NULL;
+  if (st == NULL) {
+    return box;
+  }
   atomic_init(&st->refs, 1);
 #ifdef _WIN32
   InitializeCriticalSection(&st->mu);
@@ -94,8 +106,12 @@ void *jni_call_box_new(void) {
 MOONBIT_FFI_EXPORT
 int32_t jni_call_box_is_ready(void *p) {
   jni_call_box_t *box = (jni_call_box_t *)p;
-  jni_cb_state_t *st = box->st;
+  jni_cb_state_t *st;
   int ready;
+  if (box == NULL || box->st == NULL) {
+    return 1;
+  }
+  st = box->st;
   cb_lock(st);
   ready = st->ready;
   cb_unlock(st);
@@ -104,6 +120,9 @@ int32_t jni_call_box_is_ready(void *p) {
 
 MOONBIT_FFI_EXPORT
 int32_t jni_call_box_pipe_open(uint64_t *fds) {
+  if (fds == NULL || (int32_t)Moonbit_array_length(fds) < 2) {
+    return -1;
+  }
 #ifdef _WIN32
   HANDLE rh = NULL;
   HANDLE wh = NULL;
@@ -160,8 +179,12 @@ int32_t jni_call_box_fd_from_bits(uint64_t bits) {
 MOONBIT_FFI_EXPORT
 int32_t jni_call_box_arm(void *p, uint64_t fd) {
   jni_call_box_t *box = (jni_call_box_t *)p;
-  jni_cb_state_t *st = box->st;
+  jni_cb_state_t *st;
   int ready;
+  if (box == NULL || box->st == NULL) {
+    return 1;
+  }
+  st = box->st;
   cb_lock(st);
   ready = st->ready;
   if (!ready) {
@@ -179,7 +202,11 @@ int32_t jni_call_box_arm(void *p, uint64_t fd) {
 MOONBIT_FFI_EXPORT
 void jni_call_box_disarm(void *p) {
   jni_call_box_t *box = (jni_call_box_t *)p;
-  jni_cb_state_t *st = box->st;
+  jni_cb_state_t *st;
+  if (box == NULL || box->st == NULL) {
+    return;
+  }
+  st = box->st;
   cb_lock(st);
 #ifdef _WIN32
   st->wake_fd = 0;
@@ -213,12 +240,17 @@ static void complete_state(jni_cb_state_t *st) {
   cb_unlock(st);
 }
 
-/* Safe from a non-MoonBit thread: only writes a pipe byte. */
+/* Same-thread / caller-pinned complete. For cross-thread foreign completion,
+ * use jni_call_box_retain_raw + jni_call_box_complete_raw + jni_call_box_release_raw. */
 MOONBIT_FFI_EXPORT
 void jni_call_box_complete(void *p) {
   jni_call_box_t *box = (jni_call_box_t *)p;
   if (box != NULL && box->st != NULL) {
-    complete_state(box->st);
+    jni_cb_state_t *st = box->st;
+    if (state_try_retain(st)) {
+      complete_state(st);
+      state_release(st);
+    }
   }
 }
 
@@ -227,7 +259,9 @@ void *jni_call_box_retain_state(void *p) {
   if (box == NULL || box->st == NULL) {
     return NULL;
   }
-  state_retain(box->st);
+  if (!state_try_retain(box->st)) {
+    return NULL;
+  }
   return box->st;
 }
 
@@ -239,6 +273,51 @@ void jni_call_box_complete_state(void *raw_st) {
   }
 }
 
+/* Cross-thread foreign handle API: owns a refcounted malloc state independent
+ * of the MoonBit GC CallBox wrapper. */
+MOONBIT_FFI_EXPORT
+uint64_t jni_call_box_retain_raw(void *p) {
+  void *st = jni_call_box_retain_state(p);
+  return (uint64_t)(uintptr_t)st;
+}
+
+MOONBIT_FFI_EXPORT
+void jni_call_box_complete_raw(uint64_t raw) {
+  if (raw != 0) {
+    complete_state((jni_cb_state_t *)(uintptr_t)raw);
+  }
+}
+
+MOONBIT_FFI_EXPORT
+void jni_call_box_release_raw(uint64_t raw) {
+  if (raw != 0) {
+    state_release((jni_cb_state_t *)(uintptr_t)raw);
+  }
+}
+
+#ifdef _WIN32
+static DWORD WINAPI complete_soon_thread(LPVOID raw_st) {
+  Sleep(30);
+  jni_call_box_complete_state(raw_st);
+  return 0;
+}
+
+/* Test helper. Not part of the MoonBit API. */
+MOONBIT_FFI_EXPORT
+void jni_call_box_complete_soon(void *p) {
+  void *st = jni_call_box_retain_state(p);
+  HANDLE h;
+  if (st == NULL) {
+    return;
+  }
+  h = CreateThread(NULL, 0, complete_soon_thread, st, 0, NULL);
+  if (h != NULL) {
+    CloseHandle(h);
+  } else {
+    state_release((jni_cb_state_t *)st);
+  }
+}
+#else
 static void *complete_soon_thread(void *raw_st) {
   usleep(30 * 1000);
   jni_call_box_complete_state(raw_st);
@@ -259,3 +338,50 @@ void jni_call_box_complete_soon(void *p) {
     state_release((jni_cb_state_t *)st);
   }
 }
+
+typedef struct {
+  uint64_t raw;
+  int32_t iters;
+} jni_cb_race_arg_t;
+
+static void *cb_race_worker(void *arg) {
+  jni_cb_race_arg_t *a = (jni_cb_race_arg_t *)arg;
+  int32_t i;
+  for (i = 0; i < a->iters; i++) {
+    jni_call_box_complete_raw(a->raw);
+  }
+  jni_call_box_release_raw(a->raw);
+  free(a);
+  return NULL;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t jni_test_callbox_race(void *box_obj, int32_t iters) {
+  uint64_t raw = jni_call_box_retain_raw(box_obj);
+  jni_cb_race_arg_t *arg;
+  pthread_t thr;
+  int32_t i;
+  if (raw == 0 || iters <= 0) {
+    jni_call_box_release_raw(raw);
+    return 0;
+  }
+  arg = (jni_cb_race_arg_t *)malloc(sizeof(jni_cb_race_arg_t));
+  if (arg == NULL) {
+    jni_call_box_release_raw(raw);
+    return 0;
+  }
+  arg->raw = raw;
+  arg->iters = iters;
+  if (pthread_create(&thr, NULL, cb_race_worker, arg) != 0) {
+    jni_call_box_release_raw(raw);
+    free(arg);
+    return 0;
+  }
+  for (i = 0; i < iters; i++) {
+    jni_call_box_complete(box_obj);
+    (void)jni_call_box_is_ready(box_obj);
+  }
+  pthread_join(thr, NULL);
+  return jni_call_box_is_ready(box_obj) ? 1 : 0;
+}
+#endif

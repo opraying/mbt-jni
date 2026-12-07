@@ -1,10 +1,12 @@
 #include <limits.h>
+#include <pthread.h>
 #include <stdatomic.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "moonbit.h"
+#include "jni_common.h"
 
 #define JNI_AAUDIO_IN_STATE_OPEN 0
 #define JNI_AAUDIO_IN_STATE_RUNNING 1
@@ -80,7 +82,8 @@ static void cap_ring_destroy(jni_capture_ring_t *r) {
 static uint32_t cap_ring_available_read(const jni_capture_ring_t *r) {
   uint32_t w = atomic_load_explicit(&r->write_frame, memory_order_acquire);
   uint32_t rd = atomic_load_explicit(&r->read_frame, memory_order_acquire);
-  return (uint32_t)(w - rd);
+  uint32_t avail = (uint32_t)(w - rd);
+  return avail <= r->capacity_frames ? avail : 0U;
 }
 
 static void cap_ring_reset(jni_capture_ring_t *r) {
@@ -92,6 +95,7 @@ static uint32_t cap_ring_write_f32(jni_capture_ring_t *r, const float *src,
                                    uint32_t frame_count) {
   uint32_t w;
   uint32_t rd;
+  uint32_t used;
   uint32_t avail;
   uint32_t to_write;
   uint32_t idx;
@@ -104,7 +108,9 @@ static uint32_t cap_ring_write_f32(jni_capture_ring_t *r, const float *src,
   ch = (size_t)r->channels;
   w = atomic_load_explicit(&r->write_frame, memory_order_relaxed);
   rd = atomic_load_explicit(&r->read_frame, memory_order_acquire);
-  avail = r->capacity_frames - (uint32_t)(w - rd);
+  used = (uint32_t)(w - rd);
+  /* Clamp against unsigned wraparound. */
+  avail = used <= r->capacity_frames ? (r->capacity_frames - used) : 0U;
   to_write = frame_count < avail ? frame_count : avail;
   if (to_write > 0U) {
     idx = w & r->mask;
@@ -148,6 +154,9 @@ static int32_t cap_ring_read_raw(jni_capture_ring_t *r, void *dst_bytes,
   rd = atomic_load_explicit(&r->read_frame, memory_order_relaxed);
   w = atomic_load_explicit(&r->write_frame, memory_order_acquire);
   avail = (uint32_t)(w - rd);
+  if (avail > r->capacity_frames) {
+    avail = 0U;
+  }
   if (avail == 0U) {
     return 0;
   }
@@ -263,6 +272,14 @@ int32_t jni_aaudio_input_ring_self_test(void) {
   }
   cap_ring_reset(&r);
   if (cap_ring_available_read(&r) != 0U) {
+    cap_ring_destroy(&r);
+    return 0;
+  }
+  /* Simulate cursor wraparound: write/read must clamp safely without overflow. */
+  atomic_store_explicit(&r.read_frame, 1000U, memory_order_release);
+  atomic_store_explicit(&r.write_frame, 999U, memory_order_release);
+  if (cap_ring_write_f32(&r, in, 16U) != 0U ||
+      cap_ring_read_raw(&r, out, 16) != 0) {
     cap_ring_destroy(&r);
     return 0;
   }
@@ -397,6 +414,8 @@ static const jni_aaudio_in_api_t *ensure_aaudio_in(void) {
 }
 
 typedef struct {
+  _Atomic int32_t refs;
+  pthread_mutex_t ctrl_mu;
   AAudioStream *stream;
   jni_capture_ring_t ring;
   int32_t sample_rate;
@@ -409,6 +428,51 @@ typedef struct {
   jni_aaudio_input_ctx_t *ctx;
 } jni_aaudio_input_obj_t;
 
+static int aaudio_in_try_retain(jni_aaudio_input_ctx_t *ctx) {
+  int32_t cur;
+  if (ctx == NULL) {
+    return 0;
+  }
+  cur = atomic_load_explicit(&ctx->refs, memory_order_relaxed);
+  while (cur > 0) {
+    if (atomic_compare_exchange_weak_explicit(
+            &ctx->refs, &cur, cur + 1, memory_order_acq_rel,
+            memory_order_relaxed)) {
+      return 1;
+    }
+  }
+  return 0;
+}
+
+static void aaudio_in_release(jni_aaudio_input_ctx_t *ctx) {
+  if (ctx == NULL) {
+    return;
+  }
+  if (atomic_fetch_sub_explicit(&ctx->refs, 1, memory_order_acq_rel) == 1) {
+    cap_ring_destroy(&ctx->ring);
+    pthread_mutex_destroy(&ctx->ctrl_mu);
+    free(ctx);
+  }
+}
+
+static jni_aaudio_input_ctx_t *aaudio_in_retain_from_handle(void *handle) {
+  jni_aaudio_input_obj_t *o = (jni_aaudio_input_obj_t *)handle;
+  jni_aaudio_input_ctx_t *ctx;
+  if (o == NULL || o->ctx == NULL) {
+    return NULL;
+  }
+  ctx = o->ctx;
+  if (atomic_load_explicit(&ctx->state, memory_order_acquire) ==
+      JNI_AAUDIO_IN_STATE_CLOSED) {
+    return NULL;
+  }
+  if (!aaudio_in_try_retain(ctx)) {
+    return NULL;
+  }
+  return ctx;
+}
+
+/* Real-time callback: NEVER locks ctrl_mu, NEVER touches GIL or MoonBit heap. */
 static aaudio_data_callback_result_t aaudio_in_data_cb(AAudioStream *stream,
                                                        void *user_data,
                                                        void *audio_data,
@@ -434,29 +498,26 @@ static void aaudio_in_error_cb(AAudioStream *stream, void *user_data,
   }
 }
 
-static void aaudio_input_close_ctx(jni_aaudio_input_ctx_t *ctx,
-                                   int release_gil) {
-  const jni_aaudio_in_api_t *api = ensure_aaudio_in();
-  AAudioStream *stream;
+static void aaudio_input_dispose_ctx(void *arg) {
+  jni_aaudio_input_ctx_t *ctx = (jni_aaudio_input_ctx_t *)arg;
+  const jni_aaudio_in_api_t *api;
   if (ctx == NULL) {
     return;
   }
-  stream = ctx->stream;
-  ctx->stream = NULL;
+  api = ensure_aaudio_in();
+  pthread_mutex_lock(&ctx->ctrl_mu);
   atomic_store_explicit(&ctx->state, JNI_AAUDIO_IN_STATE_CLOSED,
                         memory_order_release);
-  if (api != NULL && stream != NULL) {
-    if (release_gil) {
-      JNI_GIL_RELEASE_SCOPE;
-      (void)api->streamRequestStop(stream);
-      (void)api->streamClose(stream);
-    } else {
-      (void)api->streamRequestStop(stream);
-      (void)api->streamClose(stream);
-    }
+  if (api != NULL && ctx->stream != NULL) {
+    AAudioStream *stream = ctx->stream;
+    ctx->stream = NULL;
+    (void)api->streamRequestStop(stream);
+    (void)api->streamClose(stream);
+  } else {
+    ctx->stream = NULL;
   }
-  cap_ring_destroy(&ctx->ring);
-  free(ctx);
+  pthread_mutex_unlock(&ctx->ctrl_mu);
+  aaudio_in_release(ctx);
 }
 
 static void aaudio_input_finalize(void *p) {
@@ -464,7 +525,10 @@ static void aaudio_input_finalize(void *p) {
   if (o != NULL && o->ctx != NULL) {
     jni_aaudio_input_ctx_t *ctx = o->ctx;
     o->ctx = NULL;
-    aaudio_input_close_ctx(ctx, 0);
+    atomic_store_explicit(&ctx->state, JNI_AAUDIO_IN_STATE_CLOSED,
+                          memory_order_release);
+    /* Never block or release the GIL inside a GC finalizer. */
+    jni_async_dispose_enqueue(aaudio_input_dispose_ctx, ctx);
   }
 }
 
@@ -530,6 +594,8 @@ void *jni_aaudio_input_open(int32_t sample_rate, int32_t channels,
   if (ctx == NULL) {
     return make_aaudio_input_obj(NULL);
   }
+  atomic_init(&ctx->refs, 1);
+  pthread_mutex_init(&ctx->ctrl_mu, NULL);
   atomic_init(&ctx->state, JNI_AAUDIO_IN_STATE_OPEN);
   {
     JNI_GIL_RELEASE_SCOPE;
@@ -553,12 +619,16 @@ void *jni_aaudio_input_open(int32_t sample_rate, int32_t channels,
     }
   }
   if (stream == NULL) {
+    pthread_mutex_destroy(&ctx->ctrl_mu);
     free(ctx);
     return make_aaudio_input_obj(NULL);
   }
   if (cap_ring_init(&ctx->ring, ring_capacity_frames, ctx->channels) != 0) {
-    JNI_GIL_RELEASE_SCOPE;
-    (void)api->streamClose(stream);
+    {
+      JNI_GIL_RELEASE_SCOPE;
+      (void)api->streamClose(stream);
+    }
+    pthread_mutex_destroy(&ctx->ctrl_mu);
     free(ctx);
     return make_aaudio_input_obj(NULL);
   }
@@ -568,87 +638,131 @@ void *jni_aaudio_input_open(int32_t sample_rate, int32_t channels,
 
 int32_t jni_aaudio_input_start(void *handle) {
   const jni_aaudio_in_api_t *api = ensure_aaudio_in();
-  jni_aaudio_input_obj_t *o = (jni_aaudio_input_obj_t *)handle;
   jni_aaudio_input_ctx_t *ctx;
-  aaudio_result_t res;
-  if (api == NULL || o == NULL || o->ctx == NULL || o->ctx->stream == NULL) {
+  int32_t rc = -1;
+  if (api == NULL) {
     return -1;
   }
-  ctx = o->ctx;
+  ctx = aaudio_in_retain_from_handle(handle);
+  if (ctx == NULL) {
+    return -1;
+  }
   {
     JNI_GIL_RELEASE_SCOPE;
-    res = api->streamRequestStart(ctx->stream);
+    pthread_mutex_lock(&ctx->ctrl_mu);
+    if (ctx->stream != NULL &&
+        atomic_load_explicit(&ctx->state, memory_order_acquire) !=
+            JNI_AAUDIO_IN_STATE_CLOSED) {
+      aaudio_result_t res = api->streamRequestStart(ctx->stream);
+      if (res == AAUDIO_OK) {
+        atomic_store_explicit(&ctx->state, JNI_AAUDIO_IN_STATE_RUNNING,
+                              memory_order_release);
+        rc = 0;
+      } else {
+        rc = (int32_t)res;
+      }
+    }
+    pthread_mutex_unlock(&ctx->ctrl_mu);
   }
-  if (res != AAUDIO_OK) {
-    return (int32_t)res;
-  }
-  atomic_store_explicit(&ctx->state, JNI_AAUDIO_IN_STATE_RUNNING,
-                        memory_order_release);
-  return 0;
+  aaudio_in_release(ctx);
+  return rc;
 }
 
 int32_t jni_aaudio_input_pause(void *handle) {
   const jni_aaudio_in_api_t *api = ensure_aaudio_in();
-  jni_aaudio_input_obj_t *o = (jni_aaudio_input_obj_t *)handle;
   jni_aaudio_input_ctx_t *ctx;
-  aaudio_result_t res;
-  int32_t cur;
-  if (api == NULL || o == NULL || o->ctx == NULL || o->ctx->stream == NULL) {
+  int32_t rc = -1;
+  if (api == NULL) {
     return -1;
   }
-  ctx = o->ctx;
-  cur = atomic_load_explicit(&ctx->state, memory_order_acquire);
-  if (cur == JNI_AAUDIO_IN_STATE_PAUSED) {
-    return 0;
+  ctx = aaudio_in_retain_from_handle(handle);
+  if (ctx == NULL) {
+    return -1;
   }
   {
     JNI_GIL_RELEASE_SCOPE;
-    res = api->streamRequestPause(ctx->stream);
-    if (res == AAUDIO_ERROR_UNIMPLEMENTED) {
-      res = api->streamRequestStop(ctx->stream);
+    pthread_mutex_lock(&ctx->ctrl_mu);
+    if (ctx->stream != NULL) {
+      int32_t cur = atomic_load_explicit(&ctx->state, memory_order_acquire);
+      if (cur == JNI_AAUDIO_IN_STATE_PAUSED) {
+        rc = 0;
+      } else if (cur != JNI_AAUDIO_IN_STATE_CLOSED) {
+        aaudio_result_t res = api->streamRequestPause(ctx->stream);
+        if (res == AAUDIO_ERROR_UNIMPLEMENTED) {
+          res = api->streamRequestStop(ctx->stream);
+        }
+        if (res == AAUDIO_OK) {
+          atomic_store_explicit(&ctx->state, JNI_AAUDIO_IN_STATE_PAUSED,
+                                memory_order_release);
+          rc = 0;
+        } else {
+          rc = (int32_t)res;
+        }
+      }
     }
+    pthread_mutex_unlock(&ctx->ctrl_mu);
   }
-  if (res != AAUDIO_OK) {
-    return (int32_t)res;
-  }
-  atomic_store_explicit(&ctx->state, JNI_AAUDIO_IN_STATE_PAUSED,
-                        memory_order_release);
-  return 0;
+  aaudio_in_release(ctx);
+  return rc;
 }
 
 int32_t jni_aaudio_input_stop(void *handle) {
   const jni_aaudio_in_api_t *api = ensure_aaudio_in();
-  jni_aaudio_input_obj_t *o = (jni_aaudio_input_obj_t *)handle;
   jni_aaudio_input_ctx_t *ctx;
-  aaudio_result_t res;
-  if (api == NULL || o == NULL || o->ctx == NULL || o->ctx->stream == NULL) {
+  int32_t rc = -1;
+  if (api == NULL) {
     return -1;
   }
-  ctx = o->ctx;
+  ctx = aaudio_in_retain_from_handle(handle);
+  if (ctx == NULL) {
+    return -1;
+  }
   {
     JNI_GIL_RELEASE_SCOPE;
-    res = api->streamRequestStop(ctx->stream);
+    pthread_mutex_lock(&ctx->ctrl_mu);
+    if (ctx->stream != NULL &&
+        atomic_load_explicit(&ctx->state, memory_order_acquire) !=
+            JNI_AAUDIO_IN_STATE_CLOSED) {
+      aaudio_result_t res = api->streamRequestStop(ctx->stream);
+      if (res == AAUDIO_OK) {
+        atomic_store_explicit(&ctx->state, JNI_AAUDIO_IN_STATE_OPEN,
+                              memory_order_release);
+        rc = 0;
+      } else {
+        rc = (int32_t)res;
+      }
+    }
+    pthread_mutex_unlock(&ctx->ctrl_mu);
   }
-  if (res != AAUDIO_OK) {
-    return (int32_t)res;
-  }
-  atomic_store_explicit(&ctx->state, JNI_AAUDIO_IN_STATE_OPEN,
-                        memory_order_release);
-  return 0;
+  aaudio_in_release(ctx);
+  return rc;
 }
 
 void jni_aaudio_input_close(void *handle) {
   jni_aaudio_input_obj_t *o = (jni_aaudio_input_obj_t *)handle;
-  if (o != NULL && o->ctx != NULL) {
-    jni_aaudio_input_ctx_t *ctx = o->ctx;
-    o->ctx = NULL;
-    aaudio_input_close_ctx(ctx, 1);
+  jni_aaudio_input_ctx_t *ctx;
+  if (o == NULL || o->ctx == NULL) {
+    return;
+  }
+  ctx = o->ctx;
+  o->ctx = NULL;
+  atomic_store_explicit(&ctx->state, JNI_AAUDIO_IN_STATE_CLOSED,
+                        memory_order_release);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    aaudio_input_dispose_ctx(ctx);
   }
 }
 
 int32_t jni_aaudio_input_is_closed(void *handle) {
   jni_aaudio_input_obj_t *o = (jni_aaudio_input_obj_t *)handle;
-  return (o == NULL || o->ctx == NULL) ? 1 : 0;
+  if (o == NULL || o->ctx == NULL) {
+    return 1;
+  }
+  return atomic_load_explicit(&o->ctx->state, memory_order_acquire) ==
+                 JNI_AAUDIO_IN_STATE_CLOSED
+             ? 1
+             : 0;
 }
 
 int32_t jni_aaudio_input_state(void *handle) {
@@ -689,70 +803,88 @@ int32_t jni_aaudio_input_available_read_frames(void *handle) {
 
 int32_t jni_aaudio_input_overrun_count(void *handle) {
   const jni_aaudio_in_api_t *api = ensure_aaudio_in();
-  jni_aaudio_input_obj_t *o = (jni_aaudio_input_obj_t *)handle;
+  jni_aaudio_input_ctx_t *ctx = aaudio_in_retain_from_handle(handle);
   uint64_t total;
   int32_t xruns = 0;
-  if (o == NULL || o->ctx == NULL) {
+  if (ctx == NULL) {
     return 0;
   }
-  total = (uint64_t)atomic_load_explicit(&o->ctx->ring.overrun_callbacks,
+  total = (uint64_t)atomic_load_explicit(&ctx->ring.overrun_callbacks,
                                          memory_order_relaxed);
-  if (api != NULL && o->ctx->stream != NULL) {
-    xruns = api->streamGetXRunCount(o->ctx->stream);
-    if (xruns > 0) {
-      total += (uint64_t)xruns;
+  if (api != NULL) {
+    JNI_GIL_RELEASE_SCOPE;
+    pthread_mutex_lock(&ctx->ctrl_mu);
+    if (ctx->stream != NULL) {
+      xruns = api->streamGetXRunCount(ctx->stream);
     }
+    pthread_mutex_unlock(&ctx->ctrl_mu);
+  }
+  aaudio_in_release(ctx);
+  if (xruns > 0) {
+    total += (uint64_t)xruns;
   }
   return total > (uint64_t)INT32_MAX ? INT32_MAX : (int32_t)total;
 }
 
 int32_t jni_aaudio_input_read_f32(void *handle, float *dst,
                                   int32_t frame_offset, int32_t frame_count) {
-  jni_aaudio_input_obj_t *o = (jni_aaudio_input_obj_t *)handle;
   jni_aaudio_input_ctx_t *ctx;
   int32_t total_floats;
   int64_t start_float;
   int64_t need_floats;
-  if (o == NULL || o->ctx == NULL || dst == NULL || frame_offset < 0 ||
-      frame_count < 0) {
+  int32_t nread;
+  if (dst == NULL || frame_offset < 0 || frame_count < 0) {
+    return -1;
+  }
+  ctx = aaudio_in_retain_from_handle(handle);
+  if (ctx == NULL) {
     return -1;
   }
   if (frame_count == 0) {
+    aaudio_in_release(ctx);
     return 0;
   }
-  ctx = o->ctx;
   total_floats = (int32_t)Moonbit_array_length(dst);
   start_float = (int64_t)frame_offset * (int64_t)ctx->channels;
   need_floats = (int64_t)frame_count * (int64_t)ctx->channels;
   if (start_float > (int64_t)total_floats ||
       need_floats > (int64_t)total_floats - start_float) {
+    aaudio_in_release(ctx);
     return -1;
   }
-  return cap_ring_read_raw(&ctx->ring, dst + start_float, frame_count);
+  nread = cap_ring_read_raw(&ctx->ring, dst + start_float, frame_count);
+  aaudio_in_release(ctx);
+  return nread;
 }
 
 int32_t jni_aaudio_input_read_f32_bytes(void *handle, uint8_t *dst,
                                         int32_t byte_offset,
                                         int32_t frame_count) {
-  jni_aaudio_input_obj_t *o = (jni_aaudio_input_obj_t *)handle;
   jni_aaudio_input_ctx_t *ctx;
   int32_t total_bytes;
   int64_t need_bytes;
-  if (o == NULL || o->ctx == NULL || dst == NULL || byte_offset < 0 ||
-      frame_count < 0) {
+  int32_t nread;
+  if (dst == NULL || byte_offset < 0 || frame_count < 0) {
+    return -1;
+  }
+  ctx = aaudio_in_retain_from_handle(handle);
+  if (ctx == NULL) {
     return -1;
   }
   if (frame_count == 0) {
+    aaudio_in_release(ctx);
     return 0;
   }
-  ctx = o->ctx;
   total_bytes = (int32_t)Moonbit_array_length(dst);
   need_bytes = (int64_t)frame_count * (int64_t)ctx->channels * 4LL;
   if ((int64_t)byte_offset > (int64_t)total_bytes ||
       need_bytes > (int64_t)total_bytes - (int64_t)byte_offset) {
+    aaudio_in_release(ctx);
     return -1;
   }
-  return cap_ring_read_raw(&ctx->ring, dst + byte_offset, frame_count);
+  nread = cap_ring_read_raw(&ctx->ring, dst + byte_offset, frame_count);
+  aaudio_in_release(ctx);
+  return nread;
 }
 
 #else
@@ -852,3 +984,51 @@ int32_t jni_aaudio_input_read_f32_bytes(void *handle, uint8_t *dst,
 }
 
 #endif
+
+typedef struct {
+  jni_capture_ring_t ring;
+  int32_t iters;
+} jni_aaudio_in_tsan_ctx_t;
+
+static void *aaudio_in_tsan_producer(void *arg) {
+  jni_aaudio_in_tsan_ctx_t *ctx = (jni_aaudio_in_tsan_ctx_t *)arg;
+  float chunk[64];
+  int32_t i;
+  for (i = 0; i < 64; i++) {
+    chunk[i] = (float)i * 0.01f;
+  }
+  for (i = 0; i < ctx->iters; i++) {
+    (void)cap_ring_write_f32(&ctx->ring, chunk, 32);
+  }
+  return NULL;
+}
+
+int32_t jni_test_aaudio_input_ring_tsan(int32_t iters) {
+  jni_aaudio_in_tsan_ctx_t ctx;
+  pthread_t thr;
+  float out[64];
+  int32_t i;
+  uint32_t total = 0;
+  if (iters <= 0) {
+    return 0;
+  }
+  memset(&ctx, 0, sizeof(ctx));
+  if (cap_ring_init(&ctx.ring, 256, 1) != 0) {
+    return 0;
+  }
+  ctx.iters = iters;
+  if (pthread_create(&thr, NULL, aaudio_in_tsan_producer, &ctx) != 0) {
+    cap_ring_destroy(&ctx.ring);
+    return 0;
+  }
+  for (i = 0; i < iters * 2; i++) {
+    total += cap_ring_read_raw(&ctx.ring, out, 32);
+    (void)cap_ring_available_read(&ctx.ring);
+    (void)atomic_load_explicit(&ctx.ring.overrun_callbacks,
+                               memory_order_acquire);
+  }
+  pthread_join(thr, NULL);
+  total += cap_ring_read_raw(&ctx.ring, out, 64);
+  cap_ring_destroy(&ctx.ring);
+  return total > 0 ? 1 : 0;
+}

@@ -1,10 +1,10 @@
 ///|
 #borrow(buf)
-extern "C" fn jni_bytes_fill(buf : Bytes, len : Int32, seed : Int32) -> Unit = "jni_bytes_fill"
-
-///|
-#borrow(buf)
-extern "C" fn jni_bytes_check(buf : Bytes, len : Int32, seed : Int32) -> Int32 = "jni_bytes_check"
+extern "C" fn jni_bytes_check(
+  buf : FixedArray[Byte],
+  len : Int32,
+  seed : Int32,
+) -> Int32 = "jni_bytes_check"
 
 ///|
 test "primitive arrays round trip" {
@@ -16,8 +16,8 @@ test "primitive arrays round trip" {
     Some(arr) => {
       let src = b"\x01\x00"
       @JniRuntime.boolean_array_set(arr, 0, src)
-      let dst = Bytes::make(2, b'\x00')
-      @JniRuntime.boolean_array_get(arr, 0, dst)
+      let dst : FixedArray[Byte] = FixedArray::make(2, b'\x00')
+      @JniRuntime.boolean_array_get_into(arr, 0, dst)
       assert_true(dst[0] == b'\x01')
       assert_true(dst[1] == b'\x00')
       let _hold = arr
@@ -28,8 +28,8 @@ test "primitive arrays round trip" {
     None => assert_true(false)
     Some(arr) => {
       @JniRuntime.byte_array_set(arr, 0, b"\x02\x03\x04")
-      let dst = Bytes::make(3, b'\x00')
-      @JniRuntime.byte_array_get(arr, 0, dst)
+      let dst : FixedArray[Byte] = FixedArray::make(3, b'\x00')
+      @JniRuntime.byte_array_get_into(arr, 0, dst)
       assert_true(dst[0] == b'\x02' && dst[1] == b'\x03' && dst[2] == b'\x04')
       let _hold = arr
       ignore(_hold)
@@ -130,12 +130,11 @@ test "one megabyte byte array round trip" {
   match @JniRuntime.new_byte_array(n) {
     None => assert_true(false)
     Some(arr) => {
-      let src = Bytes::make(n, b'\x00')
-      let dst = Bytes::make(n, b'\x00')
-      jni_bytes_fill(src, n, 3)
+      let src = Bytes::makei(n, i => ((3 + i) & 0xff).to_byte())
+      let dst : FixedArray[Byte] = FixedArray::make(n, b'\x00')
       let start = @JniRuntime.mono_ns()
       @JniRuntime.byte_array_set(arr, 0, src)
-      @JniRuntime.byte_array_get(arr, 0, dst)
+      @JniRuntime.byte_array_get_into(arr, 0, dst)
       let elapsed = @JniRuntime.mono_ns() - start
       assert_true(jni_bytes_check(dst, n, 3) != 0)
       println("byte[1MB] round trip ns=" + elapsed.to_string())
@@ -223,9 +222,9 @@ test "DirectBuffer round trip and Java ByteBuffer interop" {
   pa.set_byte(1, b'\x7F')
   ignore(put_at.invoke_obj(buf.as_jobject(), pa))
   put_at.release_args()
-  let dst = Bytes::make(8, b'\x00')
-  assert_true(buf.read_bytes(4, dst))
-  assert_eq(dst, b"HelloNIO")
+  let dst : FixedArray[Byte] = FixedArray::make(8, b'\x00')
+  assert_true(buf.read_into_bytes(4, dst))
+  assert_eq(Bytes::from_array(dst), b"HelloNIO")
   match buf.to_bytes(offset=0, len=1) {
     Some(single) => assert_eq(single[0], b'\x7F')
     None => assert_true(false)

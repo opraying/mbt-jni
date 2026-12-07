@@ -198,10 +198,28 @@ extern "C" fn jni_waker_new(
 ) -> MainLoopWaker = "jni_waker_new"
 
 ///|
-/// Signal the main loop to invoke `on_wake`. Safe from any thread without
-/// acquiring the `JniRuntime` GIL, calling JNI, or allocating on MoonBit heap.
+/// Signal the main loop to invoke `on_wake`. Safe on a thread keeping `waker`
+/// alive; for foreign threads where `MainLoopWaker` could be dropped/GC'd
+/// concurrently, call `retain_raw()` on the MoonBit thread and pass the raw
+/// handle to `MainLoopWaker::wake_raw` / `MainLoopWaker::release_raw`.
 #borrow(waker)
 pub extern "C" fn MainLoopWaker::wake(waker : MainLoopWaker) -> Unit = "jni_waker_wake"
+
+///|
+/// Retain a raw refcounted native handle (`UInt64`) for lock-free cross-thread
+/// wakeups. Every non-zero handle MUST eventually be released via
+/// `MainLoopWaker::release_raw` (or `jni_waker_release_raw`).
+#borrow(waker)
+pub extern "C" fn MainLoopWaker::retain_raw(waker : MainLoopWaker) -> UInt64 = "jni_waker_retain_raw"
+
+///|
+/// Signal a raw waker handle from any thread without touching the MoonBit GC
+/// heap, JNI, or the `JniRuntime` GIL.
+pub extern "C" fn MainLoopWaker::wake_raw(raw : UInt64) -> Unit = "jni_waker_wake_raw"
+
+///|
+/// Release a raw waker handle obtained from `MainLoopWaker::retain_raw`.
+pub extern "C" fn MainLoopWaker::release_raw(raw : UInt64) -> Unit = "jni_waker_release_raw"
 
 ///|
 #borrow(waker)
@@ -351,7 +369,11 @@ pub fn on_timeout(
     None =>
       Subscription::with_active(fn() { active.val = false }, fn() { active.val })
     Some(handler) => {
-      let task_slot : @ref.Ref[JObject?] = @ref.Ref(None)
+      // Hold only a JWeak inside the Runnable closure so there is no Perceus RC
+      // cycle (task -> closure -> weak_slot -> JWeak(task)). The strong JObject
+      // reference lives only in the returned Subscription's cancel closure and
+      // in Android's Handler MessageQueue while scheduled.
+      let weak_slot : @ref.Ref[JWeak?] = @ref.Ref(None)
       let task = runnable(fn() {
         if !active.val {
           return
@@ -359,18 +381,25 @@ pub fn on_timeout(
         f()
         if once {
           active.val = false
-          task_slot.val = None
+          weak_slot.val = None
         } else if active.val {
-          match task_slot.val {
-            Some(t) => {
-              if jni_handler_post_delayed(handler, t, delay_ms) == 0 {
-                active.val = false
-                task_slot.val = None
+          match weak_slot.val {
+            Some(w) =>
+              match w.upgrade() {
+                Some(t) => {
+                  if jni_handler_post_delayed(handler, t, delay_ms) == 0 {
+                    active.val = false
+                    weak_slot.val = None
+                  }
+                  check_jni() catch {
+                    _ => ()
+                  }
+                }
+                None => {
+                  active.val = false
+                  weak_slot.val = None
+                }
               }
-              check_jni() catch {
-                _ => ()
-              }
-            }
             None => ()
           }
         }
@@ -380,26 +409,28 @@ pub fn on_timeout(
           return Subscription::empty()
         }
       }
-      task_slot.val = Some(task)
+      weak_slot.val = Some(JWeak::new(task))
       if jni_handler_post_delayed(handler, task, delay_ms) == 0 {
         check_jni() catch {
           _ => ()
         }
         active.val = false
-        task_slot.val = None
+        weak_slot.val = None
         return Subscription::empty()
       }
+      let strong_task : @ref.Ref[JObject?] = @ref.Ref(Some(task))
       Subscription::with_active(
         fn() {
           if active.val {
             active.val = false
-            match task_slot.val {
+            weak_slot.val = None
+            match strong_task.val {
               Some(t) => {
+                strong_task.val = None
                 jni_handler_remove_callbacks(handler, t)
                 check_jni() catch {
                   _ => ()
                 }
-                task_slot.val = None
               }
               None => ()
             }

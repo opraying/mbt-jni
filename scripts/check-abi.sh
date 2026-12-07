@@ -52,7 +52,7 @@ seen = {}
 for path in srcs:
     for line in open(path, encoding="utf-8", errors="replace"):
         s = line.strip()
-        m = re.match(r"^[A-Za-z_][\w\s\*]*?\b(jni_\w+)\((.*)\);$", s)
+        m = re.match(r"^[A-Za-z_][\w\s\*]*?\b((?:jni|mbt_jni)_\w+)\((.*)\);$", s)
         if not m or "{" in s:
             continue
         # Closure types are opaque structs to moonc and typedefs in C.

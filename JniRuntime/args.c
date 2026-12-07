@@ -2,6 +2,8 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "moonbit.h"
+
 typedef union {
   int32_t i;
   int64_t j;
@@ -92,9 +94,21 @@ typedef struct {
 
 void *jni_null_method(void) { return NULL; }
 
-int32_t jni_bytes_at(uint8_t *buf, int32_t index) { return buf[index]; }
+int32_t jni_bytes_at(uint8_t *buf, int32_t index) {
+  if (buf == NULL || index < 0 || index > (int32_t)Moonbit_array_length(buf)) {
+    return 0;
+  }
+  return buf[index];
+}
 
-void *jni_null_object(void) { return NULL; }
+static void jni_null_object_finalize(void *p) { (void)p; }
+
+void *jni_null_object(void) {
+  jni_handle_t *h = (jni_handle_t *)moonbit_make_external_object(
+      jni_null_object_finalize, sizeof(jni_handle_t));
+  h->obj = NULL;
+  return h;
+}
 
 void *jni_handle(void *obj) { return obj; }
 

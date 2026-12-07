@@ -16,6 +16,7 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 . "$SCRIPT_DIR/env.sh"
 
 export JNI_TARGET=android
+export JNI_ABORT_ON_RT_GIL=1
 export MOON_CC="$JNI_ROOT/scripts/android-cc/cc"
 export MOON_AR="$JNI_ROOT/scripts/android-cc/ar"
 DEVICE="${ANDROID_SERIAL:-emulator-5554}"
@@ -192,6 +193,7 @@ else
 fi
 
 adb -s "$DEVICE" shell setprop debug.checkjni 1
+adb -s "$DEVICE" shell setprop debug.jni.abort_on_rt_gil 1
 adb -s "$DEVICE" install -r -t "$APK" >/dev/null
 
 SUMMARY=$(mktemp)

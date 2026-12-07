@@ -48,6 +48,58 @@ extern "C" fn jni_ndk_native_window_set_buffers_geometry(
 extern "C" fn jni_ndk_native_window_release(window_ptr : UInt64) -> Unit = "jni_ndk_native_window_release"
 
 ///|
+priv type NativeWindowHandle
+
+///|
+#borrow(surface)
+extern "C" fn jni_ndk_nw_from_surface(surface : JObject) -> NativeWindowHandle = "jni_ndk_nw_from_surface"
+
+///|
+#borrow(handle)
+extern "C" fn jni_ndk_nw_width(handle : NativeWindowHandle) -> Int32 = "jni_ndk_nw_width"
+
+///|
+#borrow(handle)
+extern "C" fn jni_ndk_nw_height(handle : NativeWindowHandle) -> Int32 = "jni_ndk_nw_height"
+
+///|
+#borrow(handle)
+extern "C" fn jni_ndk_nw_format(handle : NativeWindowHandle) -> Int32 = "jni_ndk_nw_format"
+
+///|
+#borrow(handle)
+extern "C" fn jni_ndk_nw_set_buffers_geometry(
+  handle : NativeWindowHandle,
+  width : Int32,
+  height : Int32,
+  format : Int32,
+) -> Int32 = "jni_ndk_nw_set_buffers_geometry"
+
+///|
+#borrow(handle)
+extern "C" fn jni_ndk_nw_raw_ptr(handle : NativeWindowHandle) -> UInt64 = "jni_ndk_nw_raw_ptr"
+
+///|
+#borrow(handle)
+extern "C" fn jni_ndk_nw_close(handle : NativeWindowHandle) -> Unit = "jni_ndk_nw_close"
+
+///|
+#borrow(handle)
+extern "C" fn jni_ndk_nw_is_closed(handle : NativeWindowHandle) -> Int32 = "jni_ndk_nw_is_closed"
+
+///|
+#borrow(handle, src)
+extern "C" fn jni_ndk_nw_present_rgba(
+  handle : NativeWindowHandle,
+  src : Bytes,
+  src_offset : Int32,
+  src_len : Int32,
+  width : Int32,
+  height : Int32,
+  src_stride_bytes : Int32,
+) -> Int32 = "jni_ndk_nw_present_rgba"
+
+///|
 priv struct VSyncBox {
   handler : (Int64) -> Unit
 }
@@ -186,6 +238,10 @@ extern "C" fn jni_ndk_sensor_open_cb(
 ) -> SensorStreamHandle = "jni_ndk_sensor_open_cb"
 
 ///|
+#borrow(handle)
+extern "C" fn jni_ndk_sensor_raw_state(handle : SensorStreamHandle) -> UInt64 = "jni_ndk_sensor_raw_state"
+
+///|
 #borrow(handle, out_meta, out_ts, out_vals)
 extern "C" fn jni_ndk_sensor_poll(
   handle : SensorStreamHandle,
@@ -194,6 +250,16 @@ extern "C" fn jni_ndk_sensor_poll(
   out_ts : FixedArray[Int64],
   out_vals : FixedArray[Float],
 ) -> Int32 = "jni_ndk_sensor_poll"
+
+///|
+#borrow(out_meta, out_ts, out_vals)
+extern "C" fn jni_ndk_sensor_poll_raw(
+  raw_st : UInt64,
+  max_events : Int32,
+  out_meta : FixedArray[Int32],
+  out_ts : FixedArray[Int64],
+  out_vals : FixedArray[Float],
+) -> Int32 = "jni_ndk_sensor_poll_raw"
 
 ///|
 #borrow(handle)
@@ -398,6 +464,107 @@ pub fn native_window_set_buffers_geometry(
 /// `ANativeWindow_release`. Safe no-op when `window_ptr == 0UL`.
 pub fn native_window_release(window_ptr : UInt64) -> Unit {
   jni_ndk_native_window_release(window_ptr)
+}
+
+///|
+/// GC-managed wrapper over an Android NDK `ANativeWindow*`.
+/// Releases the native window automatically on GC (via background async dispose)
+/// or eagerly via `close()`.
+pub struct NativeWindow {
+  priv raw : NativeWindowHandle
+}
+
+///|
+/// Acquire a GC-managed `NativeWindow` from a Java `android.view.Surface`.
+pub fn NativeWindow::from_surface(
+  surface : JObject,
+) -> NativeWindow raise JniError {
+  require_ndk()
+  defer keepalive(surface)
+  let raw = jni_ndk_nw_from_surface(surface)
+  if jni_ndk_nw_is_closed(raw) != 0 {
+    check_jni()
+    raise Missing
+  }
+  { raw, }
+}
+
+///|
+/// `ANativeWindow_getWidth`. Returns a negative value when closed or on host.
+pub fn NativeWindow::width(self : NativeWindow) -> Int32 {
+  jni_ndk_nw_width(self.raw)
+}
+
+///|
+/// `ANativeWindow_getHeight`. Returns a negative value when closed or on host.
+pub fn NativeWindow::height(self : NativeWindow) -> Int32 {
+  jni_ndk_nw_height(self.raw)
+}
+
+///|
+/// `ANativeWindow_getFormat`. Returns a negative value when closed or on host.
+pub fn NativeWindow::format(self : NativeWindow) -> Int32 {
+  jni_ndk_nw_format(self.raw)
+}
+
+///|
+/// `ANativeWindow_setBuffersGeometry`. Returns `0` on success, negative on error.
+pub fn NativeWindow::set_buffers_geometry(
+  self : NativeWindow,
+  width : Int32,
+  height : Int32,
+  format : Int32,
+) -> Int32 {
+  jni_ndk_nw_set_buffers_geometry(self.raw, width, height, format)
+}
+
+///|
+/// Lock, copy tightly-packed or strided RGBA_8888 bytes, and post to the surface.
+pub fn NativeWindow::present_rgba(
+  self : NativeWindow,
+  rgba : BytesView,
+  width : Int32,
+  height : Int32,
+  stride_bytes? : Int32,
+) -> Unit raise JniError {
+  require_ndk()
+  if self.is_closed() || width <= 0 || height <= 0 {
+    raise Missing
+  }
+  let stride = match stride_bytes {
+    Some(s) => s
+    None => width * 4
+  }
+  if jni_ndk_nw_present_rgba(
+      self.raw,
+      rgba.data(),
+      rgba.start_offset(),
+      rgba.length(),
+      width,
+      height,
+      stride,
+    ) !=
+    0 {
+    raise Missing
+  }
+}
+
+///|
+/// Raw `ANativeWindow*` address (`0UL` when closed) for interop (e.g. Vulkan/MediaCodec).
+pub fn NativeWindow::raw_ptr(self : NativeWindow) -> UInt64 {
+  jni_ndk_nw_raw_ptr(self.raw)
+}
+
+///|
+/// Release the underlying `ANativeWindow*` immediately (idempotent).
+pub fn NativeWindow::close(self : NativeWindow) -> Unit {
+  jni_ndk_nw_close(self.raw)
+}
+
+///|
+/// True once `close()` has run or the underlying pointer is null.
+pub fn NativeWindow::is_closed(self : NativeWindow) -> Bool {
+  jni_ndk_nw_is_closed(self.raw) != 0
 }
 
 // ---------------------------------------------------------------------------
@@ -1021,19 +1188,40 @@ pub fn SensorStream::subscribe(
   sampling_period_us~ : Int32 = 20000,
 ) -> Subscription raise JniError {
   require_ndk()
-  let stream_slot : @ref.Ref[SensorStream?] = @ref.Ref(None)
+  // Store only a non-owning raw state pointer (UInt64) inside the ALooper
+  // callback closure so there is no Perceus RC cycle (SensorStream -> st ->
+  // box -> closure -> SensorStream). sensor_looper_cb retains st across the
+  // callback invocation, and sensor_poll_raw uses atomic try_retain.
+  let raw_state_slot : @ref.Ref[UInt64] = @ref.Ref(0UL)
   let box : LooperFdBox = {
     handler: fn(_fd, _ev) {
-      match stream_slot.val {
-        Some(stream) => {
-          let batch = stream.poll_events(max_events=32)
-          if batch.length() == 0 {
-            true
-          } else {
-            on_events(batch)
-          }
+      let raw_st = raw_state_slot.val
+      if raw_st == 0UL {
+        return false
+      }
+      let max_events = 32
+      let out_meta : FixedArray[Int32] = FixedArray::make(max_events * 2, 0)
+      let out_ts : FixedArray[Int64] = FixedArray::make(max_events, 0L)
+      let out_vals : FixedArray[Float] = FixedArray::make(max_events * 4, 0.0)
+      let count = jni_ndk_sensor_poll_raw(
+        raw_st, max_events, out_meta, out_ts, out_vals,
+      )
+      if count <= 0 {
+        true
+      } else {
+        let batch : Array[SensorEventSample] = Array(capacity=count)
+        for i = 0; i < count; i = i + 1 {
+          batch.push({
+            sensor_type: out_meta[i * 2],
+            timestamp_ns: out_ts[i],
+            accuracy: out_meta[i * 2 + 1],
+            x: out_vals[i * 4 + 0],
+            y: out_vals[i * 4 + 1],
+            z: out_vals[i * 4 + 2],
+            w: out_vals[i * 4 + 3],
+          })
         }
-        None => false
+        on_events(batch)
       }
     },
   }
@@ -1047,11 +1235,11 @@ pub fn SensorStream::subscribe(
     raise Missing
   }
   let stream : SensorStream = { raw, }
-  stream_slot.val = Some(stream)
+  raw_state_slot.val = jni_ndk_sensor_raw_state(raw)
   Subscription::with_active(
     fn() {
+      raw_state_slot.val = 0UL
       stream.close()
-      stream_slot.val = None
     },
     fn() { !stream.is_closed() },
   )

@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "moonbit.h"
+#include "jni_common.h"
 
 #ifdef __ANDROID__
 
@@ -122,54 +123,130 @@ static int ensure_mc_api(void) {
 }
 
 typedef struct {
+  _Atomic int32_t refs;
+  pthread_mutex_t ctrl_mu;
   AMediaCodec *codec;
   int32_t started;
-  int32_t closed;
+  _Atomic int32_t closed;
+} jni_mc_inner_t;
+
+typedef struct {
+  jni_mc_inner_t *inner;
 } jni_mc_handle_t;
 
-static void mc_handle_close_inner(jni_mc_handle_t *h) {
-  if (h == NULL || h->closed) {
+static int mc_inner_try_retain(jni_mc_inner_t *in) {
+  int32_t cur;
+  if (in == NULL) {
+    return 0;
+  }
+  cur = atomic_load_explicit(&in->refs, memory_order_relaxed);
+  while (cur > 0) {
+    if (atomic_compare_exchange_weak_explicit(
+            &in->refs, &cur, cur + 1, memory_order_acq_rel,
+            memory_order_relaxed)) {
+      return 1;
+    }
+  }
+  return 0;
+}
+
+static void mc_inner_release(jni_mc_inner_t *in) {
+  if (in == NULL) {
     return;
   }
-  h->closed = 1;
-  AMediaCodec *c = h->codec;
-  int32_t was_started = h->started;
-  h->codec = NULL;
-  h->started = 0;
-  if (c != NULL && ensure_mc_api()) {
-    JNI_GIL_RELEASE_SCOPE;
+  if (atomic_fetch_sub_explicit(&in->refs, 1, memory_order_acq_rel) == 1) {
+    pthread_mutex_destroy(&in->ctrl_mu);
+    free(in);
+  }
+}
+
+static jni_mc_inner_t *mc_retain_from_handle(void *handle) {
+  jni_mc_handle_t *h = (jni_mc_handle_t *)handle;
+  jni_mc_inner_t *in;
+  if (h == NULL || h->inner == NULL) {
+    return NULL;
+  }
+  in = h->inner;
+  if (atomic_load_explicit(&in->closed, memory_order_acquire) != 0) {
+    return NULL;
+  }
+  if (!mc_inner_try_retain(in)) {
+    return NULL;
+  }
+  return in;
+}
+
+static void mc_dispose_inner(void *arg) {
+  jni_mc_inner_t *in = (jni_mc_inner_t *)arg;
+  if (in == NULL) {
+    return;
+  }
+  pthread_mutex_lock(&in->ctrl_mu);
+  atomic_store_explicit(&in->closed, 1, memory_order_release);
+  if (in->codec != NULL && ensure_mc_api()) {
+    AMediaCodec *c = in->codec;
+    int32_t was_started = in->started;
+    in->codec = NULL;
+    in->started = 0;
     if (was_started) {
       g_mc.stop(c);
     }
     g_mc.del(c);
+  } else {
+    in->codec = NULL;
+    in->started = 0;
   }
+  pthread_mutex_unlock(&in->ctrl_mu);
+  mc_inner_release(in);
 }
 
 static void mc_handle_finalize(void *self) {
-  mc_handle_close_inner((jni_mc_handle_t *)self);
+  jni_mc_handle_t *h = (jni_mc_handle_t *)self;
+  if (h != NULL && h->inner != NULL) {
+    jni_mc_inner_t *in = h->inner;
+    h->inner = NULL;
+    atomic_store_explicit(&in->closed, 1, memory_order_release);
+    /* Never release the GIL or block on AMediaCodec_stop/delete in a finalizer. */
+    jni_async_dispose_enqueue(mc_dispose_inner, in);
+  }
 }
 
 int32_t jni_mediacodec_supported(void) { return ensure_mc_api() ? 1 : 0; }
 
 void *jni_mediacodec_create(moonbit_bytes_t mime, int32_t is_encoder) {
+  char mime_s[128];
+  char *mime_h = NULL;
+  const char *mime_p = NULL;
+  AMediaCodec *c = NULL;
+  jni_mc_inner_t *in = NULL;
   jni_mc_handle_t *h = (jni_mc_handle_t *)moonbit_make_external_object(
       mc_handle_finalize, sizeof(jni_mc_handle_t));
-  h->codec = NULL;
-  h->started = 0;
-  h->closed = 1;
-  if (mime == NULL || !ensure_mc_api()) {
+  h->inner = NULL;
+  if (!ensure_mc_api() ||
+      !jni_bytes_to_cstr(mime, mime_s, sizeof(mime_s), &mime_h, &mime_p)) {
+    jni_cstr_free(mime_h);
     return h;
   }
-  AMediaCodec *c = NULL;
   {
     JNI_GIL_RELEASE_SCOPE;
-    c = is_encoder ? g_mc.create_encoder((const char *)mime)
-                   : g_mc.create_decoder((const char *)mime);
+    c = is_encoder ? g_mc.create_encoder(mime_p) : g_mc.create_decoder(mime_p);
   }
-  if (c != NULL) {
-    h->codec = c;
-    h->closed = 0;
+  jni_cstr_free(mime_h);
+  if (c == NULL) {
+    return h;
   }
+  in = (jni_mc_inner_t *)calloc(1, sizeof(jni_mc_inner_t));
+  if (in == NULL) {
+    JNI_GIL_RELEASE_SCOPE;
+    g_mc.del(c);
+    return h;
+  }
+  atomic_init(&in->refs, 1);
+  pthread_mutex_init(&in->ctrl_mu, NULL);
+  in->codec = c;
+  in->started = 0;
+  atomic_init(&in->closed, 0);
+  h->inner = in;
   return h;
 }
 
@@ -177,104 +254,182 @@ int32_t jni_mediacodec_configure_video(
     void *handle, moonbit_bytes_t mime, int32_t width, int32_t height,
     uint64_t surface_window_ptr, int32_t bitrate, int32_t frame_rate,
     int32_t i_frame_interval, int32_t color_format, int32_t is_encoder) {
-  jni_mc_handle_t *h = (jni_mc_handle_t *)handle;
-  if (h == NULL || h->closed || h->codec == NULL || mime == NULL || width <= 0 ||
-      height <= 0 || !ensure_mc_api()) {
+  char mime_s[128];
+  char *mime_h = NULL;
+  const char *mime_p = NULL;
+  jni_mc_inner_t *in;
+  int32_t rc = -1;
+  if (width <= 0 || height <= 0 || !ensure_mc_api()) {
     return -1;
   }
-  media_status_t st;
+  if (!jni_bytes_to_cstr(mime, mime_s, sizeof(mime_s), &mime_h, &mime_p)) {
+    jni_cstr_free(mime_h);
+    return -1;
+  }
+  in = mc_retain_from_handle(handle);
+  if (in == NULL) {
+    jni_cstr_free(mime_h);
+    return -1;
+  }
   {
     JNI_GIL_RELEASE_SCOPE;
-    AMediaFormat *fmt = g_mc.mf_new();
-    if (fmt == NULL) {
-      return -1;
+    pthread_mutex_lock(&in->ctrl_mu);
+    if (atomic_load_explicit(&in->closed, memory_order_acquire) == 0 &&
+        in->codec != NULL) {
+      AMediaFormat *fmt = g_mc.mf_new();
+      if (fmt != NULL) {
+        ANativeWindow *win = (ANativeWindow *)(uintptr_t)surface_window_ptr;
+        uint32_t flags = is_encoder ? AMEDIACODEC_CONFIGURE_FLAG_ENCODE : 0U;
+        media_status_t st;
+        g_mc.mf_set_string(fmt, "mime", mime_p);
+        g_mc.mf_set_int32(fmt, "width", width);
+        g_mc.mf_set_int32(fmt, "height", height);
+        if (bitrate > 0) {
+          g_mc.mf_set_int32(fmt, "bitrate", bitrate);
+        }
+        if (frame_rate > 0) {
+          g_mc.mf_set_int32(fmt, "frame-rate", frame_rate);
+        }
+        if (i_frame_interval > 0) {
+          g_mc.mf_set_int32(fmt, "i-frame-interval", i_frame_interval);
+        }
+        if (color_format > 0) {
+          g_mc.mf_set_int32(fmt, "color-format", color_format);
+        }
+        st = g_mc.configure(in->codec, fmt, win, NULL, flags);
+        g_mc.mf_delete(fmt);
+        rc = (st == AMEDIA_OK) ? 0 : (int32_t)st;
+      }
     }
-    g_mc.mf_set_string(fmt, "mime", (const char *)mime);
-    g_mc.mf_set_int32(fmt, "width", width);
-    g_mc.mf_set_int32(fmt, "height", height);
-    if (bitrate > 0) {
-      g_mc.mf_set_int32(fmt, "bitrate", bitrate);
-    }
-    if (frame_rate > 0) {
-      g_mc.mf_set_int32(fmt, "frame-rate", frame_rate);
-    }
-    if (i_frame_interval > 0) {
-      g_mc.mf_set_int32(fmt, "i-frame-interval", i_frame_interval);
-    }
-    if (color_format > 0) {
-      g_mc.mf_set_int32(fmt, "color-format", color_format);
-    }
-    ANativeWindow *win = (ANativeWindow *)(uintptr_t)surface_window_ptr;
-    uint32_t flags = is_encoder ? AMEDIACODEC_CONFIGURE_FLAG_ENCODE : 0U;
-    st = g_mc.configure(h->codec, fmt, win, NULL, flags);
-    g_mc.mf_delete(fmt);
+    pthread_mutex_unlock(&in->ctrl_mu);
   }
-  return st == AMEDIA_OK ? 0 : (int32_t)st;
+  mc_inner_release(in);
+  jni_cstr_free(mime_h);
+  return rc;
 }
 
 int32_t jni_mediacodec_start(void *handle) {
-  jni_mc_handle_t *h = (jni_mc_handle_t *)handle;
-  if (h == NULL || h->closed || h->codec == NULL || !ensure_mc_api()) {
+  jni_mc_inner_t *in;
+  int32_t rc = -1;
+  if (!ensure_mc_api()) {
     return -1;
   }
-  media_status_t st;
+  in = mc_retain_from_handle(handle);
+  if (in == NULL) {
+    return -1;
+  }
   {
     JNI_GIL_RELEASE_SCOPE;
-    st = g_mc.start(h->codec);
+    pthread_mutex_lock(&in->ctrl_mu);
+    if (atomic_load_explicit(&in->closed, memory_order_acquire) == 0 &&
+        in->codec != NULL) {
+      media_status_t st = g_mc.start(in->codec);
+      if (st == AMEDIA_OK) {
+        in->started = 1;
+        rc = 0;
+      } else {
+        rc = (int32_t)st;
+      }
+    }
+    pthread_mutex_unlock(&in->ctrl_mu);
   }
-  if (st == AMEDIA_OK) {
-    h->started = 1;
-    return 0;
-  }
-  return (int32_t)st;
+  mc_inner_release(in);
+  return rc;
 }
 
 int32_t jni_mediacodec_stop(void *handle) {
-  jni_mc_handle_t *h = (jni_mc_handle_t *)handle;
-  if (h == NULL || h->closed || h->codec == NULL || !ensure_mc_api()) {
+  jni_mc_inner_t *in;
+  int32_t rc = -1;
+  if (!ensure_mc_api()) {
     return -1;
   }
-  media_status_t st;
+  in = mc_retain_from_handle(handle);
+  if (in == NULL) {
+    return -1;
+  }
   {
     JNI_GIL_RELEASE_SCOPE;
-    st = g_mc.stop(h->codec);
+    pthread_mutex_lock(&in->ctrl_mu);
+    if (atomic_load_explicit(&in->closed, memory_order_acquire) == 0 &&
+        in->codec != NULL) {
+      media_status_t st = g_mc.stop(in->codec);
+      in->started = 0;
+      rc = (st == AMEDIA_OK) ? 0 : (int32_t)st;
+    }
+    pthread_mutex_unlock(&in->ctrl_mu);
   }
-  h->started = 0;
-  return st == AMEDIA_OK ? 0 : (int32_t)st;
+  mc_inner_release(in);
+  return rc;
 }
 
 int32_t jni_mediacodec_flush(void *handle) {
-  jni_mc_handle_t *h = (jni_mc_handle_t *)handle;
-  if (h == NULL || h->closed || h->codec == NULL || !ensure_mc_api()) {
+  jni_mc_inner_t *in;
+  int32_t rc = -1;
+  if (!ensure_mc_api()) {
     return -1;
   }
-  media_status_t st;
+  in = mc_retain_from_handle(handle);
+  if (in == NULL) {
+    return -1;
+  }
   {
     JNI_GIL_RELEASE_SCOPE;
-    st = g_mc.flush(h->codec);
+    pthread_mutex_lock(&in->ctrl_mu);
+    if (atomic_load_explicit(&in->closed, memory_order_acquire) == 0 &&
+        in->codec != NULL) {
+      media_status_t st = g_mc.flush(in->codec);
+      rc = (st == AMEDIA_OK) ? 0 : (int32_t)st;
+    }
+    pthread_mutex_unlock(&in->ctrl_mu);
   }
-  return st == AMEDIA_OK ? 0 : (int32_t)st;
+  mc_inner_release(in);
+  return rc;
 }
 
 void jni_mediacodec_close(void *handle) {
-  mc_handle_close_inner((jni_mc_handle_t *)handle);
+  jni_mc_handle_t *h = (jni_mc_handle_t *)handle;
+  jni_mc_inner_t *in;
+  if (h == NULL || h->inner == NULL) {
+    return;
+  }
+  in = h->inner;
+  h->inner = NULL;
+  atomic_store_explicit(&in->closed, 1, memory_order_release);
+  {
+    JNI_GIL_RELEASE_SCOPE;
+    mc_dispose_inner(in);
+  }
 }
 
 int32_t jni_mediacodec_is_closed(void *handle) {
   jni_mc_handle_t *h = (jni_mc_handle_t *)handle;
-  return (h == NULL || h->closed || h->codec == NULL) ? 1 : 0;
+  if (h == NULL || h->inner == NULL) {
+    return 1;
+  }
+  return atomic_load_explicit(&h->inner->closed, memory_order_acquire) != 0 ? 1
+                                                                            : 0;
 }
 
 int32_t jni_mediacodec_dequeue_input(void *handle, int64_t timeout_us) {
-  jni_mc_handle_t *h = (jni_mc_handle_t *)handle;
-  if (h == NULL || h->closed || h->codec == NULL || !ensure_mc_api()) {
+  jni_mc_inner_t *in;
+  ssize_t idx = -1;
+  if (!ensure_mc_api()) {
     return -1;
   }
-  ssize_t idx;
+  in = mc_retain_from_handle(handle);
+  if (in == NULL) {
+    return -1;
+  }
   {
     JNI_GIL_RELEASE_SCOPE;
-    idx = g_mc.dequeue_input(h->codec, timeout_us);
+    pthread_mutex_lock(&in->ctrl_mu);
+    if (atomic_load_explicit(&in->closed, memory_order_acquire) == 0 &&
+        in->codec != NULL) {
+      idx = g_mc.dequeue_input(in->codec, timeout_us);
+    }
+    pthread_mutex_unlock(&in->ctrl_mu);
   }
+  mc_inner_release(in);
   return (int32_t)idx;
 }
 
@@ -282,53 +437,89 @@ int32_t jni_mediacodec_queue_input(void *handle, int32_t index,
                                    moonbit_bytes_t src, int32_t src_offset,
                                    int32_t src_len, int64_t pts_us,
                                    int32_t flags) {
-  jni_mc_handle_t *h = (jni_mc_handle_t *)handle;
-  if (h == NULL || h->closed || h->codec == NULL || index < 0 ||
-      src_offset < 0 || src_len < 0 || !ensure_mc_api()) {
+  jni_mc_inner_t *in;
+  uint8_t stack_buf[4096];
+  uint8_t *staged = NULL;
+  uint8_t *heap_buf = NULL;
+  int32_t rc = -1;
+  if (index < 0 || src_offset < 0 || src_len < 0 || !ensure_mc_api()) {
     return -1;
   }
   if (src_len > 0) {
+    int32_t total;
     if (src == NULL) {
       return -1;
     }
-    int32_t total = (int32_t)Moonbit_array_length(src);
+    total = (int32_t)Moonbit_array_length(src);
     if (src_offset > total || src_len > total - src_offset) {
       return -1;
     }
+    if ((size_t)src_len <= sizeof(stack_buf)) {
+      staged = stack_buf;
+    } else {
+      heap_buf = (uint8_t *)malloc((size_t)src_len);
+      if (heap_buf == NULL) {
+        return -1;
+      }
+      staged = heap_buf;
+    }
+    memcpy(staged, (const uint8_t *)src + src_offset, (size_t)src_len);
   }
-  size_t buf_cap = 0;
-  uint8_t *dst = NULL;
-  media_status_t st;
+  in = mc_retain_from_handle(handle);
+  if (in == NULL) {
+    free(heap_buf);
+    return -1;
+  }
   {
     JNI_GIL_RELEASE_SCOPE;
-    dst = g_mc.get_input_buf(h->codec, (size_t)index, &buf_cap);
-    if (dst == NULL || (size_t)src_len > buf_cap) {
-      return -1;
+    pthread_mutex_lock(&in->ctrl_mu);
+    if (atomic_load_explicit(&in->closed, memory_order_acquire) == 0 &&
+        in->codec != NULL) {
+      size_t buf_cap = 0;
+      uint8_t *dst = g_mc.get_input_buf(in->codec, (size_t)index, &buf_cap);
+      if (dst != NULL && (size_t)src_len <= buf_cap) {
+        media_status_t st;
+        if (src_len > 0) {
+          memcpy(dst, staged, (size_t)src_len);
+        }
+        st = g_mc.queue_input(in->codec, (size_t)index, 0, (size_t)src_len,
+                              pts_us >= 0 ? (uint64_t)pts_us : 0ULL,
+                              (uint32_t)flags);
+        rc = (st == AMEDIA_OK) ? 0 : (int32_t)st;
+      }
     }
-    if (src_len > 0) {
-      memcpy(dst, (const uint8_t *)src + src_offset, (size_t)src_len);
-    }
-    st = g_mc.queue_input(h->codec, (size_t)index, 0, (size_t)src_len,
-                          pts_us >= 0 ? (uint64_t)pts_us : 0ULL,
-                          (uint32_t)flags);
+    pthread_mutex_unlock(&in->ctrl_mu);
   }
-  return st == AMEDIA_OK ? 0 : (int32_t)st;
+  mc_inner_release(in);
+  free(heap_buf);
+  return rc;
 }
 
 int32_t jni_mediacodec_dequeue_output(void *handle, int64_t timeout_us,
                                       int32_t *out_info, int64_t *out_pts) {
-  jni_mc_handle_t *h = (jni_mc_handle_t *)handle;
-  if (h == NULL || h->closed || h->codec == NULL || out_info == NULL ||
-      out_pts == NULL || !ensure_mc_api()) {
+  jni_mc_inner_t *in;
+  AMediaCodecBufferInfo info;
+  ssize_t status = -100;
+  if (out_info == NULL || out_pts == NULL ||
+      (int32_t)Moonbit_array_length(out_info) < 4 ||
+      (int32_t)Moonbit_array_length(out_pts) < 1 || !ensure_mc_api()) {
     return -100;
   }
-  AMediaCodecBufferInfo info;
+  in = mc_retain_from_handle(handle);
+  if (in == NULL) {
+    return -100;
+  }
   memset(&info, 0, sizeof(info));
-  ssize_t status;
   {
     JNI_GIL_RELEASE_SCOPE;
-    status = g_mc.dequeue_output(h->codec, &info, timeout_us);
+    pthread_mutex_lock(&in->ctrl_mu);
+    if (atomic_load_explicit(&in->closed, memory_order_acquire) == 0 &&
+        in->codec != NULL) {
+      status = g_mc.dequeue_output(in->codec, &info, timeout_us);
+    }
+    pthread_mutex_unlock(&in->ctrl_mu);
   }
+  mc_inner_release(in);
   if (status >= 0) {
     out_info[0] = (int32_t)status;
     out_info[1] = info.offset;
@@ -351,67 +542,123 @@ int32_t jni_mediacodec_dequeue_output(void *handle, int64_t timeout_us,
 
 int32_t jni_mediacodec_read_output(void *handle, int32_t index, uint8_t *dst,
                                    int32_t dst_offset, int32_t max_len) {
-  jni_mc_handle_t *h = (jni_mc_handle_t *)handle;
-  if (h == NULL || h->closed || h->codec == NULL || index < 0 || dst == NULL ||
-      dst_offset < 0 || max_len < 0 || !ensure_mc_api()) {
+  jni_mc_inner_t *in;
+  int32_t dst_total;
+  int32_t avail_dst;
+  int32_t limit;
+  uint8_t stack_buf[4096];
+  uint8_t *staged = NULL;
+  uint8_t *heap_buf = NULL;
+  int32_t to_copy = -1;
+  if (index < 0 || dst == NULL || dst_offset < 0 || max_len < 0 ||
+      !ensure_mc_api()) {
     return -1;
   }
-  int32_t dst_total = (int32_t)Moonbit_array_length(dst);
+  dst_total = (int32_t)Moonbit_array_length(dst);
   if (dst_offset > dst_total) {
     return -1;
   }
-  int32_t avail_dst = dst_total - dst_offset;
-  int32_t limit = max_len < avail_dst ? max_len : avail_dst;
-  size_t out_cap = 0;
-  uint8_t *src = NULL;
+  avail_dst = dst_total - dst_offset;
+  limit = max_len < avail_dst ? max_len : avail_dst;
+  if (limit > 0) {
+    if ((size_t)limit <= sizeof(stack_buf)) {
+      staged = stack_buf;
+    } else {
+      heap_buf = (uint8_t *)malloc((size_t)limit);
+      if (heap_buf == NULL) {
+        return -1;
+      }
+      staged = heap_buf;
+    }
+  }
+  in = mc_retain_from_handle(handle);
+  if (in == NULL) {
+    free(heap_buf);
+    return -1;
+  }
   {
     JNI_GIL_RELEASE_SCOPE;
-    src = g_mc.get_output_buf(h->codec, (size_t)index, &out_cap);
-    if (src == NULL) {
-      return -1;
+    pthread_mutex_lock(&in->ctrl_mu);
+    if (atomic_load_explicit(&in->closed, memory_order_acquire) == 0 &&
+        in->codec != NULL) {
+      size_t out_cap = 0;
+      uint8_t *src = g_mc.get_output_buf(in->codec, (size_t)index, &out_cap);
+      if (src != NULL) {
+        to_copy = (size_t)limit < out_cap ? limit : (int32_t)out_cap;
+        if (to_copy > 0) {
+          memcpy(staged, src, (size_t)to_copy);
+        }
+      }
     }
-    int32_t to_copy = (size_t)limit < out_cap ? limit : (int32_t)out_cap;
-    if (to_copy > 0) {
-      memcpy(dst + dst_offset, src, (size_t)to_copy);
-    }
-    return to_copy;
+    pthread_mutex_unlock(&in->ctrl_mu);
   }
+  mc_inner_release(in);
+  if (to_copy > 0) {
+    memcpy(dst + dst_offset, staged, (size_t)to_copy);
+  }
+  free(heap_buf);
+  return to_copy;
 }
 
 int32_t jni_mediacodec_release_output(void *handle, int32_t index,
                                       int32_t render) {
-  jni_mc_handle_t *h = (jni_mc_handle_t *)handle;
-  if (h == NULL || h->closed || h->codec == NULL || index < 0 ||
-      !ensure_mc_api()) {
+  jni_mc_inner_t *in;
+  int32_t rc = -1;
+  if (index < 0 || !ensure_mc_api()) {
     return -1;
   }
-  media_status_t st;
+  in = mc_retain_from_handle(handle);
+  if (in == NULL) {
+    return -1;
+  }
   {
     JNI_GIL_RELEASE_SCOPE;
-    st = g_mc.release_output(h->codec, (size_t)index, render != 0);
+    pthread_mutex_lock(&in->ctrl_mu);
+    if (atomic_load_explicit(&in->closed, memory_order_acquire) == 0 &&
+        in->codec != NULL) {
+      media_status_t st =
+          g_mc.release_output(in->codec, (size_t)index, render != 0);
+      rc = (st == AMEDIA_OK) ? 0 : (int32_t)st;
+    }
+    pthread_mutex_unlock(&in->ctrl_mu);
   }
-  return st == AMEDIA_OK ? 0 : (int32_t)st;
+  mc_inner_release(in);
+  return rc;
 }
 
 int32_t jni_mediacodec_output_format(void *handle, int32_t *out_fmt) {
-  jni_mc_handle_t *h = (jni_mc_handle_t *)handle;
-  if (h == NULL || h->closed || h->codec == NULL || out_fmt == NULL ||
+  jni_mc_inner_t *in;
+  int32_t w = 0, ht = 0, stride = 0, slice_h = 0, color_fmt = 0;
+  int ok = 0;
+  if (out_fmt == NULL || (int32_t)Moonbit_array_length(out_fmt) < 5 ||
       !ensure_mc_api()) {
     return -1;
   }
-  int32_t w = 0, ht = 0, stride = 0, slice_h = 0, color_fmt = 0;
+  in = mc_retain_from_handle(handle);
+  if (in == NULL) {
+    return -1;
+  }
   {
     JNI_GIL_RELEASE_SCOPE;
-    AMediaFormat *fmt = g_mc.get_output_fmt(h->codec);
-    if (fmt == NULL) {
-      return -1;
+    pthread_mutex_lock(&in->ctrl_mu);
+    if (atomic_load_explicit(&in->closed, memory_order_acquire) == 0 &&
+        in->codec != NULL) {
+      AMediaFormat *fmt = g_mc.get_output_fmt(in->codec);
+      if (fmt != NULL) {
+        g_mc.mf_get_int32(fmt, "width", &w);
+        g_mc.mf_get_int32(fmt, "height", &ht);
+        g_mc.mf_get_int32(fmt, "stride", &stride);
+        g_mc.mf_get_int32(fmt, "slice-height", &slice_h);
+        g_mc.mf_get_int32(fmt, "color-format", &color_fmt);
+        g_mc.mf_delete(fmt);
+        ok = 1;
+      }
     }
-    g_mc.mf_get_int32(fmt, "width", &w);
-    g_mc.mf_get_int32(fmt, "height", &ht);
-    g_mc.mf_get_int32(fmt, "stride", &stride);
-    g_mc.mf_get_int32(fmt, "slice-height", &slice_h);
-    g_mc.mf_get_int32(fmt, "color-format", &color_fmt);
-    g_mc.mf_delete(fmt);
+    pthread_mutex_unlock(&in->ctrl_mu);
+  }
+  mc_inner_release(in);
+  if (!ok) {
+    return -1;
   }
   out_fmt[0] = w;
   out_fmt[1] = ht;

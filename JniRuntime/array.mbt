@@ -38,6 +38,25 @@ extern "C" fn jni_array_region(
 
 ///|
 #borrow(array_obj, buf)
+extern "C" fn jni_array_region_u8(
+  array_obj : JObject,
+  kind : Int32,
+  start : Int32,
+  buf : FixedArray[Byte],
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_array_region_u8"
+
+///|
+#borrow(array_obj)
+extern "C" fn jni_byte_array_read_new(
+  array_obj : JObject,
+  start : Int32,
+  len : Int32,
+) -> Bytes = "jni_byte_array_read_new"
+
+///|
+#borrow(array_obj, buf)
 extern "C" fn jni_array_region_slice(
   array_obj : JObject,
   kind : Int32,
@@ -428,12 +447,23 @@ pub fn new_double_array(len : Int32) -> JObject? {
 ///|
 /// Copies the Java array, from index `start`, into all of `buf`
 /// (`GetBooleanArrayRegion`; a critical section for large in-bounds copies).
+#deprecated("Mutating immutable Bytes is unsound; use boolean_array_get_into with FixedArray[Byte] instead.")
 pub fn boolean_array_get(
   array_obj : JObject,
   start : Int32,
   buf : Bytes,
 ) -> Unit {
   ignore(jni_array_region(array_obj, 0, start, buf, buf.length(), 0))
+}
+
+///|
+/// Copies the Java `boolean[]`, from index `start`, into mutable `buf` (`0` or `1` per byte).
+pub fn boolean_array_get_into(
+  array_obj : JObject,
+  start : Int32,
+  buf : FixedArray[Byte],
+) -> Unit {
+  ignore(jni_array_region_u8(array_obj, 0, start, buf, buf.length(), 0))
 }
 
 ///|
@@ -450,8 +480,19 @@ pub fn boolean_array_set(
 ///|
 /// Copies the Java array, from index `start`, into all of `buf`
 /// (`GetByteArrayRegion`; a critical section for large in-bounds copies).
+#deprecated("Mutating immutable Bytes is unsound; use byte_array_get_into with FixedArray[Byte] or JByteArray::to_bytes instead.")
 pub fn byte_array_get(array_obj : JObject, start : Int32, buf : Bytes) -> Unit {
   ignore(jni_array_region(array_obj, 1, start, buf, buf.length(), 0))
+}
+
+///|
+/// Copies the Java `byte[]`, from index `start`, into mutable `buf`.
+pub fn byte_array_get_into(
+  array_obj : JObject,
+  start : Int32,
+  buf : FixedArray[Byte],
+) -> Unit {
+  ignore(jni_array_region_u8(array_obj, 1, start, buf, buf.length(), 0))
 }
 
 ///|
@@ -626,7 +667,7 @@ pub fn new_object_array(
 ) -> JObject? {
   let init_obj = match init {
     Some(obj) => obj
-    None => jni_null_object()
+    None => null_object()
   }
   let made = jni_new_object_array(cls, len, init_obj)
   let _hold = init_obj
@@ -653,7 +694,7 @@ pub fn object_array_set(
       let _hold = obj
       ignore(_hold)
     }
-    None => jni_object_array_set(array_obj, index, jni_null_object())
+    None => jni_object_array_set(array_obj, index, null_object())
   }
 }
 
@@ -684,6 +725,26 @@ extern "C" fn jni_direct_buffer_copy_bytes(
   len : Int32,
   store : Int32,
 ) -> Int32 = "jni_direct_buffer_copy_bytes"
+
+///|
+#borrow(buf_obj, bytes)
+extern "C" fn jni_direct_buffer_copy_u8(
+  buf_obj : JObject,
+  offset : Int64,
+  bytes : FixedArray[Byte],
+  bytes_start : Int32,
+  len : Int32,
+  store : Int32,
+) -> Int32 = "jni_direct_buffer_copy_u8"
+
+///|
+#borrow(buf_obj, out_ok)
+extern "C" fn jni_direct_buffer_read_new(
+  buf_obj : JObject,
+  offset : Int64,
+  len : Int32,
+  out_ok : FixedArray[Int32],
+) -> Bytes = "jni_direct_buffer_read_new"
 
 ///|
 /// Wraps caller-owned native memory (`NewDirectByteBuffer`). The caller
@@ -804,6 +865,7 @@ pub fn direct_buffer_copy_from_bytes(
 
 ///|
 /// Copies `len` bytes from a direct `ByteBuffer` at `offset` into `dst[dst_start..]` (`memcpy`).
+#deprecated("Mutating immutable Bytes is unsound; use direct_buffer_copy_to_fixed_bytes or DirectBuffer::to_bytes instead.")
 pub fn direct_buffer_copy_to_bytes(
   buf : JObject,
   offset : Int64,
@@ -816,6 +878,22 @@ pub fn direct_buffer_copy_to_bytes(
     None => dst.length() - dst_start
   }
   jni_direct_buffer_copy_bytes(buf, offset, dst, dst_start, n, 0) == 0
+}
+
+///|
+/// Copies `len` bytes from a direct `ByteBuffer` at `offset` into mutable `dst[dst_start..]` (`memcpy`).
+pub fn direct_buffer_copy_to_fixed_bytes(
+  buf : JObject,
+  offset : Int64,
+  dst : FixedArray[Byte],
+  dst_start~ : Int32 = 0,
+  len? : Int32,
+) -> Bool {
+  let n = match len {
+    Some(v) => v
+    None => dst.length() - dst_start
+  }
+  jni_direct_buffer_copy_u8(buf, offset, dst, dst_start, n, 0) == 0
 }
 
 ///|
@@ -947,6 +1025,7 @@ pub fn DirectBuffer::write_bytes_view(
 
 ///|
 /// Copies `len` bytes (default `dst.length() - start`) from `self` at `offset` into `dst`.
+#deprecated("Mutating immutable Bytes is unsound; use DirectBuffer::read_into_bytes or DirectBuffer::to_bytes instead.")
 pub fn DirectBuffer::read_bytes(
   self : DirectBuffer,
   offset : Int32,
@@ -970,6 +1049,29 @@ pub fn DirectBuffer::read_bytes(
 }
 
 ///|
+/// Copies `len` bytes (default `dst.length() - start`) from `self` at `offset` into mutable `dst`.
+pub fn DirectBuffer::read_into_bytes(
+  self : DirectBuffer,
+  offset : Int32,
+  dst : FixedArray[Byte],
+  start~ : Int32 = 0,
+  len? : Int32,
+) -> Bool {
+  let n = match len {
+    Some(v) => v
+    None => dst.length() - start
+  }
+  if offset < 0 ||
+    start < 0 ||
+    n < 0 ||
+    n > dst.length() - start ||
+    n > self.cap - offset {
+    return false
+  }
+  jni_direct_buffer_copy_u8(self.obj, offset.to_int64(), dst, start, n, 0) == 0
+}
+
+///|
 /// Copies `len` bytes (default remaining from `offset`) into a fresh `Bytes`.
 pub fn DirectBuffer::to_bytes(
   self : DirectBuffer,
@@ -983,9 +1085,9 @@ pub fn DirectBuffer::to_bytes(
   if offset < 0 || n < 0 || n > self.cap - offset {
     return None
   }
-  let out = Bytes::make(n, b'\x00')
-  if jni_direct_buffer_copy_bytes(self.obj, offset.to_int64(), out, 0, n, 0) ==
-    0 {
+  let ok : FixedArray[Int32] = FixedArray::make(1, 0)
+  let out = jni_direct_buffer_read_new(self.obj, offset.to_int64(), n, ok)
+  if ok[0] != 0 {
     Some(out)
   } else {
     None

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# MOON_CC wrapper: Clang with ASan+UBSan (JNI_SANITIZE=address) or TSan (JNI_SANITIZE=thread).
+san="${JNI_SANITIZE:-address}"
+if [[ -n "${JNI_SANITIZE_CLANG:-}" ]]; then
+  cc="$JNI_SANITIZE_CLANG"
+elif [[ "$(uname -s)" == "Darwin" && -x /usr/bin/clang ]]; then
+  cc="/usr/bin/clang"
+else
+  cc="$(command -v clang)"
+fi
+
+case "$san" in
+  address)
+    exec "$cc" -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -g "$@"
+    ;;
+  thread)
+    exec "$cc" -fsanitize=thread -fno-omit-frame-pointer -g "$@"
+    ;;
+  *)
+    echo "sanitize-cc: unsupported JNI_SANITIZE='$san' (expected address or thread)" >&2
+    exit 1
+    ;;
+esac

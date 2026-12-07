@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "jni_common.h"
 #include "moonbit.h"
 
 /*
@@ -28,31 +29,52 @@ int32_t jni_field_available(moonbit_bytes_t owner, moonbit_bytes_t name,
   JNIEnv *env = (JNIEnv *)jni_current_env();
   jclass cls;
   jfieldID fid;
-  if (env == NULL || owner == NULL || name == NULL || sig == NULL) {
+  char owner_buf[256];
+  char name_buf[128];
+  char sig_buf[256];
+  char *owner_heap = NULL;
+  char *name_heap = NULL;
+  char *sig_heap = NULL;
+  const char *c_owner = NULL;
+  const char *c_name = NULL;
+  const char *c_sig = NULL;
+  int32_t ok = 0;
+  if (env == NULL) {
+    return 0;
+  }
+  if (!jni_bytes_to_cstr(owner, owner_buf, sizeof(owner_buf), &owner_heap,
+                         &c_owner) ||
+      !jni_bytes_to_cstr(name, name_buf, sizeof(name_buf), &name_heap,
+                         &c_name) ||
+      !jni_bytes_to_cstr(sig, sig_buf, sizeof(sig_buf), &sig_heap, &c_sig)) {
+    jni_cstr_free(owner_heap);
+    jni_cstr_free(name_heap);
+    jni_cstr_free(sig_heap);
     return 0;
   }
   {
     JNI_GIL_RELEASE_SCOPE;
-    cls = jni_find_class_any(env, (const char *)owner);
-    if (cls == NULL) {
-      return 0;
-    }
-    if (is_static) {
-      fid = (*env)->GetStaticFieldID(env, cls, (const char *)name,
-                                     (const char *)sig);
-    } else {
-      fid = (*env)->GetFieldID(env, cls, (const char *)name, (const char *)sig);
-    }
-    if ((*env)->ExceptionCheck(env) || fid == NULL) {
-      if ((*env)->ExceptionCheck(env)) {
-        (*env)->ExceptionClear(env);
+    cls = jni_find_class_any(env, c_owner);
+    if (cls != NULL) {
+      if (is_static) {
+        fid = (*env)->GetStaticFieldID(env, cls, c_name, c_sig);
+      } else {
+        fid = (*env)->GetFieldID(env, cls, c_name, c_sig);
+      }
+      if ((*env)->ExceptionCheck(env) || fid == NULL) {
+        if ((*env)->ExceptionCheck(env)) {
+          (*env)->ExceptionClear(env);
+        }
+      } else {
+        ok = 1;
       }
       (*env)->DeleteLocalRef(env, cls);
-      return 0;
     }
-    (*env)->DeleteLocalRef(env, cls);
   }
-  return 1;
+  jni_cstr_free(owner_heap);
+  jni_cstr_free(name_heap);
+  jni_cstr_free(sig_heap);
+  return ok;
 }
 
 static jobject peer(void *external) {
@@ -62,24 +84,42 @@ static jobject peer(void *external) {
 void *jni_get_field_id(void *cls, moonbit_bytes_t name, moonbit_bytes_t sig,
                        int32_t is_static) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
+  jclass target;
   jfieldID fid = NULL;
+  char name_buf[128];
+  char sig_buf[256];
+  char *name_heap = NULL;
+  char *sig_heap = NULL;
+  const char *c_name = NULL;
+  const char *c_sig = NULL;
   if (env == NULL || cls == NULL) {
+    return NULL;
+  }
+  target = (jclass)peer(cls);
+  if (target == NULL) {
+    return NULL;
+  }
+  if (!jni_bytes_to_cstr(name, name_buf, sizeof(name_buf), &name_heap,
+                         &c_name) ||
+      !jni_bytes_to_cstr(sig, sig_buf, sizeof(sig_buf), &sig_heap, &c_sig)) {
+    jni_cstr_free(name_heap);
+    jni_cstr_free(sig_heap);
     return NULL;
   }
   {
     JNI_GIL_LEAF_SCOPE;
     if (is_static) {
-      fid = (*env)->GetStaticFieldID(env, (jclass)peer(cls), (const char *)name,
-                                     (const char *)sig);
+      fid = (*env)->GetStaticFieldID(env, target, c_name, c_sig);
     } else {
-      fid = (*env)->GetFieldID(env, (jclass)peer(cls), (const char *)name,
-                               (const char *)sig);
+      fid = (*env)->GetFieldID(env, target, c_name, c_sig);
     }
     if ((*env)->ExceptionCheck(env)) {
       jni_capture_exception(env);
-      return NULL;
+      fid = NULL;
     }
   }
+  jni_cstr_free(name_heap);
+  jni_cstr_free(sig_heap);
   return (void *)fid;
 }
 
@@ -217,13 +257,18 @@ static void write_prim(JNIEnv *env, jobject recv, jfieldID fid, int32_t kind,
 
 int64_t jni_field_get(void *recv, void *fid, int32_t kind, int32_t is_static) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
+  jobject target;
   int64_t bits = 0;
   if (env == NULL || recv == NULL || fid == NULL) {
     return 0;
   }
+  target = peer(recv);
+  if (target == NULL) {
+    return 0;
+  }
   {
     JNI_GIL_LEAF_SCOPE;
-    bits = read_prim(env, peer(recv), (jfieldID)fid, kind, is_static);
+    bits = read_prim(env, target, (jfieldID)fid, kind, is_static);
     if ((*env)->ExceptionCheck(env)) {
       jni_capture_exception(env);
       return 0;
@@ -235,12 +280,17 @@ int64_t jni_field_get(void *recv, void *fid, int32_t kind, int32_t is_static) {
 void jni_field_set(void *recv, void *fid, int32_t kind, int32_t is_static,
                    int64_t bits) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
+  jobject target;
   if (env == NULL || recv == NULL || fid == NULL) {
+    return;
+  }
+  target = peer(recv);
+  if (target == NULL) {
     return;
   }
   {
     JNI_GIL_LEAF_SCOPE;
-    write_prim(env, peer(recv), (jfieldID)fid, kind, is_static, bits);
+    write_prim(env, target, (jfieldID)fid, kind, is_static, bits);
     if ((*env)->ExceptionCheck(env)) {
       jni_capture_exception(env);
     }
@@ -249,16 +299,21 @@ void jni_field_set(void *recv, void *fid, int32_t kind, int32_t is_static,
 
 void *jni_field_get_obj(void *recv, void *fid, int32_t is_static) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
+  jobject target;
   jobject obj = NULL;
   if (env == NULL || recv == NULL || fid == NULL) {
+    return NULL;
+  }
+  target = peer(recv);
+  if (target == NULL) {
     return NULL;
   }
   {
     JNI_GIL_LEAF_SCOPE;
     if (is_static) {
-      obj = (*env)->GetStaticObjectField(env, (jclass)peer(recv), (jfieldID)fid);
+      obj = (*env)->GetStaticObjectField(env, (jclass)target, (jfieldID)fid);
     } else {
-      obj = (*env)->GetObjectField(env, peer(recv), (jfieldID)fid);
+      obj = (*env)->GetObjectField(env, target, (jfieldID)fid);
     }
     if ((*env)->ExceptionCheck(env)) {
       jni_capture_exception(env);
@@ -276,16 +331,21 @@ void *jni_field_get_obj(void *recv, void *fid, int32_t is_static) {
 
 void jni_field_set_obj(void *recv, void *fid, int32_t is_static, void *value) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
+  jobject target;
   if (env == NULL || recv == NULL || fid == NULL) {
+    return;
+  }
+  target = peer(recv);
+  if (target == NULL) {
     return;
   }
   {
     JNI_GIL_LEAF_SCOPE;
     if (is_static) {
-      (*env)->SetStaticObjectField(env, (jclass)peer(recv), (jfieldID)fid,
+      (*env)->SetStaticObjectField(env, (jclass)target, (jfieldID)fid,
                                    peer(value));
     } else {
-      (*env)->SetObjectField(env, peer(recv), (jfieldID)fid, peer(value));
+      (*env)->SetObjectField(env, target, (jfieldID)fid, peer(value));
     }
     if ((*env)->ExceptionCheck(env)) {
       jni_capture_exception(env);
@@ -380,15 +440,24 @@ int32_t jni_is_instance(void *obj, moonbit_bytes_t slash) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
   jobject target;
   jclass cls;
+  char slash_buf[256];
+  char *slash_heap = NULL;
+  const char *c_slash = NULL;
   int ok;
-  if (env == NULL || obj == NULL || slash == NULL) {
+  if (env == NULL || obj == NULL) {
     return 0;
   }
   target = peer(obj);
   if (target == NULL) {
     return 0;
   }
-  cls = jni_cached_class(env, (const char *)slash);
+  if (!jni_bytes_to_cstr(slash, slash_buf, sizeof(slash_buf), &slash_heap,
+                         &c_slash)) {
+    jni_cstr_free(slash_heap);
+    return 0;
+  }
+  cls = jni_cached_class(env, c_slash);
+  jni_cstr_free(slash_heap);
   if (cls == NULL) {
     return 0;
   }
@@ -399,10 +468,15 @@ int32_t jni_is_instance(void *obj, moonbit_bytes_t slash) {
   return ok ? 1 : 0;
 }
 
+static pthread_mutex_t g_object_util_mu = PTHREAD_MUTEX_INITIALIZER;
+static jclass g_object_cls = NULL;
+static jmethodID g_to_string_mid = NULL;
+static jclass g_system_cls = NULL;
+static jmethodID g_identity_hash_mid = NULL;
+
 moonbit_string_t jni_object_to_string(void *obj) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
-  static jclass object_cls;
-  static jmethodID mid;
+  jmethodID mid;
   jobject target;
   jstring text = NULL;
   jsize n = 0;
@@ -415,18 +489,48 @@ moonbit_string_t jni_object_to_string(void *obj) {
   if (target == NULL) {
     return moonbit_make_string(0, 0);
   }
+  mid = __atomic_load_n(&g_to_string_mid, __ATOMIC_ACQUIRE);
   if (mid == NULL) {
-    JNI_GIL_LEAF_SCOPE;
-    jclass local = (*env)->FindClass(env, "java/lang/Object");
-    if (local != NULL) {
-      object_cls = (jclass)(*env)->NewGlobalRef(env, local);
-      (*env)->DeleteLocalRef(env, local);
-      if (object_cls != NULL) {
-        mid = (*env)->GetMethodID(env, object_cls, "toString",
-                                  "()Ljava/lang/String;");
+    jclass global = NULL;
+    jmethodID found = NULL;
+    {
+      JNI_GIL_LEAF_SCOPE;
+      jclass local = (*env)->FindClass(env, "java/lang/Object");
+      if (local != NULL) {
+        global = (jclass)(*env)->NewGlobalRef(env, local);
+        (*env)->DeleteLocalRef(env, local);
+        if (global != NULL) {
+          found = (*env)->GetMethodID(env, global, "toString",
+                                      "()Ljava/lang/String;");
+          if ((*env)->ExceptionCheck(env)) {
+            jni_capture_exception(env);
+            found = NULL;
+          }
+        }
+        if (found == NULL && global != NULL) {
+          (*env)->DeleteGlobalRef(env, global);
+          global = NULL;
+        }
+      } else if ((*env)->ExceptionCheck(env)) {
+        jni_capture_exception(env);
       }
-    } else if ((*env)->ExceptionCheck(env)) {
-      jni_capture_exception(env);
+    }
+    if (found != NULL && global != NULL) {
+      jclass dup_global = NULL;
+      pthread_mutex_lock(&g_object_util_mu);
+      if (g_to_string_mid == NULL) {
+        g_object_cls = global;
+        __atomic_store_n(&g_to_string_mid, found, __ATOMIC_RELEASE);
+        mid = found;
+      } else {
+        mid = g_to_string_mid;
+        dup_global = global;
+      }
+      pthread_mutex_unlock(&g_object_util_mu);
+      if (dup_global != NULL) {
+        JNI_GIL_LEAF_SCOPE;
+        (*env)->DeleteGlobalRef(env, dup_global);
+      }
     }
   }
   if (mid == NULL) {
@@ -477,25 +581,63 @@ moonbit_string_t jni_object_to_string(void *obj) {
 
 int32_t jni_identity_hash(void *obj) {
   JNIEnv *env = (JNIEnv *)jni_current_env();
-  static jclass system_cls;
-  static jmethodID mid;
+  jclass sys_cls;
+  jmethodID mid;
   jint hash;
   if (env == NULL || obj == NULL) {
     return 0;
   }
+  mid = __atomic_load_n(&g_identity_hash_mid, __ATOMIC_ACQUIRE);
   if (mid == NULL) {
-    jclass local = (*env)->FindClass(env, "java/lang/System");
-    if (local == NULL) {
-      return 0;
+    jclass global = NULL;
+    jmethodID found = NULL;
+    {
+      JNI_GIL_LEAF_SCOPE;
+      jclass local = (*env)->FindClass(env, "java/lang/System");
+      if (local != NULL) {
+        global = (jclass)(*env)->NewGlobalRef(env, local);
+        (*env)->DeleteLocalRef(env, local);
+        if (global != NULL) {
+          found = (*env)->GetStaticMethodID(env, global, "identityHashCode",
+                                            "(Ljava/lang/Object;)I");
+          if ((*env)->ExceptionCheck(env)) {
+            jni_capture_exception(env);
+            found = NULL;
+          }
+        }
+        if (found == NULL && global != NULL) {
+          (*env)->DeleteGlobalRef(env, global);
+          global = NULL;
+        }
+      } else if ((*env)->ExceptionCheck(env)) {
+        jni_capture_exception(env);
+      }
     }
-    system_cls = (jclass)(*env)->NewGlobalRef(env, local);
-    (*env)->DeleteLocalRef(env, local);
-    mid = (*env)->GetStaticMethodID(env, system_cls, "identityHashCode",
-                                    "(Ljava/lang/Object;)I");
+    if (found != NULL && global != NULL) {
+      jclass dup_global = NULL;
+      pthread_mutex_lock(&g_object_util_mu);
+      if (g_identity_hash_mid == NULL) {
+        g_system_cls = global;
+        __atomic_store_n(&g_identity_hash_mid, found, __ATOMIC_RELEASE);
+        mid = found;
+      } else {
+        mid = g_identity_hash_mid;
+        dup_global = global;
+      }
+      pthread_mutex_unlock(&g_object_util_mu);
+      if (dup_global != NULL) {
+        JNI_GIL_LEAF_SCOPE;
+        (*env)->DeleteGlobalRef(env, dup_global);
+      }
+    }
+  }
+  sys_cls = g_system_cls;
+  if (mid == NULL || sys_cls == NULL) {
+    return 0;
   }
   {
     JNI_GIL_RELEASE_SCOPE;
-    hash = (*env)->CallStaticIntMethod(env, system_cls, mid, peer(obj));
+    hash = (*env)->CallStaticIntMethod(env, sys_cls, mid, peer(obj));
     if ((*env)->ExceptionCheck(env)) {
       jni_capture_exception(env);
       return 0;

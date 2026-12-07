@@ -17,11 +17,17 @@ static jobject peer(void *external) {
   return (jobject)(uintptr_t)jni_object_peer(external);
 }
 
-static const jvalue *prep_slots(int64_t *slots, int32_t n) {
+static int prep_slots(int64_t *slots, int32_t n, const jvalue **out) {
   if (n <= 0) {
-    return NULL;
+    *out = NULL;
+    return 1;
   }
-  return (const jvalue *)slots;
+  if (slots == NULL || (int32_t)Moonbit_array_length(slots) < n) {
+    *out = NULL;
+    return 0;
+  }
+  *out = (const jvalue *)slots;
+  return 1;
 }
 
 /* 1. Java Monitor */
@@ -123,7 +129,9 @@ void *jni_prim_call_local(void *recv, void *mid, int32_t n, int64_t *slots) {
   if (env == NULL || target == NULL || mid == NULL || n < 0 || n > 32) {
     return NULL;
   }
-  args = prep_slots(slots, n);
+  if (!prep_slots(slots, n, &args)) {
+    return NULL;
+  }
   {
     JNI_GIL_RELEASE_SCOPE;
     out = (*env)->CallObjectMethodA(env, target, (jmethodID)mid, args);
@@ -147,7 +155,9 @@ void *jni_prim_call_static_local(void *cls, void *mid, int32_t n,
   if (env == NULL || target == NULL || mid == NULL || n < 0 || n > 32) {
     return NULL;
   }
-  args = prep_slots(slots, n);
+  if (!prep_slots(slots, n, &args)) {
+    return NULL;
+  }
   {
     JNI_GIL_RELEASE_SCOPE;
     out = (*env)->CallStaticObjectMethodA(env, target, (jmethodID)mid, args);
@@ -171,7 +181,9 @@ void *jni_prim_new_object_local(void *cls, void *mid, int32_t n,
   if (env == NULL || target == NULL || mid == NULL || n < 0 || n > 32) {
     return NULL;
   }
-  args = prep_slots(slots, n);
+  if (!prep_slots(slots, n, &args)) {
+    return NULL;
+  }
   {
     JNI_GIL_RELEASE_SCOPE;
     out = (*env)->NewObjectA(env, target, (jmethodID)mid, args);
@@ -313,11 +325,42 @@ void *jni_alloc_object(void *cls) {
     jclass cls_cls = (*env)->FindClass(env, "java/lang/Class");
     if (cls_cls != NULL) {
       jmethodID m_mods = (*env)->GetMethodID(env, cls_cls, "getModifiers", "()I");
-      jmethodID m_arr = (*env)->GetMethodID(env, cls_cls, "isArray", "()Z");
-      jmethodID m_prim = (*env)->GetMethodID(env, cls_cls, "isPrimitive", "()Z");
+      jmethodID m_arr = NULL;
+      jmethodID m_prim = NULL;
+      if ((*env)->ExceptionCheck(env)) {
+        jni_capture_exception(env);
+        (*env)->DeleteLocalRef(env, cls_cls);
+        return NULL;
+      }
+      if (m_mods != NULL) {
+        m_arr = (*env)->GetMethodID(env, cls_cls, "isArray", "()Z");
+        if ((*env)->ExceptionCheck(env)) {
+          jni_capture_exception(env);
+          (*env)->DeleteLocalRef(env, cls_cls);
+          return NULL;
+        }
+      }
+      if (m_arr != NULL) {
+        m_prim = (*env)->GetMethodID(env, cls_cls, "isPrimitive", "()Z");
+        if ((*env)->ExceptionCheck(env)) {
+          jni_capture_exception(env);
+          (*env)->DeleteLocalRef(env, cls_cls);
+          return NULL;
+        }
+      }
       if (m_mods != NULL && m_arr != NULL && m_prim != NULL) {
         jint mods = (*env)->CallIntMethod(env, target_cls, m_mods);
+        if ((*env)->ExceptionCheck(env)) {
+          jni_capture_exception(env);
+          (*env)->DeleteLocalRef(env, cls_cls);
+          return NULL;
+        }
         jboolean is_arr = (*env)->CallBooleanMethod(env, target_cls, m_arr);
+        if ((*env)->ExceptionCheck(env)) {
+          jni_capture_exception(env);
+          (*env)->DeleteLocalRef(env, cls_cls);
+          return NULL;
+        }
         jboolean is_prim = (*env)->CallBooleanMethod(env, target_cls, m_prim);
         (*env)->DeleteLocalRef(env, cls_cls);
         if ((*env)->ExceptionCheck(env)) {
@@ -339,10 +382,6 @@ void *jni_alloc_object(void *cls) {
         }
       } else {
         (*env)->DeleteLocalRef(env, cls_cls);
-        if ((*env)->ExceptionCheck(env)) {
-          jni_capture_exception(env);
-          return NULL;
-        }
       }
     } else if ((*env)->ExceptionCheck(env)) {
       jni_capture_exception(env);
@@ -452,25 +491,21 @@ void *jni_to_reflected_field(void *cls, void *fid, int32_t is_static) {
 void jni_throw_new(moonbit_bytes_t class_slash, moonbit_string_t message) {
   static const jchar empty_jchar[1] = {0};
   JNIEnv *env = (JNIEnv *)jni_ensure_env();
-  char cls_name[512];
-  size_t raw_len;
-  size_t copy_len = 0;
+  char cls_buf[512];
+  char *cls_heap = NULL;
+  const char *cls_name = NULL;
   jsize msg_len;
   jclass cls = NULL;
   jstring jmsg = NULL;
   jmethodID ctor = NULL;
   jthrowable ex = NULL;
-  if (env == NULL || class_slash == NULL) {
+  if (env == NULL) {
     return;
   }
-  raw_len = (size_t)Moonbit_array_length(class_slash);
-  while (copy_len < raw_len && copy_len + 1 < sizeof(cls_name) &&
-         class_slash[copy_len] != 0) {
-    cls_name[copy_len] = (char)class_slash[copy_len];
-    copy_len += 1;
-  }
-  cls_name[copy_len] = '\0';
-  if (copy_len == 0) {
+  if (!jni_bytes_to_cstr(class_slash, cls_buf, sizeof(cls_buf), &cls_heap,
+                         &cls_name) ||
+      cls_name[0] == '\0') {
+    jni_cstr_free(cls_heap);
     return;
   }
   msg_len = message != NULL ? (jsize)Moonbit_array_length(message) : 0;
@@ -493,6 +528,7 @@ void jni_throw_new(moonbit_bytes_t class_slash, moonbit_string_t message) {
       } else if ((*env)->ExceptionCheck(env)) {
         (*env)->ExceptionClear(env);
       }
+      jni_cstr_free(cls_heap);
       return;
     }
     jmsg = (*env)->NewString(env, message != NULL ? message : empty_jchar,
@@ -505,6 +541,7 @@ void jni_throw_new(moonbit_bytes_t class_slash, moonbit_string_t message) {
         (*env)->DeleteLocalRef(env, jmsg);
       }
       (*env)->DeleteLocalRef(env, cls);
+      jni_cstr_free(cls_heap);
       return;
     }
     ctor = (*env)->GetMethodID(env, cls, "<init>", "(Ljava/lang/String;)V");
@@ -521,6 +558,7 @@ void jni_throw_new(moonbit_bytes_t class_slash, moonbit_string_t message) {
         }
         (*env)->DeleteLocalRef(env, jmsg);
         (*env)->DeleteLocalRef(env, cls);
+        jni_cstr_free(cls_heap);
         return;
       }
       if (ex != NULL) {
@@ -528,6 +566,7 @@ void jni_throw_new(moonbit_bytes_t class_slash, moonbit_string_t message) {
         (*env)->DeleteLocalRef(env, ex);
         (*env)->DeleteLocalRef(env, jmsg);
         (*env)->DeleteLocalRef(env, cls);
+        jni_cstr_free(cls_heap);
         return;
       }
     }
@@ -557,6 +596,7 @@ void jni_throw_new(moonbit_bytes_t class_slash, moonbit_string_t message) {
     (*env)->DeleteLocalRef(env, jmsg);
     (*env)->DeleteLocalRef(env, cls);
   }
+  jni_cstr_free(cls_heap);
 }
 
 void jni_rethrow(void *throwable) {

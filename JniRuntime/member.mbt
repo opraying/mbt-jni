@@ -15,16 +15,22 @@ let class_cache : Map[Bytes, JObject] = Map([])
 
 ///|
 /// Cached `find_class`. Only reached on a `MemberCell`/`Member` miss.
+/// Re-checks `class_cache` after `find_class` (which releases the GIL) so
+/// concurrent cold init never evicts a live `JObject` whose `JHandle` is cached.
 fn class_of(owner : Bytes) -> JObject? {
   match class_cache.get(owner) {
     Some(cls) => Some(cls)
     None =>
       match find_class(owner) {
         None => None
-        Some(cls) => {
-          class_cache.set(owner, cls)
-          Some(cls)
-        }
+        Some(cls) =>
+          match class_cache.get(owner) {
+            Some(existing) => Some(existing)
+            None => {
+              class_cache.set(owner, cls)
+              Some(cls)
+            }
+          }
       }
   }
 }
@@ -329,14 +335,15 @@ pub fn MemberCell::make(
   sig : Bytes,
   is_static : Bool,
 ) -> MemberCell {
+  let empty = null_object()
   {
     owner,
     name,
     sig,
     is_static,
     ready: false,
-    cls_obj: jni_null_object(),
-    cls: jni_handle(jni_null_object()),
+    cls_obj: empty,
+    cls: jni_handle(empty),
     mid: jni_null_method(),
     depth: 0,
     buf: None,
@@ -377,6 +384,12 @@ pub fn MemberCell::borrow_args(self : MemberCell, n : Int32) -> Args {
 pub fn MemberCell::release_args(self : MemberCell) -> Unit {
   if self.depth > 0 {
     self.depth = self.depth - 1
+    if self.depth == 0 {
+      match self.buf {
+        Some(args) => args.drop_locals()
+        None => ()
+      }
+    }
   }
 }
 

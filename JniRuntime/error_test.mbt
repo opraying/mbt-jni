@@ -147,96 +147,114 @@ test "MainThreadMarker and is_main_thread on host main thread" {
 }
 
 ///|
-async test "async kit: sleep_ms, yield_now, with_timeout*, all_async, any_async, run_blocking" {
-  @JniRuntime.yield_now()
-  @JniRuntime.sleep_ms(1)
+test "async kit: sleep_ms, yield_now, with_timeout*, all_async, any_async, run_blocking" {
+  @JniRuntime.prepare_async_thread()
+  let failed : @ref.Ref[Error?] = @ref.Ref(None)
+  @async.run_async_main(async fn() {
+    try {
+      @JniRuntime.yield_now()
+      @JniRuntime.sleep_ms(1)
 
-  let ok_opt = @JniRuntime.with_timeout_ms(200, async fn() {
-    @JniRuntime.sleep_ms(5)
-    99
-  })
-  assert_eq(ok_opt, Some(99))
-
-  let timed_opt = @JniRuntime.with_timeout_ms(15, async fn() {
-    @JniRuntime.sleep_ms(200)
-    1
-  })
-  assert_eq(timed_opt, None)
-
-  let ok_val = @JniRuntime.with_timeout(200, async fn() {
-    @JniRuntime.yield_now()
-    7
-  })
-  assert_eq(ok_val, 7)
-
-  let mut saw_timeout = false
-  ignore(
-    @JniRuntime.with_timeout(15, async fn() {
-      @JniRuntime.sleep_ms(200)
-      1
-    }),
-  ) catch {
-    e => saw_timeout = e.is_timeout()
-  }
-  assert_true(saw_timeout)
-
-  let all_res = @JniRuntime.all_async(
-    [
-      async fn() {
+      let ok_opt = @JniRuntime.with_timeout_ms(200, async fn() {
         @JniRuntime.sleep_ms(5)
-        10
-      },
-      async fn() {
+        99
+      })
+      assert_eq(ok_opt, Some(99))
+
+      let timed_opt = @JniRuntime.with_timeout_ms(15, async fn() {
+        @JniRuntime.sleep_ms(200)
+        1
+      })
+      assert_eq(timed_opt, None)
+
+      let ok_val = @JniRuntime.with_timeout(200, async fn() {
         @JniRuntime.yield_now()
-        20
-      },
-      async fn() {
-        @JniRuntime.yield_now()
-        30
-      },
-    ][:],
-    max_concurrent=2,
-  )
-  assert_eq(all_res, [10, 20, 30])
+        7
+      })
+      assert_eq(ok_val, 7)
 
-  let any_res = @JniRuntime.any_async(
-    [
-      async fn() {
-        @JniRuntime.sleep_ms(100)
-        "slow"
-      },
-      async fn() {
-        @JniRuntime.sleep_ms(5)
-        "fast"
-      },
-    ][:],
-  )
-  assert_eq(any_res, "fast")
+      let mut saw_timeout = false
+      ignore(
+        @JniRuntime.with_timeout(15, async fn() {
+          @JniRuntime.sleep_ms(200)
+          1
+        }),
+      ) catch {
+        e => saw_timeout = e.is_timeout()
+      }
+      assert_true(saw_timeout)
 
-  let blocking_res = @JniRuntime.all_async(
-    [
-      async fn() {
-        @JniRuntime.run_blocking(fn() { (!@JniRuntime.is_main_thread(), 11) })
-      },
-      async fn() {
-        @JniRuntime.run_blocking(fn() { (!@JniRuntime.is_main_thread(), 22) })
-      },
-    ][:],
-  )
-  assert_eq(blocking_res, [(true, 11), (true, 22)])
+      let all_res = @JniRuntime.all_async(
+        [
+          async fn() {
+            @JniRuntime.sleep_ms(5)
+            10
+          },
+          async fn() {
+            @JniRuntime.yield_now()
+            20
+          },
+          async fn() {
+            @JniRuntime.yield_now()
+            30
+          },
+        ][:],
+        max_concurrent=2,
+      )
+      assert_eq(all_res, [10, 20, 30])
 
-  let mut saw_err = false
-  ignore(
-    @JniRuntime.run_blocking(fn() -> Int32 raise @JniRuntime.JniError {
-      raise @JniRuntime.JniError::cancelled()
-    }),
-  ) catch {
-    e => saw_err = e.is_cancelled()
+      let any_res = @JniRuntime.any_async(
+        [
+          async fn() {
+            @JniRuntime.sleep_ms(100)
+            "slow"
+          },
+          async fn() {
+            @JniRuntime.sleep_ms(5)
+            "fast"
+          },
+        ][:],
+      )
+      assert_eq(any_res, "fast")
+
+      let blocking_res = @JniRuntime.all_async(
+        [
+          async fn() {
+            @JniRuntime.run_blocking(fn() {
+              (!@JniRuntime.is_main_thread(), 11)
+            })
+          },
+          async fn() {
+            @JniRuntime.run_blocking(fn() {
+              (!@JniRuntime.is_main_thread(), 22)
+            })
+          },
+        ][:],
+      )
+      assert_eq(blocking_res, [(true, 11), (true, 22)])
+
+      let mut saw_err = false
+      ignore(
+        @JniRuntime.run_blocking(fn() -> Int32 raise @JniRuntime.JniError {
+          raise @JniRuntime.JniError::cancelled()
+        }),
+      ) catch {
+        e => saw_err = e.is_cancelled()
+      }
+      assert_true(saw_err)
+
+      let mtm_val = @JniRuntime.MainThreadMarker::run_on_main_async(fn(_mtm) {
+        123
+      })
+      assert_eq(mtm_val, 123)
+    } catch {
+      e => failed.val = Some(e)
+    }
+  })
+  match failed.val {
+    Some(e) => raise e
+    None => ()
   }
-  assert_true(saw_err)
-
-  let mtm_val = @JniRuntime.MainThreadMarker::run_on_main_async(fn(_mtm) { 123 })
-  assert_eq(mtm_val, 123)
 }
 
 ///|
@@ -330,50 +348,64 @@ async test "all_async and any_async respect max_concurrent" {
 }
 
 ///|
-async test "run_blocking propagates cancellation under with_timeout_opt and task_group" {
-  let defer_ran = @ref.Ref(false)
-  let timed_out = @async.with_timeout_opt(15, async fn() {
-    defer {
-      defer_ran.val = true
-    }
-    @JniRuntime.run_blocking(fn() {
-      @JniRuntime.with_gil_released(fn() { @JniHarness.sleep_ms(120) })
-      42
-    })
-  })
-  assert_eq(timed_out, None)
-  assert_true(defer_ran.val)
-
-  let mut saw_timeout = false
-  ignore(
-    @JniRuntime.with_timeout(15, async fn() {
-      @JniRuntime.run_blocking(fn() {
-        @JniRuntime.with_gil_released(fn() { @JniHarness.sleep_ms(120) })
-        99
+test "run_blocking propagates cancellation under with_timeout_opt and task_group" {
+  @JniRuntime.prepare_async_thread()
+  let failed : @ref.Ref[Error?] = @ref.Ref(None)
+  @async.run_async_main(async fn() {
+    try {
+      let defer_ran = @ref.Ref(false)
+      let timed_out = @async.with_timeout_opt(15, async fn() {
+        defer {
+          defer_ran.val = true
+        }
+        @JniRuntime.run_blocking(fn() {
+          @JniHarness.sleep_ms(120)
+          42
+        })
       })
-    }),
-  ) catch {
-    e => saw_timeout = e.is_timeout()
-  }
-  assert_true(saw_timeout)
+      assert_eq(timed_out, None)
+      assert_true(defer_ran.val)
 
-  let task_defer_ran = @ref.Ref(false)
-  let task_finished_normally = @ref.Ref(false)
-  @async.with_task_group(async fn(tg) {
-    let t = tg.spawn(async fn() {
-      defer {
-        task_defer_ran.val = true
+      let mut saw_timeout = false
+      ignore(
+        @JniRuntime.with_timeout(15, async fn() {
+          @JniRuntime.run_blocking(fn() {
+            @JniHarness.sleep_ms(120)
+            99
+          })
+        }),
+      ) catch {
+        e => saw_timeout = e.is_timeout()
       }
-      let v = @JniRuntime.run_blocking(fn() {
-        @JniRuntime.with_gil_released(fn() { @JniHarness.sleep_ms(120) })
-        7
+      assert_true(saw_timeout)
+
+      let task_defer_ran = @ref.Ref(false)
+      let task_finished_normally = @ref.Ref(false)
+      @async.with_task_group(async fn(tg) {
+        let t = tg.spawn(async fn() {
+          defer {
+            task_defer_ran.val = true
+          }
+          let v = @JniRuntime.run_blocking(fn() {
+            @JniHarness.sleep_ms(120)
+            7
+          })
+          task_finished_normally.val = true
+          v
+        })
+        @JniRuntime.sleep_ms(5)
+        t.cancel()
       })
-      task_finished_normally.val = true
-      v
-    })
-    @JniRuntime.sleep_ms(5)
-    t.cancel()
+      assert_true(task_defer_ran.val)
+      assert_true(!task_finished_normally.val)
+      // Allow detached sleep_ms(120) workers to finish under GilLoop before exit.
+      @JniRuntime.sleep_ms(150)
+    } catch {
+      e => failed.val = Some(e)
+    }
   })
-  assert_true(task_defer_ran.val)
-  assert_true(!task_finished_normally.val)
+  match failed.val {
+    Some(e) => raise e
+    None => ()
+  }
 }

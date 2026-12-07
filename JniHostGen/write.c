@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -65,8 +66,12 @@ moonbit_string_t jni_read_text(moonbit_string_t path) {
   int32_t i;
   FILE *in;
   long size;
+  size_t got;
   char *raw;
   moonbit_string_t out;
+  if (path == NULL) {
+    return moonbit_make_string(0, 0);
+  }
   n = Moonbit_array_length(path);
   if (n <= 0 || n >= (int32_t)sizeof(narrow)) {
     return moonbit_make_string(0, 0);
@@ -80,14 +85,29 @@ moonbit_string_t jni_read_text(moonbit_string_t path) {
     perror(narrow);
     return moonbit_make_string(0, 0);
   }
-  fseek(in, 0, SEEK_END);
+  if (fseek(in, 0, SEEK_END) != 0) {
+    fclose(in);
+    return moonbit_make_string(0, 0);
+  }
   size = ftell(in);
-  fseek(in, 0, SEEK_SET);
-  raw = (char *)malloc(size > 0 ? (size_t)size : 1);
-  size = (long)fread(raw, 1, size > 0 ? (size_t)size : 0, in);
+  if (size < 0 || (uint64_t)size > (uint64_t)INT32_MAX ||
+      fseek(in, 0, SEEK_SET) != 0) {
+    fclose(in);
+    return moonbit_make_string(0, 0);
+  }
+  if (size == 0) {
+    fclose(in);
+    return moonbit_make_string(0, 0);
+  }
+  raw = (char *)malloc((size_t)size);
+  if (raw == NULL) {
+    fclose(in);
+    return moonbit_make_string(0, 0);
+  }
+  got = fread(raw, 1, (size_t)size, in);
   fclose(in);
-  out = moonbit_make_string((int32_t)size, 0);
-  for (i = 0; i < (int32_t)size; i++) {
+  out = moonbit_make_string((int32_t)got, 0);
+  for (i = 0; i < (int32_t)got; i++) {
     out[i] = (uint16_t)(uint8_t)raw[i];
   }
   free(raw);

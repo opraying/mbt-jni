@@ -218,6 +218,7 @@ run_one() {
   api=$(tmo 10 adb -s "$dev" shell getprop ro.build.version.sdk | tr -d '\r')
   echo "== $ex on $dev (API $api) =="
   tmo 10 adb -s "$dev" shell setprop debug.checkjni 1
+  tmo 10 adb -s "$dev" shell setprop debug.jni.abort_on_rt_gil 1
   tmo 10 adb -s "$dev" shell am force-stop "$pkg" || true
   if ! tmo 120 adb -s "$dev" install -r -t "out/jni-$ex.apk" >/dev/null; then
     echo "FAIL $ex $dev api=$api (install)" | tee -a "$SUMMARY"

@@ -58,6 +58,9 @@ let cancelled_marker : JObject = jni_marker_object()
 let unavailable_marker : JObject = jni_marker_object()
 
 ///|
+let null_jobject : JObject = jni_null_object()
+
+///|
 fn is_host_marker(obj : JObject) -> Bool {
   physical_equal(obj, timeout_marker) ||
   physical_equal(obj, cancelled_marker) ||
@@ -506,7 +509,7 @@ pub fn JLocal::promote(self : JLocal) -> JObject? {
 ///|
 /// The null `jobject`, for passing `null` to C. Never call a method on it.
 pub fn null_object() -> JObject {
-  jni_null_object()
+  null_jobject
 }
 
 ///|

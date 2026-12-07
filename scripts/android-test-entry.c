@@ -2,6 +2,7 @@
 #include <jni.h>
 #include <pthread.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 
@@ -59,6 +60,7 @@ Java_research_mbt_testharness_MainActivity_runTests(JNIEnv *env, jobject thiz,
   int pipes[2];
   pthread_t thr;
   int pumped = 0;
+  setenv("JNI_ABORT_ON_RT_GIL", "1", 0);
   jni_env_enter(env);
   jni_bind_app(env, thiz);
   jni_mark_runtime_ready();

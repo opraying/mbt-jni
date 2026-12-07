@@ -3,6 +3,7 @@
 
 #include <jni.h>
 #include <stdint.h>
+#include "jni_common.h"
 
 /* Remember the VM. Call once from the Java entry, before promote/init. */
 void jni_bind_vm(JNIEnv *env);
@@ -59,6 +60,12 @@ void jni_leave_native(void);
 void jni_capture_exception(void *env);
 void *jni_current_env(void);
 void *jni_ensure_env(void);
+/* Non-attaching env lookup for GC finalizers (never calls AttachCurrentThread). */
+JNIEnv *jni_try_env_attached(void);
+/* Queue a GlobalRef/WeakGlobalRef for deletion when a finalizer runs detached. */
+void jni_defer_delete_ref(jobject ref, int is_weak);
+/* Drain deferred ref deletions on an attached thread at a safe JNI boundary. */
+void jni_drain_deferred_refs(JNIEnv *env);
 int32_t jni_in_native(void);
 void *jni_app_loader(void);
 /* One class lookup for every C file; see runtime.c. Local ref or NULL. */
