@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
 # Check or rewrite tracked MoonBit sources with moonfmt.
 #
-# Generated bindings stay out of git, so this looks at tracked files plus
-# untracked files that are not ignored. `moon.work` is skipped: current
-# moonfmt crashes on workspace files.
+# Looks at tracked files plus untracked files that are not ignored, and at
+# generated/**/*.generated.mbt (a git submodule; scripts/jni-build.sh generate,
+# gen-androidx.sh and gen-wearos.sh run `check-fmt.sh write` on what they
+# write, so these must stay fmt-clean too). `moon.work` is skipped: current
+# moonfmt crashes on workspace files. `*/testdata/*` is skipped: golden files
+# must match the generator's raw output byte for byte.
+# Symlinks (package dirs link into generated/) are skipped; the targets are
+# checked through generated/.
 #
 #   scripts/check-fmt.sh          # fail if any file would change
 #   scripts/check-fmt.sh write    # rewrite those files in place
@@ -30,15 +35,20 @@ fail_dir="$(mktemp -d)"
 trap 'rm -rf "${list}" "${fail_dir}"' EXIT
 
 git ls-files -c -o --exclude-standard | while IFS= read -r f; do
-  [[ -f "${f}" && ! -L "${f}" ]] || continue
+  [[ -L "${f}" ]] && continue
+  [[ -f "${f}" ]] || continue
   case "${f}" in
-    */testdata/* | *.generated.mbt) continue ;;
+    */testdata/*) continue ;;
   esac
   base="${f##*/}"
   case "${base}" in
+    *.generated.mbt) continue ;;
     *.mbt | *.mbtx | moon.pkg | moon.mod) printf '%s\n' "${f}" ;;
   esac
 done >"${list}"
+if [[ -d generated ]]; then
+  find generated -name '*.generated.mbt' >>"${list}"
+fi
 
 count="$(wc -l <"${list}" | tr -d ' ')"
 if [[ "${count}" -eq 0 ]]; then

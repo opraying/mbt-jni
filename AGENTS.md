@@ -12,7 +12,7 @@ MoonBit bindings to JNI and the Android SDK (`opraying/jni`, `native` target). U
 | `JniUi/`, `JniHarness/` | Declarative widget tree diffed onto Android views; device-test harness |
 | `JavaLang/`, `AndroidApp/`, `AndroidWidget/`, ... | One MoonBit package per Java package (hand-written overlays + `<Pkg>/*.generated.mbt` symlinks) |
 | `generated/` | `opraying/mbt-generated` submodule (branch `jni`); `<Pkg>/*.generated.mbt` are tracked relative symlinks |
-| `scripts/` | `jni-build.sh`, `ci.sh`, `check-tree.sh`, `check-min-sdk.sh`, `env.sh`, `prebuild.py`, `prebuild.mjs`, `gen-androidx.sh`, `pack-sdk.sh`, `android-test.sh` |
+| `scripts/` | `jni-build.sh`, `ci.sh`, `check-tree.sh`, `check-min-sdk.sh`, `env.sh`, `prebuild.mjs`, `gen-androidx.sh`, `pack-sdk.sh`, `android-test.sh` |
 | `examples/` | Emulator apps (`counter`, `hello`, `notes`, `bench`, `abort`, `device-test`) |
 | `BUILD.md`, `README.md` | Build/APK/device-test cookbook and human introduction |
 
@@ -20,7 +20,7 @@ MoonBit bindings to JNI and the Android SDK (`opraying/jni`, `native` target). U
 
 - **Generated bindings & package READMEs**: Stubs live in the `generated/` submodule (`opraying/mbt-generated`, branch `jni`) and are linked as tracked `<Pkg>/*.generated.mbt` symlinks. Never edit `generated/` or `<Pkg>/README.md` by hand; after regenerating, commit inside `generated/` (local `.param-cache`/`.run-stamp` stay gitignored inside the submodule) and bump the submodule pointer.
 - **No direct `JNIEnv` calls from `.mbt`**: All JNI calls go through `JniRuntime` C trampolines; checked Java exceptions raise `JniError`.
-- **minSdk 26 & link flags**: Never use Java APIs above minSdk 26 in `JniRuntime/java` or emitted bytecode (`./scripts/check-min-sdk.sh` enforces it); guard higher-API bindings with `@JniRuntime.require_api`. Keep `-llog`/`-landroid` in `scripts/prebuild.py`, never in `moon.pkg`.
+- **minSdk 26 & link flags**: Never use Java APIs above minSdk 26 in `JniRuntime/java` or emitted bytecode (`./scripts/check-min-sdk.sh` enforces it); guard higher-API bindings with `@JniRuntime.require_api`. Keep `-llog`/`-landroid` in `scripts/prebuild.mjs`, never in `moon.pkg`.
 - **UI thread & async**: The Activity entry returns the UI thread; blocking calls suspend on `CallBox` inside `@async` (`start_async`), and UI mutations marshal back via `run_on_main`.
 - **Device acceptance & androidx**: Never treat host-only debug tests as runtime acceptance (device tests run under CheckJNI in `--release`). Never crawl Maven POMs from a REPL; use local `JNI_ANDROIDX_DIRS` (`fetch-androidx.sh`).
 - **Single-process checking & loop bans**: Always run `./scripts/jni-build.sh check` (one `moon check` process). Never loop `for p in ...; moon check "$p"` or `generate "$p"`, never `rm -rf _build` to switch ABIs (`--target-dir` isolates ABIs), and never run `ci.sh` per file save.

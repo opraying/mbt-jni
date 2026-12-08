@@ -16,7 +16,7 @@ mkdir -p "${WORK}/pkg" "${WORK}/stubs" "${WORK}/host/stubs" "${WORK}/java_src/mb
 
 mkdir -p "${WORK}/jni/scripts"
 cp "${ROOT}/moon.mod" "${ROOT}/.moonignore" "${WORK}/jni/"
-cp "${ROOT}/scripts/prebuild.mjs" "${ROOT}/scripts/prebuild.py" "${WORK}/jni/scripts/"
+cp "${ROOT}/scripts/prebuild.mjs" "${WORK}/jni/scripts/"
 cp -R "${ROOT}/JniRuntime" "${ROOT}/JniHarness" "${WORK}/jni/"
 
 cat > "${WORK}/moon.work" <<'EOF'

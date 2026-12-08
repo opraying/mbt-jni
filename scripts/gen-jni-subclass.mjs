@@ -30,7 +30,9 @@
  *   -h, --help             Show this help message
  */
 
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 function usage() {
@@ -855,6 +857,46 @@ function collectMbtFiles(inputs) {
   return out;
 }
 
+let moonfmtBin;
+function findMoonfmt() {
+  if (moonfmtBin !== undefined) return moonfmtBin;
+  moonfmtBin = null;
+  const dirs = (process.env.PATH || "").split(path.delimiter).filter(Boolean);
+  dirs.push(path.join(os.homedir(), ".moon", "bin"));
+  for (const d of dirs) {
+    const p = path.join(d, "moonfmt");
+    if (fs.existsSync(p)) {
+      moonfmtBin = p;
+      break;
+    }
+  }
+  if (!moonfmtBin) {
+    console.warn("gen-jni-subclass: moonfmt not found; writing unformatted MoonBit");
+  }
+  return moonfmtBin;
+}
+
+// moon is layout-sensitive: the formatter's output is the canonical form, so
+// emitted MoonBit is normalised with moonfmt (when available) before it is
+// compared with or written to disk.
+function formatMoonBit(content) {
+  const bin = findMoonfmt();
+  if (!bin) return content;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gen-jni-subclass-"));
+  try {
+    const src = path.join(dir, "in.mbt");
+    const dst = path.join(dir, "out.mbt");
+    fs.writeFileSync(src, content, "utf8");
+    const r = spawnSync(bin, [src, "-o", dst], { encoding: "utf8" });
+    if (r.status !== 0) {
+      throw new Error(`moonfmt failed: ${r.stderr || r.error || r.status}`);
+    }
+    return fs.readFileSync(dst, "utf8");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 function writeOrCheck(filePath, content, opts) {
   const existing = fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : null;
   if (existing === content) return false;
@@ -1163,7 +1205,7 @@ function main() {
     const stem = path.basename(file, ".mbt");
     const mbtOutDir = opts.outDir || dir;
     const mbtOutPath = path.join(mbtOutDir, `${stem}.jni_subclass.mbt`);
-    const mbtText = emitMoonBitForStructs(classPrefix, structs);
+    const mbtText = formatMoonBit(emitMoonBitForStructs(classPrefix, structs));
     writeOrCheck(mbtOutPath, mbtText, opts);
     generatedCount += structs.length;
   }

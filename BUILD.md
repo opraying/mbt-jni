@@ -11,7 +11,7 @@ Translator internals: [JniTools/TRANSLATOR.md](JniTools/TRANSLATOR.md).
 | **Compile / APK / Test** | `./scripts/jni-build.sh check\|test\|apk\|device-test` | Build **one** target's import closure, link Android `.so`, dex host classes, pack APK | Host (`check`/`test`) or Android NDK + emulator (`apk`/`device-test`) |
 
 `moon test -p opraying/jni/JniRuntime --target native` compiles only `JniRuntime` and its test closure.
-Link flags (`-lz` for `JniTools` on host; `-llog -landroid` for `JniRuntime` when `JNI_TARGET=android`) come from `scripts/prebuild.py` (`--moonbit-unstable-prebuild`), never from `moon.pkg`.
+Link flags (`-lz` for `JniTools` on host; `-llog -landroid` for `JniRuntime` when `JNI_TARGET=android`) come from `scripts/prebuild.mjs` (`--moonbit-unstable-prebuild`), never from `moon.pkg`.
 
 ## Unified CLI & forced recipes (`scripts/jni-build.sh`)
 

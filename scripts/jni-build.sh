@@ -153,6 +153,10 @@ case "${CMD}" in
       gen_args+=("${EXTRA_ARGS[@]}")
     fi
     moon run JniGen --target native --release -- "${gen_args[@]}"
+    # moon is layout-sensitive: the formatter's output is the canonical form.
+    # Normalise everything the generator wrote (moon.pkg files and
+    # generated/**/*.generated.mbt) with moonfmt.
+    ./scripts/check-fmt.sh write >/dev/null
     ;;
   check)
     PKGS=()

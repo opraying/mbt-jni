@@ -36,3 +36,8 @@ rm -f generated/.run-stamp
 # shellcheck disable=SC2086
 env -u MOON_CC -u MOON_AR -u JNI_TARGET \
   moon run --target native JniGen -- generate --jar-list "$LIST" $PKGS -j "$JOBS"
+
+# moon is layout-sensitive: the formatter's output is the canonical form.
+# Normalise everything the generator wrote (moon.pkg files and
+# generated/**/*.generated.mbt) with moonfmt.
+./scripts/check-fmt.sh write >/dev/null
