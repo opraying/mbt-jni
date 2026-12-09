@@ -516,6 +516,12 @@ void jni_gil_source_dec(void) {
   atomic_fetch_sub_explicit(&g_gil_sources, 1, memory_order_acq_rel);
 }
 
+/* Live GIL sources (AnyThread callbacks). 0 = lock-free single-thread path. */
+MOONBIT_FFI_EXPORT
+int64_t jni_gil_source_count(void) {
+  return (int64_t)atomic_load_explicit(&g_gil_sources, memory_order_acquire);
+}
+
 void jni_gil_enter(void) {
   jni_tls.moonbit_depth += 1;
   if (jni_tls.gil_held) {
@@ -3515,8 +3521,18 @@ int32_t jni_call_count(void) { return -1; }
 void jni_call_reset(void) {}
 
 void jni_gil_enter(void) { jni_host_only("jni_gil_enter"); }
-void jni_gil_source_inc(void) {}
-void jni_gil_source_dec(void) {}
+/* Host: the GIL is a plain mutex held by the main thread, so sources only
+ * need counting (gil_source_count() parity with Android). */
+static int64_t g_host_gil_sources = 0;
+void jni_gil_source_inc(void) {
+  __atomic_fetch_add(&g_host_gil_sources, 1, __ATOMIC_ACQ_REL);
+}
+void jni_gil_source_dec(void) {
+  __atomic_fetch_sub(&g_host_gil_sources, 1, __ATOMIC_ACQ_REL);
+}
+int64_t jni_gil_source_count(void) {
+  return __atomic_load_n(&g_host_gil_sources, __ATOMIC_ACQUIRE);
+}
 int32_t jni_gil_release(void) {
   int32_t saved = g_host_gil_depth;
   if (saved <= 0) {

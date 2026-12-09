@@ -1566,7 +1566,6 @@ typedef struct jni_waker_state {
   _Atomic int32_t active;
   _Atomic int32_t pending;
   _Atomic int32_t efd;
-  int32_t gil_held;
   jni_waker_fn invoke;
   void *box;
 #ifdef __ANDROID__
@@ -1646,10 +1645,6 @@ static void waker_close_state(jni_waker_state_t *st) {
     st->box = NULL;
     moonbit_decref(box);
   }
-  if (st->gil_held) {
-    st->gil_held = 0;
-    jni_gil_source_dec();
-  }
 #ifdef __ANDROID__
   {
     /* Keep efd open until refs == 0 so concurrent wake_raw() cannot write into
@@ -1705,6 +1700,7 @@ static int waker_looper_cb(int fd, int events, void *data) {
   }
   atomic_store_explicit(&st->pending, 0, memory_order_release);
   if (atomic_load_explicit(&st->active, memory_order_acquire) != 0) {
+    jni_main_only_check("MainLoopWaker");
     JNI_GIL_HOLD_SCOPE;
     if (atomic_load_explicit(&st->active, memory_order_acquire) != 0 &&
         st->invoke != NULL && st->box != NULL) {
@@ -1731,6 +1727,13 @@ static int waker_looper_cb(int fd, int events, void *data) {
 }
 #endif
 
+/* MainLoopWaker is zero-GIL (mbt-objc2 0.9.1 / mbt-win32 / mbt-linux
+ * alignment): wake / wake_raw / wake_raw_ptr only CAS `pending` and write 8
+ * bytes to an eventfd registered on the main ALooper (no JNI, no MoonBit
+ * heap/RC), and waker_looper_cb always runs on the main looper thread
+ * (MainOnly-checked). The boxed handler is only incref'd/decref'd on MoonBit
+ * threads (new / close / finalize / looper callback). So a waker registers NO
+ * GIL source. */
 MOONBIT_FFI_EXPORT
 void *jni_waker_new(jni_waker_fn invoke, void *box) {
   jni_waker_obj_t *obj = (jni_waker_obj_t *)moonbit_make_external_object(
@@ -1744,7 +1747,6 @@ void *jni_waker_new(jni_waker_fn invoke, void *box) {
   atomic_init(&st->active, 0);
   atomic_init(&st->pending, 0);
   atomic_init(&st->efd, -1);
-  st->gil_held = 0;
   st->invoke = invoke;
   st->box = NULL;
 #ifdef __ANDROID__
@@ -1758,8 +1760,6 @@ void *jni_waker_new(jni_waker_fn invoke, void *box) {
     if (looper != NULL && efd >= 0 && box != NULL) {
       moonbit_incref(box);
       st->box = box;
-      jni_gil_source_inc();
-      st->gil_held = 1;
       atomic_store_explicit(&st->efd, efd, memory_order_release);
       atomic_store_explicit(&st->active, 1, memory_order_release);
       waker_state_retain(st);
@@ -1774,8 +1774,6 @@ void *jni_waker_new(jni_waker_fn invoke, void *box) {
         atomic_store_explicit(&st->efd, -1, memory_order_release);
         close(efd);
         ALooper_release(looper);
-        st->gil_held = 0;
-        jni_gil_source_dec();
         st->box = NULL;
         moonbit_decref(box);
       }
@@ -1874,6 +1872,20 @@ void jni_waker_wake_raw(uint64_t raw) {
   if (raw != 0) {
     waker_wake_state((jni_waker_state_t *)(uintptr_t)raw);
   }
+}
+
+/* `void (*)(void *)` trampoline matching hermes `mbt_hermes_set_wakeup_raw`
+ * (user data = a jni_waker_retain_raw handle). Safe from any thread. */
+MOONBIT_FFI_EXPORT
+void jni_waker_wake_raw_ptr(void *raw_addr) {
+  if (raw_addr != NULL) {
+    waker_wake_state((jni_waker_state_t *)raw_addr);
+  }
+}
+
+MOONBIT_FFI_EXPORT
+uint64_t jni_waker_wake_raw_fn_addr(void) {
+  return (uint64_t)(uintptr_t)&jni_waker_wake_raw_ptr;
 }
 
 MOONBIT_FFI_EXPORT
@@ -2051,4 +2063,88 @@ int32_t jni_test_host_callbox_wait_gil(void *box_obj) {
   pthread_join(thr, NULL);
   return woke == 1 ? 1 : 0;
 #endif
+}
+/* --- MainOnly affinity ----------------------------------------------------
+ * MainOnly callbacks (MainLoopWaker, and Choreographer / ALooper fd / sensor
+ * callbacks registered from the main looper thread) hold no GIL source: they
+ * always fire on the main looper thread, where MoonBit runs unlocked while no
+ * source is live. If one ever fires elsewhere with no live source, count it
+ * (and abort with JNI_AFFINITY_ABORT=1). With a live source the regular GIL
+ * protocol already serializes it, so it is not a violation. */
+static _Atomic int64_t g_jni_affinity_violations = 0;
+static _Atomic int32_t g_jni_affinity_abort = -1;
+
+#ifdef __ANDROID__
+int32_t jni_on_main_looper_thread(void) {
+  ALooper *main_l = __atomic_load_n(&g_main_looper, __ATOMIC_ACQUIRE);
+  return (main_l != NULL && ALooper_forThread() == main_l) ? 1 : 0;
+}
+#else
+int32_t jni_on_main_looper_thread(void) { return 0; }
+#endif
+
+void jni_main_only_check(const char *what) {
+#ifdef __ANDROID__
+  int32_t st;
+  if (jni_on_main_looper_thread() || jni_gil_source_count() > 0) {
+    return;
+  }
+  atomic_fetch_add_explicit(&g_jni_affinity_violations, 1,
+                            memory_order_relaxed);
+  st = atomic_load_explicit(&g_jni_affinity_abort, memory_order_relaxed);
+  if (st < 0) {
+    const char *env = getenv("JNI_AFFINITY_ABORT");
+    st = (env != NULL && env[0] == '1' && env[1] == '\0') ? 1 : 0;
+    atomic_store_explicit(&g_jni_affinity_abort, st, memory_order_relaxed);
+  }
+  if (st) {
+    fprintf(stderr,
+            "jni: fatal: MainOnly callback (%s) ran off the main looper thread "
+            "with no GIL source (JNI_AFFINITY_ABORT=1)\n",
+            what);
+    fflush(stderr);
+    abort();
+  }
+#else
+  (void)what;
+  (void)g_jni_affinity_abort;
+#endif
+}
+
+MOONBIT_FFI_EXPORT
+int64_t jni_affinity_violations(void) {
+  return atomic_load_explicit(&g_jni_affinity_violations, memory_order_acquire);
+}
+/* Test helper: invoke a raw `void (*)(void *)` wakeup hook `times` times
+ * from a fresh pthread that never enters MoonBit, JNI, or the GIL. */
+typedef struct {
+  void (*fn)(void *);
+  void *ud;
+  int32_t times;
+} jni_test_raw_hook_t;
+
+static void *jni_test_raw_hook_thread(void *arg) {
+  jni_test_raw_hook_t *h = (jni_test_raw_hook_t *)arg;
+  for (int32_t i = 0; i < h->times; i++) {
+    h->fn(h->ud);
+  }
+  return NULL;
+}
+
+MOONBIT_FFI_EXPORT
+int32_t jni_test_call_raw_hook_on_thread(uint64_t fn_addr, uint64_t user_data,
+                                         int32_t times) {
+  jni_test_raw_hook_t h;
+  pthread_t t;
+  if (fn_addr == 0) {
+    return -1;
+  }
+  h.fn = (void (*)(void *))(uintptr_t)fn_addr;
+  h.ud = (void *)(uintptr_t)user_data;
+  h.times = times;
+  if (pthread_create(&t, NULL, jni_test_raw_hook_thread, &h) != 0) {
+    return -1;
+  }
+  pthread_join(t, NULL);
+  return 0;
 }

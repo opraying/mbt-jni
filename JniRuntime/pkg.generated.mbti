@@ -91,6 +91,8 @@ pub fn abort_null() -> Unit
 
 pub fn adopt_object(NullableObject) -> JObject?
 
+pub fn affinity_violation_count() -> Int64
+
 pub async fn[X] all_async(ArrayView[async () -> X], max_concurrent? : Int32) -> Array[X]
 
 pub fn alloc_activity_result_waiter((Int32, JObject?) -> Unit) -> Int32
@@ -345,6 +347,8 @@ pub fn get_static_method(JObject, Bytes, Bytes) -> JMethod
 pub fn get_superclass(JObject) -> JObject?
 
 pub fn gil_ping() -> Unit
+
+pub fn gil_source_count() -> Int64
 
 pub fn gil_touch(Int32) -> Int32
 
@@ -1198,6 +1202,7 @@ pub fn MainLoopWaker::retain_raw(Self) -> UInt64
 pub fn MainLoopWaker::to_subscription(Self) -> Subscription
 pub fn MainLoopWaker::wake(Self) -> Unit
 pub fn MainLoopWaker::wake_raw(UInt64) -> Unit
+pub fn MainLoopWaker::wake_raw_fn_addr() -> UInt64
 
 pub struct MainThreadMarker {
   // private fields

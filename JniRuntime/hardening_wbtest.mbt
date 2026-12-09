@@ -246,3 +246,41 @@ test "NativeWindow and AAudio host handle stubs report closed safely" {
   assert_eq(jni_aaudio_input_is_closed(in_h), 1)
   jni_aaudio_input_close(in_h)
 }
+
+///|
+extern "C" fn jni_test_call_raw_hook_on_thread(
+  fn_addr : UInt64,
+  user_data : UInt64,
+  times : Int32,
+) -> Int32 = "jni_test_call_raw_hook_on_thread"
+
+///|
+test "MainLoopWaker is zero-GIL and its raw C trampoline works from a foreign thread" {
+  ignore(drain_wakers())
+  let base_sources = gil_source_count()
+  let base_violations = affinity_violation_count()
+  let count : Ref[Int32] = { val: 0, }
+  let waker = MainLoopWaker::new(fn() { count.val = count.val + 1 })
+  // Creating / waking a waker registers no GIL source.
+  assert_eq(gil_source_count(), base_sources)
+  waker.wake()
+  assert_eq(gil_source_count(), base_sources)
+  ignore(drain_wakers())
+  assert_eq(count.val, 1)
+
+  let fn_addr = MainLoopWaker::wake_raw_fn_addr()
+  assert_true(fn_addr != 0UL)
+  let raw = waker.retain_raw()
+  assert_true(raw != 0UL)
+  assert_eq(jni_test_call_raw_hook_on_thread(fn_addr, raw, 100), 0)
+  assert_eq(gil_source_count(), base_sources)
+  ignore(drain_wakers())
+  assert_eq(count.val, 2) // 100 foreign wakes coalesced into one
+  waker.close()
+  assert_eq(jni_test_call_raw_hook_on_thread(fn_addr, raw, 10), 0)
+  ignore(drain_wakers())
+  assert_eq(count.val, 2) // closed: no-op until release_raw
+  MainLoopWaker::release_raw(raw)
+  assert_eq(gil_source_count(), base_sources)
+  assert_eq(affinity_violation_count(), base_violations)
+}

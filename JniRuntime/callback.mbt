@@ -183,6 +183,8 @@ pub fn Subscription::is_active(self : Subscription) -> Bool {
 /// Lock-free main-loop waker safe to signal from any foreign/worker thread.
 /// On Android, uses an `eventfd` attached to the main `ALooper`; `wake()`
 /// never acquires the `JniRuntime` GIL, calls JNI, or allocates on MoonBit heap.
+/// Zero-GIL: a waker registers no GIL source (`gil_source_count()` is
+/// unchanged); `on_wake` runs on the main looper thread.
 pub type MainLoopWaker
 
 ///|
@@ -220,6 +222,27 @@ pub extern "C" fn MainLoopWaker::wake_raw(raw : UInt64) -> Unit = "jni_waker_wak
 ///|
 /// Release a raw waker handle obtained from `MainLoopWaker::retain_raw`.
 pub extern "C" fn MainLoopWaker::release_raw(raw : UInt64) -> Unit = "jni_waker_release_raw"
+
+///|
+/// Address of the pure-C `void jni_waker_wake_raw_ptr(void *raw)` trampoline,
+/// matching the `void (*)(void *)` ABI of raw C wakeup hooks such as hermes
+/// `Runtime::set_wakeup_raw`. Use a `retain_raw` handle as the user data and
+/// release it with `MainLoopWaker::release_raw` after uninstalling the hook.
+pub extern "C" fn MainLoopWaker::wake_raw_fn_addr() -> UInt64 = "jni_waker_wake_raw_fn_addr"
+
+///|
+/// Live `JniRuntime` GIL sources (AnyThread callbacks: Java proxies / adapters,
+/// spawned threads, off-main looper callbacks). `0` means MoonBit runs on the
+/// lock-free single-thread path. MainOnly callbacks (`MainLoopWaker`, and
+/// vsync / looper-fd / sensor callbacks registered on the main looper thread)
+/// do not count.
+pub extern "C" fn gil_source_count() -> Int64 = "jni_gil_source_count"
+
+///|
+/// MainOnly callbacks that ran off the main looper thread while no GIL source
+/// was live (always `0` on the host). Set `JNI_AFFINITY_ABORT=1` to abort on
+/// the first violation instead.
+pub extern "C" fn affinity_violation_count() -> Int64 = "jni_affinity_violations"
 
 ///|
 #borrow(waker)

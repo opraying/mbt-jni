@@ -453,17 +453,23 @@ static void init_choreo_api(void) {
 typedef struct {
   jni_vsync_fn invoke;
   void *box;
+  int32_t gil_held; /* 0: MainOnly (posted from the main looper thread) */
 } jni_vsync_ctx_t;
 
 static void dispatch_vsync_ctx(jni_vsync_ctx_t *ctx, int64_t frame_time_ns) {
   jni_vsync_fn invoke;
   void *box;
+  int32_t gil_held;
   if (ctx == NULL) {
     return;
   }
   invoke = ctx->invoke;
   box = ctx->box;
+  gil_held = ctx->gil_held;
   free(ctx);
+  if (!gil_held) {
+    jni_main_only_check("Choreographer vsync");
+  }
   {
     JNI_GIL_HOLD_SCOPE;
     if (invoke != NULL && box != NULL) {
@@ -473,7 +479,9 @@ static void dispatch_vsync_ctx(jni_vsync_ctx_t *ctx, int64_t frame_time_ns) {
       moonbit_decref(box);
     }
   }
-  jni_gil_source_dec();
+  if (gil_held) {
+    jni_gil_source_dec();
+  }
 }
 
 static void vsync_cb64(int64_t frame_time_ns, void *data) {
@@ -521,7 +529,14 @@ int32_t jni_ndk_post_vsync(jni_vsync_fn invoke, void *box) {
   moonbit_incref(box);
   ctx->invoke = invoke;
   ctx->box = box;
-  jni_gil_source_inc();
+  /* AChoreographer_getInstance() is per-thread: the frame callback fires on
+   * the posting thread's looper. Posted from the main looper thread it is
+   * MainOnly and needs no GIL source; from any other looper thread keep the
+   * source (AnyThread). */
+  ctx->gil_held = jni_on_main_looper_thread() ? 0 : 1;
+  if (ctx->gil_held) {
+    jni_gil_source_inc();
+  }
   if (g_choreo_post64 != NULL) {
     g_choreo_post64(ch, vsync_cb64, ctx);
   } else {
@@ -1436,6 +1451,9 @@ static int sensor_looper_cb(int fd, int events, void *data) {
     sensor_state_release(st);
     return 0;
   }
+  if (!st->gil_held) {
+    jni_main_only_check("ASensorEventQueue");
+  }
   {
     JNI_GIL_HOLD_SCOPE;
     if (atomic_load_explicit(&st->active, memory_order_acquire) != 0 &&
@@ -1482,8 +1500,12 @@ static void *sensor_open_common(int32_t sensor_type, int32_t sampling_period_us,
     st->invoke = invoke;
     st->box = box;
     moonbit_incref(box);
-    jni_gil_source_inc();
-    st->gil_held = 1;
+    /* The event queue's ALooper callback fires on this thread's looper:
+     * MainOnly (no GIL source) when opened on the main looper thread. */
+    if (!jni_on_main_looper_thread()) {
+      jni_gil_source_inc();
+      st->gil_held = 1;
+    }
   }
   {
     JNI_GIL_RELEASE_SCOPE;
@@ -1798,6 +1820,9 @@ static int looper_watch_cb(int fd, int events, void *data) {
     looper_watch_release(st);
     return 0;
   }
+  if (!st->gil_held) {
+    jni_main_only_check("ALooper fd watch");
+  }
   {
     JNI_GIL_HOLD_SCOPE;
     if (atomic_load_explicit(&st->active, memory_order_acquire) != 0 &&
@@ -1849,8 +1874,12 @@ void *jni_ndk_looper_watch_fd(int32_t fd, int32_t events,
   st->invoke = invoke;
   moonbit_incref(box);
   st->box = box;
-  jni_gil_source_inc();
-  st->gil_held = 1;
+  /* ALooper fd callbacks fire on the registering thread's looper: MainOnly
+   * (no GIL source) when registered on the main looper thread. */
+  if (!jni_on_main_looper_thread()) {
+    jni_gil_source_inc();
+    st->gil_held = 1;
+  }
   ALooper_acquire(looper);
   st->looper = looper;
   if (ALooper_addFd(looper, (int)fd, ALOOPER_POLL_CALLBACK, (int)events,
@@ -1858,8 +1887,10 @@ void *jni_ndk_looper_watch_fd(int32_t fd, int32_t events,
     atomic_store_explicit(&st->looper_ref_owned, 0, memory_order_release);
     st->looper = NULL;
     ALooper_release(looper);
-    st->gil_held = 0;
-    jni_gil_source_dec();
+    if (st->gil_held) {
+      st->gil_held = 0;
+      jni_gil_source_dec();
+    }
     st->box = NULL;
     moonbit_decref(box);
     atomic_store_explicit(&st->active, 0, memory_order_release);

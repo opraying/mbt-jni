@@ -38,5 +38,16 @@ void jni_gil_restore_ptr(int32_t *token);
 int32_t jni_gil_hold(void);
 void jni_gil_unhold(int32_t acquired);
 void jni_gil_unhold_ptr(int32_t *acquired);
+int64_t jni_gil_source_count(void);
+
+/* MainOnly affinity (mbt-objc2 0.9.1 alignment), defined in callback.c.
+ * jni_on_main_looper_thread: 1 if the calling thread owns the captured main
+ * ALooper (always 0 on the host). jni_main_only_check: call from a MainOnly
+ * callback that holds no GIL source; counts a violation (abort with
+ * JNI_AFFINITY_ABORT=1) if it runs off the main looper thread while no GIL
+ * source is live. */
+int32_t jni_on_main_looper_thread(void);
+void jni_main_only_check(const char *what);
+int64_t jni_affinity_violations(void);
 
 #endif
