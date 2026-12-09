@@ -6,11 +6,11 @@
 #   ./scripts/api-snapshot.sh save [DIR]   # copy current .mbti files to DIR
 #   ./scripts/api-snapshot.sh diff [DIR]   # report removed (breaking) / added lines
 #
-# DIR defaults to ${API_BASELINE_DIR:-/Users/kee/Workspace/mbt-platforms/api-baselines/jni/0.1.0}.
+# DIR defaults to ${API_BASELINE_DIR}, or the sibling mbt-platforms baseline when that tree is checked out next to this repo.
 # Exit 1 when any line was removed or changed (a breaking change), 0 when only additions.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-DEFAULT_DIR="/Users/kee/Workspace/mbt-platforms/api-baselines/jni/0.1.0"
+DEFAULT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../mbt-platforms/api-baselines/jni/0.1.0" 2>/dev/null && pwd || echo .)" 
 cmd="${1:-}"; dir="${2:-${API_BASELINE_DIR:-$DEFAULT_DIR}}"
 pkgs() {
   for f in */pkg.generated.mbti; do
