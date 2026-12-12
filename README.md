@@ -49,7 +49,7 @@ Most top-level Android/Java/AndroidX directories are generated bindings linked f
 - [JniTools/](JniTools/), [JniGen/](JniGen/), and [JniHostGen/](JniHostGen/) — bytecode/SDK parser and MoonBit binding generator (`JniTools/TRANSLATOR.md`).
 - [JniUi/](JniUi/) and [JniHarness/](JniHarness/) — declarative view mount helpers and device-test harness.
 - Primary typed overlays (non-`*.generated.mbt` files): [AndroidView/](AndroidView/), [AndroidGraphics/](AndroidGraphics/), [JavaNet/](JavaNet/).
-- [scripts/](scripts/) — build/APK/CI entry points ([`jni-build.sh`](scripts/jni-build.sh), [`env.sh`](scripts/env.sh), [`prebuild.mjs`](scripts/prebuild.mjs)).
+- [scripts/](scripts/) — build/APK/CI entry points ([`jni-build.sh`](scripts/jni-build.sh), [`env.sh`](scripts/env.sh), [`prebuild.mbtx`](scripts/prebuild.mbtx)).
 
 ## License
 

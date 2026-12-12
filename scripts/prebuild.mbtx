@@ -1,0 +1,233 @@
+----
+import {
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/async/fs",
+}
+----
+
+///|
+/// jni prebuild (moon.mod: ##--moonbit-unstable-prebuild##), pure MoonBit.
+///
+/// Link flags must not live in moon.pkg (F7: that links a library as an
+/// executable). This script emits them for packages in this module only.
+///
+/// ##JNI_TARGET=android## adds ##-Wl,--gc-sections -llog -landroid## to
+/// ##<mod>/JniRuntime##, which moon then propagates to every executable and test
+/// that imports it. The host default emits only ##-lz## for ##<mod>/JniTools##,
+/// so ##moon test## does not look for liblog.
+///
+/// stdout carries exactly one JSON object; diagnostics belong on stderr.
+async fn main {
+  let mbt_target = js_trim(env_or_empty("MBT_TARGET")).to_lower()
+  let target = if mbt_target != "" {
+    if !mbt_target.has_prefix("android") {
+      emit({ "JNI_TARGET": "inactive" }, [])
+      return
+    }
+    "android"
+  } else {
+    let raw = env_or_empty("JNI_TARGET")
+    let t = js_trim(if raw == "" { "host" } else { raw }).to_lower()
+    if t == "" {
+      "host"
+    } else {
+      t
+    }
+  }
+  let backend = env_or_empty("MOON_BACKEND")
+  let backend = if backend == "" { "native" } else { backend }
+  if backend != "native" && backend != "llvm" {
+    emit({ "JNI_TARGET": Json::string(target) }, [])
+    return
+  }
+  let root = module_root()
+  let mod_name = match read_text_opt(join(root, "moon.mod")) {
+    Some(text) => find_module_name(text).unwrap_or("opraying/jni")
+    None => "opraying/jni"
+  }
+  let configs : Array[Json] = []
+  if mbt_target == "" && path_exists(join(root, "JniTools")) {
+    configs.push({ "package": "\{mod_name}/JniTools", "link_flags": "-lz" })
+  }
+  if target == "android" {
+    configs.push({
+      "package": "\{mod_name}/JniRuntime",
+      "link_flags": "-Wl,--gc-sections -llog -landroid",
+    })
+  }
+  emit({ "JNI_TARGET": Json::string(target) }, configs)
+}
+
+///|
+fn emit(vars : Map[String, Json], link_configs : Array[Json]) -> Unit {
+  let out : Json = {
+    "vars": Json::object(vars),
+    "link_configs": Json::array(link_configs),
+  }
+  println(out.stringify())
+}
+
+///|
+/// JavaScript `\s` / `String.prototype.trim` whitespace (ASCII plus the
+/// Unicode space separators, BOM and line/paragraph separators).
+fn is_js_space(c : Char) -> Bool {
+  match c {
+    ' ' | '\t' | '\n' | '\r' | '\u{0B}' | '\u{0C}' => true
+    '\u{A0}' | '\u{1680}' | '\u{2028}' | '\u{2029}' | '\u{202F}' => true
+    '\u{205F}' | '\u{3000}' | '\u{FEFF}' => true
+    _ => c >= '\u{2000}' && c <= '\u{200A}'
+  }
+}
+
+///|
+fn js_trim(s : String) -> String {
+  let chars = s.to_array()
+  let mut start = 0
+  let mut end = chars.length()
+  while start < end && is_js_space(chars[start]) {
+    start += 1
+  }
+  while end > start && is_js_space(chars[end - 1]) {
+    end -= 1
+  }
+  String::from_array(chars[start:end])
+}
+
+///|
+/// `process.env.NAME || ""`: unset and empty are the same.
+fn env_or_empty(name : String) -> String {
+  @env.get_env_var(name).unwrap_or("")
+}
+
+///|
+/// Matches `name\s*=\s*"([^"]+)"` starting exactly at `i`.
+fn match_name_at(chars : Array[Char], i : Int32) -> String? {
+  let n = chars.length()
+  let kw = ['n', 'a', 'm', 'e']
+  if i + 4 > n {
+    return None
+  }
+  for k in 0..<4 {
+    if chars[i + k] != kw[k] {
+      return None
+    }
+  }
+  let mut j = i + 4
+  while j < n && is_js_space(chars[j]) {
+    j += 1
+  }
+  if j >= n || chars[j] != '=' {
+    return None
+  }
+  j += 1
+  while j < n && is_js_space(chars[j]) {
+    j += 1
+  }
+  if j >= n || chars[j] != '"' {
+    return None
+  }
+  let start = j + 1
+  let mut end = start
+  while end < n && chars[end] != '"' {
+    end += 1
+  }
+  if end >= n || end == start {
+    return None
+  }
+  Some(String::from_array(chars[start:end]))
+}
+
+///|
+/// First match of `/^\s*name\s*=\s*"([^"]+)"/m` (line-anchored).
+fn find_module_name(text : String) -> String? {
+  let chars = text.to_array()
+  for i in 0..<chars.length() {
+    if i == 0 ||
+      chars[i - 1] == '\n' ||
+      chars[i - 1] == '\r' ||
+      chars[i - 1] == '\u{2028}' ||
+      chars[i - 1] == '\u{2029}' {
+      let mut j = i
+      while j < chars.length() && is_js_space(chars[j]) {
+        j += 1
+      }
+      if match_name_at(chars, j) is Some(name) {
+        return Some(name)
+      }
+    }
+  }
+  None
+}
+
+///|
+async fn path_exists(p : String) -> Bool {
+  @fs.exists(p) catch {
+    _ => false
+  }
+}
+
+///|
+async fn read_text_opt(p : String) -> String? {
+  Some(@fs.read_text(p)) catch {
+    _ => None
+  }
+}
+
+///|
+/// Module root: `dirname(MOON_MOD)` (moon passes the absolute path of the
+/// moon.mod being prebuilt, also for registry deps), else the cwd, which moon
+/// sets to the module root.
+async fn module_root() -> String {
+  let moon_mod = env_or_empty("MOON_MOD")
+  if moon_mod != "" {
+    let dir = dirname(moon_mod)
+    if path_exists(join(dir, "moon.mod")) {
+      return dir
+    }
+  }
+  @env.current_dir().unwrap_or(".")
+}
+
+///|
+fn is_sep(c : Char) -> Bool {
+  c == '/' || (is_windows_host() && c == '\\')
+}
+
+///|
+fn is_windows_host() -> Bool {
+  match @env.get_env_var("MOON_HOST_OS") {
+    Some(os) => os == "windows"
+    None => @env.get_env_var("OS") == Some("Windows_NT")
+  }
+}
+
+///|
+fn dirname(p : String) -> String {
+  let chars = p.to_array()
+  let mut end = chars.length()
+  while end > 1 && is_sep(chars[end - 1]) {
+    end -= 1
+  }
+  while end > 0 && !is_sep(chars[end - 1]) {
+    end -= 1
+  }
+  if end == 0 {
+    return "."
+  }
+  while end > 1 && is_sep(chars[end - 1]) {
+    end -= 1
+  }
+  String::from_array(chars[0:end])
+}
+
+///|
+fn join(a : String, b : String) -> String {
+  if a == "" {
+    b
+  } else if a.has_suffix("/") || (is_windows_host() && a.has_suffix("\\")) {
+    a + b
+  } else {
+    a + "/" + b
+  }
+}
