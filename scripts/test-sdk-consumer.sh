@@ -58,7 +58,7 @@ for required in \
   "${SDK_DIR}/moon.mod" \
   "${SDK_DIR}/.moonignore" \
   "${SDK_DIR}/LICENSE" \
-  "${SDK_DIR}/scripts/prebuild.mjs" \
+  "${SDK_DIR}/scripts/prebuild.mbtx" \
   "${SDK_DIR}/JniRuntime/moon.pkg" \
   "${SDK_DIR}/JniUi/moon.pkg" \
   "${SDK_DIR}/AndroidApp/moon.pkg" \
@@ -133,15 +133,13 @@ fn main {
 }
 EOF
 
-echo "==> 4. Verifying prebuild.mjs from unpacked SDK (even when cwd=consumer)"
+echo "==> 4. Verifying prebuild.mbtx from unpacked SDK (as moon runs it: cwd=SDK root, MOON_MOD=SDK moon.mod)"
 (
-  cd "${CONSUMER_DIR}"
-  if command -v node >/dev/null 2>&1; then
-    prebuild_mjs_out="$(env -u MOON_MOD node "${SDK_DIR}/scripts/prebuild.mjs")"
-    echo "prebuild.mjs output: ${prebuild_mjs_out}"
-    prebuild_mjs_android="$(MOON_MOD="${CONSUMER_DIR}/moon.mod" JNI_TARGET=android node "${SDK_DIR}/scripts/prebuild.mjs")"
-    printf '%s' "${prebuild_mjs_android}" | grep -q '"opraying/jni/JniRuntime"'
-  fi
+  cd "${SDK_DIR}"
+  prebuild_out="$(MOON_MOD="${SDK_DIR}/moon.mod" moon run --target wasm scripts/prebuild.mbtx 2>/dev/null)"
+  echo "prebuild.mbtx output: ${prebuild_out}"
+  prebuild_android="$(MOON_MOD="${SDK_DIR}/moon.mod" JNI_TARGET=android moon run --target wasm scripts/prebuild.mbtx 2>/dev/null)"
+  printf '%s' "${prebuild_android}" | grep -q '"opraying/jni/JniRuntime"'
 )
 
 echo "==> 5. Running moon check --deny-warn --target native . (no android.jar)"

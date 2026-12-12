@@ -6,7 +6,7 @@
 
 name = "opraying/jni"
 
-version = "0.1.13"
+version = "0.1.14"
 
 readme = "README.md"
 
@@ -22,8 +22,9 @@ supported_targets = "native"
 
 description = "JNI runtime + JVM descriptors + binding emitter for MoonBit"
 
-// -llog / -landroid for JNI_TARGET. See scripts/prebuild.mjs. Not moon.pkg (F7).
+// -llog / -landroid for JNI_TARGET. See scripts/prebuild.mbtx (pure MoonBit,
+// run by moon itself; no node). Not moon.pkg (F7).
 
 options(
-  "--moonbit-unstable-prebuild": "scripts/prebuild.mjs",
+  "--moonbit-unstable-prebuild": "scripts/prebuild.mbtx",
 )
