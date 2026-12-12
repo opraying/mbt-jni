@@ -60,14 +60,13 @@ test "jar.c parse_cd truncated or corrupt second entry frees first entry cleanly
 ///|
 test "jar.c empty directory sources_fp and list_hand_mbt avoid qsort NULL UB" {
   // Non-existent dir has 0 files (previously called qsort(NULL, 0, ...)).
-  let missing = "_build/nonexistent-jar-wbtest-dir-000"
+  let missing = "/tmp/mbt-jni-nonexistent-jar-wbtest-dir-000"
   let fp_missing = jni_sources_fp(missing)
   assert_eq(fp_missing.length(), 16)
   assert_eq(jni_list_hand_mbt(missing), "")
 
   // Existing empty directory.
-  let empty_dir = "_build/empty-jar-wbtest-dir"
-  ignore(jni_mkdir("_build"))
+  let empty_dir = "/tmp/mbt-jni-empty-jar-wbtest-dir"
   ignore(jni_mkdir(empty_dir))
   let fp_empty = jni_sources_fp(empty_dir)
   assert_eq(fp_empty.length(), 16)
