@@ -1,56 +1,60 @@
 # opraying/jni
 
-Android for MoonBit. Generated packages cover the Android SDK. A hand-written runtime supplies JNI references, a scoped lock, and errors. An application does not ship Kotlin or Java source. The UI is Android views created from MoonBit.
+MoonBit bindings to JNI and the Android SDK for `native` targets. Applications are written in MoonBit without Kotlin or Java source files; `JniRuntime` manages JNI global/local references, a scoped GIL, exception bridging, lifecycle hooks, and native Android media/sensor primitives, while SDK packages provide generated Java/Android/AndroidX bindings and typed overlays.
 
-## Scripts
+## Supported Targets & Environment
 
-`./scripts/jni-build.sh` is the entry point: `generate`, `check`, and `test`. `./scripts/ci.sh` is the full gate. `./scripts/new-app.sh` scaffolds an application. Commands and invariants are in `AGENTS.md`.
+- **Target**: `native` (Android `arm64-v8a`, `x86_64`, `armeabi-v7a`; host stubs also link for non-device checks).
+- **Target selection**: Set `MBT_TARGET` (`android*`) or `JNI_TARGET=android` so module prebuild attaches `-Wl,--gc-sections -llog -landroid` to `opraying/jni/JniRuntime`.
+- **Android API floor**: Baseline minSdk 26 (`@JniRuntime.api_available` / `@JniRuntime.require_api` guard newer APIs).
 
-## Design
+## Packages
 
-Bindings are generated from `android.jar`. The compile SDK and the minimum SDK are the floors in `JniTools/translation-config.toml` and `scripts/env.sh`. APIs newer than the minimum are guarded and fail with `JniError` on older devices. Local JNI references are released at the end of a frame so a long list does not overflow the local table.
+`opraying/jni` ships 249 consumer packages:
 
-## Example
+- **Core Runtime & UI**: `JniRuntime` (`JObject`, `JLocal`, `JWeak`, `JniError`, `Life`, `CallBox`, `AAudioInputStream`, `AAudioOutputStream`, `NativeMediaCodec`, `NativeWindow`, `SensorStream`, `WorkerPool`), `JniEncode` (`JType`, `MethodDesc`), `JniUi` (declarative `Node` tree and `Mount`), `JniHarness`
+- **Java Standard Library**: `JavaLang`, `JavaLangAnnotation`, `JavaLangInvoke`, `JavaLangRef`, `JavaLangReflect`, `JavaIo`, `JavaMath`, `JavaNet`, `JavaNio*`, `JavaUtil*`
+- **Android SDK**: `Android`, `AndroidApp`, `AndroidContent`, `AndroidContentPm`, `AndroidContentRes`, `AndroidDatabase*`, `AndroidGraphics*`, `AndroidHardware*`, `AndroidLocation*`, `AndroidMedia*`, `AndroidNet*`, `AndroidOs*`, `AndroidText*`, `AndroidUtil`, `AndroidView*`, `AndroidWebkit`, `AndroidWidget`, `AndroidWindow`
+- **AndroidX & Material**: `AndroidxActivity*`, `AndroidxAppcompat*`, `AndroidxCore*`, `AndroidxFragment*`, `AndroidxLifecycle*`, `AndroidxRecyclerviewWidget`, `AndroidxWear*`, `AndroidxWebkit*`, `AndroidxWork*`, `ComGoogleAndroidMaterial*`, `ComAndroidBillingclientApi`
 
-`examples/hello` builds a list row. A recycled view is reused. A new row is a `TextView`:
+## Usage
 
-```moonbit
-fn row_view(
-  index : Int32,
-  convert : @AndroidView.View?,
-  parent : @AndroidView.ViewGroup,
-) -> @AndroidView.View? {
-  let ctx = parent.context()
-  let view = match convert {
-    Some(old) =>
-      match @AndroidWidget.TextView::cast(old) {
-        Some(text) => text
-        None => @AndroidWidget.TextView::new(ctx)
-      }
-    None => @AndroidWidget.TextView::new(ctx)
+Add `opraying/jni` to `moon.mod`:
+
+```json
+{
+  "deps": {
+    "opraying/jni": "0.1.15"
   }
-  view.set_text(index.to_string())
-  Some(view.as_view())
 }
 ```
 
-`./scripts/new-app.sh` creates an application directory. `examples/counter` and `examples/notes` are complete activities. Device tests run with `jni-build.sh device-test`.
+Register an Android Activity entry point in MoonBit:
 
-## Layers
+```moonbit
+fn build(activity : @AndroidApp.Activity) -> Unit {
+  activity.set_title("written in moonbit")
+  let title = @AndroidWidget.TextView::new(activity)
+  title.set_text("hello, jni")
+  title.set_text_size(24.0)
 
-`JniRuntime` is the runtime: the environment, local frames, and errors. Generated packages are the SDK classes. Typed helpers accept MoonBit strings and raise `JniError` instead of returning a bare status code.
+  let layout = @AndroidWidget.LinearLayout::new(activity)
+  layout.set_orientation(1)
+  layout.add_view(title)
+  activity.set_content_view(layout)
+}
 
-## Hand-written sources
+fn init {
+  @JniRuntime.app(@AndroidApp.life(on_create=build))
+}
+```
 
-Most top-level Android/Java/AndroidX directories are generated bindings linked from the [`generated/`](generated/) submodule (`opraying/mbt-generated`, branch `jni`). Focus edits on the hand-written core and generator:
+## Runtime & Platform Notes
 
-- [JniEncode/](JniEncode/) — JVM type and method descriptor encoding.
-- [JniRuntime/](JniRuntime/) — JNI environment, local/global reference frames, exceptions, and native audio/OS helpers.
-- [JniTools/](JniTools/), [JniGen/](JniGen/), and [JniHostGen/](JniHostGen/) — bytecode/SDK parser and MoonBit binding generator (`JniTools/TRANSLATOR.md`).
-- [JniUi/](JniUi/) and [JniHarness/](JniHarness/) — declarative view mount helpers and device-test harness.
-- Primary typed overlays (non-`*.generated.mbt` files): [AndroidView/](AndroidView/), [AndroidGraphics/](AndroidGraphics/), [JavaNet/](JavaNet/).
-- [scripts/](scripts/) — build/APK/CI entry points ([`jni-build.sh`](scripts/jni-build.sh), [`env.sh`](scripts/env.sh), [`prebuild.mbtx`](scripts/prebuild.mbtx)).
+- **Ownership & Local Frames**: Generated classes implement `@JniRuntime.JavaObject` backed by JNI global references managed by MoonBit RC. When allocating many transient local references (`JLocal`), wrap loops in `@JniRuntime.with_local_frame(capacity, ...)` to avoid overflowing the JVM local reference table.
+- **Exceptions & API Guards**: Checked Java exceptions raise `@JniRuntime.JniError`. Guard APIs above minSdk 26 with `@JniRuntime.require_api(level)` or `@JniRuntime.api_available(level)` so unsupported calls fail cleanly with `JniError`.
+- **UI Thread & Real-Time Audio**: Do not block the Android UI thread; offload blocking JNI work with `@JniRuntime.run_blocking` / `@JniRuntime.run_async` and marshal UI mutations back via `@JniRuntime.dispatch_main` or `MainThreadMarker`. Never enter the MoonBit GIL from real-time audio threads (`@JniRuntime.is_realtime_thread()`).
 
-## License
+## Changelog & License
 
-Apache-2.0. Copyright the opraying contributors.
+See [CHANGELOG.md](CHANGELOG.md) for release notes and [LICENSE](LICENSE) for license details (Apache-2.0).
