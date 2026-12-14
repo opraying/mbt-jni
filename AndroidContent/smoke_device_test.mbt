@@ -78,6 +78,7 @@ test "SAF URI helpers write/truncate, query meta/dir, and read range" {
       @AndroidContent.write_uri_bytes(ctx, uri, b"0123456789abcdef")
       assert_eq(@AndroidContent.read_uri_range(ctx, uri, 0L, 4), b"0123")
       assert_eq(@AndroidContent.read_uri_range(ctx, uri, 6L, 4), b"6789")
+      assert_eq(@AndroidContent.read_uri_range(ctx, uri, 12L, 10), b"cdef")
       assert_eq(@AndroidContent.read_uri_range(ctx, uri, 16L, 4), b"")
 
       let (_, file_size) = @AndroidContent.query_uri_meta(ctx, uri)

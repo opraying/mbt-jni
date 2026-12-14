@@ -262,12 +262,6 @@ let m_cursor_get_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
 )
 
 ///|
-let m_file_channel_position : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
-  b"java/nio/channels/FileChannel", b"position", b"(J)Ljava/nio/channels/FileChannel;",
-  false,
-)
-
-///|
 fn make_str_array(
   cols : Array[String],
 ) -> @JniRuntime.JObjectArray[@JavaLang.JString]? {
@@ -523,45 +517,37 @@ fn[U : @AndroidNet.IsUri] try_read_uri_range_seekable(
       None => return None
     }
     defer (afd.close() catch { _ => () })
-    let start_offset = afd.start_offset()
     let afd_len = afd.length()
-    if start_offset < 0L {
-      return None
-    }
+    @JniRuntime.check_jni()
     if afd_len >= 0L && offset >= afd_len {
       return Some(b"")
-    }
-    if offset > 0x7fffffffffffffffL - start_offset {
-      return None
     }
     let fis = match afd.create_input_stream() {
       Some(s) => s
       None => return None
     }
     defer (fis.close() catch { _ => () })
-    let ch = match fis.channel() {
-      Some(c) => {
-        @JniRuntime.check_jni()
-        c
-      }
-      None => {
-        @JniRuntime.check_jni()
+    // AutoCloseInputStream is already positioned at start_offset by Android,
+    // so skip(offset) seeks directly via mOffset (API 31+) or lseek64 (API <= 30).
+    let stream = fis.as_input_stream()
+    let mut remaining_skip = offset
+    while remaining_skip > 0L {
+      let skipped = stream.skip(remaining_skip)
+      if skipped <= 0L {
         return None
       }
+      if skipped >= remaining_skip {
+        remaining_skip = 0L
+      } else {
+        remaining_skip -= skipped
+      }
     }
-    ignore(
-      m_file_channel_position.invoke_obj_i64(
-        ch.as_jobject(),
-        start_offset + offset,
-      ),
-    )
-    @JniRuntime.check_jni()
     let read_limit = if afd_len >= 0L {
       clamp_read_limit(max_len, afd_len - offset)
     } else {
       max_len
     }
-    Some(read_stream_bounded(fis.as_input_stream(), read_limit))
+    Some(read_stream_bounded(stream, read_limit))
   } catch {
     _ => None
   }
@@ -570,7 +556,7 @@ fn[U : @AndroidNet.IsUri] try_read_uri_range_seekable(
 ///|
 /// Reads up to `max_len` bytes starting at byte `offset` from a content or
 /// file `Uri`. When `offset > 0L`, tries an O(1) seekable fastpath via
-/// `AssetFileDescriptor.createInputStream()` + `FileChannel.position`, falling
+/// `AssetFileDescriptor.createInputStream()` + `InputStream.skip`, falling
 /// back cleanly to `ContentResolver.openInputStream` (with `skip` + chunked
 /// discard reads) for non-seekable streams or providers. Always closes Java
 /// descriptors and streams before returning or raising.
