@@ -1271,7 +1271,11 @@ pub fn[C : IsContext] prefs_set_long(C, String, Int64, name? : String) -> Unit r
 
 pub fn[C : IsContext] prefs_set_string(C, String, String, name? : String) -> Unit raise @JniRuntime.JniError
 
+pub fn[C : IsContext, U : @AndroidNet.IsUri] query_uri_meta(C, U) -> (String?, Int64?) raise @JniRuntime.JniError
+
 pub fn[C : IsContext, U : @AndroidNet.IsUri] read_uri_bytes(C, U) -> Bytes raise @JniRuntime.JniError
+
+pub fn[C : IsContext, U : @AndroidNet.IsUri] read_uri_range(C, U, Int64, Int32) -> Bytes raise @JniRuntime.JniError
 
 pub fn[C : IsContext] set_clipboard_text(C, String, label? : String) -> Unit raise @JniRuntime.JniError
 

@@ -214,6 +214,214 @@ pub fn[C : IsContext] vibrate_predefined(ctx : C, effect_id : Int32) -> Bool {
 }
 
 ///|
+let openable_display_name : String = "_display_name"
+
+///|
+let openable_size : String = "_size"
+
+///|
+let m_cursor_close : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/database/Cursor", b"close", b"()V", false,
+)
+
+///|
+let m_cursor_move_to_first : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/database/Cursor", b"moveToFirst", b"()Z", false,
+)
+
+///|
+let m_cursor_get_column_index : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/database/Cursor", b"getColumnIndex", b"(Ljava/lang/String;)I", false,
+)
+
+///|
+let m_cursor_is_null : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/database/Cursor", b"isNull", b"(I)Z", false,
+)
+
+///|
+let m_cursor_get_string : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/database/Cursor", b"getString", b"(I)Ljava/lang/String;", false,
+)
+
+///|
+let m_cursor_get_long : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(
+  b"android/database/Cursor", b"getLong", b"(I)J", false,
+)
+
+///|
+fn make_meta_projection() -> @JniRuntime.JObjectArray[@JavaLang.JString]? {
+  match
+    (
+      @JniRuntime.jstring(openable_display_name),
+      @JniRuntime.jstring(openable_size),
+    ) {
+    (Some(name_obj), Some(size_obj)) =>
+      @JniRuntime.JObjectArray::from_array([
+        Some(@JavaLang.JString::from_jobject(name_obj)),
+        Some(@JavaLang.JString::from_jobject(size_obj)),
+      ])
+    _ => None
+  }
+}
+
+///|
+fn cursor_column_index(
+  cursor : @JniRuntime.JObject,
+  col : String,
+) -> Int32 raise @JniRuntime.JniError {
+  let jcol = match @JniRuntime.jstring(col) {
+    Some(s) => s
+    None => raise @JniRuntime.Missing
+  }
+  let idx = m_cursor_get_column_index.invoke_i32_obj(cursor, jcol)
+  @JniRuntime.check_jni()
+  idx
+}
+
+///|
+/// Queries display name and byte size for a content or file `Uri`.
+///
+/// Queries `OpenableColumns` (`_display_name` and `_size`) via
+/// `ContentResolver.query`, closing the `Cursor` before returning, and falls
+/// back to `ContentResolver.openAssetFileDescriptor(uri, "r").getLength()` if
+/// the byte size is still unavailable. Returns `(None, None)` safely on
+/// non-Android hosts without a JVM.
+pub fn[C : IsContext, U : @AndroidNet.IsUri] query_uri_meta(
+  ctx : C,
+  uri : U,
+) -> (String?, Int64?) raise @JniRuntime.JniError {
+  if !@JniRuntime.is_android() {
+    return (None, None)
+  }
+  let resolver = ctx.as_context().content_resolver()
+  let mut name : String? = None
+  let mut size : Int64? = None
+  let projection = make_meta_projection()
+  match resolver.query(uri, projection, None, None, None) {
+    Some(cursor) => {
+      defer {
+        m_cursor_close.invoke_void_0(cursor)
+        @JniRuntime.check_jni() catch {
+          _ => ()
+        }
+      }
+      @JniRuntime.check_jni()
+      if m_cursor_move_to_first.invoke_bool_0(cursor) {
+        @JniRuntime.check_jni()
+        let name_col = cursor_column_index(cursor, openable_display_name)
+        if name_col >= 0 {
+          let is_null = m_cursor_is_null.invoke_bool_i32(cursor, name_col)
+          @JniRuntime.check_jni()
+          if !is_null {
+            let v = m_cursor_get_string.invoke_string_i32(cursor, name_col)
+            @JniRuntime.check_jni()
+            match v {
+              Some(s) if s.length() > 0 => name = Some(s)
+              _ => ()
+            }
+          }
+        }
+        let size_col = cursor_column_index(cursor, openable_size)
+        if size_col >= 0 {
+          let is_null = m_cursor_is_null.invoke_bool_i32(cursor, size_col)
+          @JniRuntime.check_jni()
+          if !is_null {
+            let v = m_cursor_get_long.invoke_i64_i32(cursor, size_col)
+            @JniRuntime.check_jni()
+            if v >= 0L {
+              size = Some(v)
+            }
+          }
+        }
+      } else {
+        @JniRuntime.check_jni()
+      }
+    }
+    None => @JniRuntime.check_jni()
+  }
+  if size is None {
+    match resolver.open_asset_file_descriptor(uri, "r") {
+      Some(afd) => {
+        defer (afd.close() catch { _ => () })
+        let len = afd.length()
+        @JniRuntime.check_jni()
+        if len >= 0L {
+          size = Some(len)
+        }
+      }
+      None => ()
+    }
+  }
+  (name, size)
+}
+
+///|
+/// Reads up to `max_len` bytes starting at byte `offset` from a content or
+/// file `Uri` via `ContentResolver.openInputStream`, always closing the Java
+/// `InputStream` before returning or raising.
+///
+/// Returns `b""` when `offset < 0L` or `max_len <= 0`, and raises
+/// `@JniRuntime.JniError::unavailable()` on non-Android hosts without a JVM.
+pub fn[C : IsContext, U : @AndroidNet.IsUri] read_uri_range(
+  ctx : C,
+  uri : U,
+  offset : Int64,
+  max_len : Int32,
+) -> Bytes raise @JniRuntime.JniError {
+  if offset < 0L || max_len <= 0 {
+    return b""
+  }
+  if !@JniRuntime.is_android() {
+    raise @JniRuntime.JniError::unavailable()
+  }
+  let resolver = ctx.as_context().content_resolver()
+  let stream = match resolver.open_input_stream(uri) {
+    Some(s) => s
+    None => raise @JniRuntime.Missing
+  }
+  defer (stream.close() catch { _ => () })
+  let mut remaining_skip = offset
+  while remaining_skip > 0L {
+    let skipped = stream.skip(remaining_skip)
+    if skipped > 0L {
+      if skipped >= remaining_skip {
+        remaining_skip = 0L
+      } else {
+        remaining_skip -= skipped
+      }
+    } else {
+      let b = stream.read()
+      if b < 0 {
+        return b""
+      }
+      remaining_skip -= 1L
+    }
+  }
+  let buf_cap = if max_len < 8192 { max_len } else { 8192 }
+  let buf = match @JniRuntime.JByteArray::make(buf_cap) {
+    Some(b) => b
+    None => raise @JniRuntime.Missing
+  }
+  let out : Array[Byte] = []
+  let mut remaining = max_len
+  while remaining > 0 {
+    let want = if remaining < buf_cap { remaining } else { buf_cap }
+    let n = stream.read_array_byte_int_int(buf, 0, want)
+    if n <= 0 {
+      break
+    }
+    let take = if n < remaining { n } else { remaining }
+    let chunk = buf.clamped_view(start=0, end=take)
+    for i in 0..<chunk.length() {
+      out.push(chunk[i])
+    }
+    remaining -= take
+  }
+  Bytes::from_array(out)
+}
+
+///|
 /// Reads all bytes from a content or file `Uri` via `ContentResolver.openInputStream`,
 /// always closing the Java `InputStream` before returning or raising.
 pub fn[C : IsContext, U : @AndroidNet.IsUri] read_uri_bytes(
