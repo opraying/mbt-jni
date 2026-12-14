@@ -48,3 +48,50 @@ test "SharedPreferences KV helpers round-trip and remove" {
     }
   }
 }
+
+///|
+/// port-status: smoke
+test "SAF URI helpers write/truncate, query meta/dir, and read range" {
+  if !@JniHarness.on_device() {
+    return
+  }
+  match content_context() {
+    None => assert_true(false)
+    Some(ctx) => {
+      let cache_dir = ctx.cache_dir()
+      let f = @JavaIo.File::new_file_string(
+        Some(cache_dir),
+        "mbt_jni_saf_smoke.bin",
+      )
+      ignore(f.delete())
+      let uri = match @AndroidNet.Uri::from_file(f) {
+        Some(u) => u
+        None => {
+          assert_true(false)
+          return
+        }
+      }
+      @AndroidContent.write_uri_bytes(ctx, uri, b"0123456789abcdef")
+      @AndroidContent.write_uri_bytes(ctx, uri, b"hello")
+      assert_eq(@AndroidContent.read_uri_bytes(ctx, uri), b"hello")
+
+      @AndroidContent.write_uri_bytes(ctx, uri, b"0123456789abcdef")
+      assert_eq(@AndroidContent.read_uri_range(ctx, uri, 0L, 4), b"0123")
+      assert_eq(@AndroidContent.read_uri_range(ctx, uri, 6L, 4), b"6789")
+      assert_eq(@AndroidContent.read_uri_range(ctx, uri, 16L, 4), b"")
+
+      let (_, file_size) = @AndroidContent.query_uri_meta(ctx, uri)
+      assert_eq(file_size, Some(16L))
+
+      match @AndroidNet.Uri::from_file(cache_dir) {
+        Some(dir_uri) => {
+          let (_, dir_size) = @AndroidContent.query_uri_meta(ctx, dir_uri)
+          assert_eq(dir_size, None)
+          assert_eq(@AndroidContent.query_uri_is_dir(ctx, dir_uri), None)
+        }
+        None => assert_true(false)
+      }
+      ignore(f.delete())
+    }
+  }
+}

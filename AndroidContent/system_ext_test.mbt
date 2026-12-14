@@ -45,8 +45,10 @@ test "AndroidContent system helpers are safe on host" {
   let (meta_name, meta_size) = @AndroidContent.query_uri_meta(ctx, uri)
   assert_eq(meta_name, None)
   assert_eq(meta_size, None)
+  assert_eq(@AndroidContent.query_uri_is_dir(ctx, uri), None)
 
   assert_eq(@AndroidContent.read_uri_range(ctx, uri, 0L, 0), b"")
+  assert_eq(@AndroidContent.read_uri_range(ctx, uri, 8L, 0), b"")
   assert_eq(@AndroidContent.read_uri_range(ctx, uri, 0L, -4), b"")
   assert_eq(@AndroidContent.read_uri_range(ctx, uri, -1L, 16), b"")
 
@@ -55,4 +57,10 @@ test "AndroidContent system helpers are safe on host" {
     e => range_unavail = e.is_unavailable()
   }
   assert_true(range_unavail)
+
+  let mut seek_range_unavail = false
+  ignore(@AndroidContent.read_uri_range(ctx, uri, 128L, 16)) catch {
+    e => seek_range_unavail = e.is_unavailable()
+  }
+  assert_true(seek_range_unavail)
 }
