@@ -1,5 +1,6 @@
 #!/bin/sh
-# Dex + pack one already-built .so into a Play-Store-ready Android App Bundle (.aab).
+# Repo-internal helper (CheckJNI / AndroidX test harness): dex + pack one already-built .so into an .aab.
+# For end-user Android applications, prefer `mx pack -t android-arm64|android-universal -f aab` (`opraying/xtool`).
 # Usage: pack-aab.sh MANIFEST SO_FILE LIB_BASENAME OUT_AAB [extra.java ...]
 set -eu
 

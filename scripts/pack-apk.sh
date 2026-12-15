@@ -1,5 +1,6 @@
 #!/bin/sh
-# Dex + pack one already-built .so. No Kotlin.
+# Repo-internal helper (CheckJNI / AndroidX test harness): dex + pack one already-built .so. No Kotlin.
+# For end-user Android applications, prefer `mx pack -t android-arm64|android-universal -f apk` (`opraying/xtool`).
 # Usage: pack-apk.sh MANIFEST SO_FILE LIB_BASENAME OUT_APK [extra.java ...]
 set -eu
 

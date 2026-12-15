@@ -1,6 +1,6 @@
 # Build & generate
 
-How to regenerate Android/Java bindings, build multi-ABI APKs, run CheckJNI tests, and package the consumer SDK.
+How to regenerate Android/Java bindings, build multi-ABI APKs, run CheckJNI tests, and package the consumer SDK. For end-user Android applications, prefer **`mx`** (`opraying/xtool`: `mx pack -t android-arm64|android-universal [-f apk|aab]`, `mx run`, `mx dev`, `mx symbolize`) over repo-internal `pack-apk.sh`/`pack-aab.sh` scripts.
 Translator internals: [JniTools/TRANSLATOR.md](JniTools/TRANSLATOR.md).
 
 ## Two different jobs

@@ -40,3 +40,4 @@ fn init {
 - **Keep owners alive across raw NDK handles**: When extracting raw pointers or buffers (e.g. `DirectBuffer` / `NativeWindow`), retain the owning `JObject` via `@JniRuntime.keepalive(obj)` or scoped helpers.
 - **Real-time thread GIL ban**: Never enter MoonBit callbacks or acquire the GIL on AAudio real-time threads (`@JniRuntime.is_realtime_thread()`).
 - **Android link flags**: Set `MBT_TARGET=android` (or `JNI_TARGET=android`) when linking Android binaries so prebuild attaches `-llog -landroid`.
+- **App packaging (`mx`)**: Use **`mx`** (`opraying/xtool`) with `mbt-app.toml` to cross-compile and package 16 KiB-aligned `.apk`, zero-Gradle `.aab`, and `android-universal` multi-ABI bundles (`mx pack -t android-arm64|android-universal`, `mx run`, `mx dev`, `mx symbolize`, `mx check`).
