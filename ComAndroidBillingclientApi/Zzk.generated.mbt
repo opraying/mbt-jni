@@ -1,1 +1,1 @@
-../generated/ComAndroidBillingclientApi/Zzk.generated.mbt
+../generated/ComAndroidBillingclientApi/zzk.generated.mbt

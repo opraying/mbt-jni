@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <time.h>
@@ -724,6 +725,85 @@ int32_t jni_mkdir(moonbit_string_t path) {
   return -1;
 }
 
+/* Case-insensitive volumes (default macOS APFS) resolve a path whose casing
+ * differs from the directory entry, so a symlink target spelled with the
+ * wrong case works locally but dangles on case-sensitive Linux. Rewrite each
+ * component of a relative target to the exact on-disk entry name. */
+static void jni_exact_case_target(const char *linkpath, char *target) {
+  char dir[4096];
+  char *slash;
+  char *comp;
+  char *next;
+  if (target[0] == '/' || target[0] == '\0') {
+    return;
+  }
+  slash = strrchr(linkpath, '/');
+  if (slash == NULL) {
+    strcpy(dir, ".");
+  } else if ((size_t)(slash - linkpath) >= sizeof(dir)) {
+    return;
+  } else if (slash == linkpath) {
+    strcpy(dir, "/");
+  } else {
+    memcpy(dir, linkpath, (size_t)(slash - linkpath));
+    dir[slash - linkpath] = '\0';
+  }
+  comp = target;
+  while (comp != NULL && *comp != '\0') {
+    size_t len;
+    int exact = 0;
+    char *match = NULL;
+    int matches = 0;
+    DIR *d;
+    struct dirent *ent;
+    next = strchr(comp, '/');
+    len = next == NULL ? strlen(comp) : (size_t)(next - comp);
+    if (len == 0 || (len == 1 && comp[0] == '.') ||
+        (len == 2 && comp[0] == '.' && comp[1] == '.')) {
+      /* keep "." / ".." and descend below */
+    } else {
+      d = opendir(dir);
+      if (d != NULL) {
+        while ((ent = readdir(d)) != NULL) {
+          if (strlen(ent->d_name) != len) {
+            continue;
+          }
+          if (strncmp(ent->d_name, comp, len) == 0) {
+            exact = 1;
+            break;
+          }
+          if (strncasecmp(ent->d_name, comp, len) == 0) {
+            matches++;
+            if (match == NULL) {
+              match = strdup(ent->d_name);
+            }
+          }
+        }
+        closedir(d);
+      }
+      if (!exact && matches == 1 && match != NULL) {
+        memcpy(comp, match, len);
+      }
+    }
+    free(match);
+    if (next == NULL) {
+      break;
+    }
+    {
+      size_t dl = strlen(dir);
+      if (dl + 1 + len + 1 >= sizeof(dir)) {
+        return;
+      }
+      if (!(dl == 1 && dir[0] == '/')) {
+        dir[dl++] = '/';
+      }
+      memcpy(dir + dl, comp, len);
+      dir[dl + len] = '\0';
+    }
+    comp = next + 1;
+  }
+}
+
 int32_t jni_symlink(moonbit_string_t target, moonbit_string_t linkpath) {
   char *to = narrow(target);
   char *from = narrow(linkpath);
@@ -735,6 +815,7 @@ int32_t jni_symlink(moonbit_string_t target, moonbit_string_t linkpath) {
     free(from);
     return -1;
   }
+  jni_exact_case_target(from, to);
   got = readlink(from, buf, sizeof(buf) - 1);
   if (got >= 0) {
     buf[got] = '\0';
