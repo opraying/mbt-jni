@@ -113,19 +113,21 @@ pub fn java_map_iter2(map : JObject) -> Iter2[JObject?, JObject?] {
     Some(entries) => {
       let it = java_iterable_iter(entries)
       let args = Args::make(0)
-      Iter2::new(fn() {
-        match it.next() {
-          None => None
-          Some(None) => Some((None, None))
-          Some(Some(entry)) =>
-            Some(
-              (
-                m_entry_key.invoke_obj(entry, args),
-                m_entry_value.invoke_obj(entry, args),
-              ),
-            )
-        }
-      })
+      Iter2(
+        Iter(fn() {
+          match it.next() {
+            None => None
+            Some(None) => Some((None, None))
+            Some(Some(entry)) =>
+              Some(
+                (
+                  m_entry_key.invoke_obj(entry, args),
+                  m_entry_value.invoke_obj(entry, args),
+                ),
+              )
+          }
+        }),
+      )
     }
   }
 }
